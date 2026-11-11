@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BookMapOutput",
+  "description": "Global PDF structural, orthographic, and tabular survey produced via Gemini Files API.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "authors", "publication_year", "romanization_convention", "declared_scripts", "sections", "sideways_table_pages"],
+  "properties": {
+    "title": { "type": "string" },
+    "subtitle": { "type": ["string", "null"] },
+    "authors": { "type": "array", "items": { "type": "string" } },
+    "imprint": { "type": ["string", "null"] },
+    "publication_year": { "type": ["integer", "null"] },
+    "romanization_convention": {
+      "type": "string",
+      "enum": ["plain_english", "hunterian_jonesian", "iast", "mixed_historical"]
+    },
+    "declared_scripts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sideways_table_pages": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1 }
+    },
+    "recurring_proper_nouns": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "title", "start_pdf_page", "end_pdf_page"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "flyleaf_residue",
+              "half_title",
+              "frontispiece",
+              "title_page",
+              "imprint_page",
+              "dedication",
+              "preface",
+              "contents",
+              "list_of_illustrations",
+              "introduction",
+              "part",
+              "chapter",
+              "appendix",
+              "glossary",
+              "index",
+              "colophon"
+            ]
+          },
+          "title": { "type": "string" },
+          "printed_start_folio": { "type": ["string", "null"] },
+          "start_pdf_page": { "type": "integer", "minimum": 1 },
+          "end_pdf_page": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

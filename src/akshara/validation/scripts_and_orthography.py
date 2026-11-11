@@ -1,0 +1,300 @@
+"""IAST + 19th-century Hunterian/Jonesian script validator, lookalike suggester,
+script-aware garble guard, Intra-Book Orthographic Drift Detector, and NFD rescue veto.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from typing import Any
+
+from akshara.core.hashes import nfc_text
+from akshara.core.scripts import (
+    INDIC_SCRIPT_RANGES,
+    declarable_scripts_of,
+    normalize_declared_scripts,
+    script_of_codepoint,
+)
+from akshara.validation import ReviewItem
+
+SUSPICIOUS_LATIN_CODEPOINTS = frozenset("ĠġŖŗṖṗŁșɂɔ")
+
+# Covers both Geneva IAST (macrons/dots) AND 19th-century Jonesian/Hunterian (acute/circumflex)
+TRANSLITERATION_LATIN = frozenset(
+    "āĀăĂâÂáÁàÀäÄãÃ"
+    "ēĒĕĔêÊéÉèÈëË"
+    "īĪĭĬîÎíÍìÌïÏ"
+    "ōŌŏŎôÔóÓòÒöÖõÕ"
+    "ūŪŭŬûÛúÚùÙüÜ"
+    "ýÝæÆœŒçÇñÑſ"
+    "ḍḌḥḤḳḲḵḴḷḶḹḸ"
+    "ṁṀṃṂṅṄṇṆ"
+    "ṛṚṝṜṟṞ"
+    "ṣṢśŚṭṬẓẒẖḏḎṯṮ"
+)
+
+ALLOWED_COMBINING = frozenset(
+    "\u0300\u0301\u0302\u0303"
+    "\u0304\u0306\u0307\u0308"
+    "\u0323\u0325\u0331\u0332"
+    "\u035E\u035F\u0360\u0361"
+)
+
+LOOKALIKE_TARGETS: dict[str, str] = {
+    "ț": "ṭ",
+    "ţ": "ṭ",
+    "ť": "ṭ",
+    "ş": "ṣ",
+    "ș": "ṣ",
+    "š": "ś",
+    "ĺ": "ḷ",
+    "ļ": "ḷ",
+    "ř": "ṛ",
+    "ň": "ṇ",
+    "ě": "ĕ",
+    "ű": "ū",
+    "ő": "ō",
+    "ı": "i",
+    "ǝ": "ə",
+}
+
+_WORD_RE = re.compile(r"[^\W\d_]{4,}")
+
+
+def validate_scripts_and_orthography(
+    blocks: list[dict[str, Any]],
+    *,
+    declared_scripts: list[str] | None = None,
+) -> list[ReviewItem]:
+    declared = normalize_declared_scripts(declared_scripts)
+    items: list[ReviewItem] = []
+
+    for blk in blocks:
+        if blk.get("type") in {"scanner_residue", "noise"}:
+            continue
+        pnum = int(blk["page_number"])
+        bid = str(blk["block_id"])
+        text = str(blk.get("plain_text") or "")
+
+        seen_msgs: set[str] = set()
+        for msg in _scan_codepoints(text, declared):
+            if msg in seen_msgs:
+                continue
+            seen_msgs.add(msg)
+            items.append(
+                ReviewItem(
+                    page_number=pnum,
+                    severity="review",
+                    category="script_anomaly",
+                    message=msg,
+                    expected_action="Compare glyph against source scan.",
+                    validator="script_validator",
+                    block_id=bid,
+                )
+            )
+
+        garble_seg = _detect_combining_garble(text)
+        if garble_seg is not None:
+            items.append(
+                ReviewItem(
+                    page_number=pnum,
+                    severity="review",
+                    category="script_garble",
+                    message=f"Hallucinated combining-mark spray suspected in segment {garble_seg!r}.",
+                    expected_action="Re-extract or adjudicate damaged segment from scan.",
+                    validator="script_validator",
+                    block_id=bid,
+                )
+            )
+
+    items.extend(_validate_indic_script_consistency(blocks))
+    items.extend(detect_intra_book_orthographic_drift(blocks))
+    return items
+
+
+def detect_intra_book_orthographic_drift(blocks: list[dict[str, Any]]) -> list[ReviewItem]:
+    """Catch silent LLM ASCII-folding (e.g. `Rájput` x15 across the book, `Rajput` x1 on p. 84)."""
+    # Group occurrences by ASCII-folded casefolded stem
+    by_ascii_stem: dict[str, Counter[str]] = defaultdict(Counter)
+    locations: dict[tuple[str, str], list[tuple[int, str]]] = defaultdict(list)
+
+    for blk in blocks:
+        if blk.get("type") in {"scanner_residue", "noise", "running_header", "folio"}:
+            continue
+        pnum = int(blk["page_number"])
+        bid = str(blk["block_id"])
+        for token in _WORD_RE.findall(str(blk.get("plain_text") or "")):
+            # Focus on capitalized proper nouns / Indological terms
+            if not token[0].isupper():
+                continue
+            ascii_stem = _strip_latin_diacritics(token).casefold()
+            if len(ascii_stem) < 5:
+                continue
+            by_ascii_stem[ascii_stem][token] += 1
+            locations[(ascii_stem, token)].append((pnum, bid))
+
+    items: list[ReviewItem] = []
+    for stem, form_counts in by_ascii_stem.items():
+        diacritic_forms = {f: c for f, c in form_counts.items() if not f.isascii()}
+        bare_forms = {f: c for f, c in form_counts.items() if f.isascii()}
+        if not diacritic_forms or not bare_forms:
+            continue
+        total_diacritic = sum(diacritic_forms.values())
+        total_bare = sum(bare_forms.values())
+        # Trigger when the accented spelling is established (>=3 uses and >=3x bare uses) and bare uses are rare (<=3)
+        if total_diacritic >= 3 and total_bare <= 3 and total_diacritic >= total_bare * 3:
+            dominant_form = max(diacritic_forms.items(), key=lambda kv: kv[1])[0]
+            for bare_form in bare_forms:
+                for pnum, bid in locations[(stem, bare_form)]:
+                    items.append(
+                        ReviewItem(
+                            page_number=pnum,
+                            severity="review",
+                            category="orthographic_diacritic_drift",
+                            message=(
+                                f"Token {bare_form!r} appears without diacritics here, whereas this volume "
+                                f"consistently prints {dominant_form!r} ({total_diacritic} occurrences)."
+                            ),
+                            expected_action="Check scan to see whether diacritics were printed or dropped by the model.",
+                            validator="orthographic_drift",
+                            block_id=bid,
+                        )
+                    )
+    return items
+
+
+def count_latin_diacritics_nfd(text: str) -> int:
+    """Count non-Indic NFD combining diacritics (macrons, underdots, acutes, circumflexes) in `text`."""
+    decomposed = unicodedata.normalize("NFD", text or "")
+    count = 0
+    prev_latin = False
+    for ch in decomposed:
+        if unicodedata.combining(ch):
+            if prev_latin and ch in ALLOWED_COMBINING:
+                count += 1
+        elif ch.isalpha():
+            prev_latin = script_of_codepoint(ord(ch)) == "latin"
+        else:
+            prev_latin = False
+    return count
+
+
+def should_veto_rescue_diacritic_loss(baseline_text: str, rescue_text: str) -> bool:
+    """Veto an alternate-route rescue when it strips >=40% of Latin transliteration diacritics."""
+    base_marks = count_latin_diacritics_nfd(baseline_text)
+    if base_marks < 5:
+        return False
+    rescue_marks = count_latin_diacritics_nfd(rescue_text)
+    return rescue_marks < int(base_marks * 0.6)
+
+
+def _strip_latin_diacritics(token: str) -> str:
+    decomposed = unicodedata.normalize("NFD", token)
+    return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+
+
+def _scan_codepoints(text: str, declared: frozenset[str]):
+    norm = nfc_text(text)
+    prev = " "
+    for ch in norm:
+        if ch in {"\n", "\r", "\t"}:
+            prev = " "
+            continue
+        code = ord(ch)
+        if code < 32 or code == 127:
+            yield f"Control character U+{code:04X} in block text."
+            prev = ch
+            continue
+        if ch.isascii() or ch.isspace():
+            prev = ch
+            continue
+        name = unicodedata.name(ch, "")
+        decl = declarable_scripts_of(ch)
+        if decl and not decl.isdisjoint(declared):
+            prev = ch
+            continue
+        if ch in SUSPICIOUS_LATIN_CODEPOINTS or decl:
+            hint = f" (likely meant {LOOKALIKE_TARGETS[ch]!r})" if ch in LOOKALIKE_TARGETS else ""
+            yield f"Suspicious codepoint U+{code:04X} {name}{hint}."
+            prev = ch
+            continue
+        if unicodedata.combining(ch):
+            if prev.isspace():
+                yield f"Orphaned combining mark U+{code:04X} {name}."
+            elif ch not in ALLOWED_COMBINING and unicodedata.name(prev, "").startswith("LATIN"):
+                yield f"Unexpected combining mark U+{code:04X} {name} on Latin base."
+            prev = ch
+            continue
+        if name.startswith("LATIN") and ch not in TRANSLITERATION_LATIN:
+            hint = f" (likely meant {LOOKALIKE_TARGETS[ch]!r})" if ch in LOOKALIKE_TARGETS else ""
+            yield f"Out-of-alphabet Latin character U+{code:04X} {name}{hint}."
+        prev = ch
+
+
+def _detect_combining_garble(text: str) -> str | None:
+    """Script-aware garble guard: Indic matras/viramas are legitimate, cross-script/Latin residual sprays are garble."""
+    for line in text.splitlines():
+        tokens = [tok for tok in line.split() if any(c.isalpha() for c in tok)]
+        if len(tokens) < 4:
+            continue
+        marked = [tok for tok in tokens if _token_has_foreign_combining(tok)]
+        if len(marked) >= 4 and (len(marked) / len(tokens)) >= 0.6:
+            seg = line.strip()
+            return seg if len(seg) <= 80 else seg[:77] + "..."
+    return None
+
+
+def _token_has_foreign_combining(token: str) -> bool:
+    base_script: str | None = None
+    combining_run = 0
+    for ch in nfc_text(token):
+        if unicodedata.combining(ch):
+            combining_run += 1
+            if base_script is None:
+                return True
+            if base_script == "latin":
+                # Single allowed scholarly transliteration mark on Latin (e.g. ISO 15919 r̥, n̄, k̲) is valid;
+                # foreign marks or stacked uncomposed mark sprays (>=2) indicate garble.
+                if ch not in ALLOWED_COMBINING or combining_run >= 2:
+                    return True
+            else:
+                mark_script = script_of_codepoint(ord(ch))
+                if mark_script is None or mark_script != base_script:
+                    return True
+        elif ch.isalpha():
+            base_script = script_of_codepoint(ord(ch))
+            combining_run = 0
+        else:
+            base_script = None
+            combining_run = 0
+    return False
+
+
+def _validate_indic_script_consistency(blocks: list[dict[str, Any]]) -> list[ReviewItem]:
+    """Flag single tokens fusing two different Indic scripts (classic OCR script-slip)."""
+    items: list[ReviewItem] = []
+    for blk in blocks:
+        pnum = int(blk["page_number"])
+        bid = str(blk["block_id"])
+        for token in str(blk.get("plain_text") or "").split():
+            indic_scripts = {
+                name
+                for ch in token
+                for name, low, high in INDIC_SCRIPT_RANGES
+                if low <= ord(ch) <= high
+            }
+            if len(indic_scripts) > 1:
+                items.append(
+                    ReviewItem(
+                        page_number=pnum,
+                        severity="review",
+                        category="fused_indic_scripts",
+                        message=f"Token {token!r} mixes multiple Indic scripts ({', '.join(sorted(indic_scripts))}).",
+                        expected_action="Inspect scan for Devanagari/Bengali/Gurmukhi script slip.",
+                        validator="script_validator",
+                        block_id=bid,
+                    )
+                )
+                break
+    return items

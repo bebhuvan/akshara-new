@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BookAST",
+  "description": "Canonical unified BookAST driving Web HTML, Hugo, EPUB 3, PDF, Markdown, CSV datasets, and Proofing Reading View.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "book_id", "collection", "edition_tier", "metadata", "sections", "tables_index", "figures_index", "quality_summary"],
+  "properties": {
+    "version": { "type": "string", "const": "book-ast-v2" },
+    "book_id": { "type": "string" },
+    "run_id": { "type": "string" },
+    "collection": { "type": "string" },
+    "edition_tier": { "type": "string", "enum": ["community", "source_certified"] },
+    "metadata": { "type": "object" },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section_id", "slug", "kind", "title", "start_page", "end_page", "nodes", "footnotes"],
+        "properties": {
+          "section_id": { "type": "string" },
+          "slug": { "type": "string" },
+          "kind": { "type": "string" },
+          "title": { "type": "string" },
+          "start_page": { "type": "integer" },
+          "end_page": { "type": "integer" },
+          "nodes": { "type": "array" },
+          "footnotes": { "type": "array" }
+        }
+      }
+    },
+    "tables_index": { "type": "array" },
+    "figures_index": { "type": "array" },
+    "quality_summary": { "type": "object" }
+  }
+}

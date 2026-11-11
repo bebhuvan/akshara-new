@@ -1,0 +1,290 @@
+"""Deterministic parser and renderer for Akshara's constrained inline tag grammar.
+
+Models emit inline typography using only 6 tags:
+  <i>, <b>, <sc>, <sup>, <sub>, <unclear>
+
+This module parses tagged text into NFC plain_text + exact StyleSpan records with zero
+LLM offset arithmetic, and renders tagged text safely to HTML/XHTML and Scholarly Markdown.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+from dataclasses import dataclass
+from typing import Any
+
+from akshara.core.hashes import nfc_text
+
+TAG_TO_STYLE: dict[str, str] = {
+    "i": "italic",
+    "em": "italic",
+    "b": "bold",
+    "strong": "bold",
+    "sc": "small_caps",
+    "sup": "superscript",
+    "sub": "subscript",
+    "unclear": "unclear",
+}
+
+STYLE_TO_TAG: dict[str, str] = {
+    "italic": "i",
+    "bold": "b",
+    "small_caps": "sc",
+    "superscript": "sup",
+    "subscript": "sub",
+    "unclear": "unclear",
+}
+
+_STYLE_RANK: dict[str, int] = {
+    "bold": 1,
+    "italic": 2,
+    "small_caps": 3,
+    "superscript": 4,
+    "subscript": 5,
+    "unclear": 6,
+}
+
+_TAG_RANK: dict[str, int] = {STYLE_TO_TAG[k]: v for k, v in _STYLE_RANK.items()}
+
+_TAG_TOKEN_RE = re.compile(r"<(/?)(i|em|b|strong|sc|sup|sub|unclear)\s*>", re.IGNORECASE)
+_HTML_BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
+_SMALL_CAPS_SPAN_RE = re.compile(
+    r"<span\b[^>]*(?:small[-_ ]?caps|\bsc\b)[^>]*>([\s\S]*?)</span>", re.IGNORECASE
+)
+_BARE_SPAN_TAG_RE = re.compile(r"</?span(?:\s[^>]*)?>", re.IGNORECASE)
+
+
+@dataclass(frozen=True)
+class StyleSpan:
+    style: str
+    start: int
+    end: int
+    text: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "style": self.style,
+            "start": self.start,
+            "end": self.end,
+            "text": self.text,
+        }
+
+
+def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
+    """Return (canonical_tagged_text, plain_text, style_spans) in Unicode NFC."""
+    source = nfc_text(raw_text or "")
+    if "<" in source:
+        source = _HTML_BR_RE.sub("\n", source)
+        source = _SMALL_CAPS_SPAN_RE.sub(r"<sc>\1</sc>", source)
+        source = _BARE_SPAN_TAG_RE.sub("", source)
+    plain_parts: list[str] = []
+    open_stack: list[tuple[str, int]] = []
+    spans: list[StyleSpan] = []
+
+    cursor = 0
+    plain_len = 0
+    for match in _TAG_TOKEN_RE.finditer(source):
+        literal = source[cursor:match.start()]
+        if literal:
+            plain_parts.append(literal)
+            plain_len += len(literal)
+        is_closing = bool(match.group(1))
+        raw_tag = match.group(2).lower()
+        style = TAG_TO_STYLE[raw_tag]
+        if not is_closing:
+            open_stack.append((style, plain_len))
+        else:
+            # Match most recent opening of the same style; ignore stray unmatched closing tags safely
+            for idx in range(len(open_stack) - 1, -1, -1):
+                if open_stack[idx][0] == style:
+                    _, start_pos = open_stack.pop(idx)
+                    if plain_len > start_pos:
+                        full_plain = "".join(plain_parts)
+                        spans.append(
+                            StyleSpan(
+                                style=style,
+                                start=start_pos,
+                                end=plain_len,
+                                text=full_plain[start_pos:plain_len],
+                            )
+                        )
+                    break
+        cursor = match.end()
+
+    tail = source[cursor:]
+    if tail:
+        plain_parts.append(tail)
+        plain_len += len(tail)
+
+    plain_text = "".join(plain_parts)
+    # Close any unclosed tags at end of block rather than crashing
+    while open_stack:
+        style, start_pos = open_stack.pop()
+        if plain_len > start_pos:
+            spans.append(StyleSpan(style=style, start=start_pos, end=plain_len, text=plain_text[start_pos:plain_len]))
+
+    # Deduplicate identical (style, start, end) intervals and sort outer-first
+    unique_spans = {
+        (s.style, s.start, s.end): s
+        for s in spans
+    }
+    ordered_spans = sorted(
+        unique_spans.values(),
+        key=lambda s: (s.start, -(s.end - s.start), _STYLE_RANK.get(s.style, 99)),
+    )
+    canonical_tagged = serialize_tagged_text(plain_text, [s.to_dict() for s in ordered_spans])
+    return canonical_tagged, plain_text, ordered_spans
+
+
+def serialize_tagged_text(plain_text: str, spans: list[dict[str, Any]]) -> str:
+    """Reconstruct canonical balanced tagged text from plain_text and non-crossing style_spans."""
+    text = nfc_text(plain_text)
+    if not spans:
+        return text
+    opens: dict[int, list[tuple[int, int, str]]] = {}
+    closes: dict[int, list[tuple[int, int, str]]] = {}
+    valid: list[tuple[int, int, str]] = []
+    seen_exact: set[tuple[int, int, str]] = set()
+    for item in spans:
+        style = str(item.get("style") or "")
+        tag = STYLE_TO_TAG.get(style)
+        if not tag:
+            continue
+        start = max(0, min(len(text), int(item.get("start") or 0)))
+        end = max(0, min(len(text), int(item.get("end") or 0)))
+        if end <= start or (start, end, tag) in seen_exact:
+            continue
+        # Avoid crossing existing intervals
+        if any((start < v_start < end < v_end) or (v_start < start < v_end < end) for v_start, v_end, _ in valid):
+            continue
+        seen_exact.add((start, end, tag))
+        valid.append((start, end, tag))
+        rank = _TAG_RANK.get(tag, 99)
+        opens.setdefault(start, []).append((-(end - start), rank, tag))
+        closes.setdefault(end, []).append(((end - start), -rank, tag))
+
+    out: list[str] = []
+    for pos in range(len(text) + 1):
+        if pos in closes:
+            for _, _, tag in sorted(closes[pos]):
+                out.append(f"</{tag}>")
+        if pos in opens:
+            for _, _, tag in sorted(opens[pos]):
+                out.append(f"<{tag}>")
+        if pos < len(text):
+            out.append(text[pos])
+    return "".join(out)
+
+
+def render_tagged_to_html(tagged_text: str, *, xhtml: bool = False) -> str:
+    """Render canonical tagged text to safe, escaped HTML/XHTML."""
+    _, plain, spans = parse_tagged_text(tagged_text)
+    if not spans:
+        return html.escape(plain, quote=False)
+
+    opens: dict[int, list[tuple[int, int, str]]] = {}
+    closes: dict[int, list[tuple[int, int, str]]] = {}
+    for span in spans:
+        rank = _STYLE_RANK.get(span.style, 99)
+        opens.setdefault(span.start, []).append((-(span.end - span.start), rank, span.style))
+        closes.setdefault(span.end, []).append(((span.end - span.start), -rank, span.style))
+
+    def _open_html(style: str) -> str:
+        if style == "italic":
+            return "<em>"
+        if style == "bold":
+            return "<strong>"
+        if style == "small_caps":
+            return '<span class="sc">'
+        if style == "superscript":
+            return "<sup>"
+        if style == "subscript":
+            return "<sub>"
+        if style == "unclear":
+            return '<span class="unclear" title="Uncertain reading in source scan">'
+        return ""
+
+    def _close_html(style: str) -> str:
+        if style == "italic":
+            return "</em>"
+        if style == "bold":
+            return "</strong>"
+        if style in {"small_caps", "unclear"}:
+            return "</span>"
+        if style == "superscript":
+            return "</sup>"
+        if style == "subscript":
+            return "</sub>"
+        return ""
+
+    out: list[str] = []
+    for pos in range(len(plain) + 1):
+        if pos in closes:
+            for _, _, style in sorted(closes[pos]):
+                out.append(_close_html(style))
+        if pos in opens:
+            for _, _, style in sorted(opens[pos]):
+                out.append(_open_html(style))
+        if pos < len(plain):
+            out.append(html.escape(plain[pos], quote=False))
+    return "".join(out)
+
+
+def render_tagged_to_markdown(tagged_text: str) -> str:
+    """Render canonical tagged text to scholarly Markdown."""
+    _, plain, spans = parse_tagged_text(tagged_text)
+    if not spans:
+        return plain
+    opens: dict[int, list[tuple[int, int, str]]] = {}
+    closes: dict[int, list[tuple[int, int, str]]] = {}
+    for span in spans:
+        rank = _STYLE_RANK.get(span.style, 99)
+        opens.setdefault(span.start, []).append((-(span.end - span.start), rank, span.style))
+        closes.setdefault(span.end, []).append(((span.end - span.start), -rank, span.style))
+
+    out: list[str] = []
+    for pos in range(len(plain) + 1):
+        if pos in closes:
+            for _, _, style in sorted(closes[pos]):
+                if style == "italic":
+                    out.append("*")
+                elif style == "bold":
+                    out.append("**")
+                elif style == "small_caps":
+                    out.append("</span>")
+                elif style == "superscript":
+                    out.append("</sup>")
+                elif style == "subscript":
+                    out.append("</sub>")
+                elif style == "unclear":
+                    out.append("?]")
+        if pos in opens:
+            for _, _, style in sorted(opens[pos]):
+                if style == "italic":
+                    out.append("*")
+                elif style == "bold":
+                    out.append("**")
+                elif style == "small_caps":
+                    out.append('<span class="sc">')
+                elif style == "superscript":
+                    out.append("<sup>")
+                elif style == "subscript":
+                    out.append("<sub>")
+                elif style == "unclear":
+                    out.append("[?")
+        if pos < len(plain):
+            out.append(plain[pos])
+    return "".join(out)
+
+
+def extract_inline_markers(tagged_text: str) -> list[str]:
+    """Extract footnote callout markers wrapped in <sup>...</sup> inside a block."""
+    _, _, spans = parse_tagged_text(tagged_text)
+    markers: list[str] = []
+    for span in spans:
+        if span.style == "superscript":
+            cleaned = span.text.strip().strip("()[]")
+            if cleaned:
+                markers.append(cleaned)
+    return markers

@@ -1,0 +1,21 @@
+[book]
+book_id = "poverty-and-un-british-rule"
+title = "Poverty and Un-British Rule in India"
+subtitle = ""
+authors = ["Dadabhai Naoroji"]
+publication_year = 1901
+imprint = "London: Swan Sonnenschein & Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "legacy-20260902T065418Z"
+
+[source]
+archive_id = "povertyandunbrit00naoruoft"
+source_pdf = "sources/naoroji_poverty_1901_uoft.originals.pdf"
+source_pdf_sha256 = "740fe2375e0ffcd1de866d75f050bb25985a9f9a6a53010b96385557a9a3604e"
+
+[taxonomy]
+period_covered = "1835-1901"
+regions = ["All-India", "Bengal", "Bombay", "Madras", "Punjab"]
+subjects = ["drain_of_wealth", "national_income", "taxation", "trade_balance", "public_expenditure"]

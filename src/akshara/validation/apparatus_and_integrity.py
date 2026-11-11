@@ -1,0 +1,302 @@
+"""Apparatus parity, multi-column reading order, fail-closed page audit, and Two-Tier Edition Gate."""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from akshara.core.tags import extract_inline_markers
+from akshara.extraction.normalize import upgrade_colonial_table_blocks
+from akshara.validation import ReviewItem
+from akshara.validation.tables import detect_horizontal_spread_page_pairs
+
+FOOTNOTE_CALLOUT_CARRIERS = frozenset({"body", "heading", "blockquote", "verse", "table_row", "caption"})
+VALID_SYMBOL_MARKERS = frozenset({"*", "**", "†", "††", "‡", "§", "‖", "¶"})
+
+_BIBLIO_OR_TABLE_NOTE_RE = re.compile(
+    r"^\s*(?:notes?\b\s*[.:—–\-]|n\.?\s*b\.?\b|vide\b|see\s+[A-Z]|cf\.\b|"
+    r"(?:report|return|resolution|minutes?|proceedings|despatch)\b[^.]{0,90}\bp{1,2}\.\s*\d+)",
+    re.IGNORECASE,
+)
+
+
+def is_unnumbered_bibliographic_note(plain_text: str, prev_block_type: str | None = None) -> bool:
+    """Return True when an unlabelled footnote block is a standalone table `Note.—` or bibliographic citation."""
+    txt = plain_text.strip()
+    if not txt:
+        return False
+    if _BIBLIO_OR_TABLE_NOTE_RE.match(txt):
+        return True
+    if prev_block_type == "table_row" and re.search(r"\b(?:vol\.|pp?\.\s*\d+|appendix\s+[ivxlcdm]+)\b", txt, re.IGNORECASE):
+        return True
+    return False
+
+
+def validate_apparatus_and_integrity(
+    pages: list[dict[str, Any]],
+    blocks: list[dict[str, Any]],
+) -> list[ReviewItem]:
+    items: list[ReviewItem] = []
+
+    # 1. Fail-closed page audit (CRITICAL blocker: pages must never silently vanish)
+    for page in pages:
+        if page.get("status") == "fail_closed":
+            pnum = int(page["page_number"])
+            reason = (page.get("provenance") or {}).get("reason", "extraction failed")
+            items.append(
+                ReviewItem(
+                    page_number=pnum,
+                    severity="critical",
+                    category="fail_closed_page",
+                    message=f"Page {pnum} failed closed ({reason}) and has no verified transcription.",
+                    expected_action="Re-extract page or supply manual transcription correction before publication.",
+                    validator="page_integrity",
+                )
+            )
+
+    upgraded_blocks = upgrade_colonial_table_blocks(blocks)
+    spread_pairs = detect_horizontal_spread_page_pairs(upgraded_blocks)
+    spread_partner: dict[int, tuple[int, int]] = {}
+    for p_l, p_r in spread_pairs:
+        spread_partner[p_l] = (p_l, p_r)
+        spread_partner[p_r] = (p_l, p_r)
+
+    by_page: dict[int, list[dict[str, Any]]] = {}
+    for blk in upgraded_blocks:
+        by_page.setdefault(int(blk["page_number"]), []).append(blk)
+
+    handled_spreads: set[tuple[int, int]] = set()
+
+    for pnum, p_blocks in sorted(by_page.items()):
+        # 2. Surface <unclear> spans as targeted proofing hot-spots
+        for blk in p_blocks:
+            for sp in blk.get("style_spans") or []:
+                if sp.get("style") == "unclear":
+                    items.append(
+                        ReviewItem(
+                            page_number=pnum,
+                            severity="review",
+                            category="unclear_ink_span",
+                            message=f"Uncertain glyph reading marked <unclear>{sp.get('text')}</unclear>.",
+                            expected_action="Check scan crop in Proofing UI and confirm or replace.",
+                            validator="unclear_detector",
+                            block_id=str(blk["block_id"]),
+                        )
+                    )
+
+        # 3. Multi-column horizontal zig-zag reading order check
+        if _has_column_zigzag(p_blocks):
+            items.append(
+                ReviewItem(
+                    page_number=pnum,
+                    severity="review",
+                    category="column_reading_order_zigzag",
+                    message=f"Page {pnum} body blocks alternate left-right-left horizontally across columns.",
+                    expected_action="Verify column reading order on scan.",
+                    validator="layout_order",
+                )
+            )
+
+        # 4. Footnote callout-to-note parity (per page, or pooled across 2-page horizontal table spreads)
+        if pnum in spread_partner:
+            sp_pair = spread_partner[pnum]
+            if sp_pair in handled_spreads:
+                continue
+            handled_spreads.add(sp_pair)
+            unit_pages = [sp_pair[0], sp_pair[1]]
+        else:
+            unit_pages = [pnum]
+
+        prose_callouts: list[str] = []
+        table_callouts: list[str] = []
+        labelled_footnotes: list[dict[str, Any]] = []
+        orphan_footnotes: list[dict[str, Any]] = []
+        biblio_candidates: list[dict[str, Any]] = []
+        verso_has_biblio_note = False
+
+        for up in unit_pages:
+            up_blocks = by_page.get(up, [])
+            prev_non_trivial_type: str | None = None
+            prev_was_footnote = False
+            for blk in up_blocks:
+                btype = blk.get("type")
+                if btype in FOOTNOTE_CALLOUT_CARRIERS:
+                    for marker in extract_inline_markers(str(blk.get("tagged_text") or "")):
+                        if _looks_like_note_marker(marker):
+                            if btype == "table_row":
+                                table_callouts.append(marker)
+                            else:
+                                prose_callouts.append(marker)
+                if btype == "footnote":
+                    plain = str(blk.get("plain_text") or "").strip()
+                    nlabel = blk.get("note_label")
+                    if blk.get("continues_from_prev"):
+                        prev_was_footnote = True
+                        continue
+                    # Gutter-split continuation of verso `Note.—` misread with leading `*;`
+                    if (
+                        len(unit_pages) == 2
+                        and up == unit_pages[1]
+                        and verso_has_biblio_note
+                        and nlabel == "*"
+                        and plain.startswith("*;")
+                    ):
+                        prev_was_footnote = True
+                        continue
+                    if nlabel is not None:
+                        labelled_footnotes.append(blk)
+                        prev_was_footnote = True
+                    else:
+                        if prev_was_footnote:
+                            # Same-page multi-paragraph footnote continuation
+                            prev_was_footnote = True
+                        elif is_unnumbered_bibliographic_note(plain, prev_non_trivial_type):
+                            if up == unit_pages[0]:
+                                verso_has_biblio_note = True
+                            biblio_candidates.append(blk)
+                            prev_was_footnote = True
+                        else:
+                            orphan_footnotes.append(blk)
+                            prev_was_footnote = True
+                elif btype not in {"running_header", "folio", "scanner_residue", "noise"}:
+                    prev_non_trivial_type = str(btype)
+                    prev_was_footnote = False
+
+        all_callouts = prose_callouts + table_callouts
+        distinct_callouts = list(dict.fromkeys(all_callouts))
+        note_labels = [str(n.get("note_label")) for n in labelled_footnotes]
+        distinct_note_labels = list(dict.fromkeys(note_labels))
+
+        # 1-to-1 single unclaimed inline callout + single unlabelled footnote on the same page
+        # (including short citation notes like `Report, p. 330.` whose superscript `1` was dropped by OCR)
+        unclaimed_callouts = [c for c in distinct_callouts if c not in distinct_note_labels]
+        if len(unclaimed_callouts) == 1 and len(orphan_footnotes) == 1:
+            distinct_note_labels.append(unclaimed_callouts[0])
+            note_labels.append(unclaimed_callouts[0])
+            orphan_footnotes = []
+        elif len(unclaimed_callouts) == 1 and not orphan_footnotes and len(biblio_candidates) == 1:
+            plain_b = str(biblio_candidates[0].get("plain_text") or "").strip()
+            if not re.match(r"^\s*notes?\b\s*[.:—–\-]", plain_b, re.IGNORECASE):
+                distinct_note_labels.append(unclaimed_callouts[0])
+                note_labels.append(unclaimed_callouts[0])
+
+        for orphan in orphan_footnotes:
+            items.append(
+                ReviewItem(
+                    page_number=int(orphan["page_number"]),
+                    severity="review",
+                    category="unlabelled_footnote",
+                    message="Footnote has no note_label and is not marked continues_from_prev.",
+                    expected_action="Check whether this note continues from the previous page or missed its symbol.",
+                    validator="apparatus_parity",
+                    block_id=str(orphan["block_id"]),
+                )
+            )
+
+        # Many-to-one table callouts (`*` repeated across several cells) satisfy a single `*` table footnote;
+        # prose callouts require exact count parity unless explained by distinct symbol sets.
+        missing_notes = [c for c in distinct_callouts if c not in distinct_note_labels]
+        extra_notes = [nl for nl in distinct_note_labels if nl not in distinct_callouts]
+        prose_count_mismatch = (
+            not table_callouts
+            and len(prose_callouts) != len(note_labels)
+            and (prose_callouts or note_labels)
+        )
+        if missing_notes or extra_notes or prose_count_mismatch:
+            rep_page = unit_pages[0]
+            items.append(
+                ReviewItem(
+                    page_number=rep_page,
+                    severity="review",
+                    category="footnote_marker_mismatch",
+                    message=(
+                        f"Page {rep_page} has inline note callout(s) {all_callouts} "
+                        f"vs. labelled footnote(s) {note_labels}."
+                    ),
+                    expected_action="Verify inline superscript marker and footnote label on the page scan.",
+                    validator="apparatus_parity",
+                )
+            )
+
+    return items
+
+
+def evaluate_edition_readiness(
+    pages: list[dict[str, Any]],
+    items: list[ReviewItem],
+    *,
+    blocks: list[dict[str, Any]] | None = None,
+    proof_ledger: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Determine eligibility for Tier 1 (`community`) vs. Tier 2 (`source_certified`) publication."""
+    from akshara.proofing.corrections import compute_page_text_sha256
+
+    critical_count = sum(1 for it in items if it.severity == "critical")
+    review_count = sum(1 for it in items if it.severity == "review")
+    extracted_pages = [p for p in pages if p.get("status") == "extracted"]
+
+    blocks_by_page: dict[int, list[dict[str, Any]]] = {}
+    if blocks is not None:
+        for blk in blocks:
+            blocks_by_page.setdefault(int(blk["page_number"]), []).append(blk)
+
+    verified_pages = 0
+    stale_proof_pages = 0
+    ledger_pages = (proof_ledger or {}).get("pages") or {}
+    for p in extracted_pages:
+        pnum = int(p["page_number"])
+        rec = ledger_pages.get(str(pnum))
+        if not rec or rec.get("status") != "verified":
+            continue
+        if rec.get("source_page_sha256") != p.get("source_page_sha256"):
+            stale_proof_pages += 1
+            continue
+        if blocks is not None and rec.get("page_text_sha256"):
+            if rec.get("page_text_sha256") != compute_page_text_sha256(blocks_by_page.get(pnum, [])):
+                stale_proof_pages += 1
+                continue
+        verified_pages += 1
+
+    community_ready = critical_count == 0 and len(pages) > 0
+    certified_ready = (
+        community_ready
+        and review_count == 0
+        and len(extracted_pages) > 0
+        and verified_pages == len(extracted_pages)
+    )
+    tier = "source_certified" if certified_ready else ("community" if community_ready else "blocked")
+    return {
+        "eligible_tier": tier,
+        "community_edition_ready": community_ready,
+        "source_certified_ready": certified_ready,
+        "critical_blockers": critical_count,
+        "open_hotspots": review_count,
+        "extracted_page_count": len(extracted_pages),
+        "human_verified_page_count": verified_pages,
+        "stale_proof_page_count": stale_proof_pages,
+    }
+
+
+def _looks_like_note_marker(marker: str) -> bool:
+    if marker in VALID_SYMBOL_MARKERS:
+        return True
+    if marker.isdigit() and len(marker) <= 3:
+        return True
+    if len(marker) == 1 and marker.isalpha():
+        return True
+    return False
+
+
+def _has_column_zigzag(p_blocks: list[dict[str, Any]]) -> bool:
+    body = [b for b in p_blocks if b.get("type") == "body" and b.get("bbox") != [0, 0, 1000, 1000]]
+    if len(body) < 4:
+        return False
+    sides: list[str] = []
+    for b in body:
+        x0, _, x1, _ = b["bbox"]
+        if x1 <= 520:
+            sides.append("L")
+        elif x0 >= 480:
+            sides.append("R")
+    transitions = sum(1 for a, b in zip(sides, sides[1:]) if a != b)
+    return transitions >= 3

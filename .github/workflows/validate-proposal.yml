@@ -1,0 +1,50 @@
+name: Validate Proofreading Proposals & Compiler Suite
+
+on:
+  pull_request:
+    paths:
+      - "books/**/proposals/*.json"
+      - "books/**/corrections/*.json"
+      - "src/**"
+      - "schemas/**"
+      - "tests/**"
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies & run pytest suite
+        run: |
+          uv sync --extra dev
+          uv run pytest -q
+      - name: Validate & dry-run intake on incoming community proposal JSONs
+        run: |
+          uv run python -c '
+          import json, shutil, tempfile
+          from pathlib import Path
+          from akshara.core.paths import RepoPaths
+          from akshara.core.schema import validate_data
+          from akshara.proofing import intake_community_proposal
+
+          proposals = sorted(Path("books").glob("*/proposals/*.json"))
+          with tempfile.TemporaryDirectory() as tmp:
+              tmp_root = Path(tmp)
+              for sub in ("books", "collections", "schemas", "config", "prompts"):
+                  if Path(sub).exists():
+                      shutil.copytree(Path(sub), tmp_root / sub)
+              tmp_repo = RepoPaths.from_root(tmp_root)
+              for p in proposals:
+                  data = json.loads(p.read_text(encoding="utf-8"))
+                  if "corrections" in data and data.get("version") == "correction-v2":
+                      validate_data("correction_and_proof", {
+                          "version": "correction-v2",
+                          "book_id": data["book_id"],
+                          "corrections": data["corrections"],
+                      })
+                      intake_community_proposal(data["book_id"], p, paths=tmp_repo)
+          print(f"Validated and dry-run ingested {len(proposals)} proposal file(s).")
+          '

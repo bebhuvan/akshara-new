@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BlockIREnvelope",
+  "description": "Normalized, provenance-backed BlockIR for a book extraction run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "book_id", "run_id", "page_count", "pages", "blocks"],
+  "properties": {
+    "version": { "type": "string", "const": "block-ir-v2" },
+    "book_id": { "type": "string" },
+    "run_id": { "type": "string" },
+    "source_pdf_sha256": { "type": ["string", "null"] },
+    "page_count": { "type": "integer", "minimum": 1 },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page_number", "status", "printed_folio", "warning_codes", "source_page_sha256"],
+        "properties": {
+          "page_number": { "type": "integer", "minimum": 1 },
+          "status": { "type": "string", "enum": ["extracted", "blank_preflight", "fail_closed"] },
+          "printed_folio": { "type": ["string", "null"] },
+          "page_orientation": { "type": "string" },
+          "warning_codes": { "type": "array", "items": { "type": "string" } },
+          "source_page_sha256": { "type": "string" },
+          "provenance": { "type": "object" }
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["block_id", "page_number", "reading_order", "type", "bbox", "tagged_text", "plain_text", "style_spans"],
+        "properties": {
+          "block_id": { "type": "string" },
+          "page_number": { "type": "integer", "minimum": 1 },
+          "reading_order": { "type": "integer", "minimum": 1 },
+          "type": {
+            "type": "string",
+            "enum": [
+              "running_header",
+              "folio",
+              "heading",
+              "body",
+              "blockquote",
+              "verse",
+              "list_item",
+              "toc_entry",
+              "index_entry",
+              "table_caption",
+              "table_row",
+              "footnote",
+              "margin_note",
+              "illustration",
+              "caption",
+              "epigraph",
+              "imprint",
+              "scanner_residue",
+              "noise"
+            ]
+          },
+          "bbox": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "tagged_text": { "type": "string" },
+          "plain_text": { "type": "string" },
+          "style_spans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["style", "start", "end", "text"],
+              "properties": {
+                "style": { "type": "string", "enum": ["italic", "bold", "small_caps", "superscript", "subscript", "unclear"] },
+                "start": { "type": "integer", "minimum": 0 },
+                "end": { "type": "integer", "minimum": 0 },
+                "text": { "type": "string" }
+              }
+            }
+          },
+          "heading_level": { "type": ["integer", "null"] },
+          "note_label": { "type": ["string", "null"] },
+          "continues_from_prev": { "type": "boolean" },
+          "continues_to_next": { "type": "boolean" },
+          "table_role": { "type": ["string", "null"] },
+          "cells": { "type": ["array", "null"] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BookCorrectionAndProof",
+  "description": "Anchor-matched book-scoped corrections and page-scoped proof sign-offs stored in books/<book_id>/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "book_id"],
+  "properties": {
+    "version": { "type": "string", "enum": ["correction-v2", "proof-ledger-v2"] },
+    "book_id": { "type": "string" },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["correction_id", "page_number", "op"],
+        "properties": {
+          "correction_id": { "type": "string" },
+          "page_number": { "type": "integer", "minimum": 1 },
+          "block_id_hint": { "type": ["string", "null"] },
+          "anchor_text": { "type": ["string", "null"] },
+          "op": {
+            "type": "string",
+            "enum": ["set_text", "set_type", "set_cells", "split_block", "merge_with_next", "drop_residue"]
+          },
+          "replacement_tagged_text": { "type": ["string", "null"] },
+          "replacement_type": { "type": ["string", "null"] },
+          "replacement_cells": { "type": ["array", "null"] },
+          "split_blocks": { "type": ["array", "null"] },
+          "reviewer": { "type": "string" },
+          "note": { "type": ["string", "null"] },
+          "created_at": { "type": "string" }
+        }
+      }
+    },
+    "pages": {
+      "type": "object",
+      "description": "Map of page_number string -> proof sign-off record.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["page_number", "status", "source_page_sha256", "page_text_sha256", "reviewer", "verified_at"],
+        "properties": {
+          "page_number": { "type": "integer", "minimum": 1 },
+          "status": { "type": "string", "enum": ["verified", "needs_review"] },
+          "source_page_sha256": { "type": "string" },
+          "page_text_sha256": { "type": "string" },
+          "reviewer": { "type": "string" },
+          "verified_at": { "type": "string" }
+        }
+      }
+    }
+  }
+}

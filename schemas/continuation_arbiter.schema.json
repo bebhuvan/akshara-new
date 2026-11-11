@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ContinuationAndApparatusArbiter",
+  "description": "Selective 2-page continuation and apparatus resolution output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["prose_join", "footnote_continuations", "table_continuation", "note_links", "margin_anchors"],
+  "properties": {
+    "prose_join": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "hyphen_action"],
+      "properties": {
+        "left_block_id": { "type": ["string", "null"] },
+        "right_block_id": { "type": ["string", "null"] },
+        "verdict": {
+          "type": "string",
+          "enum": ["join_same_paragraph", "keep_separate", "not_applicable"]
+        },
+        "hyphen_action": {
+          "type": "string",
+          "enum": ["none", "drop_soft_hyphen", "keep_hard_hyphen"]
+        },
+        "rationale": { "type": "string" }
+      }
+    },
+    "footnote_continuations": {
+      "type": "array",
+      "description": "Links unlabelled split-footnote continuations (across pages or 2-column wraps) to their parent footnote block.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["parent_footnote_id", "continuation_footnote_id", "hyphen_action"],
+        "properties": {
+          "parent_footnote_id": { "type": "string" },
+          "continuation_footnote_id": { "type": "string" },
+          "hyphen_action": {
+            "type": "string",
+            "enum": ["none", "drop_soft_hyphen", "keep_hard_hyphen"]
+          }
+        }
+      }
+    },
+    "table_continuation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["continues_table", "drop_repeated_header_ids"],
+      "properties": {
+        "continues_table": { "type": "boolean" },
+        "drop_repeated_header_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "note_links": {
+      "type": "array",
+      "description": "Explicit mapping from inline callout markers in body/heading/table blocks to footnote block IDs.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_block_id", "marker", "footnote_block_id"],
+        "properties": {
+          "source_block_id": { "type": "string" },
+          "marker": { "type": "string" },
+          "occurrence_index": { "type": "integer", "minimum": 0 },
+          "footnote_block_id": { "type": "string" }
+        }
+      }
+    },
+    "margin_anchors": {
+      "type": "array",
+      "description": "Attaches shoulder/margin notes to their target body block.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["margin_block_id", "target_block_id"],
+        "properties": {
+          "margin_block_id": { "type": "string" },
+          "target_block_id": { "type": "string" },
+          "anchor_phrase": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

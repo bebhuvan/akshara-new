@@ -1,0 +1,374 @@
+"""Unified Akshara CLI (`akshara`).
+
+Replaces 24 fragmented legacy scripts with a single coherent subcommand tree:
+- `init-book`      : Scaffold `books/<book_id>/book.toml` & `dossier.md`
+- `triage-pdf`     : Gate 1 & Gate 2 deterministic PDF complexity classifier (`C1`–`C4`) & stratified canary selector
+- `prepare-source` : Rebuild Archive.org PDF from clean `_jp2.zip` + `scandata.xml`
+- `extract`        : Run VLM extraction (`--kind experiment|canonical`, `--batch`, `--pages`, `--cost-ceiling-usd`)
+- `import-legacy`  : Import a completed `akshara_rebuild/workspace/runs/` run into `block-ir-v2`
+- `compile`        : Assemble `BookAST` once -> Web HTML, Hugo, EPUB 3, Markdown, Print HTML/PDF, Cover SVG, CSV Tables, & Rubric Score
+- `rubric`         : Print the 100-Point Quantitative Edition Quality Rubric & Tier Gate report
+- `diff-runs`      : Compare two extraction runs page-by-page (similarity & NFD diacritic retention)
+- `proof-site`     : Build the High-End Editorial static distributed proofreading bundle
+- `intake`         : Ingest a community proofreading proposal JSON into `books/<book_id>/`
+- `publish`        : Stage `<50 MB` scrubbed Git bundle + GitHub Release binaries for `akshara.ink`
+- `benchmark`      : Score extracted 2D table cells against adjudicated ground truth (e.g. Naoroji p. 501)
+- `status`         : Refresh `CATALOG_STATUS.md` portfolio matrix & chronological run ledger
+- `gc`             : Safely reclaim regenerable workspace PNG renders, previews, & staging trees (dry-run default)
+- `doctor`         : Run 1-second environment, pricing, book-config, & stale-correction health checks
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from akshara.compiler.library_staging import compile_all_formats, stage_public_library_bundle
+from akshara.core.atomic import atomic_write_text
+from akshara.core.config import BookConfig
+from akshara.core.env import load_env
+from akshara.core.paths import RepoPaths
+from akshara.extraction.legacy_import import import_legacy_run
+from akshara.extraction.pipeline import run_extraction_pipeline
+from akshara.maintenance import build_catalog_status, garbage_collect_workspace, run_repo_doctor
+from akshara.proofing import build_static_proofing_site, intake_community_proposal
+from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
+from akshara.source.archive_originals import build_originals_pdf
+from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
+
+
+def parse_pages_spec(spec: str | None) -> list[int] | None:
+    if not spec:
+        return None
+    pages: set[int] = set()
+    for part in spec.split(","):
+        token = part.strip()
+        if not token:
+            continue
+        if "-" in token:
+            start_s, end_s = token.split("-", 1)
+            for p in range(int(start_s), int(end_s) + 1):
+                pages.add(p)
+        else:
+            pages.add(int(token))
+    return sorted(pages)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="akshara",
+        description="Akshara: Archival digitization compiler & progressive proofreading platform",
+    )
+    parser.add_argument("--root", default=None, help="Repository root override")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    # init-book
+    p_init = sub.add_parser("init-book", help="Initialize canonical book metadata in books/<book_id>/")
+    p_init.add_argument("book_id")
+    p_init.add_argument("--title", required=True)
+    p_init.add_argument("--author", action="append", default=[], help="Author name (repeatable)")
+    p_init.add_argument("--year", type=int, default=None)
+    p_init.add_argument("--collection", default="indian-economic-history")
+    p_init.add_argument("--language", default="en")
+    p_init.add_argument("--source-pdf", default="")
+    p_init.add_argument("--archive-id", default="")
+
+    # triage-pdf
+    p_triage = sub.add_parser("triage-pdf", help="Classify PDF complexity (C1-C4) & pick stratified canary pages")
+    p_triage.add_argument("pdf_path")
+    p_triage.add_argument("--canary-pages", type=int, default=10)
+
+    # prepare-source
+    p_prep = sub.add_parser("prepare-source", help="Rebuild Archive.org PDF from clean _jp2.zip camera scans")
+    p_prep.add_argument("book_id")
+    p_prep.add_argument("--pdf", required=True)
+    p_prep.add_argument("--jp2-zip", required=True)
+    p_prep.add_argument("--scandata", required=True)
+    p_prep.add_argument("--workers", type=int, default=3)
+
+    # extract
+    p_ext = sub.add_parser("extract", help="Run VLM extraction pipeline on a book")
+    p_ext.add_argument("book_id")
+    p_ext.add_argument("--run-id", required=True)
+    p_ext.add_argument("--kind", choices=["experiment", "canonical"], default="experiment")
+    p_ext.add_argument("--pdf", default=None, help="Override source PDF path")
+    p_ext.add_argument("--pages", default=None, help="Comma/range page list, e.g. 1,5,9-12,314")
+    p_ext.add_argument("--batch", action="store_true", help="Use Gemini Batch API (50%% discount)")
+    p_ext.add_argument("--book-map", action="store_true", help="Run global PDF BookMap survey via Gemini Files API")
+    p_ext.add_argument("--max-workers", type=int, default=None)
+    p_ext.add_argument("--cost-ceiling-usd", type=float, default=None)
+    p_ext.add_argument("--set-active", action="store_true", help="Pin this canonical run as active_run_id in book.toml")
+
+    # import-legacy
+    p_imp = sub.add_parser("import-legacy", help="Import completed run from ../akshara_rebuild/workspace/runs/")
+    p_imp.add_argument("book_id")
+    p_imp.add_argument("--legacy-run", required=True)
+    p_imp.add_argument("--run-id", default=None)
+    p_imp.add_argument("--copy-renders", action="store_true")
+
+    # compile
+    p_comp = sub.add_parser("compile", help="Compile BookAST -> Web, Hugo, EPUB 3, Markdown, Print, Cover, CSV, Rubric, Reports")
+    p_comp.add_argument("book_id")
+    p_comp.add_argument("--run-id", default=None, help="Run ID (defaults to active_run_id in book.toml)")
+    p_comp.add_argument("--source-pdf", default=None)
+    p_comp.add_argument("--promote-experiment", action="store_true", help="Allow compiling an experiment/partial run into library/")
+    p_comp.add_argument("--set-active", action="store_true", help="Pin --run-id as active_run_id in book.toml")
+
+    # rubric
+    p_rub = sub.add_parser("rubric", help="Evaluate the 100-Point Quantitative Edition Quality Rubric")
+    p_rub.add_argument("book_id")
+
+    # diff-runs
+    p_diff = sub.add_parser("diff-runs", help="Compare two extraction runs page-by-page")
+    p_diff.add_argument("book_id")
+    p_diff.add_argument("--old-run", required=True)
+    p_diff.add_argument("--new-run", required=True)
+
+    # proof-site
+    p_proof = sub.add_parser("proof-site", help="Build static distributed proofreading studio")
+    p_proof.add_argument("book_id")
+    p_proof.add_argument("--run-id", default=None, help="Run ID (defaults to active_run_id in book.toml)")
+    p_proof.add_argument("--source-pdf", default=None)
+    p_proof.add_argument("--pr-relay-url", default="")
+    p_proof.add_argument("--no-scans", action="store_true", help="Do not bundle local WebP scans")
+    p_proof.add_argument("--bundle-scans", action="store_true", help="Force bundling local WebP scans even when archive_id is set")
+    p_proof.add_argument("--promote-experiment", action="store_true", help="Allow writing experiment proofing bundle into library/")
+
+    # intake
+    p_int = sub.add_parser("intake", help="Ingest a community proofreading proposal JSON")
+    p_int.add_argument("book_id")
+    p_int.add_argument("--proposal", required=True)
+    p_int.add_argument("--run-id", default=None)
+
+    # publish
+    p_pub = sub.add_parser("publish", help="Stage scrubbed <50MB Git bundle + Release binaries")
+    p_pub.add_argument("book_id")
+    p_pub.add_argument("--staging-dir", required=True)
+
+    # benchmark
+    p_bench = sub.add_parser("benchmark", help="Score extracted table against adjudicated ground truth")
+    p_bench.add_argument("book_id")
+    p_bench.add_argument("--run-id", required=True)
+    p_bench.add_argument("--ground-truth", required=True)
+
+    # status
+    sub.add_parser("status", help="Refresh CATALOG_STATUS.md master book matrix & chronological run ledger")
+
+    # gc
+    p_gc = sub.add_parser("gc", help="Reclaim regenerable workspace PNG renders, previews, & staging (dry-run by default)")
+    p_gc.add_argument("--apply", action="store_true", help="Actually delete reclaimable items (omit for dry-run report)")
+    p_gc.add_argument("--keep-renders", action="store_true", help="Do not delete 300-DPI PNG renders on completed runs")
+    p_gc.add_argument("--prune-experiments", action="store_true", help="Also prune superseded experiment runs beyond --keep-experiments")
+    p_gc.add_argument("--keep-experiments", type=int, default=2, help="Number of newest experiments to keep per book when --prune-experiments is set")
+
+    # doctor
+    sub.add_parser("doctor", help="Run 1-second environment, pricing, book-config, & workspace health checks")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    repo = RepoPaths.from_root(args.root)
+    load_env(repo.root / ".env")
+
+    if args.command == "init-book":
+        cfg = BookConfig(
+            book_id=args.book_id,
+            title=args.title,
+            authors=args.author or ["Unknown"],
+            publication_year=args.year,
+            collection=args.collection,
+            language=args.language,
+            source_pdf=args.source_pdf,
+            archive_id=args.archive_id,
+            declared_scripts=["Latin"],
+        )
+        toml_path = cfg.save(paths=repo)
+        dossier_path = repo.book_dir(args.book_id) / "dossier.md"
+        if not dossier_path.is_file():
+            atomic_write_text(
+                dossier_path,
+                f"# {args.title}\n\n- **Authors**: {', '.join(cfg.authors)}\n"
+                f"- **Publication Year**: {args.year or 'TBD'}\n"
+                f"- **Collection**: `{args.collection}`\n\n## Rights & Source Provenance\n\nTBD.\n",
+            )
+        print(json.dumps({"book_id": args.book_id, "book_toml": str(toml_path)}, indent=2))
+        return 0
+
+    if args.command == "triage-pdf":
+        report = profile_pdf_and_select_canary(args.pdf_path, target_canary_pages=args.canary_pages)
+        print(json.dumps(report, indent=2))
+        return 0
+
+    if args.command == "prepare-source":
+        out_pdf = repo.sources_dir / f"{args.book_id}.originals.pdf"
+        scandata_xml = Path(args.scandata).read_text(encoding="utf-8")
+        res = build_originals_pdf(args.pdf, args.jp2_zip, scandata_xml, out_pdf, workers=args.workers)
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "extract":
+        book = BookConfig.load(args.book_id, paths=repo)
+        pdf_path = Path(args.pdf) if args.pdf else Path(book.source_pdf)
+        if not pdf_path.is_file():
+            raise FileNotFoundError(f"Source PDF not found: {pdf_path}")
+        parsed_pages = parse_pages_spec(args.pages)
+        run_dir = repo.run_dir(args.book_id, args.run_id, kind=args.kind)
+        run_extraction_pipeline(
+            book,
+            pdf_path,
+            run_dir,
+            pages=parsed_pages,
+            use_batch=args.batch,
+            run_book_map=args.book_map,
+            max_workers=args.max_workers,
+            cost_ceiling_usd=args.cost_ceiling_usd,
+            paths=repo,
+        )
+        if args.kind == "canonical" and parsed_pages is None and (args.set_active or not book.active_run_id):
+            book.active_run_id = args.run_id
+            book.save(paths=repo)
+        build_catalog_status(paths=repo, write_markdown=True)
+        summary_file = run_dir / "run_summary.json"
+        out_payload = json.loads(summary_file.read_text(encoding="utf-8")) if summary_file.is_file() else {"run_dir": str(run_dir)}
+        print(json.dumps(out_payload, indent=2))
+        return 0
+
+    if args.command == "import-legacy":
+        dst_run, envelope = import_legacy_run(
+            args.book_id,
+            args.legacy_run,
+            run_id=args.run_id,
+            copy_renders=args.copy_renders,
+            paths=repo,
+        )
+        book = BookConfig.load(args.book_id, paths=repo)
+        if not book.active_run_id:
+            book.active_run_id = envelope["run_id"]
+            book.save(paths=repo)
+        build_catalog_status(paths=repo, write_markdown=True)
+        pages = envelope.get("pages") or []
+        summary = {
+            "book_id": envelope["book_id"],
+            "run_id": envelope["run_id"],
+            "run_dir": str(dst_run),
+            "page_count": envelope["page_count"],
+            "extracted_pages": sum(1 for p in pages if p.get("status") == "extracted"),
+            "blank_pages": sum(1 for p in pages if p.get("status") == "blank_preflight"),
+            "block_count": len(envelope.get("blocks") or []),
+        }
+        print(json.dumps(summary, indent=2))
+        return 0
+
+    if args.command == "compile":
+        if args.set_active and args.run_id:
+            book = BookConfig.load(args.book_id, paths=repo)
+            book.active_run_id = args.run_id
+            book.save(paths=repo)
+        manifest = compile_all_formats(
+            args.book_id,
+            args.run_id,
+            source_pdf_path=args.source_pdf,
+            promote_experiment=args.promote_experiment,
+            paths=repo,
+        )
+        build_catalog_status(paths=repo, write_markdown=True)
+        print(json.dumps(manifest, indent=2))
+        return 0
+
+    if args.command == "rubric":
+        book = BookConfig.load(args.book_id, paths=repo)
+        ast_path = repo.edition_dir(book.collection, book.book_id) / "book_ast.json"
+        if not ast_path.is_file():
+            raise FileNotFoundError(f"Compiled BookAST not found at {ast_path}; run `akshara compile` first.")
+        ast_doc = json.loads(ast_path.read_text(encoding="utf-8"))
+        report = score_edition_rubric(ast_doc)
+        print(json.dumps(report, indent=2))
+        return 0
+
+    if args.command == "diff-runs":
+        old_dir = repo.find_run_dir(args.book_id, args.old_run)
+        new_dir = repo.find_run_dir(args.book_id, args.new_run)
+        old_env = json.loads((old_dir / "ir" / "blocks.json").read_text(encoding="utf-8"))
+        new_env = json.loads((new_dir / "ir" / "blocks.json").read_text(encoding="utf-8"))
+        print(json.dumps(diff_runs(old_env, new_env), indent=2))
+        return 0
+
+    if args.command == "proof-site":
+        scan_opt = True if args.bundle_scans else (False if args.no_scans else None)
+        info = build_static_proofing_site(
+            args.book_id,
+            args.run_id,
+            source_pdf_path=args.source_pdf,
+            pr_relay_url=args.pr_relay_url,
+            export_webp_scans=scan_opt,
+            promote_experiment=args.promote_experiment,
+            paths=repo,
+        )
+        print(json.dumps(info, indent=2))
+        return 0
+
+    if args.command == "intake":
+        envelope = None
+        if args.run_id:
+            rdir = repo.find_run_dir(args.book_id, args.run_id)
+            envelope = json.loads((rdir / "ir" / "blocks.json").read_text(encoding="utf-8"))
+        res = intake_community_proposal(args.book_id, args.proposal, envelope=envelope, paths=repo)
+        build_catalog_status(paths=repo, write_markdown=True)
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "publish":
+        book = BookConfig.load(args.book_id, paths=repo)
+        res = stage_public_library_bundle(book.collection, book.book_id, args.staging_dir, paths=repo)
+        build_catalog_status(paths=repo, write_markdown=True)
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "benchmark":
+        rdir = repo.find_run_dir(args.book_id, args.run_id)
+        env = json.loads((rdir / "ir" / "blocks.json").read_text(encoding="utf-8"))
+        res = score_table_ground_truth(env, args.ground_truth)
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "status":
+        doc = build_catalog_status(paths=repo, write_markdown=True)
+        print(
+            json.dumps(
+                {
+                    "catalog_status_md": doc.get("catalog_status_md"),
+                    "portfolio": doc["portfolio"],
+                    "books": doc["books"],
+                },
+                indent=2,
+            )
+        )
+        return 0
+
+    if args.command == "gc":
+        res = garbage_collect_workspace(
+            paths=repo,
+            apply=args.apply,
+            prune_renders=not args.keep_renders,
+            prune_old_experiments=args.prune_experiments,
+            keep_experiments_per_book=args.keep_experiments,
+        )
+        if args.apply:
+            build_catalog_status(paths=repo, write_markdown=True)
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "doctor":
+        res = run_repo_doctor(paths=repo)
+        print(json.dumps(res, indent=2))
+        return 0 if res["ok"] else 1
+
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

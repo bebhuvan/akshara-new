@@ -1,0 +1,48 @@
+slug = "general-heritage"
+title = "Akshara General Heritage Library"
+subtitle = "Literature, Philology, Philosophy, Travelogues, and Historical Chronicles of India"
+language_focus = ["en", "sa-Latn", "hi", "bn", "ta", "kn"]
+
+[source_prep]
+require_archive_originals_check = true
+detect_sideways_tables = true
+strip_outer_library_residue = true
+
+[extraction]
+primary_provider = "gemini"
+primary_model = "gemini-3.8-flash"
+prefer_batch_api = true
+enable_context_cache = true
+enable_book_map = false
+media_resolution = "MEDIA_RESOLUTION_HIGH"
+render_dpi = 300
+thinking_level = "low"
+max_workers = 8
+witness_numeric_diff = true
+
+recitation_retry_prompt = "recitation_retry"
+secondary_fallback_provider = "gemini"
+secondary_fallback_model = "gemini-3-flash-preview"
+recitation_fallback_provider = "qwen_cloud"
+recitation_fallback_model = "qwen3.7-flash"
+
+complex_rescue_provider = "gemini"
+complex_rescue_model = "gemini-4-argon"
+dual_witness_on_tables = false
+blind_totals_strip_on_tables = true
+enable_continuation_arbiter = true
+
+[validation]
+table_arithmetic = true
+colonial_currency_units = ["Rs_a_p", "GBP_s_d", "indian_lakhs"]
+localize_ocr_digit_confusions = true
+orthographic_drift_check = true
+allow_hunterian_accents = true
+nfd_diacritic_loss_veto = true
+
+[publishing]
+default_tier = "community"
+cover_palette = "indigo_manuscript"
+export_formats = ["web", "hugo", "epub3", "markdown", "pdf"]
+export_table_datasets = false
+catalog_facets = ["period_covered", "languages", "subjects", "scripts"]

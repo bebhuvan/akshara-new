@@ -1,0 +1,59 @@
+# Akshara: Manifesto, Philosophy, and Architectural Evolution
+
+## 1. Origin & Conviction: Why Akshara Exists ("Project Gutenberg for India")
+
+Akshara began from a deep, long-standing civilizational frustration: despite endless pride in India's grand history and literary-intellectual heritage, we have done a dismal job of preserving our own books in clean, accessible digital form. While Western nations with far younger printed histories built Project Gutenberg and thriving public-domain digital libraries, thousands of foundational Indian volumes—gazetteers, famine commission reports, land-revenue settlements, philological treatises, Sanskrit and Persian translations, vernacular histories, proverb collections, and political economy classics—remained trapped in crooked, blot-compressed scans scattered across the Internet Archive or digitized primarily by Western university libraries (California, Cornell, Toronto, Harvard, Oxford).
+
+When multimodal Vision-Language Models (VLMs) crossed a threshold of genuine visual reading ability, doing this properly finally became conceivable—not through an institutional grant or an army of manual keyboarders, but as a **one-person, self-funded passion project** built out of pocket.
+
+That solo, out-of-pocket reality defines Akshara's core economic constraint:
+- Digitizing entire 300–700 page historical books end-to-end with heavyweight frontier models (`gemini-4-carbon`, `gemini-4-argon`, or equivalent Pro-tier models) is financially prohibitive at scale.
+- **Flash-class VLMs** (especially the Google Gemini Flash family, paired with Batch API 50% discounts and Explicit Context Caching) are cheap, reliable workhorses that make $0.80–$2.00 full-book digitization viable for one person—reserving surgical frontier adjudication (`gemini-4-argon`) strictly for the ~1–3% of pages with hostile statistical mismatches.
+- **Akshara (`akshara.ink`) exists to liberate those books into living, scholarly-grade digital editions** — readable on the web with instant page-scan verification, typeset as clean EPUB 3 and archival PDF volumes, and exported as structured machine-readable datasets where the underlying works carry historical statistics.
+
+---
+
+## 2. Hard-Won Failure Modes That Shaped the Compiler
+
+Across multiple repository iterations and **444+ paid runs**, expensive trial-and-error proved that **brittle regex heuristics fail on historical print**, while **purely deterministic rules always carry sharp trade-offs** unless paired with structured visual observations. Every design choice in `akshara_new` addresses recurring real-world failure patterns:
+
+1. **Historical Orthography, Diacritics & Polyglot Scripts**:
+   - Preserving exact period English spellings (`shew`, `connexion`, `Mahomedan`, `ryotwar`), Sanskritized terminology, and both Geneva IAST (`ā`, `ī`, `ū`, `ṛ`, `ṣ`, `ṇ`) and 19th-century Hunterian/Jonesian/Orientalist Romanization (`Rájputána`, `Kâshmîr`, `ġazal`, `ḫān`, `żamīndār`, `ʿAin-i-Akbarī`) without silent LLM modernization or ASCII-folding.
+   - Handling inline and multi-script passages across **Devanagari (Sanskrit/Hindi), Kannada, Tamil, Telugu, Bengali, Malayalam, Gujarati, Gurmukhi, and Perso-Arabic (Urdu, Farsi/Persian, Arabic)** without false garble flags or script-slip corruption.
+2. **Split, Grouped & Orphaned Footnotes + Section Placement**:
+   - Period histories and economic tracts print 6-point footnotes keyed by restarting typographic symbols (`*`, `†`, `‡`, `§`, `‖`, `¶`), bare cap-height `*` markers in prose/tables, grouped multi-symbol notes (`*, †, ‡`), and long notes that spill across two or three physical pages without repeating a marker on page *N+1*.
+   - Linking inline callouts reliably, placing assembled notes cleanly at the end of true logical chapters/sections (not fragmented micro-headings), and giving any genuinely unlinked/orphaned footnote an explicit `[Unlinked note, p. N]` marker rather than letting it float anchorless or inventing fake sequential numbers.
+3. **Plates, Maps, Engravings & Contributor-Ready Image Placeholders**:
+   - Distinguishing real engravings, fold-out maps, charts, and plates from tiny printer ornaments or library stamps, attaching captions printed either above or below the plate, and emitting explicit parenthetical/bracketed placeholders with the plate/illustration title and printed page number (e.g. `[Illustration / Plate: <Title> (p. <folio>, scan leaf <N>)]`) so future contributors can seamlessly supply or upgrade high-resolution plate images.
+4. **Page-Turn Joining, Running Headers & Inline Formatting**:
+   - Preventing running headers (`FAMINES IN INDIA. 45`) or binder gathering signatures (`B 2`, `G`) from leaking into cross-page paragraph joins, preserving inline italics (`<i>`), small-caps (`<sc>`), and superscripts (`<sup>`) without asking LLMs for fragile character offsets, and healing soft end-of-line word splits without erasing genuine compound hyphens.
+5. **Colonial Statistical Tables & Physical Scan Traps**:
+   - Handling pre-decimal `Rs. a. p.` (`1:16:12`) and `£ s. d.` (`1:20:12`) columns, Indian lakh/crore groupings (`1,88,175`), leader-dot statements, sideways broadsides, and **autoregressive table-total self-reconciliation** (where models rewrite printed totals to match a misread addend).
+   - Rebuilding Archive.org PDFs from raw `_jp2.zip` camera scans to eliminate MRC foreground blots, and blocking tissue-guard bleed-through hallucinations and university library flyleaf bookplates.
+
+---
+
+## 3. Evolution Across Six Generations
+
+Akshara's architecture was not designed in an armchair; every boundary reflects expensive contact with real books:
+
+- **Generations v1–v4 (Early Experiments)**: Single-pass OCR cleanup and chunked LLM Markdown prompts. Fast to prototype, impossible to trust: pages silently vanished when API calls truncated, footnotes detached from anchors, and re-running a prompt overwrote manual fixes.
+- **Generation v5 (`akshara_rebuild`)**: Reframed digitization as an **evidence-backed archival compiler** (*"Models produce evidence -> Typed IR carries truth -> Validators decide trust -> Renderers produce outputs"*). Across **444 live runs, 39 historical books, and `$181.11` of tracked API spend**, `akshara_rebuild` proved core breakthroughs: Archive.org JP2 de-blotting, subtotal-collapsing table arithmetic, Unicode script/garble validators, corpus-attested line-wrap dehyphenation, and high-craft EPUB/Web output.
+  - *Why `akshara_rebuild` hit a ceiling*: As model workarounds accumulated, the repo ballooned to **246 Python modules, 127 CLI scripts, and 59 JSON schemas**. Its VLM wire schema forced models to emit 14 compiler-state fields per block plus 0-based Unicode codepoint offsets (`start`, `end`) for italics/superscripts — wasting ~50% of output tokens and needing 528 lines of offset-repair heuristics. Human corrections and proof state lived inside ephemeral `workspace/runs/<book>/<run_id>/` directories, Web Markdown and EPUB 3 assembled books through diverging code paths, cross-page split footnotes had zero automated linking, and concurrency (`max_workers`) turned off whenever `--cost-ceiling-usd` was enabled.
+- **Generation v6 (`akshara_new` — This Repository)**: A clean-slate distillation (~27 focused modules, 6 JSON schemas, 7 prompts, 1 unified `akshara` CLI) built specifically around **2026 frontier VLM capabilities** (`gemini-3.8-flash` primary + `gemini-3-flash-preview` fast fallback + `gemini-3.5-flash-lite` C1 prose + `gemini-4-argon` / `gemini-4-carbon` surgical table adjudication, Gemini Batch API 50% discount, Explicit Context Caching, `[L01]` scanline-token anti-recitation, Lean Observation Wire Schema, Selective 2-Page Continuation Arbiter, Unified `BookAST`, Dual-Layer Diplomatic & Tidy Datasets with `datapackage.json`, thematic Collection presets starting with **Indian Economic History**, and zero-storage Internet Archive distributed proofreading).
+
+---
+
+## 4. Publishing Philosophy: Ship Honest Community Editions, Certify Progressively
+
+Holding back a 500-page historical volume indefinitely because 14 table cells or 6 faded footnotes remain uncertain defeats the mission of public access. Pretending machine output is infallible betrays scholarly trust.
+
+Akshara resolves this tension with **transparent two-tier publication** and **page-scan co-presence**:
+
+1. **Tier 1 — `Community Edition` (Machine-Transcribed, Validator-Gated, Open for Proofing)**:
+   - Published as soon as deterministic structural and integrity gates pass (`critical_findings == 0`, zero missing pages, reviewed `chapter_map.json`, linked apparatus, and every printed `[p. N]` folio anchored directly to its source scan).
+   - Uncertain passages (`<unclear>`) and validator-flagged cells are preserved visibly rather than hidden, and every chapter links directly to `proof.akshara.ink` so any reader can inspect the original scan in one click and propose a fix.
+2. **Tier 2 — `Source-Certified Edition` (Human-Adjudicated)**:
+   - Promoted once 100% of hot-spot queue items are adjudicated and every page has human sign-off recorded in `books/<book_id>/proof_ledger.json` against its exact `source_page_sha256` and `page_text_sha256`.
+
+Machine intelligence gets a difficult historical book 98.5–99.6% of the way there for `$1–$3`; transparent provenance and frictionless distributed proofreading carry it across the final mile without ever blocking discovery.

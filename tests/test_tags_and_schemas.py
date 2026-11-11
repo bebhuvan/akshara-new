@@ -1,0 +1,157 @@
+"""Tests for constrained inline semantic tags, JSON schemas, library residue suppression, and line wraps."""
+
+from __future__ import annotations
+
+from akshara.core.schema import gemini_clean_schema, load_schema, validate_data
+from akshara.core.tags import (
+    extract_inline_markers,
+    parse_tagged_text,
+    render_tagged_to_html,
+    render_tagged_to_markdown,
+)
+from akshara.extraction.line_wraps import resolve_book_line_wraps
+from akshara.extraction.normalize import is_library_or_scanner_residue, normalize_wire_page
+
+
+def test_parse_and_serialize_inline_tags_with_diacritics():
+    raw = "See <sc>Romesh Dutt</sc>, <i>Famines in Rájputána</i><sup>*</sup> and <unclear>1,88,175</unclear>."
+    canonical, plain, spans = parse_tagged_text(raw)
+    assert plain == "See Romesh Dutt, Famines in Rájputána* and 1,88,175."
+    assert canonical == raw
+    assert [s.style for s in spans] == ["small_caps", "italic", "superscript", "unclear"]
+    assert extract_inline_markers(canonical) == ["*"]
+    html_out = render_tagged_to_html(canonical)
+    assert '<span class="sc">Romesh Dutt</span>' in html_out
+    assert "<em>Famines in Rájputána</em>" in html_out
+    md_out = render_tagged_to_markdown(canonical)
+    assert "*Famines in Rájputána*" in md_out
+
+
+def test_unbalanced_tag_recovery_never_crashes():
+    raw = "An unclosed <i>italic phrase and stray </b> closing tag"
+    canonical, plain, spans = parse_tagged_text(raw)
+    assert plain == "An unclosed italic phrase and stray  closing tag"
+    assert len(spans) == 1
+    assert spans[0].style == "italic"
+    assert canonical.endswith("</i>")
+
+
+def test_all_six_json_schemas_load_and_clean_for_gemini():
+    names = [
+        "page_extract_wire",
+        "continuation_arbiter",
+        "book_map",
+        "block_ir",
+        "book_ast",
+        "correction_and_proof",
+    ]
+    for name in names:
+        schema = load_schema(name)
+        assert isinstance(schema, dict)
+        cleaned = gemini_clean_schema(schema)
+        assert "$schema" not in cleaned
+        assert cleaned.get("type") == "object"
+
+
+def test_outer_flyleaf_cornell_stamp_reclassified_to_scanner_residue():
+    assert is_library_or_scanner_residue(
+        "Cornell University Library BOUGHT WITH THE INCOME FROM THE SAGE ENDOWMENT FUND 1891",
+        page_number=2,
+        page_count=352,
+    )
+    # Interior historical prose mentioning a library should NOT be suppressed
+    assert not is_library_or_scanner_residue(
+        "The Imperial Library at Calcutta preserved the revenue minutes of 1793.",
+        page_number=140,
+        page_count=352,
+    )
+
+    wire = {
+        "printed_folio": None,
+        "page_orientation": "upright",
+        "warning_codes": [],
+        "blocks": [
+            {
+                "type": "illustration",
+                "bbox": [200, 300, 800, 700],
+                "text": "Digitized by Google — Cornell University Library",
+            }
+        ],
+    }
+    validate_data("page_extract_wire", wire)
+    _, blocks = normalize_wire_page(wire, page_number=3, page_count=352, source_page_sha256="a" * 64)
+    assert blocks[0]["type"] == "scanner_residue"
+
+
+def test_line_wrap_dehyphenation_preserves_compound_proper_nouns():
+    blocks = [
+        {
+            "block_id": "p0001-b001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "body",
+            "bbox": [100, 100, 900, 300],
+            "tagged_text": "The assess-\nment of North-\nWestern Provinces was fixed.",
+            "plain_text": "The assess-\nment of North-\nWestern Provinces was fixed.",
+            "style_spans": [],
+        }
+    ]
+    resolved, report = resolve_book_line_wraps(blocks)
+    healed = resolved[0]["plain_text"]
+    assert "assessment" in healed
+    assert "North-Western" in healed
+    assert report["site_count"] == 2
+
+
+def test_equal_bound_nested_tags_emit_strict_lifo_well_formed_xml(tmp_path):
+    import xml.etree.ElementTree as ET
+
+    from akshara.core.paths import RepoPaths
+    from akshara.extraction.legacy_import import import_legacy_run
+
+    raw = "<b><i>Bold Italic Title</i></b> and <i><sc>Small Caps Italic</sc></i>"
+    canonical, plain, spans = parse_tagged_text(raw)
+    assert plain == "Bold Italic Title and Small Caps Italic"
+    assert len(spans) == 4
+    xhtml_str = f"<p>{render_tagged_to_html(canonical, xhtml=True)}</p>"
+    # Must NEVER produce crossed tags (`<strong><em>...</strong></em>`) that break EPUB 3 XML!
+    ET.fromstring(xhtml_str.encode("utf-8"))
+    assert "<strong><em>Bold Italic Title</em></strong>" in xhtml_str
+    assert "<em><span class=\"sc\">Small Caps Italic</span></em>" in xhtml_str
+
+    # Stray VLM `<span>` wrappers must never leak as `&lt;span&gt;` in rendered HTML/EPUB
+    span_canon, span_plain, _ = parse_tagged_text("56 <span><sc>b.c.</sc></span> and <span class=\"small-caps\">a.d.</span>")
+    assert span_canon == "56 <sc>b.c.</sc> and <sc>a.d.</sc>"
+    assert span_plain == "56 b.c. and a.d."
+
+    # Verify legacy run importer maps legacy block types + Unicode superscripts cleanly against block_ir schema
+    import json
+    import shutil
+    from pathlib import Path
+
+    pkg_root = Path(__file__).resolve().parents[1]
+    repo_dir = tmp_path / "repo"
+    for sub in ("collections", "schemas", "config", "prompts"):
+        shutil.copytree(pkg_root / sub, repo_dir / sub)
+    repo = RepoPaths.from_root(repo_dir)
+
+    legacy_dir = tmp_path / "legacy_run"
+    (legacy_dir / "ir").mkdir(parents=True)
+    (legacy_dir / "ir" / "blocks.json").write_text(
+        json.dumps(
+            [
+                {"page_number": 1, "type": "subheading", "text": "1. Revenue Administration¹"},
+                {"page_number": 1, "type": "toc_row", "text": "Chapter I ... 1"},
+                {"page_number": 1, "type": "signature", "text": "R. C. DUTT."},
+                {"page_number": 1, "type": "footnote", "text": "¹ Parliamentary Return of 1898."},
+                {"page_number": 2, "type": "footnote", "text": "continued on next page without marker."},
+            ]
+        ),
+        encoding="utf-8",
+    )
+    _, envelope = import_legacy_run("test-legacy", legacy_dir, paths=repo)
+    by_order = envelope["blocks"]
+    assert [b["type"] for b in by_order] == ["heading", "toc_entry", "body", "footnote", "footnote"]
+    assert "<sup>1</sup>" in by_order[0]["tagged_text"]
+    assert by_order[3]["note_label"] == "1"
+    assert by_order[4]["continues_from_prev"] is True

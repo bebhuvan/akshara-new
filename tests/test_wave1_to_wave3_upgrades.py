@@ -1,0 +1,531 @@
+"""Comprehensive regression suite covering Wave 1, Wave 2, and Wave 3 architectural & Gemini upgrades."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+
+import pymupdf as fitz
+
+from akshara.compiler.library_staging import compile_all_formats
+from akshara.core.atomic import atomic_write_json
+from akshara.core.config import BookConfig
+from akshara.core.paths import RepoPaths
+from akshara.core.pricing import ensure_priced_routes, estimate_cost_usd
+from akshara.extraction.line_wraps import resolve_book_line_wraps
+from akshara.extraction.normalize import (
+    is_binder_signature,
+    normalize_wire_page,
+    solve_monotonic_folios,
+    upgrade_colonial_table_blocks,
+)
+from akshara.extraction.pipeline import run_extraction_pipeline
+from akshara.proofing import build_static_proofing_site
+from akshara.providers.base import BatchItemRequest, MockProvider, ProviderRequest
+from akshara.providers.gemini import GeminiProvider, normalize_media_resolution
+from akshara.validation.tables import merge_horizontal_spread_groups, validate_tables
+
+
+def test_monotonic_folio_solver_filters_binder_signatures_and_interpolates_runs():
+    assert is_binder_signature("b") is True
+    assert is_binder_signature("G") is True
+    assert is_binder_signature("2A") is True
+    assert is_binder_signature("xii") is False
+    assert is_binder_signature("314") is False
+
+    pages = [
+        {"page_number": 5, "printed_folio": "v"},
+        {"page_number": 6, "printed_folio": "b"},   # Binder signature noise!
+        {"page_number": 7, "printed_folio": "vii"},
+        {"page_number": 20, "printed_folio": "1"},
+        {"page_number": 21, "printed_folio": "G"},  # Octavo gathering mark!
+        {"page_number": 22, "printed_folio": "3"},
+    ]
+    folios = solve_monotonic_folios(pages)
+    assert folios[5] == "v"
+    assert folios[6] == "vi"
+    assert folios[7] == "vii"
+    assert folios[20] == "1"
+    assert folios[21] == "2"
+    assert folios[22] == "3"
+
+
+def test_heading_dehyphenation_and_inline_tag_preservation():
+    blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 0,
+            "type": "heading",
+            "bbox": [100, 100, 900, 150],
+            "tagged_text": "CHAPTER IV.—LAND REVENUE IN MAD-\nRAS.",
+            "plain_text": "CHAPTER IV.—LAND REVENUE IN MAD-\nRAS.",
+            "spans": [],
+        },
+        {
+            "block_id": "p0001-b0002",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "body",
+            "bbox": [100, 180, 900, 400],
+            "tagged_text": "In Madras the <i>Govern-\nment</i> collected revenue directly.",
+            "plain_text": "In Madras the Govern-\nment collected revenue directly.",
+            "spans": [],
+        },
+        {
+            "block_id": "p0002-b0001",
+            "page_number": 2,
+            "reading_order": 0,
+            "type": "body",
+            "bbox": [100, 100, 900, 300],
+            "tagged_text": "The Government of Madras revised assessments.",
+            "plain_text": "The Government of Madras revised assessments.",
+            "spans": [],
+        },
+    ]
+    resolved, report = resolve_book_line_wraps(blocks)
+    assert resolved[0]["plain_text"] == "CHAPTER IV.—LAND REVENUE IN MADRAS."
+    assert "<i>Government</i>" in resolved[1]["tagged_text"]
+    assert report["verdicts"]["join"] >= 2
+
+
+def test_leader_dot_rs_as_p_upgrade_and_2d_tomographic_pinpoint():
+    # 1. Single-column leader-dot `Rs. As. P.` statement upgraded to 4 columns & reconciled with 0 false mismatches
+    raw_leader = [
+        {
+            "block_id": "p0010-b0001",
+            "page_number": 10,
+            "reading_order": 0,
+            "type": "table_row",
+            "table_role": "header",
+            "bbox": [100, 100, 900, 180],
+            "tagged_text": "Rs. As. P.\nValue of bullocks ............ 20 10 6",
+            "plain_text": "Rs. As. P.\nValue of bullocks ............ 20 10 6",
+            "cells": [{"text": "Rs. As. P.\nValue of bullocks ............ 20 10 6", "plain_text": "Rs. As. P.\nValue of bullocks ............ 20 10 6", "spans": [], "colspan": 1, "rowspan": 1}],
+        },
+        {
+            "block_id": "p0010-b0002",
+            "page_number": 10,
+            "reading_order": 1,
+            "type": "table_row",
+            "table_role": "data",
+            "bbox": [100, 190, 900, 230],
+            "tagged_text": "Seed grain .................. 5 5 6",
+            "plain_text": "Seed grain .................. 5 5 6",
+            "cells": [{"text": "Seed grain .................. 5 5 6", "plain_text": "Seed grain .................. 5 5 6", "spans": [], "colspan": 1, "rowspan": 1}],
+        },
+        {
+            "block_id": "p0010-b0003",
+            "page_number": 10,
+            "reading_order": 2,
+            "type": "table_row",
+            "table_role": "total",
+            "bbox": [100, 240, 900, 280],
+            "tagged_text": "Total ....................... 26 0 0",
+            "plain_text": "Total ....................... 26 0 0",
+            "cells": [{"text": "Total ....................... 26 0 0", "plain_text": "Total ....................... 26 0 0", "spans": [], "colspan": 1, "rowspan": 1}],
+        },
+    ]
+    upgraded = upgrade_colonial_table_blocks(raw_leader)
+    assert len(upgraded) == 4
+    assert [c["plain_text"] for c in upgraded[0]["cells"]] == ["", "Rs.", "As.", "P."]
+    val = validate_tables(upgraded)
+    assert [f for f in val if f.category == "table_total_mismatch"] == []
+
+    # 2. 2D Tomographic Pinpoint: row + col residual intersection isolates exact misread digit (800 misread as 300 -> delta -500)
+    grid_blocks = [
+        {
+            "block_id": "p0020-b0001",
+            "page_number": 20,
+            "reading_order": 0,
+            "type": "table_row",
+            "table_role": "header",
+            "bbox": [100, 100, 900, 140],
+            "plain_text": "Province | Civil | Military | Total",
+            "tagged_text": "Province | Civil | Military | Total",
+            "cells": [
+                {"text": "Province", "plain_text": "Province", "colspan": 1, "rowspan": 1},
+                {"text": "Civil", "plain_text": "Civil", "colspan": 1, "rowspan": 1},
+                {"text": "Military", "plain_text": "Military", "colspan": 1, "rowspan": 1},
+                {"text": "Total", "plain_text": "Total", "colspan": 1, "rowspan": 1},
+            ],
+        },
+        {
+            "block_id": "p0020-b0002",
+            "page_number": 20,
+            "reading_order": 1,
+            "type": "table_row",
+            "table_role": "data",
+            "bbox": [100, 150, 900, 190],
+            "plain_text": "Bengal | 300 | 200 | 1,000",
+            "tagged_text": "Bengal | 300 | 200 | 1,000",
+            "cells": [
+                {"text": "Bengal", "plain_text": "Bengal", "colspan": 1, "rowspan": 1},
+                {"text": "300", "plain_text": "300", "colspan": 1, "rowspan": 1},  # True printed ink: 800
+                {"text": "200", "plain_text": "200", "colspan": 1, "rowspan": 1},
+                {"text": "1,000", "plain_text": "1,000", "colspan": 1, "rowspan": 1},
+            ],
+        },
+        {
+            "block_id": "p0020-b0003",
+            "page_number": 20,
+            "reading_order": 2,
+            "type": "table_row",
+            "table_role": "data",
+            "bbox": [100, 200, 900, 240],
+            "plain_text": "Madras | 400 | 100 | 500",
+            "tagged_text": "Madras | 400 | 100 | 500",
+            "cells": [
+                {"text": "Madras", "plain_text": "Madras", "colspan": 1, "rowspan": 1},
+                {"text": "400", "plain_text": "400", "colspan": 1, "rowspan": 1},
+                {"text": "100", "plain_text": "100", "colspan": 1, "rowspan": 1},
+                {"text": "500", "plain_text": "500", "colspan": 1, "rowspan": 1},
+            ],
+        },
+        {
+            "block_id": "p0020-b0004",
+            "page_number": 20,
+            "reading_order": 3,
+            "type": "table_row",
+            "table_role": "data",
+            "bbox": [100, 242, 900, 272],
+            "plain_text": "Bombay | 500 | 100 | 600",
+            "tagged_text": "Bombay | 500 | 100 | 600",
+            "cells": [
+                {"text": "Bombay", "plain_text": "Bombay", "colspan": 1, "rowspan": 1},
+                {"text": "500", "plain_text": "500", "colspan": 1, "rowspan": 1},
+                {"text": "100", "plain_text": "100", "colspan": 1, "rowspan": 1},
+                {"text": "600", "plain_text": "600", "colspan": 1, "rowspan": 1},
+            ],
+        },
+        {
+            "block_id": "p0020-b0005",
+            "page_number": 20,
+            "reading_order": 4,
+            "type": "table_row",
+            "table_role": "total",
+            "bbox": [100, 275, 900, 310],
+            "plain_text": "Total | 1,700 | 400 | 2,100",
+            "tagged_text": "Total | 1,700 | 400 | 2,100",
+            "cells": [
+                {"text": "Total", "plain_text": "Total", "colspan": 1, "rowspan": 1},
+                {"text": "1,700", "plain_text": "1,700", "colspan": 1, "rowspan": 1},
+                {"text": "400", "plain_text": "400", "colspan": 1, "rowspan": 1},
+                {"text": "2,100", "plain_text": "2,100", "colspan": 1, "rowspan": 1},
+            ],
+        },
+    ]
+    grid_val = validate_tables(grid_blocks)
+    pinpoints = [f for f in grid_val if "2d tomographic pinpoint" in f.message.lower()]
+    assert len(pinpoints) == 1
+    assert "300" in pinpoints[0].message and "800" in pinpoints[0].message
+
+
+def test_horizontal_verso_recto_spread_merge_with_gutter_clipped_padding():
+    verso = [
+        {
+            "block_id": "p0314-b0001",
+            "page_number": 314,
+            "reading_order": 0,
+            "type": "table_row",
+            "table_role": "header",
+            "cells": [{"text": "1.", "plain_text": "1.", "colspan": 1, "rowspan": 1}, {"text": "Department", "plain_text": "Department", "colspan": 1, "rowspan": 1}, {"text": "No.", "plain_text": "No.", "colspan": 1, "rowspan": 1}],
+        },
+        {
+            "block_id": "p0314-b0002",
+            "page_number": 314,
+            "reading_order": 1,
+            "type": "table_row",
+            "table_role": "data",
+            "cells": [{"text": "1", "plain_text": "1", "colspan": 1, "rowspan": 1}, {"text": "Land Revenue", "plain_text": "Land Revenue", "colspan": 1, "rowspan": 1}, {"text": "412", "plain_text": "412", "colspan": 1, "rowspan": 1}],
+        },
+        {
+            "block_id": "p0314-b0003",
+            "page_number": 314,
+            "reading_order": 2,
+            "type": "table_row",
+            "table_role": "total",
+            "cells": [{"text": "", "plain_text": "", "colspan": 1, "rowspan": 1}, {"text": "TOTAL", "plain_text": "TOTAL", "colspan": 1, "rowspan": 1}, {"text": "412", "plain_text": "412", "colspan": 1, "rowspan": 1}],
+        },
+    ]
+    recto = [
+        {
+            "block_id": "p0315-b0001",
+            "page_number": 315,
+            "reading_order": 0,
+            "type": "table_row",
+            "table_role": "header",
+            "cells": [{"text": "4.", "plain_text": "4.", "colspan": 1, "rowspan": 1}, {"text": "Total Salaries", "plain_text": "Total Salaries", "colspan": 1, "rowspan": 1}],
+        },
+        {
+            "block_id": "p0315-b0002",
+            "page_number": 315,
+            "reading_order": 1,
+            "type": "table_row",
+            "table_role": "data",
+            # Gutter-clipped recto row missing leading column -> padded left automatically!
+            "cells": [{"text": "1,88,175", "plain_text": "1,88,175", "colspan": 1, "rowspan": 1}],
+        },
+        {
+            "block_id": "p0315-b0003",
+            "page_number": 315,
+            "reading_order": 2,
+            "type": "table_row",
+            "table_role": "total",
+            "cells": [{"text": "10,000", "plain_text": "10,000", "colspan": 1, "rowspan": 1}, {"text": "1,88,175", "plain_text": "1,88,175", "colspan": 1, "rowspan": 1}],
+        },
+    ]
+    merged = merge_horizontal_spread_groups(verso, recto)
+    assert merged is not None
+    assert len(merged[1]["cells"]) == 5
+
+
+def test_gemini_batch_jsonl_media_resolution_box2d_and_35_flash_lite_pricing(tmp_path: Path):
+    ensure_priced_routes([
+        ("gemini", "gemini-3.8-flash"),
+        ("gemini", "gemini-3.5-flash-lite"),
+        ("gemini", "gemini-3.1-pro-preview"),
+    ])
+    lite_cost = estimate_cost_usd("gemini", "gemini-3.5-flash-lite", 1_000_000, 100_000, is_batch=True)
+    flash_cost = estimate_cost_usd("gemini", "gemini-3.8-flash", 1_000_000, 100_000, is_batch=True)
+    assert 0 < lite_cost < flash_cost
+
+    assert normalize_media_resolution("ultra_high") == "MEDIA_RESOLUTION_ULTRA_HIGH"
+    assert normalize_media_resolution("MEDIA_RESOLUTION_MEDIUM") == "MEDIA_RESOLUTION_MEDIUM"
+
+    img_file = tmp_path / "leaf.png"
+    img_file.write_bytes(b"\x89PNG\r\n\x1a\n")
+    prov = GeminiProvider(model="gemini-3.8-flash", api_key="dummy-key")
+    item = BatchItemRequest(
+        key="page_0001",
+        request=ProviderRequest(
+            prompt="EXTRACT",
+            schema_name="page_extract_wire",
+            image_paths=[str(img_file)],
+            settings={"media_resolution": "ultra_high", "thinking_level": "minimal"},
+        ),
+    )
+    line = prov.build_batch_jsonl_line(item)
+    parts = line["request"]["contents"][0]["parts"]
+    img_part = [p for p in parts if "inline_data" in p][0]
+    assert img_part["media_resolution"] == {"level": "MEDIA_RESOLUTION_ULTRA_HIGH"}
+    assert line["request"]["generation_config"]["thinking_config"] == {"thinking_level": "low"}
+
+    # Native Gemini `box_2d` [ymin, xmin, ymax, xmax] -> BlockIR `bbox` [x0, y0, x1, y1]
+    _, norm_blocks = normalize_wire_page(
+        {
+            "printed_folio": "12",
+            "warning_codes": [],
+            "blocks": [
+                {
+                    "type": "body",
+                    "bbox": [0, 0, 1000, 1000],
+                    "box_2d": [120, 80, 450, 910],
+                    "text": "Sample paragraph.",
+                }
+            ],
+        },
+        page_number=12,
+        page_count=20,
+        source_page_sha256="a" * 64,
+    )
+    assert norm_blocks[0]["bbox"] == [80, 120, 910, 450]
+
+
+def test_toc_multisection_leaf_tidy_datapackage_zero_storage_proofing_and_pro_adjudicator(tmp_path: Path):
+    src_root = Path(__file__).resolve().parents[1]
+    for sub in ("collections", "schemas", "config", "prompts"):
+        shutil.copytree(src_root / sub, tmp_path / sub)
+    repo = RepoPaths.from_root(tmp_path)
+
+    pdf_path = tmp_path / "colonial.pdf"
+    doc = fitz.open()
+    p1 = doc.new_page(width=595, height=842)
+    p1.insert_text((72, 100), "CONTENTS.\nAPPENDIX A. Revenue ... 1\nAPPENDIX B. Pensions ... 1")
+    p2 = doc.new_page(width=595, height=842)
+    p2.insert_text((72, 100), "APPENDIX A.\nBengal 800\nMadras 200\nTotal 1,000\nAPPENDIX B.\nPensions body.")
+    doc.save(pdf_path)
+    doc.close()
+
+    cfg = BookConfig(
+        book_id="multi-sec",
+        title="Colonial Appendices",
+        authors=["R. C. Dutt"],
+        publication_year=1900,
+        collection="indian-economic-history",
+        archive_id="cu31924022938264",
+        source_pdf=str(pdf_path),
+    )
+    cfg.save(paths=repo)
+
+    # Also need >=3 data rows on leaf 2 so table validator triggers Pro adjudicator!
+    def _primary(req: ProviderRequest):
+        if req.dynamic_suffix and "Isolated TOTAL row strip" in req.dynamic_suffix:
+            return {
+                "printed_folio": None,
+                "warning_codes": [],
+                "blocks": [{"type": "table_row", "table_role": "total", "bbox": [80, 260, 900, 300], "text": "Total | 1,500", "cells": [{"text": "Total"}, {"text": "1,500"}]}],
+            }
+        if req.dynamic_suffix and "leaf 1 of" in req.dynamic_suffix:
+            return {
+                "printed_folio": "v",
+                "warning_codes": [],
+                "blocks": [
+                    {"type": "heading", "heading_level": 1, "bbox": [100, 80, 900, 120], "text": "CONTENTS."},
+                    {"type": "toc_entry", "bbox": [100, 140, 900, 170], "text": "APPENDIX A. Revenue ... 1"},
+                    {"type": "toc_entry", "bbox": [100, 180, 900, 210], "text": "„ B. Pensions ... 1"},
+                ],
+            }
+        return {
+            "printed_folio": "1",
+            "warning_codes": [],
+            "blocks": [
+                {"type": "heading", "heading_level": 1, "bbox": [100, 80, 900, 115], "text": "APPENDIX A."},
+                {"type": "table_row", "table_role": "header", "bbox": [100, 120, 900, 150], "text": "Province | Revenue (Rs.)", "cells": [{"text": "Province"}, {"text": "Revenue (Rs.)"}]},
+                {"type": "table_row", "table_role": "data", "bbox": [100, 155, 900, 185], "text": "Bengal<sup>*</sup> | 300", "cells": [{"text": "Bengal<sup>*</sup>"}, {"text": "300"}]},
+                {"type": "table_row", "table_role": "data", "bbox": [100, 190, 900, 215], "text": "Madras<sup>*</sup> | 200", "cells": [{"text": "Madras<sup>*</sup>"}, {"text": "200"}]},
+                {"type": "table_row", "table_role": "data", "bbox": [100, 218, 900, 240], "text": "Bombay | 500", "cells": [{"text": "Bombay"}, {"text": "500"}]},
+                {"type": "table_row", "table_role": "total", "bbox": [100, 245, 900, 275], "text": "Total | 1,500", "cells": [{"text": "Total"}, {"text": "1,500"}]},
+                {"type": "heading", "heading_level": 1, "bbox": [100, 320, 900, 355], "text": "APPENDIX B."},
+                {"type": "body", "bbox": [100, 365, 900, 440], "text": "Pensions paid in London<sup>(1)</sup>."},
+                {"type": "footnote", "note_label": "*", "bbox": [100, 740, 900, 780], "text": "<sup>*</sup> Net collections."},
+                {"type": "footnote", "note_label": "(1)", "bbox": [100, 790, 900, 830], "text": "<sup>(1)</sup> Parliamentary Return."},
+            ],
+        }
+
+    pro_calls = {"count": 0}
+
+    def _pro_adjudicator(req: ProviderRequest):
+        pro_calls["count"] += 1
+        assert "discrepancy" in (req.dynamic_suffix or "").lower()
+        return {
+            "printed_folio": "1",
+            "warning_codes": [],
+            "blocks": [
+                {"type": "heading", "heading_level": 1, "bbox": [100, 80, 900, 115], "text": "APPENDIX A."},
+                {"type": "table_row", "table_role": "header", "bbox": [100, 120, 900, 150], "text": "Province | Revenue (Rs.)", "cells": [{"text": "Province"}, {"text": "Revenue (Rs.)"}]},
+                {"type": "table_row", "table_role": "data", "bbox": [100, 155, 900, 185], "text": "Bengal<sup>*</sup> | 800", "cells": [{"text": "Bengal<sup>*</sup>"}, {"text": "800"}]},
+                {"type": "table_row", "table_role": "data", "bbox": [100, 190, 900, 215], "text": "Madras<sup>*</sup> | 200", "cells": [{"text": "Madras<sup>*</sup>"}, {"text": "200"}]},
+                {"type": "table_row", "table_role": "data", "bbox": [100, 218, 900, 240], "text": "Bombay | 500", "cells": [{"text": "Bombay"}, {"text": "500"}]},
+                {"type": "table_row", "table_role": "total", "bbox": [100, 245, 900, 275], "text": "Total | 1,500", "cells": [{"text": "Total"}, {"text": "1,500"}]},
+                {"type": "heading", "heading_level": 1, "bbox": [100, 320, 900, 355], "text": "APPENDIX B."},
+                {"type": "body", "bbox": [100, 365, 900, 440], "text": "Pensions paid in London<sup>(1)</sup>."},
+                {"type": "footnote", "note_label": "*", "bbox": [100, 740, 900, 780], "text": "<sup>*</sup> Net collections."},
+                {"type": "footnote", "note_label": "(1)", "bbox": [100, 790, 900, 830], "text": "<sup>(1)</sup> Parliamentary Return."},
+            ],
+        }
+
+    run_dir = repo.run_dir("multi-sec", "exp-1", kind="experiment")
+    run_extraction_pipeline(
+        cfg,
+        pdf_path,
+        run_dir,
+        primary_provider_override=MockProvider(responder=_primary),
+        rescue_provider_override=MockProvider(responder=_primary),
+        complex_rescue_override=MockProvider(model="gemini-3.1-pro-preview", responder=_pro_adjudicator),
+        paths=repo,
+    )
+    assert pro_calls["count"] == 1
+
+    manifest = compile_all_formats("multi-sec", "exp-1", paths=repo)
+    ast_doc = json.loads(Path(manifest["outputs"]["book_ast"]).read_text(encoding="utf-8"))
+    sec_titles = [s["title"] for s in ast_doc["sections"]]
+    # Both Appendix A and Appendix B share PDF leaf 2 yet slice cleanly into separate sections with ditto expanded!
+    assert any("APPENDIX A" in t.upper() for t in sec_titles)
+    assert any("APPENDIX B" in t.upper() for t in sec_titles)
+
+    # Verify EPUB 3 XML validity even with repeated `*` footnote callouts on the same table
+    with zipfile.ZipFile(manifest["outputs"]["epub3"]) as zf:
+        for name in zf.namelist():
+            if name.endswith(".xhtml"):
+                ET.fromstring(zf.read(name))
+
+    # Verify Tidy dataset + Frictionless datapackage.json
+    dp = json.loads(Path(manifest["outputs"]["datapackage"]).read_text(encoding="utf-8"))
+    assert dp["profile"] == "tabular-data-package"
+    assert len(dp["resources"]) >= 2
+
+    # Verify Zero-Storage Internet Archive Proofing Studio + Lazy Shards
+    proof = build_static_proofing_site("multi-sec", "exp-1", paths=repo)
+    assert proof["scans_bundled"] == 0
+    assert proof["scan_streaming_mode"] == "internet_archive"
+    p2_shard = json.loads((Path(proof["proofing_index"]).parent / "pages" / "p0002.json").read_text(encoding="utf-8"))
+    assert any(n["kind"] == "table" for n in p2_shard["assembled"])
+
+
+def test_live_canary_discoveries_yx_bbox_and_dashscope_env(monkeypatch):
+    from akshara.providers.openai_compat import OpenAICompatProvider
+
+    # 1. Gemini native [ymin, xmin, ymax, xmax] emitted inside `bbox` auto-transposes to [x0, y0, x1, y1]
+    _, blocks = normalize_wire_page(
+        {
+            "printed_folio": "290",
+            "warning_codes": [],
+            "blocks": [
+                {"type": "heading", "heading_level": 1, "bbox": [31, 425, 53, 642], "text": "<i>Appendix V</i>"},
+                {"type": "table_row", "table_role": "header", "bbox": [97, 140, 138, 995], "text": "Province | Rs.", "cells": [{"text": "Province"}, {"text": "Rs."}]},
+                {"type": "table_row", "table_role": "total", "bbox": [850, 140, 880, 995], "text": "Total | 1,000", "cells": [{"text": "Total"}, {"text": "1,000"}]},
+            ],
+        },
+        page_number=314,
+        page_count=352,
+        source_page_sha256="deadbeef" * 8,
+    )
+    assert blocks[0]["bbox"] == [425, 31, 642, 53]
+    assert blocks[2]["bbox"] == [140, 850, 995, 880]
+
+    # 2. DASHSCOPE_API_KEY fallback for qwen_cloud
+    monkeypatch.delenv("QWEN_CLOUD_API_KEY", raising=False)
+    monkeypatch.setenv("DASHSCOPE_API_KEY", "test-dashscope-token")
+    prov = OpenAICompatProvider("qwen_cloud", "qwen3.7-flash")
+    assert prov.api_key == "test-dashscope-token"
+
+
+def test_gemini4_argon_carbon_pricing_and_scanline_anti_recitation():
+    from datetime import date
+    from akshara.core.pricing import estimate_cost_usd
+    from akshara.extraction.line_wraps import resolve_book_line_wraps
+    from akshara.providers.gemini import gemini_uses_default_sampling
+
+    assert gemini_uses_default_sampling("gemini-4-argon") is True
+    assert gemini_uses_default_sampling("models/gemini-4-carbon") is True
+
+    # Intro rate ($2/$10, $0.10 cached) vs post-Dec-1-2026 rate ($4/$20)
+    intro = estimate_cost_usd("gemini", "gemini-4-argon", 10_000, 10_000, cached_input_tokens=5_000, on_date=date(2026, 11, 15))
+    pro31 = estimate_cost_usd("gemini", "gemini-3.1-pro-preview", 10_000, 10_000, cached_input_tokens=5_000, on_date=date(2026, 11, 15))
+    post_dec = estimate_cost_usd("gemini", "gemini-4-argon", 10_000, 10_000, cached_input_tokens=5_000, on_date=date(2026, 12, 5))
+    qwen38_or = estimate_cost_usd("openrouter", "qwen/qwen3.8-flash", 10_000, 5_000)
+    assert intro < pro31
+    assert post_dec > intro
+    assert qwen38_or < 0.005
+
+    # [L01] scanline anti-recitation markers strip cleanly while preserving physical `\n` for dehyphenation
+    _, blocks = normalize_wire_page(
+        {
+            "printed_folio": "35",
+            "warning_codes": [],
+            "blocks": [
+                {
+                    "type": "body",
+                    "bbox": [100, 100, 900, 400],
+                    "text": "[L01] The calcula-\n[L02] tions are made by Settle-\n[L03] ment officers in calculations and Settlement.",
+                },
+                {
+                    "type": "footnote",
+                    "note_label": "2",
+                    "bbox": [100, 700, 900, 850],
+                    "text": "[L01] <sup>2</sup> Value of bullocks . . . . 1 5 6\n[L02] Seeds . . . . 2 3 0",
+                },
+            ],
+        },
+        page_number=59,
+        page_count=352,
+        source_page_sha256="ab" * 32,
+    )
+    resolved, _ = resolve_book_line_wraps(blocks)
+    assert "[L0" not in resolved[0]["plain_text"]
+    assert "[L0" not in resolved[1]["plain_text"]
+    assert "calculations are made by Settlement officers" in resolved[0]["plain_text"]

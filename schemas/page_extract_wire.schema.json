@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PageExtractWireOutput",
+  "description": "Lean VLM visual observation contract for a single historical book page.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["printed_folio", "blocks", "warning_codes"],
+  "properties": {
+    "printed_folio": {
+      "type": ["string", "null"],
+      "description": "Exact page number printed on the leaf (e.g. 'xii', '42'), or null if unnumbered."
+    },
+    "page_orientation": {
+      "type": "string",
+      "enum": ["upright", "rotated_cw_90", "rotated_ccw_90", "upside_down"],
+      "description": "Observed orientation of the main printed text or table."
+    },
+    "warning_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "blank_page",
+          "tissue_guard",
+          "illegible_region",
+          "clipped_margin",
+          "dense_apparatus",
+          "sideways_table",
+          "multi_column",
+          "handwritten_annotation"
+        ]
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "description": "All visual regions on the page in exact reading order.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "bbox", "text"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "running_header",
+              "folio",
+              "heading",
+              "body",
+              "blockquote",
+              "verse",
+              "list_item",
+              "toc_entry",
+              "index_entry",
+              "table_caption",
+              "table_row",
+              "footnote",
+              "margin_note",
+              "illustration",
+              "caption",
+              "epigraph",
+              "imprint",
+              "scanner_residue",
+              "noise"
+            ]
+          },
+          "bbox": {
+            "type": "array",
+            "description": "Normalized [x0, y0, x1, y1] coordinates in 0..1000 scale.",
+            "items": { "type": "integer", "minimum": 0, "maximum": 1000 },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "box_2d": {
+            "type": ["array", "null"],
+            "description": "Optional Gemini native [ymin, xmin, ymax, xmax] coordinates in 0..1000 scale.",
+            "items": { "type": "integer", "minimum": 0, "maximum": 1000 },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "text": {
+            "type": "string",
+            "description": "Faithful diplomatic text using only allowed inline tags: <i>, <b>, <sc>, <sup>, <sub>, <unclear>. For illustrations, brief visual description."
+          },
+          "heading_level": {
+            "type": ["integer", "null"],
+            "minimum": 1,
+            "maximum": 4,
+            "description": "1=part/chapter title, 2=major section, 3=subsection, 4=minor subheading."
+          },
+          "note_label": {
+            "type": ["string", "null"],
+            "description": "Printed marker opening a footnote (e.g. '1', '*', '†', '‡', '§', '‖', '¶', 'a'), or null if this block is an unlabelled continuation from the previous page/column."
+          },
+          "continues_from_prev": {
+            "type": "boolean",
+            "description": "True when this body paragraph, footnote, or table continues directly from the preceding page or column without a new start."
+          },
+          "continues_to_next": {
+            "type": "boolean",
+            "description": "True when this body paragraph, footnote, or table breaks mid-sentence or mid-table at the bottom of the page."
+          },
+          "table_role": {
+            "type": ["string", "null"],
+            "enum": ["header", "subheader", "data", "subtotal", "total", null],
+            "description": "Role of a table_row block."
+          },
+          "cells": {
+            "type": ["array", "null"],
+            "description": "Structured 2D cells for table_row blocks, left-to-right.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text"],
+              "properties": {
+                "text": { "type": "string" },
+                "colspan": { "type": "integer", "minimum": 1, "maximum": 32 },
+                "rowspan": { "type": "integer", "minimum": 1, "maximum": 32 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

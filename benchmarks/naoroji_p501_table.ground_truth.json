@@ -1,0 +1,29 @@
+{
+  "version": "table-ground-truth-v1",
+  "ground_truth_id": "naoroji-poverty-p501-indian-witnesses-table",
+  "book_slug": "poverty-and-un-british-rule",
+  "source_pdf_sha256": "740fe2375e0ffcd1de866d75f050bb25985a9f9a6a53010b96385557a9a3604e",
+  "page_number": 501,
+  "description": "Rotated statistical table 'Indians' (printed p. 481): six presidencies/provinces by fourteen witness classes, each For/Ag., with a printed totals row.",
+  "table": {
+    "label": "INDIANS.",
+    "columns": [
+      "1 For", "1 Ag", "1a For", "1a Ag", "2 For", "2 Ag",
+      "3a For", "3a Ag", "3b For", "3b Ag", "3c For", "3c Ag",
+      "4a For", "4a Ag", "4b For", "4b Ag", "4c For", "4c Ag", "4d For", "4d Ag",
+      "5 For", "5 Ag", "6 For", "6 Ag", "7 For", "7 Ag", "8 For", "8 Ag"
+    ],
+    "rows": [
+      { "label": "1. Bengal", "cells": ["4","0","0","0","3","0","22","5","9","0","1","1","39","1","20","1","2","0","8","1","4","0","10","0","6","0","1","0"] },
+      { "label": "2. Madras", "cells": ["0","0","0","0","1","1","13","0","3","0","4","5","10","0","0","0","1","0","8","5","2","0","2","0","7","2","3","0"] },
+      { "label": "3. Bombay", "cells": ["2","0","0","0","2","1","9","4","5","2","1","0","7","1","0","0","0","1","11","3","3","0","5","0","6","2","2","1"] },
+      { "label": "4. N.-W. Provs. and Oudh", "cells": ["0","1","0","0","1","1","4","7","0","0","0","0","4","1","9","3","0","0","1","2","0","0","0","1","5","2","1","0"] },
+      { "label": "5. The Punjab", "cells": ["0","0","0","0","4","2","10","2","1","2","0","0","3","0","0","0","0","0","2","1","0","0","3","1","7","4","0","0"] },
+      { "label": "6. Central Provinces", "cells": ["0","0","0","0","0","0","5","5","1","0","0","0","4","0","2","0","0","0","3","0","1","0","2","0","3","1","0","0"] }
+    ],
+    "totals": {
+      "label": "Totals",
+      "cells": ["6","1","0","0","11","5","63","23","19","4","6","6","67","3","31","4","3","1","33","12","10","0","22","2","34","11","7","1"]
+    }
+  }
+}

@@ -1,0 +1,784 @@
+"""Colonial & Indian statistical table validator:
+- Multi-page continued table grouping
+- Tiered subtotal collapse & closing breakdown blocks
+- Indian lakh/crore grouping (1,88,175), vulgar fractions (½, ¼, ¾), Rs.a.p. (1:16:12) & £.s.d. (1:20:12)
+- Pinpoint OCR digit-lookalike cell localization (I,240 -> 1,240; 8o -> 80) instead of column disqualification
+- Blind Totals Strip Witness disagreement surfacing
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from akshara.extraction.normalize import upgrade_colonial_table_blocks
+from akshara.validation import ReviewItem
+
+MIN_DATA_ROWS = 2
+_GRAND_TOTAL_LABEL_RE = re.compile(r"^\s*(?:grand\s+totals?\b|totals?\s*[.…–—\-]*\s*$)", re.IGNORECASE)
+_TOTAL_LABEL_RE = re.compile(r"^\s*(?:grand\s+|sub-?)?totals?\b", re.IGNORECASE)
+_TOTAL_HEADER_RE = re.compile(r"\b(?:grand\s+)?totals?\b", re.IGNORECASE)
+_EMPTY_CELL_RE = re.compile(r"^[\s.–—\-…*†‡§‖¶]*$")
+_STRIP_DECOR_RE = re.compile(r"[\s,£$₹*†‡§‖¶]|(?:^|\s)(?:Rs|rs|Re)\.?")
+_SEPARATE_NUMBERS_RE = re.compile(r"\d\s+\d")
+_NUMBER_RE = re.compile(r"^-?\d+(?:\.\d+)?$")
+# Single-cell compound currency e.g. "Rs. 12-8-6" or "£ 4 12 6"
+_COMPOUND_TRIPLET_RE = re.compile(r"^\s*(?:(Rs\.?|£)\s*)?(\d+)\s*[-/\s]\s*(\d{1,2})\s*[-/\s]\s*(\d{1,2})\s*$", re.IGNORECASE)
+
+_VULGAR_FRACTIONS: dict[str, float] = {
+    "¼": 0.25,
+    "½": 0.5,
+    "¾": 0.75,
+    "⅓": 1 / 3,
+    "⅔": 2 / 3,
+    "⅛": 0.125,
+    "⅜": 0.375,
+    "⅝": 0.625,
+    "⅞": 0.875,
+}
+
+_OCR_DIGIT_LOOKALIKES = str.maketrans({"I": "1", "l": "1", "|": "1", "O": "0", "o": "0"})
+
+
+def validate_tables(
+    blocks: list[dict[str, Any]],
+    *,
+    blind_totals_findings: list[dict[str, Any]] | None = None,
+) -> list[ReviewItem]:
+    items: list[ReviewItem] = []
+
+    for finding in blind_totals_findings or []:
+        items.append(
+            ReviewItem(
+                page_number=int(finding["page_number"]),
+                severity="review",
+                category="table_blind_total_disagreement",
+                message=(
+                    f"Isolated 450-DPI TOTAL strip read {finding['blind_strip_total_cells']} "
+                    f"vs. full-page pass {finding['full_page_total_cells']}. "
+                    "Full-page decoding often self-reconciles totals to misread addends above."
+                ),
+                expected_action="Inspect the TOTAL row and column addends against the high-DPI scan.",
+                validator="blind_totals_strip",
+                block_id=str(finding.get("block_id") or ""),
+            )
+        )
+
+    upgraded_blocks = upgrade_colonial_table_blocks(blocks)
+    raw_groups = [normalize_table_header_colspans(g) for g in group_table_blocks(upgraded_blocks)]
+
+    merged_groups: list[list[dict[str, Any]]] = []
+    idx = 0
+    while idx < len(raw_groups):
+        if idx + 1 < len(raw_groups) and is_horizontal_spread_pair(raw_groups[idx], raw_groups[idx + 1]):
+            stitched = merge_horizontal_spread_groups(raw_groups[idx], raw_groups[idx + 1])
+            if stitched is not None and _is_rectangular_data_group(stitched):
+                merged_groups.append(stitched)
+            else:
+                merged_groups.append(raw_groups[idx])
+                merged_groups.append(raw_groups[idx + 1])
+            idx += 2
+            continue
+        merged_groups.append(raw_groups[idx])
+        idx += 1
+
+    for group in merged_groups:
+        items.extend(_validate_table_group(group))
+    return items
+
+
+def _is_rectangular_data_group(group: list[dict[str, Any]]) -> bool:
+    non_hdr = [expand_row_cells(b) for b in group if b.get("table_role") not in {"header", "subheader"}]
+    if len(non_hdr) < MIN_DATA_ROWS + 1:
+        return False
+    w = len(non_hdr[-1])
+    return w >= 2 and all(len(r) == w for r in non_hdr)
+
+
+def normalize_table_header_colspans(group: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Infer `colspan=2` on bracket headers sitting over alternating `No. | Amount.` subcolumns."""
+    if len(group) < 2:
+        return group
+    col_widths = [len(expand_row_cells(b)) for b in group if b.get("table_role") not in {"header", "subheader"}]
+    if not col_widths:
+        return group
+    target_w = max(set(col_widths), key=col_widths.count)
+    if target_w < 4:
+        return group
+
+    out: list[dict[str, Any]] = []
+    for blk in group:
+        if blk.get("table_role") not in {"header", "subheader"}:
+            out.append(blk)
+            continue
+        cells = blk.get("cells")
+        if not isinstance(cells, list) or not cells:
+            out.append(blk)
+            continue
+        curr_span = sum(max(1, int(c.get("colspan") or 1)) for c in cells)
+        if curr_span == target_w:
+            out.append(blk)
+            continue
+        # Pattern 1: 1 stub column + (M - 1) double-column brackets -> 1 + 2*(M - 1) == target_w
+        if len(cells) >= 2 and all(int(c.get("colspan") or 1) == 1 for c in cells) and (1 + 2 * (len(cells) - 1)) == target_w:
+            new_cells = [{**cells[0], "colspan": 1}] + [{**c, "colspan": 2} for c in cells[1:]]
+            out.append({**blk, "cells": new_cells})
+            continue
+        # Pattern 2: Recto spread half with M double-column brackets and no stub column -> 2 * M == target_w
+        if len(cells) >= 2 and all(int(c.get("colspan") or 1) == 1 for c in cells) and (2 * len(cells)) == target_w:
+            new_cells = [{**c, "colspan": 2} for c in cells]
+            out.append({**blk, "cells": new_cells})
+            continue
+        out.append(blk)
+    return out
+
+
+def is_horizontal_spread_pair(left_group: list[dict[str, Any]], right_group: list[dict[str, Any]]) -> bool:
+    """Detect a 2-page Verso–Recto horizontal spread table (`p_left` + `p_left + 1`) where the verso page
+    carries prose stub labels in column 0 and the facing recto page continues columns horizontally
+    (starting directly with numeric/leader cells in column 0).
+    """
+    if len(left_group) < 5 or len(right_group) < 5:
+        return False
+    left_pages = {int(b["page_number"]) for b in left_group}
+    right_pages = {int(b["page_number"]) for b in right_group}
+    if len(left_pages) != 1 or len(right_pages) != 1:
+        return False
+    p_left = next(iter(left_pages))
+    p_right = next(iter(right_pages))
+    if p_right != p_left + 1:
+        return False
+
+    left_data = [expand_row_cells(b) for b in left_group if b.get("table_role") not in {"header", "subheader"}]
+    right_data = [expand_row_cells(b) for b in right_group if b.get("table_role") not in {"header", "subheader"}]
+    if len(left_data) < 4 or len(right_data) < 4:
+        return False
+
+    # Left stub column must be predominantly prose labels (not numbers/empty)
+    left_prose_stubs = sum(
+        1 for r in left_data if r and r[0].strip() and parse_colonial_number(r[0]) is None
+    )
+    if left_prose_stubs < max(3, int(len(left_data) * 0.6)):
+        return False
+
+    # Right column 0 must be predominantly numeric or empty/leader (`...`), NEVER prose row stubs
+    right_num_col0 = sum(1 for r in right_data if r and parse_colonial_number(r[0]) is not None)
+    if right_num_col0 < max(3, int(len(right_data) * 0.75)):
+        return False
+
+    if len(left_data) == len(right_data):
+        return True
+    left_with_values = [r for r in left_data if any(c.strip() and not _EMPTY_CELL_RE.match(c) for c in r[1:])]
+    return len(left_with_values) == len(right_data)
+
+
+def detect_horizontal_spread_page_pairs(blocks: list[dict[str, Any]]) -> set[tuple[int, int]]:
+    """Return `(verso_page, recto_page)` pairs that form a single 2-page horizontal spread table."""
+    upgraded = upgrade_colonial_table_blocks(blocks)
+    groups = [normalize_table_header_colspans(g) for g in group_table_blocks(upgraded)]
+    pairs: set[tuple[int, int]] = set()
+    for idx in range(len(groups) - 1):
+        if is_horizontal_spread_pair(groups[idx], groups[idx + 1]):
+            p_l = int(groups[idx][0]["page_number"])
+            p_r = int(groups[idx + 1][0]["page_number"])
+            pairs.add((p_l, p_r))
+    return pairs
+
+
+def merge_horizontal_spread_groups(
+    left_group: list[dict[str, Any]],
+    right_group: list[dict[str, Any]],
+) -> list[dict[str, Any]] | None:
+    """Horizontally stitch a `(verso, recto)` spread pair into unified wide `table_row` blocks."""
+    left_g = normalize_table_header_colspans(left_group)
+    right_g = normalize_table_header_colspans(right_group)
+
+    left_hdrs = [b for b in left_g if b.get("table_role") in {"header", "subheader"}]
+    right_hdrs = [b for b in right_g if b.get("table_role") in {"header", "subheader"}]
+    left_data = [b for b in left_g if b.get("table_role") not in {"header", "subheader"}]
+    right_data = [b for b in right_g if b.get("table_role") not in {"header", "subheader"}]
+
+    # Check if left_data[0] is actually a unit subheader row (`CIVIL DEPT: | | R. | | R.`) paired with right_hdrs[-1]
+    if len(right_hdrs) == len(left_hdrs) + 1 and left_data:
+        first_l_cells = expand_row_cells(left_data[0])
+        if any(c.strip().rstrip(".") in {"R", "Rs", "£"} for c in first_l_cells[1:]):
+            promoted = {**left_data[0], "table_role": "subheader"}
+            left_hdrs = [*left_hdrs, promoted]
+            left_data = left_data[1:]
+
+    left_w = max((len(expand_row_cells(b)) for b in left_data), default=1)
+    right_w = max((len(expand_row_cells(b)) for b in right_data), default=1)
+
+    def _cell_list(blk: dict[str, Any], target_w: int, *, is_recto: bool = False) -> list[dict[str, Any]]:
+        blank_c = {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1}
+        raw_c = blk.get("cells")
+        if isinstance(raw_c, list) and raw_c:
+            cur_w = sum(max(1, int(c.get("colspan") or 1)) for c in raw_c)
+            if cur_w < target_w:
+                # In alternating `No. | Amount.` recto pages, a 1-cell shortfall where `raw_c[0]` has a comma-grouped
+                # amount (`45,98,117`) means the narrow gutter-crease `No.` cell was clipped on the left.
+                if is_recto and target_w - cur_w == 1 and "," in str(raw_c[0].get("plain_text") or ""):
+                    return [blank_c, *raw_c]
+                return [*raw_c, *[dict(blank_c) for _ in range(target_w - cur_w)]]
+            return list(raw_c)
+        exp = expand_row_cells(blk)
+        if len(exp) < target_w:
+            if is_recto and target_w - len(exp) == 1 and exp and "," in exp[0]:
+                exp = ["", *exp]
+            else:
+                exp = [*exp, *["" for _ in range(target_w - len(exp))]]
+        return [{"text": s, "plain_text": s, "colspan": 1, "rowspan": 1} for s in exp]
+
+    stitched: list[dict[str, Any]] = []
+    max_hdr = max(len(left_hdrs), len(right_hdrs))
+    for h_i in range(max_hdr):
+        lb = left_hdrs[h_i] if h_i < len(left_hdrs) else None
+        rb = right_hdrs[h_i] if h_i < len(right_hdrs) else None
+        l_cells = _cell_list(lb, left_w) if lb else [{"text": "", "plain_text": "", "colspan": left_w, "rowspan": 1}]
+        r_cells = _cell_list(rb, right_w, is_recto=True) if rb else [{"text": "", "plain_text": "", "colspan": right_w, "rowspan": 1}]
+        base = lb or rb
+        assert base is not None
+        comb = [*l_cells, *r_cells]
+        stitched.append(
+            {
+                **base,
+                "table_role": base.get("table_role") or "header",
+                "cells": comb,
+                "right_block_id": rb["block_id"] if rb else None,
+            }
+        )
+
+    if len(left_data) == len(right_data):
+        for lb, rb in zip(left_data, right_data):
+            comb = [*_cell_list(lb, left_w), *_cell_list(rb, right_w, is_recto=True)]
+            stitched.append({**lb, "cells": comb, "right_block_id": rb["block_id"], "left_width": left_w})
+        return stitched
+
+    # Align pure group-label divider rows on left (`MILITARY DEPARTMENT: | | |`) with numeric rows on right
+    left_has_nums = [
+        any(c.strip() and not _EMPTY_CELL_RE.match(c) for c in expand_row_cells(lb)[1:])
+        for lb in left_data
+    ]
+    if sum(1 for flag in left_has_nums if flag) != len(right_data):
+        return None
+
+    r_iter = iter(right_data)
+    empty_right = [{"text": "", "plain_text": "", "colspan": 1, "rowspan": 1} for _ in range(right_w)]
+    for lb, has_num in zip(left_data, left_has_nums):
+        if has_num:
+            rb = next(r_iter)
+            comb = [*_cell_list(lb, left_w), *_cell_list(rb, right_w, is_recto=True)]
+            stitched.append({**lb, "cells": comb, "right_block_id": rb["block_id"], "left_width": left_w})
+        else:
+            comb = [*_cell_list(lb, left_w), *empty_right]
+            stitched.append({**lb, "cells": comb, "right_block_id": None, "left_width": left_w})
+    return stitched
+
+
+def group_table_blocks(blocks: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
+    """Group contiguous `table_row` blocks, stitching cross-page continuations cleanly."""
+    ordered = sorted(blocks, key=lambda b: (int(b.get("page_number") or 0), int(b.get("reading_order") or 0)))
+    groups: list[list[dict[str, Any]]] = []
+    current: list[dict[str, Any]] = []
+
+    for blk in ordered:
+        btype = blk.get("type")
+        if btype in {"running_header", "folio", "footnote", "scanner_residue", "noise"}:
+            continue
+        if btype == "table_row":
+            if not current:
+                current = [blk]
+                continue
+            prev = current[-1]
+            same_page = int(blk["page_number"]) == int(prev["page_number"])
+            continued_across_page = (
+                int(blk["page_number"]) == int(prev["page_number"]) + 1
+                and (
+                    prev.get("continues_to_next")
+                    or blk.get("continues_from_prev")
+                    or len(expand_row_cells(blk)) == len(expand_row_cells(prev))
+                )
+            )
+            if same_page or continued_across_page:
+                current.append(blk)
+            else:
+                groups.append(current)
+                current = [blk]
+        else:
+            if current:
+                groups.append(current)
+                current = []
+    if current:
+        groups.append(current)
+    return groups
+
+
+def expand_row_cells(block: dict[str, Any]) -> list[str]:
+    """Expand structured 2D `cells` respecting `colspan`, or fall back to pipe-split text."""
+    cells = block.get("cells")
+    if isinstance(cells, list) and cells:
+        expanded: list[str] = []
+        for c in cells:
+            txt = str(c.get("plain_text") if "plain_text" in c else c.get("text") or "").strip()
+            span = max(1, int(c.get("colspan") or 1))
+            expanded.append(txt)
+            for _ in range(span - 1):
+                expanded.append("")
+        return expanded
+    raw = str(block.get("plain_text") or block.get("text") or "")
+    return [seg.strip() for seg in raw.split("|")] if "|" in raw else [raw.strip()]
+
+
+def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | None:
+    """Parse standard numerals, Indian lakh/crore commas, vulgar fractions, or Rs.a.p. / £.s.d. triplets."""
+    text = cell.strip()
+    if not text or _EMPTY_CELL_RE.match(text):
+        return 0.0
+
+    # Multi-line cells in colonial Parliamentary ledgers (e.g. "137,196\n*551" or "†688,707\n*15,600"):
+    # never concatenate newline-separated digits into a 10-digit monster; instead, if every line is a valid
+    # ledger figure (such as regular pay + `*` exchange/acting allowance), sum the stacked line entries.
+    if "\n" in text:
+        lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        if len(lines) > 1:
+            line_vals = [parse_colonial_number(ln, currency_hint=currency_hint) for ln in lines]
+            if all(v is not None for v in line_vals):
+                return float(sum(v for v in line_vals if v is not None))
+            return None
+
+    # Check compound triplet e.g. "Rs. 12-8-6" or "4 12 6"
+    m_trip = _COMPOUND_TRIPLET_RE.match(text)
+    if m_trip:
+        symbol, major_s, mid_s, minor_s = m_trip.groups()
+        major, mid, minor = int(major_s), int(mid_s), int(minor_s)
+        is_sterling = (symbol and "£" in symbol) or currency_hint == "GBP"
+        if is_sterling and mid < 20 and minor < 12:
+            return major + (mid / 20.0) + (minor / 240.0)
+        if not is_sterling and mid < 16 and minor < 12:
+            return major + (mid / 16.0) + (minor / 192.0)
+
+    frac_bonus = 0.0
+    for ch, val in _VULGAR_FRACTIONS.items():
+        if ch in text:
+            frac_bonus += val
+            text = text.replace(ch, "")
+
+    # Never concatenate whitespace-separated distinct numbers (e.g. "1,234 5,678" or "1895 96")
+    if _SEPARATE_NUMBERS_RE.search(text):
+        return None
+
+    cleaned = _STRIP_DECOR_RE.sub("", text).strip().rstrip(".")
+    if not cleaned:
+        return frac_bonus if frac_bonus > 0 else None
+    if not _NUMBER_RE.match(cleaned):
+        return None
+    val = float(cleaned)
+    return val - frac_bonus if val < 0 else val + frac_bonus
+
+
+def _try_ocr_digit_repair(cell: str) -> tuple[str, float] | None:
+    """Detect OCR letter-for-digit confusions like `I,240` or `8o` inside an otherwise numeric column."""
+    stripped = cell.strip()
+    if not stripped or not any(ch in stripped for ch in "Il|Oo"):
+        return None
+    # Must already contain at least one real digit or comma+digits so prose words like "In" or "On" never match
+    if not any(ch.isdigit() for ch in stripped):
+        return None
+    repaired = stripped.translate(_OCR_DIGIT_LOOKALIKES)
+    if repaired == stripped:
+        return None
+    parsed = parse_colonial_number(repaired)
+    if parsed is None:
+        return None
+    return repaired, parsed
+
+
+def _validate_table_group(group: list[dict[str, Any]]) -> list[ReviewItem]:
+    header_rows = [expand_row_cells(b) for b in group if b.get("table_role") in {"header", "subheader"}]
+    non_headers = [(b, expand_row_cells(b)) for b in group if b.get("table_role") not in {"header", "subheader"}]
+    totals_idx = _find_totals_index(non_headers)
+    if totals_idx is None:
+        return []
+
+    totals_block, totals_cells = non_headers[totals_idx]
+    data_pairs = non_headers[:totals_idx]
+    if len(data_pairs) < MIN_DATA_ROWS:
+        return []
+
+    width = len(totals_cells)
+    if any(len(cells) != width for _, cells in data_pairs):
+        return []
+
+    items: list[ReviewItem] = []
+
+    # 1. Detect adjacent 3-column pre-decimal currency triplets ([Rs., a., p.] or [£, s., d.])
+    triplet_cols = _detect_currency_subcolumns(header_rows, width)
+    covered_subcols = {c for start_c, _ in triplet_cols for c in (start_c, start_c + 1, start_c + 2)}
+
+    for start_c, scheme in triplet_cols:
+        items.extend(_validate_compound_subcolumns(data_pairs, totals_block, totals_cells, start_c, scheme))
+
+    # 2. Localize OCR digit lookalikes (`I,240`, `8o`) in numeric columns BEFORE judging column sums
+    data_rows = [list(cells) for _, cells in data_pairs]
+    for col in range(width):
+        if col in covered_subcols:
+            continue
+        parsed_col = [parse_colonial_number(r[col]) for r in data_rows]
+        totals_is_num = parse_colonial_number(totals_cells[col]) is not None
+        valid_count = sum(1 for v in parsed_col if v is not None) + (1 if totals_is_num else 0)
+        if valid_count < max(2, int((len(data_rows) + 1) * 0.65)):
+            continue
+        for r_idx, val in enumerate(parsed_col):
+            if val is not None:
+                continue
+            repair = _try_ocr_digit_repair(data_rows[r_idx][col])
+            if repair is not None:
+                repaired_str, _ = repair
+                row_blk = data_pairs[r_idx][0]
+                items.append(
+                    ReviewItem(
+                        page_number=int(row_blk["page_number"]),
+                        severity="review",
+                        category="table_suspect_ocr_digit",
+                        message=(
+                            f"Cell {data_rows[r_idx][col]!r} in numeric column {col + 1} "
+                            f"appears to contain an OCR letter-for-digit confusion (likely {repaired_str!r})."
+                        ),
+                        expected_action="Verify glyph on source scan and correct digit.",
+                        validator="table_arithmetic",
+                        block_id=str(row_blk["block_id"]),
+                    )
+                )
+                data_rows[r_idx][col] = repaired_str
+
+    # 3. Judge standard/lakh/decimal columns with subtotal-tier collapsing & breakdown reconciliation
+    page_num = int(totals_block["page_number"])
+    readings = [_judge_columns(data_rows, totals_cells, totals_block, page_num, covered_subcols, "contributing cells")]
+    for b_start in _breakdown_starts(data_rows):
+        detail = _judge_columns(data_rows[:b_start], totals_cells, totals_block, page_num, covered_subcols, "contributing cells")
+        bd = _judge_columns(data_rows[b_start:], totals_cells, totals_block, page_num, covered_subcols, "breakdown rows", collapse=False)
+        # If the closing block is a complete breakdown summary (all rows labelled TOTAL <group>),
+        # deduplicate per-column warnings when detail and breakdown flag the exact same column.
+        merged_items = _dedupe_column_items(bd[0] + detail[0])
+        merged_score = min(detail[1], bd[1]) if (detail[1] < float("inf") and bd[1] < float("inf")) else (
+            bd[1] if bd[1] < float("inf") else detail[1]
+        )
+        readings.append((merged_items, merged_score))
+
+    best_items, _ = min(readings, key=lambda item: (item[1], len(item[0])))
+    best_items = _apply_2d_tomographic_pinpoints(best_items, header_rows, data_pairs, data_rows, width)
+    items.extend(best_items)
+    return items
+
+
+def _apply_2d_tomographic_pinpoints(
+    col_items: list[ReviewItem],
+    header_rows: list[list[str]],
+    data_pairs: list[tuple[dict[str, Any], list[str]]],
+    data_rows: list[list[str]],
+    width: int,
+) -> list[ReviewItem]:
+    """Cross-reference vertical column residuals against horizontal `TOTAL` column residuals
+    to pinpoint the exact `(row, col)` cell and its mathematically implied value.
+    """
+    if not col_items or width < 4:
+        return col_items
+
+    domains: list[tuple[list[int], int]] = []
+    for hrow in header_rows:
+        if len(hrow) != width:
+            continue
+        norm = [c.strip().lower().rstrip(".") for c in hrow]
+        no_cols = [c for c, h in enumerate(norm) if h in {"no", "number"}]
+        amt_cols = [c for c, h in enumerate(norm) if h in {"amount", "amonnt", "amt"}]
+        if len(no_cols) >= 3 and len(amt_cols) >= 3 and no_cols[-1] == width - 2 and amt_cols[-1] == width - 1:
+            domains.append((no_cols[:-1], no_cols[-1]))
+            domains.append((amt_cols[:-1], amt_cols[-1]))
+            break
+
+    if not domains:
+        has_right_total = any(
+            len(hrow) == width and (_TOTAL_HEADER_RE.search(hrow[-1]) or (width >= 2 and _TOTAL_HEADER_RE.search(hrow[-2])))
+            for hrow in header_rows
+        )
+        if has_right_total:
+            part_cols = [
+                c
+                for c in range(1, width - 1)
+                if all(parse_colonial_number(r[c]) is not None for r in data_rows)
+            ]
+            if len(part_cols) >= 2:
+                domains.append((part_cols, width - 1))
+
+    if not domains:
+        return col_items
+
+    col_re = re.compile(r"^Column (\d+) states total [^\(]+\(difference (-?\d+(?:\.\d+)?)\)\.")
+    upgraded_items: list[ReviewItem] = []
+
+    for it in col_items:
+        m = col_re.match(it.message)
+        if not m:
+            upgraded_items.append(it)
+            continue
+        col_idx = int(m.group(1)) - 1
+        col_diff = float(m.group(2))
+        domain = next(((pcols, tcol) for pcols, tcol in domains if col_idx in pcols), None)
+        if domain is None:
+            upgraded_items.append(it)
+            continue
+
+        part_cols, tot_col = domain
+        matching_rows: list[tuple[int, float]] = []
+        for r_idx, row in enumerate(data_rows):
+            row_lbl = next((c for c in row if c.strip()), "")
+            if _TOTAL_LABEL_RE.match(row_lbl):
+                continue
+            tot_val = parse_colonial_number(row[tot_col])
+            if tot_val is None or not row[tot_col].strip() or _EMPTY_CELL_RE.match(row[tot_col]):
+                continue
+            p_vals = [parse_colonial_number(row[c]) for c in part_cols]
+            if any(v is None for v in p_vals):
+                continue
+            row_actual = sum(v for v in p_vals if v is not None)
+            row_diff = row_actual - tot_val
+            if abs(row_diff) >= 0.5 and abs(row_diff - col_diff) <= 1.0:
+                matching_rows.append((r_idx, row_diff))
+
+        if len(matching_rows) == 1:
+            r_idx, row_diff = matching_rows[0]
+            curr_val = parse_colonial_number(data_rows[r_idx][col_idx])
+            if curr_val is not None:
+                implied = curr_val - col_diff
+                row_blk = data_pairs[r_idx][0]
+                row_lbl = (row[0] if (row := data_rows[r_idx]) else "").strip() or f"Row {r_idx + 1}"
+                target_bid = str(row_blk["block_id"])
+                target_pnum = int(row_blk["page_number"])
+                left_w_val = row_blk.get("left_width")
+                if row_blk.get("right_block_id") and isinstance(left_w_val, int) and col_idx >= left_w_val:
+                    rbid = str(row_blk["right_block_id"])
+                    target_bid = rbid
+                    m_p = re.match(r"^p(\d{4})-", rbid)
+                    if m_p:
+                        target_pnum = int(m_p.group(1))
+                upgraded_items.append(
+                    ReviewItem(
+                        page_number=target_pnum,
+                        severity="review",
+                        category="table_total_mismatch",
+                        message=(
+                            f"2D tomographic pinpoint: Row {r_idx + 1} ({row_lbl!r}), Column {col_idx + 1} "
+                            f"reads {data_rows[r_idx][col_idx]!r}, but both vertical column sum "
+                            f"(diff {_fmt_num(col_diff)}) and horizontal row sum (diff {_fmt_num(row_diff)}) "
+                            f"imply {_fmt_num(implied)}."
+                        ),
+                        expected_action=f"Verify cell ({row_lbl!r}, Column {col_idx + 1}) on scan; expected {_fmt_num(implied)}.",
+                        validator="table_2d_tomography",
+                        block_id=target_bid,
+                    )
+                )
+                continue
+        upgraded_items.append(it)
+    return upgraded_items
+
+
+def _detect_currency_subcolumns(header_rows: list[list[str]], width: int) -> list[tuple[int, str]]:
+    """Identify `[Rs., a., p.]` or `[£, s., d.]` 3-column groups from table header rows."""
+    found: list[tuple[int, str]] = []
+    for hrow in header_rows:
+        if len(hrow) != width:
+            continue
+        norm = [c.strip().lower().rstrip(".") for c in hrow]
+        col = 0
+        while col + 2 < width:
+            triplet = (norm[col], norm[col + 1], norm[col + 2])
+            if triplet in {("rs", "a", "p"), ("rs", "as", "p"), ("r", "a", "p"), ("r", "as", "p"), ("rupees", "annas", "pies")}:
+                found.append((col, "Rs_a_p"))
+                col += 3
+            elif triplet in {("£", "s", "d"), ("l", "s", "d"), ("pounds", "shillings", "pence")}:
+                found.append((col, "GBP_s_d"))
+                col += 3
+            else:
+                col += 1
+    return list(dict.fromkeys(found))
+
+
+def _validate_compound_subcolumns(
+    data_pairs: list[tuple[dict[str, Any], list[str]]],
+    totals_block: dict[str, Any],
+    totals_cells: list[str],
+    start_col: int,
+    scheme: str,
+) -> list[ReviewItem]:
+    mid_base = 16 if scheme == "Rs_a_p" else 20
+    minor_base = 12
+    unit_total = mid_base * minor_base
+
+    def _to_minor_units(cells: list[str]) -> int | None:
+        maj = parse_colonial_number(cells[start_col])
+        mid = parse_colonial_number(cells[start_col + 1])
+        mnr = parse_colonial_number(cells[start_col + 2])
+        if maj is None or mid is None or mnr is None:
+            return None
+        return int(round(maj)) * unit_total + int(round(mid)) * minor_base + int(round(mnr))
+
+    stated_minor = _to_minor_units(totals_cells)
+    if stated_minor is None:
+        return []
+    row_minors: list[int] = []
+    for _, cells in data_pairs:
+        val = _to_minor_units(cells)
+        if val is None:
+            return []
+        row_minors.append(val)
+
+    # Collapse subtotals in minor units
+    judged = {start_col: [float(v) for v in row_minors]}
+    contributing = _collapse_subtotals(judged, len(row_minors))
+    actual_minor = sum(row_minors[i] for i in contributing)
+    if abs(actual_minor - stated_minor) <= 1:
+        return []
+
+    def _fmt_minor(total_m: int) -> str:
+        sign = "-" if total_m < 0 else ""
+        rem = abs(total_m)
+        maj, rem = divmod(rem, unit_total)
+        mid, mnr = divmod(rem, minor_base)
+        label = "Rs." if scheme == "Rs_a_p" else "£"
+        return f"{sign}{label} {maj}-{mid}-{mnr}"
+
+    return [
+        ReviewItem(
+            page_number=int(totals_block["page_number"]),
+            severity="review",
+            category="table_total_mismatch",
+            message=(
+                f"Compound {scheme} columns {start_col + 1}..{start_col + 3} state a total of "
+                f"{_fmt_minor(stated_minor)}, but the {len(contributing)} contributing rows sum to "
+                f"{_fmt_minor(actual_minor)}."
+            ),
+            expected_action="Compare Rupees/Annas/Pies (or £/s/d) digits against the source scan.",
+            validator="table_arithmetic",
+            block_id=str(totals_block["block_id"]),
+        )
+    ]
+
+
+def _judge_columns(
+    data_rows: list[list[str]],
+    totals_cells: list[str],
+    totals_block: dict[str, Any],
+    page_number: int,
+    skip_cols: set[int],
+    noun: str,
+    collapse: bool = True,
+) -> tuple[list[ReviewItem], float]:
+    if len(data_rows) < MIN_DATA_ROWS:
+        return [], float("inf")
+    judged: dict[int, list[float]] = {}
+    for col in range(len(totals_cells)):
+        if col in skip_cols:
+            continue
+        if not totals_cells[col].strip() or _EMPTY_CELL_RE.match(totals_cells[col]):
+            continue
+        if parse_colonial_number(totals_cells[col]) is None:
+            continue
+        col_vals: list[float] = []
+        ok = True
+        for row in data_rows:
+            v = parse_colonial_number(row[col])
+            if v is None:
+                ok = False
+                break
+            col_vals.append(v)
+        if ok and len(col_vals) >= MIN_DATA_ROWS:
+            judged[col] = col_vals
+
+    if not judged:
+        return [], float("inf")
+
+    contributing = _collapse_subtotals(judged, len(data_rows)) if collapse else list(range(len(data_rows)))
+    items: list[ReviewItem] = []
+    misfit = 0.0
+    for col, vals in judged.items():
+        stated = parse_colonial_number(totals_cells[col])
+        if stated is None:
+            continue
+        actual = sum(vals[i] for i in contributing)
+        if abs(actual - stated) < 0.5:
+            continue
+        misfit += abs(actual - stated) / max(abs(stated), 1.0)
+        items.append(
+            ReviewItem(
+                page_number=page_number,
+                severity="review",
+                category="table_total_mismatch",
+                message=(
+                    f"Column {col + 1} states total {_fmt_num(stated)} "
+                    f"but its {len(contributing)} {noun} sum to {_fmt_num(actual)} "
+                    f"(difference {_fmt_num(actual - stated)})."
+                ),
+                expected_action="Compare column cells and total row against the source scan.",
+                validator="table_arithmetic",
+                block_id=str(totals_block["block_id"]),
+            )
+        )
+    return items, misfit
+
+
+def _find_totals_index(rows: list[tuple[dict[str, Any], list[str]]]) -> int | None:
+    for idx in range(len(rows) - 1, -1, -1):
+        blk, cells = rows[idx]
+        if blk.get("table_role") == "total":
+            return idx
+        first_label = next((c for c in cells if c.strip()), "")
+        if _GRAND_TOTAL_LABEL_RE.match(first_label):
+            return idx
+    for idx in range(len(rows) - 1, -1, -1):
+        _, cells = rows[idx]
+        first_label = next((c for c in cells if c.strip()), "")
+        if _TOTAL_LABEL_RE.match(first_label):
+            return idx
+    return None
+
+
+def _breakdown_starts(data_rows: list[list[str]]) -> list[int]:
+    starts: list[int] = []
+    for idx in range(MIN_DATA_ROWS, len(data_rows) - 1):
+        curr_lbl = next((c for c in data_rows[idx] if c.strip()), "")
+        prev_lbl = next((c for c in data_rows[idx - 1] if c.strip()), "")
+        if _TOTAL_LABEL_RE.match(curr_lbl) and not _TOTAL_LABEL_RE.match(prev_lbl):
+            starts.append(idx)
+    return starts
+
+
+def _dedupe_column_items(items: list[ReviewItem]) -> list[ReviewItem]:
+    seen_cols: set[str] = set()
+    out: list[ReviewItem] = []
+    for it in items:
+        m = re.match(r"^(Column \d+)\b", it.message)
+        key = m.group(1) if m else it.message
+        if key in seen_cols:
+            continue
+        seen_cols.add(key)
+        out.append(it)
+    return out
+
+
+def _collapse_subtotals(judged: dict[int, list[float]], row_count: int) -> list[int]:
+    top: list[int] = []
+    open_run: list[int] = []
+    for idx in range(row_count):
+        closes = len(open_run) >= MIN_DATA_ROWS and all(
+            abs(sum(vals[m] for m in open_run) - vals[idx]) < 0.5 for vals in judged.values()
+        )
+        if closes:
+            top.append(idx)
+            open_run = []
+        else:
+            open_run.append(idx)
+    return top + open_run
+
+
+def _fmt_num(val: float) -> str:
+    return str(int(round(val))) if abs(val - round(val)) < 1e-6 else f"{val:.2f}"

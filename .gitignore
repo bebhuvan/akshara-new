@@ -1,0 +1,26 @@
+# Secrets & Local Environment
+.env
+.env.*
+!.env.example
+
+# Ephemeral & Heavy Planes (Never Commit)
+sources/*.pdf
+sources/*.zip
+sources/*.xml
+sources/**/*.pdf
+sources/**/*.zip
+workspace/
+library/
+
+# Python & Tooling
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.zip

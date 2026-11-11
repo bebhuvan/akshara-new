@@ -1,0 +1,21 @@
+[book]
+book_id = "famines-and-land-assessments"
+title = "Famines and Land Assessments in India"
+subtitle = "Open Letters to Lord Curzon on Land Revenue & Agrarian Distress"
+authors = ["Romesh Chunder Dutt"]
+publication_year = 1900
+imprint = "London: Kegan Paul, Trench, Tr\u00fcbner & Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "legacy-full-qwen37-primary-v1"
+
+[source]
+archive_id = "cu31924022938264"
+source_pdf = "sources/famines_and_land_assessments_dutt_1900.pdf"
+source_pdf_sha256 = "fc0d694bb220da1fdcf135bd13bfe6faa37307489639bbf8c503ee7a63b32433"
+
+[taxonomy]
+period_covered = "1793-1900"
+regions = ["Central Provinces", "Madras", "Bombay", "Bengal", "N.-W. Provinces"]
+subjects = ["famine", "land_revenue", "ryotwari", "permanent_settlement", "civil_service_salaries"]

@@ -1,0 +1,21 @@
+[book]
+book_id = "musalmans-and-money-lenders"
+title = "Musalmans and Money-Lenders in the Punjab"
+subtitle = ""
+authors = ["Septimus Smet Thorburn"]
+publication_year = 1886
+imprint = "Edinburgh & London: William Blackwood and Sons"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "legacy-full-g37-pro-qwen-v1"
+
+[source]
+archive_id = "musalmansmoneyle00thorrich"
+source_pdf = "sources/thorburn_musalmans_1886.originals.pdf"
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1849-1886"
+regions = ["Punjab", "Frontier Districts"]
+subjects = ["rural_indebtedness", "agrarian_credit", "land_alienation", "civil_courts"]
