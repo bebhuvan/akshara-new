@@ -143,6 +143,10 @@ class OpenAICompatProvider:
             body["temperature"] = float(request.settings["temperature"])
         if request.settings.get("max_output_tokens"):
             body["max_tokens"] = int(request.settings["max_output_tokens"])
+        if self.name == "qwen_cloud":
+            # DashScope hidden alpha: unlock full high-res VLM tile budget & suppress runaway CoT truncation
+            body["vl_high_resolution_images"] = bool(request.settings.get("vl_high_resolution_images", True))
+            body["enable_thinking"] = bool(request.settings.get("enable_thinking", False))
         return body
 
     def _parse_response(self, request: ProviderRequest, raw: dict[str, Any], started: float) -> ProviderResult:
@@ -150,13 +154,16 @@ class OpenAICompatProvider:
         finish = choices[0].get("finish_reason") if choices else None
         usage = raw.get("usage") or {}
         in_tok = int(usage.get("prompt_tokens") or 0)
-        out_tok = int(usage.get("completion_tokens") or 0)
+        total_out_tok = int(usage.get("completion_tokens") or 0)
+        thought_tok = int((usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0)
+        visible_out_tok = max(0, total_out_tok - thought_tok)
         cached_tok = int((usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
         cost = estimate_cost_usd(
             self.pricing_family,
             self.model,
             in_tok,
-            out_tok,
+            visible_out_tok,
+            thought_tok,
             cached_input_tokens=cached_tok,
         )
         prov = {
@@ -165,8 +172,8 @@ class OpenAICompatProvider:
             "finish_reason": finish,
             "input_tokens": in_tok,
             "cached_input_tokens": cached_tok,
-            "output_tokens": out_tok,
-            "thoughts_tokens": 0,
+            "output_tokens": visible_out_tok,
+            "thoughts_tokens": thought_tok,
             "cost_estimate_usd": cost,
             "latency_ms": int((time.time() - started) * 1000),
             "timestamp": datetime.now(timezone.utc).isoformat(),

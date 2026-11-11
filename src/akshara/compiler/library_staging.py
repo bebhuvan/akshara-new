@@ -73,7 +73,7 @@ def compile_all_formats(
     figures_dir = edition_root / "figures"
     figures_dir.mkdir(parents=True, exist_ok=True)
 
-    resolved_pdf = Path(source_pdf_path) if source_pdf_path else (Path(book.source_pdf) if book.source_pdf else None)
+    resolved_pdf = book.resolve_source_pdf_path(source_pdf_path, paths=repo)
     if resolved_pdf and not resolved_pdf.is_file():
         resolved_pdf = None
 

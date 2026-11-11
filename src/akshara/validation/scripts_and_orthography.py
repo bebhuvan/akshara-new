@@ -18,26 +18,33 @@ from akshara.core.scripts import (
 )
 from akshara.validation import ReviewItem
 
-SUSPICIOUS_LATIN_CODEPOINTS = frozenset("ĠġŖŗṖṗŁșɂɔ")
+SUSPICIOUS_LATIN_CODEPOINTS = frozenset("ŖŗṖṗŁșɂɔ")
 
-# Covers both Geneva IAST (macrons/dots) AND 19th-century Jonesian/Hunterian (acute/circumflex)
+# Covers Geneva IAST, ISO 15919, 19th-century Jonesian/Hunterian, AND Indo-Persian/Arabic Orientalist Romanization
 TRANSLITERATION_LATIN = frozenset(
     "āĀăĂâÂáÁàÀäÄãÃ"
     "ēĒĕĔêÊéÉèÈëË"
     "īĪĭĬîÎíÍìÌïÏ"
     "ōŌŏŎôÔóÓòÒöÖõÕ"
     "ūŪŭŬûÛúÚùÙüÜ"
-    "ýÝæÆœŒçÇñÑſ"
-    "ḍḌḥḤḳḲḵḴḷḶḹḸ"
+    "ýÝæÆœŒçÇčČñÑſ"
+    "ḍḌḏḎ"
+    "ġĠğĞǧǦ"
+    "ḥḤḫḪẖ"
+    "ḳḲḵḴ"
+    "ḷḶḹḸḻḺ"
     "ṁṀṃṂṅṄṇṆ"
     "ṛṚṝṜṟṞ"
-    "ṣṢśŚṭṬẓẒẖḏḎṯṮ"
+    "ṣṢśŚṡṠ"
+    "ṭṬṯṮ"
+    "ẓẒżŻẕẔžŽ"
+    "ʿʾʻʼ"
 )
 
 ALLOWED_COMBINING = frozenset(
     "\u0300\u0301\u0302\u0303"
-    "\u0304\u0306\u0307\u0308"
-    "\u0323\u0325\u0331\u0332"
+    "\u0304\u0306\u0307\u0308\u030C"
+    "\u0323\u0324\u0325\u0327\u0328\u032E\u0331\u0332"
     "\u035E\u035F\u0360\u0361"
 )
 
@@ -249,18 +256,27 @@ def _token_has_foreign_combining(token: str) -> bool:
     base_script: str | None = None
     combining_run = 0
     for ch in nfc_text(token):
-        if unicodedata.combining(ch):
-            combining_run += 1
+        if ch in {"\u200c", "\u200d"}:
+            # ZWNJ / ZWJ are standard in Indic half-forms, Malayalam chillu, and Perso-Arabic orthography
+            continue
+        cat = unicodedata.category(ch)
+        if cat.startswith("M"):
+            is_nonspacing = cat == "Mn"
+            if is_nonspacing:
+                combining_run += 1
             if base_script is None:
                 return True
             if base_script == "latin":
-                # Single allowed scholarly transliteration mark on Latin (e.g. ISO 15919 r̥, n̄, k̲) is valid;
+                # Single allowed scholarly transliteration mark on Latin (e.g. ISO 15919 r̥, n̄, k̲, s̱) is valid;
                 # foreign marks or stacked uncomposed mark sprays (>=2) indicate garble.
                 if ch not in ALLOWED_COMBINING or combining_run >= 2:
                     return True
             else:
                 mark_script = script_of_codepoint(ord(ch))
-                if mark_script is None or mark_script != base_script:
+                # U+0951..U+0954 & U+1CD0..U+1CFF Vedic accents legitimately attach to Indic scripts
+                if mark_script is None:
+                    return True
+                if mark_script != base_script and not (0x0951 <= ord(ch) <= 0x0954 or 0x1CD0 <= ord(ch) <= 0x1CFF):
                     return True
         elif ch.isalpha():
             base_script = script_of_codepoint(ord(ch))

@@ -106,6 +106,22 @@ class BookConfig:
             )
         return chosen
 
+    def resolve_source_pdf_path(
+        self,
+        explicit_pdf: str | Path | None = None,
+        paths: RepoPaths | None = None,
+    ) -> Path | None:
+        repo = paths or RepoPaths.from_root()
+        raw = Path(explicit_pdf) if explicit_pdf else (Path(self.source_pdf) if self.source_pdf else None)
+        if raw is None:
+            return None
+        if raw.is_file():
+            return raw
+        cand = repo.root / raw
+        if cand.is_file():
+            return cand
+        return raw
+
     def save(self, paths: RepoPaths | None = None) -> Path:
         repo = paths or RepoPaths.from_root()
         target = repo.book_dir(self.book_id) / "book.toml"

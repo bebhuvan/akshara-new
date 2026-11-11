@@ -74,7 +74,7 @@ def run_extraction_pipeline(
     primary_prov_name = str(settings.get("primary_provider") or "gemini")
     primary_model = str(settings.get("primary_model") or "gemini-3.8-flash")
     sec_prov_name = str(settings.get("secondary_fallback_provider") or "gemini")
-    sec_model = str(settings.get("secondary_fallback_model") or "gemini-3-flash-preview")
+    sec_model = str(settings.get("secondary_fallback_model") or "gemini-3.6-flash")
     recit_prov_name = str(settings.get("recitation_fallback_provider") or "qwen_cloud")
     recit_model = str(settings.get("recitation_fallback_model") or "qwen3.7-flash")
     complex_prov_name = str(settings.get("complex_rescue_provider") or "gemini")
@@ -212,9 +212,11 @@ def run_extraction_pipeline(
         and settings.get("enable_context_cache", True)
         and len(extract_candidates) >= 3
     ):
+        cache_ttl = 86400 if use_batch else 3600
         cache_name = primary_provider.create_context_cache(
             system_instruction=system_prompt,
             static_handbook_text=extract_prompt,
+            ttl_seconds=cache_ttl,
             display_name=f"akshara-{book.book_id}",
         )
         if cache_name:

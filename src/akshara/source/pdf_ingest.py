@@ -27,9 +27,11 @@ class PagePreflight:
     is_blank_or_tissue: bool
     likely_sideways: bool
     source_page_sha256: str
+    render_px: tuple[int, int] = (0, 0)
+    native_optical_dpi: float | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "page_number": self.page_number,
             "width_pt": round(self.width_pt, 2),
             "height_pt": round(self.height_pt, 2),
@@ -40,6 +42,113 @@ class PagePreflight:
             "likely_sideways": self.likely_sideways,
             "source_page_sha256": self.source_page_sha256,
         }
+        if self.render_px != (0, 0):
+            out["render_px"] = list(self.render_px)
+        if self.native_optical_dpi is not None:
+            out["native_optical_dpi"] = round(self.native_optical_dpi, 1)
+        return out
+
+
+def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
+    """Inspect embedded raster images on `page` to measure true optical DPI and detect MRC split-layer PDFs."""
+    rect = page.rect
+    page_w_pt = max(1.0, float(rect.width))
+    page_h_pt = max(1.0, float(rect.height))
+    page_area_pt = page_w_pt * page_h_pt
+    try:
+        infos = page.get_image_info() or []
+    except Exception:
+        infos = []
+
+    spanning: list[dict[str, Any]] = []
+    large_illustrations = 0
+    for info in infos:
+        iw = int(info.get("width") or 0)
+        ih = int(info.get("height") or 0)
+        bbox = info.get("bbox") or (0, 0, 0, 0)
+        bw = max(0.0, float(bbox[2]) - float(bbox[0]))
+        bh = max(0.0, float(bbox[3]) - float(bbox[1]))
+        cov = (bw * bh) / page_area_pt
+        if iw <= 0 or ih <= 0:
+            continue
+        if cov >= 0.45:
+            # Effective optical DPI relative to the physical bounding box in PDF points (72 pt = 1 inch)
+            eff_long_in = max(bw, bh, 1.0) / 72.0
+            opt_dpi = max(iw, ih) / eff_long_in
+            spanning.append(
+                {
+                    "width_px": iw,
+                    "height_px": ih,
+                    "coverage": cov,
+                    "optical_dpi": opt_dpi,
+                    "bpc": int(info.get("bpc") or 8),
+                }
+            )
+        elif 0.08 <= cov < 0.45 and min(iw, ih) >= 180:
+            large_illustrations += 1
+
+    if not spanning:
+        return {
+            "has_full_page_scan": False,
+            "native_long_px": None,
+            "optical_dpi": None,
+            "is_mrc_derivative": False,
+            "large_illustration_count": large_illustrations,
+        }
+
+    # MRC derivative PDFs embed multiple overlapping full-page layers (e.g. 100-DPI color background + 1-bpc mask);
+    # rebuilt `.originals.pdf` overlays a single high-resolution 8-bpc JP2 scan at the end.
+    high_bpc = [s for s in spanning if s["bpc"] > 1]
+    best = max(high_bpc or spanning, key=lambda s: s["width_px"] * s["height_px"])
+    has_1bit_mask = any(s["bpc"] == 1 for s in spanning)
+    low_res_bg = any(s["bpc"] > 1 and s["optical_dpi"] < 190 for s in spanning)
+    top_layer_sharp = spanning[-1]["bpc"] > 1 and spanning[-1]["optical_dpi"] >= 240
+    is_mrc = len(spanning) >= 2 and (has_1bit_mask or low_res_bg) and not top_layer_sharp
+
+    return {
+        "has_full_page_scan": True,
+        "native_long_px": max(best["width_px"], best["height_px"]),
+        "optical_dpi": float(best["optical_dpi"]),
+        "is_mrc_derivative": is_mrc,
+        "large_illustration_count": large_illustrations,
+    }
+
+
+def compute_optimal_render_zoom(
+    page: Any,
+    *,
+    dpi: int = 300,
+    min_long_px: int = 2200,
+    max_long_px: int = 3600,
+) -> tuple[float, float | None]:
+    """Compute `(zoom, native_optical_dpi)` so embedded camera scans render 1:1 at native pixels without
+    resampling blur on small octavo trims or runaway resolution explosions on `1 pt = 1 px` PDFs.
+    """
+    if dpi < 200:
+        return dpi / 72.0, None
+
+    rect = page.rect
+    pt_long = max(1.0, float(rect.width), float(rect.height))
+    is_landscape = float(rect.width) > float(rect.height) * 1.12
+    eff_max_px = max(max_long_px, 4000) if is_landscape else max_long_px
+
+    opt = inspect_page_optical_dpi(page)
+    native_long_px = opt.get("native_long_px")
+    native_dpi = opt.get("optical_dpi")
+
+    if native_long_px:
+        if native_long_px >= min_long_px:
+            target_long_px = min(float(eff_max_px), float(native_long_px))
+        else:
+            # Low-res scan: honour requested `dpi` up to `eff_max_px`, never below `native_long_px`
+            requested_px = pt_long * (dpi / 72.0)
+            target_long_px = min(float(eff_max_px), max(float(native_long_px), requested_px))
+        return max(0.25, target_long_px / pt_long), native_dpi
+
+    # Born-digital / vector PDF page: honour `dpi` clamped to `eff_max_px`
+    requested_px = pt_long * (dpi / 72.0)
+    target_long_px = min(float(eff_max_px), requested_px)
+    return max(0.25, target_long_px / pt_long), None
 
 
 def inspect_and_render_page(
@@ -60,8 +169,9 @@ def inspect_and_render_page(
             raise IndexError(f"Page {page_number} out of range 1..{doc.page_count}")
         page = doc[page_number - 1]
         witness_text = page.get_text("text") or ""
-        zoom = dpi / 72.0
+        zoom, native_dpi = compute_optimal_render_zoom(page, dpi=dpi)
         pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+        render_dims = (int(pix.width), int(pix.height))
         png_bytes = pix.tobytes("png")
         out_png.write_bytes(png_bytes)
         width_pt, height_pt = float(page.rect.width), float(page.rect.height)
@@ -93,6 +203,8 @@ def inspect_and_render_page(
         is_blank_or_tissue=is_blank,
         likely_sideways=likely_sideways,
         source_page_sha256=sha256_bytes(png_bytes),
+        render_px=render_dims,
+        native_optical_dpi=native_dpi,
     )
 
 

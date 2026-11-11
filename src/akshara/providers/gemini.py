@@ -39,6 +39,13 @@ _THINKING_LEVEL_FLOORS: dict[str, str] = {
     "gemini-3.8": "low",
 }
 
+_ARCHIVAL_SAFETY_CATEGORIES: tuple[str, ...] = (
+    "HARM_CATEGORY_HARASSMENT",
+    "HARM_CATEGORY_HATE_SPEECH",
+    "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+    "HARM_CATEGORY_DANGEROUS_CONTENT",
+)
+
 MAX_FILES_API_BYTES = 2 * 1024 * 1024 * 1024  # 2 GB Gemini Files API limit
 INLINE_BATCH_MAX_BYTES = 16 * 1024 * 1024     # Switch to JSONL Files API above 16 MB
 
@@ -258,6 +265,10 @@ class GeminiProvider:
             "contents": [{"role": "user", "parts": parts_json}],
             "generation_config": gen_cfg,
         }
+        if not item.request.settings.get("disable_archival_safety"):
+            req_body["safety_settings"] = [
+                {"category": cat, "threshold": "BLOCK_NONE"} for cat in _ARCHIVAL_SAFETY_CATEGORIES
+            ]
         if item.request.settings.get("cached_content"):
             req_body["cached_content"] = item.request.settings["cached_content"]
         elif item.request.settings.get("system_instruction"):
@@ -430,6 +441,10 @@ class GeminiProvider:
             cfg["tools"] = [types.Tool(code_execution=types.ToolCodeExecution())]
         if request.settings.get("max_output_tokens"):
             cfg["max_output_tokens"] = int(request.settings["max_output_tokens"])
+        if not request.settings.get("disable_archival_safety"):
+            cfg["safety_settings"] = [
+                types.SafetySetting(category=cat, threshold="BLOCK_NONE") for cat in _ARCHIVAL_SAFETY_CATEGORIES
+            ]
         if request.settings.get("timeout_ms"):
             cfg["http_options"] = types.HttpOptions(**build_http_options(self.api_version, request.settings["timeout_ms"]))
         return cfg

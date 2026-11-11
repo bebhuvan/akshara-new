@@ -20,7 +20,7 @@ from typing import Any
 import pymupdf as fitz
 
 from akshara.core.scripts import script_histogram
-from akshara.source.pdf_ingest import preflight_page
+from akshara.source.pdf_ingest import inspect_page_optical_dpi, preflight_page
 from akshara.validation.scripts_and_orthography import TRANSLITERATION_LATIN
 
 TABLE_CUE_RE = re.compile(r"\b(?:table|statement|abstract|total|rs\.|lakhs?|crores?|acres?)\b", re.IGNORECASE)
@@ -51,6 +51,9 @@ def profile_pdf_and_select_canary(
         toc_pages: list[int] = []
         chapter_pages: list[int] = []
         index_pages: list[int] = []
+        plate_candidate_pages: list[int] = []
+        mrc_split_pages: list[int] = []
+        optical_dpis: list[float] = []
         non_latin_script_chars: Counter[str] = Counter()
         total_alpha_chars = 0
 
@@ -94,13 +97,35 @@ def profile_pdf_and_select_canary(
                     chapter_pages.append(pnum)
                 if pnum >= max(1, int(total_pages * 0.8)) and INDEX_CUE_RE.search(txt):
                     index_pages.append(pnum)
+                if re.search(r"\b(?:plate|fig\.|illustration|map\s+of)\b", txt, re.IGNORECASE) and len(txt.strip()) <= 260:
+                    plate_candidate_pages.append(pnum)
 
             if pnum in ink_sample_set:
+                opt = inspect_page_optical_dpi(page)
+                if opt.get("optical_dpi") is not None:
+                    optical_dpis.append(float(opt["optical_dpi"]))
+                if opt.get("is_mrc_derivative"):
+                    mrc_split_pages.append(pnum)
+                if opt.get("large_illustration_count", 0) > 0 and pnum not in plate_candidate_pages:
+                    plate_candidate_pages.append(pnum)
                 pf = preflight_page(doc, pnum)
                 if pf.is_blank_or_tissue:
                     blank_pages.append(pnum)
+                elif pf.witness_char_count < 90 and pf.global_ink_ratio >= 0.06 and pnum > 4 and pnum not in plate_candidate_pages:
+                    plate_candidate_pages.append(pnum)
     finally:
         doc.close()
+
+    sorted_dpis = sorted(optical_dpis)
+    median_optical_dpi = round(sorted_dpis[len(sorted_dpis) // 2], 1) if sorted_dpis else None
+    is_originals_pdf = src.name.endswith(".originals.pdf")
+    source_quality_warning: str | None = None
+    if not is_originals_pdf and (mrc_split_pages or (median_optical_dpi is not None and median_optical_dpi < 210.0)):
+        source_quality_warning = (
+            "Derivative MRC/low-DPI scan PDF detected "
+            f"(median optical DPI={median_optical_dpi}, MRC sample pages={mrc_split_pages[:6]}). "
+            "Run `akshara fetch-archive <book_id> --archive-id <id>` (or `prepare-source`) to overlay clean `_jp2.zip` camera scans before spending VLM credits."
+        )
 
     non_latin_total = sum(non_latin_script_chars.values())
     non_latin_ratio = non_latin_total / max(1, total_alpha_chars)
@@ -149,6 +174,7 @@ def profile_pdf_and_select_canary(
         rule_heavy_pages=rule_heavy_pages,
         table_cue_pages=table_cue_pages,
         diacritic_pages=diacritic_pages,
+        plate_pages=plate_candidate_pages,
         index_pages=index_pages,
     )
 
@@ -160,9 +186,13 @@ def profile_pdf_and_select_canary(
         "page_count": total_pages,
         "complexity_class": complexity_class,
         "archetype": archetype,
+        "source_quality_warning": source_quality_warning,
         "signals": {
+            "median_optical_dpi": median_optical_dpi,
+            "sampled_mrc_derivative_pages": mrc_split_pages[:10],
             "sampled_blank_or_tissue_pages": blank_pages,
             "landscape_pages": landscape_pages[:20],
+            "plate_candidate_pages": plate_candidate_pages[:20],
             "rule_heavy_page_count": len(rule_heavy_pages),
             "table_cue_page_count": len(table_cue_pages),
             "diacritic_dense_page_count": len(diacritic_pages),
@@ -198,6 +228,7 @@ def _select_stratified_canary(
     rule_heavy_pages: list[tuple[int, int]],
     table_cue_pages: list[int],
     diacritic_pages: list[tuple[int, int]],
+    plate_pages: list[int] | None = None,
     index_pages: list[int],
 ) -> list[int]:
     chosen: list[int] = []
@@ -227,6 +258,9 @@ def _select_stratified_canary(
     # 6. Diacritic-dense page
     for p, _ in sorted(diacritic_pages, key=lambda item: item[1], reverse=True)[:1]:
         _add(p)
+    # 6b. Plate / map / illustration page if detected
+    if plate_pages:
+        _add(plate_pages[0])
     # 7. Index / backmatter
     if index_pages:
         _add(index_pages[0])

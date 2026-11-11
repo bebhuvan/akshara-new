@@ -2,8 +2,9 @@
 
 Replaces 24 fragmented legacy scripts with a single coherent subcommand tree:
 - `init-book`      : Scaffold `books/<book_id>/book.toml` & `dossier.md`
+- `fetch-archive`  : Download Archive.org `_jp2.zip` + PDF + `scandata` & build clean `<book_id>.originals.pdf`
 - `triage-pdf`     : Gate 1 & Gate 2 deterministic PDF complexity classifier (`C1`–`C4`) & stratified canary selector
-- `prepare-source` : Rebuild Archive.org PDF from clean `_jp2.zip` + `scandata.xml`
+- `prepare-source` : Rebuild Archive.org PDF from local `_jp2.zip` + `scandata.xml`
 - `extract`        : Run VLM extraction (`--kind experiment|canonical`, `--batch`, `--pages`, `--cost-ceiling-usd`)
 - `import-legacy`  : Import a completed `akshara_rebuild/workspace/runs/` run into `block-ir-v2`
 - `compile`        : Assemble `BookAST` once -> Web HTML, Hugo, EPUB 3, Markdown, Print HTML/PDF, Cover SVG, CSV Tables, & Rubric Score
@@ -35,7 +36,7 @@ from akshara.extraction.pipeline import run_extraction_pipeline
 from akshara.maintenance import build_catalog_status, garbage_collect_workspace, run_repo_doctor
 from akshara.proofing import build_static_proofing_site, intake_community_proposal
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
-from akshara.source.archive_originals import build_originals_pdf
+from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
 from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
 
 
@@ -87,6 +88,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_prep.add_argument("--jp2-zip", required=True)
     p_prep.add_argument("--scandata", required=True)
     p_prep.add_argument("--workers", type=int, default=3)
+
+    # fetch-archive
+    p_fetch = sub.add_parser(
+        "fetch-archive",
+        help="Download Archive.org _jp2.zip + PDF + scandata and build clean <book_id>.originals.pdf",
+    )
+    p_fetch.add_argument("book_id")
+    p_fetch.add_argument("--archive-id", default="", help="Archive.org identifier (defaults to archive_id in book.toml)")
+    p_fetch.add_argument("--workers", type=int, default=3)
+    p_fetch.add_argument("--purge-cache", action="store_true", help="Delete downloaded _jp2.zip cache after building .originals.pdf")
 
     # extract
     p_ext = sub.add_parser("extract", help="Run VLM extraction pipeline on a book")
@@ -210,10 +221,33 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, indent=2))
         return 0
 
+    if args.command == "fetch-archive":
+        toml_path = repo.book_dir(args.book_id) / "book.toml"
+        book_cfg = BookConfig.load(args.book_id, paths=repo) if toml_path.is_file() else None
+        arch_id = args.archive_id or (book_cfg.archive_id if book_cfg else "")
+        if not arch_id:
+            raise ValueError(
+                f"No `--archive-id` passed and `archive_id` is empty in books/{args.book_id}/book.toml."
+            )
+        res = fetch_archive_source(
+            arch_id,
+            args.book_id,
+            sources_dir=repo.sources_dir,
+            workers=args.workers,
+            purge_cache=args.purge_cache,
+        )
+        if book_cfg is not None:
+            book_cfg.archive_id = arch_id
+            book_cfg.source_pdf = f"sources/{args.book_id}.originals.pdf"
+            book_cfg.source_pdf_sha256 = str(res["output_pdf"]["sha256"])
+            book_cfg.save(paths=repo)
+        print(json.dumps(res, indent=2))
+        return 0
+
     if args.command == "extract":
         book = BookConfig.load(args.book_id, paths=repo)
-        pdf_path = Path(args.pdf) if args.pdf else Path(book.source_pdf)
-        if not pdf_path.is_file():
+        pdf_path = book.resolve_source_pdf_path(args.pdf, paths=repo)
+        if pdf_path is None or not pdf_path.is_file():
             raise FileNotFoundError(f"Source PDF not found: {pdf_path}")
         parsed_pages = parse_pages_spec(args.pages)
         run_dir = repo.run_dir(args.book_id, args.run_id, kind=args.kind)

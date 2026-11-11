@@ -54,17 +54,23 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 lines.append(f"- {_md_notes(node['tagged_text'])}")
             elif k == "figure":
                 cap = node.get("caption_plain") or node["alt_text"]
+                placeholder_txt = node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {cap}]"
                 if node.get("image_src"):
                     lines.append(f"\n![{cap}](../{node['image_src']})\n")
                 else:
-                    lines.append(f"\n*[Illustration on p. {node['printed_folio']}: {cap}]*\n")
+                    lines.append(f"\n*{placeholder_txt}*\n")
             elif k == "table":
                 lines.append(_table_to_markdown(node))
 
         if sec.get("footnotes"):
             lines.append("\n### Notes\n")
             for fn in sec["footnotes"]:
-                lines.append(f"[^{fn['note_id']}]: ({fn['label']}) {_md_notes(fn['tagged_text'])}")
+                fol = fn.get("printed_folio") or fn.get("page_number") or ""
+                if fn.get("is_unlinked"):
+                    lbl_prefix = f"({fn['label']}) " if fn["label"] not in {"Unmarked", "Note"} else ""
+                    lines.append(f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}] {_md_notes(fn['tagged_text'])}")
+                else:
+                    lines.append(f"[^{fn['note_id']}]: ({fn['label']}) {_md_notes(fn['tagged_text'])}")
             lines.append("")
 
     return atomic_write_text(out_md_path, "\n".join(lines).strip() + "\n")
@@ -420,19 +426,31 @@ def render_print_html_and_optional_pdf(
                 tag = f"h{lvl + 1}"
                 nodes_html.append(f"<{tag}>{_print_inline(node['tagged_text'])}</{tag}>")
             elif k == "figure":
-                cap = _print_inline(node["caption_tagged"]) if node.get("caption_tagged") else html.escape(str(node["alt_text"]))
-                nodes_html.append(f"<figure><figcaption>{cap}</figcaption></figure>")
+                placeholder_txt = node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {node['alt_text']}]"
+                img_el = (
+                    f"<img src='../{html.escape(str(node['image_src']))}' alt='{html.escape(str(node['alt_text']))}' style='max-width:100%;height:auto;'>"
+                    if node.get("image_src")
+                    else f"<p class='plate-placeholder'>{html.escape(str(placeholder_txt))}</p>"
+                )
+                cap_el = f"<figcaption>{_print_inline(node['caption_tagged'])}</figcaption>" if node.get("caption_tagged") else ""
+                nodes_html.append(f"<figure>{img_el}{cap_el}</figure>")
             elif k == "table":
                 nodes_html.append(_print_table_html(node))
             elif k == "missing_page_banner":
                 nodes_html.append(f"<p class='gap'>{html.escape(str(node['message']))}</p>")
 
         if sec.get("footnotes"):
-            fn_items = "".join(
-                f"<p class='fn-item'><strong>{html.escape(str(fn['label']))}.</strong> {_print_inline(fn['tagged_text'])}</p>"
-                for fn in sec["footnotes"]
-            )
-            nodes_html.append(f"<footer class='print-footnotes'>{fn_items}</footer>")
+            fn_rows: list[str] = []
+            for fn in sec["footnotes"]:
+                fol_esc = html.escape(str(fn.get("printed_folio") or fn.get("page_number") or ""))
+                lbl_esc = html.escape(str(fn["label"]))
+                if fn.get("is_unlinked"):
+                    lbl_prefix = f"{lbl_esc} · " if fn["label"] not in {"Unmarked", "Note"} else ""
+                    lead_h = f"<strong>{lbl_prefix}[Unlinked note, p. {fol_esc}]</strong>"
+                else:
+                    lead_h = f"<strong>{lbl_esc}.</strong>"
+                fn_rows.append(f"<p class='fn-item'>{lead_h} {_print_inline(fn['tagged_text'])}</p>")
+            nodes_html.append(f"<footer class='print-footnotes'>{''.join(fn_rows)}</footer>")
 
         sec_chunks.append(f"<section class='print-chapter'>{''.join(nodes_html)}</section>")
 

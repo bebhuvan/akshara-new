@@ -45,7 +45,8 @@ Inspect the supplied historical book scan leaf carefully and emit a single JSON 
 - `blockquote`, `verse`, `epigraph`, `list_item`, `imprint`:
   - Use `blockquote` for indented extracts/correspondence quotes set in smaller type; `verse` for poetry/shlokas (preserving line breaks `\n`); `epigraph` for mottoes on title/chapter pages; `imprint` for publisher/printer colophons (`LONDON: KEGAN PAUL, TRENCH, TRÜBNER & CO., LTD.`).
 - `illustration` & `caption`:
-  - Tightly frame genuine engravings, maps, diagrams, coats of arms, seals, or charts as `illustration` (with a concise factual description in `text`, e.g. `"Map of famine tracts in the Central Provinces, 1897"`), and emit any printed title, legend, or plate number above/below it as `caption`. Never mark library stamps or digitization logos as `illustration`.
+  - Tightly frame genuine engravings, photographic plates, maps, diagrams, coats of arms, seals, or charts as `illustration` (with a concise factual description in `text`, e.g. `"Map of famine tracts in the Central Provinces, 1897"` — do **not** prefix `"[Illustration]"` inside `text`), and emit any printed title, legend, or plate number (`PLATE IV.`, `FIG. 2.`) printed **above or below** the graphic as a separate `caption` block.
+  - Never classify tiny decorative printer rules, short typographic dividers (`— * —`), library stamps, or digitization logos as `illustration` — classify printer rules/dividers as `noise` and library stamps/logos as `scanner_residue`.
 
 ---
 
@@ -55,9 +56,9 @@ Inspect the supplied historical book scan leaf carefully and emit a single JSON 
     - Numeric callouts: `<sup>1</sup>`, `<sup>2</sup>`, or parenthesized/bracketed callouts `<sup>(1)</sup>`, `<sup>[1]</sup>`.
     - Typographic symbol callouts: `<sup>*</sup>`, `<sup>†</sup>`, `<sup>‡</sup>`, `<sup>§</sup>`, `<sup>‖</sup>`, `<sup>¶</sup>`, doubled `<sup>**</sup>`, `<sup>††</sup>`.
     - Alphabetic callouts: `<sup>a</sup>`, `<sup>b</sup>`.
-  - Even when Victorian lead type prints an asterisk `*` or dagger `†` at cap-height without superscript reduction (e.g. `*8,875` inside a financial table cell or `Settlement*` in prose), wrap the callout symbol in `<sup>*</sup>` (`<sup>*</sup>8,875`, `Settlement<sup>*</sup>`) so deterministic apparatus linking pairs it with its footnote! (Do not wrap multiplication signs or decorative `***` section breaks in `<sup>`.)
+  - Even when Victorian lead type prints an asterisk `*` or dagger `†` at cap-height without superscript reduction — whether before a figure (`*8,875`), trailing a number (`18,770,551*`), after punctuation (`districts,*`), or before a colon/dash (`says* :—`) — ALWAYS wrap the callout symbol in `<sup>...</sup>` (`<sup>*</sup>8,875`, `18,770,551<sup>*</sup>`, `districts,<sup>*</sup>`, `says<sup>*</sup> :—`) so deterministic apparatus linking pairs it with its footnote! (Do not wrap multiplication signs or decorative `* * *` section breaks in `<sup>`.)
 - **`footnote` Block Fields**:
-  - Standard labelled footnote: set `"note_label"` to the bare marker string (`"1"`, `"(1)"`, `"*"`, `"†"`, `"‡"`, `"§"`, `"‖"`, `"¶"`, `"a"`) AND retain the marker wrapped in `<sup>...</sup>` at the start of `text` (e.g. `"note_label": "*"`, `"text": "<sup>*</sup> <i>Fifth Report from the Select Committee</i>, 1812, p. 84."`).
+  - Standard labelled footnote: set `"note_label"` to the bare marker string (`"1"`, `"(1)"`, `"*"`, `"†"`, `"‡"`, `"§"`, `"‖"`, `"¶"`, `"a"`, or comma-joined `"*, †"` when a single consolidated note explicitly explains multiple symbols on that page) AND retain the marker wrapped in `<sup>...</sup>` at the start of `text` (e.g. `"note_label": "*"`, `"text": "<sup>*</sup> <i>Fifth Report from the Select Committee</i>, 1812, p. 84."`).
   - **Unlabelled Cross-Page or Cross-Column Split Footnote Continuation**:
     - Historical books frequently start a long footnote near the bottom of Page *N* and continue it onto the foot of Page *N+1* (or top of Footnote Column 2) **without repeating a marker**.
     - Whenever a block in the footnote zone begins mid-sentence or without a leading footnote marker because it continues an earlier footnote, you MUST set `"type": "footnote"`, `"note_label": null`, and `"continues_from_prev": true`!

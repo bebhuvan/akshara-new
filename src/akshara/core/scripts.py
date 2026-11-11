@@ -6,7 +6,12 @@ import unicodedata
 
 INDIC_SCRIPT_RANGES: tuple[tuple[str, int, int], ...] = (
     ("arabic", 0x0600, 0x077F),
+    ("arabic", 0x08A0, 0x08FF),
+    ("arabic", 0xFB50, 0xFDFF),
+    ("arabic", 0xFE70, 0xFEFF),
     ("devanagari", 0x0900, 0x097F),
+    ("devanagari", 0x1CD0, 0x1CFF),
+    ("devanagari", 0xA8E0, 0xA8FF),
     ("bengali", 0x0980, 0x09FF),
     ("gurmukhi", 0x0A00, 0x0A7F),
     ("gujarati", 0x0A80, 0x0AFF),
@@ -20,6 +25,8 @@ INDIC_SCRIPT_RANGES: tuple[tuple[str, int, int], ...] = (
 
 SCRIPT_RANGES: tuple[tuple[str, int, int], ...] = (
     ("latin", 0x0041, 0x024F),
+    ("latin", 0x02B0, 0x02FF),
+    ("latin", 0x1D00, 0x1DBF),
     ("latin", 0x1E00, 0x1EFF),
     ("greek", 0x0370, 0x03FF),
     ("cyrillic", 0x0400, 0x04FF),

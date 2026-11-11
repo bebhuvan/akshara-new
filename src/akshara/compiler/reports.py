@@ -410,11 +410,6 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
     rubric = ctx["rubric"]
     sha = envelope.get("source_pdf_sha256") or book.source_pdf_sha256 or "not recorded"
     src_name = Path(book.source_pdf).name if book.source_pdf else "archival scan PDF"
-    ia_line = (
-        f"- **Public Internet Archive Scan**: [`{book.archive_id}`](https://archive.org/details/{book.archive_id})\n"
-        if book.archive_id
-        else ""
-    )
     models_desc = ", ".join(f"`{m}` ({cnt} pp.)" for m, cnt in sorted(ctx["model_page_counts"].items())) or "recorded in BlockIR"
 
     by_cat = Counter(str(it.get("category") or it.get("code") or "review") for it in ctx["review_items"])

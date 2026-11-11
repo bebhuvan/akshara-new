@@ -206,10 +206,11 @@ def _build_section_xhtml(sec: dict[str, Any], lang: str) -> tuple[str, list[tupl
         elif k == "toc_entry":
             parts.append(f'<p class="toc-line">{_resolve_epub_notes(node["tagged_text"], sec_pages, seen_pages)}</p>')
         elif k == "figure":
+            placeholder_txt = node.get("placeholder_label") or f"[{node['alt_text']}]"
             img_el = (
                 f'<img src="../{html.escape(node["image_src"])}" alt="{html.escape(node["alt_text"])}"/>'
                 if node.get("image_src")
-                else f'<p class="plate-note">[{html.escape(node["alt_text"])}]</p>'
+                else f'<p class="plate-note">{html.escape(str(placeholder_txt))}</p>'
             )
             cap_el = (
                 f'<figcaption>{_resolve_epub_notes(node["caption_tagged"], sec_pages, seen_pages)}</figcaption>'
@@ -225,7 +226,14 @@ def _build_section_xhtml(sec: dict[str, Any], lang: str) -> tuple[str, list[tupl
         for fn in sec["footnotes"]:
             nid = html.escape(fn["note_id"])
             lbl = html.escape(fn["label"])
-            lead = f'<a href="#ref-{nid}">{lbl}.</a>' if fn.get("linked_from_block_id") else f"<strong>{lbl}.</strong>"
+            fol_esc = html.escape(str(fn.get("printed_folio") or fn.get("page_number") or ""))
+            if fn.get("linked_from_block_id"):
+                lead = f'<a href="#ref-{nid}">{lbl}.</a>'
+            elif fn.get("is_unlinked"):
+                lbl_prefix = f"{lbl} · " if fn["label"] not in {"Unmarked", "Note"} else ""
+                lead = f"<strong>{lbl_prefix}[Unlinked note, p. {fol_esc}]</strong>"
+            else:
+                lead = f"<strong>{lbl}.</strong>"
             parts.append(
                 f'<aside id="{nid}" epub:type="footnote">'
                 f'<p>{lead} {_resolve_epub_notes(fn["tagged_text"], sec_pages, seen_pages)}</p>'

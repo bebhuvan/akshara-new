@@ -23,7 +23,7 @@ witness_numeric_diff = true
 # Parliamentary / Royal Commission verbatim appendices often trigger Gemini RECITATION
 recitation_retry_prompt = "recitation_retry"
 secondary_fallback_provider = "gemini"
-secondary_fallback_model = "gemini-3-flash-preview"
+secondary_fallback_model = "gemini-3.6-flash"
 recitation_fallback_provider = "qwen_cloud"
 recitation_fallback_model = "qwen3.7-flash"
 

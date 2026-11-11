@@ -109,7 +109,7 @@ def build_static_proofing_site(
     should_bundle_webp = (not bool(book.archive_id)) if export_webp_scans is None else bool(export_webp_scans)
 
     available_scans: dict[int, str] = {}
-    resolved_pdf = Path(source_pdf_path) if source_pdf_path else (Path(book.source_pdf) if book.source_pdf else None)
+    resolved_pdf = book.resolve_source_pdf_path(source_pdf_path, paths=repo)
     if should_bundle_webp:
         if resolved_pdf and resolved_pdf.is_file():
             exported = export_scans_webp(resolved_pdf, scans_dir, dpi=140, quality=76)

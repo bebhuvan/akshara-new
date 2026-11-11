@@ -443,7 +443,7 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
                 (str(ext.get("primary_provider") or "gemini"), str(ext.get("primary_model") or "gemini-3.8-flash")),
                 (
                     str(ext.get("secondary_fallback_provider") or "gemini"),
-                    str(ext.get("secondary_fallback_model") or "gemini-3-flash-preview"),
+                    str(ext.get("secondary_fallback_model") or "gemini-3.6-flash"),
                 ),
                 (
                     str(ext.get("recitation_fallback_provider") or "qwen_cloud"),

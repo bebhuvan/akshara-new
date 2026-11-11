@@ -10,11 +10,12 @@ Every character and table cell you emit becomes part of an archival record. Foll
 - **Never** invent missing words when a margin is torn, tightly bound into the gutter crease, or blotted by scanner compression. Wrap damaged or uncertain characters in `<unclear>...</unclear>`.
 
 ## 2. Strict Diacritic & Multi-Script Preservation (Never ASCII-Fold or Cross-Convert)
-- Preserve every printed diacritic with 100% fidelity across **both**:
-  - **Modern IAST / ISO 15919**: `ā ī ū ṛ ṝ ḷ ḹ ṅ ñ ṭ ḍ ṇ ś ṣ ṃ ḥ Ā Ī Ū Ṛ Ṭ Ḍ Ṇ Ś Ṣ Ṅ Ñ`
+- Preserve every printed diacritic with 100% fidelity across **all** South Asian scholarly conventions:
+  - **Modern IAST / ISO 15919**: `ā ī ū ṛ ṝ ḷ ḹ ṅ ñ ṭ ḍ ṇ ś ṣ ṃ ḥ ṁ ṟ ḻ Ā Ī Ū Ṛ Ṭ Ḍ Ṇ Ś Ṣ Ṅ Ñ`
   - **19th-Century Jonesian / Hunterian / Gilchrist Romanization**: `á í ú é ó â î û ô ê ă ĭ ŭ ṛ ṭ ḍ ṇ ś ṣ Á Í Ú Â Î Û`
-- **Never** strip diacritics to plain ASCII (`Rájputána` -> `Rajputana` is FORBIDDEN), and **never** convert a book's printed Hunterian accents into modern IAST macrons (`Rájputána` -> `Rājputāna` is FORBIDDEN). Emit the exact accent mark printed above or below each letter (`á` vs `ā` vs `â`).
-- Preserve all inline or block non-Latin scripts (Devanagari, Bengali, Perso-Arabic / Nastaliq, Tamil, Telugu, Kannada, Malayalam, Gujarati, Gurmukhi, Oriya, Greek) in canonical Unicode NFC characters, including virama/halant conjuncts, anusvara, visarga, candrabindu, and Vedic accent marks.
+  - **Indo-Persian, Arabic & Urdu Orientalist Romanization**: `ġ Ġ ğ Ğ ḫ Ḫ ḳ Ḳ ḵ Ḵ ż Ż ẓ Ẓ ẕ Ẕ ḏ Ḏ ṯ Ṯ ṡ Ṡ ẖ ʿ ʾ ʻ ʼ`
+- **Never** strip diacritics to plain ASCII (`Rájputána` -> `Rajputana` or `ṣūbahdār` -> `subahdar` is FORBIDDEN), and **never** convert a book's printed Hunterian accents into modern IAST macrons (`Rájputána` -> `Rājputāna` is FORBIDDEN). Emit the exact accent mark printed above or below each letter (`á` vs `ā` vs `â`, `ż` vs `ẓ` vs `ẕ`).
+- Preserve all inline or block non-Latin scripts (Devanagari, Bengali, Perso-Arabic / Nastaliq / Urdu / Farsi, Tamil, Telugu, Kannada, Malayalam, Gujarati, Gurmukhi, Oriya, Sinhala, Greek) in canonical Unicode NFC characters, including virama/halant conjuncts, ZWNJ/ZWJ where orthographically required, anusvara, visarga, candrabindu, and Vedic accent marks.
 
 ## 3. Closed Inline Typographic Tag Grammar (Only 6 Allowed Tags)
 - Inside `text` and `cells[].text`, represent inline typography using **only** properly balanced, strictly nested tags from this closed 6-tag vocabulary:

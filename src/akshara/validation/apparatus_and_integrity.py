@@ -6,7 +6,7 @@ import re
 from typing import Any
 
 from akshara.core.tags import extract_inline_markers
-from akshara.extraction.normalize import upgrade_colonial_table_blocks
+from akshara.extraction.normalize import split_note_label_markers, upgrade_colonial_table_blocks
 from akshara.validation import ReviewItem
 from akshara.validation.tables import detect_horizontal_spread_page_pairs
 
@@ -160,11 +160,16 @@ def validate_apparatus_and_integrity(
                             prev_was_footnote = True
                 elif btype not in {"running_header", "folio", "scanner_residue", "noise"}:
                     prev_non_trivial_type = str(btype)
-                    prev_was_footnote = False
+                    if btype != "table_row":
+                        prev_was_footnote = False
 
         all_callouts = prose_callouts + table_callouts
         distinct_callouts = list(dict.fromkeys(all_callouts))
-        note_labels = [str(n.get("note_label")) for n in labelled_footnotes]
+        note_labels = [
+            m
+            for n in labelled_footnotes
+            for m in (split_note_label_markers(str(n.get("note_label"))) or (str(n.get("note_label")),))
+        ]
         distinct_note_labels = list(dict.fromkeys(note_labels))
 
         # 1-to-1 single unclaimed inline callout + single unlabelled footnote on the same page

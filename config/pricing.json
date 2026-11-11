@@ -121,10 +121,25 @@
       }
     ]
   },
+  "qwen_cloud/qwen3-vl-plus": {
+    "input_per_million": 0.28,
+    "output_per_million": 1.68,
+    "thoughts_per_million": 1.68
+  },
+  "qwen_cloud/qwen3.5-flash": {
+    "input_per_million": 0.1,
+    "output_per_million": 0.4,
+    "thoughts_per_million": 0.4
+  },
   "qwen_cloud/qwen3.5-plus": {
     "input_per_million": 0.26,
     "output_per_million": 1.56,
     "thoughts_per_million": 1.56
+  },
+  "qwen_cloud/qwen3.6-flash": {
+    "input_per_million": 0.15,
+    "output_per_million": 0.6,
+    "thoughts_per_million": 0.6
   },
   "qwen_cloud/qwen3.7-flash": {
     "input_per_million": 0.2,

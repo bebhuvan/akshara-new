@@ -245,10 +245,11 @@ def _render_section_html(
         elif kind == "toc_entry":
             body_parts.append(f'<p class="printed-toc-line">{_resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id)}</p>')
         elif kind == "figure":
+            placeholder_txt = node.get("placeholder_label") or f"[Plate on p. {node['printed_folio']}: {node['alt_text']}]"
             img_html = (
                 f'<img src="../{html.escape(node["image_src"])}" alt="{html.escape(node["alt_text"])}" loading="lazy">'
                 if node.get("image_src")
-                else f'<div class="figure-placeholder">[Plate on p. {html.escape(str(node["printed_folio"]))}: {html.escape(node["alt_text"])}]</div>'
+                else f'<div class="figure-placeholder">{html.escape(str(placeholder_txt))}</div>'
             )
             cap_html = (
                 f'<figcaption>{_resolve_note_links_html(node["caption_tagged"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id)}</figcaption>'
@@ -265,11 +266,14 @@ def _render_section_html(
         for fn in sec["footnotes"]:
             nid = html.escape(fn["note_id"])
             lbl = html.escape(fn["label"])
-            back_html = (
-                f'<a class="fn-backlink" href="#ref-{nid}" aria-label="Return to text">{lbl}.</a>'
-                if fn.get("linked_from_block_id")
-                else f'<strong class="fn-backlink">{lbl}.</strong>'
-            )
+            fol_esc = html.escape(str(fn.get("printed_folio") or fn.get("page_number") or ""))
+            if fn.get("linked_from_block_id"):
+                back_html = f'<a class="fn-backlink" href="#ref-{nid}" aria-label="Return to text">{lbl}.</a>'
+            elif fn.get("is_unlinked"):
+                lbl_prefix = f"{lbl} · " if fn["label"] not in {"Unmarked", "Note"} else ""
+                back_html = f'<strong class="fn-backlink fn-unlinked">{lbl_prefix}[Unlinked note, p. {fol_esc}]</strong>'
+            else:
+                back_html = f'<strong class="fn-backlink">{lbl}.</strong>'
             fn_items.append(
                 f'<li id="{nid}" class="apparatus-item" role="doc-endnote">'
                 f'{back_html} '
@@ -413,10 +417,11 @@ def _render_hugo_section(ast_doc: dict[str, Any], sec: dict[str, Any], *, weight
             lines.append(f"- {_md_notes(node['tagged_text'])}")
         elif k == "figure":
             cap = node.get("caption_plain") or node["alt_text"]
+            placeholder_txt = node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {cap}]"
             if node.get("image_src"):
                 lines.append(f"\n![{cap}](../{node['image_src']})\n")
             else:
-                lines.append(f"\n*[Illustration on p. {node['printed_folio']}: {cap}]*\n")
+                lines.append(f"\n*{placeholder_txt}*\n")
         elif k == "table":
             lines.append(_table_to_markdown(node))
         elif k == "missing_page_banner":
@@ -424,7 +429,12 @@ def _render_hugo_section(ast_doc: dict[str, Any], sec: dict[str, Any], *, weight
     if sec.get("footnotes"):
         lines.append("\n### Notes\n")
         for fn in sec["footnotes"]:
-            lines.append(f"[^{fn['note_id']}]: ({fn['label']}) {_md_notes(fn['tagged_text'])}")
+            fol = fn.get("printed_folio") or fn.get("page_number") or ""
+            if fn.get("is_unlinked"):
+                lbl_prefix = f"({fn['label']}) " if fn["label"] not in {"Unmarked", "Note"} else ""
+                lines.append(f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}] {_md_notes(fn['tagged_text'])}")
+            else:
+                lines.append(f"[^{fn['note_id']}]: ({fn['label']}) {_md_notes(fn['tagged_text'])}")
         lines.append("")
     return "\n".join(lines)
 
@@ -655,6 +665,15 @@ body.editorial-shell {
 .archival-plate { margin: 2.5rem 0; max-width: 65ch; }
 .archival-plate img { max-width: 100%; height: auto; display: block; border: 1px solid var(--rule-hairline); }
 .archival-plate figcaption { font-size: 0.92rem; color: var(--ink-secondary); margin-top: 0.6rem; }
+.figure-placeholder {
+  padding: 0.9rem 1.15rem;
+  border: 1px dashed var(--rule-hairline);
+  background: rgba(23, 21, 19, 0.025);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+.fn-unlinked { color: var(--accent-burgundy); font-family: var(--font-sans); font-size: 0.84rem; }
 
 .missing-page-alert {
   padding: 1rem 1.25rem;

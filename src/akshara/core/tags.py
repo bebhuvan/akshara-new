@@ -279,12 +279,21 @@ def render_tagged_to_markdown(tagged_text: str) -> str:
 
 
 def extract_inline_markers(tagged_text: str) -> list[str]:
-    """Extract footnote callout markers wrapped in <sup>...</sup> inside a block."""
-    _, _, spans = parse_tagged_text(tagged_text)
+    """Extract footnote callout markers wrapped in <sup>...</sup> inside a block,
+    excluding mathematical vulgar fraction numerators (`43<sup>4</sup>⁄₁₀`) and numeric ordinals (`2<sup>d</sup>`).
+    """
+    _, plain_text, spans = parse_tagged_text(tagged_text)
     markers: list[str] = []
     for span in spans:
         if span.style == "superscript":
             cleaned = span.text.strip().strip("()[]")
-            if cleaned:
-                markers.append(cleaned)
+            if not cleaned:
+                continue
+            after = plain_text[span.end :].lstrip(" ")
+            if after.startswith(("/", "\u2044", "\u2215")):
+                continue
+            before = plain_text[: span.start]
+            if cleaned.lower() in {"st", "nd", "rd", "th", "d"} and before and before[-1].isdigit():
+                continue
+            markers.append(cleaned)
     return markers

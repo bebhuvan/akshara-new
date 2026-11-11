@@ -6,7 +6,7 @@ import re
 from typing import Any
 
 from akshara.core.hashes import nfc_text
-from akshara.core.tags import parse_tagged_text
+from akshara.core.tags import extract_inline_markers, parse_tagged_text
 
 LIBRARY_RESIDUE_RE = re.compile(
     r"(?:cornell\s+university\s+library|digitized\s+by\s+(?:google|microsoft| the\s+internet\s+archive)|"
@@ -46,6 +46,46 @@ _LEADER_PAIR_ROW_RE = re.compile(
 _CELL_LEADING_STAR_NUM_RE = re.compile(r"^(\s*)([*†‡§‖¶]+)(\s*\d)", re.MULTILINE)
 _INLINE_SCANLINE_MARKER_RE = re.compile(r"(?<!\n)[ \t]*\[L\d{1,3}\][ \t]*")
 _LEADING_SCANLINE_MARKER_RE = re.compile(r"(?m)^[ \t]*\[L\d{1,3}\][ \t]*")
+_TYPO_FN_SYMBOLS = frozenset({"*", "**", "†", "††", "‡", "§", "‖", "¶"})
+_LEADING_PLAIN_SYMBOL_RE = re.compile(r"^\s*([*†‡§‖¶]{1,2})\s+\S")
+_ELLIPSIS_STARS_RE = re.compile(r"\*\s*\*")
+
+
+def split_note_label_markers(note_label: str | None) -> tuple[str, ...]:
+    """Expand a single or consolidated footnote `note_label` (e.g. `'*, †, ‡'` or `'(1)'`) into bare markers."""
+    if note_label is None:
+        return ()
+    raw = nfc_text(str(note_label)).strip()
+    if not raw:
+        return ()
+    if "," in raw:
+        parts = [p.strip().strip("()[]").rstrip(".") for p in raw.split(",") if p.strip()]
+        if len(parts) >= 2 and all(
+            p in _TYPO_FN_SYMBOLS or (p.isdigit() and len(p) <= 3) or (len(p) == 1 and p.isalpha())
+            for p in parts
+        ):
+            return tuple(dict.fromkeys(parts))
+    cleaned = raw.strip("()[]").rstrip(".")
+    return (cleaned,) if cleaned else ()
+
+
+def canonicalize_footnote_label(note_label: str | None, plain_text: str) -> str | None:
+    """Ensure a footnote's `note_label` respects an explicit leading typographic symbol (`* `, `† `) in its own text."""
+    txt = (plain_text or "").strip()
+    if not txt.startswith("*;"):
+        m_sym = _LEADING_PLAIN_SYMBOL_RE.match(txt)
+        if m_sym:
+            lead_sym = m_sym.group(1)
+            markers = split_note_label_markers(note_label)
+            if not markers:
+                return lead_sym
+            # Keep consolidated multi-symbol labels (`"*, †, ‡"`), but fix legacy first-word mislabels (`"See"` on `"† See p. 74"`)
+            if len(markers) == 1 and markers[0] != lead_sym and not markers[0].isdigit():
+                return lead_sym
+    if note_label is None:
+        return None
+    clean = nfc_text(str(note_label)).strip().rstrip(".")
+    return clean or None
 
 
 def strip_scanline_markers(text: str) -> str:
@@ -321,7 +361,178 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
                 }
         idx = end
 
-    return out
+    return _upgrade_page_footnote_apparatus(out)
+
+
+def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Canonicalize leading typographic `note_label`s and wrap cap-height symbol callouts (`districts,*`,
+    `18,770,551*`, `tervals, †`) in `<sup>...</sup>` strictly when attested by an unclaimed footnote on the same page.
+    """
+    if not blocks:
+        return blocks
+
+    upgraded = list(blocks)
+    by_page_indices: dict[int, list[int]] = {}
+    for i, blk in enumerate(upgraded):
+        pnum = int(blk.get("page_number") or 1)
+        if blk.get("type") == "footnote" and not blk.get("continues_from_prev"):
+            canon_lbl = canonicalize_footnote_label(blk.get("note_label"), str(blk.get("plain_text") or ""))
+            if canon_lbl != blk.get("note_label"):
+                upgraded[i] = {**blk, "note_label": canon_lbl}
+        by_page_indices.setdefault(pnum, []).append(i)
+
+    carrier_types = {"body", "heading", "blockquote", "verse", "table_row", "caption"}
+    for pnum, indices in by_page_indices.items():
+        attested_symbols: list[str] = []
+        existing_prose_sups: set[str] = set()
+        for i in indices:
+            blk = upgraded[i]
+            bt = blk.get("type")
+            if bt == "footnote" and not blk.get("continues_from_prev"):
+                for m in split_note_label_markers(blk.get("note_label")):
+                    if m in _TYPO_FN_SYMBOLS and m not in attested_symbols:
+                        attested_symbols.append(m)
+            elif bt in carrier_types and bt != "table_row":
+                for m in extract_inline_markers(str(blk.get("tagged_text") or "")):
+                    existing_prose_sups.add(m)
+
+        if not attested_symbols:
+            continue
+
+        prose_needed = [s for s in attested_symbols if s not in existing_prose_sups]
+        for i in indices:
+            blk = upgraded[i]
+            bt = blk.get("type")
+            if bt not in carrier_types:
+                continue
+            if bt == "table_row":
+                cells = blk.get("cells") or []
+                if cells:
+                    cell_changed = False
+                    new_cells: list[dict[str, Any]] = []
+                    for c in cells:
+                        ct = str(c.get("text") or "")
+                        wrapped_ct, n_hits = _wrap_bare_symbols_in_tagged(ct, attested_symbols, max_per_symbol=4)
+                        if n_hits > 0:
+                            ct_n, cp_n, _ = parse_tagged_text(wrapped_ct)
+                            new_cells.append({**c, "text": ct_n, "plain_text": cp_n})
+                            cell_changed = True
+                        else:
+                            new_cells.append(c)
+                    if cell_changed:
+                        joined = " | ".join(c["text"] for c in new_cells)
+                        ct_j, cp_j, sp_j = parse_tagged_text(joined)
+                        upgraded[i] = {
+                            **blk,
+                            "tagged_text": ct_j,
+                            "plain_text": cp_j,
+                            "style_spans": [s.to_dict() for s in sp_j],
+                            "cells": new_cells,
+                        }
+                else:
+                    tagged_tr = str(blk.get("tagged_text") or "")
+                    wrapped_tr, n_hits = _wrap_bare_symbols_in_tagged(tagged_tr, attested_symbols, max_per_symbol=6)
+                    if n_hits > 0:
+                        ct_j, cp_j, sp_j = parse_tagged_text(wrapped_tr)
+                        upgraded[i] = {
+                            **blk,
+                            "tagged_text": ct_j,
+                            "plain_text": cp_j,
+                            "style_spans": [s.to_dict() for s in sp_j],
+                        }
+            elif prose_needed:
+                tagged = str(blk.get("tagged_text") or "")
+                wrapped_t, claimed_syms = _wrap_bare_symbols_in_prose(tagged, prose_needed)
+                if claimed_syms:
+                    ct_n, cp_n, sp_n = parse_tagged_text(wrapped_t)
+                    upgraded[i] = {
+                        **blk,
+                        "tagged_text": ct_n,
+                        "plain_text": cp_n,
+                        "style_spans": [s.to_dict() for s in sp_n],
+                    }
+                    prose_needed = [s for s in prose_needed if s not in claimed_syms]
+
+    return upgraded
+
+
+def _wrap_bare_symbols_in_prose(tagged: str, symbols: list[str]) -> tuple[str, set[str]]:
+    claimed: set[str] = set()
+    cur = tagged
+    for sym in symbols:
+        if sym not in cur:
+            continue
+        cur, hits = _wrap_bare_symbols_in_tagged(cur, [sym], max_per_symbol=1)
+        if hits > 0:
+            claimed.add(sym)
+    return cur, claimed
+
+
+def _wrap_bare_symbols_in_tagged(tagged: str, symbols: list[str], *, max_per_symbol: int = 1) -> tuple[str, int]:
+    total_hits = 0
+    cur = tagged
+    for sym in symbols:
+        if sym not in cur:
+            continue
+        esc = re.escape(sym)
+        if sym in {"*", "**"}:
+            # Never touch spaced/repeated asterisk ellipses (`* * *` guarded per-line below)
+            pat = re.compile(
+                rf"(?:(?<=[A-Za-z0-9.,;:!?)”\"’\]>])(\s*)({esc})(?=$|[\s.,;:!?)”\"’\]—–\-<|])"
+                rf"|^(\s*)({esc})(?=\s+(?:<[ib]>\s*)?[A-Z0-9“\"'(\[]))"
+            )
+        elif sym in {"§", "¶"}:
+            # Never wrap section/paragraph citations (`§ 4`, `¶ 12`)
+            pat = re.compile(
+                rf"(?:(?<=[A-Za-z0-9.,;:!?)”\"’\]>])(\s*)({esc})(?!(?:\s*\d))(?=$|[\s.,;:!?)”\"’\]—–\-<|])"
+                rf"|^(\s*)({esc})(?!(?:\s*\d))(?=\s+(?:<[ib]>\s*)?[A-Z0-9“\"'(\[]))"
+            )
+        else:
+            pat = re.compile(
+                rf"(?:(?<=[A-Za-z0-9.,;:!?)”\"’\]>])(\s*)({esc})(?=$|[\s.,;:!?)”\"’\]—–\-<|])"
+                rf"|^(\s*)({esc})(?=\s+(?:<[ib]>\s*)?[A-Z0-9“\"'(\[]))"
+            )
+
+        chunks = re.split(r"(<sup>.*?</sup>)", cur, flags=re.S)
+        sym_hits = 0
+        out_chunks: list[str] = []
+        for idx_c, chunk in enumerate(chunks):
+            if idx_c % 2 == 1 or sym_hits >= max_per_symbol or sym not in chunk:
+                out_chunks.append(chunk)
+                continue
+            if sym in {"*", "**"} and _ELLIPSIS_STARS_RE.search(chunk):
+                # Split by lines so an ellipsis on line 1 (`cattle * * * *`) does not block `farmer.*` on line 2
+                lines = chunk.split("\n")
+                new_lines: list[str] = []
+                for ln in lines:
+                    if sym_hits < max_per_symbol and sym in ln and not _ELLIPSIS_STARS_RE.search(ln):
+                        ln, n_sub = _sub_callout_pattern(pat, ln, sym, max_per_symbol - sym_hits)
+                        sym_hits += n_sub
+                    new_lines.append(ln)
+                out_chunks.append("\n".join(new_lines))
+            else:
+                new_chunk, n_sub = _sub_callout_pattern(pat, chunk, sym, max_per_symbol - sym_hits)
+                sym_hits += n_sub
+                out_chunks.append(new_chunk)
+        cur = "".join(out_chunks)
+        total_hits += sym_hits
+    return cur, total_hits
+
+
+def _sub_callout_pattern(pat: re.Pattern[str], text: str, sym: str, limit: int) -> tuple[str, int]:
+    used = 0
+
+    def _repl(m: re.Match[str]) -> str:
+        nonlocal used
+        if used >= limit:
+            return m.group(0)
+        used += 1
+        if m.group(2) is not None:
+            return f"{m.group(1)}<sup>{m.group(2)}</sup>"
+        return f"{m.group(3)}<sup>{m.group(4)}</sup>"
+
+    new_text = pat.sub(_repl, text)
+    return new_text, used
 
 
 def _mk_cell(tagged_str: str) -> dict[str, Any]:
@@ -413,7 +624,7 @@ def normalize_wire_page(
         note_label = raw.get("note_label")
         if btype == "footnote":
             if note_label is not None:
-                note_label = nfc_text(str(note_label)).strip().rstrip(".") or None
+                note_label = canonicalize_footnote_label(str(note_label), plain_text)
             elif not raw.get("continues_from_prev", False):
                 m = LEADING_NOTE_MARKER_RE.match(canonical_tagged)
                 if m:

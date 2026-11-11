@@ -26,7 +26,11 @@ from akshara.core.paths import RepoPaths
 from akshara.core.schema import validate_data
 from akshara.core.tags import extract_inline_markers, parse_tagged_text
 from akshara.extraction.line_wraps import merge_hyphenated_tagged_pair, resolve_book_line_wraps
-from akshara.extraction.normalize import solve_monotonic_folios, upgrade_colonial_table_blocks
+from akshara.extraction.normalize import (
+    solve_monotonic_folios,
+    split_note_label_markers,
+    upgrade_colonial_table_blocks,
+)
 from akshara.proofing.corrections import (
     apply_book_corrections,
     load_book_corrections,
@@ -44,7 +48,6 @@ from akshara.validation.tables import (
     group_table_blocks,
     is_horizontal_spread_pair,
     merge_horizontal_spread_groups,
-    normalize_table_header_colspans,
     parse_colonial_number,
 )
 
@@ -70,11 +73,70 @@ LEADING_MARKER_STRIP_RE = re.compile(
 )
 
 INLINE_CALLOUT_SUP_RE = re.compile(
-    r"<sup>\s*[\(\[]?\s*([*†‡§‖¶]+|\d+|[a-zA-Z])\s*[\)\]]?\s*</sup>"
+    r"<sup>\s*[\(\[]?\s*([*†‡§‖¶]+|\d+|[a-zA-Z])\s*[\)\]]?\s*</sup>(?!\s*[/\u2044\u2215])"
 )
 
 _TOC_DITTO_RE = re.compile(r'^\s*(?:[„"”\'\u201c\u201d\u201e]+|do\.?)\s+(.+)$', re.IGNORECASE)
 _APPENDIX_CODE_RE = re.compile(r"^\s*APPENDIX\s+([A-Z0-9]+)\b", re.IGNORECASE)
+_ILLUS_WRAPPER_RE = re.compile(r"^\s*\[\s*illustration(?:\s*:\s*([^\]]*))?\s*\]\s*", re.IGNORECASE)
+_DECORATIVE_ORNAMENT_RE = re.compile(
+    r"^\s*(?:decorative\s+(?:line|rule|divider|curly\s+brace|bracket|ornament|border|flourish)|printer'?s?\s+ornament)\b",
+    re.IGNORECASE,
+)
+
+
+def _clean_illustration_title(raw_text: str) -> str:
+    txt = (raw_text or "").strip()
+    m = _ILLUS_WRAPPER_RE.match(txt)
+    if m:
+        inner = (m.group(1) or "").strip()
+        rest = txt[m.end() :].strip()
+        txt = f"{inner} — {rest}".strip(" —") if (inner and rest) else (inner or rest)
+    lines = [ln.strip() for ln in txt.splitlines() if ln.strip()]
+    return re.sub(r"\s+", " ", " · ".join(lines)).strip()
+
+
+def _is_decorative_printer_ornament(
+    blk: dict[str, Any],
+    *,
+    page_number: int,
+    page_count: int,
+    has_adjacent_caption: bool,
+) -> bool:
+    bbox = blk.get("bbox") or [0, 0, 1000, 1000]
+    cleaned = _clean_illustration_title(str(blk.get("plain_text") or ""))
+    if _DECORATIVE_ORNAMENT_RE.match(cleaned):
+        return True
+    # Outer leather cover / flyleaf full-page `[0, 0, 1000, 1000]` scan artifact with no title/caption
+    if bbox == [0, 0, 1000, 1000] and not cleaned and not has_adjacent_caption:
+        if page_number <= 2 or page_number >= max(1, page_count - 1):
+            return True
+    bw = abs(int(bbox[2]) - int(bbox[0]))
+    bh = abs(int(bbox[3]) - int(bbox[1]))
+    area = bw * bh
+    if not has_adjacent_caption and area < 9000 and (bh <= 55 or bw <= 55):
+        if not re.search(r"\b(?:plate|map|fig\.?|figure|plan|seal|coin|inscription|portrait)\b", cleaned, re.I):
+            return True
+    return False
+
+
+def _format_figure_placeholder(title: str, folio_label: str, page_number: int) -> str:
+    low = title.lower()
+    if re.search(r"\b(?:map|plan\s+of|route)\b", low):
+        kind_word = "Map"
+    elif re.search(r"\b(?:plate|portrait)\b", low):
+        kind_word = "Plate"
+    else:
+        kind_word = "Illustration"
+
+    loc = (
+        f"p. {folio_label}, scan leaf {page_number}"
+        if str(folio_label) != str(page_number)
+        else f"scan p. {page_number}"
+    )
+    if title:
+        return f"[{kind_word}: {title} ({loc})]"
+    return f"[{kind_word} ({loc})]"
 
 
 def build_book_ast(
@@ -339,17 +401,37 @@ def build_book_ast(
                             "plain_text": blk["plain_text"],
                         }
                     )
+                elif btype == "caption" and b_idx + 1 < len(p_blocks) and p_blocks[b_idx + 1]["type"] == "illustration":
+                    # Defer above-plate caption so the immediately following `illustration` block consumes it
+                    continue
                 elif btype == "illustration":
                     _flush_paragraph()
+                    adj_cap_blk: dict[str, Any] | None = None
+                    if b_idx + 1 < len(p_blocks) and p_blocks[b_idx + 1]["type"] == "caption":
+                        adj_cap_blk = p_blocks[b_idx + 1]
+                    elif (
+                        b_idx > 0
+                        and p_blocks[b_idx - 1]["type"] == "caption"
+                        and p_blocks[b_idx - 1]["block_id"] not in consumed_caption_ids
+                    ):
+                        adj_cap_blk = p_blocks[b_idx - 1]
+
+                    if _is_decorative_printer_ornament(
+                        blk,
+                        page_number=pnum,
+                        page_count=page_count,
+                        has_adjacent_caption=adj_cap_blk is not None,
+                    ):
+                        continue
+
                     figure_counter += 1
                     fig_id = f"fig-{figure_counter:03d}"
                     caption_tagged: str | None = None
                     caption_plain: str | None = None
-                    if b_idx + 1 < len(p_blocks) and p_blocks[b_idx + 1]["type"] == "caption":
-                        cap_blk = p_blocks[b_idx + 1]
-                        consumed_caption_ids.add(cap_blk["block_id"])
+                    if adj_cap_blk is not None:
+                        consumed_caption_ids.add(adj_cap_blk["block_id"])
                         caption_tagged = _attach_inline_note_refs(
-                            cap_blk,
+                            adj_cap_blk,
                             footnotes_list=global_footnotes,
                             note_id_by_block_id=global_note_id_by_block_id,
                             cont_map=cont_map,
@@ -357,7 +439,15 @@ def build_book_ast(
                             occ_by_nid=occ_by_temp_nid,
                             claimed_order=section_claimed_temp_nids,
                         )
-                        caption_plain = cap_blk["plain_text"]
+                        caption_plain = _clean_illustration_title(adj_cap_blk["plain_text"])
+
+                    cleaned_illus_title = _clean_illustration_title(blk["plain_text"])
+                    combined_title = caption_plain or cleaned_illus_title
+                    if caption_plain and cleaned_illus_title and cleaned_illus_title.lower() not in caption_plain.lower():
+                        if re.search(r"\b(?:plate|fig\.?|map)\b", cleaned_illus_title, re.I) and not re.search(
+                            r"\b(?:plate|fig\.?|map)\b", caption_plain, re.I
+                        ):
+                            combined_title = f"{cleaned_illus_title} — {caption_plain}"
 
                     image_rel_path: str | None = None
                     if source_pdf_path and figures_out_dir and blk.get("bbox") != [0, 0, 1000, 1000]:
@@ -375,13 +465,20 @@ def build_book_ast(
                         except Exception:
                             image_rel_path = None
 
+                    placeholder_label = _format_figure_placeholder(combined_title, folio_label, pnum)
+                    alt_text = combined_title or f"Illustration on p. {folio_label} (scan leaf {pnum})"
+                    if image_rel_path and caption_tagged is None and cleaned_illus_title:
+                        caption_plain = cleaned_illus_title
+                        caption_tagged, _, _ = parse_tagged_text(cleaned_illus_title)
+
                     fig_node = {
                         "kind": "figure",
                         "figure_id": fig_id,
                         "block_id": bid,
                         "page_number": pnum,
                         "printed_folio": folio_label,
-                        "alt_text": blk["plain_text"] or caption_plain or f"Illustration on p. {folio_label}",
+                        "alt_text": alt_text,
+                        "placeholder_label": placeholder_label,
                         "caption_tagged": caption_tagged,
                         "caption_plain": caption_plain,
                         "image_src": image_rel_path,
@@ -548,7 +645,8 @@ def _resolve_section_specs(
             idx += 1
             continue
         pnum = int(blk["page_number"])
-        title = blk["plain_text"].replace("\n", " ").strip()
+        _, title, _ = parse_tagged_text(re.sub(r"<sup>.*?</sup>", "", str(blk.get("tagged_text") or "")))
+        title = title.replace("\n", " ").strip()
         if not title or NON_SECTION_SALUTATION_RE.match(title):
             idx += 1
             continue
@@ -559,7 +657,8 @@ def _resolve_section_specs(
                 if idx + 1 < len(clean_blocks):
                     nxt = clean_blocks[idx + 1]
                     if nxt.get("type") == "heading" and int(nxt["page_number"]) == pnum:
-                        sub = nxt["plain_text"].replace("\n", " ").strip()
+                        _, sub, _ = parse_tagged_text(re.sub(r"<sup>.*?</sup>", "", str(nxt.get("tagged_text") or "")))
+                        sub = sub.replace("\n", " ").strip()
                         if sub and not CHAPTER_HEAD_RE.match(sub) and not NON_SECTION_SALUTATION_RE.match(sub):
                             title = f"{title.rstrip('.')}: {sub}"
             kind = _infer_section_kind(title, pnum)
@@ -580,10 +679,15 @@ def _resolve_toc_anchored_specs(
     folio_by_page: dict[int, str],
     page_count: int,
 ) -> list[dict[str, Any]] | None:
-    """When the volume prints a `CONTENTS` table (`toc_entry` blocks), anchor section starts
-    deterministically to those exact folio/heading landmarks so internal subheadings never pollute the TOC.
+    """When the volume prints a sequential frontmatter `CONTENTS` table (`toc_entry` blocks), anchor section
+    starts deterministically to major structural landmarks without slicing analytic topic indexes into fragments.
     """
-    toc_blocks = [(i, b) for i, b in enumerate(clean_blocks) if b.get("type") == "toc_entry"]
+    max_front_toc_page = max(35, int(page_count * 0.25))
+    toc_blocks = [
+        (i, b)
+        for i, b in enumerate(clean_blocks)
+        if b.get("type") == "toc_entry" and int(b["page_number"]) <= max_front_toc_page
+    ]
     if len(toc_blocks) < 2:
         return None
 
@@ -594,9 +698,10 @@ def _resolve_toc_anchored_specs(
         key = fol.strip().lower()
         pages_for_folio.setdefault(key, []).append(pnum)
 
-    parsed_entries: list[tuple[str, int]] = []
+    parsed_entries: list[tuple[int, str, int]] = []
+    raw_arabic_seq: list[int] = []
     last_prefix_word: str | None = None
-    for _, tb in toc_blocks:
+    for tb_idx, tb in toc_blocks:
         raw = str(tb.get("plain_text") or "").replace("\n", " ").strip()
         if "|" in raw:
             left, right = raw.rsplit("|", 1)
@@ -610,6 +715,11 @@ def _resolve_toc_anchored_specs(
         f_key = right.strip().rstrip(".").lower()
         if not t_title or not f_key:
             continue
+        # Reject alphabetical index multi-page/range locators (`82, 155` or `95-96`) disguised as `toc_entry`
+        if "," in f_key or "-" in f_key or "–" in f_key:
+            continue
+        if f_key.isdigit():
+            raw_arabic_seq.append(int(f_key))
 
         m_ditto = _TOC_DITTO_RE.match(t_title)
         if m_ditto and last_prefix_word:
@@ -624,25 +734,81 @@ def _resolve_toc_anchored_specs(
             cand_pages = pages_for_folio.get(f_key, [])
         if not cand_pages:
             continue
-        # Monotonic page selection relative to previous TOC entry
-        prev_p = parsed_entries[-1][1] if parsed_entries else 1
+        prev_p = parsed_entries[-1][2] if parsed_entries else 1
         chosen_p = next((p for p in cand_pages if p >= prev_p), cand_pages[-1])
-        parsed_entries.append((t_title, chosen_p))
+        parsed_entries.append((tb_idx, t_title, chosen_p))
 
     if len(parsed_entries) < 2:
         return None
 
-    starts: list[tuple[int, int, str, str]] = []
-    # Include `CONTENTS` heading itself as a frontmatter section before the first TOC target
-    first_toc_idx = toc_blocks[0][0]
-    contents_start_idx = first_toc_idx
-    if first_toc_idx > 0 and clean_blocks[first_toc_idx - 1].get("type") == "heading":
-        if "CONTENT" in clean_blocks[first_toc_idx - 1]["plain_text"].upper():
-            contents_start_idx = first_toc_idx - 1
-    starts.append((contents_start_idx, int(clean_blocks[contents_start_idx]["page_number"]), "frontmatter", "CONTENTS"))
+    # Alphabetical Subject Index detector (e.g. Thorburn's `INDEX TO CONTENTS` jumping 97 -> 93 -> 76 -> 18 -> 5)
+    if len(raw_arabic_seq) >= 4:
+        backward_jumps = sum(1 for a, b in zip(raw_arabic_seq, raw_arabic_seq[1:]) if b < a)
+        if backward_jumps >= max(2, int((len(raw_arabic_seq) - 1) * 0.25)):
+            return None
 
-    cursor_idx = toc_blocks[-1][0] + 1
-    for toc_title, target_p in parsed_entries:
+    first_toc_idx = toc_blocks[0][0]
+    last_toc_idx = toc_blocks[-1][0]
+    contents_start_idx = first_toc_idx
+    for lookback_idx in range(max(0, first_toc_idx - 3), first_toc_idx):
+        if clean_blocks[lookback_idx].get("type") == "heading":
+            if "CONTENT" in clean_blocks[lookback_idx]["plain_text"].upper():
+                contents_start_idx = lookback_idx
+                break
+
+    # Detect grouped analytic TOCs (e.g. Naoroji: Part `heading`s inside CONTENTS above dozens of running sub-topics)
+    toc_group_headings: list[tuple[int, str]] = []
+    for idx_h in range(contents_start_idx, last_toc_idx):
+        if idx_h == contents_start_idx and "CONTENT" in clean_blocks[idx_h]["plain_text"].upper():
+            continue
+        bh = clean_blocks[idx_h]
+        if bh.get("type") == "heading" and int(bh.get("heading_level") or 2) <= 2:
+            ht = bh["plain_text"].replace("\n", " ").strip()
+            if ht and ht.upper().rstrip(".") not in {"CONTENTS", "TABLE OF CONTENTS", "PAGE", "PAGES"}:
+                toc_group_headings.append((idx_h, ht))
+
+    non_landmark_ratio = sum(1 for _, t, _ in parsed_entries if not CHAPTER_HEAD_RE.match(t)) / max(1, len(parsed_entries))
+    effective_entries: list[tuple[str, int]] = []
+    if len(toc_group_headings) >= 2 and len(parsed_entries) >= 25 and non_landmark_ratio >= 0.70:
+        for gh_idx, gh_raw in toc_group_headings:
+            m_gh_p = re.match(r"^(.+?)[,\s]+(\d+)\.?\s*$", gh_raw)
+            if m_gh_p:
+                gh_title = m_gh_p.group(1).strip()
+                gh_fkey = m_gh_p.group(2)
+                cands = [p for p in pages_for_folio.get(gh_fkey, []) if p > max_toc_page]
+                gh_target_p = cands[0] if cands else None
+            else:
+                gh_title = gh_raw.rstrip(".")
+                gh_target_p = None
+            if gh_target_p is None:
+                sub_after = next((tp for ti, _, tp in parsed_entries if ti > gh_idx), None)
+                if sub_after is None:
+                    continue
+                gh_target_p = sub_after
+            effective_entries.append((gh_title, gh_target_p))
+    else:
+        effective_entries = [(t, tp) for _, t, tp in parsed_entries]
+
+    starts: list[tuple[int, int, str, str]] = [
+        (contents_start_idx, int(clean_blocks[contents_start_idx]["page_number"]), "frontmatter", "CONTENTS")
+    ]
+
+    cursor_idx = last_toc_idx + 1
+    # Preserve any explicit frontmatter `PREFACE` or `INTRODUCTION` positioned between `CONTENTS` and the first TOC target
+    first_target_p = effective_entries[0][1] if effective_entries else page_count
+    for fm_idx in range(cursor_idx, len(clean_blocks)):
+        fm_blk = clean_blocks[fm_idx]
+        fm_p = int(fm_blk["page_number"])
+        if fm_p >= first_target_p - 1:
+            break
+        if fm_blk.get("type") == "heading":
+            fm_txt = fm_blk["plain_text"].replace("\n", " ").strip()
+            if re.match(r"^\s*(?:PREFACE|INTRODUCTION)\b", fm_txt, re.IGNORECASE):
+                starts.append((fm_idx, fm_p, _infer_section_kind(fm_txt, fm_p), fm_txt.rstrip(".")[:130]))
+                cursor_idx = fm_idx + 1
+                break
+
+    for toc_title, target_p in effective_entries:
         best_match: tuple[float, int] | None = None
         m_app = _APPENDIX_CODE_RE.match(toc_title)
         expected_app_code = m_app.group(1).upper() if m_app else None
@@ -671,8 +837,6 @@ def _resolve_toc_anchored_specs(
                 sim = difflib.SequenceMatcher(None, " ".join(norm_toc[:8]), " ".join(norm_h[:8])).ratio()
                 overlap = len(set(norm_toc) & set(norm_h)) / max(1, min(len(set(norm_toc)), len(set(norm_h))))
                 score = max(sim, overlap) - 0.08 * abs(bp - target_p)
-                # If a page opens with an overarching super-title right before the exact matched heading
-                # (e.g. `OPEN LETTERS TO LORD CURZON` right above `FAMINES IN INDIA` on leaf 25), start at the page's top heading
                 if score >= 0.55 and b_idx > cursor_idx:
                     prev_b = clean_blocks[b_idx - 1]
                     if prev_b.get("type") == "heading" and int(prev_b["page_number"]) == bp and b_idx - 1 >= cursor_idx:
@@ -687,7 +851,6 @@ def _resolve_toc_anchored_specs(
         if best_match is not None:
             chosen_idx = best_match[1]
         else:
-            # Fallback to the first block on `target_p` at or after `cursor_idx`
             fallback_idx = next(
                 (i for i in range(cursor_idx, len(clean_blocks)) if int(clean_blocks[i]["page_number"]) >= target_p),
                 None,
@@ -698,6 +861,8 @@ def _resolve_toc_anchored_specs(
 
         actual_p = int(clean_blocks[chosen_idx]["page_number"])
         display_title = _clean_toc_display_title(toc_title)
+        if starts and actual_p == starts[-1][1] and not CHAPTER_HEAD_RE.match(display_title):
+            continue
         kind = _infer_section_kind(display_title, actual_p)
         starts.append((chosen_idx, actual_p, kind, display_title))
         cursor_idx = chosen_idx + 1
@@ -919,7 +1084,8 @@ def _assemble_global_footnotes(
                     prev_fn = True
                     continue
                 if b.get("note_label") is not None:
-                    labelled_set.add(str(b["note_label"]))
+                    for m_lbl in split_note_label_markers(str(b["note_label"])) or (str(b["note_label"]),):
+                        labelled_set.add(m_lbl)
                     prev_fn = True
                 else:
                     if not prev_fn:
@@ -1018,11 +1184,17 @@ def _assemble_global_footnotes(
 
         temp_id = f"tmpfn-{len(assembled) + 1:04d}"
         is_biblio = eff_label is None and is_unnumbered_bibliographic_note(plain, prev_non_fn_type_by_page.get(pnum))
-        label = str(eff_label) if eff_label is not None else ("Note" if is_biblio else str(len(assembled) + 1))
+        label = str(eff_label) if eff_label is not None else ("Note" if is_biblio else "Unmarked")
+        match_labels = (
+            list(split_note_label_markers(str(eff_label)) or (str(eff_label),))
+            if eff_label is not None
+            else []
+        )
         body_tagged = LEADING_MARKER_STRIP_RE.sub("", blk["tagged_text"]).strip() or blk["tagged_text"]
         entry = {
             "note_id": temp_id,
             "label": label,
+            "match_labels": match_labels,
             "page_number": pnum,
             "end_page": pnum,
             "printed_folio": folio,
@@ -1077,24 +1249,29 @@ def _attach_inline_note_refs(
 
     def _sub_sup(match: re.Match[str]) -> str:
         marker = match.group(1).strip()
+        if marker.lower() in {"d", "st", "nd", "rd", "th"} and match.start() > 0 and tagged[match.start() - 1].isdigit():
+            return match.group(0)
         target_note_id = explicit.get(marker)
         target_entry: dict[str, Any] | None = None
         if target_note_id:
             target_entry = next((f for f in footnotes_list if f["note_id"] == target_note_id), None)
         else:
             for fn in same_unit_notes:
-                if fn["linked_from_block_id"] is None and fn["label"] == marker:
+                m_set = fn.get("match_labels") or [fn["label"]]
+                if fn["linked_from_block_id"] is None and marker in m_set:
                     target_entry = fn
                     break
             if target_entry is None:
                 for fn in same_unit_notes:
-                    if fn["label"] == marker:
+                    m_set = fn.get("match_labels") or [fn["label"]]
+                    if marker in m_set:
                         target_entry = fn
                         break
             # Pushed footnote fallback: callout near bottom of page N whose note landed at top of page N + 1
             if target_entry is None:
                 for fn in next_page_notes:
-                    if fn["linked_from_block_id"] is None and fn["label"] == marker:
+                    m_set = fn.get("match_labels") or [fn["label"]]
+                    if fn["linked_from_block_id"] is None and marker in m_set:
                         target_entry = fn
                         break
 
@@ -1146,8 +1323,10 @@ def _finalize_section_footnotes(
     for idx, fn in enumerate(chosen, start=1):
         final_id = f"{sec_id}-fn-{idx:03d}"
         id_remap[fn["note_id"]] = final_id
-        clean_copy = {k: v for k, v in fn.items() if k != "is_bibliographic"}
+        is_unlinked = bool(fn.get("linked_from_block_id") is None and not fn.get("is_bibliographic"))
+        clean_copy = {k: v for k, v in fn.items() if k not in {"is_bibliographic", "match_labels"}}
         clean_copy["note_id"] = final_id
+        clean_copy["is_unlinked"] = is_unlinked
         out_notes.append(clean_copy)
     return out_notes, id_remap
 
