@@ -106,6 +106,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ext.add_argument("--kind", choices=["experiment", "canonical"], default="experiment")
     p_ext.add_argument("--pdf", default=None, help="Override source PDF path")
     p_ext.add_argument("--pages", default=None, help="Comma/range page list, e.g. 1,5,9-12,314")
+    p_ext.add_argument("--model", default=None, help="Override primary provider/model for this run (e.g. qwen_cloud/qwen3.8-flash)")
     p_ext.add_argument("--batch", action="store_true", help="Use Gemini Batch API (50%% discount)")
     p_ext.add_argument("--book-map", action="store_true", help="Run global PDF BookMap survey via Gemini Files API")
     p_ext.add_argument("--max-workers", type=int, default=None)
@@ -245,14 +246,24 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "extract":
+        import copy
+
         book = BookConfig.load(args.book_id, paths=repo)
         pdf_path = book.resolve_source_pdf_path(args.pdf, paths=repo)
         if pdf_path is None or not pdf_path.is_file():
             raise FileNotFoundError(f"Source PDF not found: {pdf_path}")
         parsed_pages = parse_pages_spec(args.pages)
+        run_book = copy.deepcopy(book)
+        if args.model:
+            if "/" in args.model:
+                m_prov, m_name = args.model.split("/", 1)
+            else:
+                m_prov, m_name = "gemini", args.model
+            run_book.extraction_overrides["primary_provider"] = m_prov.strip()
+            run_book.extraction_overrides["primary_model"] = m_name.strip()
         run_dir = repo.run_dir(args.book_id, args.run_id, kind=args.kind)
         run_extraction_pipeline(
-            book,
+            run_book,
             pdf_path,
             run_dir,
             pages=parsed_pages,

@@ -69,7 +69,9 @@ NON_SECTION_SALUTATION_RE = re.compile(
 )
 
 LEADING_MARKER_STRIP_RE = re.compile(
-    r"^\s*(?:<sup>\s*[\(\[]?\s*(?:[*†‡§‖¶]+|\d+|[a-zA-Z])\s*[\)\]]?\s*</sup>|(?:[*†‡§‖¶]+|\d+\.|[a-zA-Z]\)))\s*"
+    r"^\s*(?:<sup>\s*[\(\[]?\s*(?:[*†‡§‖¶]+|\d+|[a-zA-Z])\s*[\)\]]?\s*</sup>|"
+    r"\(\s*(?:[*†‡§‖¶]+|\d+|[a-zA-Z])\s*\)|"
+    r"(?:[*†‡§‖¶]+|\d+\.|[a-zA-Z]\)))\s*"
 )
 
 INLINE_CALLOUT_SUP_RE = re.compile(
@@ -515,7 +517,12 @@ def build_book_ast(
                         open_paragraph is not None
                         and b_idx == 0
                         and open_paragraph["end_page"] == pnum - 1
-                        and open_paragraph["kind"] == ("blockquote" if btype == "blockquote" else "paragraph")
+                        and open_paragraph["kind"] in {"paragraph", "blockquote"}
+                        and btype in {"body", "blockquote"}
+                        and (
+                            open_paragraph["kind"] == ("blockquote" if btype == "blockquote" else "paragraph")
+                            or open_paragraph["kind"] == "blockquote"
+                        )
                         and (
                             (pjoin.get("verdict") == "join_same_paragraph" and pjoin.get("right_block_id") in {None, bid})
                             or blk.get("continues_from_prev")
@@ -531,10 +538,14 @@ def build_book_ast(
                         if drop_hyph and re.search(r"[-‐](?:</(?:i|b|sc|sup|sub|unclear)>)*$", prev_txt):
                             parts_right = right_txt.split(None, 1)
                             if len(parts_right) == 2:
-                                merged_word = merge_hyphenated_tagged_pair(prev_txt, parts_right[0], drop_hyphen=True)
+                                merged_word, did_m = merge_hyphenated_tagged_pair(prev_txt, parts_right[0])
+                                if not did_m:
+                                    merged_word = prev_txt + parts_right[0]
                                 open_paragraph["tagged_text"] = merged_word + folio_inline + parts_right[1]
                             else:
-                                merged_word = merge_hyphenated_tagged_pair(prev_txt, right_txt, drop_hyphen=True)
+                                merged_word, did_m = merge_hyphenated_tagged_pair(prev_txt, right_txt)
+                                if not did_m:
+                                    merged_word = prev_txt + right_txt
                                 open_paragraph["tagged_text"] = merged_word + folio_inline.rstrip()
                         else:
                             open_paragraph["tagged_text"] = prev_txt + folio_inline + right_txt
@@ -637,6 +648,12 @@ def _resolve_section_specs(
         return toc_specs
 
     # Heading-hierarchy fallback (block-indexed so multiple landmarks on the same page never drop!)
+    toc_pages = {int(b["page_number"]) for b in clean_blocks if b.get("type") == "toc_entry"}
+    plate_label_re = re.compile(r"^\s*(?:PLATE|FIG\.?|FIGURE)\s+(?:[IVXLCDM]+|\d+)\b", re.IGNORECASE)
+    numbered_landmark_re = re.compile(
+        r"^\s*(?:APPENDIX|CHAPTER|PART|BOOK|LECTURE)\s+[A-Z0-9IVXLCDM]+\.?$",
+        re.IGNORECASE,
+    )
     starts: list[tuple[int, int, str, str]] = []
     idx = 0
     while idx < len(clean_blocks):
@@ -647,23 +664,42 @@ def _resolve_section_specs(
         pnum = int(blk["page_number"])
         _, title, _ = parse_tagged_text(re.sub(r"<sup>.*?</sup>", "", str(blk.get("tagged_text") or "")))
         title = title.replace("\n", " ").strip()
-        if not title or NON_SECTION_SALUTATION_RE.match(title):
+        if not title or NON_SECTION_SALUTATION_RE.match(title) or plate_label_re.match(title):
+            idx += 1
+            continue
+        if pnum in toc_pages and "CONTENT" not in title.upper():
             idx += 1
             continue
         lvl = int(blk.get("heading_level") or 2)
-        if (lvl == 1 and len(title) <= 120) or CHAPTER_HEAD_RE.match(title):
-            # Combine `APPENDIX X` + immediate subtitle heading on same page
-            if re.match(r"^\s*(?:APPENDIX|CHAPTER|PART|BOOK)\s+[A-Z0-9IVXLCDM]+\.?$", title, re.IGNORECASE):
-                if idx + 1 < len(clean_blocks):
-                    nxt = clean_blocks[idx + 1]
-                    if nxt.get("type") == "heading" and int(nxt["page_number"]) == pnum:
-                        _, sub, _ = parse_tagged_text(re.sub(r"<sup>.*?</sup>", "", str(nxt.get("tagged_text") or "")))
-                        sub = sub.replace("\n", " ").strip()
-                        if sub and not CHAPTER_HEAD_RE.match(sub) and not NON_SECTION_SALUTATION_RE.match(sub):
+        is_plates_div = bool(re.match(r"^\s*PLATES\s+TO\s+ILLUSTRATE\b", title, re.IGNORECASE))
+        if (lvl == 1 and len(title) <= 120) or CHAPTER_HEAD_RE.match(title) or is_plates_div:
+            consumed_next = False
+            # Combine `CHAPTER I.` + immediate subtitle (`Introduction.`, etc.), OR multi-line lvl=1 display title
+            if idx + 1 < len(clean_blocks):
+                nxt = clean_blocks[idx + 1]
+                if nxt.get("type") == "heading" and int(nxt["page_number"]) == pnum:
+                    _, sub, _ = parse_tagged_text(re.sub(r"<sup>.*?</sup>", "", str(nxt.get("tagged_text") or "")))
+                    sub = sub.replace("\n", " ").strip()
+                    if sub and not NON_SECTION_SALUTATION_RE.match(sub) and not plate_label_re.match(sub):
+                        if numbered_landmark_re.match(title) and not numbered_landmark_re.match(sub):
                             title = f"{title.rstrip('.')}: {sub}"
-            kind = _infer_section_kind(title, pnum)
+                            consumed_next = True
+                        elif is_plates_div:
+                            title = f"{title} {sub}"
+                            consumed_next = True
+                        elif lvl == 1 and int(nxt.get("heading_level") or 2) == 1 and not CHAPTER_HEAD_RE.match(sub):
+                            title = f"{title} {sub}"
+                            consumed_next = True
+
+            norm_upper = title.rstrip(".").strip().upper()
+            if starts and norm_upper in {"INDEX", "GLOSSARY", "CONTENTS", "PREFACE", "ERRATA"}:
+                if starts[-1][3].rstrip(".").strip().upper() == norm_upper:
+                    idx += 1
+                    continue
+
+            kind = "backmatter" if is_plates_div else _infer_section_kind(title, pnum)
             starts.append((idx, pnum, kind, title[:130]))
-            if ":" in title and idx + 1 < len(clean_blocks) and clean_blocks[idx + 1].get("type") == "heading":
+            if consumed_next:
                 idx += 2
                 continue
         idx += 1
@@ -706,17 +742,32 @@ def _resolve_toc_anchored_specs(
         if "|" in raw:
             left, right = raw.rsplit("|", 1)
         else:
-            m_tail = re.match(r"^(.+?)\s+([ivxlcdm]+|\d+)\s*$", raw, re.IGNORECASE)
+            m_tail = re.match(
+                r"^(.+?)\s+([ivxlcdm]+|\d+(?:\s*(?:—|–|--|-)\s*\d+)?)\.?\s*$",
+                raw,
+                re.IGNORECASE,
+            )
             if not m_tail:
                 continue
             left, right = m_tail.group(1), m_tail.group(2)
 
         t_title = re.sub(r"[\s.…]+$", "", left).strip()
         f_key = right.strip().rstrip(".").lower()
-        if not t_title or not f_key:
+        if not t_title or not f_key or t_title.upper() in {"PAGE", "PAGES"}:
             continue
-        # Reject alphabetical index multi-page/range locators (`82, 155` or `95-96`) disguised as `toc_entry`
-        if "," in f_key or "-" in f_key or "–" in f_key:
+        # Reject running analytic syllabus paragraphs (`... 52—reasons, 52—... 61.`) disguised as `toc_entry`
+        if len(t_title) > 160 or len(re.findall(r",\s*\d+\s*(?:—|–|-|\b)", t_title)) >= 2:
+            continue
+        # Reject alphabetical index multi-page comma lists (`82, 155`)
+        if "," in f_key:
+            continue
+        m_span = re.match(r"^(\d+)\s*(?:—|–|--|-)\s*(\d+)$", f_key)
+        if m_span:
+            s_num, e_num = int(m_span.group(1)), int(m_span.group(2))
+            if e_num < s_num:
+                continue
+            f_key = str(s_num)
+        elif "-" in f_key or "–" in f_key or "—" in f_key:
             continue
         if f_key.isdigit():
             raw_arabic_seq.append(int(f_key))
@@ -861,6 +912,21 @@ def _resolve_toc_anchored_specs(
 
         actual_p = int(clean_blocks[chosen_idx]["page_number"])
         display_title = _clean_toc_display_title(toc_title)
+        if clean_blocks[chosen_idx].get("type") == "heading":
+            chosen_htxt = clean_blocks[chosen_idx]["plain_text"].replace("\n", " ").strip()
+            if (
+                re.match(r"^\s*(?:CHAPTER|PART|BOOK|LECTURE)\s+[A-Z0-9IVXLCDM]+\.?$", chosen_htxt, re.IGNORECASE)
+                and chosen_htxt.rstrip(".").upper() not in display_title.upper()
+            ):
+                display_title = f"{chosen_htxt.rstrip('.')}: {display_title}"[:130]
+            if chosen_idx > cursor_idx:
+                above_b = clean_blocks[chosen_idx - 1]
+                if (
+                    above_b.get("type") == "heading"
+                    and int(above_b["page_number"]) == actual_p
+                    and int(above_b.get("heading_level") or 2) == 1
+                ):
+                    chosen_idx -= 1
         if starts and actual_p == starts[-1][1] and not CHAPTER_HEAD_RE.match(display_title):
             continue
         kind = _infer_section_kind(display_title, actual_p)
@@ -899,6 +965,28 @@ def _build_block_sliced_specs(
     clean_blocks: list[dict[str, Any]],
     page_count: int,
 ) -> list[dict[str, Any]]:
+    # Collapse 0-content heading-only slices (e.g. multi-block title pages or volume drop-heads right above CHAPTER I)
+    content_types = {"body", "blockquote", "verse", "epigraph", "list_item", "table_row", "toc_entry", "illustration"}
+    merged_starts: list[tuple[int, int, str, str]] = []
+    pending_sb_idx: int | None = None
+    pending_sp: int | None = None
+    for idx, (sb_idx, sp, kind, title) in enumerate(starts):
+        eb_idx = starts[idx + 1][0] if idx + 1 < len(starts) else len(clean_blocks)
+        has_content = any(b.get("type") in content_types for b in clean_blocks[sb_idx:eb_idx])
+        if not has_content and idx + 1 < len(starts):
+            if pending_sb_idx is None:
+                pending_sb_idx = sb_idx
+                pending_sp = sp
+            continue
+        eff_sb = pending_sb_idx if pending_sb_idx is not None else sb_idx
+        eff_sp = pending_sp if pending_sp is not None else sp
+        pending_sb_idx = None
+        pending_sp = None
+        merged_starts.append((eff_sb, eff_sp, kind, title))
+
+    if merged_starts:
+        starts = merged_starts
+
     specs: list[dict[str, Any]] = []
     if starts[0][0] > 0:
         fm_end_idx = starts[0][0]
@@ -915,6 +1003,8 @@ def _build_block_sliced_specs(
         )
 
     for idx, (sb_idx, sp, kind, title) in enumerate(starts):
+        if len(starts) == 1 and kind in {"frontmatter", "introduction"}:
+            kind = "chapter"
         eb_idx = starts[idx + 1][0] if idx + 1 < len(starts) else len(clean_blocks)
         if eb_idx <= sb_idx:
             continue
@@ -1167,10 +1257,14 @@ def _assemble_global_footnotes(
                 if hyphen_act == "drop_soft_hyphen" and re.search(r"[-‐](?:</(?:i|b|sc|sup|sub|unclear)>)*$", left_txt):
                     parts_cont = cont_txt.split(None, 1)
                     if len(parts_cont) == 2 and pnum != parent_entry["end_page"]:
-                        merged_w = merge_hyphenated_tagged_pair(left_txt, parts_cont[0], drop_hyphen=True)
+                        merged_w, did_m = merge_hyphenated_tagged_pair(left_txt, parts_cont[0])
+                        if not did_m:
+                            merged_w = left_txt + parts_cont[0]
                         parent_entry["tagged_text"] = merged_w + turn_tag + parts_cont[1]
                     else:
-                        merged_w = merge_hyphenated_tagged_pair(left_txt, cont_txt, drop_hyphen=True)
+                        merged_w, did_m = merge_hyphenated_tagged_pair(left_txt, cont_txt)
+                        if not did_m:
+                            merged_w = left_txt + cont_txt
                         parent_entry["tagged_text"] = merged_w + (turn_tag.rstrip() if pnum != parent_entry["end_page"] else "")
                 else:
                     parent_entry["tagged_text"] = left_txt + turn_tag + cont_txt

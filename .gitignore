@@ -4,11 +4,7 @@
 !.env.example
 
 # Ephemeral & Heavy Planes (Never Commit)
-sources/*.pdf
-sources/*.zip
-sources/*.xml
-sources/**/*.pdf
-sources/**/*.zip
+sources/*
 workspace/
 library/
 

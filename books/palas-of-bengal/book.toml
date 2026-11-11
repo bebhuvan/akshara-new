@@ -1,0 +1,21 @@
+[book]
+book_id = "palas-of-bengal"
+title = "The P\u0101las of Bengal"
+subtitle = "Memoirs of the Asiatic Society of Bengal, Vol. V, No. 3"
+authors = ["R. D. Banerji"]
+publication_year = 1915
+imprint = "Calcutta: The Baptist Mission Press / Asiatic Society of Bengal"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin", "Devanagari", "Bengali"]
+active_run_id = "g38-canonical-v1"
+
+[source]
+archive_id = "cu31924096224476"
+source_pdf = "sources/palas-of-bengal.originals.pdf"
+source_pdf_sha256 = "1f1fb550222e61521e2de3820b498d44dbf6d94bc234071682e0e2e36736f225"
+
+[taxonomy]
+period_covered = "750-1175"
+regions = ["Bengal", "Bihar", "Magadha", "Gauda"]
+subjects = ["Pala Dynasty", "Sanskrit Epigraphy", "Copper-Plate Grants", "Medieval Indian History"]

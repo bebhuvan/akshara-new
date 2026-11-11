@@ -10,7 +10,9 @@ from akshara.extraction.normalize import split_note_label_markers, upgrade_colon
 from akshara.validation import ReviewItem
 from akshara.validation.tables import detect_horizontal_spread_page_pairs
 
-FOOTNOTE_CALLOUT_CARRIERS = frozenset({"body", "heading", "blockquote", "verse", "table_row", "caption"})
+FOOTNOTE_CALLOUT_CARRIERS = frozenset(
+    {"body", "heading", "blockquote", "verse", "table_row", "caption", "list_item"}
+)
 VALID_SYMBOL_MARKERS = frozenset({"*", "**", "†", "††", "‡", "§", "‖", "¶"})
 
 _BIBLIO_OR_TABLE_NOTE_RE = re.compile(
@@ -21,11 +23,15 @@ _BIBLIO_OR_TABLE_NOTE_RE = re.compile(
 
 
 def is_unnumbered_bibliographic_note(plain_text: str, prev_block_type: str | None = None) -> bool:
-    """Return True when an unlabelled footnote block is a standalone table `Note.—` or bibliographic citation."""
+    """Return True when an unlabelled footnote block is a standalone table `Note.—`, manuscript key, or citation."""
     txt = plain_text.strip()
     if not txt:
         return False
     if _BIBLIO_OR_TABLE_NOTE_RE.match(txt):
+        return True
+    if prev_block_type == "toc_entry":
+        return True
+    if re.search(r"\bmeans\b.*\b(?:MS\.|MSS\.|ed\.|litho\.)", txt, re.IGNORECASE):
         return True
     if prev_block_type == "table_row" and re.search(r"\b(?:vol\.|pp?\.\s*\d+|appendix\s+[ivxlcdm]+)\b", txt, re.IGNORECASE):
         return True
@@ -68,8 +74,10 @@ def validate_apparatus_and_integrity(
     handled_spreads: set[tuple[int, int]] = set()
 
     for pnum, p_blocks in sorted(by_page.items()):
-        # 2. Surface <unclear> spans as targeted proofing hot-spots
+        # 2. Surface <unclear> spans on editorial blocks as targeted proofing hot-spots
         for blk in p_blocks:
+            if blk.get("type") in {"scanner_residue", "noise"}:
+                continue
             for sp in blk.get("style_spans") or []:
                 if sp.get("style") == "unclear":
                     items.append(

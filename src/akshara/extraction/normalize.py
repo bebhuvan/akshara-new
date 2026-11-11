@@ -364,14 +364,70 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
     return _upgrade_page_footnote_apparatus(out)
 
 
+_SIDE_BY_SIDE_FN_SPLIT_RE = re.compile(
+    r"(?:\n|\s{2,})(?=<sup>\s*\(?(\d+)\)?\s*</sup>\s+[A-Z“\"'(\[])"
+)
+
+
+def _split_side_by_side_footnotes(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Split horizontal two-up footnotes set on the same physical line (`<sup>6</sup> J.A.S.B...    <sup>7</sup> Cat.`)
+    when their numeric labels increment sequentially (`N -> N+1`).
+    """
+    out: list[dict[str, Any]] = []
+    for blk in blocks:
+        if blk.get("type") != "footnote" or blk.get("continues_from_prev"):
+            out.append(blk)
+            continue
+        tagged = str(blk.get("tagged_text") or "")
+        lbl = canonicalize_footnote_label(blk.get("note_label"), str(blk.get("plain_text") or ""))
+        if not lbl or not lbl.isdigit() or not _SIDE_BY_SIDE_FN_SPLIT_RE.search(tagged):
+            out.append(blk)
+            continue
+
+        parts: list[tuple[str, str]] = []
+        cur_lbl = int(lbl)
+        last_pos = 0
+        expected_next = cur_lbl + 1
+        for m in _SIDE_BY_SIDE_FN_SPLIT_RE.finditer(tagged):
+            cand_num = int(m.group(1))
+            if cand_num == expected_next:
+                seg = tagged[last_pos : m.start()].strip()
+                if seg:
+                    parts.append((str(expected_next - 1), seg))
+                last_pos = m.end()
+                expected_next += 1
+        if not parts:
+            out.append(blk)
+            continue
+        tail = tagged[last_pos:].strip()
+        if tail:
+            parts.append((str(expected_next - 1), tail))
+
+        base_bid = str(blk.get("block_id") or "fn")
+        for s_idx, (s_lbl, s_tagged) in enumerate(parts, start=1):
+            ct, cp, csp = parse_tagged_text(s_tagged)
+            out.append(
+                {
+                    **blk,
+                    "block_id": base_bid if s_idx == 1 else f"{base_bid}-s{s_idx}",
+                    "note_label": s_lbl,
+                    "tagged_text": ct,
+                    "plain_text": cp,
+                    "style_spans": [sp.to_dict() for sp in csp],
+                    "continues_to_next": bool(blk.get("continues_to_next", False)) if s_idx == len(parts) else False,
+                }
+            )
+    return out
+
+
 def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Canonicalize leading typographic `note_label`s and wrap cap-height symbol callouts (`districts,*`,
-    `18,770,551*`, `tervals, †`) in `<sup>...</sup>` strictly when attested by an unclaimed footnote on the same page.
+    """Canonicalize leading typographic `note_label`s, split sequential side-by-side footnotes, and wrap
+    cap-height symbol callouts (`districts,*`, `18,770,551*`, `tervals, †`) in `<sup>...</sup>` strictly when attested.
     """
     if not blocks:
         return blocks
 
-    upgraded = list(blocks)
+    upgraded = _split_side_by_side_footnotes(blocks)
     by_page_indices: dict[int, list[int]] = {}
     for i, blk in enumerate(upgraded):
         pnum = int(blk.get("page_number") or 1)
@@ -381,7 +437,7 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
                 upgraded[i] = {**blk, "note_label": canon_lbl}
         by_page_indices.setdefault(pnum, []).append(i)
 
-    carrier_types = {"body", "heading", "blockquote", "verse", "table_row", "caption"}
+    carrier_types = {"body", "heading", "blockquote", "verse", "table_row", "caption", "list_item"}
     for pnum, indices in by_page_indices.items():
         attested_symbols: list[str] = []
         existing_prose_sups: set[str] = set()

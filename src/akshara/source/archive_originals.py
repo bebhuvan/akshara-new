@@ -353,7 +353,7 @@ def _analyse_page(job: tuple[str, str, int, str, int]) -> dict[str, Any]:
         "page_number": index + 1,
         "leaf": Path(leaf).name,
         "rotation": rotation,
-        "match": round(_score(_thumb(rendered), _thumb(original)), 4),
+        "match": round(_pair_correlation(rendered, original), 4),
         "original_px": list(original.size),
         "blot_pixels": blot_pixels(rendered, original),
     }
@@ -376,6 +376,22 @@ def _render_gray(page: Any, target_height: int) -> Image.Image:
     zoom = max(0.25, target_height / max(page.rect.height, 1.0))
     pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), colorspace=fitz.csGRAY, alpha=False)
     return Image.frombytes("L", (pix.width, pix.height), pix.samples).copy()
+
+
+def _raw_std(image: Image.Image) -> float:
+    small = image.resize((96, 144), Image.Resampling.BOX)
+    values = list(small.tobytes())
+    mean = sum(values) / len(values)
+    return (sum((v - mean) ** 2 for v in values) / len(values)) ** 0.5
+
+
+def _pair_correlation(rendered: Image.Image, original: Image.Image) -> float:
+    """Compare derivative PDF page vs JP2 leaf, treating matching blank/uniform flyleaves (`std -> 0`) as 1.0."""
+    std_r = _raw_std(rendered)
+    std_o = _raw_std(original)
+    if std_r < 6.0 and std_o < 12.0:
+        return 1.0
+    return _score(_thumb(rendered), _thumb(original))
 
 
 def _thumb(image: Image.Image) -> list[float]:

@@ -25,6 +25,7 @@ from akshara.providers.gemini import GeminiProvider
 from akshara.providers.openai_compat import OpenAICompatProvider
 from akshara.rubric import profile_pdf_and_select_canary
 from akshara.source.archive_originals import (
+    _pair_correlation,
     _select_derivative_pdf,
     _select_jp2_zip,
     _select_scandata_entry,
@@ -111,6 +112,10 @@ def test_native_pixel_adaptive_zoom_and_mrc_optical_triage(tmp_path: Path):
     triage = profile_pdf_and_select_canary(low_pdf)
     assert triage["source_quality_warning"] is not None
     assert "fetch-archive" in triage["source_quality_warning"]
+
+    blank_pdf = Image.new("L", (200, 300), color=255)
+    blank_jp2 = Image.new("L", (200, 300), color=248)
+    assert _pair_correlation(blank_pdf, blank_jp2) == 1.0
 
 
 def test_indo_persian_romanization_and_vedic_indic_combining_marks():
@@ -463,3 +468,196 @@ def test_vulgar_fraction_numerators_georgian_ordinals_and_leading_paragraph_call
     ]
     issues = validate_apparatus_and_integrity(pages, blocks)
     assert issues == []
+
+
+def test_cross_page_hyphen_join_list_item_callouts_and_toc_page_spans(tmp_path: Path):
+    from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
+
+    repo = _setup_mini_repo(tmp_path)
+    cfg = BookConfig(
+        book_id="cross-page-and-spans",
+        title="Mughal & Peishwa Compiler Refinements",
+        authors=["Test Editor"],
+        publication_year=1920,
+        collection="general-heritage",
+    )
+    cfg.save(paths=repo)
+
+    pages = [
+        {"page_number": 1, "printed_folio": None, "status": "extracted", "page_orientation": "upright", "source_page_sha256": "1" * 64, "warning_codes": []},
+        {"page_number": 2, "printed_folio": "ii", "status": "extracted", "page_orientation": "upright", "source_page_sha256": "2" * 64, "warning_codes": []},
+        {"page_number": 3, "printed_folio": "1", "status": "extracted", "page_orientation": "upright", "source_page_sha256": "3" * 64, "warning_codes": []},
+        {"page_number": 4, "printed_folio": "2", "status": "extracted", "page_orientation": "upright", "source_page_sha256": "4" * 64, "warning_codes": []},
+        {"page_number": 5, "printed_folio": "13", "status": "extracted", "page_orientation": "upright", "source_page_sha256": "5" * 64, "warning_codes": []},
+    ]
+    blocks = [
+        # Flyleaf scanner_residue with <unclear> stamp -> must NOT trigger unclear_ink_span review hotspot!
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "scanner_residue",
+            "bbox": [400, 400, 600, 450],
+            "tagged_text": "<unclear>LIBRARY</unclear>",
+            "plain_text": "LIBRARY",
+            "style_spans": [{"start": 0, "end": 7, "style": "unclear", "text": "LIBRARY"}],
+        },
+        # Page 2: TOC with em-dash ranges (`1—12`, `13--24`), running syllabus summary, and MS key note
+        {"block_id": "p0002-b0001", "page_number": 2, "reading_order": 1, "type": "heading", "heading_level": 1, "bbox": [100, 60, 900, 90], "tagged_text": "CONTENTS.", "plain_text": "CONTENTS.", "style_spans": []},
+        {"block_id": "p0002-b0002", "page_number": 2, "reading_order": 2, "type": "heading", "heading_level": 2, "bbox": [100, 100, 900, 120], "tagged_text": "LECTURE I.", "plain_text": "LECTURE I.", "style_spans": []},
+        {"block_id": "p0002-b0003", "page_number": 2, "reading_order": 3, "type": "toc_entry", "bbox": [100, 130, 900, 155], "tagged_text": "The Government and Aims ... 1—12", "plain_text": "The Government and Aims ... 1—12", "style_spans": []},
+        {"block_id": "p0002-b0004", "page_number": 2, "reading_order": 4, "type": "heading", "heading_level": 2, "bbox": [100, 170, 900, 190], "tagged_text": "LECTURE II.", "plain_text": "LECTURE II.", "style_spans": []},
+        {"block_id": "p0002-b0005", "page_number": 2, "reading_order": 5, "type": "toc_entry", "bbox": [100, 200, 900, 225], "tagged_text": "The Treasury Departments ... 13--24", "plain_text": "The Treasury Departments ... 13--24", "style_spans": []},
+        {
+            "block_id": "p0002-b0006",
+            "page_number": 2,
+            "reading_order": 6,
+            "type": "footnote",
+            "note_label": None,
+            "bbox": [100, 800, 900, 850],
+            "tagged_text": "<i>Z.</i> means British Museum Persian MS. Or. 1641.",
+            "plain_text": "Z. means British Museum Persian MS. Or. 1641.",
+            "style_spans": [],
+        },
+        # Page 3 (folio 1) -> Page 4 (folio 2): blockquote continuing across page turn with soft hyphen
+        {"block_id": "p0003-b0001", "page_number": 3, "reading_order": 1, "type": "heading", "heading_level": 2, "bbox": [100, 80, 900, 110], "tagged_text": "LECTURE I.", "plain_text": "LECTURE I.", "style_spans": []},
+        {"block_id": "p0003-b0002", "page_number": 3, "reading_order": 2, "type": "heading", "heading_level": 3, "bbox": [100, 120, 900, 150], "tagged_text": "The Government and Aims.", "plain_text": "The Government and Aims.", "style_spans": []},
+        {
+            "block_id": "p0003-b0003",
+            "page_number": 3,
+            "reading_order": 3,
+            "type": "blockquote",
+            "continues_to_next": True,
+            "bbox": [120, 200, 880, 850],
+            "tagged_text": "The imperial chronicler describes the adminis-",
+            "plain_text": "The imperial chronicler describes the adminis-",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0004-b0001",
+            "page_number": 4,
+            "reading_order": 1,
+            "type": "body",
+            "continues_from_prev": True,
+            "bbox": [120, 100, 880, 300],
+            "tagged_text": "tration of the provinces in detail.",
+            "plain_text": "tration of the provinces in detail.",
+            "style_spans": [],
+        },
+        # Page 5 (folio 13): Lecture II with list_item carrying footnote callout †
+        {"block_id": "p0005-b0001", "page_number": 5, "reading_order": 1, "type": "heading", "heading_level": 2, "bbox": [100, 80, 900, 110], "tagged_text": "LECTURE II.", "plain_text": "LECTURE II.", "style_spans": []},
+        {"block_id": "p0005-b0002", "page_number": 5, "reading_order": 2, "type": "heading", "heading_level": 3, "bbox": [100, 120, 900, 150], "tagged_text": "The Treasury Departments.", "plain_text": "The Treasury Departments.", "style_spans": []},
+        {
+            "block_id": "p0005-b0003",
+            "page_number": 5,
+            "reading_order": 3,
+            "type": "list_item",
+            "bbox": [100, 180, 900, 220],
+            "tagged_text": "13. <i>Charandhari khánah</i> (?) <sup>†</sup>",
+            "plain_text": "13. Charandhari khánah (?) †",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0005-b0004",
+            "page_number": 5,
+            "reading_order": 4,
+            "type": "footnote",
+            "note_label": "†",
+            "bbox": [100, 800, 900, 850],
+            "tagged_text": "<sup>†</sup> A supercargo (<i>Wilson</i>, 103).",
+            "plain_text": "† A supercargo (Wilson, 103).",
+            "style_spans": [],
+        },
+    ]
+
+    assert validate_apparatus_and_integrity(pages, blocks) == []
+
+    envelope = {
+        "version": "block-ir-v2",
+        "book_id": "cross-page-and-spans",
+        "run_id": "run-v1",
+        "source_pdf_sha256": "e" * 64,
+        "page_count": 5,
+        "pages": pages,
+        "blocks": blocks,
+    }
+    ast_doc = build_book_ast(cfg, envelope, paths=repo)
+    sec_titles = [s["title"] for s in ast_doc["sections"]]
+    assert "LECTURE I: The Government and Aims" in sec_titles
+    assert "LECTURE II: The Treasury Departments" in sec_titles
+
+    lec1 = next(s for s in ast_doc["sections"] if "LECTURE I:" in s["title"])
+    bq_nodes = [n for n in lec1["nodes"] if n["kind"] == "blockquote"]
+    assert len(bq_nodes) == 1
+    assert "administration" in bq_nodes[0]["tagged_text"]
+
+    lec2 = next(s for s in ast_doc["sections"] if "LECTURE II:" in s["title"])
+    assert len(lec2["footnotes"]) == 1
+    assert lec2["footnotes"][0]["linked_from_block_id"] == "p0005-b0003"
+
+
+def test_csx_mojibake_veto_candrabindu_side_by_side_footnotes_and_index_dedup(tmp_path: Path):
+    from akshara.extraction.pipeline import _wire_has_csx_mojibake
+    from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
+
+    assert _wire_has_csx_mojibake({"blocks": [{"text": "Mahģpāla and Raṇaœţra in Rāḃhā"}]}) is True
+    assert _wire_has_csx_mojibake({"blocks": [{"text": "Mahīpāla and Raṇaśūra in Rāḍhā"}]}) is False
+
+    epigraphy_blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "type": "body",
+            "plain_text": "om̐ namo buddhāya; ppaḿ in Fleet's notation; Csoma de Kőrös at the Asiatic Society.",
+        }
+    ]
+    assert validate_scripts_and_orthography(epigraphy_blocks) == []
+
+    repo = _setup_mini_repo(tmp_path)
+    cfg = BookConfig(
+        book_id="epigraphy-monograph",
+        title="The Pālas Monograph Test",
+        authors=["R. D. Banerji"],
+        publication_year=1915,
+        collection="general-heritage",
+        declared_scripts=["Latin", "Devanagari", "Bengali"],
+    )
+    cfg.save(paths=repo)
+
+    pages = [
+        {"page_number": i, "printed_folio": str(i), "status": "extracted", "page_orientation": "upright", "source_page_sha256": f"{i:064x}", "warning_codes": []}
+        for i in range(1, 6)
+    ]
+    blocks = [
+        # Page 1: Volume drop-head + CHAPTER I. + Introduction. + body with 2 callouts + two-up horizontal footnote
+        {"block_id": "p0001-b0001", "page_number": 1, "reading_order": 1, "type": "heading", "heading_level": 1, "bbox": [100, 60, 900, 90], "tagged_text": "The Pālas of Bengal.", "plain_text": "The Pālas of Bengal.", "style_spans": []},
+        {"block_id": "p0001-b0002", "page_number": 1, "reading_order": 2, "type": "heading", "heading_level": 1, "bbox": [100, 100, 900, 130], "tagged_text": "CHAPTER I.", "plain_text": "CHAPTER I.", "style_spans": []},
+        {"block_id": "p0001-b0003", "page_number": 1, "reading_order": 3, "type": "heading", "heading_level": 2, "bbox": [100, 140, 900, 170], "tagged_text": "Introduction.", "plain_text": "Introduction.", "style_spans": []},
+        {"block_id": "p0001-b0004", "page_number": 1, "reading_order": 4, "type": "body", "bbox": [100, 190, 900, 500], "tagged_text": "First grant<sup>6</sup> and palm-leaf colophon.<sup>7</sup>", "plain_text": "First grant6 and palm-leaf colophon.7", "style_spans": []},
+        {"block_id": "p0001-b0005", "page_number": 1, "reading_order": 5, "type": "footnote", "note_label": "6", "bbox": [100, 800, 900, 840], "tagged_text": "<sup>6</sup> J.A.S.B., 1900, p. 100.    <sup>7</sup> Cat. Bodleian Lib., Vol. II, p. 250.", "plain_text": "6 J.A.S.B., 1900, p. 100.    7 Cat. Bodleian Lib., Vol. II, p. 250.", "style_spans": []},
+        # Page 2-3: Plates section with individual PLATE XXIX heading that must NOT split chapter
+        {"block_id": "p0002-b0001", "page_number": 2, "reading_order": 1, "type": "heading", "heading_level": 2, "bbox": [100, 80, 900, 120], "tagged_text": "PLATES TO ILLUSTRATE", "plain_text": "PLATES TO ILLUSTRATE", "style_spans": []},
+        {"block_id": "p0002-b0002", "page_number": 2, "reading_order": 2, "type": "heading", "heading_level": 1, "bbox": [100, 140, 900, 170], "tagged_text": "PLATE XXIX.", "plain_text": "PLATE XXIX.", "style_spans": []},
+        {"block_id": "p0002-b0003", "page_number": 2, "reading_order": 3, "type": "illustration", "bbox": [100, 200, 900, 850], "tagged_text": "[Illustration]\nCopper-plate grant of Dharmapāla.", "plain_text": "[Illustration]\nCopper-plate grant of Dharmapāla.", "style_spans": []},
+        # Pages 4-5: Multi-page INDEX with repeated running INDEX. headings
+        {"block_id": "p0004-b0001", "page_number": 4, "reading_order": 1, "type": "heading", "heading_level": 1, "bbox": [100, 80, 900, 120], "tagged_text": "INDEX.", "plain_text": "INDEX.", "style_spans": []},
+        {"block_id": "p0004-b0002", "page_number": 4, "reading_order": 2, "type": "body", "bbox": [100, 140, 900, 800], "tagged_text": "Dharmapāla, 12, 18.", "plain_text": "Dharmapāla, 12, 18.", "style_spans": []},
+        {"block_id": "p0005-b0001", "page_number": 5, "reading_order": 1, "type": "heading", "heading_level": 1, "bbox": [100, 80, 900, 120], "tagged_text": "INDEX.", "plain_text": "INDEX.", "style_spans": []},
+        {"block_id": "p0005-b0002", "page_number": 5, "reading_order": 2, "type": "body", "bbox": [100, 140, 900, 800], "tagged_text": "Nārāyaṇapāla, 24, 30.", "plain_text": "Nārāyaṇapāla, 24, 30.", "style_spans": []},
+    ]
+
+    assert validate_apparatus_and_integrity(pages, blocks) == []
+
+    env = {
+        "version": "block-ir-v2",
+        "book_id": "epigraphy-monograph",
+        "run_id": "run-v1",
+        "source_pdf_sha256": "f" * 64,
+        "page_count": 5,
+        "pages": pages,
+        "blocks": blocks,
+    }
+    ast_doc = build_book_ast(cfg, env, paths=repo)
+    sec_titles = [s["title"] for s in ast_doc["sections"]]
+    assert sec_titles == ["CHAPTER I: Introduction.", "PLATES TO ILLUSTRATE", "INDEX."]
+    assert len(ast_doc["sections"][0]["footnotes"]) == 2

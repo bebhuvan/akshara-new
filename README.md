@@ -42,7 +42,7 @@ akshara_new/
                         PROOFING_BRIEFING.md, & zero-storage static Proofing Studio
   config/               Fail-closed model pricing table (with scheduled_rates) & hostile page matrix
   schemas/ prompts/     Lean VLM wire contracts & deterministic AST schemas (6 schemas, 7 prompts)
-  src/akshara/          Clean compiler package (~30 focused modules, 1 unified CLI with 15 subcommands)
+  src/akshara/          Clean compiler package (~30 focused modules, 1 unified CLI with 16 subcommands)
   workers/pr_relay/     Stateless ~195-line Cloudflare Worker turning browser edits into GitHub PRs
   benchmarks/ tests/    Adjudicated table/page ground truth & pytest verification suite
 ```
@@ -55,26 +55,25 @@ akshara_new/
 # 1. Run the verification suite
 uv run pytest -q
 
-# 2. Initialize or inspect a book in a collection (e.g. Indian Economic History)
-uv run akshara init-book poverty-and-un-british-rule \
-  --title "Poverty and Un-British Rule in India" \
-  --author "Dadabhai Naoroji" --year 1901 \
+# 2. Initialize a book in a collection (with Internet Archive ID for JP2 ingest & zero-storage scan streaming)
+uv run akshara init-book early-history-tea-industry \
+  --title "The Early History of the Tea Industry in North-East India" \
+  --author "Harold H. Mann" --year 1918 \
   --collection indian-economic-history \
-  --archive-id "povertyandunbrit00naoruoft"
+  --archive-id "cu31924013772441"
 
-# 3. Rebuild an Archive.org PDF from clean JP2 page scans (eliminating compression blots)
-uv run akshara prepare-source poverty-and-un-british-rule \
-  --pdf ../input/naoroji.pdf --jp2-zip ../input/naoroji_jp2.zip --scandata ../input/scandata.xml
+# 3. One-command Archive.org JP2 + scandata download & de-blotted .originals.pdf build
+uv run akshara fetch-archive early-history-tea-industry
 
-# 4. Triage complexity (C1-C4) & run an 8-12 page canary (with strict thread-safe cost ceiling)
-uv run akshara triage-pdf sources/poverty-and-un-british-rule.originals.pdf
-uv run akshara extract poverty-and-un-british-rule \
+# 4. Triage optical DPI, MRC layers & complexity (C1-C4), then run canary or model bake-off (--model)
+uv run akshara triage-pdf sources/early-history-tea-industry.originals.pdf
+uv run akshara extract early-history-tea-industry \
   --kind experiment --run-id canary-g38 \
-  --pages 1,5,12,84,210,501 --max-workers 8 --cost-ceiling-usd 0.35
+  --pages 3,5,9,17,22,31,36,38 --max-workers 8 --cost-ceiling-usd 0.15
 
-# 5. Run full-book extraction (supports --batch for 50% Gemini Batch API discount + Context Caching)
-uv run akshara extract poverty-and-un-british-rule \
-  --kind canonical --run-id full-g38-v1 --batch --cost-ceiling-usd 3.50
+# 5. Run full-book extraction (supports --batch for 50% Gemini Batch API discount + 24h Context Cache)
+uv run akshara extract early-history-tea-industry \
+  --kind canonical --run-id g38-canonical-v1 --batch --cost-ceiling-usd 0.50 --set-active
 
 # 6. Or import an existing completed run from ../akshara_rebuild/workspace/runs/
 uv run akshara import-legacy famines-and-land-assessments \

@@ -1,0 +1,21 @@
+[book]
+book_id = "early-history-tea-industry"
+title = "The Early History of the Tea Industry in North-East India"
+subtitle = ""
+authors = ["Harold H. Mann"]
+publication_year = 1918
+imprint = "Calcutta: The Calcutta General Printing Co. (Reprinted from the Bengal Economic Journal)"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-canonical-v1"
+
+[source]
+archive_id = "cu31924013772441"
+source_pdf = "sources/early-history-tea-industry.originals.pdf"
+source_pdf_sha256 = "8eb4249d4d28687becbe062a27ff2758a0aa54b77e60ce84d8a4b6ec93c2c170"
+
+[taxonomy]
+period_covered = "1815-1856"
+regions = ["Assam", "Bengal", "North-East India"]
+subjects = ["Tea Industry", "Plantation Economy", "Assam Company", "Colonial Botany"]

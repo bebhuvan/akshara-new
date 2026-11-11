@@ -1,0 +1,21 @@
+[book]
+book_id = "mughal-administration"
+title = "The Mughal Administration: Six Lectures"
+subtitle = "Patna University Readership Lectures, 1920"
+authors = ["Jadunath Sarkar"]
+publication_year = 1920
+imprint = "Calcutta: M. C. Sarkar & Sons"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin", "Arabic"]
+active_run_id = "g38-canonical-v1"
+
+[source]
+archive_id = "mughaladministra00sarkuoft"
+source_pdf = "sources/mughal-administration.originals.pdf"
+source_pdf_sha256 = "9bf0e964962a0e270e85f6b35cde24e3dff1dae37cfc2aa019841a1ce5ca217f"
+
+[taxonomy]
+period_covered = "1526-1707"
+regions = ["North India", "Deccan", "Mughal Empire"]
+subjects = ["Mughal Administration", "Imperial Bureaucracy", "Land Revenue", "Indo-Persian Historiography"]

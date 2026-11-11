@@ -8,6 +8,40 @@
 
 ---
 
+## 2026-11-11 — Four Full-Book Public-Domain Extractions (`310` Pages, `$2.35` Total) & Sanskrit CSX Mojibake Veto
+- **Question**: Can the upgraded native-pixel JP2 pipeline + `gemini-3.8-flash` digitize four diverse full public-domain Indian history books end-to-end under `$2.50` — spanning colonial statistics, Mughal Perso-Arabic, Maratha revenue prose, and Sanskrit/Devanagari/Bengali epigraphy with 12 archaeological plates?
+- **Setup & Run IDs**: Built verified `.originals.pdf` via `akshara fetch-archive` (`min_match >= 0.9737`, eliminating `13.1M+` compression-blot px) and ran `--kind canonical --run-id g38-canonical-v1` across:
+  1. `early-history-tea-industry` (`cu31924013772441`, Mann 1918, `44` pp., `300.4` DPI),
+  2. `peishwas-diaries-intro` (`introductiontope00ranarich`, Ranade 1900, `48` pp., `500.6` DPI),
+  3. `mughal-administration` (`mughaladministra00sarkuoft`, Sarkar 1920, `92` pp., `500.0` DPI),
+  4. `palas-of-bengal` (`cu31924096224476`, Banerji 1915, `126` pp., `300.0` DPI, `21` tissue leaves skipped, `7` sideways plates rotated).
+- **Quantitative Result & Spend**:
+  - **100% Community-Edition Ready (`0` failed pages, `0` blind-totals disagreements, `77–88%` Explicit Context Cache hit rate)**:
+    - *Peishwa's Diaries*: **`100.0 / 100.0`** Rubric (`0` open hotspots, `$0.3367`).
+    - *Early History of the Tea Industry*: **`97.0 / 100.0`** Rubric (`$0.2456`; sole hotspot on p. 36 is a verified 1918 Calcutta compositor missing lead slug `21`).
+    - *Mughal Administration*: **`97.0 / 100.0`** Rubric (`$0.5624`; `23/23` footnotes linked including `list_item` callouts; `1—12`..`66—76` TOC spans anchored to all 6 Lectures; sole hotspot is broken type dot `Fotahdır` on p. 41).
+    - *The Pālas of Bengal*: **`77.2 / 100.0`** Rubric (`$1.2042`; `275/277` = `99.3%` footnotes linked including two-up horizontal notes; `39` epigraphic plates/genealogical diagrams cropped; `9,326` non-ASCII IAST/epigraphic glyphs). Discovered & vetoed 1990s CSX$\rightarrow$CP1250 pretraining mojibake (`Mahģpāla`, `Raṇaœţra`, `Rāḃhā`) on `3/105` Sanskrit pages (`50 -> 2` script anomalies, `-96%`).
+- **Decision / Promoted Law**: Promoted `_wire_has_csx_mojibake` veto (`pipeline.py`), Sanskrit candrabindu `U+0310` / Fleet `ḿ` / Hungarian `ő`/`ű` (`scripts_and_orthography.py`), two-up horizontal footnote splitting (`normalize.py`), and `list_item` / TOC page-span / running-`INDEX` consolidation (`book_ast.py`) into Law #20.
+
+## 2026-11-11 — 5-Model Flash Bake-Off on Mann (1918): Diplomatic Orthography vs. Statistical Tables
+- **Question**: How do `gemini-3.8-flash`, `gemini-3.5-flash-lite`, `qwen_cloud/qwen3.7-flash`, `qwen_cloud/qwen3.8-flash`, and `deepseek/deepseek-flash` compare head-to-head on diplomatic spelling fidelity, multi-column statistical tables, and compositor-defective footnotes?
+- **Setup & Run IDs**: Extracted 8 stratified leaves (`3,5,9,17,22,31,36,38`) of `early-history-tea-industry` (`g38-canonical-v1`, `bakeoff-g35-flash-lite`, `bakeoff-qwen37-flash`, `bakeoff-qwen38-flash`, `bakeoff-deepseek-flash`; total bake-off spend **`$0.1907`**).
+- **Quantitative Result & Spend**:
+  - **`gemini-3.8-flash`** (`8/8` pass, `$0.0061/pg` live / `~$0.0031/pg` batch): **only model** achieving `100%` diplomatic spelling preservation (`'twentynine'` p. 9, `'treament'` p. 17), `6/6` p. 38 table rows with faded numeral **`1853` read accurately**, and honest unlabelled reporting of p. 36 missing-slug note `21`.
+  - **`gemini-3.5-flash-lite`** (`8/8` pass, `21.8s`, `$0.0035/pg` live): preserved `'treament'`, **but** collapsed all 6 rows of p. 38 table into 1 cell, misread `1853` as `1858`, and **hallucinated `note_label="21"`** on p. 36.
+  - **`qwen3.7-flash`** (`8/8` pass, `37.1s`, `$0.0038/pg` via DashScope `vl_high_resolution_images=True`): preserved `'treament'` and left p. 36 note unlabelled, **but** dropped table header rows and misread `1853` as `1858`.
+  - **`qwen3.8-flash`** (`6/8` pass, `$0.0440` with 2 `gemini-3.6-flash` rescues) & **`deepseek-flash`** (`8/8` pass, `114.5s`, `$0.0111/pg`): **both silently modernized `'treament'` $\rightarrow$ `'treatment'`**; `deepseek-flash` also misread `1853` as `1858`.
+- **Decision / Promoted Law**: Locked `gemini-3.8-flash` primary (`gemini-3.6-flash` fallback, `qwen3.7-flash` disjoint recitation witness); rejected `qwen3.8-flash` and `deepseek-flash` for archival transcription (Law #18).
+
+## 2026-11-11 — `$0` Compiler & Apparatus Upgrade Across Four Pre-Existing Canonical Books
+- **Question**: How much quality gain is achievable at `$0.00` API spend across the 4 imported canonical volumes by fixing vulgar-fraction/ordinal superscripts, cap-height symbol callouts, and analytic TOC consolidation?
+- **Setup**: Re-compiled `journey-from-madras-vol-i` (1807), `musalmans-and-money-lenders` (1886), `poverty-and-un-british-rule` (1901), and `famines-and-land-assessments` (1900) after upgrading `tags.py`, `normalize.py`, and `book_ast.py`.
+- **Quantitative Result & Spend** (`$0.00` API spend):
+  - *Buchanan (1807)*: Rubric **`53.0 -> 65.0` (`+12.0` pts)**; vulgar-fraction (`43<sup>4</sup>⁄₁₀`) & Georgian-ordinal (`2<sup>d</sup>`) footnote mismatches dropped **`14 -> 1`**; figures cleaned `24 -> 16` genuine plates/maps.
+  - *Thorburn (1886)*: Linked footnotes jumped **`0/73 -> 69/73` (`94.5%`)**; `footnote_marker_mismatch` dropped **`58 -> 5` (`-91.4%`)**; alphabetical `INDEX TO CONTENTS` rejected in favor of all `23` `CHAPTER I..XIII` + `APPENDIX A..H` sections.
+  - *Naoroji (1901)*: Consolidated `113` analytic TOC fragments into `10` true Part sections (`168/187` = `89.8%` footnotes linked).
+- **Decision / Promoted Law**: Promoted Law #19 in `docs/HARD_WON_LESSONS.md`.
+
 ## 2026-11-11 — Donor PDF Resolution & MRC Layer Audit Across Archive.org Sources
 - **Question**: Why does manual DPI selection fail unpredictably across Internet Archive books, and what is the zero-decision engineering fix?
 - **Setup**: Inspected `page.rect` (PDF points) vs. `page.get_image_info()` (native embedded scan pixels) across 9 donor PDFs and `.originals.pdf` files in `../akshara_rebuild/`.

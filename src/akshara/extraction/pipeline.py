@@ -520,6 +520,20 @@ def _build_page_request(
     )
 
 
+def _wire_has_csx_mojibake(wire_data: dict[str, Any]) -> bool:
+    """Detect 1990s CSX/CSX+ -> CP1250 Indological web-scrape mojibake (`ģ` for `ī`, `ţ` for `ū`,
+    `ř` for `ś`, `ḃ` for `ḍ`) leaked from VLM pretraining memory on dense Sanskrit pages.
+    """
+    csx_chars = frozenset("\u0123\u0122\u0163\u0162\u0159\u0158\u1e03\u1e02")
+    hits = 0
+    for b in wire_data.get("blocks") or []:
+        txt = str(b.get("text") or "")
+        hits += sum(1 for ch in txt if ch in csx_chars)
+        if hits >= 2:
+            return True
+    return False
+
+
 def _run_concurrent_live_primary(
     *,
     primary_provider: Any,
@@ -557,7 +571,7 @@ def _run_concurrent_live_primary(
         )
         reserved = ledger.acquire_slot()
         result = primary_provider.generate(req)
-        if isinstance(result, ProviderSuccess):
+        if isinstance(result, ProviderSuccess) and not _wire_has_csx_mojibake(result.data):
             prov = result.provenance
             ledger.release_and_record(
                 reserved,
@@ -581,8 +595,20 @@ def _run_concurrent_live_primary(
             )
             return pnum, p_rec, p_blocks, time.monotonic() - t0
 
-        # Record failed primary attempt spend if any, then attempt bounded recitation/truncation rescue
-        failed_prov = result.provenance or {}
+        # Record failed or CSX-corrupted primary attempt spend if any, then attempt bounded rescue
+        if isinstance(result, ProviderSuccess):
+            failed_prov = result.provenance or {}
+            err_for_rescue = ProviderError(
+                kind=ProviderErrorKind.PARSE,
+                message="Primary extraction leaked CSX->CP1250 mojibake characters",
+                retryable=False,
+                provenance=failed_prov,
+            )
+            fail_status = "csx_mojibake_veto"
+        else:
+            failed_prov = result.provenance or {}
+            err_for_rescue = result
+            fail_status = result.kind.value
         ledger.release_and_record(
             reserved,
             stage="page_extract_failed",
@@ -590,11 +616,11 @@ def _run_concurrent_live_primary(
             model=failed_prov.get("model", primary_provider.model),
             cost_usd=float(failed_prov.get("cost_estimate_usd") or 0.0),
             page_number=pnum,
-            status=result.kind.value,
+            status=fail_status,
         )
         rp, p_rec, p_blocks = _rescue_failed_page(
             pnum=pnum,
-            err=result,
+            err=err_for_rescue,
             png_path=png_path,
             pf=pf,
             total_pdf_pages=total_pdf_pages,
