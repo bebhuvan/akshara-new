@@ -175,13 +175,15 @@ def _collect_verification_context(
                 )
         for fn in sec.get("footnotes") or []:
             total_footnotes += 1
-            b_ids = fn.get("block_ids") or []
+            b_ids = fn.get("source_block_ids") or fn.get("block_ids") or []
             if len(b_ids) > 1:
                 pages_spanned = sorted(
                     {int(bid.split("-")[0].lstrip("p")) for bid in b_ids if bid.startswith("p") and "-" in bid}
                 )
                 if len(pages_spanned) > 1:
-                    split_footnotes.append((pages_spanned[0], pages_spanned[-1], str(fn.get("symbol") or "")))
+                    split_footnotes.append(
+                        (pages_spanned[0], pages_spanned[-1], str(fn.get("label") or fn.get("symbol") or ""))
+                    )
 
     # Suppressed outer-flyleaf / scanner_residue audit
     total_pdf_pages = int(envelope.get("page_count") or len(pages) or 1)

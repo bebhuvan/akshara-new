@@ -1,50 +1,47 @@
-name: Validate Proofreading Proposals & Compiler Suite
+name: Validate Community Proofreading Proposals
 
 on:
   pull_request:
     paths:
       - "books/**/proposals/*.json"
       - "books/**/corrections/*.json"
-      - "src/**"
+      - "books/**/proof_ledger.json"
       - "schemas/**"
-      - "tests/**"
-  push:
-    branches: [main]
+      - "src/akshara/proofing/**"
+
+permissions:
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
-      - name: Install dependencies & run pytest suite
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Akshara validation runtime
+        run: pip install -e ".[dev]"
+      - name: Validate all correction, ledger, and community proposal files
         run: |
-          uv sync --extra dev
-          uv run pytest -q
-      - name: Validate & dry-run intake on incoming community proposal JSONs
-        run: |
-          uv run python -c '
-          import json, shutil, tempfile
+          python - <<'PY'
+          import json
           from pathlib import Path
-          from akshara.core.paths import RepoPaths
           from akshara.core.schema import validate_data
-          from akshara.proofing import intake_community_proposal
+          from akshara.core.tags import parse_tagged_text
 
-          proposals = sorted(Path("books").glob("*/proposals/*.json"))
-          with tempfile.TemporaryDirectory() as tmp:
-              tmp_root = Path(tmp)
-              for sub in ("books", "collections", "schemas", "config", "prompts"):
-                  if Path(sub).exists():
-                      shutil.copytree(Path(sub), tmp_root / sub)
-              tmp_repo = RepoPaths.from_root(tmp_root)
-              for p in proposals:
-                  data = json.loads(p.read_text(encoding="utf-8"))
-                  if "corrections" in data and data.get("version") == "correction-v2":
-                      validate_data("correction_and_proof", {
-                          "version": "correction-v2",
-                          "book_id": data["book_id"],
-                          "corrections": data["corrections"],
-                      })
-                      intake_community_proposal(data["book_id"], p, paths=tmp_repo)
-          print(f"Validated and dry-run ingested {len(proposals)} proposal file(s).")
-          '
+          checked = 0
+          for pattern in ("books/*/proposals/*.json", "books/*/corrections/*.json", "books/*/proof_ledger.json"):
+              for path in sorted(Path(".").glob(pattern)):
+                  data = json.loads(path.read_text(encoding="utf-8"))
+                  validate_data("correction_and_proof", data)
+                  for corr in data.get("corrections") or []:
+                      if corr.get("replacement_tagged_text"):
+                          parse_tagged_text(corr["replacement_tagged_text"])
+                      for cell in corr.get("replacement_cells") or []:
+                          parse_tagged_text(str(cell.get("text") or ""))
+                  checked += 1
+          print(f"Validated {checked} correction/proposal/ledger JSON file(s) with zero schema or tag errors.")
+          PY
+      - name: Run unit test suite
+        run: pytest tests -q

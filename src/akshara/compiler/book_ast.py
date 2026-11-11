@@ -80,6 +80,14 @@ INLINE_CALLOUT_SUP_RE = re.compile(
 
 _TOC_DITTO_RE = re.compile(r'^\s*(?:[„"”\'\u201c\u201d\u201e]+|do\.?)\s+(.+)$', re.IGNORECASE)
 _APPENDIX_CODE_RE = re.compile(r"^\s*APPENDIX\s+([A-Z0-9]+)\b", re.IGNORECASE)
+_SECTION_CODE_RE = re.compile(
+    r"^\s*(APPENDIX|CHAPTER|PART|BOOK|LECTURE)\s+([A-Z0-9IVXLCDM]+)\b",
+    re.IGNORECASE,
+)
+_BARE_SECTION_HEAD_RE = re.compile(
+    r"^\s*(?:(?:APPENDIX|CHAPTER|PART|BOOK|LECTURE)\s+[A-Z0-9IVXLCDM]+|INTRODUCTION|PREFACE|INDEX|GLOSSARY)\.?$",
+    re.IGNORECASE,
+)
 _ILLUS_WRAPPER_RE = re.compile(r"^\s*\[\s*illustration(?:\s*:\s*([^\]]*))?\s*\]\s*", re.IGNORECASE)
 _DECORATIVE_ORNAMENT_RE = re.compile(
     r"^\s*(?:decorative\s+(?:line|rule|divider|curly\s+brace|bracket|ornament|border|flourish)|printer'?s?\s+ornament)\b",
@@ -233,6 +241,15 @@ def build_book_ast(
         # Stitch 2-page Verso–Recto horizontal spread tables & split spread headings within this section
         sec_blocks = _stitch_section_horizontal_spreads(sec_blocks)
 
+        # Suppress leaked top running headers & repeated shoulder section-code labels on continuation leaves
+        sec_blocks = [
+            b
+            for b in sec_blocks
+            if not _is_repeated_section_furniture(
+                b, sec_title=str(spec["title"]), book_title=book.title, start_p=start_p
+            )
+        ]
+
         # Map margin/shoulder notes to target body block IDs
         margin_by_target = _map_margin_notes(sec_blocks, cont_map)
 
@@ -310,11 +327,19 @@ def build_book_ast(
             p_blocks = blocks_by_page.get(pnum, [])
             if p_blocks:
                 pair_dec = cont_map.get(f"{pnum - 1:04d}_{pnum:04d}", {})
+                pjoin_top = pair_dec.get("prose_join") or {}
                 joins_prev = (
-                    (pair_dec.get("prose_join") or {}).get("verdict") == "join_same_paragraph"
+                    pjoin_top.get("verdict") == "join_same_paragraph"
                     or bool(
                         p_blocks[0].get("continues_from_prev")
                         and p_blocks[0].get("type") in {"body", "blockquote"}
+                    )
+                    or (
+                        open_paragraph is not None
+                        and open_paragraph["end_page"] == pnum - 1
+                        and pjoin_top.get("verdict") != "keep_separate"
+                        and p_blocks[0].get("type") in {"body", "blockquote"}
+                        and _is_syntactic_prose_continuation(open_paragraph["tagged_text"], p_blocks[0]["plain_text"])
                     )
                 )
                 if not (open_paragraph is not None and joins_prev):
@@ -526,6 +551,10 @@ def build_book_ast(
                         and (
                             (pjoin.get("verdict") == "join_same_paragraph" and pjoin.get("right_block_id") in {None, bid})
                             or blk.get("continues_from_prev")
+                            or (
+                                pjoin.get("verdict") != "keep_separate"
+                                and _is_syntactic_prose_continuation(open_paragraph["tagged_text"], blk["plain_text"])
+                            )
                         )
                     )
                     if should_join and open_paragraph is not None:
@@ -628,6 +657,51 @@ def build_book_ast(
     return ast_doc
 
 
+def _is_syntactic_prose_continuation(prev_tagged: str, next_plain: str) -> bool:
+    """Return True when `prev_tagged` ends mid-sentence without terminal punctuation and `next_plain` begins lowercase."""
+    _, prev_plain, _ = parse_tagged_text(re.sub(r"\[\[NOTE:[^\]]+\]\]", "", prev_tagged or ""))
+    prev_clean = prev_plain.rstrip()
+    next_clean = (next_plain or "").lstrip()
+    if not prev_clean or not next_clean:
+        return False
+    return prev_clean[-1] not in ".!?\"'”’:;" and next_clean[0].islower()
+
+
+def _is_repeated_section_furniture(
+    blk: dict[str, Any],
+    *,
+    sec_title: str,
+    book_title: str,
+    start_p: int,
+) -> bool:
+    """Suppress repeated outer-margin shoulder section codes (e.g. `CHAPTER I.` on every page of a quarto)
+    and leaked top-of-page running headers (`bbox[1] <= 95`) on continuation leaves (`page_number > start_p`).
+    """
+    pnum = int(blk["page_number"])
+    if pnum <= start_p:
+        return False
+    btype = blk.get("type")
+    raw_txt = str(blk.get("plain_text") or "").replace("\n", " ").strip()
+    if not raw_txt:
+        return False
+
+    if btype in {"heading", "margin_note"} and _BARE_SECTION_HEAD_RE.match(raw_txt):
+        norm_blk = re.sub(r"[^A-Z0-9]+", " ", raw_txt.upper()).strip()
+        norm_sec = re.sub(r"[^A-Z0-9]+", " ", sec_title.upper()).strip()
+        if norm_blk and (norm_sec == norm_blk or norm_sec.startswith(norm_blk + " ")):
+            return True
+
+    bbox = blk.get("bbox") or [0, 0, 1000, 1000]
+    if btype in {"body", "heading"} and bbox != [0, 0, 1000, 1000] and int(bbox[1]) <= 95 and len(raw_txt) <= 70:
+        if raw_txt.isupper() or raw_txt.rstrip(".").isupper():
+            norm_blk = re.sub(r"[^A-Z0-9]+", " ", raw_txt.upper()).strip()
+            norm_book = re.sub(r"[^A-Z0-9]+", " ", book_title.upper()).strip()
+            norm_sec = re.sub(r"[^A-Z0-9]+", " ", sec_title.upper()).strip()
+            if len(norm_blk) >= 5 and (norm_blk in norm_book or norm_blk in norm_sec):
+                return True
+    return False
+
+
 def _resolve_section_specs(
     chapter_map_path: Path,
     clean_blocks: list[dict[str, Any]],
@@ -648,13 +722,19 @@ def _resolve_section_specs(
         return toc_specs
 
     # Heading-hierarchy fallback (block-indexed so multiple landmarks on the same page never drop!)
-    toc_pages = {int(b["page_number"]) for b in clean_blocks if b.get("type") == "toc_entry"}
+    max_front_toc_page = max(35, int(page_count * 0.25))
+    toc_pages = {
+        int(b["page_number"])
+        for b in clean_blocks
+        if b.get("type") == "toc_entry" and int(b["page_number"]) <= max_front_toc_page
+    }
     plate_label_re = re.compile(r"^\s*(?:PLATE|FIG\.?|FIGURE)\s+(?:[IVXLCDM]+|\d+)\b", re.IGNORECASE)
     numbered_landmark_re = re.compile(
         r"^\s*(?:APPENDIX|CHAPTER|PART|BOOK|LECTURE)\s+[A-Z0-9IVXLCDM]+\.?$",
         re.IGNORECASE,
     )
     starts: list[tuple[int, int, str, str]] = []
+    seen_backmatter_index = False
     idx = 0
     while idx < len(clean_blocks):
         blk = clean_blocks[idx]
@@ -692,12 +772,32 @@ def _resolve_section_specs(
                             consumed_next = True
 
             norm_upper = title.rstrip(".").strip().upper()
-            if starts and norm_upper in {"INDEX", "GLOSSARY", "CONTENTS", "PREFACE", "ERRATA"}:
-                if starts[-1][3].rstrip(".").strip().upper() == norm_upper:
+            if starts:
+                prev_norm = starts[-1][3].rstrip(".").strip().upper()
+                if norm_upper in {"INDEX", "GLOSSARY", "CONTENTS", "PREFACE", "ERRATA"} and prev_norm == norm_upper:
+                    idx += 1
+                    continue
+                if _BARE_SECTION_HEAD_RE.match(title):
+                    m_cur_code = _SECTION_CODE_RE.match(norm_upper)
+                    m_prev_code = _SECTION_CODE_RE.match(prev_norm)
+                    if m_cur_code and m_prev_code and (
+                        m_cur_code.group(1).upper(),
+                        m_cur_code.group(2).upper(),
+                    ) == (
+                        m_prev_code.group(1).upper(),
+                        m_prev_code.group(2).upper(),
+                    ):
+                        idx += 1
+                        continue
+                if seen_backmatter_index and prev_norm == norm_upper:
                     idx += 1
                     continue
 
             kind = "backmatter" if is_plates_div else _infer_section_kind(title, pnum)
+            if kind == "backmatter" and norm_upper.startswith("INDEX"):
+                seen_backmatter_index = True
+            elif seen_backmatter_index and kind == "chapter":
+                kind = "backmatter"
             starts.append((idx, pnum, kind, title[:130]))
             if consumed_next:
                 idx += 2
@@ -708,6 +808,26 @@ def _resolve_section_specs(
         return [{"kind": "chapter", "title": "Complete Text", "start_page": 1, "end_page": page_count}]
 
     return _build_block_sliced_specs(starts, clean_blocks, page_count)
+
+
+def _interpolate_missing_arabic_folio_page(
+    target_fol: int,
+    pages_for_folio: dict[str, list[int]],
+    max_toc_page: int,
+    page_count: int,
+) -> list[int]:
+    """Infer physical leaf when a chapter-opening page omits its printed folio (`p.23` before `fol=2` at `p.24`)
+    or a single folio digit was misprinted (`136`, `157`, `138` -> `137` at `p.171`).
+    """
+    estimates: list[int] = []
+    for delta in (-1, 1, -2, 2):
+        n_key = str(target_fol + delta)
+        for p_neighbor in pages_for_folio.get(n_key, []):
+            if p_neighbor > max_toc_page:
+                est = p_neighbor - delta
+                if max_toc_page < est <= page_count and est not in estimates:
+                    estimates.append(est)
+    return sorted(estimates)
 
 
 def _resolve_toc_anchored_specs(
@@ -734,6 +854,11 @@ def _resolve_toc_anchored_specs(
         key = fol.strip().lower()
         pages_for_folio.setdefault(key, []).append(pnum)
 
+    interleaved_head_re = re.compile(
+        r"^\s*(?:APPENDIX|CHAPTER|PART|BOOK|LECTURE)\s+[A-Z0-9IVXLCDM]+\.?$",
+        re.IGNORECASE,
+    )
+
     parsed_entries: list[tuple[int, str, int]] = []
     raw_arabic_seq: list[int] = []
     last_prefix_word: str | None = None
@@ -752,12 +877,19 @@ def _resolve_toc_anchored_specs(
             left, right = m_tail.group(1), m_tail.group(2)
 
         t_title = re.sub(r"[\s.…]+$", "", left).strip()
-        f_key = right.strip().rstrip(".").lower()
+        f_key = re.sub(r"^(?:pages?|pp?\.?)\s+", "", right.strip(), flags=re.IGNORECASE).rstrip(".").lower()
         if not t_title or not f_key or t_title.upper() in {"PAGE", "PAGES"}:
             continue
         # Reject running analytic syllabus paragraphs (`... 52—reasons, 52—... 61.`) disguised as `toc_entry`
-        if len(t_title) > 160 or len(re.findall(r",\s*\d+\s*(?:—|–|-|\b)", t_title)) >= 2:
+        if len(t_title) > 320 or len(re.findall(r",\s*\d+\s*(?:—|–|-|\b)", t_title)) >= 2:
             continue
+        # Pair interleaved TOC headings (`heading: CHAPTER I.` directly above `toc_entry: From Madras... | 1`)
+        if tb_idx > 0:
+            prev_blk = clean_blocks[tb_idx - 1]
+            if prev_blk.get("type") == "heading" and int(prev_blk["page_number"]) == int(tb["page_number"]):
+                prev_ht = prev_blk["plain_text"].replace("\n", " ").strip()
+                if interleaved_head_re.match(prev_ht) and not _SECTION_CODE_RE.match(t_title):
+                    t_title = f"{prev_ht.rstrip('.')}: {t_title}"
         # Reject alphabetical index multi-page comma lists (`82, 155`)
         if "," in f_key:
             continue
@@ -781,6 +913,10 @@ def _resolve_toc_anchored_specs(
                 last_prefix_word = m_pref.group(1).upper()
 
         cand_pages = [p for p in pages_for_folio.get(f_key, []) if p > max_toc_page]
+        if not cand_pages and f_key.isdigit():
+            cand_pages = _interpolate_missing_arabic_folio_page(
+                int(f_key), pages_for_folio, max_toc_page, page_count
+            )
         if not cand_pages:
             cand_pages = pages_for_folio.get(f_key, [])
         if not cand_pages:
@@ -840,9 +976,22 @@ def _resolve_toc_anchored_specs(
     else:
         effective_entries = [(t, tp) for _, t, tp in parsed_entries]
 
-    starts: list[tuple[int, int, str, str]] = [
-        (contents_start_idx, int(clean_blocks[contents_start_idx]["page_number"]), "frontmatter", "CONTENTS")
-    ]
+    starts: list[tuple[int, int, str, str]] = []
+    # Preserve explicit `PREFACE` or `INTRODUCTION` sections appearing BEFORE `CONTENTS` (e.g. Buchanan pp. 11–18)
+    seen_pre_toc_kinds: set[str] = set()
+    for pre_idx in range(0, contents_start_idx):
+        pre_blk = clean_blocks[pre_idx]
+        if pre_blk.get("type") == "heading":
+            pre_txt = pre_blk["plain_text"].replace("\n", " ").strip()
+            m_pre = re.match(r"^\s*(PREFACE|INTRODUCTION)\b", pre_txt, re.IGNORECASE)
+            if m_pre:
+                kw = m_pre.group(1).upper()
+                if kw not in seen_pre_toc_kinds:
+                    seen_pre_toc_kinds.add(kw)
+                    pre_p = int(pre_blk["page_number"])
+                    starts.append((pre_idx, pre_p, _infer_section_kind(pre_txt, pre_p), pre_txt.rstrip(".")[:130]))
+
+    starts.append((contents_start_idx, int(clean_blocks[contents_start_idx]["page_number"]), "frontmatter", "CONTENTS"))
 
     cursor_idx = last_toc_idx + 1
     # Preserve any explicit frontmatter `PREFACE` or `INTRODUCTION` positioned between `CONTENTS` and the first TOC target
@@ -861,8 +1010,8 @@ def _resolve_toc_anchored_specs(
 
     for toc_title, target_p in effective_entries:
         best_match: tuple[float, int] | None = None
-        m_app = _APPENDIX_CODE_RE.match(toc_title)
-        expected_app_code = m_app.group(1).upper() if m_app else None
+        m_sec_code = _SECTION_CODE_RE.match(toc_title)
+        expected_sec_pair = (m_sec_code.group(1).upper(), m_sec_code.group(2).upper()) if m_sec_code else None
 
         for b_idx in range(cursor_idx, len(clean_blocks)):
             blk = clean_blocks[b_idx]
@@ -877,11 +1026,21 @@ def _resolve_toc_anchored_specs(
             if not htxt or NON_SECTION_SALUTATION_RE.match(htxt):
                 continue
 
-            if expected_app_code is not None:
-                m_happ = _APPENDIX_CODE_RE.match(htxt)
-                if not m_happ or m_happ.group(1).upper() != expected_app_code:
+            if expected_sec_pair is not None:
+                m_hsec = _SECTION_CODE_RE.match(htxt)
+                if m_hsec and (m_hsec.group(1).upper(), m_hsec.group(2).upper()) == expected_sec_pair:
+                    score = 2.0 - 0.1 * abs(bp - target_p)
+                elif expected_sec_pair[0] == "APPENDIX":
                     continue
-                score = 2.0 - 0.1 * abs(bp - target_p)
+                else:
+                    stripped_toc = _SECTION_CODE_RE.sub("", toc_title).lstrip(":.- ")
+                    norm_toc = re.sub(r"[^a-z0-9 ]+", " ", stripped_toc.lower()).split()
+                    norm_h = re.sub(r"[^a-z0-9 ]+", " ", htxt.lower()).split()
+                    if not norm_toc or not norm_h:
+                        continue
+                    sim = difflib.SequenceMatcher(None, " ".join(norm_toc[:8]), " ".join(norm_h[:8])).ratio()
+                    overlap = len(set(norm_toc) & set(norm_h)) / max(1, min(len(set(norm_toc)), len(set(norm_h))))
+                    score = max(sim, overlap) - 0.08 * abs(bp - target_p)
             else:
                 norm_toc = re.sub(r"[^a-z0-9 ]+", " ", toc_title.lower()).split()
                 norm_h = re.sub(r"[^a-z0-9 ]+", " ", htxt.lower()).split()
@@ -934,6 +1093,7 @@ def _resolve_toc_anchored_specs(
         cursor_idx = chosen_idx + 1
 
     # Scan any blocks after the final TOC section start for explicit post-TOC additions (`ADDENDUM`, `INDEX`, `ERRATA`)
+    seen_post_index = any(s[2] == "backmatter" and s[3].upper().startswith("INDEX") for s in starts)
     for b_idx in range(cursor_idx, len(clean_blocks)):
         blk = clean_blocks[b_idx]
         if blk.get("type") != "heading":
@@ -941,13 +1101,21 @@ def _resolve_toc_anchored_specs(
         htxt = blk["plain_text"].replace("\n", " ").strip()
         if POST_TOC_LANDMARK_RE.match(htxt):
             bp = int(blk["page_number"])
+            norm_post = htxt.rstrip(".").strip().upper()
+            if starts and starts[-1][3].rstrip(".").strip().upper() == norm_post:
+                continue
             if b_idx + 1 < len(clean_blocks):
                 nxt = clean_blocks[b_idx + 1]
                 if nxt.get("type") == "heading" and int(nxt["page_number"]) == bp:
                     sub = nxt["plain_text"].replace("\n", " ").strip()
-                    if sub and not POST_TOC_LANDMARK_RE.match(sub):
+                    if sub and not POST_TOC_LANDMARK_RE.match(sub) and len(sub) > 2:
                         htxt = f"{htxt.rstrip('.')}: {sub}"
-            starts.append((b_idx, bp, _infer_section_kind(htxt, bp), htxt[:130]))
+            p_kind = _infer_section_kind(htxt, bp)
+            if p_kind == "backmatter" and norm_post.startswith("INDEX"):
+                seen_post_index = True
+            elif seen_post_index and p_kind == "chapter":
+                p_kind = "backmatter"
+            starts.append((b_idx, bp, p_kind, htxt[:130]))
             cursor_idx = b_idx + 1
 
     return _build_block_sliced_specs(starts, clean_blocks, page_count)
@@ -966,13 +1134,25 @@ def _build_block_sliced_specs(
     page_count: int,
 ) -> list[dict[str, Any]]:
     # Collapse 0-content heading-only slices (e.g. multi-block title pages or volume drop-heads right above CHAPTER I)
-    content_types = {"body", "blockquote", "verse", "epigraph", "list_item", "table_row", "toc_entry", "illustration"}
+    content_types = {
+        "body",
+        "blockquote",
+        "verse",
+        "epigraph",
+        "list_item",
+        "table_row",
+        "toc_entry",
+        "index_entry",
+        "illustration",
+    }
     merged_starts: list[tuple[int, int, str, str]] = []
+    catalog_flags: list[bool] = []
     pending_sb_idx: int | None = None
     pending_sp: int | None = None
     for idx, (sb_idx, sp, kind, title) in enumerate(starts):
         eb_idx = starts[idx + 1][0] if idx + 1 < len(starts) else len(clean_blocks)
-        has_content = any(b.get("type") in content_types for b in clean_blocks[sb_idx:eb_idx])
+        slice_blks = clean_blocks[sb_idx:eb_idx]
+        has_content = any(b.get("type") in content_types for b in slice_blks)
         if not has_content and idx + 1 < len(starts):
             if pending_sb_idx is None:
                 pending_sb_idx = sb_idx
@@ -982,7 +1162,17 @@ def _build_block_sliced_specs(
         eff_sp = pending_sp if pending_sp is not None else sp
         pending_sb_idx = None
         pending_sp = None
+        is_pub_catalog = sum(str(b.get("plain_text") or "").count("(Price ") for b in slice_blks) >= 3
+        if is_pub_catalog and kind == "chapter":
+            kind = "backmatter"
+        if is_pub_catalog and merged_starts and catalog_flags[-1] and eff_sp <= merged_starts[-1][1] + 2:
+            # Consolidate consecutive publisher-wrapper catalog leaves into one backmatter section
+            prev_sb, prev_sp, prev_k, prev_t = merged_starts[-1]
+            if len(title) > len(prev_t) and prev_t.lower() in title.lower():
+                merged_starts[-1] = (prev_sb, prev_sp, prev_k, title)
+            continue
         merged_starts.append((eff_sb, eff_sp, kind, title))
+        catalog_flags.append(is_pub_catalog)
 
     if merged_starts:
         starts = merged_starts

@@ -234,14 +234,30 @@ def record_page_proof(
     page_only_blocks = [
         b for b in page_blocks if int(b.get("page_number", page_number)) == int(page_number)
     ]
-    ledger.setdefault("pages", {})[str(page_number)] = {
+    new_text_sha = compute_page_text_sha256(page_only_blocks)
+    now_iso = datetime.now(timezone.utc).isoformat()
+    pages_map = ledger.setdefault("pages", {})
+    prev_rec = pages_map.get(str(page_number)) or {}
+    rec_obj: dict[str, Any] = {
         "page_number": int(page_number),
         "status": status,
         "source_page_sha256": source_page_sha256,
-        "page_text_sha256": compute_page_text_sha256(page_only_blocks),
+        "page_text_sha256": new_text_sha,
         "reviewer": reviewer,
-        "verified_at": datetime.now(timezone.utc).isoformat(),
+        "verified_at": now_iso,
     }
+    if (
+        status == "verified"
+        and prev_rec.get("status") == "p1_proofed"
+        and prev_rec.get("source_page_sha256") == source_page_sha256
+    ):
+        rec_obj["p1_reviewer"] = prev_rec.get("reviewer")
+        rec_obj["p1_verified_at"] = prev_rec.get("verified_at")
+    elif prev_rec.get("p1_reviewer") and prev_rec.get("source_page_sha256") == source_page_sha256:
+        rec_obj["p1_reviewer"] = prev_rec.get("p1_reviewer")
+        rec_obj["p1_verified_at"] = prev_rec.get("p1_verified_at")
+
+    pages_map[str(page_number)] = rec_obj
     validate_data("correction_and_proof", ledger)
     return atomic_write_json(repo.book_dir(book_id) / "proof_ledger.json", ledger)
 
@@ -254,8 +270,31 @@ def intake_community_proposal(
     paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
     """Ingest a community proofreading proposal JSON (from Worker PR or GitHub Issue) into `books/<book_id>/`."""
+    from akshara.core.config import BookConfig
+
     repo = paths or RepoPaths.from_root()
     proposal = json.loads(Path(proposal_json_path).read_text(encoding="utf-8"))
+    validate_data("correction_and_proof", proposal)
+    if str(proposal.get("book_id") or "") != book_id:
+        raise ValueError(f"Proposal book_id {proposal.get('book_id')!r} does not match target book_id {book_id!r}.")
+
+    if envelope is None:
+        try:
+            book = BookConfig.load(book_id, paths=repo)
+            cand_run = str(proposal.get("run_id") or book.active_run_id or "").strip()
+            if not cand_run:
+                canon_parent = repo.runs_dir / book_id
+                if canon_parent.is_dir():
+                    canon_dirs = sorted(d.name for d in canon_parent.iterdir() if (d / "ir" / "blocks.json").is_file())
+                    if canon_dirs:
+                        cand_run = canon_dirs[-1]
+            if cand_run:
+                ir_path = repo.find_run_dir(book_id, cand_run) / "ir" / "blocks.json"
+                if ir_path.is_file():
+                    envelope = json.loads(ir_path.read_text(encoding="utf-8"))
+        except Exception:
+            envelope = None
+
     existing = load_book_corrections(book_id, paths=repo)
     existing_ids = {c["correction_id"] for c in existing}
     added_corrs = 0
@@ -267,23 +306,49 @@ def intake_community_proposal(
     if added_corrs:
         save_book_corrections(book_id, existing, paths=repo)
 
+    signoff_items: list[dict[str, Any]] = []
+    seen_signoff_pages: set[int] = set()
+    for raw_s in [*(proposal.get("page_signoffs") or []), *([proposal["page_signoff"]] if proposal.get("page_signoff") else [])]:
+        if isinstance(raw_s, dict) and "page_number" in raw_s:
+            pn = int(raw_s["page_number"])
+            if pn not in seen_signoff_pages:
+                seen_signoff_pages.add(pn)
+                signoff_items.append(raw_s)
+
     verified_pages = 0
-    if proposal.get("page_signoff") and envelope is not None:
-        signoff = proposal["page_signoff"]
-        pnum = int(signoff["page_number"])
-        p_rec = next((p for p in envelope.get("pages", []) if int(p["page_number"]) == pnum), None)
-        if p_rec:
-            # Recompute post-correction page blocks for accurate page_text_sha256
-            updated_blocks, _ = apply_book_corrections(envelope.get("blocks", []), existing)
-            p_blocks = [b for b in updated_blocks if int(b["page_number"]) == pnum]
+    p1_proofed_pages = 0
+    if signoff_items and envelope is not None:
+        updated_blocks, _ = apply_book_corrections(envelope.get("blocks", []), existing)
+        blocks_by_p: dict[int, list[dict[str, Any]]] = {}
+        for b in updated_blocks:
+            blocks_by_p.setdefault(int(b["page_number"]), []).append(b)
+        pages_by_p = {int(p["page_number"]): p for p in envelope.get("pages", [])}
+
+        for signoff in signoff_items:
+            pnum = int(signoff["page_number"])
+            p_rec = pages_by_p.get(pnum)
+            if not p_rec:
+                continue
+            status = str(signoff.get("status") or "verified")
+            if status not in {"p1_proofed", "verified", "needs_review"}:
+                status = "verified"
             record_page_proof(
                 book_id,
                 page_number=pnum,
                 source_page_sha256=p_rec["source_page_sha256"],
-                page_blocks=p_blocks,
-                reviewer=str(signoff.get("reviewer") or "community"),
+                page_blocks=blocks_by_p.get(pnum, []),
+                reviewer=str(signoff.get("reviewer") or proposal.get("reviewer") or "community"),
+                status=status,
                 paths=repo,
             )
-            verified_pages += 1
+            if status == "p1_proofed":
+                p1_proofed_pages += 1
+            elif status == "verified":
+                verified_pages += 1
 
-    return {"book_id": book_id, "added_corrections": added_corrs, "verified_pages": verified_pages}
+    return {
+        "book_id": book_id,
+        "added_corrections": added_corrs,
+        "p1_proofed_pages": p1_proofed_pages,
+        "verified_pages": verified_pages,
+    }

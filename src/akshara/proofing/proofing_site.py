@@ -30,9 +30,11 @@ from akshara.proofing.corrections import (
 from akshara.source.pdf_ingest import export_scans_webp
 
 DIACRITIC_PALETTE = [
-    "ā", "ī", "ū", "ṛ", "ṝ", "ḷ", "ṭ", "ḍ", "ṇ", "ś", "ṣ", "ṃ", "ḥ", "ṅ", "ñ",
+    "ā", "ī", "ū", "ṛ", "ṝ", "ḷ", "ḹ", "ṭ", "ḍ", "ṇ", "ś", "ṣ", "ṃ", "ṁ", "ḿ", "m̐", "ḥ", "ṅ", "ñ",
     "Ā", "Ī", "Ū", "Ṛ", "Ṭ", "Ḍ", "Ṇ", "Ś", "Ṣ", "Ṅ", "Ñ",
+    "ẓ", "ż", "ẕ", "ġ", "ḫ", "ḳ", "ḏ", "ṯ", "ṡ", "ʿ", "ʾ",
     "á", "í", "ú", "â", "î", "û", "Á", "Í", "Ú",
+    "ſ", "£", "₹", "½", "¼", "¾", "†", "‡", "§", "‖", "¶", "—", "–",
 ]
 
 
@@ -194,15 +196,17 @@ def build_static_proofing_site(
             for b in p_blocks
         ]
         proof_entry = ledger_pages.get(str(pnum))
-        is_fresh_proof = bool(
+        is_fresh_entry = bool(
             proof_entry
-            and proof_entry.get("status") == "verified"
+            and proof_entry.get("status") in {"verified", "p1_proofed"}
             and proof_entry.get("source_page_sha256") == p_rec.get("source_page_sha256", "")
             and (
                 not proof_entry.get("page_text_sha256")
                 or proof_entry.get("page_text_sha256") == compute_page_text_sha256(p_blocks)
             )
         )
+        proof_status = str(proof_entry.get("status")) if is_fresh_entry and proof_entry else "unproofed"
+        is_fresh_proof = proof_status == "verified"
 
         ia_url = (
             f"https://archive.org/download/{book.archive_id}/page/n{max(0, pnum - 1)}_w1400.jpg"
@@ -241,7 +245,9 @@ def build_static_proofing_site(
                 "scan": primary_scan,
                 "fallback_scan": fallback_scan,
                 "verified": is_fresh_proof,
-                "reviewer": proof_entry.get("reviewer") if is_fresh_proof else None,
+                "proof_status": proof_status,
+                "reviewer": proof_entry.get("reviewer") if is_fresh_entry and proof_entry else None,
+                "p1_reviewer": proof_entry.get("p1_reviewer") if is_fresh_entry and proof_entry else None,
                 "issue_count": len(p_issues),
             }
         )
@@ -285,6 +291,26 @@ def build_static_proofing_site(
     return manifest
 
 
+def _split_tagged_by_folio_turns(tagged_text: str, start_p: int) -> dict[int, str]:
+    """Split a multi-page stitched `tagged_text` on `[[FOLIO:p:fol]]` / `[[FNFOLIO:p:fol]]` markers so
+    each spanned leaf displays its own portion (or the full node if unsplit).
+    """
+    import re
+
+    parts = re.split(r"(\[\[(?:FN)?FOLIO:(\d+):([^\]]+)\]\])", tagged_text or "")
+    if len(parts) <= 1:
+        return {start_p: tagged_text or ""}
+    by_p: dict[int, str] = {start_p: parts[0].rstrip()}
+    idx = 1
+    while idx + 3 < len(parts):
+        full_marker = parts[idx]
+        target_p = int(parts[idx + 1])
+        seg_txt = parts[idx + 3].lstrip()
+        by_p[target_p] = f"{full_marker} {seg_txt}".strip()
+        idx += 4
+    return by_p
+
+
 def _index_book_ast_by_page(
     ast_doc: dict[str, Any],
 ) -> tuple[dict[int, list[dict[str, Any]]], dict[int, list[dict[str, Any]]], dict[int, str]]:
@@ -297,15 +323,24 @@ def _index_book_ast_by_page(
         sec_title = sec.get("title", "")
         for fn in sec.get("footnotes", []):
             pnum = int(fn.get("page_number") or sec.get("start_page") or 1)
-            src_ids = fn.get("source_block_ids") or []
-            footnotes.setdefault(pnum, []).append(
-                {
-                    "note_id": fn.get("note_id"),
-                    "marker": fn.get("marker") or "",
-                    "txt": fn.get("tagged_text") or "",
-                    "block_id": src_ids[0] if src_ids else None,
-                }
-            )
+            end_p = int(fn.get("end_page") or pnum)
+            src_ids = [str(x) for x in (fn.get("source_block_ids") or fn.get("block_ids") or []) if x]
+            marker_str = str(fn.get("label") or fn.get("marker") or "")
+            raw_fn_txt = str(fn.get("tagged_text") or "")
+            seg_by_p = _split_tagged_by_folio_turns(raw_fn_txt, pnum) if end_p > pnum else {pnum: raw_fn_txt}
+            for target_p in range(pnum, end_p + 1):
+                p_bid = next(
+                    (bid for bid in src_ids if bid.startswith(f"p{target_p:04d}-")),
+                    src_ids[0] if src_ids else None,
+                )
+                footnotes.setdefault(target_p, []).append(
+                    {
+                        "note_id": fn.get("note_id"),
+                        "marker": marker_str if target_p == pnum else f"{marker_str} (cont.)",
+                        "txt": seg_by_p.get(target_p, raw_fn_txt),
+                        "block_id": p_bid,
+                    }
+                )
 
         for node in sec.get("nodes", []):
             kind = node.get("kind")
@@ -351,18 +386,36 @@ def _index_book_ast_by_page(
                     )
                 continue
 
-            if kind in {"paragraph", "blockquote"}:
+            if kind in {"paragraph", "blockquote", "imprint"}:
                 start_p = int(node.get("start_page") or node.get("page_number") or 1)
-                src_ids = node.get("source_block_ids") or []
-                assembled.setdefault(start_p, []).append(
-                    {
-                        "kind": kind,
-                        "section": sec_title,
-                        "txt": node.get("tagged_text", ""),
-                        "block_id": src_ids[0] if src_ids else node.get("block_id"),
-                        "margins": [m.get("tagged_text", "") for m in (node.get("margin_notes") or [])],
-                    }
-                )
+                end_p = int(node.get("end_page") or start_p)
+                src_ids = [
+                    str(x)
+                    for x in (
+                        node.get("block_ids")
+                        or node.get("source_block_ids")
+                        or ([node["block_id"]] if node.get("block_id") else [])
+                    )
+                    if x
+                ]
+                raw_txt = str(node.get("tagged_text") or "")
+                seg_by_p = _split_tagged_by_folio_turns(raw_txt, start_p) if end_p > start_p else {start_p: raw_txt}
+                for target_p in range(start_p, end_p + 1):
+                    p_bid = next(
+                        (bid for bid in src_ids if bid.startswith(f"p{target_p:04d}-")),
+                        src_ids[0] if src_ids else None,
+                    )
+                    assembled.setdefault(target_p, []).append(
+                        {
+                            "kind": "blockquote" if kind == "blockquote" else "paragraph",
+                            "section": sec_title,
+                            "txt": seg_by_p.get(target_p, raw_txt),
+                            "block_id": p_bid,
+                            "margins": [m.get("tagged_text", "") for m in (node.get("margin_notes") or [])]
+                            if target_p == start_p
+                            else [],
+                        }
+                    )
                 continue
 
             p = int(node.get("page_number") or sec.get("start_page") or 1)
@@ -371,7 +424,11 @@ def _index_book_ast_by_page(
                     "kind": kind or "paragraph",
                     "section": sec_title,
                     "level": node.get("level"),
-                    "txt": node.get("tagged_text") or node.get("caption_tagged") or node.get("alt_text") or "",
+                    "txt": node.get("tagged_text")
+                    or node.get("caption_tagged")
+                    or node.get("placeholder_label")
+                    or node.get("alt_text")
+                    or "",
                     "block_id": node.get("block_id"),
                 }
             )
@@ -427,11 +484,11 @@ def _build_proofing_html(
 
       <button id="btn-briefing" class="ghost-btn" type="button" style="border:1px solid var(--brass-rule);">Field Guide &amp; Missions</button>
 
-      <button id="btn-hotspots" class="hotspot-pill" type="button">
+      <button id="btn-hotspots" class="hotspot-pill" type="button" title="Jump through hotspots (Alt+H)">
         Needs A Pair of Eyes <span id="hotspot-badge" class="count-chip">{hotspot_count}</span>
       </button>
 
-      <button id="btn-verify-page" class="verify-btn" type="button">✓ Page Matches Scan</button>
+      <button id="btn-verify-page" class="verify-btn" type="button" title="Cycle Round 1 (P1) / Round 2 (P2) scan sign-off (Alt+V)">✓ Page Matches Scan</button>
       <button id="btn-open-submit" class="submit-btn" type="button">Submit Proposal (<span id="staged-count">0</span>)</button>
     </div>
   </header>
@@ -749,6 +806,11 @@ button, a.ghost-btn {
   font-weight: 600;
 }
 
+.verify-btn.is-p1 {
+  background: rgba(36, 82, 67, 0.14);
+  color: var(--verdigris);
+}
+
 .verify-btn.is-verified {
   background: var(--verdigris);
   color: var(--paper);
@@ -818,12 +880,28 @@ button, a.ghost-btn {
   padding: 1.5rem;
 }
 
+.scan-canvas-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  transform-origin: top center;
+  transition: transform 120ms ease;
+}
+
 .scan-img {
+  display: block;
   max-width: 100%;
   height: auto;
   box-shadow: 0 18px 44px rgba(22, 20, 18, 0.18);
-  transform-origin: top center;
-  transition: transform 120ms ease;
+}
+
+.scan-bbox-highlight {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid var(--oxblood);
+  background: rgba(125, 34, 36, 0.13);
+  box-shadow: 0 0 0 1px rgba(245, 241, 232, 0.85);
+  transition: left 110ms ease, top 110ms ease, width 110ms ease, height 110ms ease;
 }
 
 .scan-placeholder {
@@ -1191,6 +1269,8 @@ _PROOFING_JS = """(function () {
     activeBlockId: null,
     activeShard: null,
     focusedInput: null,
+    hotspotCursor: -1,
+    pendingHotspotBlockId: null,
     corrections: {},
     verifiedPages: {}
   };
@@ -1274,12 +1354,45 @@ _PROOFING_JS = """(function () {
     });
   }
 
+  function effectivePageProofStatus(pg) {
+    if (!pg) return "unproofed";
+    const staged = state.verifiedPages[pg.p];
+    if (staged && staged.status) return staged.status;
+    if (staged) return "verified";
+    return pg.proof_status || (pg.verified ? "verified" : "unproofed");
+  }
+
+  function formatPageOptionText(pg) {
+    const pStatus = effectivePageProofStatus(pg);
+    let badge = "";
+    if (pg.issue_count) badge += " ⚑";
+    if (pStatus === "verified") badge += " ✓✓";
+    else if (pStatus === "p1_proofed") badge += " ✓P1";
+    return "p. " + pg.p + (pg.folio !== String(pg.p) ? " [" + pg.folio + "]" : "") + badge;
+  }
+
+  function refreshPageSelectLabel(idx) {
+    const pg = DATA.pages[idx];
+    const opt = pageSelect.options[idx];
+    if (pg && opt) opt.textContent = formatPageOptionText(pg);
+  }
+
+  function jumpToHotspot(h, drawer) {
+    if (!h) return;
+    const idx = DATA.pages.findIndex((p) => p.p === h.page_number);
+    if (idx >= 0) {
+      state.pageIdx = idx;
+      state.pendingHotspotBlockId = h.block_id || null;
+      if (drawer) drawer.hidden = true;
+      renderCurrentPage();
+    }
+  }
+
   function initControls() {
     DATA.pages.forEach((pg, idx) => {
       const opt = document.createElement("option");
       opt.value = String(idx);
-      const flag = pg.issue_count ? " ⚑" : (pg.verified ? " ✓" : "");
-      opt.textContent = "p. " + pg.p + (pg.folio !== String(pg.p) ? " [" + pg.folio + "]" : "") + flag;
+      opt.textContent = formatPageOptionText(pg);
       pageSelect.appendChild(opt);
     });
 
@@ -1324,7 +1437,7 @@ _PROOFING_JS = """(function () {
     if (!DATA.hotspots.length) {
       hList.innerHTML = '<p class="drawer-note">Zero open validator warnings on this edition.</p>';
     } else {
-      DATA.hotspots.forEach((h) => {
+      DATA.hotspots.forEach((h, hIdx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "hotspot-item";
@@ -1332,12 +1445,8 @@ _PROOFING_JS = """(function () {
           '<span class="kicker">Leaf ' + h.page_number + " · " + escapeHtml(h.code) + "</span>" +
           "<div>" + escapeHtml(h.message) + "</div>";
         btn.addEventListener("click", () => {
-          const idx = DATA.pages.findIndex((p) => p.p === h.page_number);
-          if (idx >= 0) {
-            state.pageIdx = idx;
-            drawer.hidden = true;
-            renderCurrentPage();
-          }
+          state.hotspotCursor = hIdx;
+          jumpToHotspot(h, drawer);
         });
         hList.appendChild(btn);
       });
@@ -1396,10 +1505,25 @@ _PROOFING_JS = """(function () {
     }
 
     window.addEventListener("keydown", (e) => {
-      if (e.altKey && e.key === "ArrowLeft" && state.pageIdx > 0) {
-        state.pageIdx--; renderCurrentPage();
-      } else if (e.altKey && e.key === "ArrowRight" && state.pageIdx < DATA.pages.length - 1) {
-        state.pageIdx++; renderCurrentPage();
+      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (!e.altKey && (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT")) return;
+      if (!e.altKey || editorDialog.open || submitDialog.open) return;
+
+      if (e.key === "ArrowLeft" && state.pageIdx > 0) {
+        e.preventDefault();
+        state.pageIdx--;
+        renderCurrentPage();
+      } else if (e.key === "ArrowRight" && state.pageIdx < DATA.pages.length - 1) {
+        e.preventDefault();
+        state.pageIdx++;
+        renderCurrentPage();
+      } else if (e.key === "v" || e.key === "V") {
+        e.preventDefault();
+        toggleVerifyCurrentPage();
+      } else if ((e.key === "h" || e.key === "H") && DATA.hotspots.length > 0) {
+        e.preventDefault();
+        state.hotspotCursor = (state.hotspotCursor + 1) % DATA.hotspots.length;
+        jumpToHotspot(DATA.hotspots[state.hotspotCursor], drawer);
       }
     });
   }
@@ -1425,18 +1549,50 @@ _PROOFING_JS = """(function () {
   function setZoom(z) {
     state.zoom = Math.round(z * 100) / 100;
     document.getElementById("zoom-readout").textContent = Math.round(state.zoom * 100) + "%";
-    const img = scanStage.querySelector(".scan-img");
-    if (img) img.style.transform = "scale(" + state.zoom + ")";
+    const wrap = scanStage.querySelector(".scan-canvas-wrap");
+    if (wrap) wrap.style.transform = "scale(" + state.zoom + ")";
+  }
+
+  function highlightBlockBbox(blk, scrollIntoView) {
+    const box = document.getElementById("scan-bbox-box");
+    if (!box) return;
+    const b = blk && Array.isArray(blk.bbox) && blk.bbox.length === 4 ? blk.bbox : null;
+    if (!b || (b[0] === 0 && b[1] === 0 && b[2] === 1000 && b[3] === 1000)) {
+      box.hidden = true;
+      return;
+    }
+    const x0 = Math.max(0, Math.min(1000, b[0]));
+    const y0 = Math.max(0, Math.min(1000, b[1]));
+    const x1 = Math.max(x0 + 5, Math.min(1000, b[2]));
+    const y1 = Math.max(y0 + 5, Math.min(1000, b[3]));
+    box.style.left = (x0 / 10) + "%";
+    box.style.top = (y0 / 10) + "%";
+    box.style.width = ((x1 - x0) / 10) + "%";
+    box.style.height = ((y1 - y0) / 10) + "%";
+    box.hidden = false;
+
+    if (scrollIntoView) {
+      const wrap = scanStage.querySelector(".scan-canvas-wrap");
+      if (wrap && wrap.offsetHeight > 0) {
+        const midRatio = (y0 + y1) / 2000;
+        const scaledHeight = wrap.offsetHeight * state.zoom;
+        const targetTop = wrap.offsetTop + (scaledHeight * midRatio) - (scanStage.clientHeight / 2);
+        scanStage.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+      }
+    }
   }
 
   function renderScanPane(pg) {
     scanStage.innerHTML = "";
     if (pg.scan) {
+      const wrap = document.createElement("div");
+      wrap.className = "scan-canvas-wrap";
+      wrap.style.transform = "scale(" + state.zoom + ")";
+
       const img = document.createElement("img");
       img.className = "scan-img";
       img.src = pg.scan;
       img.alt = "Archival scan of leaf " + pg.p;
-      img.style.transform = "scale(" + state.zoom + ")";
       img.onerror = function () {
         if (pg.fallback_scan && img.src !== pg.fallback_scan) {
           img.src = pg.fallback_scan;
@@ -1444,7 +1600,15 @@ _PROOFING_JS = """(function () {
         }
         renderScanPlaceholder(pg);
       };
-      scanStage.appendChild(img);
+
+      const bboxBox = document.createElement("div");
+      bboxBox.id = "scan-bbox-box";
+      bboxBox.className = "scan-bbox-highlight";
+      bboxBox.hidden = true;
+
+      wrap.appendChild(img);
+      wrap.appendChild(bboxBox);
+      scanStage.appendChild(wrap);
     } else {
       renderScanPlaceholder(pg);
     }
@@ -1467,13 +1631,24 @@ _PROOFING_JS = """(function () {
     document.getElementById("scan-caption").textContent =
       "Leaf " + pg.p + " · Printed Folio " + pg.folio;
 
-    const isVerified = Boolean(state.verifiedPages[pg.p] || pg.verified);
+    const pStatus = effectivePageProofStatus(pg);
     const vBtn = document.getElementById("btn-verify-page");
-    vBtn.classList.toggle("is-verified", isVerified);
-    vBtn.textContent = isVerified ? "✓ Verified Against Scan" : "✓ Page Matches Scan";
+    vBtn.classList.toggle("is-p1", pStatus === "p1_proofed");
+    vBtn.classList.toggle("is-verified", pStatus === "verified");
+    if (pStatus === "verified") {
+      vBtn.textContent = "✓✓ P2 Source-Certified";
+    } else if (pStatus === "p1_proofed") {
+      vBtn.textContent = "✓ P1 Proofed (Click for P2)";
+    } else {
+      vBtn.textContent = "✓ Page Matches Scan";
+    }
 
-    document.getElementById("folio-status").textContent =
-      "Folio " + pg.folio + (isVerified ? " · Scan-Verified" : " · Community Proofing");
+    const statusSuffix = pStatus === "verified"
+      ? " · P2 Source-Certified"
+      : (pStatus === "p1_proofed"
+        ? " · P1 Proofed" + (pg.p1_reviewer ? " (@" + pg.p1_reviewer + ")" : "")
+        : " · Community Proofing");
+    document.getElementById("folio-status").textContent = "Folio " + pg.folio + statusSuffix;
 
     renderScanPane(pg);
     readingSurface.innerHTML = '<p class="drawer-note">Loading leaf ' + pg.p + '…</p>';
@@ -1503,6 +1678,14 @@ _PROOFING_JS = """(function () {
       renderBookAstReadingView(pg, shard, blockMap, hotspotIds);
     } else {
       renderBlockDiagnosticsView(pg, shard, hotspotIds);
+    }
+
+    if (state.pendingHotspotBlockId) {
+      const targetBid = state.pendingHotspotBlockId;
+      state.pendingHotspotBlockId = null;
+      if (blockMap[targetBid]) {
+        highlightBlockBbox(blockMap[targetBid], true);
+      }
     }
   }
 
@@ -1560,6 +1743,7 @@ _PROOFING_JS = """(function () {
           });
 
           if (bid && blockMap[bid]) {
+            tr.addEventListener("mouseenter", () => highlightBlockBbox(blockMap[bid], false));
             tr.addEventListener("click", () => openBlockEditor(pg, blockMap[bid]));
           }
           return tr;
@@ -1594,6 +1778,7 @@ _PROOFING_JS = """(function () {
       const displayTxt = staged ? staged.effectiveText : node.txt;
       el.innerHTML = renderTaggedInline(displayTxt);
       if (blk) {
+        el.addEventListener("mouseenter", () => highlightBlockBbox(blk, false));
         el.addEventListener("click", () => openBlockEditor(pg, blk));
       }
       readingSurface.appendChild(el);
@@ -1614,7 +1799,10 @@ _PROOFING_JS = """(function () {
         div.className = cls;
         const prefix = fn.marker ? "<sup>" + escapeHtml(fn.marker) + "</sup> " : "";
         div.innerHTML = prefix + renderTaggedInline(staged ? staged.effectiveText : fn.txt);
-        if (blk) div.addEventListener("click", () => openBlockEditor(pg, blk));
+        if (blk) {
+          div.addEventListener("mouseenter", () => highlightBlockBbox(blk, false));
+          div.addEventListener("click", () => openBlockEditor(pg, blk));
+        }
         fnZone.appendChild(div);
       });
       readingSurface.appendChild(fnZone);
@@ -1650,6 +1838,7 @@ _PROOFING_JS = """(function () {
         inner += "<div>" + renderTaggedInline(effectiveText) + "</div>";
       }
       el.innerHTML = inner;
+      el.addEventListener("mouseenter", () => highlightBlockBbox(blk, false));
       el.addEventListener("click", () => openBlockEditor(pg, blk));
       readingSurface.appendChild(el);
     });
@@ -1657,6 +1846,7 @@ _PROOFING_JS = """(function () {
 
   function openBlockEditor(pg, blk) {
     state.activeBlockId = blk.id;
+    highlightBlockBbox(blk, true);
     const staged = state.corrections[blk.id];
     document.getElementById("edit-block-meta").textContent =
       "Leaf " + pg.p + " (Folio " + pg.folio + ") · " + blk.id;
@@ -1751,8 +1941,25 @@ _PROOFING_JS = """(function () {
   function toggleVerifyCurrentPage() {
     const pg = DATA.pages[state.pageIdx];
     if (!pg) return;
-    if (state.verifiedPages[pg.p]) delete state.verifiedPages[pg.p];
-    else state.verifiedPages[pg.p] = { page_number: pg.p, source_page_sha256: pg.sha };
+    const staged = state.verifiedPages[pg.p];
+    const baseStatus = pg.proof_status || (pg.verified ? "verified" : "unproofed");
+    if (!staged) {
+      const nextStatus = baseStatus === "p1_proofed" ? "verified" : "p1_proofed";
+      state.verifiedPages[pg.p] = {
+        page_number: pg.p,
+        status: nextStatus,
+        source_page_sha256: pg.sha
+      };
+    } else if ((staged.status || "verified") === "p1_proofed") {
+      state.verifiedPages[pg.p] = {
+        page_number: pg.p,
+        status: "verified",
+        source_page_sha256: pg.sha
+      };
+    } else {
+      delete state.verifiedPages[pg.p];
+    }
+    refreshPageSelectLabel(state.pageIdx);
     persist();
     renderCurrentPage();
   }
@@ -1779,10 +1986,15 @@ _PROOFING_JS = """(function () {
       return item;
     });
 
-    const pg = DATA.pages[state.pageIdx];
-    const signoff = pg && state.verifiedPages[pg.p]
-      ? { page_number: pg.p, reviewer: reviewer, source_page_sha256: pg.sha }
-      : null;
+    const signoffsList = Object.values(state.verifiedPages)
+      .filter((s) => s && s.page_number)
+      .sort((a, b) => a.page_number - b.page_number)
+      .map((s) => ({
+        page_number: s.page_number,
+        status: s.status || "verified",
+        reviewer: reviewer,
+        source_page_sha256: s.source_page_sha256
+      }));
 
     return {
       version: "correction-v2",
@@ -1790,7 +2002,8 @@ _PROOFING_JS = """(function () {
       run_id: DATA.run_id,
       reviewer: reviewer,
       corrections: corrList,
-      page_signoff: signoff
+      page_signoffs: signoffsList,
+      page_signoff: signoffsList[0] || null
     };
   }
 
@@ -1804,7 +2017,11 @@ _PROOFING_JS = """(function () {
     const jsonStr = JSON.stringify(payload, null, 2);
     document.getElementById("proposal-preview").value = jsonStr;
 
-    const issueTitle = encodeURIComponent("[Proofing] " + DATA.book_id + " (" + payload.corrections.length + " amendments)");
+    const summaryParts = [];
+    if (payload.corrections.length) summaryParts.push(payload.corrections.length + " amendments");
+    if ((payload.page_signoffs || []).length) summaryParts.push(payload.page_signoffs.length + " sign-offs");
+    const summaryLabel = summaryParts.length ? summaryParts.join(", ") : "proposal";
+    const issueTitle = encodeURIComponent("[Proofing] " + DATA.book_id + " (" + summaryLabel + ")");
     const issueBody = encodeURIComponent("```json\\n" + jsonStr.slice(0, 5500) + "\\n```");
     document.getElementById("link-github-issue").href =
       "https://github.com/" + DATA.github_repo + "/issues/new?title=" + issueTitle + "&body=" + issueBody;

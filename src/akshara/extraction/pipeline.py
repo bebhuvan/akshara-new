@@ -346,6 +346,7 @@ def run_extraction_pipeline(
                 renders_dir=renders_dir,
                 arbiter_dir=arbiter_dir,
                 ledger=ledger,
+                use_batch=use_batch,
             )
             atomic_write_json(run_root / "ir" / "continuation_decisions.json", arbiter_decisions)
             logger.info(
@@ -356,6 +357,16 @@ def run_extraction_pipeline(
     finally:
         if isinstance(primary_provider, GeminiProvider) and cache_name:
             primary_provider.delete_context_cache(cache_name)
+
+    # Stamp deterministic clean OCR witness alpha counts onto extracted page provenance for $0 omission checks
+    for pnum, p_rec in page_records.items():
+        pf = preflights.get(pnum)
+        if pf is not None and p_rec.get("status") == "extracted":
+            w_alpha = _clean_witness_alpha_chars(pf.witness_text)
+            if w_alpha > 0:
+                prov_dict = dict(p_rec.get("provenance") or {})
+                prov_dict["witness_alpha_chars"] = w_alpha
+                p_rec["provenance"] = prov_dict
 
     # Assemble canonical BlockIR + Corpus Line-Wrap Dehyphenation
     ordered_pages = [page_records[p] for p in sorted(page_records)]
@@ -520,6 +531,19 @@ def _build_page_request(
     )
 
 
+_CLEAN_ALPHA_WORD_RE = re.compile(
+    r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0600-\u06FF\u0900-\u0DFF]{3,}"
+)
+_REPETITION_LOOP_RE = re.compile(r"([^\s.…_─—\-][^.…_─—\n]{23,}?)\1{5,}")
+
+
+def _clean_witness_alpha_chars(text: str) -> int:
+    """Count alphabetic characters inside >=3-letter tokens, ignoring halftone speckle and punctuation."""
+    if not text:
+        return 0
+    return sum(len(m) for m in _CLEAN_ALPHA_WORD_RE.findall(text))
+
+
 def _wire_has_csx_mojibake(wire_data: dict[str, Any]) -> bool:
     """Detect 1990s CSX/CSX+ -> CP1250 Indological web-scrape mojibake (`ģ` for `ī`, `ţ` for `ū`,
     `ř` for `ś`, `ḃ` for `ḍ`) leaked from VLM pretraining memory on dense Sanskrit pages.
@@ -528,10 +552,49 @@ def _wire_has_csx_mojibake(wire_data: dict[str, Any]) -> bool:
     hits = 0
     for b in wire_data.get("blocks") or []:
         txt = str(b.get("text") or "")
+        for cell in b.get("cells") or []:
+            txt += " " + str(cell.get("text") or "")
         hits += sum(1 for ch in txt if ch in csx_chars)
         if hits >= 2:
             return True
     return False
+
+
+def _veto_corrupted_wire_page(wire_data: dict[str, Any], pf: Any | None = None) -> str | None:
+    """Return a veto reason code if `wire_data` exhibits pretraining mojibake, autoregressive
+    repetition loops, or catastrophic silent prose omission against a clean embedded OCR witness.
+    """
+    if _wire_has_csx_mojibake(wire_data):
+        return "csx_mojibake_veto"
+
+    blocks = wire_data.get("blocks") or []
+    for b in blocks:
+        txt = str(b.get("text") or "")
+        if len(txt) >= 150 and _REPETITION_LOOP_RE.search(txt):
+            return "degenerate_repetition_loop"
+        for cell in b.get("cells") or []:
+            ctxt = str(cell.get("text") or "")
+            if len(ctxt) >= 150 and _REPETITION_LOOP_RE.search(ctxt):
+                return "degenerate_repetition_loop"
+
+    if pf is not None:
+        witness_alpha = _clean_witness_alpha_chars(str(getattr(pf, "witness_text", "") or ""))
+        warnings = set(wire_data.get("warning_codes") or [])
+        exempt_warnings = {"blank_page", "tissue_guard", "illegible_region"}
+        has_illus = any(b.get("type") == "illustration" for b in blocks)
+        if witness_alpha >= 800 and not (warnings & exempt_warnings) and not has_illus:
+            ext_parts: list[str] = []
+            for b in blocks:
+                if b.get("type") in {"scanner_residue", "noise"}:
+                    continue
+                ext_parts.append(str(b.get("text") or ""))
+                for cell in b.get("cells") or []:
+                    ext_parts.append(str(cell.get("text") or ""))
+            ext_alpha = _clean_witness_alpha_chars(" ".join(ext_parts))
+            if ext_alpha < max(80, int(witness_alpha * 0.12)):
+                return "catastrophic_prose_omission"
+
+    return None
 
 
 def _run_concurrent_live_primary(
@@ -571,7 +634,8 @@ def _run_concurrent_live_primary(
         )
         reserved = ledger.acquire_slot()
         result = primary_provider.generate(req)
-        if isinstance(result, ProviderSuccess) and not _wire_has_csx_mojibake(result.data):
+        veto_reason = _veto_corrupted_wire_page(result.data, pf) if isinstance(result, ProviderSuccess) else None
+        if isinstance(result, ProviderSuccess) and veto_reason is None:
             prov = result.provenance
             ledger.release_and_record(
                 reserved,
@@ -595,16 +659,15 @@ def _run_concurrent_live_primary(
             )
             return pnum, p_rec, p_blocks, time.monotonic() - t0
 
-        # Record failed or CSX-corrupted primary attempt spend if any, then attempt bounded rescue
+        # Record failed or vetoed primary attempt spend if any, then attempt bounded rescue
         if isinstance(result, ProviderSuccess):
             failed_prov = result.provenance or {}
             err_for_rescue = ProviderError(
-                kind=ProviderErrorKind.PARSE,
-                message="Primary extraction leaked CSX->CP1250 mojibake characters",
-                retryable=False,
+                kind=ProviderErrorKind.SCHEMA_INVALID,
+                message=f"Primary extraction vetoed ({veto_reason})",
                 provenance=failed_prov,
             )
-            fail_status = "csx_mojibake_veto"
+            fail_status = str(veto_reason or "quality_veto")
         else:
             failed_prov = result.provenance or {}
             err_for_rescue = result
@@ -760,7 +823,8 @@ def _run_gemini_batch_primary(
         key = f"page_{pnum:04d}"
         res = batch_results.get(key)
         pf = preflights[pnum]
-        if isinstance(res, ProviderSuccess):
+        veto_reason = _veto_corrupted_wire_page(res.data, pf) if isinstance(res, ProviderSuccess) else None
+        if isinstance(res, ProviderSuccess) and veto_reason is None:
             prov = res.provenance
             ledger.release_and_record(
                 0.0,
@@ -786,7 +850,31 @@ def _run_gemini_batch_primary(
             page_records[pnum] = p_rec
             blocks_by_page[pnum] = p_blocks
         else:
-            err = res if isinstance(res, ProviderError) else ProviderError(ProviderErrorKind.UNKNOWN, "Missing from batch output")
+            if isinstance(res, ProviderSuccess):
+                prov = res.provenance or {}
+                ledger.release_and_record(
+                    0.0,
+                    stage="page_extract_batch_vetoed",
+                    provider=prov.get("provider", "gemini"),
+                    model=prov.get("model", primary_provider.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                    status=str(veto_reason or "quality_veto"),
+                    is_batch=True,
+                )
+                err = ProviderError(
+                    kind=ProviderErrorKind.SCHEMA_INVALID,
+                    message=f"Batch extraction vetoed ({veto_reason})",
+                    provenance=prov,
+                )
+            elif isinstance(res, ProviderError):
+                err = res
+            else:
+                err = ProviderError(ProviderErrorKind.UNKNOWN, "Missing from batch output")
             _, p_rec, p_blocks = _rescue_failed_page(
                 pnum=pnum,
                 err=err,
@@ -1004,18 +1092,20 @@ def _rescue_failed_page(
                 cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                 page_number=pnum,
             )
-            atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": retry_res.data, "provenance": prov})
-            p_rec, p_blocks = normalize_wire_page(
-                retry_res.data,
-                page_number=pnum,
-                page_count=total_pdf_pages,
-                source_page_sha256=pf.source_page_sha256,
-                provenance=prov,
-            )
-            return pnum, p_rec, p_blocks
-        ledger.release_without_spend(reserved)
+            if _veto_corrupted_wire_page(retry_res.data, pf) is None:
+                atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": retry_res.data, "provenance": prov})
+                p_rec, p_blocks = normalize_wire_page(
+                    retry_res.data,
+                    page_number=pnum,
+                    page_count=total_pdf_pages,
+                    source_page_sha256=pf.source_page_sha256,
+                    provenance=prov,
+                )
+                return pnum, p_rec, p_blocks
+        else:
+            ledger.release_without_spend(reserved)
 
-    # Step A2: Fast same-key secondary Gemini fallback (e.g. `gemini-3-flash-preview` at $0.50/$3.00, `thinking_level=minimal`)
+    # Step A2: Fast same-key secondary Gemini fallback (e.g. `gemini-3.6-flash` at $0.50/$3.00, `thinking_level=minimal`)
     if secondary_fallback is not None and getattr(secondary_fallback, "model", None) != getattr(primary_provider, "model", None):
         reserved = ledger.acquire_slot()
         sec_prompt = load_prompt("recitation_retry") if err.kind == ProviderErrorKind.RECITATION else load_prompt("page_extract")
@@ -1042,7 +1132,10 @@ def _rescue_failed_page(
                 cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                 page_number=pnum,
             )
-            if not should_veto_rescue_diacritic_loss(pf.witness_text, json.dumps(sec_res.data, ensure_ascii=False)):
+            if (
+                _veto_corrupted_wire_page(sec_res.data, pf) is None
+                and not should_veto_rescue_diacritic_loss(pf.witness_text, json.dumps(sec_res.data, ensure_ascii=False))
+            ):
                 atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": sec_res.data, "provenance": prov})
                 p_rec, p_blocks = normalize_wire_page(
                     sec_res.data,
@@ -1092,7 +1185,10 @@ def _rescue_failed_page(
             cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
             page_number=pnum,
         )
-        if not should_veto_rescue_diacritic_loss(pf.witness_text, json.dumps(fb_res.data, ensure_ascii=False)):
+        if (
+            _veto_corrupted_wire_page(fb_res.data, pf) is None
+            and not should_veto_rescue_diacritic_loss(pf.witness_text, json.dumps(fb_res.data, ensure_ascii=False))
+        ):
             atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": fb_res.data, "provenance": prov})
             p_rec, p_blocks = normalize_wire_page(
                 fb_res.data,
@@ -1350,6 +1446,59 @@ def _run_blind_totals_strip_checks(
     return findings
 
 
+def _build_arbiter_request(
+    *,
+    arbiter_prompt: str,
+    left_p: int,
+    right_p: int,
+    left_blocks: list[dict[str, Any]],
+    right_blocks: list[dict[str, Any]],
+    renders_dir: Path,
+) -> ProviderRequest:
+    summary_payload = {
+        "left_page": left_p,
+        "left_blocks": [
+            {
+                "block_id": b["block_id"],
+                "type": b["type"],
+                "note_label": b.get("note_label"),
+                "continues_to_next": b.get("continues_to_next"),
+                "text": b["tagged_text"][:400],
+            }
+            for b in left_blocks
+            if b["type"] not in {"running_header", "folio", "scanner_residue", "noise"}
+        ],
+        "right_page": right_p,
+        "right_blocks": [
+            {
+                "block_id": b["block_id"],
+                "type": b["type"],
+                "note_label": b.get("note_label"),
+                "continues_from_prev": b.get("continues_from_prev"),
+                "text": b["tagged_text"][:400],
+            }
+            for b in right_blocks
+            if b["type"] not in {"running_header", "folio", "scanner_residue", "noise"}
+        ],
+    }
+    imgs = [
+        str(p)
+        for p in (renders_dir / f"page_{left_p:04d}.png", renders_dir / f"page_{right_p:04d}.png")
+        if p.is_file()
+    ]
+    return ProviderRequest(
+        prompt=arbiter_prompt,
+        schema_name="continuation_arbiter",
+        image_paths=imgs,
+        dynamic_suffix=json.dumps(summary_payload, ensure_ascii=False),
+        settings={
+            "media_resolution": "MEDIA_RESOLUTION_MEDIUM",
+            "thinking_level": "low",
+            "max_output_tokens": 4096,
+        },
+    )
+
+
 def _run_selective_continuation_arbiter(
     *,
     provider: Any,
@@ -1358,11 +1507,13 @@ def _run_selective_continuation_arbiter(
     renders_dir: Path,
     arbiter_dir: Path,
     ledger: CostLedger,
+    use_batch: bool = False,
 ) -> dict[str, Any]:
     """Run deterministic continuation fast-path first; invoke 2-page VLM arbiter only on genuinely ambiguous boundaries."""
     decisions: dict[str, Any] = {}
     arbiter_prompt = load_prompt("continuation_and_apparatus")
     sorted_pages = sorted(target_pages)
+    vlm_pairs: list[tuple[int, int, str, Path]] = []
 
     for left_p, right_p in zip(sorted_pages, sorted_pages[1:]):
         if right_p != left_p + 1:
@@ -1380,56 +1531,98 @@ def _run_selective_continuation_arbiter(
             continue
 
         if not needs_vlm:
-            det = _deterministic_boundary_decision(left_blocks, right_blocks)
-            decisions[pair_key] = det
+            decisions[pair_key] = _deterministic_boundary_decision(left_blocks, right_blocks)
             continue
 
+        vlm_pairs.append((left_p, right_p, pair_key, cached_file))
+
+    if not vlm_pairs:
+        return decisions
+
+    if use_batch and isinstance(provider, GeminiProvider) and len(vlm_pairs) >= 4:
+        items: list[BatchItemRequest] = []
+        req_by_key: dict[str, ProviderRequest] = {}
+        for left_p, right_p, pair_key, _ in vlm_pairs:
+            req = _build_arbiter_request(
+                arbiter_prompt=arbiter_prompt,
+                left_p=left_p,
+                right_p=right_p,
+                left_blocks=blocks_by_page.get(left_p) or [],
+                right_blocks=blocks_by_page.get(right_p) or [],
+                renders_dir=renders_dir,
+            )
+            key = f"pair_{pair_key}"
+            items.append(BatchItemRequest(key=key, request=req))
+            req_by_key[key] = req
+
+        batch_meta_path = arbiter_dir / "arbiter_batch_job.json"
+        if batch_meta_path.is_file():
+            job_name = str(json.loads(batch_meta_path.read_text(encoding="utf-8"))["job_name"])
+        else:
+            if ledger.ceiling_usd is not None:
+                est_batch = estimate_cost_usd(
+                    provider.pricing_family,
+                    provider.model,
+                    input_tokens=len(vlm_pairs) * 1800,
+                    output_tokens=len(vlm_pairs) * 350,
+                    is_batch=True,
+                )
+                if (ledger.total_spent_usd + est_batch) > ledger.ceiling_usd:
+                    for left_p, right_p, pair_key, _ in vlm_pairs:
+                        decisions[pair_key] = _deterministic_boundary_decision(
+                            blocks_by_page.get(left_p) or [],
+                            blocks_by_page.get(right_p) or [],
+                        )
+                    return decisions
+            job_name = provider.submit_batch_job(
+                items,
+                arbiter_dir / "arbiter_batch_requests.jsonl",
+                display_name=f"akshara-arbiter-{arbiter_dir.parent.parent.name}",
+            )
+            atomic_write_json(batch_meta_path, {"job_name": job_name, "pair_count": len(vlm_pairs)})
+
+        batch_results = provider.wait_and_collect_batch(job_name, req_by_key)
+        for left_p, right_p, pair_key, cached_file in vlm_pairs:
+            res = batch_results.get(f"pair_{pair_key}")
+            if isinstance(res, ProviderSuccess):
+                prov = res.provenance
+                ledger.release_and_record(
+                    0.0,
+                    stage="continuation_arbiter_batch",
+                    provider=prov.get("provider", provider.name),
+                    model=prov.get("model", provider.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=left_p,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                    is_batch=True,
+                )
+                atomic_write_json(cached_file, res.data)
+                decisions[pair_key] = res.data
+            else:
+                decisions[pair_key] = _deterministic_boundary_decision(
+                    blocks_by_page.get(left_p) or [],
+                    blocks_by_page.get(right_p) or [],
+                )
+        return decisions
+
+    for left_p, right_p, pair_key, cached_file in vlm_pairs:
+        left_blocks = blocks_by_page.get(left_p) or []
+        right_blocks = blocks_by_page.get(right_p) or []
         try:
             reserved = ledger.acquire_slot(0.005)
         except CostCeilingExceeded:
-            break
+            decisions[pair_key] = _deterministic_boundary_decision(left_blocks, right_blocks)
+            continue
 
-        summary_payload = {
-            "left_page": left_p,
-            "left_blocks": [
-                {
-                    "block_id": b["block_id"],
-                    "type": b["type"],
-                    "note_label": b.get("note_label"),
-                    "continues_to_next": b.get("continues_to_next"),
-                    "text": b["tagged_text"][:400],
-                }
-                for b in left_blocks
-                if b["type"] not in {"running_header", "folio", "scanner_residue", "noise"}
-            ],
-            "right_page": right_p,
-            "right_blocks": [
-                {
-                    "block_id": b["block_id"],
-                    "type": b["type"],
-                    "note_label": b.get("note_label"),
-                    "continues_from_prev": b.get("continues_from_prev"),
-                    "text": b["tagged_text"][:400],
-                }
-                for b in right_blocks
-                if b["type"] not in {"running_header", "folio", "scanner_residue", "noise"}
-            ],
-        }
-        imgs = [
-            str(p)
-            for p in (renders_dir / f"page_{left_p:04d}.png", renders_dir / f"page_{right_p:04d}.png")
-            if p.is_file()
-        ]
-        req = ProviderRequest(
-            prompt=arbiter_prompt,
-            schema_name="continuation_arbiter",
-            image_paths=imgs,
-            dynamic_suffix=json.dumps(summary_payload, ensure_ascii=False),
-            settings={
-                "media_resolution": "MEDIA_RESOLUTION_MEDIUM",
-                "thinking_level": "low",
-                "max_output_tokens": 4096,
-            },
+        req = _build_arbiter_request(
+            arbiter_prompt=arbiter_prompt,
+            left_p=left_p,
+            right_p=right_p,
+            left_blocks=left_blocks,
+            right_blocks=right_blocks,
+            renders_dir=renders_dir,
         )
         res = provider.generate(req)
         if isinstance(res, ProviderSuccess):

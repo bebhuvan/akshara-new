@@ -38,27 +38,22 @@ def is_unnumbered_bibliographic_note(plain_text: str, prev_block_type: str | Non
     return False
 
 
+_CLEAN_ALPHA_WORD_RE = re.compile(
+    r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0600-\u06FF\u0900-\u0DFF]{3,}"
+)
+
+
+def _count_clean_alpha_chars(text: str) -> int:
+    if not text:
+        return 0
+    return sum(len(m) for m in _CLEAN_ALPHA_WORD_RE.findall(text))
+
+
 def validate_apparatus_and_integrity(
     pages: list[dict[str, Any]],
     blocks: list[dict[str, Any]],
 ) -> list[ReviewItem]:
     items: list[ReviewItem] = []
-
-    # 1. Fail-closed page audit (CRITICAL blocker: pages must never silently vanish)
-    for page in pages:
-        if page.get("status") == "fail_closed":
-            pnum = int(page["page_number"])
-            reason = (page.get("provenance") or {}).get("reason", "extraction failed")
-            items.append(
-                ReviewItem(
-                    page_number=pnum,
-                    severity="critical",
-                    category="fail_closed_page",
-                    message=f"Page {pnum} failed closed ({reason}) and has no verified transcription.",
-                    expected_action="Re-extract page or supply manual transcription correction before publication.",
-                    validator="page_integrity",
-                )
-            )
 
     upgraded_blocks = upgrade_colonial_table_blocks(blocks)
     spread_pairs = detect_horizontal_spread_page_pairs(upgraded_blocks)
@@ -70,6 +65,55 @@ def validate_apparatus_and_integrity(
     by_page: dict[int, list[dict[str, Any]]] = {}
     for blk in upgraded_blocks:
         by_page.setdefault(int(blk["page_number"]), []).append(blk)
+
+    # 1. Fail-closed page audit + $0 Secondary OCR Witness partial-omission check
+    for page in pages:
+        pnum = int(page["page_number"])
+        if page.get("status") == "fail_closed":
+            reason = (page.get("provenance") or {}).get("reason", "extraction failed")
+            items.append(
+                ReviewItem(
+                    page_number=pnum,
+                    severity="critical",
+                    category="fail_closed_page",
+                    message=f"Page {pnum} failed closed ({reason}) and has no verified transcription.",
+                    expected_action="Re-extract page or supply manual transcription correction before publication.",
+                    validator="page_integrity",
+                )
+            )
+            continue
+
+        if page.get("status") == "extracted":
+            prov = page.get("provenance") or {}
+            witness_alpha = int(prov.get("witness_alpha_chars") or 0)
+            warnings = set(page.get("warning_codes") or [])
+            p_blks = by_page.get(pnum, [])
+            has_illus = any(b.get("type") == "illustration" for b in p_blks)
+            if witness_alpha >= 900 and not has_illus and "illegible_region" not in warnings:
+                ext_parts: list[str] = []
+                for b in p_blks:
+                    if b.get("type") in {"scanner_residue", "noise"}:
+                        continue
+                    ext_parts.append(str(b.get("plain_text") or ""))
+                    for cell in b.get("cells") or []:
+                        ext_parts.append(str(cell.get("plain_text") or cell.get("text") or ""))
+                ext_alpha = _count_clean_alpha_chars(" ".join(ext_parts))
+                if ext_alpha < int(witness_alpha * 0.55):
+                    anchor_id = str(p_blks[-1]["block_id"]) if p_blks else None
+                    items.append(
+                        ReviewItem(
+                            page_number=pnum,
+                            severity="review",
+                            category="suspected_text_omission",
+                            message=(
+                                f"Page {pnum} extracted {ext_alpha} alphabetic chars vs. {witness_alpha} "
+                                f"in the embedded OCR witness ({round(ext_alpha * 100.0 / max(1, witness_alpha))}%)."
+                            ),
+                            expected_action="Compare page transcription against scan to ensure no paragraph or column was dropped.",
+                            validator="witness_coverage",
+                            block_id=anchor_id,
+                        )
+                    )
 
     handled_spreads: set[tuple[int, int]] = set()
 
@@ -117,6 +161,7 @@ def validate_apparatus_and_integrity(
 
         prose_callouts: list[str] = []
         table_callouts: list[str] = []
+        callout_carrier_by_marker: dict[str, str] = {}
         labelled_footnotes: list[dict[str, Any]] = []
         orphan_footnotes: list[dict[str, Any]] = []
         biblio_candidates: list[dict[str, Any]] = []
@@ -131,6 +176,7 @@ def validate_apparatus_and_integrity(
                 if btype in FOOTNOTE_CALLOUT_CARRIERS:
                     for marker in extract_inline_markers(str(blk.get("tagged_text") or "")):
                         if _looks_like_note_marker(marker):
+                            callout_carrier_by_marker.setdefault(marker, str(blk["block_id"]))
                             if btype == "table_row":
                                 table_callouts.append(marker)
                             else:
@@ -217,6 +263,22 @@ def validate_apparatus_and_integrity(
         )
         if missing_notes or extra_notes or prose_count_mismatch:
             rep_page = unit_pages[0]
+            mismatch_block_id: str | None = None
+            if extra_notes:
+                target_lbl = extra_notes[0]
+                for fn_blk in labelled_footnotes:
+                    fn_markers = split_note_label_markers(str(fn_blk.get("note_label"))) or (str(fn_blk.get("note_label")),)
+                    if target_lbl in fn_markers:
+                        mismatch_block_id = str(fn_blk["block_id"])
+                        rep_page = int(fn_blk["page_number"])
+                        break
+            elif missing_notes:
+                mismatch_block_id = callout_carrier_by_marker.get(missing_notes[0])
+            elif labelled_footnotes:
+                mismatch_block_id = str(labelled_footnotes[-1]["block_id"])
+                rep_page = int(labelled_footnotes[-1]["page_number"])
+            elif callout_carrier_by_marker:
+                mismatch_block_id = next(iter(callout_carrier_by_marker.values()))
             items.append(
                 ReviewItem(
                     page_number=rep_page,
@@ -228,6 +290,7 @@ def validate_apparatus_and_integrity(
                     ),
                     expected_action="Verify inline superscript marker and footnote label on the page scan.",
                     validator="apparatus_parity",
+                    block_id=mismatch_block_id,
                 )
             )
 
@@ -254,12 +317,13 @@ def evaluate_edition_readiness(
             blocks_by_page.setdefault(int(blk["page_number"]), []).append(blk)
 
     verified_pages = 0
+    p1_proofed_pages = 0
     stale_proof_pages = 0
     ledger_pages = (proof_ledger or {}).get("pages") or {}
     for p in extracted_pages:
         pnum = int(p["page_number"])
         rec = ledger_pages.get(str(pnum))
-        if not rec or rec.get("status") != "verified":
+        if not rec or rec.get("status") not in {"verified", "p1_proofed"}:
             continue
         if rec.get("source_page_sha256") != p.get("source_page_sha256"):
             stale_proof_pages += 1
@@ -268,7 +332,10 @@ def evaluate_edition_readiness(
             if rec.get("page_text_sha256") != compute_page_text_sha256(blocks_by_page.get(pnum, [])):
                 stale_proof_pages += 1
                 continue
-        verified_pages += 1
+        if rec.get("status") == "verified":
+            verified_pages += 1
+        else:
+            p1_proofed_pages += 1
 
     community_ready = critical_count == 0 and len(pages) > 0
     certified_ready = (
@@ -285,6 +352,7 @@ def evaluate_edition_readiness(
         "critical_blockers": critical_count,
         "open_hotspots": review_count,
         "extracted_page_count": len(extracted_pages),
+        "p1_proofed_page_count": p1_proofed_pages,
         "human_verified_page_count": verified_pages,
         "stale_proof_page_count": stale_proof_pages,
     }

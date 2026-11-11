@@ -357,10 +357,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "intake":
+        book = BookConfig.load(args.book_id, paths=repo)
         envelope = None
-        if args.run_id:
-            rdir = repo.find_run_dir(args.book_id, args.run_id)
-            envelope = json.loads((rdir / "ir" / "blocks.json").read_text(encoding="utf-8"))
+        cand_run = (args.run_id or book.active_run_id or "").strip()
+        if cand_run:
+            ir_path = repo.find_run_dir(args.book_id, cand_run) / "ir" / "blocks.json"
+            if ir_path.is_file():
+                envelope = json.loads(ir_path.read_text(encoding="utf-8"))
         res = intake_community_proposal(args.book_id, args.proposal, envelope=envelope, paths=repo)
         build_catalog_status(paths=repo, write_markdown=True)
         print(json.dumps(res, indent=2))

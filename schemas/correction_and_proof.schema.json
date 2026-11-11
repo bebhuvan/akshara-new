@@ -8,6 +8,8 @@
   "properties": {
     "version": { "type": "string", "enum": ["correction-v2", "proof-ledger-v2"] },
     "book_id": { "type": "string" },
+    "run_id": { "type": ["string", "null"] },
+    "reviewer": { "type": ["string", "null"] },
     "corrections": {
       "type": "array",
       "items": {
@@ -33,6 +35,31 @@
         }
       }
     },
+    "page_signoff": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["page_number"],
+      "properties": {
+        "page_number": { "type": "integer", "minimum": 1 },
+        "status": { "type": "string", "enum": ["p1_proofed", "verified", "needs_review"] },
+        "reviewer": { "type": "string" },
+        "source_page_sha256": { "type": ["string", "null"] }
+      }
+    },
+    "page_signoffs": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page_number"],
+        "properties": {
+          "page_number": { "type": "integer", "minimum": 1 },
+          "status": { "type": "string", "enum": ["p1_proofed", "verified", "needs_review"] },
+          "reviewer": { "type": "string" },
+          "source_page_sha256": { "type": ["string", "null"] }
+        }
+      }
+    },
     "pages": {
       "type": "object",
       "description": "Map of page_number string -> proof sign-off record.",
@@ -41,11 +68,13 @@
         "required": ["page_number", "status", "source_page_sha256", "page_text_sha256", "reviewer", "verified_at"],
         "properties": {
           "page_number": { "type": "integer", "minimum": 1 },
-          "status": { "type": "string", "enum": ["verified", "needs_review"] },
+          "status": { "type": "string", "enum": ["p1_proofed", "verified", "needs_review"] },
           "source_page_sha256": { "type": "string" },
           "page_text_sha256": { "type": "string" },
           "reviewer": { "type": "string" },
-          "verified_at": { "type": "string" }
+          "verified_at": { "type": "string" },
+          "p1_reviewer": { "type": ["string", "null"] },
+          "p1_verified_at": { "type": ["string", "null"] }
         }
       }
     }

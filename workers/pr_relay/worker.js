@@ -77,7 +77,8 @@ export default {
     const repo = env.GITHUB_REPO || "akshara-archive/akshara-library";
     const baseBranch = env.BASE_BRANCH || "main";
     const digestHex = await shortSha256(raw);
-    const firstPage = payload.page_signoff?.page_number || payload.corrections?.[0]?.page_number || 1;
+    const signoffsList = Array.isArray(payload.page_signoffs) ? payload.page_signoffs : (payload.page_signoff ? [payload.page_signoff] : []);
+    const firstPage = signoffsList[0]?.page_number || payload.corrections?.[0]?.page_number || 1;
     const pageTag = String(firstPage).padStart(4, "0");
     const branchName = `proof/${payload.book_id}/p${pageTag}-${digestHex}`;
     const filePath = `books/${payload.book_id}/proposals/p${pageTag}-${digestHex}.json`;
@@ -85,7 +86,7 @@ export default {
     const ghHeaders = {
       Authorization: `Bearer ${env.GITHUB_APP_OR_PAT_TOKEN}`,
       Accept: "application/vnd.github+json",
-      "User-Agent": "akshara-pr-relay/2.1",
+      "User-Agent": "akshara-pr-relay/2.2",
       "Content-Type": "application/json",
     };
 
@@ -126,10 +127,10 @@ export default {
       method: "POST",
       headers: ghHeaders,
       body: JSON.stringify({
-        title: `[Proof] ${payload.book_id} — leaf ${firstPage} (${payload.corrections.length} edit(s)) by ${reviewer}`,
+        title: `[Proof] ${payload.book_id} — leaf ${firstPage} (${payload.corrections.length} edit(s), ${signoffsList.length} sign-off(s)) by ${reviewer}`,
         head: branchName,
         base: baseBranch,
-        body: `Automated community proofreading proposal for **${payload.book_id}** (leaf ${firstPage}).\n\n- Amendments: \`${payload.corrections.length}\`\n- Leaf verified sign-off: \`${Boolean(payload.page_signoff)}\`\n- Contributor: \`${reviewer}\``,
+        body: `Automated community proofreading proposal for **${payload.book_id}**.\n\n- Amendments: \`${payload.corrections.length}\`\n- Leaf sign-offs: \`${signoffsList.length}\`\n- Contributor: \`${reviewer}\``,
       }),
     });
     if (!prRes.ok) return jsonResp({ error: "Unable to open Pull Request" }, 502, cors);
@@ -155,11 +156,14 @@ function checkRateLimit(ip) {
   return true;
 }
 
+const ALLOWED_SIGNOFF_STATUS = new Set(["p1_proofed", "verified", "needs_review"]);
+
 function validateProposal(p) {
   if (!p || p.version !== "correction-v2") return "Unsupported schema version";
   if (!BOOK_SLUG_RE.test(String(p.book_id || ""))) return "Invalid book_id";
   if (!Array.isArray(p.corrections)) return "corrections must be an array";
-  if (p.corrections.length === 0 && !p.page_signoff) return "Empty proposal";
+  const hasSignoffs = Boolean(p.page_signoff) || (Array.isArray(p.page_signoffs) && p.page_signoffs.length > 0);
+  if (p.corrections.length === 0 && !hasSignoffs) return "Empty proposal";
   if (p.corrections.length > 200) return "Too many corrections in single proposal";
   for (const c of p.corrections) {
     if (!c || typeof c !== "object") return "Invalid correction entry";
@@ -173,9 +177,16 @@ function validateProposal(p) {
       }
     }
   }
-  if (p.page_signoff) {
-    const s = p.page_signoff;
-    if (!Number.isInteger(s.page_number) || s.page_number < 1) return "Invalid signoff page_number";
+  const allSignoffs = [];
+  if (p.page_signoff) allSignoffs.push(p.page_signoff);
+  if (Array.isArray(p.page_signoffs)) {
+    if (p.page_signoffs.length > 500) return "Too many page_signoffs in single proposal";
+    allSignoffs.push(...p.page_signoffs);
+  }
+  for (const s of allSignoffs) {
+    if (!s || typeof s !== "object") return "Invalid signoff entry";
+    if (!Number.isInteger(s.page_number) || s.page_number < 1 || s.page_number > 10000) return "Invalid signoff page_number";
+    if (s.status && !ALLOWED_SIGNOFF_STATUS.has(String(s.status))) return "Invalid signoff status";
     if (s.source_page_sha256 && !SHA256_RE.test(String(s.source_page_sha256))) return "Invalid source_page_sha256";
   }
   return null;

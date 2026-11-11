@@ -8,6 +8,15 @@
 
 ---
 
+## 2026-11-11 — End-to-End Pipeline Hardening, Quarto Slicing & Distributed Proofreaders Studio (`$0.00` Spend)
+- **Question**: What remaining pipeline asymmetries, cross-page assembly traps, and Proofing Studio UX gaps stand between the 8-volume catalog and frictionless Distributed Proofreaders scale?
+- **Setup**: Audited Live vs. `--batch` extraction parity (`pipeline.py`), embedded OCR witness alpha coverage across all `310` `.originals.pdf` leaves, `BookAST` quarto slicing on Buchanan (1807) & Banerji (1915), and `proofing_site.py` / `corrections.py` / `worker.js`.
+- **Quantitative Result & Spend** (`$0.00` API spend; `45/45` `pytest` passing):
+  - **Extraction & `$0` Omission Guard**: Unified `_veto_corrupted_wire_page` (CSX mojibake, `>= 24`-char `6x` repetition loops, `< 12%` catastrophic prose omission) across Live, Gemini Batch, and Rescue passes; added `--batch` Stage 4 Continuation Arbiter (`>= 4` pairs @ `50%` off) and `$0` `suspected_text_omission` validator (`0` false positives across all `310` `.originals.pdf` leaves, including `39` plates).
+  - **Quarto Slicing & Cross-Page Joins**: Neighbor-folio interpolation + interleaved TOC pairing + shoulder-header suppression recovered `INTRODUCTION (11–18)` and all 6 chapters (`CHAPTER I..VI`, `23–476`) on Buchanan (1807) while consolidating Asiatic Society `(Price Rs. ...)` catalogs into `backmatter` on Banerji (1915).
+  - **Proofing Studio (`9,771/9,771` = `100%` clickable prose blocks, `671/671` footnote markers across 8 books)**: Added scan bbox highlight + smooth auto-scroll on hover/edit/hotspot jump, `Alt+←/→`/`Alt+H`/`Alt+V` shortcuts, Two-Round `P1 -> P2` (`p1_proofed -> verified` preserving `p1_reviewer`) sign-offs, multi-page `page_signoffs[]` export, and `.github/workflows/validate-proposal.yml`.
+- **Decision / Promoted Law**: Promoted Laws #21 and #22 in `docs/HARD_WON_LESSONS.md`.
+
 ## 2026-11-11 — Four Full-Book Public-Domain Extractions (`310` Pages, `$2.35` Total) & Sanskrit CSX Mojibake Veto
 - **Question**: Can the upgraded native-pixel JP2 pipeline + `gemini-3.8-flash` digitize four diverse full public-domain Indian history books end-to-end under `$2.50` — spanning colonial statistics, Mughal Perso-Arabic, Maratha revenue prose, and Sanskrit/Devanagari/Bengali epigraphy with 12 archaeological plates?
 - **Setup & Run IDs**: Built verified `.originals.pdf` via `akshara fetch-archive` (`min_match >= 0.9737`, eliminating `13.1M+` compression-blot px) and ran `--kind canonical --run-id g38-canonical-v1` across:
