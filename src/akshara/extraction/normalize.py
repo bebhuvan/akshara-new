@@ -25,6 +25,11 @@ _ROMAN_RE = re.compile(r"^[ivxlcdm]+$", re.IGNORECASE)
 _ROMAN_VALS = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
 # Octavo/quarto binder gathering signatures at the foot of pages (e.g. "b", "G", "H", "2A", "B 2")
 _BINDER_SIG_RE = re.compile(r"^(?:[A-HJ-UWYZ]|[a-hj-uwyz]|\d+[A-Za-z]|[A-Za-z]\s*\d+|\*+\d*)$")
+# Bottom-margin multi-volume direction/gathering marks (e.g. "VOL. I.", "VOL. II. 2 B")
+_BOTTOM_VOL_SIG_RE = re.compile(
+    r"^\s*VOL\.?\s+[IVXLCDM\d]+\.?(?:\s+(?:\d+\s*)?[A-HJ-UWYZ*]\d*)?\s*$",
+    re.IGNORECASE,
+)
 
 # Leader-dot colonial ledger patterns (e.g. "Agricultural implements . . . . . 1 7 6" or "Rs.14 0 0")
 _TRIPLET_HEADER_PREFIX_RE = re.compile(
@@ -143,6 +148,18 @@ def is_binder_signature(folio_text: str | None, page_number: int = 1) -> bool:
     if len(cleaned) == 1 and cleaned in {"c", "d", "l", "m"} and page_number < 45:
         return True
     return False
+
+
+def is_bottom_volume_signature(plain_text: str | None, bbox: Any) -> bool:
+    """Return True if a block at the bottom margin (`y0 >= 880`) is a printer's multi-volume direction line (`VOL. I.`)."""
+    if not plain_text:
+        return False
+    if not isinstance(bbox, list) or len(bbox) != 4 or bbox == [0, 0, 1000, 1000]:
+        return False
+    if int(bbox[1]) < 880:
+        return False
+    cleaned = plain_text.replace("\n", " ").strip()
+    return bool(len(cleaned) <= 24 and _BOTTOM_VOL_SIG_RE.match(cleaned))
 
 
 def solve_monotonic_folios(pages: list[dict[str, Any]]) -> dict[int, str]:
@@ -729,6 +746,8 @@ def normalize_wire_page(
             raw_box_2d = raw_bbox
             raw_bbox = None
         bbox = _normalize_bbox(raw_bbox, raw_box_2d)
+        if btype in {"body", "imprint", "caption", "margin_note"} and is_bottom_volume_signature(plain_text, bbox):
+            btype = "folio"
         cells = _normalize_cells(raw.get("cells"), canonical_tagged, btype)
         if btype == "table_row" and cells and not plain_text.strip():
             canonical_tagged = " | ".join(c["text"] for c in cells)

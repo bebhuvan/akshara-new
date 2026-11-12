@@ -116,7 +116,7 @@
       "page_number": 12,
       "status": "verified",
       "source_page_sha256": "fe98118f743a2a8a64aa6bedc2a5b604b22f4cb5062073b2af5d278977794322",
-      "page_text_sha256": "1b021e8d48704fa7d66fb35ac9506bace753639808cc7e001d7410628463ed4d",
+      "page_text_sha256": "59840c450dd4c79ff4407d393c13a0780ba00f92959a35147ff0ba9a69ff7044",
       "reviewer": "p2:diplomatic-scan-audit",
       "verified_at": "2026-11-12T01:34:39.063676+00:00",
       "p1_reviewer": "p1:gemini-3.8-flash+witness-diff",

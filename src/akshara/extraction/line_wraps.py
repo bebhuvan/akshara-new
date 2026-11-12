@@ -14,7 +14,8 @@ from typing import Any
 
 from akshara.core.tags import parse_tagged_text
 
-PROSE_TYPES = frozenset({"body", "blockquote", "footnote", "margin_note"})
+PROSE_TYPES = frozenset({"body", "blockquote", "footnote", "margin_note", "list_item"})
+LINE_PRESERVING_WRAP_TYPES = frozenset({"caption", "epigraph", "index_entry", "toc_entry"})
 HEADING_TYPES = frozenset({"heading"})
 _CARDINAL_TENS = frozenset(
     {"twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"}
@@ -22,8 +23,247 @@ _CARDINAL_TENS = frozenset(
 _CARDINAL_ONES = frozenset(
     {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
 )
+_PRODUCTIVE_COMPOUND_PREFIXES = frozenset(
+    {
+        "non",
+        "self",
+        "sub",
+        "re",
+        "un",
+        "over",
+        "under",
+        "well",
+        "ill",
+        "half",
+        "all",
+        "cross",
+        "counter",
+        "anti",
+        "pro",
+        "pre",
+        "post",
+        "co",
+        "ex",
+        "vice",
+        "quasi",
+        "inter",
+        "intra",
+        "trans",
+        "pan",
+        "mid",
+        "multi",
+        "semi",
+        "ultra",
+        "neo",
+        "pseudo",
+        "north",
+        "south",
+        "east",
+        "west",
+        "anglo",
+        "indo",
+        "euro",
+        "afro",
+        "sino",
+        "greco",
+        "british",
+        "chinese",
+        "english",
+        "native",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten",
+        "twenty",
+        "thirty",
+        "forty",
+        "fifty",
+        "sixty",
+        "seventy",
+        "eighty",
+        "ninety",
+        "to",
+    }
+)
+_ARABIC_PERSIAN_CLITICS = frozenset(
+    {
+        "i",
+        "e",
+        "ul",
+        "al",
+        "el",
+        "us",
+        "as",
+        "ur",
+        "ar",
+        "er",
+        "ud",
+        "ad",
+        "un",
+        "uz",
+        "az",
+        "ba",
+        "chi",
+        "fu",
+        "lu",
+        "si",
+        "ti",
+        "tu",
+        "mi",
+        "mo",
+        "li",
+        "na",
+        "pa",
+        "ho",
+        "yu",
+        "yü",
+        "ts",
+        "il",
+        "îl",
+        "nu",
+        "cum",
+    }
+)
 _FISCAL_COMPOUND_HEADS = frozenset(
     {"tax", "taxes", "allowance", "allowances", "duty", "duties"}
+)
+_COMPOUND_NOUN_HEADS = frozenset(
+    {
+        "tax",
+        "taxes",
+        "allowance",
+        "allowances",
+        "duty",
+        "duties",
+        "cloth",
+        "god",
+        "gods",
+        "house",
+        "houses",
+        "garden",
+        "gardens",
+        "land",
+        "lands",
+        "demand",
+        "demands",
+        "fort",
+        "forts",
+        "help",
+        "dues",
+        "rent",
+        "rents",
+        "ware",
+        "wares",
+        "work",
+        "works",
+        "free",
+        "born",
+        "road",
+        "roads",
+        "book",
+        "books",
+        "star",
+        "shell",
+        "cane",
+        "wood",
+        "leaf",
+        "leaves",
+        "nut",
+        "nuts",
+        "gram",
+        "oil",
+        "salt",
+        "water",
+        "town",
+        "side",
+        "grove",
+        "cups",
+        "way",
+        "army",
+        "state",
+        "plate",
+        "beams",
+        "stuffs",
+        "maker",
+        "makers",
+        "making",
+        "basket",
+        "baskets",
+        "holder",
+        "holders",
+        "holding",
+        "speaking",
+        "eating",
+        "smoking",
+        "killing",
+        "writers",
+        "lenders",
+        "pleaders",
+        "creditors",
+        "plaintiffs",
+        "decree",
+        "quarters",
+        "thirds",
+        "fourths",
+        "fifths",
+        "half",
+        "tenth",
+        "twelfth",
+        "khan",
+        "khánah",
+        "khanah",
+        "namah",
+        "nāmah",
+        "gar",
+        "garh",
+        "thadi",
+        "purbut",
+        "parbat",
+        "pura",
+        "pur",
+        "nagara",
+        "nagar",
+        "durga",
+        "durg",
+        "giri",
+        "pāla",
+        "pala",
+        "deva",
+        "rāja",
+        "raja",
+        "rājya",
+        "pati",
+        "loka",
+        "vaho",
+        "nandī",
+        "nandi",
+        "candra",
+        "siṁha",
+        "simha",
+        "carita",
+        "nyāyam",
+        "śriyā",
+        "kulān",
+        "nṛpati",
+        "ratna",
+        "paksha",
+        "cotay",
+        "caray",
+        "hully",
+        "petta",
+        "conda",
+        "pák",
+        "sajya",
+        "gosht",
+        "navisi",
+        "das",
+    }
 )
 _BOUND_SOFT_WRAP_TAILS = frozenset(
     {
@@ -35,6 +275,21 @@ _BOUND_SOFT_WRAP_TAILS = frozenset(
         "tions",
         "sion",
         "sions",
+        "tration",
+        "trations",
+        "ministration",
+        "mission",
+        "missions",
+        "missioner",
+        "missioners",
+        "mittee",
+        "mittees",
+        "liament",
+        "partment",
+        "partments",
+        "pany",
+        "tural",
+        "cultural",
         "vince",
         "vinces",
         "trict",
@@ -44,8 +299,16 @@ _BOUND_SOFT_WRAP_TAILS = frozenset(
         "ritius",
         "tralia",
         "pines",
-        "ministration",
         "sus",
+        "lege",
+        "mans",
+        "gapatam",
+        "galore",
+        "lore",
+        "tish",
+        "bay",
+        "pean",
+        "peans",
         "cal",
         "ical",
         "ically",
@@ -69,14 +332,71 @@ _BOUND_SOFT_WRAP_TAILS = frozenset(
         "ive",
         "ous",
         "ly",
+        "ally",
+        "ially",
         "ness",
+        "edness",
         "ing",
         "ings",
         "ed",
         "ers",
         "est",
+        "ble",
         "able",
         "ible",
+        "teenth",
+        "tieth",
+    }
+)
+_LEGACY_INLINE_BOUND_TAILS = frozenset(
+    {
+        "ment",
+        "ments",
+        "tion",
+        "tions",
+        "sion",
+        "sions",
+        "tration",
+        "ministration",
+        "mission",
+        "missions",
+        "missioner",
+        "missioners",
+        "mittee",
+        "liament",
+        "partment",
+        "partments",
+        "pany",
+        "tural",
+        "cultural",
+        "cal",
+        "ical",
+        "ically",
+        "trict",
+        "tricts",
+        "vince",
+        "vinces",
+        "sus",
+        "lege",
+        "mans",
+        "gapatam",
+        "galore",
+        "tish",
+        "pean",
+        "peans",
+        "ble",
+        "able",
+        "ible",
+        "ness",
+        "edness",
+        "ally",
+        "ially",
+        "ary",
+        "ory",
+        "ive",
+        "ous",
+        "ing",
+        "ings",
     }
 )
 _LETTERS = r"[^\W\d_]+"
@@ -128,17 +448,31 @@ def resolve_book_line_wraps(
     blocks: list[dict[str, Any]],
     *,
     witness_dir: str | Path | None = None,
+    prior_wrap_sites: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Resolve line-end hyphens across `blocks` using intra-book corpus usage and OCR witnesses."""
+    """Resolve line-end hyphens across `blocks` using intra-book corpus usage and OCR/IR wrap witnesses."""
     witness_pairs = _load_witness_pairs(Path(witness_dir)) if witness_dir else {}
-    joined_counts, hyphen_counts = _count_corpus_usage(blocks)
+    if prior_wrap_sites:
+        for site in prior_wrap_sites:
+            p_num = int(site.get("page_number") or 0)
+            s_left = str(site.get("left") or "").strip().casefold()
+            s_right = str(site.get("right") or "").strip().casefold()
+            if p_num > 0 and s_left and s_right:
+                witness_pairs.setdefault(p_num, set()).add((s_left, s_right))
+
+    has_global_witness_context = bool(witness_pairs)
+    joined_counts, hyphen_counts = _count_corpus_usage(blocks, witness_pairs=witness_pairs)
 
     updated_blocks: list[dict[str, Any]] = []
     decisions: list[dict[str, Any]] = []
 
     for block in blocks:
         btype = block.get("type")
-        if btype not in PROSE_TYPES and btype not in HEADING_TYPES:
+        if (
+            btype not in PROSE_TYPES
+            and btype not in LINE_PRESERVING_WRAP_TYPES
+            and btype not in HEADING_TYPES
+        ):
             updated_blocks.append(block)
             continue
 
@@ -173,8 +507,9 @@ def resolve_book_line_wraps(
 
         new_tagged = _TAGGED_HYPHEN_WRAP_RE.sub(_replace_newline_wrap, tagged)
 
-        # Check inline hyphens attested at physical line ends OR strongly attested single words in headings (e.g. MAD-RAS)
-        if page_witness or btype in HEADING_TYPES:
+        # Check inline hyphens attested at physical line ends, strongly attested heading splits,
+        # OR overwhelming bound-suffix splits in legacy-imported runs lacking witness files
+        if page_witness or btype in HEADING_TYPES or not has_global_witness_context:
             def _replace_witnessed_inline(match: re.Match[str]) -> str:
                 left, close_t, _hyp, open_t, right = (
                     match.group(1),
@@ -183,20 +518,35 @@ def resolve_book_line_wraps(
                     match.group(4) or "",
                     match.group(5),
                 )
-                in_witness = (left.casefold(), right.casefold()) in page_witness
-                joined_key = (left + right).casefold()
-                hyphen_key = f"{left}-{right}".casefold()
+                l_cf = left.casefold()
+                r_cf = right.casefold()
+                in_witness = (l_cf, r_cf) in page_witness
+                joined_key = f"{l_cf}{r_cf}"
+                hyphen_key = f"{l_cf}-{r_cf}"
                 strong_heading_repair = (
                     btype in HEADING_TYPES
                     and joined_counts[joined_key] >= max(3, hyphen_counts[hyphen_key] * 5)
                 )
-                if not in_witness and not strong_heading_repair:
-                    return match.group(0)
-                verdict, basis = (
-                    ("join", "heading_corpus_repair")
-                    if strong_heading_repair and not in_witness
-                    else _judge_pair(left, right, joined_counts, hyphen_counts)
+                legacy_bound_repair = (
+                    not has_global_witness_context
+                    and not in_witness
+                    and left.isalpha()
+                    and right.isalpha()
+                    and right.islower()
+                    and l_cf not in _PRODUCTIVE_COMPOUND_PREFIXES
+                    and r_cf not in _COMPOUND_NOUN_HEADS
+                    and r_cf not in _ARABIC_PERSIAN_CLITICS
+                    and r_cf in _LEGACY_INLINE_BOUND_TAILS
+                    and joined_counts[joined_key] >= max(6, hyphen_counts[hyphen_key] * 8)
                 )
+                if not in_witness and not strong_heading_repair and not legacy_bound_repair:
+                    return match.group(0)
+                if strong_heading_repair and not in_witness:
+                    verdict, basis = "join", "heading_corpus_repair"
+                elif legacy_bound_repair and not in_witness:
+                    verdict, basis = "join", "legacy_bound_corpus_repair"
+                else:
+                    verdict, basis = _judge_pair(left, right, joined_counts, hyphen_counts)
                 decisions.append(
                     {
                         "block_id": block["block_id"],
@@ -215,7 +565,7 @@ def resolve_book_line_wraps(
 
             new_tagged = _INLINE_HYPHEN_RE.sub(_replace_witnessed_inline, new_tagged)
 
-        # Collapse remaining mid-prose newlines to spaces; normalize heading newlines cleanly
+        # Collapse remaining mid-prose newlines to spaces; preserve intentional line breaks in epigraph/index/toc/caption
         if btype in PROSE_TYPES or btype in HEADING_TYPES:
             new_tagged = re.sub(r"[ \t]*\n[ \t]*", " ", new_tagged)
 
@@ -239,6 +589,28 @@ def resolve_book_line_wraps(
     return updated_blocks, report
 
 
+def _is_retained_compound_pair(left: str, right: str) -> tuple[bool, str]:
+    l_cf = left.casefold()
+    r_cf = right.casefold()
+    # Standard English tens-place cardinal compounds (`twenty-nine`, `fifty-two`)
+    if l_cf in _CARDINAL_TENS and r_cf in _CARDINAL_ONES:
+        return True, "cardinal_compound_retain"
+    # Productive compound prefixes (`Self-governed`, `Non-interference`, `Indo-Chinese`, `One-half`),
+    # except teens/ordinals (`Four-teenth -> Fourteenth`, `Twen-tieth -> Twentieth`)
+    if l_cf in _PRODUCTIVE_COMPOUND_PREFIXES and r_cf not in {"teenth", "tieth"}:
+        return True, "prefix_compound_retain"
+    # Arabic/Persian/transliterated short clitics (`Mirat-i`, `Abd-er`, `Dastur-ul`, `Yueh-chi`, `Vitho-ba`)
+    if r_cf in _ARABIC_PERSIAN_CLITICS or l_cf in {"al", "el", "ul", "ud", "abdul", "abd", "mir", "shah", "shāh"}:
+        return True, "clitic_compound_retain"
+    # Fiscal/institutional noun compounds (`shop-tax`, `maintenance-allowances`, `salt-duty`) retain their hyphen
+    if len(left) >= 4 and left.isalpha() and l_cf != "over" and r_cf in _FISCAL_COMPOUND_HEADS:
+        return True, "fiscal_compound_retain"
+    # Productive English and Indic/Persian compound heads (`Sail-cloth`, `Nile-god`, `Nandi-durga`)
+    if len(left) >= 3 and left.isalpha() and r_cf in _COMPOUND_NOUN_HEADS:
+        return True, "compound_head_retain"
+    return False, ""
+
+
 def _judge_pair(
     left: str,
     right: str,
@@ -257,16 +629,18 @@ def _judge_pair(
         return "join", "corpus_majority"
     if h_uses > 0:
         return "keep", "corpus_hyphen_retained"
-    # Standard English tens-place cardinal compounds (`twenty-nine`, `fifty-two`) retain their hyphen at line wraps
-    if left.casefold() in _CARDINAL_TENS and right.casefold() in _CARDINAL_ONES:
-        return "keep", "cardinal_compound_retain"
-    # Fiscal/institutional noun compounds (`shop-tax`, `maintenance-allowances`, `salt-duty`) retain their hyphen
-    if len(left) >= 4 and left.isalpha() and left.casefold() != "over" and right.casefold() in _FISCAL_COMPOUND_HEADS:
-        return "keep", "fiscal_compound_retain"
-    # Unattested lowercase continuation suffixes OR ALL-CAPS heading wraps
-    if left.isalpha() and right.isalpha():
-        if right.islower() and (not left[0].isupper() or right.casefold() in _BOUND_SOFT_WRAP_TAILS):
+
+    keep_compound, reason = _is_retained_compound_pair(left, right)
+    if keep_compound:
+        return "keep", reason
+
+    # Unattested lowercase continuation syllables (`Hast-ings`, `Eudae-mon`, `Indrā-yudhā`, `Accommo-dations`)
+    # and ALL-CAPS bound-tail wraps (`ADMINIS-TRATION`)
+    if left.isalpha() and right.isalpha() and len(left) >= 2 and len(right) >= 2:
+        if right.islower():
             return "join", "morphological_soft_wrap"
+        if left.isupper() and right.isupper() and right.casefold() in _BOUND_SOFT_WRAP_TAILS:
+            return "join", "allcaps_bound_soft_wrap"
     return "keep", "conservative_retain"
 
 
@@ -302,16 +676,28 @@ def normalize_multiline_cell_tagged(
     return re.sub(r"[ \t]*\n+[ \t]*", " ", resolved).strip()
 
 
-def _count_corpus_usage(blocks: list[dict[str, Any]]) -> tuple[Counter[str], Counter[str]]:
+def _count_corpus_usage(
+    blocks: list[dict[str, Any]],
+    *,
+    witness_pairs: dict[int, set[tuple[str, str]]] | None = None,
+) -> tuple[Counter[str], Counter[str]]:
     joined: Counter[str] = Counter()
     hyphenated: Counter[str] = Counter()
     for block in blocks:
         plain = str(block.get("plain_text") or "")
+        p_witness = (witness_pairs or {}).get(int(block.get("page_number") or 0), set())
         # Exclude explicit line-wrap sites when building baseline attestation counts
         cleaned = _HYPHEN_WRAP_RE.sub(" ", plain)
+        seen_witness_on_block: set[tuple[str, str]] = set()
         for token in _TOKEN_RE.findall(cleaned):
-            key = token.casefold()
-            if "-" in key or "‐" in key:
+            key = token.casefold().replace("‐", "-")
+            if "-" in key:
+                parts = key.split("-", 1)
+                pair_t = (parts[0], parts[1])
+                # Exclude a physical wrap site on this page from self-attesting as a mid-line compound
+                if p_witness and pair_t in p_witness and pair_t not in seen_witness_on_block:
+                    seen_witness_on_block.add(pair_t)
+                    continue
                 hyphenated[key] += 1
             else:
                 joined[key] += 1

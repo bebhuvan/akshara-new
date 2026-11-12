@@ -74,16 +74,40 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 lines.append(f"\n{hashes} {_md_notes(node['tagged_text'])}\n")
             elif k in {"paragraph", "imprint"}:
                 for m in node.get("margin_notes") or []:
-                    lines.append(f"> *[Margin: {_md_notes(m['tagged_text'])}]*")
+                    lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
+                    lines.append(f"> *[{lbl_m}: {_md_notes(m['tagged_text'])}]*")
                 lines.append(f"{_md_notes(node['tagged_text'])}\n")
+            elif k == "list_item":
+                for m in node.get("margin_notes") or []:
+                    lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
+                    lines.append(f"  > *[{lbl_m}: {_md_notes(m['tagged_text'])}]*")
+                lines.append(f"- {_md_notes(node['tagged_text'])}")
             elif k == "blockquote":
+                for m in node.get("margin_notes") or []:
+                    lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
+                    lines.append(f"> *[{lbl_m}: {_md_notes(m['tagged_text'])}]*")
                 lines.append(f"> {_md_notes(node['tagged_text'])}\n")
             elif k == "verse":
-                for vln in str(node["tagged_text"]).splitlines():
-                    lines.append(f"    {_md_notes(vln)}")
+                for m in node.get("margin_notes") or []:
+                    lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
+                    lines.append(f"> *[{lbl_m}: {_md_notes(m['tagged_text'])}]*")
+                v_lines = [vln for vln in str(node["tagged_text"]).splitlines() if vln.strip()]
+                for v_i, vln in enumerate(v_lines):
+                    suffix = "  " if v_i + 1 < len(v_lines) else ""
+                    lines.append(f"> {_md_notes(vln)}{suffix}")
+                lines.append("")
+            elif k == "epigraph":
+                e_lines = [eln for eln in str(node["tagged_text"]).splitlines() if eln.strip()]
+                for e_i, eln in enumerate(e_lines):
+                    suffix = "  " if e_i + 1 < len(e_lines) else ""
+                    lines.append(f"> *{_md_notes(eln)}*{suffix}")
                 lines.append("")
             elif k == "toc_entry":
                 lines.append(f"- {_md_notes(node['tagged_text'])}")
+            elif k == "index_entry":
+                for iln in str(node["tagged_text"]).splitlines():
+                    if iln.strip():
+                        lines.append(f"- {_md_notes(iln)}")
             elif k == "figure":
                 cap = node.get("caption_plain") or node["alt_text"]
                 placeholder_txt = node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {cap}]"
@@ -664,22 +688,50 @@ def render_print_html_and_optional_pdf(
     sec_chunks: list[str] = []
     for sec in ast_doc["sections"]:
         nodes_html: list[str] = [f"<h2>{html.escape(str(sec['title']))}</h2>"]
-        for node in sec["nodes"]:
+        sec_nodes = list(sec["nodes"])
+        n_idx = 0
+        while n_idx < len(sec_nodes):
+            node = sec_nodes[n_idx]
             k = node["kind"]
+            if k == "list_item":
+                li_parts: list[str] = []
+                while n_idx < len(sec_nodes) and sec_nodes[n_idx]["kind"] == "list_item":
+                    lnode = sec_nodes[n_idx]
+                    m_prefix = "".join(
+                        f"<span class='margin-inline'>[{_print_inline(m['tagged_text'])}]</span> "
+                        for m in (lnode.get("margin_notes") or [])
+                    )
+                    li_parts.append(f"<li>{m_prefix}{_print_inline(lnode['tagged_text'])}</li>")
+                    n_idx += 1
+                nodes_html.append(f"<ul class='editorial-list'>{''.join(li_parts)}</ul>")
+                continue
             if k == "page_anchor":
                 fol_esc = html.escape(str(node["printed_folio"]))
                 nodes_html.append(f"<div class='page-turn-rail'><span class='folio-turn'>[p. {fol_esc}]</span></div>")
             elif k in {"paragraph", "imprint"}:
                 for m in node.get("margin_notes") or []:
-                    nodes_html.append(f"<aside class='margin-note'>{_print_inline(m['tagged_text'])}</aside>")
+                    m_cls = "margin-note margin-locus" if m.get("role") == "locus" else "margin-note"
+                    nodes_html.append(f"<aside class='{m_cls}'>{_print_inline(m['tagged_text'])}</aside>")
                 nodes_html.append(f"<p class='{k}'>{_print_inline(node['tagged_text'])}</p>")
             elif k == "blockquote":
+                for m in node.get("margin_notes") or []:
+                    m_cls = "margin-note margin-locus" if m.get("role") == "locus" else "margin-note"
+                    nodes_html.append(f"<aside class='{m_cls}'>{_print_inline(m['tagged_text'])}</aside>")
                 nodes_html.append(f"<blockquote><p>{_print_inline(node['tagged_text'])}</p></blockquote>")
             elif k == "verse":
-                vlines = "<br>\n".join(_print_inline(ln) for ln in str(node["tagged_text"]).splitlines())
+                for m in node.get("margin_notes") or []:
+                    m_cls = "margin-note margin-locus" if m.get("role") == "locus" else "margin-note"
+                    nodes_html.append(f"<aside class='{m_cls}'>{_print_inline(m['tagged_text'])}</aside>")
+                vlines = "<br>\n".join(_print_inline(ln) for ln in str(node["tagged_text"]).splitlines() if ln.strip())
                 nodes_html.append(f"<div class='verse'><p>{vlines}</p></div>")
+            elif k == "epigraph":
+                elines = "<br>\n".join(_print_inline(ln) for ln in str(node["tagged_text"]).splitlines() if ln.strip())
+                nodes_html.append(f"<blockquote class='epigraph'><p>{elines}</p></blockquote>")
             elif k == "toc_entry":
                 nodes_html.append(f"<p class='toc-line'>{_print_inline(node['tagged_text'])}</p>")
+            elif k == "index_entry":
+                ilines = "<br>\n".join(_print_inline(ln) for ln in str(node["tagged_text"]).splitlines() if ln.strip())
+                nodes_html.append(f"<p class='index-entry'>{ilines}</p>")
             elif k == "heading":
                 lvl = max(1, min(3, int(node.get("level") or 2)))
                 tag = f"h{lvl + 1}"
@@ -703,6 +755,7 @@ def render_print_html_and_optional_pdf(
                 nodes_html.append(_print_table_html(node))
             elif k == "missing_page_banner":
                 nodes_html.append(f"<p class='gap'>{html.escape(str(node['message']))}</p>")
+            n_idx += 1
 
         if sec.get("footnotes"):
             fn_rows: list[str] = []
@@ -774,6 +827,12 @@ def render_print_html_and_optional_pdf(
     .page-turn-rail {{ margin: 0.35em 0 0.15em; }}
     .folio-turn {{ font-size: 8.2pt; color: #666; white-space: nowrap; }}
     .margin-note {{ font-size: 9.2pt; color: #444; border-left: 1.5pt solid #6E242B; padding-left: 6pt; margin: 0.4em 0; }}
+    .margin-locus {{ font-family: "IBM Plex Sans", sans-serif; font-size: 8pt; font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }}
+    .margin-inline {{ font-size: 8.2pt; color: #555; font-style: italic; }}
+    .editorial-list {{ margin: 0.4em 0 0.75em 1.4em; padding: 0; }}
+    .editorial-list li {{ margin-bottom: 0.3em; text-align: justify; }}
+    .epigraph {{ margin: 0.8em 1.6em 1.1em; font-style: italic; color: #333; }}
+    .index-entry {{ margin: 0 0 0.22em; padding-left: 1.4em; text-indent: -1.4em; text-align: left; font-size: 9.6pt; }}
     table {{ width: 100%; border-collapse: collapse; margin: 0.9em 0; font-size: 8.8pt; }}
     table.compact-table {{ font-size: 7.8pt; }}
     table.dense-wide-table {{ font-size: 7.2pt; }}

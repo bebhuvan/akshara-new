@@ -272,8 +272,26 @@ def _build_section_xhtml(
     emitted_ref_ids: dict[str, str] = {}
     fig_map = epub_fig_href_by_src or {}
 
-    for node in sec["nodes"]:
+    sec_nodes = list(sec["nodes"])
+    n_idx = 0
+    while n_idx < len(sec_nodes):
+        node = sec_nodes[n_idx]
         k = node["kind"]
+        if k == "list_item":
+            li_items: list[str] = []
+            while n_idx < len(sec_nodes) and sec_nodes[n_idx]["kind"] == "list_item":
+                lnode = sec_nodes[n_idx]
+                m_lead = "".join(
+                    f'<span class="margin-inline">[{_resolve_epub_notes(m["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}]</span> '
+                    for m in (lnode.get("margin_notes") or [])
+                )
+                li_items.append(
+                    f'<li>{m_lead}{_resolve_epub_notes(lnode["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</li>'
+                )
+                n_idx += 1
+            parts.append(f'<ul class="editorial-list">{"".join(li_items)}</ul>')
+            continue
+
         if k == "page_anchor":
             pnum = int(node["page_number"])
             folio = str(node["printed_folio"])
@@ -299,8 +317,9 @@ def _build_section_xhtml(
             )
         elif k in {"paragraph", "blockquote", "imprint"}:
             for m in node.get("margin_notes") or []:
+                m_cls = "margin-note margin-locus" if m.get("role") == "locus" else "margin-note"
                 parts.append(
-                    f'<aside class="margin-note"><p>{_resolve_epub_notes(m["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</p></aside>'
+                    f'<aside class="{m_cls}"><p>{_resolve_epub_notes(m["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</p></aside>'
                 )
             inner = _resolve_epub_notes(node["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)
             if k == "blockquote":
@@ -308,15 +327,35 @@ def _build_section_xhtml(
             else:
                 parts.append(f'<p class="{k}">{inner}</p>')
         elif k == "verse":
+            for m in node.get("margin_notes") or []:
+                m_cls = "margin-note margin-locus" if m.get("role") == "locus" else "margin-note"
+                parts.append(
+                    f'<aside class="{m_cls}"><p>{_resolve_epub_notes(m["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</p></aside>'
+                )
             vlines = "<br/>\n".join(
                 _resolve_epub_notes(ln, sec_pages, seen_pages, emitted_ref_ids)
                 for ln in str(node["tagged_text"]).splitlines()
+                if ln.strip()
             )
             parts.append(f'<div class="verse"><p>{vlines}</p></div>')
+        elif k == "epigraph":
+            elines = "<br/>\n".join(
+                _resolve_epub_notes(ln, sec_pages, seen_pages, emitted_ref_ids)
+                for ln in str(node["tagged_text"]).splitlines()
+                if ln.strip()
+            )
+            parts.append(f'<blockquote class="epigraph"><p>{elines}</p></blockquote>')
         elif k == "toc_entry":
             parts.append(
                 f'<p class="toc-line">{_resolve_epub_notes(node["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</p>'
             )
+        elif k == "index_entry":
+            ilines = "<br/>\n".join(
+                _resolve_epub_notes(ln, sec_pages, seen_pages, emitted_ref_ids)
+                for ln in str(node["tagged_text"]).splitlines()
+                if ln.strip()
+            )
+            parts.append(f'<p class="index-entry">{ilines}</p>')
         elif k == "figure":
             placeholder_txt = node.get("placeholder_label") or f"[{node['alt_text']}]"
             raw_src = str(node.get("image_src") or "")
@@ -334,6 +373,7 @@ def _build_section_xhtml(
             parts.append(f'<figure id="{html.escape(node["figure_id"])}">{img_el}{cap_el}</figure>')
         elif k == "table":
             parts.append(_build_xhtml_table(node, sec_pages, seen_pages, emitted_ref_ids))
+        n_idx += 1
 
     if sec.get("footnotes"):
         parts.append('<section class="footnotes" epub:type="footnotes">')
@@ -511,6 +551,12 @@ figcaption { font-size: 0.88em; color: #575049; margin-top: 0.45em; text-align: 
 .unclear { border-bottom: 1px dashed #6E242B; }
 .folio-turn { font-size: 0.78em; color: #756C63; white-space: nowrap; }
 .margin-note { font-size: 0.86em; color: #575049; border-left: 2px solid #6E242B; padding-left: 0.7em; margin: 0.5em 0; }
+.margin-locus { font-size: 0.8em; letter-spacing: 0.03em; }
+.margin-inline { font-size: 0.84em; color: #575049; font-style: italic; }
+.editorial-list { margin: 0.5em 0 0.9em 1.4em; padding: 0; }
+.editorial-list li { margin-bottom: 0.35em; text-align: justify; }
+.epigraph { margin: 0.9em 1.5em 1.2em; font-style: italic; color: #4A433D; }
+.index-entry { margin: 0 0 0.25em; padding-left: 1.4em; text-indent: -1.4em; text-align: left; font-size: 0.92em; }
 table { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: 0.84em; }
 th { border-bottom: 1.5px solid #181614; padding: 0.35em 0.45em; text-align: left; }
 td { border-bottom: 0.5px solid #CCC4B8; padding: 0.3em 0.45em; }

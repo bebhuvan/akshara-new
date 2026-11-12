@@ -31,17 +31,16 @@ from akshara.extraction.line_wraps import (
     count_corpus_usage,
     merge_hyphenated_tagged_pair,
     normalize_multiline_cell_tagged,
-    resolve_book_line_wraps,
 )
 from akshara.extraction.normalize import (
+    is_bottom_volume_signature,
     solve_monotonic_folios,
     split_note_label_markers,
-    upgrade_colonial_table_blocks,
 )
 from akshara.proofing.corrections import (
-    apply_book_corrections,
     load_book_corrections,
     load_proof_ledger,
+    prepare_post_correction_blocks,
 )
 from akshara.source.pdf_ingest import crop_normalized_bbox
 from akshara.validation import ReviewItem, run_all_validators
@@ -175,9 +174,10 @@ def build_book_ast(
     envelope: dict[str, Any],
     *,
     continuation_decisions: dict[str, Any] | None = None,
-    blind_totals_findings: list[dict[str, Any]] | None = None,
+    blind_totals_findings: list[dict[str, Any] ] | None = None,
     source_pdf_path: str | Path | None = None,
     figures_out_dir: str | Path | None = None,
+    run_dir: str | Path | None = None,
     paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
     repo = paths or RepoPaths.from_root()
@@ -185,11 +185,19 @@ def build_book_ast(
     corrections = load_book_corrections(book.book_id, paths=repo)
     proof_ledger = load_proof_ledger(book.book_id, paths=repo)
 
+    resolved_run_dir: Path | None = Path(run_dir) if run_dir is not None else None
+    if resolved_run_dir is None and envelope.get("run_id"):
+        try:
+            resolved_run_dir = repo.find_run_dir(book.book_id, str(envelope["run_id"]))
+        except Exception:
+            resolved_run_dir = None
+
     raw_blocks = list(envelope.get("blocks") or [])
-    corrected_blocks, corr_report = apply_book_corrections(raw_blocks, corrections)
-    # Deterministic colonial table & intra-block line-wrap normalization (`MAD-\nRAS` -> `MADRAS`)
-    corrected_blocks = upgrade_colonial_table_blocks(corrected_blocks)
-    corrected_blocks, _ = resolve_book_line_wraps(corrected_blocks)
+    corrected_blocks, corr_report = prepare_post_correction_blocks(
+        raw_blocks,
+        corrections,
+        run_dir=resolved_run_dir,
+    )
 
     # Run deterministic validators on post-correction IR
     post_envelope = {**envelope, "blocks": corrected_blocks}
@@ -216,6 +224,10 @@ def build_book_ast(
     clean_blocks: list[dict[str, Any]] = []
     for b in corrected_blocks:
         if b.get("type") in {"running_header", "folio", "scanner_residue", "noise"}:
+            continue
+        if b.get("type") in {"body", "imprint", "caption", "margin_note"} and is_bottom_volume_signature(
+            b.get("plain_text"), b.get("bbox")
+        ):
             continue
         # Demote multi-sentence prose paragraphs misclassified as display headings (e.g. numbered bold-lead §36)
         if b.get("type") == "heading":
@@ -658,11 +670,22 @@ def build_book_ast(
                     }
                     nodes.append(fig_node)
                     figures_index.append(fig_node)
-                elif btype in {"verse", "epigraph"}:
+                elif btype == "verse":
                     _flush_paragraph()
                     nodes.append(
                         {
                             "kind": "verse",
+                            "block_id": bid,
+                            "page_number": pnum,
+                            "tagged_text": tagged_with_notes,
+                            "margin_notes": attached_margins,
+                        }
+                    )
+                elif btype == "epigraph":
+                    _flush_paragraph()
+                    nodes.append(
+                        {
+                            "kind": "epigraph",
                             "block_id": bid,
                             "page_number": pnum,
                             "tagged_text": tagged_with_notes,
@@ -676,6 +699,18 @@ def build_book_ast(
                             "kind": "toc_entry",
                             "block_id": bid,
                             "page_number": pnum,
+                            "tagged_text": tagged_with_notes,
+                            "plain_text": blk["plain_text"],
+                        }
+                    )
+                elif btype == "index_entry":
+                    _flush_paragraph()
+                    nodes.append(
+                        {
+                            "kind": "index_entry",
+                            "block_id": bid,
+                            "page_number": pnum,
+                            "printed_folio": folio_label,
                             "tagged_text": tagged_with_notes,
                             "plain_text": blk["plain_text"],
                         }
@@ -738,7 +773,14 @@ def build_book_ast(
                         open_paragraph["margin_notes"].extend(attached_margins)
                     else:
                         _flush_paragraph()
-                        node_kind = "blockquote" if btype == "blockquote" else ("imprint" if btype == "imprint" else "paragraph")
+                        if btype == "blockquote":
+                            node_kind = "blockquote"
+                        elif btype == "imprint":
+                            node_kind = "imprint"
+                        elif btype == "list_item":
+                            node_kind = "list_item"
+                        else:
+                            node_kind = "paragraph"
                         open_paragraph = {
                             "kind": node_kind,
                             "block_ids": [bid],
@@ -823,7 +865,7 @@ def _can_join_open_paragraph(
     """
     if open_paragraph is None or int(open_paragraph.get("end_page") or -1) != pnum - 1:
         return False
-    if open_paragraph.get("kind") not in {"paragraph", "blockquote"}:
+    if open_paragraph.get("kind") not in {"paragraph", "blockquote", "list_item"}:
         return False
     btype = next_blk.get("type")
     if btype not in {"body", "blockquote"}:
@@ -835,6 +877,7 @@ def _can_join_open_paragraph(
     kind_compatible = (
         open_paragraph["kind"] == ("blockquote" if btype == "blockquote" else "paragraph")
         or open_paragraph["kind"] == "blockquote"
+        or (open_paragraph["kind"] == "list_item" and btype == "body")
         or explicit_join
     )
     if not kind_compatible:
@@ -864,7 +907,7 @@ def _is_repeated_section_furniture(
     book_title: str,
     start_p: int,
 ) -> bool:
-    """Suppress repeated outer-margin shoulder section codes (e.g. `CHAPTER I.` on every page of a quarto)
+    """Suppress repeated outer-margin shoulder section codes (e.g. `CHAPTER I.` or `CHAPTER I. ~~~` on quarto leaves)
     and leaked top-of-page running headers (`bbox[1] <= 95`) on continuation leaves (`page_number > start_p`).
     """
     pnum = int(blk["page_number"])
@@ -872,6 +915,7 @@ def _is_repeated_section_furniture(
         return False
     btype = blk.get("type")
     raw_txt = str(blk.get("plain_text") or "").replace("\n", " ").strip()
+    raw_txt = re.sub(r"[\s~—–\-_*·•]+$", "", raw_txt).strip()
     if not raw_txt:
         return False
 
@@ -998,8 +1042,14 @@ def _resolve_section_specs(
             idx += 1
             continue
         lvl = int(blk.get("heading_level") or 2)
+        first_alpha = next((ch for ch in title if ch.isalpha()), "")
+        starts_lowercase = bool(first_alpha and first_alpha.islower())
         is_plates_div = bool(re.match(r"^\s*PLATES\s+TO\s+ILLUSTRATE\b", title, re.IGNORECASE))
-        if (lvl == 1 and len(title) <= 120) or CHAPTER_HEAD_RE.match(title) or is_plates_div:
+        if (
+            (lvl == 1 and len(title) <= 120 and not starts_lowercase)
+            or CHAPTER_HEAD_RE.match(title)
+            or is_plates_div
+        ):
             consumed_next = False
             # Combine `CHAPTER I.` + immediate subtitle (`Introduction.`, etc.), OR multi-line lvl=1 display title
             if idx + 1 < len(clean_blocks):
@@ -2087,6 +2137,43 @@ def _build_ast_table_cells(
     return out
 
 
+_MARGIN_LOCUS_RE = re.compile(
+    r"^\s*(?:"
+    r"\[?\s*(?:fols?\.?|ff?\.?|pp?\.?|ll?\.?|ms\.?|mss\.?|vol\.?|bk\.?|ch\.?|§|¶)\s*[0-9ivxlcdm]+[\w.,:;–—\-/\s\]]*$"
+    r"|\[\s*[0-9ivxlcdm]+[ab]?\s*\]$"
+    r"|(?:a\.?\s*d\.?|b\.?\s*c\.?|a\.?\s*h\.?|samvat|śaka|saka)\s*[0-9–—\-/\s.]+$"
+    r"|[0-9]{3,4}(?:\s*[–—\-/]\s*[0-9]{1,4})?\s*(?:a\.?\s*d\.?|b\.?\s*c\.?|a\.?\s*h\.?)?\.?$"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def _classify_margin_note_role(plain_text: str) -> str:
+    """Distinguish concise manuscript/folio/chronological locus indicators (`locus`) from topical glosses (`gloss`)."""
+    cleaned = (plain_text or "").replace("\n", " ").strip()
+    if not cleaned:
+        return "gloss"
+    if len(cleaned) <= 36 and _MARGIN_LOCUS_RE.match(cleaned):
+        return "locus"
+    return "gloss"
+
+
+def _margin_vertical_distance(m_bbox: list[int], c_bbox: list[int]) -> tuple[float, float]:
+    """Compute `(containment_distance, top_tiebreaker)` between a margin note bbox and a candidate carrier block bbox.
+
+    When `m_ymid` lies vertically inside `[c_y0 - 12, c_y1 + 12]` (e.g. mid-paragraph locus notes in
+    Sachau's *Alberuni's India* or colonial shoulder glosses), containment distance is `0.0`, preventing
+    mid-paragraph notes from mis-anchoring to the *next* paragraph simply because `next_y0` is closer than `cur_y0`.
+    """
+    m_y0, m_y1 = int(m_bbox[1]), int(m_bbox[3])
+    c_y0, c_y1 = int(c_bbox[1]), int(c_bbox[3])
+    m_ymid = 0.5 * (m_y0 + m_y1)
+    if (c_y0 - 12) <= m_ymid <= (c_y1 + 12):
+        return (0.0, abs(m_y0 - c_y0))
+    clamped_dist = min(abs(m_ymid - c_y0), abs(m_ymid - c_y1))
+    return (float(clamped_dist), abs(m_y0 - c_y0))
+
+
 def _map_margin_notes(
     sec_blocks: list[dict[str, Any]],
     cont_map: dict[str, Any],
@@ -2096,32 +2183,47 @@ def _map_margin_notes(
         for ma in pdata.get("margin_anchors") or []:
             explicit_target[ma["margin_block_id"]] = ma["target_block_id"]
 
+    carrier_types = {"body", "blockquote", "verse", "epigraph", "list_item"}
     by_page_body: dict[int, list[dict[str, Any]]] = {}
+    by_id: dict[str, dict[str, Any]] = {}
     for b in sec_blocks:
-        if b["type"] in {"body", "blockquote", "verse"}:
+        by_id[b["block_id"]] = b
+        if b["type"] in carrier_types:
             by_page_body.setdefault(int(b["page_number"]), []).append(b)
 
-    mapped: dict[str, list[dict[str, Any]]] = {}
+    raw_mapped: dict[str, list[tuple[int, int, dict[str, Any]]]] = {}
     for mblk in sec_blocks:
         if mblk["type"] != "margin_note":
             continue
         mid = mblk["block_id"]
+        m_bbox = mblk.get("bbox") or [0, 0, 1000, 1000]
         target_id = explicit_target.get(mid)
         if not target_id:
             candidates = by_page_body.get(int(mblk["page_number"]), [])
             if candidates:
-                m_y0 = mblk["bbox"][1]
-                best = min(candidates, key=lambda cb: abs(cb["bbox"][1] - m_y0))
+                best = min(
+                    candidates,
+                    key=lambda cb: _margin_vertical_distance(m_bbox, cb.get("bbox") or [0, 0, 1000, 1000]),
+                )
                 target_id = best["block_id"]
         if target_id:
-            mapped.setdefault(target_id, []).append(
-                {
-                    "block_id": mid,
-                    "tagged_text": mblk["tagged_text"],
-                    "plain_text": mblk["plain_text"],
-                }
-            )
-    return mapped
+            t_blk = by_id.get(target_id)
+            t_bbox = (t_blk.get("bbox") if t_blk else None) or [0, 0, 1000, 1000]
+            t_span = max(1, int(t_bbox[3]) - int(t_bbox[1]))
+            y_rel = round(min(1.0, max(0.0, (int(m_bbox[1]) - int(t_bbox[1])) / t_span)), 3)
+            note_obj = {
+                "block_id": mid,
+                "role": _classify_margin_note_role(str(mblk.get("plain_text") or "")),
+                "y_rel": y_rel,
+                "tagged_text": mblk["tagged_text"],
+                "plain_text": mblk["plain_text"],
+            }
+            raw_mapped.setdefault(target_id, []).append((int(m_bbox[1]), int(m_bbox[0]), note_obj))
+
+    return {
+        tid: [item[2] for item in sorted(items, key=lambda t: (t[0], t[1]))]
+        for tid, items in raw_mapped.items()
+    }
 
 
 def _collect_dropped_table_headers(cont_map: dict[str, Any]) -> set[str]:

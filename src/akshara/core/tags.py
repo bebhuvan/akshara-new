@@ -241,6 +241,54 @@ def render_tagged_to_html(tagged_text: str, *, xhtml: bool = False) -> str:
     return "".join(out)
 
 
+def render_tagged_to_tei(tagged_text: str) -> str:
+    """Render canonical tagged text to strictly well-nested TEI P5 XML inline elements."""
+    _, plain, spans = parse_tagged_text(tagged_text)
+    if not spans:
+        return html.escape(plain, quote=False)
+
+    opens: dict[int, list[tuple[int, int, str]]] = {}
+    closes: dict[int, list[tuple[int, int, str]]] = {}
+    for span in spans:
+        rank = _STYLE_RANK.get(span.style, 99)
+        opens.setdefault(span.start, []).append((-(span.end - span.start), rank, span.style))
+        closes.setdefault(span.end, []).append(((span.end - span.start), -rank, span.style))
+
+    def _open_tei(style: str) -> str:
+        if style == "italic":
+            return '<hi rend="italic">'
+        if style == "bold":
+            return '<hi rend="bold">'
+        if style == "small_caps":
+            return '<hi rend="smallcaps">'
+        if style == "superscript":
+            return '<hi rend="sup">'
+        if style == "subscript":
+            return '<hi rend="sub">'
+        if style == "unclear":
+            return "<unclear>"
+        return ""
+
+    def _close_tei(style: str) -> str:
+        if style in {"italic", "bold", "small_caps", "superscript", "subscript"}:
+            return "</hi>"
+        if style == "unclear":
+            return "</unclear>"
+        return ""
+
+    out: list[str] = []
+    for pos in range(len(plain) + 1):
+        if pos in closes:
+            for _, _, style in sorted(closes[pos]):
+                out.append(_close_tei(style))
+        if pos in opens:
+            for _, _, style in sorted(opens[pos]):
+                out.append(_open_tei(style))
+        if pos < len(plain):
+            out.append(html.escape(plain[pos], quote=False))
+    return "".join(out)
+
+
 def render_tagged_to_markdown(tagged_text: str) -> str:
     """Render canonical tagged text to scholarly Markdown."""
     _, plain, spans = parse_tagged_text(tagged_text)

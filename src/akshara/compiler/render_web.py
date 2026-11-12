@@ -52,6 +52,7 @@ def render_web_edition(
     has_pdf: bool | None = None,
     has_datasets: bool | None = None,
     has_epub: bool | None = None,
+    has_tei: bool | None = None,
     has_ast_json: bool | None = None,
 ) -> dict[str, Any]:
     out = Path(out_dir)
@@ -66,6 +67,7 @@ def render_web_edition(
     atomic_write_text(out / "reader.js", READER_JS)
 
     sections = ast_doc["sections"]
+    folio_targets = _collect_emitted_folio_targets(sections)
     search_records = _build_book_search_records(sections)
     atomic_write_json(out / "search_index.json", {"book_id": ast_doc["book_id"], "entries": search_records})
 
@@ -80,6 +82,7 @@ def render_web_edition(
             next_sec=next_sec,
             proof_base_url=proof_base_url,
             scans_rel_prefix=scans_rel_prefix,
+            folio_targets=folio_targets,
         )
         atomic_write_text(chapters_dir / f"{sec['slug']}.html", chap_html)
         hugo_md = _render_hugo_section(ast_doc, sec, weight=idx + 1)
@@ -94,12 +97,16 @@ def render_web_edition(
         if has_datasets is not None
         else (bool(ast_doc.get("tables_index")) or (out.parent / "datasets" / "datapackage.json").is_file())
     )
+    resolved_has_tei = (
+        has_tei if has_tei is not None else (out.parent / "tei" / f"{book_id}.tei.xml").is_file()
+    )
     index_html = _render_book_landing_html(
         ast_doc,
         proof_base_url=proof_base_url,
         has_pdf=resolved_has_pdf,
         has_datasets=resolved_has_datasets,
         has_epub=has_epub,
+        has_tei=resolved_has_tei,
         has_ast_json=has_ast_json,
     )
     atomic_write_text(out / "index.html", index_html)
@@ -108,6 +115,87 @@ def render_web_edition(
         "chapter_count": len(sections),
         "hugo_dir": str(hugo_dir),
     }
+
+
+def _collect_emitted_folio_targets(sections: list[dict[str, Any]]) -> dict[str, tuple[str, int]]:
+    """Map printed folio strings (`'14'`, `'xii'`) to `(chapter_slug, page_number)` strictly for pages
+    that emit `id="page-{pnum}"` in their rendered chapter HTML.
+    """
+    targets: dict[str, tuple[str, int]] = {}
+    folio_re = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
+    for sec in sections:
+        slug = str(sec["slug"])
+
+        def _record(pnum: int, fol_raw: str) -> None:
+            fol_clean = fol_raw.strip()
+            if fol_clean and fol_clean not in targets:
+                targets[fol_clean] = (slug, pnum)
+
+        for node in sec.get("nodes") or []:
+            k = node.get("kind")
+            if k in {"page_anchor", "missing_page_banner"}:
+                p = int(node["page_number"])
+                _record(p, str(node.get("printed_folio") or p))
+                continue
+            for field in ("tagged_text", "caption_tagged"):
+                val = node.get(field)
+                if isinstance(val, str) and "FOLIO:" in val:
+                    for m in folio_re.finditer(val):
+                        _record(int(m.group(1)), m.group(2))
+            for mn in node.get("margin_notes") or []:
+                mt = str(mn.get("tagged_text") or "")
+                if "FOLIO:" in mt:
+                    for m in folio_re.finditer(mt):
+                        _record(int(m.group(1)), m.group(2))
+            if k == "table":
+                for r in [*(node.get("header_rows") or []), *(node.get("body_rows") or [])]:
+                    for c in r.get("cells") or []:
+                        ct = str(c.get("tagged_text") or "")
+                        if "FOLIO:" in ct:
+                            for m in folio_re.finditer(ct):
+                                _record(int(m.group(1)), m.group(2))
+        for fn in sec.get("footnotes") or []:
+            ft = str(fn.get("tagged_text") or "")
+            if "FOLIO:" in ft:
+                for m in folio_re.finditer(ft):
+                    _record(int(m.group(1)), m.group(2))
+    return targets
+
+
+_INDEX_LOCATOR_NUM_RE = re.compile(
+    r"(?:(?<=,\s)|(?<=;\s)|(?<=\.\s)|(?<=[–—-]))(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))",
+    re.IGNORECASE,
+)
+
+
+def _linkify_index_folios_html(
+    rendered_html: str,
+    *,
+    cur_slug: str,
+    folio_targets: dict[str, tuple[str, int]] | None,
+) -> str:
+    """Turn printed folio locators inside an index entry (`Akbar, 14, 28–30`) into verified chapter `#page-N` links."""
+    if not folio_targets or not rendered_html:
+        return rendered_html
+    # Split out HTML tags and existing `<a>...</a>` / `<button>...</button>` elements so we only touch bare text
+    parts = re.split(r"(<a\b[\s\S]*?</a>|<button\b[\s\S]*?</button>|<[^>]+>)", rendered_html)
+    out: list[str] = []
+    for idx, seg in enumerate(parts):
+        if idx % 2 == 1 or not seg:
+            out.append(seg)
+            continue
+
+        def _repl_num(m: re.Match[str]) -> str:
+            tok = m.group(1)
+            hit = folio_targets.get(tok) or folio_targets.get(tok.lower())
+            if not hit:
+                return tok
+            t_slug, t_pnum = hit
+            href = f"#page-{t_pnum}" if t_slug == cur_slug else f"{html.escape(t_slug)}.html#page-{t_pnum}"
+            return f'<a class="index-folio-link" href="{href}">{html.escape(tok)}</a>'
+
+        out.append(_INDEX_LOCATOR_NUM_RE.sub(_repl_num, seg))
+    return "".join(out)
 
 
 def _build_book_search_records(sections: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -129,7 +217,17 @@ def _build_book_search_records(sections: list[dict[str, Any]]) -> list[dict[str,
             fol = str(node.get("printed_folio") or cur_folio)
             anchor = f"page-{pnum}"
             txt = ""
-            if k in {"heading", "paragraph", "blockquote", "imprint", "verse", "toc_entry"}:
+            if k in {
+                "heading",
+                "paragraph",
+                "blockquote",
+                "imprint",
+                "verse",
+                "epigraph",
+                "list_item",
+                "toc_entry",
+                "index_entry",
+            }:
                 _, txt, _ = parse_tagged_text(clean_re.sub(" ", str(node.get("tagged_text") or "")))
             elif k == "figure":
                 anchor = str(node.get("figure_id") or anchor)
@@ -240,6 +338,7 @@ def _render_book_landing_html(
     has_pdf: bool = False,
     has_datasets: bool = False,
     has_epub: bool | None = None,
+    has_tei: bool = False,
     has_ast_json: bool | None = None,
 ) -> str:
     book_id = html.escape(str(ast_doc["book_id"]))
@@ -286,6 +385,10 @@ def _render_book_landing_html(
     pdf_meta = "Typeset 6×9 in · Public Domain" if has_pdf else "Paged-Media Print Sheet"
     download_items.append((pdf_href, pdf_label, pdf_meta))
     download_items.append((f"../markdown/{book_id}.md", "Scholarly Markdown", "Plain Text + Footnotes + GFM Tables"))
+    if has_tei:
+        download_items.append(
+            (f"../tei/{book_id}.tei.xml", "TEI P5 XML", "Archival Scholarly XML · Pandoc/DOCX Ready")
+        )
     if has_datasets:
         download_items.append(
             ("../datasets/datapackage.json", "Economic Datasets (CSV · JSON)", "Diplomatic Matrix + Tidy Series")
@@ -357,6 +460,30 @@ def _render_book_landing_html(
 """
 
 
+def _render_sidenote_stack_html(
+    m_notes: list[dict[str, Any]],
+    *,
+    scans_rel_prefix: str,
+    archive_id: str | None,
+    emitted_ref_ids: dict[str, str],
+    seen_page_ids: set[int],
+) -> str:
+    if not m_notes:
+        return ""
+    items = []
+    for m in m_notes:
+        cls = "shoulder-sidenote is-locus" if m.get("role") == "locus" else "shoulder-sidenote"
+        inner_m = _resolve_note_links_html(
+            m["tagged_text"],
+            scans_rel_prefix=scans_rel_prefix,
+            archive_id=archive_id,
+            emitted_ref_ids=emitted_ref_ids,
+            seen_page_ids=seen_page_ids,
+        )
+        items.append(f'<aside class="{cls}">{inner_m}</aside>')
+    return f'<div class="sidenote-stack">{"".join(items)}</div>'
+
+
 def _render_section_html(
     ast_doc: dict[str, Any],
     sec: dict[str, Any],
@@ -365,15 +492,45 @@ def _render_section_html(
     next_sec: dict[str, Any] | None,
     proof_base_url: str,
     scans_rel_prefix: str,
+    folio_targets: dict[str, tuple[str, int]] | None = None,
 ) -> str:
     meta = ast_doc["metadata"]
     archive_id = meta.get("archive_id")
+    cur_slug = str(sec["slug"])
     body_parts: list[str] = []
     emitted_ref_ids: dict[str, str] = {}
     seen_page_ids: set[int] = set()
 
-    for node in sec["nodes"]:
+    sec_nodes = list(sec["nodes"])
+    n_idx = 0
+    while n_idx < len(sec_nodes):
+        node = sec_nodes[n_idx]
         kind = node["kind"]
+        if kind == "list_item":
+            li_html: list[str] = []
+            list_margins: list[dict[str, Any]] = []
+            while n_idx < len(sec_nodes) and sec_nodes[n_idx]["kind"] == "list_item":
+                lnode = sec_nodes[n_idx]
+                list_margins.extend(lnode.get("margin_notes") or [])
+                li_inner = _resolve_note_links_html(
+                    lnode["tagged_text"],
+                    scans_rel_prefix=scans_rel_prefix,
+                    archive_id=archive_id,
+                    emitted_ref_ids=emitted_ref_ids,
+                    seen_page_ids=seen_page_ids,
+                )
+                li_html.append(f"<li>{li_inner}</li>")
+                n_idx += 1
+            sidenotes_html = _render_sidenote_stack_html(
+                list_margins,
+                scans_rel_prefix=scans_rel_prefix,
+                archive_id=archive_id,
+                emitted_ref_ids=emitted_ref_ids,
+                seen_page_ids=seen_page_ids,
+            )
+            body_parts.append(f'<div class="prose-unit">{sidenotes_html}<ul class="editorial-list">{"".join(li_html)}</ul></div>')
+            continue
+
         if kind == "page_anchor":
             pnum = int(node["page_number"])
             folio = html.escape(str(node["printed_folio"]))
@@ -406,16 +563,12 @@ def _render_section_html(
             tag = f"h{lvl + 1}"
             body_parts.append(f'<{tag} class="sec-h{lvl}">{_resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</{tag}>')
         elif kind in {"paragraph", "blockquote", "imprint"}:
-            m_notes = node.get("margin_notes") or []
-            sidenotes_html = (
-                '<div class="sidenote-stack">'
-                + "".join(
-                    f'<aside class="shoulder-sidenote">{_resolve_note_links_html(m["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</aside>'
-                    for m in m_notes
-                )
-                + "</div>"
-                if m_notes
-                else ""
+            sidenotes_html = _render_sidenote_stack_html(
+                node.get("margin_notes") or [],
+                scans_rel_prefix=scans_rel_prefix,
+                archive_id=archive_id,
+                emitted_ref_ids=emitted_ref_ids,
+                seen_page_ids=seen_page_ids,
             )
             inner = _resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)
             if kind == "blockquote":
@@ -424,12 +577,51 @@ def _render_section_html(
                 cls = "imprint-line" if kind == "imprint" else "prose-p"
                 body_parts.append(f'<div class="prose-unit">{sidenotes_html}<p class="{cls}">{inner}</p></div>')
         elif kind == "verse":
-            lines_html = "<br>\n".join(
-                _resolve_note_links_html(ln, scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids) for ln in str(node["tagged_text"]).splitlines()
+            sidenotes_html = _render_sidenote_stack_html(
+                node.get("margin_notes") or [],
+                scans_rel_prefix=scans_rel_prefix,
+                archive_id=archive_id,
+                emitted_ref_ids=emitted_ref_ids,
+                seen_page_ids=seen_page_ids,
             )
-            body_parts.append(f'<div class="verse-stanza">{lines_html}</div>')
+            lines_html = "<br>\n".join(
+                _resolve_note_links_html(ln, scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)
+                for ln in str(node["tagged_text"]).splitlines()
+                if ln.strip()
+            )
+            body_parts.append(f'<div class="prose-unit">{sidenotes_html}<div class="verse-stanza">{lines_html}</div></div>')
+        elif kind == "epigraph":
+            sidenotes_html = _render_sidenote_stack_html(
+                node.get("margin_notes") or [],
+                scans_rel_prefix=scans_rel_prefix,
+                archive_id=archive_id,
+                emitted_ref_ids=emitted_ref_ids,
+                seen_page_ids=seen_page_ids,
+            )
+            elines_html = "<br>\n".join(
+                _resolve_note_links_html(ln, scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)
+                for ln in str(node["tagged_text"]).splitlines()
+                if ln.strip()
+            )
+            body_parts.append(f'<div class="prose-unit">{sidenotes_html}<blockquote class="epigraph-block"><p>{elines_html}</p></blockquote></div>')
         elif kind == "toc_entry":
             body_parts.append(f'<p class="printed-toc-line">{_resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</p>')
+        elif kind == "index_entry":
+            idx_lines_html = []
+            for ln in str(node["tagged_text"]).splitlines():
+                if not ln.strip():
+                    continue
+                ln_html = _resolve_note_links_html(
+                    ln,
+                    scans_rel_prefix=scans_rel_prefix,
+                    archive_id=archive_id,
+                    emitted_ref_ids=emitted_ref_ids,
+                    seen_page_ids=seen_page_ids,
+                )
+                idx_lines_html.append(
+                    _linkify_index_folios_html(ln_html, cur_slug=cur_slug, folio_targets=folio_targets)
+                )
+            body_parts.append(f'<p class="index-entry">{"<br>".join(idx_lines_html)}</p>')
         elif kind == "figure":
             placeholder_txt = node.get("placeholder_label") or f"[Plate on p. {node['printed_folio']}: {node['alt_text']}]"
             img_html = (
@@ -453,6 +645,7 @@ def _render_section_html(
                     seen_page_ids=seen_page_ids,
                 )
             )
+        n_idx += 1
 
     footnotes_html = ""
     if sec.get("footnotes"):
@@ -619,14 +812,28 @@ def _render_hugo_section(ast_doc: dict[str, Any], sec: dict[str, Any], *, weight
             lines.append(f"{hashes} {_md_notes(node['tagged_text'])}\n")
         elif k in {"paragraph", "imprint"}:
             lines.append(f"{_md_notes(node['tagged_text'])}\n")
+        elif k == "list_item":
+            lines.append(f"- {_md_notes(node['tagged_text'])}")
         elif k == "blockquote":
             lines.append(f"> {_md_notes(node['tagged_text'])}\n")
         elif k == "verse":
-            for vln in str(node["tagged_text"]).splitlines():
-                lines.append(f"    {_md_notes(vln)}")
+            v_lines = [vln for vln in str(node["tagged_text"]).splitlines() if vln.strip()]
+            for v_i, vln in enumerate(v_lines):
+                suffix = "  " if v_i + 1 < len(v_lines) else ""
+                lines.append(f"> {_md_notes(vln)}{suffix}")
+            lines.append("")
+        elif k == "epigraph":
+            e_lines = [eln for eln in str(node["tagged_text"]).splitlines() if eln.strip()]
+            for e_i, eln in enumerate(e_lines):
+                suffix = "  " if e_i + 1 < len(e_lines) else ""
+                lines.append(f"> *{_md_notes(eln)}*{suffix}")
             lines.append("")
         elif k == "toc_entry":
             lines.append(f"- {_md_notes(node['tagged_text'])}")
+        elif k == "index_entry":
+            for iln in str(node["tagged_text"]).splitlines():
+                if iln.strip():
+                    lines.append(f"- {_md_notes(iln)}")
         elif k == "figure":
             cap = node.get("caption_plain") or node["alt_text"]
             placeholder_txt = node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {cap}]"
@@ -862,7 +1069,13 @@ body.editorial-shell {
 }
 
 .prose-p, .imprint-line { margin: 0 0 1.15rem; grid-column: 1; text-align: justify; hyphens: auto; }
-.prose-unit > blockquote { margin: 0 0 1.15rem 1.4rem; grid-column: 1; }
+.prose-unit > blockquote, .prose-unit > .verse-stanza { margin: 0 0 1.15rem 1.4rem; grid-column: 1; }
+.prose-unit > .epigraph-block { margin: 0.4rem 0 1.6rem 1.8rem; grid-column: 1; font-style: italic; color: var(--ink-secondary); border-left: 1px solid var(--rule-hairline); padding-left: 1rem; }
+.editorial-list { margin: 0 0 1.15rem 1.4rem; padding: 0; grid-column: 1; }
+.editorial-list li { margin-bottom: 0.45rem; text-align: justify; }
+.index-entry { max-width: 65ch; margin: 0 0 0.3rem; padding-left: 1.5rem; text-indent: -1.5rem; font-size: 1.02rem; line-height: 1.5; }
+.index-folio-link { color: var(--accent-burgundy); text-decoration: none; font-variant-numeric: tabular-nums; }
+.index-folio-link:hover { text-decoration: underline; }
 .sidenote-stack { grid-column: 2; display: flex; flex-direction: column; gap: 0.65rem; }
 .shoulder-sidenote {
   font-size: 0.88rem;
@@ -870,6 +1083,13 @@ body.editorial-shell {
   color: var(--ink-secondary);
   border-left: 1px solid var(--accent-burgundy);
   padding-left: 0.75rem;
+}
+.shoulder-sidenote.is-locus {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
 }
 
 .sc { font-variant-caps: small-caps; letter-spacing: 0.04em; }

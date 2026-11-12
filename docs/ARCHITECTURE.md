@@ -27,9 +27,10 @@ flowchart TD
         WEB["Editorial Web HTML + Hugo\n(Glassmorphic Scan Drawer + Diacritic Search)"]
         EPUB["Semantic EPUB 3\n(OPF + Pop-up Notes + Progressive JPEG ZIP_STORED)"]
         PRINT["Archival Print HTML / PDF / Markdown\n(Noto Polyglot Stack + Landscape Broadsides)"]
+        TEI["TEI P5 XML (tei/<book_id>.tei.xml)\n(Archival Preservation + Pandoc/DOCX Ready)"]
         CSV["2D Rectangular Diplomatic & Two-Up Unpivoted Tidy Datasets\n+ Frictionless datapackage.json"]
         PROOF["Static Proofing Site (#page-N Deep Links)\n+ Stateless Cloudflare Worker PR Relay"]
-        GATE["Post-Compile Output Validator\n(validate_compiled_edition: Zero 404s / Valid XML / Rectangular CSVs)"]
+        GATE["Post-Compile Output Validator\n(validate_compiled_edition: Zero 404s / Valid XML & TEI / Rectangular CSVs)"]
     end
 
     PDF --> PRE
@@ -37,7 +38,7 @@ flowchart TD
     COLL --> PRE
     PRE --> EXT --> RES --> ARB --> IR --> VAL --> AST
     BOOK --> AST
-    AST --> WEB & EPUB & PRINT & CSV & PROOF --> GATE
+    AST --> WEB & EPUB & PRINT & TEI & CSV & PROOF --> GATE
     PROOF -. "Atomic GitHub PR" .-> BOOK
 ```
 
@@ -53,7 +54,7 @@ Every file belongs to one of five strictly separated planes so solo operation st
 | **2. Canonical Book State** | `books/<book_id>/` | **Yes** | Durable intellectual state of a book: `book.toml`, `dossier.md`, `chapter_map.json`, anchor-matched `corrections/*.json`, and page-scoped `proof_ledger.json`. Survives every model upgrade and rerun. |
 | **3. Collection Presets** | `collections/*.toml` | **Yes** | Declarative extraction, validation, cover palette, and dataset export presets (`indian-economic-history.toml`, `general-heritage.toml`). |
 | **4. Ephemeral Workspace** | `workspace/runs/<book>/<run>/`<br>`workspace/experiments/<book>/<exp>/`<br>`workspace/builds/` | No | Immutable extraction evidence (`evidence/`), normalized `ir/blocks.json`, `validation/review_queue.json`, and isolated canary/benchmark experiments. Safe to prune anytime. |
-| **5. Published Library** | `library/<collection>/<book_id>/` | Exported to `akshara-library` | Canonical multi-format editions (`web/`, `epub/`, `pdf/`, `markdown/`, `datasets/`, `proofing/`) + `<50 MB` Git repo staging and GitHub Release binary bundles. |
+| **5. Published Library** | `library/<collection>/<book_id>/` | Exported to `akshara-library` | Canonical multi-format editions (`web/`, `epub/`, `pdf/`, `markdown/`, `tei/`, `datasets/`, `proofing/`) + `<50 MB` Git repo staging and GitHub Release binary bundles. |
 
 ---
 
@@ -65,13 +66,13 @@ VLMs are phenomenal visual observers and terrible character-offset accountants. 
 - Cuts JSON output tokens by **45–60%**, eliminates `MAX_TOKENS` failures on dense tables of contents and indexes, and removes 500+ lines of offset-guessing repair code.
 
 ### 3.2 Layer 2: Normalized `BlockIR` (`schemas/block_ir.schema.json`)
-`akshara.extraction.normalize` deterministically strips `[L01]`..`[L999]` scanline prefixes while preserving `\n` line breaks, auto-transposes Gemini-native `[ymin, xmin, ymax, xmax]` coordinates into `[x0, y0, x1, y1]`, filters bottom-margin octavo gathering signatures (`b`, `G`, `H`, `2 A`) and interpolates monotonic printed folios, upgrades dot-leader/multi-space tabular blocks, parses inline tags (`akshara.core.tags`) into NFC-normalized plain text + exact typed `StyleSpan`s AND preserves canonical tagged text, assigns deterministic `block_id`s (`p0042-b0003`) and `reading_order`, records provenance hashes, and runs corpus-attested end-of-line dehyphenation (`akshara.extraction.line_wraps`).
+`akshara.extraction.normalize` deterministically strips `[L01]`..`[L999]` scanline prefixes while preserving `\n` line breaks, decomposes typographic presentation ligatures (`U+FB00..U+FB06`) inside `nfc_text()` while preserving lexical ligatures (`æ`, `œ`, `ſ`), auto-transposes Gemini-native `[ymin, xmin, ymax, xmax]` coordinates into `[x0, y0, x1, y1]`, filters bottom-margin octavo gathering signatures (`b`, `G`, `H`, `2 A`, `VOL. I.`) and interpolates monotonic printed folios, upgrades dot-leader/multi-space tabular blocks, parses inline tags (`akshara.core.tags`) into NFC-normalized plain text + exact typed `StyleSpan`s AND preserves canonical tagged text, assigns deterministic `block_id`s (`p0042-b0003`) and `reading_order`, records provenance hashes, and runs corpus-attested + OCR/IR-witnessed end-of-line dehyphenation (`akshara.extraction.line_wraps`, joining soft-wrapped proper nouns while preserving productive English, Arabic/Persian clitic, and Indic samāsa compounds).
 
 ### 3.3 Layer 3: Unified `BookAST` (`schemas/book_ast.schema.json`)
-`akshara.compiler.book_ast` is the **single point of assembly** for every output renderer:
-1. Replays book-scoped **anchor-matched corrections** (`set`, `split`, `merge`, `structure`, `drop_residue`) against `BlockIR` — surviving re-extractions even when block numbering shifts.
-2. Applies `chapter_map.json` (or TOC-anchored / heading-hierarchy logical section slicing with alphabetical-index rejection, analytic Part consolidation, interleaved `CHAPTER N.` TOC heading pairing, `page 1` / `start—end` page-span anchoring, neighbor-folio interpolation for unfolioed/misprinted chapter openings, pre-`CONTENTS` `PREFACE`/`INTRODUCTION` preservation, and publisher price-catalog backmatter consolidation) while stripping outer-flyleaf scanner/library boilerplate and suppressing repeated outer-margin shoulder headers (`CHAPTER I.`) across mid-sentence page turns.
-3. Applies **2-Page Continuation & Apparatus Arbiter** decisions: stitches cross-page split footnotes (`continues_from_prev=true`) onto their originating anchor's note body, merges multi-page and 2-page horizontal spread tables under unified `<thead>` column headers, joins cross-page paragraphs and blockquotes (including soft-hyphen word joins) with inline `[p. N]` folio markers, links numbered/symbol/grouped footnote callouts across prose, tables, captions, and `list_item`s (while excluding vulgar fraction numerators and Georgian ordinals, and tagging genuine orphans with `[Unlinked note, p. <folio>]`), and anchors shoulder/margin notes to their target paragraphs.
+`akshara.compiler.book_ast` is the **single point of assembly** for every output renderer (including zero-dependency **TEI P5 XML** via `akshara.compiler.render_tei`, from which `.docx` can be generated on demand via `pandoc book.tei.xml -o book.docx`):
+1. Replays book-scoped **anchor-matched corrections** (`set`, `split`, `merge`, `structure`, `drop_residue`) and post-correction dehyphenation (`prepare_post_correction_blocks`) against `BlockIR` — surviving re-extractions even when block numbering shifts.
+2. Applies `chapter_map.json` (or TOC-anchored / heading-hierarchy logical section slicing with alphabetical-index rejection, analytic Part consolidation, interleaved `CHAPTER N.` TOC heading pairing, lowercase-fragment heading guards, `page 1` / `start—end` page-span anchoring, neighbor-folio interpolation for unfolioed/misprinted chapter openings, pre-`CONTENTS` `PREFACE`/`INTRODUCTION` preservation, and publisher price-catalog backmatter consolidation) while stripping outer-flyleaf scanner/library boilerplate and suppressing repeated outer-margin shoulder headers (`CHAPTER I.`, `CHAPTER I. ~~~`) across mid-sentence page turns.
+3. Applies **2-Page Continuation & Apparatus Arbiter** decisions: preserves semantic `epigraph`, `list_item`, and `index_entry` (with verified `#page-N` folio hyperlinks) nodes, stitches cross-page split footnotes (`continues_from_prev=true`) onto their originating anchor's note body, merges multi-page and 2-page horizontal spread tables under unified `<thead>` column headers, joins cross-page paragraphs, blockquotes, and list items (including soft-hyphen word joins) with inline `[p. N]` folio markers, links numbered/symbol/grouped footnote callouts across prose, tables, captions, and `list_item`s (while excluding vulgar fraction numerators and Georgian ordinals, and tagging genuine orphans with `[Unlinked note, p. <folio>]`), and anchors shoulder/margin notes via vertical bounding-box containment with `locus` vs `gloss` role classification.
 4. Crops `illustration` regions from `.originals.pdf` into `figures/` (single-pass bounding-box rotation, `max_dim=1800`, automatic grayscale compression for low-saturation monochrome plates, and combined above+below `caption` attachment), emitting contributor-ready `[Plate / Map / Illustration: <Title> (p. <folio>, scan leaf <N>)]` markers across Web, Hugo, EPUB 3, Print HTML, and Markdown.
 5. Inserts an explicit `[Page N unavailable — inspect source scan]` banner if any page failed closed, and runs a mandatory **Post-Compile Output Gate** (`akshara.validation.compiled_edition.validate_compiled_edition`, CLI `akshara validate-edition`) verifying every local HTML/EPUB asset & `#fragment` backlink, strict XHTML XML well-formedness, zero leaked `[[FOLIO:...]]`/`[[NOTE:...]]` placeholders, and strictly rectangular/non-empty CSV exports before any edition ships.
 

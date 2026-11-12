@@ -179,6 +179,92 @@ def apply_book_corrections(
     return flat, {"applied": applied, "unmatched": unmatched, "details": details}
 
 
+def _normalize_ir_block_orthography(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Ensure blocks loaded from older `ir/blocks.json` runs receive current `nfc_text`
+    normalization (presentation-ligature decomposition and VLM UTF-8 percent-escape repair).
+    """
+    from akshara.core.hashes import nfc_text
+
+    out: list[dict[str, Any]] = []
+    for blk in blocks:
+        tt = str(blk.get("tagged_text") or "")
+        pt = str(blk.get("plain_text") or "")
+        cells = blk.get("cells")
+        needs_block_refresh = nfc_text(tt) != tt or nfc_text(pt) != pt
+        needs_cell_refresh = bool(
+            cells
+            and any(
+                nfc_text(str(c.get("tagged_text") or "")) != str(c.get("tagged_text") or "")
+                or nfc_text(str(c.get("plain_text") or "")) != str(c.get("plain_text") or "")
+                for c in cells
+            )
+        )
+        if not needs_block_refresh and not needs_cell_refresh:
+            out.append(blk)
+            continue
+        updated = dict(blk)
+        if needs_block_refresh:
+            nt, np, nspans = parse_tagged_text(tt)
+            updated["tagged_text"] = nt
+            updated["plain_text"] = np
+            updated["style_spans"] = [s.to_dict() for s in nspans]
+        if needs_cell_refresh and cells:
+            new_cells = []
+            for c in cells:
+                ct = str(c.get("tagged_text") or "")
+                cp = str(c.get("plain_text") or "")
+                if nfc_text(ct) != ct or nfc_text(cp) != cp:
+                    cnt, cnp, _ = parse_tagged_text(ct)
+                    nc = dict(c)
+                    nc["tagged_text"] = cnt
+                    nc["plain_text"] = cnp
+                    new_cells.append(nc)
+                else:
+                    new_cells.append(c)
+            updated["cells"] = new_cells
+        out.append(updated)
+    return out
+
+
+def prepare_post_correction_blocks(
+    raw_blocks: list[dict[str, Any]],
+    corrections: list[dict[str, Any]],
+    *,
+    run_dir: str | Path | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Canonical post-correction block pipeline shared by `build_book_ast`, `build_static_proofing_site`,
+    and `intake_community_proposal` so `page_text_sha256` and dehyphenation never drift across tools.
+    """
+    from akshara.extraction.line_wraps import resolve_book_line_wraps
+    from akshara.extraction.normalize import upgrade_colonial_table_blocks
+
+    corrected, corr_report = apply_book_corrections(raw_blocks, corrections)
+    normalized = _normalize_ir_block_orthography(corrected)
+    upgraded = upgrade_colonial_table_blocks(normalized)
+
+    witness_dir: Path | None = None
+    prior_wrap_sites: list[dict[str, Any]] | None = None
+    if run_dir is not None:
+        rdir = Path(run_dir)
+        cand_witness = rdir / "evidence" / "witnesses"
+        if cand_witness.is_dir():
+            witness_dir = cand_witness
+        cand_wraps = rdir / "ir" / "line_wraps.json"
+        if cand_wraps.is_file():
+            try:
+                wrap_payload = json.loads(cand_wraps.read_text(encoding="utf-8"))
+                prior_wrap_sites = list(wrap_payload.get("sites") or [])
+            except Exception:
+                prior_wrap_sites = None
+
+    resolved, _ = resolve_book_line_wraps(
+        upgraded,
+        witness_dir=witness_dir,
+        prior_wrap_sites=prior_wrap_sites,
+    )
+    return resolved, corr_report
+
+
 def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str, Any]) -> int | None:
     hint_id = corr.get("block_id_hint")
     anchor = (corr.get("anchor_text") or "").strip()
@@ -344,6 +430,7 @@ def intake_community_proposal(
     if str(proposal.get("book_id") or "") != book_id:
         raise ValueError(f"Proposal book_id {proposal.get('book_id')!r} does not match target book_id {book_id!r}.")
 
+    resolved_run_dir: Path | None = None
     if envelope is None:
         try:
             book = BookConfig.load(book_id, paths=repo)
@@ -355,11 +442,17 @@ def intake_community_proposal(
                     if canon_dirs:
                         cand_run = canon_dirs[-1]
             if cand_run:
-                ir_path = repo.find_run_dir(book_id, cand_run) / "ir" / "blocks.json"
+                resolved_run_dir = repo.find_run_dir(book_id, cand_run)
+                ir_path = resolved_run_dir / "ir" / "blocks.json"
                 if ir_path.is_file():
                     envelope = json.loads(ir_path.read_text(encoding="utf-8"))
         except Exception:
             envelope = None
+    elif envelope.get("run_id"):
+        try:
+            resolved_run_dir = repo.find_run_dir(book_id, str(envelope["run_id"]))
+        except Exception:
+            resolved_run_dir = None
 
     existing = load_book_corrections(book_id, paths=repo)
     existing_ids = {c["correction_id"] for c in existing}
@@ -384,7 +477,11 @@ def intake_community_proposal(
     verified_pages = 0
     p1_proofed_pages = 0
     if signoff_items and envelope is not None:
-        updated_blocks, _ = apply_book_corrections(envelope.get("blocks", []), existing)
+        updated_blocks, _ = prepare_post_correction_blocks(
+            envelope.get("blocks", []),
+            existing,
+            run_dir=resolved_run_dir,
+        )
         blocks_by_p: dict[int, list[dict[str, Any]]] = {}
         for b in updated_blocks:
             blocks_by_p.setdefault(int(b["page_number"]), []).append(b)

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "BookAST",
-  "description": "Canonical unified BookAST driving Web HTML, Hugo, EPUB 3, PDF, Markdown, CSV datasets, and Proofing Reading View.",
+  "description": "Canonical unified BookAST driving Web HTML, Hugo, EPUB 3, Print PDF, Markdown, TEI P5 XML, CSV datasets, and Proofing Reading View.",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "book_id", "collection", "edition_tier", "metadata", "sections", "tables_index", "figures_index", "quality_summary"],

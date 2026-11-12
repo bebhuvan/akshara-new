@@ -17,6 +17,7 @@ from akshara.compiler.render_print_and_data import (
     render_print_html_and_optional_pdf,
     render_scholarly_markdown,
 )
+from akshara.compiler.render_tei import render_tei_xml
 from akshara.compiler.render_web import render_web_edition
 from akshara.compiler.reports import generate_edition_reports
 from akshara.core.atomic import atomic_write_json
@@ -88,6 +89,7 @@ def compile_all_formats(
         blind_totals_findings=blind_findings,
         source_pdf_path=resolved_pdf,
         figures_out_dir=figures_dir,
+        run_dir=run_dir,
         paths=repo,
     )
     atomic_write_json(edition_root / "book_ast.json", ast_doc)
@@ -101,6 +103,7 @@ def compile_all_formats(
         paths=repo,
     )
     md_path = render_scholarly_markdown(ast_doc, edition_root / "markdown" / f"{book.book_id}.md")
+    tei_path = render_tei_xml(ast_doc, edition_root / "tei" / f"{book.book_id}.tei.xml")
     print_info = render_print_html_and_optional_pdf(ast_doc, edition_root / "print")
 
     datasets_info: dict[str, Any] | None = None
@@ -114,6 +117,7 @@ def compile_all_formats(
         edition_root / "web",
         has_pdf=bool(print_info.get("pdf_path")),
         has_datasets=bool(datasets_info),
+        has_tei=True,
     )
 
     rubric_report = score_edition_rubric(ast_doc)
@@ -181,6 +185,7 @@ def compile_all_formats(
             "hugo_dir": _rel(web_info["hugo_dir"]),
             "epub3": _rel(epub_info["epub_path"]),
             "markdown": _rel(md_path),
+            "tei_xml": _rel(tei_path),
             "print_html": _rel(print_info["print_html"]),
             "pdf": _rel(print_info["pdf_path"]),
             "datasets": _rel(edition_root / "datasets" / "tables_manifest.json") if datasets_info else None,
@@ -206,6 +211,7 @@ def compile_all_formats(
             "hugo_dir": web_info["hugo_dir"],
             "epub3": epub_info["epub_path"],
             "markdown": str(md_path),
+            "tei_xml": str(tei_path),
             "print_html": print_info["print_html"],
             "pdf": print_info["pdf_path"],
             "datasets": str(edition_root / "datasets" / "tables_manifest.json") if datasets_info else None,
@@ -249,8 +255,8 @@ def stage_public_library_bundle(
     git_tree.mkdir(parents=True, exist_ok=True)
     release_assets.mkdir(parents=True, exist_ok=True)
 
-    # Copy lightweight text/web/markdown/datasets + zero-storage proofing shell (excluding bulky per-page proofing scans)
-    for sub in ("web", "markdown", "datasets", "proofing"):
+    # Copy lightweight text/web/markdown/tei/datasets + zero-storage proofing shell (excluding bulky per-page proofing scans)
+    for sub in ("web", "markdown", "tei", "datasets", "proofing"):
         src_sub = edition_root / sub
         if src_sub.is_dir():
             dst_sub = git_tree / sub
@@ -368,7 +374,7 @@ def stage_public_library_bundle(
         total_git_bytes += size
         if size > MAX_GIT_REPO_FILE_BYTES:
             raise ValueError(f"Staged file {fpath} ({size} bytes) exceeds 25 MB Git file cap")
-        if fpath.suffix.lower() in {".html", ".md", ".json", ".css", ".js", ".svg", ".csv"}:
+        if fpath.suffix.lower() in {".html", ".md", ".json", ".css", ".js", ".svg", ".csv", ".xml"}:
             txt = fpath.read_text(encoding="utf-8", errors="replace")
             scrubbed = SECRET_OR_LOCAL_PATH_RE.sub("[REDACTED_LOCAL]", txt)
             if scrubbed != txt:

@@ -387,6 +387,7 @@ def build_collection_portal(
                     "pdf": f"{book_id}/print/{book_id}.pdf" if has_pdf else f"{book_id}/print/{book_id}.print.html",
                     "has_binary_pdf": has_pdf,
                     "markdown": f"{book_id}/markdown/{book_id}.md",
+                    "tei": f"{book_id}/tei/{book_id}.tei.xml" if (ed_dir / "tei" / f"{book_id}.tei.xml").is_file() else "",
                     "datasets": f"{book_id}/datasets/datapackage.json" if book_table_count > 0 else "",
                     "proofing": f"{book_id}/proofing/index.html" if has_proofing else "",
                     "editorial_note": f"{book_id}/EDITORIAL_NOTE.md",

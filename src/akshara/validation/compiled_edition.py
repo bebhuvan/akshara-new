@@ -155,12 +155,31 @@ def validate_compiled_edition(
                             file=rel_hp,
                         )
 
-    # 2. Markdown checks
+    # 2. Markdown & TEI P5 XML checks
     for md_path in sorted((root / "markdown").glob("*.md")):
         rel_md = str(md_path.relative_to(root))
         md_txt = md_path.read_text(encoding="utf-8")
         if _RAW_PLACEHOLDER_RE.search(md_txt):
             _err("markdown", "leaked_placeholder", f"Raw compiler placeholder leaked in {rel_md}", file=rel_md)
+
+    for tei_path in sorted((root / "tei").glob("*.xml")):
+        rel_tei = str(tei_path.relative_to(root))
+        tei_txt = tei_path.read_text(encoding="utf-8")
+        if _RAW_PLACEHOLDER_RE.search(tei_txt):
+            _err("tei", "leaked_placeholder", f"Raw compiler placeholder leaked in {rel_tei}", file=rel_tei)
+        try:
+            tei_tree = ET.fromstring(tei_txt)
+        except ET.ParseError as exc:
+            _err("tei", "malformed_xml", f"TEI XML parse error in {rel_tei}: {exc}", file=rel_tei)
+            continue
+        tei_ids = [
+            elem.attrib["{http://www.w3.org/XML/1998/namespace}id"]
+            for elem in tei_tree.iter()
+            if "{http://www.w3.org/XML/1998/namespace}id" in elem.attrib
+        ]
+        for dup_id, cnt in Counter(tei_ids).items():
+            if cnt > 1:
+                _err("tei", "duplicate_xml_id", f"Duplicate xml:id={dup_id!r} ({cnt}x) in {rel_tei}", file=rel_tei)
 
     # 3. EPUB 3 checks
     if check_epub:

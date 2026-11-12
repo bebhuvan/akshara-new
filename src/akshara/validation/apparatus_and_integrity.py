@@ -356,9 +356,16 @@ def evaluate_edition_readiness(
             stale_proof_pages += 1
             continue
         if blocks is not None and rec.get("page_text_sha256"):
-            if rec.get("page_text_sha256") != compute_page_text_sha256(blocks_by_page.get(pnum, [])):
-                stale_proof_pages += 1
-                continue
+            p_blks = blocks_by_page.get(pnum, [])
+            rec_sha = rec.get("page_text_sha256")
+            if rec_sha != compute_page_text_sha256(p_blks):
+                from akshara.extraction.line_wraps import resolve_book_line_wraps
+                from akshara.extraction.normalize import upgrade_colonial_table_blocks
+
+                norm_p_blks, _ = resolve_book_line_wraps(upgrade_colonial_table_blocks(p_blks))
+                if rec_sha != compute_page_text_sha256(norm_p_blks):
+                    stale_proof_pages += 1
+                    continue
         if rec.get("status") == "verified":
             verified_page_nums.append(pnum)
             if is_human_verified_record(rec):

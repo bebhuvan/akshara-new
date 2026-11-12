@@ -36,7 +36,7 @@
       "page_number": 4,
       "status": "verified",
       "source_page_sha256": "d2bf6926634a1e9d22e538d88829d7efaf415440f9c4882b41ffd5a96f2e5fe2",
-      "page_text_sha256": "fc32047b9e4b03c5f04ea88862fb79e6aed3eec5fed91708e6393dfb7b0ba91f",
+      "page_text_sha256": "d964727a80201f3a4a45f1b6e80f5d1e9de6db5bf0eacba76181837dd6d29686",
       "reviewer": "p2:diplomatic-scan-certifier",
       "verified_at": "2026-11-12T03:25:43.599038+00:00",
       "p1_reviewer": "p1:surgical-vlm-and-witness:east-india-exchange-currency-1920",

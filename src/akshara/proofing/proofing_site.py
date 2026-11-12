@@ -85,6 +85,7 @@ def build_static_proofing_site(
         envelope,
         continuation_decisions=continuation_decisions,
         blind_totals_findings=blind_findings,
+        run_dir=run_dir,
         paths=repo,
     )
     rubric_report = score_edition_rubric(ast_doc)
@@ -140,11 +141,15 @@ def build_static_proofing_site(
             except Exception:
                 continue
 
-    # Replay book corrections identically to BookAST for Block Diagnostics View
-    from akshara.proofing.corrections import apply_book_corrections, load_book_corrections
+    # Replay book corrections identically to BookAST for Block Diagnostics View & page_text_sha256 parity
+    from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
 
     corrections = load_book_corrections(book_id, paths=repo)
-    corrected_blocks, _ = apply_book_corrections(envelope.get("blocks", []), corrections)
+    corrected_blocks, _ = prepare_post_correction_blocks(
+        envelope.get("blocks", []),
+        corrections,
+        run_dir=run_dir,
+    )
     blocks_by_page: dict[int, list[dict[str, Any]]] = {}
     for blk in corrected_blocks:
         blocks_by_page.setdefault(int(blk["page_number"]), []).append(blk)
@@ -399,7 +404,7 @@ def _index_book_ast_by_page(
                     )
                 continue
 
-            if kind in {"paragraph", "blockquote", "imprint"}:
+            if kind in {"paragraph", "blockquote", "imprint", "list_item"}:
                 start_p = int(node.get("start_page") or node.get("page_number") or 1)
                 end_p = int(node.get("end_page") or start_p)
                 src_ids = [
@@ -418,15 +423,25 @@ def _index_book_ast_by_page(
                         (bid for bid in src_ids if bid.startswith(f"p{target_p:04d}-")),
                         src_ids[0] if src_ids else None,
                     )
+                    p_margins = [
+                        {
+                            "block_id": m.get("block_id"),
+                            "role": m.get("role", "gloss"),
+                            "txt": m.get("tagged_text", ""),
+                        }
+                        for m in (node.get("margin_notes") or [])
+                        if (
+                            str(m.get("block_id") or "").startswith(f"p{target_p:04d}-")
+                            or (target_p == start_p and not str(m.get("block_id") or "").startswith("p"))
+                        )
+                    ]
                     assembled.setdefault(target_p, []).append(
                         {
-                            "kind": "blockquote" if kind == "blockquote" else "paragraph",
+                            "kind": kind if kind in {"blockquote", "list_item"} else "paragraph",
                             "section": sec_title,
                             "txt": seg_by_p.get(target_p, raw_txt),
                             "block_id": p_bid,
-                            "margins": [m.get("tagged_text", "") for m in (node.get("margin_notes") or [])]
-                            if target_p == start_p
-                            else [],
+                            "margins": p_margins,
                         }
                     )
                 continue
@@ -443,6 +458,14 @@ def _index_book_ast_by_page(
                     or node.get("alt_text")
                     or "",
                     "block_id": node.get("block_id"),
+                    "margins": [
+                        {
+                            "block_id": m.get("block_id"),
+                            "role": m.get("role", "gloss"),
+                            "txt": m.get("tagged_text", ""),
+                        }
+                        for m in (node.get("margin_notes") or [])
+                    ],
                 }
             )
 
@@ -565,10 +588,14 @@ def _build_proofing_html(
           <option value="body">body (Prose paragraph)</option>
           <option value="heading">heading (Chapter / Section title)</option>
           <option value="footnote">footnote (Apparatus note)</option>
+          <option value="margin_note">margin_note (Shoulder / Locus note)</option>
           <option value="table_row">table_row (Structured 2D cells)</option>
-          <option value="verse">verse / epigraph</option>
+          <option value="list_item">list_item (Enumerated / Bullet item)</option>
+          <option value="verse">verse (Poetic stanza)</option>
+          <option value="epigraph">epigraph (Motto / Quotation)</option>
           <option value="blockquote">blockquote</option>
-          <option value="toc_entry">toc_entry</option>
+          <option value="toc_entry">toc_entry (Printed TOC line)</option>
+          <option value="index_entry">index_entry (Back-of-book index line)</option>
           <option value="caption">caption</option>
           <option value="scanner_residue">scanner_residue (Suppress library stamp/noise)</option>
         </select>
@@ -987,6 +1014,40 @@ button, a.ghost-btn {
   padding-left: 1.25rem;
   border-left: 2px solid var(--brass-rule);
   font-size: 0.98rem;
+}
+
+.proof-epigraph {
+  padding-left: 1.4rem;
+  border-left: 2px solid var(--brass-rule);
+  font-style: italic;
+  font-size: 0.96rem;
+}
+
+.proof-list-item {
+  padding-left: 1.5rem;
+}
+.proof-list-item::before {
+  content: "• ";
+  color: var(--oxblood);
+  font-weight: 700;
+}
+
+.proof-index-entry {
+  padding-left: 1.6rem;
+  text-indent: -1.1rem;
+  font-size: 0.96rem;
+}
+
+.proof-margin-chip {
+  display: inline-block;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  padding: 0.14rem 0.45rem;
+  margin: 0 0.35rem 0.3rem 0;
+  border-left: 2px solid var(--oxblood);
+  background: rgba(125, 34, 36, 0.06);
+  color: var(--ink-muted);
+  cursor: pointer;
 }
 
 .proof-footnote-zone {
@@ -1836,16 +1897,41 @@ _PROOFING_JS = """(function () {
       const staged = bid ? state.corrections[bid] : null;
       if (staged && staged.effectiveType === "scanner_residue") return;
 
+      if (Array.isArray(node.margins) && node.margins.length) {
+        node.margins.forEach((mItem) => {
+          const mObj = typeof mItem === "string" ? { block_id: null, role: "gloss", txt: mItem } : mItem;
+          const mBid = mObj.block_id;
+          const mStaged = mBid ? state.corrections[mBid] : null;
+          if (mStaged && mStaged.effectiveType === "scanner_residue") return;
+          const chip = document.createElement("div");
+          chip.className = "proof-margin-chip" + (mStaged ? " is-edited" : "");
+          const rolePrefix = mObj.role === "locus" ? "[Locus] " : "[Margin] ";
+          chip.innerHTML = escapeHtml(rolePrefix) + renderTaggedInline(mStaged ? mStaged.effectiveText : (mObj.txt || ""));
+          if (mBid && blockMap[mBid]) {
+            chip.addEventListener("mouseenter", () => highlightBlockBbox(blockMap[mBid], false));
+            chip.addEventListener("click", () => openBlockEditor(pg, blockMap[mBid]));
+          }
+          readingSurface.appendChild(chip);
+        });
+      }
+
       const el = document.createElement("div");
       let cls = "proof-block";
       if (node.kind === "heading") cls += " proof-heading";
       else if (node.kind === "blockquote") cls += " proof-blockquote";
+      else if (node.kind === "epigraph") cls += " proof-epigraph";
+      else if (node.kind === "list_item") cls += " proof-list-item";
+      else if (node.kind === "index_entry") cls += " proof-index-entry";
       if (staged) cls += " is-edited";
       if (bid && hotspotIds.has(bid)) cls += " has-hotspot";
       el.className = cls;
 
       const displayTxt = staged ? staged.effectiveText : node.txt;
-      el.innerHTML = renderTaggedInline(displayTxt);
+      if (node.kind === "verse" || node.kind === "epigraph" || node.kind === "index_entry") {
+        el.innerHTML = String(displayTxt || "").split(/\n+/).map((ln) => renderTaggedInline(ln)).join("<br>");
+      } else {
+        el.innerHTML = renderTaggedInline(displayTxt);
+      }
       if (blk) {
         el.addEventListener("mouseenter", () => highlightBlockBbox(blk, false));
         el.addEventListener("click", () => openBlockEditor(pg, blk));
