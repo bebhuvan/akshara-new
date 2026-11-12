@@ -6,7 +6,7 @@ Built for a solo operator exploiting frontier vision-language models (`gemini-3.
 
 ```text
 Scans & JP2 Originals -> Lean Wire Observations -> Typed BlockIR -> Deterministic Validators
-                      -> Unified BookAST -> Web / EPUB 3 / Print HTML & PDF / Markdown / Tidy Datasets / Static Proofing UI
+                      -> Unified BookAST -> Web / EPUB 3 / Print HTML & PDF / Markdown / TEI P5 XML / Tidy Datasets / Static Proofing UI
 ```
 
 ---
@@ -19,7 +19,7 @@ Read these six canonical documents (plus auto-generated [`CATALOG_STATUS.md`](CA
 2. **[`docs/DIGITIZATION_RUBRIC.md`](docs/DIGITIZATION_RUBRIC.md)** — The 4-Gate Solo-Operator Digitization Framework: public-domain rights & scan provenance, `C1`–`C4` complexity classification, mandatory stratified canary protocol, the **100-Point Quantitative Edition Quality Rubric**, and the sustainable 5–8 books/week solo workflow.
 3. **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** — The 5-plane storage contract (`sources/`, `books/`, `collections/`, `workspace/`, `library/`), Lean Wire Schema vs. `BlockIR` vs. `BookAST`, Gemini Batch + Explicit Context Caching + Selective 2-Page Continuation Arbiter, the **Indian Economic History** collection system, and the static proofing UI + stateless Cloudflare Worker PR relay.
 4. **[`docs/HARD_WON_LESSONS.md`](docs/HARD_WON_LESSONS.md)** — Every empirical lesson paid for across 450+ runs and 43 historical volumes across `akshara_rebuild` and `akshara_new` (Archive.org JP2 blots, native-pixel adaptive DPI, Gemini thinking floors, autoregressive table-total self-reconciliation, CSX mojibake vetoes, NFD diacritic loss, split footnotes, quarto shoulder headers, and more).
-5. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)** — Package map, schema contracts, 16-subcommand CLI workflows, 3-tier edition reports, verification suite, and current project status handoff.
+5. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)** — Package map, schema contracts, 19-subcommand CLI workflows, 3-tier edition reports, verification suite, and current project status handoff.
 6. **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** — Anti-sprawl reverse-chronological empirical log of live model bake-offs, prompt experiments, spend telemetry, and promoted laws.
 
 ---
@@ -38,11 +38,11 @@ akshara_new/
     experiments/        Isolated canaries, probes, and model bake-offs (never mixed with canonical runs)
     builds/previews/    Isolated compiled previews for experiments/partial runs (never touches library/)
   library/              Canonical published editions: Web HTML, Hugo, EPUB 3, Print HTML/PDF, Markdown,
-                        Diplomatic + Tidy CSV/JSON datasets, EDITORIAL_NOTE.md, EDITION_REPORT.md,
+                        TEI P5 XML, Diplomatic + Tidy CSV/JSON datasets, EDITORIAL_NOTE.md, EDITION_REPORT.md,
                         PROOFING_BRIEFING.md, & zero-storage static Proofing Studio
   config/               Fail-closed model pricing table (with scheduled_rates) & hostile page matrix
   schemas/ prompts/     Lean VLM wire contracts & deterministic AST schemas (6 schemas, 7 prompts)
-  src/akshara/          Clean compiler package (~30 focused modules, 1 unified CLI with 16 subcommands)
+  src/akshara/          Clean compiler package (41 focused modules, 1 unified CLI with 19 subcommands)
   workers/pr_relay/     Stateless ~195-line Cloudflare Worker turning browser edits into GitHub PRs
   benchmarks/ tests/    Adjudicated table/page ground truth & pytest verification suite
 ```

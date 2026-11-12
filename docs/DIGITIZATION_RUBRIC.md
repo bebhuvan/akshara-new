@@ -124,6 +124,6 @@ Every compiled book receives an objective, reproducible **0–100 Edition Qualit
    - Open the generated Static Proofing UI (`akshara proof-site`) and click **"Needs A Pair of Eyes"**.
    - Instead of reading 2,500 pages line-by-line, spend **10–15 minutes per book** resolving only the 5–20 flagged hotspots (`table_total_mismatch`, `table_suspect_ocr_digit`, `footnote_marker_mismatch`, `<unclear>`).
 4. **Friday (Publish & Community Intake — 30 mins)**:
-   - Re-run `akshara compile` (all anchor-matched corrections replay in `<3` seconds for `$0` API spend).
-   - Stage clean `<50 MB` bundles via `akshara publish` to `akshara.ink` with Web HTML, EPUB 3, Scholarly Markdown, CSV statistical tables, and live community proofing links.
+   - Re-run `akshara compile` (all anchor-matched corrections replay in `<3` seconds for `$0` API spend) and `akshara validate-edition --all --strict-shelf`.
+   - Stage clean `<50 MB` bundles via `akshara publish` to `akshara.ink` with Web HTML, EPUB 3, Scholarly Markdown, TEI P5 XML, Archival PDF, CSV statistical tables, and live community proofing links.
    - Review any incoming community PRs (`akshara intake`) in 2 minutes.

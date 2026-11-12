@@ -125,7 +125,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_imp.add_argument("--copy-renders", action="store_true")
 
     # compile
-    p_comp = sub.add_parser("compile", help="Compile BookAST -> Web, Hugo, EPUB 3, Markdown, Print, Cover, CSV, Rubric, Reports")
+    p_comp = sub.add_parser("compile", help="Compile BookAST -> Web, Hugo, EPUB 3, Markdown, TEI P5 XML, Print, Cover, CSV, Rubric, Reports")
     p_comp.add_argument("book_id")
     p_comp.add_argument("--run-id", default=None, help="Run ID (defaults to active_run_id in book.toml)")
     p_comp.add_argument("--source-pdf", default=None)
@@ -178,7 +178,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_pub.add_argument("--release-base-url", default=None, help="Optional GitHub Release base URL for >25 MB binary assets")
 
     # validate-edition
-    p_val = sub.add_parser("validate-edition", help="Audit compiled Web, EPUB 3, Print, & CSV outputs on disk")
+    p_val = sub.add_parser("validate-edition", help="Audit compiled Web, EPUB 3, TEI P5 XML, Print, & CSV outputs on disk")
     p_val.add_argument("book_id", nargs="?", default=None, help="Book ID to validate (omit with --all)")
     p_val.add_argument("--all", action="store_true", help="Validate all compiled editions in library/")
     p_val.add_argument("--strict-shelf", action="store_true", help="Require parent shelf & proofing routes to exist")
