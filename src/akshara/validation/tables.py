@@ -19,6 +19,15 @@ MIN_DATA_ROWS = 2
 _GRAND_TOTAL_LABEL_RE = re.compile(r"^\s*(?:grand\s+totals?\b|totals?\s*[.…–—\-]*\s*$)", re.IGNORECASE)
 _TOTAL_LABEL_RE = re.compile(r"^\s*(?:grand\s+|sub-?)?totals?\b", re.IGNORECASE)
 _TOTAL_HEADER_RE = re.compile(r"\b(?:grand\s+)?totals?\b", re.IGNORECASE)
+_INTENSIVE_COL_HEADER_RE = re.compile(
+    r"\b(?:percentage|per\s*cent\.?|average|mean|index|ratio|rate\s+per|price\s+per|yield\s+per|proportion)\b|%",
+    re.IGNORECASE,
+)
+_MEAN_SUMMARY_LABEL_RE = re.compile(
+    r"^\s*(?:average|mean|all\s+[a-z0-9][a-z0-9\s\-]*)\b",
+    re.IGNORECASE,
+)
+_LEADER_TAIL_OR_HEAD_RE = re.compile(r"(?:^(?:[\s.…·]+)|(?:[\s.…·]+)$)")
 _EMPTY_CELL_RE = re.compile(r"^[\s.–—\-…*†‡§‖¶]*$")
 _STRIP_DECOR_RE = re.compile(r"[\s,£$₹*†‡§‖¶]|(?:^|\s)(?:Rs|rs|Re)\.?")
 _SEPARATE_NUMBERS_RE = re.compile(r"\d\s+\d")
@@ -49,6 +58,45 @@ _VULGAR_FRACTIONS: dict[str, float] = {
 _OCR_DIGIT_LOOKALIKES = str.maketrans({"I": "1", "l": "1", "|": "1", "O": "0", "o": "0"})
 
 
+def _normalize_blind_total_cell(raw: str) -> str:
+    txt = strip_footnote_callouts_plain(str(raw or "")).replace("\n", " ").strip()
+    txt = _LEADER_TAIL_OR_HEAD_RE.sub("", txt).strip()
+    return re.sub(r"\s+", " ", txt)
+
+
+def totals_cells_materially_disagree(full_cells: list[str], blind_cells: list[str]) -> bool:
+    """Return True only when 450-DPI blind strip and full-page total cells materially differ
+    (ignoring pure `. . .` leader-dot spacer cells or trailing stub leader dots when values match).
+    """
+    norm_full = [_normalize_blind_total_cell(c) for c in full_cells]
+    norm_blind = [_normalize_blind_total_cell(c) for c in blind_cells]
+    if len(norm_full) != len(norm_blind):
+        non_empty_full = [c for c in norm_full if c]
+        non_empty_blind = [c for c in norm_blind if c]
+        if len(non_empty_full) != len(non_empty_blind):
+            return True
+        pairs = list(zip(non_empty_full, non_empty_blind))
+    else:
+        pairs = list(zip(norm_full, norm_blind))
+
+    for fc, bc in pairs:
+        if fc.casefold() == bc.casefold():
+            continue
+        has_digit_f = any(ch.isdigit() for ch in fc)
+        has_digit_b = any(ch.isdigit() for ch in bc)
+        if has_digit_f or has_digit_b:
+            fv = parse_colonial_number(fc) if has_digit_f else None
+            bv = parse_colonial_number(bc) if has_digit_b else None
+            if fv is None or bv is None or abs(fv - bv) > 1e-6:
+                return True
+            continue
+        fc_alpha = re.sub(r"[\s.,:;—–\-]+", " ", fc).strip().casefold()
+        bc_alpha = re.sub(r"[\s.,:;—–\-]+", " ", bc).strip().casefold()
+        if fc_alpha != bc_alpha:
+            return True
+    return False
+
+
 def validate_tables(
     blocks: list[dict[str, Any]],
     *,
@@ -57,6 +105,10 @@ def validate_tables(
     items: list[ReviewItem] = []
 
     for finding in blind_totals_findings or []:
+        full_c = [str(c) for c in (finding.get("full_page_total_cells") or [])]
+        blind_c = [str(c) for c in (finding.get("blind_strip_total_cells") or [])]
+        if full_c and blind_c and not totals_cells_materially_disagree(full_c, blind_c):
+            continue
         items.append(
             ReviewItem(
                 page_number=int(finding["page_number"]),
@@ -350,6 +402,63 @@ def expand_row_cells(block: dict[str, Any]) -> list[str]:
     return [seg.strip() for seg in raw.split("|")] if "|" in raw else [raw.strip()]
 
 
+def prune_redundant_rowspan_shadow_cells(
+    rows: list[dict[str, Any]],
+    *,
+    ref_width: int | None = None,
+) -> list[dict[str, Any]]:
+    """Drop redundant empty `(colspan=1, rowspan=1)` placeholder cells emitted beneath active `rowspan > 1`
+    header cells when `raw_span + len(occupied_cols)` exceeds the table's established column width.
+    """
+    if len(rows) < 2:
+        return rows
+    active_rowspans: dict[int, int] = {}
+    established_w: int | None = ref_width if (ref_width and ref_width >= 2) else None
+    out: list[dict[str, Any]] = []
+
+    for row in rows:
+        cells = row.get("cells")
+        occupied_cols = {col for col, rem in active_rowspans.items() if rem > 0}
+        eff_row = row
+        if isinstance(cells, list) and cells and occupied_cols and established_w is not None:
+            raw_span = sum(max(1, int(c.get("colspan") or 1)) for c in cells)
+            excess = (raw_span + len(occupied_cols)) - established_w
+            if 0 < excess <= len(occupied_cols):
+                drop_indices: list[int] = []
+                raw_col = 0
+                for idx_c, c in enumerate(cells):
+                    cs = max(1, int(c.get("colspan") or 1))
+                    rs = max(1, int(c.get("rowspan") or 1))
+                    if cs == 1 and rs == 1 and raw_col in occupied_cols and not _clean_cell_plain_text(c):
+                        drop_indices.append(idx_c)
+                    raw_col += cs
+                if drop_indices:
+                    drop_set = set(drop_indices[:excess])
+                    eff_row = {**row, "cells": [c for idx_c, c in enumerate(cells) if idx_c not in drop_set]}
+
+        next_rowspans: dict[int, int] = {col: rem - 1 for col, rem in active_rowspans.items() if rem > 1}
+        col_cursor = 0
+        eff_cells = eff_row.get("cells")
+        if isinstance(eff_cells, list) and eff_cells:
+            for c in eff_cells:
+                while col_cursor in occupied_cols:
+                    col_cursor += 1
+                cs = max(1, int(c.get("colspan") or 1))
+                rs = max(1, int(c.get("rowspan") or 1))
+                if rs > 1:
+                    for k in range(cs):
+                        next_rowspans[col_cursor + k] = rs - 1
+                col_cursor += cs
+            while col_cursor in occupied_cols:
+                col_cursor += 1
+            if established_w is None and col_cursor >= 2:
+                established_w = col_cursor
+        active_rowspans = next_rowspans
+        out.append(eff_row)
+
+    return out
+
+
 def expand_table_grid_2d(
     rows: list[dict[str, Any]],
     *,
@@ -362,6 +471,7 @@ def expand_table_grid_2d(
 
     Returns `(rectangular_grid, logical_row_widths, final_width)`.
     """
+    rows = prune_redundant_rowspan_shadow_cells(rows, ref_width=target_width)
     active_spans: dict[int, tuple[int, str]] = {}
     raw_grid: list[list[str]] = []
     logical_widths: list[int] = []
@@ -659,11 +769,43 @@ def _validate_table_group(group: list[dict[str, Any]]) -> list[ReviewItem]:
                 data_rows[r_idx][col] = repaired_str
 
     # 3. Judge standard/lakh/decimal columns with subtotal-tier collapsing & breakdown reconciliation
+    intensive_cols = {
+        col
+        for col in range(width)
+        if any(len(hrow) > col and bool(_INTENSIVE_COL_HEADER_RE.search(hrow[col])) for hrow in header_rows)
+    }
     page_num = int(totals_block["page_number"])
-    readings = [_judge_columns(data_rows, totals_cells, totals_block, page_num, covered_subcols, "contributing cells")]
+    readings = [
+        _judge_columns(
+            data_rows,
+            totals_cells,
+            totals_block,
+            page_num,
+            covered_subcols,
+            "contributing cells",
+            intensive_cols=intensive_cols,
+        )
+    ]
     for b_start in _breakdown_starts(data_rows):
-        detail = _judge_columns(data_rows[:b_start], totals_cells, totals_block, page_num, covered_subcols, "contributing cells")
-        bd = _judge_columns(data_rows[b_start:], totals_cells, totals_block, page_num, covered_subcols, "breakdown rows", collapse=False)
+        detail = _judge_columns(
+            data_rows[:b_start],
+            totals_cells,
+            totals_block,
+            page_num,
+            covered_subcols,
+            "contributing cells",
+            intensive_cols=intensive_cols,
+        )
+        bd = _judge_columns(
+            data_rows[b_start:],
+            totals_cells,
+            totals_block,
+            page_num,
+            covered_subcols,
+            "breakdown rows",
+            collapse=False,
+            intensive_cols=intensive_cols,
+        )
         # If the closing block is a complete breakdown summary (all rows labelled TOTAL <group>),
         # deduplicate per-column warnings when detail and breakdown flag the exact same column.
         merged_items = _dedupe_column_items(bd[0] + detail[0])
@@ -879,6 +1021,7 @@ def _judge_columns(
     skip_cols: set[int],
     noun: str,
     collapse: bool = True,
+    intensive_cols: set[int] | None = None,
 ) -> tuple[list[ReviewItem], float]:
     if len(data_rows) < MIN_DATA_ROWS:
         return [], float("inf")
@@ -905,6 +1048,9 @@ def _judge_columns(
         return [], float("inf")
 
     contributing = _collapse_subtotals(judged, len(data_rows)) if collapse else list(range(len(data_rows)))
+    summary_label = next((c.strip() for c in totals_cells if c.strip()), "")
+    is_mean_summary_row = bool(_MEAN_SUMMARY_LABEL_RE.match(summary_label))
+    eff_intensive = intensive_cols or set()
     items: list[ReviewItem] = []
     misfit = 0.0
     for col, vals in judged.items():
@@ -914,6 +1060,11 @@ def _judge_columns(
         actual = sum(vals[i] for i in contributing)
         if abs(actual - stated) < 0.5:
             continue
+        if (col in eff_intensive or is_mean_summary_row) and len(contributing) >= MIN_DATA_ROWS:
+            c_vals = [vals[i] for i in contributing]
+            c_min, c_max = min(c_vals), max(c_vals)
+            if c_max > 0 and actual > c_max + 1.0 and (c_min - 0.5) <= stated <= (c_max + 0.5):
+                continue
         misfit += abs(actual - stated) / max(abs(stated), 1.0)
         items.append(
             ReviewItem(

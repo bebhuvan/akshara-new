@@ -55,6 +55,7 @@ from akshara.validation.tables import (
     is_horizontal_spread_pair,
     merge_horizontal_spread_groups,
     parse_colonial_number,
+    prune_redundant_rowspan_shadow_cells,
 )
 
 CHAPTER_HEAD_RE = re.compile(
@@ -66,6 +67,13 @@ CHAPTER_HEAD_RE = re.compile(
 
 POST_TOC_LANDMARK_RE = re.compile(
     r"^\s*(?:ADDENDUM\b|POSTSCRIPT\b|INDEX\b|GLOSSARY\b|ERRATA\b)",
+    re.IGNORECASE,
+)
+
+POST_BOOK_ADVERTISEMENTS_RE = re.compile(
+    r"^\s*(?:WORKS\s+BY\s+THE\s+SAME\s+AUTHOR|BY\s+THE\s+SAME\s+AUTHOR|"
+    r"PUBLISHER'?S?\s+(?:CATALOGUE|ANNOUNCEMENTS?|ADVERTISEMENTS?)|"
+    r"NEW\s+AND\s+RECENT\s+WORKS|A\s+SELECTION\s+OF\s+WORKS)\b",
     re.IGNORECASE,
 )
 
@@ -96,7 +104,9 @@ _BARE_SECTION_HEAD_RE = re.compile(
 )
 _ILLUS_WRAPPER_RE = re.compile(r"^\s*\[\s*illustration(?:\s*:\s*([^\]]*))?\s*\]\s*", re.IGNORECASE)
 _DECORATIVE_ORNAMENT_RE = re.compile(
-    r"^\s*(?:decorative\s+(?:line|rule|divider|curly\s+brace|bracket|ornament|border|flourish)|printer'?s?\s+ornament)\b",
+    r"^\s*(?:decorative\s+(?:line|rule|divider|curly\s+brace|bracket|ornament|border|flourish)|"
+    r"printer'?s?\s+ornament|"
+    r"(?:[a-z]+\s+){0,2}publisher'?s?\s+(?:monogram|logo|colophon|device|mark))\b",
     re.IGNORECASE,
 )
 
@@ -197,6 +207,7 @@ def build_book_ast(
         raw_blocks,
         corrections,
         run_dir=resolved_run_dir,
+        continuation_decisions=continuation_decisions,
     )
 
     # Run deterministic validators on post-correction IR
@@ -1155,11 +1166,39 @@ def _resolve_toc_anchored_specs(
         r"^\s*(?:APPENDIX|CHAPTER|PART|BOOK|LECTURE)\s+[A-Z0-9IVXLCDM]+\.?$",
         re.IGNORECASE,
     )
+    illus_toc_group_re = re.compile(
+        r"^\s*(?:LIST\s+OF\s+)?(?:MAPS|ILLUSTRATIONS|PLATES|FIGURES|DIAGRAMS|PLANS)\.?$",
+        re.IGNORECASE,
+    )
+    appendices_group_re = re.compile(r"^\s*APPENDICES\.?$", re.IGNORECASE)
+
+    # Pre-scan TOC range to track active TOC group headings (`APPENDICES`, `MAPS`, `ILLUSTRATIONS`, etc.)
+    first_raw_toc_idx = toc_blocks[0][0]
+    last_raw_toc_idx = toc_blocks[-1][0]
+    active_group_by_tb_idx: dict[int, str] = {}
+    cur_group = ""
+    for scan_i in range(first_raw_toc_idx, last_raw_toc_idx + 1):
+        sb = clean_blocks[scan_i]
+        if sb.get("type") == "heading":
+            sht = sb["plain_text"].replace("\n", " ").strip()
+            if illus_toc_group_re.match(sht):
+                cur_group = "ILLUSTRATIONS"
+            elif appendices_group_re.match(sht):
+                cur_group = "APPENDICES"
+            elif interleaved_head_re.match(sht) or CHAPTER_HEAD_RE.match(sht):
+                cur_group = ""
+        elif sb.get("type") == "toc_entry":
+            s_plain = str(sb.get("plain_text") or "").strip()
+            if re.match(r"^\s*INDEX\b", s_plain, re.IGNORECASE):
+                cur_group = ""
+            active_group_by_tb_idx[scan_i] = cur_group
 
     parsed_entries: list[tuple[int, str, int]] = []
     raw_arabic_seq: list[int] = []
     last_prefix_word: str | None = None
     for tb_idx, tb in toc_blocks:
+        if active_group_by_tb_idx.get(tb_idx) == "ILLUSTRATIONS":
+            continue
         raw = str(tb.get("plain_text") or "").replace("\n", " ").strip()
         if "|" in raw:
             left, right = raw.rsplit("|", 1)
@@ -1180,13 +1219,24 @@ def _resolve_toc_anchored_specs(
         # Reject running analytic syllabus paragraphs (`... 52—reasons, 52—... 61.`) disguised as `toc_entry`
         if len(t_title) > 320 or len(re.findall(r",\s*\d+\s*(?:—|–|-|\b)", t_title)) >= 2:
             continue
-        # Pair interleaved TOC headings (`heading: CHAPTER I.` directly above `toc_entry: From Madras... | 1`)
-        if tb_idx > 0:
-            prev_blk = clean_blocks[tb_idx - 1]
-            if prev_blk.get("type") == "heading" and int(prev_blk["page_number"]) == int(tb["page_number"]):
+        # Pair interleaved TOC headings (`heading: CHAPTER I.` directly above `toc_entry: From Madras... | 1`,
+        # skipping column-label blocks such as `PAGE`)
+        for look_back in range(tb_idx - 1, max(-1, tb_idx - 4), -1):
+            prev_blk = clean_blocks[look_back]
+            if int(prev_blk["page_number"]) != int(tb["page_number"]):
+                break
+            prev_plain_up = str(prev_blk.get("plain_text") or "").replace("\n", " ").strip().upper().rstrip(".")
+            if prev_blk.get("type") == "toc_entry" and prev_plain_up in {"PAGE", "PAGES", "TO FACE PAGE"}:
+                continue
+            if prev_blk.get("type") == "heading":
                 prev_ht = prev_blk["plain_text"].replace("\n", " ").strip()
                 if interleaved_head_re.match(prev_ht) and not _SECTION_CODE_RE.match(t_title):
                     t_title = f"{prev_ht.rstrip('.')}: {t_title}"
+            break
+        if active_group_by_tb_idx.get(tb_idx) == "APPENDICES" and not _SECTION_CODE_RE.match(t_title):
+            m_app_letter = re.match(r"^([A-Z0-9IVX]+)\.\s+(.+)$", t_title)
+            if m_app_letter:
+                t_title = f"APPENDIX {m_app_letter.group(1)}: {m_app_letter.group(2).strip()}"
         # Reject alphabetical index multi-page comma lists (`82, 155`)
         if "," in f_key:
             continue
@@ -1250,6 +1300,27 @@ def _resolve_toc_anchored_specs(
             ht = bh["plain_text"].replace("\n", " ").strip()
             if ht and ht.upper().rstrip(".") not in {"CONTENTS", "TABLE OF CONTENTS", "PAGE", "PAGES"}:
                 toc_group_headings.append((idx_h, ht))
+
+    # Filter numbered analytic chapter sub-sections (`1. The Country`, `2. The Numbers...`) when explicit
+    # top-level `CHAPTER` / `BOOK` / `PART` / `LECTURE` TOC entries precede them and share the chapter opening page
+    explicit_chap_pages = {
+        tp
+        for _, t, tp in parsed_entries
+        if re.match(r"^\s*(?:CHAPTER|BOOK|PART|LECTURE)\b", t, re.IGNORECASE)
+    }
+    has_analytic_numbered_subs = (
+        len(explicit_chap_pages) >= 2
+        and any(
+            re.match(r"^\s*1\.\s+", t) and tp in explicit_chap_pages
+            for _, t, tp in parsed_entries
+        )
+    )
+    if has_analytic_numbered_subs:
+        parsed_entries = [
+            entry
+            for entry in parsed_entries
+            if not re.match(r"^\s*\d+\.\s+", entry[1])
+        ]
 
     non_landmark_ratio = sum(1 for _, t, _ in parsed_entries if not CHAPTER_HEAD_RE.match(t)) / max(1, len(parsed_entries))
     effective_entries: list[tuple[str, int]] = []
@@ -1390,30 +1461,66 @@ def _resolve_toc_anchored_specs(
         cursor_idx = chosen_idx + 1
 
     # Scan any blocks after the final TOC section start for explicit post-TOC additions (`ADDENDUM`, `INDEX`, `ERRATA`)
+    # OR explicit `CHAPTER` / `APPENDIX` headings if the physical TOC was torn/truncated early,
+    # OR end-of-volume publisher advertisements bound after `INDEX` / `THE END`.
     seen_post_index = any(s[2] == "backmatter" and s[3].upper().startswith("INDEX") for s in starts)
-    for b_idx in range(cursor_idx, len(clean_blocks)):
+    seen_the_end = False
+    seen_pub_ads = False
+    truncated_landmark_re = re.compile(
+        r"^\s*(?:CHAPTER|APPENDIX)\s+[A-Z0-9IVXLCDM]+\.?$",
+        re.IGNORECASE,
+    )
+    b_idx = cursor_idx
+    while b_idx < len(clean_blocks):
         blk = clean_blocks[b_idx]
         if blk.get("type") != "heading":
+            b_idx += 1
             continue
         htxt = blk["plain_text"].replace("\n", " ").strip()
-        if POST_TOC_LANDMARK_RE.match(htxt):
-            bp = int(blk["page_number"])
+        if htxt.upper().rstrip(".") == "THE END":
+            seen_the_end = True
+            b_idx += 1
+            continue
+        bp = int(blk["page_number"])
+        if not seen_pub_ads and (seen_post_index or seen_the_end) and starts and bp > starts[-1][1] and POST_BOOK_ADVERTISEMENTS_RE.match(htxt):
+            starts.append((b_idx, bp, "backmatter", "Publisher's Advertisements"))
+            seen_pub_ads = True
+            b_idx += 1
+            cursor_idx = b_idx
+            continue
+        if seen_pub_ads:
+            b_idx += 1
+            continue
+        is_post_landmark = bool(POST_TOC_LANDMARK_RE.match(htxt))
+        is_truncated_sec = bool(
+            not seen_post_index
+            and starts
+            and bp >= starts[-1][1] + 2
+            and truncated_landmark_re.match(htxt)
+        )
+        if is_post_landmark or is_truncated_sec:
             norm_post = htxt.rstrip(".").strip().upper()
-            if starts and starts[-1][3].rstrip(".").strip().upper() == norm_post:
+            if starts and starts[-1][3].rstrip(".").strip().upper().startswith(norm_post):
+                b_idx += 1
                 continue
+            consumed_sub = False
             if b_idx + 1 < len(clean_blocks):
                 nxt = clean_blocks[b_idx + 1]
                 if nxt.get("type") == "heading" and int(nxt["page_number"]) == bp:
                     sub = nxt["plain_text"].replace("\n", " ").strip()
-                    if sub and not POST_TOC_LANDMARK_RE.match(sub) and len(sub) > 2:
+                    if sub and not POST_TOC_LANDMARK_RE.match(sub) and not truncated_landmark_re.match(sub) and len(sub) > 2:
                         htxt = f"{htxt.rstrip('.')}: {sub}"
+                        consumed_sub = True
             p_kind = _infer_section_kind(htxt, bp)
             if p_kind == "backmatter" and norm_post.startswith("INDEX"):
                 seen_post_index = True
             elif seen_post_index and p_kind == "chapter":
                 p_kind = "backmatter"
             starts.append((b_idx, bp, p_kind, htxt[:130]))
-            cursor_idx = b_idx + 1
+            b_idx += 2 if consumed_sub else 1
+            cursor_idx = b_idx
+            continue
+        b_idx += 1
 
     return _build_block_sliced_specs(starts, clean_blocks, page_count)
 
@@ -1616,17 +1723,20 @@ _DITTO_CELL_ONLY_RE = re.compile(r'^(?:[„"”\'\u201c\u201d\u201e]{1,2}|do\.?)
 
 
 def _normalize_ast_table_columns(table_node: dict[str, Any]) -> None:
-    """Collapse pure leader-dot/hyphen spacer columns (`...`, `-`) and merge split trailing ditto marks (`5` | `”` -> `5 ”`)
-    on colonial statistical statements.
+    """Collapse pure leader-dot/hyphen spacer columns (`...`, `-`), prune redundant empty `rowspan` shadow
+    placeholders, and merge split trailing ditto marks (`5` | `”` -> `5 ”`) on colonial statistical statements.
     """
     hrows = table_node.get("header_rows") or []
     brows = table_node.get("body_rows") or []
     if not hrows or not brows:
         return
 
+    b_width = max(sum(max(1, int(c.get("colspan") or 1)) for c in r.get("cells") or []) for r in brows)
+    hrows = prune_redundant_rowspan_shadow_cells(hrows, ref_width=b_width)
+    table_node["header_rows"] = hrows
+
     # 0. Drop uniform-width pure leader-hyphen/dot separator columns (e.g. HMSO `Year. | — | Chests | Year. | — | Chests`)
     h_width = max(sum(max(1, int(c.get("colspan") or 1)) for c in r.get("cells") or []) for r in hrows)
-    b_width = max(sum(max(1, int(c.get("colspan") or 1)) for c in r.get("cells") or []) for r in brows)
     if (
         h_width == b_width
         and h_width >= 3

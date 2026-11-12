@@ -235,3 +235,292 @@ def test_semantic_nodes_markdown_verse_and_tei_validation(tmp_path: Path) -> Non
 
     val = validate_compiled_edition(ed_root, require_shelf_and_proofing=False)
     assert val["ok"] is True, val["errors"]
+
+
+def test_rowspan_shadow_pruning_and_intensive_summary_rows() -> None:
+    """Verify redundant empty shadow cells under rowspan=2 headers are pruned and intensive rate/percentage
+    summary rows (`All four districts | 96`) pass convex-hull validation while misread share-of-100% sums fail.
+    """
+    from akshara.validation.tables import totals_cells_materially_disagree, validate_tables
+
+    # 1. Leader-dot-only difference in blind_totals_strip does not trigger disagreement
+    assert not totals_cells_materially_disagree(["All four districts", "96"], ["All four districts . . .", "96"])
+    assert totals_cells_materially_disagree(["All four districts", "96"], ["All four districts . . .", "98"])
+
+    # 2. Rowspan=2 header with redundant empty trailing placeholder cell in child header row -> 0 ragged warnings
+    rowspan_blocks = [
+        {
+            "block_id": "p0082-b0006",
+            "page_number": 82,
+            "reading_order": 1,
+            "type": "table_row",
+            "table_role": "header",
+            "tagged_text": "",
+            "plain_text": "",
+            "cells": [
+                {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1},
+                {"text": "Monthly Salary.", "plain_text": "Monthly Salary.", "colspan": 3, "rowspan": 1},
+                {"text": "Cost of Force.", "plain_text": "Cost of Force.", "colspan": 1, "rowspan": 2},
+            ],
+        },
+        {
+            "block_id": "p0082-b0007",
+            "page_number": 82,
+            "reading_order": 2,
+            "type": "table_row",
+            "table_role": "header",
+            "tagged_text": "",
+            "plain_text": "",
+            "cells": [
+                {"text": "Rank.", "plain_text": "Rank.", "colspan": 1, "rowspan": 1},
+                {"text": "First Class.", "plain_text": "First Class.", "colspan": 1, "rowspan": 1},
+                {"text": "Second Class.", "plain_text": "Second Class.", "colspan": 1, "rowspan": 1},
+                {"text": "Third Class.", "plain_text": "Third Class.", "colspan": 1, "rowspan": 1},
+                {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1},
+            ],
+        },
+        {
+            "block_id": "p0082-b0008",
+            "page_number": 82,
+            "reading_order": 3,
+            "type": "table_row",
+            "table_role": "data",
+            "tagged_text": "",
+            "plain_text": "",
+            "cells": [
+                {"text": "5000", "plain_text": "5000", "colspan": 1, "rowspan": 1},
+                {"text": "30,000", "plain_text": "30,000", "colspan": 1, "rowspan": 1},
+                {"text": "29,000", "plain_text": "29,000", "colspan": 1, "rowspan": 1},
+                {"text": "28,000", "plain_text": "28,000", "colspan": 1, "rowspan": 1},
+                {"text": "10,600", "plain_text": "10,600", "colspan": 1, "rowspan": 1},
+            ],
+        },
+        {
+            "block_id": "p0082-b0009",
+            "page_number": 82,
+            "reading_order": 4,
+            "type": "table_row",
+            "table_role": "data",
+            "tagged_text": "",
+            "plain_text": "",
+            "cells": [
+                {"text": "3000", "plain_text": "3000", "colspan": 1, "rowspan": 1},
+                {"text": "17,000", "plain_text": "17,000", "colspan": 1, "rowspan": 1},
+                {"text": "16,800", "plain_text": "16,800", "colspan": 1, "rowspan": 1},
+                {"text": "16,700", "plain_text": "16,700", "colspan": 1, "rowspan": 1},
+                {"text": "6,700", "plain_text": "6,700", "colspan": 1, "rowspan": 1},
+            ],
+        },
+    ]
+    assert validate_tables(rowspan_blocks) == []
+
+    # 3. Intensive percentage column with weighted mean summary (`All four districts | 96`) -> 0 mismatches
+    pct_blocks = [
+        {
+            "block_id": "p0149-b0004",
+            "page_number": 149,
+            "reading_order": 1,
+            "type": "table_row",
+            "table_role": "header",
+            "tagged_text": "",
+            "plain_text": "",
+            "cells": [
+                {"text": "District.", "plain_text": "District.", "colspan": 1, "rowspan": 1},
+                {
+                    "text": "Excess percentage of Akbar's Revenue.",
+                    "plain_text": "Excess percentage of Akbar's Revenue.",
+                    "colspan": 1,
+                    "rowspan": 1,
+                },
+            ],
+        },
+        *[
+            {
+                "block_id": f"p0149-b000{5 + i}",
+                "page_number": 149,
+                "reading_order": 2 + i,
+                "type": "table_row",
+                "table_role": "data",
+                "tagged_text": "",
+                "plain_text": "",
+                "cells": [
+                    {"text": d, "plain_text": d, "colspan": 1, "rowspan": 1},
+                    {"text": str(v), "plain_text": str(v), "colspan": 1, "rowspan": 1},
+                ],
+            }
+            for i, (d, v) in enumerate([("Saharanpur", 112), ("Muzaffarnagar", 99), ("Meerut", 88), ("Bulandshahr", 86)])
+        ],
+        {
+            "block_id": "p0149-b0009",
+            "page_number": 149,
+            "reading_order": 6,
+            "type": "table_row",
+            "table_role": "total",
+            "tagged_text": "",
+            "plain_text": "",
+            "cells": [
+                {"text": "All four districts", "plain_text": "All four districts", "colspan": 1, "rowspan": 1},
+                {"text": "96", "plain_text": "96", "colspan": 1, "rowspan": 1},
+            ],
+        },
+    ]
+    blind_findings = [
+        {
+            "page_number": 149,
+            "block_id": "p0149-b0009",
+            "full_page_total_cells": ["All four districts", "96"],
+            "blind_strip_total_cells": ["All four districts . . .", "96"],
+        }
+    ]
+    assert validate_tables(pct_blocks, blind_totals_findings=blind_findings) == []
+
+    # 4. Misread share-of-100% column (`72 + 22 + 8 = 102 != 100`, stated=100 > max=72) MUST still flag!
+    bad_share_blocks = [
+        {
+            "block_id": "p0010-b0001",
+            "page_number": 10,
+            "reading_order": 1,
+            "type": "table_row",
+            "table_role": "header",
+            "tagged_text": "",
+            "plain_text": "",
+            "cells": [
+                {"text": "Group", "plain_text": "Group", "colspan": 1, "rowspan": 1},
+                {"text": "Percentage", "plain_text": "Percentage", "colspan": 1, "rowspan": 1},
+            ],
+        },
+        *[
+            {
+                "block_id": f"p0010-b000{2 + i}",
+                "page_number": 10,
+                "reading_order": 2 + i,
+                "type": "table_row",
+                "table_role": "data",
+                "tagged_text": "",
+                "plain_text": "",
+                "cells": [
+                    {"text": g, "plain_text": g, "colspan": 1, "rowspan": 1},
+                    {"text": str(v), "plain_text": str(v), "colspan": 1, "rowspan": 1},
+                ],
+            }
+            for i, (g, v) in enumerate([("A", 72), ("B", 22), ("C", 8)])
+        ],
+        {
+            "block_id": "p0010-b0005",
+            "page_number": 10,
+            "reading_order": 5,
+            "type": "table_row",
+            "table_role": "total",
+            "tagged_text": "",
+            "plain_text": "",
+            "cells": [
+                {"text": "Total", "plain_text": "Total", "colspan": 1, "rowspan": 1},
+                {"text": "100", "plain_text": "100", "colspan": 1, "rowspan": 1},
+            ],
+        },
+    ]
+    share_items = validate_tables(bad_share_blocks)
+    assert any(it.category == "table_total_mismatch" for it in share_items)
+
+
+def test_cross_page_footnote_continuation_and_analytic_toc_slicing() -> None:
+    """Verify mid-sentence cross-page footnotes propagate `continues_from_prev` and analytic numbered TOC
+    sub-entries + `APPENDICES` / `MAPS` TOC groups slice into clean top-level chapters & appendices.
+    """
+    from akshara.compiler.book_ast import _resolve_toc_anchored_specs
+    from akshara.extraction.pipeline import _wire_has_csx_mojibake
+    from akshara.proofing.corrections import prepare_post_correction_blocks
+    from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
+
+    assert _wire_has_csx_mojibake({"blocks": [{"text": "Sťbas, 33 and Sťwar rank, 66"}]})
+
+    raw_fn_blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "body",
+            "bbox": [100, 100, 900, 700],
+            "tagged_text": "Main text with a callout.<sup>1</sup>",
+            "plain_text": "Main text with a callout.1",
+            "style_spans": [{"start": 25, "end": 26, "style": "sup", "text": "1"}],
+        },
+        {
+            "block_id": "p0001-b0002",
+            "page_number": 1,
+            "reading_order": 2,
+            "type": "footnote",
+            "note_label": "1",
+            "continues_from_prev": False,
+            "continues_to_next": False,
+            "bbox": [100, 750, 900, 900],
+            "tagged_text": "<sup>1</sup> An erroneous idea of the",
+            "plain_text": "1 An erroneous idea of the",
+            "style_spans": [{"start": 0, "end": 1, "style": "sup", "text": "1"}],
+        },
+        {
+            "block_id": "p0002-b0001",
+            "page_number": 2,
+            "reading_order": 1,
+            "type": "body",
+            "bbox": [100, 100, 900, 700],
+            "tagged_text": "Next page body text.",
+            "plain_text": "Next page body text.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0002-b0002",
+            "page_number": 2,
+            "reading_order": 2,
+            "type": "footnote",
+            "note_label": None,
+            "continues_from_prev": False,
+            "continues_to_next": False,
+            "bbox": [100, 750, 900, 900],
+            "tagged_text": "<i>kafila</i> is given by Hunter.",
+            "plain_text": "kafila is given by Hunter.",
+            "style_spans": [{"start": 0, "end": 6, "style": "italic", "text": "kafila"}],
+        },
+    ]
+    post_blocks, _ = prepare_post_correction_blocks(raw_fn_blocks, [])
+    pages = [{"page_number": 1, "status": "extracted"}, {"page_number": 2, "status": "extracted"}]
+    assert validate_apparatus_and_integrity(pages, post_blocks) == []
+
+    # Analytic TOC with interleaved `PAGE`, `1. ...` sub-entries, `APPENDICES` (`A. ...`), and `MAPS`
+    toc_clean_blocks = [
+        {"block_id": "b1", "page_number": 5, "type": "heading", "heading_level": 1, "plain_text": "CONTENTS", "tagged_text": "CONTENTS"},
+        {"block_id": "b2", "page_number": 5, "type": "heading", "heading_level": 2, "plain_text": "CHAPTER I", "tagged_text": "CHAPTER I"},
+        {"block_id": "b3", "page_number": 5, "type": "toc_entry", "plain_text": "PAGE", "tagged_text": "PAGE"},
+        {"block_id": "b4", "page_number": 5, "type": "toc_entry", "plain_text": "The Country and People . . . 1", "tagged_text": "The Country and People . . . 1"},
+        {"block_id": "b5", "page_number": 5, "type": "toc_entry", "plain_text": "1. The Country . . . 1", "tagged_text": "1. The Country . . . 1"},
+        {"block_id": "b6", "page_number": 5, "type": "toc_entry", "plain_text": "2. Numbers . . . 4", "tagged_text": "2. Numbers . . . 4"},
+        {"block_id": "b7", "page_number": 5, "type": "heading", "heading_level": 2, "plain_text": "CHAPTER II", "tagged_text": "CHAPTER II"},
+        {"block_id": "b8", "page_number": 5, "type": "toc_entry", "plain_text": "The Administration . . . 10", "tagged_text": "The Administration . . . 10"},
+        {"block_id": "b9", "page_number": 5, "type": "toc_entry", "plain_text": "1. Form . . . 10", "tagged_text": "1. Form . . . 10"},
+        {"block_id": "b10", "page_number": 6, "type": "heading", "heading_level": 2, "plain_text": "APPENDICES", "tagged_text": "APPENDICES"},
+        {"block_id": "b11", "page_number": 6, "type": "toc_entry", "plain_text": "A. The Crops . . . 20", "tagged_text": "A. The Crops . . . 20"},
+        {"block_id": "b12", "page_number": 6, "type": "toc_entry", "plain_text": "INDEX . . . 25", "tagged_text": "INDEX . . . 25"},
+        {"block_id": "b13", "page_number": 6, "type": "heading", "heading_level": 2, "plain_text": "MAPS", "tagged_text": "MAPS"},
+        {"block_id": "b14", "page_number": 6, "type": "toc_entry", "plain_text": "Map of India . . . 1", "tagged_text": "Map of India . . . 1"},
+        {"block_id": "b15", "page_number": 8, "type": "heading", "heading_level": 1, "plain_text": "CHAPTER I", "tagged_text": "CHAPTER I"},
+        {"block_id": "b16", "page_number": 8, "type": "body", "plain_text": "Ch 1 body.", "tagged_text": "Ch 1 body."},
+        {"block_id": "b17", "page_number": 11, "type": "body", "plain_text": "Sub 2 body.", "tagged_text": "Sub 2 body."},
+        {"block_id": "b18", "page_number": 17, "type": "heading", "heading_level": 1, "plain_text": "CHAPTER II", "tagged_text": "CHAPTER II"},
+        {"block_id": "b19", "page_number": 17, "type": "body", "plain_text": "Ch 2 body.", "tagged_text": "Ch 2 body."},
+        {"block_id": "b20", "page_number": 27, "type": "heading", "heading_level": 1, "plain_text": "APPENDIX A", "tagged_text": "APPENDIX A"},
+        {"block_id": "b21", "page_number": 27, "type": "body", "plain_text": "App A body.", "tagged_text": "App A body."},
+        {"block_id": "b22", "page_number": 32, "type": "heading", "heading_level": 1, "plain_text": "INDEX", "tagged_text": "INDEX"},
+        {"block_id": "b23", "page_number": 32, "type": "index_entry", "plain_text": "Agra, 1", "tagged_text": "Agra, 1"},
+    ]
+    folio_map = {5: "ix", 6: "x", 8: "1", 11: "4", 17: "10", 27: "20", 32: "25"}
+    specs = _resolve_toc_anchored_specs(toc_clean_blocks, folio_map, 32)
+    assert specs is not None
+    titles = [s["title"] for s in specs]
+    assert titles == [
+        "CONTENTS",
+        "CHAPTER I: The Country and People",
+        "CHAPTER II: The Administration",
+        "APPENDIX A: The Crops",
+        "INDEX",
+    ]
+

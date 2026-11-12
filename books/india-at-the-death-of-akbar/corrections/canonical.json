@@ -1,0 +1,83 @@
+{
+  "version": "correction-v2",
+  "book_id": "india-at-the-death-of-akbar",
+  "run_id": "g38-batch-v1",
+  "corrections": [
+    {
+      "correction_id": "corr-p0016-engraver-in-plate",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0003",
+      "anchor_text": "Emery Walker Ltd. sc.",
+      "op": "drop_residue",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Engraver signature already rendered inside bottom-right margin of Map 1 figure crop (fig-001_p0016.webp).",
+      "created_at": "2026-11-12T16:22:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0220-map2-orient",
+      "page_number": 220,
+      "block_id_hint": "p0220-b0001",
+      "anchor_text": "Historical map showing 'The Chief Seaports in Indian Waters'",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Sideways map on leaf 220 reads bottom-to-top on right edge; rotate 90 deg CW (ROTATE_270) so title and map are upright.",
+      "created_at": "2026-11-12T16:20:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0220-engraver-in-plate",
+      "page_number": 220,
+      "block_id_hint": "p0220-b0003",
+      "anchor_text": "Emery Walker Ltd. sc.",
+      "op": "drop_residue",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Engraver signature inside bbox [39, 24, 946, 959] of Map 2 figure crop.",
+      "created_at": "2026-11-12T16:20:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0326-fernandus",
+      "page_number": 326,
+      "block_id_hint": "p0326-b0004",
+      "anchor_text": "\"station\"1 of Hooghly. It is clear, therefore, that Fernandue meant by portus the river, and not the town, of Hooghly",
+      "op": "set_text",
+      "replacement_tagged_text": "\"station\"<sup>1</sup> of Hooghly. It is clear, therefore, that Fernandus meant by <i>portus</i> the river, and not the town, of Hooghly, and I think it is equally clear that he must have taken his nomenclature from ordinary Portuguese, whether sailors on the ship or the men among whom he worked on land; he cannot have invented these names, and there is no reason to suppose that he did not follow the ordinary usage. Thus <i>Porto pequeno</i> does not necessarily signify any single town, but may denote the river Hooghly, on which Calcutta now stands.",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "450-DPI surgical crop confirmed printed ink 'Fernandus' (not 'Fernandue').",
+      "created_at": "2026-11-12T16:15:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0327-fernandus",
+      "page_number": 327,
+      "block_id_hint": "p0327-b0004",
+      "anchor_text": "passages cited from Fernanduş show, however, that up to the end of the sixteenth century",
+      "op": "set_text",
+      "replacement_tagged_text": "This primary use of the word <i>Porto</i> was not, however, universal at our period; Fitch, for instance, definitely identifies the town of Satgaon with <i>Porto Pequeno</i> (<i>Purchas</i>, II. x. 1736), and some other writers can be read in the same way. The change in meaning may, I think, be attributed to the fact that the Portuguese did not to any great extent trade directly with Sripur; their communications were with either Hooghly or Chittagong, that is, with only one \"station\" in each <i>porto</i>, and in these circumstances the transfer of the name from the <i>porto</i> to the \"station\" might easily take place, just as \"the Mersey\" has become almost a synonym for Liverpool. The passages cited from Fernandus show, however, that up to the end of the sixteenth century the derivative meaning had not been universally adopted, and justify the view that <i>porto</i> may be read as estuary in any case where this interpretation is consistent with the context.",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "300-DPI scan crop confirmed plain ASCII 'Fernandus' (paper fleck beneath 's' caused false cedilla 'ş').",
+      "created_at": "2026-11-12T16:15:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0345-subas",
+      "page_number": 345,
+      "block_id_hint": "p0345-b0023",
+      "anchor_text": "Sťbas, 33",
+      "op": "set_text",
+      "replacement_tagged_text": "Sūbas, 33",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "450-DPI scan crop confirmed macron 'Sūbas, 33' (not CSX mojibake 'Sťbas').",
+      "created_at": "2026-11-12T16:15:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0345-suwar",
+      "page_number": 345,
+      "block_id_hint": "p0345-b0030",
+      "anchor_text": "Sťwar rank, 66",
+      "op": "set_text",
+      "replacement_tagged_text": "Sūwar rank, 66",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "450-DPI scan crop confirmed macron 'Sūwar rank, 66' (not CSX mojibake 'Sťwar').",
+      "created_at": "2026-11-12T16:15:00+00:00"
+    }
+  ]
+}

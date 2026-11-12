@@ -47,7 +47,7 @@ from akshara.source.pdf_ingest import (
 )
 from akshara.source.sideways_table import detect_sideways_orientation, orient_sideways_page
 from akshara.validation.scripts_and_orthography import should_veto_rescue_diacritic_loss
-from akshara.validation.tables import validate_tables
+from akshara.validation.tables import totals_cells_materially_disagree, validate_tables
 
 _MULTI_DIGIT_RE = re.compile(r"\b\d[\d,]{2,}\b")
 
@@ -690,10 +690,10 @@ def _clean_witness_alpha_chars(text: str) -> int:
 
 
 def _wire_has_csx_mojibake(wire_data: dict[str, Any]) -> bool:
-    """Detect 1990s CSX/CSX+ -> CP1250 Indological web-scrape mojibake (`ģ` for `ī`, `ţ` for `ū`,
-    `ř` for `ś`, `ḃ` for `ḍ`) leaked from VLM pretraining memory on dense Sanskrit pages.
+    """Detect 1990s CSX/CSX+ -> CP1250 Indological web-scrape mojibake (`ģ` for `ī`, `ţ`/`ť` for `ū`,
+    `ř` for `ś`, `ḃ` for `ḍ`) leaked from VLM pretraining memory on dense Sanskrit/Indological pages.
     """
-    csx_chars = frozenset("\u0123\u0122\u0163\u0162\u0159\u0158\u1e03\u1e02")
+    csx_chars = frozenset("\u0123\u0122\u0163\u0162\u0165\u0164\u0159\u0158\u1e03\u1e02")
     hits = 0
     for b in wire_data.get("blocks") or []:
         txt = str(b.get("text") or "")
@@ -1629,7 +1629,7 @@ def _run_blind_totals_strip_checks(
                 if strip_blocks and strip_blocks[0].get("cells"):
                     blind_cells = [str(c.get("text") or "").strip() for c in strip_blocks[0]["cells"]]
                     full_cells = [str(c.get("plain_text") or c.get("text") or "").strip() for c in (blk.get("cells") or [])]
-                    if blind_cells and full_cells and blind_cells != full_cells:
+                    if blind_cells and full_cells and totals_cells_materially_disagree(full_cells, blind_cells):
                         findings.append(
                             {
                                 "page_number": pnum,

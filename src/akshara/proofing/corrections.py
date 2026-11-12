@@ -226,11 +226,93 @@ def _normalize_ir_block_orthography(blocks: list[dict[str, Any]]) -> list[dict[s
     return out
 
 
+def _propagate_footnote_continuations(
+    blocks: list[dict[str, Any]],
+    continuation_decisions: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Propagate cross-page `continues_to_next` / `continues_from_prev` flags onto footnote blocks
+    from Stage 4 `continuation_decisions` and deterministic mid-sentence continuation syntax,
+    ensuring validator parity matches `BookAST` global footnote stitching.
+    """
+    from akshara.validation.apparatus_and_integrity import is_unnumbered_bibliographic_note
+
+    parent_ids: set[str] = set()
+    cont_ids: set[str] = set()
+    for pair_data in (continuation_decisions or {}).values():
+        if not isinstance(pair_data, dict):
+            continue
+        for fc in pair_data.get("footnote_continuations") or []:
+            if fc.get("parent_footnote_id"):
+                parent_ids.add(str(fc["parent_footnote_id"]))
+            if fc.get("continuation_footnote_id"):
+                cont_ids.add(str(fc["continuation_footnote_id"]))
+
+    by_page: dict[int, list[dict[str, Any]]] = {}
+    for blk in blocks:
+        by_page.setdefault(int(blk["page_number"]), []).append(blk)
+
+    for pnum in sorted(by_page):
+        prev_blocks = by_page.get(pnum - 1)
+        if not prev_blocks:
+            continue
+        prev_fns = [b for b in prev_blocks if b.get("type") == "footnote"]
+        if not prev_fns:
+            continue
+
+        curr_blocks = by_page[pnum]
+        first_curr_fn: dict[str, Any] | None = None
+        prev_non_trivial_type: str | None = None
+        for b in curr_blocks:
+            bt = b.get("type")
+            if bt == "footnote":
+                first_curr_fn = b
+                break
+            if bt not in {"running_header", "folio", "scanner_residue", "noise"}:
+                prev_non_trivial_type = str(bt)
+
+        if first_curr_fn is None or first_curr_fn.get("note_label") is not None:
+            continue
+
+        curr_plain = str(first_curr_fn.get("plain_text") or "").strip()
+        if not curr_plain or is_unnumbered_bibliographic_note(curr_plain, prev_non_trivial_type):
+            continue
+
+        last_prev_fn = prev_fns[-1]
+        prev_plain = str(last_prev_fn.get("plain_text") or "").rstrip()
+        first_alpha = next((ch for ch in curr_plain if ch.isalpha()), "")
+        starts_mid_sentence = bool(first_alpha and first_alpha.islower())
+        prev_left_open = bool(prev_plain and prev_plain[-1] not in ".!?\"'”’")
+
+        if last_prev_fn.get("continues_to_next") or (prev_left_open and starts_mid_sentence):
+            parent_ids.add(str(last_prev_fn["block_id"]))
+            cont_ids.add(str(first_curr_fn["block_id"]))
+
+    if not parent_ids and not cont_ids:
+        return blocks
+
+    out: list[dict[str, Any]] = []
+    for blk in blocks:
+        bid = str(blk.get("block_id") or "")
+        in_parent = bid in parent_ids and not blk.get("continues_to_next")
+        in_cont = bid in cont_ids and not blk.get("continues_from_prev")
+        if in_parent or in_cont:
+            updated = dict(blk)
+            if in_parent:
+                updated["continues_to_next"] = True
+            if in_cont:
+                updated["continues_from_prev"] = True
+            out.append(updated)
+        else:
+            out.append(blk)
+    return out
+
+
 def prepare_post_correction_blocks(
     raw_blocks: list[dict[str, Any]],
     corrections: list[dict[str, Any]],
     *,
     run_dir: str | Path | None = None,
+    continuation_decisions: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Canonical post-correction block pipeline shared by `build_book_ast`, `build_static_proofing_site`,
     and `intake_community_proposal` so `page_text_sha256` and dehyphenation never drift across tools.
@@ -244,6 +326,7 @@ def prepare_post_correction_blocks(
 
     witness_dir: Path | None = None
     prior_wrap_sites: list[dict[str, Any]] | None = None
+    eff_cont = continuation_decisions
     if run_dir is not None:
         rdir = Path(run_dir)
         cand_witness = rdir / "evidence" / "witnesses"
@@ -256,12 +339,20 @@ def prepare_post_correction_blocks(
                 prior_wrap_sites = list(wrap_payload.get("sites") or [])
             except Exception:
                 prior_wrap_sites = None
+        if eff_cont is None:
+            cand_cont = rdir / "ir" / "continuation_decisions.json"
+            if cand_cont.is_file():
+                try:
+                    eff_cont = json.loads(cand_cont.read_text(encoding="utf-8"))
+                except Exception:
+                    eff_cont = None
 
     resolved, _ = resolve_book_line_wraps(
         upgraded,
         witness_dir=witness_dir,
         prior_wrap_sites=prior_wrap_sites,
     )
+    resolved = _propagate_footnote_continuations(resolved, eff_cont)
     return resolved, corr_report
 
 

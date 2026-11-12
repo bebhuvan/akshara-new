@@ -8,6 +8,14 @@
 
 ---
 
+## 2026-11-12 — *India at the Death of Akbar* (Moreland 1920, 354 Leaves, `100.0 / 100.0`) & Composite-Witness / Scholarly Apparatus Upgrades
+- **Question**: Can we assemble a complete 400-PPI color archival witness when the cleanest scan (`indiaatdeathofak00moreuoft`) has rebinder stubs on 3 frontmatter leaves (`pp. x–xi` + unfolded Map 1), and what generalizable table/TOC/footnote invariants surface on a 1920 Macmillan economic monograph?
+- **Setup & Run IDs**: Spliced Cornell `cu31924022895001` leaves `n13, n14, n16` 1-for-1 into Univ. of Toronto `indiaatdeathofak00moreuoft` (`354` leaves), extracted via `gemini-3.8-flash` (`g38-batch-v1`, `$1.4652`), verified `18` hotspots across `17` leaves at `450 DPI` (`surgical-verify-v1`, `$0.0812`), applied `7` scan-verified corrections (`Fernandus`, `Sūbas`, `Sūwar`, upright Map 2 orientation, engraver plate imprints), and compiled all formats.
+- **Quantitative Result & Spend** (**`$1.5464` total API spend**; `69/69` `pytest` passing; `12/12` `validate-edition --all --strict-shelf` `valid: true`):
+  - **`100.0 / 100.0` Rubric Score**, `0` critical/review/info items, `18` sections (`Frontmatter`, `PREFACE`, `CONTENTS`, `CHAPTER I`–`VIII`, `APPENDIX A`–`E`, `Index`, `Publisher's Advertisements`), `158/158` linked footnotes (`0` unlinked), `5` statistical tables, and `2` crisp upright WebP maps.
+  - Shipped 5 zero-hack engine upgrades: `rowspan` shadow-cell pruning (`prune_redundant_rowspan_shadow_cells`), convex-hull verification for weighted-mean/rate summary rows + leader-dot-invariant blind-total diffs (`tables.py`), deterministic cross-page footnote continuation propagation (`corrections.py`), Macmillan/OUP analytic-TOC sub-entry filtering + `APPENDICES`/`MAPS` group tracking + post-`INDEX` publisher-catalog slicing (`book_ast.py`), and `ť`/`Ť` (`U+0165`/`U+0164`) CSX mojibake veto (`pipeline.py`).
+- **Decision / Promoted Law**: Promoted Law #27 in `docs/HARD_WON_LESSONS.md`.
+
 ## 2026-11-12 — `$0` Catalog-Wide Archival Typography, Dehyphenation, `locus` Marginalia, Semantic AST & Native TEI P5 XML Upgrade (`11/11` Editions)
 - **Question**: Can a strictly generalizable `$0` compiler & orthography pass eliminate presentation-ligature/UTF-8-escape glitches, wrap self-attestation, mid-paragraph marginalia mis-anchoring, and semantic AST flattening across all 11 books — while shipping archival TEI P5 XML without new dependencies?
 - **Setup**: Upgraded `hashes.py` (`U+FB00..U+FB06` decomposition + VLM multi-byte UTF-8 percent-escape decoder), `line_wraps.py` (`prior_wrap_sites` self-attestation exclusion + `list_item`/`caption`/`epigraph`/`index_entry`/`toc_entry` soft-wrap joins), `book_ast.py` (semantic `epigraph`/`list_item`/`#page-N` `index_entry` + vertical-containment `locus`/`gloss` marginalia), `corrections.py` (`prepare_post_correction_blocks`), and `render_tei.py`; recompiled all `11` books + Proofing Studios + shelves.
