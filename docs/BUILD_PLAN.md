@@ -83,9 +83,9 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
 
 ---
 
-## 4. Current Project Status & Next-Session Handoff (`2026-11-11`)
+## 4. Current Project Status & Next-Session Handoff (`2026-11-12`)
 
-### Completed & Verified (`45 passed` in `uv run pytest -q`, `0` ruff errors, `akshara doctor` healthy)
+### Completed & Verified (`45 passed` in `pytest -q`, `0` ruff errors, `akshara doctor` `"ok": true`)
 - **Clean-Slate 5-Plane Compiler (`src/akshara/`, 30 modules, 16 CLI subcommands)**:
   - `collections/`, `books/`, `sources/`, `workspace/` (`runs/`, `experiments/`, `builds/previews/`), and `library/` cleanly segregated; `--kind experiment`, `--model <provider/model>`, and partial-page runs never overwrite canonical `library/`.
   - **Zero-Decision Resolution & Archive Ingest**: `akshara fetch-archive <book_id>` downloads Archive.org `_jp2.zip` + `scandata` + `.pdf` and builds verified `.originals.pdf`; `pdf_ingest.py` renders `1:1` native camera pixels (`2200–3600 px` portrait / `4000 px` landscape); `triage-pdf` audits true optical DPI and MRC derivative layers before any paid call.
@@ -94,11 +94,14 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
   - Identical quality vetoes (`csx_mojibake_veto`, `degenerate_repetition_loop`, `catastrophic_prose_omission`) across Live, Batch, and Rescue passes + `$0` post-extraction `suspected_text_omission` validator (`witness_alpha_chars`).
   - Head-to-head 5-model bake-off (`gemini-3.8-flash`, `gemini-3.5-flash-lite`, `qwen3.7-flash`, `qwen3.8-flash`, `deepseek-flash`) confirmed `gemini-3.8-flash` is the sole model combining `100%` diplomatic spelling preservation (`'twentynine'`, `'treament'`) with `100%` statistical table row/numeral fidelity.
 - **Unified `BookAST`, Distributed Proofreaders (`P1 -> P2`) Studio & 8-Volume Compiled Catalog**:
-  - Eight public-domain Indian history & Indology volumes (`2,054` pages) compiled in `library/` across `indian-economic-history` and `general-heritage`: four legacy volumes upgraded at `$0` (`famines-and-land-assessments`, `poverty-and-un-british-rule`, `journey-from-madras-vol-i`, `musalmans-and-money-lenders`) plus four brand-new full-book native `gemini-3.8-flash` editions (`early-history-tea-industry` `97.0/100`, `peishwas-diaries-intro` `100.0/100`, `mughal-administration` `97.0/100`, and `palas-of-bengal` `77.2/100` — see [`CATALOG_STATUS.md`](../CATALOG_STATUS.md)).
+  - Eight public-domain Indian history & Indology volumes (`2,054` pages; `$3.0710` cumulative tracked spend) compiled in `library/` across `indian-economic-history` and `general-heritage`: four legacy volumes upgraded at `$0` (`famines-and-land-assessments`, `poverty-and-un-british-rule`, `journey-from-madras-vol-i`, `musalmans-and-money-lenders`) plus four full-book native `gemini-3.8-flash` editions (`early-history-tea-industry` `97.0/100`, `peishwas-diaries-intro` `100.0/100`, `mughal-administration` `97.0/100`, and `palas-of-bengal` `77.2/100` — see [`CATALOG_STATUS.md`](../CATALOG_STATUS.md)).
   - Contributor-ready `[Plate / Map / Illustration: <Title> (p. <folio>, scan leaf <N>)]` markers and `[Unlinked note, p. <folio>]` provenance emitted uniformly across Web HTML, Hugo, EPUB 3, Print HTML, and Markdown; Proofing Studio (`9,771/9,771` clickable prose blocks) ships scan bbox highlight/auto-scroll, `Alt+←/→`/`Alt+H`/`Alt+V` shortcuts, Two-Round `P1 -> P2` sign-offs, multi-page `page_signoffs[]` PR relay support, and `.github/workflows/validate-proposal.yml` CI validation.
 
 ### Queued Next-Session Priorities
-1. **Batch-API Re-Extraction of Remaining Legacy Volumes**:
+1. **End-to-End Walkthrough / Source-Certification on `early-history-tea-industry` (`cu31924013772441`, 44 pp.)**:
+   - Already registered in `books/early-history-tea-industry/` with verified `sources/early-history-tea-industry.originals.pdf` on disk and live run `g38-canonical-v1` (`97.0/100` Rubric, 1 hotspot on leaf 36 where the 1918 compositor omitted lead numeral slug `21`).
+   - Next session can either: (a) walk through/adjudicate leaf 36 + Two-Round `P1 -> P2` proofing in `library/indian-economic-history/early-history-tea-industry/proofing/index.html` (`akshara intake` -> `akshara compile` -> `100.0/100` `Source-Certified`), **or** (b) run a fresh `--batch` extraction (`--run-id g38-batch-v2 --batch`, `~$0.13`) to exercise the full hardened Gemini Batch + Batch Arbiter pipeline end-to-end.
+2. **Batch-API Re-Extraction of Remaining Legacy Volumes**:
    - Run `akshara fetch-archive` + `akshara extract --kind canonical --batch` on `journey-from-madras-vol-i` and `poverty-and-un-british-rule` to replace legacy `qwen3.7` / `g37` runs with JP2-deblotted `gemini-3.8-flash` editions (`95+` Rubric target).
-2. **Public Deployment Wiring**:
+3. **Public Deployment Wiring**:
    - Push staged `akshara-library` static bundle + deploy `workers/pr_relay/worker.js` to Cloudflare Workers for end-to-end live browser PR creation.

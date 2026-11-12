@@ -29,7 +29,7 @@ Never extract a single page until both legal clearance and scan hygiene pass.
 
 When 3–6 scans of the same historical Indian title exist on Archive.org, Google Books, HathiTrust, or Gokhale Institute (`dspace.gipe.ac.in`), select strictly in this order:
 
-1. **Tier S1 — Archive.org `_jp2.zip` + `scandata.xml` continuous-tone grayscale/color** rebuilt via `akshara prepare-source`. Eliminates Archive.org's notorious bitonal JB2/MRC PDF recompression blots (`1,88,175` turning into `1,83,175`).
+1. **Tier S1 — Archive.org `_jp2.zip` + `scandata.xml` continuous-tone grayscale/color** fetched & rebuilt in one command via `akshara fetch-archive <book_id>` (or manual `akshara prepare-source`). Eliminates Archive.org's notorious bitonal JB2/MRC PDF recompression blots (`1,88,175` turning into `1,83,175`) while retaining the embedded OCR layer as a `$0` witness.
 2. **Tier S2 — High-resolution ($\ge 300$ PPI) continuous-tone PDF** with intact serif terminals, visible superscripts (`* † ‡ §`), and unclipped inner gutter margins.
 3. **Tier S3 — Clean Google Books bitonal scan** (acceptable for `C1`/`C2` English prose; inspect table numerals and Sanskrit diacritics closely on canary pages).
 4. **Reject (`DO NOT EXTRACT`)** — Any scan with inner-gutter text clipping, heavy skew $>4^\circ$, missing leaves without an alternate witness scan, or severe 1-bit thresholding that fuses `c`/`e`, `3`/`8`, or `ṛ`/`r`. Finding a better scan takes 5 minutes; rescuing a bad scan takes 15 hours.
@@ -105,7 +105,7 @@ Every compiled book receives an objective, reproducible **0–100 Edition Qualit
 |---|---|---|---|
 | **Blocked (Draft)** | *Not published* | `critical > 0` OR any fail-closed missing page OR Rubric Score `< 70` | Prevents structurally broken books from ever reaching readers |
 | **Tier 1: `Community Edition`** | *"Machine-transcribed & deterministically verified; side-by-side scans attached"* | `critical == 0`, `0` missing content pages, Rubric Score **$\ge 70 / 100$** ($\ge 85$ target after 10-min hotspot triage) | **Default Solo-Operator Ship Target.** Publishes valuable public-domain works immediately with complete honesty + 1-click proofing links |
-| **Tier 2: `Source-Certified Edition`** | *"Human scan-verified archival edition"* | Rubric Score **$\ge 96 / 100$**, `0` unresolved warnings, **100% of pages** signed off in `books/<id>/proof_ledger.json` | Gold-standard reference text achieved progressively through solo hotspot review + community distributed proofreading |
+| **Tier 2: `Source-Certified Edition`** | *"Human scan-verified archival edition"* | Rubric Score **$\ge 96 / 100$**, `0` unresolved warnings, **100% of pages** signed off (`P1 -> P2` `verified`) in `books/<id>/proof_ledger.json` | Gold-standard reference text achieved progressively through solo hotspot review + Two-Round (`P1 -> P2`) community distributed proofreading |
 
 ---
 
@@ -113,7 +113,7 @@ Every compiled book receives an objective, reproducible **0–100 Edition Qualit
 
 1. **Monday (Sourcing & Triage — 60 mins)**:
    - Pick 5–8 public-domain titles for a focused collection (e.g., *Indian Economic History*).
-   - Download `_jp2.zip` + `scandata.xml` where available; run `akshara prepare-source` and `akshara triage-pdf`.
+   - Register via `akshara init-book ... --archive-id <ia_id>` and run `akshara fetch-archive <book_id>` + `akshara triage-pdf` (audits optical DPI & MRC split layers automatically; pages render at `1:1` native camera sensor pixels).
    - Record provenance in `books/<id>/dossier.md` and `book.toml`.
 2. **Tuesday (Canary Gate — 45 mins)**:
    - Run 10-page `--kind experiment` canaries (`~$0.15`–`$0.30` each).

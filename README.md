@@ -2,7 +2,7 @@
 
 **An archival digitization compiler and progressive proofreading platform for India's public-domain intellectual and economic heritage.**
 
-Built for a solo operator exploiting frontier vision-language models (`gemini-3.8-flash`, `gemini-3-flash-preview`, `gemini-3.5-flash-lite`, `gemini-4-argon` / `gemini-4-carbon`, Gemini Batch API, and Explicit Context Caching) alongside deterministic validation, unified multi-format rendering, and static zero-ops community proofreading.
+Built for a solo operator exploiting frontier vision-language models (`gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`, `gemini-4-argon` / `gemini-4-carbon`, Gemini Batch API, and Explicit Context Caching) alongside deterministic validation, unified multi-format rendering, and static zero-ops Distributed Proofreaders (`P1 -> P2`) community proofreading.
 
 ```text
 Scans & JP2 Originals -> Lean Wire Observations -> Typed BlockIR -> Deterministic Validators
@@ -18,8 +18,8 @@ Read these six canonical documents (plus auto-generated [`CATALOG_STATUS.md`](CA
 1. **[`docs/MANIFESTO_AND_EVOLUTION.md`](docs/MANIFESTO_AND_EVOLUTION.md)** — Why Akshara exists ("Project Gutenberg for India"), why historical Indian books defeat off-the-shelf OCR and naive LLM pipelines, how the project evolved across six generations, and why Akshara ships transparent **Community Editions** backed by progressive distributed proofreading.
 2. **[`docs/DIGITIZATION_RUBRIC.md`](docs/DIGITIZATION_RUBRIC.md)** — The 4-Gate Solo-Operator Digitization Framework: public-domain rights & scan provenance, `C1`–`C4` complexity classification, mandatory stratified canary protocol, the **100-Point Quantitative Edition Quality Rubric**, and the sustainable 5–8 books/week solo workflow.
 3. **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** — The 5-plane storage contract (`sources/`, `books/`, `collections/`, `workspace/`, `library/`), Lean Wire Schema vs. `BlockIR` vs. `BookAST`, Gemini Batch + Explicit Context Caching + Selective 2-Page Continuation Arbiter, the **Indian Economic History** collection system, and the static proofing UI + stateless Cloudflare Worker PR relay.
-4. **[`docs/HARD_WON_LESSONS.md`](docs/HARD_WON_LESSONS.md)** — Every empirical lesson paid for across 444 runs and 39 historical volumes in `akshara_rebuild` (Archive.org JP2 blots, Gemini thinking floors, autoregressive table-total self-reconciliation, NFD diacritic loss, split footnotes, sideways tables, tissue guards, and more).
-5. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)** — Package map, schema contracts, 15-subcommand CLI workflows, 3-tier edition reports, and verification suite.
+4. **[`docs/HARD_WON_LESSONS.md`](docs/HARD_WON_LESSONS.md)** — Every empirical lesson paid for across 450+ runs and 43 historical volumes across `akshara_rebuild` and `akshara_new` (Archive.org JP2 blots, native-pixel adaptive DPI, Gemini thinking floors, autoregressive table-total self-reconciliation, CSX mojibake vetoes, NFD diacritic loss, split footnotes, quarto shoulder headers, and more).
+5. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)** — Package map, schema contracts, 16-subcommand CLI workflows, 3-tier edition reports, verification suite, and current project status handoff.
 6. **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** — Anti-sprawl reverse-chronological empirical log of live model bake-offs, prompt experiments, spend telemetry, and promoted laws.
 
 ---
@@ -73,7 +73,7 @@ uv run akshara extract early-history-tea-industry \
 
 # 5. Run full-book extraction (supports --batch for 50% Gemini Batch API discount + 24h Context Cache)
 uv run akshara extract early-history-tea-industry \
-  --kind canonical --run-id g38-canonical-v1 --batch --cost-ceiling-usd 0.50 --set-active
+  --kind canonical --run-id g38-batch-v1 --batch --cost-ceiling-usd 0.50
 
 # 6. Or import an existing completed run from ../akshara_rebuild/workspace/runs/
 uv run akshara import-legacy famines-and-land-assessments \
