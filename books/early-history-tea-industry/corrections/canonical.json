@@ -1,0 +1,114 @@
+{
+  "version": "correction-v2",
+  "book_id": "early-history-tea-industry",
+  "corrections": [
+    {
+      "correction_id": "surg-surgical-verify-v1-p0029-b0002",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0002",
+      "anchor_text": "had 213 poorahs. Cherideo had 23 poorahs. Rokanhahbi had 350 poorahs nearly all just planted. Deopani had 20 poorahs. All these names will be recognised as bein",
+      "op": "set_text",
+      "replacement_tagged_text": "had 213 <i>poorahs</i>. Cherideo had 23 <i>poorahs</i>. Rokanhabbi had 350 <i>poorahs</i> nearly all just planted. Deopani had 20 <i>poorahs</i>. All these names will be recognised as being still included in the Assam Company's property. Masters states that he planted his seedlings five feet apart, and he considers that the cost of clearing and planting a <i>poorah</i> of tea will be Rs. 100, while the annual cost of upkeep would be Rs. 50 per <i>poorah</i>. Taking a <i>poorah</i> as 1·21 acres, these will be equal to Rs. 83·3 as capital cost and Rs. 41·7 as annual cost of upkeep, per acre.",
+      "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
+      "note": "450-DPI surgical crop confirmed printed ink (Rokanhahbi -> Rokanhabbi).",
+      "created_at": "2026-11-12T01:29:32.094609+00:00"
+    },
+    {
+      "correction_id": "surg-surgical-verify-v1-p0038-b0006",
+      "page_number": 38,
+      "block_id_hint": "p0038-b0006",
+      "anchor_text": "1853 | ... | 366,687 lbs. | £13,262 | 5 | ”",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1858",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "366,687 lbs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£13,262",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "”",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
+      "note": "450-DPI isolated row crop confirmed printed ink (1853 -> 1858).",
+      "created_at": "2026-11-12T01:29:32.094609+00:00"
+    },
+    {
+      "correction_id": "surg-surgical-verify-v1-p0038-b0010",
+      "page_number": 38,
+      "block_id_hint": "p0038-b0010",
+      "anchor_text": "With 1856 we reach a point when the pioneering days were over, and at this stage we may leave our study of the early days of the tea industry. It had proved its",
+      "op": "set_text",
+      "replacement_tagged_text": "With 1856 we reach a point when the pioneering days were over, and at this stage we may leave our study of the early days of the tea industry. It had proved itself so profitable that other companies were being formed, that prospectors for tea were all over the province, and that a regular industry was in the full course of development. It had, however, taken twenty-two years to reach this stage from the time when Government appointed its tea committee in 1834, as I have shown, the establishment of the industry had had by no means a plain course. The Government undoubtedly gave up their experimental work too soon, before the best method of growing tea had been discovered, or any way was really known of maintaining the crop from tea bushes. The Assam Company entered the field too early, before the knowledge of the subject was far enough advanced to make success really possible. It was mismanaged no doubt. The extravagance from 1840 to 1847 was colossal, and deserved the failure it got. But the technical knowledge required for success was hardly there, and even when business methods became perfectly satisfactory there was still only very moderate success until the technical advance had been made which was required for large and continued yields of tea.",
+      "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
+      "note": "450-DPI surgical crop confirmed printed ink (restored_terminal_period).",
+      "created_at": "2026-11-12T01:29:32.094609+00:00"
+    },
+    {
+      "correction_id": "surg-surgical-verify-v1-p0036-b0014-split",
+      "page_number": 36,
+      "block_id_hint": "p0036-b0014",
+      "anchor_text": "20 Report dated May 7th, 1852. Report dated May 6th, 1853.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "tagged_text": "<sup>20</sup> Report dated May 7th, 1852.",
+          "note_label": "20"
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "Report dated May 6th, 1853.",
+          "note_label": "[21]"
+        }
+      ],
+      "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
+      "note": "450-DPI apparatus crop split merged footnote lines; assigned diplomatic editorial label [21].",
+      "created_at": "2026-11-12T01:29:32.094609+00:00"
+    },
+    {
+      "correction_id": "dipl-mann-p0017-b0002-twentynine",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0002",
+      "anchor_text": "fancy a thick wood of all sorts and sizes of trees and amongst these the tea tree, struggling for existence",
+      "op": "set_text",
+      "replacement_tagged_text": "fancy a thick wood of all sorts and sizes of trees and amongst these the tea tree, struggling for existence : the ground here and there having a natural ditch cut by the rain water, which forms so many small islands, . . . . the land being never wholly inundated in the rain, though nearly so. This kind of land is called Coorkah Mutty.<sup>19</sup> I have never met with the tea plants growing in the sun, but invariably under shade, in thick woods, or what we call tree jungle and only there and in no other jungle whatever . . . . The largest tea tree I ever met with was twenty-nine cubits high,<sup>20</sup> and four spans round : very few I should say attain that size.\"",
+      "reviewer": "p2:diplomatic-scan-audit",
+      "note": "Preserve end-of-line hyphen in English cardinal compound 'twenty-nine' matching book house style ('twenty-five', 'twenty-two', 'eighty-five').",
+      "created_at": "2026-11-12T01:34:38.075084+00:00"
+    },
+    {
+      "correction_id": "dipl-mann-p0028-b0005-poorah-italic",
+      "page_number": 28,
+      "block_id_hint": "p0028-b0005",
+      "anchor_text": "10 The figure given for the area of a poorah varies. It is sometimes spoken of as 3½ acres.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>10</sup> The figure given for the area of a <i>poorah</i> varies. It is sometimes spoken of as 3½ acres. In the present report it is given as 1·21 acres which I think is the figure which should be taken in these reports.",
+      "reviewer": "p2:diplomatic-scan-audit",
+      "note": "Trim italic boundary in footnote 10 to printed ink ('<i>poorah</i> varies.', not '<i>poorah varies</i>.').",
+      "created_at": "2026-11-12T01:34:38.075084+00:00"
+    }
+  ]
+}

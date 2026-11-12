@@ -314,6 +314,16 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
         ded = min(5.0, 2.0 * zigzags)
         p1 -= ded
         p1_deductions.append(f"-{ded:.1f}: {zigzags} multi-column zig-zag reading order warning(s)")
+    omissions = by_code.get("suspected_text_omission", 0)
+    if omissions:
+        ded = min(12.0, 3.0 * omissions)
+        p1 -= ded
+        p1_deductions.append(f"-{ded:.1f}: {omissions} suspected text omission page(s) vs. OCR witness")
+    compiled_defects = by_code.get("compiled_edition_defect", 0)
+    if compiled_defects:
+        ded = min(15.0, 5.0 * compiled_defects)
+        p1 -= ded
+        p1_deductions.append(f"-{ded:.1f}: {compiled_defects} post-compile output verification defect(s)")
     p1 = max(0.0, round(p1, 1))
 
     # Pillar 2: Scholarly Apparatus & Continuation Fidelity (25 pts)
@@ -381,31 +391,42 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
     total_score = round(p1 + p2 + p3 + p4, 1)
     ext_cnt = max(1, int(readiness.get("extracted_page_count") or 0))
     ver_cnt = int(readiness.get("human_verified_page_count") or 0)
+    scan_cnt = int(readiness.get("scan_audited_page_count") or 0)
     proof_cov = round(ver_cnt / ext_cnt, 4) if readiness.get("extracted_page_count") else 0.0
+    audit_cov = round((ver_cnt + scan_cnt) / ext_cnt, 4) if readiness.get("extracted_page_count") else 0.0
 
     if critical_count > 0 or failed_pages or total_score < 70.0:
         recommended_gate = "blocked_draft"
     elif readiness.get("source_certified_ready") and total_score >= 96.0:
         recommended_gate = "source_certified"
+    elif readiness.get("scan_audited_ready") and total_score >= 95.0:
+        recommended_gate = "scan_audited"
     else:
         recommended_gate = "community"
 
     next_actions: list[str] = []
     if failed_pages:
         next_actions.append(f"Re-extract fail-closed pages: {failed_pages[:10]}")
+    if omissions:
+        next_actions.append(f"Audit {omissions} page(s) flagged for low alphabetic coverage vs. OCR witness.")
     if (
         by_code.get("table_blind_total_disagreement")
         or by_code.get("table_total_mismatch")
         or by_code.get("table_suspect_ocr_digit")
+        or by_code.get("table_ragged_columns")
     ):
         next_actions.append("Inspect flagged statistical table cells in Static Proofing UI ('Needs A Pair of Eyes').")
     if fn_mismatch:
         next_actions.append(f"Resolve {fn_mismatch} unmatched footnote marker(s) via anchor-matched corrections.")
     if diac_drift:
         next_actions.append(f"Standardize or verify {diac_drift} proper-noun diacritic drift cluster(s).")
-    if not next_actions and recommended_gate != "source_certified":
+    if not next_actions and recommended_gate == "scan_audited":
         next_actions.append(
-            f"Ready to ship as Community Edition! Human page-proof coverage is {proof_cov * 100.0:.1f}% toward Source-Certified."
+            f"Ready to ship as Scan-Audited Edition (100% machine-audited; {proof_cov * 100.0:.1f}% independent human P1+P2 sign-off toward Source-Certified)."
+        )
+    elif not next_actions and recommended_gate != "source_certified":
+        next_actions.append(
+            f"Ready to ship as Community Edition! Human page-proof coverage is {proof_cov * 100.0:.1f}% (audit coverage {audit_cov * 100.0:.1f}%) toward Source-Certified."
         )
 
     return {
@@ -423,5 +444,6 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
         },
         "issue_counts_by_code": dict(by_code),
         "human_proof_coverage": proof_cov,
+        "scan_audit_coverage": audit_cov,
         "next_actions": next_actions,
     }

@@ -22,13 +22,14 @@ flowchart TD
         VAL["Validators: Table Arithmetic (Rs.a.p. / £.s.d. / Lakhs / 1->I),\nIAST + Hunterian Script & Orthographic Drift, Apparatus Parity"]
     end
 
-    subgraph P4["Plane 4: Unified BookAST & Multi-Format Renderers"]
+    subgraph P4["Plane 4: Unified BookAST, Multi-Format Renderers & Output Gate"]
         AST["Canonical BookAST\n(Replays Anchor-Matched Corrections, Headings H1-H3,\nCross-Page Footnotes/Tables, Cropped Figures, [p. N] Folios)"]
-        WEB["Editorial Web HTML + Hugo\n(Glassmorphic Scan Drawer)"]
-        EPUB["Semantic EPUB 3\n(OPF + Pop-up Notes + Tables + Figures)"]
-        PRINT["Archival Print HTML / PDF / Markdown"]
-        CSV["Diplomatic & Tidy Datasets + Frictionless datapackage.json\n(Indian Economic History)"]
-        PROOF["Static Proofing Site + Stateless Cloudflare Worker PR Relay"]
+        WEB["Editorial Web HTML + Hugo\n(Glassmorphic Scan Drawer + Diacritic Search)"]
+        EPUB["Semantic EPUB 3\n(OPF + Pop-up Notes + Progressive JPEG ZIP_STORED)"]
+        PRINT["Archival Print HTML / PDF / Markdown\n(Noto Polyglot Stack + Landscape Broadsides)"]
+        CSV["2D Rectangular Diplomatic & Two-Up Unpivoted Tidy Datasets\n+ Frictionless datapackage.json"]
+        PROOF["Static Proofing Site (#page-N Deep Links)\n+ Stateless Cloudflare Worker PR Relay"]
+        GATE["Post-Compile Output Validator\n(validate_compiled_edition: Zero 404s / Valid XML / Rectangular CSVs)"]
     end
 
     PDF --> PRE
@@ -36,11 +37,7 @@ flowchart TD
     COLL --> PRE
     PRE --> EXT --> RES --> ARB --> IR --> VAL --> AST
     BOOK --> AST
-    AST --> WEB
-    AST --> EPUB
-    AST --> PRINT
-    AST --> CSV
-    AST --> PROOF
+    AST --> WEB & EPUB & PRINT & CSV & PROOF --> GATE
     PROOF -. "Atomic GitHub PR" .-> BOOK
 ```
 
@@ -75,24 +72,22 @@ VLMs are phenomenal visual observers and terrible character-offset accountants. 
 1. Replays book-scoped **anchor-matched corrections** (`set`, `split`, `merge`, `structure`, `drop_residue`) against `BlockIR` — surviving re-extractions even when block numbering shifts.
 2. Applies `chapter_map.json` (or TOC-anchored / heading-hierarchy logical section slicing with alphabetical-index rejection, analytic Part consolidation, interleaved `CHAPTER N.` TOC heading pairing, `page 1` / `start—end` page-span anchoring, neighbor-folio interpolation for unfolioed/misprinted chapter openings, pre-`CONTENTS` `PREFACE`/`INTRODUCTION` preservation, and publisher price-catalog backmatter consolidation) while stripping outer-flyleaf scanner/library boilerplate and suppressing repeated outer-margin shoulder headers (`CHAPTER I.`) across mid-sentence page turns.
 3. Applies **2-Page Continuation & Apparatus Arbiter** decisions: stitches cross-page split footnotes (`continues_from_prev=true`) onto their originating anchor's note body, merges multi-page and 2-page horizontal spread tables under unified `<thead>` column headers, joins cross-page paragraphs and blockquotes (including soft-hyphen word joins) with inline `[p. N]` folio markers, links numbered/symbol/grouped footnote callouts across prose, tables, captions, and `list_item`s (while excluding vulgar fraction numerators and Georgian ordinals, and tagging genuine orphans with `[Unlinked note, p. <folio>]`), and anchors shoulder/margin notes to their target paragraphs.
-4. Crops `illustration` regions from `.originals.pdf` into `figures/` (filtering decorative printer rules and full-leaf cover artifacts), attaches above- or below-plate `caption` blocks, and emits contributor-ready `[Plate / Map / Illustration: <Title> (p. <folio>, scan leaf <N>)]` markers across Web, Hugo, EPUB 3, Print HTML, and Markdown.
-5. Inserts an explicit `[Page N unavailable — inspect source scan]` banner if any page failed closed, making silent text loss impossible.
+4. Crops `illustration` regions from `.originals.pdf` into `figures/` (single-pass bounding-box rotation, `max_dim=1800`, automatic grayscale compression for low-saturation monochrome plates, and combined above+below `caption` attachment), emitting contributor-ready `[Plate / Map / Illustration: <Title> (p. <folio>, scan leaf <N>)]` markers across Web, Hugo, EPUB 3, Print HTML, and Markdown.
+5. Inserts an explicit `[Page N unavailable — inspect source scan]` banner if any page failed closed, and runs a mandatory **Post-Compile Output Gate** (`akshara.validation.compiled_edition.validate_compiled_edition`, CLI `akshara validate-edition`) verifying every local HTML/EPUB asset & `#fragment` backlink, strict XHTML XML well-formedness, zero leaked `[[FOLIO:...]]`/`[[NOTE:...]]` placeholders, and strictly rectangular/non-empty CSV exports before any edition ships.
 
 ---
 
-## 4. Squeezing Maximum Quality & Cost Efficiency from Gemini
+## 4. Squeezing Maximum Quality, Concurrency Safety & Cost Efficiency from Gemini
 
-`akshara.providers.gemini` is engineered around the native `google-genai` SDK:
-1. **Gemini Batch API (`client.batches.create`) & Quality-Veto Parity**: Full-book primary extraction and Stage 4 2-page continuation passes (`>= 4` ambiguous boundaries) submit JSONL batch requests at a **flat 50% token discount** without burning interactive RPM quotas. Identical quality vetoes (`_veto_corrupted_wire_page`: CSX mojibake, `>= 24`-char `6x` decoder repetition loops, and `< 12%` catastrophic prose omission against clean `>= 800`-alpha embedded OCR witnesses) guard Live primary, Batch primary, and Rescue passes alike — backed by a `$0` post-extraction `suspected_text_omission` validator (`< 55%` alpha coverage on `>= 900`-alpha witnesses).
-2. **Explicit Context Caching (`client.caches.create`) + Prefix-Ordered Parts**: Shared system instructions and extraction handbooks are cached via `CreateCachedContentConfig(ttl=...)`, and uncached interactive requests always place **static prompt text before variable image bytes** so Gemini's implicit prefix cache (1,024-token threshold on Flash) hits automatically.
+`akshara.providers.gemini` and `akshara.extraction.pipeline` are engineered around the native `google-genai` SDK for parallel multi-book waves:
+1. **Streaming Sharded Gemini Batch API (`client.batches.create`) & Quality-Veto Parity**: Full-book primary extraction and Stage 4 2-page continuation passes (`>= 4` ambiguous boundaries) stream base64 JSONL shards directly to temporary disk files (`submit_batch_jobs`, avoiding multi-GB in-RAM lists on 800-page scans) at a **flat 50% token discount**, poll with exponential backoff on transient transport errors, and automatically `client.files.delete(...)` remote input/output JSONLs once collected so the 20 GB project Files API quota never fills up across 50-book waves. Identical quality vetoes (`_veto_corrupted_wire_page`) guard Live primary, Batch primary, and Rescue passes alike — backed by a `$0` post-extraction `suspected_text_omission` validator (`< 55%` alpha coverage on `>= 250`-alpha witnesses).
+2. **48-Hour Explicit Context Caching (`client.caches.create`) + `--resume` Reuse**: Batch runs create a `48h` (`172800s`) context cache persisted in `batch_manifest.json`, reuse it across `--resume`, and delete it only after all batch shards succeed. Uncached interactive requests always place **static prompt text before variable image bytes** so Gemini's implicit prefix cache hits automatically.
 3. **Model, Anti-Recitation & Parameter Discipline**:
    - Never sets `temperature=0.0` on Gemini 3.x / 4.x models.
    - Enforces `_THINKING_LEVEL_FLOORS` (`low` floor on `gemini-3.7*` and `gemini-3.8*` so `minimal` never triggers HTTP 400).
-   - Eliminates public-domain `RECITATION` halts via a **4-layer defense**: (1) proactive `[L01]` physical scanline prefixing on multi-line prose/footnotes (deterministically stripped in `normalize_wire_page`), (2) fast same-key `gemini-3.6-flash` (`thinking_level=minimal`) retry, (3) clean inter-line 2-band horizontal splitting, and (4) disjoint non-Gemini fallback (`qwen3.7-flash` via `DASHSCOPE_API_KEY`).
-   - Uses `MEDIA_RESOLUTION_ULTRA_HIGH` (`2,240` image tokens per page) on `indian-economic-history` statistical ledgers (`MEDIA_RESOLUTION_HIGH` on clean prose), `MEDIA_RESOLUTION_MEDIUM` (`560` tokens/page) on whole-PDF `book_map` passes, and 450-DPI isolated crops + closed-loop surgical `gemini-4-argon` (`$2.00/$10.00` intro, `$0.10` cached; `gemini-4-carbon` and `gemini-3.1-pro-preview` also priced) re-inspection on flagged table pages.
-   - Uploads full PDFs up to **2 GB** via `client.files.upload` for the single-call `book_map` structural & orthographic survey.
-   - Preserves `api_version` alongside `timeout` inside `types.HttpOptions`, with exponential backoff + jitter on HTTP 429/503/504.
-4. **Thread-Safe Bounded Spend (`CostLedger`)**: `max_workers` concurrency stays active when `--cost-ceiling-usd` is set; worker threads atomically check and record spend under a lock and halt cleanly via a shared cancellation `Event`.
+   - Eliminates public-domain `RECITATION` halts via a **4-layer defense**: (1) proactive `[L01]` physical scanline prefixing on multi-line prose/footnotes (deterministically stripped in `normalize_wire_page`), (2) fast same-key `gemini-3.6-flash` (`thinking_level=minimal`) retry, (3) clean inter-line 2-band horizontal splitting, and (4) disjoint non-Gemini fallback (`qwen3.7-flash` via `DASHSCOPE_API_KEY`, guarded against primary-VLM diacritic loss).
+   - Uses `MEDIA_RESOLUTION_ULTRA_HIGH` (`2,240` image tokens per page) on `indian-economic-history` statistical ledgers (`MEDIA_RESOLUTION_HIGH` on clean prose), `MEDIA_RESOLUTION_MEDIUM` (`560` tokens/page) on whole-PDF `book_map` passes, and 450-DPI isolated crops + closed-loop surgical `gemini-4-argon` (`$2.00/$10.00` intro, `$0.10` cached) re-inspection on flagged table pages.
+4. **Crash-Durable O(1) Spend (`CostLedger`) & Multi-Process Locking**: `CostLedger` appends each transaction in O(1) time to `cost_ledger.jsonl` (recovering exact spend even after an abrupt kill) and writes periodic `cost_ledger.json` snapshots. Exclusive `fcntl.flock` locks guard active runs (`run.lock`, respected by `akshara gc`), `sources/archive_cache/<ia_id>/.lock` downloads, collection shelf builds (`.portal.lock`), and `CATALOG_STATUS.md` updates — while keeping `renders/page_NNNN.png` immutable (`page_NNNN.oriented.png` for sideways transpositions) so `--resume` never invalidates `source_page_sha256`.
 
 ---
 
@@ -103,18 +98,20 @@ Collections live in `collections/<slug>.toml`. Assigning `collection = "indian-e
 - **Blind Totals Strip Verification** + **Dual-Witness Table Checks** on pages emitting `table_row` blocks.
 - **Colonial & Indian Financial Table Validators**: Pre-decimal **`Rs. a. p.`** (`1 Rupee = 16 Annas, 1 Anna = 12 Pies`), **`£ s. d.`** (`1 Pound = 20 Shillings, 1 Shilling = 12 Pence`), Indian **lakh/crore** digit grouping (`12,34,567`), subtotal-tier collapsing, and pinpoint **`1` -> `I` / `0` -> `o` OCR cell localization**.
 - **Dual-Layer Structured Dataset Export**: Every table in `BookAST` is exported to `library/indian-economic-history/<book_id>/datasets/` in two complementary representations alongside a Frictionless Data `datapackage.json` and `tables_manifest.json`:
-  1. **Diplomatic (`tables/*.csv` & `tables/*.json`)**: Exact printed grid, column spans, pre-decimal strings, and headers as typeset on the page.
-  2. **Tidy Long-Format (`tables/*.tidy.csv` & `tables/*.tidy.json`)**: Analysis-ready observations carrying `row_hierarchy_path`, `column_header_path`, `raw_text`, parsed `value_numeric`, decimalized `currency_rs_decimal` (`Rs. a. p.`) / `currency_gbp_decimal` (`£ s. d.`), `unit`, and `is_total_or_subtotal`.
-- **Series Identity**: Burgundy-ledger cover typography and collection catalog facets (`period_covered`, `regions`, `subjects`, `has_statistical_tables`).
+  1. **Diplomatic (`tables/*.csv` & `tables/*.json`)**: Strictly rectangular 2D grid (`expand_table_grid_2d` tracking both `colspan` and `rowspan` occupancy), exact pre-decimal strings, and headers as typeset on the page.
+  2. **Tidy Long-Format (`tidy/*.tidy.csv` & `tidy/*.tidy.json`)**: Analysis-ready observations with automatic **two-up side-by-side table unpivoting**, standalone `"do."` carry-down, `"Nil"` -> `0.0`, footnote-callout stripping (`strip_footnote_callouts_plain` preserving mixed vulgar fractions `2 1/16`), currency-guarded `Rs. a. p.` / `£ s. d.` / `annas_pies` unit inference, explicit `subtotal`/`summary`/`carry_forward` `row_role`s, and honest `arithmetic_verified` (`True` only when explicit `TOTAL` rows reconcile).
+- **Series Identity**: Burgundy-ledger cover typography and collection catalog facets (`period_covered`, `regions`, `subjects`, `has_statistical_tables`), plus diacritic/ligature-normalized search (`Poppaea` -> `Poppæa`, `Karur` -> `Karūr`) across both collection shelves and per-book `[Ctrl+K]` search modals.
 
 ---
 
-## 6. Distributed Proofreading Architecture
+## 6. Distributed Proofreading & Four-Tier Provenance Governance
 
 Akshara blends Wikisource's low-ceremony single-page editing with Distributed Proofreaders' scan-beside-text rigor — **without maintaining a database, image CDN bill, or user-auth backend**:
 
-1. **Zero-Storage Static Editorial Proofing UI (`akshara.proofing.proofing_site`)**:
-   - Hosted statically on Cloudflare Pages (`proof.akshara.ink`).
+1. **Honest Four-Tier Provenance Hierarchy (`blocked` < `community` < `scan_audited` < `source_certified`)**:
+   - Automated pipeline/agent reviewer handles (`p1:*`, `p2:*`, `auto:*`, `gemini*`, `scan-audit*`) can earn **`Scan-Audited Edition`** (`scan_audited`) when 100% of pages are audited with zero open hotspots, while **`Source-Certified Edition`** (`source_certified`) strictly requires **two distinct human proofreaders (`P1 != P2`)** (`record_page_proof` blocks single-reviewer self-promotion from `p1_proofed` to `verified`).
+2. **Zero-Storage Static Editorial Proofing UI (`akshara.proofing.proofing_site`)**:
+   - Hosted statically on Cloudflare Pages (`proof.akshara.ink`) with `#page-N` URL hash deep-linking from every Web Reader chapter and `[p. N]` scan drawer.
    - **Zero-Storage Scan Streaming**: When `archive_id` is configured in `book.toml`, page scans stream directly from the Internet Archive BookReader service (`https://archive.org/download/{archive_id}/page/n{page_number - 1}_w1400.jpg`, `scans_bundled: 0`), keeping full-book Git staging bundles under `~10 MB` (`--bundle-scans` available for non-IA PDFs).
    - **Lazy Per-Page Shards & Scan BBox Sync**: Emits lightweight `pages/pNNNN.json` shards alongside `BookAST` **Assembled Reading View** (default, with clickable `block_id`s across multi-page paragraphs and footnotes) + **Block Diagnostics View**, **Scan Bounding-Box Highlight & Auto-Scroll** on hover/edit/hotspot jump, **"Needs A Pair of Eyes" hot-spot queue** (`Alt+H` cycling), an inline editor (2D `set_cells` table editing + IAST/Hunterian/Indo-Persian/Vedic diacritic palette), and **Two-Round Distributed Proofreaders (`P1 -> P2`) Sign-Off** (`Alt+V`, `p1_proofed -> verified` preserving `p1_reviewer` credit, exported as multi-page `page_signoffs[]`).
 2. **Stateless Cloudflare Worker PR Relay (`workers/pr_relay/worker.js`)**:

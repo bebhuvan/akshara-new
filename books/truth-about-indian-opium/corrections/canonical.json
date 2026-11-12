@@ -1,0 +1,202 @@
+{
+  "version": "correction-v2",
+  "book_id": "truth-about-indian-opium",
+  "corrections": [
+    {
+      "correction_id": "dipl-opium-p0012-b0003-three-sevenths",
+      "page_number": 12,
+      "block_id_hint": "p0012-b0003",
+      "anchor_text": "Year. | — | Excise Chests of 123⅗ lbs. | Year. | — | Excise Chests of 123⅗ lbs.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Year.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Excise Chests of\n123 <sup>3</sup>/<sub>7</sub> lbs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Year.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Excise Chests of\n123 <sup>3</sup>/<sub>7</sub> lbs.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "p2:diplomatic-scan-audit",
+      "note": "500-DPI scan (folio 8) prints '123 3/7 lbs.' (60 Indian seers); VLM misread tiny vertical denominator '7' as Unicode '⅗' (3/5).",
+      "created_at": "2026-11-12T08:52:00+05:30"
+    },
+    {
+      "correction_id": "dipl-opium-p0012-b0015-indian-states-acres",
+      "page_number": 12,
+      "block_id_hint": "p0012-b0015",
+      "anchor_text": "1907–08 | - | 191,714 | 1915–16 | - | 10,568",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1907–08",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "191,714",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1915–16",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,568",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "p2:diplomatic-scan-audit",
+      "note": "500-DPI scan (folio 8) prints '191,714' acres (matching tagged_text); VLM structured cells[2] had self-contradictory '1917,714'.",
+      "created_at": "2026-11-12T08:52:00+05:30"
+    },
+    {
+      "correction_id": "dipl-opium-p0047-b0002-biblio-split",
+      "page_number": 47,
+      "block_id_hint": "p0047-b0002",
+      "anchor_text": "China. Imperial Maritime Customs, II.—Special Series No. 13.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "list_item",
+          "tagged_text": "China. Imperial Maritime Customs, II.—Special Series No. 13. (Historical Note on the Poppy in China, by Dr. Edkins.)"
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "Dictionary of the Economic Products of India : Sir George Watt."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "Commercial Products of India. Sir George Watt."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "Proceedings of International Conferences and of the League of Nations."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "Colonial Reports : Hong Kong, Ceylon, Straits Settlements and Federated Malay States."
+        }
+      ],
+      "reviewer": "p2:diplomatic-scan-audit",
+      "note": "Split run-on paragraph into the 5 hanging-indent bibliographic list_item entries printed on folio 43 (matching folio 42).",
+      "created_at": "2026-11-12T08:52:00+05:30"
+    },
+    {
+      "correction_id": "dipl-opium-p0047-b0004-parl-papers-split",
+      "page_number": 47,
+      "block_id_hint": "p0047-b0004",
+      "anchor_text": "C. 5660 of 1911. Agreement between the United Kingdom and China.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "list_item",
+          "tagged_text": "C. 5660 of 1911. Agreement between the United Kingdom and China."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "C. 7052 of 1914. Agreement between the United Kingdom and Portugal for the regulation of the opium monopolies in the Colonies of Hong Kong and Macao."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "Cmd. 1520 of 1921. The International Opium Convention, 1912, and subsequent relative papers."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "China : C. 4735 of 1886, C. 3881 and C. 4316 of 1908, C. 4702, C. 4898 and C. 4967 of 1909, C. 5658 of 1911, C. 6876 of 1913."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "Miscellaneous : C. 6448 of 1912–13."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "China : Cmd. 1531 of 1921. Papers regarding poppy cultivation in China."
+        }
+      ],
+      "reviewer": "p2:diplomatic-scan-audit",
+      "note": "Split Parliamentary Papers block into the 6 distinct hanging-indent entries printed on folio 43.",
+      "created_at": "2026-11-12T08:52:00+05:30"
+    },
+    {
+      "correction_id": "opium-p0018-tbl009-hdr1",
+      "page_number": 18,
+      "block_id_hint": "p0018-b0003",
+      "anchor_text": "Limit of Private possession of Opium-",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Province.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "<sc>Limit of Private possession of Opium-\nsmoking Preparations.</sc>",
+          "colspan": 4,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "200-DPI scan verified: 'Province.' spans all 3 header rows (col 0, rowspan=3) over 4 data columns.",
+      "created_at": "2026-11-12T10:29:03.910118+00:00"
+    },
+    {
+      "correction_id": "opium-p0018-tbl009-hdr2",
+      "page_number": 18,
+      "block_id_hint": "p0018-b0004",
+      "anchor_text": "Province. | In the case of",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "In the case of\nindividuals.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "In the case of persons<sup>†</sup>\nassembled for\npurpose of smoking.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "Remove duplicate 'Province.' cell from row 2 so header grid is an exact 5-column rectangle.",
+      "created_at": "2026-11-12T10:29:03.910118+00:00"
+    }
+  ]
+}

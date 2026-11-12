@@ -16,6 +16,69 @@ from akshara.core.tags import parse_tagged_text
 
 PROSE_TYPES = frozenset({"body", "blockquote", "footnote", "margin_note"})
 HEADING_TYPES = frozenset({"heading"})
+_CARDINAL_TENS = frozenset(
+    {"twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"}
+)
+_CARDINAL_ONES = frozenset(
+    {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
+)
+_FISCAL_COMPOUND_HEADS = frozenset(
+    {"tax", "taxes", "allowance", "allowances", "duty", "duties"}
+)
+_BOUND_SOFT_WRAP_TAILS = frozenset(
+    {
+        "ment",
+        "ments",
+        "dom",
+        "doms",
+        "tion",
+        "tions",
+        "sion",
+        "sions",
+        "vince",
+        "vinces",
+        "trict",
+        "tricts",
+        "tries",
+        "galese",
+        "ritius",
+        "tralia",
+        "pines",
+        "ministration",
+        "sus",
+        "cal",
+        "ical",
+        "ically",
+        "al",
+        "an",
+        "ans",
+        "ian",
+        "ians",
+        "ean",
+        "eans",
+        "ist",
+        "ists",
+        "ism",
+        "isms",
+        "ic",
+        "ics",
+        "ish",
+        "ern",
+        "ary",
+        "ory",
+        "ive",
+        "ous",
+        "ly",
+        "ness",
+        "ing",
+        "ings",
+        "ed",
+        "ers",
+        "est",
+        "able",
+        "ible",
+    }
+)
 _LETTERS = r"[^\W\d_]+"
 _INLINE_TAG_NAME = r"(?:i|em|b|strong|sc|unclear)"
 _TOKEN_RE = re.compile(rf"{_LETTERS}(?:[-‐]{_LETTERS})*")
@@ -194,11 +257,49 @@ def _judge_pair(
         return "join", "corpus_majority"
     if h_uses > 0:
         return "keep", "corpus_hyphen_retained"
+    # Standard English tens-place cardinal compounds (`twenty-nine`, `fifty-two`) retain their hyphen at line wraps
+    if left.casefold() in _CARDINAL_TENS and right.casefold() in _CARDINAL_ONES:
+        return "keep", "cardinal_compound_retain"
+    # Fiscal/institutional noun compounds (`shop-tax`, `maintenance-allowances`, `salt-duty`) retain their hyphen
+    if len(left) >= 4 and left.isalpha() and left.casefold() != "over" and right.casefold() in _FISCAL_COMPOUND_HEADS:
+        return "keep", "fiscal_compound_retain"
     # Unattested lowercase continuation suffixes OR ALL-CAPS heading wraps
     if left.isalpha() and right.isalpha():
-        if right.islower() and not left[0].isupper():
+        if right.islower() and (not left[0].isupper() or right.casefold() in _BOUND_SOFT_WRAP_TAILS):
             return "join", "morphological_soft_wrap"
     return "keep", "conservative_retain"
+
+
+def count_corpus_usage(blocks: list[dict[str, Any]]) -> tuple[Counter[str], Counter[str]]:
+    return _count_corpus_usage(blocks)
+
+
+def normalize_multiline_cell_tagged(
+    tagged: str,
+    joined_counts: Counter[str],
+    hyphen_counts: Counter[str],
+) -> str:
+    """Resolve soft end-of-line hyphens inside multi-line table cells and collapse cell newlines."""
+    if "\n" not in tagged:
+        return tagged
+
+    def _replace_wrap(match: re.Match[str]) -> str:
+        left, close_t, _, open_t, right = (
+            match.group(1),
+            match.group(2) or "",
+            match.group(3),
+            match.group(4) or "",
+            match.group(5),
+        )
+        verdict, _ = _judge_pair(left, right, joined_counts, hyphen_counts)
+        if verdict == "join":
+            if _same_style_boundary(close_t, open_t):
+                return f"{left}{right}"
+            return f"{left}{close_t}{open_t}{right}"
+        return f"{left}{close_t}-{open_t}{right}"
+
+    resolved = _TAGGED_HYPHEN_WRAP_RE.sub(_replace_wrap, tagged)
+    return re.sub(r"[ \t]*\n+[ \t]*", " ", resolved).strip()
 
 
 def _count_corpus_usage(blocks: list[dict[str, Any]]) -> tuple[Counter[str], Counter[str]]:

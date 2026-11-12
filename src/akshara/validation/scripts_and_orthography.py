@@ -44,6 +44,7 @@ TRANSLITERATION_LATIN = frozenset(
 ALLOWED_COMBINING = frozenset(
     "\u0300\u0301\u0302\u0303"
     "\u0304\u0306\u0307\u0308\u030C\u0310"
+    "\u0313\u0314\u0342\u0345"
     "\u0323\u0324\u0325\u0327\u0328\u032E\u0331\u0332"
     "\u035E\u035F\u0360\u0361"
 )
@@ -62,6 +63,8 @@ LOOKALIKE_TARGETS: dict[str, str] = {
     "ě": "ĕ",
     "ı": "i",
     "ǝ": "ə",
+    "ḿ": "ṁ",
+    "Ḿ": "Ṁ",
 }
 
 _WORD_RE = re.compile(r"[^\W\d_]{4,}")
@@ -87,10 +90,15 @@ def validate_scripts_and_orthography(
             if msg in seen_msgs:
                 continue
             seen_msgs.add(msg)
+            is_hard_corruption = (
+                "U+FFFD" in msg
+                or "Private Use Area" in msg
+                or "Control character" in msg
+            )
             items.append(
                 ReviewItem(
                     page_number=pnum,
-                    severity="review",
+                    severity="critical" if is_hard_corruption else "review",
                     category="script_anomaly",
                     message=msg,
                     expected_action="Compare glyph against source scan.",
@@ -114,6 +122,7 @@ def validate_scripts_and_orthography(
             )
 
     items.extend(_validate_indic_script_consistency(blocks))
+    items.extend(_validate_latin_homoglyphs(blocks))
     items.extend(detect_intra_book_orthographic_drift(blocks))
     return items
 
@@ -125,7 +134,7 @@ def detect_intra_book_orthographic_drift(blocks: list[dict[str, Any]]) -> list[R
     locations: dict[tuple[str, str], list[tuple[int, str]]] = defaultdict(list)
 
     for blk in blocks:
-        if blk.get("type") in {"scanner_residue", "noise", "running_header", "folio"}:
+        if blk.get("type") in {"scanner_residue", "noise", "running_header", "folio", "illustration"}:
             continue
         pnum = int(blk["page_number"])
         bid = str(blk["block_id"])
@@ -207,8 +216,16 @@ def _scan_codepoints(text: str, declared: frozenset[str]):
             prev = " "
             continue
         code = ord(ch)
-        if code < 32 or code == 127:
+        if code < 32 or code == 127 or 0x0080 <= code <= 0x009F:
             yield f"Control character U+{code:04X} in block text."
+            prev = ch
+            continue
+        if code == 0xFFFD:
+            yield "Unicode replacement character U+FFFD (mojibake/decoding loss) in block text."
+            prev = ch
+            continue
+        if (0xE000 <= code <= 0xF8FF) or (0xF0000 <= code <= 0x10FFFF):
+            yield f"Private Use Area codepoint U+{code:04X} (unmapped legacy font glyph)."
             prev = ch
             continue
         if ch.isascii() or ch.isspace():
@@ -219,7 +236,7 @@ def _scan_codepoints(text: str, declared: frozenset[str]):
         if decl and not decl.isdisjoint(declared):
             prev = ch
             continue
-        if ch in SUSPICIOUS_LATIN_CODEPOINTS or decl:
+        if ch in SUSPICIOUS_LATIN_CODEPOINTS or decl or script_of_codepoint(code) == "cyrillic":
             hint = f" (likely meant {LOOKALIKE_TARGETS[ch]!r})" if ch in LOOKALIKE_TARGETS else ""
             yield f"Suspicious codepoint U+{code:04X} {name}{hint}."
             prev = ch
@@ -311,4 +328,57 @@ def _validate_indic_script_consistency(blocks: list[dict[str, Any]]) -> list[Rev
                     )
                 )
                 break
+    return items
+
+
+def _validate_latin_homoglyphs(blocks: list[dict[str, Any]]) -> list[ReviewItem]:
+    """Flag single tokens mixing Latin characters with Greek/Cyrillic homoglyphs,
+    plus isolated `ḿ` vs `ṁ` anusvara OCR slips in volumes that consistently use `ṁ`.
+    """
+    items: list[ReviewItem] = []
+    overdot_m_count = 0
+    acute_m_occurrences: list[tuple[int, str, str]] = []
+    for blk in blocks:
+        if blk.get("type") in {"scanner_residue", "noise"}:
+            continue
+        pnum = int(blk["page_number"])
+        bid = str(blk["block_id"])
+        txt = nfc_text(str(blk.get("plain_text") or ""))
+        overdot_m_count += txt.count("ṁ") + txt.count("Ṁ")
+        for token in _WORD_RE.findall(txt):
+            if "ḿ" in token or "Ḿ" in token:
+                acute_m_occurrences.append((pnum, bid, token))
+            scripts = {script_of_codepoint(ord(ch)) for ch in token if ch.isalpha()}
+            scripts.discard(None)
+            if "latin" in scripts and len(scripts) > 1:
+                items.append(
+                    ReviewItem(
+                        page_number=pnum,
+                        severity="review",
+                        category="script_anomaly",
+                        message=f"Token {token!r} mixes Latin with {', '.join(sorted(scripts - {'latin'}))} script(s).",
+                        expected_action="Inspect scan for cross-script OCR homoglyph substitution.",
+                        validator="script_validator",
+                        block_id=bid,
+                    )
+                )
+                break
+    # Fleet's 19th-c. notation uses `ḿ` consistently, whereas modern IAST uses `ṁ`; if a volume has >= 8 `ṁ`
+    # and only 1–2 isolated `ḿ` tokens (classic OCR misread of overdot `ṁ` as acute `ḿ`), flag for scan check!
+    if overdot_m_count >= 8 and 1 <= len(acute_m_occurrences) <= 2:
+        for pnum, bid, tok in acute_m_occurrences:
+            items.append(
+                ReviewItem(
+                    page_number=pnum,
+                    severity="review",
+                    category="orthographic_diacritic_drift",
+                    message=(
+                        f"Token {tok!r} uses acute 'ḿ' in a volume with {overdot_m_count} overdot 'ṁ' occurrences "
+                        "(likely OCR confusion for anusvara 'ṁ')."
+                    ),
+                    expected_action="Verify on scan whether glyph is overdot 'ṁ' or Fleet's acute 'ḿ'.",
+                    validator="orthographic_drift",
+                    block_id=bid,
+                )
+            )
     return items

@@ -10,8 +10,8 @@ Inspect the supplied historical book scan leaf carefully and emit a single JSON 
   - Do **not** include running header words in `printed_folio` (if the top line reads `"FAMINES IN INDIA.   45"`, emit a `running_header` block for `"FAMINES IN INDIA."`, a `folio` block for `"45"`, and set `"printed_folio": "45"`).
   - Do **not** mistake octavo binder signatures at the bottom margin (`b`, `B`, `G`, `H`, `2B`) for `printed_folio`.
 - `page_orientation`:
-  - `"upright"` when the main text or table reads normally left-to-right.
-  - `"rotated_cw_90"` or `"rotated_ccw_90"` if a broadside table is printed sideways on the leaf, `"upside_down"` if inverted.
+  - `"upright"` when the main text, plate, or table reads normally left-to-right.
+  - `"rotated_cw_90"` (printed rotated 90° clockwise: lines read top-to-bottom) or `"rotated_ccw_90"` (printed rotated 90° counter-clockwise: lines read bottom-to-top) if a broadside table, map, or plate is printed sideways on the leaf; `"upside_down"` if inverted.
 - `warning_codes`:
   - Include only applicable flags from: `"blank_page"`, `"tissue_guard"`, `"illegible_region"`, `"clipped_margin"`, `"dense_apparatus"`, `"sideways_table"`, `"multi_column"`, `"handwritten_annotation"`.
 

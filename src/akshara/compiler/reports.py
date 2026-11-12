@@ -93,6 +93,20 @@ def _collect_verification_context(
 
     run_summary = _load_optional_json(run_dir / "run_summary.json") or {}
     cost_ledger = _load_optional_json(run_dir / "cost_ledger.json") or {}
+    if not cost_ledger.get("entries") and (run_dir / "cost_ledger.jsonl").is_file():
+        jsonl_entries: list[dict[str, Any]] = []
+        for raw_ln in (run_dir / "cost_ledger.jsonl").read_text(encoding="utf-8", errors="replace").splitlines():
+            raw_ln = raw_ln.strip()
+            if raw_ln:
+                try:
+                    jsonl_entries.append(json.loads(raw_ln))
+                except Exception:
+                    continue
+        if jsonl_entries:
+            cost_ledger = {
+                "entries": jsonl_entries,
+                "total_spent_usd": round(sum(float(e.get("cost_usd") or 0.0) for e in jsonl_entries), 6),
+            }
     line_wraps = _load_optional_json(run_dir / "ir" / "line_wraps.json") or {}
     witness_diffs_raw = _load_optional_json(run_dir / "evidence" / "witness_numeric_diffs.json") or {}
     adjud_raw = _load_optional_json(run_dir / "evidence" / "pro_table_adjudications.json") or {}
@@ -419,15 +433,31 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
         "table_total_mismatch": "statistical table columns whose printed total disagrees with the sum of extracted cells above",
         "table_blind_total_disagreement": "table total rows where the isolated 450-DPI strip check differed from full-page reading",
         "table_suspect_ocr_digit": "table cells containing possible digit/letter lookalikes (`1`/`I`, `0`/`o`)",
+        "table_ragged_columns": "tables where one or more rows have inconsistent column width relative to the header",
         "footnote_marker_mismatch": "pages where a footnote marker and note body could not be paired automatically",
         "unlabelled_footnote": "footnote blocks without an explicit printed marker",
-        "orthographic_diacritic_drift": "proper nouns whose diacritics vary across pages",
+        "orthographic_diacritic_drift": "proper nouns or transliterated terms whose diacritics vary across pages",
+        "orthographic_compositor_variant": "attested compositor spelling variants preserved diplomatically from the scan",
         "unclear_ink_span": "faded or blotted `<unclear>` passages awaiting human scan inspection",
         "column_reading_order_zigzag": "multi-column pages flagged for reading-order verification",
+        "suspected_text_omission": "pages where extracted text is significantly shorter than the PDF embedded OCR witness",
+        "overlong_heading": "long multi-sentence heading blocks normalized or flagged for structural review",
+        "compiled_edition_defect": "compiled artifact integrity warnings caught by post-compile verification",
         "fail_closed_page": "pages unavailable in machine transcription that require direct scan transcription",
     }
 
     applied_corr = int(ctx["corr_report"].get("applied", ctx["corr_report"].get("applied_count", 0)))
+    human_ver_cnt = int(ctx["readiness"].get("human_verified_page_count", 0))
+    scan_aud_cnt = int(ctx["readiness"].get("scan_audited_page_count", 0))
+    proofing_summary = (
+        f"{applied_corr} replayed correction(s); "
+        f"{human_ver_cnt} of {len(ctx['extracted_pages'])} content leaves human-verified"
+        + (
+            f" ({scan_aud_cnt} leaves machine/VLM scan-audited; awaiting independent human P1+P2 sign-off for Source-Certified tier)."
+            if scan_aud_cnt > human_ver_cnt
+            else "."
+        )
+    )
     md_out = [
         f"# A Note On This Edition — *{book.title}*",
         "",
@@ -468,8 +498,7 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
             "## 3. Transcription Provenance & Remaining Open Checks",
             "",
             f"- **Models**: {models_desc}.",
-            f"- **Human Proofing**: {applied_corr} replayed correction(s); "
-            f"{ctx['readiness'].get('human_verified_page_count', 0)} of {len(ctx['extracted_pages'])} content leaves human-verified.",
+            f"- **Human Proofing**: {proofing_summary}",
             "",
         ]
     )

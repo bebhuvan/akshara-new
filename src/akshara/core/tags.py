@@ -53,6 +53,14 @@ _SMALL_CAPS_SPAN_RE = re.compile(
     r"<span\b[^>]*(?:small[-_ ]?caps|\bsc\b)[^>]*>([\s\S]*?)</span>", re.IGNORECASE
 )
 _BARE_SPAN_TAG_RE = re.compile(r"</?span(?:\s[^>]*)?>", re.IGNORECASE)
+_SPELLED_FRAC_TAG_RE = re.compile(
+    r"<(?:one|two|three|four|five|six|seven|eight|nine|ten)[a-z-]*>\s*(\d+)\s*([/\u2044\u2215])\s*(\d+)\s*</[a-z-]+>",
+    re.IGNORECASE,
+)
+_MIXED_FRAC_TIGHT_RE = re.compile(
+    r"(\d)<sup\b[^>]*>\s*(\d+)\s*</sup\s*>(?=\s*[/\u2044\u2215]\s*(?:<sub\b|[₀-₉0-9]))",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -78,6 +86,8 @@ def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
         source = _HTML_BR_RE.sub("\n", source)
         source = _SMALL_CAPS_SPAN_RE.sub(r"<sc>\1</sc>", source)
         source = _BARE_SPAN_TAG_RE.sub("", source)
+        source = _SPELLED_FRAC_TAG_RE.sub(r"<sup>\1</sup>\2<sub>\3</sub>", source)
+        source = _MIXED_FRAC_TIGHT_RE.sub(r"\1 <sup>\2</sup>", source)
     plain_parts: list[str] = []
     open_stack: list[tuple[str, int]] = []
     spans: list[StyleSpan] = []
@@ -297,3 +307,44 @@ def extract_inline_markers(tagged_text: str) -> list[str]:
                 continue
             markers.append(cleaned)
     return markers
+
+
+def strip_footnote_callouts_plain(tagged_text: str) -> str:
+    """Return plain_text with inline `<sup>` footnote callouts stripped cleanly so numbers
+    like `4,520<sup>1</sup>` become `4,520` instead of fusing into `4,5201`, while preserving
+    vulgar fraction numerators (`<sup>1</sup>/<sub>16</sub>`) and ordinals (`2<sup>nd</sup>`).
+    """
+    _, plain_text, spans = parse_tagged_text(tagged_text)
+    if not spans:
+        return plain_text
+
+    drop_ranges: list[tuple[int, int]] = []
+    for span in spans:
+        if span.style != "superscript":
+            continue
+        cleaned = span.text.strip().strip("()[]")
+        if not cleaned:
+            continue
+        after = plain_text[span.end :].lstrip(" ")
+        if after.startswith(("/", "\u2044", "\u2215")):
+            continue
+        before = plain_text[: span.start]
+        if cleaned.lower() in {"st", "nd", "rd", "th", "d"} and before and before[-1].isdigit():
+            continue
+        drop_ranges.append((span.start, span.end))
+
+    if not drop_ranges:
+        return plain_text
+
+    out: list[str] = []
+    cursor = 0
+    for start, end in sorted(drop_ranges):
+        if start > cursor:
+            out.append(plain_text[cursor:start])
+        # Preserve word separation if callout sat directly between two word/digit characters
+        if start > 0 and end < len(plain_text) and plain_text[start - 1].isalnum() and plain_text[end].isalnum():
+            out.append(" ")
+        cursor = max(cursor, end)
+    if cursor < len(plain_text):
+        out.append(plain_text[cursor:])
+    return re.sub(r"[ \t]{2,}", " ", "".join(out)).strip()

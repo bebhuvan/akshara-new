@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from akshara.core.tags import strip_footnote_callouts_plain
 from akshara.extraction.normalize import upgrade_colonial_table_blocks
 from akshara.validation import ReviewItem
 
@@ -22,8 +23,16 @@ _EMPTY_CELL_RE = re.compile(r"^[\s.–—\-…*†‡§‖¶]*$")
 _STRIP_DECOR_RE = re.compile(r"[\s,£$₹*†‡§‖¶]|(?:^|\s)(?:Rs|rs|Re)\.?")
 _SEPARATE_NUMBERS_RE = re.compile(r"\d\s+\d")
 _NUMBER_RE = re.compile(r"^-?\d+(?:\.\d+)?$")
-# Single-cell compound currency e.g. "Rs. 12-8-6" or "£ 4 12 6"
-_COMPOUND_TRIPLET_RE = re.compile(r"^\s*(?:(Rs\.?|£)\s*)?(\d+)\s*[-/\s]\s*(\d{1,2})\s*[-/\s]\s*(\d{1,2})\s*$", re.IGNORECASE)
+# Single-cell compound currency e.g. "Rs. 12-8-6", "12/8/6", or "£ 4 12 6" (matching separator style)
+_COMPOUND_TRIPLET_RE = re.compile(
+    r"^\s*(?:(Rs\.?|£)\s*)?(\d+)\s*(-|/|\s+)\s*(\d{1,2})\s*\3\s*(\d{1,2})\s*$",
+    re.IGNORECASE,
+)
+_ANNAS_PIES_PAIR_RE = re.compile(r"^\s*(\d{1,2})\s*(?:-|/|\s+)\s*(\d{1,2})\s*$")
+_ASCII_FRACTION_RE = re.compile(
+    r"^\s*(?:(?:Rs\.?|£)\s*)?(?:(-?\d[\d,]*)\s+)?(\d{1,2})\s*[/\u2044\u2215]\s*(\d{1,2})\s*$",
+    re.IGNORECASE,
+)
 
 _VULGAR_FRACTIONS: dict[str, float] = {
     "¼": 0.25,
@@ -313,20 +322,101 @@ def group_table_blocks(blocks: list[dict[str, Any]]) -> list[list[dict[str, Any]
     return groups
 
 
+def _clean_cell_plain_text(cell: dict[str, Any]) -> str:
+    raw_tagged = str(cell.get("tagged_text") or cell.get("text") or "")
+    if "<sup" in raw_tagged.lower() or "<sub" in raw_tagged.lower():
+        return strip_footnote_callouts_plain(raw_tagged).strip()
+    raw_plain = str(cell.get("plain_text") if "plain_text" in cell else cell.get("text") or "")
+    return strip_footnote_callouts_plain(raw_plain).strip()
+
+
 def expand_row_cells(block: dict[str, Any]) -> list[str]:
     """Expand structured 2D `cells` respecting `colspan`, or fall back to pipe-split text."""
     cells = block.get("cells")
     if isinstance(cells, list) and cells:
         expanded: list[str] = []
         for c in cells:
-            txt = str(c.get("plain_text") if "plain_text" in c else c.get("text") or "").strip()
+            txt = _clean_cell_plain_text(c)
             span = max(1, int(c.get("colspan") or 1))
             expanded.append(txt)
             for _ in range(span - 1):
                 expanded.append("")
         return expanded
-    raw = str(block.get("plain_text") or block.get("text") or "")
+    raw_tagged = str(block.get("tagged_text") or "")
+    if "<sup" in raw_tagged.lower():
+        raw = strip_footnote_callouts_plain(raw_tagged)
+    else:
+        raw = str(block.get("plain_text") or block.get("text") or "")
     return [seg.strip() for seg in raw.split("|")] if "|" in raw else [raw.strip()]
+
+
+def expand_table_grid_2d(
+    rows: list[dict[str, Any]],
+    *,
+    target_width: int | None = None,
+    repeat_colspan_text: bool = False,
+    repeat_rowspan_text: bool = False,
+) -> tuple[list[list[str]], list[int], int]:
+    """Expand a sequence of table row dicts into a rectangular 2D string grid,
+    honoring both `colspan` and `rowspan` reservations across rows.
+
+    Returns `(rectangular_grid, logical_row_widths, final_width)`.
+    """
+    active_spans: dict[int, tuple[int, str]] = {}
+    raw_grid: list[list[str]] = []
+    logical_widths: list[int] = []
+
+    def _consume_active(row_out: list[str], col: int) -> int:
+        while col in active_spans:
+            rem, carried = active_spans[col]
+            row_out.append(carried if repeat_rowspan_text else "")
+            if rem <= 1:
+                del active_spans[col]
+            else:
+                active_spans[col] = (rem - 1, carried)
+            col += 1
+        return col
+
+    for row in rows:
+        row_out: list[str] = []
+        col = _consume_active(row_out, 0)
+        cells = row.get("cells")
+        if isinstance(cells, list) and cells:
+            for c in cells:
+                col = _consume_active(row_out, col)
+                txt = _clean_cell_plain_text(c)
+                cspan = max(1, int(c.get("colspan") or 1))
+                rspan = max(1, int(c.get("rowspan") or 1))
+                for offset in range(cspan):
+                    col = _consume_active(row_out, col)
+                    cell_val = txt if (offset == 0 or repeat_colspan_text) else ""
+                    row_out.append(cell_val)
+                    if rspan > 1:
+                        active_spans[col] = (rspan - 1, txt if (offset == 0 or repeat_colspan_text) else "")
+                    col += 1
+        else:
+            for seg in expand_row_cells(row):
+                col = _consume_active(row_out, col)
+                row_out.append(seg)
+                col += 1
+
+        max_span_col = max(active_spans.keys(), default=-1)
+        while col <= max_span_col:
+            if col in active_spans:
+                col = _consume_active(row_out, col)
+            else:
+                row_out.append("")
+                col += 1
+
+        raw_grid.append(row_out)
+        logical_widths.append(len(row_out))
+
+    final_w = max([target_width or 0, *(len(r) for r in raw_grid)])
+    rect_grid = [
+        (r + [""] * (final_w - len(r))) if len(r) < final_w else r[:final_w]
+        for r in raw_grid
+    ]
+    return rect_grid, logical_widths, final_w
 
 
 def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | None:
@@ -346,16 +436,34 @@ def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | No
                 return float(sum(v for v in line_vals if v is not None))
             return None
 
-    # Check compound triplet e.g. "Rs. 12-8-6" or "4 12 6"
+    # Check ASCII proper/mixed vulgar fractions e.g. "1/2", "2 1/2", "72 1/2", "123 3/7"
+    m_frac = _ASCII_FRACTION_RE.match(text)
+    if m_frac:
+        whole_s, num_s, den_s = m_frac.groups()
+        num_i, den_i = int(num_s), int(den_s)
+        if 0 < num_i < den_i <= 64:
+            whole_v = float(whole_s.replace(",", "")) if whole_s else 0.0
+            f_val = num_i / float(den_i)
+            return whole_v - f_val if whole_v < 0 else whole_v + f_val
+
+    if currency_hint == "annas_pies":
+        m_ap = _ANNAS_PIES_PAIR_RE.match(text)
+        if m_ap:
+            annas_i, pies_i = int(m_ap.group(1)), int(m_ap.group(2))
+            if annas_i < 16 and pies_i < 12:
+                return (annas_i / 16.0) + (pies_i / 192.0)
+
+    # Check compound triplet e.g. "Rs. 12-8-6" or "4 12 6" (only when explicit currency symbol or currency column)
     m_trip = _COMPOUND_TRIPLET_RE.match(text)
     if m_trip:
-        symbol, major_s, mid_s, minor_s = m_trip.groups()
-        major, mid, minor = int(major_s), int(mid_s), int(minor_s)
-        is_sterling = (symbol and "£" in symbol) or currency_hint == "GBP"
-        if is_sterling and mid < 20 and minor < 12:
-            return major + (mid / 20.0) + (minor / 240.0)
-        if not is_sterling and mid < 16 and minor < 12:
-            return major + (mid / 16.0) + (minor / 192.0)
+        symbol, major_s, _sep, mid_s, minor_s = m_trip.groups()
+        if symbol or currency_hint in {"Rs", "GBP"}:
+            major, mid, minor = int(major_s), int(mid_s), int(minor_s)
+            is_sterling = bool(symbol and "£" in symbol) or currency_hint == "GBP"
+            if is_sterling and mid < 20 and minor < 12:
+                return major + (mid / 20.0) + (minor / 240.0)
+            if not is_sterling and mid < 16 and minor < 12:
+                return major + (mid / 16.0) + (minor / 192.0)
 
     frac_bonus = 0.0
     for ch, val in _VULGAR_FRACTIONS.items():
@@ -393,23 +501,122 @@ def _try_ocr_digit_repair(cell: str) -> tuple[str, float] | None:
     return repaired, parsed
 
 
+_SPACER_DOTS_ONLY_RE = re.compile(r"^[\s.…·]*$")
+_DITTO_CELL_ONLY_RE = re.compile(r'^(?:[„"”\'\u201c\u201d\u201e]{1,2}|do\.?)$', re.IGNORECASE)
+
+
+def _normalize_group_spacer_and_ditto_cells(group: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Mirror `BookAST`'s leader-dot spacer stripping (`1853 | ... | 366,687 lbs.`) and split-ditto
+    coalescing (`5 | ”` -> `5 ”`) so validator geometry matches compiled table columns.
+    """
+    hrows = [b for b in group if b.get("table_role") in {"header", "subheader"}]
+    brows = [b for b in group if b.get("table_role") not in {"header", "subheader"}]
+    if not hrows or not brows:
+        return group
+    h_width = max(len(expand_row_cells(r)) for r in hrows)
+    b_width = max(len(expand_row_cells(r)) for r in brows)
+    if h_width < 2 or b_width <= h_width:
+        return group
+
+    drop_col1 = all(
+        isinstance(r.get("cells"), list)
+        and len(r["cells"]) > h_width
+        and int(r["cells"][1].get("colspan") or 1) == 1
+        and bool(_SPACER_DOTS_ONLY_RE.match(_clean_cell_plain_text(r["cells"][1])))
+        and any(not _SPACER_DOTS_ONLY_RE.match(_clean_cell_plain_text(c)) for c in r["cells"][2:])
+        for r in brows
+    )
+
+    out: list[dict[str, Any]] = []
+    for r in group:
+        if r.get("table_role") in {"header", "subheader"} or not isinstance(r.get("cells"), list):
+            out.append(r)
+            continue
+        cells = list(r["cells"])
+        if drop_col1 and len(cells) > h_width:
+            cells = [cells[0], *cells[2:]]
+        while len(cells) > h_width and len(cells) >= 2:
+            merged_any = False
+            for idx in range(len(cells) - 1, 0, -1):
+                c_prev, c_cur = cells[idx - 1], cells[idx]
+                cur_plain = _clean_cell_plain_text(c_cur)
+                prev_plain = _clean_cell_plain_text(c_prev)
+                if (
+                    int(c_prev.get("colspan") or 1) == 1
+                    and int(c_cur.get("colspan") or 1) == 1
+                    and _DITTO_CELL_ONLY_RE.match(cur_plain)
+                    and prev_plain
+                    and not _SPACER_DOTS_ONLY_RE.match(prev_plain)
+                ):
+                    new_text = f"{str(c_prev.get('text') or prev_plain).strip()} {str(c_cur.get('text') or cur_plain).strip()}".strip()
+                    new_plain = f"{prev_plain} {cur_plain}".strip()
+                    cells[idx - 1 : idx + 1] = [{**c_prev, "text": new_text, "plain_text": new_plain}]
+                    merged_any = True
+                    break
+            if not merged_any:
+                break
+        out.append({**r, "cells": cells})
+    return out
+
+
 def _validate_table_group(group: list[dict[str, Any]]) -> list[ReviewItem]:
-    header_rows = [expand_row_cells(b) for b in group if b.get("table_role") in {"header", "subheader"}]
-    non_headers = [(b, expand_row_cells(b)) for b in group if b.get("table_role") not in {"header", "subheader"}]
+    items: list[ReviewItem] = []
+    group = _normalize_group_spacer_and_ditto_cells(group)
+    hdr_blocks = [b for b in group if b.get("table_role") in {"header", "subheader"}]
+    body_blocks = [b for b in group if b.get("table_role") not in {"header", "subheader"}]
+
+    # Check logical 2D geometry (`rowspan` + `colspan`) even when a table has no `Total` row!
+    if len(group) >= 2:
+        hdr_grid, hdr_widths, hdr_w = expand_table_grid_2d(hdr_blocks, repeat_colspan_text=False) if hdr_blocks else ([], [], 0)
+        body_grid, body_widths, body_w = expand_table_grid_2d(body_blocks) if body_blocks else ([], [], 0)
+        multi_col_body_widths = [w for w in body_widths if w >= 2]
+        modal_body_w = max(set(multi_col_body_widths), key=multi_col_body_widths.count) if multi_col_body_widths else 0
+        if modal_body_w >= 2:
+            bad_body = [
+                (body_blocks[i], w)
+                for i, w in enumerate(body_widths)
+                if w >= 2 and w != modal_body_w
+            ]
+            bad_hdr = [
+                (hdr_blocks[i], w)
+                for i, w in enumerate(hdr_widths)
+                if w >= 2 and w > modal_body_w
+            ]
+            if bad_hdr or bad_body:
+                culprit_blk, culprit_w = (bad_hdr[0] if bad_hdr else bad_body[0])
+                items.append(
+                    ReviewItem(
+                        page_number=int(culprit_blk["page_number"]),
+                        severity="review",
+                        category="table_ragged_columns",
+                        message=(
+                            f"Table row {culprit_blk['block_id']} expands to {culprit_w} columns vs. "
+                            f"table body width {modal_body_w} (even after accounting for colspan/rowspan)."
+                        ),
+                        expected_action="Align header/body cell spans on scan so columns do not shift.",
+                        validator="table_geometry",
+                        block_id=str(culprit_blk["block_id"]),
+                    )
+                )
+
+    target_w = max(
+        [len(expand_row_cells(b)) for b in body_blocks] + [len(expand_row_cells(b)) for b in hdr_blocks] + [0]
+    )
+    header_rows = expand_table_grid_2d(hdr_blocks, target_width=target_w)[0] if hdr_blocks else []
+    expanded_body = expand_table_grid_2d(body_blocks, target_width=target_w)[0] if body_blocks else []
+    non_headers = list(zip(body_blocks, expanded_body))
     totals_idx = _find_totals_index(non_headers)
     if totals_idx is None:
-        return []
+        return items
 
     totals_block, totals_cells = non_headers[totals_idx]
     data_pairs = non_headers[:totals_idx]
     if len(data_pairs) < MIN_DATA_ROWS:
-        return []
+        return items
 
     width = len(totals_cells)
     if any(len(cells) != width for _, cells in data_pairs):
-        return []
-
-    items: list[ReviewItem] = []
+        return items
 
     # 1. Detect adjacent 3-column pre-decimal currency triplets ([Rs., a., p.] or [£, s., d.])
     triplet_cols = _detect_currency_subcolumns(header_rows, width)

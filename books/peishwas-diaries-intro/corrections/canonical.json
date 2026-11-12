@@ -1,0 +1,116 @@
+{
+  "version": "correction-v2",
+  "book_id": "peishwas-diaries-intro",
+  "corrections": [
+    {
+      "correction_id": "surg-surgical-verify-v1-p0006-b0003",
+      "page_number": 6,
+      "block_id_hint": "p0006-b0003",
+      "anchor_text": "In all these respects, these State Diaries, kept by responsible officers in the Peishwa's Dafter, are simply invaluable, and, though they have their own defects",
+      "op": "set_text",
+      "replacement_tagged_text": "In all these respects, these State Diaries, kept by responsible officers in the Peishwa's Daftar, are simply invaluable, and, though they have their own defects, in the absence of better materials, they shed a flood of light upon the real movements and the hopes and fears, the strength and weakness of the people for over a century, and for purposes of instruction and guidance, they far outweigh in value the narratives of wars and conquests, dynastic changes, and revolutions, which take up so much space in our ordinary histories.",
+      "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
+      "note": "450-DPI surgical crop confirmed printed ink (Dafter -> Daftar).",
+      "created_at": "2026-11-12T01:56:03.622564+00:00"
+    },
+    {
+      "correction_id": "surg-surgical-verify-v1-p0036-b0003",
+      "page_number": 36,
+      "block_id_hint": "p0036-b0003",
+      "anchor_text": "A lizard having fallen on the body of the idol at Pandharpur, a great penance was ordered in which Brahmins took part. The sale of cows to butchers was strictly",
+      "op": "set_text",
+      "replacement_tagged_text": "A lizard having fallen on the body of the idol at Pandharpur, a great penance was ordered in which Brahmins took part. The sale of cows to butchers was strictly prohibited throughout the country. Some Mahomedans, who were guilty of breaking the law, were severely punished, and a Brahmin, who cut off the tail of a cow, was sent to prison. The revival of the old Yajnas, or great sacrifices, lasting over many days and weeks, was encouraged as being conducive to the prosperity of the State, and several large sacrifices were so patronized by the Government by the supply of all the necessary articles in cash and kind, costing several thousands of rupees. Shrines and temples multiplied in and about Poona, and the last portion of the Selections gives a list of some 250 temples, which were of sufficient importance to receive State-help in 1810-1811. The relative popularity of the several deities will appear from the analysis which shows that there were 52",
+      "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
+      "note": "450-DPI surgical crop confirmed printed ink (Yajuas -> Yajnas).",
+      "created_at": "2026-11-12T01:56:03.622564+00:00"
+    },
+    {
+      "correction_id": "dipl-ranade-p0005-b0006-accession-stamp",
+      "page_number": 5,
+      "block_id_hint": "p0005-b0006",
+      "anchor_text": "431",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "diplomatic-scan-certifier",
+      "note": "500-DPI scan confirms bottom '431' is a UC Library rubber accession stamp on unnumbered folio 1.",
+      "created_at": "2026-11-12T01:59:00.189948+00:00"
+    },
+    {
+      "correction_id": "dipl-ranade-p0016-b0002-ibrahimkhan",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0002",
+      "anchor_text": "The weakness of this new addition to the Military force consisted in the fact that, unlike the Mavales or the Shilledars, who each owned his plot of land and se",
+      "op": "set_text",
+      "replacement_tagged_text": "The weakness of this new addition to the Military force consisted in the fact that, unlike the Mavales or the Shilledars, who each owned his plot of land and served the State, not as mercenaries, but as militia, the Gardis were mercenaries, pure and simple, made up of foreign recruits of different nationalities, who had to be paid fixed salaries all the year round, and only owed loyalty to the Commanders who paid them their wages. There was no national element in this new force. The first Maratha Gardis, employed by Sadashiva Rao Bhau, were composed of disbanded battalions of the French native army, led by the famous Ibrahimkhan Gardi. So great was Bhau's confidence in him that he, at Panipat, set at nought the wise counsels of the great Maratha leaders, who opposed the plan of entrenching themselves before the enemy and risking a pitched battle with the Afgans. The calamitous result of this over-confindence did not deter the Maratha Commanders from valuing highly the superior advantages of trained battalions disciplined in the European ways of war. Within ten years of the defeat at Panipat, the Gardis, strengthened by this time by recruits from Arabs, Siddis or Abyssinians, Sheikhs, and other foreigners, were enlisted in large numbers at rates of pay often nearly equal to what was paid to the Shilledar Cavalry for horse and man. The mercenary character of these men exhibited itself in the cruel death of Narayanrao Peishwa at their hands, and there was, for a time, a reaction against their employment. The advantages were, however, so obvious that the old scruple soon vanished away, and in the new armies, created by Mahadaji Scindia in Hindustan, trained battalions of foreign mercenaries, officered by Europeans, out-numbered the old Cavalry, which was permitted to occupy only a secondary place. The success, which attended this effort, induced Holkar, Gaikwad, Bhosle, and lastly the Peishwas themselves, to engage foreign mercenaries and to rely chiefly on their support. Arabs, Gosawies, Sheikhs, and Portuguese battalions were thus formed, and Bajirao II himself engaged two battalions, officered by English adventurers, towards the close of the century. Even the Hill-forts, which had",
+      "reviewer": "diplomatic-scan-certifier",
+      "note": "500-DPI scan confirms soft end-of-line break across right margin ('Ibrahim-\\nkhan Gardi'); authentic 'Afgans', 'over-confindence', and 'Gosawies' preserved verbatim.",
+      "created_at": "2026-11-12T01:59:00.189948+00:00"
+    },
+    {
+      "correction_id": "dipl-ranade-p0022-b0006-gangathadi",
+      "page_number": 22,
+      "block_id_hint": "p0022-b0006",
+      "anchor_text": "or Mamalat divisions, or Taluka divisions as we now call them. These Subhas were (1) Khandesh, 30 Parganas, including Baglan. (2) Nemad Prant, Handa-5, (3) Poon",
+      "op": "set_text",
+      "replacement_tagged_text": "or Mamalat divisions, or Taluka divisions as we now call them. These Subhas were (1) Khandesh, 30 Parganas, including Baglan. (2) Nemad Prant, Handa-5, (3) Poona and Nagar-18, (4) Konkan-15, (5) Gangathadi, includingthe Nasik District-25; (6) Gujarath Prant-20, (7) Carnatic, (8) Satara with Wai and Karad, (9 & 10) the Customs Subhas, Poona and Junnar, and Kalyan and Bhiwandi, and (11 and 12) the two Armar Subhas, Vijayadurga and Bassein.",
+      "reviewer": "diplomatic-scan-certifier",
+      "note": "500-DPI scan confirms soft end-of-line break across right margin ('Ganga-\\nthadi'); authentic unspaced 'includingthe' preserved verbatim.",
+      "created_at": "2026-11-12T01:59:00.189948+00:00"
+    },
+    {
+      "correction_id": "dipl-ranade-p0024-b0006-shoptax",
+      "page_number": 24,
+      "block_id_hint": "p0024-b0006",
+      "anchor_text": "Besides the land tax, a number of other cesses were levied, chief among them being the house-tax, and shoptax, called the ‘Mohturfa.’ In the Konkan Districts, t",
+      "op": "set_text",
+      "replacement_tagged_text": "Besides the land tax, a number of other cesses were levied, chief among them being the house-tax, and shop-tax, called the ‘Mohturfa.’ In the Konkan Districts, tobaco imports were taxed at the Revadanda and",
+      "reviewer": "diplomatic-scan-certifier",
+      "note": "500-DPI scan confirms hyphenated fiscal compound ('house-tax, and shop-\\ntax') across line wrap; authentic 'tobaco' preserved verbatim.",
+      "created_at": "2026-11-12T01:59:00.189948+00:00"
+    },
+    {
+      "correction_id": "dipl-ranade-p0032-b0006-maintenance-allowances",
+      "page_number": 32,
+      "block_id_hint": "p0032-b0006",
+      "anchor_text": "The State was more liberal in the rewards it gave in the case of soldiers who lost their lievs on the battle-field. Hundreds of such instances are mentioned in ",
+      "op": "set_text",
+      "replacement_tagged_text": "The State was more liberal in the rewards it gave in the case of soldiers who lost their lievs on the battle-field. Hundreds of such instances are mentioned in the Selections, where the heirs of the deceased were rewarded with Inams, or maintenance-allowances were made to the widows and children, and in some cases, the office held by the father was conferred on the son. In making these awards, no distinction was made between Brahmins and Marathas, or Hindus",
+      "reviewer": "diplomatic-scan-certifier",
+      "note": "500-DPI scan confirms hyphenated compound ('maintenance-\\nallowances') across line wrap; authentic transposed slug 'lievs' preserved verbatim.",
+      "created_at": "2026-11-12T01:59:00.189948+00:00"
+    },
+    {
+      "correction_id": "dipl-ranade-p0037-b0002-vithoba",
+      "page_number": 37,
+      "block_id_hint": "p0037-b0002",
+      "anchor_text": "temples of Maruti, the attendant of Rama, while Rama himself had 18 places of worship. The temples dedicated to Vishnu were 9, to Vitho-ba 34, to Krishna as Bal",
+      "op": "set_text",
+      "replacement_tagged_text": "temples of Maruti, the attendant of Rama, while Rama himself had 18 places of worship. The temples dedicated to Vishnu were 9, to Vithoba 34, to Krishna as Balaji 12. Rama and Krishna incarnations had thus 73 places of worship. The most popular gods with the Brahmins were Mahadeo who had 40 temples, and Ganpati who had 36 temples. Judged by the number of temples, the worshippers of Shiva and Vishnu were thus nearly equal. The old aboriginal gods had in all 32 places of worship; the Devi had 10; Dattatraya had only one temple for his worship, and there were 8 places of Mahomedan Dargas held in veneration.",
+      "reviewer": "diplomatic-scan-certifier",
+      "note": "500-DPI scan and 450-DPI surgical VLM confirm soft syllable wrap ('Vitho-\\nba') of 'Vithoba'.",
+      "created_at": "2026-11-12T01:59:00.189948+00:00"
+    },
+    {
+      "correction_id": "dipl-ranade-p0037-b0003-bandgar",
+      "page_number": 37,
+      "block_id_hint": "p0037-b0003",
+      "anchor_text": "Too great a stress should not be placed upon the accounts given above of the popular beliefs and superstitions. They were in keeping with the general condition ",
+      "op": "set_text",
+      "replacement_tagged_text": "Too great a stress should not be placed upon the accounts given above of the popular beliefs and superstitions. They were in keeping with the general condition of the country all over India, and no man or body of men should be condemned for simply following the current of the time. The Peishwa's government deserves credit for the inculcation of better principles and a more liberal social code adopted by them, and to the principal items of reforms attempted by that Government, we may now fitly refer here with advantage. In those times of wars and troubles, there were frequent occasions when men had to forsake their ancestral faith under pressure, force, or fraud, and there are four well-attested instances in which the re-admission into their respective castes, both of Brahmins and Marathas, was not merely attempted, but successfully effected, with the consent of the caste, and with the permission of the State authorities. A Maratha, named Putaji Bandgar, who had been made a captive by the Moguls, and forcibly converted to Mahomedanism, rejoined the forces of Balâji Vihvanath, on their way back to Delhi, after staying with the Mahomedans for a year, and at his request, his readmission, with the consent of the caste, was sanctioned by Raja Shahu. A Konkanastha Brahmin, surnamed Raste, who had been kept a State prisoner by Haider in his armies, and had been suspected to have conformed to Mahomedan ways of living for his safety, was similarly admitted into caste with the approval of the Brahmins and",
+      "reviewer": "diplomatic-scan-certifier",
+      "note": "500-DPI scan confirms soft end-of-line break ('Putaji Band-\\ngar'); authentic hot-metal 'Balâji Vihvanath' preserved verbatim.",
+      "created_at": "2026-11-12T01:59:00.189948+00:00"
+    },
+    {
+      "correction_id": "dipl-ranade-p0042-b0002-caste",
+      "page_number": 42,
+      "block_id_hint": "p0042-b0002",
+      "anchor_text": "of cáste exclusiveness and sacerdotal pride soon began to manifest themselves, and to this was joined an utter incapacity to realize the claims of a higher civi",
+      "op": "set_text",
+      "replacement_tagged_text": "of caste exclusiveness and sacerdotal pride soon began to manifest themselves, and to this was joined an utter incapacity to realize the claims of a higher civilization, and to study the development of arts and sciences, and the advantages of a liberal social polity, and a purer religion. Our failure to realize this higher life brought on the final collapse long before any outside influences were brought to operate upon us. This seems to be the moral which the study of these papers is fitly calculated to teach the inquirer into our past history, and it will be well if all our writers and publicists would take that lesson to heart and profit by it.",
+      "reviewer": "diplomatic-scan-certifier",
+      "note": "500-DPI scan confirms paper/recto bleed-through fleck above plain English 'caste' on folio 38.",
+      "created_at": "2026-11-12T01:59:00.189948+00:00"
+    }
+  ]
+}

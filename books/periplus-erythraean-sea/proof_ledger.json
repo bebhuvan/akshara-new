@@ -1,0 +1,576 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "periplus-erythraean-sea",
+  "pages": {
+    "5": {
+      "page_number": 5,
+      "status": "verified",
+      "source_page_sha256": "8ef03f0ec52bcc7962e7ff94297b8217d5505c154f85a23b3a6cbf6c93f1476c",
+      "page_text_sha256": "ea1870c38591dbda026cdbe1f729041e2119106f04f139c0d7dc3a4942ea2fc0",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:25.947070+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:25.932635+00:00"
+    },
+    "7": {
+      "page_number": 7,
+      "status": "verified",
+      "source_page_sha256": "16e742544365cff4868f21b3fef53841a3d5a3b72a7837898a28c146e4d50efd",
+      "page_text_sha256": "39e1b42936a743af22401b74b640c873f5f7bb4e8ccd4b5c8896586df9d0f02c",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:25.958436+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:25.952711+00:00"
+    },
+    "8": {
+      "page_number": 8,
+      "status": "verified",
+      "source_page_sha256": "af40d88862c98c14576b0a874923669a118a2f81fe74ab0f222ab48ae54250bd",
+      "page_text_sha256": "14aede43451e1f7a7010db741835dfc93fcd6e8d87620986e880365f2aeaea24",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:25.969860+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:25.964181+00:00"
+    },
+    "9": {
+      "page_number": 9,
+      "status": "verified",
+      "source_page_sha256": "21daed14052af79dc31fb7daee26d55a78888cc1ea93a8f423b02ccdbfc03a67",
+      "page_text_sha256": "d0dda026da6ef29da868765fd02f33dfc641020079f560bdd1c3ea69a62023bc",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:25.981367+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:25.975579+00:00"
+    },
+    "11": {
+      "page_number": 11,
+      "status": "verified",
+      "source_page_sha256": "be34502cf9af7947a13ef2611c0181d5dda9cceb1f00bb687490a528323c9f35",
+      "page_text_sha256": "5a5951332af00b7a2c3db78f71e553e75930bdf2ef08da6da1d6e95f3ba8e958",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:25.993139+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:25.987154+00:00"
+    },
+    "13": {
+      "page_number": 13,
+      "status": "verified",
+      "source_page_sha256": "ec5cd9678c7a2fe3f05c0f86e9451a08d23506437f554e3bac0ab88ba013d469",
+      "page_text_sha256": "d1b13b47dd4b8e5ef10916d951b23b20e35c2c905a90b86f56d46a70c3c596c0",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.004989+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:25.998972+00:00"
+    },
+    "20": {
+      "page_number": 20,
+      "status": "verified",
+      "source_page_sha256": "5e2099cb21e9875d575ad26fe7869959895639fb38585636e5a624bd53db3783",
+      "page_text_sha256": "0ae9b5eb9b41608978f1d0511c674ea1529735f659e2c338efb24ae10feee7b8",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.016907+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.010912+00:00"
+    },
+    "27": {
+      "page_number": 27,
+      "status": "verified",
+      "source_page_sha256": "b142f3324a9755ccddd868075c32efefbe3b5eb7a3e366efb4ace120f1e586a3",
+      "page_text_sha256": "f74d63b30b0c4727350d943dc932c1315e0c83edba8abf5f5fb782d948665785",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.029058+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.022880+00:00"
+    },
+    "28": {
+      "page_number": 28,
+      "status": "verified",
+      "source_page_sha256": "a686928f578b63dfc3a0cf80fc8036359b54bac78fe9ecf9c64ed56c27b77171",
+      "page_text_sha256": "c354e135406c13214c7308527b79bb1783e213bf87738327f1b1ee18857e0f4e",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.041930+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.035395+00:00"
+    },
+    "80": {
+      "page_number": 80,
+      "status": "verified",
+      "source_page_sha256": "72167217f2cfcc2704eab1b82d02e4841eaa817f768caad458a4c9ded60adf6d",
+      "page_text_sha256": "c6e80392fd9ed6d1375b489bd01f970ce3d8a7d11cd1c12f37f73994b290a650",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.054502+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.048142+00:00"
+    },
+    "103": {
+      "page_number": 103,
+      "status": "verified",
+      "source_page_sha256": "6b0ed7bc6444c491fe079312617c3ea7d27e238ea406ba66c688be8a98ba3c5e",
+      "page_text_sha256": "2f5fe6cd0565a193c211c0adf6276fda37240122cecba719096e6ca687fee3ab",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.067127+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.060782+00:00"
+    },
+    "105": {
+      "page_number": 105,
+      "status": "verified",
+      "source_page_sha256": "6daa2d9f2ecb489be3863c4567483985511cc7a16ceaf3563bbc809b9c910e0f",
+      "page_text_sha256": "a78a1978cd4633d003c559b77b3b6e888f9789d0669e0ce51e6b89ad930d03fd",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.079941+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.073569+00:00"
+    },
+    "110": {
+      "page_number": 110,
+      "status": "verified",
+      "source_page_sha256": "897be24b3126da9e0c2eb47bf014059bc5252f9dc38ddcc7a31b9b3b6244eb53",
+      "page_text_sha256": "cba3d6fe6ae978a7e74d6fca85c8adf157a1c439e0822891154e018a9973aeab",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.092825+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.086322+00:00"
+    },
+    "116": {
+      "page_number": 116,
+      "status": "verified",
+      "source_page_sha256": "e2f4ea57da9eac6b000ce2814d81c3f9dc49b240df2a8d8b92bd7c3a0e518172",
+      "page_text_sha256": "61c4326a515bd018af0a15157ffc89f72e18e76a31250bc75c2cb0ac59342352",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.105790+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.099295+00:00"
+    },
+    "122": {
+      "page_number": 122,
+      "status": "verified",
+      "source_page_sha256": "78f4cb41174a98f87749955feaccdcf69db5f24a3bfaa3710fd2f5a58a689ec8",
+      "page_text_sha256": "4888f62be298011ef46d5ae7190f066c98f763eaf581cb1c538855dff5fad55e",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.118883+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.112244+00:00"
+    },
+    "129": {
+      "page_number": 129,
+      "status": "verified",
+      "source_page_sha256": "69ec44ba65624f587f6d40625f13fcd70a501e62d02ef6470875ca06590902b2",
+      "page_text_sha256": "f1e5f16d5756d498aa3ff7e89cf63b1e6bf8afed1ca60a60a47b6a2a18d0203e",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.132185+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.125489+00:00"
+    },
+    "130": {
+      "page_number": 130,
+      "status": "verified",
+      "source_page_sha256": "1bc4cf94034360e743907c5617ebd590dced6795533168ac340c2f2e09516419",
+      "page_text_sha256": "214fad7d636d1e808fab82cb898468ded1ba1791e8e465cb0f4f05ef8fbf215e",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.145801+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.138980+00:00"
+    },
+    "150": {
+      "page_number": 150,
+      "status": "verified",
+      "source_page_sha256": "88928db9842c3b5e0d011d61642c2e0bf1f9280d37ed6efd0a2dc1fac79d1949",
+      "page_text_sha256": "af9fdd5c06f1a593d7dd4b030d8d61a2680fd514c4da9ef394ea46b4531dfdab",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.159360+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.152596+00:00"
+    },
+    "161": {
+      "page_number": 161,
+      "status": "verified",
+      "source_page_sha256": "384e8a73a039c22832cc57f024a03a10e52ec0c19e651ab0619d3ea3a958ade0",
+      "page_text_sha256": "9521efc5804000bce63deafdd1844cb9599df27eb9727dcdebd1d1e737d88710",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.172857+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.166071+00:00"
+    },
+    "162": {
+      "page_number": 162,
+      "status": "verified",
+      "source_page_sha256": "cf34d35ac7341fa6c2ec6c4f12ce4b61d7002b32c5d8c71d4319c34f6a226f31",
+      "page_text_sha256": "b565fe19458282ebc18c89be3698838444ba776b306c94ab64356580968ead21",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.187347+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.179598+00:00"
+    },
+    "165": {
+      "page_number": 165,
+      "status": "verified",
+      "source_page_sha256": "873bfdc3b3de29739ea39f098d76e5db7450e9d968a1585f9406d9255f2efcb8",
+      "page_text_sha256": "3b1b78f4bd802bb55df2869e0c9aa71da920e4291897c6e232cf5d05b4970a24",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.202415+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.195617+00:00"
+    },
+    "169": {
+      "page_number": 169,
+      "status": "verified",
+      "source_page_sha256": "59bbbff3257da8cda4e24dac020c4f134f01dc99dd5abac145b26fd85ece8df4",
+      "page_text_sha256": "b16e9e14dcbb6bb58716c97da06e95e121aa2c293daa9b540b51fe18d733436f",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.216153+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.209237+00:00"
+    },
+    "184": {
+      "page_number": 184,
+      "status": "verified",
+      "source_page_sha256": "7c32378528de1ec91db3131724949acc29be61578d1fb4281c9c5980aa5d9a53",
+      "page_text_sha256": "72c3815882037551742898724cc93e788a0ee5272331e18ef23a316c52393c33",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.230094+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.223075+00:00"
+    },
+    "212": {
+      "page_number": 212,
+      "status": "verified",
+      "source_page_sha256": "302cfc1805c2acd2f210fb85bd492ea40466ca52d7ce1177693a1257833291d2",
+      "page_text_sha256": "94aef8890d2c1ca2068972cebf4c06b769cd92f9b9e4050771f9184dcdb17ccc",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.244488+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.237305+00:00"
+    },
+    "216": {
+      "page_number": 216,
+      "status": "verified",
+      "source_page_sha256": "90343ab3eab791f6249c0c641ddf4ccc566ac4339181ce21ef2d6a4f2b42e3e1",
+      "page_text_sha256": "03643e3914d6f964e1efd9beb00b3cf9767c2c7fd5815be2c457096440680cdd",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.258659+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.251566+00:00"
+    },
+    "224": {
+      "page_number": 224,
+      "status": "verified",
+      "source_page_sha256": "cdff1fabd34808a406ebd0a3bc3e844c516ba55e7d79ee578b8e96cc6b119e1d",
+      "page_text_sha256": "2392ce92e184093f33a3442d855f1e591ce19c9200bc7b85c0ca224bf0a97e59",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.272983+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.265889+00:00"
+    },
+    "225": {
+      "page_number": 225,
+      "status": "verified",
+      "source_page_sha256": "2387aae29f096628d61dfdd2da209e71c50db70818d33866a0f82347beecd275",
+      "page_text_sha256": "7a8587a15de00ee3956c13385efa253a5ada7e88d1401c36e2bb1ce16b04b1c0",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.287326+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.280056+00:00"
+    },
+    "228": {
+      "page_number": 228,
+      "status": "verified",
+      "source_page_sha256": "5442d55824ecd89bf072c78559ce462951332a3b8434d4ac3207ab0662298e70",
+      "page_text_sha256": "0e2eef446f3974f327b2d0f95f21ff0b7c5b8af9ec4e299ad0b1e13b86a316ad",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.301636+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.294531+00:00"
+    },
+    "237": {
+      "page_number": 237,
+      "status": "verified",
+      "source_page_sha256": "e437c25c56fa7776bb9199ade9cb5850b64fac1172f4b237612d3f0cd47a93c2",
+      "page_text_sha256": "3ccb9e17467d148b50d92d91e35b492701bc0303f8c3539e30d32a2a0c10a7d9",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.316129+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.308897+00:00"
+    },
+    "239": {
+      "page_number": 239,
+      "status": "verified",
+      "source_page_sha256": "b3643714b05a047aaf23f08771b7e9f0231c8ad6299306fb408f83cbbccee7b4",
+      "page_text_sha256": "902d31f272611995eb5fff749600feb4615bd43eb9c7a7c92d67abe31dc5f7b8",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.330754+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.323328+00:00"
+    },
+    "241": {
+      "page_number": 241,
+      "status": "verified",
+      "source_page_sha256": "89dc872a46e3f9de463e8ba5422283575e256dee83463533ca7363a3cb47ee56",
+      "page_text_sha256": "b0e341268e1bc804950fcaa2f1c37786275efedee4ba08fd0c4e0d0bea085cb2",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.345733+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.338214+00:00"
+    },
+    "254": {
+      "page_number": 254,
+      "status": "verified",
+      "source_page_sha256": "1bcf05b6629ec5dd14deb54a596014c1df1e9bca8abb77ee50cd496f4333b486",
+      "page_text_sha256": "815f60e3872fcc558e370928e7ae876502d1d77de3b7ba25687205906bd22090",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.360835+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.353503+00:00"
+    },
+    "255": {
+      "page_number": 255,
+      "status": "verified",
+      "source_page_sha256": "5519bc6932cd168f29d4dd1f4d7d5830597e5ed02503982311fd124e058c9fce",
+      "page_text_sha256": "914e9f524b2d23863792bab9e5a0316eed2e6b1b21b538bcc6ee086b53b60b94",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.376137+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.368464+00:00"
+    },
+    "278": {
+      "page_number": 278,
+      "status": "verified",
+      "source_page_sha256": "7af25044576320c97f8d34cf8e3e4f44a4ecbfb02f993e64dba60e0150ebf1e3",
+      "page_text_sha256": "d5203a1edd36a00de5a151f605fac7363c90b21022fbe0144436c0f5f52b6042",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.391691+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.383844+00:00"
+    },
+    "291": {
+      "page_number": 291,
+      "status": "verified",
+      "source_page_sha256": "ee3e00b0773457924d2aa892436020a2f84843ef4e8531e16a8cc51dc3f939f4",
+      "page_text_sha256": "2083a7d5d7605bb7cd114731acc0c1166f60ec84bff8bf1e0cfc5c4e2af1599b",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.408188+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.399896+00:00"
+    },
+    "299": {
+      "page_number": 299,
+      "status": "verified",
+      "source_page_sha256": "9a5bfdf2842e730a343e525ebb0c34cd97ef86028f9587afde9159091a1d1bd3",
+      "page_text_sha256": "5c14b410b84a143ca03aa14426dbd29f02017af2837b0506338d365c3b179210",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.424519+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.416477+00:00"
+    },
+    "305": {
+      "page_number": 305,
+      "status": "verified",
+      "source_page_sha256": "15d9aac73d44febf54a5fcffc01448f4924c8bba94d7a0b2e336e9b9117f6edf",
+      "page_text_sha256": "19d3341a85db3727b347f31c953eacaa5eb9f1d7812a469f4e8c6cff4fb0acf2",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.441237+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.432849+00:00"
+    },
+    "306": {
+      "page_number": 306,
+      "status": "verified",
+      "source_page_sha256": "fbbd395110122af7e0a78759986c3ba2dc5dfd172e0990a692afe9b246822f11",
+      "page_text_sha256": "8e49bc3f8a28198a20b17fafb017c4070562fccf200a1932ca590fb0af19e414",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.456994+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.449230+00:00"
+    },
+    "308": {
+      "page_number": 308,
+      "status": "verified",
+      "source_page_sha256": "a845cc69fddedd050eec5f4dc2fed0241bff759a09ee37f4fd66a2a9dc74beb2",
+      "page_text_sha256": "597ae9902b33db30d141ea6327b1076b3ed9151ea9b610b23286a478ab163c6c",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.474436+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.465630+00:00"
+    },
+    "310": {
+      "page_number": 310,
+      "status": "verified",
+      "source_page_sha256": "9d414960cb72c706808e5d371cc549ccb06c075a70d54480f4399c8f9e8986e8",
+      "page_text_sha256": "f7652f0828e46e4f298572a0ecab60d07061f581c6c8cca87ede5b96bf9eed3a",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.492176+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.483111+00:00"
+    },
+    "311": {
+      "page_number": 311,
+      "status": "verified",
+      "source_page_sha256": "2429859f9a362615ca829e0fb4ecd52dff5a4c0a6efd0edc77d65bf9ac49f833",
+      "page_text_sha256": "d07aa0b0cac32a042e64497a79d058979129da562ac2cb4e0ebb4f35482c0740",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.509083+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.500836+00:00"
+    },
+    "312": {
+      "page_number": 312,
+      "status": "verified",
+      "source_page_sha256": "749a096c40f62a2c2090457eb6543f995504ab0d4a3a168ae91c1fb83323e663",
+      "page_text_sha256": "f73ff6734b4c481c620c269e80ef3d0e6df7460ea1ceb9c5be2a6321874d7f8a",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.525311+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.517233+00:00"
+    },
+    "313": {
+      "page_number": 313,
+      "status": "verified",
+      "source_page_sha256": "6afbcf12f3a749528ec2cc562a513650f8cb5b38b8a15d7225e5f2b355db9705",
+      "page_text_sha256": "d940bf196c12c4441d737690670d1a28cde69a5a44469098287893a7ad5db0c6",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.541549+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.533454+00:00"
+    },
+    "315": {
+      "page_number": 315,
+      "status": "verified",
+      "source_page_sha256": "ce3327ecd9bfbca780aa1265298f0685868e0b733ae3f473b7c16a034f666715",
+      "page_text_sha256": "616ded56580391c199e9acb5df5f5701f31356bd1ac13f2a6f32dee36c9ed755",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.557979+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.549689+00:00"
+    },
+    "316": {
+      "page_number": 316,
+      "status": "verified",
+      "source_page_sha256": "89fb85face8ec78d652989ed40b018cebb94b3f9c0e13ae6767176bda3bd9654",
+      "page_text_sha256": "951192be725d9bf966fd59e3146d8c5b27180942c923e6cfe3006c6da4c50f78",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.574315+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.566139+00:00"
+    },
+    "318": {
+      "page_number": 318,
+      "status": "verified",
+      "source_page_sha256": "29faeddab0efa6a3cc0b00e577c37fa4b5894469c40870991ed78f84cd382c47",
+      "page_text_sha256": "d94a422dae757c11431c89541befb68b170d7792d9ed860887215f722bff66df",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.590747+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.582494+00:00"
+    },
+    "319": {
+      "page_number": 319,
+      "status": "verified",
+      "source_page_sha256": "b80c5df0c64a217f5c43fad4d7c9499e41c953c9017140b191230830a255142e",
+      "page_text_sha256": "04027aa6b3c3bc636d5309c418a61f653ad55745f86ff413bd322c44e12ae027",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.607410+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.598975+00:00"
+    },
+    "321": {
+      "page_number": 321,
+      "status": "verified",
+      "source_page_sha256": "61a0cf97886ccce2b95334f7e788e27032d6cac83c1aad7058ca7d862ca40ac8",
+      "page_text_sha256": "49f87d3616a69e007c80d71b3e95e21aebcff1055d092e329462b3418885cef0",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.626605+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.615904+00:00"
+    },
+    "322": {
+      "page_number": 322,
+      "status": "verified",
+      "source_page_sha256": "e5339d0641e4226dc20b7d63e70b481d2ce1b2df198907273c4df83c93764606",
+      "page_text_sha256": "6baade9c241e668763b40a55b6dda619f5c7b81ebf3f45075cb7850c10718c6f",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.653913+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.637941+00:00"
+    },
+    "326": {
+      "page_number": 326,
+      "status": "verified",
+      "source_page_sha256": "a31c9a813edc0775d1e86be47262dc6fd6a43eb107fe3ca13d4cc2e6ab73c6c6",
+      "page_text_sha256": "1d84c79fa85188489af7ab62b098c3a25f9c7b570dc98af432597df6d4160934",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.671034+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.662425+00:00"
+    },
+    "327": {
+      "page_number": 327,
+      "status": "verified",
+      "source_page_sha256": "51c4120550c496bca649f851b0f3d1845f588d702dbb1010f60edbb6c71d5049",
+      "page_text_sha256": "5327203e74b5a66a8e1fdf92cb1c6c51e2455f1c8ab888372311fbdf46860c5a",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.689057+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.679593+00:00"
+    },
+    "328": {
+      "page_number": 328,
+      "status": "verified",
+      "source_page_sha256": "c27a0dec5ebec3ff1cb53b2e6a25936aeba6c94fe6cb2b1f88c505db3aca35b5",
+      "page_text_sha256": "6c139424092f4878af120bcd455be5fbe5c0c27622008a23061cf3366abefd07",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.707814+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.698869+00:00"
+    },
+    "329": {
+      "page_number": 329,
+      "status": "verified",
+      "source_page_sha256": "079de741ef8ab2d02689f372348d88d337b82f4f4b22e2106c3c5623ac5afc2e",
+      "page_text_sha256": "04423240422c05bad89dff6f3df10e25c0f5d9deddf3fd8b4cf707172159e84b",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.725144+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.716555+00:00"
+    },
+    "330": {
+      "page_number": 330,
+      "status": "verified",
+      "source_page_sha256": "aaa8f4259279225bf43e9ea593e763a2335cd0bb075f6325d3b23f89273516f0",
+      "page_text_sha256": "093f21fa4387f4606914c9bfdc6e769edf900f68fec450f4b67190d1e12ac36b",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.742383+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.733818+00:00"
+    },
+    "331": {
+      "page_number": 331,
+      "status": "verified",
+      "source_page_sha256": "89cbf30279912cd7d1b583e7e5a3b17192045960893b20bee9a991c7d16ece26",
+      "page_text_sha256": "4f642b84d30c70122008b3b052fdcd714342009812bf1448864368f867dd3cfb",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.759773+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.751020+00:00"
+    },
+    "332": {
+      "page_number": 332,
+      "status": "verified",
+      "source_page_sha256": "0e52c840f5fd3fab65d632016e1a36644c6b95b40f99bd80ed07bc5756d6986c",
+      "page_text_sha256": "6a5561eb1e7504105aeed425d25040fb5e6464ce557aa7680fb16762fa2a86c9",
+      "reviewer": "forensic-400dpi-audit",
+      "verified_at": "2026-11-12T08:23:26.777336+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.768607+00:00"
+    },
+    "335": {
+      "page_number": 335,
+      "status": "verified",
+      "source_page_sha256": "e92a876844e36b900042af8f4a03fd3e201887ceeb7fc5fe7eb2c512f66e3be7",
+      "page_text_sha256": "6bd2dc2546c940e7a0ff985f3cebb55edd0bc311e81b04555f3272e5b539009d",
+      "reviewer": "p2:diplomatic-scan-audit",
+      "verified_at": "2026-11-12T10:29:52.491975+00:00",
+      "p1_reviewer": "surgical-450dpi-pass1",
+      "p1_verified_at": "2026-11-12T08:23:26.786228+00:00"
+    }
+  }
+}

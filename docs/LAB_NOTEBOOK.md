@@ -8,6 +8,23 @@
 
 ---
 
+## 2026-11-12 — Second `100.0 / 100.0` `Source-Certified` Edition (`peishwas-diaries-intro`, `$0.0399` Spend) & Catalog-Wide Living-Edition Upgrade
+- **Question**: Does `akshara verify-hotspots` generalize cleanly to dense 1900 Poona Maratha fiscal/judicial prose (`peishwas-diaries-intro`, Ranade 1900, 48 leaves, 49 cut-in shoulder notes), and what structural edge cases appear when auditing compiled Markdown against 500-DPI camera scans?
+- **Setup & Run ID**: Ran `verify-hotspots peishwas-diaries-intro --verify-id surgical-verify-v1 --cost-ceiling-usd 0.05` against `g38-canonical-v1`; upgraded `line_wraps.py` (`_FISCAL_COMPOUND_HEADS`), `normalize.py` (`solve_monotonic_folios` accession-stamp outlier filter), and `book_ast.py` (same-page mid-sentence cut-in `margin_note` paragraph stitching); recompiled all `8` catalog books.
+- **Quantitative Result & Spend** (`9` 450-DPI crops, **`$0.0399` USD**; `17` crops / `$0.0749` combined across Books #1–#2):
+  - **`100%` surgical precision (`2/2` true ink fixes, `7/7` ABBYY OCR false alarms rejected)**: fixed `p0006-b0003` (`Dafter -> Daftar`) and `p0036-b0003` (`Yajuas -> Yajnas`) while confirming `Rs. 55,000`, `Banjaris`, `Maruti`, `Puntamba`, and `Authorities`.
+  - Scan audit uncovered and fixed 3 reusable engine patterns: (1) UC Library rubber accession stamp `431` on unnumbered folio 1 (`p. 5`) poisoning `sorted_arabic` interpolation, (2) cut-in `margin_note` headings splitting single sentences (`Besides granting remis-` + `Tagai advances.` + `sions,`), and (3) hyphenated fiscal compounds (`shop-tax`, `maintenance-allowances`) across wraps — while preserving 1900 Poona compositor ink (`'chiet'`, `'dimunition'`, `'improvemets'`, `'tobaco'`, `'lievs'`, `'villaage'`, `'Balâji Vihvanath'`).
+  - Certified `peishwas-diaries-intro` at **`100.0 / 100.0` (`source_certified`, `48/48` `P1 -> P2` leaves)** and upgraded all **`8/8`** `library/` volumes with real Archival PDFs + CC0 Download Shelves (`$0.00` recompile).
+- **Decision / Promoted Law**: Enriched Laws #16 and #23 in `docs/HARD_WON_LESSONS.md`.
+
+## 2026-11-12 — Stage 2.5 Surgical 450-DPI Hotspot Verifier & First `100.0 / 100.0` `Source-Certified` Edition (`$0.0350` Spend)
+- **Question**: Can `$0` OCR-witness numeric/singleton-proper-noun diffs + 450-DPI surgical VLM crops (`gemini-3.8-flash`) catch subtle full-page VLM smoothing and compositor quirks on `early-history-tea-industry` (Mann 1918) under `$0.05`?
+- **Setup & Run ID**: Built `akshara verify-hotspots` (`hotspot_verifier.py`) + compiler upgrades (`twenty-nine` line-wrap retention, `[21]` bracketed footnotes, leader-dot/ditto table column normalization, Tidy unit/ditto parser, Chromium PDF export, and Standard-Ebooks Web Download Shelf); ran `surgical-verify-v1` against `g38-canonical-v1` (`--cost-ceiling-usd 0.05`).
+- **Quantitative Result & Spend** (`8` 450-DPI crops, **`$0.0350` USD**):
+  - Autonomously emitted `4/4` verified corrections while rejecting ABBYY noise (`Mackie` vs `Maekie` confirmed original ink): (1) `p0029-b0002` `Rokanhahbi -> Rokanhabbi`, (2) `p0036-b0014` split into `20` and diplomatic `[21]`, (3) `p0038-b0006` isolated single-row crop defeated chronological sequence smoothing to recover Edinburgh Press foul-case slug `1858` (matching `1889` p. 6 & `8rd` p. 10), and (4) `p0038-b0010` restored terminal period.
+  - Paired with `chapter_map.json` (`Part I` notes `1–23`, `Part II` notes `1–22`), `2` scan refinements (`twenty-nine`, `<i>poorah</i> varies.`), and `40/40` `P1 -> P2` sign-offs, Mann (1918) compiled to **`100.0 / 100.0` Rubric (`source_certified`)** across Web, EPUB 3, Archival PDF, Markdown, and 3 Tidy CSV/JSON tables.
+- **Decision / Promoted Law**: Promoted Law #23 in `docs/HARD_WON_LESSONS.md`.
+
 ## 2026-11-11 — End-to-End Pipeline Hardening, Quarto Slicing & Distributed Proofreaders Studio (`$0.00` Spend)
 - **Question**: What remaining pipeline asymmetries, cross-page assembly traps, and Proofing Studio UX gaps stand between the 8-volume catalog and frictionless Distributed Proofreaders scale?
 - **Setup**: Audited Live vs. `--batch` extraction parity (`pipeline.py`), embedded OCR witness alpha coverage across all `310` `.originals.pdf` leaves, `BookAST` quarto slicing on Buchanan (1807) & Banerji (1915), and `proofing_site.py` / `corrections.py` / `worker.js`.
@@ -97,3 +114,24 @@
 - **Quantitative Result & Spend**:
   - **`168 / 168` cells exact (`100.0%` cell accuracy)**, **`24 / 24` rows exact**, **`0` numeric cell errors**, single pass, **`$0.0110`** total spend.
 - **Decision**: Confirmed structured `cells[]` in `schemas/page_extract_wire.schema.json` eliminates fragile pipe-splitting and column-shift bugs on colonial statistical tables.
+
+### 2026-11-12 — HMSO India Office Bluebooks Certified (`east-india-exchange-currency-1920` & `truth-about-indian-opium`, `100.0 / 100.0`)
+- **Corpus Expansion**: Rebuilt clean `.originals.pdf` sources from Archive.org `_jp2.zip` + `scandata`, extracted via `gemini-3.8-flash`, verified hotspots at `450 DPI`, and promoted both **#3 `east-india-exchange-currency-1920`** (`Cmd. 626`, 1920, 8 leaves, `$0.0505` extract + `$0.0250` verify) and **#4 `truth-about-indian-opium`** (G. Graham Dixon, India Office, 1922, 50 leaves, 13 statistical tables including the 90°-sideways `22 x 17` opium export broadside `tbl-010`, `$0.4822` extract + `$0.0398` verify) to **`100.0 / 100.0` `Source-Certified`**.
+- **Key Findings & Reusable Engine Upgrades**:
+  - `gemini-3.8-flash` extracted all `374` cells of the unrotated 90°-sideways broadside `tbl-010` (`p. 27`) with `100%` digit fidelity; `$0` horizontal row-sum auditing surfaced 4 genuine 1922 HMSO addition discrepancies (`1885–86`, `1895–96`, `1900–01`, `1916–17`) plus a `£100` 1922 HMSO slip in `tbl-013` (`1913–14`), all preserved diplomatically under Rule 4 and documented in `dossier.md`.
+  - Added `$0` `compute_table_row_internal_disagreements` after catching a single self-contradiction across all 10 catalog books (`p0012-b0015`: `tagged_text` `191,714` vs `cells[2]` `1917,714`), fixed mixed vulgar fraction spacing/parsing (`72 1/2 -> 72.5` instead of `Rs.a.p.` `72.0729`), wired HMSO `(a)` table-cell callouts + shared multi-callout footnote parity, pruned pure leader-hyphen spacer columns, and padded `rowspan=2` stub subheaders in `_apply_ast_header_colspans` (`51 passed` in `pytest`).
+
+
+## 2026-11-12 — Multi-Line Table Cell Dehyphenation, `mughal-administration` Certification (`100.0/100`), & Two-Layer Collection Portals
+- **Multi-Line Table Cell Dehyphenation & GFM Pipe-Table Invariant (`line_wraps.py`, `book_ast.py`, `render_print_and_data.py`)**:
+  - Added `normalize_multiline_cell_tagged` + `_BOUND_SOFT_WRAP_TAILS` so soft-wrapped table cells (`"North-West Frontier Pro-\nvince"`, `"Straits\nSettle-\nments."`, `"United\nKing-\ndom."`, `"Mau-\nritius."`) join cleanly while preserving true compounds (`"French Indo-China."`, `"Opium-smoking"`), and enforced single-line cell sanitization in `_table_to_markdown`.
+- **Certified `mughal-administration` (`92` Leaves, Jadunath Sarkar 1920 -> `100.0 / 100.0` `Source-Certified`, `$0.1158` Stage 2.5 spend)**:
+  - Ran `verify-hotspots` across 29 witness/validator candidates on 26 pages: 28/29 confirmed `gemini-3.8-flash` primary accuracy; 400–450 DPI scan verification resolved all 5 book-wide items (`p. 4` Registrar flyleaf slip -> `scanner_residue`, `p. 18` `§ 6. Law and Justice.`, `p. 31` `Dastur-ul-aml.`, `p. 41` unaccented `(khalsa)` and italic `Fotahdar`).
+- **Built Flagship Two-Layer Collection Portals & Unified Statistical Atlas (`collection_portal.py`, `akshara shelf`)**:
+  - Compiles `library/index.html` + `library/catalog.json` and per-collection `index.html`, `collection_catalog.json`, `tables_atlas.json` (`297` tables / `13,036` Tidy observations in `indian-economic-history`), `sections_index.json`, and unified cross-book Frictionless CSVs (`datasets/certified_observations.tidy.csv`, `all_observations.tidy.csv`, `datapackage.json`) (`53 passed` in `pytest`).
+
+### 2026-11-12 — *Periplus of the Erythræan Sea* (`b29353051`, 342 Leaves, `100.0 / 100.0`) & Multi-Shard Color-JP2 Scale Hardening
+- **Corpus Expansion**: Rebuilt Wellcome Library JP2 master `b29353051` of Wilfred H. Schoff's *The Periplus of the Erythræan Sea* (1912, `342` leaves, rescuing `170+` derivative PDF blot pages), extracted via `gemini-3.8-flash` (`g38-batch-v1`, `$1.6086`), verified `65` hotspots at `450 DPI` (`surgical-verify-v1`, `$0.2725`), applied `10` scan-verified corrections, and compiled all `12` sections, `34` plates/maps (including p. 120 Punt Reliefs, p. 206 *Tabula Peutingeriana*, and leaf 335 foldout Indian Ocean trade map), and `4` metrology/chronological tables (`100.0 / 100.0` Rubric Score).
+- **Key Engine Upgrades (`54 passed` in `pytest`)**:
+  - **Multi-Shard Gemini Batch Upload (`<= 450 MiB` / shard) + 4:4:4 JPEG Wire Encoding (`gemini.py`, `pipeline.py`)**: Prevents `HTTP 413 Media is too large (Limit: 2 GiB)` on 300+ page continuous-tone RGB camera scans while keeping on-disk `renders/*.png` lossless.
+  - **Paper-Background-Anchored Ink Preflight & Coordinate-Aligned Sideways Plates (`pdf_ingest.py`, `book_ast.py`, `render_print_and_data.py`)**: Anchored blank/sideways thresholding to the 90th-percentile paper gray (skipping `11` cream flyleaves at `$0.00` without rotating landscape foldout maps), added geometric caption-side auto-uprighting + `replacement_bbox`/`replacement_orientation` figure overrides, added `--no-sandbox` + PyMuPDF image compression for compact Archival PDFs, and downgraded scan-verified compositor spelling variants (`orthographic_compositor_variant`) once signed off in `proof_ledger.json`.

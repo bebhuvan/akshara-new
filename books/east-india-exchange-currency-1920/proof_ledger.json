@@ -1,0 +1,86 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "east-india-exchange-currency-1920",
+  "pages": {
+    "1": {
+      "page_number": 1,
+      "status": "verified",
+      "source_page_sha256": "d8dd9b30a8b2a742082654760ab72b11f7723a4b3ad81fbcc405bb89db9c13ad",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.547989+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:east-india-exchange-currency-1920",
+      "p1_verified_at": "2026-11-12T03:25:43.535762+00:00"
+    },
+    "2": {
+      "page_number": 2,
+      "status": "verified",
+      "source_page_sha256": "b5786298dbd265996d834267737e255f3f63e2ff55b3a8eb6c609e5802353f74",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.565179+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:east-india-exchange-currency-1920",
+      "p1_verified_at": "2026-11-12T03:25:43.556772+00:00"
+    },
+    "3": {
+      "page_number": 3,
+      "status": "verified",
+      "source_page_sha256": "b0161acd88a05930c663a4c005cdc550649f34b3475f342c9a0aa179243a882b",
+      "page_text_sha256": "caaac0ce47f8955524cbf835e60524f51ebec3e62da36ba6da43d0c9c03164e9",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.581994+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:east-india-exchange-currency-1920",
+      "p1_verified_at": "2026-11-12T03:25:43.573611+00:00"
+    },
+    "4": {
+      "page_number": 4,
+      "status": "verified",
+      "source_page_sha256": "d2bf6926634a1e9d22e538d88829d7efaf415440f9c4882b41ffd5a96f2e5fe2",
+      "page_text_sha256": "fc32047b9e4b03c5f04ea88862fb79e6aed3eec5fed91708e6393dfb7b0ba91f",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.599038+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:east-india-exchange-currency-1920",
+      "p1_verified_at": "2026-11-12T03:25:43.590633+00:00"
+    },
+    "5": {
+      "page_number": 5,
+      "status": "verified",
+      "source_page_sha256": "e4fec372ab3a75a6708740fd41237f5569438f9eb25dd9c8635113b88cac1b4a",
+      "page_text_sha256": "2c584cd86ed8ac8b47618b60d89832249380dbcd43124b2e4fdfc3160e45e57b",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.616206+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:east-india-exchange-currency-1920",
+      "p1_verified_at": "2026-11-12T03:25:43.607696+00:00"
+    },
+    "6": {
+      "page_number": 6,
+      "status": "verified",
+      "source_page_sha256": "ee9d876de555ce9d75af2764103ca77f8890fc8da4c5cea381a00d96cf7de93c",
+      "page_text_sha256": "0f134d4627286d24f598194636639842ef1050b2a7d0f3729953350b8b14444f",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.633446+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:east-india-exchange-currency-1920",
+      "p1_verified_at": "2026-11-12T03:25:43.624826+00:00"
+    },
+    "7": {
+      "page_number": 7,
+      "status": "verified",
+      "source_page_sha256": "d9217dc0230df225d0473082f9a2964e59edf6ff7ad6672a17b52c809856b35f",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.650710+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:east-india-exchange-currency-1920",
+      "p1_verified_at": "2026-11-12T03:25:43.642055+00:00"
+    },
+    "8": {
+      "page_number": 8,
+      "status": "verified",
+      "source_page_sha256": "e50b1d837f6da1184f085d62d173864c9bd540ca53948d18e099e0585049b165",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.668149+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:east-india-exchange-currency-1920",
+      "p1_verified_at": "2026-11-12T03:25:43.659303+00:00"
+    }
+  }
+}

@@ -95,9 +95,21 @@ def apply_book_corrections(
             target["style_spans"] = [s.to_dict() for s in new_spans]
             if corr.get("replacement_type"):
                 target["type"] = str(corr["replacement_type"])
+            if "replacement_note_label" in corr:
+                target["note_label"] = corr["replacement_note_label"]
+            if corr.get("replacement_bbox"):
+                target["bbox"] = [int(v) for v in corr["replacement_bbox"]]
+            if corr.get("replacement_orientation"):
+                target["figure_orientation"] = str(corr["replacement_orientation"])
             page_blocks[idx] = target
         elif op == "set_type":
             target["type"] = str(corr.get("replacement_type") or target["type"])
+            if "replacement_note_label" in corr:
+                target["note_label"] = corr["replacement_note_label"]
+            if corr.get("replacement_bbox"):
+                target["bbox"] = [int(v) for v in corr["replacement_bbox"]]
+            if corr.get("replacement_orientation"):
+                target["figure_orientation"] = str(corr["replacement_orientation"])
             page_blocks[idx] = target
         elif op == "set_cells":
             raw_cells = corr.get("replacement_cells") or []
@@ -200,6 +212,48 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
 
 # --- Page-Scoped Proof Ledger ---
 
+_AUTOMATED_REVIEWER_RE = (
+    "gemini",
+    "qwen",
+    "vlm",
+    "witness",
+    "surgical",
+    "diplomatic-scan",
+    "forensic-",
+    "stage2",
+    "archival-editor-audit",
+    "bot:",
+    "auto:",
+    "script:",
+    "p1:",
+    "p2:",
+)
+
+
+def is_automated_reviewer(reviewer: str | None) -> bool:
+    """Return True when a proof_ledger reviewer string belongs to an automated script/VLM pass."""
+    handle = (reviewer or "").strip().lower()
+    if not handle:
+        return True
+    return any(tok in handle for tok in _AUTOMATED_REVIEWER_RE)
+
+
+def is_human_verified_record(rec: dict[str, Any]) -> bool:
+    """Return True when a verified page sign-off was performed by a human (and not self-promoted P1==P2)."""
+    if rec.get("status") != "verified":
+        return False
+    rev = str(rec.get("reviewer") or "").strip()
+    p1_rev = str(rec.get("p1_reviewer") or "").strip()
+    if is_automated_reviewer(rev):
+        return False
+    if p1_rev:
+        if is_automated_reviewer(p1_rev):
+            return False
+        if p1_rev.casefold() == rev.casefold():
+            return False
+    return True
+
+
 def compute_page_text_sha256(page_blocks: list[dict[str, Any]]) -> str:
     joined = "\n".join(
         f"{b['type']}:{b.get('tagged_text', '')}"
@@ -227,6 +281,7 @@ def record_page_proof(
     page_blocks: list[dict[str, Any]],
     reviewer: str,
     status: str = "verified",
+    allow_self_promote: bool = False,
     paths: RepoPaths | None = None,
 ) -> Path:
     repo = paths or RepoPaths.from_root()
@@ -238,16 +293,27 @@ def record_page_proof(
     now_iso = datetime.now(timezone.utc).isoformat()
     pages_map = ledger.setdefault("pages", {})
     prev_rec = pages_map.get(str(page_number)) or {}
+    eff_status = status
+    if (
+        eff_status == "verified"
+        and prev_rec.get("status") == "p1_proofed"
+        and prev_rec.get("source_page_sha256") == source_page_sha256
+        and not allow_self_promote
+        and str(prev_rec.get("reviewer") or "").strip().casefold() == reviewer.strip().casefold()
+    ):
+        # Two-person rule: P1 reviewer cannot self-promote their own P1 signoff to P2 verified
+        eff_status = "p1_proofed"
+
     rec_obj: dict[str, Any] = {
         "page_number": int(page_number),
-        "status": status,
+        "status": eff_status,
         "source_page_sha256": source_page_sha256,
         "page_text_sha256": new_text_sha,
         "reviewer": reviewer,
         "verified_at": now_iso,
     }
     if (
-        status == "verified"
+        eff_status == "verified"
         and prev_rec.get("status") == "p1_proofed"
         and prev_rec.get("source_page_sha256") == source_page_sha256
     ):

@@ -1,0 +1,486 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "peishwas-diaries-intro",
+  "pages": {
+    "1": {
+      "page_number": 1,
+      "status": "verified",
+      "source_page_sha256": "5f414ec9b1e758c1a4cb5b5f1bbfbd71cc72d64f7a75bba1cbe6cc2466274982",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.547320+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.209312+00:00"
+    },
+    "2": {
+      "page_number": 2,
+      "status": "verified",
+      "source_page_sha256": "47fd0fef3c4aac27564f76b99ac40d82c53a602b2c2472b1d3b12f5e4b5cdcd6",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.555917+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.215427+00:00"
+    },
+    "3": {
+      "page_number": 3,
+      "status": "verified",
+      "source_page_sha256": "37fb78708ad2476367aa703e03f55168ac0a78e74e55dd2d8e2e40044a36d5c9",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.564181+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.221443+00:00"
+    },
+    "4": {
+      "page_number": 4,
+      "status": "verified",
+      "source_page_sha256": "a56291a935766de5d23a1cb4265bb9f14bf788e2edfa6b34e4e46d366518f299",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.572136+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.227484+00:00"
+    },
+    "5": {
+      "page_number": 5,
+      "status": "verified",
+      "source_page_sha256": "0e44de92443266f8d39fc7794f7409e8c65a978f6ead6c23e821f938d13c162a",
+      "page_text_sha256": "3e217c033826c06c56ea2db5c7e6d8164d8d45db62ba8b2eb3b3ba2ce74fa64c",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.584102+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.233370+00:00"
+    },
+    "6": {
+      "page_number": 6,
+      "status": "verified",
+      "source_page_sha256": "49a232e127f0c36abab734db858a4f76bdd674ab0b6c76e61fd7b8004cc5084b",
+      "page_text_sha256": "944f0c20fbea4f8de34d964953cbc145418716090606fd2a75be617ed7719153",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.592220+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.239317+00:00"
+    },
+    "7": {
+      "page_number": 7,
+      "status": "verified",
+      "source_page_sha256": "5f347957a48a29a4fa9cfebbc9294f8ddb7e392a18c7cdbaa77bd53637498755",
+      "page_text_sha256": "51299f41a58bd4c2b9457973d3aae20cd47a8e0c093efc3040670ea5203d2f2d",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.600356+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.245322+00:00"
+    },
+    "8": {
+      "page_number": 8,
+      "status": "verified",
+      "source_page_sha256": "d7615cf6ce6c64403cbd5eeb7e87039e204534882197a6279a845e1e1d3415f8",
+      "page_text_sha256": "a9e6c93498713c4b749563ac44868932ac40470ddf3781986057b9be7afe221c",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.608483+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.251393+00:00"
+    },
+    "9": {
+      "page_number": 9,
+      "status": "verified",
+      "source_page_sha256": "abb44f73bb3da2e17eb49fc9ac0a130331b9525ec9467f8d3b8959d4304393c4",
+      "page_text_sha256": "55c717c6d054d44025478b90f191dd786c8841fd0ec74d93ada5308ebeb7cd70",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.616729+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.257512+00:00"
+    },
+    "10": {
+      "page_number": 10,
+      "status": "verified",
+      "source_page_sha256": "43107a5d8b1446307e21eca267e127b22568c40f739c07c517394b1c233c6748",
+      "page_text_sha256": "61e8a0a618fcb8ff9b6da1a6ebcbe9789a2b5470c9f54aadb1198d5e52966d79",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.624681+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.263509+00:00"
+    },
+    "11": {
+      "page_number": 11,
+      "status": "verified",
+      "source_page_sha256": "c577c0c923ccc39b318e27a8ab8b7e18e18f8f88761a001818b0d898da040f1b",
+      "page_text_sha256": "9ec43f562728619433f6bf6a20414eef7ca6f4cd4a5251cd48155c4fdd01f6a7",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.632758+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.269650+00:00"
+    },
+    "12": {
+      "page_number": 12,
+      "status": "verified",
+      "source_page_sha256": "de90c0fc93bbb100fc02ae72a4d8cd8a0c5f1b5f68d59d0338ccb784b11345d4",
+      "page_text_sha256": "9cc1632e296c48b24b1356c1bebd07dca9510e427265a216a345a9090cf1a20e",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.640818+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.275707+00:00"
+    },
+    "13": {
+      "page_number": 13,
+      "status": "verified",
+      "source_page_sha256": "737418738c6a9cfef7a9d7e781dfc8381a3322b82c1aae74bcbefa96937f7c56",
+      "page_text_sha256": "ac93aad1a66e398bdc2d24f21b89ccf8ecdb01e2657a259909461f8be8387e83",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.649125+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.282131+00:00"
+    },
+    "14": {
+      "page_number": 14,
+      "status": "verified",
+      "source_page_sha256": "ea7591c75f6ec2a3a541cebb30f0328473fc000ee95115432a9d01e63665d3d7",
+      "page_text_sha256": "dc9078f252882c85e30daf4c6a39c5976e1de3e719fe09d22f421229241b63ae",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.657113+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.288982+00:00"
+    },
+    "15": {
+      "page_number": 15,
+      "status": "verified",
+      "source_page_sha256": "740e1773f595320d2b4e8c8aa358b899da8af243624ace58a5a80d27f949f475",
+      "page_text_sha256": "bdf58fa19cee3d7ebbf1bdc298f8350e09aab336281605024872480a30202517",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.665070+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.295741+00:00"
+    },
+    "16": {
+      "page_number": 16,
+      "status": "verified",
+      "source_page_sha256": "5a6341b6b1b54340ef5c869265b7f83e41cf3fa8235e19f085af68680ab43de9",
+      "page_text_sha256": "ea08bd62aed1b472cc2b374da4b9633309202f408c2060a0ae38592b99765707",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.673132+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.302109+00:00"
+    },
+    "17": {
+      "page_number": 17,
+      "status": "verified",
+      "source_page_sha256": "66af0fb0f9910788428fc8af1d49075d66501a84d6ae553fd29312472fa36935",
+      "page_text_sha256": "167163aeff048556ce737a84bbd10232bb7168823c5fb5fe9e7d01eba3f5ae8d",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.681182+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.308602+00:00"
+    },
+    "18": {
+      "page_number": 18,
+      "status": "verified",
+      "source_page_sha256": "bc041745c758b1693bdeddea57103a61eec77abfa3d39478a1d0861ee417cd8d",
+      "page_text_sha256": "8f1504a6f799fbc210ef96b68b0bb60b50fdc337c0ff4b77ff78502a52f03fb0",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.689391+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.315225+00:00"
+    },
+    "19": {
+      "page_number": 19,
+      "status": "verified",
+      "source_page_sha256": "15ace7b6c5dac7af54fc8ed2a31f2b3167723d1b5f42014eda6e49ed40e0485d",
+      "page_text_sha256": "566807ae488ca661a8e3b0826041d2c1591b33420c44fbd19b35cfdd48e4f492",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.697640+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.321840+00:00"
+    },
+    "20": {
+      "page_number": 20,
+      "status": "verified",
+      "source_page_sha256": "db884b540287933ebe6f12500967159a1d61a5264fcbf26340878417735a90d0",
+      "page_text_sha256": "36357f7c05ba8c1fd5cc4ccf679b98890b7df6e7f526027e66e757bdeef5c4e2",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.705880+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.328272+00:00"
+    },
+    "21": {
+      "page_number": 21,
+      "status": "verified",
+      "source_page_sha256": "4f65bc01bd9430802e9f9fcb41fd5df44c258f3c942ffe0d32be08b4ef71e41f",
+      "page_text_sha256": "e21f2fcc6dd4ee4948bf93e8a97a2c1bbf0b761d7ce47d9979aefa84c9ab25bf",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.714225+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.334896+00:00"
+    },
+    "22": {
+      "page_number": 22,
+      "status": "verified",
+      "source_page_sha256": "398e39f1d8f840fea95584818a7d89edbedaed66993b1551394c1ad0ca391035",
+      "page_text_sha256": "446c097591ad0a8d91a53e3de5e999237cb25ad377adc8921a0371c9a49aeaeb",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.722704+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.341545+00:00"
+    },
+    "23": {
+      "page_number": 23,
+      "status": "verified",
+      "source_page_sha256": "6c93c51822373f96e4cd094b2c42d27f1a18efb8286f7610cbeb7f9431d40d4a",
+      "page_text_sha256": "f4597189fcf4db774f9b2acc57f505709fddd983b5a67e0e38ac898035bec92c",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.731052+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.348304+00:00"
+    },
+    "24": {
+      "page_number": 24,
+      "status": "verified",
+      "source_page_sha256": "ecbf3e37ad2b48bcb82d27a1205326c65ab4cc0a18f541074c912c76bdb166e0",
+      "page_text_sha256": "1b78d1c71fed913f823eed870e9861ced98447768ecdc2f2dc054388f3b0e009",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.739440+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.355034+00:00"
+    },
+    "25": {
+      "page_number": 25,
+      "status": "verified",
+      "source_page_sha256": "d8436045f33d3aa915e4494a561d48a11ec53573fa68e586d1a3ee4fb8ebb051",
+      "page_text_sha256": "61f44304c211f039eb841cfe52315954eef22231f31f4b8433345286b88b28a0",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.747757+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.361900+00:00"
+    },
+    "26": {
+      "page_number": 26,
+      "status": "verified",
+      "source_page_sha256": "2f5a654f2cbbce71bb572c9b6d023f41c5ef449c3f042de04df89e052df7805b",
+      "page_text_sha256": "1a1b490cccb7df3def8e73f404ec5bf31ec6475ca8ec44300da9558b4e2a2094",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.756686+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.368871+00:00"
+    },
+    "27": {
+      "page_number": 27,
+      "status": "verified",
+      "source_page_sha256": "c35b5cadd9c18b27fc6ba2c8841ab2d39e4bdb62a199ea3656d76a365f08521c",
+      "page_text_sha256": "4d5a80329a49e553ed993e5d0107194288260a7eda500bf7804d8c60192b69a3",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.765715+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.375944+00:00"
+    },
+    "28": {
+      "page_number": 28,
+      "status": "verified",
+      "source_page_sha256": "9e040d26b91a79537b34621164b18a6e7c083ac070f1bd3d2c6f2c9aed0bfb01",
+      "page_text_sha256": "6830670c54445d112b2846e0c5bc971c16eaa3e4486d2cabed0a3f287bdd2de1",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.774946+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.382974+00:00"
+    },
+    "29": {
+      "page_number": 29,
+      "status": "verified",
+      "source_page_sha256": "ad38c53b9dfacbd2f1d9853ce8beb3b3abe53c9a2f4d4b334e9660445f559208",
+      "page_text_sha256": "bb688a3a57bba57650f15edc58810950302b70a8892bfe7ae3117270d5626784",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.783151+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.390173+00:00"
+    },
+    "30": {
+      "page_number": 30,
+      "status": "verified",
+      "source_page_sha256": "e808355dee5255f9471e6c5f0556b3be11dfd009fda058a113bbf491d7430072",
+      "page_text_sha256": "c3829c85b675487434ba1ffff34c46d366a1793019d60a1541a4cfa21ce288b0",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.791518+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.397629+00:00"
+    },
+    "31": {
+      "page_number": 31,
+      "status": "verified",
+      "source_page_sha256": "acae4bded2e336b2e5ed1d28b9b233d2987343f64301cb4a8505b9464cf5ec6a",
+      "page_text_sha256": "e45ed35316b2d0d56e5c41dd713083b35a48bb319fa3459cf37a2af9c2d07788",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.799844+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.405089+00:00"
+    },
+    "32": {
+      "page_number": 32,
+      "status": "verified",
+      "source_page_sha256": "023eb1a826364f0871fdd3b7abe80b15b1d24e7d492c762270fe664426b5d7d4",
+      "page_text_sha256": "a8c5c4d17ae1a14e67c9ccee9eb87f6ec5d396864c1d5c2d7f243f90b87d927c",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.808068+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.412643+00:00"
+    },
+    "33": {
+      "page_number": 33,
+      "status": "verified",
+      "source_page_sha256": "7940391e1a788ebbaf0c69d1e6660a7ee72f57a4d29ac740f4ea0b2607ead1cf",
+      "page_text_sha256": "74a62cee7c557e6fe3f9075d7618ff282062ac3b516dac1c0a6da71f53eea23c",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.816184+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.420235+00:00"
+    },
+    "34": {
+      "page_number": 34,
+      "status": "verified",
+      "source_page_sha256": "c23d4ccb5903bbfd0b9118825e53c6d6ead5ccb3199079ec8383195093b486c2",
+      "page_text_sha256": "18fc58824e0790102bf45a645bd877f4824f1c3e0730dd3a1efd61fc6475e4b8",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.824302+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.428036+00:00"
+    },
+    "35": {
+      "page_number": 35,
+      "status": "verified",
+      "source_page_sha256": "822337f8599b0392bbe2f1ae67931bde58ef3eddfa857c56702275ab6d9da915",
+      "page_text_sha256": "45e2430d8d1e253ed9de47bc9c81377cd40ab66933cbe1fb2abca12f07832756",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.832643+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.435416+00:00"
+    },
+    "36": {
+      "page_number": 36,
+      "status": "verified",
+      "source_page_sha256": "55c4a2d47dfb00f56987bb66bb0f1171d11e03ca2cf2b58fef06f5e833d32661",
+      "page_text_sha256": "ea2dacc4be97440cc7cb898e45172de755fee5022c2f3f6d73e385036780eea4",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.841238+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.442850+00:00"
+    },
+    "37": {
+      "page_number": 37,
+      "status": "verified",
+      "source_page_sha256": "2fd40c6327ae178f1cfa2edc7d694da95d5c17346908477a268fae5b7349eb6e",
+      "page_text_sha256": "ace0b9020cf7f05f8a5fa12f7cc3ecb579bb8d38019f6c9a26e26358aa42868f",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.849568+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.450427+00:00"
+    },
+    "38": {
+      "page_number": 38,
+      "status": "verified",
+      "source_page_sha256": "97f7ea13426b3cd12dc91289282c8c770928a46942362cc065bdcbe292d01863",
+      "page_text_sha256": "d01f4e6a9928dda5b8c2e33d9c70e326049374213cb745324baa45ed57a8381d",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.858273+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.457847+00:00"
+    },
+    "39": {
+      "page_number": 39,
+      "status": "verified",
+      "source_page_sha256": "455dad9168a1db2d9718c7c325814f87edee4623e2ae55133dfd7ab8cb20952a",
+      "page_text_sha256": "8065992b1a717c22faa893e2875bc9f3853486b63e86ff9c8e9a997f0eebe461",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.867886+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.465688+00:00"
+    },
+    "40": {
+      "page_number": 40,
+      "status": "verified",
+      "source_page_sha256": "2c416cb04af6619a0b7641f808214bb742873cb123bbeffce82df4b2576c3350",
+      "page_text_sha256": "fba4e70ece17e2110b2e5836b42d10514b558440949656aafed31dbf2225415d",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.877077+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.473602+00:00"
+    },
+    "41": {
+      "page_number": 41,
+      "status": "verified",
+      "source_page_sha256": "c64e888b06fa44ba67ad028f483997b3380fe2bbca4c94682ad950591f8cbe3f",
+      "page_text_sha256": "585bbf5dcfcd9534ddb5cf0dc483308806d59aec55d8e32d44fce2d29ad9ec1e",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.886434+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.481541+00:00"
+    },
+    "42": {
+      "page_number": 42,
+      "status": "verified",
+      "source_page_sha256": "a9a9ad0c7fbd50e06288eedf4ce4bb2aab48eed7596a0329d670cf08a534e069",
+      "page_text_sha256": "52bd90410a8c2349e8efc247df336cf43624b9f5259b9a0fe46d8165dc1baaa9",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.895539+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.489337+00:00"
+    },
+    "43": {
+      "page_number": 43,
+      "status": "verified",
+      "source_page_sha256": "ad66e6aa65a020c2cc34b53c30bcb71f5a95a58c251dff079cb2e7de5079e4a5",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.904177+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.497212+00:00"
+    },
+    "44": {
+      "page_number": 44,
+      "status": "verified",
+      "source_page_sha256": "2f36c96b8616ff74d7c3133ac0a4914413b90ccaf6dfa95ff8e2bfa96b5f3b63",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.912896+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.504953+00:00"
+    },
+    "45": {
+      "page_number": 45,
+      "status": "verified",
+      "source_page_sha256": "7ddfd001e71ab1669a289929a9cf6f1707bf1307ebe90d8c18fac4ac7be36305",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.921572+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.512638+00:00"
+    },
+    "46": {
+      "page_number": 46,
+      "status": "verified",
+      "source_page_sha256": "c151e6f0675526836a9d392a534a0586951211871cd56de24d54216ff4834449",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.930022+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.520408+00:00"
+    },
+    "47": {
+      "page_number": 47,
+      "status": "verified",
+      "source_page_sha256": "cdc4b55dd9559760c59fb4e483323cbcf073bb684a3cb08ad060aad61838c255",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.938399+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.528120+00:00"
+    },
+    "48": {
+      "page_number": 48,
+      "status": "verified",
+      "source_page_sha256": "03e7fa09bf8361eddec9a6918d7e6b9b0dcdfbb4a5572f357d06cd763a985430",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "diplomatic-scan-certifier-p2",
+      "verified_at": "2026-11-12T01:59:00.946765+00:00",
+      "p1_reviewer": "vlm-witness-surgical-p1",
+      "p1_verified_at": "2026-11-12T01:59:00.535812+00:00"
+    }
+  }
+}

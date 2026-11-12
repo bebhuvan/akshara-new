@@ -1,0 +1,44 @@
+{
+  "sections": [
+    {
+      "kind": "chapter",
+      "title": "I. The Peishwa’s Daftar & Constitutional Evolution",
+      "start_page": 5,
+      "end_page": 15,
+      "start_block_id": "p0005-b0002",
+      "end_block_id": "p0015-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "II. Military, Naval, Fort & Public Debt Administration",
+      "start_page": 15,
+      "end_page": 20,
+      "start_block_id": "p0015-b0003",
+      "end_block_id": "p0020-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "III. Land Revenue, Prices, Public Works & Taxation",
+      "start_page": 20,
+      "end_page": 25,
+      "start_block_id": "p0020-b0003",
+      "end_block_id": "p0025-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "IV. Judicial, Police, Mint & Municipal Administration",
+      "start_page": 26,
+      "end_page": 33,
+      "start_block_id": "p0026-b0002",
+      "end_block_id": "p0033-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "V. Religious Charities, Trade, Urban Growth & Social Regulation",
+      "start_page": 33,
+      "end_page": 42,
+      "start_block_id": "p0033-b0003",
+      "end_block_id": "p0042-b0002"
+    }
+  ]
+}

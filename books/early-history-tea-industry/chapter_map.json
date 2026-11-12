@@ -1,0 +1,27 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Title & Imprint",
+      "start_page": 1,
+      "end_page": 4,
+      "start_block_id": "p0003-b0001",
+      "end_block_id": "p0004-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Part I — Government Experiments (1834–1840)",
+      "start_page": 5,
+      "end_page": 20,
+      "start_block_id": "p0005-b0001",
+      "end_block_id": "p0020-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Part II — The Assam Company (1839–1856)",
+      "start_page": 21,
+      "end_page": 44,
+      "start_block_id": "p0021-b0002"
+    }
+  ]
+}

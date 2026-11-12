@@ -89,7 +89,7 @@ def validate_apparatus_and_integrity(
             warnings = set(page.get("warning_codes") or [])
             p_blks = by_page.get(pnum, [])
             has_illus = any(b.get("type") == "illustration" for b in p_blks)
-            if witness_alpha >= 900 and not has_illus and "illegible_region" not in warnings:
+            if witness_alpha >= 250 and "illegible_region" not in warnings:
                 ext_parts: list[str] = []
                 for b in p_blks:
                     if b.get("type") in {"scanner_residue", "noise"}:
@@ -98,7 +98,8 @@ def validate_apparatus_and_integrity(
                     for cell in b.get("cells") or []:
                         ext_parts.append(str(cell.get("plain_text") or cell.get("text") or ""))
                 ext_alpha = _count_clean_alpha_chars(" ".join(ext_parts))
-                if ext_alpha < int(witness_alpha * 0.55):
+                min_ratio = 0.45 if has_illus else 0.58
+                if ext_alpha < int(witness_alpha * min_ratio):
                     anchor_id = str(p_blks[-1]["block_id"]) if p_blks else None
                     items.append(
                         ReviewItem(
@@ -118,10 +119,27 @@ def validate_apparatus_and_integrity(
     handled_spreads: set[tuple[int, int]] = set()
 
     for pnum, p_blocks in sorted(by_page.items()):
-        # 2. Surface <unclear> spans on editorial blocks as targeted proofing hot-spots
+        # 2. Surface <unclear> spans on editorial blocks & overlong body paragraphs misclassified as headings
         for blk in p_blocks:
             if blk.get("type") in {"scanner_residue", "noise"}:
                 continue
+            if blk.get("type") == "heading":
+                h_plain = str(blk.get("plain_text") or "").strip()
+                if len(h_plain) > 220 and h_plain.count(". ") >= 2:
+                    items.append(
+                        ReviewItem(
+                            page_number=pnum,
+                            severity="informational",
+                            category="overlong_heading",
+                            message=(
+                                f"Block {blk['block_id']} is classified as a heading ({len(h_plain)} chars) "
+                                "but contains multi-sentence body prose; compiler will demote to paragraph."
+                            ),
+                            expected_action="Confirm whether block is a bold-lead paragraph rather than a display heading.",
+                            validator="layout_order",
+                            block_id=str(blk["block_id"]),
+                        )
+                    )
             for sp in blk.get("style_spans") or []:
                 if sp.get("style") == "unclear":
                     items.append(
@@ -259,6 +277,10 @@ def validate_apparatus_and_integrity(
         prose_count_mismatch = (
             not table_callouts
             and len(prose_callouts) != len(note_labels)
+            and not (
+                len(prose_callouts) > len(note_labels)
+                and distinct_callouts == distinct_note_labels
+            )
             and (prose_callouts or note_labels)
         )
         if missing_notes or extra_notes or prose_count_mismatch:
@@ -304,8 +326,10 @@ def evaluate_edition_readiness(
     blocks: list[dict[str, Any]] | None = None,
     proof_ledger: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Determine eligibility for Tier 1 (`community`) vs. Tier 2 (`source_certified`) publication."""
-    from akshara.proofing.corrections import compute_page_text_sha256
+    """Determine eligibility across the 4-tier provenance hierarchy:
+    `blocked` < `community` < `scan_audited` (machine/VLM scan-audited) < `source_certified` (human-verified).
+    """
+    from akshara.proofing.corrections import compute_page_text_sha256, is_human_verified_record
 
     critical_count = sum(1 for it in items if it.severity == "critical")
     review_count = sum(1 for it in items if it.severity == "review")
@@ -316,9 +340,12 @@ def evaluate_edition_readiness(
         for blk in blocks:
             blocks_by_page.setdefault(int(blk["page_number"]), []).append(blk)
 
-    verified_pages = 0
+    human_verified_pages = 0
+    scan_audited_pages = 0
     p1_proofed_pages = 0
     stale_proof_pages = 0
+    verified_page_nums: list[int] = []
+    human_verified_page_nums: list[int] = []
     ledger_pages = (proof_ledger or {}).get("pages") or {}
     for p in extracted_pages:
         pnum = int(p["page_number"])
@@ -333,7 +360,12 @@ def evaluate_edition_readiness(
                 stale_proof_pages += 1
                 continue
         if rec.get("status") == "verified":
-            verified_pages += 1
+            verified_page_nums.append(pnum)
+            if is_human_verified_record(rec):
+                human_verified_pages += 1
+                human_verified_page_nums.append(pnum)
+            else:
+                scan_audited_pages += 1
         else:
             p1_proofed_pages += 1
 
@@ -342,18 +374,33 @@ def evaluate_edition_readiness(
         community_ready
         and review_count == 0
         and len(extracted_pages) > 0
-        and verified_pages == len(extracted_pages)
+        and human_verified_pages == len(extracted_pages)
     )
-    tier = "source_certified" if certified_ready else ("community" if community_ready else "blocked")
+    scan_audited_ready = (
+        not certified_ready
+        and community_ready
+        and review_count == 0
+        and len(extracted_pages) > 0
+        and (human_verified_pages + scan_audited_pages) == len(extracted_pages)
+    )
+    tier = (
+        "source_certified"
+        if certified_ready
+        else ("scan_audited" if scan_audited_ready else ("community" if community_ready else "blocked"))
+    )
     return {
         "eligible_tier": tier,
         "community_edition_ready": community_ready,
+        "scan_audited_ready": scan_audited_ready,
         "source_certified_ready": certified_ready,
         "critical_blockers": critical_count,
         "open_hotspots": review_count,
         "extracted_page_count": len(extracted_pages),
         "p1_proofed_page_count": p1_proofed_pages,
-        "human_verified_page_count": verified_pages,
+        "scan_audited_page_count": scan_audited_pages,
+        "human_verified_page_count": human_verified_pages,
+        "verified_pages": sorted(verified_page_nums),
+        "human_verified_pages": sorted(human_verified_page_nums),
         "stale_proof_page_count": stale_proof_pages,
     }
 

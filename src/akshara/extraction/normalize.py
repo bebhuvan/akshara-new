@@ -171,14 +171,19 @@ def solve_monotonic_folios(pages: list[dict[str, Any]]) -> dict[int, str]:
             if rval is not None and pnum <= 60 and rval <= 60:
                 roman_obs[pnum] = (rval, clean.isupper())
 
-    # Filter out isolated PDF-leaf-echo hallucinations (where VLM emitted `printed_folio == page_number` on an unnumbered leaf)
+    # Filter out isolated PDF-leaf-echo hallucinations and 1-page rubber accession stamps (e.g. `431` on unnumbered folio 1)
     offset_votes = Counter(pnum - fval for pnum, fval in arabic_obs.items())
     dominant_offsets = {off for off, cnt in offset_votes.items() if cnt >= 3}
-    if dominant_offsets and 0 not in dominant_offsets:
+    if dominant_offsets:
         arabic_obs = {
             pnum: fval
             for pnum, fval in arabic_obs.items()
-            if (pnum - fval) != 0 or any(abs(other_p - pnum) <= 2 and (other_p - arabic_obs[other_p]) == 0 for other_p in arabic_obs if other_p != pnum)
+            if (pnum - fval) in dominant_offsets
+            or any(
+                abs(other_p - pnum) <= 3 and (other_p - arabic_obs[other_p]) == (pnum - fval)
+                for other_p in arabic_obs
+                if other_p != pnum
+            )
         }
 
     first_arabic_page = min(arabic_obs) if arabic_obs else None
@@ -244,6 +249,24 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
     """
     expanded_blocks: list[dict[str, Any]] = []
     for blk in blocks:
+        raw_tt = str(blk.get("tagged_text") or "")
+        if "<" in raw_tt and re.search(
+            r"<(?:one|two|three|four|five|six|seven|eight|nine|ten)[a-z-]*>", raw_tt, re.IGNORECASE
+        ):
+            ct_fix, cp_fix, sp_fix = parse_tagged_text(raw_tt)
+            upd_cells_fix = None
+            if blk.get("cells"):
+                upd_cells_fix = []
+                for c in blk["cells"]:
+                    cct, ccp, _ = parse_tagged_text(str(c.get("text") or ""))
+                    upd_cells_fix.append({**c, "text": cct, "plain_text": ccp})
+            blk = {
+                **blk,
+                "tagged_text": ct_fix,
+                "plain_text": cp_fix,
+                "style_spans": [s.to_dict() for s in sp_fix],
+                **({"cells": upd_cells_fix} if upd_cells_fix is not None else {}),
+            }
         if blk.get("type") != "table_row":
             expanded_blocks.append(blk)
             continue
@@ -440,6 +463,7 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
     carrier_types = {"body", "heading", "blockquote", "verse", "table_row", "caption", "list_item"}
     for pnum, indices in by_page_indices.items():
         attested_symbols: list[str] = []
+        attested_alpha_notes: set[str] = set()
         existing_prose_sups: set[str] = set()
         for i in indices:
             blk = upgraded[i]
@@ -448,11 +472,13 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
                 for m in split_note_label_markers(blk.get("note_label")):
                     if m in _TYPO_FN_SYMBOLS and m not in attested_symbols:
                         attested_symbols.append(m)
+                    elif len(m) == 1 and m.isalpha() and m.islower():
+                        attested_alpha_notes.add(m)
             elif bt in carrier_types and bt != "table_row":
                 for m in extract_inline_markers(str(blk.get("tagged_text") or "")):
                     existing_prose_sups.add(m)
 
-        if not attested_symbols:
+        if not attested_symbols and not attested_alpha_notes:
             continue
 
         prose_needed = [s for s in attested_symbols if s not in existing_prose_sups]
@@ -469,6 +495,9 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
                     for c in cells:
                         ct = str(c.get("text") or "")
                         wrapped_ct, n_hits = _wrap_bare_symbols_in_tagged(ct, attested_symbols, max_per_symbol=4)
+                        if attested_alpha_notes:
+                            wrapped_ct, alpha_hits = _wrap_paren_alpha_notes_in_tagged(wrapped_ct, attested_alpha_notes)
+                            n_hits += alpha_hits
                         if n_hits > 0:
                             ct_n, cp_n, _ = parse_tagged_text(wrapped_ct)
                             new_cells.append({**c, "text": ct_n, "plain_text": cp_n})
@@ -488,6 +517,9 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
                 else:
                     tagged_tr = str(blk.get("tagged_text") or "")
                     wrapped_tr, n_hits = _wrap_bare_symbols_in_tagged(tagged_tr, attested_symbols, max_per_symbol=6)
+                    if attested_alpha_notes:
+                        wrapped_tr, alpha_hits = _wrap_paren_alpha_notes_in_tagged(wrapped_tr, attested_alpha_notes)
+                        n_hits += alpha_hits
                     if n_hits > 0:
                         ct_j, cp_j, sp_j = parse_tagged_text(wrapped_tr)
                         upgraded[i] = {
@@ -510,6 +542,31 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
                     prose_needed = [s for s in prose_needed if s not in claimed_syms]
 
     return upgraded
+
+
+_PAREN_ALPHA_CELL_CALLOUT_RE = re.compile(
+    r"\(\s*(?:<(?:i|em)>)?([a-z])(?:</(?:i|em)>)?\s*\)"
+)
+
+
+def _wrap_paren_alpha_notes_in_tagged(tagged: str, alpha_notes: set[str]) -> tuple[str, int]:
+    """Promote HMSO parenthesized single-letter table callouts (`6 (<i>a</i>)`) to `<sup>(a)</sup>` when attested."""
+    if "(" not in tagged or not alpha_notes:
+        return tagged, 0
+    hits = 0
+
+    def _repl(m: re.Match[str]) -> str:
+        nonlocal hits
+        letter = m.group(1)
+        if letter not in alpha_notes:
+            return m.group(0)
+        prefix = tagged[: m.start()]
+        if prefix.rfind("<sup>") > prefix.rfind("</sup>"):
+            return m.group(0)
+        hits += 1
+        return f"<sup>({letter})</sup>"
+
+    return _PAREN_ALPHA_CELL_CALLOUT_RE.sub(_repl, tagged), hits
 
 
 def _wrap_bare_symbols_in_prose(tagged: str, symbols: list[str]) -> tuple[str, set[str]]:

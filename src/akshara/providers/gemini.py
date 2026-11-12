@@ -5,6 +5,9 @@ prefix-ordered parts, Files API (up to 2 GB), thinking floors, and 429/503 backo
 from __future__ import annotations
 
 import base64
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+import io
 import json
 import mimetypes
 import os
@@ -233,6 +236,36 @@ class GeminiProvider:
 
     # --- Gemini Batch API (50% Flat Token Discount via client.batches) ---
 
+    # Safe per-file cap well under Gemini Files API's 2 GiB (2,147,483,648-byte) hard upload limit
+    MAX_BATCH_SHARD_BYTES: int = 450 * 1024 * 1024
+
+    @staticmethod
+    def _encode_batch_inline_image(
+        img_path: Path,
+        declared_mime: str,
+        *,
+        max_png_bytes: int = 1_800_000,
+    ) -> tuple[str, bytes]:
+        """Keep crisp bilevel/grayscale PNGs lossless; transcode oversized (>1.8 MB) continuous-tone
+        paper-grain PNGs to 4:4:4 (`subsampling=0, quality=93`) JPEG so 300+ page JP2 volumes upload
+        8x faster without chroma blur on 1pt diacritics.
+        """
+        raw_bytes = img_path.read_bytes()
+        if declared_mime != "image/png" or len(raw_bytes) <= max_png_bytes:
+            return declared_mime, raw_bytes
+        try:
+            from PIL import Image
+
+            buf = io.BytesIO()
+            with Image.open(io.BytesIO(raw_bytes)) as img:
+                img.convert("RGB").save(buf, format="JPEG", quality=92, subsampling=0)
+            jpeg_bytes = buf.getvalue()
+            if len(jpeg_bytes) < len(raw_bytes):
+                return "image/jpeg", jpeg_bytes
+        except Exception:
+            pass
+        return declared_mime, raw_bytes
+
     def build_batch_jsonl_line(self, item: BatchItemRequest) -> dict[str, Any]:
         """Serialize a single BatchItemRequest into Gemini Batch GenerateContentRequest JSONL format."""
         parts_json: list[dict[str, Any]] = []
@@ -240,9 +273,9 @@ class GeminiProvider:
             if spec["kind"] == "text":
                 parts_json.append({"text": spec["text"]})
             elif spec["kind"] == "image":
-                img_bytes = Path(spec["path"]).read_bytes()
+                eff_mime, img_bytes = self._encode_batch_inline_image(Path(spec["path"]), spec["mime_type"])
                 inline: dict[str, Any] = {
-                    "mime_type": spec["mime_type"],
+                    "mime_type": eff_mime,
                     "data": base64.b64encode(img_bytes).decode("ascii"),
                 }
                 part_entry: dict[str, Any] = {"inline_data": inline}
@@ -277,6 +310,118 @@ class GeminiProvider:
             }
         return {"key": item.key, "request": req_body}
 
+    def submit_batch_jobs(
+        self,
+        items: list[BatchItemRequest],
+        jsonl_staging_path: str | Path,
+        *,
+        display_name: str = "akshara-batch",
+        max_shard_bytes: int | None = None,
+        existing_shards: list[dict[str, Any]] | None = None,
+        on_shard_submitted: Callable[[list[dict[str, Any]]], None] | None = None,
+    ) -> list[dict[str, Any]]:
+        """Serialize JSONL requests into <=450 MiB shards, upload each via Files API, and submit
+        50%-off Gemini Batch job(s) without ever hitting the 2 GiB Files API upload ceiling.
+        """
+        custom_single_override = type(self).submit_batch_job is not GeminiProvider.submit_batch_job
+        if not custom_single_override and not self.api_key:
+            raise RuntimeError("GEMINI_API_KEY is not set")
+
+        shard_cap = int(max_shard_bytes or self.MAX_BATCH_SHARD_BYTES)
+        staging_base = Path(jsonl_staging_path)
+        staging_base.parent.mkdir(parents=True, exist_ok=True)
+
+        # Stream serialized lines into byte-bounded temporary shard files on disk (1 page in RAM at a time)
+        temp_shards: list[tuple[Path, list[BatchItemRequest]]] = []
+        cur_items: list[BatchItemRequest] = []
+        cur_bytes = 0
+        cur_handle: Any = None
+        cur_temp_path: Path | None = None
+
+        try:
+            for item in items:
+                line = json.dumps(self.build_batch_jsonl_line(item), ensure_ascii=False) + "\n"
+                line_bytes = len(line.encode("utf-8"))
+                if cur_items and (cur_bytes + line_bytes) > shard_cap:
+                    if cur_handle is not None:
+                        cur_handle.close()
+                        cur_handle = None
+                    assert cur_temp_path is not None
+                    temp_shards.append((cur_temp_path, cur_items))
+                    cur_items = []
+                    cur_bytes = 0
+                    cur_temp_path = None
+                if cur_handle is None:
+                    next_idx = len(temp_shards) + 1
+                    cur_temp_path = staging_base.with_name(
+                        f".{staging_base.stem}_tmp_part{next_idx:02d}{staging_base.suffix}"
+                    )
+                    cur_handle = cur_temp_path.open("w", encoding="utf-8")
+                cur_handle.write(line)
+                cur_items.append(item)
+                cur_bytes += line_bytes
+            if cur_items and cur_temp_path is not None:
+                if cur_handle is not None:
+                    cur_handle.close()
+                    cur_handle = None
+                temp_shards.append((cur_temp_path, cur_items))
+        finally:
+            if cur_handle is not None:
+                cur_handle.close()
+
+        prior_by_idx: dict[int, dict[str, Any]] = {
+            int(s["shard_index"]): dict(s)
+            for s in (existing_shards or [])
+            if s.get("job_name") and "shard_index" in s
+        }
+
+        submitted: list[dict[str, Any]] = []
+        total_shards = len(temp_shards)
+        for idx, (tmp_path, s_items) in enumerate(temp_shards):
+            shard_path = (
+                staging_base
+                if total_shards == 1
+                else staging_base.with_name(f"{staging_base.stem}_part{idx + 1:02d}{staging_base.suffix}")
+            )
+            if idx in prior_by_idx:
+                tmp_path.unlink(missing_ok=True)
+                submitted.append(prior_by_idx[idx])
+                continue
+            shard_label = display_name if total_shards == 1 else f"{display_name}-p{idx + 1:02d}"
+            uploaded_name: str | None = None
+            if custom_single_override:
+                tmp_path.unlink(missing_ok=True)
+                job_name_str = str(self.submit_batch_job(s_items, shard_path, display_name=shard_label))
+            else:
+                from google import genai
+                from google.genai import types
+
+                tmp_path.replace(shard_path)
+                client = self._get_client(genai)
+                uploaded = client.files.upload(
+                    file=str(shard_path),
+                    config=types.UploadFileConfig(display_name=shard_label, mime_type="jsonl"),
+                )
+                uploaded_name = str(uploaded.name)
+                job = client.batches.create(
+                    model=self.model,
+                    src=uploaded.name,
+                    config={"display_name": shard_label},
+                )
+                job_name_str = str(job.name)
+            entry: dict[str, Any] = {
+                "shard_index": idx,
+                "job_name": job_name_str,
+                "jsonl_file": shard_path.name,
+                "item_count": len(s_items),
+            }
+            if uploaded_name:
+                entry["uploaded_file_name"] = uploaded_name
+            submitted.append(entry)
+            if on_shard_submitted is not None:
+                on_shard_submitted(list(submitted))
+        return submitted
+
     def submit_batch_job(
         self,
         items: list[BatchItemRequest],
@@ -284,29 +429,59 @@ class GeminiProvider:
         *,
         display_name: str = "akshara-batch",
     ) -> str:
-        """Write JSONL requests, upload via Files API, and create an asynchronous 50%-off Gemini Batch job."""
-        if not self.api_key:
-            raise RuntimeError("GEMINI_API_KEY is not set")
-        from google import genai
-        from google.genai import types
-
-        staging = Path(jsonl_staging_path)
-        staging.parent.mkdir(parents=True, exist_ok=True)
-        with staging.open("w", encoding="utf-8") as handle:
-            for item in items:
-                handle.write(json.dumps(self.build_batch_jsonl_line(item), ensure_ascii=False) + "\n")
-
-        client = self._get_client(genai)
-        uploaded = client.files.upload(
-            file=str(staging),
-            config=types.UploadFileConfig(display_name=display_name, mime_type="jsonl"),
+        """Write JSONL requests, upload via Files API, and create a single asynchronous 50%-off Gemini Batch job."""
+        shards = self.submit_batch_jobs(
+            items,
+            jsonl_staging_path,
+            display_name=display_name,
+            max_shard_bytes=2 * 1024 * 1024 * 1024,
         )
-        job = client.batches.create(
-            model=self.model,
-            src=uploaded.name,
-            config={"display_name": display_name},
-        )
-        return str(job.name)
+        return str(shards[0]["job_name"])
+
+    def wait_and_collect_batches(
+        self,
+        job_names: list[str],
+        items_by_key: dict[str, ProviderRequest],
+        *,
+        poll_interval_s: float = 10.0,
+        timeout_s: float = 86400.0,
+        uploaded_files_by_job: dict[str, str] | None = None,
+    ) -> dict[str, ProviderResult]:
+        """Poll one or more Gemini Batch shard jobs concurrently and merge keyed responses."""
+        custom_wait_override = type(self).wait_and_collect_batch is not GeminiProvider.wait_and_collect_batch
+        up_map = uploaded_files_by_job or {}
+        if len(job_names) == 1:
+            if custom_wait_override:
+                return self.wait_and_collect_batch(job_names[0], items_by_key)
+            return self.wait_and_collect_batch(
+                job_names[0],
+                items_by_key,
+                poll_interval_s=poll_interval_s,
+                timeout_s=timeout_s,
+                uploaded_file_name=up_map.get(job_names[0]),
+            )
+        merged: dict[str, ProviderResult] = {}
+        with ThreadPoolExecutor(max_workers=min(8, max(1, len(job_names)))) as pool:
+            futs = [
+                pool.submit(self.wait_and_collect_batch, jname, items_by_key)
+                if custom_wait_override
+                else pool.submit(
+                    self.wait_and_collect_batch,
+                    jname,
+                    items_by_key,
+                    poll_interval_s=poll_interval_s,
+                    timeout_s=timeout_s,
+                    uploaded_file_name=up_map.get(jname),
+                )
+                for jname in job_names
+            ]
+            for fut in futs:
+                part = fut.result()
+                for k, v in part.items():
+                    # Do not let a generic shard-wide error overwrite a concrete ProviderSuccess from another shard
+                    if k not in merged or isinstance(v, ProviderSuccess):
+                        merged[k] = v
+        return merged
 
     def wait_and_collect_batch(
         self,
@@ -315,18 +490,52 @@ class GeminiProvider:
         *,
         poll_interval_s: float = 10.0,
         timeout_s: float = 86400.0,
+        uploaded_file_name: str | None = None,
     ) -> dict[str, ProviderResult]:
-        """Poll a Gemini Batch job until terminal state and parse each keyed response."""
+        """Poll a Gemini Batch job with transient network/5xx backoff and clean up remote Files API quota."""
         from google import genai
 
         client = self._get_client(genai)
         started = time.time()
+
+        def _cleanup_remote_files(*names: str | None) -> None:
+            for nm in names:
+                if nm:
+                    try:
+                        client.files.delete(name=nm)
+                    except Exception:
+                        pass
+
         while True:
-            job = client.batches.get(name=job_name)
+            job = None
+            last_poll_exc: Exception | None = None
+            for poll_try in range(5):
+                try:
+                    job = client.batches.get(name=job_name)
+                    break
+                except Exception as exc:
+                    last_poll_exc = exc
+                    code = int(getattr(exc, "code", 0) or 0)
+                    if code in {401, 403, 404}:
+                        break
+                    if poll_try < 4:
+                        time.sleep(min(30.0, self.base_backoff_s * (2 ** poll_try) + random.uniform(0.1, 0.8)))
+            if job is None:
+                return {
+                    key: ProviderError(
+                        ProviderErrorKind.PROVIDER_UNAVAILABLE,
+                        f"Batch poll failed for {job_name}: {_safe_message(last_poll_exc) if last_poll_exc else 'unknown'}",
+                    )
+                    for key in items_by_key
+                }
+
             state_name = str(getattr(job.state, "name", job.state) or "")
             if state_name in {"JOB_STATE_SUCCEEDED", "SUCCEEDED"}:
                 break
             if state_name in {"JOB_STATE_FAILED", "JOB_STATE_CANCELLED", "JOB_STATE_EXPIRED", "FAILED", "CANCELLED"}:
+                src_ref = getattr(job, "src", None)
+                src_file = src_ref if isinstance(src_ref, str) and src_ref.startswith("files/") else uploaded_file_name
+                _cleanup_remote_files(src_file)
                 return {
                     key: ProviderError(ProviderErrorKind.PROVIDER_UNAVAILABLE, f"Batch job {job_name} ended in {state_name}")
                     for key in items_by_key
@@ -341,22 +550,35 @@ class GeminiProvider:
         results: dict[str, ProviderResult] = {}
         dest = getattr(job, "dest", None)
         file_name = getattr(dest, "file_name", None)
-        if file_name:
-            raw_bytes = client.files.download(file=file_name)
-            lines_text = raw_bytes.decode("utf-8") if isinstance(raw_bytes, bytes) else str(raw_bytes)
-            for line in lines_text.splitlines():
-                if not line.strip():
-                    continue
-                row = json.loads(line)
-                key = str(row.get("key") or "")
-                req = items_by_key.get(key)
-                if req is None:
-                    continue
-                if "error" in row and row["error"]:
-                    results[key] = ProviderError(ProviderErrorKind.UNKNOWN, json.dumps(row["error"]))
-                else:
-                    raw_resp = row.get("response") or {}
-                    results[key] = self._parse_raw_dict_response(req, raw_resp, started, is_batch=True)
+        src_ref = getattr(job, "src", None)
+        src_file = src_ref if isinstance(src_ref, str) and src_ref.startswith("files/") else uploaded_file_name
+        try:
+            if file_name:
+                raw_bytes = None
+                for dl_try in range(4):
+                    try:
+                        raw_bytes = client.files.download(file=file_name)
+                        break
+                    except Exception:
+                        if dl_try == 3:
+                            raise
+                        time.sleep(self.base_backoff_s * (2 ** dl_try))
+                lines_text = raw_bytes.decode("utf-8") if isinstance(raw_bytes, bytes) else str(raw_bytes)
+                for line in lines_text.splitlines():
+                    if not line.strip():
+                        continue
+                    row = json.loads(line)
+                    key = str(row.get("key") or "")
+                    req = items_by_key.get(key)
+                    if req is None:
+                        continue
+                    if "error" in row and row["error"]:
+                        results[key] = ProviderError(ProviderErrorKind.UNKNOWN, json.dumps(row["error"]))
+                    else:
+                        raw_resp = row.get("response") or {}
+                        results[key] = self._parse_raw_dict_response(req, raw_resp, started, is_batch=True)
+        finally:
+            _cleanup_remote_files(file_name, src_file)
         return results
 
     # --- Whole-PDF BookMap via Files API (up to 2 GB) ---

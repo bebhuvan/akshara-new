@@ -1,0 +1,1050 @@
+{
+  "version": "correction-v2",
+  "book_id": "periplus-erythraean-sea",
+  "corrections": [
+    {
+      "correction_id": "periplus-p0110-map-bbox-orient",
+      "page_number": 110,
+      "block_id_hint": "p0110-b0003",
+      "anchor_text": "Historical map representing the reconstructed world view according to Pomponius Mela (c. 44 A.D.), showing Europe, Asia,",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        132,
+        180,
+        902,
+        748
+      ],
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "forensic-scan-audit",
+      "note": "Exact full-frame bbox and 90-CW upright rotation for Pomponius Mela world map (p. 100).",
+      "created_at": "2026-11-12T08:23:25.660042+00:00"
+    },
+    {
+      "correction_id": "periplus-p0116-kataban",
+      "page_number": 116,
+      "block_id_hint": "p0116-b0004",
+      "anchor_text": "20. Chiefs and Kings of Arabia.—The turmoil in South Arabia at this time has already been mentioned. Within a few years ",
+      "op": "set_text",
+      "replacement_tagged_text": "20. <b>Chiefs and Kings of Arabia.</b>—The turmoil in South Arabia at this time has already been mentioned. Within a few years the Habashat had been driven to Africa, Kataban and Saba had succumbed, and Hadramaut and Himyar remained. The Homerite dynasty was not yet firmly established, and the condition of the country was feudal, each tribe enjoying a large measure of independence. Such is the condition here described, where Mapharitis, nominally Homerite, levied its own taxes on commerce, and maintained its own colonial enterprise in Azania.",
+      "reviewer": "forensic-scan-audit",
+      "note": "400-DPI crop confirmed printed ink 'Kataban' (no underdot on t).",
+      "created_at": "2026-11-12T08:23:25.660042+00:00"
+    },
+    {
+      "correction_id": "periplus-p0122-mendesian",
+      "page_number": 122,
+      "block_id_hint": "p0122-b0008",
+      "anchor_text": "The Mendeslan ointment included resin and myrrh, oil of balanus, metopion (Egyptian oil of bitter almonds), omphacium, c",
+      "op": "set_text",
+      "replacement_tagged_text": "The Mendesian ointment included resin and myrrh, oil of balanus, metopion (Egyptian oil of bitter almonds), omphacium, cardamom, sweet-rush, honey, wine, myrrh, seed of balsamum, galbanum, and resin of terebinth.",
+      "reviewer": "forensic-scan-audit",
+      "note": "400-DPI crop confirmed printed ink 'Mendesian' ointment.",
+      "created_at": "2026-11-12T08:23:25.660042+00:00"
+    },
+    {
+      "correction_id": "periplus-p0150-hasik",
+      "page_number": 150,
+      "block_id_hint": "p0150-b0003",
+      "anchor_text": "The name “Omana,” the same as the modern Oman, seems to have extended at the time of the Periplus over a larger area, in",
+      "op": "set_text",
+      "replacement_tagged_text": "The name “Omana,” the same as the modern Oman, seems to have extended at the time of the Periplus over a larger area, including much of the south shore of the Persian Gulf as well as the coast of South Arabia as far as Ras Hasik; all of which seems to have been subject to the Parthians, but recently—for Isidorus of Charax Spasini, writing in the time of Augustus, speaks of “Goæsus, King of the Omanitæ in the Frankincense Country.” The coast between Ras Hasik and Ras Fartak, likewise associated with the name Omana in the Periplus, had fallen to the Chatramotitæ in the recent partition of the Incense-Land.",
+      "reviewer": "forensic-scan-audit",
+      "note": "400-DPI crop confirmed printed ink 'Ras Hasik' (no macron on a).",
+      "created_at": "2026-11-12T08:23:25.660042+00:00"
+    },
+    {
+      "correction_id": "periplus-p0216-peutinger-bbox-orient",
+      "page_number": 216,
+      "block_id_hint": "p0216-b0001",
+      "anchor_text": "TABULA PEUTINGERIANA showing SEGMENTUM IV, SEGMENTUM V, SEGMENTUM VI, SEGMENTUM IX, SEGMENTUM X, SEGMENTUM XI, and SEGME",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        332,
+        85,
+        748,
+        902
+      ],
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "forensic-scan-audit",
+      "note": "Exact full-frame bbox and 90-CW upright rotation for Tabula Peutingeriana (p. 206).",
+      "created_at": "2026-11-12T08:23:25.660042+00:00"
+    },
+    {
+      "correction_id": "periplus-p0225-karur-parur",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0004",
+      "anchor_text": "Friar Odoric (Chap. iii) describes the pepper production of ‘‘Minibar’’ as follows: ‘‘the wood in which it grows contain",
+      "op": "set_text",
+      "replacement_tagged_text": "Friar Odoric (Chap. iii) describes the pepper production of ‘‘Minibar’’ as follows: ‘‘the wood in which it grows containeth in circuit eighteen days’ journey. And in the said wood or forest there are two cities, one called Flandrina, and the other Cyncilim’’ (probably Nelcynda). ‘‘In the aforesaid wood pepper is had after this manner: first it groweth in leaves like unto pot-herbs, which they plant near unto great trees as we do our vines, and they bring forth pepper in clusters, as our vines do yield grapes, but being ripe, they are of a green color, and are gathered as we gather grapes, and then the grains are laid in the sun to be dried, and being dried are put into earthen vessels; and thus is pepper made and kept. . . At the south end of the said forests stands the city of Polumbrum, which aboundeth with merchandise of all kinds.’’ (The proper form would be Polumbum, the Latinized version of Polum or Kolum, the modern Quilon. <i>P</i> and <i>K</i> are interchanged here as in the case of Karūr, the modern Parūr.)",
+      "reviewer": "forensic-scan-audit",
+      "note": "400-DPI crop confirmed printed macrons 'Karūr, the modern Parūr.' (not U+0165 caron).",
+      "created_at": "2026-11-12T08:23:25.660042+00:00"
+    },
+    {
+      "correction_id": "periplus-p0228-sec32",
+      "page_number": 228,
+      "block_id_hint": "p0228-b0005",
+      "anchor_text": "Through the courtesy of the same gentleman in gathering specimens of the various aromatic gums of Somaliland, a more pos",
+      "op": "set_text",
+      "replacement_tagged_text": "Through the courtesy of the same gentleman in gathering specimens of the various aromatic gums of Somaliland, a more positive statement may be made than was possible under § 32, pp. 141-2, concerning the Egyptian frankincense trade, in determining the character of the trees depicted on the Punt reliefs at Deir el Bahri, a photograph of which was reproduced on page 120.",
+      "reviewer": "forensic-scan-audit",
+      "note": "400-DPI crop confirmed printed section symbol '§ 32'.",
+      "created_at": "2026-11-12T08:23:25.660042+00:00"
+    },
+    {
+      "correction_id": "periplus-p0237-india-and",
+      "page_number": 237,
+      "block_id_hint": "p0237-b0007",
+      "anchor_text": "Mr. Kennedy in an article in the Journal of the Royal Asiatic Society, 1898, (pp. 248-287) also thinks that the monsoons",
+      "op": "set_text",
+      "replacement_tagged_text": "Mr. Kennedy in an article in the <i>Journal of the Royal Asiatic Society</i>, 1898, (pp. 248-287) also thinks that the monsoons were understood before the time of Hippalus, but doubts the beginning of any regular sea-trade before the beginning of the 7th century B. C., ascribing all such trade to the activities of Nabonidus, in whose time ships were known to have come to Babylon from India and even from China. Following this reign he thinks sea-trade between India and",
+      "reviewer": "forensic-scan-audit",
+      "note": "400-DPI crop confirmed light-impression printed ink 'India and'.",
+      "created_at": "2026-11-12T08:23:25.660042+00:00"
+    },
+    {
+      "correction_id": "periplus-p0255-sec44",
+      "page_number": 255,
+      "block_id_hint": "p0255-b0004",
+      "anchor_text": "Gujarāti ship of about 600 A. D.; from the Boroboedor frieze. Ships of\nthis type were doubtless included among the trapp",
+      "op": "set_text",
+      "replacement_tagged_text": "Gujarāti ship of about 600 A. D.; from the Boroboedor frieze. Ships of\nthis type were doubtless included among the <i>trappaga</i> and <i>cotymba</i> of § 44, which\npiloted merchants into Barygaza.",
+      "reviewer": "forensic-scan-audit",
+      "note": "400-DPI crop confirmed printed section symbol '§ 44'.",
+      "created_at": "2026-11-12T08:23:25.660042+00:00"
+    },
+    {
+      "correction_id": "periplus-p0318-karuvur",
+      "page_number": 318,
+      "block_id_hint": "p0318-b0073",
+      "anchor_text": "Karuvťr, Karoura, 205, 208, 215",
+      "op": "set_text",
+      "replacement_tagged_text": "Karuvūr, Karoura, 205, 208, 215",
+      "reviewer": "forensic-scan-audit",
+      "note": "400-DPI crop confirmed printed macron 'Karuvūr' (not U+0165 caron).",
+      "created_at": "2026-11-12T08:23:25.660042+00:00"
+    },
+    {
+      "correction_id": "periplus-p0065-tbl002-r1",
+      "page_number": 65,
+      "block_id_hint": "p0065-b0002",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1 Roman mile",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "=",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1000 <i>passus</i> = 4854 English feet.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "Align p. 65 continuation rows to 3 columns matching p. 64.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "1 Roman mile | = 1000 passus = 4854 English feet."
+    },
+    {
+      "correction_id": "periplus-p0065-tbl002-r2",
+      "page_number": 65,
+      "block_id_hint": "p0065-b0003",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1 Old English mile",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "=",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1000 paces = 5090 “ “",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "Align p. 65 continuation rows to 3 columns matching p. 64.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "1 Old English mile | = 1000 paces = 5090    “      “"
+    },
+    {
+      "correction_id": "periplus-p0065-tbl002-r3",
+      "page_number": 65,
+      "block_id_hint": "p0065-b0004",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1 Modern Statute “",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "=",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5280 “ “",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "Align p. 65 continuation rows to 3 columns matching p. 64.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "1 Modern Statute “ | =                 5280    “      “"
+    },
+    {
+      "correction_id": "periplus-p0065-tbl002-r4",
+      "page_number": 65,
+      "block_id_hint": "p0065-b0005",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "75 Roman miles",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "=",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1 degree.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "Align p. 65 continuation rows to 3 columns matching p. 64.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "75 Roman miles | =                 1 degree."
+    },
+    {
+      "correction_id": "periplus-p0335-map-full-bbox",
+      "page_number": 335,
+      "block_id_hint": "p0335-b0002",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        68,
+        40,
+        968,
+        968
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "Expand foldout map bbox to include full top border, map title, and bottom-right nautical scale bar.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "Historical map of Afro-Eurasia showing trade routes, geographical names, and empires circa 60 A.D. t"
+    },
+    {
+      "correction_id": "periplus-p0120-b0002-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0002",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ROMAN",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "PARTHIAN",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "ROMAN | PARTHIAN"
+    },
+    {
+      "correction_id": "periplus-p0120-b0003-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0003",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "B. C. A. D.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "B. C.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "B. C. | A. D. | Augustus Cæsar | Phraates IV | B. C. | "
+    },
+    {
+      "correction_id": "periplus-p0120-b0004-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0004",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "39–14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Augustus Cæsar",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Phraates IV",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "37–2",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "39– | 14 | | | 37– | 2"
+    },
+    {
+      "correction_id": "periplus-p0120-b0005-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0005",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "A. D.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "B. C. A. D.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "A. D. | | | | B. C. | A. D."
+    },
+    {
+      "correction_id": "periplus-p0120-b0006-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0006",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "14–37",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Tiberius",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Phraataces",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2–?",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "14– | 37 | Tiberius | Phraataces | 2– | ?"
+    },
+    {
+      "correction_id": "periplus-p0120-b0007-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0007",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "37–41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Caligula",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Orodes II",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "?",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "37– | 41 | Caligula | Orodes II | ?"
+    },
+    {
+      "correction_id": "periplus-p0120-b0008-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0008",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "41–54",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Claudius",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Vonones I",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "?–16",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "41– | 54 | Claudius | Vonones I | ?– | 16"
+    },
+    {
+      "correction_id": "periplus-p0120-b0009-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0009",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "54–68",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Nero",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Artabanus III",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16–42",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "54– | 68 | Nero | Artabanus III | 16– | 42"
+    },
+    {
+      "correction_id": "periplus-p0120-b0010-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0010",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "68–69",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Galba",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Vardanes",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42–46",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "68– | 69 | Galba | Vardanes | 42– | 46"
+    },
+    {
+      "correction_id": "periplus-p0120-b0011-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0011",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "69",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Otho",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Gotarzes",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "46–51",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "69 | | Otho | Gotarzes | 46– | 51"
+    },
+    {
+      "correction_id": "periplus-p0120-b0012-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0012",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "69",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Vitellius",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Vonones II",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "51",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "69 | | Vitellius | Vonones II | 51"
+    },
+    {
+      "correction_id": "periplus-p0120-b0013-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0013",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "69–79",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Vespasian",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Volagases I",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "51–78",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "69– | 79 | Vespasian | Volagases I | 51– | 78"
+    },
+    {
+      "correction_id": "periplus-p0120-b0014-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0014",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "79–81",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Titus",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Pacorus",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "78–108",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "79– | 81 | Titus | Pacorus | 78–108"
+    },
+    {
+      "correction_id": "periplus-p0120-b0015-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0015",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "81–96",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Domitian",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Chosroes",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "108–130",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "81– | 96 | Domitian | Chosroes | 108–130"
+    },
+    {
+      "correction_id": "periplus-p0120-b0016-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0016",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "96–98",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Nerva",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Volagases II",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "130–149",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "96– | 98 | Nerva | Volagases II | 130–149"
+    },
+    {
+      "correction_id": "periplus-p0120-b0019-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0019",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "138–161",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Antoninus Pius",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "disputed succession:",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "138–161 | Antoninus Pius | disputed succession:"
+    },
+    {
+      "correction_id": "periplus-p0120-b0022-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0022",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "180–192",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Commodus",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(End of Parthian Empire)",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "180–192 | Commodus | (End of Parthian Empire)"
+    },
+    {
+      "correction_id": "periplus-p0120-b0023-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0023",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "193",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Pertinax",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "193 | Pertinax"
+    },
+    {
+      "correction_id": "periplus-p0120-b0024-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0024",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "193",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Didius Julianus",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "193 | Didius Julianus"
+    },
+    {
+      "correction_id": "periplus-p0120-b0025-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0025",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "193–211",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Septimius Severus",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "193–211 | Septimius Severus"
+    },
+    {
+      "correction_id": "periplus-p0120-b0026-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0026",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "211–212",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "{ Caracalla / Geta",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "211–212 | { Caracalla / Geta"
+    },
+    {
+      "correction_id": "periplus-p0120-b0027-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0027",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "212–217",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Caracalla",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "212–217 | Caracalla"
+    },
+    {
+      "correction_id": "periplus-p0120-b0028-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0028",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "217–218",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Macrinus",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "217–218 | Macrinus"
+    },
+    {
+      "correction_id": "periplus-p0120-b0029-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0029",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "218–222",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Heliogabalus",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "218–222 | Heliogabalus"
+    },
+    {
+      "correction_id": "periplus-p0120-b0030-4col",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0030",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "222–235",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Alexander Severus",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "222–235 | Alexander Severus"
+    }
+  ]
+}

@@ -25,12 +25,15 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
+from akshara.compiler.collection_portal import build_library_portals
 from akshara.compiler.library_staging import compile_all_formats, stage_public_library_bundle
 from akshara.core.atomic import atomic_write_text
 from akshara.core.config import BookConfig
 from akshara.core.env import load_env
 from akshara.core.paths import RepoPaths
+from akshara.extraction.hotspot_verifier import verify_existing_run_hotspots
 from akshara.extraction.legacy_import import import_legacy_run
 from akshara.extraction.pipeline import run_extraction_pipeline
 from akshara.maintenance import build_catalog_status, garbage_collect_workspace, run_repo_doctor
@@ -38,6 +41,7 @@ from akshara.proofing import build_static_proofing_site, intake_community_propos
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
 from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
 from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
+from akshara.validation.compiled_edition import validate_compiled_edition
 
 
 def parse_pages_spec(spec: str | None) -> list[int] | None:
@@ -127,6 +131,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_comp.add_argument("--source-pdf", default=None)
     p_comp.add_argument("--promote-experiment", action="store_true", help="Allow compiling an experiment/partial run into library/")
     p_comp.add_argument("--set-active", action="store_true", help="Pin --run-id as active_run_id in book.toml")
+    p_comp.add_argument("--no-shelf", action="store_true", help="Skip rebuilding collection shelves & master library portal")
 
     # rubric
     p_rub = sub.add_parser("rubric", help="Evaluate the 100-Point Quantitative Edition Quality Rubric")
@@ -154,10 +159,36 @@ def build_parser() -> argparse.ArgumentParser:
     p_int.add_argument("--proposal", required=True)
     p_int.add_argument("--run-id", default=None)
 
+    # verify-hotspots
+    p_vh = sub.add_parser(
+        "verify-hotspots",
+        help="Run Stage 2.5 non-mutating 450-DPI surgical VLM hotspot & witness verification on an existing run",
+    )
+    p_vh.add_argument("book_id")
+    p_vh.add_argument("--verify-id", required=True, help="Experiment ID under workspace/experiments/<book_id>/")
+    p_vh.add_argument("--run-id", default=None, help="Base run ID (defaults to active_run_id in book.toml)")
+    p_vh.add_argument("--source-pdf", default=None)
+    p_vh.add_argument("--cost-ceiling-usd", type=float, default=0.05)
+
     # publish
     p_pub = sub.add_parser("publish", help="Stage scrubbed <50MB Git bundle + Release binaries")
     p_pub.add_argument("book_id")
     p_pub.add_argument("--staging-dir", required=True)
+    p_pub.add_argument("--allow-blocked", action="store_true", help="Allow staging a blocked edition")
+    p_pub.add_argument("--release-base-url", default=None, help="Optional GitHub Release base URL for >25 MB binary assets")
+
+    # validate-edition
+    p_val = sub.add_parser("validate-edition", help="Audit compiled Web, EPUB 3, Print, & CSV outputs on disk")
+    p_val.add_argument("book_id", nargs="?", default=None, help="Book ID to validate (omit with --all)")
+    p_val.add_argument("--all", action="store_true", help="Validate all compiled editions in library/")
+    p_val.add_argument("--strict-shelf", action="store_true", help="Require parent shelf & proofing routes to exist")
+
+    # shelf
+    p_shelf = sub.add_parser(
+        "shelf",
+        help="Build collection shelves, cross-book statistical tables atlases, unified Tidy CSVs, & master library index",
+    )
+    p_shelf.add_argument("--collection", default=None, help="Optional single collection slug to rebuild")
 
     # benchmark
     p_bench = sub.add_parser("benchmark", help="Score extracted table against adjudicated ground truth")
@@ -174,6 +205,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_gc.add_argument("--keep-renders", action="store_true", help="Do not delete 300-DPI PNG renders on completed runs")
     p_gc.add_argument("--prune-experiments", action="store_true", help="Also prune superseded experiment runs beyond --keep-experiments")
     p_gc.add_argument("--keep-experiments", type=int, default=2, help="Number of newest experiments to keep per book when --prune-experiments is set")
+    p_gc.add_argument("--prune-archive-cache", action="store_true", help="Also prune sources/archive_cache/ dirs whose .originals.pdf exists")
 
     # doctor
     sub.add_parser("doctor", help="Run 1-second environment, pricing, book-config, & workspace health checks")
@@ -318,9 +350,11 @@ def main(argv: list[str] | None = None) -> int:
             args.run_id,
             source_pdf_path=args.source_pdf,
             promote_experiment=args.promote_experiment,
+            build_portals=not args.no_shelf,
             paths=repo,
         )
-        build_catalog_status(paths=repo, write_markdown=True)
+        if not args.no_shelf:
+            build_catalog_status(paths=repo, write_markdown=True)
         print(json.dumps(manifest, indent=2))
         return 0
 
@@ -369,10 +403,63 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, indent=2))
         return 0
 
+    if args.command == "verify-hotspots":
+        res = verify_existing_run_hotspots(
+            args.book_id,
+            verify_id=args.verify_id,
+            run_id=args.run_id,
+            source_pdf_path=args.source_pdf,
+            cost_ceiling_usd=args.cost_ceiling_usd,
+            paths=repo,
+        )
+        build_catalog_status(paths=repo, write_markdown=True)
+        print(json.dumps(res, indent=2))
+        return 0
+
     if args.command == "publish":
         book = BookConfig.load(args.book_id, paths=repo)
-        res = stage_public_library_bundle(book.collection, book.book_id, args.staging_dir, paths=repo)
+        res = stage_public_library_bundle(
+            book.collection,
+            book.book_id,
+            args.staging_dir,
+            allow_blocked=args.allow_blocked,
+            release_base_url=args.release_base_url,
+            paths=repo,
+        )
         build_catalog_status(paths=repo, write_markdown=True)
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "validate-edition":
+        target_ids: list[str] = []
+        if args.all:
+            if repo.books_dir.is_dir():
+                for b_dir in sorted(d for d in repo.books_dir.iterdir() if d.is_dir() and (d / "book.toml").is_file()):
+                    bcfg = BookConfig.load(b_dir.name, paths=repo)
+                    if (repo.edition_dir(bcfg.collection, bcfg.book_id) / "edition_manifest.json").is_file():
+                        target_ids.append(bcfg.book_id)
+        elif args.book_id:
+            target_ids = [args.book_id]
+        else:
+            raise ValueError("Pass a `book_id` or `--all` to `akshara validate-edition`.")
+
+        reports: dict[str, Any] = {}
+        all_ok = True
+        for bid in target_ids:
+            bcfg = BookConfig.load(bid, paths=repo)
+            rep = validate_compiled_edition(
+                repo.edition_dir(bcfg.collection, bcfg.book_id),
+                require_shelf_and_proofing=args.strict_shelf,
+            )
+            reports[bid] = rep
+            if not rep["valid"]:
+                all_ok = False
+        out = {"valid": all_ok, "checked_count": len(reports), "reports": reports}
+        print(json.dumps(out, indent=2))
+        return 0 if all_ok else 1
+
+    if args.command == "shelf":
+        res = build_library_portals(collection_slug=args.collection, paths=repo)
         print(json.dumps(res, indent=2))
         return 0
 
@@ -404,6 +491,7 @@ def main(argv: list[str] | None = None) -> int:
             prune_renders=not args.keep_renders,
             prune_old_experiments=args.prune_experiments,
             keep_experiments_per_book=args.keep_experiments,
+            prune_archive_cache=args.prune_archive_cache,
         )
         if args.apply:
             build_catalog_status(paths=repo, write_markdown=True)

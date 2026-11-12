@@ -1,0 +1,21 @@
+[book]
+book_id = "truth-about-indian-opium"
+title = "The Truth About Indian Opium"
+subtitle = ""
+authors = ["G. Graham Dixon", "Great Britain. India Office"]
+publication_year = 1922
+imprint = "London: His Majesty's Stationery Office (India Office)"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-canonical-v1"
+
+[source]
+archive_id = "truthaboutindian00grearich"
+source_pdf = "sources/truth-about-indian-opium.originals.pdf"
+source_pdf_sha256 = "ff341fa9075fd527ff474491b2cf8278aaaa4c7ce6058ee726112b766894cba0"
+
+[taxonomy]
+period_covered = "1885-1922"
+regions = ["All-India", "Bengal", "United Provinces", "Burma", "Central India", "East Asia"]
+subjects = ["Opium Trade", "Excise Revenue", "Export Statistics", "Hague Opium Convention", "State Monopoly"]

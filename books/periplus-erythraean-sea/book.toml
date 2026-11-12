@@ -1,0 +1,21 @@
+[book]
+book_id = "periplus-erythraean-sea"
+title = "The Periplus of the Erythr\u00e6an Sea: Travel and Trade in the Indian Ocean by a Merchant of the First Century"
+subtitle = "Translated from the Greek and Annotated"
+authors = ["Wilfred H. Schoff"]
+publication_year = 1912
+imprint = "New York: Longmans, Green, and Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "b29353051"
+source_pdf = "sources/periplus-erythraean-sea.originals.pdf"
+source_pdf_sha256 = "30d94d1f2e1cbed342d15ae88900810dbedc3612515da2283a142a7badb4aeac"
+
+[taxonomy]
+period_covered = "1st Century CE (c. 60 CE)"
+regions = ["Indian Ocean", "Malabar Coast", "Gujarat (Barygaza)", "Coromandel Coast", "Red Sea", "Arabian Sea"]
+subjects = ["Maritime Trade", "Ancient Ports", "Roman Bullion", "Spices and Aromatics", "Textiles", "Monsoon Navigation"]

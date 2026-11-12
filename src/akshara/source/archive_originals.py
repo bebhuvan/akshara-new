@@ -8,7 +8,9 @@ Upgraded from `akshara_rebuild`:
 
 from __future__ import annotations
 
+import fcntl
 import io
+import os
 import re
 import shutil
 import time
@@ -226,31 +228,46 @@ def _download_archive_file(archive_id: str, file_meta: dict[str, Any], cache_dir
     if dst.is_file() and (expected_size <= 0 or dst.stat().st_size == expected_size):
         return dst
 
-    url = f"{ARCHIVE_DOWNLOAD_BASE}/{archive_id}/{rel_name}"
-    part = dst.with_suffix(dst.suffix + ".part")
-    last_err: Exception | None = None
-    for attempt in range(3):
+    lock_path = dst.with_suffix(dst.suffix + ".lock")
+    with lock_path.open("a+", encoding="utf-8") as lock_fh:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
         try:
-            with requests.get(url, stream=True, timeout=(20, 180)) as resp:
-                if resp.status_code in {429, 500, 502, 503, 504} and attempt < 2:
-                    time.sleep(2.5 * (attempt + 1))
-                    continue
-                resp.raise_for_status()
-                with part.open("wb") as handle:
-                    for chunk in resp.iter_content(chunk_size=1024 * 256):
-                        if chunk:
-                            handle.write(chunk)
-            if expected_size > 0 and part.stat().st_size != expected_size:
-                raise SourcePreparationError(
-                    f"Incomplete download for {rel_name}: got {part.stat().st_size} bytes, expected {expected_size}"
-                )
-            part.replace(dst)
-            return dst
-        except Exception as exc:
-            last_err = exc
-            if attempt < 2:
-                time.sleep(2.5 * (attempt + 1))
-    raise SourcePreparationError(f"Failed downloading {url}: {last_err}")
+            if dst.is_file() and (expected_size <= 0 or dst.stat().st_size == expected_size):
+                return dst
+
+            url = f"{ARCHIVE_DOWNLOAD_BASE}/{archive_id}/{rel_name}"
+            part = dst.with_suffix(f"{dst.suffix}.part.{os.getpid()}")
+            last_err: Exception | None = None
+            try:
+                for attempt in range(3):
+                    try:
+                        with requests.get(url, stream=True, timeout=(20, 180)) as resp:
+                            if resp.status_code in {429, 500, 502, 503, 504} and attempt < 2:
+                                time.sleep(2.5 * (attempt + 1))
+                                continue
+                            resp.raise_for_status()
+                            with part.open("wb") as handle:
+                                for chunk in resp.iter_content(chunk_size=1024 * 256):
+                                    if chunk:
+                                        handle.write(chunk)
+                        if expected_size > 0 and part.stat().st_size != expected_size:
+                            raise SourcePreparationError(
+                                f"Incomplete download for {rel_name}: got {part.stat().st_size} bytes, expected {expected_size}"
+                            )
+                        part.replace(dst)
+                        return dst
+                    except Exception as exc:
+                        last_err = exc
+                        if attempt < 2:
+                            time.sleep(2.5 * (attempt + 1))
+                raise SourcePreparationError(f"Failed downloading {url}: {last_err}")
+            finally:
+                part.unlink(missing_ok=True)
+        finally:
+            try:
+                fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
 
 
 def build_originals_pdf(
@@ -308,10 +325,13 @@ def build_originals_pdf(
                 rotate=rot,
             )
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = out_path.with_suffix(".part.pdf")
-        out.save(tmp, garbage=3, deflate=True)
-        out.close()
-        tmp.replace(out_path)
+        tmp = out_path.with_suffix(f".part.{os.getpid()}.pdf")
+        try:
+            out.save(tmp, garbage=3, deflate=True)
+            out.close()
+            tmp.replace(out_path)
+        finally:
+            tmp.unlink(missing_ok=True)
 
     return {
         "version": "archive-originals-v2",

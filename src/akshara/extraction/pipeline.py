@@ -5,7 +5,9 @@
 
 from __future__ import annotations
 
+import fcntl
 import json
+import os
 import re
 import time
 from collections import Counter
@@ -21,6 +23,7 @@ from akshara.core.paths import RepoPaths
 from akshara.core.pricing import ensure_priced_routes, estimate_cost_usd
 from akshara.core.run_log import RunLogger
 from akshara.core.schema import load_prompt, validate_data
+from akshara.extraction.hotspot_verifier import compute_witness_proper_noun_diffs
 from akshara.extraction.line_wraps import resolve_book_line_wraps
 from akshara.extraction.normalize import (
     make_blank_page_record,
@@ -49,6 +52,31 @@ from akshara.validation.tables import validate_tables
 _MULTI_DIGIT_RE = re.compile(r"\b\d[\d,]{2,}\b")
 
 
+def _effective_page_png(renders_dir: Path, pnum: int, rotated_pages: set[int] | None = None) -> Path:
+    """Return upright `.oriented.png` when leaf `pnum` was sideways-rotated, leaving raw `page_NNNN.png` immutable."""
+    if rotated_pages and pnum in rotated_pages:
+        oriented = renders_dir / f"page_{pnum:04d}.oriented.png"
+        if oriented.is_file():
+            return oriented
+    return renders_dir / f"page_{pnum:04d}.png"
+
+
+def _wire_plain_text(wire_data: dict[str, Any] | None) -> str:
+    """Extract plain text from raw wire blocks for diacritic-retention comparisons."""
+    if not isinstance(wire_data, dict):
+        return ""
+    parts: list[str] = []
+    for b in wire_data.get("blocks") or []:
+        if b.get("type") in {"scanner_residue", "noise"}:
+            continue
+        if b.get("text"):
+            parts.append(str(b["text"]))
+        for c in b.get("cells") or []:
+            if c.get("text"):
+                parts.append(str(c["text"]))
+    return " ".join(parts)
+
+
 def run_extraction_pipeline(
     book: BookConfig,
     pdf_path: str | Path,
@@ -69,6 +97,79 @@ def run_extraction_pipeline(
     pdf_path = Path(pdf_path)
     run_root = Path(run_dir)
     run_root.mkdir(parents=True, exist_ok=True)
+
+    lock_path = run_root / "run.lock"
+    lock_fh = lock_path.open("a+", encoding="utf-8")
+    try:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError as exc:
+        lock_fh.close()
+        raise RuntimeError(f"Another extraction process holds active lock on {run_root}") from exc
+
+    ledger_holder: list[CostLedger] = []
+    try:
+        lock_fh.seek(0)
+        lock_fh.truncate()
+        lock_fh.write(
+            json.dumps(
+                {
+                    "pid": os.getpid(),
+                    "book_id": book.book_id,
+                    "run_id": run_root.name,
+                    "started_at": datetime.now(timezone.utc).isoformat(),
+                }
+            )
+            + "\n"
+        )
+        lock_fh.flush()
+        return _run_extraction_pipeline_locked(
+            book=book,
+            pdf_path=pdf_path,
+            run_root=run_root,
+            repo=repo,
+            pages=pages,
+            use_batch=use_batch,
+            run_book_map=run_book_map,
+            max_workers=max_workers,
+            cost_ceiling_usd=cost_ceiling_usd,
+            primary_provider_override=primary_provider_override,
+            rescue_provider_override=rescue_provider_override,
+            complex_rescue_override=complex_rescue_override,
+            ledger_out=ledger_holder,
+        )
+    finally:
+        if ledger_holder:
+            try:
+                ledger_holder[0].flush()
+            except Exception:
+                pass
+        try:
+            lock_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+        try:
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+        except OSError:
+            pass
+        lock_fh.close()
+
+
+def _run_extraction_pipeline_locked(
+    *,
+    book: BookConfig,
+    pdf_path: Path,
+    run_root: Path,
+    repo: RepoPaths,
+    pages: list[int] | None,
+    use_batch: bool,
+    run_book_map: bool,
+    max_workers: int | None,
+    cost_ceiling_usd: float | None,
+    primary_provider_override: Any,
+    rescue_provider_override: Any,
+    complex_rescue_override: Any,
+    ledger_out: list[CostLedger],
+) -> dict[str, Any]:
 
     settings = book.resolved_extraction_settings(paths=repo)
     primary_prov_name = str(settings.get("primary_provider") or "gemini")
@@ -97,6 +198,7 @@ def run_extraction_pipeline(
     secondary_fallback = rescue_provider_override or build_provider(sec_prov_name, sec_model)
     recitation_fallback = rescue_provider_override or build_provider(recit_prov_name, recit_model)
     ledger = CostLedger(run_root / "cost_ledger.json", ceiling_usd=cost_ceiling_usd)
+    ledger_out.append(ledger)
     logger = RunLogger(run_root)
 
     total_pdf_pages = pdf_page_count(pdf_path)
@@ -144,50 +246,62 @@ def run_extraction_pipeline(
     page_records: dict[int, dict[str, Any]] = {}
     blocks_by_page: dict[int, list[dict[str, Any]]] = {}
 
-    for pnum in target_pages:
-        png_path = renders_dir / f"page_{pnum:04d}.png"
-        wit_path = witness_dir / f"page_{pnum:04d}.txt"
-        pf = inspect_and_render_page(pdf_path, pnum, png_path, dpi=render_dpi, out_witness_txt=wit_path)
-        preflights[pnum] = pf
-        if (pf.likely_sideways or pnum in book_map_sideways) and settings.get("detect_sideways_tables", True):
-            orientation = detect_sideways_orientation(png_path, pf.witness_text)
-            orient_sideways_page(
-                png_path,
-                orientation,
-                png_path,
-                preview_dir=run_root / "evidence" / "sideways_previews",
-            )
-            rotated_pages.add(pnum)
+    import pymupdf as fitz
 
-        cached_adjud = adjud_dir / f"page_{pnum:04d}.json"
-        cached_raw = raw_dir / f"page_{pnum:04d}.json"
-        if cached_adjud.is_file():
-            saved = json.loads(cached_adjud.read_text(encoding="utf-8"))
-            p_rec, p_blocks = normalize_wire_page(
-                saved["wire"],
-                page_number=pnum,
-                page_count=total_pdf_pages,
-                source_page_sha256=pf.source_page_sha256,
-                provenance=saved.get("provenance"),
+    with fitz.open(pdf_path) as open_doc:
+        for pnum in target_pages:
+            png_path = renders_dir / f"page_{pnum:04d}.png"
+            wit_path = witness_dir / f"page_{pnum:04d}.txt"
+            pf = inspect_and_render_page(
+                pdf_path,
+                pnum,
+                png_path,
+                dpi=render_dpi,
+                out_witness_txt=wit_path,
+                doc=open_doc,
+                reuse_existing=True,
             )
-            page_records[pnum] = p_rec
-            blocks_by_page[pnum] = p_blocks
-        elif cached_raw.is_file():
-            saved = json.loads(cached_raw.read_text(encoding="utf-8"))
-            p_rec, p_blocks = normalize_wire_page(
-                saved["wire"],
-                page_number=pnum,
-                page_count=total_pdf_pages,
-                source_page_sha256=pf.source_page_sha256,
-                provenance=saved.get("provenance"),
-            )
-            page_records[pnum] = p_rec
-            blocks_by_page[pnum] = p_blocks
-        elif pf.is_blank_or_tissue:
-            page_records[pnum] = make_blank_page_record(pnum, pf.source_page_sha256)
-            blocks_by_page[pnum] = []
-        else:
-            extract_candidates.append(pnum)
+            preflights[pnum] = pf
+            if (pf.likely_sideways or pnum in book_map_sideways) and settings.get("detect_sideways_tables", False):
+                oriented_png = renders_dir / f"page_{pnum:04d}.oriented.png"
+                orientation = detect_sideways_orientation(png_path, pf.witness_text)
+                orient_sideways_page(
+                    png_path,
+                    orientation,
+                    oriented_png,
+                    preview_dir=run_root / "evidence" / "sideways_previews",
+                )
+                rotated_pages.add(pnum)
+
+            cached_adjud = adjud_dir / f"page_{pnum:04d}.json"
+            cached_raw = raw_dir / f"page_{pnum:04d}.json"
+            if cached_adjud.is_file():
+                saved = json.loads(cached_adjud.read_text(encoding="utf-8"))
+                p_rec, p_blocks = normalize_wire_page(
+                    saved["wire"],
+                    page_number=pnum,
+                    page_count=total_pdf_pages,
+                    source_page_sha256=pf.source_page_sha256,
+                    provenance=saved.get("provenance"),
+                )
+                page_records[pnum] = p_rec
+                blocks_by_page[pnum] = p_blocks
+            elif cached_raw.is_file():
+                saved = json.loads(cached_raw.read_text(encoding="utf-8"))
+                p_rec, p_blocks = normalize_wire_page(
+                    saved["wire"],
+                    page_number=pnum,
+                    page_count=total_pdf_pages,
+                    source_page_sha256=pf.source_page_sha256,
+                    provenance=saved.get("provenance"),
+                )
+                page_records[pnum] = p_rec
+                blocks_by_page[pnum] = p_blocks
+            elif pf.is_blank_or_tissue:
+                page_records[pnum] = make_blank_page_record(pnum, pf.source_page_sha256)
+                blocks_by_page[pnum] = []
+            else:
+                extract_candidates.append(pnum)
 
     system_prompt = load_prompt("page_extract_system")
     extract_prompt = load_prompt("page_extract")
@@ -206,43 +320,65 @@ def run_extraction_pipeline(
     )
 
     cache_name: str | None = None
+    cache_meta_path = run_root / "evidence" / "context_cache.json"
+    prior_batch_meta_path = run_root / "evidence" / "batch_job.json"
     if (
         extract_candidates
         and isinstance(primary_provider, GeminiProvider)
         and settings.get("enable_context_cache", True)
         and len(extract_candidates) >= 3
     ):
-        cache_ttl = 86400 if use_batch else 3600
-        cache_name = primary_provider.create_context_cache(
-            system_instruction=system_prompt,
-            static_handbook_text=extract_prompt,
-            ttl_seconds=cache_ttl,
-            display_name=f"akshara-{book.book_id}",
-        )
-        if cache_name:
-            logger.info("Context Cache", f"active -> {cache_name} ({primary_provider.model})", cache_name=cache_name)
-        elif primary_provider.last_cache_error:
-            logger.warn("Context Cache", f"skipped -> {primary_provider.last_cache_error}")
-        cache_meta_path = run_root / "evidence" / "context_cache.json"
-        if not cache_meta_path.is_file():
-            atomic_write_json(
-                cache_meta_path,
-                {
-                    "cache_name": cache_name,
-                    "model": primary_provider.model,
-                    "candidate_count": len(extract_candidates),
-                    "error": primary_provider.last_cache_error,
-                },
+        if use_batch and prior_batch_meta_path.is_file():
+            try:
+                prior_bm = json.loads(prior_batch_meta_path.read_text(encoding="utf-8"))
+                if prior_bm.get("cache_name"):
+                    cache_name = str(prior_bm["cache_name"])
+            except Exception:
+                pass
+        if cache_name is None and use_batch and cache_meta_path.is_file():
+            try:
+                prior_cm = json.loads(cache_meta_path.read_text(encoding="utf-8"))
+                if prior_cm.get("cache_name"):
+                    cache_name = str(prior_cm["cache_name"])
+            except Exception:
+                pass
+        if cache_name is not None:
+            logger.info("Context Cache", f"reusing batch cache -> {cache_name}", cache_name=cache_name)
+        else:
+            cache_ttl = 172800 if use_batch else 3600
+            cache_name = primary_provider.create_context_cache(
+                system_instruction=system_prompt,
+                static_handbook_text=extract_prompt,
+                ttl_seconds=cache_ttl,
+                display_name=f"akshara-{book.book_id}",
             )
+            if cache_name:
+                logger.info("Context Cache", f"active -> {cache_name} ({primary_provider.model})", cache_name=cache_name)
+            elif primary_provider.last_cache_error:
+                logger.warn("Context Cache", f"skipped -> {primary_provider.last_cache_error}")
+            if not cache_meta_path.is_file():
+                atomic_write_json(
+                    cache_meta_path,
+                    {
+                        "cache_name": cache_name,
+                        "ttl_seconds": cache_ttl,
+                        "model": primary_provider.model,
+                        "candidate_count": len(extract_candidates),
+                        "error": primary_provider.last_cache_error,
+                    },
+                )
 
     adjudications: list[dict[str, Any]] = []
     witness_diffs: list[dict[str, Any]] = []
+    batch_primary_mode = bool(use_batch and isinstance(primary_provider, GeminiProvider) and len(extract_candidates) >= 2)
+    batch_primary_completed = not batch_primary_mode
     try:
-        if use_batch and isinstance(primary_provider, GeminiProvider) and len(extract_candidates) >= 2:
+        if batch_primary_mode:
             _run_gemini_batch_primary(
                 primary_provider=primary_provider,
                 candidates=extract_candidates,
                 renders_dir=renders_dir,
+                rotated_pages=rotated_pages,
                 raw_dir=raw_dir,
                 preflights=preflights,
                 total_pdf_pages=total_pdf_pages,
@@ -259,6 +395,7 @@ def run_extraction_pipeline(
                 run_root=run_root,
                 logger=logger,
             )
+            batch_primary_completed = True
         else:
             _run_concurrent_live_primary(
                 primary_provider=primary_provider,
@@ -266,6 +403,7 @@ def run_extraction_pipeline(
                 recitation_fallback=recitation_fallback,
                 candidates=extract_candidates,
                 renders_dir=renders_dir,
+                rotated_pages=rotated_pages,
                 raw_dir=raw_dir,
                 preflights=preflights,
                 total_pdf_pages=total_pdf_pages,
@@ -291,6 +429,7 @@ def run_extraction_pipeline(
             adjudications = _run_pro_table_adjudicator(
                 complex_provider=complex_provider,
                 renders_dir=renders_dir,
+                rotated_pages=rotated_pages,
                 adjud_dir=adjud_dir,
                 preflights=preflights,
                 total_pdf_pages=total_pdf_pages,
@@ -309,12 +448,16 @@ def run_extraction_pipeline(
             if not adjud_summary_path.is_file():
                 atomic_write_json(adjud_summary_path, {"adjudications": adjudications})
 
-        # Stage 2.8: $0 Secondary OCR Witness Numeric Diff
+        # Stage 2.8: $0 Secondary OCR Witness Numeric & Singleton Proper-Noun Diffs
         if settings.get("witness_numeric_diff", True):
             witness_diffs = _compute_witness_numeric_diffs(blocks_by_page, preflights)
             witness_diff_path = run_root / "evidence" / "witness_numeric_diffs.json"
             if not witness_diff_path.is_file():
                 atomic_write_json(witness_diff_path, {"findings": witness_diffs})
+            proper_noun_diffs = compute_witness_proper_noun_diffs(blocks_by_page, preflights)
+            pn_diff_path = run_root / "evidence" / "witness_proper_noun_diffs.json"
+            if not pn_diff_path.is_file():
+                atomic_write_json(pn_diff_path, {"findings": proper_noun_diffs})
 
         # Stage 3: Blind Totals Strip Witness on Statistical Table Pages
         blind_totals_findings: list[dict[str, Any]] = []
@@ -344,6 +487,7 @@ def run_extraction_pipeline(
                 target_pages=target_pages,
                 blocks_by_page=blocks_by_page,
                 renders_dir=renders_dir,
+                rotated_pages=rotated_pages,
                 arbiter_dir=arbiter_dir,
                 ledger=ledger,
                 use_batch=use_batch,
@@ -355,7 +499,7 @@ def run_extraction_pipeline(
                 boundary_pairs=len(arbiter_decisions),
             )
     finally:
-        if isinstance(primary_provider, GeminiProvider) and cache_name:
+        if isinstance(primary_provider, GeminiProvider) and cache_name and batch_primary_completed:
             primary_provider.delete_context_cache(cache_name)
 
     # Stamp deterministic clean OCR witness alpha counts onto extracted page provenance for $0 omission checks
@@ -393,6 +537,7 @@ def run_extraction_pipeline(
         for p in ordered_pages
         if p.get("status") == "extracted"
     )
+    ledger.flush()
     stage_spend: dict[str, float] = {}
     for entry in ledger.entries:
         st = str(entry.get("stage") or "unknown")
@@ -604,6 +749,7 @@ def _run_concurrent_live_primary(
     recitation_fallback: Any,
     candidates: list[int],
     renders_dir: Path,
+    rotated_pages: set[int] | None = None,
     raw_dir: Path,
     preflights: dict[int, Any],
     total_pdf_pages: int,
@@ -621,7 +767,7 @@ def _run_concurrent_live_primary(
     def _extract_one(pnum: int) -> tuple[int, dict[str, Any], list[dict[str, Any]], float]:
         t0 = time.monotonic()
         pf = preflights[pnum]
-        png_path = renders_dir / f"page_{pnum:04d}.png"
+        png_path = _effective_page_png(renders_dir, pnum, rotated_pages)
         req = _build_page_request(
             png_path=png_path,
             page_number=pnum,
@@ -660,6 +806,7 @@ def _run_concurrent_live_primary(
             return pnum, p_rec, p_blocks, time.monotonic() - t0
 
         # Record failed or vetoed primary attempt spend if any, then attempt bounded rescue
+        primary_baseline = ""
         if isinstance(result, ProviderSuccess):
             failed_prov = result.provenance or {}
             err_for_rescue = ProviderError(
@@ -668,6 +815,8 @@ def _run_concurrent_live_primary(
                 provenance=failed_prov,
             )
             fail_status = str(veto_reason or "quality_veto")
+            if veto_reason != "csx_mojibake_veto":
+                primary_baseline = _wire_plain_text(result.data)
         else:
             failed_prov = result.provenance or {}
             err_for_rescue = result
@@ -693,6 +842,7 @@ def _run_concurrent_live_primary(
             system_prompt=system_prompt,
             raw_dir=raw_dir,
             ledger=ledger,
+            primary_baseline_text=primary_baseline,
         )
         return rp, p_rec, p_blocks, time.monotonic() - t0
 
@@ -738,6 +888,7 @@ def _run_gemini_batch_primary(
     primary_provider: GeminiProvider,
     candidates: list[int],
     renders_dir: Path,
+    rotated_pages: set[int] | None = None,
     raw_dir: Path,
     preflights: dict[int, Any],
     total_pdf_pages: int,
@@ -759,7 +910,7 @@ def _run_gemini_batch_primary(
     for pnum in candidates:
         key = f"page_{pnum:04d}"
         req = _build_page_request(
-            png_path=renders_dir / f"page_{pnum:04d}.png",
+            png_path=_effective_page_png(renders_dir, pnum, rotated_pages),
             page_number=pnum,
             total_pages=total_pdf_pages,
             settings=settings,
@@ -772,9 +923,13 @@ def _run_gemini_batch_primary(
         req_by_key[key] = req
 
     batch_meta_path = run_root / "evidence" / "batch_job.json"
+    saved_meta: dict[str, Any] = {}
     if batch_meta_path.is_file():
         saved_meta = json.loads(batch_meta_path.read_text(encoding="utf-8"))
-        job_name = str(saved_meta["job_name"])
+
+    if saved_meta and (saved_meta.get("complete") or ("job_name" in saved_meta and "shards" not in saved_meta)):
+        job_names = [str(j) for j in (saved_meta.get("job_names") or [saved_meta["job_name"]])]
+        shards_meta = list(saved_meta.get("shards") or [])
     else:
         # Pre-batch cost ceiling guard before uploading & submitting asynchronous batch job
         if ledger.ceiling_usd is not None:
@@ -797,28 +952,60 @@ def _run_gemini_batch_primary(
                     blocks_by_page[pnum] = []
                 return
 
-        job_name = primary_provider.submit_batch_job(
+        def _persist_partial_shards(cur_shards: list[dict[str, Any]]) -> None:
+            atomic_write_json(
+                batch_meta_path,
+                {
+                    "job_name": cur_shards[0]["job_name"],
+                    "job_names": [s["job_name"] for s in cur_shards],
+                    "shards": cur_shards,
+                    "cache_name": cache_name,
+                    "complete": False,
+                    "model": primary_provider.model,
+                    "candidate_count": len(candidates),
+                },
+            )
+
+        shards = primary_provider.submit_batch_jobs(
             items,
             run_root / "evidence" / "batch_requests.jsonl",
             display_name=f"akshara-{run_root.name}",
+            existing_shards=saved_meta.get("shards"),
+            on_shard_submitted=_persist_partial_shards,
         )
+        shards_meta = list(shards)
+        job_names = [str(s["job_name"]) for s in shards]
         atomic_write_json(
             batch_meta_path,
             {
-                "job_name": job_name,
+                "job_name": job_names[0],
+                "job_names": job_names,
+                "shards": shards,
+                "cache_name": cache_name,
+                "complete": True,
                 "model": primary_provider.model,
                 "candidate_count": len(candidates),
             },
         )
 
     if logger is not None:
+        job_label = job_names[0] if len(job_names) == 1 else f"{len(job_names)} shards ({job_names[0]}..)"
         logger.info(
             "Stage 2/5 Batch",
-            f"polling Gemini Batch job {job_name} ({len(candidates)} pages @ 50% discount)...",
-            job_name=job_name,
+            f"polling Gemini Batch {job_label} ({len(candidates)} pages @ 50% discount)...",
+            job_names=job_names,
             candidate_count=len(candidates),
         )
-    batch_results = primary_provider.wait_and_collect_batch(job_name, req_by_key)
+    uploaded_files_by_job = {
+        str(s["job_name"]): str(s["uploaded_file_name"])
+        for s in shards_meta
+        if s.get("job_name") and s.get("uploaded_file_name")
+    }
+    batch_results = primary_provider.wait_and_collect_batches(
+        job_names,
+        req_by_key,
+        uploaded_files_by_job=uploaded_files_by_job or None,
+    )
     for pnum in candidates:
         key = f"page_{pnum:04d}"
         res = batch_results.get(key)
@@ -850,6 +1037,7 @@ def _run_gemini_batch_primary(
             page_records[pnum] = p_rec
             blocks_by_page[pnum] = p_blocks
         else:
+            batch_baseline = ""
             if isinstance(res, ProviderSuccess):
                 prov = res.provenance or {}
                 ledger.release_and_record(
@@ -871,6 +1059,8 @@ def _run_gemini_batch_primary(
                     message=f"Batch extraction vetoed ({veto_reason})",
                     provenance=prov,
                 )
+                if veto_reason != "csx_mojibake_veto":
+                    batch_baseline = _wire_plain_text(res.data)
             elif isinstance(res, ProviderError):
                 err = res
             else:
@@ -878,7 +1068,7 @@ def _run_gemini_batch_primary(
             _, p_rec, p_blocks = _rescue_failed_page(
                 pnum=pnum,
                 err=err,
-                png_path=renders_dir / f"page_{pnum:04d}.png",
+                png_path=_effective_page_png(renders_dir, pnum, rotated_pages),
                 pf=pf,
                 total_pdf_pages=total_pdf_pages,
                 primary_provider=primary_provider,
@@ -887,6 +1077,7 @@ def _run_gemini_batch_primary(
                 system_prompt=system_prompt,
                 raw_dir=raw_dir,
                 ledger=ledger,
+                primary_baseline_text=batch_baseline,
             )
             page_records[pnum] = p_rec
             blocks_by_page[pnum] = p_blocks
@@ -896,6 +1087,7 @@ def _run_pro_table_adjudicator(
     *,
     complex_provider: Any,
     renders_dir: Path,
+    rotated_pages: set[int] | None = None,
     adjud_dir: Path,
     preflights: dict[int, Any],
     total_pdf_pages: int,
@@ -923,7 +1115,7 @@ def _run_pro_table_adjudicator(
         adjud_file = adjud_dir / f"page_{pnum:04d}.json"
         if adjud_file.is_file():
             continue
-        png_path = renders_dir / f"page_{pnum:04d}.png"
+        png_path = _effective_page_png(renders_dir, pnum, rotated_pages)
         pf = preflights.get(pnum)
         if not png_path.is_file() or pf is None:
             continue
@@ -969,7 +1161,11 @@ def _run_pro_table_adjudicator(
             thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
         )
 
-        if should_veto_rescue_diacritic_loss(pf.witness_text, json.dumps(res.data, ensure_ascii=False)):
+        primary_page_text = (
+            " ".join(str(b.get("plain_text") or "") for b in blocks_by_page.get(pnum, []) if b.get("plain_text"))
+            or pf.witness_text
+        )
+        if should_veto_rescue_diacritic_loss(primary_page_text, _wire_plain_text(res.data)):
             records.append({"page_number": pnum, "accepted": False, "reason": "diacritic_loss_veto"})
             continue
 
@@ -1065,7 +1261,9 @@ def _rescue_failed_page(
     system_prompt: str,
     raw_dir: Path,
     ledger: CostLedger,
+    primary_baseline_text: str = "",
 ) -> tuple[int, dict[str, Any], list[dict[str, Any]]]:
+    baseline_text = primary_baseline_text or pf.witness_text
     # Step A1: If RECITATION, try scanline-indexed `[L01]` retry on primary first
     if err.kind == ProviderErrorKind.RECITATION:
         reserved = ledger.acquire_slot()
@@ -1134,7 +1332,7 @@ def _rescue_failed_page(
             )
             if (
                 _veto_corrupted_wire_page(sec_res.data, pf) is None
-                and not should_veto_rescue_diacritic_loss(pf.witness_text, json.dumps(sec_res.data, ensure_ascii=False))
+                and not should_veto_rescue_diacritic_loss(baseline_text, _wire_plain_text(sec_res.data))
             ):
                 atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": sec_res.data, "provenance": prov})
                 p_rec, p_blocks = normalize_wire_page(
@@ -1187,7 +1385,7 @@ def _rescue_failed_page(
         )
         if (
             _veto_corrupted_wire_page(fb_res.data, pf) is None
-            and not should_veto_rescue_diacritic_loss(pf.witness_text, json.dumps(fb_res.data, ensure_ascii=False))
+            and not should_veto_rescue_diacritic_loss(baseline_text, _wire_plain_text(fb_res.data))
         ):
             atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": fb_res.data, "provenance": prov})
             p_rec, p_blocks = normalize_wire_page(
@@ -1393,9 +1591,9 @@ def _run_blind_totals_strip_checks(
             if bbox == [0, 0, 1000, 1000]:
                 continue
             strip_png = totals_strip_dir / f"p{pnum:04d}_{blk['block_id']}_totals_strip.png"
-            # When a sideways broadside leaf was rotated upright into renders/page_NNNN.png,
+            # When a sideways broadside leaf was rotated upright into renders/page_NNNN.oriented.png,
             # crop from the oriented render so normalized bbox coordinates align with the upright table!
-            crop_src = (renders_dir / f"page_{pnum:04d}.png") if pnum in rotated_pages else pdf_path
+            crop_src = _effective_page_png(renders_dir, pnum, rotated_pages) if pnum in rotated_pages else pdf_path
             try:
                 crop_normalized_bbox(crop_src, bbox, strip_png, page_number=pnum, dpi=450, pad_norm=6)
                 reserved = ledger.acquire_slot(0.004)
@@ -1454,6 +1652,7 @@ def _build_arbiter_request(
     left_blocks: list[dict[str, Any]],
     right_blocks: list[dict[str, Any]],
     renders_dir: Path,
+    rotated_pages: set[int] | None = None,
 ) -> ProviderRequest:
     summary_payload = {
         "left_page": left_p,
@@ -1483,7 +1682,10 @@ def _build_arbiter_request(
     }
     imgs = [
         str(p)
-        for p in (renders_dir / f"page_{left_p:04d}.png", renders_dir / f"page_{right_p:04d}.png")
+        for p in (
+            _effective_page_png(renders_dir, left_p, rotated_pages),
+            _effective_page_png(renders_dir, right_p, rotated_pages),
+        )
         if p.is_file()
     ]
     return ProviderRequest(
@@ -1505,6 +1707,7 @@ def _run_selective_continuation_arbiter(
     target_pages: list[int],
     blocks_by_page: dict[int, list[dict[str, Any]]],
     renders_dir: Path,
+    rotated_pages: set[int] | None = None,
     arbiter_dir: Path,
     ledger: CostLedger,
     use_batch: bool = False,
@@ -1550,6 +1753,7 @@ def _run_selective_continuation_arbiter(
                 left_blocks=blocks_by_page.get(left_p) or [],
                 right_blocks=blocks_by_page.get(right_p) or [],
                 renders_dir=renders_dir,
+                rotated_pages=rotated_pages,
             )
             key = f"pair_{pair_key}"
             items.append(BatchItemRequest(key=key, request=req))
@@ -1623,6 +1827,7 @@ def _run_selective_continuation_arbiter(
             left_blocks=left_blocks,
             right_blocks=right_blocks,
             renders_dir=renders_dir,
+            rotated_pages=rotated_pages,
         )
         res = provider.generate(req)
         if isinstance(res, ProviderSuccess):

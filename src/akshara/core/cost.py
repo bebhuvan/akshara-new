@@ -33,6 +33,7 @@ class CostLedger:
         default_reservation_usd: float = 0.008,
     ) -> None:
         self.ledger_path = Path(ledger_path)
+        self.jsonl_path = self.ledger_path.with_suffix(".jsonl")
         self.ceiling_usd = float(ceiling_usd) if ceiling_usd is not None else None
         self.default_reservation_usd = float(default_reservation_usd)
         self._lock = threading.Lock()
@@ -43,7 +44,18 @@ class CostLedger:
         if self.ledger_path.is_file():
             existing = json.loads(self.ledger_path.read_text(encoding="utf-8"))
             self._entries = list(existing.get("entries") or [])
-            self._spent_usd = round(sum(float(item.get("cost_usd") or 0.0) for item in self._entries), 8)
+        if self.jsonl_path.is_file():
+            jsonl_entries: list[dict[str, Any]] = []
+            for ln in self.jsonl_path.read_text(encoding="utf-8", errors="replace").splitlines():
+                ln = ln.strip()
+                if ln:
+                    try:
+                        jsonl_entries.append(json.loads(ln))
+                    except Exception:
+                        continue
+            if len(jsonl_entries) > len(self._entries):
+                self._entries = jsonl_entries
+        self._spent_usd = round(sum(float(item.get("cost_usd") or 0.0) for item in self._entries), 8)
 
     @property
     def total_spent_usd(self) -> float:
@@ -108,15 +120,28 @@ class CostLedger:
             self._entries.append(entry)
             if self.ceiling_usd is not None and self._spent_usd >= self.ceiling_usd:
                 self.cancelled_event.set()
-            snapshot = {
-                "version": "cost-ledger-v2",
-                "ceiling_usd": self.ceiling_usd,
-                "total_spent_usd": self._spent_usd,
-                "entry_count": len(self._entries),
-                "entries": list(self._entries),
-            }
-            atomic_write_json(self.ledger_path, snapshot)
+            self.jsonl_path.parent.mkdir(parents=True, exist_ok=True)
+            with self.jsonl_path.open("a", encoding="utf-8") as jh:
+                jh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            # Avoid O(N^2) full-JSON rewrites on 800-page books while keeping small runs immediately synced
+            if len(self._entries) <= 50 or len(self._entries) % 15 == 0 or self.cancelled_event.is_set():
+                self._write_snapshot_unlocked()
         return entry
+
+    def flush(self) -> None:
+        with self._lock:
+            if self._entries or self.ledger_path.is_file():
+                self._write_snapshot_unlocked()
+
+    def _write_snapshot_unlocked(self) -> None:
+        snapshot = {
+            "version": "cost-ledger-v2",
+            "ceiling_usd": self.ceiling_usd,
+            "total_spent_usd": self._spent_usd,
+            "entry_count": len(self._entries),
+            "entries": list(self._entries),
+        }
+        atomic_write_json(self.ledger_path, snapshot)
 
     def release_without_spend(self, reserved_usd: float) -> None:
         with self._lock:

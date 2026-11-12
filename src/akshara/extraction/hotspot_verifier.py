@@ -1,0 +1,830 @@
+"""Stage 2.5 Surgical 450-DPI VLM Hotspot & Witness Verifier ("VLMs Replace the Army").
+
+Combines $0 deterministic cross-checks (OCR witness numeric near-misses, singleton proper-noun
+near-misses, apparatus callout parity, and <unclear>/script drift) with targeted 450-DPI zoomed
+VLM crops (`gemini-3.8-flash`, `MEDIA_RESOLUTION_ULTRA_HIGH`) to separate:
+1. Authentic historical compositor foul-case slugs (preserved verbatim per Rule 4), vs.
+2. Full-page VLM autoregressive smoothing, proper-noun typos, or merged unnumbered footnotes
+   (emitted as anchor-matched `correction-v2` proposals ready for `akshara intake`).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+import unicodedata
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
+
+import pymupdf
+
+from akshara.core.atomic import atomic_write_json
+from akshara.core.config import BookConfig
+from akshara.core.cost import CostCeilingExceeded, CostLedger
+from akshara.core.paths import RepoPaths
+from akshara.core.pricing import ensure_priced_routes
+from akshara.core.schema import load_prompt, validate_data
+from akshara.core.tags import extract_inline_markers, parse_tagged_text
+from akshara.extraction.normalize import split_note_label_markers
+from akshara.providers import (
+    ProviderRequest,
+    ProviderSuccess,
+    build_provider,
+)
+from akshara.source.pdf_ingest import crop_normalized_bbox
+from akshara.validation.apparatus_and_integrity import (
+    FOOTNOTE_CALLOUT_CARRIERS,
+    validate_apparatus_and_integrity,
+)
+from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
+
+_MULTI_DIGIT_RE = re.compile(r"\b\d[\d,]{2,}\b")
+_PROPER_NOUN_RE = re.compile(r"\b[A-Z][a-z]{5,}\b")
+_LATIN_WORD_RE = re.compile(r"\b[^\W\d_]{4,}\b")
+_LEADING_SUP_NOTE_RE = re.compile(r"^\s*(?:<sup>[^<]+</sup>|\(\d+\)|\d+[.)])\s*")
+_FRENCH_LOANWORD_STEMS = frozenset(
+    {
+        "role",
+        "roles",
+        "regime",
+        "regimes",
+        "elite",
+        "elites",
+        "resume",
+        "cafe",
+        "naive",
+        "fete",
+        "debris",
+        "depot",
+        "protege",
+        "entrepot",
+        "facade",
+        "melee",
+        "coupe",
+    }
+)
+
+
+def compute_singleton_accent_flecks(
+    blocks_by_page: dict[int, list[dict[str, Any]]],
+) -> list[dict[str, Any]]:
+    """$0 cross-check catching 1-off ink/bleed-through diacritic flecks (`cáste` x1 vs `caste` x18)."""
+    by_stem_bare: dict[str, Counter[str]] = defaultdict(Counter)
+    by_stem_diac: dict[str, list[tuple[int, str, str]]] = defaultdict(list)
+
+    for pnum, blocks in sorted(blocks_by_page.items()):
+        for blk in blocks:
+            if blk.get("type") in {"running_header", "folio", "scanner_residue", "noise"}:
+                continue
+            bid = str(blk["block_id"])
+            for tok in _LATIN_WORD_RE.findall(str(blk.get("plain_text") or "")):
+                if tok.isascii():
+                    by_stem_bare[tok.casefold()][tok] += 1
+                    continue
+                nfd = unicodedata.normalize("NFD", tok)
+                stripped = "".join(ch for ch in nfd if not unicodedata.combining(ch))
+                if len(stripped) == len(tok) and stripped.isascii() and stripped.isalpha():
+                    by_stem_diac[stripped.casefold()].append((pnum, bid, tok))
+
+    findings: list[dict[str, Any]] = []
+    for stem, diac_occ in sorted(by_stem_diac.items()):
+        if stem in _FRENCH_LOANWORD_STEMS or len(diac_occ) != 1:
+            continue
+        bare_counts = by_stem_bare.get(stem)
+        if not bare_counts or sum(bare_counts.values()) < 3:
+            continue
+        pnum, bid, diac_tok = diac_occ[0]
+        nfd = unicodedata.normalize("NFD", diac_tok)
+        cand = "".join(ch for ch in nfd if not unicodedata.combining(ch))
+        findings.append(
+            {
+                "page_number": pnum,
+                "block_id": bid,
+                "extracted_word": diac_tok,
+                "bare_candidate": cand,
+            }
+        )
+    return findings
+
+
+def compute_witness_proper_noun_diffs(
+    blocks_by_page: dict[int, list[dict[str, Any]]],
+    preflights: dict[int, Any],
+) -> list[dict[str, Any]]:
+    """$0 cross-check catching 1-char proper-noun VLM slips on book-wide singletons vs. PDF OCR witness."""
+    word_counts: Counter[str] = Counter()
+    for blocks in blocks_by_page.values():
+        for blk in blocks:
+            if blk.get("type") in {"running_header", "folio", "scanner_residue", "noise"}:
+                continue
+            for w in _PROPER_NOUN_RE.findall(str(blk.get("plain_text") or "")):
+                word_counts[w] += 1
+
+    findings: list[dict[str, Any]] = []
+    seen_pairs: set[tuple[str, str]] = set()
+    for pnum, blocks in sorted(blocks_by_page.items()):
+        pf = preflights.get(pnum)
+        if pf is None or int(getattr(pf, "witness_char_count", 0) or 0) < 60:
+            continue
+        dehyph_witness = re.sub(r"-\s*\n\s*", "", str(getattr(pf, "witness_text", "") or ""))
+        wit_caps = set(_PROPER_NOUN_RE.findall(dehyph_witness))
+        if not wit_caps:
+            continue
+
+        for blk in blocks:
+            if blk.get("type") in {"running_header", "folio", "scanner_residue", "noise"}:
+                continue
+            bid = str(blk["block_id"])
+            plain = str(blk.get("plain_text") or "")
+            for v_word in _PROPER_NOUN_RE.findall(plain):
+                if word_counts[v_word] != 1 or v_word in wit_caps:
+                    continue
+                if (bid, v_word) in seen_pairs:
+                    continue
+                close = [
+                    w_word
+                    for w_word in wit_caps
+                    if len(w_word) == len(v_word)
+                    and w_word[0] == v_word[0]
+                    and sum(1 for a, b in zip(w_word, v_word) if a != b) == 1
+                ]
+                if close:
+                    seen_pairs.add((bid, v_word))
+                    findings.append(
+                        {
+                            "page_number": pnum,
+                            "block_id": bid,
+                            "extracted_word": v_word,
+                            "witness_candidates": sorted(close)[:3],
+                        }
+                    )
+    return findings
+
+
+def _load_witness_preflights_for_run(
+    run_dir: Path,
+    pdf_path: Path,
+    extracted_pages: list[int],
+) -> dict[int, Any]:
+    primary_witness_dir = run_dir / "witnesses"
+    legacy_witness_dir = run_dir / "evidence" / "witness"
+    witness_dir = primary_witness_dir if primary_witness_dir.is_dir() else legacy_witness_dir
+    preflights: dict[int, Any] = {}
+    missing_pages: list[int] = []
+    for pnum in extracted_pages:
+        w_file = witness_dir / f"page_{pnum:04d}.txt"
+        if w_file.is_file():
+            txt = w_file.read_text(encoding="utf-8", errors="replace")
+            preflights[pnum] = SimpleNamespace(witness_text=txt, witness_char_count=len(txt.strip()))
+        else:
+            missing_pages.append(pnum)
+
+    if missing_pages and pdf_path.is_file():
+        with pymupdf.open(pdf_path) as doc:
+            for pnum in missing_pages:
+                if 1 <= pnum <= len(doc):
+                    txt = doc[pnum - 1].get_text("text") or ""
+                    preflights[pnum] = SimpleNamespace(witness_text=txt, witness_char_count=len(txt.strip()))
+    return preflights
+
+
+def _compute_numeric_diffs(
+    blocks_by_page: dict[int, list[dict[str, Any]]],
+    preflights: dict[int, Any],
+) -> list[dict[str, Any]]:
+    findings: list[dict[str, Any]] = []
+    for pnum, blocks in sorted(blocks_by_page.items()):
+        pf = preflights.get(pnum)
+        if pf is None or int(getattr(pf, "witness_char_count", 0) or 0) < 60:
+            continue
+        wit_nums = {m.replace(",", "") for m in _MULTI_DIGIT_RE.findall(str(pf.witness_text or ""))}
+        if not wit_nums:
+            continue
+        for blk in blocks:
+            if blk.get("type") in {"running_header", "folio", "scanner_residue", "noise"}:
+                continue
+            for raw_num in _MULTI_DIGIT_RE.findall(str(blk.get("plain_text") or "")):
+                norm_num = raw_num.replace(",", "")
+                if norm_num in wit_nums or len(norm_num) < 3:
+                    continue
+                close = [
+                    w
+                    for w in wit_nums
+                    if len(w) == len(norm_num) and sum(1 for a, b in zip(w, norm_num) if a != b) == 1
+                ]
+                if close:
+                    findings.append(
+                        {
+                            "page_number": pnum,
+                            "block_id": str(blk["block_id"]),
+                            "extracted_number": raw_num,
+                            "witness_candidates": sorted(close)[:3],
+                        }
+                    )
+    return findings
+
+
+def compute_table_row_internal_disagreements(
+    blocks_by_page: dict[int, list[dict[str, Any]]],
+) -> list[dict[str, Any]]:
+    """Flag `table_row` blocks whose `tagged_text` multi-digit numbers disagree with their `cells` numbers."""
+    findings: list[dict[str, Any]] = []
+    num_re = re.compile(r"\d+(?:,\d+)*(?:[·.]\d+)?")
+    tag_strip = re.compile(r"<[^>]+>")
+    for pnum, blocks in sorted(blocks_by_page.items()):
+        for blk in blocks:
+            if blk.get("type") != "table_row" or not blk.get("cells"):
+                continue
+            tt_nums = num_re.findall(tag_strip.sub(" ", str(blk.get("tagged_text") or "")))
+            cell_nums = num_re.findall(
+                " ".join(tag_strip.sub(" ", str(c.get("text") or "")) for c in blk["cells"])
+            )
+            if tt_nums != cell_nums:
+                findings.append(
+                    {
+                        "page_number": pnum,
+                        "block_id": str(blk["block_id"]),
+                        "tagged_numbers": tt_nums,
+                        "cell_numbers": cell_nums,
+                    }
+                )
+    return findings
+
+
+def collect_run_hotspots(
+    pages: list[dict[str, Any]],
+    blocks: list[dict[str, Any]],
+    preflights: dict[int, Any],
+) -> dict[str, Any]:
+    """Identify all block-level and apparatus-band hotspots at $0 before any VLM call."""
+    blocks_by_page: dict[int, list[dict[str, Any]]] = {}
+    blocks_by_id: dict[str, dict[str, Any]] = {}
+    for blk in blocks:
+        p = int(blk["page_number"])
+        blocks_by_page.setdefault(p, []).append(blk)
+        blocks_by_id[str(blk["block_id"])] = blk
+
+    numeric_diffs = _compute_numeric_diffs(blocks_by_page, preflights)
+    proper_noun_diffs = compute_witness_proper_noun_diffs(blocks_by_page, preflights)
+    diacritic_flecks = compute_singleton_accent_flecks(blocks_by_page)
+    table_self_diffs = compute_table_row_internal_disagreements(blocks_by_page)
+    apparatus_items = validate_apparatus_and_integrity(pages, blocks)
+    script_items = validate_scripts_and_orthography(blocks)
+
+    block_targets: dict[str, dict[str, Any]] = {}
+
+    def _ensure_btarget(bid: str) -> dict[str, Any] | None:
+        blk = blocks_by_id.get(bid)
+        if blk is None:
+            return None
+        bbox = blk.get("bbox") or [0, 0, 1000, 1000]
+        if bbox == [0, 0, 1000, 1000]:
+            return None
+        if bid not in block_targets:
+            block_targets[bid] = {
+                "page_number": int(blk["page_number"]),
+                "block_id": bid,
+                "block": blk,
+                "reasons": [],
+                "numeric_diffs": [],
+                "proper_noun_diffs": [],
+                "diacritic_flecks": [],
+            }
+        return block_targets[bid]
+
+    for nd in numeric_diffs:
+        t = _ensure_btarget(nd["block_id"])
+        if t is not None:
+            if "witness_numeric_diff" not in t["reasons"]:
+                t["reasons"].append("witness_numeric_diff")
+            t["numeric_diffs"].append(nd)
+
+    for pd in proper_noun_diffs:
+        t = _ensure_btarget(pd["block_id"])
+        if t is not None:
+            if "witness_proper_noun_diff" not in t["reasons"]:
+                t["reasons"].append("witness_proper_noun_diff")
+            t["proper_noun_diffs"].append(pd)
+
+    for df in diacritic_flecks:
+        t = _ensure_btarget(df["block_id"])
+        if t is not None:
+            if "singleton_diacritic_fleck" not in t["reasons"]:
+                t["reasons"].append("singleton_diacritic_fleck")
+            t["diacritic_flecks"].append(df)
+
+    for tsd in table_self_diffs:
+        t = _ensure_btarget(tsd["block_id"])
+        if t is not None and "table_row_internal_disagreement" not in t["reasons"]:
+            t["reasons"].append("table_row_internal_disagreement")
+
+    for sit in script_items:
+        if sit.category in {"unclear_ink_span", "orthographic_diacritic_drift", "script_anomaly"} and sit.block_id:
+            t = _ensure_btarget(str(sit.block_id))
+            if t is not None and sit.category not in t["reasons"]:
+                t["reasons"].append(sit.category)
+
+    apparatus_pages: dict[int, list[str]] = {}
+    for ait in apparatus_items:
+        if ait.category in {"footnote_marker_mismatch", "unlabelled_footnote"} and ait.page_number > 0:
+            apparatus_pages.setdefault(int(ait.page_number), []).append(ait.message)
+
+    apparatus_targets: list[dict[str, Any]] = []
+    for pnum, msgs in sorted(apparatus_pages.items()):
+        p_blks = blocks_by_page.get(pnum, [])
+        fn_blks = [
+            b for b in p_blks if b.get("type") == "footnote" and (b.get("bbox") or [0, 0, 1000, 1000]) != [0, 0, 1000, 1000]
+        ]
+        if not fn_blks:
+            continue
+        callouts: list[str] = []
+        labelled: set[str] = set()
+        for b in p_blks:
+            if b.get("type") in FOOTNOTE_CALLOUT_CARRIERS:
+                callouts.extend(extract_inline_markers(str(b.get("tagged_text") or "")))
+            if b.get("type") == "footnote" and b.get("note_label") is not None:
+                for m_lbl in split_note_label_markers(str(b["note_label"])) or (str(b["note_label"]),):
+                    labelled.add(m_lbl)
+        missing_markers = [c for c in dict.fromkeys(callouts) if c not in labelled]
+        min_y0 = min(int(b["bbox"][1]) for b in fn_blks)
+        max_y1 = max(int(b["bbox"][3]) for b in fn_blks)
+        band_bbox = [0, max(0, min_y0 - 25), 1000, min(1000, max_y1 + 25)]
+        apparatus_targets.append(
+            {
+                "page_number": pnum,
+                "bbox": band_bbox,
+                "footnote_blocks": fn_blks,
+                "missing_markers": missing_markers,
+                "messages": msgs,
+            }
+        )
+
+    ordered_btargets = sorted(
+        block_targets.values(),
+        key=lambda x: (int(x["page_number"]), int(x["block"].get("reading_order") or 0)),
+    )
+    return {
+        "block_targets": ordered_btargets,
+        "apparatus_targets": apparatus_targets,
+        "numeric_diff_count": len(numeric_diffs),
+        "proper_noun_diff_count": len(proper_noun_diffs),
+    }
+
+
+def verify_existing_run_hotspots(
+    book_id: str,
+    *,
+    verify_id: str,
+    run_id: str | None = None,
+    source_pdf_path: str | Path | None = None,
+    cost_ceiling_usd: float = 0.05,
+    provider_override: Any = None,
+    paths: RepoPaths | None = None,
+) -> dict[str, Any]:
+    """Run non-mutating 450-DPI surgical VLM verification on a run's hotspots and emit a `correction-v2` proposal."""
+    t0 = time.monotonic()
+    started_iso = datetime.now(timezone.utc).isoformat()
+    repo = paths or RepoPaths.from_root()
+    book = BookConfig.load(book_id, paths=repo)
+    base_run_id = book.resolve_run_id(run_id)
+    base_run_dir = repo.find_run_dir(book_id, base_run_id)
+
+    blocks_path = base_run_dir / "ir" / "blocks.json"
+    if not blocks_path.is_file():
+        raise FileNotFoundError(f"BlockIR not found at {blocks_path}")
+    envelope = json.loads(blocks_path.read_text(encoding="utf-8"))
+
+    resolved_pdf = book.resolve_source_pdf_path(source_pdf_path, paths=repo)
+    if resolved_pdf is None or not resolved_pdf.is_file():
+        raise FileNotFoundError(f"Source PDF not found for `{book_id}`; needed for 450-DPI surgical crops.")
+
+    settings = book.resolved_extraction_settings(paths=repo)
+    prov_name = str(settings.get("primary_provider") or "gemini")
+    model_name = str(settings.get("primary_model") or "gemini-3.8-flash")
+    if provider_override is None:
+        ensure_priced_routes([(prov_name, model_name)], root=str(repo.root))
+    provider = provider_override or build_provider(prov_name, model_name)
+
+    verify_root = repo.run_dir(book_id, verify_id, kind="experiment")
+    crops_dir = verify_root / "evidence" / "renders"
+    crops_dir.mkdir(parents=True, exist_ok=True)
+    ledger = CostLedger(verify_root / "cost_ledger.json", ceiling_usd=cost_ceiling_usd)
+
+    pages = envelope.get("pages") or []
+    blocks = envelope.get("blocks") or []
+    extracted_pnums = [int(p["page_number"]) for p in pages if p.get("status") == "extracted"]
+    preflights = _load_witness_preflights_for_run(base_run_dir, resolved_pdf, extracted_pnums)
+
+    hotspots = collect_run_hotspots(pages, blocks, preflights)
+    system_prompt = load_prompt("page_extract_system")
+    crop_prompt = load_prompt("crop_recheck")
+    now_iso = datetime.now(timezone.utc).isoformat()
+    reviewer_tag = f"surgical-vlm-450dpi:{getattr(provider, 'model', model_name)}"
+
+    verifications: list[dict[str, Any]] = []
+    proposed_corrections: list[dict[str, Any]] = []
+    touched_pages: set[int] = set()
+
+    # 1. Verify Block Hotspots (tight single-row crops for table_row to defeat sequence smoothing!)
+    for btarget in hotspots["block_targets"]:
+        pnum = int(btarget["page_number"])
+        bid = str(btarget["block_id"])
+        blk = btarget["block"]
+        btype = str(blk.get("type") or "body")
+        pad = 3 if btype == "table_row" else 10
+        crop_png = crops_dir / f"crop_{bid}.png"
+        try:
+            crop_normalized_bbox(resolved_pdf, blk["bbox"], crop_png, page_number=pnum, dpi=450, pad_norm=pad)
+            reserved = ledger.acquire_slot(0.004)
+        except CostCeilingExceeded:
+            break
+        except Exception as exc:
+            verifications.append({"page_number": pnum, "block_id": bid, "verdict": "crop_failed", "error": str(exc)})
+            continue
+
+        hint_notes: list[str] = [
+            f"Isolated 450-DPI crop of `{btype}` block `{bid}` on physical PDF leaf {pnum}.",
+            "Transcribe strictly from visible ink glyphs; NEVER smooth numbers or spellings to sequence expectations.",
+        ]
+        for nd in btarget["numeric_diffs"]:
+            hint_notes.append(
+                f"Check exact printed digits: full-page pass read `{nd['extracted_number']}` vs OCR witness {nd['witness_candidates']}."
+            )
+        for pd in btarget["proper_noun_diffs"]:
+            hint_notes.append(
+                f"Check exact printed letters: full-page pass read `{pd['extracted_word']}` vs OCR witness {pd['witness_candidates']}."
+            )
+        for df in btarget.get("diacritic_flecks", []):
+            hint_notes.append(
+                f"Check whether the accent on `{df['extracted_word']}` is genuine printed type or a paper/bleed-through ink fleck over plain `{df['bare_candidate']}`."
+            )
+
+        req = ProviderRequest(
+            prompt=crop_prompt,
+            schema_name="page_extract_wire",
+            image_paths=[str(crop_png)],
+            dynamic_suffix="\n".join(hint_notes),
+            settings={
+                "system_instruction": system_prompt,
+                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                "thinking_level": "low",
+                "max_output_tokens": 2048,
+            },
+        )
+        res = provider.generate(req)
+        if not isinstance(res, ProviderSuccess):
+            ledger.release_without_spend(reserved)
+            verifications.append({"page_number": pnum, "block_id": bid, "verdict": "provider_error"})
+            continue
+
+        prov = res.provenance
+        ledger.release_and_record(
+            reserved,
+            stage="surgical_hotspot_block",
+            provider=prov.get("provider", getattr(provider, "name", prov_name)),
+            model=prov.get("model", getattr(provider, "model", model_name)),
+            cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+            page_number=pnum,
+            input_tokens=int(prov.get("input_tokens") or 0),
+            output_tokens=int(prov.get("output_tokens") or 0),
+            thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+        )
+        touched_pages.add(pnum)
+
+        z_blocks = res.data.get("blocks") or []
+        if not z_blocks:
+            verifications.append({"page_number": pnum, "block_id": bid, "verdict": "empty_zoom_response"})
+            continue
+
+        if btype == "table_row":
+            orig_cells = list(blk.get("cells") or [])
+            z_text_all = " | ".join(
+                " | ".join(str(c.get("text") or "") for c in (zb.get("cells") or [])) or str(zb.get("text") or "")
+                for zb in z_blocks
+            )
+            z_nums = [m.replace(",", "") for m in _MULTI_DIGIT_RE.findall(z_text_all)]
+            z_nums_set = set(z_nums)
+            updated_cells = [dict(c) for c in orig_cells]
+            changed_notes: list[str] = []
+            for c_obj in updated_cells:
+                c_txt = str(c_obj.get("text") or "")
+                for raw_n in _MULTI_DIGIT_RE.findall(c_txt):
+                    norm_n = raw_n.replace(",", "")
+                    if len(norm_n) < 3 or norm_n in z_nums_set:
+                        continue
+                    near_zoom = [
+                        zn
+                        for zn in z_nums
+                        if len(zn) == len(norm_n) and sum(1 for a, b in zip(zn, norm_n) if a != b) == 1
+                    ]
+                    if len(set(near_zoom)) == 1:
+                        repl_n = near_zoom[0]
+                        if "," in raw_n and len(raw_n) == len(repl_n) + raw_n.count(","):
+                            # Preserve original comma grouping positions if any
+                            digits_iter = iter(repl_n)
+                            repl_formatted = "".join("," if ch == "," else next(digits_iter) for ch in raw_n)
+                        else:
+                            repl_formatted = repl_n
+                        c_obj["text"] = c_txt.replace(raw_n, repl_formatted, 1)
+                        c_obj["plain_text"] = parse_tagged_text(c_obj["text"])[1]
+                        changed_notes.append(f"{raw_n} -> {repl_formatted}")
+            if changed_notes:
+                corr_id = f"surg-{verify_id}-{bid}"
+                proposed_corrections.append(
+                    {
+                        "correction_id": corr_id,
+                        "page_number": pnum,
+                        "block_id_hint": bid,
+                        "anchor_text": str(blk.get("plain_text") or "")[:160],
+                        "op": "set_cells",
+                        "replacement_cells": [
+                            {"text": str(c.get("text") or ""), "colspan": int(c.get("colspan") or 1), "rowspan": int(c.get("rowspan") or 1)}
+                            for c in updated_cells
+                        ],
+                        "reviewer": reviewer_tag,
+                        "note": f"450-DPI isolated row crop confirmed printed ink ({', '.join(changed_notes)}).",
+                        "created_at": now_iso,
+                    }
+                )
+                verifications.append(
+                    {
+                        "page_number": pnum,
+                        "block_id": bid,
+                        "reasons": btarget["reasons"],
+                        "zoom_read": z_text_all,
+                        "verdict": "propose_correction",
+                        "changes": changed_notes,
+                    }
+                )
+            else:
+                verifications.append(
+                    {
+                        "page_number": pnum,
+                        "block_id": bid,
+                        "reasons": btarget["reasons"],
+                        "zoom_read": z_text_all,
+                        "verdict": "confirmed_original_compositor_ink",
+                    }
+                )
+        else:
+            z_tagged = " ".join(str(zb.get("text") or "").strip() for zb in z_blocks if str(zb.get("text") or "").strip())
+            _, z_plain, _ = parse_tagged_text(z_tagged)
+            orig_tagged = str(blk.get("tagged_text") or "")
+            orig_plain = str(blk.get("plain_text") or "")
+
+            new_tagged = orig_tagged
+            changed_notes = []
+            for pd in btarget["proper_noun_diffs"]:
+                ext_w = pd["extracted_word"]
+                for cand_w in pd["witness_candidates"]:
+                    if cand_w in z_plain and ext_w not in z_plain and ext_w in new_tagged:
+                        new_tagged = new_tagged.replace(ext_w, cand_w, 1)
+                        changed_notes.append(f"{ext_w} -> {cand_w}")
+
+            for df in btarget.get("diacritic_flecks", []):
+                ext_d = df["extracted_word"]
+                bare_c = df["bare_candidate"]
+                if bare_c in z_plain and ext_d not in z_plain and ext_d in new_tagged:
+                    new_tagged = new_tagged.replace(ext_d, bare_c, 1)
+                    changed_notes.append(f"{ext_d} -> {bare_c}")
+
+            for nd in btarget["numeric_diffs"]:
+                ext_n = nd["extracted_number"]
+                norm_ext = ext_n.replace(",", "")
+                z_nums = [m.replace(",", "") for m in _MULTI_DIGIT_RE.findall(z_plain)]
+                if norm_ext not in set(z_nums):
+                    near_z = [
+                        zn
+                        for zn in z_nums
+                        if len(zn) == len(norm_ext) and sum(1 for a, b in zip(zn, norm_ext) if a != b) == 1
+                    ]
+                    if len(set(near_z)) == 1 and ext_n in new_tagged:
+                        new_tagged = new_tagged.replace(ext_n, near_z[0], 1)
+                        changed_notes.append(f"{ext_n} -> {near_z[0]}")
+
+            if "unclear_ink_span" in btarget["reasons"] and "<unclear>" in new_tagged and "<unclear>" not in z_tagged:
+                if len(z_plain) >= max(8, int(len(orig_plain) * 0.85)):
+                    new_tagged = z_tagged
+                    changed_notes.append("resolved_<unclear>_span")
+
+            norm_z_ws = re.sub(r"\s+", " ", z_plain).strip()
+            norm_o_ws = re.sub(r"\s+", " ", orig_plain).strip()
+            if norm_z_ws.endswith(".") and not norm_o_ws.endswith(".") and norm_z_ws[:-1].strip() == norm_o_ws:
+                new_tagged = new_tagged.rstrip() + "."
+                changed_notes.append("restored_terminal_period")
+
+            if new_tagged != orig_tagged and changed_notes:
+                corr_id = f"surg-{verify_id}-{bid}"
+                proposed_corrections.append(
+                    {
+                        "correction_id": corr_id,
+                        "page_number": pnum,
+                        "block_id_hint": bid,
+                        "anchor_text": orig_plain[:160],
+                        "op": "set_text",
+                        "replacement_tagged_text": new_tagged,
+                        "reviewer": reviewer_tag,
+                        "note": f"450-DPI surgical crop confirmed printed ink ({', '.join(changed_notes)}).",
+                        "created_at": now_iso,
+                    }
+                )
+                verifications.append(
+                    {
+                        "page_number": pnum,
+                        "block_id": bid,
+                        "reasons": btarget["reasons"],
+                        "zoom_read": z_tagged,
+                        "verdict": "propose_correction",
+                        "changes": changed_notes,
+                    }
+                )
+            else:
+                verifications.append(
+                    {
+                        "page_number": pnum,
+                        "block_id": bid,
+                        "reasons": btarget["reasons"],
+                        "zoom_read": z_tagged,
+                        "verdict": "confirmed_original_compositor_ink",
+                    }
+                )
+
+    # 2. Verify Apparatus-Band Hotspots (e.g. merged unnumbered footnote lines)
+    for atarget in hotspots["apparatus_targets"]:
+        pnum = int(atarget["page_number"])
+        crop_png = crops_dir / f"crop_p{pnum:04d}_apparatus.png"
+        try:
+            crop_normalized_bbox(resolved_pdf, atarget["bbox"], crop_png, page_number=pnum, dpi=450, pad_norm=0)
+            reserved = ledger.acquire_slot(0.004)
+        except CostCeilingExceeded:
+            break
+        except Exception as exc:
+            verifications.append({"page_number": pnum, "block_id": "apparatus", "verdict": "crop_failed", "error": str(exc)})
+            continue
+
+        req = ProviderRequest(
+            prompt=crop_prompt,
+            schema_name="page_extract_wire",
+            image_paths=[str(crop_png)],
+            dynamic_suffix=(
+                f"Foot-of-page apparatus band on physical PDF leaf {pnum}.\n"
+                "CRITICAL: Segment EVERY distinct physical footnote line into its own separate `footnote` block. "
+                "Never merge an unnumbered footnote line into the preceding numbered footnote, and never invent "
+                "a footnote numeral if the compositor omitted the lead slug (leave `note_label` null on unnumbered lines)."
+            ),
+            settings={
+                "system_instruction": system_prompt,
+                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                "thinking_level": "low",
+                "max_output_tokens": 2048,
+            },
+        )
+        res = provider.generate(req)
+        if not isinstance(res, ProviderSuccess):
+            ledger.release_without_spend(reserved)
+            continue
+
+        prov = res.provenance
+        ledger.release_and_record(
+            reserved,
+            stage="surgical_hotspot_apparatus",
+            provider=prov.get("provider", getattr(provider, "name", prov_name)),
+            model=prov.get("model", getattr(provider, "model", model_name)),
+            cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+            page_number=pnum,
+            input_tokens=int(prov.get("input_tokens") or 0),
+            output_tokens=int(prov.get("output_tokens") or 0),
+            thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+        )
+        touched_pages.add(pnum)
+
+        z_fns = [zb for zb in (res.data.get("blocks") or []) if zb.get("type") in {"footnote", "body"}]
+        orig_fns = atarget["footnote_blocks"]
+        missing_markers = list(atarget["missing_markers"])
+
+        split_emitted = False
+        if len(z_fns) > len(orig_fns):
+            # Locate an original footnote block whose text spans two or more zoomed footnote lines
+            for orig_fn in orig_fns:
+                orig_plain_norm = re.sub(r"\s+", " ", str(orig_fn.get("plain_text") or "")).strip()
+                matched_z: list[dict[str, Any]] = []
+                for zb in z_fns:
+                    _, zp, _ = parse_tagged_text(str(zb.get("text") or ""))
+                    zp_body = _LEADING_SUP_NOTE_RE.sub("", zp).strip()
+                    if zp_body and zp_body[:24] in orig_plain_norm:
+                        matched_z.append(zb)
+                if len(matched_z) >= 2:
+                    split_specs: list[dict[str, Any]] = []
+                    unlabelled_indices: list[int] = []
+                    for s_i, zb in enumerate(matched_z):
+                        zt = str(zb.get("text") or "").strip()
+                        zlbl = zb.get("note_label")
+                        if zlbl is None:
+                            m_sup = re.match(r"^\s*<sup>([^<]+)</sup>", zt)
+                            if m_sup:
+                                zlbl = m_sup.group(1).strip()
+                        if zlbl is None:
+                            unlabelled_indices.append(s_i)
+                        split_specs.append(
+                            {
+                                "type": "footnote",
+                                "tagged_text": zt,
+                                "note_label": str(zlbl) if zlbl is not None else None,
+                            }
+                        )
+                    if len(unlabelled_indices) == 1 and len(missing_markers) == 1:
+                        split_specs[unlabelled_indices[0]]["note_label"] = f"[{missing_markers[0]}]"
+
+                    bid = str(orig_fn["block_id"])
+                    proposed_corrections.append(
+                        {
+                            "correction_id": f"surg-{verify_id}-{bid}-split",
+                            "page_number": pnum,
+                            "block_id_hint": bid,
+                            "anchor_text": str(orig_fn.get("plain_text") or "")[:160],
+                            "op": "split_block",
+                            "split_blocks": split_specs,
+                            "reviewer": reviewer_tag,
+                            "note": (
+                                f"450-DPI apparatus crop split merged footnote lines; "
+                                f"assigned diplomatic editorial label [{missing_markers[0]}]."
+                                if (len(unlabelled_indices) == 1 and len(missing_markers) == 1)
+                                else "450-DPI apparatus crop split merged physical footnote lines."
+                            ),
+                            "created_at": now_iso,
+                        }
+                    )
+                    split_emitted = True
+                    break
+
+        verifications.append(
+            {
+                "page_number": pnum,
+                "block_id": "apparatus",
+                "missing_markers": missing_markers,
+                "zoom_blocks": z_fns,
+                "verdict": "propose_split_block" if split_emitted else "inspected_apparatus",
+            }
+        )
+
+    proposal_doc = {
+        "version": "correction-v2",
+        "book_id": book_id,
+        "run_id": base_run_id,
+        "reviewer": reviewer_tag,
+        "corrections": proposed_corrections,
+    }
+    validate_data("correction_and_proof", proposal_doc)
+
+    verif_path = atomic_write_json(
+        verify_root / "evidence" / "surgical_hotspot_verifications.json",
+        {
+            "book_id": book_id,
+            "base_run_id": base_run_id,
+            "verify_id": verify_id,
+            "hotspot_counts": {
+                "block_targets": len(hotspots["block_targets"]),
+                "apparatus_targets": len(hotspots["apparatus_targets"]),
+                "numeric_diffs": hotspots["numeric_diff_count"],
+                "proper_noun_diffs": hotspots["proper_noun_diff_count"],
+            },
+            "verifications": verifications,
+        },
+    )
+    proposal_path = atomic_write_json(verify_root / "evidence" / "proposal.correction-v2.json", proposal_doc)
+
+    stage_spend: dict[str, float] = {}
+    for entry in ledger.entries:
+        st = str(entry.get("stage") or "surgical_hotspot")
+        stage_spend[st] = round(stage_spend.get(st, 0.0) + float(entry.get("cost_usd") or 0.0), 6)
+
+    m_label = str(getattr(provider, "model", model_name))
+    summary = {
+        "version": "run-summary-v1",
+        "book_id": book_id,
+        "run_id": verify_id,
+        "base_run_id": base_run_id,
+        "run_kind": "experiment",
+        "is_partial_pages": True,
+        "target_pages_count": len(touched_pages),
+        "pdf_page_count": int(envelope.get("page_count") or len(pages)),
+        "status": "halted_cost_ceiling" if ledger.cancelled_event.is_set() else "complete",
+        "started_at": started_iso,
+        "completed_at": datetime.now(timezone.utc).isoformat(),
+        "duration_seconds": round(time.monotonic() - t0, 2),
+        "page_status_counts": {"extracted": len(touched_pages)},
+        "models_by_page_count": {m_label: len(verifications)} if verifications else {},
+        "hotspot_verifications_count": len(verifications),
+        "proposed_corrections_count": len(proposed_corrections),
+        "total_spent_usd": round(ledger.total_spent_usd, 6),
+        "spend_by_stage_usd": stage_spend,
+        "verifications_path": str(verif_path),
+        "proposal_path": str(proposal_path),
+        "run_dir": str(verify_root),
+    }
+    atomic_write_json(verify_root / "run_summary.json", summary)
+    return summary

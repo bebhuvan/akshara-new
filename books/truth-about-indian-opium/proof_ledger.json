@@ -1,0 +1,506 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "truth-about-indian-opium",
+  "pages": {
+    "1": {
+      "page_number": 1,
+      "status": "verified",
+      "source_page_sha256": "95b041297c6c28119b154d4bd1e1131edc4b8a0982470e555f5358185091d4c9",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.723538+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.714171+00:00"
+    },
+    "2": {
+      "page_number": 2,
+      "status": "verified",
+      "source_page_sha256": "d9a35bbb597f360d3b07c1ecb0687660b71fdcf160c0032d403d33189d6ddb0a",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.741298+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.732699+00:00"
+    },
+    "3": {
+      "page_number": 3,
+      "status": "verified",
+      "source_page_sha256": "ea3a905b3c20b798d75d79544c14c2af621d3f962f224c6b6e8f3e9a94bd08b1",
+      "page_text_sha256": "156185bd899741a8d46ee824d88f43f04ec92a82354a180e4ea4794d86054c06",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.759831+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.750717+00:00"
+    },
+    "4": {
+      "page_number": 4,
+      "status": "verified",
+      "source_page_sha256": "730647b0c359a9ac2e45d99e658ced88a0bc279dccbd61fef4e4a399da3f9150",
+      "page_text_sha256": "224efd086d9510ca3657059fc6d8d1e64f3852467e4d0210fbb499b8d2d316af",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.778833+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.769346+00:00"
+    },
+    "5": {
+      "page_number": 5,
+      "status": "verified",
+      "source_page_sha256": "57878a81d5e7039191d7182f32ae1122063f727c8b44304a7e3497d24b46b3ba",
+      "page_text_sha256": "ad8ed05b93691403636a5f32198b43e4826ce5b0515a9b4cad00508759f8e6dc",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.797434+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.788075+00:00"
+    },
+    "6": {
+      "page_number": 6,
+      "status": "verified",
+      "source_page_sha256": "f1a6bb115cd0d520d2e95493148b7a2e04dd4b7979241e69a585395e197fac23",
+      "page_text_sha256": "71d58f78b8d4d45f18c96ebe834da7380493ecddc8d8250e67abfc4581f4252a",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.816468+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.806984+00:00"
+    },
+    "7": {
+      "page_number": 7,
+      "status": "verified",
+      "source_page_sha256": "a6c0d98a3737a6a64ee1177f4155bf037422195de45236ac9a1e85bff071fcf9",
+      "page_text_sha256": "eebb266047e31036e5708bb4bd5c96fd60f3cbbbf78699363b52948d8806f1f0",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.835325+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.825826+00:00"
+    },
+    "8": {
+      "page_number": 8,
+      "status": "verified",
+      "source_page_sha256": "7871fe5f730d27c19ca0f8f491f5d23a0afe6722ebe65a3f18173c83e3085539",
+      "page_text_sha256": "bb2023517c5f0c69aa430073531aa75ac834282979f7d0d3aa661bcb981036e7",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.853105+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.844186+00:00"
+    },
+    "9": {
+      "page_number": 9,
+      "status": "verified",
+      "source_page_sha256": "b71e26cafd5fe9de2e336e4b533d1a977285a7fe821d0525a553226b5d13485c",
+      "page_text_sha256": "95520d759ed0e308f08f14312e9ce4d06e9b4c559fe2d6f8f668fe52a832666d",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.872192+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.862169+00:00"
+    },
+    "10": {
+      "page_number": 10,
+      "status": "verified",
+      "source_page_sha256": "add8b07a984645e9ccfff3aabc375a3f01c354901f542e7cf8c3f63d49a22ac9",
+      "page_text_sha256": "5528a5aaea4b4571a28723cfaa6cb6bf84fb7af899da8ae98f0d6e1e3264594f",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.890679+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.881732+00:00"
+    },
+    "11": {
+      "page_number": 11,
+      "status": "verified",
+      "source_page_sha256": "058e2ab5534b5c57bf2ebebf5468f833f4d9744e95a2b6d05567b235aecda47e",
+      "page_text_sha256": "0af5499ac2bd34becbbbb55b9152b94b979bdd13a1f88f83f41b2b93623d5532",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.907772+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.899681+00:00"
+    },
+    "12": {
+      "page_number": 12,
+      "status": "verified",
+      "source_page_sha256": "001d2824b6b0964f2bbb5f56d9271b88e5558f19b7af02acb7667453a55510c3",
+      "page_text_sha256": "aa63f6cd7c015bd30e9f75653d16148dce48d27a825551520cae2b5983c6356e",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.924186+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.916005+00:00"
+    },
+    "13": {
+      "page_number": 13,
+      "status": "verified",
+      "source_page_sha256": "2e150700216081a47ce90e9d0df2cc2aa0b0f651847bd1f5456c01d6aa611f84",
+      "page_text_sha256": "d11a496d04d009080a9d36679a4788f34a96548225dd4801e37d9b237ec293f1",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.940491+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.932306+00:00"
+    },
+    "14": {
+      "page_number": 14,
+      "status": "verified",
+      "source_page_sha256": "5f809d7c960d44920a225cd97c7da65cfc99b7b5e05e94cc42b49b1d7b56fd60",
+      "page_text_sha256": "c078f62188e6893389876c7825123a79f70b0f850296b41ff6c5a16712b119ce",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.957043+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.948825+00:00"
+    },
+    "15": {
+      "page_number": 15,
+      "status": "verified",
+      "source_page_sha256": "8ab40aadb04f6227f4b5a786dbb1ced426fd8639914040e2f34fe065d433f449",
+      "page_text_sha256": "374d4a0df84613fffb51bc468c00f815c81a09d548d991119cc92072da46e424",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.973733+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.965366+00:00"
+    },
+    "16": {
+      "page_number": 16,
+      "status": "verified",
+      "source_page_sha256": "42446610985d74241c6e7bcf940aa23a5b295a81310f3e6ad1b299cb0d876aad",
+      "page_text_sha256": "f5931771f7c95cb9ab95607505586fe13b2eec3dc84fecdeded64927072e4ce0",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:43.990418+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.981983+00:00"
+    },
+    "17": {
+      "page_number": 17,
+      "status": "verified",
+      "source_page_sha256": "89a9c97234feb1487fa41f3a5eb6cd7418cc3b72c67943e2f88fe1f03f442776",
+      "page_text_sha256": "615112c03a2d054862a387ed2e3f851999ab8f3d9a260ea8002158b8c3320659",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.007459+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:43.998920+00:00"
+    },
+    "18": {
+      "page_number": 18,
+      "status": "verified",
+      "source_page_sha256": "d2d48042650485b1cab8339c9b3e2c34dac9e61e5664cb7f837829eec3e2fd09",
+      "page_text_sha256": "66a17a69ae22115fc79231b06b5c6e1f4b873cde3fd4b403a84e882f3236ed90",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T10:29:03.932718+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.016097+00:00"
+    },
+    "19": {
+      "page_number": 19,
+      "status": "verified",
+      "source_page_sha256": "709cf98b651ee63d6992f8cd831b43fb7153d7127c7eff4c6e3b289de6a5852b",
+      "page_text_sha256": "75a97cc5028b8743f3c8a8a6ae2c470edd362428f707dd40695635a708840771",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.042119+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.033239+00:00"
+    },
+    "20": {
+      "page_number": 20,
+      "status": "verified",
+      "source_page_sha256": "e7d86a0264cc2a70c6e04d9aeba14ea58e5873ba4189cbcaaee9aa559e45bf3b",
+      "page_text_sha256": "518270bb41b147549318504f74079fc824ee22c9422905c55d7d75ab020aa716",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.063655+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.053198+00:00"
+    },
+    "21": {
+      "page_number": 21,
+      "status": "verified",
+      "source_page_sha256": "b358eca5ddd7b1b8fcdd226cf53a511b354410a982b93c69d738381f8f63123e",
+      "page_text_sha256": "4b6b5287910add5386aea98ca3f39b3b20cc95cb989271f1b6babca6bbffb8a1",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.081260+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.072392+00:00"
+    },
+    "22": {
+      "page_number": 22,
+      "status": "verified",
+      "source_page_sha256": "a916138826d8ec094c64c4e929a149b5f0322f0466008f15ae411d73ca3fd9e6",
+      "page_text_sha256": "7e36fbe8b94d5ee2b77d7182a114cdf971c62644fff7a57cc1f7fdaabfba4f18",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.098834+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.089995+00:00"
+    },
+    "23": {
+      "page_number": 23,
+      "status": "verified",
+      "source_page_sha256": "e99fb2fb0489fbabe39bfdcf948c9ba9f68db166ddc353f2a6f5a6bf0234ab00",
+      "page_text_sha256": "7375bf620bb0d939d4d3c0abca629e9c75c89edeade0542fd99dfabc3a3fa465",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.116677+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.107723+00:00"
+    },
+    "24": {
+      "page_number": 24,
+      "status": "verified",
+      "source_page_sha256": "6fe4b663a41661181e54d60fef39b314d568987769d97ce0bbc68731fc4d0e9e",
+      "page_text_sha256": "e861300268b4e4937c7faffab5778c2e5e968899691867089c571b3bb08df825",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.134706+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.125634+00:00"
+    },
+    "25": {
+      "page_number": 25,
+      "status": "verified",
+      "source_page_sha256": "01981790cfd09fc2fcf4a54b1d9ff304cfd20ea747c8bc79cbbb4a67e9ab267b",
+      "page_text_sha256": "771691908bb911263ec085a28e58e837843b2b8e112eb2773ffb059d010f6a89",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.152871+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.143926+00:00"
+    },
+    "26": {
+      "page_number": 26,
+      "status": "verified",
+      "source_page_sha256": "d14c4af30a97d1a541069252e522dafddd73a6df1731f447f8d7f152038c8050",
+      "page_text_sha256": "230ac4ff9c1bc454d931785d00409c4343ffe3daa3c5313c11ceb07fffdd33fb",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.170850+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.161925+00:00"
+    },
+    "27": {
+      "page_number": 27,
+      "status": "verified",
+      "source_page_sha256": "69f55ca88a5f393db0b7881df1129a6fe68d70e1f4f88533a5ff7bb513514a1b",
+      "page_text_sha256": "9beb259becd52896635bcca439209d6ef60b734c3468029520a2e3f5145162f2",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.194456+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.180000+00:00"
+    },
+    "28": {
+      "page_number": 28,
+      "status": "verified",
+      "source_page_sha256": "0fc21cba8025c726ca1962fda2a4242b22ce7635581b4be4579fe5d5b25826a3",
+      "page_text_sha256": "b009790a6c9d868975a7b4264d4a167fa5012d11348fcc2d43d7368ab97c1b93",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.223010+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.208839+00:00"
+    },
+    "29": {
+      "page_number": 29,
+      "status": "verified",
+      "source_page_sha256": "e98842915c892c1b9120e3ec9620962e4507c36c220e28f56b40e7c69a464623",
+      "page_text_sha256": "0071550b8398985d633986c3b948cb659abe3d02c951f841e8114a69dfc6fdf2",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.242167+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.234053+00:00"
+    },
+    "30": {
+      "page_number": 30,
+      "status": "verified",
+      "source_page_sha256": "acc8bcc2faaa082e682b9af01d71097e843b246d601547f1e881484e319ff904",
+      "page_text_sha256": "f9068a725a4be7f252ce67ae27450d7a80f9e965cec67f80dd0c5087ce844daa",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.256613+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.249424+00:00"
+    },
+    "31": {
+      "page_number": 31,
+      "status": "verified",
+      "source_page_sha256": "6e95ee71bf5e861859a7eb76a5aeca87f3ba6cd0e7ed6b5ddf76a28fd71a23c7",
+      "page_text_sha256": "617faed214699801bcc2a36b748efa728b9cb2d71f3c8c30062990cdfb9dcc98",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.271472+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.264040+00:00"
+    },
+    "32": {
+      "page_number": 32,
+      "status": "verified",
+      "source_page_sha256": "2da21eefbfa5efa1276d52a8432575cddd18fb206c37e36fb734db652a1b1bad",
+      "page_text_sha256": "60d0974482c9c0ca551702ca9b1d81a5409ec8a94d4d85a1b72f33397dce5fbf",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.286555+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.279155+00:00"
+    },
+    "33": {
+      "page_number": 33,
+      "status": "verified",
+      "source_page_sha256": "d5fcbe1d43a8b3c2a115defb1e2822ed0eb0437e5283f9cb5b6eb5c822ec42fa",
+      "page_text_sha256": "b1b467db0aad5297acd5e54cd974a351164c5c3f0396fdb93b23d4a7de8e3f6e",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.302506+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.294164+00:00"
+    },
+    "34": {
+      "page_number": 34,
+      "status": "verified",
+      "source_page_sha256": "4a9b85d2db8f2e0808346821accc03108863999eea982d206c0bf83be0df1d39",
+      "page_text_sha256": "a1c88e0c1f014fdae1eef2121b2b04d6854a0f2ebbc6d1f21b9f9c3ab5babc3a",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.323994+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.313044+00:00"
+    },
+    "35": {
+      "page_number": 35,
+      "status": "verified",
+      "source_page_sha256": "f0a6da55531301af6ed03a58dfa0b17da93acb6ea6e687eae8bf2cb58d333be3",
+      "page_text_sha256": "60955521e9d8d036285f61f571226bb3d439803e647a88543e290d3f3fa7296e",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.343337+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.335235+00:00"
+    },
+    "36": {
+      "page_number": 36,
+      "status": "verified",
+      "source_page_sha256": "92fd18ec9012af1fd62380111aed934b76bb99e7d2f66dcb8248ea7a25150b86",
+      "page_text_sha256": "344f48cea8b20710cd4980343a68b1457560247cd2147cd1c60a86d3ea640e84",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.359140+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.351256+00:00"
+    },
+    "37": {
+      "page_number": 37,
+      "status": "verified",
+      "source_page_sha256": "c3929db672d8586af72c42235cc064f61dde2e74b9273035600e5a772e5e8765",
+      "page_text_sha256": "06eec88869ca5ce4d73ebd70272d025b4764e4e9501498f7aeb83d214f05578a",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.374951+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.366950+00:00"
+    },
+    "38": {
+      "page_number": 38,
+      "status": "verified",
+      "source_page_sha256": "7a798071d78460dde049a6c06d7ff8fe6c0878ac60c3e735787086ae93cacbd4",
+      "page_text_sha256": "890286812285fc16ead21816faaa8d7229b31650e98668c3cb4408ddb99a36b8",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.391176+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.383017+00:00"
+    },
+    "39": {
+      "page_number": 39,
+      "status": "verified",
+      "source_page_sha256": "918625ba93a434cf5616ede929261aaf0c6577172269fe6d685998d2b5c4ac2e",
+      "page_text_sha256": "07af9c6a0a5fe35f82976bdc868e1e674b8610ccc05fcdfbbc547f24eabb3ea1",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.407421+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.399237+00:00"
+    },
+    "40": {
+      "page_number": 40,
+      "status": "verified",
+      "source_page_sha256": "ac0f041619125c32f62f0096a66720f8fad4009fcc15050be66410135c1e5804",
+      "page_text_sha256": "0e81681b8bfd364abf82bbe62f584583def9cc8d0cebc137beeea5f836e4648c",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.423999+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.415811+00:00"
+    },
+    "41": {
+      "page_number": 41,
+      "status": "verified",
+      "source_page_sha256": "5b1f183a678595f1c9e66e0eb0881619d51d179e7d82f11c1354904a49bbf930",
+      "page_text_sha256": "bdd195972fa2f0f127b4bb08bb2841a7bfe7571d97cb18538d23f3da215098a2",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.440273+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.432115+00:00"
+    },
+    "42": {
+      "page_number": 42,
+      "status": "verified",
+      "source_page_sha256": "9fc4a2358952e4f269198e75a2a4762c997c5fcb96da9919acc444602f07b0c6",
+      "page_text_sha256": "91881d58aebcf86ea0f85df0be7c64af8ca58f32bf045b11d0bc400a938f9cbf",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.456511+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.448416+00:00"
+    },
+    "43": {
+      "page_number": 43,
+      "status": "verified",
+      "source_page_sha256": "d9a8890dd334221498afd74e69f661640d1510d8b93fd6171e280b564b240ab2",
+      "page_text_sha256": "33f01cc182972934daab6b09f9e88f28b3a21e1ae10eb5c06126e8bf705ecf3e",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.473104+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.464850+00:00"
+    },
+    "44": {
+      "page_number": 44,
+      "status": "verified",
+      "source_page_sha256": "7a02a69698e5003c2c88486a5de29b22cbeaf2929af064a1bb1d998da2ba4678",
+      "page_text_sha256": "1fe0e8dc96336bb4681b892e8d95c10edd9c35a2af20d1f1f6eeffee474529bc",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.489958+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.481257+00:00"
+    },
+    "45": {
+      "page_number": 45,
+      "status": "verified",
+      "source_page_sha256": "ae76155adddf1da16314091d1274449bee7708c2d361a32b183fd4bd57c800b3",
+      "page_text_sha256": "4f612a7baa2d4580a6f92485c6186e2796ba4e10214425e332d2f3529e86efc9",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.506869+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.498641+00:00"
+    },
+    "46": {
+      "page_number": 46,
+      "status": "verified",
+      "source_page_sha256": "7a3cf4293f9f7ca18bf3fc940e25777215a11479c158d48884d26d6fb73a59ca",
+      "page_text_sha256": "eb79c4094268b126254248fbe2ccfa0b94229a35959b1d9ae583f4c606b3feff",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.523419+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.515129+00:00"
+    },
+    "47": {
+      "page_number": 47,
+      "status": "verified",
+      "source_page_sha256": "27252829a8cd54e5233c80443ccb563dede4c7c784c2b14f41a0bb409e1ffed4",
+      "page_text_sha256": "23fa4c962499a1599c468a4cb20d8d58087f616c936e8e491e412ceb377e5903",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.540123+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.531860+00:00"
+    },
+    "48": {
+      "page_number": 48,
+      "status": "verified",
+      "source_page_sha256": "b9dce5380b5ab27cd248ad136bae34c00c477914d5644d8cd7a2155282c26be1",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.557266+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.548682+00:00"
+    },
+    "49": {
+      "page_number": 49,
+      "status": "verified",
+      "source_page_sha256": "db30d30f7dbb5fdad0fb98eecfcb4efcdb14711b40d76d6db3741e8b99bb0c80",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.574691+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.566183+00:00"
+    },
+    "50": {
+      "page_number": 50,
+      "status": "verified",
+      "source_page_sha256": "c990d19aa83c3ef5262c30cc7727ec0256ce499b64f75fed486cabb84c19f51b",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "p2:diplomatic-scan-certifier",
+      "verified_at": "2026-11-12T03:25:44.591686+00:00",
+      "p1_reviewer": "p1:surgical-vlm-and-witness:truth-about-indian-opium",
+      "p1_verified_at": "2026-11-12T03:25:44.583246+00:00"
+    }
+  }
+}

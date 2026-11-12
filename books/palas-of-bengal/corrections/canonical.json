@@ -1,0 +1,56 @@
+{
+  "version": "correction-v2",
+  "book_id": "palas-of-bengal",
+  "corrections": [
+    {
+      "correction_id": "palas-p0026-verse13-hrta-darppam",
+      "page_number": 26,
+      "block_id_hint": "p0026-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Utkīlit-otkala-kulaṁ hṛta-hūṇa-garvvaṁ kharvvīkṛta-draviḍa-gurjjaranātha-dar-\nppaṁ,\nBhū-pīṭham=abdhi-raśan=ābharaṇamvubhoja Gauḍeśvaraś=ciram=upāsya dhi-\nyaṁ yadīyām—verse</i> 13.",
+      "reviewer": "scan-audit-repair",
+      "note": "450-DPI scan verified: printed Sanskrit transliteration reads 'hṛta-hūṇa-garvvaṁ' and 'dar-ppaṁ' (overdot anusvara).",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "Utkīlit-otkala-kulaṁ hyta-hūṇa-garvvaṁ kharvvīkṛta-draviḍa-gurjjaranātha-dar-\nppaḿ,\nBhū-pīṭham=abdhi"
+    },
+    {
+      "correction_id": "palas-p0028-verse8-jayapalatah",
+      "page_number": 28,
+      "block_id_hint": "p0028-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Kṣmāpālāj=Jayapālataḥ sa hi Mahāśrāddhaṁ prabhutam.</i>\n<i>Mahādānaṁ c-arthi-gaṇ=ārhaṇ=ārdra-hṛdayaḥ praty-agrahīt puṇyavān.—verse</i> 8.<sup>5</sup>",
+      "reviewer": "scan-audit-repair",
+      "note": "220-DPI scan verified: printed visarga 'Jayapālataḥ' (not U+1EA1 'ạ') and overdot anusvara 'ṁ' / 'prabhutam'.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "Kṣmāpālāj=Jayapālatạh sa hi Mahāśrāddhaṃ prabhūtam.\nMahādānaṃ c-arthi-gaṇ=ārhaṇ=ārdra-hṛdayaḥ praty-"
+    },
+    {
+      "correction_id": "palas-p0031-brahmanical-dehyphen",
+      "page_number": 31,
+      "block_id_hint": "p0031-b0004",
+      "op": "set_text",
+      "replacement_tagged_text": "The language of the inscription is very incorrect Sanskrit, like that of the Buddhist Sanskrit manuscripts of Nepal, and the record itself has been very carelessly incised. The purpose of the inscription is to record the erection of a monastery for Brāhmaṇical ascetics by a man named Bhāṇḍadeva in the seventh year of the king Nārāyaṇapāladeva, in the month of Vaiśākha. It opens with an invocation to Viṣṇu, in his Man-lion (Narasiṁha) incarnation and curiously enough it is at present outside the small temple of Narasiṁha, in the courtyard of the Viṣṇupāda temple, which, as we shall see later on, was certainly built during the reign of Nayapāladeva. It may mean however that the small temple of Narasiṁha was built by Bhāṇḍadeva near the monastery and was rebuilt during the time of Nayapāladeva. The genealogy of the builder is given as follows:—",
+      "reviewer": "scan-audit-repair",
+      "note": "200-DPI scan verified: end-of-line soft wrap 'Brāhmaṇi-\\ncal' -> 'Brāhmaṇical'.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "The language of the inscription is very incorrect Sanskrit, like that of the Buddhist Sanskrit manus"
+    },
+    {
+      "correction_id": "palas-p0031-genealogy-bbox",
+      "page_number": 31,
+      "block_id_hint": "p0031-b0005",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        390,
+        612,
+        614,
+        786
+      ],
+      "reviewer": "scan-audit-repair",
+      "note": "Shift top y0 from 604 -> 612 so pad_norm=8 crop starts cleanly below ':—' of preceding line.",
+      "created_at": "2026-11-12T10:29:52.438556+00:00",
+      "anchor_text": "Genealogical diagram: VĀMADEVA, married Vallabhadevī, | SIHADEVA, | VAPPADEVA, | BHĀṆḌADEVA."
+    }
+  ]
+}

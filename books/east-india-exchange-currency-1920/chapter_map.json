@@ -1,0 +1,36 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Title Page (Cmd. 626)",
+      "start_page": 3,
+      "end_page": 3,
+      "start_block_id": "p0003-b0001",
+      "end_block_id": "p0003-b0013"
+    },
+    {
+      "kind": "chapter",
+      "title": "No. 1. Announcement by the Secretary of State for India (2nd February 1920)",
+      "start_page": 4,
+      "end_page": 5,
+      "start_block_id": "p0004-b0002",
+      "end_block_id": "p0005-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "No. 2. Announcement by the Government of India (2nd February 1920)",
+      "start_page": 5,
+      "end_page": 6,
+      "start_block_id": "p0005-b0009",
+      "end_block_id": "p0006-b0008"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix: Notifications of 1897, 1906, and Defence of India Rules, 1915",
+      "start_page": 6,
+      "end_page": 6,
+      "start_block_id": "p0006-b0009",
+      "end_block_id": "p0006-b0018"
+    }
+  ]
+}

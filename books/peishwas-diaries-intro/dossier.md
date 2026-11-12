@@ -2,6 +2,26 @@
 
 - **Author & Imprint**: Justice Mahadev Govind Ranade, M.A., LL.B., C.I.E. (Poona: Printed at the Civil Military Orphanage Press, 1900; paper read before the Bombay Branch of the Royal Asiatic Society).
 - **Source Provenance**: Internet Archive `introductiontope00ranarich` (University of California Berkeley Library copy, 48 leaves, `500.6` optical DPI; `.originals.pdf` rebuilt from `_jp2.zip` + `scandata.zip` with `min_match=0.9875`, eliminating `10.6M` compression-blot pixels across 44/48 pages).
-- **Canonical Run**: `g38-canonical-v1` (`gemini/gemini-3.8-flash`, `$0.3367`, `100.0 / 100.0` Rubric, `community` tier, `0` open hotspots).
-- **Verified Physical Printing Quirks**:
-  - **p. 5**: Drop-head title is set across two consecutive `lvl=1` lines (`INTRODUCTION TO THE` / `PEISHWA’S DIARIES.`), merged cleanly into a single monograph section spanning pp. 5–48, with journal offprint folio `431` on p. 5 transitioning to pamphlet folios `2..44` on pp. 6–48.
+- **Canonical Run & Edition Status**: `g38-canonical-v1` (`gemini/gemini-3.8-flash`, `$0.3367`) + Stage 2.5 Surgical 450-DPI Verification `surgical-verify-v1` (`9` block crops, `$0.0399` USD) -> **`Source-Certified` (`100.0 / 100.0` Rubric, `48/48` `P1 -> P2` verified leaves, `10` applied corrections, `0` open hotspots)**.
+- **Section Architecture (`chapter_map.json`)**: Structured along Ranade's five thematic transitions across his 49 cut-in italic shoulder notes (`I. The Peishwa’s Daftar & Constitutional Evolution` pp. 1–11; `II. Military, Naval, Fort & Public Debt Administration` pp. 11–16; `III. Land Revenue, Prices, Public Works & Taxation` pp. 16–21; `IV. Judicial, Police, Mint & Municipal Administration` pp. 22–29; `V. Religious Charities, Trade, Urban Growth & Social Regulation` pp. 29–38).
+- **Surgical 450-DPI VLM & Scan-Verified Corrections (`10` total in `corrections/canonical.json`)**:
+  - **Autonomous 450-DPI Surgical VLM Fixes (`2/2`, 100% precision; `7/7` ABBYY OCR false alarms rejected)**:
+    - **Leaf 6 (p. 2, `p0006-b0003`)**: `Peishwa's Dafter` -> `Peishwa's Daftar`.
+    - **Leaf 36 (p. 32, `p0036-b0003`)**: `old Yajuas` -> `old Yajnas`.
+  - **500-DPI Scan-Verified Diplomatic & Line-Wrap Refinements (`8`)**:
+    - **Leaf 5 (p. 1, `p0005-b0006`)**: Bottom rubber stamp `431` (UC Library accession number on unnumbered folio 1) retyped from `folio` to `scanner_residue` so pagination solves cleanly to `[p. 1]`..`[p. 38]`.
+    - **Leaf 16 (p. 12, `p0016-b0002`)**: Soft margin wrap `Ibrahim-\nkhan Gardi` -> `Ibrahimkhan Gardi`.
+    - **Leaf 22 (p. 18, `p0022-b0006`)**: Soft margin wrap `Ganga-\nthadi` -> `Gangathadi`.
+    - **Leaf 24 (p. 20, `p0024-b0006`)**: Hyphenated fiscal compound across line wrap `shop-\ntax` -> `shop-tax` (matching adjacent `house-tax`).
+    - **Leaf 32 (p. 28, `p0032-b0006`)**: Hyphenated institutional compound across line wrap `maintenance-\nallowances` -> `maintenance-allowances`.
+    - **Leaf 37 (p. 33, `p0037-b0002` & `p0037-b0003`)**: Soft margin wraps `Vitho-\nba` -> `Vithoba` and `Putaji Band-\ngar` -> `Putaji Bandgar`.
+    - **Leaf 42 (p. 38, `p0042-b0002`)**: Recto bleed-through fleck above `a` in `of cáste exclusiveness` -> `of caste exclusiveness`.
+- **Verified Authentic 1900 Poona Hot-Metal Compositor Quirks (Preserved Verbatim per Rule 4)**:
+  - **Leaf 10 (p. 6)**: `'dimunition'`, `'Paniput'`.
+  - **Leaf 12 (p. 8)**: `'themselevs'`.
+  - **Leaf 15 (p. 11)**: `'the chiet agency'` (foul-case `'t'` slug for `'f'`), trailing comma at paragraph foot (`'trained battalions,'`).
+  - **Leaf 16 (p. 12)**: `'Afgans'`, `'over-confindence'`, `'Gosawies'`.
+  - **Leaf 21–23 (pp. 17–19)**: `'bing'`, `'exhorbitant'`, `'Satate'`, `'includingthe'`, `'foriegn'`, `'improvemets'`, `'encouragd'`.
+  - **Leaf 25 (p. 21)**: `'Rs. 55,000'` (confirmed against ABBYY noise) and `'tobaco'` (twice).
+  - **Leaf 29–32 (pp. 25–28)**: `'transferrable'`, `'18days'`, `'lost their lievs'`.
+  - **Leaf 36–37 (pp. 32–33)**: `'villa-\nage'` -> `'villaage'` (duplicate `'a'` across line break), `'Balâji Vihvanath'` (circumflex `'â'` and dropped `'s'` in hot metal).

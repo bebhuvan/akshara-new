@@ -173,6 +173,8 @@ def build_static_proofing_site(
 
     severity_rank = {"critical": 0, "review": 1, "informational": 2}
     hotspots.sort(key=lambda h: (severity_rank.get(h["severity"], 3), h["page_number"]))
+    actionable_hotspots = [h for h in hotspots if h.get("severity") in {"critical", "review"}]
+    informational_hotspots = [h for h in hotspots if h.get("severity") not in {"critical", "review"}]
 
     proof_ledger = load_proof_ledger(book_id, paths=repo)
     ledger_pages = proof_ledger.get("pages") or {}
@@ -217,12 +219,16 @@ def build_static_proofing_site(
         primary_scan = local_url or ia_url
         fallback_scan = ia_url if (local_url and ia_url) else None
 
-        folio_str = folio_by_page.get(pnum) or p_rec.get("printed_folio") or str(pnum)
+        raw_printed_folio = folio_by_page.get(pnum) or p_rec.get("printed_folio")
+        has_printed_folio = bool(raw_printed_folio) and str(p_rec.get("status") or "ok") != "blank_preflight"
+        folio_str = str(raw_printed_folio) if has_printed_folio else str(pnum)
         p_issues = issues_by_page.get(pnum, [])
+        actionable_p_issues = [i for i in p_issues if i.get("severity", "review") in {"critical", "review"}]
 
         shard_payload = {
             "p": pnum,
             "folio": folio_str,
+            "has_printed_folio": has_printed_folio,
             "status": p_rec.get("status", "ok"),
             "issues": p_issues,
             "assembled": assembled_by_page.get(pnum, []),
@@ -240,6 +246,7 @@ def build_static_proofing_site(
             {
                 "p": pnum,
                 "folio": folio_str,
+                "has_printed_folio": has_printed_folio,
                 "status": p_rec.get("status", "ok"),
                 "sha": p_rec.get("source_page_sha256", ""),
                 "scan": primary_scan,
@@ -249,6 +256,7 @@ def build_static_proofing_site(
                 "reviewer": proof_entry.get("reviewer") if is_fresh_entry and proof_entry else None,
                 "p1_reviewer": proof_entry.get("p1_reviewer") if is_fresh_entry and proof_entry else None,
                 "issue_count": len(p_issues),
+                "actionable_issue_count": len(actionable_p_issues),
             }
         )
 
@@ -265,6 +273,8 @@ def build_static_proofing_site(
         "github_repo": github_repo,
         "diacritics": DIACRITIC_PALETTE,
         "hotspots": hotspots,
+        "actionable_hotspots": actionable_hotspots,
+        "informational_hotspots": informational_hotspots,
         "briefing": reports_info["briefing_payload"],
         "pages": pages_index,
     }
@@ -273,7 +283,10 @@ def build_static_proofing_site(
     atomic_write_text(out_dir / "proofing_data.js", data_js)
     atomic_write_text(out_dir / "styles.css", _PROOFING_CSS)
     atomic_write_text(out_dir / "app.js", _PROOFING_JS)
-    atomic_write_text(out_dir / "index.html", _build_proofing_html(book, collection, len(pages_index), len(hotspots)))
+    atomic_write_text(
+        out_dir / "index.html",
+        _build_proofing_html(book, collection, len(pages_index), len(actionable_hotspots)),
+    )
 
     manifest = {
         "book_id": book.book_id,
@@ -463,7 +476,11 @@ def _build_proofing_html(
         <circle cx="18" cy="18" r="3" fill="currentColor"/>
       </svg>
       <div>
-        <div class="kicker">{coll_esc} · Distributed Proofreading Desk</div>
+        <div class="kicker">
+          <a href="../../index.html" style="color:inherit;text-decoration:none;">← {coll_esc}</a>
+          · <a href="../web/index.html" style="color:inherit;text-decoration:underline;">Read Web Edition</a>
+          · Distributed Proofreading Desk
+        </div>
         <h1 class="book-title">{title_esc} <span class="book-meta">({authors_esc}, {year_str})</span></h1>
       </div>
     </div>
@@ -1365,10 +1382,32 @@ _PROOFING_JS = """(function () {
   function formatPageOptionText(pg) {
     const pStatus = effectivePageProofStatus(pg);
     let badge = "";
-    if (pg.issue_count) badge += " ⚑";
+    if (pg.actionable_issue_count) badge += " ⚑";
+    else if (pg.issue_count) badge += " ·";
     if (pStatus === "verified") badge += " ✓✓";
     else if (pStatus === "p1_proofed") badge += " ✓P1";
-    return "p. " + pg.p + (pg.folio !== String(pg.p) ? " [" + pg.folio + "]" : "") + badge;
+    const folioBit = pg.has_printed_folio
+      ? (pg.folio !== String(pg.p) ? " [p. " + pg.folio + "]" : "")
+      : " [unnumbered]";
+    return "Leaf " + pg.p + folioBit + badge;
+  }
+
+  function parseLeafFromHash() {
+    const h = String(window.location.hash || "").trim();
+    const m = h.match(/^#(?:page-|leaf-|p)(\\d+)$/i);
+    return m ? parseInt(m[1], 10) : null;
+  }
+
+  function selectInitialPageIdx() {
+    const hashLeaf = parseLeafFromHash();
+    if (hashLeaf !== null) {
+      const idx = DATA.pages.findIndex((p) => p.p === hashLeaf);
+      if (idx >= 0) return idx;
+    }
+    const actIdx = DATA.pages.findIndex((p) => (p.actionable_issue_count || 0) > 0);
+    if (actIdx >= 0) return actIdx;
+    const extIdx = DATA.pages.findIndex((p) => p.status === "extracted");
+    return extIdx >= 0 ? extIdx : 0;
   }
 
   function refreshPageSelectLabel(idx) {
@@ -1434,22 +1473,47 @@ _PROOFING_JS = """(function () {
     }
 
     const hList = document.getElementById("hotspot-list");
-    if (!DATA.hotspots.length) {
+    const actHotspots = DATA.actionable_hotspots || (DATA.hotspots || []).filter((h) => h.severity !== "informational");
+    const infoHotspots = DATA.informational_hotspots || (DATA.hotspots || []).filter((h) => h.severity === "informational");
+    if (!actHotspots.length && !infoHotspots.length) {
       hList.innerHTML = '<p class="drawer-note">Zero open validator warnings on this edition.</p>';
     } else {
-      DATA.hotspots.forEach((h, hIdx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "hotspot-item";
-        btn.innerHTML =
-          '<span class="kicker">Leaf ' + h.page_number + " · " + escapeHtml(h.code) + "</span>" +
-          "<div>" + escapeHtml(h.message) + "</div>";
-        btn.addEventListener("click", () => {
-          state.hotspotCursor = hIdx;
-          jumpToHotspot(h, drawer);
+      if (!actHotspots.length) {
+        const cleanNote = document.createElement("p");
+        cleanNote.className = "drawer-note";
+        cleanNote.textContent = "Zero actionable errors! Only informational editorial/orthographic notes appear below.";
+        hList.appendChild(cleanNote);
+      } else {
+        actHotspots.forEach((h, hIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hotspot-item";
+          btn.innerHTML =
+            '<span class="kicker">Leaf ' + h.page_number + " · " + escapeHtml(h.code) + "</span>" +
+            "<div>" + escapeHtml(h.message) + "</div>";
+          btn.addEventListener("click", () => {
+            state.hotspotCursor = hIdx;
+            jumpToHotspot(h, drawer);
+          });
+          hList.appendChild(btn);
         });
-        hList.appendChild(btn);
-      });
+      }
+      if (infoHotspots.length) {
+        const infoHead = document.createElement("div");
+        infoHead.style.padding = "0.75rem 0 0.25rem";
+        infoHead.innerHTML = '<span class="kicker" style="color:var(--ink-muted);">Informational Notes (' + infoHotspots.length + ' — Preserved Diplomatically)</span>';
+        hList.appendChild(infoHead);
+        infoHotspots.forEach((h) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hotspot-item";
+          btn.innerHTML =
+            '<span class="kicker" style="color:var(--ink-muted);">Leaf ' + h.page_number + " · " + escapeHtml(h.code) + "</span>" +
+            "<div>" + escapeHtml(h.message) + "</div>";
+          btn.addEventListener("click", () => jumpToHotspot(h, drawer));
+          hList.appendChild(btn);
+        });
+      }
     }
 
     editTextarea.addEventListener("focus", () => { state.focusedInput = editTextarea; });
@@ -1627,9 +1691,13 @@ _PROOFING_JS = """(function () {
     const pg = DATA.pages[state.pageIdx];
     if (!pg) return;
     pageSelect.value = String(state.pageIdx);
+    const targetHash = "#page-" + pg.p;
+    if (window.location.hash !== targetHash) {
+      try { history.replaceState(null, "", targetHash); } catch (_) {}
+    }
 
     document.getElementById("scan-caption").textContent =
-      "Leaf " + pg.p + " · Printed Folio " + pg.folio;
+      "Leaf " + pg.p + (pg.has_printed_folio ? " · Printed Folio " + pg.folio : " · Unnumbered Scan Leaf");
 
     const pStatus = effectivePageProofStatus(pg);
     const vBtn = document.getElementById("btn-verify-page");
@@ -1648,7 +1716,8 @@ _PROOFING_JS = """(function () {
       : (pStatus === "p1_proofed"
         ? " · P1 Proofed" + (pg.p1_reviewer ? " (@" + pg.p1_reviewer + ")" : "")
         : " · Community Proofing");
-    document.getElementById("folio-status").textContent = "Folio " + pg.folio + statusSuffix;
+    document.getElementById("folio-status").textContent =
+      (pg.has_printed_folio ? "Folio " + pg.folio : "Scan Leaf " + pg.p) + statusSuffix;
 
     renderScanPane(pg);
     readingSurface.innerHTML = '<p class="drawer-note">Loading leaf ' + pg.p + '…</p>';
@@ -2025,11 +2094,31 @@ _PROOFING_JS = """(function () {
     const issueBody = encodeURIComponent("```json\\n" + jsonStr.slice(0, 5500) + "\\n```");
     document.getElementById("link-github-issue").href =
       "https://github.com/" + DATA.github_repo + "/issues/new?title=" + issueTitle + "&body=" + issueBody;
+
+    const normHandle = (s) => String(s || "").trim().replace(/^@+/, "").toLowerCase();
+    const curRev = normHandle(payload.reviewer);
+    const selfPromoted = (payload.page_signoffs || []).filter((s) => {
+      if (s.status !== "verified") return false;
+      const pgRec = DATA.pages.find((p) => p.p === s.page_number);
+      const p1Rev = pgRec && pgRec.p1_reviewer ? normHandle(pgRec.p1_reviewer) : "";
+      return p1Rev && curRev && p1Rev === curRev;
+    });
+    const statusBox = document.getElementById("relay-status");
+    if (selfPromoted.length && statusBox) {
+      statusBox.hidden = false;
+      statusBox.textContent =
+        "Two-person governance warning: Leaf(s) " + selfPromoted.map((s) => s.page_number).join(", ") +
+        " were already P1-proofed by @" + curRev + ". Round 2 (P2) Source-Certified sign-off requires an independent second reviewer.";
+    } else if (statusBox && statusBox.textContent.startsWith("Two-person governance warning:")) {
+      statusBox.hidden = true;
+      statusBox.textContent = "";
+    }
   }
 
   function openSubmitModal() {
-    refreshProposalPreview();
     document.getElementById("relay-status").hidden = true;
+    document.getElementById("relay-status").textContent = "";
+    refreshProposalPreview();
     submitDialog.showModal();
   }
 
@@ -2134,6 +2223,17 @@ _PROOFING_JS = """(function () {
   }
 
   initControls();
+  state.pageIdx = selectInitialPageIdx();
+  window.addEventListener("hashchange", () => {
+    const hashLeaf = parseLeafFromHash();
+    if (hashLeaf !== null) {
+      const idx = DATA.pages.findIndex((p) => p.p === hashLeaf);
+      if (idx >= 0 && idx !== state.pageIdx) {
+        state.pageIdx = idx;
+        renderCurrentPage();
+      }
+    }
+  });
   updateStagedCount();
   renderCurrentPage();
 })();

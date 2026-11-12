@@ -29,6 +29,7 @@ SCRIPT_RANGES: tuple[tuple[str, int, int], ...] = (
     ("latin", 0x1D00, 0x1DBF),
     ("latin", 0x1E00, 0x1EFF),
     ("greek", 0x0370, 0x03FF),
+    ("greek", 0x1F00, 0x1FFF),
     ("cyrillic", 0x0400, 0x04FF),
 ) + INDIC_SCRIPT_RANGES
 
@@ -38,6 +39,7 @@ DECLARABLE_SCRIPT_NAME_PARTS: tuple[tuple[str, str], ...] = (
     ("HANGUL", "hangul"),
     ("HIRAGANA", "hiragana"),
     ("KATAKANA", "katakana"),
+    ("HEBREW", "hebrew"),
 )
 
 DECLARABLE_SCRIPTS: frozenset[str] = frozenset(script for _, script in DECLARABLE_SCRIPT_NAME_PARTS)

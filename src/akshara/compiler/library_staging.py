@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from akshara.compiler.book_ast import build_book_ast
+from akshara.compiler.collection_portal import build_library_portals
 from akshara.compiler.covers import generate_series_cover_svg
 from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.render_print_and_data import (
@@ -22,6 +23,7 @@ from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig, CollectionConfig
 from akshara.core.paths import RepoPaths
 from akshara.rubric import score_edition_rubric
+from akshara.validation.compiled_edition import validate_compiled_edition
 
 SECRET_OR_LOCAL_PATH_RE = re.compile(
     r"(?:AIza[0-9A-Za-z\-_]{30,}|sk-[0-9A-Za-z\-_]{20,}|/home/[A-Za-z0-9._\-]+/)"
@@ -35,6 +37,7 @@ def compile_all_formats(
     *,
     source_pdf_path: str | Path | None = None,
     promote_experiment: bool = False,
+    build_portals: bool = True,
     paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
     """Build canonical `BookAST` once and render Web, Hugo, EPUB 3, Markdown, Print HTML/PDF, Cover, CSV Datasets, & Reports.
@@ -71,11 +74,12 @@ def compile_all_formats(
         else repo.edition_dir(collection.slug, book.book_id)
     )
     figures_dir = edition_root / "figures"
-    figures_dir.mkdir(parents=True, exist_ok=True)
-
     resolved_pdf = book.resolve_source_pdf_path(source_pdf_path, paths=repo)
     if resolved_pdf and not resolved_pdf.is_file():
         resolved_pdf = None
+    if resolved_pdf is not None:
+        shutil.rmtree(figures_dir, ignore_errors=True)
+    figures_dir.mkdir(parents=True, exist_ok=True)
 
     ast_doc = build_book_ast(
         book,
@@ -89,7 +93,6 @@ def compile_all_formats(
     atomic_write_json(edition_root / "book_ast.json", ast_doc)
 
     cover_svg = generate_series_cover_svg(ast_doc, edition_root / "cover.svg")
-    web_info = render_web_edition(ast_doc, edition_root / "web")
     epub_info = render_epub3(
         ast_doc,
         edition_root / "epub" / f"{book.book_id}.epub",
@@ -103,6 +106,15 @@ def compile_all_formats(
     datasets_info: dict[str, Any] | None = None
     if collection.publishing.get("export_table_datasets") or ast_doc.get("tables_index"):
         datasets_info = export_table_datasets(ast_doc, edition_root / "datasets")
+    else:
+        shutil.rmtree(edition_root / "datasets", ignore_errors=True)
+
+    web_info = render_web_edition(
+        ast_doc,
+        edition_root / "web",
+        has_pdf=bool(print_info.get("pdf_path")),
+        has_datasets=bool(datasets_info),
+    )
 
     rubric_report = score_edition_rubric(ast_doc)
     rubric_path = atomic_write_json(edition_root / "rubric_score.json", rubric_report)
@@ -114,6 +126,29 @@ def compile_all_formats(
         run_dir=run_dir,
         out_dir=edition_root,
     )
+
+    post_val = validate_compiled_edition(edition_root, require_shelf_and_proofing=False)
+    if not post_val["ok"]:
+        q_sum = ast_doc.setdefault("quality_summary", {})
+        rev_items = list(q_sum.get("review_items") or [])
+        for err in post_val["errors"]:
+            rev_items.append(
+                {
+                    "page_number": 1,
+                    "block_id": None,
+                    "severity": "critical",
+                    "category": "compiled_edition_defect",
+                    "code": "compiled_edition_defect",
+                    "message": f"[{err['surface']}:{err['code']}] {err['message']}",
+                }
+            )
+        q_sum["review_items"] = rev_items
+        q_sum["review_item_count"] = len(rev_items)
+        q_sum["critical_count"] = sum(1 for r in rev_items if r.get("severity") == "critical")
+        ast_doc["edition_tier"] = "blocked"
+        atomic_write_json(edition_root / "book_ast.json", ast_doc)
+        rubric_report = score_edition_rubric(ast_doc)
+        atomic_write_json(edition_root / "rubric_score.json", rubric_report)
 
     def _rel(p: str | Path | None) -> str | None:
         if p is None:
@@ -151,9 +186,12 @@ def compile_all_formats(
             "datasets": _rel(edition_root / "datasets" / "tables_manifest.json") if datasets_info else None,
             "datapackage": _rel(edition_root / "datasets" / "datapackage.json") if datasets_info else None,
         },
+        "post_compile_validation": post_val,
         "quality_summary": ast_doc["quality_summary"],
     }
     atomic_write_json(edition_root / "edition_manifest.json", disk_manifest)
+    if not is_preview and build_portals:
+        build_library_portals(collection_slug=collection.slug, paths=repo)
     return {
         **disk_manifest,
         "edition_root": str(edition_root),
@@ -181,10 +219,12 @@ def stage_public_library_bundle(
     book_id: str,
     staging_root: str | Path,
     *,
+    allow_blocked: bool = True,
+    release_base_url: str | None = None,
     paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
-    """Stage clean text/HTML/CSV files for `akshara-library` Git repo (<50MB) and separate binary release assets,
-    running a strict secret & local-filesystem-path scrubber across all staged text artifacts.
+    """Stage clean text/HTML/CSV/figure files for `akshara-library` Git repo (<25MB per file) and binary release assets,
+    running a strict secret & local-filesystem-path scrubber and ensuring zero dead 404 links in `git_repo/`.
     """
     repo = paths or RepoPaths.from_root()
     edition_root = repo.edition_dir(collection_slug, book_id)
@@ -198,6 +238,10 @@ def stage_public_library_bundle(
             raise ValueError(
                 f"Refusing to stage preview/partial edition `{book_id}` ({ed_manifest.get('run_id')}) for public release."
             )
+        if not allow_blocked and ed_manifest.get("edition_tier") == "blocked":
+            raise ValueError(
+                f"Refusing to stage `blocked` edition `{book_id}` for public release (pass allow_blocked=True to override)."
+            )
 
     stage = Path(staging_root)
     git_tree = stage / "git_repo" / collection_slug / book_id
@@ -205,7 +249,7 @@ def stage_public_library_bundle(
     git_tree.mkdir(parents=True, exist_ok=True)
     release_assets.mkdir(parents=True, exist_ok=True)
 
-    # Copy lightweight text/web/markdown/datasets + zero-storage proofing shell into git_tree; binary EPUB/PDF/parquet into release_assets
+    # Copy lightweight text/web/markdown/datasets + zero-storage proofing shell (excluding bulky per-page proofing scans)
     for sub in ("web", "markdown", "datasets", "proofing"):
         src_sub = edition_root / sub
         if src_sub.is_dir():
@@ -215,23 +259,109 @@ def stage_public_library_bundle(
             shutil.copytree(
                 src_sub,
                 dst_sub,
-                ignore=shutil.ignore_patterns("scans", "*.webp", "*.parquet"),
+                ignore=shutil.ignore_patterns("scans", "*.parquet"),
             )
 
-    for top_doc in ("cover.svg", "EDITORIAL_NOTE.md", "PROOFING_BRIEFING.md"):
-        if (edition_root / top_doc).is_file():
-            shutil.copy2(edition_root / top_doc, git_tree / top_doc)
+    # Copy cropped plate figures (`figures/*.webp`) so `web/chapters/*.html` never 404 on figures!
+    src_figs = edition_root / "figures"
+    if src_figs.is_dir():
+        dst_figs = git_tree / "figures"
+        dst_figs.mkdir(parents=True, exist_ok=True)
+        for fig_file in sorted(src_figs.iterdir()):
+            if fig_file.is_file() and fig_file.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
+                shutil.copy2(fig_file, dst_figs / fig_file.name)
 
-    for bin_file in [
-        edition_root / "epub" / f"{book_id}.epub",
-        edition_root / "print" / f"{book_id}.pdf",
-    ]:
+    # Copy top-level metadata & `book_ast.json` (when under cap) so `Living-Book AST` link never 404s
+    for top_doc in (
+        "cover.svg",
+        "EDITORIAL_NOTE.md",
+        "PROOFING_BRIEFING.md",
+        "book_ast.json",
+        "edition_manifest.json",
+        "rubric_score.json",
+    ):
+        src_top = edition_root / top_doc
+        if src_top.is_file() and src_top.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
+            shutil.copy2(src_top, git_tree / top_doc)
+
+    # Always include print.html sheet inside git_tree/print/
+    src_print_html = edition_root / "print" / f"{book_id}.print.html"
+    if src_print_html.is_file() and src_print_html.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
+        (git_tree / "print").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_print_html, git_tree / "print" / src_print_html.name)
+
+    # Refresh & stage collection-level shelf/atlas and master library front door
+    build_library_portals(collection_slug=collection_slug, paths=repo)
+    git_root = stage / "git_repo"
+    for root_doc in ("index.html", "portal.css", "catalog.json"):
+        src_root_doc = repo.library_dir / root_doc
+        if src_root_doc.is_file():
+            shutil.copy2(src_root_doc, git_root / root_doc)
+    coll_src = repo.library_dir / collection_slug
+    coll_dst = git_root / collection_slug
+    for coll_doc in (
+        "index.html",
+        "portal.css",
+        "portal.js",
+        "collection_catalog.json",
+        "tables_atlas.json",
+        "sections_index.json",
+    ):
+        if (coll_src / coll_doc).is_file():
+            shutil.copy2(coll_src / coll_doc, coll_dst / coll_doc)
+    if (coll_src / "datasets").is_dir():
+        dst_coll_ds = coll_dst / "datasets"
+        if dst_coll_ds.exists():
+            shutil.rmtree(dst_coll_ds)
+        shutil.copytree(coll_src / "datasets", dst_coll_ds, ignore=shutil.ignore_patterns("*.parquet"))
+
+    epub_src = edition_root / "epub" / f"{book_id}.epub"
+    pdf_src = edition_root / "print" / f"{book_id}.pdf"
+    for bin_file in (epub_src, pdf_src):
         if bin_file.is_file():
             shutil.copy2(bin_file, release_assets / bin_file.name)
 
-    # Scrub & audit every file in git_tree for leaked API keys, /home/<user>/ paths, and size caps
+    base_cdn = release_base_url.rstrip("/") if release_base_url else ""
+    web_idx = git_tree / "web" / "index.html"
+    html_rewrite_targets = [p for p in (web_idx, coll_dst / "index.html", git_root / "index.html") if p.is_file()]
+
+    # Ensure EPUB & PDF links in staged HTML resolve cleanly (either to release_base_url or in-repo files <= 25 MB)
+    if epub_src.is_file():
+        if base_cdn:
+            epub_cdn = f"{base_cdn}/{book_id}.epub"
+            for hp in html_rewrite_targets:
+                t = hp.read_text(encoding="utf-8")
+                t = t.replace(f"../epub/{book_id}.epub", epub_cdn)
+                t = t.replace(f"{collection_slug}/{book_id}/epub/{book_id}.epub", epub_cdn)
+                t = t.replace(f"{book_id}/epub/{book_id}.epub", epub_cdn)
+                hp.write_text(t, encoding="utf-8")
+        elif epub_src.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
+            (git_tree / "epub").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(epub_src, git_tree / "epub" / epub_src.name)
+
+    if pdf_src.is_file():
+        if base_cdn:
+            pdf_cdn = f"{base_cdn}/{book_id}.pdf"
+            for hp in html_rewrite_targets:
+                t = hp.read_text(encoding="utf-8")
+                t = t.replace(f"../print/{book_id}.pdf", pdf_cdn)
+                t = t.replace(f"{collection_slug}/{book_id}/print/{book_id}.pdf", pdf_cdn)
+                t = t.replace(f"{book_id}/print/{book_id}.pdf", pdf_cdn)
+                hp.write_text(t, encoding="utf-8")
+        elif pdf_src.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
+            (git_tree / "print").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(pdf_src, git_tree / "print" / pdf_src.name)
+        elif (git_tree / "print" / f"{book_id}.print.html").is_file():
+            for hp in html_rewrite_targets:
+                t = hp.read_text(encoding="utf-8")
+                t = t.replace(f"../print/{book_id}.pdf", f"../print/{book_id}.print.html")
+                t = t.replace(f"{collection_slug}/{book_id}/print/{book_id}.pdf", f"{collection_slug}/{book_id}/print/{book_id}.print.html")
+                t = t.replace(f"{book_id}/print/{book_id}.pdf", f"{book_id}/print/{book_id}.print.html")
+                hp.write_text(t, encoding="utf-8")
+
+    # Scrub & audit every file in git_root for leaked API keys, /home/<user>/ paths, and size caps
     total_git_bytes = 0
-    for fpath in sorted(git_tree.rglob("*")):
+    for fpath in sorted(git_root.rglob("*")):
         if not fpath.is_file():
             continue
         size = fpath.stat().st_size

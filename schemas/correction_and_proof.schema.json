@@ -27,6 +27,17 @@
           },
           "replacement_tagged_text": { "type": ["string", "null"] },
           "replacement_type": { "type": ["string", "null"] },
+          "replacement_note_label": { "type": ["string", "null"] },
+          "replacement_bbox": {
+            "type": ["array", "null"],
+            "items": { "type": "integer", "minimum": 0, "maximum": 1000 },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "replacement_orientation": {
+            "type": ["string", "null"],
+            "enum": ["upright", "rotated_cw_90", "rotated_ccw_90", "upside_down", null]
+          },
           "replacement_cells": { "type": ["array", "null"] },
           "split_blocks": { "type": ["array", "null"] },
           "reviewer": { "type": "string" },

@@ -1,0 +1,28 @@
+{
+  "version": "correction-v2",
+  "book_id": "east-india-exchange-currency-1920",
+  "corrections": [
+    {
+      "correction_id": "dipl-currency-p0001-b0003-binder-card",
+      "page_number": 1,
+      "block_id_hint": "p0001-b0003",
+      "anchor_text": "Great Britain. India Office. Committee on Indian exchange and currency, 1919.",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "p2:diplomatic-scan-audit",
+      "note": "Typed UCLA SRLF library catalog label pasted on outer marbled binder board (Cmd. 626 begins on Leaf 3).",
+      "created_at": "2026-11-12T08:52:00+05:30"
+    },
+    {
+      "correction_id": "dipl-currency-p0005-b0006-mixed-fraction",
+      "page_number": 5,
+      "block_id_hint": "p0005-b0006",
+      "anchor_text": "In arriving at these decisions the Secretary of State in Council has not failed to give careful consideration to the Minority Report signed by Mr. D. M. Dalal.",
+      "op": "set_text",
+      "replacement_tagged_text": "In arriving at these decisions the Secretary of State in Council has not failed to give careful consideration to the Minority Report signed by Mr. D. M. Dalal. Mr. Dalal's main object is the effective restoration and maintenance of the ratio of Rs. 15 to one sovereign as a measure both of the exchange and the circulating value of the rupee. In order to secure this he relies upon freedom for the melting and export of rupees and corresponding freedom for the import of gold. To meet the possible resulting shortage of silver coin he recommends that as long as the New York price of silver remains above 92 cents Government should coin 2-rupee silver coins of reduced fineness, the coinage of rupees of present weight and fineness being meanwhile suspended and only resumed when the price of silver falls to the figure named. He also recommends that sterling drafts on the Secretary of State should be sold only at 1<i>s.</i> 3 <sup>29</sup>/<sub>32</sub><i>d.</i>",
+      "reviewer": "p2:diplomatic-scan-audit",
+      "note": "Preserve space between whole pence and numerator in mixed fraction '1s. 3 29/32d.' so plain_text does not concatenate to '329/32d.'.",
+      "created_at": "2026-11-12T08:52:00+05:30"
+    }
+  ]
+}

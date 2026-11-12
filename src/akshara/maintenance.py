@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import shutil
@@ -13,6 +14,7 @@ from akshara.core.atomic import atomic_write_text
 from akshara.core.config import BookConfig, CollectionConfig
 from akshara.core.paths import RepoPaths
 from akshara.core.pricing import ensure_priced_routes
+from akshara.validation.compiled_edition import validate_compiled_edition
 
 
 def _dir_bytes(path: Path) -> int:
@@ -38,6 +40,7 @@ def _inspect_run_folder(run_dir: Path, book_id: str, kind: str) -> dict[str, Any
     run_id = run_dir.name
     summary_path = run_dir / "run_summary.json"
     ledger_path = run_dir / "cost_ledger.json"
+    ledger_jsonl_path = run_dir / "cost_ledger.jsonl"
     blocks_path = run_dir / "ir" / "blocks.json"
 
     summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.is_file() else {}
@@ -48,6 +51,19 @@ def _inspect_run_folder(run_dir: Path, book_id: str, kind: str) -> dict[str, Any
         if ledger.get("total_spent_usd") is not None
         else (summary.get("total_spent_usd") or 0.0)
     )
+    if ledger_jsonl_path.is_file():
+        try:
+            jsonl_sum = 0.0
+            for raw_line in ledger_jsonl_path.read_text(encoding="utf-8").splitlines():
+                raw_line = raw_line.strip()
+                if not raw_line:
+                    continue
+                rec = json.loads(raw_line)
+                jsonl_sum += float(rec.get("cost_usd") or 0.0)
+            if jsonl_sum > spent:
+                spent = jsonl_sum
+        except Exception:
+            pass
     extracted_cnt = 0
     pdf_total = int(summary.get("pdf_page_count") or 0)
     status = str(summary.get("status") or ("complete" if blocks_path.is_file() else "incomplete"))
@@ -104,7 +120,7 @@ def _inspect_run_folder(run_dir: Path, book_id: str, kind: str) -> dict[str, Any
         "renders_bytes": renders_bytes,
         "mtime": mtime,
         "timestamp": ts_iso,
-        "has_blocks_ir": blocks_path.is_file(),
+        "has_blocks_ir": blocks_path.is_file() or (run_dir / "evidence" / "surgical_hotspot_verifications.json").is_file(),
         "path": str(run_dir),
     }
 
@@ -174,7 +190,9 @@ def build_catalog_status(
         review_items = q_sum.get("review_items") or []
         ext_pages = int(readiness.get("extracted_page_count") or (active_info["extracted_pages"] if active_info else 0))
         ver_pages = int(readiness.get("human_verified_page_count") or 0)
+        scan_pages = int(readiness.get("scan_audited_page_count") or 0)
         proof_pct = round((ver_pages * 100.0 / ext_pages), 1) if ext_pages > 0 else 0.0
+        scan_audit_pct = round((scan_pages * 100.0 / ext_pages), 1) if ext_pages > 0 else 0.0
 
         rubric_score = rubric_doc.get("total_score", ed_manifest.get("rubric_score"))
         tier = ed_manifest.get("edition_tier") or ("uncompiled" if canon_runs else "canary_only" if exp_runs else "registered")
@@ -206,8 +224,15 @@ def build_catalog_status(
                 "book_spend_usd": round(sum(r["spend_usd"] for r in b_runs), 4),
                 "rubric_score": rubric_score,
                 "edition_tier": tier,
-                "open_hotspots": len(review_items) if ed_manifest else None,
+                "open_hotspots": (
+                    int(readiness["open_hotspots"])
+                    if "open_hotspots" in readiness
+                    else sum(1 for i in review_items if i.get("severity") != "informational")
+                )
+                if ed_manifest
+                else None,
                 "proof_coverage_pct": proof_pct,
+                "scan_audit_coverage_pct": scan_audit_pct,
                 "has_uncompiled_edits": has_uncompiled_edits,
                 "next_action": next_action,
             }
@@ -225,7 +250,9 @@ def build_catalog_status(
         "portfolio": {
             "total_books": len(book_rows),
             "compiled_editions": sum(1 for b in book_rows if b["edition_tier"] not in {"registered", "canary_only", "uncompiled"}),
+            "blocked_editions": sum(1 for b in book_rows if b["edition_tier"] == "blocked"),
             "community_editions": sum(1 for b in book_rows if b["edition_tier"] == "community"),
+            "scan_audited_editions": sum(1 for b in book_rows if b["edition_tier"] == "scan_audited"),
             "source_certified_editions": sum(1 for b in book_rows if b["edition_tier"] == "source_certified"),
             "canonical_runs": sum(1 for r in all_runs if r["kind"] == "canonical"),
             "experiment_runs": sum(1 for r in all_runs if r["kind"] == "experiment"),
@@ -241,8 +268,18 @@ def build_catalog_status(
     }
 
     if write_markdown:
-        md = _render_catalog_status_md(status_doc)
-        atomic_write_text(repo.root / "CATALOG_STATUS.md", md)
+        repo.workspace_dir.mkdir(parents=True, exist_ok=True)
+        lock_p = repo.workspace_dir / ".catalog_status.lock"
+        with lock_p.open("a+", encoding="utf-8") as lfh:
+            fcntl.flock(lfh.fileno(), fcntl.LOCK_EX)
+            try:
+                md = _render_catalog_status_md(status_doc)
+                atomic_write_text(repo.root / "CATALOG_STATUS.md", md)
+            finally:
+                try:
+                    fcntl.flock(lfh.fileno(), fcntl.LOCK_UN)
+                except OSError:
+                    pass
         status_doc["catalog_status_md"] = str(repo.root / "CATALOG_STATUS.md")
 
     return status_doc
@@ -258,7 +295,10 @@ def _render_catalog_status_md(doc: dict[str, Any]) -> str:
         "## 1. Portfolio Snapshot",
         "",
         f"- **Registered Books**: **{pf['total_books']}** "
-        f"(`{pf['compiled_editions']}` compiled: `{pf['source_certified_editions']}` Source-Certified, `{pf['community_editions']}` Community)",
+        f"(`{pf['compiled_editions']}` compiled: `{pf['source_certified_editions']}` Source-Certified, "
+        f"`{pf.get('scan_audited_editions', 0)}` Scan-Audited, `{pf['community_editions']}` Community"
+        + (f", `{pf['blocked_editions']}` Blocked" if pf.get("blocked_editions", 0) else "")
+        + ")",
         f"- **Extraction Runs**: **{pf['canonical_runs']}** canonical (`workspace/runs/`), **{pf['experiment_runs']}** experiments (`workspace/experiments/`)",
         f"- **Tracked API Spend**: **`${pf['total_spend_usd']:.4f}`** (`${pf['canonical_spend_usd']:.4f}` canonical + `${pf['experiment_spend_usd']:.4f}` experiments)",
         f"- **Disk Footprint**: `workspace/` = `{pf['workspace_disk_mb']:.2f} MB` (`{pf['reclaimable_renders_mb']:.2f} MB` regenerable PNG renders reclaimable via `akshara gc`), `library/` = `{pf['library_disk_mb']:.2f} MB`",
@@ -279,10 +319,15 @@ def _render_catalog_status_md(doc: dict[str, Any]) -> str:
             else (f"*(exp: `{b['latest_experiment_id']}`)*" if b["latest_experiment_id"] else "—")
         )
         stale_flag = " *(stale edits)*" if b["has_uncompiled_edits"] else ""
+        cov_str = (
+            f"{b['proof_coverage_pct']}%"
+            if b["proof_coverage_pct"] > 0 or not b.get("scan_audit_coverage_pct")
+            else f"{b['scan_audit_coverage_pct']}% *(scan)*"
+        )
         lines.append(
             f"| `{b['book_id']}` | {b['year'] or '—'} | `{b['collection']}` | {run_s} | "
             f"{b['pdf_pages'] or '—'} | `${b['book_spend_usd']:.2f}` | {rub_s} | "
-            f"`{b['edition_tier']}`{stale_flag} | {hot_s} | {b['proof_coverage_pct']}% | {b['next_action']} |"
+            f"`{b['edition_tier']}`{stale_flag} | {hot_s} | {cov_str} | {b['next_action']} |"
         )
 
     lines.extend(
@@ -310,6 +355,34 @@ def _render_catalog_status_md(doc: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _is_lock_file_active(lock_path: Path) -> bool:
+    if not lock_path.is_file():
+        return False
+    try:
+        with lock_path.open("a+", encoding="utf-8") as fh:
+            try:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return True
+            try:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+    except OSError:
+        return False
+    return False
+
+
+def _is_run_active_or_pending_batch(run_dir: Path) -> bool:
+    """Return True if an OS process holds `run.lock` or a submitted batch job has not yet written `ir/blocks.json`."""
+    if _is_lock_file_active(run_dir / "run.lock"):
+        return True
+    batch_meta = run_dir / "evidence" / "batch_job.json"
+    if batch_meta.is_file() and not (run_dir / "ir" / "blocks.json").is_file():
+        return True
+    return False
+
+
 def garbage_collect_workspace(
     paths: RepoPaths | None = None,
     *,
@@ -319,19 +392,22 @@ def garbage_collect_workspace(
     prune_staging: bool = True,
     prune_old_experiments: bool = False,
     keep_experiments_per_book: int = 2,
+    prune_archive_cache: bool = False,
 ) -> dict[str, Any]:
-    """Safely reclaim regenerable workspace disk space without ever touching `books/`, `sources/`, `library/`,
-    or paid VLM JSON evidence (`raw_pages/`, `ir/blocks.json`, `cost_ledger.json`).
+    """Safely reclaim regenerable workspace disk space without ever touching `books/`, `sources/*.originals.pdf`,
+    `library/`, active/pending runs, or paid VLM JSON evidence (`raw_pages/`, `ir/blocks.json`, `cost_ledger.json`).
 
     Defaults to `apply=False` (dry-run preview); pass `apply=True` (`--apply`) to execute deletions.
     """
     repo = paths or RepoPaths.from_root()
     ws_root = repo.workspace_dir.resolve()
+    archive_cache_root = (repo.sources_dir / "archive_cache").resolve()
     candidates: list[dict[str, Any]] = []
 
     def _stage_dir_removal(target: Path, category: str, reason: str) -> None:
         resolved = target.resolve()
-        if ws_root not in resolved.parents:
+        allowed_roots = (ws_root, archive_cache_root) if category == "archive_download_cache" else (ws_root,)
+        if not any(ar in resolved.parents for ar in allowed_roots):
             raise RuntimeError(f"Safety violation: refusing to touch path outside workspace/: {resolved}")
         if not resolved.exists():
             return
@@ -355,7 +431,12 @@ def garbage_collect_workspace(
                 continue
             for b_dir in sorted(d for d in plane.iterdir() if d.is_dir()):
                 for r_dir in sorted(d for d in b_dir.iterdir() if d.is_dir()):
-                    if not (r_dir / "ir" / "blocks.json").is_file():
+                    if _is_run_active_or_pending_batch(r_dir):
+                        continue
+                    if not (
+                        (r_dir / "ir" / "blocks.json").is_file()
+                        or (r_dir / "evidence" / "surgical_hotspot_verifications.json").is_file()
+                    ):
                         continue
                     for sub_name in ("renders", "sideways_previews"):
                         r_sub = r_dir / "evidence" / sub_name
@@ -365,6 +446,17 @@ def garbage_collect_workspace(
                                 "regenerable_png_renders",
                                 "Completed run (`ir/blocks.json` & `raw_pages/*.json` preserved)",
                             )
+                    ev_dir = r_dir / "evidence"
+                    if ev_dir.is_dir():
+                        for bfile in sorted(ev_dir.glob("batch_requests*.jsonl")) + sorted(
+                            (ev_dir / "continuation_arbiter").glob("*batch_requests*.jsonl")
+                        ):
+                            if bfile.is_file():
+                                _stage_dir_removal(
+                                    bfile,
+                                    "regenerable_batch_payload",
+                                    "Completed run upload staging JSONL (`batch_job.json` & `raw_pages/*.json` preserved)",
+                                )
 
     if prune_previews and repo.previews_dir.is_dir():
         for child in sorted(repo.previews_dir.iterdir()):
@@ -385,11 +477,34 @@ def garbage_collect_workspace(
                 reverse=True,
             )
             for stale_exp in exp_dirs[keep_n:]:
+                if _is_run_active_or_pending_batch(stale_exp):
+                    continue
                 _stage_dir_removal(
                     stale_exp,
                     "superseded_experiment",
                     f"Older than newest {keep_n} experiment(s) for `{b_dir.name}`",
                 )
+
+    if prune_archive_cache and archive_cache_root.is_dir():
+        books_by_archive_id: dict[str, list[BookConfig]] = {}
+        if repo.books_dir.is_dir():
+            for b_dir in sorted(d for d in repo.books_dir.iterdir() if d.is_dir() and (d / "book.toml").is_file()):
+                bcfg = BookConfig.load(b_dir.name, paths=repo)
+                if bcfg.archive_id.strip():
+                    books_by_archive_id.setdefault(bcfg.archive_id.strip(), []).append(bcfg)
+        for cache_sub in sorted(d for d in archive_cache_root.iterdir() if d.is_dir()):
+            if any(_is_lock_file_active(lk) for lk in cache_sub.glob("*.lock")):
+                continue
+            linked_books = books_by_archive_id.get(cache_sub.name, [])
+            if linked_books and not all(
+                (b.resolve_source_pdf_path(paths=repo) or Path("/nonexistent")).is_file() for b in linked_books
+            ):
+                continue
+            _stage_dir_removal(
+                cache_sub,
+                "archive_download_cache",
+                "Raw Archive.org `_jp2.zip` download cache (`.originals.pdf` preserved)",
+            )
 
     reclaimed_bytes = 0
     deleted_paths: list[str] = []
@@ -478,6 +593,17 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
                     "message": f"`books/{cfg.book_id}/` has edits newer than compiled `book_ast.json` — run `akshara compile {cfg.book_id}`.",
                 }
             )
+        ed_dir = repo.edition_dir(cfg.collection, cfg.book_id)
+        if (ed_dir / "edition_manifest.json").is_file():
+            ed_val = validate_compiled_edition(ed_dir, require_shelf_and_proofing=False)
+            for err in ed_val.get("errors", []):
+                issues.append(
+                    {
+                        "severity": "error",
+                        "check": f"edition:{cfg.book_id}",
+                        "message": f"{err.get('code') or err.get('category')}: {err.get('message')}",
+                    }
+                )
 
     allowed_root_md = {"README.md", "AGENTS.md", "CATALOG_STATUS.md"}
     allowed_docs_md = {

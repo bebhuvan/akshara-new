@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageFilter
 
 from akshara.core.hashes import sha256_bytes, sha256_file
 
@@ -158,23 +158,34 @@ def inspect_and_render_page(
     *,
     dpi: int = 220,
     out_witness_txt: str | Path | None = None,
+    doc: Any | None = None,
+    reuse_existing: bool = False,
 ) -> PagePreflight:
     """Render 1-based `page_number` to PNG, extract OCR witness, and compute deterministic ink preflight."""
     import pymupdf as fitz
 
     out_png = Path(out_png)
     out_png.parent.mkdir(parents=True, exist_ok=True)
-    with fitz.open(pdf_path) as doc:
-        if page_number < 1 or page_number > doc.page_count:
-            raise IndexError(f"Page {page_number} out of range 1..{doc.page_count}")
-        page = doc[page_number - 1]
+    owns_doc = doc is None
+    active_doc = fitz.open(pdf_path) if owns_doc else doc
+    try:
+        if page_number < 1 or page_number > active_doc.page_count:
+            raise IndexError(f"Page {page_number} out of range 1..{active_doc.page_count}")
+        page = active_doc[page_number - 1]
         witness_text = page.get_text("text") or ""
         zoom, native_dpi = compute_optimal_render_zoom(page, dpi=dpi)
-        pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
-        render_dims = (int(pix.width), int(pix.height))
-        png_bytes = pix.tobytes("png")
-        out_png.write_bytes(png_bytes)
         width_pt, height_pt = float(page.rect.width), float(page.rect.height)
+        if reuse_existing and out_png.is_file() and out_png.stat().st_size > 0:
+            png_bytes = out_png.read_bytes()
+            render_dims = (0, 0)
+        else:
+            pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+            render_dims = (int(pix.width), int(pix.height))
+            png_bytes = pix.tobytes("png")
+            out_png.write_bytes(png_bytes)
+    finally:
+        if owns_doc:
+            active_doc.close()
 
     if out_witness_txt is not None:
         wpath = Path(out_witness_txt)
@@ -182,8 +193,10 @@ def inspect_and_render_page(
         wpath.write_text(witness_text, encoding="utf-8")
 
     with Image.open(out_png) as img:
+        if render_dims == (0, 0):
+            render_dims = (int(img.width), int(img.height))
         global_ink, max_tile_ink = measure_ink_density(img)
-        likely_sideways = _detect_sideways_hint(img, witness_text)
+        likely_sideways = _detect_sideways_hint(img, witness_text, global_ink=global_ink)
 
     clean_witness_chars = len("".join(ch for ch in witness_text if not ch.isspace()))
     # Tissue guards & flyleaf blanks have minuscule global ink and no dense local text block
@@ -208,15 +221,33 @@ def inspect_and_render_page(
     )
 
 
+def _paper_dark_cutoff(gray_inner: Image.Image) -> int:
+    """Compute dark-ink threshold anchored to the 90th-percentile paper background so blank cream
+    camera scans never suffer false ink inflation from `autocontrast` stretching lighting gradients.
+    """
+    hist = gray_inner.histogram()
+    total = sum(hist) or 1
+    target = int(total * 0.90)
+    acc = 0
+    p90 = 255
+    for val, count in enumerate(hist):
+        acc += count
+        if acc >= target:
+            p90 = val
+            break
+    return max(40, min(INK_DARK_THRESHOLD, p90 - 42))
+
+
 def measure_ink_density(image: Image.Image, grid: int = 8) -> tuple[float, float]:
     """Return (global_ink_ratio, max_grid_tile_ink_ratio) after 5% border trim to ignore scan frame bars."""
-    gray = ImageOps.autocontrast(image.convert("L"), cutoff=1)
+    gray = image.convert("L")
     w, h = gray.size
     trim_x, trim_y = int(w * 0.05), int(h * 0.05)
     inner = gray.crop((trim_x, trim_y, max(trim_x + 1, w - trim_x), max(trim_y + 1, h - trim_y)))
     iw, ih = inner.size
     total_px = max(1, iw * ih)
-    binary = inner.point(lambda v: 1 if v < INK_DARK_THRESHOLD else 0)
+    dark_cutoff = _paper_dark_cutoff(inner)
+    binary = inner.point(lambda v: 1 if v < dark_cutoff else 0)
     hist = binary.histogram()
     global_ink = hist[1] / total_px if len(hist) > 1 else 0.0
 
@@ -233,6 +264,25 @@ def measure_ink_density(image: Image.Image, grid: int = 8) -> tuple[float, float
     return global_ink, max_tile
 
 
+def _is_nearly_grayscale(img: Image.Image) -> bool:
+    """Return True if a crop is monochrome/sepia-free grayscale (so 8-bit 'L' WebP saves ~70% size cleanly)."""
+    if img.mode == "L":
+        return True
+    thumb = img.convert("RGB").resize((min(120, img.width), min(120, img.height)), Image.Resampling.BILINEAR)
+    raw = thumb.tobytes()
+    total = len(raw) // 3
+    if total == 0:
+        return False
+    colorful = 0
+    for idx in range(0, len(raw), 3):
+        r, g, b = raw[idx], raw[idx + 1], raw[idx + 2]
+        if max(r, g, b) - min(r, g, b) > 10:
+            colorful += 1
+            if colorful > max(2, int(total * 0.01)):
+                return False
+    return True
+
+
 def crop_normalized_bbox(
     source_image_or_pdf: str | Path,
     bbox: list[int] | tuple[int, int, int, int],
@@ -242,6 +292,9 @@ def crop_normalized_bbox(
     dpi: int = 400,
     pad_norm: int = 8,
     webp_quality: int | None = None,
+    max_dim: int | None = None,
+    auto_grayscale: bool = False,
+    transpose_orientation: str | None = None,
 ) -> Path:
     """Crop a [x0, y0, x1, y1] (0..1000) region from a rendered image or directly at high DPI from PDF."""
     out_path = Path(out_path)
@@ -270,6 +323,10 @@ def crop_normalized_bbox(
                 rect.y0 + rect.height * (y1 / 1000.0),
             )
             zoom = dpi / 72.0
+            if max_dim is not None and max_dim > 0:
+                max_pts = max(1.0, clip.width, clip.height)
+                if max_pts * zoom > max_dim:
+                    zoom = max_dim / max_pts
             pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=clip, alpha=False)
             img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
     else:
@@ -278,6 +335,23 @@ def crop_normalized_bbox(
             img = raw.convert("RGB").crop(
                 (int(w * x0 / 1000.0), int(h * y0 / 1000.0), int(w * x1 / 1000.0), int(h * y1 / 1000.0))
             )
+            if max_dim is not None and max_dim > 0 and max(img.size) > max_dim:
+                scale = max_dim / float(max(img.size))
+                img = img.resize(
+                    (max(1, int(round(img.width * scale))), max(1, int(round(img.height * scale)))),
+                    Image.Resampling.LANCZOS,
+                )
+
+    if transpose_orientation in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}:
+        transpose_op = {
+            "rotated_cw_90": Image.Transpose.ROTATE_90,
+            "rotated_ccw_90": Image.Transpose.ROTATE_270,
+            "upside_down": Image.Transpose.ROTATE_180,
+        }[transpose_orientation]
+        img = img.transpose(transpose_op)
+
+    if auto_grayscale and _is_nearly_grayscale(img):
+        img = img.convert("L")
 
     if webp_quality is not None or out_path.suffix.lower() == ".webp":
         img.save(out_path, format="WEBP", quality=webp_quality or 82, method=4)
@@ -297,7 +371,7 @@ def preflight_page(doc: Any, page_number: int, *, dpi: int = 110) -> PagePreflig
     png_bytes = pix.tobytes("png")
     img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
     global_ink, max_tile_ink = measure_ink_density(img)
-    likely_sideways = _detect_sideways_hint(img, witness_text)
+    likely_sideways = _detect_sideways_hint(img, witness_text, global_ink=global_ink)
     clean_witness_chars = len("".join(ch for ch in witness_text if not ch.isspace()))
     is_blank = (
         global_ink <= BLANK_GLOBAL_INK_MAX
@@ -368,27 +442,42 @@ def pdf_page_count(pdf_path: str | Path) -> int:
         return int(doc.page_count)
 
 
-def _detect_sideways_hint(image: Image.Image, witness_text: str) -> bool:
-    """Heuristic hint when full-height vertical broadside rules appear without full-width upright table rules."""
+def _detect_sideways_hint(image: Image.Image, witness_text: str, *, global_ink: float | None = None) -> bool:
+    """Heuristic hint when multiple interior vertical broadside rules appear on a portrait leaf
+    without upright full-width horizontal table rules.
+    """
+    if image.width >= image.height:
+        return False
     clean_chars = len("".join(ch for ch in witness_text if not ch.isspace()))
     if clean_chars > 180:
         return False
-    gray = ImageOps.autocontrast(image.convert("L"), cutoff=1)
+    if global_ink is None:
+        global_ink, _ = measure_ink_density(image)
+    if global_ink < 0.015:
+        return False
+    gray = image.convert("L")
+    trim_x, trim_y = int(gray.width * 0.05), int(gray.height * 0.05)
+    inner = gray.crop((trim_x, trim_y, max(trim_x + 1, gray.width - trim_x), max(trim_y + 1, gray.height - trim_y)))
+    dark_cutoff = _paper_dark_cutoff(inner)
     # MinFilter preserves thin 1-2px printed rules through downsampling
     eroded = gray.filter(ImageFilter.MinFilter(3)).resize((240, 360), Image.Resampling.BILINEAR)
     px = eroded.load()
     w, h = eroded.size
-    tall_vert_runs = 0
+    interior_vert_clusters = 0
+    prev_vert = False
+    for x in range(int(w * 0.18), int(w * 0.82)):
+        dark = sum(1 for y in range(20, h - 20) if min(px[x - 1, y], px[x, y], px[x + 1, y]) < dark_cutoff)
+        is_rule = dark > int(h * 0.68)
+        if is_rule and not prev_vert:
+            interior_vert_clusters += 1
+        prev_vert = is_rule
+
     wide_horiz_runs = 0
-    for x in range(12, w - 12):
-        dark = sum(1 for y in range(15, h - 15) if min(px[x - 1, y], px[x, y], px[x + 1, y]) < 155)
-        if dark > int(h * 0.72):
-            tall_vert_runs += 1
-    for y in range(15, h - 15):
-        dark = sum(1 for x in range(12, w - 12) if min(px[x, y - 1], px[x, y], px[x, y + 1]) < 155)
-        if dark > int(w * 0.78):
+    for y in range(20, h - 20):
+        dark = sum(1 for x in range(15, w - 15) if min(px[x, y - 1], px[x, y], px[x, y + 1]) < dark_cutoff)
+        if dark > int(w * 0.75):
             wide_horiz_runs += 1
-    return tall_vert_runs >= 3 and wide_horiz_runs <= 2
+    return interior_vert_clusters >= 3 and wide_horiz_runs <= 2
 
 
 def compute_pdf_sha256(pdf_path: str | Path) -> str:

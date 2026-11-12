@@ -1,0 +1,926 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "mughal-administration",
+  "pages": {
+    "1": {
+      "page_number": 1,
+      "status": "verified",
+      "source_page_sha256": "1351bce40265811160e28a716a7e19e001bb57486b2fe2ac5af992455e2436eb",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.157034+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.142103+00:00"
+    },
+    "2": {
+      "page_number": 2,
+      "status": "verified",
+      "source_page_sha256": "d1a6a74c37c29cb9ce0708e74cf096a14a5d3cbff523362fe2e0aaa8c6f22ec1",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.169938+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.163764+00:00"
+    },
+    "3": {
+      "page_number": 3,
+      "status": "verified",
+      "source_page_sha256": "253b0aa7f55b34af9cd9021e57d62af357eec452e2d049390210c775d47b892c",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.181963+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.176069+00:00"
+    },
+    "4": {
+      "page_number": 4,
+      "status": "verified",
+      "source_page_sha256": "d8390446948286cb1ef064c55ea7ca7d7e71b7dd4185eace6e4424267308304f",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.194535+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.187912+00:00"
+    },
+    "5": {
+      "page_number": 5,
+      "status": "verified",
+      "source_page_sha256": "c052521c9a0c3d31ac7e069ba95fd0592ee87c86bae7bbbc90f830cb66d35dae",
+      "page_text_sha256": "289b3c147db373caceace7bbd357bde851f49a192b5766bbe45d51a70cf92660",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.207551+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.201323+00:00"
+    },
+    "6": {
+      "page_number": 6,
+      "status": "verified",
+      "source_page_sha256": "61fa01057ae58bfff16ab370874f446f9d4535a2460417fdb538f7da03b53d1e",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.219727+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.213564+00:00"
+    },
+    "7": {
+      "page_number": 7,
+      "status": "verified",
+      "source_page_sha256": "a360b1e2b4b93891045bd4cf1391c99beb43e3456d5327d4108f9fedf579b2c2",
+      "page_text_sha256": "879446d8164558dcd32fea5fa7ef7641a5721a64a3b8af74cc7e13e8bf619c4e",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.231949+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.225858+00:00"
+    },
+    "8": {
+      "page_number": 8,
+      "status": "verified",
+      "source_page_sha256": "5ace4bcf24a306785d6535aa5f382b950ad85e6895d7a59d5894c9391b7f77ca",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.244561+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.238323+00:00"
+    },
+    "9": {
+      "page_number": 9,
+      "status": "verified",
+      "source_page_sha256": "f15f60456ceb9b8f641254e9346d3ddb0aedd23b0a1ee47e6a63b77a58339955",
+      "page_text_sha256": "f48ff6eda8f391fd058e68cb88c2fbc69b27576a46d278de5e3cc72a23b3d02e",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.257402+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.250886+00:00"
+    },
+    "10": {
+      "page_number": 10,
+      "status": "verified",
+      "source_page_sha256": "30e3ebc810c63970ac5770c557b6876393299a5e980eb8a13fb2d44ab2d31620",
+      "page_text_sha256": "23c03eaaabe2a028034821b99542f2511ab575f0d890c678c4d69eeb6ecddae8",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.270302+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.263818+00:00"
+    },
+    "11": {
+      "page_number": 11,
+      "status": "verified",
+      "source_page_sha256": "a67012ab8d271ac386472ddc8a8e91cbdb8f466fb3cbad7c7df2516daa526c77",
+      "page_text_sha256": "44510596de2e2ae657eab78d90667b41c011abe4d97bd382a2ad85a5ad23f494",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.283104+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.276746+00:00"
+    },
+    "12": {
+      "page_number": 12,
+      "status": "verified",
+      "source_page_sha256": "293aebf380e42557c67f0df170fb4cd6bcda21a16f914ff06866e885cee1d57e",
+      "page_text_sha256": "e86468734cc2bab58a4f3b236dbb931f5663f09bb9b46406d1d627803d4cf04d",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.296336+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.289650+00:00"
+    },
+    "13": {
+      "page_number": 13,
+      "status": "verified",
+      "source_page_sha256": "d515014489c43c61aa9f909dd2f84b7281d66b522758e5d737b56b669fee4cf3",
+      "page_text_sha256": "a5f1a0792034caef5f3e42ae6043bd5ed5f95ffd46ea6362fc0cb802f47690ad",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.309471+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.302907+00:00"
+    },
+    "14": {
+      "page_number": 14,
+      "status": "verified",
+      "source_page_sha256": "b756238f9ea054cd9d74ac0d485027c7e328df85c1c8918d20f9b703f39d6e99",
+      "page_text_sha256": "03d75d1c59e8b15ba76c0b59b80d06d0cd6fff61da9d6439dbfb61878f97ecad",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.322761+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.316061+00:00"
+    },
+    "15": {
+      "page_number": 15,
+      "status": "verified",
+      "source_page_sha256": "c1fb8643bf712b7a77b59b0139e54465d74fbf4ba217a2993dfaba17ce1402f5",
+      "page_text_sha256": "013e78741cbec15c9cbf2705a496d3a79c045713a5eaf426586b3536d0586428",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.336068+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.329416+00:00"
+    },
+    "16": {
+      "page_number": 16,
+      "status": "verified",
+      "source_page_sha256": "21e76684b7059ceb131c482b43196f114f1be969e13d892c9d7b0852234a9bc5",
+      "page_text_sha256": "95564b9fa10e078fd1c8aabec3e9e347e9568268d6351f62688cc35c8ee1314d",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.349603+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.342776+00:00"
+    },
+    "17": {
+      "page_number": 17,
+      "status": "verified",
+      "source_page_sha256": "62126d1a46560b26b65a567bc95d06c9a410b8c057515f89f648ae959815d626",
+      "page_text_sha256": "9d87570f44a61dd226e0af2b9a9620f83ed1f3696be7d80ef896945697cf8c49",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.363391+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.356425+00:00"
+    },
+    "18": {
+      "page_number": 18,
+      "status": "verified",
+      "source_page_sha256": "3bd9ac486bf09fecd7c990e2029bb5c3c2dba32c10bd168ac8c4f1be788e9f29",
+      "page_text_sha256": "36fc232ef03b721d6d4a4168ac3bd5e9975796227b2c6ebe72733f7316da7f25",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.378219+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.370986+00:00"
+    },
+    "19": {
+      "page_number": 19,
+      "status": "verified",
+      "source_page_sha256": "02f77bd58256c541dbc7ae2fa42583bbdd120077e646ebcea72397b496dc2dd1",
+      "page_text_sha256": "72e7aa3635c685b19e8aae2061d6c36c32bf9ee6b97c0724f2fb673efd4be676",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.393668+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.385409+00:00"
+    },
+    "20": {
+      "page_number": 20,
+      "status": "verified",
+      "source_page_sha256": "2f055bc4148ab2e2a86b7db2a4d074405c9f12663da7e2a4b4cc09b25e66a382",
+      "page_text_sha256": "f8128a4340280c7c40a8d72172b4a4576fcd0284af249025a704ea5041bd227e",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.411218+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.403261+00:00"
+    },
+    "21": {
+      "page_number": 21,
+      "status": "verified",
+      "source_page_sha256": "a1314780e6f7f0677c25f47dba19c5ac7e9ef2a7e4b3898cd66a1ba587b58df4",
+      "page_text_sha256": "0bc163b9f0b566788b70d0d328956f2b0a4b868f25ccf0c7a9f9af490533b8ff",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.425747+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.418401+00:00"
+    },
+    "22": {
+      "page_number": 22,
+      "status": "verified",
+      "source_page_sha256": "7417f80fecde3c1f4d1a8e597256c5f2dbf45236afe913f736ff8a3268f138ca",
+      "page_text_sha256": "79801dd5282ee6cceb609cbc7f61a4405cff95339c51b7180ec095eb82b1a3d1",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.440774+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.433463+00:00"
+    },
+    "23": {
+      "page_number": 23,
+      "status": "verified",
+      "source_page_sha256": "e266ad3aaab1dd5541e7c85fa9c3301afc83aa25bdeba5ea2d339c692344f562",
+      "page_text_sha256": "600b6e43ed9e294322ec86c418abae189b5a66e4be5a7f7d97cead0eafa38cdb",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.455090+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.447843+00:00"
+    },
+    "24": {
+      "page_number": 24,
+      "status": "verified",
+      "source_page_sha256": "267720ade10eb9a019c5d61277d868fd88ad77b4a331992bd6c6ce8f62227222",
+      "page_text_sha256": "08154f7cb856d821627ba733a676b5cb0b8d3f99161cdac9b84fca74900f57ba",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.469750+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.462434+00:00"
+    },
+    "25": {
+      "page_number": 25,
+      "status": "verified",
+      "source_page_sha256": "b2b456edc2ad33e8a51240678a60b97a13bc40c86ad214e9f720ef63a2b06665",
+      "page_text_sha256": "9bed7388810e3e0f313413e77a0ab299258a9e41f3c6a9a7055b72daeb7b00e3",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.486066+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.477777+00:00"
+    },
+    "26": {
+      "page_number": 26,
+      "status": "verified",
+      "source_page_sha256": "b5da45e0d6a8ff20e40498179cc67de5e870fee723ad28d47f7bff0a82524709",
+      "page_text_sha256": "a8889478491e87b122abc089be431aedad2b6015466813bcb01375071770ef68",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.501416+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.493956+00:00"
+    },
+    "27": {
+      "page_number": 27,
+      "status": "verified",
+      "source_page_sha256": "fe5af3bebebb5337dc3bb4a1dac60accf8ac20fc48febdd8efa6f6cc37f886c0",
+      "page_text_sha256": "560ef6e5c22cc01dceb4e9a6f04a8c632d708f13dbda4c157ff3b6ab627231b1",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.516327+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.508915+00:00"
+    },
+    "28": {
+      "page_number": 28,
+      "status": "verified",
+      "source_page_sha256": "f0eb15f3dbd210a9dff2bbd6ab5c43e25ea81deff8db577b517f984b56d3dad5",
+      "page_text_sha256": "f7698a7c8bd0c4ef64c634e92be111b7c001efd7c35135b86ffe5d160fffe563",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.531351+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.523922+00:00"
+    },
+    "29": {
+      "page_number": 29,
+      "status": "verified",
+      "source_page_sha256": "a280016616e1a8e2de9738a7149b0219f145eecc4da2e786f43b3e616e27e6d7",
+      "page_text_sha256": "89496925f1b359e386aa179065ede26a2a28708144074117bb8173f93d60f77e",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.546364+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.538809+00:00"
+    },
+    "30": {
+      "page_number": 30,
+      "status": "verified",
+      "source_page_sha256": "9956452220c5aa5580d3435f52440598398b39c11d60e5bcdd98e7b5c1d0fd7c",
+      "page_text_sha256": "0224d2990f40dceca50f3995c4d88a8767ecc82703c9540e36f92bc01c4d0c01",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.563545+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.554790+00:00"
+    },
+    "31": {
+      "page_number": 31,
+      "status": "verified",
+      "source_page_sha256": "31095645b63d382fe7b055d8229c584c8c13bfe21f30b30168c2b91c2c14aa28",
+      "page_text_sha256": "7a9d9b0e2d6c276b0a038d6bf9020df401fc63876ce337ace46b06ef11625674",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.579470+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.571679+00:00"
+    },
+    "32": {
+      "page_number": 32,
+      "status": "verified",
+      "source_page_sha256": "978a65c9090dc40388284ae4b05bdd18d7237cddd0646bea2b441826233300b2",
+      "page_text_sha256": "988cdfec6b0f510da0149aeab7be428e4d7acadc28705d34db0ff75d4dffd0d8",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.595829+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.587828+00:00"
+    },
+    "33": {
+      "page_number": 33,
+      "status": "verified",
+      "source_page_sha256": "31e42815f37701a7d32e62e236d5a766b5a2d846d1c3976d0b287b614c21273b",
+      "page_text_sha256": "fbbe5926498446ccb56edd7898b4014aabb8e953b1a53b765a2bd63f5ff1f93f",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.611978+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.603568+00:00"
+    },
+    "34": {
+      "page_number": 34,
+      "status": "verified",
+      "source_page_sha256": "2dc94fb365c26965b3986020e1f4b12bbee8e36250b27f45c65c13557441a382",
+      "page_text_sha256": "a82e6a4875b48ee5b70cfe6bedf1b86443c135c7ef3d233bfecedf79d252d51a",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.629010+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.621085+00:00"
+    },
+    "35": {
+      "page_number": 35,
+      "status": "verified",
+      "source_page_sha256": "b27d1e1a141365dc0cfe160beed17673ac74748eacff8c9aa3afe1715d00487f",
+      "page_text_sha256": "82d155c300c4487ed23e50fd9e569df240544f4ab18052e64a6f33a36a4b2eb0",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.648709+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.639066+00:00"
+    },
+    "36": {
+      "page_number": 36,
+      "status": "verified",
+      "source_page_sha256": "47451cae61c578d23c1ce4b66325a87189366a8eee12181606d4b073e447b3d1",
+      "page_text_sha256": "c27639feabbbedfd992edfaa77d62f2770cebe6c14319d1515a1aaafadb8a967",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.667495+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.658294+00:00"
+    },
+    "37": {
+      "page_number": 37,
+      "status": "verified",
+      "source_page_sha256": "28b0256c3e8dc745128d7e323d0706c364596051b97cb041901adcf874fd4d37",
+      "page_text_sha256": "d8d9b8fb52a48533473df16b73960d53f79ba4f5b1b4873cc3984c5f8f2070ff",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.684472+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.676142+00:00"
+    },
+    "38": {
+      "page_number": 38,
+      "status": "verified",
+      "source_page_sha256": "67d935e6526d00ba1fe08c21b013479902a6655eea1c3c9a551b42bf2128fe2c",
+      "page_text_sha256": "da37c03eafd397998016ba910fea6c8fee2f165cf29ea74accfd5807d4e0ba56",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.701414+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.692910+00:00"
+    },
+    "39": {
+      "page_number": 39,
+      "status": "verified",
+      "source_page_sha256": "6ce7982fc2eded5cb120e15f72c006a61253e75782cedf84220b7f3a626603bf",
+      "page_text_sha256": "0cf0f981a91d238462f13829c329fb4566c4a864ec34f193b715a5270e30a6a9",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.719432+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.710055+00:00"
+    },
+    "40": {
+      "page_number": 40,
+      "status": "verified",
+      "source_page_sha256": "9b4986581f15a38cb0fff6e36dbc1204efc4bbd5157ff120288706ceb985ed7d",
+      "page_text_sha256": "d48d7666e493feb93e026d7ef38438639472c87b99f4e17ca9d798c40116b973",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.737785+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.728896+00:00"
+    },
+    "41": {
+      "page_number": 41,
+      "status": "verified",
+      "source_page_sha256": "06650ecd2d6530b99d039cedbce8379c45f18d1677865b645a988de1db2bc3bc",
+      "page_text_sha256": "8b40e917b426b8d80c453dc87731f8518429c963b84804f58ed0f9048bad5913",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.755374+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.747063+00:00"
+    },
+    "42": {
+      "page_number": 42,
+      "status": "verified",
+      "source_page_sha256": "b7ff71f6b070b69143a107a54bc289af7a91c95e557a2c4844ece782565a83b9",
+      "page_text_sha256": "c81bd7f15edd19c2e7c9b11b7bb7f612ad30942ced029990a46c72b5572cc797",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.772854+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.764199+00:00"
+    },
+    "43": {
+      "page_number": 43,
+      "status": "verified",
+      "source_page_sha256": "37100743b12600d48072eeb6cda1a6d9165f983d1a689e0d7dd0d1555990fb37",
+      "page_text_sha256": "980b111f2abecc9bddc603523f1eb4b36b304fc2b5ce49fe285c76596848be42",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.790443+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.781483+00:00"
+    },
+    "44": {
+      "page_number": 44,
+      "status": "verified",
+      "source_page_sha256": "e54388555416c1f5e0312c155be8d1344b8fc6e253dbaac33c4fc0ecd9c485ea",
+      "page_text_sha256": "e8fd7f6b3075c2ffc9993ab09d91b24b4a953afdf39c50fd59823f4144fd5c54",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.807771+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.798993+00:00"
+    },
+    "45": {
+      "page_number": 45,
+      "status": "verified",
+      "source_page_sha256": "9b894b56aee5d238eaebe4cae99000b60e7e9ff9f16a65615c1d38822171222b",
+      "page_text_sha256": "459bffebb011d86725eaebb0c780cbecf39992b0a860166a76bb7e53e7e69103",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.826096+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.817160+00:00"
+    },
+    "46": {
+      "page_number": 46,
+      "status": "verified",
+      "source_page_sha256": "435b50eeead0b5fc486c1756285b7f670e4cfbcf629d7902aa5f151e0080108d",
+      "page_text_sha256": "2c2afa1d968ab98f7b8e7848e235f1409aa3162d785ea67273071458bbe87ac3",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.844033+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.834943+00:00"
+    },
+    "47": {
+      "page_number": 47,
+      "status": "verified",
+      "source_page_sha256": "12828e02e6cfa4f8da6a4d069c288d32068d44c5bb171ae18c539091c3adad81",
+      "page_text_sha256": "74242e78a2e86f78350ce0f413b8847da369ed63c296e0abf5149e2b4083ae3c",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.863822+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.853803+00:00"
+    },
+    "48": {
+      "page_number": 48,
+      "status": "verified",
+      "source_page_sha256": "43b6929b73a3fe8def57adf23f124e5b3804c83d10f365f2ed897f1670070232",
+      "page_text_sha256": "f94edff1f0c0fbd62d7ac8efab5d9694f302b1cd5da4860ad217d85f89e8de2c",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.882663+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.873607+00:00"
+    },
+    "49": {
+      "page_number": 49,
+      "status": "verified",
+      "source_page_sha256": "7dedc7d58b57791570641990be9e24be6d6ca2c06cb0185e990c2274689d15dd",
+      "page_text_sha256": "6a86197e2284faec950e068601ad2cb062adcbf89de3f18657ef6b9f5a7adc7c",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.901066+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.891730+00:00"
+    },
+    "50": {
+      "page_number": 50,
+      "status": "verified",
+      "source_page_sha256": "5fde1c6223b93d4f82b2f7737f90d1d8b1d0fdf31abae29eb7f98cfa291f1308",
+      "page_text_sha256": "af49093f694e1384e0492e22ab622b263b1c51f4b5b86dc2c17031552ab16fdf",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.926935+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.910516+00:00"
+    },
+    "51": {
+      "page_number": 51,
+      "status": "verified",
+      "source_page_sha256": "34b57eb3b23e0d3d9b11d8c4cb97f01dcc6459b025c3bb0df7a7aabcc0d884e0",
+      "page_text_sha256": "e77b0a2151780688a5e871220c0e1734590197857cc51bf1c594eed404c53397",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.945003+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.935944+00:00"
+    },
+    "52": {
+      "page_number": 52,
+      "status": "verified",
+      "source_page_sha256": "75b664db60fbbb7bed3825e9319b5c00f398bf9a9f1591045892dbc43a066887",
+      "page_text_sha256": "8e5b803b90b90d3e3922152f0074aea43e37b91e25398793ed69a0d2ef407352",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.962845+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.953940+00:00"
+    },
+    "53": {
+      "page_number": 53,
+      "status": "verified",
+      "source_page_sha256": "04c0e6aa65bfd41798a37ba8397258beb36e26c8b852a3d73f64587e31761969",
+      "page_text_sha256": "762f587c621ad014625057101a2dfacb5e7ba622b0176c0a82d6e126136a790c",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:08.981097+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.971933+00:00"
+    },
+    "54": {
+      "page_number": 54,
+      "status": "verified",
+      "source_page_sha256": "ad94a65b8fa5c8a561f3f07a69dcc5f0319b0116562b397884c2d62aca60d590",
+      "page_text_sha256": "b56430ca3efc8621ea16bd7c07db377aa0fca08cd44272a382050d8fb672da82",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.001653+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:08.990934+00:00"
+    },
+    "55": {
+      "page_number": 55,
+      "status": "verified",
+      "source_page_sha256": "110fc178d2f6965624668148edd0581e553bbf3a7008a0c029c8ee0244a5f3a7",
+      "page_text_sha256": "f57e813897b48747bfd8793ac29f3e228b81c9be75fa70c8ef33608ba678983f",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.022472+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.012202+00:00"
+    },
+    "56": {
+      "page_number": 56,
+      "status": "verified",
+      "source_page_sha256": "a21ba0b5ce31435527e3c3abaed53c0403fcdc9e4777867db51a8cb1fc08ec0c",
+      "page_text_sha256": "08f2dfb947a0a20158b97a882894f6ada2a1c746978d9e6c9e440efc7b05417e",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.042902+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.032632+00:00"
+    },
+    "57": {
+      "page_number": 57,
+      "status": "verified",
+      "source_page_sha256": "6a281e3e8b16e201bdb0facf2a2b10a882c2e43cd94a6505929d344b411272f3",
+      "page_text_sha256": "530902e1d701b14a4cdafb9dd1f04cc9bbb28f919890dbc33ee46db600b904f4",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.064402+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.053827+00:00"
+    },
+    "58": {
+      "page_number": 58,
+      "status": "verified",
+      "source_page_sha256": "33cf646cc8579ab78f4aa40f960c1c32556e255cd0af6dba50eb6462663dc785",
+      "page_text_sha256": "18632953f0e6615c4574186334f602b1d058bd79a5a1886bb8af3a53bea8c6a9",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.084022+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.074544+00:00"
+    },
+    "59": {
+      "page_number": 59,
+      "status": "verified",
+      "source_page_sha256": "519750930291bfeb8e6716746753f2c78991cc42b581771db612e9e4a420c532",
+      "page_text_sha256": "1107b3d3f4b2c30508190faa2f14b273f1e30e464731f7baf03cc85df5723bfb",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.103891+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.093562+00:00"
+    },
+    "60": {
+      "page_number": 60,
+      "status": "verified",
+      "source_page_sha256": "03d868b860895041efc055d2aa2cd6ff0a4f3208e6683882fa19312207401ae6",
+      "page_text_sha256": "8482bbe2f1e13502bc793883222ed1543fb0cfb350a960d23d24bd541e4904a9",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.124798+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.114827+00:00"
+    },
+    "61": {
+      "page_number": 61,
+      "status": "verified",
+      "source_page_sha256": "a7c1de4ee4d9ade1efc048e379c9d5699b759121fabd4601ace8f420f154757c",
+      "page_text_sha256": "d708ae929bf03610f96de37caf4cb8e0154fc68124c88a78cb1181d17f35b8a5",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.148038+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.135143+00:00"
+    },
+    "62": {
+      "page_number": 62,
+      "status": "verified",
+      "source_page_sha256": "f74025f3b1800b88cc91d65559f9d26ef4daf71c9419ac75fd19a029810b354e",
+      "page_text_sha256": "927c8d171f1f6e47b80ce3d4d9baf285d30b00a026c2c267c2056244f1342de5",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.170068+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.160170+00:00"
+    },
+    "63": {
+      "page_number": 63,
+      "status": "verified",
+      "source_page_sha256": "5a6dd213ff8018c83abafca7eeb2538f69436cd47a7dd10d8f823680ca5d2a20",
+      "page_text_sha256": "957a38b43bc6aa9bbe6fb39db45db5b728f3d0ad53ea750b1f7a25e845f597e3",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.190206+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.179929+00:00"
+    },
+    "64": {
+      "page_number": 64,
+      "status": "verified",
+      "source_page_sha256": "991253c2fded72a279242d51b90ea1405d9c85716dcece2d055f101a651f4ca8",
+      "page_text_sha256": "ebe53961b8976874d350e3f6f5d3562313a3a4a23e7c0a424dd617a280726344",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.210823+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.200956+00:00"
+    },
+    "65": {
+      "page_number": 65,
+      "status": "verified",
+      "source_page_sha256": "ca971d7b597db3392de18d7765e272e2adcebccb481724b21951ffebb7e41024",
+      "page_text_sha256": "5060c8c5b7a35a3d5dfb48848c3e0728baa2de8caf8b3519583d7f8ae30333cb",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.231073+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.220952+00:00"
+    },
+    "66": {
+      "page_number": 66,
+      "status": "verified",
+      "source_page_sha256": "f394eeffb1c1b950e565a274186821a37bb2903054d02066017780c687a7ba35",
+      "page_text_sha256": "a4c7748bdb1b437671b596caf421327785a3b76f27c70676b13f73fc92d49b6e",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.252623+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.242584+00:00"
+    },
+    "67": {
+      "page_number": 67,
+      "status": "verified",
+      "source_page_sha256": "3a591b8046e6ea1a24df5bdf1932473c2065e27ead64c157c54c7f1f0934a8ac",
+      "page_text_sha256": "b2315507e307df0c836dfd1596496f13e22c861f44ae7e9779f6b41b03061e9e",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.272515+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.262532+00:00"
+    },
+    "68": {
+      "page_number": 68,
+      "status": "verified",
+      "source_page_sha256": "a089ca9cd705b5e1808d071281230077330328c3a6a2dce2f09e4df195fa0371",
+      "page_text_sha256": "2e80dac2c386fb093afbca2d5cb6f17e56a49bcdcde997dba07649791d24d23e",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.294395+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.283371+00:00"
+    },
+    "69": {
+      "page_number": 69,
+      "status": "verified",
+      "source_page_sha256": "6e20c02ddca76c4ef922dd3e1debc942a0828e27dd0191345eb325780a4b3f5c",
+      "page_text_sha256": "66682aa1a93ebbe22c8fcc5b15c9c884dc8852bc98c612e49f16f2af9b60fb3b",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.315322+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.305030+00:00"
+    },
+    "70": {
+      "page_number": 70,
+      "status": "verified",
+      "source_page_sha256": "959740506948ef8230b22bc24bfe6e70ba630d3a8b38499fb047c6b04602c783",
+      "page_text_sha256": "3250ed4ac9094926f81b2cebf4301f82f937ccb47488db22ca481bbb0497b91a",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.336016+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.325594+00:00"
+    },
+    "71": {
+      "page_number": 71,
+      "status": "verified",
+      "source_page_sha256": "a02bb3b551aa603d973d621d0a018df5338fa6251f57e3ed55fad4572f19d9ec",
+      "page_text_sha256": "7db7100ae35bec92897767e2aa7d2824f48f3a7442b478ef529553396119d8d1",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.357317+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.346347+00:00"
+    },
+    "72": {
+      "page_number": 72,
+      "status": "verified",
+      "source_page_sha256": "195919de2e7a3ec6b226caf4d41ac4784d7bf4b8e60f59f649a51d8bc4e4ccd9",
+      "page_text_sha256": "a2eb3b8df7d7c2bafd565e4b9638fa7be3575e23872af4e5ee7eb80cfc4452a8",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.379712+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.368306+00:00"
+    },
+    "73": {
+      "page_number": 73,
+      "status": "verified",
+      "source_page_sha256": "b34751166f04d475001065685a9107b852204fead9f1c70fb4febdf07f5e65e2",
+      "page_text_sha256": "72161105a7f5dd63e1e0cdec216927acfdab267f4f4bdabfe124c9da75add798",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.404894+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.394165+00:00"
+    },
+    "74": {
+      "page_number": 74,
+      "status": "verified",
+      "source_page_sha256": "23bfe5684dfff110e7059d560b6ba90ac8152e7521ca41ea2fe487fdaff12bd0",
+      "page_text_sha256": "677678f990aef999685b50c9ba31d9383e1f1a0a1e6b6080a640a76ced7c6197",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.428060+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.416704+00:00"
+    },
+    "75": {
+      "page_number": 75,
+      "status": "verified",
+      "source_page_sha256": "f8cd61159697549a9a7c10a26b40040bd98442f001aaf0c643368d9e0fbf18ad",
+      "page_text_sha256": "7c5765e6e1c5a4bd957a4547151ab721c27e7999d7edc52e582dd2a7a731baa9",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.451506+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.440891+00:00"
+    },
+    "76": {
+      "page_number": 76,
+      "status": "verified",
+      "source_page_sha256": "5b353d8e3ab06aaad5ff975cdd88f09096374014e081e3f3e4248bbd538163ef",
+      "page_text_sha256": "2ef46d5077755e596c0584b07d12a762253f976c9bb8af5a0ba7770378529135",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.473362+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.462214+00:00"
+    },
+    "77": {
+      "page_number": 77,
+      "status": "verified",
+      "source_page_sha256": "6731fd5e371adb356fbcff35356ecff269b486d38e31a8a82ea0bcdb8e0daea0",
+      "page_text_sha256": "3fd4d400c06b36beecf444160dbef1caacaa5b1ae6a000981a151cb4540b7f02",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.496340+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.485108+00:00"
+    },
+    "78": {
+      "page_number": 78,
+      "status": "verified",
+      "source_page_sha256": "1aa71f19dd025b1ed69b4bfb829c4a984b92b1aa857faa43ef8efca44caad33c",
+      "page_text_sha256": "dedee6a380f3b46aaf2d7e41eef0e778724d08519dff8774af7c26f930c3b33d",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.518096+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.506967+00:00"
+    },
+    "79": {
+      "page_number": 79,
+      "status": "verified",
+      "source_page_sha256": "3796614c9b87ca5fe939475c318d81528a535dd66c7d0cc7624c74e9e71c8531",
+      "page_text_sha256": "545bdc11b6b98347bf7e80a2b4c990bdf7736cca21873d42fa5b7ff297406115",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.541072+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.529628+00:00"
+    },
+    "80": {
+      "page_number": 80,
+      "status": "verified",
+      "source_page_sha256": "1ee2c743cd5cedacdd4ad26db48f8d3343d2506118af3b085fd1a4c2a1d8f461",
+      "page_text_sha256": "8a33a8f5303b929a8572066f11aab163b0697e089698fbb7234c508d1fb91394",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.562948+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.552028+00:00"
+    },
+    "81": {
+      "page_number": 81,
+      "status": "verified",
+      "source_page_sha256": "a786dee8504a5b00961402c6a51c046862b5f6b21b2a51fa7bf9b142da89151c",
+      "page_text_sha256": "8b3368a290065563e3f48a743834c1d37ccbf6989c5b965d97c076318d8ed981",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.584778+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.573829+00:00"
+    },
+    "82": {
+      "page_number": 82,
+      "status": "verified",
+      "source_page_sha256": "7ef0b1f47871bf8d9f4e3ad5a8e9a47c88aa4ae6da81cbfa6d57e6aecb3682d5",
+      "page_text_sha256": "c3e8dfc3fbcaa54824c609b4e2bc52ce98de1573971a40e024c09d626d2a6fb7",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.608066+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.596241+00:00"
+    },
+    "83": {
+      "page_number": 83,
+      "status": "verified",
+      "source_page_sha256": "69e45cb9e488384c3da151cfab637600d7a13bef5ba6f1dc4edad8b64018df0e",
+      "page_text_sha256": "ad2464611844d2deb9e4060689465770dd475b86e63d95430f9a9017a4d4eb06",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.632161+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.620247+00:00"
+    },
+    "84": {
+      "page_number": 84,
+      "status": "verified",
+      "source_page_sha256": "f6c35e2d5014d9bcbf9c532ae12acdd0de1c85fd87ec2136a2bfdab411f9bfa1",
+      "page_text_sha256": "01f8c373495a8e2c0acff2c36e4cd90938a75ad5dc26bcd67bfe6c30dd1026ce",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.656297+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.644509+00:00"
+    },
+    "85": {
+      "page_number": 85,
+      "status": "verified",
+      "source_page_sha256": "bcaf18a91bb4c208654a8eb1df99c9896f9eb6233d7c67e33314b78dabc6ddd5",
+      "page_text_sha256": "484ce445cef04961efc6c323da3aecd3d0209c8870d9f31707a0e1ea1a0c11fb",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.680799+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.668059+00:00"
+    },
+    "86": {
+      "page_number": 86,
+      "status": "verified",
+      "source_page_sha256": "39fb413c5e94131906a9f069881af26809243d0b4823ac88c650c3a36f62ba7e",
+      "page_text_sha256": "eb9ef4ea9e41d04e914d415fc2632976d8cb9d98bf9fe959863884978b9de6b8",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.707694+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.693062+00:00"
+    },
+    "87": {
+      "page_number": 87,
+      "status": "verified",
+      "source_page_sha256": "5f9aa49c1378b0872836d3cdf0259b3d90026803195f75f052c015fc70d9274c",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.733134+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.720807+00:00"
+    },
+    "88": {
+      "page_number": 88,
+      "status": "verified",
+      "source_page_sha256": "9e78cf9c0f6f87065626242c065604bcc15302b2372659bde74d60c9f53bbc9b",
+      "page_text_sha256": "0b74c74dfa44f57c3d22b856b2eab08c17740c23241c422038bc188b85b171e6",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.757101+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.745490+00:00"
+    },
+    "89": {
+      "page_number": 89,
+      "status": "verified",
+      "source_page_sha256": "5388178b9b13979959fe5a67bbc6397fe71697f1c7529ae3d5cc5979d9e3cf9e",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.780303+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.768464+00:00"
+    },
+    "90": {
+      "page_number": 90,
+      "status": "verified",
+      "source_page_sha256": "a2ebd146a11ec2d0571b5d19d3ebaad99a92caba69bcfc24468cddacabc0ff9e",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.804254+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.792213+00:00"
+    },
+    "91": {
+      "page_number": 91,
+      "status": "verified",
+      "source_page_sha256": "e96139e252cbbb23c069bb40292eb3e8696de5bd365443a26b80333904fdd362",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.829256+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.816386+00:00"
+    },
+    "92": {
+      "page_number": 92,
+      "status": "verified",
+      "source_page_sha256": "c84f8ea7872bbfb4cf72d5a0e0252e38fe4a4ca392f0ec6a600e76672cc875f6",
+      "page_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reviewer": "archival-editor-audit",
+      "verified_at": "2026-11-12T06:24:09.854201+00:00",
+      "p1_reviewer": "stage2.5-surgical-vlm-450dpi",
+      "p1_verified_at": "2026-11-12T06:24:09.841953+00:00"
+    }
+  }
+}

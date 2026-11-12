@@ -77,35 +77,36 @@ Only when the canary passes do you run `--kind canonical --batch`.
 Every compiled book receives an objective, reproducible **0–100 Edition Quality Score** (`rubric_score.json` via `akshara compile` or `akshara rubric`) divided equally across four 25-point scholarly pillars:
 
 ### Pillar 1 — Structural & Page Completeness (25 points)
-- **Page Accounting (15 pts)**: 100% of non-blank source pages extracted and accounted for (`-15` immediately for any fail-closed / missing content page).
-- **Hierarchy & Sectioning (5 pts)**: Valid frontmatter/chapter/appendix boundaries (`chapter_map.json` or clean heading hierarchy) with zero orphan empty sections.
+- **Page Accounting & Witness Coverage (15 pts)**: 100% of non-blank source pages extracted and accounted for (`-15` immediately for any fail-closed / missing content page; `-4` per `suspected_text_omission` where extracted prose drops below `< 55%` of a `>= 250`-alpha OCR witness; `-10` for any post-compile `compiled_edition_defect`).
+- **Hierarchy & Sectioning (5 pts)**: Valid frontmatter/chapter/appendix boundaries (`chapter_map.json` completeness guard or clean heading hierarchy, with automatic demotion of `> 190`-char multi-sentence commentary misclassified as `overlong_heading`) and zero orphan empty sections.
 - **Reading Order Integrity (5 pts)**: Zero `column_zigzag_order` warnings (`-2` per affected multi-column page).
 
 ### Pillar 2 — Scholarly Apparatus & Continuation Fidelity (25 points)
-- **Footnote Callout Parity (15 pts)**: Every inline `<sup>` callout resolves to a footnote body on the same section/page, and every footnote has an anchor (`-3` per unresolved `footnote_marker_mismatch`).
-- **Cross-Page Stitching (5 pts)**: Split paragraphs and split footnotes seamlessly stitched with `[p. N]` folio preservation.
+- **Footnote Callout & Backlink Parity (15 pts)**: Every inline `<sup>` callout across prose, tables, captions, and lists resolves 1-to-1 to a footnote body AND backlink `#ref-*` anchor (`-3` per unresolved `footnote_marker_mismatch`).
+- **Cross-Page Stitching (5 pts)**: Split paragraphs, `paragraph <-> blockquote` continuations, multi-page tables, and split footnotes seamlessly stitched with `[p. N]` folio preservation.
 - **Paratext Hygiene (5 pts)**: Running headers, page folios, and library/scanner stamps cleanly separated from reading text.
 
 ### Pillar 3 — Tabular & Numerical Accuracy (25 points)
 *(Full 25/25 awarded automatically if the book has 0 tables; heavily weighted for Indian Economic History)*
-- **Arithmetic & Blind-Strip Concordance (15 pts)**: Column totals match printed `TOTAL` rows AND match the 450-DPI Blind Totals Strip witness (`-5` per `table_blind_strip_conflict`, `-4` per `table_total_mismatch`).
-- **OCR Digit Hygiene (5 pts)**: Zero `table_suspect_ocr_digit` confusions (`I,240`, `8o`, `l00`; `-2` per suspect cell).
-- **Geometry & Multi-Page Continuation (5 pts)**: Consistent column grids across `Table (continued)` leaves and clean CSV/JSON export.
+- **Arithmetic & Blind-Strip Concordance (15 pts)**: Column totals (after `strip_footnote_callouts_plain` strips `<sup>1</sup>` callouts while preserving vulgar fractions `2 1/16`) match printed `TOTAL` rows AND match the 450-DPI Blind Totals Strip witness (`-5` per `table_blind_strip_conflict`, `-4` per `table_total_mismatch`).
+- **OCR Digit Hygiene (5 pts)**: Zero `table_suspect_ocr_digit` confusions (`I,240`, `8o`, `l00`; `-2` per suspect cell) and zero internal `tagged_text` vs `cells` numeric disagreements.
+- **2D Geometry & Multi-Page Continuation (5 pts)**: Strictly rectangular 2D grids (`expand_table_grid_2d` tracking both `colspan` and `rowspan` even on tables without a `TOTAL` row; `-3` per `table_ragged_columns`) and clean Diplomatic + Tidy CSV export.
 
 ### Pillar 4 — Orthographic, Script & Diacritic Fidelity (25 points)
-- **Script Purity & Conjunct Integrity (10 pts)**: Zero `undeclared_script_leak` (e.g., Cyrillic/CJK hallucinations) and zero `garbled_indic_marks` (`-5` per error, `-2` per warning).
-- **Intra-Book Diacritic Consistency (10 pts)**: Zero silent diacritic drops tracked by the Intra-Book Orthographic Drift Detector (`Rájput` vs `Rajput`; `-2` per drifted proper-noun cluster).
+- **Script Purity, Encoding & Homoglyph Integrity (10 pts)**: Critical blocker on `U+FFFD` replacement characters, Private Use Area (`U+E000..U+F8FF`), or C1 control bytes; review deductions on undeclared scripts and cross-script Latin/Cyrillic/Greek homoglyphs (`Tippoо` with Cyrillic `U+043E`) or `garbled_indic_marks`.
+- **Intra-Book Diacritic Consistency (10 pts)**: Zero silent diacritic drops (`Rájput` vs `Rajput`) and zero isolated `ḿ`-for-`ṁ` anusvara OCR slips in volumes that consistently print `ṁ` (`-2` per `orthographic_diacritic_drift`).
 - **Legibility & Ink Clarity (5 pts)**: `<unclear>` span density $\le 0.5\%$ of blocks (`-1` per 5 unresolved `<unclear>` spans awaiting human scan inspection).
 
 ---
 
-## Publication Tier Gates
+## Publication Tier Gates (4-Tier Provenance Hierarchy)
 
 | Tier | Badge Shown to Readers | Objective Requirement | Purpose |
 |---|---|---|---|
-| **Blocked (Draft)** | *Not published* | `critical > 0` OR any fail-closed missing page OR Rubric Score `< 70` | Prevents structurally broken books from ever reaching readers |
-| **Tier 1: `Community Edition`** | *"Machine-transcribed & deterministically verified; side-by-side scans attached"* | `critical == 0`, `0` missing content pages, Rubric Score **$\ge 70 / 100$** ($\ge 85$ target after 10-min hotspot triage) | **Default Solo-Operator Ship Target.** Publishes valuable public-domain works immediately with complete honesty + 1-click proofing links |
-| **Tier 2: `Source-Certified Edition`** | *"Human scan-verified archival edition"* | Rubric Score **$\ge 96 / 100$**, `0` unresolved warnings, **100% of pages** signed off (`P1 -> P2` `verified`) in `books/<id>/proof_ledger.json` | Gold-standard reference text achieved progressively through solo hotspot review + Two-Round (`P1 -> P2`) community distributed proofreading |
+| **Blocked (`blocked`)** | *Blocked — Critical Issues* | `critical > 0` (e.g. `U+FFFD` mojibake, `compiled_edition_defect`, missing content page) OR Rubric Score `< 70` | Prevents structurally or textually broken editions from shipping via `akshara publish` |
+| **Tier 1: `Community Edition` (`community`)** | *"Machine-transcribed & deterministically verified; side-by-side scans attached"* | `critical == 0`, `0` missing content pages, Rubric Score **$\ge 70 / 100$** | **Default Solo-Operator Ship Target.** Publishes valuable public-domain works immediately with complete honesty + 1-click `#page-N` proofing links |
+| **Tier 2: `Scan-Audited Edition` (`scan_audited`)** | *"100% scan-audited & deterministically verified; awaiting independent two-person human sign-off"* | Rubric Score **$\ge 96 / 100$**, `0` critical blockers, `0` open review hotspots, **100% of extracted pages** audited in `proof_ledger.json` (machine/solo audit handles) | Honest archival milestone when every page & hotspot has been audited against source scans without claiming two-person human proofreading |
+| **Tier 3: `Source-Certified Edition` (`source_certified`)** | *"Two-person human scan-verified archival edition"* | Rubric Score **$\ge 96 / 100$**, `0` unresolved warnings, **100% of extracted pages** signed off (`P1 -> P2` `verified`) by **two distinct human proofreaders (`P1 != P2`)** in `proof_ledger.json` | Gold-standard Distributed Proofreaders benchmark (`record_page_proof` rejects single-person self-promotion and automated reviewer handles) |
 
 ---
 

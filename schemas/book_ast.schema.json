@@ -10,7 +10,7 @@
     "book_id": { "type": "string" },
     "run_id": { "type": "string" },
     "collection": { "type": "string" },
-    "edition_tier": { "type": "string", "enum": ["community", "source_certified"] },
+    "edition_tier": { "type": "string", "enum": ["blocked", "community", "scan_audited", "source_certified"] },
     "metadata": { "type": "object" },
     "sections": {
       "type": "array",

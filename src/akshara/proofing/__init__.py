@@ -5,6 +5,8 @@ and High-End Editorial static proofing UI.
 from akshara.proofing.corrections import (
     apply_book_corrections,
     intake_community_proposal,
+    is_automated_reviewer,
+    is_human_verified_record,
     load_book_corrections,
     load_proof_ledger,
     record_page_proof,
@@ -16,6 +18,8 @@ __all__ = [
     "apply_book_corrections",
     "build_static_proofing_site",
     "intake_community_proposal",
+    "is_automated_reviewer",
+    "is_human_verified_record",
     "load_book_corrections",
     "load_proof_ledger",
     "record_page_proof",
