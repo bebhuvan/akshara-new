@@ -524,3 +524,237 @@ def test_cross_page_footnote_continuation_and_analytic_toc_slicing() -> None:
         "INDEX",
     ]
 
+
+def test_rowspan_headers_index_tables_shelfmarks_shoulders_and_multi_hyphen_wraps(tmp_path: Path) -> None:
+    from akshara.compiler.book_ast import _is_repeated_section_furniture
+    from akshara.core.tags import extract_inline_markers, strip_footnote_callouts_plain
+    from akshara.extraction.line_wraps import resolve_book_line_wraps
+    from akshara.extraction.normalize import upgrade_colonial_table_blocks
+    from akshara.proofing.corrections import compute_page_text_sha256
+    from akshara.validation import run_all_validators
+    from akshara.validation.tables import (
+        expand_table_grid_2d,
+        normalize_table_header_colspans,
+        totals_cells_materially_disagree,
+        validate_tables,
+    )
+
+    # 1. Rowspan-aware header colspan normalization + Base-100 index-number table validation
+    index_table_blocks = [
+        {
+            "block_id": "p0285-b0005",
+            "page_number": 285,
+            "type": "table_row",
+            "table_role": "header",
+            "cells": [
+                {"text": "Province.", "plain_text": "Province.", "colspan": 1, "rowspan": 2},
+                {"text": "Akbar.", "plain_text": "Akbar.", "colspan": 1, "rowspan": 2},
+                {"text": "Jahangir.", "plain_text": "Jahangir.", "colspan": 1, "rowspan": 2},
+                {"text": "Shahjahan.", "plain_text": "Shahjahan.", "colspan": 4, "rowspan": 1},
+                {"text": "Aurangzeb.", "plain_text": "Aurangzeb.", "colspan": 1, "rowspan": 2},
+            ],
+        },
+        {
+            "block_id": "p0285-b0006",
+            "page_number": 285,
+            "type": "table_row",
+            "table_role": "subheader",
+            "cells": [
+                {"text": "Accession.", "plain_text": "Accession.", "colspan": 1, "rowspan": 1},
+                {"text": "1647.", "plain_text": "1647.", "colspan": 1, "rowspan": 1},
+                {"text": "Late A.", "plain_text": "Late A.", "colspan": 1, "rowspan": 1},
+                {"text": "Late B.", "plain_text": "Late B.", "colspan": 1, "rowspan": 1},
+            ],
+        },
+        *[
+            {
+                "block_id": f"p0285-r{idx}",
+                "page_number": 285,
+                "type": "table_row",
+                "table_role": "data",
+                "cells": [
+                    {"text": prov, "plain_text": prov, "colspan": 1, "rowspan": 1},
+                    {"text": "100", "plain_text": "100", "colspan": 1, "rowspan": 1},
+                    {"text": str(v1), "plain_text": str(v1), "colspan": 1, "rowspan": 1},
+                    {"text": str(v2), "plain_text": str(v2), "colspan": 1, "rowspan": 1},
+                    {"text": str(v3), "plain_text": str(v3), "colspan": 1, "rowspan": 1},
+                    {"text": str(v4), "plain_text": str(v4), "colspan": 1, "rowspan": 1},
+                    {"text": str(v5), "plain_text": str(v5), "colspan": 1, "rowspan": 1},
+                    {"text": str(v6), "plain_text": str(v6), "colspan": 1, "rowspan": 1},
+                ],
+            }
+            for idx, (prov, v1, v2, v3, v4, v5, v6) in enumerate(
+                [
+                    ("Bihar", 117, 149, 179, 245, 195, 198),
+                    ("Allahabad", 114, 152, 185, 210, 215, 220),
+                    ("Oudh", 112, 140, 160, 172, 170, 180),
+                    ("Delhi", 135, 180, 168, 150, 160, 175),
+                ],
+                start=1,
+            )
+        ],
+        {
+            "block_id": "p0285-tot",
+            "page_number": 285,
+            "type": "table_row",
+            "table_role": "total",
+            "cells": [
+                {"text": "Total", "plain_text": "Total", "colspan": 1, "rowspan": 1},
+                {"text": "100", "plain_text": "100", "colspan": 1, "rowspan": 1},
+                {"text": "122", "plain_text": "122", "colspan": 1, "rowspan": 1},
+                {"text": "158", "plain_text": "158", "colspan": 1, "rowspan": 1},
+                {"text": "173", "plain_text": "173", "colspan": 1, "rowspan": 1},
+                {"text": "188", "plain_text": "188", "colspan": 1, "rowspan": 1},
+                {"text": "182", "plain_text": "182", "colspan": 1, "rowspan": 1},
+                {"text": "191", "plain_text": "191", "colspan": 1, "rowspan": 1},
+            ],
+        },
+    ]
+    norm_hdr = normalize_table_header_colspans(index_table_blocks)
+    _, widths, max_w = expand_table_grid_2d(norm_hdr[:2])
+    assert widths == [8, 8] and max_w == 8
+    assert validate_tables(index_table_blocks) == []
+
+    # 2. Colonial ditto equivalence + unlabelled indented numeric total row left-stub padding
+    assert not totals_cells_materially_disagree(["84,000", "„"], ["84,000", ",,"])
+    indented_run = [
+        {
+            "block_id": "p0153-r1",
+            "page_number": 153,
+            "type": "table_row",
+            "table_role": "data",
+            "bbox": [140, 695, 743, 712],
+            "tagged_text": "Mercoolis | 10,000 | pieces.",
+            "plain_text": "Mercoolis | 10,000 | pieces.",
+            "style_spans": [],
+            "cells": [
+                {"text": "Mercoolis", "plain_text": "Mercoolis", "colspan": 1, "rowspan": 1},
+                {"text": "10,000", "plain_text": "10,000", "colspan": 1, "rowspan": 1},
+                {"text": "pieces.", "plain_text": "pieces.", "colspan": 1, "rowspan": 1},
+            ],
+        },
+        {
+            "block_id": "p0153-r2",
+            "page_number": 153,
+            "type": "table_row",
+            "table_role": "data",
+            "bbox": [140, 715, 722, 732],
+            "tagged_text": "Baftas | 5,000 | „",
+            "plain_text": "Baftas | 5,000 | „",
+            "style_spans": [],
+            "cells": [
+                {"text": "Baftas", "plain_text": "Baftas", "colspan": 1, "rowspan": 1},
+                {"text": "5,000", "plain_text": "5,000", "colspan": 1, "rowspan": 1},
+                {"text": "„", "plain_text": "„", "colspan": 1, "rowspan": 1},
+            ],
+        },
+        {
+            "block_id": "p0153-tot",
+            "page_number": 153,
+            "type": "table_row",
+            "table_role": "total",
+            "bbox": [609, 814, 724, 831],
+            "tagged_text": "15,000 | „",
+            "plain_text": "15,000 | „",
+            "style_spans": [],
+            "cells": [
+                {"text": "15,000", "plain_text": "15,000", "colspan": 1, "rowspan": 1},
+                {"text": "„", "plain_text": "„", "colspan": 1, "rowspan": 1},
+            ],
+        },
+    ]
+    upgraded_indented = upgrade_colonial_table_blocks(indented_run)
+    assert len(upgraded_indented[-1]["cells"]) == 3
+    assert upgraded_indented[-1]["cells"][0]["plain_text"] == ""
+    assert validate_tables(upgraded_indented) == []
+
+    # 3. Rule-4 compositor arithmetic variant downgrade when scan-verified in proof_ledger
+    slip_blocks = [*upgraded_indented[:-1], {
+        **upgraded_indented[-1],
+        "cells": [
+            {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1},
+            {"text": "15,010", "plain_text": "15,010", "colspan": 1, "rowspan": 1},
+            {"text": "„", "plain_text": "„", "colspan": 1, "rowspan": 1},
+        ],
+        "tagged_text": " | 15,010 | „",
+        "plain_text": "| 15,010 | „",
+    }]
+    p_sha = compute_page_text_sha256(slip_blocks)
+    res_q = run_all_validators(
+        {"pages": [{"page_number": 153, "status": "extracted", "source_page_sha256": "abc"}], "blocks": slip_blocks},
+        proof_ledger={
+            "pages": {
+                "153": {
+                    "page_number": 153,
+                    "status": "verified",
+                    "source_page_sha256": "abc",
+                    "page_text_sha256": p_sha,
+                }
+            }
+        },
+    )
+    assert res_q["summary"]["review"] == 0
+    assert any(it["category"] == "table_compositor_arithmetic_variant" for it in res_q["items"])
+
+    # 4. Archival shelfmarks & manuscript abbreviations vs genuine footnote callouts
+    shelf_txt = "(<i>Kol. Arch.</i>, <i>portef.</i> DD<sup>i</sup>, f<sup>o</sup> 12, N<sup>o</sup> 4.)<sup>1</sup>"
+    assert extract_inline_markers(shelf_txt) == ["1"]
+    assert "DDi" in strip_footnote_callouts_plain(shelf_txt)
+
+    # 5. Split outer/inner running-header shoulders suppressed on continuation leaves only
+    assert _is_repeated_section_furniture(
+        {"page_number": 141, "type": "heading", "bbox": [88, 52, 114, 70], "plain_text": "iv"},
+        sec_title="CHAPTER IV: The Markets",
+        book_title="From Akbar to Aurangzeb",
+        start_p=130,
+    )
+    assert _is_repeated_section_furniture(
+        {"page_number": 154, "type": "margin_note", "bbox": [846, 74, 908, 86], "plain_text": "CHAP."},
+        sec_title="CHAPTER IV: The Markets",
+        book_title="From Akbar to Aurangzeb",
+        start_p=130,
+    )
+    assert not _is_repeated_section_furniture(
+        {"page_number": 141, "type": "heading", "bbox": [450, 320, 550, 350], "plain_text": "IV"},
+        sec_title="CHAPTER IV: The Markets",
+        book_title="From Akbar to Aurangzeb",
+        start_p=130,
+    )
+
+    # 6. Multi-hyphen compounds, witness multiplicity accounting, and morphological family attestation
+    wdir = tmp_path / "witnesses"
+    wdir.mkdir()
+    (wdir / "page_0031.txt").write_text("challenge of the pirate-\nking of Malabar.\n", encoding="utf-8")
+    wrap_blocks = [
+        {
+            "block_id": "p0031-b1",
+            "page_number": 31,
+            "type": "body",
+            "tagged_text": "challenge of the pirate-\nking of Malabar, paid by farmers-\nin-chief to a master-\nworkman for extra-\nterritorial pepper-\nyielding right-\nhand digits.",
+            "plain_text": "challenge of the pirate-\nking of Malabar, paid by farmers-\nin-chief to a master-\nworkman for extra-\nterritorial pepper-\nyielding right-\nhand digits.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0031-fn1",
+            "page_number": 31,
+            "type": "footnote",
+            "tagged_text": "<sup>1</sup> The pirate-king employed master-workmen under extra-territoriality.",
+            "plain_text": "1 The pirate-king employed master-workmen under extra-territoriality.",
+            "style_spans": [],
+        },
+    ]
+    resolved_w, _ = resolve_book_line_wraps(wrap_blocks, witness_dir=wdir)
+    body_out = resolved_w[0]["plain_text"]
+    fn_out = resolved_w[1]["plain_text"]
+    for expected in (
+        "pirate-king",
+        "farmers-in-chief",
+        "master-workman",
+        "extra-territorial",
+        "pepper-yielding",
+        "right-hand",
+    ):
+        assert expected in body_out
+    assert "pirate-king" in fn_out
+
+

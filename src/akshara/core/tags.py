@@ -336,22 +336,57 @@ def render_tagged_to_markdown(tagged_text: str) -> str:
     return "".join(out)
 
 
+_ORDINAL_SUP_SUFFIXES = frozenset(
+    {"st", "nd", "rd", "th", "d", "o", "er", "re", "e", "me", "eme", "ème", "to", "vo", "mo"}
+)
+_ABBREV_SUP_PAIRS: dict[str, frozenset[str]] = {
+    "f": frozenset({"o", "os"}),
+    "ff": frozenset({"o", "os"}),
+    "r": frozenset({"o"}),
+    "v": frozenset({"o"}),
+    "n": frozenset({"o", "os"}),
+    "m": frozenset({"me", "lle", "gr", "r"}),
+    "mme": frozenset({"s"}),
+    "mlle": frozenset({"s"}),
+    "s": frozenset({"r", "te"}),
+    "st": frozenset({"e"}),
+    "dr": frozenset({"r", "s"}),
+    "cie": frozenset({"ie"}),
+}
+
+
+def _is_non_callout_superscript(plain_text: str, span_start: int, span_end: int, cleaned: str) -> bool:
+    """Return True when a `<sup>...</sup>` span is a mathematical fraction numerator, ordinal/format suffix,
+    archival shelfmark series (`DD<sup>i</sup>`), or bibliographic/honorific abbreviation (`f<sup>o</sup>`, `N<sup>o</sup>`).
+    """
+    after = plain_text[span_end:].lstrip(" ")
+    if after.startswith(("/", "\u2044", "\u2215")):
+        return True
+    before = plain_text[:span_start]
+    low = cleaned.lower().rstrip(".")
+    if low in _ORDINAL_SUP_SUFFIXES and before and before[-1].isdigit():
+        return True
+    # Archival portfolio / shelfmark series superscripts directly attached to 2+ uppercase register letters (`DD<sup>i</sup>`)
+    if re.search(r"[A-Z]{2,}$", before) and re.fullmatch(r"[ivx]{1,4}", cleaned):
+        return True
+    # French/Latin manuscript & honorific abbreviations (`f<sup>o</sup>`, `r<sup>o</sup>`, `v<sup>o</sup>`, `N<sup>o</sup>`, `M<sup>me</sup>`)
+    m_stem = re.search(r"(?:^|[\s(\[«\"'“‘])([A-Za-z]{1,4})$", before)
+    if m_stem and low in _ABBREV_SUP_PAIRS.get(m_stem.group(1).lower(), frozenset()):
+        return True
+    return False
+
+
 def extract_inline_markers(tagged_text: str) -> list[str]:
     """Extract footnote callout markers wrapped in <sup>...</sup> inside a block,
-    excluding mathematical vulgar fraction numerators (`43<sup>4</sup>⁄₁₀`) and numeric ordinals (`2<sup>d</sup>`).
+    excluding mathematical vulgar fraction numerators (`43<sup>4</sup>⁄₁₀`), numeric ordinals (`2<sup>d</sup>`),
+    archival register series (`DD<sup>i</sup>`), and manuscript abbreviations (`f<sup>o</sup>`).
     """
     _, plain_text, spans = parse_tagged_text(tagged_text)
     markers: list[str] = []
     for span in spans:
         if span.style == "superscript":
             cleaned = span.text.strip().strip("()[]")
-            if not cleaned:
-                continue
-            after = plain_text[span.end :].lstrip(" ")
-            if after.startswith(("/", "\u2044", "\u2215")):
-                continue
-            before = plain_text[: span.start]
-            if cleaned.lower() in {"st", "nd", "rd", "th", "d"} and before and before[-1].isdigit():
+            if not cleaned or _is_non_callout_superscript(plain_text, span.start, span.end, cleaned):
                 continue
             markers.append(cleaned)
     return markers
@@ -360,7 +395,7 @@ def extract_inline_markers(tagged_text: str) -> list[str]:
 def strip_footnote_callouts_plain(tagged_text: str) -> str:
     """Return plain_text with inline `<sup>` footnote callouts stripped cleanly so numbers
     like `4,520<sup>1</sup>` become `4,520` instead of fusing into `4,5201`, while preserving
-    vulgar fraction numerators (`<sup>1</sup>/<sub>16</sub>`) and ordinals (`2<sup>nd</sup>`).
+    vulgar fraction numerators (`<sup>1</sup>/<sub>16</sub>`), ordinals (`2<sup>nd</sup>`), and shelfmarks (`DD<sup>i</sup>`).
     """
     _, plain_text, spans = parse_tagged_text(tagged_text)
     if not spans:
@@ -371,13 +406,7 @@ def strip_footnote_callouts_plain(tagged_text: str) -> str:
         if span.style != "superscript":
             continue
         cleaned = span.text.strip().strip("()[]")
-        if not cleaned:
-            continue
-        after = plain_text[span.end :].lstrip(" ")
-        if after.startswith(("/", "\u2044", "\u2215")):
-            continue
-        before = plain_text[: span.start]
-        if cleaned.lower() in {"st", "nd", "rd", "th", "d"} and before and before[-1].isdigit():
+        if not cleaned or _is_non_callout_superscript(plain_text, span.start, span.end, cleaned):
             continue
         drop_ranges.append((span.start, span.end))
 

@@ -73,20 +73,35 @@ def run_all_validators(
             ):
                 verified_set.add(pnum)
         if verified_set:
-            items = [
-                ReviewItem(
-                    page_number=it.page_number,
-                    severity="informational",
-                    category="orthographic_compositor_variant",
-                    message=it.message,
-                    expected_action="Confirmed against scan as original compositor orthography (preserved per Rule 4).",
-                    validator=it.validator,
-                    block_id=it.block_id,
-                )
-                if (it.category == "orthographic_diacritic_drift" and it.page_number in verified_set)
-                else it
-                for it in items
-            ]
+            upgraded_verified: list[ReviewItem] = []
+            for it in items:
+                if it.page_number in verified_set and it.category == "orthographic_diacritic_drift":
+                    upgraded_verified.append(
+                        ReviewItem(
+                            page_number=it.page_number,
+                            severity="informational",
+                            category="orthographic_compositor_variant",
+                            message=it.message,
+                            expected_action="Confirmed against scan as original compositor orthography (preserved per Rule 4).",
+                            validator=it.validator,
+                            block_id=it.block_id,
+                        )
+                    )
+                elif it.page_number in verified_set and it.category == "table_total_mismatch":
+                    upgraded_verified.append(
+                        ReviewItem(
+                            page_number=it.page_number,
+                            severity="informational",
+                            category="table_compositor_arithmetic_variant",
+                            message=it.message,
+                            expected_action="Confirmed against scan as original compositor arithmetic discrepancy (preserved per Rule 4).",
+                            validator=it.validator,
+                            block_id=it.block_id,
+                        )
+                    )
+                else:
+                    upgraded_verified.append(it)
+            items = upgraded_verified
 
     items.sort(key=lambda it: ({"critical": 0, "review": 1, "informational": 2}.get(it.severity, 3), it.page_number, it.block_id or ""))
     readiness = evaluate_edition_readiness(pages, items, blocks=blocks, proof_ledger=proof_ledger)

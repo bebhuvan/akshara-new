@@ -20,7 +20,8 @@ _GRAND_TOTAL_LABEL_RE = re.compile(r"^\s*(?:grand\s+totals?\b|totals?\s*[.…–
 _TOTAL_LABEL_RE = re.compile(r"^\s*(?:grand\s+|sub-?)?totals?\b", re.IGNORECASE)
 _TOTAL_HEADER_RE = re.compile(r"\b(?:grand\s+)?totals?\b", re.IGNORECASE)
 _INTENSIVE_COL_HEADER_RE = re.compile(
-    r"\b(?:percentage|per\s*cent\.?|average|mean|index|ratio|rate\s+per|price\s+per|yield\s+per|proportion)\b|%",
+    r"\b(?:percentage|per\s*cent\.?|average|mean|index|ratio|rate\s+per|price\s+per|yield\s+per|proportion|"
+    r"equated\s+to\s+100|shown\s+as\s+100|base\s*=?\s*100)\b|%",
     re.IGNORECASE,
 )
 _MEAN_SUMMARY_LABEL_RE = re.compile(
@@ -58,10 +59,19 @@ _VULGAR_FRACTIONS: dict[str, float] = {
 _OCR_DIGIT_LOOKALIKES = str.maketrans({"I": "1", "l": "1", "|": "1", "O": "0", "o": "0"})
 
 
+_BLIND_DITTO_ONLY_RE = re.compile(
+    r'^(?:[„"”\'\u201c\u201d\u201e]{1,2}|,{2}|-?do\.?-?)$',
+    re.IGNORECASE,
+)
+
+
 def _normalize_blind_total_cell(raw: str) -> str:
     txt = strip_footnote_callouts_plain(str(raw or "")).replace("\n", " ").strip()
     txt = _LEADER_TAIL_OR_HEAD_RE.sub("", txt).strip()
-    return re.sub(r"\s+", " ", txt)
+    txt = re.sub(r"\s+", " ", txt)
+    if _BLIND_DITTO_ONLY_RE.match(txt):
+        return '"'
+    return txt
 
 
 def totals_cells_materially_disagree(full_cells: list[str], blind_cells: list[str]) -> bool:
@@ -157,7 +167,9 @@ def _is_rectangular_data_group(group: list[dict[str, Any]]) -> bool:
 
 
 def normalize_table_header_colspans(group: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Infer `colspan=2` on bracket headers sitting over alternating `No. | Amount.` subcolumns."""
+    """Infer `colspan=2` on bracket headers sitting over alternating `No. | Amount.` subcolumns,
+    accounting for active `rowspan` occupancy carried down from preceding header rows.
+    """
     if len(group) < 2:
         return group
     col_widths = [len(expand_row_cells(b)) for b in group if b.get("table_role") not in {"header", "subheader"}]
@@ -168,29 +180,48 @@ def normalize_table_header_colspans(group: list[dict[str, Any]]) -> list[dict[st
         return group
 
     out: list[dict[str, Any]] = []
+    active_rowspans: dict[int, int] = {}
     for blk in group:
         if blk.get("table_role") not in {"header", "subheader"}:
+            active_rowspans = {}
             out.append(blk)
             continue
         cells = blk.get("cells")
         if not isinstance(cells, list) or not cells:
+            active_rowspans = {col: rem - 1 for col, rem in active_rowspans.items() if rem > 1}
             out.append(blk)
             continue
+
+        occupied_cols = {col for col, rem in active_rowspans.items() if rem > 0}
+        eff_target_w = target_w - len(occupied_cols)
+        col0_occupied = 0 in occupied_cols
         curr_span = sum(max(1, int(c.get("colspan") or 1)) for c in cells)
-        if curr_span == target_w:
-            out.append(blk)
-            continue
-        # Pattern 1: 1 stub column + (M - 1) double-column brackets -> 1 + 2*(M - 1) == target_w
-        if len(cells) >= 2 and all(int(c.get("colspan") or 1) == 1 for c in cells) and (1 + 2 * (len(cells) - 1)) == target_w:
-            new_cells = [{**cells[0], "colspan": 1}] + [{**c, "colspan": 2} for c in cells[1:]]
-            out.append({**blk, "cells": new_cells})
-            continue
-        # Pattern 2: Recto spread half with M double-column brackets and no stub column -> 2 * M == target_w
-        if len(cells) >= 2 and all(int(c.get("colspan") or 1) == 1 for c in cells) and (2 * len(cells)) == target_w:
-            new_cells = [{**c, "colspan": 2} for c in cells]
-            out.append({**blk, "cells": new_cells})
-            continue
-        out.append(blk)
+        final_cells = cells
+
+        if curr_span != eff_target_w and len(cells) >= 2 and eff_target_w >= 4 and all(
+            int(c.get("colspan") or 1) == 1 for c in cells
+        ):
+            # Pattern 1: 1 stub column + (M - 1) double-column brackets -> 1 + 2*(M - 1) == eff_target_w
+            if not col0_occupied and (1 + 2 * (len(cells) - 1)) == eff_target_w:
+                final_cells = [{**cells[0], "colspan": 1}] + [{**c, "colspan": 2} for c in cells[1:]]
+            # Pattern 2: Recto spread half or subheader with M double-column brackets -> 2 * M == eff_target_w
+            elif (2 * len(cells)) == eff_target_w:
+                final_cells = [{**c, "colspan": 2} for c in cells]
+
+        next_rowspans: dict[int, int] = {col: rem - 1 for col, rem in active_rowspans.items() if rem > 1}
+        col_cursor = 0
+        for c in final_cells:
+            while col_cursor in occupied_cols:
+                col_cursor += 1
+            cs = max(1, int(c.get("colspan") or 1))
+            rs = max(1, int(c.get("rowspan") or 1))
+            if rs > 1:
+                for k in range(cs):
+                    next_rowspans[col_cursor + k] = rs - 1
+            col_cursor += cs
+        active_rowspans = next_rowspans
+
+        out.append({**blk, "cells": final_cells} if final_cells is not cells else blk)
     return out
 
 
@@ -1050,6 +1081,14 @@ def _judge_columns(
     contributing = _collapse_subtotals(judged, len(data_rows)) if collapse else list(range(len(data_rows)))
     summary_label = next((c.strip() for c in totals_cells if c.strip()), "")
     is_mean_summary_row = bool(_MEAN_SUMMARY_LABEL_RE.match(summary_label))
+    # Detect classic Base-100 economic index-number tables (e.g. Base Period = 100 across >=3 regions,
+    # with bottom aggregate index row also stated relative to 100 rather than summed to 100*N).
+    is_base_100_index_table = len(contributing) >= 3 and any(
+        (sb := parse_colonial_number(totals_cells[b_col])) is not None
+        and abs(sb - 100.0) < 1e-6
+        and all(abs(b_vals[i] - 100.0) < 1e-6 for i in contributing)
+        for b_col, b_vals in judged.items()
+    )
     eff_intensive = intensive_cols or set()
     items: list[ReviewItem] = []
     misfit = 0.0
@@ -1060,7 +1099,7 @@ def _judge_columns(
         actual = sum(vals[i] for i in contributing)
         if abs(actual - stated) < 0.5:
             continue
-        if (col in eff_intensive or is_mean_summary_row) and len(contributing) >= MIN_DATA_ROWS:
+        if (col in eff_intensive or is_mean_summary_row or is_base_100_index_table) and len(contributing) >= MIN_DATA_ROWS:
             c_vals = [vals[i] for i in contributing]
             c_min, c_max = min(c_vals), max(c_vals)
             if c_max > 0 and actual > c_max + 1.0 and (c_min - 0.5) <= stated <= (c_max + 0.5):

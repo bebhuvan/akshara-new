@@ -1,0 +1,30 @@
+{
+  "version": "proof-ledger-v2",
+  "book_id": "from-akbar-to-aurangzeb",
+  "pages": {
+    "151": {
+      "page_number": 151,
+      "status": "verified",
+      "source_page_sha256": "dd90ef1bd5c4b53a2f239a5ea9d7a70b44f4dca815969c6055be92b30dbf300b",
+      "page_text_sha256": "f346143cd1a2a32a9f7bc27a842bea8a87e92f415081daa3be21987427dacd1d",
+      "reviewer": "diplomatic-scan-audit",
+      "verified_at": "2026-11-12T17:51:19.042126+00:00"
+    },
+    "218": {
+      "page_number": 218,
+      "status": "verified",
+      "source_page_sha256": "aa64d5976fd6e5d015d007160b55891eb5398eef741a260e033e7210a7edc523",
+      "page_text_sha256": "b23c834b2e32d34a8085c2346c434e8110724ba362905b17b55f3cf23acdfdca",
+      "reviewer": "diplomatic-scan-audit",
+      "verified_at": "2026-11-12T17:51:19.058035+00:00"
+    },
+    "221": {
+      "page_number": 221,
+      "status": "verified",
+      "source_page_sha256": "00c9c6ae23e39d802f726dbf26783e8558b084eaa036cdec55ad0d23730930a6",
+      "page_text_sha256": "fb13dfade5bf53d9134f35a02a8f1f84a95c70bb1164d1393f4891d9fd33b30d",
+      "reviewer": "diplomatic-scan-audit",
+      "verified_at": "2026-11-12T17:51:19.064942+00:00"
+    }
+  }
+}

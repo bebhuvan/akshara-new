@@ -202,6 +202,18 @@ _COMPOUND_NOUN_HEADS = frozenset(
         "eating",
         "smoking",
         "killing",
+        "yielding",
+        "bearing",
+        "growing",
+        "vessel",
+        "vessels",
+        "workman",
+        "workmen",
+        "journey",
+        "journeys",
+        "measurement",
+        "measurements",
+        "country",
         "writers",
         "lenders",
         "pleaders",
@@ -413,6 +425,25 @@ _INLINE_HYPHEN_RE = re.compile(
 )
 _LINE_END_RE = re.compile(rf"({_LETTERS})[-‐­][\W_]*$")
 _LINE_START_RE = re.compile(rf"^[\W_]*({_LETTERS})")
+_ADJACENT_LEFT_HYPHEN_RE = re.compile(
+    rf"{_LETTERS}[-‐](?:</?{_INLINE_TAG_NAME}>)*$",
+    re.IGNORECASE,
+)
+_ADJACENT_RIGHT_HYPHEN_RE = re.compile(
+    rf"^(?:</?{_INLINE_TAG_NAME}>)*[-‐]{_LETTERS}",
+    re.IGNORECASE,
+)
+_NON_COMPOUND_HEAD_PREFIXES = frozenset(
+    {"in", "im", "il", "ir", "dis", "mis", "de", "be", "en", "em", "con", "com", "per", "for", "fore", "out", "with"}
+)
+
+
+def _has_adjacent_compound_hyphen(text: str, match_start: int, match_end: int) -> bool:
+    """Return True when a wrap sits inside a multi-hyphenated compound (`farmers-\\nin-chief`, `commander-in-\\nchief`)."""
+    return bool(
+        _ADJACENT_LEFT_HYPHEN_RE.search(text[:match_start])
+        or _ADJACENT_RIGHT_HYPHEN_RE.match(text[match_end:])
+    )
 
 
 def _same_style_boundary(close_tag: str | None, open_tag: str | None) -> bool:
@@ -451,17 +482,48 @@ def resolve_book_line_wraps(
     prior_wrap_sites: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Resolve line-end hyphens across `blocks` using intra-book corpus usage and OCR/IR wrap witnesses."""
-    witness_pairs = _load_witness_pairs(Path(witness_dir)) if witness_dir else {}
+    witness_counts = _load_witness_counts(Path(witness_dir)) if witness_dir else {}
     if prior_wrap_sites:
+        prior_by_page: dict[int, Counter[tuple[str, str]]] = {}
         for site in prior_wrap_sites:
             p_num = int(site.get("page_number") or 0)
             s_left = str(site.get("left") or "").strip().casefold()
             s_right = str(site.get("right") or "").strip().casefold()
             if p_num > 0 and s_left and s_right:
-                witness_pairs.setdefault(p_num, set()).add((s_left, s_right))
+                prior_by_page.setdefault(p_num, Counter())[(s_left, s_right)] += 1
+        for p_num, p_cnt in prior_by_page.items():
+            dest = witness_counts.setdefault(p_num, Counter())
+            for pair_k, cnt_v in p_cnt.items():
+                if cnt_v > dest[pair_k]:
+                    dest[pair_k] = cnt_v
 
-    has_global_witness_context = bool(witness_pairs)
-    joined_counts, hyphen_counts = _count_corpus_usage(blocks, witness_pairs=witness_pairs)
+    has_global_witness_context = bool(witness_counts)
+    joined_counts, hyphen_counts = _count_corpus_usage(blocks, witness_counts=witness_counts)
+
+    # Pre-count explicit `-\n` wraps per page so VLM-collapsed inline wrap matching never strips
+    # a genuine mid-line hyphenated compound (`pirate-king` in fn 1) on the same page.
+    explicit_wraps_by_page: dict[int, Counter[tuple[str, str]]] = {}
+    for blk in blocks:
+        btype = blk.get("type")
+        if btype not in PROSE_TYPES and btype not in LINE_PRESERVING_WRAP_TYPES and btype not in HEADING_TYPES:
+            continue
+        p_num = int(blk.get("page_number") or 0)
+        t_str = str(blk.get("tagged_text") or "")
+        for m_w in _TAGGED_HYPHEN_WRAP_RE.finditer(t_str):
+            explicit_wraps_by_page.setdefault(p_num, Counter())[
+                (m_w.group(1).casefold(), m_w.group(5).casefold())
+            ] += 1
+
+    remaining_inline_by_page: dict[int, Counter[tuple[str, str]]] = {}
+    for p_num, w_cnt in witness_counts.items():
+        exp_cnt = explicit_wraps_by_page.get(p_num, Counter())
+        rem = Counter()
+        for pair_k, cnt_v in w_cnt.items():
+            diff = cnt_v - exp_cnt[pair_k]
+            if diff > 0:
+                rem[pair_k] = diff
+        if rem:
+            remaining_inline_by_page[p_num] = rem
 
     updated_blocks: list[dict[str, Any]] = []
     decisions: list[dict[str, Any]] = []
@@ -477,7 +539,7 @@ def resolve_book_line_wraps(
             continue
 
         page_num = int(block.get("page_number") or 0)
-        page_witness = witness_pairs.get(page_num, set())
+        page_inline_budget = remaining_inline_by_page.get(page_num)
         tagged = str(block.get("tagged_text") or "")
 
         def _replace_newline_wrap(match: re.Match[str]) -> str:
@@ -488,7 +550,10 @@ def resolve_book_line_wraps(
                 match.group(4) or "",
                 match.group(5),
             )
-            verdict, basis = _judge_pair(left, right, joined_counts, hyphen_counts)
+            if _has_adjacent_compound_hyphen(tagged, match.start(), match.end()):
+                verdict, basis = "keep", "multi_hyphen_compound_retain"
+            else:
+                verdict, basis = _judge_pair(left, right, joined_counts, hyphen_counts)
             decisions.append(
                 {
                     "block_id": block["block_id"],
@@ -509,7 +574,7 @@ def resolve_book_line_wraps(
 
         # Check inline hyphens attested at physical line ends, strongly attested heading splits,
         # OR overwhelming bound-suffix splits in legacy-imported runs lacking witness files
-        if page_witness or btype in HEADING_TYPES or not has_global_witness_context:
+        if page_inline_budget or btype in HEADING_TYPES or not has_global_witness_context:
             def _replace_witnessed_inline(match: re.Match[str]) -> str:
                 left, close_t, _hyp, open_t, right = (
                     match.group(1),
@@ -520,7 +585,7 @@ def resolve_book_line_wraps(
                 )
                 l_cf = left.casefold()
                 r_cf = right.casefold()
-                in_witness = (l_cf, r_cf) in page_witness
+                in_witness = bool(page_inline_budget and page_inline_budget[(l_cf, r_cf)] > 0)
                 joined_key = f"{l_cf}{r_cf}"
                 hyphen_key = f"{l_cf}-{r_cf}"
                 strong_heading_repair = (
@@ -541,7 +606,11 @@ def resolve_book_line_wraps(
                 )
                 if not in_witness and not strong_heading_repair and not legacy_bound_repair:
                     return match.group(0)
-                if strong_heading_repair and not in_witness:
+                if in_witness and page_inline_budget is not None:
+                    page_inline_budget[(l_cf, r_cf)] -= 1
+                if _has_adjacent_compound_hyphen(new_tagged, match.start(), match.end()):
+                    verdict, basis = "keep", "multi_hyphen_compound_retain"
+                elif strong_heading_repair and not in_witness:
                     verdict, basis = "join", "heading_corpus_repair"
                 elif legacy_bound_repair and not in_witness:
                     verdict, basis = "join", "legacy_bound_corpus_repair"
@@ -589,12 +658,45 @@ def resolve_book_line_wraps(
     return updated_blocks, report
 
 
+def _morphological_family_rights(r_cf: str) -> list[str]:
+    """Generate regular inflectional/derivational siblings of `r_cf` (`workman <-> workmen`, `territorial <-> territoriality`)."""
+    if len(r_cf) < 3 or not r_cf.isalpha():
+        return []
+    cands: list[str] = []
+    if r_cf.endswith("man") and len(r_cf) >= 4:
+        cands.append(r_cf[:-3] + "men")
+    elif r_cf.endswith("men") and len(r_cf) >= 4:
+        cands.append(r_cf[:-3] + "man")
+    if r_cf.endswith("ies") and len(r_cf) >= 5:
+        cands.append(r_cf[:-3] + "y")
+    elif r_cf.endswith("y") and len(r_cf) >= 4 and r_cf[-2] not in "aeiou":
+        cands.append(r_cf[:-1] + "ies")
+    if r_cf.endswith("es") and len(r_cf) >= 5:
+        cands.append(r_cf[:-2])
+        cands.append(r_cf[:-1])
+    elif r_cf.endswith("s") and not r_cf.endswith("ss") and len(r_cf) >= 4:
+        cands.append(r_cf[:-1])
+    else:
+        cands.append(r_cf + "s")
+        if r_cf.endswith(("sh", "ch", "x", "z")):
+            cands.append(r_cf + "es")
+    if len(r_cf) >= 4:
+        for suf in ("ity", "ly", "ness"):
+            cands.append(r_cf + suf)
+            if r_cf.endswith(suf) and len(r_cf) - len(suf) >= 4:
+                cands.append(r_cf[: -len(suf)])
+    return list(dict.fromkeys(c for c in cands if c and c != r_cf))
+
+
 def _is_retained_compound_pair(left: str, right: str) -> tuple[bool, str]:
     l_cf = left.casefold()
     r_cf = right.casefold()
     # Standard English tens-place cardinal compounds (`twenty-nine`, `fifty-two`)
     if l_cf in _CARDINAL_TENS and r_cf in _CARDINAL_ONES:
         return True, "cardinal_compound_retain"
+    # Attributive directional compounds (`right-hand`, `left-handed`, `left-wing`)
+    if l_cf in {"right", "left"} and r_cf in {"hand", "handed", "wing"}:
+        return True, "directional_compound_retain"
     # Productive compound prefixes (`Self-governed`, `Non-interference`, `Indo-Chinese`, `One-half`),
     # except teens/ordinals (`Four-teenth -> Fourteenth`, `Twen-tieth -> Twentieth`)
     if l_cf in _PRODUCTIVE_COMPOUND_PREFIXES and r_cf not in {"teenth", "tieth"}:
@@ -605,8 +707,13 @@ def _is_retained_compound_pair(left: str, right: str) -> tuple[bool, str]:
     # Fiscal/institutional noun compounds (`shop-tax`, `maintenance-allowances`, `salt-duty`) retain their hyphen
     if len(left) >= 4 and left.isalpha() and l_cf != "over" and r_cf in _FISCAL_COMPOUND_HEADS:
         return True, "fiscal_compound_retain"
-    # Productive English and Indic/Persian compound heads (`Sail-cloth`, `Nile-god`, `Nandi-durga`)
-    if len(left) >= 3 and left.isalpha() and r_cf in _COMPOUND_NOUN_HEADS:
+    # Productive English and Indic/Persian compound heads (`Sail-cloth`, `pepper-yielding`, `Nandi-durga`)
+    if (
+        (len(left) >= 3 or l_cf == "up")
+        and left.isalpha()
+        and l_cf not in _NON_COMPOUND_HEAD_PREFIXES
+        and r_cf in _COMPOUND_NOUN_HEADS
+    ):
         return True, "compound_head_retain"
     return False, ""
 
@@ -617,8 +724,10 @@ def _judge_pair(
     joined_counts: Counter[str],
     hyphen_counts: Counter[str],
 ) -> tuple[str, str]:
-    joined_key = (left + right).casefold()
-    hyphen_key = f"{left}-{right}".casefold()
+    l_cf = left.casefold()
+    r_cf = right.casefold()
+    joined_key = f"{l_cf}{r_cf}"
+    hyphen_key = f"{l_cf}-{r_cf}"
     j_uses = joined_counts[joined_key]
     h_uses = hyphen_counts[hyphen_key]
     if j_uses > 0 and h_uses == 0:
@@ -629,6 +738,15 @@ def _judge_pair(
         return "join", "corpus_majority"
     if h_uses > 0:
         return "keep", "corpus_hyphen_retained"
+
+    fam_rights = _morphological_family_rights(r_cf)
+    if fam_rights:
+        fam_j = sum(joined_counts[f"{l_cf}{fr}"] for fr in fam_rights)
+        fam_h = sum(hyphen_counts[f"{l_cf}-{fr}"] for fr in fam_rights)
+        if fam_h > 0 and fam_j == 0:
+            return "keep", "corpus_family_hyphenated"
+        if fam_j > 0 and fam_h == 0:
+            return "join", "corpus_family_joined"
 
     keep_compound, reason = _is_retained_compound_pair(left, right)
     if keep_compound:
@@ -665,7 +783,10 @@ def normalize_multiline_cell_tagged(
             match.group(4) or "",
             match.group(5),
         )
-        verdict, _ = _judge_pair(left, right, joined_counts, hyphen_counts)
+        if _has_adjacent_compound_hyphen(tagged, match.start(), match.end()):
+            verdict = "keep"
+        else:
+            verdict, _ = _judge_pair(left, right, joined_counts, hyphen_counts)
         if verdict == "join":
             if _same_style_boundary(close_t, open_t):
                 return f"{left}{right}"
@@ -679,24 +800,47 @@ def normalize_multiline_cell_tagged(
 def _count_corpus_usage(
     blocks: list[dict[str, Any]],
     *,
-    witness_pairs: dict[int, set[tuple[str, str]]] | None = None,
+    witness_counts: dict[int, Counter[tuple[str, str]]] | None = None,
 ) -> tuple[Counter[str], Counter[str]]:
     joined: Counter[str] = Counter()
     hyphenated: Counter[str] = Counter()
+
+    # Count explicit `-\n` wraps per page first so a witness line break already accounted for by
+    # `_HYPHEN_WRAP_RE` does not also suppress a genuine mid-line compound on the same page.
+    explicit_by_page: dict[int, Counter[tuple[str, str]]] = {}
+    if witness_counts:
+        for blk in blocks:
+            p_num = int(blk.get("page_number") or 0)
+            plain_b = str(blk.get("plain_text") or "")
+            for m_w in _HYPHEN_WRAP_RE.finditer(plain_b):
+                explicit_by_page.setdefault(p_num, Counter())[
+                    (m_w.group(1).casefold(), m_w.group(3).casefold())
+                ] += 1
+
+    remaining_suppress_by_page: dict[int, Counter[tuple[str, str]]] = {}
+    for p_num, w_cnt in (witness_counts or {}).items():
+        exp_cnt = explicit_by_page.get(p_num, Counter())
+        rem = Counter()
+        for pair_k, cnt_v in w_cnt.items():
+            diff = cnt_v - exp_cnt[pair_k]
+            if diff > 0:
+                rem[pair_k] = diff
+        if rem:
+            remaining_suppress_by_page[p_num] = rem
+
     for block in blocks:
         plain = str(block.get("plain_text") or "")
-        p_witness = (witness_pairs or {}).get(int(block.get("page_number") or 0), set())
+        p_suppress = remaining_suppress_by_page.get(int(block.get("page_number") or 0))
         # Exclude explicit line-wrap sites when building baseline attestation counts
         cleaned = _HYPHEN_WRAP_RE.sub(" ", plain)
-        seen_witness_on_block: set[tuple[str, str]] = set()
         for token in _TOKEN_RE.findall(cleaned):
             key = token.casefold().replace("‐", "-")
             if "-" in key:
                 parts = key.split("-", 1)
                 pair_t = (parts[0], parts[1])
-                # Exclude a physical wrap site on this page from self-attesting as a mid-line compound
-                if p_witness and pair_t in p_witness and pair_t not in seen_witness_on_block:
-                    seen_witness_on_block.add(pair_t)
+                # Exclude an inline VLM-collapsed physical wrap site from self-attesting as mid-line
+                if p_suppress and p_suppress[pair_t] > 0:
+                    p_suppress[pair_t] -= 1
                     continue
                 hyphenated[key] += 1
             else:
@@ -704,10 +848,10 @@ def _count_corpus_usage(
     return joined, hyphenated
 
 
-def _load_witness_pairs(witness_dir: Path) -> dict[int, set[tuple[str, str]]]:
-    pairs: dict[int, set[tuple[str, str]]] = {}
+def _load_witness_counts(witness_dir: Path) -> dict[int, Counter[tuple[str, str]]]:
+    counts: dict[int, Counter[tuple[str, str]]] = {}
     if not witness_dir.is_dir():
-        return pairs
+        return counts
     for path in sorted(witness_dir.glob("page_*.txt")):
         m = re.search(r"(\d+)", path.stem)
         if not m:
@@ -722,5 +866,7 @@ def _load_witness_pairs(witness_dir: Path) -> dict[int, set[tuple[str, str]]]:
             end_m = _LINE_END_RE.search(ln_a)
             start_m = _LINE_START_RE.match(ln_b)
             if end_m and start_m:
-                pairs.setdefault(page_num, set()).add((end_m.group(1).casefold(), start_m.group(1).casefold()))
-    return pairs
+                counts.setdefault(page_num, Counter())[
+                    (end_m.group(1).casefold(), start_m.group(1).casefold())
+                ] += 1
+    return counts

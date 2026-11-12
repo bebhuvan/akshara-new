@@ -374,6 +374,54 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
                                 "cells": new_cells,
                             }
 
+        # Left-pad unlabelled indented numeric summary/continuation rows (`bbox[0] - min_x0 >= 200`)
+        # when a multi-column prose-stub table omits the empty left stub cell on an indented total row.
+        run_after = out[idx:end]
+        multi_widths = [
+            sum(max(1, int(c.get("colspan") or 1)) for c in (b.get("cells") or []))
+            for b in run_after
+            if b.get("table_role") not in {"header", "subheader"} and len(b.get("cells") or []) >= 2
+        ]
+        if len(multi_widths) >= 3:
+            modal_w = max(set(multi_widths), key=multi_widths.count)
+            stub_x0s = [
+                int((b.get("bbox") or [0, 0, 1000, 1000])[0])
+                for b in run_after
+                if (
+                    b.get("table_role") not in {"header", "subheader"}
+                    and (b.get("bbox") or [0, 0, 1000, 1000]) != [0, 0, 1000, 1000]
+                    and len(b.get("cells") or []) == modal_w
+                    and any(ch.isalpha() for ch in str((b.get("cells") or [{}])[0].get("plain_text") or ""))
+                )
+            ]
+            if modal_w >= 3 and len(stub_x0s) >= 2 and min(stub_x0s) <= 320:
+                base_x0 = min(stub_x0s)
+                for offset, b in enumerate(run_after):
+                    if b.get("table_role") in {"header", "subheader"}:
+                        continue
+                    b_cells = b.get("cells") or []
+                    b_bbox = b.get("bbox") or [0, 0, 1000, 1000]
+                    curr_w = sum(max(1, int(c.get("colspan") or 1)) for c in b_cells)
+                    first_plain = str(b_cells[0].get("plain_text") or "").strip() if b_cells else ""
+                    if (
+                        curr_w == modal_w - 1
+                        and b_bbox != [0, 0, 1000, 1000]
+                        and int(b_bbox[0]) - base_x0 >= 200
+                        and bool(re.match(r"^(?:Rs\.?|£|\$)?\s*[-–—]?\d[\d,.½¼¾]*$", first_plain, re.IGNORECASE))
+                    ):
+                        padded_cells = [_mk_cell(""), *b_cells]
+                        joined_p = " | ".join(c["text"] for c in padded_cells)
+                        ct_p, cp_p, csp_p = parse_tagged_text(joined_p)
+                        role_p = b.get("table_role") or ("total" if offset == len(run_after) - 1 else "data")
+                        out[idx + offset] = {
+                            **b,
+                            "tagged_text": ct_p,
+                            "plain_text": cp_p,
+                            "style_spans": [s.to_dict() for s in csp_p],
+                            "table_role": role_p,
+                            "cells": padded_cells,
+                        }
+
         # Normalize leading footnote callout symbols on numbers inside cells (`*8,875` -> `<sup>*</sup>8,875`)
         for pos in range(idx, end):
             b = out[pos]

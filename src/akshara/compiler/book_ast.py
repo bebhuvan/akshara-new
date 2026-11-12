@@ -34,6 +34,7 @@ from akshara.extraction.line_wraps import (
 )
 from akshara.extraction.normalize import (
     is_bottom_volume_signature,
+    roman_to_int,
     solve_monotonic_folios,
     split_note_label_markers,
 )
@@ -937,6 +938,23 @@ def _is_repeated_section_furniture(
             return True
 
     bbox = blk.get("bbox") or [0, 0, 1000, 1000]
+    # Split outer/inner running-header shoulder fragments (`CHAP.` on verso top-right, Roman `IV` on recto top-left)
+    if (
+        btype in {"heading", "margin_note"}
+        and bbox != [0, 0, 1000, 1000]
+        and int(bbox[1]) <= 85
+        and int(bbox[3]) <= 105
+        and (int(bbox[2]) <= 190 or int(bbox[0]) >= 800)
+    ):
+        clean_tok = raw_txt.strip(" .,:;—–-()[]")
+        if clean_tok.upper() in {
+            "CHAP", "CHAPTER", "CH", "SECT", "SECTION", "SEC", "BK", "BOOK", "PT", "PART", "VOL", "APP", "APPENDIX"
+        }:
+            return True
+        r_val = roman_to_int(clean_tok)
+        if r_val is not None and 1 <= r_val <= 35:
+            return True
+
     if btype in {"body", "heading"} and bbox != [0, 0, 1000, 1000] and int(bbox[1]) <= 95 and len(raw_txt) <= 70:
         if raw_txt.isupper() or raw_txt.rstrip(".").isupper():
             norm_blk = re.sub(r"[^A-Z0-9]+", " ", raw_txt.upper()).strip()

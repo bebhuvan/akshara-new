@@ -1,0 +1,365 @@
+{
+  "version": "correction-v2",
+  "book_id": "from-akbar-to-aurangzeb",
+  "corrections": [
+    {
+      "correction_id": "corr-p0022-drop-title1",
+      "page_number": 22,
+      "block_id_hint": "p0022-b0001",
+      "anchor_text": "INDIA",
+      "op": "drop_residue",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Map cartouche title engraved inside plate crop.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0022-drop-title2",
+      "page_number": 22,
+      "block_id_hint": "p0022-b0002",
+      "anchor_text": "1600–1660",
+      "op": "drop_residue",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Map cartouche date range engraved inside plate crop.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0022-drop-scale",
+      "page_number": 22,
+      "block_id_hint": "p0022-b0003",
+      "anchor_text": "English Miles",
+      "op": "drop_residue",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Scale bar label engraved inside plate crop.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0022-map1-orient",
+      "page_number": 22,
+      "block_id_hint": "p0022-b0004",
+      "anchor_text": "Historical map of India, 1600–1660",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        38,
+        25,
+        955,
+        940
+      ],
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Sideways folding map reads bottom-to-top; rotate 90 deg CW (rotated_ccw_90) with unclipped border.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0022-drop-engraver",
+      "page_number": 22,
+      "block_id_hint": "p0022-b0005",
+      "anchor_text": "Emery Walker Ltd. sc.",
+      "op": "drop_residue",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Engraver signature included inside Map 1 plate crop.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0022-caption",
+      "page_number": 22,
+      "block_id_hint": "p0022-b0006",
+      "anchor_text": "To face page 1.",
+      "op": "set_text",
+      "replacement_type": "caption",
+      "replacement_tagged_text": "INDIA, 1600–1660 (<i>To face page 1.</i>)",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Attach clean title + binder placement legend as single map caption.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0039-map2-orient",
+      "page_number": 39,
+      "block_id_hint": "p0039-b0001",
+      "anchor_text": "Historical map titled 'The ASIATIC SEAS'",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        10,
+        28,
+        905,
+        895
+      ],
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Sideways folding map reads bottom-to-top; rotate 90 deg CW (rotated_ccw_90) excluding binder mark 'C'.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0039-caption",
+      "page_number": 39,
+      "block_id_hint": "p0039-b0002",
+      "anchor_text": "The ASIATIC SEAS",
+      "op": "set_text",
+      "replacement_type": "caption",
+      "replacement_tagged_text": "The ASIATIC SEAS",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Single-line clean plate caption.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0039-drop-engraver",
+      "page_number": 39,
+      "block_id_hint": "p0039-b0003",
+      "anchor_text": "Emery Walker Ltd. sc.",
+      "op": "drop_residue",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Engraver signature included inside Map 2 plate crop.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0115-top-footer-span",
+      "page_number": 115,
+      "block_id_hint": "p0115-b0013",
+      "anchor_text": "Together with musk, ambergris, precious stones",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Together with musk, ambergris, precious stones, and China dishes, enumerated by varying units.",
+          "colspan": 4,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Full-width footer row across 4-column table on p. 93.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0115-b0017-cells",
+      "page_number": 115,
+      "block_id_hint": "p0115-b0017",
+      "anchor_text": "Ginger *",
+      "op": "set_cells",
+      "replacement_cells": [
+        "Ginger <sup>*</sup> . . .",
+        "”",
+        "?",
+        ". .",
+        ""
+      ],
+      "reviewer": "diplomatic-scan-verification",
+      "note": "On p. 93 scan, Ginger * has blank Probable Source cell (see footnote *); VLM shifted col 5 up by 1 row.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0115-b0018-cells",
+      "page_number": 115,
+      "block_id_hint": "p0115-b0018",
+      "anchor_text": "Cardamoms",
+      "op": "set_cells",
+      "replacement_cells": [
+        "Cardamoms . .",
+        "”",
+        "82",
+        ". .",
+        "South India."
+      ],
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Restore Probable Source = 'South India.' aligned to Cardamoms on p. 93 scan.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0115-b0019-cells",
+      "page_number": 115,
+      "block_id_hint": "p0115-b0019",
+      "anchor_text": "Indigo . . . | ” | 17½ | 809",
+      "op": "set_cells",
+      "replacement_cells": [
+        "Indigo . . .",
+        "”",
+        "17½",
+        "809",
+        "Gujarat or Agra."
+      ],
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Restore Probable Source = 'Gujarat or Agra.' aligned to Indigo on p. 93 scan.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0115-b0020-cells",
+      "page_number": 115,
+      "block_id_hint": "p0115-b0020",
+      "anchor_text": "Carnelians (laqueca)",
+      "op": "set_cells",
+      "replacement_cells": [
+        "Carnelians (<i>laqueca</i>)",
+        "”",
+        "27",
+        ". .",
+        "Gujarat."
+      ],
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Restore Probable Source = 'Gujarat.' aligned to Carnelians on p. 93 scan.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0115-b0021-cells",
+      "page_number": 115,
+      "block_id_hint": "p0115-b0021",
+      "anchor_text": "Ebony . . .",
+      "op": "set_cells",
+      "replacement_cells": [
+        "Ebony . . .",
+        "”",
+        "? 55",
+        ". .",
+        "Possibly South India : more probably East Africa."
+      ],
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Restore Probable Source aligned to Ebony on p. 93 scan.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0115-b0022-cells",
+      "page_number": 115,
+      "block_id_hint": "p0115-b0022",
+      "anchor_text": "Chests and",
+      "op": "set_cells",
+      "replacement_cells": [
+        "Calicoes . . .",
+        "Chests and bales",
+        "All",
+        "All",
+        "All coasts of India."
+      ],
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Restore Probable Source = 'All coasts of India.' aligned to Calicoes on p. 93 scan.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0115-b0023-cells",
+      "page_number": 115,
+      "block_id_hint": "p0115-b0023",
+      "anchor_text": "Precious stones .",
+      "op": "set_cells",
+      "replacement_cells": [
+        "Precious stones .",
+        ". .",
+        "?",
+        "?",
+        "Not identifiable : probably some diamonds and pearls from India."
+      ],
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Restore Probable Source aligned to Precious stones on p. 93 scan.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0153-subheader-span",
+      "page_number": 153,
+      "block_id_hint": "p0153-b0007",
+      "anchor_text": "From Surat—",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>From Surat</i>—",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Span subheader across all 3 columns on p. 131.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0154-row1-split",
+      "page_number": 154,
+      "block_id_hint": "p0154-b0005",
+      "anchor_text": "Longcloth, 20,000 pieces, equal to",
+      "op": "set_cells",
+      "replacement_cells": [
+        "Longcloth, 20,000 pieces, equal to",
+        "50,000",
+        "standard pieces."
+      ],
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Separate numeric '50,000' from unit 'standard pieces.' to align with ditto marks in rows below on p. 132.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0171-mir-jumla",
+      "page_number": 171,
+      "block_id_hint": "p0171-b0004",
+      "anchor_text": "Mĩr Jumla abandoned Golconda",
+      "op": "set_text",
+      "replacement_tagged_text": "before he attained to office, and his official proceedings lend credit to the story. We are told that, when he was at the height of his career as Minister, he maintained a large force of land transport for his goods, while he owned ten ships, and was building more, for his trade to various foreign countries. Being offended with the Dutch, he proposed a sort of partnership with the English Company to monopolise the East Coast trade as a whole, and meanwhile he was active on his own account, reserving for himself the services of all the weavers of a large tract of country; and we read that “this course he is resolved to continue, until he can bring a monopoly of all imported goods.” The factors at Madras doubted the wisdom of the proposed partnership, fearing that the example might result in the establishment of similar monopolies elsewhere to the detriment of the Company’s business, and no student of the records of the period can deny that their apprehensions were reasonable, though the danger of this particular project disappeared when Mīr Jumla abandoned Golconda for the service of the Mogul Empire.",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "450-DPI scan confirms macron 'Mīr Jumla' (not tilde 'Mĩr').",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0172-fraction-15-3-16",
+      "page_number": 172,
+      "block_id_hint": "p0172-b0005",
+      "anchor_text": "was the charge per camel from Agra to Ahmadabad",
+      "op": "set_text",
+      "replacement_tagged_text": "In purely Indian transactions, the factor of time, though it was not negligible, was subordinate to the factor of cost, at least so far as goods had to be collected or distributed by land. It is possible to form a rough idea of the cost of land transport from some details mentioned in contemporary records. Thus in 1619 the rate for conveyance from Agra to Surat by way of Burhanpur was Rs. 14¾ for a camel-load of approximately 500 lb. ; in 1638 a cartage contract on this route was settled at Rs. 2¾ per 74 lb. ; in 1651, Rs. 15<sup>3</sup>/<sub>16</sub> was the charge per camel from Agra to Ahmadabad by the Rajputana route ; while in 1639 goods could be carried from Agra to Lahore for Rs. 2 per maund of 74 lb. Reducing these and other rates to a common standard, we find that the cost of carrying 100 lb. a distance of 100 miles in Northern and Western India ranged between half and three-quarters of a rupee, exclusive of anything required for payment of armed guards",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "450-DPI scan confirms crisp vulgar fraction 'Rs. 15 3/16'.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0175-virji-vora",
+      "page_number": 175,
+      "block_id_hint": "p0175-b0005",
+      "anchor_text": "Vģrji Vora, the merchant-prince of Surat",
+      "op": "set_text",
+      "replacement_tagged_text": "The most prominent of these Indians during our period was Vīrji Vora, the merchant-prince of Surat, who, rightly or wrongly, was reputed to be the richest merchant in the world.<sup>1</sup> The first reference to him which I have noticed relates to the year 1619, when one of his employees in charge of a Surat vessel obtained a recommendation to courteous usage on the part of English ships. From this time onwards he is mentioned frequently in the commercial records, usually as buying or selling various commodities, gold and silver, lead, coral, and ivory, spices, opium, cotton, and practically everything which changed hands in the Surat wholesale market. His dealings were on a large scale, and syndicates dominated by him were ready to buy entire cargoes valued at from five to ten lakhs of rupees. Such purchases naturally secured a temporary monopoly of particular commodities, such as the spices imported by the Dutch, and we find his syndicate selling for Rs. 62 and 65 the cloves which had been bought for Rs. 45 the maund. Apart from foreign goods, he controlled the pepper market in Surat, and the coasting trade to those Malabar ports which were not dominated by the Portuguese. His business had wide ramifications: he had branch offices or agencies at such places as Ahmadabad, Agra, Burhanpur, and",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "450-DPI scan confirms macron 'Vīrji Vora' (CSX mojibake 'ģ' -> 'ī').",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0347-ain",
+      "page_number": 347,
+      "block_id_hint": "p0347-b0005",
+      "anchor_text": "The notation used in the printed text of the",
+      "op": "set_text",
+      "replacement_tagged_text": "The notation used in the printed text of the <i>Ain</i>, and in those MSS. of it which I have consulted, is the ordinary Arabic notation, which presents no difficulty. In some of the MSS. from which",
+      "reviewer": "diplomatic-scan-verification",
+      "note": "360-PPI scan confirms plain italic 'Ain' on p. 325.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "corr-p0358-header-spans",
+      "page_number": 358,
+      "block_id_hint": "p0358-b0007",
+      "anchor_text": "Name. | Approximate\nWeight in lbs. | Weight\nof Ser in\nDams. | Current. | Period.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Name.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Approximate Weight in lbs.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Weight of Ser in Dams.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Current.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Period.",
+          "colspan": 1,
+          "rowspan": 2
+        }
+      ],
+      "reviewer": "diplomatic-scan-verification",
+      "note": "Set 2-row header colspan/rowspan over Avoirdupois | Dutch subcolumns on p. 336.",
+      "created_at": "2026-11-12T17:50:00+00:00"
+    }
+  ]
+}

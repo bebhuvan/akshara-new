@@ -1,0 +1,21 @@
+[book]
+book_id = "from-akbar-to-aurangzeb"
+title = "From Akbar to Aurangzeb"
+subtitle = "A Study in Indian Economic History"
+authors = ["W. H. Moreland"]
+publication_year = 1923
+imprint = "London: Macmillan and Co., Limited"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "bwb_KV-449-199"
+source_pdf = "sources/from-akbar-to-aurangzeb.originals.pdf"
+source_pdf_sha256 = "149a0b7ebcc7cbf7fe13519ebdad25e810b5354f1673a00376e0c8621f6283eb"
+
+[taxonomy]
+period_covered = "1605\u20131658"
+regions = ["Mughal Empire", "Gujarat", "Coromandel Coast", "Bengal", "Deccan", "Indian Ocean"]
+subjects = ["Mughal Economic History", "Dutch & English East India Companies", "Indigo & Cotton Trade", "Famine of 1630\u201331", "Mughal Land Revenue & Taxation"]
