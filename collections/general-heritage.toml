@@ -14,7 +14,7 @@ primary_model = "gemini-3.8-flash"
 prefer_batch_api = true
 enable_context_cache = true
 enable_book_map = false
-media_resolution = "MEDIA_RESOLUTION_HIGH"
+media_resolution = "MEDIA_RESOLUTION_ULTRA_HIGH"
 render_dpi = 300
 thinking_level = "low"
 max_workers = 8
@@ -28,7 +28,7 @@ recitation_fallback_model = "qwen3.7-flash"
 
 complex_rescue_provider = "gemini"
 complex_rescue_model = "gemini-4-argon"
-dual_witness_on_tables = false
+dual_witness_on_tables = true
 blind_totals_strip_on_tables = true
 enable_continuation_arbiter = true
 
