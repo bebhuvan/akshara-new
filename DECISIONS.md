@@ -344,3 +344,80 @@ be promoted later if a person finds it worth it); deriving the note from the ans
 **Not checked:** no paid run was made with the new settings, so the pipeline's real Hydrogen and
 note-bearing requests are tested with a mock reader only. Existing editions still carry their Flash
 readings until a re-extraction is approved.
+
+## D16 — Outside review (Gemini) triaged; layout-neutral table scoring; no exam text in prompts (2026-11-13)
+
+**Context:** an outside Gemini review left 28 uncommitted files. An audit (main session) and a re-check here
+against the scans and source PDFs sorted them. Bhuvanesh has not yet decided on one item (below).
+
+**Kept:**
+- The hotspot verifier no longer strips a rare printed accent after one re-read, and no longer invents a
+  bracketed footnote label (`[21]`) the printer did not set. The edition now shows that footnote as an open
+  review item instead of scoring 100 (test updated to expect this).
+- Each paid call reserves a cost from `config/pricing.json` before it starts, so a cost ceiling holds for
+  pricier readers such as Hydrogen; an unpriced model now fails instead of falling back to a guess.
+- The exam scorer: tables aligned in 2D (`colspan`/`rowspan`), a numeric-cell metric, and the other
+  comparison rules listed with their reasons in `docs/EXPERIMENTS.md` §3 (mid-line hyphens now scored,
+  reference `<unclear>` not charged, accents not double-charged as markup, fraction and ditto forms).
+- Answer-key corrections confirmed on the scan: Palas p. 79 footnote prints the misprint `Cuuningham's`;
+  Palas p. 79 `anāk<unclear>ā</unclear>ri` (broken sort, ā vs ī undecidable). Dutt p. 314
+  `<unclear>8</unclear>2,608`: 14 pensioners under R.3,000 cannot draw R.82,608 and 32,608 makes the column
+  add up; the note's claim that JBIG2 compression caused it was false (the page is two 8-bit JPEG 2000
+  layers) and is corrected.
+- The edition's one-line provenance statement now starts from the tier actually earned ("Automated
+  reading (n open review items)" for a community edition) instead of always saying "Machine-checked".
+  It claims less, never more.
+- Profiler model hints follow D15 (Hydrogen for transliteration and non-Latin books, Flash otherwise);
+  the Hydrogen per-page estimate is ~2.7x Flash as measured, not Gemini's ~7x.
+
+**Reverted or corrected:**
+- Exam text in prompts: the system prompt quoted four exam answers (`Cuuningham`, `Wissenchaften`,
+  `vaivaśvata`, `ٮ`) and `book_map.md` an exam word (`Súdra`). Replaced by general wording or a word from no
+  exam page. New offline test `tests/test_prompts_carry_no_exam_answers.py` derives distinctive words,
+  5-digit figures and 8-word runs from the answer keys and fails if any prompt holds one. (Gemini's own
+  change removing the Dutt p. 314 figures and headings from the prompt's worked example is kept: that
+  example had been the exam page itself.)
+- Answer keys rewritten into one reader's table layout (Opium p. 15, Naoroji p. 501, and the Dutt p. 314
+  header): the earlier layout is restored as the main answer and Gemini's layout kept as an equally faithful
+  `alternative_blocks`; a reader is scored against whichever layout it matches best, and the exam refuses
+  to load an alternative whose letters, digits or marks differ from the main answer
+  (`src/akshara/validation/exam_layouts.py`).
+- Answer-key "corrections" not supported by the scan, restored: Palas p. 122 `Bcurbons` (the print shows an
+  open c), Ferishta p. 40 `Golçonda` (a cedilla is printed) and `wo<unclear>ſ</unclear>thy`, Palas p. 81
+  `Teṣāmmaṇḍaṁ` (no space printed), Pirie p. 10 `CH<unclear>U</unclear>NGIZ` (the half-cut capitals do not
+  settle U vs I; no new evidence).
+- Reader profiles (D15 stands): Gemini moved `tables` to Hydrogen ("5x better on tables"), turned the
+  spelling note off ("changed 0 special characters"), dropped the re-read of note-bearing pages that turn out
+  to be tables, and moved two books to `tables`. All reverted; the measurements are below.
+- The 1-bit scan warning claimed JBIG2 digit substitution for any black-and-white scan. It now says faint
+  strokes and accents may be lost, and names JBIG2 only when the PDF actually uses that filter.
+
+**Measured (all 54 pages, D16 scorer, layout-neutral keys; errors, lower is better):**
+| Comparison (same pages) | Half | Accents & special letters | All characters | Table cells | Numeric cells |
+|---|---|---|---|---|---|
+| Flash vs Flash repeat (noise) | tuning | 54 vs 57 | 449 vs 832 | 53 vs 126 | 36 vs 97 |
+| | held-out | 67 vs 71 | 671 vs 772 | 131 vs 138 | 11 vs 18 |
+| Flash -> Hydrogen | tuning | 54 -> 37 | 449 -> 343 | 53 -> 6 | 36 -> 3 |
+| | held-out | 67 -> 29 | 671 -> 580 | 131 -> 30 | 11 -> 4 |
+| Flash repeat -> Flash + spelling note (12/14 pp) | tuning | 49 -> 34 | 311 -> 1090* | 13 -> 10 | 4 -> 1 |
+| | held-out | 47 -> 36 | 335 -> 283 | 9 -> 22 | 1 -> 3 |
+
+\* one table page read with the note (Akbar p. 183: 64 -> 855); in production the note is withheld from
+table pages and any page that turns out to hold a table is re-read without it (D15), which is why that
+re-read stays.
+
+Reading: the spelling note does cut accent errors (Gemini's "changed 0" was wrong) and does hurt tables,
+so D15 stands. Under the corrected scorer Hydrogen makes fewer table errors than both Flash runs on both
+halves, but the table result rests on four pages per half, mostly three: Dutt p. 314 (Flash folds
+section-head rows into data rows; 123 vs 29 cells), Naoroji p. 501 (Flash's two runs differ, 32 vs 7, Hydrogen
+1) and Watters p. 15 (Flash invents a 14-cell table). On the D12 scorer the same reads gave tables 136 vs 142
+(tuning) and 243 vs 181 (held-out), so part of the earlier "wash" was the scorer. Too few pages to move the
+`tables` profile: Hydrogen is to be confirmed on about 20 table pages from the table-heavy books first.
+
+**Not decided (Bhuvanesh):** Gemini made "verified" require two different people strictly (a distinct
+earlier reviewer, the same page text, separate proposal files, community sign-offs default to first-person
+proofing). Set aside, unapplied, until he decides; the code keeps the earlier rule (a reviewer cannot promote their own first sign-off to verified).
+
+**Rejected:** rewriting answer keys toward any one reader's layout; settling contested glyphs by
+arithmetic or by the book's other spellings; a hand-written list of banned words for the prompt test (it
+would only catch leaks already found).

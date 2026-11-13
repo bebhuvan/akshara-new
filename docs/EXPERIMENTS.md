@@ -85,8 +85,16 @@ it; the reason is given because rules changed after seeing results deserve suspi
 | Dot-leader length ignored | layout, not reading; counted inconsistently |
 | Small-caps letter case ignored (`<sc>Roman</sc>` = `ROMAN`) | same print; the markup metric still scores the style |
 | Footnote and margin-note order ignored (order-free, each character credited once) | two-column notes read across vs down are the same text |
-| Hyphenation ignored (line-end hyphen or letter-hyphen-letter = none; digit ranges still compared) | later stages join line-end hyphens; the key keeps printed breaks. **Cost: wrong joins such as `shop-tax` -> `shoptax` are not scored** |
+| Line-end hyphenation ignored (a printed `-` + line break may be kept or joined either way); since D16 a hyphen **inside** a line (`shop-tax`, `bar-ámad`) is scored | later stages join line-end hyphens; the key keeps printed breaks. The earlier rule also forgave dropped mid-line hyphens, which hid real errors |
 | Italics compared per character, word by word | a misread letter inside a long italic run counted twice before |
+| Characters inside a reference `<unclear>` are not charged whatever the reader wrote there (extra length still is), and are left out of the denominator (D16) | the adjudicator could not settle them; charging any reading would score the key's guess, not the reader |
+| Markup compared on case- and accent-folded words (D16) | a misread accent inside an italic word was charged twice, once as a reading error and again as a markup error |
+| A single-character fraction equals its markup form (`½` = `<sup>1</sup>/<sub>2</sub>`) (D16) | same print, two encodings |
+| In table cells only: trailing leader dots on labels ignored; `„ “ ”` compared as one ditto mark; hyphen and en dash between digits compared equal (D16) | the prompt asks for leaders to be dropped; dittos and range dashes were keyed inconsistently |
+| Numeric table cells scored separately (`table_numeric_cell_error_rate`) (D16) | separates reading figures from labelling and layout |
+| Tables aligned in 2D: `colspan`/`rowspan` expanded, rows matched by least cell error (D16) | a merged or split heading row shifted every later row and charged each cell again |
+| An answer key may list `alternative_blocks`, equally faithful table layouts; a reader is scored against the one it matches best. Each must hold exactly the same letters, digits and marks (checked when the exam loads) (D16) | a key written in one reader's layout rewarded that reader for layout, not reading (Opium p. 15, Naoroji p. 501, Dutt p. 314) |
+| Prompts may not quote the answer keys: `tests/test_prompts_carry_no_exam_answers.py` fails if a prompt holds a distinctive exam word, a 5-digit figure or an 8-word run from a key (D16) | an outside review had copied exam misprints into the system prompt |
 
 **Split.** 27 tuning / 27 held-out pages, each class within one or two pages of even, the three cross-page
 pairs kept together (`DECISIONS.md` D10). **Guard.** `akshara benchmark --exam --check` fails if a class gets
@@ -172,14 +180,21 @@ most 33% of Hydrogen's word errors; the rest are errors both make.
 | Accent-variant trigger | Flash | — | 95% false alarms | $0 | reject |
 | Media resolution | — | — | already maximum everywhere | — | pointless |
 
+### 6.5 Re-scored with the D16 scorer and layout-neutral keys (free)
+Same stored reads, corrected scorer (2D tables, alternative layouts, rules in §3). Flash -> Hydrogen: accents
+54->37 tuning, 67->29 held-out; table cells 53->6 and 131->30; numeric cells 36->3 and 11->4. Flash's own
+repeat swings table cells 53 vs 126 (tuning). The table gap comes mostly from three pages (Dutt p. 314,
+Naoroji p. 501, Watters p. 15). Spelling note vs a plain Flash repeat: accents 49->34 and 47->36, table cells
+9->22 (held-out). Tables in §6.2 and §6.4 were measured on the older scorer. Full table in `DECISIONS.md` D16.
+
 ---
 
 ## 7. Open questions and next experiments
 
 1. A person checks the fragile answer keys first (Dutt p. 314, Buchanan p. 21, Elliot V p. 305), then the
    pages where Hydrogen and Flash disagree most.
-2. Tables: no lever helped. Candidates: numeric-cell-only metric; row-by-row reading; a person checking totals
-   in the proofing site. Measure before adopting.
+2. Tables: no lever helped. Hydrogen now leads on the corrected scorer but on three pages; confirm on ~20 table
+   pages from the table-heavy books (both readers, under $2) before changing the `tables` profile.
 3. A zoomed re-read limited to non-Latin blocks (both crop levers helped those pages) — test alone, confirm on
    held-out.
 4. Hydrogen at thinking "medium" (only low and high were tried).
@@ -193,3 +208,4 @@ most 33% of Hydrogen's word errors; the rest are errors both make.
 ## 8. Change log
 - 2026-11-13: created from the day's work (E1–E4); comparison rules and their reasons recorded.
 - 2026-11-13: E4 winners adopted (D15): reader profiles, spelling note for Flash prose pages, rare-character flag; held-out wins are guarded by `tests/test_exam.py`.
+- 2026-11-13: D16: outside review triaged; scorer rules added (§3) with reasons; layout-neutral keys; prompt leak guard; re-scored results (§6.5).
