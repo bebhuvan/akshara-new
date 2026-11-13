@@ -533,3 +533,23 @@ $0.15 a page; it was not in the estimate. It also accepts a re-reading when the 
 which leans toward arithmetic reconciliation; to be reviewed before it runs on more books.
 
 **Next for Naoroji-type books:** a prompt line or a review flag for raised decimal points, measured first.
+
+## D22 — Table adjudicator off by default (2026-11-13)
+
+**Decided (Bhuvanesh asked for the review):** Stage 2.5, the table adjudicator, no longer runs unless a book
+sets `dual_witness_on_tables = true`. The default is false in the code and both collections.
+
+**Why (code and the two re-reads, D21):** on pages where table totals do not add up, it told gemini-4-argon
+which totals failed, re-read the whole page, and kept the re-read whenever no more totals failed than
+before, ties included. That chooses digits by arithmetic, which the fidelity rules forbid. What it did:
+Dutt p. 310, six figures changed by 3<->8 swaps on a poor scan, accepted because mismatches fell 16 -> 8;
+Naoroji p. 40, every printed raised decimal point `33·6` normalised to `33.6`, accepted because sums did not
+get worse; Dutt p. 316, `22,300` -> `22,800` and `125,360` -> `125,860`, which the printed totals contradict,
+also accepted. It replaced prose as well as tables, cost about $0.15 a page against a $0.025 reservation
+(so cost ceilings overshot), and never triggered on the exam (E3), so no measured benefit exists.
+
+**Kept:** the blind totals strip (re-reads total rows alone at 450 DPI and only flags disagreements), and the
+table-total validator, which leaves mismatches as review items for a person with the scan.
+
+**Rejected:** keeping it with a stricter acceptance rule. Any acceptance rule based on totals agreeing has
+the same flaw, and there is no evidence the stage helps.
