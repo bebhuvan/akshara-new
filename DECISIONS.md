@@ -421,3 +421,31 @@ proofing). Set aside, unapplied, until he decides; the code keeps the earlier ru
 **Rejected:** rewriting answer keys toward any one reader's layout; settling contested glyphs by
 arithmetic or by the book's other spellings; a hand-written list of banned words for the prompt test (it
 would only catch leaks already found).
+
+## D17 — Two-person "verified"; tables stay on Flash; first Hydrogen batch re-read (2026-11-13)
+
+**Decided (Bhuvanesh: "whatever you recommend" on the two-person rule; paid steps approved, $3.22 spent):**
+- A page is `verified` only when a second, different named person signs off on the same scan and the same
+  page text, from a separate proposal file; a single sign-off records `p1_proofed`; generic handles
+  (`community`, `bot`, ...) cannot sign off; CI checks committed ledgers and proposals for this. This makes
+  the label say exactly what "verified by two people" already promised. No committed ledger had a human
+  sign-off, so nothing was downgraded.
+- **Tables stay on Flash** (D15 unchanged). On 20 table pages from four table-heavy books, outside the exam
+  ($1.74), the readers agreed on 92% of 1,930 cells. Checked on the scans: figures misread Flash 2,
+  Hydrogen 10 (9 on one low-resolution Dutt scan, reading 8 where the printed totals need 3); figures on the
+  wrong row Flash 10 (section heads merged), Hydrogen 2. Hydrogen's exam lead on tables (D16) does not
+  carry over enough to justify 2.7x the cost. Record: `benchmarks/table_check/`.
+- **Mughal Administration keeps its Flash edition.** The first real Hydrogen batch re-read ($1.48, 88 pages,
+  no failures) differs from Flash in accents on only 6 words (Hydrogen dropped 4 printed marks). The batch
+  path works end to end. It exposed one bug, now fixed with a test: Hydrogen wraps footnote labels in
+  quotes or `<sup>`, which broke callout links (`normalize.py`).
+
+**Why:** the exam pages were chosen for being hard; on ordinary pages of these books the cheaper reader is
+as good. Hydrogen's measured advantage is on densely accented and non-Latin pages (Palas, Periplus kind).
+
+**Rejected:** switching `tables` to Hydrogen; re-reading Mughal Administration into the library; deciding
+contested 3/8 glyphs by arithmetic in an edition (arithmetic was used only to judge which reading matches
+the print).
+
+**Open:** whether the `transliteration` threshold (0.5% marked words) is too low. Mughal (0.6%) gained
+nothing; the next test is a Hydrogen re-read of a heavily accented book against its Flash edition.

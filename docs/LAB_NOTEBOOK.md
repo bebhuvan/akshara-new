@@ -8,6 +8,18 @@
 
 ---
 
+## 2026-11-13 — First real Hydrogen batch re-read: Mughal Administration (`$1.48`, approved)
+- **Question**: does the batch path work end to end with Hydrogen, and does Hydrogen improve a lightly accented book (0.6% marked words, profile `transliteration`)?
+- **Run**: `workspace/experiments/mughal-administration/g4-hydrogen-batch-v1` (experiment; preview build only, library untouched). 88 pages read, 4 blank, 0 failed, 641 s; $1.45 pages + $0.03 continuation checks (Flash live read of the book: $0.56).
+- **Result**: vs the Flash run, only 6 words differ in accents (Hydrogen dropped 4 printed marks, e.g. `jotedār`, `rākumat`; added 1). The other 364 word differences are mostly line-end hyphen joins and apostrophe style. Bug found: Hydrogen wraps footnote labels as `"*"` or `<sup>*</sup>`, breaking 3 callout links; fixed in `normalize.py` (preview review items 4 -> 1, rubric 90.8 -> 99.8).
+- **Decision**: keep the Flash edition of this book; the batch path is sound. D17.
+
+## 2026-11-13 — Table check on real books, Flash vs Hydrogen (`$1.74`, approved)
+- **Question**: does Hydrogen's table lead on the exam (D16) hold on table pages from the table-heavy books?
+- **Setup**: 20 table pages (Naoroji 8, Akbar to Aurangzeb 6, Dutt *Famines* 4, Opium 2; no exam page or neighbour), chosen by `benchmarks/table_check/select_pages.py`; both readers, primary read only, exam settings (`read_pages.py`). Flash $0.46, Hydrogen $1.28.
+- **Result**: 1,930 aligned cells, 92% identical. Every figure disagreement checked on the scan (`benchmarks/table_check/adjudication.json`): figures misread Flash 2, Hydrogen 10 (9 of them on one low-resolution Dutt scan, reading 8 where the printed totals need 3); figures on the wrong row Flash 10 (section heads merged, as on exam Dutt p. 314), Hydrogen 2.
+- **Decision**: no reason to pay 2.7x for tables; the `tables` profile stays on Flash (D17). Hydrogen's 3->8 habit on poor scans is a new caution for Dutt-like scans.
+
 ## 2026-11-13 — Quality levers on the exam (`$10.01`, approved)
 - **Question**: Which levers raise quality on hard pages, beyond noise? Tuned on 27 pages, winners confirmed on 27 held-out pages (`DECISIONS.md` D10, D12).
 - **Noise**: a plain Flash repeat moves character errors 1,485->1,962 and table cells 136->240, but diacritic errors only 54->57. Judge by diacritics and italics.

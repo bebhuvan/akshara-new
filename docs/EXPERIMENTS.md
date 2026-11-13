@@ -132,6 +132,8 @@ uv run python benchmarks/exam/levers/reread.py LEVER --set tuning --cap-usd N
 | E2 | 11-13 | How do five readers compare on the exam? | $4.54 | Hydrogen best; Flash close; Qwen/DeepSeek unfit as text sources | D9 |
 | E3 | 11-13 | What do the existing pipeline stages add? | $0 | Almost nothing automatic; careful re-reading against scans is what helped | D11 |
 | E4 | 11-13 | Which quality levers help beyond noise? | $10.01 | Hydrogen; book spelling note for Flash on prose; rare-character flag | D12 |
+| E5 | 11-13 | Does Hydrogen's table lead hold on 20 real table pages? | $1.74 | No: Flash misread 2 figures, Hydrogen 10 (mostly 3 read as 8 on a poor scan) | D17 |
+| E6 | 11-13 | First Hydrogen batch re-read of a whole book (Mughal Administration) | $1.48 | Path works; only 6 accent differences from Flash; footnote-label bug fixed | D17 |
 
 ---
 
@@ -193,8 +195,8 @@ Naoroji p. 501, Watters p. 15). Spelling note vs a plain Flash repeat: accents 4
 
 1. A person checks the fragile answer keys first (Dutt p. 314, Buchanan p. 21, Elliot V p. 305), then the
    pages where Hydrogen and Flash disagree most.
-2. Tables: no lever helped. Hydrogen now leads on the corrected scorer but on three pages; confirm on ~20 table
-   pages from the table-heavy books (both readers, under $2) before changing the `tables` profile.
+2. Tables: no lever helped. Hydrogen leads on the exam but not on 20 real table pages (E5); Flash's remaining
+   weakness is merging section-head rows into data rows. Next: a prompt or check aimed at that, measured.
 3. A zoomed re-read limited to non-Latin blocks (both crop levers helped those pages) — test alone, confirm on
    held-out.
 4. Hydrogen at thinking "medium" (only low and high were tried).
@@ -209,3 +211,4 @@ Naoroji p. 501, Watters p. 15). Spelling note vs a plain Flash repeat: accents 4
 - 2026-11-13: created from the day's work (E1–E4); comparison rules and their reasons recorded.
 - 2026-11-13: E4 winners adopted (D15): reader profiles, spelling note for Flash prose pages, rare-character flag; held-out wins are guarded by `tests/test_exam.py`.
 - 2026-11-13: D16: outside review triaged; scorer rules added (§3) with reasons; layout-neutral keys; prompt leak guard; re-scored results (§6.5).
+- 2026-11-13: E5 (table check) and E6 (Mughal Hydrogen batch re-read) recorded; D17.
