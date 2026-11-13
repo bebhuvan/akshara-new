@@ -3,7 +3,7 @@
 Covers:
 1. Core tag stripping (`strip_footnote_callouts_plain`: `4,520<sup>1</sup>` vs `<sup>1</sup>/<sub>16</sub>`)
    and corpus line-wrap dehyphenation (`Brāhmaṇi-\\ncal` -> `Brāhmaṇical`).
-2. 4-tier provenance hierarchy (`blocked` < `community` < `scan_audited` < `source_certified`),
+2. 4-tier provenance hierarchy (`blocked` < `community` < `machine_checked` < `source_certified`),
    automated handle classification, and two-person P1!=P2 self-promotion rejection.
 3. Validator blind-spot closures: `U+FFFD`/PUA/C1 encoding corruption, cross-script homoglyphs
    (`Tippoо` Cyrillic `о`), `ṁ`-vs-`ḿ` anusvara outlier drift, lowered `witness_alpha` (`>=250`)
@@ -47,7 +47,6 @@ from akshara.extraction.pipeline import _effective_page_png
 from akshara.maintenance import garbage_collect_workspace
 from akshara.proofing import (
     build_static_proofing_site,
-    is_automated_reviewer,
     is_human_verified_record,
     load_proof_ledger,
     record_page_proof,
@@ -113,11 +112,7 @@ def test_four_tier_provenance_and_two_person_self_promotion_guard(tmp_path: Path
     repo = _setup_mini_repo(tmp_path)
     cfg = BookConfig(book_id="tier-test", title="Tier Governance", authors=["Test"], collection="general-heritage")
     cfg.save(paths=repo)
-
-    assert is_automated_reviewer("p2:diplomatic-scan-audit") is True
-    assert is_automated_reviewer("forensic-scan-audit") is True
-    assert is_automated_reviewer("gemini-3.8-flash") is True
-    assert is_automated_reviewer("ananya_sharma") is False
+    att = {"channel": "community_proposal", "proposal_sha256": "c" * 64, "proposal_file": "p.json"}
 
     blk = [_mk_block("p0001-b001", 1, 1, "body", "Clean archival text.")]
     # P1 signoff by human reviewer A
@@ -128,6 +123,7 @@ def test_four_tier_provenance_and_two_person_self_promotion_guard(tmp_path: Path
         page_blocks=blk,
         reviewer="ananya_sharma",
         status="p1_proofed",
+        attestation=att,
         paths=repo,
     )
     # Same reviewer A tries to promote to verified -> stays p1_proofed!
@@ -138,6 +134,7 @@ def test_four_tier_provenance_and_two_person_self_promotion_guard(tmp_path: Path
         page_blocks=blk,
         reviewer="Ananya_Sharma",
         status="verified",
+        attestation=att,
         paths=repo,
     )
     ledger = load_proof_ledger("tier-test", paths=repo)
@@ -151,6 +148,7 @@ def test_four_tier_provenance_and_two_person_self_promotion_guard(tmp_path: Path
         page_blocks=blk,
         reviewer="rahul_verma",
         status="verified",
+        attestation=att,
         paths=repo,
     )
     ledger2 = load_proof_ledger("tier-test", paths=repo)
@@ -161,22 +159,6 @@ def test_four_tier_provenance_and_two_person_self_promotion_guard(tmp_path: Path
     pages = [{"page_number": 1, "status": "extracted", "source_page_sha256": "a" * 64}]
     readiness_human = evaluate_edition_readiness(pages, [], blocks=blk, proof_ledger=ledger2)
     assert readiness_human["eligible_tier"] == "source_certified"
-
-    # Automated ledger handle earns scan_audited, NEVER source_certified
-    auto_ledger = {
-        "version": "proof-ledger-v2",
-        "book_id": "tier-test",
-        "pages": {
-            "1": {
-                **ledger2["pages"]["1"],
-                "reviewer": "p2:diplomatic-scan-audit",
-                "p1_reviewer": "p1:gemini-3.8-flash",
-            }
-        },
-    }
-    readiness_auto = evaluate_edition_readiness(pages, [], blocks=blk, proof_ledger=auto_ledger)
-    assert readiness_auto["eligible_tier"] == "scan_audited"
-    assert readiness_auto["source_certified_ready"] is False
 
 
 def test_validator_blind_spots_homoglyphs_anusvara_omission_and_overlong_heading():

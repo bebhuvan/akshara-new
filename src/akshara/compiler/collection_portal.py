@@ -206,7 +206,7 @@ def build_collection_portal(
         readiness = q_sum.get("readiness") or {}
         extracted_pages = int(readiness.get("extracted_page_count") or meta.get("page_count") or 0)
         verified_pages = int(readiness.get("human_verified_page_count") or 0)
-        scan_audited_pages = int(readiness.get("scan_audited_page_count") or verified_pages)
+        machine_checked_pages = int(readiness.get("reread_page_count") or 0)
         open_hotspots = int(readiness.get("open_hotspots") or 0)
         page_count = int(meta.get("page_count") or extracted_pages)
 
@@ -306,7 +306,7 @@ def build_collection_portal(
                         all_unified_tidy.append(enriched)
                         if tier == "source_certified":
                             certified_unified_tidy.append(enriched)
-                        if tier in {"source_certified", "scan_audited"}:
+                        if tier in {"source_certified", "machine_checked"}:
                             verified_unified_tidy.append(enriched)
                 book_tidy_obs += obs_cnt
 
@@ -375,7 +375,7 @@ def build_collection_portal(
                 "page_count": page_count,
                 "extracted_pages": extracted_pages,
                 "verified_pages": verified_pages,
-                "scan_audited_pages": scan_audited_pages,
+                "machine_checked_pages": machine_checked_pages,
                 "open_hotspots": open_hotspots,
                 "section_count": len(ast_doc.get("sections") or []),
                 "table_count": book_table_count,
@@ -395,8 +395,8 @@ def build_collection_portal(
             }
         )
 
-    _tier_rank = {"source_certified": 0, "scan_audited": 1, "community": 2, "blocked": 3}
-    # Sort books: Source-Certified first, Scan-Audited second, then rubric score descending, then year ascending
+    _tier_rank = {"source_certified": 0, "machine_checked": 1, "community": 2, "blocked": 3}
+    # Sort books: Source-Certified first, Machine-Checked second, then rubric score descending, then year ascending
     books_payload.sort(
         key=lambda b: (
             _tier_rank.get(str(b["edition_tier"]), 2),
@@ -438,7 +438,7 @@ def build_collection_portal(
                 },
                 {
                     "name": "verified-tidy-observations",
-                    "title": f"{coll_title} — Verified Tidy Observations (Source-Certified + Scan-Audited)",
+                    "title": f"{coll_title} — Verified Tidy Observations (Source-Certified + Machine-Checked)",
                     "path": "verified_observations.tidy.csv",
                     "profile": "tabular-data-resource",
                     "row_count": len(verified_unified_tidy),
@@ -466,15 +466,15 @@ def build_collection_portal(
         "stats": {
             "book_count": len(books_payload),
             "source_certified_count": sum(1 for b in books_payload if b["edition_tier"] == "source_certified"),
-            "scan_audited_count": sum(1 for b in books_payload if b["edition_tier"] == "scan_audited"),
+            "machine_checked_count": sum(1 for b in books_payload if b["edition_tier"] == "machine_checked"),
             "community_count": sum(1 for b in books_payload if b["edition_tier"] == "community"),
             "blocked_count": sum(1 for b in books_payload if b["edition_tier"] == "blocked"),
             "total_pages": sum(int(b["page_count"]) for b in books_payload),
             "verified_pages": sum(int(b["verified_pages"]) for b in books_payload),
-            "scan_audited_pages": sum(int(b.get("scan_audited_pages") or 0) for b in books_payload),
+            "machine_checked_pages": sum(int(b.get("machine_checked_pages") or 0) for b in books_payload),
             "total_tables": len(tables_atlas),
             "certified_tables": sum(1 for t in tables_atlas if t["edition_tier"] == "source_certified"),
-            "scan_audited_tables": sum(1 for t in tables_atlas if t["edition_tier"] == "scan_audited"),
+            "machine_checked_tables": sum(1 for t in tables_atlas if t["edition_tier"] == "machine_checked"),
             "total_tidy_observations": len(all_unified_tidy),
             "certified_tidy_observations": len(certified_unified_tidy),
             "verified_tidy_observations": len(verified_unified_tidy),
@@ -520,12 +520,12 @@ def _write_unified_csv(out_path: Path, rows: list[dict[str, Any]]) -> None:
 def _build_master_catalog_payload(collections: list[dict[str, Any]]) -> dict[str, Any]:
     total_books = sum(int(c["stats"]["book_count"]) for c in collections)
     certified_books = sum(int(c["stats"]["source_certified_count"]) for c in collections)
-    scan_audited_books = sum(int(c["stats"].get("scan_audited_count") or 0) for c in collections)
+    machine_checked_books = sum(int(c["stats"].get("machine_checked_count") or 0) for c in collections)
     community_books = sum(int(c["stats"].get("community_count") or 0) for c in collections)
     blocked_books = sum(int(c["stats"].get("blocked_count") or 0) for c in collections)
     total_pages = sum(int(c["stats"]["total_pages"]) for c in collections)
     verified_pages = sum(int(c["stats"]["verified_pages"]) for c in collections)
-    scan_audited_pages = sum(int(c["stats"].get("scan_audited_pages") or 0) for c in collections)
+    machine_checked_pages = sum(int(c["stats"].get("machine_checked_pages") or 0) for c in collections)
     total_tables = sum(int(c["stats"]["total_tables"]) for c in collections)
     total_tidy = sum(int(c["stats"]["total_tidy_observations"]) for c in collections)
     certified_tidy = sum(int(c["stats"]["certified_tidy_observations"]) for c in collections)
@@ -536,7 +536,7 @@ def _build_master_catalog_payload(collections: list[dict[str, Any]]) -> dict[str
         c_slug = c["slug"]
         c_title = c["title"]
         for b in c.get("books") or []:
-            if b.get("edition_tier") in {"source_certified", "scan_audited"}:
+            if b.get("edition_tier") in {"source_certified", "machine_checked"}:
                 copy_b = dict(b)
                 copy_b["collection_slug"] = c_slug
                 copy_b["collection_title"] = c_title
@@ -555,12 +555,12 @@ def _build_master_catalog_payload(collections: list[dict[str, Any]]) -> dict[str
             "collection_count": len(collections),
             "book_count": total_books,
             "source_certified_count": certified_books,
-            "scan_audited_count": scan_audited_books,
+            "machine_checked_count": machine_checked_books,
             "community_count": community_books,
             "blocked_count": blocked_books,
             "total_pages": total_pages,
             "verified_pages": verified_pages,
-            "scan_audited_pages": scan_audited_pages,
+            "machine_checked_pages": machine_checked_pages,
             "total_tables": total_tables,
             "total_tidy_observations": total_tidy,
             "certified_tidy_observations": certified_tidy,
@@ -583,8 +583,8 @@ def _build_master_catalog_payload(collections: list[dict[str, Any]]) -> dict[str
 def _tier_badge_info(tier: str, rubric_score: float) -> tuple[str, str]:
     if tier == "source_certified":
         return "tier-certified", f"Source-Certified · {rubric_score:.0f}/100"
-    if tier == "scan_audited":
-        return "tier-audited", f"Scan-Audited · {rubric_score:.0f}/100"
+    if tier == "machine_checked":
+        return "tier-audited", f"Machine-Checked · {rubric_score:.0f}/100"
     if tier == "blocked":
         return "tier-blocked", f"Blocked Draft · {rubric_score:.0f}/100"
     return "tier-community", f"Community Edition · {rubric_score:.0f}/100"
@@ -602,22 +602,22 @@ def _render_master_library_html(master: dict[str, Any]) -> str:
             else ""
         )
         cert_n = int(st.get("source_certified_count") or 0)
-        aud_n = int(st.get("scan_audited_count") or 0)
+        aud_n = int(st.get("machine_checked_count") or 0)
         meta_tier_str = (
             f"{cert_n} SOURCE-CERTIFIED"
             if cert_n > 0 and aud_n == 0
             else (
-                f"{cert_n} CERTIFIED · {aud_n} SCAN-AUDITED"
+                f"{cert_n} CERTIFIED · {aud_n} MACHINE-CHECKED"
                 if cert_n > 0 and aud_n > 0
-                else f"{aud_n} SCAN-AUDITED"
+                else f"{aud_n} MACHINE-CHECKED"
             )
         )
         ver_p = int(st.get("verified_pages") or 0)
-        aud_p = int(st.get("scan_audited_pages") or 0)
+        aud_p = int(st.get("machine_checked_pages") or 0)
         page_metric = (
             f'<span><strong>{ver_p:,}</strong> human-verified pages</span>'
             if ver_p > 0
-            else f'<span><strong>{aud_p:,}</strong> scan-audited pages</span>'
+            else f'<span><strong>{aud_p:,}</strong> pages re-read</span>'
         )
         coll_cards.append(
             f"""<article class="collection-dossier">
@@ -678,14 +678,14 @@ def _render_master_library_html(master: dict[str, Any]) -> str:
         )
 
     cert_total = int(totals.get("source_certified_count") or 0)
-    aud_total = int(totals.get("scan_audited_count") or 0)
+    aud_total = int(totals.get("machine_checked_count") or 0)
     canon_metric = (
         f'<div class="metric"><span class="metric-val">{cert_total}</span><span class="metric-lbl">Source-Certified</span></div>'
         if cert_total > 0 and aud_total == 0
         else (
-            f'<div class="metric"><span class="metric-val">{aud_total}</span><span class="metric-lbl">Scan-Audited (100/100)</span></div>'
+            f'<div class="metric"><span class="metric-val">{aud_total}</span><span class="metric-lbl">Machine-Checked</span></div>'
             if cert_total == 0
-            else f'<div class="metric"><span class="metric-val">{cert_total} / {aud_total}</span><span class="metric-lbl">Certified / Scan-Audited</span></div>'
+            else f'<div class="metric"><span class="metric-val">{cert_total} / {aud_total}</span><span class="metric-lbl">Certified / Machine-Checked</span></div>'
         )
     )
 
@@ -738,7 +738,7 @@ def _render_master_library_html(master: dict[str, Any]) -> str:
     </section>
 
     <section class="portal-section" aria-labelledby="certified-heading">
-      <h2 id="certified-heading" class="ledger-heading">Reference Canon (Source-Certified &amp; Scan-Audited Editions)</h2>
+      <h2 id="certified-heading" class="ledger-heading">Reference Canon (Source-Certified &amp; Machine-Checked Editions)</h2>
       <div class="books-ledger">
         {"".join(featured_rows) if featured_rows else "<p class='empty-note'>No Reference Canon editions compiled yet.</p>"}
       </div>
@@ -790,12 +790,12 @@ def _render_collection_portal_html(
             else ""
         )
         ver_cnt = int(b.get("verified_pages") or 0)
-        aud_cnt = int(b.get("scan_audited_pages") or 0)
+        aud_cnt = int(b.get("machine_checked_pages") or 0)
         leaf_status_str = (
             f"{ver_cnt}/{b['extracted_pages']} human-verified"
             if ver_cnt > 0
             else (
-                f"{aud_cnt}/{b['extracted_pages']} scan-audited"
+                f"{aud_cnt}/{b['extracted_pages']} pages re-read (machine)"
                 if aud_cnt > 0
                 else f"0/{b['extracted_pages']} verified"
             )
@@ -805,7 +805,7 @@ def _render_collection_portal_html(
             if b_tier == "source_certified"
             else (
                 "Human Sign-Off"
-                if b_tier == "scan_audited" and int(b.get("open_hotspots") or 0) == 0
+                if b_tier == "machine_checked" and int(b.get("open_hotspots") or 0) == 0
                 else f"Help Proofread ({b['open_hotspots']} hotspots)"
             )
         )
@@ -867,22 +867,22 @@ def _render_collection_portal_html(
     embedded_sections_json = json.dumps(sections_index, ensure_ascii=False).replace("</", "<\\/")
 
     cert_coll = int(st.get("source_certified_count") or 0)
-    aud_coll = int(st.get("scan_audited_count") or 0)
+    aud_coll = int(st.get("machine_checked_count") or 0)
     coll_tier_metric = (
         f'<div class="metric"><span class="metric-val">{cert_coll}</span><span class="metric-lbl">Source-Certified</span></div>'
         if cert_coll > 0 and aud_coll == 0
         else (
-            f'<div class="metric"><span class="metric-val">{aud_coll}</span><span class="metric-lbl">Scan-Audited</span></div>'
+            f'<div class="metric"><span class="metric-val">{aud_coll}</span><span class="metric-lbl">Machine-Checked</span></div>'
             if cert_coll == 0
-            else f'<div class="metric"><span class="metric-val">{cert_coll} / {aud_coll}</span><span class="metric-lbl">Certified / Scan-Audited</span></div>'
+            else f'<div class="metric"><span class="metric-val">{cert_coll} / {aud_coll}</span><span class="metric-lbl">Certified / Machine-Checked</span></div>'
         )
     )
     ver_p_coll = int(st.get("verified_pages") or 0)
-    aud_p_coll = int(st.get("scan_audited_pages") or 0)
+    aud_p_coll = int(st.get("machine_checked_pages") or 0)
     pages_metric_coll = (
         f'<div class="metric"><span class="metric-val">{ver_p_coll:,}/{st["total_pages"]:,}</span><span class="metric-lbl">Human-Verified Pages</span></div>'
         if ver_p_coll > 0
-        else f'<div class="metric"><span class="metric-val">{aud_p_coll:,}/{st["total_pages"]:,}</span><span class="metric-lbl">Scan-Audited Pages</span></div>'
+        else f'<div class="metric"><span class="metric-val">{aud_p_coll:,}/{st["total_pages"]:,}</span><span class="metric-lbl">Pages Re-read</span></div>'
     )
 
     return f"""<!DOCTYPE html>
@@ -938,7 +938,7 @@ def _render_collection_portal_html(
         <select id="book-tier" class="filter-select" aria-label="Filter by Edition Tier">
           <option value="">All Tiers ({st["book_count"]})</option>
           <option value="source_certified">Source-Certified ({st["source_certified_count"]})</option>
-          <option value="scan_audited">Scan-Audited ({st["scan_audited_count"]})</option>
+          <option value="machine_checked">Machine-Checked ({st["machine_checked_count"]})</option>
           <option value="community">Community · Needs Proofing ({st["community_count"]})</option>
         </select>
         <select id="book-subject" class="filter-select" aria-label="Filter by Subject">
@@ -963,7 +963,7 @@ def _render_collection_portal_html(
         <select id="table-tier" class="filter-select" aria-label="Filter Tables by Edition Tier">
           <option value="">All Editions ({st["total_tables"]} tables)</option>
           <option value="source_certified">Source-Certified ({st["certified_tables"]} tables)</option>
-          <option value="scan_audited">Scan-Audited ({st["scan_audited_tables"]} tables)</option>
+          <option value="machine_checked">Machine-Checked ({st["machine_checked_tables"]} tables)</option>
         </select>
         <select id="table-unit" class="filter-select" aria-label="Filter Tables by Unit">
           <option value="">All Units</option>
@@ -999,7 +999,7 @@ def _render_collection_portal_html(
         <select id="chapter-tier" class="filter-select" aria-label="Filter Chapters by Edition Tier">
           <option value="">All Editions</option>
           <option value="source_certified">Source-Certified Only</option>
-          <option value="scan_audited">Scan-Audited Only</option>
+          <option value="machine_checked">Machine-Checked Only</option>
         </select>
       </div>
       <p id="chapter-count-status" class="results-status"></p>
@@ -1560,8 +1560,8 @@ PORTAL_JS = """(() => {
     tBody.innerHTML = filtered.slice(0, 350).map((t) => {
       const badge = t.edition_tier === 'source_certified'
         ? '<span class="tier-tag tier-certified">Certified</span>'
-        : (t.edition_tier === 'scan_audited'
-          ? '<span class="tier-tag tier-audited">Scan-Audited</span>'
+        : (t.edition_tier === 'machine_checked'
+          ? '<span class="tier-tag tier-audited">Machine-Checked</span>'
           : (t.edition_tier === 'blocked'
             ? '<span class="tier-tag tier-blocked">Blocked</span>'
             : '<span class="tier-tag tier-community">Community</span>'));

@@ -37,7 +37,7 @@ def run_all_validators(
     blind_totals_findings: list[dict[str, Any]] | None = None,
     proof_ledger: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    from akshara.proofing.corrections import compute_page_text_sha256
+    from akshara.proofing.corrections import compute_page_text_sha256, is_human_verified_record, is_reread_record
     from akshara.validation.apparatus_and_integrity import (
         evaluate_edition_readiness,
         validate_apparatus_and_integrity,
@@ -53,9 +53,11 @@ def run_all_validators(
     items.extend(validate_scripts_and_orthography(blocks, declared_scripts=declared_scripts))
     items.extend(validate_apparatus_and_integrity(pages, blocks))
 
-    # When a page has a hash-matched `verified` proof sign-off, `orthographic_diacritic_drift`
-    # has already been checked against the scan and confirmed as an authentic compositor spelling
-    # variant under Rule 4 (never force editors to falsify printed spelling to clear review gates).
+    # A drift/arithmetic flag is downgraded only where someone actually looked: on pages a person
+    # signed off (hash-matched), or on the exact blocks a recorded machine re-read confirmed as
+    # printed. Preserves authentic compositor spellings and sums under Rule 4.
+    run_id = envelope.get("run_id")
+    confirmed_blocks: set[str] = set()
     if proof_ledger and (proof_ledger.get("pages") or {}):
         ledger_pages = proof_ledger.get("pages") or {}
         by_p: dict[int, list[dict[str, Any]]] = {}
@@ -65,17 +67,20 @@ def run_all_validators(
         for p in pages:
             pnum = int(p["page_number"])
             rec = ledger_pages.get(str(pnum))
+            if not rec or rec.get("source_page_sha256") != p.get("source_page_sha256"):
+                continue
             if (
-                rec
-                and rec.get("status") == "verified"
-                and rec.get("source_page_sha256") == p.get("source_page_sha256")
+                is_human_verified_record(rec)
                 and rec.get("page_text_sha256") == compute_page_text_sha256(by_p.get(pnum, []))
             ):
                 verified_set.add(pnum)
-        if verified_set:
+            elif rec.get("signoff_method") == "machine_reread" and is_reread_record(rec, run_id=run_id):
+                confirmed_blocks.update((rec.get("evidence") or {}).get("confirmed_block_ids") or [])
+        if verified_set or confirmed_blocks:
             upgraded_verified: list[ReviewItem] = []
             for it in items:
-                if it.page_number in verified_set and it.category == "orthographic_diacritic_drift":
+                looked_at = it.page_number in verified_set or (it.block_id is not None and it.block_id in confirmed_blocks)
+                if looked_at and it.category == "orthographic_diacritic_drift":
                     upgraded_verified.append(
                         ReviewItem(
                             page_number=it.page_number,
@@ -87,7 +92,7 @@ def run_all_validators(
                             block_id=it.block_id,
                         )
                     )
-                elif it.page_number in verified_set and it.category == "table_total_mismatch":
+                elif looked_at and it.category == "table_total_mismatch":
                     upgraded_verified.append(
                         ReviewItem(
                             page_number=it.page_number,
@@ -104,7 +109,7 @@ def run_all_validators(
             items = upgraded_verified
 
     items.sort(key=lambda it: ({"critical": 0, "review": 1, "informational": 2}.get(it.severity, 3), it.page_number, it.block_id or ""))
-    readiness = evaluate_edition_readiness(pages, items, blocks=blocks, proof_ledger=proof_ledger)
+    readiness = evaluate_edition_readiness(pages, items, blocks=blocks, proof_ledger=proof_ledger, run_id=run_id)
     return {
         "version": "review-queue-v2",
         "book_id": envelope.get("book_id"),

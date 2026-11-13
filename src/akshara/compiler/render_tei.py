@@ -6,7 +6,7 @@ and downstream conversion (`pandoc book.tei.xml -o book.docx`).
 
 Preserves:
 - `<teiHeader>` bibliographic metadata, Internet Archive witness ID, CC0-1.0 public-domain license,
-  and 4-tier provenance counts (`extracted`, `scan_audited`, `human_verified`)
+  and 4-tier provenance counts (`extracted`, `machine_checked`, `human_verified`)
 - Monotonic `<pb xml:id="page-N" n="folio" edRef="#scan-leaf-N"/>` facsimile milestones
 - Diplomatic inline typography (`<hi rend="italic|bold|smallcaps|sup|sub">`, `<unclear>`)
 - Bidirectional apparatus (`<ref type="noteref" target="#...">` + `<note xml:id="..." place="foot">`)
@@ -107,7 +107,7 @@ def _build_tei_header(
     )
 
     ext_cnt = int(readiness.get("extracted_page_count") or 0)
-    scan_cnt = int(readiness.get("scan_audited_page_count") or 0)
+    scan_cnt = int(readiness.get("reread_page_count") or 0)
     hum_cnt = int(readiness.get("human_verified_page_count") or 0)
     tier_label = edition_tier.replace("_", " ").title()
 
@@ -142,7 +142,7 @@ def _build_tei_header(
         <edition n="{html.escape(edition_tier)}">Akshara {html.escape(tier_label)} Edition</edition>
         <respStmt>
           <resp>Provenance accounting</resp>
-          <name>{ext_cnt} extracted leaves · {scan_cnt} scan-audited · {hum_cnt} two-round human-verified</name>
+          <name>{ext_cnt} extracted leaves · {scan_cnt} re-read against the scan · {hum_cnt} verified by two people</name>
         </respStmt>
       </editionStmt>
       <publicationStmt>

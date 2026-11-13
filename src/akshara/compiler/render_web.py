@@ -27,8 +27,8 @@ FNFOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FNFOLIO:(\d+):(.*?)\]\]")
 def _tier_badge_label(tier: str) -> str:
     if tier == "source_certified":
         return "Source-Certified Edition"
-    if tier == "scan_audited":
-        return "Scan-Audited Edition"
+    if tier == "machine_checked":
+        return "Machine-Checked Edition"
     if tier == "blocked":
         return "Blocked Draft · Verification Pending"
     return "Community Edition · Open for Proofing"
@@ -363,13 +363,13 @@ def _render_book_landing_html(
             f'<div class="metric"><span class="metric-val">{len(ast_doc["tables_index"])}</span>'
             f'<span class="metric-lbl">Statistical Tables (CSV Exported)</span></div>'
         )
-    scan_audited_cnt = int(qs.get("scan_audited_page_count") or 0)
+    machine_checked_cnt = int(qs.get("reread_page_count") or 0)
     human_ver_cnt = int(qs.get("human_verified_page_count") or 0)
     ext_cnt = int(qs.get("extracted_page_count") or 0)
-    if human_ver_cnt == 0 and scan_audited_cnt > 0:
+    if human_ver_cnt == 0 and machine_checked_cnt > 0:
         ver_metric = (
-            f'<div class="metric"><span class="metric-val">{scan_audited_cnt}/{ext_cnt}</span>'
-            f'<span class="metric-lbl">Scan-Audited Pages (0/{ext_cnt} Human)</span></div>'
+            f'<div class="metric"><span class="metric-val">{machine_checked_cnt}/{ext_cnt}</span>'
+            f'<span class="metric-lbl">Pages Re-read (0/{ext_cnt} by a person)</span></div>'
         )
     else:
         ver_metric = (
@@ -416,7 +416,7 @@ def _render_book_landing_html(
   <header class="masthead">
     <div class="masthead-brand"><a href="../../../index.html">AKSHARA</a> · <a href="../../index.html">{html.escape(str(meta.get('collection_title') or '').upper())}</a></div>
     <nav class="masthead-actions">
-      <span class="edition-pill">{html.escape(tier_badge)}</span>
+      <span class="edition-pill" title="{html.escape(str(qs.get('provenance_statement') or ''))}">{html.escape(tier_badge)}</span>
       <button type="button" class="ghost-action js-open-book-search" aria-label="Search inside this book">Search [Ctrl+K]</button>
       <a class="ghost-action" href="{html.escape(proof_base_url)}">Inspect Scans &amp; Proofread</a>
     </nav>
@@ -438,6 +438,7 @@ def _render_book_landing_html(
         {ver_metric}
         {tables_stat}
       </div>
+      <p class="provenance-statement">{html.escape(str(qs.get('provenance_statement') or ''))}</p>
       <div class="download-shelf" aria-labelledby="download-shelf-heading">
         <h2 id="download-shelf-heading" class="ledger-heading">Download &amp; Reuse This Edition (CC0 Public Domain)</h2>
         <div class="shelf-grid">

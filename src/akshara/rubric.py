@@ -391,16 +391,16 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
     total_score = round(p1 + p2 + p3 + p4, 1)
     ext_cnt = max(1, int(readiness.get("extracted_page_count") or 0))
     ver_cnt = int(readiness.get("human_verified_page_count") or 0)
-    scan_cnt = int(readiness.get("scan_audited_page_count") or 0)
+    scan_cnt = int(readiness.get("reread_page_count") or 0)
     proof_cov = round(ver_cnt / ext_cnt, 4) if readiness.get("extracted_page_count") else 0.0
-    audit_cov = round((ver_cnt + scan_cnt) / ext_cnt, 4) if readiness.get("extracted_page_count") else 0.0
+    audit_cov = round(scan_cnt / ext_cnt, 4) if readiness.get("extracted_page_count") else 0.0
 
     if critical_count > 0 or failed_pages or total_score < 70.0:
         recommended_gate = "blocked_draft"
     elif readiness.get("source_certified_ready") and total_score >= 96.0:
         recommended_gate = "source_certified"
-    elif readiness.get("scan_audited_ready") and total_score >= 95.0:
-        recommended_gate = "scan_audited"
+    elif readiness.get("machine_checked_ready") and total_score >= 95.0:
+        recommended_gate = "machine_checked"
     else:
         recommended_gate = "community"
 
@@ -420,13 +420,13 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
         next_actions.append(f"Resolve {fn_mismatch} unmatched footnote marker(s) via anchor-matched corrections.")
     if diac_drift:
         next_actions.append(f"Standardize or verify {diac_drift} proper-noun diacritic drift cluster(s).")
-    if not next_actions and recommended_gate == "scan_audited":
+    if not next_actions and recommended_gate == "machine_checked":
         next_actions.append(
-            f"Ready to ship as Scan-Audited Edition (100% machine-audited; {proof_cov * 100.0:.1f}% independent human P1+P2 sign-off toward Source-Certified)."
+            f"Ready to ship as Machine-Checked Edition (no open validator hotspots; {audit_cov * 100.0:.1f}% of pages re-read; {proof_cov * 100.0:.1f}% verified by two people toward Source-Certified)."
         )
     elif not next_actions and recommended_gate != "source_certified":
         next_actions.append(
-            f"Ready to ship as Community Edition! Human page-proof coverage is {proof_cov * 100.0:.1f}% (audit coverage {audit_cov * 100.0:.1f}%) toward Source-Certified."
+            f"Ready to ship as Community Edition! Human page-proof coverage is {proof_cov * 100.0:.1f}% (pages re-read {audit_cov * 100.0:.1f}%) toward Source-Certified."
         )
 
     return {

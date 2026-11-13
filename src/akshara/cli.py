@@ -12,6 +12,7 @@ Replaces 24 fragmented legacy scripts with a single coherent subcommand tree:
 - `diff-runs`      : Compare two extraction runs page-by-page (similarity & NFD diacritic retention)
 - `proof-site`     : Build the High-End Editorial static distributed proofreading bundle
 - `intake`         : Ingest a community proofreading proposal JSON into `books/<book_id>/`
+- `record-rereads` : Record an earlier `verify-hotspots` run as per-page re-read evidence in the proof ledger
 - `publish`        : Stage `<50 MB` scrubbed Git bundle + GitHub Release binaries for `akshara.ink`
 - `benchmark`      : Score extracted 2D table cells against adjudicated ground truth (e.g. Naoroji p. 501)
 - `status`         : Refresh `CATALOG_STATUS.md` portfolio matrix & chronological run ledger
@@ -37,7 +38,7 @@ from akshara.extraction.hotspot_verifier import verify_existing_run_hotspots
 from akshara.extraction.legacy_import import import_legacy_run
 from akshara.extraction.pipeline import run_extraction_pipeline
 from akshara.maintenance import build_catalog_status, garbage_collect_workspace, run_repo_doctor
-from akshara.proofing import build_static_proofing_site, intake_community_proposal
+from akshara.proofing import build_static_proofing_site, intake_community_proposal, record_machine_rereads
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
 from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
 from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
@@ -175,6 +176,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_vh.add_argument("--thinking-level", default="low", help="Verifier thinking level (low|medium|high|xhigh)")
     p_vh.add_argument("--service-tier", choices=["standard", "flex", "priority"], default=None, help="Optional Gemini synchronous service tier")
     p_vh.add_argument("--cost-ceiling-usd", type=float, default=0.05)
+
+    # record-rereads
+    p_rr = sub.add_parser(
+        "record-rereads",
+        help="Record evidence from an earlier verify-hotspots run into books/<id>/proof_ledger.json (free, no model calls)",
+    )
+    p_rr.add_argument("book_id")
+    p_rr.add_argument("--verify-id", required=True, help="Experiment ID under workspace/experiments/<book_id>/")
 
     # publish
     p_pub = sub.add_parser("publish", help="Stage scrubbed <50MB Git bundle + Release binaries")
@@ -433,6 +442,17 @@ def main(argv: list[str] | None = None) -> int:
             paths=repo,
         )
         build_catalog_status(paths=repo, write_markdown=True)
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "record-rereads":
+        verif_path = (
+            repo.run_dir(args.book_id, args.verify_id, kind="experiment") / "evidence" / "surgical_hotspot_verifications.json"
+        )
+        base_run_id = str(json.loads(verif_path.read_text(encoding="utf-8"))["base_run_id"])
+        base_ir = repo.find_run_dir(args.book_id, base_run_id) / "ir" / "blocks.json"
+        base_pages = json.loads(base_ir.read_text(encoding="utf-8")).get("pages") or []
+        res = record_machine_rereads(args.book_id, verif_path, pages=base_pages, paths=repo)
         print(json.dumps(res, indent=2))
         return 0
 

@@ -81,6 +81,7 @@ def test_anchor_matched_corrections_survive_block_id_shift_and_page_proof_isolat
         source_page_sha256="f" * 64,
         page_blocks=updated,
         reviewer="bhuvan",
+        attestation={"channel": "community_proposal", "proposal_sha256": "c" * 64},
         paths=repo,
     )
     ledger = load_proof_ledger("dutt-test", paths=repo)

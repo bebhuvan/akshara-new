@@ -687,8 +687,12 @@ def test_rowspan_headers_index_tables_shelfmarks_shoulders_and_multi_hyphen_wrap
                 "153": {
                     "page_number": 153,
                     "status": "verified",
+                    "signoff_method": "human",
+                    "attestation": {"channel": "community_proposal", "proposal_sha256": "c" * 64},
                     "source_page_sha256": "abc",
                     "page_text_sha256": p_sha,
+                    "reviewer": "round2_editor",
+                    "p1_reviewer": "round1_volunteer",
                 }
             }
         },

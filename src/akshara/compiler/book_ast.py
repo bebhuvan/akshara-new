@@ -226,6 +226,7 @@ def build_book_ast(
         review_objs,
         blocks=corrected_blocks,
         proof_ledger=proof_ledger,
+        run_id=envelope.get("run_id"),
     )
     edition_tier = str(readiness.get("eligible_tier") or "community")
 

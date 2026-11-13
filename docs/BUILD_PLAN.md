@@ -97,17 +97,10 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
   - Semantic `epigraph`, grouped `list_item`, and `#page-N`-linked `index_entry` nodes, plus vertical-containment shoulder/margin anchoring (`_margin_vertical_distance`) with `locus` (`[p. 42a]`, `fol. 14b`, `A.D. 1030`) vs `gloss` styling for complex Orientalist layouts (e.g. Sachau's *Alberuni's India*).
 - **Two-Layer Publishing Architecture Across All `11/11` Library Editions (`2,454` Pages, `296` Tables, `12,794` Tidy Observations)**:
   - Every volume exports **Web HTML**, **Hugo**, **EPUB 3** (progressive JPEG + `cover.png`), **Archival PDF**, **Scholarly Markdown**, **TEI P5 XML** (`tei/<book_id>.tei.xml`), **2D Rectangular Diplomatic & Two-Up Unpivoted Tidy CSV/JSON Datasets** (`datapackage.json`), and a **Zero-Storage Static Proofing Studio**, all gated by `validate_compiled_edition`.
-  - **Honest 4-Tier Portfolio (`0` Blocked, `5` `Scan-Audited` at `100.0/100`, `6` `Community` — see [`CATALOG_STATUS.md`](../CATALOG_STATUS.md))**:
-    1. `early-history-tea-industry` (Harold H. Mann, 1918, `44` pp., `100.0/100`, `scan_audited`),
-    2. `peishwas-diaries-intro` (Mahadev Govind Ranade, 1900, `48` pp., `100.0/100`, `scan_audited`),
-    3. `east-india-exchange-currency-1920` (`Cmd. 626`, India Office, 1920, `8` pp., `100.0/100`, `scan_audited`),
-    4. `truth-about-indian-opium` (G. Graham Dixon, India Office, 1922, `50` pp., `100.0/100`, `scan_audited`),
-    5. `mughal-administration` (Jadunath Sarkar, 1920, `92` pp., `100.0/100`, `scan_audited`),
-    6. `periplus-erythraean-sea` (Wilfred H. Schoff, 1912, `342` pp., `34` plates/maps, `100.0/100`, `community`),
-    alongside `palas-of-bengal` (`80.2/100`), `famines-and-land-assessments` (`71.0/100`), `musalmans-and-money-lenders` (`62.0/100`), `journey-from-madras-vol-i` (`60.0/100`), and `poverty-and-un-british-rule` (`59.0/100`).
+  - **Portfolio as of 2026-11-13** (see [`CATALOG_STATUS.md`](../CATALOG_STATUS.md) and `DECISIONS.md` D4): `6` `machine_checked` (no open validator hotspots; between 2 and 26 pages each had flagged passages re-read by a second machine pass; no pages checked by a person), `7` `community`, `0` `source_certified`. The earlier "Scan-Audited 100%" claims rested on bulk stamps with no evidence and were withdrawn.
 
 ### Queued Next-Session Priorities
 1. **Ingest & Extract Next Priority Volume (Curated via `akshara_radar` or Marginalia-Heavy Orientalist Classics like Sachau's *Alberuni's India*)**:
    - Register via `akshara init-book`, fetch clean `_jp2.zip` via `akshara fetch-archive`, validate an 8–12 page `--kind experiment` canary, and run full `--kind canonical --batch` extraction.
 2. **Surgical 450-DPI Hotspot Pass on Remaining `Community` Volumes (`palas-of-bengal` 126 pp. & `musalmans-and-money-lenders` 216 pp.)**:
-   - Run `akshara verify-hotspots` to resolve remaining footnote/table hotspots toward `scan_audited` (`>= 96/100`), while open Proofing Studios gather independent `P1 -> P2` human sign-offs toward `source_certified`.
+   - Run `akshara verify-hotspots` to resolve remaining footnote/table hotspots toward `machine_checked` (no open hotspots), while open Proofing Studios gather independent `P1 -> P2` human sign-offs toward `source_certified`.

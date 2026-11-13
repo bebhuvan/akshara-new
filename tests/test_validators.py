@@ -195,9 +195,12 @@ def test_multiline_footnoted_cells_never_concatenate_and_iso15919_combining_allo
             "1": {
                 "page_number": 1,
                 "status": "verified",
+                "signoff_method": "human",
+                "attestation": {"channel": "community_proposal", "proposal_sha256": "c" * 64},
                 "source_page_sha256": "a" * 64,
                 "page_text_sha256": compute_page_text_sha256(orig_blocks),
                 "reviewer": "bhuvan",
+                "p1_reviewer": "first_reader",
                 "verified_at": "2026-11-11T00:00:00Z",
             }
         }

@@ -37,3 +37,38 @@ re-users and arguably not enforceable); Apache-2.0 for code (more ceremony, no b
 
 **Rejected:** Putting decisions inside `docs/BUILD_PLAN.md` (it is rewritten as status changes, so
 history would be lost).
+
+## D4 — Proof labels need evidence; the reviewer's name decides nothing (2026-11-13)
+
+**Decided:** Every page record in `books/*/proof_ledger.json` now carries a positive
+`signoff_method`:
+- `human`: came in through a community proposal file; `attestation` stores that file's sha256, so
+  the claim traces to a reviewable file merged through a pull request.
+- `machine_reread`: a `verify-hotspots` run re-read flagged passages on that page at high zoom;
+  `evidence` stores the run, the blocks read, and the sha256 of the verification file. Only counts
+  for the extraction run it was made on.
+- `legacy_unevidenced`: old stamps with no evidence behind them, kept verbatim in `legacy_stamp`
+  and counting for nothing.
+
+Automated proposals carry `generated_by` and are refused if they carry page sign-offs. The tier
+`scan_audited` is renamed `machine_checked` ("Machine-Checked Edition") and means only "no open
+validator hotspots". Every edition prints one plain sentence such as "Machine-checked; 26 of 92
+pages had flagged passages re-read against the scan; no pages yet checked by a person."
+`source_certified` needs every page verified by two different people. Validator warnings are
+silenced only on pages a person signed off, or on the exact blocks a machine re-read confirmed.
+
+The 2026-11-12 stamps (298 records over 7 books, most books stamped within about a second under
+invented names such as `archival-editor-audit`) were reclassified `legacy_unevidenced`, and the
+eight real `surgical-verify-v1` runs were recorded as `machine_reread` evidence (137 pages). Result:
+Periplus (98) and From Akbar to Aurangzeb (96, one open table hotspot) are now Community Editions,
+because the stamps had been hiding a diacritic-drift and a table-total warning.
+
+**Why:** A substring denylist (`_AUTOMATED_REVIEWER_RE`) treated any unknown name as a person, so
+an agent could create "human" sign-offs by choosing a name. Labels shown to readers must say what
+actually happened, or the project's credibility (and later community proofreading) collapses.
+
+**Rejected:** Deleting the old stamps (loses history); keeping the denylist and adding names (a new
+name always slips through); requiring a whole-page machine re-read for "machine-checked"
+(`verify-hotspots` re-reads flagged passages, not whole pages, so the count is stated instead of
+implied); a timestamp-based bulk detector (a real proofreader's multi-page proposal is ingested in
+one go, so it would flag honest work).

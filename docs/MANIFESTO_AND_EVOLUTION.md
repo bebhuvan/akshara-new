@@ -55,13 +55,13 @@ Akshara's architecture was not designed in an armchair; every boundary reflects 
 
 Holding back a 500-page historical volume indefinitely because 14 table cells or 6 faded footnotes remain uncertain defeats the mission of public access. Pretending machine output is infallible — or labeling a machine-audited edition as human-proofread — betrays scholarly trust.
 
-Akshara resolves this tension with **transparent four-tier provenance** (`blocked` < `community` < `scan_audited` < `source_certified`) and **page-scan co-presence**:
+Akshara resolves this tension with **transparent four-tier provenance** (`blocked` < `community` < `machine_checked` < `source_certified`) and **page-scan co-presence**:
 
 1. **Tier 1 — `Community Edition` (Machine-Transcribed, Validator-Gated, Open for Proofing)**:
    - Published as soon as deterministic structural, compilation, and integrity gates pass (`critical_findings == 0`, zero missing pages, Rubric $\ge 70 / 100$, linked apparatus, and every printed `[p. N]` folio anchored directly to its source scan).
    - Uncertain passages (`<unclear>`) and validator-flagged cells are preserved visibly rather than hidden, and every chapter links directly to `proof.akshara.ink` so any reader can inspect the original scan in one click and submit an atomic GitHub PR correction.
-2. **Tier 2 — `Scan-Audited Edition` (100% Hotspot-Resolved & Scan-Audited)**:
-   - Promoted once Rubric reaches $\ge 96 / 100$ (`0` open hotspots) and 100% of extracted pages have been audited against source scans by surgical 450-DPI VLM / solo-operator review, honestly distinguishing rigorous solo/machine scan-auditing from multi-person human proofreading.
+2. **Tier 2 — `Machine-Checked Edition` (no open validator hotspots)**:
+   - Promoted once Rubric reaches $\ge 95 / 100$ with `0` open hotspots. The label always states how many pages had flagged passages re-read by a second machine pass (from recorded evidence) and that no person has checked them yet. It never claims page-by-page review.
 3. **Tier 3 — `Source-Certified Edition` (Human-Adjudicated via Two-Round `P1 -> P2`)**:
    - Reserved exclusively for volumes where 100% of extracted pages progress through independent Two-Round human proofreading (`p1_proofed` -> `verified` with two distinct human reviewers `P1 != P2`, preserving volunteer credit) recorded in `books/<book_id>/proof_ledger.json` against exact `source_page_sha256` and `page_text_sha256`.
 

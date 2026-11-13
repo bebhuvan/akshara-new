@@ -39,7 +39,7 @@ def generate_series_cover_svg(ast_doc: dict[str, Any], out_svg: str | Path) -> P
     collection_title = str(meta.get("collection_title") or "Akshara Digital Library").upper()
     tier_map = {
         "source_certified": "SOURCE-CERTIFIED EDITION",
-        "scan_audited": "SCAN-AUDITED EDITION",
+        "machine_checked": "MACHINE-CHECKED EDITION",
         "blocked": "BLOCKED DRAFT",
     }
     tier_label = tier_map.get(str(ast_doc.get("edition_tier") or ""), "COMMUNITY EDITION")

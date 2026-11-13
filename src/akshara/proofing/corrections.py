@@ -12,6 +12,7 @@ Fixes two major `akshara_rebuild` traps:
 from __future__ import annotations
 
 import difflib
+import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -388,47 +389,73 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
 
 
 # --- Page-Scoped Proof Ledger ---
+#
+# Every page record says, with a positive marker (`signoff_method`), how it came to exist:
+#   "human"              a person signed the page off in a community proposal (attestation required)
+#   "machine_reread"     a second machine pass re-read flagged passages on this page (evidence required)
+#   "legacy_unevidenced" an old stamp with no evidence behind it; kept for history, counts for nothing
+# Nothing is ever inferred from the reviewer's name: any name is just a label.
 
-_AUTOMATED_REVIEWER_RE = (
-    "gemini",
-    "qwen",
-    "vlm",
-    "witness",
-    "surgical",
-    "diplomatic-scan",
-    "forensic-",
-    "stage2",
-    "archival-editor-audit",
-    "bot:",
-    "auto:",
-    "script:",
-    "p1:",
-    "p2:",
+LEDGER_VERSION = "proof-ledger-v3"
+SIGNOFF_HUMAN = "human"
+SIGNOFF_MACHINE_REREAD = "machine_reread"
+SIGNOFF_LEGACY = "legacy_unevidenced"
+HUMAN_STATUSES = frozenset({"p1_proofed", "verified", "needs_review"})
+HUMAN_ATTESTATION_CHANNELS = frozenset({"community_proposal"})
+# Verdicts that mean the verifier actually got a zoomed reading back from the model.
+REREAD_VERDICTS = frozenset(
+    {"confirmed_original_compositor_ink", "propose_correction", "propose_split_block", "inspected_apparatus"}
 )
 
 
-def is_automated_reviewer(reviewer: str | None) -> bool:
-    """Return True when a proof_ledger reviewer string belongs to an automated script/VLM pass."""
-    handle = (reviewer or "").strip().lower()
-    if not handle:
-        return True
-    return any(tok in handle for tok in _AUTOMATED_REVIEWER_RE)
+def ledger_record_problems(rec: dict[str, Any]) -> list[str]:
+    """Return why a ledger record does not hold up; an empty list means it is internally consistent."""
+    method = rec.get("signoff_method")
+    status = rec.get("status")
+    problems: list[str] = []
+    if method == SIGNOFF_HUMAN:
+        if status not in HUMAN_STATUSES:
+            problems.append(f"human sign-off has non-human status {status!r}")
+        att = rec.get("attestation") or {}
+        if att.get("channel") not in HUMAN_ATTESTATION_CHANNELS:
+            problems.append("human sign-off lacks an attestation channel")
+        if not att.get("proposal_sha256"):
+            problems.append("human sign-off lacks the sha256 of the proposal it came from")
+    elif method == SIGNOFF_MACHINE_REREAD:
+        if status != "machine_reread":
+            problems.append(f"machine re-read has status {status!r}")
+        ev = rec.get("evidence") or {}
+        if ev.get("kind") != "verify_hotspots" or not ev.get("reread_block_ids") or not ev.get("verifications_sha256"):
+            problems.append("machine re-read lacks verify-hotspots evidence")
+    elif method == SIGNOFF_LEGACY:
+        if status != "unreviewed":
+            problems.append(f"legacy stamp must have status 'unreviewed', not {status!r}")
+    else:
+        problems.append(f"unknown signoff_method {method!r}")
+    return problems
 
 
 def is_human_verified_record(rec: dict[str, Any]) -> bool:
-    """Return True when a verified page sign-off was performed by a human (and not self-promoted P1==P2)."""
-    if rec.get("status") != "verified":
+    """True only for a P2 `verified` page signed off by a person, after a different person's P1."""
+    if rec.get("signoff_method") != SIGNOFF_HUMAN or rec.get("status") != "verified":
+        return False
+    if ledger_record_problems(rec):
         return False
     rev = str(rec.get("reviewer") or "").strip()
     p1_rev = str(rec.get("p1_reviewer") or "").strip()
-    if is_automated_reviewer(rev):
+    return bool(rev and p1_rev and p1_rev.casefold() != rev.casefold())
+
+
+def is_reread_record(rec: dict[str, Any], *, run_id: str | None = None) -> bool:
+    """True when there is recorded evidence that this page was actually looked at again."""
+    if ledger_record_problems(rec):
         return False
-    if p1_rev:
-        if is_automated_reviewer(p1_rev):
-            return False
-        if p1_rev.casefold() == rev.casefold():
-            return False
-    return True
+    if rec.get("signoff_method") == SIGNOFF_HUMAN:
+        return rec.get("status") in {"p1_proofed", "verified"}
+    if rec.get("signoff_method") == SIGNOFF_MACHINE_REREAD:
+        base = (rec.get("evidence") or {}).get("base_run_id")
+        return run_id is None or base == run_id
+    return False
 
 
 def compute_page_text_sha256(page_blocks: list[dict[str, Any]]) -> str:
@@ -444,10 +471,24 @@ def load_proof_ledger(book_id: str, *, paths: RepoPaths | None = None) -> dict[s
     repo = paths or RepoPaths.from_root()
     ledger_path = repo.book_dir(book_id) / "proof_ledger.json"
     if not ledger_path.is_file():
-        return {"version": "proof-ledger-v2", "book_id": book_id, "pages": {}}
+        return {"version": LEDGER_VERSION, "book_id": book_id, "pages": {}}
     data = json.loads(ledger_path.read_text(encoding="utf-8"))
     validate_data("correction_and_proof", data)
+    bad = {pn: ledger_record_problems(rec) for pn, rec in (data.get("pages") or {}).items()}
+    bad = {pn: p for pn, p in bad.items() if p}
+    if bad:
+        raise ValueError(f"{ledger_path}: inconsistent proof ledger records {bad}")
     return data
+
+
+def _save_proof_ledger(book_id: str, ledger: dict[str, Any], repo: RepoPaths) -> Path:
+    ledger["version"] = LEDGER_VERSION
+    validate_data("correction_and_proof", ledger)
+    for pn, rec in (ledger.get("pages") or {}).items():
+        problems = ledger_record_problems(rec)
+        if problems:
+            raise ValueError(f"Refusing to write proof ledger page {pn} for {book_id}: {problems}")
+    return atomic_write_json(repo.book_dir(book_id) / "proof_ledger.json", ledger)
 
 
 def record_page_proof(
@@ -457,52 +498,124 @@ def record_page_proof(
     source_page_sha256: str,
     page_blocks: list[dict[str, Any]],
     reviewer: str,
+    attestation: dict[str, Any],
     status: str = "verified",
-    allow_self_promote: bool = False,
     paths: RepoPaths | None = None,
 ) -> Path:
+    """Record a person's page sign-off. Only `intake_community_proposal` should call this.
+
+    `attestation` must name the channel and the sha256 of the proposal file the sign-off came from,
+    so every human claim can be traced to a reviewable file in git.
+    """
+    if status not in HUMAN_STATUSES:
+        raise ValueError(f"Human sign-off status must be one of {sorted(HUMAN_STATUSES)}, not {status!r}")
+    if not reviewer.strip():
+        raise ValueError("Human sign-off needs a reviewer handle")
     repo = paths or RepoPaths.from_root()
     ledger = load_proof_ledger(book_id, paths=repo)
-    page_only_blocks = [
-        b for b in page_blocks if int(b.get("page_number", page_number)) == int(page_number)
-    ]
+    page_only_blocks = [b for b in page_blocks if int(b.get("page_number", page_number)) == int(page_number)]
     new_text_sha = compute_page_text_sha256(page_only_blocks)
     now_iso = datetime.now(timezone.utc).isoformat()
     pages_map = ledger.setdefault("pages", {})
     prev_rec = pages_map.get(str(page_number)) or {}
+    prev_is_human = prev_rec.get("signoff_method") == SIGNOFF_HUMAN
+    same_scan = prev_rec.get("source_page_sha256") == source_page_sha256
     eff_status = status
     if (
         eff_status == "verified"
+        and prev_is_human
         and prev_rec.get("status") == "p1_proofed"
-        and prev_rec.get("source_page_sha256") == source_page_sha256
-        and not allow_self_promote
+        and same_scan
         and str(prev_rec.get("reviewer") or "").strip().casefold() == reviewer.strip().casefold()
     ):
-        # Two-person rule: P1 reviewer cannot self-promote their own P1 signoff to P2 verified
+        # Two-person rule: a P1 reviewer cannot promote their own P1 sign-off to P2 verified
         eff_status = "p1_proofed"
 
     rec_obj: dict[str, Any] = {
         "page_number": int(page_number),
         "status": eff_status,
+        "signoff_method": SIGNOFF_HUMAN,
         "source_page_sha256": source_page_sha256,
         "page_text_sha256": new_text_sha,
         "reviewer": reviewer,
         "verified_at": now_iso,
+        "attestation": dict(attestation),
     }
-    if (
-        eff_status == "verified"
-        and prev_rec.get("status") == "p1_proofed"
-        and prev_rec.get("source_page_sha256") == source_page_sha256
-    ):
-        rec_obj["p1_reviewer"] = prev_rec.get("reviewer")
-        rec_obj["p1_verified_at"] = prev_rec.get("verified_at")
-    elif prev_rec.get("p1_reviewer") and prev_rec.get("source_page_sha256") == source_page_sha256:
-        rec_obj["p1_reviewer"] = prev_rec.get("p1_reviewer")
-        rec_obj["p1_verified_at"] = prev_rec.get("p1_verified_at")
+    if prev_is_human and same_scan:
+        if eff_status == "verified" and prev_rec.get("status") == "p1_proofed":
+            rec_obj["p1_reviewer"] = prev_rec.get("reviewer")
+            rec_obj["p1_verified_at"] = prev_rec.get("verified_at")
+        elif prev_rec.get("p1_reviewer"):
+            rec_obj["p1_reviewer"] = prev_rec.get("p1_reviewer")
+            rec_obj["p1_verified_at"] = prev_rec.get("p1_verified_at")
+    if prev_rec.get("legacy_stamp"):
+        rec_obj["legacy_stamp"] = prev_rec["legacy_stamp"]
 
     pages_map[str(page_number)] = rec_obj
-    validate_data("correction_and_proof", ledger)
-    return atomic_write_json(repo.book_dir(book_id) / "proof_ledger.json", ledger)
+    return _save_proof_ledger(book_id, ledger, repo)
+
+
+def record_machine_rereads(
+    book_id: str,
+    verifications_path: str | Path,
+    *,
+    pages: list[dict[str, Any]],
+    paths: RepoPaths | None = None,
+) -> dict[str, Any]:
+    """Record, per page, the evidence that `verify-hotspots` re-read flagged passages there.
+
+    Never overwrites a person's sign-off. `pages` are the base run's page records (for scan hashes).
+    """
+    repo = paths or RepoPaths.from_root()
+    vpath = Path(verifications_path)
+    raw = vpath.read_bytes()
+    doc = json.loads(raw.decode("utf-8"))
+    if str(doc.get("book_id") or "") != book_id:
+        raise ValueError(f"{vpath} belongs to {doc.get('book_id')!r}, not {book_id!r}")
+    verif_sha = hashlib.sha256(raw).hexdigest()
+    by_page: dict[int, list[dict[str, Any]]] = {}
+    for v in doc.get("verifications") or []:
+        if v.get("verdict") in REREAD_VERDICTS:
+            by_page.setdefault(int(v["page_number"]), []).append(v)
+    scan_sha = {int(p["page_number"]): str(p.get("source_page_sha256") or "") for p in pages}
+
+    ledger = load_proof_ledger(book_id, paths=repo)
+    pages_map = ledger.setdefault("pages", {})
+    recorded: list[int] = []
+    skipped_human: list[int] = []
+    for pnum, items in sorted(by_page.items()):
+        prev = pages_map.get(str(pnum)) or {}
+        if prev.get("signoff_method") == SIGNOFF_HUMAN:
+            skipped_human.append(pnum)
+            continue
+        if not scan_sha.get(pnum):
+            raise ValueError(f"Page {pnum} of {book_id} has no source_page_sha256 in the base run")
+        rec: dict[str, Any] = {
+            "page_number": pnum,
+            "status": "machine_reread",
+            "signoff_method": SIGNOFF_MACHINE_REREAD,
+            "source_page_sha256": scan_sha[pnum],
+            "page_text_sha256": "",
+            "reviewer": str(doc.get("reviewer") or f"verify-hotspots:{doc.get('verify_id')}"),
+            "verified_at": datetime.fromtimestamp(vpath.stat().st_mtime, tz=timezone.utc).isoformat(),
+            "evidence": {
+                "kind": "verify_hotspots",
+                "verify_id": str(doc.get("verify_id") or ""),
+                "base_run_id": str(doc.get("base_run_id") or ""),
+                "verifications_sha256": verif_sha,
+                "reread_block_ids": sorted({str(v.get("block_id")) for v in items}),
+                "confirmed_block_ids": sorted(
+                    {str(v.get("block_id")) for v in items if v.get("verdict") == "confirmed_original_compositor_ink"}
+                ),
+                "verdicts": sorted({str(v.get("verdict")) for v in items}),
+            },
+        }
+        if prev.get("legacy_stamp"):
+            rec["legacy_stamp"] = prev["legacy_stamp"]
+        pages_map[str(pnum)] = rec
+        recorded.append(pnum)
+    _save_proof_ledger(book_id, ledger, repo)
+    return {"book_id": book_id, "recorded_pages": recorded, "skipped_human_pages": skipped_human}
 
 
 def intake_community_proposal(
@@ -516,8 +629,19 @@ def intake_community_proposal(
     from akshara.core.config import BookConfig
 
     repo = paths or RepoPaths.from_root()
-    proposal = json.loads(Path(proposal_json_path).read_text(encoding="utf-8"))
+    proposal_bytes = Path(proposal_json_path).read_bytes()
+    proposal = json.loads(proposal_bytes.decode("utf-8"))
     validate_data("correction_and_proof", proposal)
+    if proposal.get("generated_by") and (proposal.get("page_signoffs") or proposal.get("page_signoff")):
+        raise ValueError(
+            f"Proposal {proposal_json_path} was generated by {proposal['generated_by']!r}; "
+            "automated proposals may carry corrections but never page sign-offs."
+        )
+    attestation = {
+        "channel": "community_proposal",
+        "proposal_sha256": hashlib.sha256(proposal_bytes).hexdigest(),
+        "proposal_file": Path(proposal_json_path).name,
+    }
     if str(proposal.get("book_id") or "") != book_id:
         raise ValueError(f"Proposal book_id {proposal.get('book_id')!r} does not match target book_id {book_id!r}.")
 
@@ -593,6 +717,7 @@ def intake_community_proposal(
                 page_blocks=blocks_by_p.get(pnum, []),
                 reviewer=str(signoff.get("reviewer") or proposal.get("reviewer") or "community"),
                 status=status,
+                attestation=attestation,
                 paths=repo,
             )
             if status == "p1_proofed":

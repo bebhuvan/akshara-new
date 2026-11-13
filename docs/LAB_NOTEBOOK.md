@@ -8,6 +8,12 @@
 
 ---
 
+## 2026-11-13 — Proof-ledger honesty audit (free, `$0` spend)
+- **Question**: Were the "Scan-Audited, 100% audited" stamps of 2026-11-12 backed by any record of re-reading?
+- **Finding**: No. 298 ledger records over 7 books were written in about a second per book under invented reviewer names; the only real evidence is the 8 `surgical-verify-v1` runs (137 pages, flagged passages only, e.g. 26 of 92 pages of `mughal-administration`).
+- **Result**: Stamps kept as `legacy_unevidenced`; real runs recorded as `machine_reread`. 6 books stay `machine_checked`; `periplus-erythraean-sea` (98.0) and `from-akbar-to-aurangzeb` (96.0) drop to `community` because stamps had silenced a diacritic-drift and a table-total warning.
+- **Decision**: `DECISIONS.md` D4. Never trust a page count that is not backed by stored evidence.
+
 ## 2026-11-12 — *From Akbar to Aurangzeb* (Moreland 1923, 394 Leaves, `100.0 / 100.0`) & Rowspan/Index-Table/Shelfmark/Line-Wrap Laws
 - **Question**: What new structural, statistical, paleographic, and hyphenation invariants emerge on Moreland's companion 1923 monograph (*From Akbar to Aurangzeb*, `bwb_KV-449-199`, `360 PPI`, `27` tables, Dutch *Koloniaal Archief* citations, and 2 folding maps)?
 - **Setup & Run IDs**: Extracted `394` leaves (`386` content, `8` blank/tissue at `$0.00`) via `gemini-3.8-flash` (`g38-batch-v1`, `$1.8089`, `76.0%` cached input; `canary-g38` `$0.0706`), ran `56` 450-DPI surgical verifications across `30` leaves (`surgical-verify-v1`, `$0.2576` — `43/43` OCR witness numeric diffs confirmed `gemini-3.8-flash` beat IA Tesseract on every number), applied `24` scan-verified corrections (`2` upright maps, `p. 115` shifted `Probable Source.` cells, `p. 154`/`358` cell spans, `4` CSX/fraction repairs), and preserved `4` verified 1923 compositor variants (`p. 151` `66,641` sum slip, `p. 218` `"Ali Mardan Khan"`, `p. 221` `Diwan`, `p. 254` `us uallyaccorded`).

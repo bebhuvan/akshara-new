@@ -6,10 +6,14 @@
   "additionalProperties": false,
   "required": ["version", "book_id"],
   "properties": {
-    "version": { "type": "string", "enum": ["correction-v2", "proof-ledger-v2"] },
+    "version": { "type": "string", "enum": ["correction-v2", "proof-ledger-v2", "proof-ledger-v3"] },
     "book_id": { "type": "string" },
     "run_id": { "type": ["string", "null"] },
     "reviewer": { "type": ["string", "null"] },
+    "generated_by": {
+      "type": ["string", "null"],
+      "description": "Set by automated tools (e.g. verify-hotspots). Such proposals may carry corrections but never page sign-offs."
+    },
     "corrections": {
       "type": "array",
       "items": {
@@ -76,16 +80,50 @@
       "description": "Map of page_number string -> proof sign-off record.",
       "additionalProperties": {
         "type": "object",
-        "required": ["page_number", "status", "source_page_sha256", "page_text_sha256", "reviewer", "verified_at"],
+        "required": ["page_number", "status", "signoff_method", "source_page_sha256", "page_text_sha256", "reviewer", "verified_at"],
         "properties": {
           "page_number": { "type": "integer", "minimum": 1 },
-          "status": { "type": "string", "enum": ["p1_proofed", "verified", "needs_review"] },
+          "status": {
+            "type": "string",
+            "enum": ["p1_proofed", "verified", "needs_review", "machine_reread", "unreviewed"]
+          },
+          "signoff_method": {
+            "type": "string",
+            "enum": ["human", "machine_reread", "legacy_unevidenced"],
+            "description": "Positive marker of how this record was made. Never inferred from the reviewer name."
+          },
           "source_page_sha256": { "type": "string" },
           "page_text_sha256": { "type": "string" },
           "reviewer": { "type": "string" },
           "verified_at": { "type": "string" },
           "p1_reviewer": { "type": ["string", "null"] },
-          "p1_verified_at": { "type": ["string", "null"] }
+          "p1_verified_at": { "type": ["string", "null"] },
+          "attestation": {
+            "type": "object",
+            "required": ["channel", "proposal_sha256"],
+            "properties": {
+              "channel": { "type": "string", "enum": ["community_proposal"] },
+              "proposal_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "proposal_file": { "type": "string" }
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "required": ["kind", "verify_id", "base_run_id", "verifications_sha256", "reread_block_ids"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["verify_hotspots"] },
+              "verify_id": { "type": "string" },
+              "base_run_id": { "type": "string" },
+              "verifications_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "reread_block_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "confirmed_block_ids": { "type": "array", "items": { "type": "string" } },
+              "verdicts": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "legacy_stamp": {
+            "type": "object",
+            "description": "The original unevidenced stamp, kept verbatim for history. Counts for nothing."
+          }
         }
       }
     }

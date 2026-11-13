@@ -325,11 +325,16 @@ def evaluate_edition_readiness(
     *,
     blocks: list[dict[str, Any]] | None = None,
     proof_ledger: dict[str, Any] | None = None,
+    run_id: str | None = None,
 ) -> dict[str, Any]:
     """Determine eligibility across the 4-tier provenance hierarchy:
-    `blocked` < `community` < `scan_audited` (machine/VLM scan-audited) < `source_certified` (human-verified).
+    `blocked` < `community` < `machine_checked` (no open validator hotspots) < `source_certified`.
+
+    A page counts as re-read only with recorded evidence (`is_reread_record`): a person's sign-off
+    traced to a proposal file, or a `verify-hotspots` result for the same run. Reviewer names
+    never matter. `source_certified` needs every page verified by two different people.
     """
-    from akshara.proofing.corrections import compute_page_text_sha256, is_human_verified_record
+    from akshara.proofing.corrections import compute_page_text_sha256, is_human_verified_record, is_reread_record
 
     critical_count = sum(1 for it in items if it.severity == "critical")
     review_count = sum(1 for it in items if it.severity == "review")
@@ -340,41 +345,57 @@ def evaluate_edition_readiness(
         for blk in blocks:
             blocks_by_page.setdefault(int(blk["page_number"]), []).append(blk)
 
+    def _human_text_is_current(pnum: int, rec: dict[str, Any]) -> bool:
+        if blocks is None or not rec.get("page_text_sha256"):
+            return True
+        p_blks = blocks_by_page.get(pnum, [])
+        rec_sha = rec.get("page_text_sha256")
+        if rec_sha == compute_page_text_sha256(p_blks):
+            return True
+        from akshara.extraction.line_wraps import resolve_book_line_wraps
+        from akshara.extraction.normalize import upgrade_colonial_table_blocks
+
+        norm_p_blks, _ = resolve_book_line_wraps(upgrade_colonial_table_blocks(p_blks))
+        return rec_sha == compute_page_text_sha256(norm_p_blks)
+
     human_verified_pages = 0
-    scan_audited_pages = 0
+    reread_pages = 0
+    machine_reread_pages = 0
     p1_proofed_pages = 0
     stale_proof_pages = 0
-    verified_page_nums: list[int] = []
+    unevidenced_stamps = 0
+    reread_page_nums: list[int] = []
     human_verified_page_nums: list[int] = []
     ledger_pages = (proof_ledger or {}).get("pages") or {}
     for p in extracted_pages:
         pnum = int(p["page_number"])
         rec = ledger_pages.get(str(pnum))
-        if not rec or rec.get("status") not in {"verified", "p1_proofed"}:
+        if not rec:
+            continue
+        if rec.get("signoff_method") == "legacy_unevidenced":
+            unevidenced_stamps += 1
+            continue
+        if not is_reread_record(rec):
             continue
         if rec.get("source_page_sha256") != p.get("source_page_sha256"):
             stale_proof_pages += 1
             continue
-        if blocks is not None and rec.get("page_text_sha256"):
-            p_blks = blocks_by_page.get(pnum, [])
-            rec_sha = rec.get("page_text_sha256")
-            if rec_sha != compute_page_text_sha256(p_blks):
-                from akshara.extraction.line_wraps import resolve_book_line_wraps
-                from akshara.extraction.normalize import upgrade_colonial_table_blocks
-
-                norm_p_blks, _ = resolve_book_line_wraps(upgrade_colonial_table_blocks(p_blks))
-                if rec_sha != compute_page_text_sha256(norm_p_blks):
-                    stale_proof_pages += 1
-                    continue
-        if rec.get("status") == "verified":
-            verified_page_nums.append(pnum)
-            if is_human_verified_record(rec):
-                human_verified_pages += 1
-                human_verified_page_nums.append(pnum)
-            else:
-                scan_audited_pages += 1
+        if rec.get("signoff_method") == "machine_reread":
+            if not is_reread_record(rec, run_id=run_id):
+                stale_proof_pages += 1
+                continue
+            machine_reread_pages += 1
+        elif not _human_text_is_current(pnum, rec):
+            # A person signed off different text; their sign-off no longer covers this page.
+            stale_proof_pages += 1
+            continue
+        elif is_human_verified_record(rec):
+            human_verified_pages += 1
+            human_verified_page_nums.append(pnum)
         else:
             p1_proofed_pages += 1
+        reread_pages += 1
+        reread_page_nums.append(pnum)
 
     community_ready = critical_count == 0 and len(pages) > 0
     certified_ready = (
@@ -383,33 +404,45 @@ def evaluate_edition_readiness(
         and len(extracted_pages) > 0
         and human_verified_pages == len(extracted_pages)
     )
-    scan_audited_ready = (
-        not certified_ready
-        and community_ready
-        and review_count == 0
-        and len(extracted_pages) > 0
-        and (human_verified_pages + scan_audited_pages) == len(extracted_pages)
-    )
+    # "Machine-checked" claims only what machines did: no blockers and no open validator hotspots.
+    # How many pages were actually re-read is stated separately, in `provenance_statement`.
+    machine_checked_ready = not certified_ready and community_ready and review_count == 0 and len(extracted_pages) > 0
     tier = (
         "source_certified"
         if certified_ready
-        else ("scan_audited" if scan_audited_ready else ("community" if community_ready else "blocked"))
+        else ("machine_checked" if machine_checked_ready else ("community" if community_ready else "blocked"))
     )
-    return {
+    readiness = {
         "eligible_tier": tier,
         "community_edition_ready": community_ready,
-        "scan_audited_ready": scan_audited_ready,
+        "machine_checked_ready": machine_checked_ready,
         "source_certified_ready": certified_ready,
         "critical_blockers": critical_count,
         "open_hotspots": review_count,
         "extracted_page_count": len(extracted_pages),
         "p1_proofed_page_count": p1_proofed_pages,
-        "scan_audited_page_count": scan_audited_pages,
+        "reread_page_count": reread_pages,
+        "machine_reread_page_count": machine_reread_pages,
         "human_verified_page_count": human_verified_pages,
-        "verified_pages": sorted(verified_page_nums),
+        "unevidenced_stamp_count": unevidenced_stamps,
+        "reread_pages": sorted(reread_page_nums),
         "human_verified_pages": sorted(human_verified_page_nums),
         "stale_proof_page_count": stale_proof_pages,
     }
+    readiness["provenance_statement"] = describe_provenance(readiness)
+    return readiness
+
+
+def describe_provenance(readiness: dict[str, Any]) -> str:
+    """One plain sentence telling readers what checking actually happened. Used by every renderer."""
+    total = int(readiness.get("extracted_page_count") or 0)
+    reread = int(readiness.get("reread_page_count") or 0)
+    human = int(readiness.get("human_verified_page_count") or 0)
+    p1 = int(readiness.get("p1_proofed_page_count") or 0)
+    people = f"{human} of {total} pages verified by two people" if human else "no pages yet checked by a person"
+    if p1:
+        people += f", {p1} awaiting a second person"
+    return f"Machine-checked; {reread} of {total} pages had flagged passages re-read against the scan; {people}."
 
 
 def _looks_like_note_marker(marker: str) -> bool:

@@ -1,0 +1,289 @@
+"""Proof-ledger honesty: a page counts as re-read only with recorded evidence, and no automated
+process can write a person's sign-off. These tests would have caught the 2026-11-12 bulk stamping
+(all 92 pages of `mughal-administration` marked verified in 1.7 s under invented reviewer names).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from akshara.core.atomic import atomic_write_json
+from akshara.core.config import BookConfig
+from akshara.core.paths import RepoPaths
+from akshara.core.schema import SchemaValidationError, validate_data
+from akshara.proofing import (
+    intake_community_proposal,
+    is_human_verified_record,
+    ledger_record_problems,
+    load_proof_ledger,
+    record_machine_rereads,
+    record_page_proof,
+)
+from akshara.validation import run_all_validators
+from akshara.validation.apparatus_and_integrity import evaluate_edition_readiness
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _mini_repo(tmp_path: Path) -> RepoPaths:
+    for sub in ("collections", "schemas", "config", "prompts"):
+        shutil.copytree(REPO_ROOT / sub, tmp_path / sub)
+    repo = RepoPaths.from_root(tmp_path)
+    BookConfig(book_id="bk", title="T", authors=["A"], collection="general-heritage").save(paths=repo)
+    return repo
+
+
+def _pages(n: int) -> list[dict]:
+    return [{"page_number": i, "status": "extracted", "source_page_sha256": f"{i:064x}"} for i in range(1, n + 1)]
+
+
+def _bulk_stamp(n: int, method: str | None) -> dict:
+    """What the agent wrote: every page 'verified' within a second, by made-up reviewers."""
+    pages = {}
+    for i in range(1, n + 1):
+        rec = {
+            "page_number": i,
+            "status": "verified",
+            "source_page_sha256": f"{i:064x}",
+            "page_text_sha256": "e" * 64,
+            "reviewer": "archival-editor-audit" if i % 2 else "Ananya Sharma",
+            "p1_reviewer": "stage2.5-surgical-vlm-450dpi" if i % 2 else "Rahul Verma",
+            "verified_at": f"2026-11-12T06:24:08.{i:06d}+00:00",
+        }
+        if method:
+            rec["signoff_method"] = method
+        pages[str(i)] = rec
+    return {"version": "proof-ledger-v3", "book_id": "bk", "pages": pages}
+
+
+def test_bulk_stamp_without_a_signoff_marker_is_rejected_by_the_schema():
+    with pytest.raises(SchemaValidationError):
+        validate_data("correction_and_proof", _bulk_stamp(92, None))
+
+
+def test_bulk_stamp_claiming_human_without_attestation_counts_for_nothing():
+    ledger = _bulk_stamp(92, "human")
+    assert all(ledger_record_problems(r) for r in ledger["pages"].values())
+    readiness = evaluate_edition_readiness(_pages(92), [], proof_ledger=ledger)
+    assert readiness["human_verified_page_count"] == 0
+    assert readiness["reread_page_count"] == 0
+    assert readiness["eligible_tier"] != "source_certified"
+    assert "0 of 92 pages" in readiness["provenance_statement"]
+
+
+def test_human_looking_names_never_make_a_record_human():
+    rec = {"status": "verified", "signoff_method": "machine_reread", "reviewer": "Ananya Sharma", "p1_reviewer": "Rahul"}
+    assert is_human_verified_record(rec) is False
+
+
+def test_load_refuses_a_ledger_with_an_unattested_human_signoff(tmp_path: Path):
+    repo = _mini_repo(tmp_path)
+    atomic_write_json(repo.book_dir("bk") / "proof_ledger.json", _bulk_stamp(3, "human"))
+    with pytest.raises(ValueError, match="attestation"):
+        load_proof_ledger("bk", paths=repo)
+
+
+def test_record_page_proof_requires_attestation(tmp_path: Path):
+    repo = _mini_repo(tmp_path)
+    with pytest.raises(TypeError):
+        record_page_proof(  # type: ignore[call-arg]
+            "bk", page_number=1, source_page_sha256="a" * 64, page_blocks=[], reviewer="x", paths=repo
+        )
+    with pytest.raises(ValueError):
+        record_page_proof(
+            "bk",
+            page_number=1,
+            source_page_sha256="a" * 64,
+            page_blocks=[],
+            reviewer="x",
+            attestation={"channel": "agent_script", "proposal_sha256": "c" * 64},
+            paths=repo,
+        )
+
+
+def test_automated_proposal_can_never_carry_page_signoffs(tmp_path: Path):
+    repo = _mini_repo(tmp_path)
+    prop = tmp_path / "auto.json"
+    atomic_write_json(
+        prop,
+        {
+            "version": "correction-v2",
+            "book_id": "bk",
+            "generated_by": "verify-hotspots",
+            "corrections": [],
+            "page_signoffs": [{"page_number": 1, "status": "verified", "reviewer": "Ananya Sharma"}],
+        },
+    )
+    with pytest.raises(ValueError, match="never page sign-offs"):
+        intake_community_proposal("bk", prop, envelope={"pages": _pages(1), "blocks": []}, paths=repo)
+
+
+def test_community_signoff_is_traced_to_the_proposal_file(tmp_path: Path):
+    repo = _mini_repo(tmp_path)
+    prop = tmp_path / "p1.json"
+    atomic_write_json(
+        prop,
+        {
+            "version": "correction-v2",
+            "book_id": "bk",
+            "corrections": [],
+            "page_signoffs": [{"page_number": 1, "status": "p1_proofed", "reviewer": "reader_a"}],
+        },
+    )
+    intake_community_proposal("bk", prop, envelope={"pages": _pages(1), "blocks": []}, paths=repo)
+    rec = load_proof_ledger("bk", paths=repo)["pages"]["1"]
+    assert rec["signoff_method"] == "human"
+    assert rec["attestation"]["proposal_sha256"] == hashlib.sha256(prop.read_bytes()).hexdigest()
+
+
+def _write_verifications(path: Path, base_run_id: str = "run-1") -> Path:
+    atomic_write_json(
+        path,
+        {
+            "book_id": "bk",
+            "base_run_id": base_run_id,
+            "verify_id": "verify-1",
+            "verifications": [
+                {"page_number": 2, "block_id": "p0002-b0001", "verdict": "confirmed_original_compositor_ink"},
+                {"page_number": 3, "block_id": "p0003-b0004", "verdict": "propose_correction"},
+                {"page_number": 4, "block_id": "p0004-b0001", "verdict": "provider_error"},
+                {"page_number": 5, "block_id": "p0005-b0001", "verdict": "crop_failed"},
+            ],
+        },
+    )
+    return path
+
+
+def test_machine_rereads_record_only_pages_actually_read_back(tmp_path: Path):
+    repo = _mini_repo(tmp_path)
+    verif = _write_verifications(tmp_path / "v.json")
+    res = record_machine_rereads("bk", verif, pages=_pages(5), paths=repo)
+    assert res["recorded_pages"] == [2, 3]  # provider errors and failed crops are not re-reads
+
+    ledger = load_proof_ledger("bk", paths=repo)
+    ev = ledger["pages"]["2"]["evidence"]
+    assert ev["verifications_sha256"] == hashlib.sha256(verif.read_bytes()).hexdigest()
+    assert ev["confirmed_block_ids"] == ["p0002-b0001"]
+
+    readiness = evaluate_edition_readiness(_pages(5), [], proof_ledger=ledger, run_id="run-1")
+    assert readiness["reread_page_count"] == 2
+    assert readiness["human_verified_page_count"] == 0
+    assert readiness["eligible_tier"] == "machine_checked"
+    assert readiness["provenance_statement"].startswith("Machine-checked; 2 of 5 pages")
+    assert "no pages yet checked by a person" in readiness["provenance_statement"]
+
+    # Evidence from a different extraction run does not cover the current text.
+    other = evaluate_edition_readiness(_pages(5), [], proof_ledger=ledger, run_id="run-2")
+    assert other["reread_page_count"] == 0
+    assert other["stale_proof_page_count"] == 2
+
+
+def test_machine_rereads_never_overwrite_a_person(tmp_path: Path):
+    repo = _mini_repo(tmp_path)
+    record_page_proof(
+        "bk",
+        page_number=2,
+        source_page_sha256=f"{2:064x}",
+        page_blocks=[],
+        reviewer="reader_a",
+        status="p1_proofed",
+        attestation={"channel": "community_proposal", "proposal_sha256": "c" * 64},
+        paths=repo,
+    )
+    res = record_machine_rereads("bk", _write_verifications(tmp_path / "v.json"), pages=_pages(5), paths=repo)
+    assert res["skipped_human_pages"] == [2]
+    assert load_proof_ledger("bk", paths=repo)["pages"]["2"]["signoff_method"] == "human"
+
+
+def _drift_env() -> dict:
+    blocks = [
+        {
+            "block_id": f"p{i:04d}-b0001",
+            "page_number": i,
+            "reading_order": 1,
+            "type": "body",
+            "bbox": [80, 100, 900, 300],
+            "tagged_text": "The Rájput chiefs of Rájputána.",
+            "plain_text": "The Rájput chiefs of Rájputána.",
+        }
+        for i in range(1, 6)
+    ]
+    blocks.append(
+        {
+            "block_id": "p0006-b0001",
+            "page_number": 6,
+            "reading_order": 1,
+            "type": "body",
+            "bbox": [80, 100, 900, 300],
+            "tagged_text": "Here Rajput appears with silently dropped acute accent.",
+            "plain_text": "Here Rajput appears with silently dropped acute accent.",
+        }
+    )
+    return {"run_id": "run-1", "pages": _pages(6), "blocks": blocks}
+
+
+def _reread_ledger(confirmed: list[str]) -> dict:
+    return {
+        "version": "proof-ledger-v3",
+        "book_id": "bk",
+        "pages": {
+            "6": {
+                "page_number": 6,
+                "status": "machine_reread",
+                "signoff_method": "machine_reread",
+                "source_page_sha256": f"{6:064x}",
+                "page_text_sha256": "",
+                "reviewer": "verify",
+                "verified_at": "x",
+                "evidence": {
+                    "kind": "verify_hotspots",
+                    "verify_id": "v",
+                    "base_run_id": "run-1",
+                    "verifications_sha256": "d" * 64,
+                    "reread_block_ids": ["p0006-b0001", "p0006-b0009"],
+                    "confirmed_block_ids": confirmed,
+                },
+            }
+        },
+    }
+
+
+def _cats(res: dict) -> list[str]:
+    return [it["category"] for it in res["items"] if it["page_number"] == 6]
+
+
+def test_machine_reread_clears_only_the_confirmed_block():
+    assert "orthographic_diacritic_drift" in _cats(run_all_validators(_drift_env()))
+    # A re-read that confirmed some other block leaves the flag open.
+    other = run_all_validators(_drift_env(), proof_ledger=_reread_ledger(["p0006-b0009"]))
+    assert "orthographic_diacritic_drift" in _cats(other)
+    # A re-read that confirmed this exact block as printed downgrades it to a preserved variant.
+    same = run_all_validators(_drift_env(), proof_ledger=_reread_ledger(["p0006-b0001"]))
+    assert "orthographic_compositor_variant" in _cats(same)
+    # An unevidenced bulk stamp clears nothing.
+    stamp = _bulk_stamp(6, None)
+    for rec in stamp["pages"].values():
+        rec.update(status="unreviewed", signoff_method="legacy_unevidenced")
+    assert "orthographic_diacritic_drift" in _cats(run_all_validators(_drift_env(), proof_ledger=stamp))
+
+
+@pytest.mark.parametrize("ledger_path", sorted(REPO_ROOT.glob("books/*/proof_ledger.json")), ids=lambda p: p.parent.name)
+def test_committed_ledgers_are_honest(ledger_path: Path):
+    """Every committed ledger loads, and every claim is backed by its own kind of evidence."""
+    data = json.loads(ledger_path.read_text(encoding="utf-8"))
+    validate_data("correction_and_proof", data)
+    proposals_dir = ledger_path.parent / "proposals"
+    proposal_shas = (
+        {hashlib.sha256(p.read_bytes()).hexdigest() for p in proposals_dir.glob("*.json")} if proposals_dir.is_dir() else set()
+    )
+    for pn, rec in data["pages"].items():
+        assert not ledger_record_problems(rec), (pn, ledger_record_problems(rec))
+        if rec["signoff_method"] == "human":
+            assert rec["attestation"]["proposal_sha256"] in proposal_shas, f"page {pn}: no proposal on record"
+        if rec["signoff_method"] == "legacy_unevidenced":
+            assert rec["status"] == "unreviewed"

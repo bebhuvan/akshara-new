@@ -448,15 +448,10 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
 
     applied_corr = int(ctx["corr_report"].get("applied", ctx["corr_report"].get("applied_count", 0)))
     human_ver_cnt = int(ctx["readiness"].get("human_verified_page_count", 0))
-    scan_aud_cnt = int(ctx["readiness"].get("scan_audited_page_count", 0))
-    proofing_summary = (
-        f"{applied_corr} replayed correction(s); "
-        f"{human_ver_cnt} of {len(ctx['extracted_pages'])} content leaves human-verified"
-        + (
-            f" ({scan_aud_cnt} leaves machine/VLM scan-audited; awaiting independent human P1+P2 sign-off for Source-Certified tier)."
-            if scan_aud_cnt > human_ver_cnt
-            else "."
-        )
+    scan_aud_cnt = int(ctx["readiness"].get("reread_page_count", 0))
+    proofing_summary = f"{applied_corr} replayed correction(s). " + str(
+        ctx["readiness"].get("provenance_statement")
+        or f"{scan_aud_cnt} of {len(ctx['extracted_pages'])} pages re-read; {human_ver_cnt} verified by two people."
     )
     md_out = [
         f"# A Note On This Edition — *{book.title}*",

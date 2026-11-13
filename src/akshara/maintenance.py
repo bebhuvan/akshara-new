@@ -190,7 +190,7 @@ def build_catalog_status(
         review_items = q_sum.get("review_items") or []
         ext_pages = int(readiness.get("extracted_page_count") or (active_info["extracted_pages"] if active_info else 0))
         ver_pages = int(readiness.get("human_verified_page_count") or 0)
-        scan_pages = int(readiness.get("scan_audited_page_count") or 0)
+        scan_pages = int(readiness.get("reread_page_count") or 0)
         proof_pct = round((ver_pages * 100.0 / ext_pages), 1) if ext_pages > 0 else 0.0
         scan_audit_pct = round((scan_pages * 100.0 / ext_pages), 1) if ext_pages > 0 else 0.0
 
@@ -252,7 +252,7 @@ def build_catalog_status(
             "compiled_editions": sum(1 for b in book_rows if b["edition_tier"] not in {"registered", "canary_only", "uncompiled"}),
             "blocked_editions": sum(1 for b in book_rows if b["edition_tier"] == "blocked"),
             "community_editions": sum(1 for b in book_rows if b["edition_tier"] == "community"),
-            "scan_audited_editions": sum(1 for b in book_rows if b["edition_tier"] == "scan_audited"),
+            "machine_checked_editions": sum(1 for b in book_rows if b["edition_tier"] == "machine_checked"),
             "source_certified_editions": sum(1 for b in book_rows if b["edition_tier"] == "source_certified"),
             "canonical_runs": sum(1 for r in all_runs if r["kind"] == "canonical"),
             "experiment_runs": sum(1 for r in all_runs if r["kind"] == "experiment"),
@@ -296,7 +296,7 @@ def _render_catalog_status_md(doc: dict[str, Any]) -> str:
         "",
         f"- **Registered Books**: **{pf['total_books']}** "
         f"(`{pf['compiled_editions']}` compiled: `{pf['source_certified_editions']}` Source-Certified, "
-        f"`{pf.get('scan_audited_editions', 0)}` Scan-Audited, `{pf['community_editions']}` Community"
+        f"`{pf.get('machine_checked_editions', 0)}` Machine-Checked, `{pf['community_editions']}` Community"
         + (f", `{pf['blocked_editions']}` Blocked" if pf.get("blocked_editions", 0) else "")
         + ")",
         f"- **Extraction Runs**: **{pf['canonical_runs']}** canonical (`workspace/runs/`), **{pf['experiment_runs']}** experiments (`workspace/experiments/`)",
@@ -322,7 +322,7 @@ def _render_catalog_status_md(doc: dict[str, Any]) -> str:
         cov_str = (
             f"{b['proof_coverage_pct']}%"
             if b["proof_coverage_pct"] > 0 or not b.get("scan_audit_coverage_pct")
-            else f"{b['scan_audit_coverage_pct']}% *(scan)*"
+            else f"{b['scan_audit_coverage_pct']}% *(re-read, machine)*"
         )
         lines.append(
             f"| `{b['book_id']}` | {b['year'] or '—'} | `{b['collection']}` | {run_s} | "

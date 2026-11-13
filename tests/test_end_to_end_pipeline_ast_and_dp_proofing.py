@@ -541,6 +541,7 @@ def test_book_ast_missing_folio_interpolation_shoulder_suppression_and_dp_proofi
         page_blocks=blocks,
         reviewer="round2_editor",
         status="verified",
+        attestation={"channel": "community_proposal", "proposal_sha256": "c" * 64},
         paths=repo,
     )
     ledger_after_p2 = load_proof_ledger("buchanan-mini", paths=repo)

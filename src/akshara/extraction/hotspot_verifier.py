@@ -30,6 +30,7 @@ from akshara.core.pricing import ensure_priced_routes
 from akshara.core.schema import load_prompt, validate_data
 from akshara.core.tags import extract_inline_markers, parse_tagged_text
 from akshara.extraction.normalize import split_note_label_markers
+from akshara.proofing.corrections import record_machine_rereads
 from akshara.providers import (
     ProviderRequest,
     ProviderSuccess,
@@ -793,6 +794,7 @@ def verify_existing_run_hotspots(
         "book_id": book_id,
         "run_id": base_run_id,
         "reviewer": reviewer_tag,
+        "generated_by": "verify-hotspots",
         "corrections": proposed_corrections,
     }
     validate_data("correction_and_proof", proposal_doc)
@@ -803,6 +805,7 @@ def verify_existing_run_hotspots(
             "book_id": book_id,
             "base_run_id": base_run_id,
             "verify_id": verify_id,
+            "reviewer": reviewer_tag,
             "hotspot_counts": {
                 "block_targets": len(hotspots["block_targets"]),
                 "apparatus_targets": len(hotspots["apparatus_targets"]),
@@ -813,6 +816,7 @@ def verify_existing_run_hotspots(
         },
     )
     proposal_path = atomic_write_json(verify_root / "evidence" / "proposal.correction-v2.json", proposal_doc)
+    reread_result = record_machine_rereads(book_id, verif_path, pages=pages, paths=repo)
 
     stage_spend: dict[str, float] = {}
     for entry in ledger.entries:
@@ -841,6 +845,7 @@ def verify_existing_run_hotspots(
         "spend_by_stage_usd": stage_spend,
         "verifications_path": str(verif_path),
         "proposal_path": str(proposal_path),
+        "reread_pages_recorded": reread_result["recorded_pages"],
         "run_dir": str(verify_root),
     }
     atomic_write_json(verify_root / "run_summary.json", summary)
