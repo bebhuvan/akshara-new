@@ -25,11 +25,14 @@ jobs:
       - name: Validate all correction, ledger, and community proposal files
         run: |
           uv run --frozen python - <<'PY'
+          import hashlib
           import json
           from pathlib import Path
           from akshara.core.schema import validate_data
           from akshara.core.tags import parse_tagged_text
+          from akshara.proofing.corrections import ledger_record_problems
 
+          generic_handles = {"", "community", "anonymous", "auto", "bot", "system"}
           checked = 0
           for pattern in ("books/*/proposals/*.json", "books/*/corrections/*.json", "books/*/proof_ledger.json"):
               for path in sorted(Path(".").glob(pattern)):
@@ -40,8 +43,27 @@ jobs:
                           parse_tagged_text(corr["replacement_tagged_text"])
                       for cell in corr.get("replacement_cells") or []:
                           parse_tagged_text(str(cell.get("text") or ""))
+                  signoffs = [*(data.get("page_signoffs") or []), *([data["page_signoff"]] if data.get("page_signoff") else [])]
+                  if signoffs:
+                      if data.get("generated_by"):
+                          raise SystemExit(f"{path}: automated proposals (generated_by={data['generated_by']!r}) cannot carry page sign-offs")
+                      for s in signoffs:
+                          rev = str(s.get("reviewer") or data.get("reviewer") or "").strip()
+                          if rev.casefold() in generic_handles:
+                              raise SystemExit(f"{path}: page sign-off requires an explicit human reviewer handle, got {rev!r}")
+                  if path.name == "proof_ledger.json":
+                      prop_dir = path.parent / "proposals"
+                      prop_shas = {hashlib.sha256(p.read_bytes()).hexdigest() for p in prop_dir.glob("*.json")} if prop_dir.is_dir() else set()
+                      for pn, rec in (data.get("pages") or {}).items():
+                          probs = ledger_record_problems(rec)
+                          if probs:
+                              raise SystemExit(f"{path} page {pn}: {probs}")
+                          if rec.get("signoff_method") == "human":
+                              psha = (rec.get("attestation") or {}).get("proposal_sha256")
+                              if psha not in prop_shas:
+                                  raise SystemExit(f"{path} page {pn}: human sign-off proposal_sha256 not found in {prop_dir}")
                   checked += 1
-          print(f"Validated {checked} correction/proposal/ledger JSON file(s) with zero schema or tag errors.")
+          print(f"Validated {checked} correction/proposal/ledger JSON file(s) with zero schema, provenance, or tag errors.")
           PY
       - name: Run unit test suite
         run: uv run --frozen pytest tests -q

@@ -305,3 +305,51 @@ def test_describe_provenance_does_not_call_community_or_blocked_editions_machine
     assert rd["eligible_tier"] == "community"
     assert rd["provenance_statement"].startswith("Automated reading (")
     assert not rd["provenance_statement"].startswith("Machine-checked")
+
+
+def test_single_human_proposal_cannot_jump_to_p2_verified_without_prior_distinct_p1(tmp_path: Path):
+    repo = _mini_repo(tmp_path)
+    p1 = tmp_path / "prop1.json"
+    atomic_write_json(
+        p1,
+        {
+            "version": "correction-v2",
+            "book_id": "bk",
+            "corrections": [],
+            "page_signoffs": [{"page_number": 1, "status": "verified", "reviewer": "alice"}],
+        },
+    )
+    res1 = intake_community_proposal("bk", p1, envelope={"pages": _pages(1), "blocks": []}, paths=repo)
+    assert res1["p1_proofed_pages"] == 1 and res1["verified_pages"] == 0
+    rec1 = load_proof_ledger("bk", paths=repo)["pages"]["1"]
+    assert rec1["status"] == "p1_proofed"
+
+    # Same reviewer in a second proposal still stays p1_proofed.
+    p_same = tmp_path / "prop_same.json"
+    atomic_write_json(
+        p_same,
+        {
+            "version": "correction-v2",
+            "book_id": "bk",
+            "corrections": [],
+            "page_signoffs": [{"page_number": 1, "status": "verified", "reviewer": "ALICE"}],
+        },
+    )
+    res_same = intake_community_proposal("bk", p_same, envelope={"pages": _pages(1), "blocks": []}, paths=repo)
+    assert res_same["verified_pages"] == 0
+
+    # A distinct second human reviewer in a separate proposal advances the page to P2 `verified`.
+    p2 = tmp_path / "prop2.json"
+    atomic_write_json(
+        p2,
+        {
+            "version": "correction-v2",
+            "book_id": "bk",
+            "corrections": [],
+            "page_signoffs": [{"page_number": 1, "status": "verified", "reviewer": "bhuvan"}],
+        },
+    )
+    res2 = intake_community_proposal("bk", p2, envelope={"pages": _pages(1), "blocks": []}, paths=repo)
+    assert res2["verified_pages"] == 1
+    rec2 = load_proof_ledger("bk", paths=repo)["pages"]["1"]
+    assert rec2["status"] == "verified" and rec2["p1_reviewer"].casefold() == "alice" and rec2["reviewer"] == "bhuvan"
