@@ -120,6 +120,7 @@ uv run python benchmarks/exam/levers/reread.py LEVER --set tuning --cap-usd N
 | `g38-flash-exam-v1`, `g4-hydrogen-exam-v1`, `qwen37-flash-exam-v1`, `qwen38-flash-exam-v1`, `deepseek-flash-exam-v1` | primary reads of all 54 pages as book `exam-v1` |
 | `stage1-run-ir` … `stage4-continuations` | the 31 current-book pages after each later pipeline stage (from stored runs) |
 | `flash-repeat` | Flash read again (noise measurement), both halves |
+| `flash-rules`, `flash-rules-repeat` | Flash with the D20 prompt rules (repeat: two held-out pages only) |
 | `flash-format`, `flash-formatpass`, `flash-conventions`, `flash-high`, `hydrogen-high`, `hydrogen-conventions` | whole-page levers |
 | `g38-flash-exam-v1+content`, `g4-hydrogen-exam-v1+tiebreak`, `g38-flash-exam-v1+tables` | crop re-read levers (tuning half) |
 
@@ -135,6 +136,8 @@ uv run python benchmarks/exam/levers/reread.py LEVER --set tuning --cap-usd N
 | E4 | 11-13 | Which quality levers help beyond noise? | $10.01 | Hydrogen; book spelling note for Flash on prose; rare-character flag | D12 |
 | E5 | 11-13 | Does Hydrogen's table lead hold on 20 real table pages? | $1.74 | No: Flash misread 2 figures, Hydrogen 10 (mostly 3 read as 8 on a poor scan) | D17 |
 | E6 | 11-13 | First Hydrogen batch re-read of a whole book (Mughal Administration) | $1.48 | Path works; only 6 accent differences from Flash; footnote-label bug fixed | D17 |
+| E7 | 11-13 | Hydrogen vs Flash on 20 accent-dense real pages | $1.15 | Hydrogen right 19, Flash 12 of 33 disagreements; tie on Palas, Hydrogen on Periplus | D20 |
+| E8 | 11-13 | Prompt rules: numbered inscription lines; section headings in tables | $0.93 | Inscription block types 28->0; table rule not proven beyond noise | D20 |
 
 ---
 
@@ -204,8 +207,8 @@ Naoroji p. 501, Watters p. 15). Spelling note vs a plain Flash repeat: accents 4
 5. A hyphenation metric, so wrong joins are scored again.
 8. Answer-key audit (D19, free): (a) numbered inscription/manuscript lines are keyed `verse` on Palas pp. 48, 51,
    66, 79 but `list_item` on p. 81, and readers split between `blockquote`, `body`, `list_item`; the prompt has no
-   rule for them (about 75 of Hydrogen's 120 block-type errors). Needs one convention in the prompt and the
-   keys, then a measured re-read. (b) Palas p. 122 keys a publisher's series list as `toc_entry`; the prompt
+   rule for them (about 75 of Hydrogen's 120 block-type errors). Done in D20: one convention in the prompt
+   and the keys; Flash's inscription block-type errors fell to 0. (b) Palas p. 122 keys a publisher's series list as `toc_entry`; the prompt
    reserves that for a book's own contents; both readers say `list_item`. (c) Real reader misses: small
    capitals in table headings (Naoroji p. 501, 78 words, both readers); Flash bolds 73 words on Kashmiri p. 13.
    (d) Left as judgment calls: Behar p. 307 entry numbers keyed bold; Buchanan p. 21 map lettering.
@@ -221,3 +224,4 @@ Naoroji p. 501, Watters p. 15). Spelling note vs a plain Flash repeat: accents 4
 - 2026-11-13: D16: outside review triaged; scorer rules added (§3) with reasons; layout-neutral keys; prompt leak guard; re-scored results (§6.5).
 - 2026-11-13: E5 (table check) and E6 (Mughal Hydrogen batch re-read) recorded; D17.
 - 2026-11-13: D19: table dividers no longer counted as character errors; answer-key audit findings (§7.8).
+- 2026-11-13: E7 accent check and E8 prompt rules recorded; D20.

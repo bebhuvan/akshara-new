@@ -8,6 +8,12 @@
 
 ---
 
+## 2026-11-13 — Accent check on real pages and two prompt rules (`$2.05`, approved)
+- **Accent check** (`benchmarks/accent_check/`, $1.15): 20 accent-dense pages (Palas 12, Periplus 8), both readers; 33 accent disagreements in ~838 marked words, checked on scans: Hydrogen right 19, Flash 12, 2 unverified. Periplus 6-0 Hydrogen; Palas 13-12.
+- **Prompt rules** (`flash-rules`, $0.88 + $0.03 repeat): inscription block-type errors 28/14 -> 0 (tuning), 15/0 -> 0 (held-out); table rule within noise.
+- **Noise mode seen**: Flash flipped anusvara `ṁ` -> `ṃ` for a whole page once (p. 79 accents 38); a repeat read it correctly (12).
+- **Decision**: D20 — Mughal Administration to Flash; Hydrogen stays for Palas and Periplus; both rules kept (inscription proven, table not proven).
+
 ## 2026-11-13 — First real Hydrogen batch re-read: Mughal Administration (`$1.48`, approved)
 - **Question**: does the batch path work end to end with Hydrogen, and does Hydrogen improve a lightly accented book (0.6% marked words, profile `transliteration`)?
 - **Run**: `workspace/experiments/mughal-administration/g4-hydrogen-batch-v1` (experiment; preview build only, library untouched). 88 pages read, 4 blank, 0 failed, 641 s; $1.45 pages + $0.03 continuation checks (Flash live read of the book: $0.56).

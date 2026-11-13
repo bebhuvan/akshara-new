@@ -477,3 +477,33 @@ there for pages scored without a table key).
 **Also recorded (free audit, `docs/EXPERIMENTS.md` §7.8):** most remaining block-type errors come from an
 unwritten convention for numbered inscription lines, and the keys themselves are inconsistent on it. Fixing
 that needs a convention in the prompt and a measured re-read, so it is a next step, not done here.
+
+## D20 — Accent check on real books; Mughal to Flash; two prompt rules (2026-11-13)
+
+**Approved by Bhuvanesh ("All three (~$2.30)"); spent $2.05.**
+
+**Accent check ($1.15).** 20 accent-dense pages outside the exam (Palas 12, Periplus 8), read by both
+readers. They agree on about 96% of ~838 marked words. Each of the 33 disagreements was checked on the scan
+(`benchmarks/accent_check/`): Hydrogen right 19, Flash right 12, 2 unverified. Periplus 6-0 to Hydrogen
+(Flash adds dots not printed, e.g. `Pāṇḍya` for printed `Pāndya`); Palas 13-12, a tie (Hydrogen "corrects"
+toward textbook Sanskrit, e.g. `Kāmbojeṣu`, `Dṛśo`, where the print has `Kāmbojesu`, `Dṛso`). Decided: keep
+Hydrogen for Palas and Periplus (a modest edge, about a third fewer accent errors); move Mughal
+Administration to `english_prose` (Flash), since its full Hydrogen re-read (D17) gained nothing. The 0.5%
+rule of thumb stays for books not yet tested.
+
+**Prompt rules ($0.90 for the two halves + $0.03 repeat).** Added to `prompts/page_extract.md`:
+(1) numbered lines of inscriptions, copper plates, colophons and manuscript extracts are one `verse` block
+per numbered line; (2) a section heading inside a table is its own `subheader` row and figures on the next
+line belong to the next row. The answer keys were made consistent first (Palas p. 81 `list_item` -> `verse`;
+Palas p. 79's 15-line block split one per line; text unchanged, checked). Flash with the rules, against
+Flash's two earlier reads of the same pages:
+- Inscription block-type errors: tuning 28 and 14 -> 0; held-out 15 and 0 -> 0. **Adopted.**
+- Table cells: tuning 39 and 114 -> 31; held-out 131 and 138 -> 119 (Dutt p. 314 123/125 -> 108). Smaller
+  than Flash's run-to-run swing on the tuning half, so **not proven**; kept because it states the convention
+  the keys already use and no harm was measured. Revisit with a repeat.
+- Held-out accent errors first rose to 92 (vs 67 and 71): one run wrote anusvara `ṃ` for printed `ṁ` on the
+  whole of Palas p. 79. A repeat of the two affected pages read `ṁ` correctly (p. 79: 38 -> 12), so this was
+  run-to-run noise, not the rule; with the repeat the half totals about 58. Recorded as a Flash noise mode:
+  a whole-page flip between two similar marks.
+
+**Not checked:** Hydrogen with the new rules (budget); the rules on pages outside the exam.
