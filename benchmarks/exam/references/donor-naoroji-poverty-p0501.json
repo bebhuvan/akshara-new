@@ -1,0 +1,885 @@
+{
+ "id": "donor-naoroji-poverty-p0501",
+ "status": "adjudicated",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (draft was empty); page is printed sideways (rotated 90°), read after rotating",
+  "all 196 numeric cells (6 rows + totals, 14 classes x For/Ag.) checked against the rotated scan and agree with benchmarks/naoroji_p501_table.ground_truth.json",
+  "old-style figures: the one prints like a small-cap I and zero like o; transcribed as digits 1 and 0",
+  "header row: one cell per printed column head (each spans a For/Ag. pair) plus the stub head; the For/Ag. subheader row has one cell per printed cell; class numbers' letters (1a, 3a ...) appear italic",
+  "the witness summary under the table is set as a small 3-column table (For / Against / Total) with a rule and sums 361, 163, 524; ditto marks print as „",
+  "'[361': the bracket-like mark before 361 is a scan blemish, not transcribed",
+  "'11' in the left margin (rotated) is a printer's signature mark -> scanner_residue; a smudge '.:3' near it ignored"
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "THE POVERTY OF INDIA."
+  },
+  {
+   "type": "folio",
+   "text": "481"
+  },
+  {
+   "type": "table_caption",
+   "text": "<sc>Indians.</sc>"
+  },
+  {
+   "type": "table_row",
+   "table_role": "header",
+   "cells": [
+    {
+     "text": "<sc>Presidency</sc>\n<sc>or</sc>\n<sc>Province.</sc>"
+    },
+    {
+     "text": "1. <sc>Covenanted Civil\nService.</sc>"
+    },
+    {
+     "text": "1<i>a</i>. <sc>Special Officers.</sc>"
+    },
+    {
+     "text": "2. <sc>Statutory Civil\nService.</sc>"
+    },
+    {
+     "text": "3<i>a</i>. <sc>Uncov. Service.</sc>\nJudicial and Executive."
+    },
+    {
+     "text": "3<i>b</i>. <sc>Educational Depart-\nment.</sc>"
+    },
+    {
+     "text": "3<i>c</i>. <sc>Uncov. Service.</sc>\nUnclassified."
+    },
+    {
+     "text": "4<i>a</i>. <sc>General Public.</sc>\nBarristers, Vakils, etc."
+    },
+    {
+     "text": "4<i>b</i>. <sc>Zemindars.</sc>"
+    },
+    {
+     "text": "4<i>c</i>. <sc>Merchants.</sc>"
+    },
+    {
+     "text": "4<i>d</i>. <sc>General Public.</sc>\nUnclassified."
+    },
+    {
+     "text": "5. <sc>English Newspapers.</sc>"
+    },
+    {
+     "text": "6. <sc>Vernacular News-\npapers.</sc>"
+    },
+    {
+     "text": "7. <sc>Associations and\nSocieties.</sc>"
+    },
+    {
+     "text": "8. <sc>Members of Council\nand High Court\nJudges.</sc>"
+    }
+   ],
+   "text": "<sc>Presidency</sc>\n<sc>or</sc>\n<sc>Province.</sc> | 1. <sc>Covenanted Civil\nService.</sc> | 1<i>a</i>. <sc>Special Officers.</sc> | 2. <sc>Statutory Civil\nService.</sc> | 3<i>a</i>. <sc>Uncov. Service.</sc>\nJudicial and Executive. | 3<i>b</i>. <sc>Educational Depart-\nment.</sc> | 3<i>c</i>. <sc>Uncov. Service.</sc>\nUnclassified. | 4<i>a</i>. <sc>General Public.</sc>\nBarristers, Vakils, etc. | 4<i>b</i>. <sc>Zemindars.</sc> | 4<i>c</i>. <sc>Merchants.</sc> | 4<i>d</i>. <sc>General Public.</sc>\nUnclassified. | 5. <sc>English Newspapers.</sc> | 6. <sc>Vernacular News-\npapers.</sc> | 7. <sc>Associations and\nSocieties.</sc> | 8. <sc>Members of Council\nand High Court\nJudges.</sc>"
+  },
+  {
+   "type": "table_row",
+   "table_role": "subheader",
+   "cells": [
+    {
+     "text": ""
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    },
+    {
+     "text": "<sc>For</sc>"
+    },
+    {
+     "text": "<sc>Ag.</sc>"
+    }
+   ],
+   "text": " | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc>"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1. <sc>Bengal</sc> . ."
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "22"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "9"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "39"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "20"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "8"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "10"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "text": "1. <sc>Bengal</sc> . . | 4 | 0 | 0 | 0 | 3 | 0 | 22 | 5 | 9 | 0 | 1 | 1 | 39 | 1 | 20 | 1 | 2 | 0 | 8 | 1 | 4 | 0 | 10 | 0 | 6 | 0 | 1 | 0"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "2. <sc>Madras</sc> . ."
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "13"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "10"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "8"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "7"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "text": "2. <sc>Madras</sc> . . | 0 | 0 | 0 | 0 | 1 | 1 | 13 | 0 | 3 | 0 | 4 | 5 | 10 | 0 | 0 | 0 | 1 | 0 | 8 | 5 | 2 | 0 | 2 | 0 | 7 | 2 | 3 | 0"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "3. <sc>Bombay</sc>. . ."
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "9"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "7"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "11"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "text": "3. <sc>Bombay</sc>. . . | 2 | 0 | 0 | 0 | 2 | 1 | 9 | 4 | 5 | 2 | 1 | 0 | 7 | 1 | 0 | 0 | 0 | 1 | 11 | 3 | 3 | 0 | 5 | 0 | 6 | 2 | 2 | 1"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "4. <sc>N.-W. Provs.\nand Oudh</sc> ."
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "7"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "9"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "text": "4. <sc>N.-W. Provs.\nand Oudh</sc> . | 0 | 1 | 0 | 0 | 1 | 1 | 4 | 7 | 0 | 0 | 0 | 0 | 4 | 1 | 9 | 3 | 0 | 0 | 1 | 2 | 0 | 0 | 0 | 1 | 5 | 2 | 1 | 0"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "5. <sc>The Punjab</sc> ."
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "10"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "7"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "text": "5. <sc>The Punjab</sc> . | 0 | 0 | 0 | 0 | 4 | 2 | 10 | 2 | 1 | 2 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 3 | 1 | 7 | 4 | 0 | 0"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "6. <sc>Central Pro-\nvinces</sc> . ."
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "text": "6. <sc>Central Pro-\nvinces</sc> . . | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 2 | 0 | 0 | 0 | 3 | 0 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 0"
+  },
+  {
+   "type": "table_row",
+   "table_role": "total",
+   "cells": [
+    {
+     "text": "<sc>Totals</sc> . . ."
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "11"
+    },
+    {
+     "text": "5"
+    },
+    {
+     "text": "63"
+    },
+    {
+     "text": "23"
+    },
+    {
+     "text": "19"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "67"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "31"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "33"
+    },
+    {
+     "text": "12"
+    },
+    {
+     "text": "10"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "22"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "34"
+    },
+    {
+     "text": "11"
+    },
+    {
+     "text": "7"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "text": "<sc>Totals</sc> . . . | 6 | 1 | 0 | 0 | 11 | 5 | 63 | 23 | 19 | 4 | 6 | 6 | 67 | 3 | 31 | 4 | 3 | 1 | 33 | 12 | 10 | 0 | 22 | 2 | 34 | 11 | 7 | 1"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "European Witnesses: For . . 49;"
+    },
+    {
+     "text": "Against . . 90;"
+    },
+    {
+     "text": "Total . . 139"
+    }
+   ],
+   "text": "European Witnesses: For . . 49; | Against . . 90; | Total . . 139"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "Indian „ „ . . 312;"
+    },
+    {
+     "text": "„ . . 73;"
+    },
+    {
+     "text": "„ . . 385"
+    }
+   ],
+   "text": "Indian „ „ . . 312; | „ . . 73; | „ . . 385"
+  },
+  {
+   "type": "table_row",
+   "table_role": "total",
+   "cells": [
+    {
+     "text": "361"
+    },
+    {
+     "text": "163"
+    },
+    {
+     "text": "524"
+    }
+   ],
+   "text": "361 | 163 | 524"
+  },
+  {
+   "type": "scanner_residue",
+   "text": "11"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

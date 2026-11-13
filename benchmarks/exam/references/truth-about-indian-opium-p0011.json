@@ -1,0 +1,498 @@
+{
+ "id": "truth-about-indian-opium-p0011",
+ "status": "adjudicated",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "b1 and table headers: removed the space between the whole number and the stacked fraction (140<sup>1</sup>/<sub>7</sub>, 123<sup>3</sup>/<sub>7</sub>): the fraction is set tight against the digits",
+  "table 1: year ranges 1905-06, 1906-07, 1908-09, 1913-14 are printed with a short hyphen, the rest with an en dash (draft had en dash everywhere)",
+  "table 2: 1913-14 and 1916-17 printed with hyphen; table 3: 1919-20 printed with hyphen (others en dash). Hyphen vs en dash judged by length at 5x; the 1906-07 and 1913-14 calls are the least certain",
+  "the '-' leader dashes printed between the Year column and the figures, and the short rules under each column head, are column furniture and are not transcribed as cells",
+  "all digits checked against the scan at 5x; no figure changes needed"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "7"
+  },
+  {
+   "type": "body",
+   "text": "opium manufactured at the Ghazipur factory. It will be\nremembered that a chest of provision or export opium contains\n140<sup>1</sup>/<sub>7</sub> lbs., and a chest of excise opium, for consumption in\nBritish India, 123<sup>3</sup>/<sub>7</sub> lbs. :—"
+  },
+  {
+   "type": "table_row",
+   "text": "Year. | Acreage. | Chests of\nProvision\nOpium made.",
+   "table_role": "header",
+   "cells": [
+    {
+     "text": "Year."
+    },
+    {
+     "text": "Acreage."
+    },
+    {
+     "text": "Chests of\nProvision\nOpium made."
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1905-06 | 613,996 | 48,750",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1905-06"
+    },
+    {
+     "text": "613,996"
+    },
+    {
+     "text": "48,750"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1906-07 | 564,585 | 38,126",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1906-07"
+    },
+    {
+     "text": "564,585"
+    },
+    {
+     "text": "38,126"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1907–08 | 488,548 | 40,001",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1907–08"
+    },
+    {
+     "text": "488,548"
+    },
+    {
+     "text": "40,001"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1908-09 | 361,832 | 28,125",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1908-09"
+    },
+    {
+     "text": "361,832"
+    },
+    {
+     "text": "28,125"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1909–10 | 354,577 | 29,000",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1909–10"
+    },
+    {
+     "text": "354,577"
+    },
+    {
+     "text": "29,000"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1910–11 | 362,868 | 15,000",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1910–11"
+    },
+    {
+     "text": "362,868"
+    },
+    {
+     "text": "15,000"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1911–12 | 200,672 | 14,000",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1911–12"
+    },
+    {
+     "text": "200,672"
+    },
+    {
+     "text": "14,000"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1912–13 | 178,263 | 7,000",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1912–13"
+    },
+    {
+     "text": "178,263"
+    },
+    {
+     "text": "7,000"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1913-14 | 144,561 | 12,000",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1913-14"
+    },
+    {
+     "text": "144,561"
+    },
+    {
+     "text": "12,000"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1914–15 | 164,911 | 10,000",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1914–15"
+    },
+    {
+     "text": "164,911"
+    },
+    {
+     "text": "10,000"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1915–16 | 167,155 | 12,000",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1915–16"
+    },
+    {
+     "text": "167,155"
+    },
+    {
+     "text": "12,000"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1916–17 | 204,186 | 12,000",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1916–17"
+    },
+    {
+     "text": "204,186"
+    },
+    {
+     "text": "12,000"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1917–18 | 207,010 | 14,499",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1917–18"
+    },
+    {
+     "text": "207,010"
+    },
+    {
+     "text": "14,499"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1918–19 | 177,124 | 12,500",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1918–19"
+    },
+    {
+     "text": "177,124"
+    },
+    {
+     "text": "12,500"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1919–20 | 163,125 | —",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1919–20"
+    },
+    {
+     "text": "163,125"
+    },
+    {
+     "text": "—"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1920–21 (estimated) | 143,750 | —",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1920–21 (estimated)"
+    },
+    {
+     "text": "143,750"
+    },
+    {
+     "text": "—"
+    }
+   ]
+  },
+  {
+   "type": "body",
+   "text": "Opium purchased from the Malwa States is used only for\nthe manufacture of excise opium, and is not exported. 60,000\nchests of opium were left on the hands of the States when the\nChina trade came to an end, and in order to ease the\nposition the Government of India have bought the following\nquantities :—"
+  },
+  {
+   "type": "table_row",
+   "text": "Year. | Excise Chests of\n123<sup>3</sup>/<sub>7</sub> lbs. | Year. | Excise Chests of\n123<sup>3</sup>/<sub>7</sub> lbs.",
+   "table_role": "header",
+   "cells": [
+    {
+     "text": "Year."
+    },
+    {
+     "text": "Excise Chests of\n123<sup>3</sup>/<sub>7</sub> lbs."
+    },
+    {
+     "text": "Year."
+    },
+    {
+     "text": "Excise Chests of\n123<sup>3</sup>/<sub>7</sub> lbs."
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1912–13 | 4,163 | 1916-17 | 5,257",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1912–13"
+    },
+    {
+     "text": "4,163"
+    },
+    {
+     "text": "1916-17"
+    },
+    {
+     "text": "5,257"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1913-14 | 7,001 | 1917–18 | 4,916",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1913-14"
+    },
+    {
+     "text": "7,001"
+    },
+    {
+     "text": "1917–18"
+    },
+    {
+     "text": "4,916"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1914–15 | 9,034 | 1918–19 | 5,314",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1914–15"
+    },
+    {
+     "text": "9,034"
+    },
+    {
+     "text": "1918–19"
+    },
+    {
+     "text": "5,314"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1915–16 | 13,990 |  | ",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1915–16"
+    },
+    {
+     "text": "13,990"
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": ""
+    }
+   ]
+  },
+  {
+   "type": "body",
+   "text": "There also has to be taken into account the produce of the\narea specially cultivated in order to supply the deficiency in the\nUnited Provinces output. The acreage cultivated under these\narrangements has been as follows :—"
+  },
+  {
+   "type": "table_row",
+   "text": "Year. | Acres. | Production in Excise\nChests of 123<sup>3</sup>/<sub>7</sub> lbs.",
+   "table_role": "header",
+   "cells": [
+    {
+     "text": "Year."
+    },
+    {
+     "text": "Acres."
+    },
+    {
+     "text": "Production in Excise\nChests of 123<sup>3</sup>/<sub>7</sub> lbs."
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1916–17 | 14,695 | 2,223",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1916–17"
+    },
+    {
+     "text": "14,695"
+    },
+    {
+     "text": "2,223"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1917–18 | 26,479 | 2,315",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1917–18"
+    },
+    {
+     "text": "26,479"
+    },
+    {
+     "text": "2,315"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1918–19 | 10,350 | 1,200",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1918–19"
+    },
+    {
+     "text": "10,350"
+    },
+    {
+     "text": "1,200"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1919-20 | 30,813 | 1,803",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1919-20"
+    },
+    {
+     "text": "30,813"
+    },
+    {
+     "text": "1,803"
+    }
+   ]
+  },
+  {
+   "type": "table_row",
+   "text": "1920–21 | 84,000 (about) | 2,835",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1920–21"
+    },
+    {
+     "text": "84,000 (about)"
+    },
+    {
+     "text": "2,835"
+    }
+   ]
+  },
+  {
+   "type": "body",
+   "text": "All these sources have contributed to maintain the supply\nof excise opium at the necessary level during recent years."
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

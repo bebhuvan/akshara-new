@@ -1,0 +1,71 @@
+{
+ "id": "east-india-exchange-currency-1920-p0005",
+ "status": "adjudicated",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "b5: '3 <sup>29</sup>/<sub>32</sub>' -> '3<sup>29</sup>/<sub>32</sub>' (the stacked fraction 29/32 sits directly against the 3; no space)",
+  "b0: noise 'v. 3' -> 'v.3' (pencilled shelf mark, no space)",
+  "All body lines, the No. 2 heading, the small-capital announcement line and the footnote were checked line by line at 4x (type is clean); no other differences from the draft",
+  "Ignored: stray ink tick below the folio, a stray dot in 'fineness ; .', and a dot to the right of 'periodical sales'"
+ ],
+ "blocks": [
+  {
+   "type": "noise",
+   "text": "v.3"
+  },
+  {
+   "type": "folio",
+   "text": "3"
+  },
+  {
+   "type": "body",
+   "text": "control over the import of sovereigns and make an open gold mint impossible. The\nSecretary of State in Council agrees with the Committee that such conditions ought\nnot to be contemplated as a permanent arrangement. On the other hand, the lower\nratio cannot be effectively introduced while a great disparity continues to exist\nbetween the commercial price of gold in India and the intended Indian Mint par of\none sovereign for Rs. 10.",
+   "continues_from_prev": true
+  },
+  {
+   "type": "body",
+   "text": "Present conditions are the product of the war, and in some sense artificial.\nThey cannot be immediately remedied without the risk of shock to the economic\nand monetary system in India and of reactions elsewhere to which India cannot in\nher own interests be indifferent : a gradual process of rectification and adjustment\nto new conditions is required. For some time past action has been taken in India\nto reduce the premium on gold by regular Government sales of bullion to the public,\nand this measure will be further developed. It may be expected that in this way\na natural adjustment may be effected and the path to legislation cleared."
+  },
+  {
+   "type": "body",
+   "text": "The Secretary of State has decided therefore, (1) that the import of gold shall\ncontinue, for the present, to be controlled by licence under the Gold Import Act\nwith a fixed acquisition rate as mentioned above, (2) that meanwhile periodical sales\nof gold bullion to the public shall continue, and (3) that as a provisional measure\nduring the transitional period the sovereign shall remain a legal tender at the present\nratio of Rs. 15."
+  },
+  {
+   "type": "body",
+   "text": "In arriving at these decisions the Secretary of State in Council has not failed\nto give careful consideration to the Minority Report signed by Mr. D. M. Dalal.\nMr. Dalal's main object is the effective restoration and maintenance of the ratio of\nRs. 15 to one sovereign as a measure both of the exchange and the circulating value\nof the rupee. In order to secure this he relies upon freedom for the melting and\nexport of rupees and corresponding freedom for the import of gold. To meet the\npossible resulting shortage of silver coin he recommends that as long as the New\nYork price of silver remains above 92 cents Government should coin 2-rupee silver\ncoins of reduced fineness, the coinage of rupees of present weight and fineness\nbeing meanwhile suspended and only resumed when the price of silver falls to the\nfigure named. He also recommends that sterling drafts on the Secretary of State\nshould be sold only at 1<i>s.</i> 3<sup>29</sup>/<sub>32</sub><i>d.</i>"
+  },
+  {
+   "type": "body",
+   "text": "The Secretary of State in Council is satisfied that this programme could not\nbe adopted without untoward consequences. The heavy exports of silver coin to be\nanticipated under the scheme must threaten not only the whole silver circulation\nbut also the Government's reserve of silver coin, and entail the gravest risk of incon-\nvertibility of the Government's note issue. The demand for the gold required <i>pari</i>\n<i>passu</i> to make this deficiency good must greatly aggravate any strain there may be on\nthe gold stocks of the world when freedom of import is restored. Nor is it safe to\nassume that these difficulties could be met by issuing new silver coins of inferior\nfineness ; the evidence against the acceptability of inferior substitutes for the\npresent rupee has impressed the majority, and their recommendation on this head is\naccepted by the Secretary of State as decisive. Mr. Dalal's recommendation in\nregard to the rate for sterling drafts, if adopted, must produce an immediate crash\nin exchange, bringing unmerited disaster to those who have reasonably relied on\nsome continuity of policy. The only cover which his scheme affords is the export\nof the country's circulating currency. In any case, even if a return to the pre-war\nlevel of exchange could be accomplished without shock to trade or risk to the\ncurrency system, it would lay India open to a further serious inflation of prices,\nwhile the Majority's recommendations would tend towards a reduction of the general\nprice level in India."
+  },
+  {
+   "type": "body",
+   "text": "Both during and since the war Indian currency and exchange have presented\nproblems previously unanticipated and more perplexing than any encountered since\nthe decision to close the Mints in 1893. But the Secretary of State in Council\nis satisfied that the decisions reached promise an eventual solution, and he desires\nto express his acknowledgments to the Committee and their Chairman for the ability\nand thoroughness with which they have explored the issues and framed their\nrecommendations."
+  },
+  {
+   "type": "heading",
+   "text": "No. 2.",
+   "heading_level": 2
+  },
+  {
+   "type": "heading",
+   "text": "<sc>Announcement dated 2nd February 1920 issued by the Government of India.</sc><sup>1</sup>",
+   "heading_level": 3
+  },
+  {
+   "type": "body",
+   "text": "The acquisition rate for gold imported under licence into India, which has hitherto\nbeen subject to variation notified from time to time, has now, in accordance with the\nSecretary of State for India's separate announcement published to-day relating to the",
+   "continues_to_next": true
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>1</sup> The first two paragraphs of the above Announcement were also issued in London on 2nd Feb. 1920.",
+   "note_label": "1"
+  },
+  {
+   "type": "scanner_residue",
+   "text": "283050"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

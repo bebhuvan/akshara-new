@@ -1,0 +1,90 @@
+{
+ "wire": {
+  "printed_folio": null,
+  "blocks": [
+   {
+    "type": "heading",
+    "bbox": [
+     138,
+     64,
+     273,
+     91
+    ],
+    "text": "INDIA",
+    "heading_level": 1
+   },
+   {
+    "type": "heading",
+    "bbox": [
+     146,
+     107,
+     271,
+     129
+    ],
+    "text": "1600–1660",
+    "heading_level": 2
+   },
+   {
+    "type": "caption",
+    "bbox": [
+     121,
+     137,
+     268,
+     169
+    ],
+    "text": "English Miles"
+   },
+   {
+    "type": "illustration",
+    "bbox": [
+     48,
+     37,
+     882,
+     930
+    ],
+    "text": "Historical map of India, 1600–1660, showing regions such as Kabul, Kashmir, Lahore, Multan, Tatta (Sind), Delhi, Agra, Oudh, Allahabad, Bihar, Bengal, Malwa, Ahmadabad, Gujarat, Khandesh, Berar, Ahmadnagar, Golconda, Bijapur, and southern regions, along with major cities, rivers, and coastal ports."
+   },
+   {
+    "type": "imprint",
+    "bbox": [
+     926,
+     27,
+     934,
+     125
+    ],
+    "text": "Emery Walker Ltd. sc."
+   },
+   {
+    "type": "caption",
+    "bbox": [
+     940,
+     32,
+     950,
+     110
+    ],
+    "text": "To face page 1."
+   }
+  ],
+  "warning_codes": [],
+  "page_orientation": "rotated_cw_90"
+ },
+ "provenance": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "api_version": "v1alpha",
+  "is_batch": true,
+  "cached_content": "cachedContents/qyneq5a9qeeqrehr3xrao3vdc2nmw2f7i4mycho8",
+  "thinking_level": "low",
+  "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+  "finish_reason": "STOP",
+  "input_tokens": 9906,
+  "cached_input_tokens": 7700,
+  "output_tokens": 482,
+  "thoughts_tokens": 0,
+  "cost_estimate_usd": 0.0023085,
+  "latency_ms": 531871,
+  "timestamp": "2026-11-12T17:03:59.791905+00:00",
+  "response_hash": "30f677b91f3d50648e51557858e952d682cc8098fae12b6ef62da81a57c8ee57",
+  "exam_copied_from": "workspace/runs/from-akbar-to-aurangzeb/g38-batch-v1/evidence/raw_pages/page_0022.json"
+ }
+}

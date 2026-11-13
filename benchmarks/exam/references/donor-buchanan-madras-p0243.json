@@ -1,0 +1,46 @@
+{
+ "id": "donor-buchanan-madras-p0243",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (no draft); every line checked at 4.5x, the key word at 12x",
+  "Agulasunti: second letter after g is clearly u (same shape as the u in -sunti), not a: 'Agulasunti' confirmed",
+  "shoulder notes: 'CHAPTER / IV. / June 22, &c.' (with a printed brace ornament under IV., not encoded) and 'Cotton wool.' and 'Drugs.' kept as margin_note",
+  "money: digits roman, l. s. d. italic, as printed (5l. 10s. 3d. to 8l. 1s. 8d.; 13s. 5d.); text layer's '51.' and '8/. Is. 3d.' are wrong",
+  "italics: trailing commas/semicolons inside italic where they look italic (Nizam; Duab; Myrobalans;), but 'Marattahs,' comma looked roman; comma italicization is a judgement call at this resolution",
+  "Gajén-draghur: acute on e printed; 'imported' has a broken p; 'Drugs.' side-note s is damaged",
+  "spaces before ';' and ':' not encoded"
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "MYSORE, CANARA, AND MALABAR."
+  },
+  {
+   "type": "folio",
+   "text": "203"
+  },
+  {
+   "type": "margin_note",
+   "text": "CHAPTER\nIV.\nJune 22, &c."
+  },
+  {
+   "type": "margin_note",
+   "text": "Cotton wool."
+  },
+  {
+   "type": "body",
+   "text": "The importation of cotton wool to <i>Bangalore</i> is very great, and\nis carried on entirely by the <i>Pancham Banijigaru.</i> There are two\nkinds of cotton wool; one called red, and another white; which\ndistinction does not arise from any difference in the plants, but\nfrom the quality of the soil in which they are raised. The white is\nthe best; and both are imported clean, and fit for use. It comes\nmostly from the dominions of the <i>Marattahs</i>, and the <i>Nizam;</i> and is\nbrought hither by the merchants from <i>Naragunda, Navalagunda,</i>\nand <i>Savonuru</i> in the <i>Duab;</i> from <i>Jalalu,</i> the district in which <i>Gajén-\ndraghur</i> is situated; and from <i>Hubuli,</i> in which stands <i>Darwara,</i> all\nof which belong to the former: and from <i>Balahari</i> and <i>Advany,</i>\nwhich belong to the latter power. All the merchants are natives of\nthese places, and in the <i>Marattah</i> country are very well protected.\nThey sell by wholesale to the traders of <i>Bangalore,</i> who retail it out\nin the town and neighbourhood. A bullock-load of cotton, coming\nfrom the <i>Marattah</i> country to <i>Bangalore,</i> and worth from 14 to 20\n<i>Ikeri Pagodas,</i> or from 5<i>l.</i> 10<i>s.</i> 3<i>d.</i> to 8<i>l.</i> 1<i>s.</i> 8<i>d.</i> pays in all, of transit\nduties, nearly two <i>Canter'raia Pagodas,</i> or 13<i>s.</i> 5<i>d.</i> In this neigh-\nbourhood it has been in vain attempted to cultivate cotton. For\nfamily use a little has been raised; but the produce has been very\nsmall."
+  },
+  {
+   "type": "margin_note",
+   "text": "Drugs."
+  },
+  {
+   "type": "body",
+   "continues_to_next": true,
+   "text": "A kind of drug merchants at <i>Bangalore,</i> called <i>Gandhaki,</i> trade to\na considerable extent. Some of them are <i>Banijigaru,</i> and others are\n<i>Ladaru,</i> a kind of Mussulmans. They procure the medicinal plants\nof the country by means of a set of people called <i>Pacanat Jogalu,</i>\nwho have huts in the woods, and, for leave to collect the drugs, pay\na small rent to the <i>Gaudas</i> of the villages. They bring the drugs\nhither in small caravans of ten or twelve oxen, and sell them to the\n<i>Gandhaki,</i> who retail them. None of them are exported. Small\ntraders from the neighbouring towns bring <i>Popli</i> and <i>Muddi</i> barks;\nhoney, and wax; <i>Agulasunti,</i> and <i>Hayguntigay,</i> two medicinal\nroots; <i>Myrobalans;</i> and <i>Dinduga</i> gum; all which they procure from\nthe <i>Eriligaru.</i> The whole wax of the country used formerly to be"
+  }
+ ]
+}

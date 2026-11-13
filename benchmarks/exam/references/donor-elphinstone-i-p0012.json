@@ -1,0 +1,173 @@
+{
+ "id": "donor-elphinstone-i-p0012",
+ "status": "adjudicated",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (no draft); embedded text layer only used as a starting point (it drops every accent and misreads 'Brama' as 'Bramu')",
+  "convention: dash leaders between entry and page number are kept, one '-' per printed dash, space-separated; counts read at 5x",
+  "acutes confirmed at 5x: Ráj-/púts, Zemíndárs, Puránas, Dévi, Bhawáni, Ráma, Hindú, Báudhas, Jáinas",
+  "chapter lines are small capitals with full-size initials: <sc>Chap.</sc> III. <sc>Changes in the Law.</sc>; typed toc_entry (they carry no page number)",
+  "'Page' column label typed body",
+  "'New Ritual' last leader prints as two dots ('..') - a damaged dash; transcribed as '-'",
+  "page 144 is printed faintly ('1++' in the text layer) but reads 144; 173 has a damaged 3"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "vi"
+  },
+  {
+   "type": "running_header",
+   "text": "CONTENTS."
+  },
+  {
+   "type": "body",
+   "text": "Page"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Property in the Soil - - - 137"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Other Branches of the Revenue - - 139"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Alienations - - - - 140"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Lands alienated for military Service - 141"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Lands for military Service among the Ráj-\npúts - - - - - 144"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Lands for Services not military - - 145"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Lands held free of Service - - 146"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Tributary and other dependent Territories ib."
+  },
+  {
+   "type": "toc_entry",
+   "text": "Zemíndárs, what - - - 147"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Changes in War and Policy - - 148"
+  },
+  {
+   "type": "toc_entry",
+   "text": "<sc>Chap.</sc> III. <sc>Changes in the Law.</sc>"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Changes in the written Law - - 156"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Civil Law - - - - ib."
+  },
+  {
+   "type": "toc_entry",
+   "text": "Changes in Practice - - - 158"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Criminal Law - - - - ib."
+  },
+  {
+   "type": "toc_entry",
+   "text": "Local Laws - - - - 159"
+  },
+  {
+   "type": "toc_entry",
+   "text": "<sc>Chap.</sc> IV. <sc>Present State of Religion.</sc>"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Changes since Menu - - - 161"
+  },
+  {
+   "type": "toc_entry",
+   "text": "The Puránas - - - - 164"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Present Objects of Worship - - 165"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Siva - - - - - 167"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Dévi or Bhawáni - - - 169"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Vishnu and his Incarnations - - 171"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Ráma - - - - - 173"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Crishna - - - - - 174"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Other Gods - - - - 177"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Good and bad Spirits - - - 179"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Local Gods - - - - ib."
+  },
+  {
+   "type": "toc_entry",
+   "text": "General Character of the Hindú Religion 180"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Future State - - - - 185"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Moral Effects - - - - 186"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Sects - - - - - 188"
+  },
+  {
+   "type": "toc_entry",
+   "text": "New Ritual - - - - 192"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Ascendancy of the Monastic Orders - 194"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Religion of the Báudhas and Jáinas - 196"
+  },
+  {
+   "type": "toc_entry",
+   "text": "Comparative Antiquity of those Religions\nand that of Brama - - - 207"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

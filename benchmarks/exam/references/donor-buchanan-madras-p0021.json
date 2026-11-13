@@ -1,0 +1,50 @@
+{
+ "id": "donor-buchanan-madras-p0021",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (no draft); the PDF holds a ~2.9 px/pt image, so no zoom gives more detail than the 2000-px overview; the PDF text layer is garbage OCR and was not used",
+  "the map's place names, latitude/longitude graduations and region labels are treated as part of the illustration and not transcribed",
+  "title cartouche: 'Map' in blackletter, 'Explanatory of' in script, 'THE ROUTE.' in open capitals; script line marked italic",
+  "colour legend (4 lines of tiny engraved script, colour names at right) is largely illegible at the available resolution: wording wrapped in <unclear> as a best reconstruction from letter shapes; only 'The' is certain",
+  "scale captions: '69½' unclear (could be read 63½); 'Gosses of the Carnatic' partly unclear; '37½ to a Degree.' fairly clear",
+  "imprint at foot: 'Pub^d June 17 1806 by Cadell & Davies Strand.' — the day (17 vs 12) is unclear; engraver's line at bottom right is illegible, reconstructed and fully <unclear>",
+  "confidence on every <unclear> span is low; a human with a better scan should settle them"
+ ],
+ "blocks": [
+  {
+   "type": "illustration",
+   "text": "Engraved folding map of southern India from the Konkan and Malabar coast to Madras and the Coromandel coast, latitude about 10-15 N, longitude 74-80 E, hand-coloured boundaries; shows Mysore, Coimbetore, Malabar, the country ceded to the Nizam, the Baramahal and the route of the journey, with graduated border."
+  },
+  {
+   "type": "heading",
+   "heading_level": 1,
+   "text": "Map\n<i>Explanatory of</i>\nTHE ROUTE."
+  },
+  {
+   "type": "caption",
+   "text": "<i>The <unclear>Districts intended to be investigated are coloured</unclear>\n<unclear>Those belonging to the Mysore Rajah</unclear> <unclear>Yellow</unclear>\n<unclear>Those acquired by the H.C. by the Treaty of Seringapatam</unclear> <unclear>Red</unclear>\n<unclear>The Province of Malabar</unclear> <unclear>Blue</unclear></i>"
+  },
+  {
+   "type": "caption",
+   "text": "<i>British Miles <unclear>69½</unclear> to a Degree.</i>"
+  },
+  {
+   "type": "caption",
+   "text": "<i><unclear>Gosses of the Carnatic</unclear> 37½ to a Degree.</i>"
+  },
+  {
+   "type": "caption",
+   "text": "Longitude E. from Greenwich"
+  },
+  {
+   "type": "imprint",
+   "text": "<i>Pub<sup>d</sup> June <unclear>17</unclear> 1806 by Cadell & Davies Strand.</i>"
+  },
+  {
+   "type": "imprint",
+   "text": "<i><unclear>Neele sculp. 352 Strand</unclear></i>"
+  }
+ ]
+}

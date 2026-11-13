@@ -72,3 +72,46 @@ name always slips through); requiring a whole-page machine re-read for "machine-
 (`verify-hotspots` re-reads flagged passages, not whole pages, so the count is stated instead of
 implied); a timestamp-based bulk detector (a real proofreader's multi-page proposal is ingested in
 one go, so it would flag honest work).
+
+## D5 — A fixed hard-page exam gates every engine or model change (2026-11-13)
+
+**Decided:** `benchmarks/exam/` holds 54 fixed pages (31 from current books, 23 from the old repo's
+documented failures) with checked answer keys, stored model outputs and a committed per-class baseline.
+`akshara benchmark --exam --check` (run by tests and `./verify`) fails if any class gets worse. Scores
+are error rates per class, never one blended number. The unused `config/hostile_page_matrix.json` is
+removed; the exam is the matrix now.
+
+**How the answer key was made:** the gemini-3.8-flash reading (or, for donor pages, the scan alone)
+was checked line by line against high-zoom crops by AI adjudicators, then spot-checked by the lead
+session. Status is `adjudicated`, never `human_verified`. Findings worth knowing:
+- The old repo's "known answers" were themselves wrong twice: Behar Proverbs p. 164 prints नहोँ (not
+  नहों), and Dutt's Famines p. 314 column total is almost certainly 1,83,175, not 1,88,175 (the column
+  sums only balance with 3s; this scan prints 3 and 8 almost identically). Both are recorded in notes;
+  Dutt's digits are `<unclear>` until a person checks a better scan.
+- One adjudicator overwrote a printed paragraph (Periplus p. 89); the lead review caught and restored it.
+  AI adjudication is good but not infallible, which is why the status says so.
+
+**Baseline (gemini-3.8-flash, 31 pages with stored outputs):** weakest are statistical tables
+(character error rate 10%, table cells 29% wrong), diacritics in Sanskrit verse (special characters
+5% wrong, italics 24% wrong), and margin headings (as many continuation-flag errors as true continuations). Footnote
+linking had zero errors on the scored pages. The 23 donor pages have no stored output yet; they are
+scored once the Phase 3 run produces outputs.
+
+**Rejected:** a single overall score (hides which class regressed); scoring compiled `BookAST` output
+(needs whole books, not single pages); exact edit distance (too slow in pure Python for every test run;
+difflib's alignment is an upper bound applied identically to every candidate); copying the PDFs into
+the repo (hundreds of MB; the SHA-256 plus a 2000 px JPEG is enough to re-find and re-view each page).
+
+## D6 — Proposals from the generation-5 repo (not adopted yet) (2026-11-13)
+
+Noted while building the exam, deliberately not done in this change (no new features). Each needs its
+own decision:
+- **P1 Right-to-left runs in HTML/EPUB.** The old repo wrapped Arabic/Persian runs in
+  `<span dir="rtl">` (its `test_bidi.py`); the new renderers have no RTL handling at all, so Persian
+  words inside English can display with broken order. Small, high value for Persian-heavy books.
+- **P2 Glyph-line seeds.** `regression_seeds/glyph_lines/` holds single printed lines with golden
+  readings (e.g. Kashmiri `hĕn` with e-breve). They could become extra exam items cheaply.
+- **P3 Script-proof priority queue.** The old `script_proof` ranked tiny Devanagari deltas against a
+  witness (`उद्राछ` vs `उदराछ`) as high priority for a human look. Our validators flag garbage but
+  not one-letter Indic substitutions.
+- **P4 Grapheme-safe truncation** in the proofing UI (never cut after a virama or combining mark).

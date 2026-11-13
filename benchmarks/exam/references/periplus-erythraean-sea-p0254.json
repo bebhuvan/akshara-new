@@ -1,0 +1,54 @@
+{
+ "id": "periplus-erythraean-sea-p0254",
+ "status": "adjudicated",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "caption (left coin): <i>d'honi</i> -> <i>d’honi</i> (curly apostrophe as printed)",
+  "all other text checked line by line against the scan and found correct: quotation marks print as doubled single quotes ‘‘ ’’ (kept), 'coast. . . .' has four dots, 'masula' / 'masulah' both spelled as printed, Gujarāti has a macron",
+  "structure kept from the draft: the two 'Plate I, fig. 38' / 'Plate II, fig. 45' labels share one printed line under the source line and stay in the first caption block"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "244"
+  },
+  {
+   "type": "blockquote",
+   "text": "‘‘The maritime traffic, to which the ship type bears witness, is also\nattested by the large numbers of Roman coins which are found on the\nCoromandel Coast.’’ (E. J. Rapson, <i>Coins of the Andhra Dynasty</i>,\nlxxxii)."
+  },
+  {
+   "type": "heading",
+   "text": "<sc>Early South Indian Coins</sc>",
+   "heading_level": 2
+  },
+  {
+   "type": "caption",
+   "text": "(re-drawn and restored from Elliot, <i>Coins of Southern India</i>)\nPlate I, fig. 38 Plate II, fig. 45"
+  },
+  {
+   "type": "illustration",
+   "text": "Kurumbar or Pallava coin showing a two-masted ship like the modern coasting vessel or d’honi."
+  },
+  {
+   "type": "illustration",
+   "text": "Andhra coin showing a two-masted ship presenting details like those of the Gujarati ship at Boroboedor, and the Persian ship at Ajanta."
+  },
+  {
+   "type": "caption",
+   "text": "Kurumbar or Pallava coin of the\nCoromandel coast; showing a two-\nmasted ship like the modern coasting\nvessel or <i>d’honi</i>."
+  },
+  {
+   "type": "caption",
+   "text": "Andhra coin, showing a two-masted\nship presenting details like those of\nthe Gujarāti ship at Boroboedor, and\nthe Persian ship at Ajanta."
+  },
+  {
+   "type": "body",
+   "text": "The shipping of the Andhra and Pallava coins doubtless survives\nin the modern ‘‘masula boats’’ at Madras:"
+  },
+  {
+   "type": "blockquote",
+   "text": "‘‘The harbor (of Madras) can never be a harbor of refuge, and\nall that the works will secure is immunity for landing and shipping\noperations from the tremendous surf which is so general along the\nwhole of the Coromandel coast. . . . Passenger traffic from the\nshore to the vessels is carried on by jolly-boats from the pier, or masulah\nboats from the shore. These latter are relics of a bygone day, when\nMadras was an open roadstead and when landing through the surf by\nany form of jolly-boat was a matter extremely difficult, if not impos-\nsible. These masulah boats are flat-bottomed barges constructed of\nplanks sewn together with rope of cocoanut fibre, caulked with oakum,\nand are able to withstand better than far more solidly built craft the\nshock of being landed on the sandy beach from the crest of a seething\nbreaker.’’ (Furneaux, <i>India</i>, 254.)"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

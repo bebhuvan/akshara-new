@@ -1,0 +1,47 @@
+{
+ "id": "donor-ferishta-dekkan-p0040",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (no draft); text layer used only as a starting point, every line checked at 5-6x",
+  "long s kept wherever printed (ſ); round s before f ('ſatisfied') and at word end as printed; fi/ff ligatures written as plain letters",
+  "line 1: 'wo<unclear>ſ</unclear>thy' - the letter after 'wo' is a tall ſ-like sort with an ink blot (misprint for 'worthy'); best reading ſ",
+  "Golçonda: a cedilla under the c is clearly printed",
+  "last line 'was' at the foot right is the catchword; typed as noise (no catchword block type exists)",
+  "spaces printed before ';' (e.g. 'gift ;', 'breadth ;') not encoded; stray specks after 'memorial.' and 'it.' ignored",
+  "the old regression seed anchors ('ſome of the jewels', 'ſet in vaſes') do not occur on this PDF page; they likely refer to the next page"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "22"
+  },
+  {
+   "type": "running_header",
+   "text": "FERISHTA's HISTORY OF DEKKAN."
+  },
+  {
+   "type": "body",
+   "continues_from_prev": true,
+   "text": "would preſent him with a curioſity, wo<unclear>ſ</unclear>thy only to be laid at the\nfeet of a great king."
+  },
+  {
+   "type": "body",
+   "text": "Bahadur Khan having communicated their offers to the ſultan,\nhe was impatient to receive the promiſed gift; and the ambaſſadors,\nbeing introduced, repeated their promiſe. Mahummud Shaw, find-\ning them ſincere, drew up a paper in his own hand, fixing Golçonda\nas the boundary between its kingdom and the roy's poſſeſſions, con-\njuring his ſucceſſors, as long as the roies of Telingana ſhould refrain\nfrom breaking their faith, not to moleſt them. The treaty, being\nratified with his own ſeal and thoſe of the judges and principal nobi-\nlity, was given to the ambaſſadors. In performance of their pro-\nmiſe, they preſented to the ſultan a throne ſet with valuable jewels,\nwhich had been prepared by the roy of Telingana ſome years before,\nand intended as a preſent to ſultan Mahummud Tughluk Shaw of\nDhely."
+  },
+  {
+   "type": "body",
+   "text": "Mahummud Shaw was highly ſatisfied, and diſmiſſed the am-\nbaſſadors with great marks of honour and approbation. On his\nreturn to Koolburga, he made a great feſtival, and mounted this\nthrone with much pomp and magnificence, calling it, Firozeh, or\nCerulean. He conferred preſents and honours on thoſe who had\nmerited his notice during the war. The ſilver throne of his father\nwas ordered to be laid up in the treaſury, as a valuable memorial."
+  },
+  {
+   "type": "body",
+   "continues_to_next": true,
+   "text": "I have heard ſome old perſons, who ſaw the throne Firozeh in\nthe reign of ſultan Mhamood Bhamenee, deſcribe it. They ſaid,\nthat it was in length nine feet, and three in breadth; made of ebony,\ncovered with plates of pure gold, and ſet with precious ſtones of\nimmenſe value. The jewels were ſo contrived, as to be taken off\nand put on with eaſe in a ſhort time. Every prince of the houſe of\nBhamenee, who poſſeſſed this throne, made a point of adding to it\nſome rich ſtones; ſo that when, in the reign of ſultan Mhamood, it"
+  },
+  {
+   "type": "noise",
+   "text": "was"
+  }
+ ]
+}

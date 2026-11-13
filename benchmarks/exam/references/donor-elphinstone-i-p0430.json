@@ -1,0 +1,72 @@
+{
+ "id": "donor-elphinstone-i-p0430",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "none",
+ "notes": [
+  "Transcribed from scan (no draft). Source image is a low-resolution upscale; read at 6x and spot-zoomed at 12x.",
+  "Callouts * † ‡ § ‖ are printed in the text line at reduced size; encoded as <sup>. '1297' is a date, not a marker: the * follows it after a space. Footnote markers at the foot are printed at text size and are kept as plain characters at the start of each note.",
+  "The ‡ and § notes share one printed line (two columns); split into two footnote blocks in reading order.",
+  "Margin: 'BOOK IV.' (small caps, with a short rule below it) and the side-head 'Canouj.' are margin_note blocks.",
+  "Footnote †: 'king-' at the line end is printed with the hyphen dropped to the baseline (looks like 'king.'); transcribed as a hyphen.",
+  "Body: 'Rájpút', 'Hindú', 'Panchála', 'Nepál', 'Banás', 'Ajmír' with acutes as printed; the embedded text layer's 'Ferislita', 'v/as', 'Malul Bharat', 'reniarkable' are OCR errors and were not used.",
+  "Unsettled: the mark after 'INDIA' in the running head is a small blurred stop sitting slightly above the baseline; read as a period (the text layer reads a comma)."
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "402"
+  },
+  {
+   "type": "running_header",
+   "text": "HISTORY OF INDIA."
+  },
+  {
+   "type": "margin_note",
+   "text": "<sc>Book</sc>\n<sc>IV.</sc>"
+  },
+  {
+   "type": "body",
+   "text": "throne till <sc>a. d.</sc> 1228, when they were deposed by\nanother dynasty, which in 1297 <sup>*</sup> sunk in its turn\nbefore the Mussulman conquerors.",
+   "continues_from_prev": true
+  },
+  {
+   "type": "margin_note",
+   "text": "Canouj."
+  },
+  {
+   "type": "body",
+   "text": "Few of the ancient Hindú states have attracted\nmore notice than Canacubya or Canouj. It is one\nof the most ancient places in India; it gave rise,\nand gives a name, to one of the greatest divisions\nof the Bramin class; its capital was perhaps the\nwealthiest visited by the first Mahometan invaders;\nand its wars with the neighbouring state of Delhi\ncontributed to accelerate the ruin of Hindú inde-\npendence."
+  },
+  {
+   "type": "body",
+   "text": "This kingdom appears in early times to have\nbeen called Panchála. It seems to have been a\nlong, but narrow territory, extending on the east to\nNepál (which it included), and on the west along\nthe Chambal <sup>†</sup> and Banás, as far as Ajmír. We\nknow little else of its early history, except the\nRájpút writings and traditions collected by Colonel\nTod<sup>‡</sup>, and the inscriptions examined by Professor\nWilson<sup>§</sup>, with those translated and discussed by\nPrincipal Mill.<sup>‖</sup> The former relate that it was",
+   "continues_to_next": true
+  },
+  {
+   "type": "footnote",
+   "note_label": "*",
+   "text": "* Briggs’s Ferishta."
+  },
+  {
+   "type": "footnote",
+   "note_label": "†",
+   "text": "† The identity of Canouj and Panchála is assumed in Menu,\nII. 19. Its limits, as assigned in the “ Mahá Bhárat,” are made\nout by connecting the following notes in the “ Oriental Magazine,”\nvol. iii. p. 135., vol. iv. p. 142. It is remarkable that these\nboundaries, enlarged a little on the south and on the west, are\nthe same as those assigned by Colonel Tod to the same king-\ndom at the time of the Mussulman invasion.—<i>Rajasthan</i>, vol. ii.\np. 9."
+  },
+  {
+   "type": "footnote",
+   "note_label": "‡",
+   "text": "‡ Vol. ii. p. 2."
+  },
+  {
+   "type": "footnote",
+   "note_label": "§",
+   "text": "§ Asiatic Researches, vol. xv."
+  },
+  {
+   "type": "footnote",
+   "note_label": "‖",
+   "text": "‖ Journal of the Royal Asiatic Society, vol. iii. for 1834."
+  }
+ ]
+}

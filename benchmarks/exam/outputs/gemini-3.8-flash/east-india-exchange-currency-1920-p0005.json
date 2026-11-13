@@ -1,0 +1,179 @@
+{
+ "wire": {
+  "printed_folio": "3",
+  "page_orientation": "upright",
+  "warning_codes": [
+   "handwritten_annotation"
+  ],
+  "blocks": [
+   {
+    "type": "noise",
+    "bbox": [
+     517,
+     0,
+     568,
+     17
+    ],
+    "text": "v. 3"
+   },
+   {
+    "type": "folio",
+    "bbox": [
+     453,
+     27,
+     471,
+     41
+    ],
+    "text": "3"
+   },
+   {
+    "type": "body",
+    "bbox": [
+     53,
+     55,
+     868,
+     137
+    ],
+    "text": "[L01] control over the import of sovereigns and make an open gold mint impossible. The\n[L02] Secretary of State in Council agrees with the Committee that such conditions ought\n[L03] not to be contemplated as a permanent arrangement. On the other hand, the lower\n[L04] ratio cannot be effectively introduced while a great disparity continues to exist\n[L05] between the commercial price of gold in India and the intended Indian Mint par of\n[L06] one sovereign for Rs. 10.",
+    "continues_from_prev": true,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     55,
+     139,
+     866,
+     251
+    ],
+    "text": "[L01] Present conditions are the product of the war, and in some sense artificial.\n[L02] They cannot be immediately remedied without the risk of shock to the economic\n[L03] and monetary system in India and of reactions elsewhere to which India cannot in\n[L04] her own interests be indifferent : a gradual process of rectification and adjustment\n[L05] to new conditions is required. For some time past action has been taken in India\n[L06] to reduce the premium on gold by regular Government sales of bullion to the public,\n[L07] and this measure will be further developed. It may be expected that in this way\n[L08] a natural adjustment may be effected and the path to legislation cleared.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     57,
+     249,
+     867,
+     332
+    ],
+    "text": "[L01] The Secretary of State has decided therefore, (1) that the import of gold shall\n[L02] continue, for the present, to be controlled by licence under the Gold Import Act\n[L03] with a fixed acquisition rate as mentioned above, (2) that meanwhile periodical sales\n[L04] of gold bullion to the public shall continue, and (3) that as a provisional measure\n[L05] during the transitional period the sovereign shall remain a legal tender at the present\n[L06] ratio of Rs. 15.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     58,
+     332,
+     869,
+     501
+    ],
+    "text": "[L01] In arriving at these decisions the Secretary of State in Council has not failed\n[L02] to give careful consideration to the Minority Report signed by Mr. D. M. Dalal.\n[L03] Mr. Dalal's main object is the effective restoration and maintenance of the ratio of\n[L04] Rs. 15 to one sovereign as a measure both of the exchange and the circulating value\n[L05] of the rupee. In order to secure this he relies upon freedom for the melting and\n[L06] export of rupees and corresponding freedom for the import of gold. To meet the\n[L07] possible resulting shortage of silver coin he recommends that as long as the New\n[L08] York price of silver remains above 92 cents Government should coin 2-rupee silver\n[L09] coins of reduced fineness, the coinage of rupees of present weight and fineness\n[L10] being meanwhile suspended and only resumed when the price of silver falls to the\n[L11] figure named. He also recommends that sterling drafts on the Secretary of State\n[L12] should be sold only at 1<i>s.</i> 3<sup>29</sup>/<sub>32</sub><i>d.</i>",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     59,
+     501,
+     871,
+     762
+    ],
+    "text": "[L01] The Secretary of State in Council is satisfied that this programme could not\n[L02] be adopted without untoward consequences. The heavy exports of silver coin to be\n[L03] anticipated under the scheme must threaten not only the whole silver circulation\n[L04] but also the Government's reserve of silver coin, and entail the gravest risk of incon-\n[L05] vertibility of the Government's note issue. The demand for the gold required <i>pari</i>\n[L06] <i>passu</i> to make this deficiency good must greatly aggravate any strain there may be on\n[L07] the gold stocks of the world when freedom of import is restored. Nor is it safe to\n[L08] assume that these difficulties could be met by issuing new silver coins of inferior\n[L09] fineness ; the evidence against the acceptability of inferior substitutes for the\n[L10] present rupee has impressed the majority, and their recommendation on this head is\n[L11] accepted by the Secretary of State as decisive. Mr. Dalal's recommendation in\n[L12] regard to the rate for sterling drafts, if adopted, must produce an immediate crash\n[L13] in exchange, bringing unmerited disaster to those who have reasonably relied on\n[L14] some continuity of policy. The only cover which his scheme affords is the export\n[L15] of the country's circulating currency. In any case, even if a return to the pre-war\n[L16] level of exchange could be accomplished without shock to trade or risk to the\n[L17] currency system, it would lay India open to a further serious inflation of prices,\n[L18] while the Majority's recommendations would tend towards a reduction of the general\n[L19] price level in India.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     59,
+     762,
+     871,
+     859
+    ],
+    "text": "[L01] Both during and since the war Indian currency and exchange have presented\n[L02] problems previously unanticipated and more perplexing than any encountered since\n[L03] the decision to close the Mints in 1893. But the Secretary of State in Council\n[L04] is satisfied that the decisions reached promise an eventual solution, and he desires\n[L05] to express his acknowledgments to the Committee and their Chairman for the ability\n[L06] and thoroughness with which they have explored the issues and framed their\n[L07] recommendations.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "heading",
+    "bbox": [
+     434,
+     875,
+     506,
+     888
+    ],
+    "text": "No. 2.",
+    "heading_level": 2
+   },
+   {
+    "type": "heading",
+    "bbox": [
+     74,
+     893,
+     862,
+     907
+    ],
+    "text": "<sc>Announcement dated 2nd February 1920 issued by the Government of India.</sc><sup>1</sup>",
+    "heading_level": 3
+   },
+   {
+    "type": "body",
+    "bbox": [
+     58,
+     909,
+     870,
+     953
+    ],
+    "text": "[L01] The acquisition rate for gold imported under licence into India, which has hitherto\n[L02] been subject to variation notified from time to time, has now, in accordance with the\n[L03] Secretary of State for India's separate announcement published to-day relating to the",
+    "continues_from_prev": false,
+    "continues_to_next": true
+   },
+   {
+    "type": "footnote",
+    "bbox": [
+     94,
+     959,
+     878,
+     971
+    ],
+    "text": "<sup>1</sup> The first two paragraphs of the above Announcement were also issued in London on 2nd Feb. 1920.",
+    "note_label": "1",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "scanner_residue",
+    "bbox": [
+     454,
+     981,
+     576,
+     995
+    ],
+    "text": "283050"
+   }
+  ]
+ },
+ "provenance": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "api_version": "v1alpha",
+  "is_batch": false,
+  "cached_content": "cachedContents/02hjpgh4se2grzr4t2fhcvyyg6qnbccc7lu1gk4y",
+  "thinking_level": "low",
+  "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+  "finish_reason": "STOP",
+  "input_tokens": 9849,
+  "cached_input_tokens": 7656,
+  "output_tokens": 2206,
+  "thoughts_tokens": 0,
+  "cost_estimate_usd": 0.01049145,
+  "latency_ms": 20654,
+  "timestamp": "2026-11-12T02:46:29.096622+00:00",
+  "response_hash": "e25740f30838f3d556fcd54dd623dd067e74765c929ce0c59b3ca388028544f8",
+  "exam_copied_from": "workspace/runs/east-india-exchange-currency-1920/g38-canonical-v1/evidence/raw_pages/page_0005.json"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "id": "donor-behar-proverbs-p0164",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (no draft); every Devanagari word checked at 14-30x",
+  "248 Devanagari: the word is printed नहोँ (o-matra, same stroke shape as in the neighbouring तो, plus a clear candrabindu crescent with dot), NOT नहों (anusvara) as in the old glyph seed and NOT नहीं as the transliteration 'nahīñ' would suggest; the ी curl in खाली next to it has a visibly different shape",
+  "249 Devanagari: मेँ printed with candrabindu; आ in आई/आगा printed in the old Calcutta form of अ+ा, encoded as standard आ; old-style numerals २४८ / २४९",
+  "proverb title lines typed heading (level 3); Devanagari and italic transliteration lines typed verse",
+  "spaces printed before ';' and ':' ('beak ;', 'rope) :', 'cattle :') not encoded",
+  "transliteration 'khāli' has a plain i (no macron) as printed"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "100"
+  },
+  {
+   "type": "running_header",
+   "text": "BIHAR PROVERBS."
+  },
+  {
+   "type": "body",
+   "continues_from_prev": true,
+   "text": "the <i>bel</i> (wood-apple), with its hard shell, too tough for its\nbeak; therefore it is of very little concern, interest, or\nprofit to the crow whether the <i>bel</i> is ripe or not."
+  },
+  {
+   "type": "body",
+   "text": "बाप “<i>Bāp</i>” is the “intensive” form with the common\npeople, as you are naturally supposed to look after the\ninterest of your father, who is taken for granted to be\ngreater than the son—the inference being that if anything\ndoes not concern the father, it ought not the more to con-\ncern the son. Said when one can afford to regard anything\nwith perfect indifference."
+  },
+  {
+   "type": "heading",
+   "heading_level": 3,
+   "text": "248. If she disappoints, the bed only will remain empty."
+  },
+  {
+   "type": "verse",
+   "text": "२४८ आई तो आई नहोँ तो खाली चारपाइ"
+  },
+  {
+   "type": "verse",
+   "text": "<i>Āi to āi, nahīñ to khāli chārpāi.</i>"
+  },
+  {
+   "type": "body",
+   "text": "If she comes (well and good), otherwise the bed will\nremain unoccupied."
+  },
+  {
+   "type": "body",
+   "text": "Expressing indifference or unconcern at one's coming\nor not coming. (Said usually in reference to a female.)"
+  },
+  {
+   "type": "heading",
+   "heading_level": 3,
+   "text": "249. Without restraint."
+  },
+  {
+   "type": "verse",
+   "text": "२४९ आगा नाथ न पाछा पगहा\nजैसे धूर मेँ लोटे गदहा"
+  },
+  {
+   "type": "verse",
+   "text": "<i>Aga nāth na pāchha pagha\nJaise dhūr meñ lote gadha.</i>"
+  },
+  {
+   "type": "body",
+   "text": "Neither has he the nose string nor the heel rope (tether-\ning rope): like an ass that rolls about in the dust (<i>i.e.</i>\nwithout any check or restraint, uncared for like an ass)."
+  },
+  {
+   "type": "body",
+   "text": "पगहा “<i>Pagha</i>” is the rope generally used for tether-\ning cattle. The नाथ <i>nāth</i> and <i>pagha</i> are used for the\nbetter class of cattle: never for the ass, who is usually\nhobbled."
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "mughal-administration-p0041",
+ "status": "adjudicated",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "b2,b6: straight quotes -> curly ‘ ’ as printed (print sets thin spaces inside the quotes; not transcribed)",
+  "b4: khálsa -> khalsa (no accent in print); '87 <i>b</i>;' -> '87 <i>b</i> ;' (space before semicolon printed)",
+  "b7: ('<i>amál</i>) -> (‘<i>amál</i>) (printed turned quote/ain)",
+  "b7: á<i>hal-i-khidmat</i> -> <i>áhal-i-khidmat</i> (accent was outside the italics)",
+  "b7: 'news letters' -> 'news-letters' (a hyphen, weakly inked, is printed)",
+  "b8: lost italics restored on headword <i>Krori</i>; '<i>dam i.e.</i>' -> '<i>kror of dam</i> i.e.' (kror of is italic, i.e. is roman)",
+  "b9-b11: lost italics restored on footnote headwords Mushrif, Fotahd-r, Sazawal; these glossary paragraphs have no printed marker, so note_label null (they are not continuations from the previous page)",
+  "b10: 'Fotahdır' (Turkish dotless ı) -> 'Fotahd<unclear>a</unclear>r': the vowel prints as a narrow broken stroke with no visible dot or accent; most likely a damaged italic a (Wilson's form is Fotahdár) but no accent is visible, so a is the best reading",
+  "b11: 'removed.' -> 'removed,' (a comma is printed before (Wilson, 473.))",
+  "bar-ámad-/navisán: checked; the draft already had no stray space (italic split across the line break as printed)",
+  "b7: '(dasta )' prints with a wide gap before the closing parenthesis; transcribed without the space",
+  "mutáliba: italic i prints without a visible dot (worn type); transcribed as i",
+  "b7: Emperor's -> Emperor’s (curly apostrophe as printed)"
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "DIWAN-I-KHALSA."
+  },
+  {
+   "type": "folio",
+   "text": "31"
+  },
+  {
+   "type": "body",
+   "text": "On <i>farmáns</i> he wrote ‘Enter in the book’ (<i>sabat numáid</i>.)",
+   "continues_from_prev": true
+  },
+  {
+   "type": "heading",
+   "text": "§ 4. <i>Duties of the Diwan of Crown lands.</i>",
+   "heading_level": 3
+  },
+  {
+   "type": "body",
+   "text": "So much for the High Diwan. The duties of the Diwan of\nCrownlands (<i>khalsa</i>) were the following [D. 87 <i>b</i> ; Z. 30 <i>b</i>] :—"
+  },
+  {
+   "type": "body",
+   "text": "The posting of the subahdars, faujdars, amins, diwani officers,\nkroris,<sup>*</sup> and daroghas of the provinces,—of the amins, mushrifs and\ntahvildars of mahals,—of the fotahdars, clerks of issue (<i>bar-ámad-</i>\n<i>navisán</i>), daroghas, amins, mushrifs and khazanchis of [provincial]\ntreasuries,—of the sazawals of papers,—the amins and kroris of\narrears,—the collectors of the <i>mutáliba</i> (recovery of loans or ad-\nvances made by Government) and [the dues from] the zamin-\ndars."
+  },
+  {
+   "type": "body",
+   "text": "On parwanahs the High Diwan should write ‘correct’ (<i>sad</i>)\nand the Diwan of Khalsa should write ‘seen’ (<i>muláhiza shud</i>)."
+  },
+  {
+   "type": "body",
+   "text": "Among the duties of the Diwan of Khalsa were to answer the\ninquiries of the lower officials (‘<i>amál</i>) ; to issue letters-patent\n(<i>sanad</i>) for services ; to issue orders (parwanahs) on the parganahs\nassigning the cash salary (<i>tankha</i>) of the Emperor’s sons and\ngrandsons, according to the <i>daul</i> prepared by the cash department\n[of the Treasury] ;—also parwanahs for the recovery of Govern-\nment advances, for the payment of the fixed salaries of the ser-\nvants (<i>áhal-i-khidmat</i>), the customary commission of the fotah-\ndars, and the collection fee of the kroris ;—parwanahs on com-\nplaints,—for the attachment [of property or crops] for unpaid\narrears,—for calling up money from the [subordinate] treasuries,—\nfor cash assignment in payment of things ordered to be manufac-\ntured [for the State, <i>farmáish</i>] and whatever is ordered on the\nprovinces and troops,—for investigating any matter reported in the\nnews-letters ;—to write letters by order (<i>hasb-ul-hukm</i>) on any\nsubject as desired by the Emperor ;—to issue permits (<i>dasta</i>)\naddressed to the clerks (<i>mutasaddi</i>) of the treasuries about the\nfixed <i>tankha</i> which might be ordered to be paid out of the Public\nTreasury (<i>i.e.</i>, the Central Treasury ?),—permits addressed to the\nkhazanchis about the <i>tankha</i> that may be ordered on [sub] trea-\nsuries and the troops,—passports for roads, passes for workmen."
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>*</sup><i>Krori</i>—the collector of a revenue area yielding one <i>kror of dam</i> i.e., 2½ lakhs\nof rupees. The office was instituted by Akbar, but the jurisdiction of a <i>krori</i> soon\nlost all relation to the above amount of revenue.",
+   "note_label": "*"
+  },
+  {
+   "type": "footnote",
+   "text": "<i>Mushrif</i>—an examiner (of accounts), i.e., auditor ; an officer of the treasury\nwho authenticates accounts and documents. (Wilson, 358.)",
+   "note_label": null
+  },
+  {
+   "type": "footnote",
+   "text": "<i>Fotahd<unclear>a</unclear>r</i>—a cash-keeper, a money changer, an officer in public establishments\nfor weighing money and bullion, and examining and valuing coins. (Wilson, 160.)",
+   "note_label": null
+  },
+  {
+   "type": "footnote",
+   "text": "<i>Sazawal</i>—a bailiff or agent appointed to compel payment or attendance ; an\nofficer specially appointed to take charge of and collect the revenue of an estate from\nthe management of which the owner or farmer has been removed, (Wilson, 473.)",
+   "note_label": null
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

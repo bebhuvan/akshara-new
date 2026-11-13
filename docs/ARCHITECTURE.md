@@ -121,3 +121,14 @@ Akshara blends Wikisource's low-ceremony single-page editing with Distributed Pr
    - Enforces `ALLOWED_ORIGIN` CORS checks, per-IP sliding-window rate limits, `128 KB` payload cap, strict slug/SHA-256/`correction-v2` op allowlists (`set_text`, `set_type`, `set_cells`, `split_block`, `merge_with_next`, `drop_residue`) and plural `page_signoffs` (`p1_proofed` / `verified`), creates branch `proof/<book_id>/p<NNNN>-<hash>`, commits `books/<book_id>/proposals/<id>.json`, and opens an atomic GitHub Pull Request — with automatic fallback to a prefilled GitHub Issue URL if offline.
 3. **GitHub Actions Gate (`.github/workflows/validate-proposal.yml`)**:
    - Validates JSON schema (`uv run pytest` + `akshara intake` dry-run), verifies `source_page_sha256`, and lets Bhuvan merge from mobile in one tap.
+
+---
+
+## 7. The Hard-Page Exam (`benchmarks/exam/`, `akshara benchmark --exam`)
+
+No engine change, prompt change or model swap lands unless the exam holds or improves (`DECISIONS.md` D5).
+- **54 fixed pages** across eight hard classes (diacritics and ligatures; Indic, Arabic and Persian script; footnotes; cross-page joins; dense small type; margin headings; plates and maps; statistical tables): 31 from this repo's books and 23 from the generation-5 donor repo's hardest documented pages. Each page records its source PDF, page and SHA-256, plus a stored greyscale JPEG.
+- **Answer key** in `references/<id>.json`: `adjudicated` means the best machine reading was checked against the scan at high zoom by an AI adjudicator, with every correction and every doubt listed in `notes`; `human_verified` may only ever be set by a person. Contested spots are wrapped in `<unclear>`.
+- **Stored outputs** in `outputs/<candidate>/<id>.json` are raw model wire pages. Scoring re-runs today's `normalize_wire_page` on them, so it is free, offline, and also catches regressions in our own normalizer.
+- **Per-class error rates** (lower is better): characters, special characters (diacritics, ligatures, non-Latin letters), markup (italics/bold/small caps, word by word), footnote callout-to-note links, continuation flags, block types (e.g. a side-head read as body), and table cells. Spaces before `; : ! ?`, the number of dots in a leader row, and small-caps letter case are ignored, as they are layout rather than reading.
+- `akshara benchmark --exam [--candidate NAME]` writes `scorecards/<candidate>.json`; `--check` fails if any class is worse than `baselines/<candidate>.json`; `--write-baseline` deliberately moves the baseline (commit it with the reason).

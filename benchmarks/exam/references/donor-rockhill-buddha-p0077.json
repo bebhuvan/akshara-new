@@ -1,0 +1,73 @@
+{
+ "id": "donor-rockhill-buddha-p0077",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "none",
+ "notes": [
+  "Transcribed from scan (no draft); read at 6.5x. Clean, sharp scan.",
+  "Tibetan transliterations are printed with no diacritics: 'Gang-po', 'Ba-lang bdag', 'Lag-/bzangs', 'Lteng-rgyas-kyi-/grong-khyer-sde-chan' -- plain ng (no ṅ) and a plain italic capital L (no bar Ł), as the old regression seed also records.",
+  "Sanskrit names as printed: 'Yaças' is printed (c-cedilla, no circumflex); 'Purṇa' has a dot under n; Mâra, Udânavarga, Sûtra use circumflexes; Vimala, Subahu, Gavampati, Rishivadana, upasikas, bhikshu, arhats are plain.",
+  "Folio superscripts 'f. 75b', 'f. 77b', 'f. 79b' are raised b, encoded <sup>b</sup>; the '78–79' range uses an en dash; old-style figures transcribed as digits.",
+  "Footnotes are set in two columns; note 4 runs from the foot of the left column to the top of the right column and is one footnote block. Footnote markers are raised and encoded <sup>.",
+  "A tiny mark after 'p. 113.' in note 4 is a speck/stray quad, not a character; omitted.",
+  "Body ends mid-sentence ('towards the Senani') -> continues_to_next; first paragraph starts mid-sentence -> continues_from_prev.",
+  "The embedded text layer ('Yaqas', 'Bishivadana', 'nVht', 'yrony-khyer', 'Musde') is wrong and was not used."
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "<i>THE FIRST DISCIPLES.</i>"
+  },
+  {
+   "type": "folio",
+   "text": "39"
+  },
+  {
+   "type": "body",
+   "continues_from_prev": true,
+   "text": "was on this occasion that the Blessed One spoke the verse,\n“ He who, though dressed in gorgeous apparel, walks in\nthe way of truth,” &c.<sup>1</sup> (f. 74)."
+  },
+  {
+   "type": "body",
+   "text": "Then Yaças and his father returned home, and when it\nwas morning the Buddha went to his house, and, after\nhaving partaken of the food provided for him by the wife\nand mother of Yaças, he preached to them and converted\nthem, and they became lay followers (<i>upasikas</i>), (f. 75<sup>b</sup>)."
+  },
+  {
+   "type": "body",
+   "text": "Now Yaças had four friends,<sup>2</sup> Purṇa (<i>Gang-po</i>), Vimala\n(<i>Dri-med</i>), Gavampati (<i>Ba-lang bdag</i>), and Subahu (<i>Lag-\nbzangs</i>), and when they had heard that Yaças had become\na bhikshu, they also came and asked the Blessed One to\nadmit them into his order. When he had finished preach-\ning to them they became arhats. At that time there\nwere ten arhats in the world, exclusive of the Buddha\n(f. 77<sup>b</sup>)."
+  },
+  {
+   "type": "body",
+   "text": "Fifty young men of the leading families of Benares,<sup>3</sup>\non hearing of these conversions, entered the order (f.\n78–79), and they also became arhats shortly after, so that\nthere were sixty arhats in the world."
+  },
+  {
+   "type": "body",
+   "continues_to_next": true,
+   "text": "While still at the deer-park of Rishivadana he sent\nthe sixty out two by two (f. 79<sup>b</sup>) to spread the doctrine\nthat would help all creation, and he went towards the\nSenani village at Uruvilva.<sup>4</sup> Before he left, however,\nMâra took the appearance of a young brahman and came\nand mocked at him for saying that he had found deliver-\nance, whereas he was yet in Mâra’s grasp. The Buddha\nrecognised him, and with a few words put him to\nflight.<sup>5</sup> Then the Blessed One went towards the Senani"
+  },
+  {
+   "type": "footnote",
+   "note_label": "1",
+   "text": "<sup>1</sup> See Udânavarga, chap. xxxiii.\n1, p. 185 ; also Feer, <i>op. cit.</i>, p. 24."
+  },
+  {
+   "type": "footnote",
+   "note_label": "2",
+   "text": "<sup>2</sup> Bigandet (p. 126) says that they\nbelonged “ to the most illustrious\nfamilies of Baranathu (Benares), and\nformerly connected with Ratha by\nthe ties of friendship.”"
+  },
+  {
+   "type": "footnote",
+   "note_label": "3",
+   "text": "<sup>3</sup> “ Who had been the companions\nof Ratha (Yaças) while in the world,”\nadds Bigandet (p. 129)."
+  },
+  {
+   "type": "footnote",
+   "note_label": "4",
+   "text": "<sup>4</sup> The text is “ <i>Lteng-rgyas-kyi-\ngrong-khyer-sde-chan</i>,” which can\nonly be translated by the Senani\nvillage of Uruvilva. See Feer,\nEtudes Bouddhiques, Le Sûtra de\nl’Enfant, p. 67, note. Bigandet (p.\n132) says, “ The village of Thena\n(Sena), situated in the vicinity of\nthe solitude of Ooroowila (Uru-\nvilva).” Also Rhys Davids, Sacred\nBooks of the East, xiii. p. 113."
+  },
+  {
+   "type": "footnote",
+   "note_label": "5",
+   "text": "<sup>5</sup> Cf. Bigandet, p. 132 ; Feer,\nAnnales de Musée Guimet, v. p.\n31."
+  }
+ ]
+}

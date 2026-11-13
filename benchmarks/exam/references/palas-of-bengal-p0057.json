@@ -1,0 +1,85 @@
+{
+ "id": "palas-of-bengal-p0057",
+ "status": "adjudicated",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "structure: 'allies and feudatories.' is full-measure body text (the line that ends 'a large number of' continues on it), not a margin note; the last paragraph ('The great event ...' to the foot of the page) is one printed paragraph and the draft's four body pieces were merged into one body block (continues_to_next); side-notes kept as margin_note blocks after it",
+  "structure: empty 'noise' block removed; footnotes reordered to printed order 1,2,3,4,5 (draft had 5 before 4)",
+  "the print spells Pithi inconsistently; every occurrence was checked at 16-30x: 'ruler of Pīthī for a long time' (b2) and 'Lord of Pīthī and Magadha' have no dot under t -> Pīthī; Piṭhapuram and Piṭha-/puram have a plain dotted i; all other occurrences Pīṭhī/Pīṭha",
+  "'This Piṭha or Pīṭhī' -> 'This Pīṭha or Pīṭhī' (macron on i printed)",
+  "'that Bhīmayaśas was Lord' and 'by Bhīmayaśas of Pīṭhī' -> Bhimayaśas (plain dotted i printed in these two places; elsewhere Bhīmayaśas)",
+  "'Sandhyākaranandī's Rāmacarita.' -> 'Sandhyākaranandi’s Rāmacarita' (plain i; no full stop printed)",
+  "straight apostrophes -> ’ as printed (Rāmapāla’s, Mahaṇa’s, Sandhyākaranandi’s)",
+  "uncertain: on several Pīṭhī the mark over the first i is a short worn bar, judged a macron (a plain i-dot is visibly round, as in Piṭhapuram); margin note 'Bhīmaysas' has a faint macron and a broken m",
+  "'sucessor' is a printer's misspelling, kept"
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "THE PĀLAS OF BENGAL."
+  },
+  {
+   "type": "folio",
+   "text": "87"
+  },
+  {
+   "type": "body",
+   "text": "Devarakṣita did not continue to be the ruler of Pīthī for a long time, as we find\nanother king in that country when Rāmapāla led his expedition into Northern\nBengal. The relationship between the Pālas, the Gāhaḍavālas, the Rāṣṭrakūṭas of\nMagadha and the rulers of Pīṭhī are shown in the table on following page."
+  },
+  {
+   "type": "body",
+   "text": "Pīṭhī has been identified by Dr. Sten Konow with the modern Piṭhapuram in\nthe Madras Presidency.<sup>1</sup> But this is perhaps wide of the mark. It is mentioned\nas a separate principality, the ruler of which makes war upon the Pāla Kings of Bengal,\nand later on during the war between the Pālas and the Kaivartta King of Bengal,\nanother prince of Pīṭhī is mentioned as a feudatory or as an ally of the Pāla King."
+  },
+  {
+   "type": "margin_note",
+   "text": "The Position of Pīṭhī."
+  },
+  {
+   "type": "body",
+   "text": "It was hardly possible for the Pāla Kings after Nayapāla\nand Vigrahapāla III to wage war with the princes of Piṭha-\npuram or to demand an acknowledgment of suzerainty from them for any length of\ntime. On the other hand, Pīṭhī should be somewhere near Magadha or a province with\na boundary contiguous to the possession of the Pālas. A place named Pīṭhaghaṭṭā\nis mentioned in an ancient geographical work called Deśāvalī,<sup>2</sup> a copy of\nwhich is in the manuscript collection of the Asiatic Society of Bengal. The\naddition of the word <i>ghaṭṭā</i> probably means that his place was situated on the\nGanges. This Pīṭha or Pīṭhī was most probably on the western or northern boun-\ndary of Magadha and is perhaps represented by the trans-Son districts or Tirhut in\nthe modern days. Some coins bearing the name Paṭha (most probably Pīṭhī) are\npreserved in the Cabinet of the Indian Museum,<sup>3</sup> but no records are available to\nprove their find-spots."
+  },
+  {
+   "type": "body",
+   "text": "The great event of Rāmapāla’s reign was his campaign in Northern Bengal,\nagainst the descendants of the rebel Divvoka, in which he\nwas assisted and accompanied by a large number of\nallies and feudatories. A long list of these princes is given, at the beginning of\nthe second Chapter of Sandhyākaranandi’s Rāmacarita\nUnfortunately very few of the localities mentioned in this\nlist can be identified at present. At the head of the list is the name of Bhīmayaśas,\nPrince of Pīṭhī and Magadha. This prince is apparently\nthe sucessor of Devarakṣita, as in one of the following\nverses the commentary describes the defeat of Devarakṣita\nby Mahaṇa as an already accomplished fact.<sup>4</sup> It may be that Devarakṣita had\nplaced his son Bhīmayaśas on the throne after his defeat by Mahaṇa. The commen-\ntary distinctly states, that Bhimayaśas was Lord of Pīthī and Magadha,<sup>5</sup> but\nin the commentary on the Rāmacarita Mahaṇa is called Lord of Magadha, and\nDevarakṣita, King of Sindhu and Pīṭhī. Mahaṇa may have been divested of\nthe possession of Magadha by Bhimayaśas of Pīṭhī, after his defeat of Devarak-\nṣita and the marriage of Mahaṇa’s daughter with him. It also appears that\nthough Devarakṣita was the Lord of Pīṭhī and Sindhu, his successor Bhīmayaśas\nwas not. The position of Sindhu is doubtful. Bhīmayaśas is said to have",
+   "continues_to_next": true
+  },
+  {
+   "type": "margin_note",
+   "text": "Campaign in Varendrī."
+  },
+  {
+   "type": "margin_note",
+   "text": "Allies and feudatories."
+  },
+  {
+   "type": "margin_note",
+   "text": "Bhīmaysas of Pīṭhī and\nMagadha"
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>1</sup> Ibid.",
+   "note_label": "1"
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>2</sup> J.A.S.B. 1904, Pt. I, p. 178, note 1.",
+   "note_label": "2"
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>3</sup> V. A. Smith Cat. of Coins, Ind. Mus, Vol. I, p. 263.",
+   "note_label": "3"
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>4</sup> Mem. A.S.B.. Vol. III, p. 38, Comm. on V. 9.",
+   "note_label": "4"
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>5</sup> L.C. p. 36, Comm. on V. 5.",
+   "note_label": "5"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

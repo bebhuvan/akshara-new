@@ -1,0 +1,95 @@
+{
+ "wire": {
+  "printed_folio": "13",
+  "blocks": [
+   {
+    "type": "running_header",
+    "bbox": [
+     88,
+     43,
+     99,
+     61
+    ],
+    "text": "<sc>i</sc>"
+   },
+   {
+    "type": "running_header",
+    "bbox": [
+     259,
+     41,
+     698,
+     62
+    ],
+    "text": "THE ASIATIC ENVIRONMENT"
+   },
+   {
+    "type": "folio",
+    "bbox": [
+     836,
+     44,
+     866,
+     61
+    ],
+    "text": "13"
+   },
+   {
+    "type": "body",
+    "bbox": [
+     87,
+     78,
+     865,
+     349
+    ],
+    "text": "[L01] to face the possibility that their trade with Portugal might\n[L02] cease, and among the alternatives open to them that which\n[L03] offered the most hopeful prospect was the extension of their\n[L04] business to a wider area, and the establishment of direct com-\n[L05] mercial relations with countries where Spain and Portugal still\n[L06] enjoyed a practical monopoly. Such a project was in harmony\n[L07] with the new ideas which were spreading rapidly in Holland.\n[L08] The material resources of the country were increased very\n[L09] greatly by the transfer of trade from Antwerp to Amsterdam,\n[L10] while a strong national spirit was developing, and enterprises\n[L11] which ten years earlier would have seemed to be impracticable\n[L12] quickly came to be regarded as reasonable commercial pro-\n[L13] positions.",
+    "continues_from_prev": true,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     87,
+     355,
+     866,
+     834
+    ],
+    "text": "[L01] About the same time English merchants also were becoming\n[L02] eager to secure a share in the Eastern trade, and were studying\n[L03] in particular the possibilities of the Mediterranean route,\n[L04] because the voyage round the Cape of Good Hope was barred\n[L05] to them by the Spanish or Portuguese claim to a monopoly.\n[L06] The main result of their efforts at this time was the increase\n[L07] of knowledge furnished by the reports of John Newbery, who,\n[L08] along with Ralph Fitch, reached India overland. The pros-\n[L09] pects of the Mediterranean route were found to be unattract-\n[L10] ive, but the Cape voyage became practicable after the defeat\n[L11] of the Spanish Armada in 1588, which relieved the Dutch, no\n[L12] less than the English, from their most immediate political\n[L13] anxieties. Three years later an English expedition under\n[L14] George Raymond started for the East, but it led to nothing,\n[L15] and the Dutch were probably wise in waiting until they had\n[L16] procured more detailed information regarding the conditions\n[L17] of the enterprise. The data upon which they acted came\n[L18] mainly from two sources; in the year 1592 van Linschoten\n[L19] arrived in Holland after more than five years' residence in\n[L20] Goa, while about the same time Cornelis Houtman was sent\n[L21] by a group of merchants to collect secret information in Lisbon;\n[L22] and on his return two years later the Dutch were in a position\n[L23] to make a definite attempt to enter the Eastern trade.<sup>1</sup>",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "footnote",
+    "bbox": [
+     85,
+     850,
+     866,
+     882
+    ],
+    "text": "[L01] <sup>1</sup> Some of van Linschoten's results were not actually published until 1596,\n[L02] but it is clear that the information he brought was available to Houtman",
+    "continues_from_prev": false,
+    "continues_to_next": true,
+    "note_label": "1"
+   }
+  ],
+  "warning_codes": [],
+  "page_orientation": "upright"
+ },
+ "provenance": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "api_version": "v1alpha",
+  "is_batch": true,
+  "cached_content": "cachedContents/qyneq5a9qeeqrehr3xrao3vdc2nmw2f7i4mycho8",
+  "thinking_level": "low",
+  "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+  "finish_reason": "STOP",
+  "input_tokens": 9873,
+  "cached_input_tokens": 7700,
+  "output_tokens": 1080,
+  "thoughts_tokens": 0,
+  "cost_estimate_usd": 0.00341737,
+  "latency_ms": 531884,
+  "timestamp": "2026-11-12T17:03:59.805326+00:00",
+  "response_hash": "f37000bb58441e84b2ae30f40aa1ecd8ed65b3b35c39ff2c0bc293eb972e5d40",
+  "exam_copied_from": "workspace/runs/from-akbar-to-aurangzeb/g38-batch-v1/evidence/raw_pages/page_0035.json"
+ }
+}

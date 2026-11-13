@@ -1,0 +1,489 @@
+{
+ "id": "donor-alberuni-ii-p0225",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (no draft), cross-checked cell by cell against old-repo regression_seeds/alberuni_p225_zodiac_table.ground_truth.json: all 120 sign cells agree",
+  "table is printed sideways (rotated 90 degrees); rows given in the upright reading: one row per attribute, 13 cells (label + 12 signs), header row = italic sign names",
+  "mûlatrikoṇa printed with a CIRCUMFLEX on u (checked at 14x), not a macron",
+  "Altitudes: the print has one label 'Alti-/tudes' with a brace spanning two sub-labels 'Degrees.' and 'Altitude.'; following the ground-truth convention, each of the two rows carries 'Alti-\\ntudes { <sub-label>' so the label text is repeated once",
+  "old-style figure zeros (o-shaped) recorded as the digit 0; 'IO'/'I5' old-style figures recorded as 10/15; Arcitenens colour cell is a printed ellipsis '...'",
+  "'Am-phora': the italic m looks like 'in' at low resolution; read as m (Am-)",
+  "'Page 305.' printed in the outer margin at the foot, rotated: given as margin_note"
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "<i>CHAPTER LXXX.</i>"
+  },
+  {
+   "type": "folio",
+   "text": "217"
+  },
+  {
+   "type": "table_row",
+   "table_role": "header",
+   "cells": [
+    {
+     "text": "<i>The Zodiacal\nSigns.</i>"
+    },
+    {
+     "text": "<i>Aries.</i>"
+    },
+    {
+     "text": "<i>Taurus.</i>"
+    },
+    {
+     "text": "<i>Gemini.</i>"
+    },
+    {
+     "text": "<i>Cancer.</i>"
+    },
+    {
+     "text": "<i>Leo.</i>"
+    },
+    {
+     "text": "<i>Virgo.</i>"
+    },
+    {
+     "text": "<i>Libra.</i>"
+    },
+    {
+     "text": "<i>Scorpio.</i>"
+    },
+    {
+     "text": "<i>Arci-\ntenens.</i>"
+    },
+    {
+     "text": "<i>Capri-\ncornus.</i>"
+    },
+    {
+     "text": "<i>Am-\nphora.</i>"
+    },
+    {
+     "text": "<i>Pisces.</i>"
+    }
+   ],
+   "text": "<i>The Zodiacal\nSigns.</i> | <i>Aries.</i> | <i>Taurus.</i> | <i>Gemini.</i> | <i>Cancer.</i> | <i>Leo.</i> | <i>Virgo.</i> | <i>Libra.</i> | <i>Scorpio.</i> | <i>Arci-\ntenens.</i> | <i>Capri-\ncornus.</i> | <i>Am-\nphora.</i> | <i>Pisces.</i>"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "Their domi-\nnants."
+    },
+    {
+     "text": "Mars."
+    },
+    {
+     "text": "Venus."
+    },
+    {
+     "text": "Mercury."
+    },
+    {
+     "text": "Moon."
+    },
+    {
+     "text": "Sun."
+    },
+    {
+     "text": "Mercury."
+    },
+    {
+     "text": "Venus."
+    },
+    {
+     "text": "Mars."
+    },
+    {
+     "text": "Jupiter."
+    },
+    {
+     "text": "Saturn."
+    },
+    {
+     "text": "Saturn."
+    },
+    {
+     "text": "Jupiter."
+    }
+   ],
+   "text": "Their domi-\nnants. | Mars. | Venus. | Mercury. | Moon. | Sun. | Mercury. | Venus. | Mars. | Jupiter. | Saturn. | Saturn. | Jupiter."
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "Alti-\ntudes { Degrees."
+    },
+    {
+     "text": "10"
+    },
+    {
+     "text": "3"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "15"
+    },
+    {
+     "text": "20"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "28"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "27"
+    }
+   ],
+   "text": "Alti-\ntudes { Degrees. | 10 | 3 | 0 | 0 | 0 | 15 | 20 | 0 | 0 | 28 | 0 | 27"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "Alti-\ntudes { Altitude."
+    },
+    {
+     "text": "Sun."
+    },
+    {
+     "text": "Moon."
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "Jupiter."
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "Mercury."
+    },
+    {
+     "text": "Saturn."
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "Mars."
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "Venus."
+    }
+   ],
+   "text": "Alti-\ntudes { Altitude. | Sun. | Moon. | 0 | Jupiter. | 0 | Mercury. | Saturn. | 0 | 0 | Mars. | 0 | Venus."
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "Dominants of\nthe <i>mûlatrikoṇa.</i>"
+    },
+    {
+     "text": "Mars."
+    },
+    {
+     "text": "Moon."
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "Sun."
+    },
+    {
+     "text": "Mercury."
+    },
+    {
+     "text": "Venus."
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "Jupiter."
+    },
+    {
+     "text": "0"
+    },
+    {
+     "text": "Saturn."
+    },
+    {
+     "text": "0"
+    }
+   ],
+   "text": "Dominants of\nthe <i>mûlatrikoṇa.</i> | Mars. | Moon. | 0 | 0 | Sun. | Mercury. | Venus. | 0 | Jupiter. | 0 | Saturn. | 0"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "Whether male\nor female."
+    },
+    {
+     "text": "Male."
+    },
+    {
+     "text": "Female."
+    },
+    {
+     "text": "Male."
+    },
+    {
+     "text": "Female."
+    },
+    {
+     "text": "Male."
+    },
+    {
+     "text": "Female."
+    },
+    {
+     "text": "Male."
+    },
+    {
+     "text": "Female."
+    },
+    {
+     "text": "Male."
+    },
+    {
+     "text": "Female."
+    },
+    {
+     "text": "Male."
+    },
+    {
+     "text": "Female."
+    }
+   ],
+   "text": "Whether male\nor female. | Male. | Female. | Male. | Female. | Male. | Female. | Male. | Female. | Male. | Female. | Male. | Female."
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "Whether lucky\nor unlucky."
+    },
+    {
+     "text": "Unlucky."
+    },
+    {
+     "text": "Lucky."
+    },
+    {
+     "text": "Unlucky."
+    },
+    {
+     "text": "Lucky."
+    },
+    {
+     "text": "Unlucky."
+    },
+    {
+     "text": "Lucky."
+    },
+    {
+     "text": "Unlucky."
+    },
+    {
+     "text": "Lucky."
+    },
+    {
+     "text": "Unlucky."
+    },
+    {
+     "text": "Lucky."
+    },
+    {
+     "text": "Unlucky."
+    },
+    {
+     "text": "Lucky."
+    }
+   ],
+   "text": "Whether lucky\nor unlucky. | Unlucky. | Lucky. | Unlucky. | Lucky. | Unlucky. | Lucky. | Unlucky. | Lucky. | Unlucky. | Lucky. | Unlucky. | Lucky."
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "The colours."
+    },
+    {
+     "text": "Reddish."
+    },
+    {
+     "text": "White."
+    },
+    {
+     "text": "Green."
+    },
+    {
+     "text": "Yellow-\nish."
+    },
+    {
+     "text": "Gray."
+    },
+    {
+     "text": "Many\ncoloured."
+    },
+    {
+     "text": "Black."
+    },
+    {
+     "text": "Golden."
+    },
+    {
+     "text": "..."
+    },
+    {
+     "text": "Striped\nwhite\nand\nblack."
+    },
+    {
+     "text": "Brown."
+    },
+    {
+     "text": "Dust-\ncoloured."
+    }
+   ],
+   "text": "The colours. | Reddish. | White. | Green. | Yellow-\nish. | Gray. | Many\ncoloured. | Black. | Golden. | ... | Striped\nwhite\nand\nblack. | Brown. | Dust-\ncoloured."
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "The directions."
+    },
+    {
+     "text": "Due\neast."
+    },
+    {
+     "text": "S.S.E."
+    },
+    {
+     "text": "W.S.W."
+    },
+    {
+     "text": "N.N.W."
+    },
+    {
+     "text": "E.N.E."
+    },
+    {
+     "text": "Due\nsouth."
+    },
+    {
+     "text": "Due\nwest."
+    },
+    {
+     "text": "Due\nnorth."
+    },
+    {
+     "text": "E.S.E."
+    },
+    {
+     "text": "S.S.W."
+    },
+    {
+     "text": "W.N.W."
+    },
+    {
+     "text": "N.N.E."
+    }
+   ],
+   "text": "The directions. | Due\neast. | S.S.E. | W.S.W. | N.N.W. | E.N.E. | Due\nsouth. | Due\nwest. | Due\nnorth. | E.S.E. | S.S.W. | W.N.W. | N.N.E."
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "In what manner\nthey rise."
+    },
+    {
+     "text": "Stretched\non the\nground."
+    },
+    {
+     "text": "Stretched\non the\nground."
+    },
+    {
+     "text": "Lying on\nthe side."
+    },
+    {
+     "text": "Stretched\non the\nground."
+    },
+    {
+     "text": "Standing\nerect."
+    },
+    {
+     "text": "Standing\nerect."
+    },
+    {
+     "text": "Standing\nerect."
+    },
+    {
+     "text": "Standing\nerect."
+    },
+    {
+     "text": "Stretched\non the\nground."
+    },
+    {
+     "text": "Stretched\non the\nground."
+    },
+    {
+     "text": "Standing\nerect."
+    },
+    {
+     "text": "Standing\nerect."
+    }
+   ],
+   "text": "In what manner\nthey rise. | Stretched\non the\nground. | Stretched\non the\nground. | Lying on\nthe side. | Stretched\non the\nground. | Standing\nerect. | Standing\nerect. | Standing\nerect. | Standing\nerect. | Stretched\non the\nground. | Stretched\non the\nground. | Standing\nerect. | Standing\nerect."
+  },
+  {
+   "type": "margin_note",
+   "text": "Page\n305."
+  }
+ ]
+}

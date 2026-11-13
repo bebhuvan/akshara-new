@@ -1,0 +1,83 @@
+{
+ "id": "donor-elphinstone-i-p0060",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (no draft); text layer used only as a starting point (it drops all the acute accents: Súdra, Véda)",
+  "footnotes d/e and g/h are printed two to a line; given as separate footnote blocks in label order",
+  "spacing before ';' and ':' (texts<sup>b</sup> ; / Súdra : / 111 ; / 197 ;) follows the visible gap in the print",
+  "'become a' is set very tight in footnote a but a space is present; 'cast' and '194,—197' are as printed"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "32"
+  },
+  {
+   "type": "running_header",
+   "text": "<sc>history of india.</sc>"
+  },
+  {
+   "type": "margin_note",
+   "text": "<sc>chap.</sc>\n<sc>i.</sc>"
+  },
+  {
+   "type": "body",
+   "continues_from_prev": true,
+   "text": "he may subsist by handicrafts, especially joinery\nand masonry, painting and writing.<sup>a</sup>"
+  },
+  {
+   "type": "body",
+   "text": "A Súdra may perform sacrifices with the omission\nof the holy texts<sup>b</sup> ; yet it is an offence requiring\nexpiation for a Bramin to assist him in sacrificing.<sup>c</sup>\nA Bramin must not read the Véda, even to himself,\nin the presence of a Súdra.<sup>d</sup> To teach him the law,\nor to instruct him in the mode of expiating sin,\nsinks a Bramin into the hell called Asamvrita."
+  },
+  {
+   "type": "body",
+   "text": "It is even forbidden to give him temporal advice.<sup>e</sup>\nNo offence is more repeatedly or more strongly\ninveighed against than that of a Bramin receiving\na gift from a Súdra : it cannot even be expiated\nby penance, until the gift has been restored.<sup>f</sup> A\nBramin, starving, may take dry grain from a Súdra,\nbut must never eat meat cooked by him. A Súdra\nis to be fed by the leavings of his master, or by his\nrefuse grain, and clad in his worn-out garments.<sup>g</sup>"
+  },
+  {
+   "type": "body",
+   "text": "He must amass no wealth, even if he has the\npower, lest he become proud, and give pain to\nBramins.<sup>h</sup>"
+  },
+  {
+   "type": "footnote",
+   "note_label": "a",
+   "text": "<sup>a</sup> Chap. X. 99, 100. I do not observe in Menu the permission\nwhich is stated to be somewhere expressly given to a Súdra to\nbecome a trader or a husbandman (Colebrooke, <i>Asiatic Researches</i>,\nvol. v. p. 63.). Their employment in husbandry, however, is now\nso common, that most people conceive it to be the special busi-\nness of the cast."
+  },
+  {
+   "type": "footnote",
+   "note_label": "b",
+   "text": "<sup>b</sup> Chap. X. 127, 128."
+  },
+  {
+   "type": "footnote",
+   "note_label": "c",
+   "text": "<sup>c</sup> Chap. X. 109, 110, 111 ; Chap. XI. 42, 43."
+  },
+  {
+   "type": "footnote",
+   "note_label": "d",
+   "text": "<sup>d</sup> Chap. IV. 99."
+  },
+  {
+   "type": "footnote",
+   "note_label": "e",
+   "text": "<sup>e</sup> Chap. IV. 80, 81."
+  },
+  {
+   "type": "footnote",
+   "note_label": "f",
+   "text": "<sup>f</sup> Chap. XI. 194,—197 ; Chap. X. 111."
+  },
+  {
+   "type": "footnote",
+   "note_label": "g",
+   "text": "<sup>g</sup> Chap. X. 125."
+  },
+  {
+   "type": "footnote",
+   "note_label": "h",
+   "text": "<sup>h</sup> Chap. X. 129."
+  }
+ ]
+}

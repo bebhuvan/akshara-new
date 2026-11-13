@@ -1,0 +1,42 @@
+{
+ "id": "india-at-the-death-of-akbar-p0043",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "b0: type noise -> running_header (the small-capital 'I' at top left is the chapter number printed in the running head, not noise)",
+  "b4: added note_label null to the carried-over footnote (no marker printed; continues from p. 42)",
+  "Body text, footnote 1 text and italics (Kamargha, Purchas, shikar) checked line by line at 4.5x; no character differences from the draft."
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "I"
+  },
+  {
+   "type": "running_header",
+   "text": "THE COUNTRY AND PEOPLE"
+  },
+  {
+   "type": "folio",
+   "text": "27"
+  },
+  {
+   "type": "body",
+   "text": "few if any professional teachers, no journalists or politicians,\nno engineers, no forms of employment corresponding to the\nmodern railway, postal or irrigation services, or to factories\nand large workshops, few landholders in the modern sense,\nand, unless I am mistaken, scarcely any families living\nupon accumulated property; and if we remove these\nelements from the middle classes as they exist to-day,\nwe shall find that there is very little left, beyond the\nfamilies dependent on the various public offices. Materials\ndo not exist for a precise or scientific classification of the\nremaining elements of the population, but for our pre-\nsent purposes they can be studied most conveniently in\ntwo groups, the first of which is of interest mainly from the\npoint of view of consumption, while the second comprises the\nclasses whose principal importance is found in production.\nThe former group includes (1) the Court and the Imperial\nService, (2) the professional and religious classes, including\nmendicants and ascetics, and (3) domestic servants and slaves.\nIn the second group we have to consider the classes engaged\nin (1) agriculture, (2) industry, and (3) commerce. The\nprecise economic position of the men known in Akbar’s days\nas zamindars may fairly be regarded as arguable; there are\nvery few definite data as to their activities, and what little\nthere is to say can be said appropriately in connection with the\nagricultural interest. Another class which is not provided for\nin this scheme consists of the tribes inhabiting the mountains\nand the forests, but they are scarcely mentioned in the\nauthorities and can be left out of account in an economic\nstudy.<sup>1</sup>",
+   "continues_from_prev": true
+  },
+  {
+   "type": "footnote",
+   "note_label": null,
+   "text": "suggests the presence of something like a middle class, but my ignorance\nof the language has prevented me from following up the subject in detail.\nThere is no trace of such a distinctive feature in the authorities within\nmy reach, but they are not conclusive on this particular point.",
+   "continues_from_prev": true
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>1</sup> Some idea of the importance attached to these classes may be gathered\nfrom the story current in the early years of Jahangir’s reign that in hunting\nthe men of the jungle were on the same footing as the beasts. A favourite\nform of sport was the <i>Kamargha</i>, which consisted in enclosing a tract of\ncountry by a line of guards, and then gradually contracting the enclosure\nuntil a large quantity of game was encircled in a space of convenient size.\nFinch, writing at Agra about 1610, says (<i>Purchas</i>, I. iv. 430): “Whatever\nis taken in this enclosure is called the King’s <i>shikar</i> or game, whether men",
+   "note_label": "1",
+   "continues_to_next": true
+  }
+ ]
+}

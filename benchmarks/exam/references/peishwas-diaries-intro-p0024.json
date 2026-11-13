@@ -1,0 +1,43 @@
+{
+ "id": "peishwas-diaries-intro-p0024",
+ "status": "adjudicated",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "Structure: the draft cut each paragraph wherever a side-head began; the print has only two paragraphs (one ending 'improve-\\nment in this respect.', then 'Besides the land tax ... There'). Merged into two body blocks, each side-head placed as a margin_note just before the paragraph it stands beside",
+  "Text checked line by line at 5x against the draft; no character differences found (including 'tobaco', 'taxed when, tapped', 'Under,', 'cent. interest')",
+  "'neces-' at line 1 end prints with a dot-like hyphen; transcribed as a hyphen"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "20"
+  },
+  {
+   "type": "margin_note",
+   "text": "<i>Forced la-\nbour or\nwetha.</i>"
+  },
+  {
+   "type": "body",
+   "text": "required to pay off the previous holder. Owing to the neces-\nsities of the State, the Government frequently borrowed of the\nKamavisdar the instalments in advance of the time fixed. On\nsuch advances, the State agreed to pay 12 per cent. interest to the\nKamavisdar, till the debt was paid off. Under,\nthe earlier Peishwas, the system of forced labour\nor ‘Wetha’ was extensively in use, and caused great\nannoyance to the poorer classes and artisans who were subjected\nto it. In the first Madhaorao’s time, these grievances were\npartially redressed, and money payments were allowed to be\nsubstituted, to the convenience of both the parties. The State in\nthis respect was more liberal than private masters. The\ngeneral impression, left on one’s mind by the study of the\nrevenue portion of the record in these Diaries, is on the whole\nvery favourable, and it will be difficult to show that there\nhas been, during the last eighty years, any decided improve-\nment in this respect.",
+   "continues_from_prev": true
+  },
+  {
+   "type": "margin_note",
+   "text": "<i>Other\ntaxes.</i>"
+  },
+  {
+   "type": "margin_note",
+   "text": "<i>Salt.</i>"
+  },
+  {
+   "type": "margin_note",
+   "text": "<i>Abkari.</i>"
+  },
+  {
+   "type": "body",
+   "text": "Besides the land tax, a number of other cesses were levied,\nchief among them being the house-tax, and shop-\ntax, called the ‘Mohturfa.’ In the Konkan Dis-\ntricts, tobaco imports were taxed at the Revadanda and\nother ports. The manufacture of salt was made to\nyield a small income at Nagotna and at Bhyndar\nnear Bassein, the duty being at Nagotna Rs. 2-10-0 per\nKhandy, and at Bhyndar Rs. 1-6-0 per Khandy on salt produced.\nThese rates were 20 to 31 times lighter than what are now\ncharged by Government. Toddy and Cocoanut trees were\ntaxed when, tapped for drawing liquor, in Bassein\nand the territories held previously by the Portu-\nguese on the Konkan coast. This last tax had been introduced\non the express representation of the Bhandaris and the\nrayats of those parts, who complained that they could not\ncarry on their trade without the use of some kind of liquor.\nNo revenue was derived from Abkari except in the Konkan,\nand a little receipt from liquor farms near Poona itself. There",
+   "continues_to_next": true
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

@@ -1,0 +1,56 @@
+{
+ "id": "india-at-the-death-of-akbar-p0044",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "header: removed extra spaces before CHAP.",
+  "b5: <sc>Section 1.</sc> -> <sc>Section</sc> 1. (numeral is not small caps)",
+  "b6/b7/footnote: straight double quotes -> curly “ ” as printed",
+  "b7 (last body paragraph): added continues_to_next (breaks mid-sentence 'mentions Chittagong itself')",
+  "footnote continuation from p.43 kept with note_label null and continues_from_prev; it ends complete ('brothers.')",
+  "spaces printed before ; and : (e.g. '433) ;', 'true :') are typographic spacing and were not encoded, as in the draft"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "28"
+  },
+  {
+   "type": "running_header",
+   "text": "INDIA AT THE DEATH OF AKBAR <sc>chap.</sc>"
+  },
+  {
+   "type": "body",
+   "text": "The classification which I have indicated will furnish the\nframework of the remainder of this book, but before we take\nup the study of the first group it is necessary to say a little\nabout the nature of the administration, so far as it influenced\nthe conditions under which the processes of production and\nconsumption were carried on, and this subject is dealt with in\nthe following chapter."
+  },
+  {
+   "type": "heading",
+   "text": "AUTHORITIES FOR CHAPTER I",
+   "heading_level": 2
+  },
+  {
+   "type": "body",
+   "text": "<sc>Note.</sc>—<i>In these Notes on Authorities, reference is made by means of\nabbreviations or key-words, which are printed in italics, and are explained in\nalphabetical order in Appendix E.</i>"
+  },
+  {
+   "type": "body",
+   "text": "<sc>Section</sc> 1.—For an account of the various meanings of the word India,\nthe article with that heading in <i>Hobson-Jobson</i> may be consulted. For\nVijayanagar at this period, see <i>Sewell</i>, 199 ff. Father N. Pimenta, in\nreporting on his missionary journey of 1598, noted that Vijayanagar was\nregarded as King of Kings (<i>Hay</i>, 741), and Father Simon Sa, writing in the\nsame year, described his visit to the Imperial Court (<i>Hay</i>, 762 ff.)."
+  },
+  {
+   "type": "body",
+   "text": "The constitutional organisation of Akbar's Empire has to be inferred\nfrom a detailed study of the <i>Ain</i> and the <i>Akbarnama</i>. Some of the passages\nbearing on it were discussed by Mr. Yusuf Ali and the present writer in\nthe <i>Journal of the R.A.S.</i> (January, 1918, “Akbar's Land-Revenue System,”\netc.). As regards the smaller Indian States, the position on the west coast\ncan best be studied in the later <i>Decadas</i> (x.-xii.), while Portuguese activities\non the east coast are referred to frequently in the same work, and also in\n<i>Hay</i>, 737. The existence of Hindu States to the south of Orissa is mentioned\nby Jahangir (<i>Tuzuk</i>, i. 433); for Kūch, see the “Account” of Bengal in\nthe <i>Ain</i> (translation, ii. 117), Fitch's journey (<i>Purchas</i>, II. x. 1736), and\n<i>Hobson-Jobson</i> (<i>s.v.</i> Cooch Bahar)."
+  },
+  {
+   "type": "body",
+   "text": "For the boundaries of the Mogul Empire, I have made use of the map\nfacing p. 322 of Mr. Vincent Smith's <i>Akbar, the Great Mogul</i>, but the details\nhave been drawn mainly from the <i>Ain</i>, especially the “Account of the\nXII. Subas.” The conditions in the hills beyond the Indus are clearly\nindicated in the narratives of travellers such as Steel and Crowther (<i>Purchas</i>,\nI. iv. 521). As regards the portion of Bengal lying east of the Meghna\nestuary, the <i>Ain</i> includes the country as far as Chittagong in the revenue\nroll of Bengal (translation, ii. 139), and twice mentions Chittagong itself",
+   "continues_to_next": true
+  },
+  {
+   "type": "footnote",
+   "text": "or beasts. . . . The beasts taken, if man's meat, are sold, and their money\ngiven to the poor; if men, they remain the King's slaves, which he sends\nyearly to Kabul to barter for horses and dogs: these being poor, miserable,\nthievish people, that live in woods and deserts, little differing from beasts.”\nI do not know if this story be true: other writers tell it besides Finch, but\nthe fact that it was told may be safely accepted as evidence of the estimation\nin which these unfortunate people were held by their more highly civilised\nbrothers.",
+   "continues_from_prev": true,
+   "note_label": null
+  }
+ ]
+}

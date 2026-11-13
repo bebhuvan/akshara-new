@@ -1,0 +1,22 @@
+{
+ "id": "donor-pirie-kashmir-p0010",
+ "status": "adjudicated",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (no draft, no text layer on this page)",
+  "the plate and its caption are printed sideways; the caption runs along the right-hand edge (as rendered by the PDF) and must be rotated to read",
+  "caption is cut by the page trim: only the upper half of each capital is visible. Read as 'GATE OF CHUNGIZ SERAI' (letter widths fit H+U, not H+I); U marked <unclear>. The book's list of illustrations (PDF p.17 text layer) spells it 'Gate of Chingiz Serai', so the plate caption may genuinely read CHUNGIZ or CHINGIZ; the brief's 'CHUNGI SERAI' omits the Z, which is visible",
+  "no folio, running header or other text on the page"
+ ],
+ "blocks": [
+  {
+   "type": "illustration",
+   "text": "Colour plate printed sideways (rotated 90°): a painting of a crenellated stone gateway with a pale arched opening, trees and figures in the foreground."
+  },
+  {
+   "type": "caption",
+   "text": "GATE OF CH<unclear>U</unclear>NGIZ SERAI"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

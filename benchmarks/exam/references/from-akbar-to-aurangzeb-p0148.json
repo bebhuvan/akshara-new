@@ -1,0 +1,535 @@
+{
+ "id": "from-akbar-to-aurangzeb-p0148",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "header: 'CHAP.' merged into the running_header as <sc>chap.</sc> (one printed header line)",
+  "table: 'Ma.' unit cells moved from the Calicoes row to the (a) Baftas row, where they are printed",
+  "table: (b) Duties -> Dutties (as printed); group letters (a)(b)(c) are italic",
+  "table: ditto marks are printed as ” (draft had straight \"); quotes around Gingames/Watchetts/Reeses etc. made curly and inner spaces dropped",
+  "table: leader dots removed from all row texts (draft had them in text but not cells); (a) and (b) group rows set to subheader",
+  "table: 'Fancy Goods and Doubtful / Descriptions' printed on two lines, kept with \\n",
+  "footnote: asterisk printed at text level, so footnote text starts with plain '*'; the table callout is kept as <sup>*</sup>",
+  "body: “ fine ” -> “fine”; every digit in the table checked at zoom against the scan, no digit changes needed"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "126"
+  },
+  {
+   "type": "running_header",
+   "text": "FROM AKBAR TO AURANGZEB <sc>chap.</sc>"
+  },
+  {
+   "type": "table_row",
+   "table_role": "header",
+   "cells": [
+    {
+     "text": "Description."
+    },
+    {
+     "text": "No. of\nPieces."
+    },
+    {
+     "text": "Value."
+    },
+    {
+     "text": "Average\nPrice per\nPiece."
+    }
+   ],
+   "text": "Description. | No. of\nPieces. | Value. | Average\nPrice per\nPiece."
+  },
+  {
+   "type": "table_row",
+   "table_role": "subheader",
+   "cells": [
+    {
+     "text": "<sc>Calicoes</sc>—"
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": ""
+    }
+   ],
+   "text": "<sc>Calicoes</sc>— |  |  | "
+  },
+  {
+   "type": "table_row",
+   "table_role": "subheader",
+   "cells": [
+    {
+     "text": "(<i>a</i>) <i>Baftas</i>—"
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": "Ma."
+    },
+    {
+     "text": "Ma."
+    }
+   ],
+   "text": "(<i>a</i>) <i>Baftas</i>— |  | Ma. | Ma."
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1. “Gingames”"
+    },
+    {
+     "text": "40"
+    },
+    {
+     "text": "276"
+    },
+    {
+     "text": "6·9"
+    }
+   ],
+   "text": "1. “Gingames” | 40 | 276 | 6·9"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "2. Broad"
+    },
+    {
+     "text": "8"
+    },
+    {
+     "text": "120"
+    },
+    {
+     "text": "15·0"
+    }
+   ],
+   "text": "2. Broad | 8 | 120 | 15·0"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "”"
+    },
+    {
+     "text": "5302"
+    },
+    {
+     "text": "33,195"
+    },
+    {
+     "text": "6·3"
+    }
+   ],
+   "text": "” | 5302 | 33,195 | 6·3"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "”"
+    },
+    {
+     "text": "1000"
+    },
+    {
+     "text": "6,777"
+    },
+    {
+     "text": "6·8"
+    }
+   ],
+   "text": "” | 1000 | 6,777 | 6·8"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "Extra-broad (?)"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "24"
+    },
+    {
+     "text": "24·0"
+    }
+   ],
+   "text": "Extra-broad (?) | 1 | 24 | 24·0"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "3. Narrow"
+    },
+    {
+     "text": "980"
+    },
+    {
+     "text": "3,680"
+    },
+    {
+     "text": "3·8"
+    }
+   ],
+   "text": "3. Narrow | 980 | 3,680 | 3·8"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "”"
+    },
+    {
+     "text": "20"
+    },
+    {
+     "text": "55"
+    },
+    {
+     "text": "2·7"
+    }
+   ],
+   "text": "” | 20 | 55 | 2·7"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "”"
+    },
+    {
+     "text": "1997"
+    },
+    {
+     "text": "9,950"
+    },
+    {
+     "text": "5·0"
+    }
+   ],
+   "text": "” | 1997 | 9,950 | 5·0"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "4. For table napkins"
+    },
+    {
+     "text": "80"
+    },
+    {
+     "text": "218"
+    },
+    {
+     "text": "2·7"
+    }
+   ],
+   "text": "4. For table napkins | 80 | 218 | 2·7"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "5. “Watchetts” (<i>i.e.</i> blue)"
+    },
+    {
+     "text": "20"
+    },
+    {
+     "text": "160"
+    },
+    {
+     "text": "8·0"
+    }
+   ],
+   "text": "5. “Watchetts” (<i>i.e.</i> blue) | 20 | 160 | 8·0"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "Coloured"
+    },
+    {
+     "text": "?"
+    },
+    {
+     "text": "3,584"
+    },
+    {
+     "text": "?"
+    }
+   ],
+   "text": "Coloured | ? | 3,584 | ?"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "“Watchetts”"
+    },
+    {
+     "text": "200"
+    },
+    {
+     "text": "635"
+    },
+    {
+     "text": "3·3"
+    }
+   ],
+   "text": "“Watchetts” | 200 | 635 | 3·3"
+  },
+  {
+   "type": "table_row",
+   "table_role": "subheader",
+   "cells": [
+    {
+     "text": "(<i>b</i>) <i>Dutties</i>—"
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": ""
+    }
+   ],
+   "text": "(<i>b</i>) <i>Dutties</i>— |  |  | "
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "1. Not described"
+    },
+    {
+     "text": "290"
+    },
+    {
+     "text": "1,066"
+    },
+    {
+     "text": "3·7"
+    }
+   ],
+   "text": "1. Not described | 290 | 1,066 | 3·7"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "”"
+    },
+    {
+     "text": "480"
+    },
+    {
+     "text": "2,190"
+    },
+    {
+     "text": "4·6"
+    }
+   ],
+   "text": "” | 480 | 2,190 | 4·6"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "2. Dholka"
+    },
+    {
+     "text": "400"
+    },
+    {
+     "text": "1,291"
+    },
+    {
+     "text": "3·2"
+    }
+   ],
+   "text": "2. Dholka | 400 | 1,291 | 3·2"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "(<i>c</i>) <i>Semianoes</i>—"
+    },
+    {
+     "text": "2330"
+    },
+    {
+     "text": "14,075"
+    },
+    {
+     "text": "6·0"
+    }
+   ],
+   "text": "(<i>c</i>) <i>Semianoes</i>— | 2330 | 14,075 | 6·0"
+  },
+  {
+   "type": "table_row",
+   "table_role": "subheader",
+   "cells": [
+    {
+     "text": "<sc>Fancy Goods and Doubtful\nDescriptions</sc> <sup>*</sup>"
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": ""
+    },
+    {
+     "text": ""
+    }
+   ],
+   "text": "<sc>Fancy Goods and Doubtful\nDescriptions</sc> <sup>*</sup> |  |  | "
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "Sundry stuffs"
+    },
+    {
+     "text": "200"
+    },
+    {
+     "text": "(?) 187"
+    },
+    {
+     "text": "(?) 0·9"
+    }
+   ],
+   "text": "Sundry stuffs | 200 | (?) 187 | (?) 0·9"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "“Reeses”"
+    },
+    {
+     "text": "275"
+    },
+    {
+     "text": "1,150"
+    },
+    {
+     "text": "4·2"
+    }
+   ],
+   "text": "“Reeses” | 275 | 1,150 | 4·2"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "“Sahum”"
+    },
+    {
+     "text": "50"
+    },
+    {
+     "text": "431"
+    },
+    {
+     "text": "8·6"
+    }
+   ],
+   "text": "“Sahum” | 50 | 431 | 8·6"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "“Necanies”"
+    },
+    {
+     "text": "420"
+    },
+    {
+     "text": "1,320"
+    },
+    {
+     "text": "3·1"
+    }
+   ],
+   "text": "“Necanies” | 420 | 1,320 | 3·1"
+  },
+  {
+   "type": "table_row",
+   "table_role": "data",
+   "cells": [
+    {
+     "text": "“Eramies”"
+    },
+    {
+     "text": "?"
+    },
+    {
+     "text": "177"
+    },
+    {
+     "text": "?"
+    }
+   ],
+   "text": "“Eramies” | ? | 177 | ?"
+  },
+  {
+   "type": "footnote",
+   "note_label": "*",
+   "text": "* Some <i>reeses</i> had a pattern of the type known in England as dimity.\n<i>Necanies</i> were striped calico. <i>Eramies</i> may have been cloth of the type\nworn by pilgrims to Mecca (<i>Ihram</i>). I have found no description of <i>sahum</i>."
+  },
+  {
+   "type": "body",
+   "continues_from_prev": true,
+   "text": "writers when they speak of buying “fine” goods for England.\nThey do not mean the finer qualities of Indian cloth, the\nmuslins and other thin goods suited for tropical wear, but\nworthless as household linen; they mean merely the best pieces\nof calico suited for the purposes for which they were buying."
+  },
+  {
+   "type": "body",
+   "continues_to_next": true,
+   "text": "The demand for calico increased with remarkable rapidity.\nThe shipment of 1619 totalled about 14,000 pieces (each\nordinary piece being from 12 to 15 yards in length): the goods\nordered in 1625 exceeded 200,000 pieces; in 1628 the actual\nconsignment consisted of nearly 1000 bales, which would\nrepresent 150,000 pieces or more; while in 1630, when the"
+  }
+ ]
+}

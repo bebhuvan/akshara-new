@@ -1,0 +1,160 @@
+{
+ "wire": {
+  "printed_folio": "27",
+  "blocks": [
+   {
+    "type": "noise",
+    "bbox": [
+     58,
+     59,
+     72,
+     73
+    ],
+    "text": "I",
+    "box_2d": [
+     59,
+     58,
+     73,
+     72
+    ],
+    "cells": null,
+    "continues_from_prev": false,
+    "continues_to_next": false,
+    "heading_level": null,
+    "note_label": null,
+    "table_role": null
+   },
+   {
+    "type": "running_header",
+    "bbox": [
+     227,
+     57,
+     666,
+     73
+    ],
+    "text": "THE COUNTRY AND PEOPLE",
+    "box_2d": [
+     57,
+     227,
+     73,
+     666
+    ],
+    "cells": null,
+    "continues_from_prev": false,
+    "continues_to_next": false,
+    "heading_level": null,
+    "note_label": null,
+    "table_role": null
+   },
+   {
+    "type": "folio",
+    "bbox": [
+     802,
+     60,
+     832,
+     74
+    ],
+    "text": "27",
+    "box_2d": [
+     60,
+     802,
+     74,
+     832
+    ],
+    "cells": null,
+    "continues_from_prev": false,
+    "continues_to_next": false,
+    "heading_level": null,
+    "note_label": null,
+    "table_role": null
+   },
+   {
+    "type": "body",
+    "bbox": [
+     55,
+     92,
+     834,
+     720
+    ],
+    "text": "[L01] few if any professional teachers, no journalists or politicians,\n[L02] no engineers, no forms of employment corresponding to the\n[L03] modern railway, postal or irrigation services, or to factories\n[L04] and large workshops, few landholders in the modern sense,\n[L05] and, unless I am mistaken, scarcely any families living\n[L06] upon accumulated property; and if we remove these\n[L07] elements from the middle classes as they exist to-day,\n[L08] we shall find that there is very little left, beyond the\n[L09] families dependent on the various public offices. Materials\n[L10] do not exist for a precise or scientific classification of the\n[L11] remaining elements of the population, but for our pre-\n[L12] sent purposes they can be studied most conveniently in\n[L13] two groups, the first of which is of interest mainly from the\n[L14] point of view of consumption, while the second comprises the\n[L15] classes whose principal importance is found in production.\n[L16] The former group includes (1) the Court and the Imperial\n[L17] Service, (2) the professional and religious classes, including\n[L18] mendicants and ascetics, and (3) domestic servants and slaves.\n[L19] In the second group we have to consider the classes engaged\n[L20] in (1) agriculture, (2) industry, and (3) commerce. The\n[L21] precise economic position of the men known in Akbar’s days\n[L22] as zamindars may fairly be regarded as arguable; there are\n[L23] very few definite data as to their activities, and what little\n[L24] there is to say can be said appropriately in connection with the\n[L25] agricultural interest. Another class which is not provided for\n[L26] in this scheme consists of the tribes inhabiting the mountains\n[L27] and the forests, but they are scarcely mentioned in the\n[L28] authorities and can be left out of account in an economic\n[L29] study.<sup>1</sup>",
+    "box_2d": [
+     92,
+     55,
+     720,
+     834
+    ],
+    "cells": null,
+    "continues_from_prev": true,
+    "continues_to_next": false,
+    "heading_level": null,
+    "note_label": null,
+    "table_role": null
+   },
+   {
+    "type": "footnote",
+    "bbox": [
+     55,
+     736,
+     832,
+     799
+    ],
+    "text": "[L01] suggests the presence of something like a middle class, but my ignorance\n[L02] of the language has prevented me from following up the subject in detail.\n[L03] There is no trace of such a distinctive feature in the authorities within\n[L04] my reach, but they are not conclusive on this particular point.",
+    "box_2d": [
+     736,
+     55,
+     799,
+     832
+    ],
+    "cells": null,
+    "continues_from_prev": true,
+    "continues_to_next": false,
+    "heading_level": null,
+    "note_label": null,
+    "table_role": null
+   },
+   {
+    "type": "footnote",
+    "bbox": [
+     53,
+     800,
+     833,
+     924
+    ],
+    "text": "[L01] <sup>1</sup> Some idea of the importance attached to these classes may be gathered\n[L02] from the story current in the early years of Jahangir’s reign that in hunting\n[L03] the men of the jungle were on the same footing as the beasts. A favourite\n[L04] form of sport was the <i>Kamargha</i>, which consisted in enclosing a tract of\n[L05] country by a line of guards, and then gradually contracting the enclosure\n[L06] until a large quantity of game was encircled in a space of convenient size.\n[L07] Finch, writing at Agra about 1610, says (<i>Purchas</i>, I. iv. 430): “Whatever\n[L08] is taken in this enclosure is called the King’s <i>shikar</i> or game, whether men",
+    "box_2d": [
+     800,
+     53,
+     924,
+     833
+    ],
+    "cells": null,
+    "continues_from_prev": false,
+    "continues_to_next": true,
+    "heading_level": null,
+    "note_label": "1",
+    "table_role": null
+   }
+  ],
+  "warning_codes": [],
+  "page_orientation": "upright"
+ },
+ "provenance": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "api_version": "v1alpha",
+  "is_batch": true,
+  "cached_content": "cachedContents/gogdvmpurmmpnj43s437wde67kq37npjyr63vuwr",
+  "thinking_level": "low",
+  "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+  "finish_reason": "STOP",
+  "input_tokens": 9896,
+  "cached_input_tokens": 7700,
+  "output_tokens": 1600,
+  "thoughts_tokens": 0,
+  "cost_estimate_usd": 0.004401,
+  "latency_ms": 185155,
+  "timestamp": "2026-11-12T15:52:38.433014+00:00",
+  "response_hash": "1fc3f6126fc8c0f9ec934a25fdf1a5ee873fd45be1a7e5ccb9e24bf1378f3422",
+  "exam_copied_from": "workspace/runs/india-at-the-death-of-akbar/g38-batch-v1/evidence/raw_pages/page_0043.json"
+ }
+}

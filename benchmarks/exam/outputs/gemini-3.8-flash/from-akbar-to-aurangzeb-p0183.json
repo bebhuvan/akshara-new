@@ -1,0 +1,638 @@
+{
+ "wire": {
+  "printed_folio": "161",
+  "blocks": [
+   {
+    "type": "noise",
+    "bbox": [
+     88,
+     59,
+     102,
+     69
+    ],
+    "text": "v"
+   },
+   {
+    "type": "running_header",
+    "bbox": [
+     203,
+     55,
+     722,
+     70
+    ],
+    "text": "THE COURSE OF INDIAN MARKETS"
+   },
+   {
+    "type": "folio",
+    "bbox": [
+     788,
+     57,
+     829,
+     71
+    ],
+    "text": "161"
+   },
+   {
+    "type": "heading",
+    "bbox": [
+     170,
+     92,
+     747,
+     103
+    ],
+    "text": "<sc>Prices of Sarkhej Indigo at Ahmadabad, 1609-63</sc>",
+    "heading_level": 2
+   },
+   {
+    "type": "body",
+    "bbox": [
+     88,
+     115,
+     831,
+     178
+    ],
+    "text": "[L01] <sc>Note.</sc>—The price is given in rupees (and decimals) for a Gujarat maund of 33 lb.\n[L02] In 1635-36 this maund was raised, and from 1636 the quotations given in the\n[L03] authorities have been reduced by 10 per cent (the new maund standing to the\n[L04] old as 20 to 18), so as to facilitate comparison for the period.\n[L05] In the references, L.R. stands for <i>Letters Received</i>, E.F. for <i>English Factories</i>,\n[L06] D.R. for <i>Dagh Register</i>, F.R. for <i>Factory Records</i>, O.C. for <i>Original Correspondence</i>."
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     190,
+     831,
+     237
+    ],
+    "text": "Year. | Price,\nRs. and\nDecimals. | Description. | Reference.",
+    "table_role": "header"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     244,
+     831,
+     258
+    ],
+    "text": "Standard . . | 18·00 | Quoted | L.R. i. 306, and <i>passim</i>.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     256,
+     831,
+     267
+    ],
+    "text": "1609 . . . | 10·00-12·00 | ” | L.R. i. 28.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     273,
+     831,
+     285
+    ],
+    "text": "1612 . . . | 14·00 | ” | Jourdain, 217.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     283,
+     831,
+     294
+    ],
+    "text": "1613 . . . | 14·00 | ” | L.R. i. 306.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     292,
+     831,
+     307
+    ],
+    "text": "1614 . . . | 10·00-12·00 |  | L.R. ii. 214, 238.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     301,
+     831,
+     318
+    ],
+    "text": "” . . . | 12·00-13·00 | Paid | ” ” 248.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     320,
+     831,
+     332
+    ],
+    "text": "1617 . . . | 12·00-15·00 | Quoted | Terpstra's Surat, App. IV.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     327,
+     831,
+     342
+    ],
+    "text": "1618 . . . | 15·00-18·00 |  | ” App. VII.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     337,
+     831,
+     354
+    ],
+    "text": "1619 . . . | 15·00 | Paid | E.F. i. 62.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     356,
+     831,
+     368
+    ],
+    "text": "1621 . . . | 10·00 | Estimate | F.R. Surat, i. 16.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     366,
+     831,
+     380
+    ],
+    "text": "” . . . | 9·25-9·50 | Paid by Dutch | E.F. i. 348.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     375,
+     831,
+     391
+    ],
+    "text": " | 9·25 | Paid by English | ” 353.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     386,
+     831,
+     401
+    ],
+    "text": "1622 (Jan.) . | 7·00 | Estimate | E.F. ii. 19.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     396,
+     831,
+     411
+    ],
+    "text": "” (Aug.-Dec.) | 8·00-9·00 | Asked | ” ” 109, 158, 162.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     407,
+     831,
+     422
+    ],
+    "text": "1623 (Apr.) . | 7·50-8·00 | Quoted | ” ” 219.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     417,
+     831,
+     432
+    ],
+    "text": "” (Nov.) . | 8·50-8·75 |  | ” ” 328.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     428,
+     831,
+     440
+    ],
+    "text": "” ” . | 12·00 | Asked | ” ” 328.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     437,
+     831,
+     452
+    ],
+    "text": "” (Dec.) . | 10·25 | Paid | ” ” 331.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     457,
+     831,
+     469
+    ],
+    "text": "1625 . . . | 12·00 | Quoted | E.F. iii. 63.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     464,
+     831,
+     479
+    ],
+    "text": "” . . . | 11·00 | Estimate | F.R. Surat, i. 100.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     481,
+     831,
+     497
+    ],
+    "text": "1628 (Jan.) . | 14·00-15·00 | Asked | E.F. iii. 230.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     490,
+     831,
+     508
+    ],
+    "text": "” (Mar.) . | 12·75-14·25 | Asked | ” ” 275.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     507,
+     831,
+     522
+    ],
+    "text": "1630 . . . | 16·00 | Quoted | F.R. Surat, 84 (ii.), 52.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     524,
+     831,
+     536
+    ],
+    "text": "1632 . . . | 19·00-22·00 | ” | E.F. iv. 215.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     534,
+     831,
+     549
+    ],
+    "text": "1633 (Jan.) . | 23·00-25·00 |  | ” ” 255.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     544,
+     831,
+     559
+    ],
+    "text": "” (Nov.) . | 16·00-18·00 | Agreed with Dutch | ” ” 328.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     552,
+     831,
+     569
+    ],
+    "text": "1634 . . . | 27·00 | Monopoly price | E.F. v. 70.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     564,
+     831,
+     579
+    ],
+    "text": "1635 . . . | 27·00 (?) | Paid | ” ” 142.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     574,
+     831,
+     589
+    ],
+    "text": "1636 . . . | 25·20 | Estimate | ” ” 292.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     592,
+     831,
+     606
+    ],
+    "text": "1638 . . . | Under 18·00 (?) | Quoted | E.F. vi. 92.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     603,
+     831,
+     617
+    ],
+    "text": "1639 (Jan.) . | 26·90 | Paid, average | O.C. 1656.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     612,
+     831,
+     627
+    ],
+    "text": "” (Dec.) . | 17·30 | ” ” | O.C. 1725.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     623,
+     831,
+     638
+    ],
+    "text": "1640 (Jan.) . | 20·00 | Quoted | E.F. vi. 232.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     632,
+     831,
+     649
+    ],
+    "text": "” (Dec.) . | 16·70 | Paid, average | O.C. 1764.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     642,
+     831,
+     658
+    ],
+    "text": "” ” . | 12·60-14·40 | Anticipated | E.F. vi. 273.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     654,
+     831,
+     668
+    ],
+    "text": "1641 . . . | 13·50-14·40 | Asked | D.R. 3. 11. 42.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     664,
+     831,
+     680
+    ],
+    "text": "1642 (late) | 14·62-14·85 | Paid | D.R. 27. 4. 43.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     683,
+     831,
+     696
+    ],
+    "text": "1644 . . . | 17·00 | Paid | E.F. vii. 164.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     693,
+     831,
+     706
+    ],
+    "text": "1645 . . . | 20·70–22·50 (?) | Asked | ” ” 254.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     700,
+     831,
+     717
+    ],
+    "text": "1646 . . . | 20·25–21·60 | Asked | E.F. viii. 31.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     712,
+     831,
+     726
+    ],
+    "text": "1647 . . . | 17·10–20·25 | Paid | ” ” 77.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     721,
+     831,
+     737
+    ],
+    "text": "1648 (Jan.) . | 17·10–17·55 | Estimate } Experi- | { ” ” 189.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     732,
+     831,
+     749
+    ],
+    "text": "” (Apr.) . | 19·35–19·80 | Actual } ment | { ” ” 203.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     750,
+     831,
+     765
+    ],
+    "text": "1650 . . . | 12·60–13·50 | Quoted | ” ” 305.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     764,
+     831,
+     779
+    ],
+    "text": "1653 . . . | 14·22 | Paid | O.C. 2309.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     781,
+     831,
+     796
+    ],
+    "text": "1655 . . . | 11·81 (?) | ” | E.F. x. 18.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     792,
+     831,
+     807
+    ],
+    "text": "1656 . . . | 15·75–16·20 | Quoted | ” ” 76.",
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     90,
+     810,
+     831,
+     825
+    ],
+    "text": "1663 . . . | 13·25–13·50 | Paid | D.R. 21. 6. 63.",
+    "table_role": "data"
+   },
+   {
+    "type": "footnote",
+    "bbox": [
+     88,
+     834,
+     834,
+     911
+    ],
+    "text": "[L01] <sc>Notes.</sc>—1635. Perhaps the figure 27·00 should be reduced to 24·30; it is not clear\n[L02] whether the size of the maund had been increased before or after this transaction\n[L03] took place.\n[L04] 1638. Suspicious; quoted by a factor on his defence.\n[L05] 1645. Price is quoted per bale, but this is impossible, and I assume maund\n[L06] to be meant.\n[L07] 1655. Greatly adulterated; described as “half dirt.”",
+    "note_label": null
+   },
+   {
+    "type": "noise",
+    "bbox": [
+     748,
+     911,
+     768,
+     924
+    ],
+    "text": "M"
+   }
+  ],
+  "warning_codes": []
+ },
+ "provenance": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "api_version": "v1alpha",
+  "is_batch": true,
+  "cached_content": "cachedContents/qyneq5a9qeeqrehr3xrao3vdc2nmw2f7i4mycho8",
+  "thinking_level": "low",
+  "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+  "finish_reason": "STOP",
+  "input_tokens": 9897,
+  "cached_input_tokens": 7700,
+  "output_tokens": 4275,
+  "thoughts_tokens": 0,
+  "cost_estimate_usd": 0.009417,
+  "latency_ms": 532035,
+  "timestamp": "2026-11-12T17:03:59.955801+00:00",
+  "response_hash": "c1f499d3b11612d2d0b6613634ba17a3abd668c058fee2df35d7876bf98ca0d0",
+  "exam_copied_from": "workspace/runs/from-akbar-to-aurangzeb/g38-batch-v1/evidence/raw_pages/page_0183.json"
+ }
+}

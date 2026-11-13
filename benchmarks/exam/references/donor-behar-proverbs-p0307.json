@@ -1,0 +1,199 @@
+{
+ "id": "donor-behar-proverbs-p0307",
+ "status": "adjudicated",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (draft was empty); an old gemini-3.5-flash output in the donor repo was used only as a starting list, every entry re-read at 7-16x",
+  "two columns, read left column then right column; a vertical rule separates them; a short rule under the title is not transcribed",
+  "page numbers (proverb numbers) are set in bold, transliterations in roman; the parenthetical note under the title is italic inside roman parentheses",
+  "vs the old gemini text: arhāī -> arhāi, āñdhī -> āñdhi, upāsī -> upāsi (plain i printed); आन्हेर -> आन्धेर (ध printed); उपतार -> उपटार (ट printed); '397.' confirmed",
+  "aganwāñ, āñkh, āñjan, āñdhi: the mark over the n is a small slanted tilde, transcribed ñ (as in the regression seed)",
+  "इतिवार: the letter read as व (no inner diagonal visible) although the transliteration is itibār; medium confidence on व vs ब",
+  "the text layer of this page is garbage for Devanagari and was not used"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "HINDI VERBAL INDEX.",
+   "heading_level": 1
+  },
+  {
+   "type": "body",
+   "text": "(<i>The Numbers refer to the Proverb.</i>)"
+  },
+  {
+   "type": "heading",
+   "text": "॥ अ a ॥",
+   "heading_level": 3
+  },
+  {
+   "type": "index_entry",
+   "text": "अगनवाँ aganwāñ, <b>394.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अगवार agwār, <b>436.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अगहन agahan, <b>487.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अच्छत achchhat, <b>315.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अढ़ाई arhāi, <b>418.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अदरा adra, <b>447, 448, 449, 450,\n451, 453, 476.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अधिरात adhirāt, <b>458.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अधौर adhaur, <b>157.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अन्त ant, <b>251.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अन्धरा andhra, <b>340, 364, 397.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अमावस amāwas, <b>471.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अरजन arjan, <b>366.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अरिया ariya, <b>431.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "असलेखा aslekha, <b>452.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "अहार ahār, <b>376.</b>"
+  },
+  {
+   "type": "heading",
+   "text": "॥ आ ā ॥",
+   "heading_level": 3
+  },
+  {
+   "type": "index_entry",
+   "text": "आँख āñkh, <b>47, 84, 364, 405.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "आछत āchhat, <b>352.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "आँजन āñjan, <b>220.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "आन्धेर āndher, <b>61, 244, 330.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "आदी ādi, <b>57.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "आन्धी āñdhi, <b>101.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "आस ās, <b>25.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "आसिन āsin, <b>243, 460.</b>"
+  },
+  {
+   "type": "heading",
+   "text": "॥ इ i ॥",
+   "heading_level": 3
+  },
+  {
+   "type": "index_entry",
+   "text": "इजार ijār, <b>67.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "इतिवार itibār, <b>265.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "इन्दर जव indar jao, <b>152.</b>"
+  },
+  {
+   "type": "heading",
+   "text": "॥ ई ī ॥",
+   "heading_level": 3
+  },
+  {
+   "type": "index_entry",
+   "text": "ईद īd, <b>306.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "ईसान īsān, <b>460.</b>"
+  },
+  {
+   "type": "heading",
+   "text": "॥ उ u ॥",
+   "heading_level": 3
+  },
+  {
+   "type": "index_entry",
+   "text": "उचरुङ्ग uchrung, <b>105.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "उढ़ारल urhāral, <b>318.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "उतरा utra, <b>472.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "उदराछ udrāchh, <b>2.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "उद्दी uddi, <b>95.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "उधार udhār, <b>280.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "उपटार uptār, <b>473.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "उपरौर upraur, <b>501.</b>"
+  },
+  {
+   "type": "index_entry",
+   "text": "उपासी upāsi, <b>44.</b>"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

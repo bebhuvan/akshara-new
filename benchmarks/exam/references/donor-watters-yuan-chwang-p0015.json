@@ -1,0 +1,116 @@
+{
+ "id": "donor-watters-yuan-chwang-p0015",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (no draft); all lines checked at 5-20x",
+  "running header: the mark over A in CHWANG is two short dashes (broken macron or umlaut-like); read as Ā to match the heading, marked unclear",
+  "heading: 'or' printed in small capitals between full-size capitals -> <sc>or</sc>",
+  "list of six spellings: dot leaders between name and spelling dropped (layout only); Yuén has acute, Chwàng grave, Kwân circumflex, Hsüan/Hhüen diaeresis",
+  "Han characters: 陳; then two vertical pairs 玄/奘 and 元/奘 transcribed as 玄奘 and 元奘 in reading order. The printed 玄 lacks its final dot (taboo-avoidance form of the character); encoded as standard 玄",
+  "Wade aspiration mark printed as a turned comma: ch‘ên, ch‘in; ‘style’ in single curly quotes",
+  "'Dr. Morrison I doubt' has no full stop printed after Morrison; kept",
+  "three footnotes printed side by side on one line; split into three footnote blocks in order. fn3 reads p. 435 in the image (text layer says 433)",
+  "spaces before ':' in 'others) :—' and 'note :—' not encoded; the quotation from Wade continues onto the next page (no closing quote)"
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "YÜAN CHW<unclear>Ā</unclear>NG OR HIOUEN THSANG."
+  },
+  {
+   "type": "folio",
+   "text": "XI"
+  },
+  {
+   "type": "heading",
+   "heading_level": 1,
+   "text": "YÜAN CHWĀNG <sc>or</sc> HIOUEN THSANG?"
+  },
+  {
+   "type": "body",
+   "text": "The name of the celebrated Chinese pilgrim and trans-\nlator is spelt in English in the following ways (among\nothers):—"
+  },
+  {
+   "type": "list_item",
+   "text": "1. M. Stanislas Julien Hiouen Thsang."
+  },
+  {
+   "type": "list_item",
+   "text": "2. Mr. Mayers<sup>1</sup> Huan Chwang."
+  },
+  {
+   "type": "list_item",
+   "text": "3. Mr. Wylie Yuén Chwàng."
+  },
+  {
+   "type": "list_item",
+   "text": "4. Mr. Beal Hiuen Tsiang."
+  },
+  {
+   "type": "list_item",
+   "text": "5. Prof. Legge<sup>2</sup> Hsüan Chwang."
+  },
+  {
+   "type": "list_item",
+   "text": "6. Prof. Bunyiu Nanjio<sup>3</sup> Hhüen Kwân."
+  },
+  {
+   "type": "body",
+   "text": "Sir Thomas Wade has been kind enough to explain\nthis diversity in the following note:—"
+  },
+  {
+   "type": "body",
+   "text": "“The pilgrim's family name was 陳, now pronounced\n<i>ch‘ên</i>, but more anciently <i>ch‘in</i>. His ‘style’ (official or\nhonorary title) appears to have been both written"
+  },
+  {
+   "type": "body",
+   "text": "玄奘 1 and 元奘 2."
+  },
+  {
+   "type": "body",
+   "text": "In modern Pekinese these would read in my trans-\nliteration (which is that here adopted by Dr. Legge)—"
+  },
+  {
+   "type": "list_item",
+   "text": "1 hsüan chuang."
+  },
+  {
+   "type": "list_item",
+   "text": "2 yüan chuang."
+  },
+  {
+   "type": "body",
+   "text": "The French still write for these two characters—"
+  },
+  {
+   "type": "list_item",
+   "text": "1 <i>hiouen thsang</i>,"
+  },
+  {
+   "type": "list_item",
+   "text": "2 <i>youan thsang</i>,"
+  },
+  {
+   "type": "body",
+   "continues_to_next": true,
+   "text": "following the orthography of the Romish Missionaries,\nPremare and others, which was the one adapted to English\nusage by Dr. Morrison I doubt, <i>pace</i> Dr. Edkins, that\nwe are quite sure of the contemporary pronunciation, and\nshould prefer, therefore, myself, to adhere to the French"
+  },
+  {
+   "type": "footnote",
+   "note_label": "1",
+   "text": "<sup>1</sup> Readers Manual, p. 290."
+  },
+  {
+   "type": "footnote",
+   "note_label": "2",
+   "text": "<sup>2</sup> Fa Hien, p. 83, etc."
+  },
+  {
+   "type": "footnote",
+   "note_label": "3",
+   "text": "<sup>3</sup> Catalogue, p. 435."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "donor-derozio-poems-p0084",
+ "status": "adjudicated",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (draft was empty); poorly inked letterpress, every word read at 5x",
+  "line 1 begins with a two-line drop capital I; transcribed as 'IS there'",
+  "refrain lines ('’Twas to be free !', 'Thermopylæ !', 'Within that pass :', 'Leonidas !', 'To Persia’s bands !') are set indented to the right; kept as the last line of each stanza",
+  "several letters are broken or faint in print and read from context: 'tell' (e damaged), 'free' (e damaged), 'would', 'crouching', 'slave', 'grave', 'shame', 'awful', 'barbarous', 'and', 'countless hosts', 'Persian', 'hunted', 'thine', 'of victory'; all are unambiguous words; the ! after Thermopylæ is a broken glyph",
+  "heading THERMOPYLÆ uses the Æ ligature; the refrain uses lower-case æ ligature",
+  "last stanza runs on to the next page (continues_to_next); '11' at the foot is the printed page number"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "THERMOPYLÆ",
+   "heading_level": 2
+  },
+  {
+   "type": "verse",
+   "text": "IS there none to say, ‘Twas well’ ?\nShall not Fame their story tell,\nWhy they fought, and why they fell ?\n’Twas to be free !"
+  },
+  {
+   "type": "verse",
+   "text": "O ! who would live a crouching slave,\nWhile yet this earth can give a grave ?\nWho would not rather death than shame,\nWhile thinking on thine awful name,\nThermopylæ !"
+  },
+  {
+   "type": "verse",
+   "text": "Small their number, high their pride,\nGreat they lived, and nobly died,\nFriends and brothers, side by side,\nWithin that pass :"
+  },
+  {
+   "type": "verse",
+   "text": "His barbarous hordes, and countless hosts\nThe Persian brought from distant coasts ;\nLike hunted deer those hosts were slain ;\nBefore thine arm their might was vain,\nLeonidas !"
+  },
+  {
+   "type": "verse",
+   "text": "Curse on him who did betray\nSparta’s sons, and showed the way\nWhere every hope of victory lay\nTo Persia’s bands !"
+  },
+  {
+   "type": "verse",
+   "text": "But Sparta’s sons, a hero each,\nDid, on that day, a lesson teach",
+   "continues_to_next": true
+  },
+  {
+   "type": "folio",
+   "text": "11"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

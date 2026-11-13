@@ -1,0 +1,50 @@
+{
+ "id": "periplus-erythraean-sea-p0192",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "b2: Nammadius -> Nammadus (as printed)",
+  "b3: split 'Herone shoal ...' into its own paragraph (printed with paragraph indent after '...illustrates the difficulties.')",
+  "page is a halftone photo plate with caption, not a map; illustration description reworded (unscored)",
+  "checked all text lines; bold covers the run-in heads only (numbers and following dashes are roman)"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "182"
+  },
+  {
+   "type": "body",
+   "text": "42. <b>The great river Mais</b> is the modern Mahi, emptying\ninto the head of the gulf, at the city of Cambay. (22° 18′ N., 72°\n40′ E.)"
+  },
+  {
+   "type": "body",
+   "text": "42. <b>The river Nammadus</b>—Hindu, Narmada—is the mod-\nern Narbada or Nerbudda."
+  },
+  {
+   "type": "body",
+   "text": "43. <b>Hard to navigate.</b>—The sketch-map on the preceding\npage, from Réclus, <i>Asia</i>, Vol. III, illustrates the difficulties."
+  },
+  {
+   "type": "body",
+   "text": "Herone shoal is no doubt the long bar at the eastern side of the\ngulf, and Cammoni would be at the end of the promontory that lies\nto the N. W. of the mouth of the Tapti River, the entrance to the\nprosperous mediæval port of Surat. This is, perhaps, the same as\nthe Camanes of Ptolemy."
+  },
+  {
+   "type": "body",
+   "text": "44. <b>Trappaga and Cotymba.</b>—The first word Lassen de-\nrives (II, 539) from <i>trapâka</i>, a type of fishing boat mentioned by other\ntravellers to this region. The second suggests the modern <i>kotia</i>, a\ncraft from these waters found by Burton in the Somaliland ports (<i>First\nFootsteps</i>, 408)."
+  },
+  {
+   "type": "illustration",
+   "text": "Halftone photograph of lateen-sailed fishing boats on open water (not a map)."
+  },
+  {
+   "type": "caption",
+   "text": "Fishing-boats entering Bombay Harbor"
+  },
+  {
+   "type": "body",
+   "text": "44. <b>Anchorages and basins.</b>—The maintenance of this\nregular service of pilotage, under which incoming vessels were met\nat least 100 miles from Barygaza, indicates an active and regular com-\nmerce, such as our author describes. The use of “stations” in the\nriver is still necessary here, and in other rivers such as those of Burma,\nwhere modern sailing traffic is more active."
+  }
+ ]
+}

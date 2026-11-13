@@ -1,0 +1,163 @@
+{
+ "id": "palas-of-bengal-p0122",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "All entries: restored every printed line break (the draft had none) and kept the end-of-line hyphens prob-/lems, Hara-/prasad, Mahāmaho-/pādhyāya.",
+  "All entries: 'or' in '(Price ...; or 2s. 10d.)' is roman in the print, not italic; removed the draft's <i>or</i> throughout (only the s/d abbreviations are italic).",
+  "All entries: the dash and 'By' / 'Par' / 'Edited by' after each title are italic in the print; extended the italic span to cover them.",
+  "Removed the draft's noise block '—*—': it is a decorative rule ornament under 'Vol. II.', not text.",
+  "Vol. II no. I: l'Indian -> l’Indian (curly apostrophe as printed).",
+  "Vol. II no. II: 'E.|H. C.' has a stray vertical rule/space mark between E. and H.; transcribed as 'E. H. C.' (the mark is not a character).",
+  "Vol. II no. VI: Tarikh-i-Nusratjangi -> Tarīkh-i-Nuṣratjangi (macron on first i and dot below s are printed; checked at 14x; the other i's are dotted).",
+  "Vol. III no. IV: 'and' between the two authors is italic in the print.",
+  "Vol. III no. V: Jîmûtavâhana -> Jimutavāhana (print has plain i, u and a macron ā; only Vyavahâra-Mâtrikâ carry circumflexes). The speck above the second S of SARASWATI is an ink blob, not an accent (checked at 16x), so kept as Saraswati.",
+  "Vol. III no. VIII: Catuhśatikā by Ārya -> Catuḥs̄atikā by Arya: print has h with dot below and a flat bar (same shape as the macron on ā) over s, not an acute; no macron on Arya. Recorded as s + combining macron; it may be a damaged acute, but the print shows a bar.",
+  "Vol. IV no. I: Kőrös -> Körös (umlauts, not double acutes); E. Denison Ross set in small caps as in Vol. II no. IX.",
+  "Vol. V no. I: Srid-pa-ho -> Sriḏ-pa-ho (d with line below); Ph.D. set in small caps as elsewhere on the page.",
+  "Vol. V no. IV: Bourbons -> Bcurbons (the print clearly shows c, a wrong or damaged sort; kept diplomatically).",
+  "Unsettled: the last line 'S.J. (In press.)' is half cut off by the bottom of the scan; reading is certain from context and the visible tops of the letters.",
+  "Unsettled: 'Re. 1-8' and 'Rs. 2-8' use old-style figures; transcribed as digits 1/2, not roman I. B.Sc. and D.Sc. left as plain (a lowercase c and a small-cap c are indistinguishable in this face)."
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "Memoirs of the Asiatic Society of Bengal.",
+   "heading_level": 1
+  },
+  {
+   "type": "heading",
+   "text": "Vol. II.",
+   "heading_level": 2
+  },
+  {
+   "type": "toc_entry",
+   "text": "I. <i>Cirrhipèdes operculés de l’Indian Museum de Calcutta.—Par</i> M. A. <sc>Gruvel</sc>. (Price\nRs. 2; or 2<i>s</i>. 10<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "II. <i>The Coinage of Tibet.—By</i> E. H. C. <sc>Walsh</sc>. (Price Re. 1; or 1<i>s</i>. 6<i>d</i>.)."
+  },
+  {
+   "type": "toc_entry",
+   "text": "III. <i>The Exact Determination of the Fastness of the more Common Indigenous Dyes of\nBengal, and comparison with typical synthetic Dye-stuffs. Part I. Dyeing on\nCotton.—By</i> E. R. <sc>Watson</sc>. (Price Re. 1; or 1<i>s</i>. 6<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "IV. <i>The Saorias of the Rajmahal Hills.—By</i> R. B. <sc>Bainbridge</sc>. (Price Rs. 2; or 2<i>s</i>. 10<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "V. <i>Mundari Poetry, Music and Dances.—By</i> <sc>Rev. Fr. J. Hoffmann</sc>, S.J. (Price Re. 1;\nor 1<i>s</i>. 6<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "VI. <i>Tarīkh-i-Nuṣratjangi.—By</i> <sc>Harinath De</sc>. (Price Re. 1; or 1<i>s</i>. 6<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "VII. <i>The Exact Determination of the Fastness of the more Common Indigenous Dyes of\nBengal, and comparison with typical Synthetic Dye-stuffs. Part II. Dyeing on Silk.\n—By</i> E. R. <sc>Watson</sc>. (Price Annas 12; or 1<i>s</i>. 2<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "VIII. <i>Monograph on Sea Snakes.—By</i> <sc>Major F. Wall</sc>, I.M.S. (Price Rs. 5; or 7<i>s</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "IX. <i>A Polyglot List of Birds in Turki, Manchu and Chinese.—By</i> <sc>E. Denison Ross</sc>,\n<sc>Ph.D.</sc> (Price Rs. 4; or 6<i>s</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "X. <i>Notes on some Monuments in Afghanistan.—By</i> H. H. <sc>Hayden</sc>. (Price Re. 1;\nor 1<i>s</i>. 6<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "XI. <i>On the Correlations of Areas of Matured Crops and the Rainfall, and certain allied prob-\nlems in Agriculture and Meteorology.—By</i> S. M. <sc>Jacob</sc>, I.C.S. (Price Rs. 2-8;\nor 3<i>s</i>. 10<i>d</i>.)"
+  },
+  {
+   "type": "heading",
+   "text": "Vol. III.",
+   "heading_level": 2
+  },
+  {
+   "type": "toc_entry",
+   "text": "I. <i>Ramacarita by Sandhyakara Nandi.—Edited by</i> <sc>Mahamahopadhyaya Hara-\nprasad Shastri</sc>, M.A. (Price Rs. 2; or 2<i>s</i>. 10<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "II. <i>An Alchemical Compilation of the 13th Century A.D.—By</i> H. E. <sc>Stapleton</sc>,\nB.A., B.Sc., <i>and</i> R. F. <sc>Azo</sc>. (Price Re. 1; or 1<i>s</i>. 6<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "III. <i>The Journals of Major James Rennell, F.R.S., First Surveyor-General of India.—\nEdited by</i> T. H. D. <sc>LaTouche</sc>. (Price Rs. 4; or 6<i>s</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "IV. <i>Lisu Tribes of Burma-China Frontier.—By</i> A. <sc>Rose</sc> <i>and</i> J. <sc>Coggin Brown</sc>.\n(Price Rs. 3; or 4<i>s</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "V. <i>The Vyavahâra-Mâtrikâ of Jimutavāhana.—By</i> <sc>The Hon. Justice Sir Asutosh\nMookerjee, Saraswati</sc>, <sc>Kt.</sc>, C.S.I., M.A., D.L., D.Sc., F.R.A.S., F.R.S.E.\n(Price Re. 1-8; or 2<i>s</i>. 3<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "VI. <i>Some Current Pushtu Folk Stories.—By</i> F. H. <sc>Malyon</sc>, 21<i>st Punjabis</i>. (Price\nRe. 1-8; or 2<i>s</i>. 3<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "VII. <i>The Chank Bangle Industry.—By</i> J. <sc>Hornell</sc>. (Price Rs. 2; or 2<i>s</i>. 8<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "VIII. <i>Catuḥs̄atikā by Arya Deva.—By</i> <sc>Mahamahopadhyaya Haraprasad Shastri</sc>,\nC.I.E. (Price Rs. 2; or 2<i>s</i>. 10<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "IX. <i>Father A. Monserrate’s Mongolicae Legationis Commentarius.—By</i> <sc>Rev. H.\nHosten</sc>, S.J. (Price Rs. 4; or 5<i>s</i>. 4<i>d</i>.)"
+  },
+  {
+   "type": "heading",
+   "text": "Vol. IV.",
+   "heading_level": 2
+  },
+  {
+   "type": "heading",
+   "text": "(<i>In the course of publication concurrently with V.</i>)",
+   "heading_level": 3
+  },
+  {
+   "type": "toc_entry",
+   "text": "I. <i>Sanskrit-Tibetan-English Vocabulary: being an edition and translation of the\nMahāvyutpatti by</i> <sc>Alexander Csoma de Körös</sc>.—<i>Edited by</i> <sc>E. Denison\nRoss</sc>, C.I.E., <sc>Ph.D.</sc>, F.A.S.B., <i>and</i> <sc>Mahamahopadhyaya Satis Chandra\nVidyabhusana</sc>, M.A., <sc>Ph.D.</sc>, F.A.S.B. Part I. (Price Rs. 5; or 7<i>s</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "II. Ditto ditto Part II. (In press.)"
+  },
+  {
+   "type": "heading",
+   "text": "Vol. V.",
+   "heading_level": 2
+  },
+  {
+   "type": "toc_entry",
+   "text": "I. <i>Sriḏ-pa-ho—a Tibeto-Chinese Tortoise Chart of Divination.—By</i> <sc>Mahāmaho-\npādhyāya Dr. Satis Chandra Vidyabhusana</sc>, M.A., <sc>Ph.D.</sc>, F.A.S.B.\n(Price As. 8; or 10<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "II: <i>Fragments of a Buddhist work in the ancient Aryan language of Chinese\nTurkistan.—Edited by</i> <sc>Sten Konow</sc>. (Price Re. 1-8; or 2<i>s</i>. 3<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "III. <i>The Pālas of Bengal.—By</i> R. D. <sc>Banerji</sc>. (Price Rs. 5; or 7<i>s</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "<i>Extra No.</i> <i>Abors and Galongs.—By</i> <sc>George D-S-Dunbar</sc>. (Price Rs. 6; or 8<i>s</i>. 6<i>d</i>.)"
+  },
+  {
+   "type": "toc_entry",
+   "text": "IV. <i>Mirza Zu-l-Qarnain. A Christian Grandee of three Great Moghuls. With Notes\non Akbar’s Christian Wife and the Indian Bcurbons.—By</i> <sc>Rev. H. Hosten</sc>,\nS.J. (In press.)"
+  }
+ ]
+}

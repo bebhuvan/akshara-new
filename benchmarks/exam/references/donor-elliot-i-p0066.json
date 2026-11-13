@@ -1,0 +1,65 @@
+{
+ "id": "donor-elliot-i-p0066",
+ "status": "adjudicated",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (no draft); text layer used only as a starting point (it drops accents, reads 'A1 Buz', 'Kalwx', 'Kalial', and loses all Arabic)",
+  "Arabic in notes 2, 3, 5 read at 14-20x and written in logical order; the period printed at the right-hand end inside the bracket is kept after the Arabic word ([word.]), which renders as printed",
+  "fn2: initial tooth before alif has NO dot (U+066E ٮ, kept undotted); the final yeh has two dots below (ي). First letter marked <unclear> because the tooth could be a damaged kaf (the text reads Kálwí)",
+  "fn3: the word is printed with no dots at all: transcribed ٮاٮٮد (tooth+alif, two teeth, final dal) to match 'Baband'; whole word <unclear> because the stroke heights are ambiguous at this size",
+  "fn5: 'بعص' printed with sad undotted (ص, not ض) and kept so; ب and ج/ن dots are printed. The medial letter of انهار is unclear (a dot below may belong to it, giving انبار)",
+  "fn4: 'Marásidu-l': the hyphen prints as a raised dot (broken sort), transcribed as hyphen",
+  "b3: 'Multán ;' space before semicolon as printed; a stray dot between 'thence' and 'Debal' (line 5 of para 2) ignored as a speck, not a dot-below",
+  "opening quotes in fn3 and fn6 printed “ followed by a space; kept",
+  "b3 line 1: 'Multán ,' printed with a space before the comma; kept"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "30"
+  },
+  {
+   "type": "running_header",
+   "text": "EARLY ARAB GEOGRAPHERS."
+  },
+  {
+   "type": "body",
+   "text": "From Kandábíl to Mansúra eight days. From Kandábíl to Multán ,\nby the desert, about ten days. Between Mansúra and Kámhal<sup>1</sup> eight\ndays. From Kámhal to Kambáya four days. From Kambáya to the sea\nabout two parasangs. From Kambáya to Súrabáya about four days,\nand Súrabáya is about half a parasang from the sea. Between\nSúrabáya and Sindán about five days. From Sindán to Saimúr\nfive days. Between Saimúr and Sarandíb fifteen days. Between\nMultán and Basmand about two days. From Basmand to\nAl Rúz three days. From Al Rúz to Annarí four days. From\nAnnarí to Kallarí two days. From thence to Mansúra one day.\nFrom Debal to Tíz four days. From thence to Manjábarí two\ndays. From Kálwí<sup>2</sup> [Kállarí] to Maldán [Multán?] about four\ndays. Baband<sup>3</sup> lies between Mansúra and Kámhal at one day’s\njourney from Mansúra."
+  },
+  {
+   "type": "body",
+   "text": "There is a river in Sind called the Mihrán.<sup>4</sup> It is said that it springs\nfrom the summit of a mountain from which many affluents of the\nJíhún rise.<sup>5</sup> The Mihrán passes by the borders of Samand<sup>6</sup> and\nAl Rúr (Alor) to the neighbourhood of Multán ; from thence to\nMansúra, and onwards until it joins the sea to the east of Debal.\nIts water is very sweet. It is said that there are crocodiles in it as\nlarge as those of the Nile. It rises like as the Nile rises, and inun-\ndates the land, which on the subsidence of the water is sown in the\nmanner we have described in the land of Egypt. The Sind Rúd is\nabout three stages from Multán. Its water is very sweet, even\nbefore it joins the Mihrán. Makrán is mostly desert, and has very\nfew rivers. Their waters flow into the Mihrán on both sides of\nMansúra."
+  },
+  {
+   "type": "footnote",
+   "note_label": "1",
+   "text": "<sup>1</sup> [The text has Káhal, but there can be no doubt that Kámhal is meant.]"
+  },
+  {
+   "type": "footnote",
+   "note_label": "2",
+   "text": "<sup>2</sup> [<unclear>ٮ</unclear>الوي.]"
+  },
+  {
+   "type": "footnote",
+   "note_label": "3",
+   "text": "<sup>3</sup> [<unclear>ٮاٮٮد</unclear> in the text, which can only be rendered by guess. Ibn Haukal and\nIdrísí have “ Bániya.”]"
+  },
+  {
+   "type": "footnote",
+   "note_label": "4",
+   "text": "<sup>4</sup> [The Marásidu-l Ittilá’ quotes this with some variations in the names.]"
+  },
+  {
+   "type": "footnote",
+   "note_label": "5",
+   "text": "<sup>5</sup> [بعص ان<unclear>ه</unclear>ار جيحون.]"
+  },
+  {
+   "type": "footnote",
+   "note_label": "6",
+   "text": "<sup>6</sup> [Kazwíní in quoting this passage calls the place “ Samandúr.”]"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

@@ -14,7 +14,7 @@ Replaces 24 fragmented legacy scripts with a single coherent subcommand tree:
 - `intake`         : Ingest a community proofreading proposal JSON into `books/<book_id>/`
 - `record-rereads` : Record an earlier `verify-hotspots` run as per-page re-read evidence in the proof ledger
 - `publish`        : Stage `<50 MB` scrubbed Git bundle + GitHub Release binaries for `akshara.ink`
-- `benchmark`      : Score extracted 2D table cells against adjudicated ground truth (e.g. Naoroji p. 501)
+- `benchmark`      : `--exam` scores the fixed hard-page exam per class (offline); or score one table vs ground truth
 - `status`         : Refresh `CATALOG_STATUS.md` portfolio matrix & chronological run ledger
 - `gc`             : Safely reclaim regenerable workspace PNG renders, previews, & staging trees (dry-run default)
 - `doctor`         : Run 1-second environment, pricing, book-config, & stale-correction health checks
@@ -42,6 +42,7 @@ from akshara.proofing import build_static_proofing_site, intake_community_propos
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
 from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
 from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
+from akshara.validation.exam_runner import run_exam_command
 from akshara.validation.compiled_edition import validate_compiled_edition
 
 
@@ -206,10 +207,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_shelf.add_argument("--collection", default=None, help="Optional single collection slug to rebuild")
 
     # benchmark
-    p_bench = sub.add_parser("benchmark", help="Score extracted table against adjudicated ground truth")
-    p_bench.add_argument("book_id")
-    p_bench.add_argument("--run-id", required=True)
-    p_bench.add_argument("--ground-truth", required=True)
+    p_bench = sub.add_parser(
+        "benchmark",
+        help="Score the hard-page exam (--exam, free, offline) or one table against adjudicated ground truth",
+    )
+    p_bench.add_argument("book_id", nargs="?", default=None, help="Table mode only")
+    p_bench.add_argument("--run-id", default=None, help="Table mode only")
+    p_bench.add_argument("--ground-truth", default=None, help="Table mode only")
+    p_bench.add_argument("--exam", action="store_true", help="Score stored outputs against benchmarks/exam/")
+    p_bench.add_argument("--candidate", default="gemini-3.8-flash", help="Folder under benchmarks/exam/outputs/")
+    p_bench.add_argument("--check", action="store_true", help="Exit 1 if any class is worse than the baseline")
+    p_bench.add_argument("--write-baseline", action="store_true", help="Commit-worthy: make this scorecard the new baseline")
 
     # status
     sub.add_parser("status", help="Refresh CATALOG_STATUS.md master book matrix & chronological run ledger")
@@ -503,7 +511,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, indent=2))
         return 0
 
+    if args.command == "benchmark" and args.exam:
+        return run_exam_command(repo, args.candidate, check=args.check, write_baseline=args.write_baseline)
+
     if args.command == "benchmark":
+        if not (args.book_id and args.run_id and args.ground_truth):
+            raise SystemExit("Table mode needs book_id, --run-id and --ground-truth (or use --exam)")
         rdir = repo.find_run_dir(args.book_id, args.run_id)
         env = json.loads((rdir / "ir" / "blocks.json").read_text(encoding="utf-8"))
         res = score_table_ground_truth(env, args.ground_truth)

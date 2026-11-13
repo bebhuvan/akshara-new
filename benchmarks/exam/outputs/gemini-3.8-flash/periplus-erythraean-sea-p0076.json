@@ -1,0 +1,158 @@
+{
+ "wire": {
+  "printed_folio": "66",
+  "blocks": [
+   {
+    "type": "folio",
+    "bbox": [
+     504,
+     39,
+     538,
+     59
+    ],
+    "text": "66"
+   },
+   {
+    "type": "body",
+    "bbox": [
+     131,
+     67,
+     898,
+     194
+    ],
+    "text": "[L01] See Glaser: <i>Die Abessinier in Arabien und Afrika</i>, Munich, 1895. (A\n[L02] masterly marshaling of inscriptions in support of his thesis, above summarized.)\n[L03] <i>Punt und die s%C3%BCdarabischen Reiche</i>, Berlin, 1899; <i>Skizze der Geschichte und\n[L04] Geographie Arabiens</i>, Berlin, 1890; Dillmann: <i>Geschichte des Axumitischen Reiches</i>,\n[L05] in K%C3%B6n. Preuss. Akad. d. Wissenschaften, Berlin, 1880. For the interrelation\n[L06] between Buddhism and early Christianity, and the historical causes leading thereto,\n[L07] see Edmunds: <i>Buddhist and Christian Gospels now first compared from the\n[L08] originals</i>, Philadelphia (4th edition), 1908.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     132,
+     214,
+     896,
+     252
+    ],
+    "text": "[L01] 4. <b>Alal%C3%A6i Islands.</b>%E2%80%94These preserve the name, being called\n[L02] Dahalak. They lie at the entrance to Annesley Bay.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     132,
+     253,
+     895,
+     309
+    ],
+    "text": "[L01] 5. <b>Bay of the Opsian stone.</b>%E2%80%94This is identified with\n[L02] Hauakil Bay, north of Ras Hanfilah, 14%C2%B0 44%E2%80%B2 N., 40%C2%B0 49%E2%80%B2 E. %E2%80%9CHanfilah%E2%80%9D\n[L03] is Amphila, the <i>Antiphili Portus</i> of Artemidorus.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     132,
+     311,
+     897,
+     386
+    ],
+    "text": "[L01] Pliny (<i>op. cit.</i> XXXVI, 67) says the obsian stone (as he spells\n[L02] it) of Aethiopia was very dark, sometimes transparent, but dull to the\n[L03] sight, and reflected the shadow rather than the image. It was used in\n[L04] his day for jewelry and for statues and votive offerings.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     133,
+     389,
+     898,
+     444
+    ],
+    "text": "[L01] It was used by the Emperor Domitian to face a portico, so that\n[L02] from the reflections on the polished surface he might detect any one\n[L03] approaching from behind.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     132,
+     446,
+     897,
+     482
+    ],
+    "text": "[L01] It seems to have been a volcanic glass, feldspar in a more or less\n[L02] pure state, and the same as our obsidian.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     133,
+     484,
+     897,
+     518
+    ],
+    "text": "[L01] It was found also, according to Pliny, in India, at Samnium in\n[L02] Italy, and in Portugal; and it was extensively imitated in glass.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     133,
+     522,
+     898,
+     712
+    ],
+    "text": "[L01] Henry Salt (<i>A Voyage into Abyssinia</i>, pp. 190-4), describes his visit\n[L02] to the Bay of the Opsian stone, which was marked by a hill, near\n[L03] which he %E2%80%9Cwas delighted with the sight of a great many pieces of a\n[L04] black substance, bearing a very high polish, much resembling glass,\n[L05] that lay scattered about on the ground at a short distance from the sea;\n[L06] and I collected nearly a hundred specimens of it, most of which were\n[L07] two, three, or four inches in diameter. One of the natives told me\n[L08] that a few miles farther in the interior, pieces are found of much larger\n[L09] dimensions. This substance has been analyzed since my return to\n[L10] England and found to be true obsidian.%E2%80%9D",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     135,
+     714,
+     902,
+     827
+    ],
+    "text": "[L01] 5. <b>Coast subject to Zoscales.</b>%E2%80%94Col. Henry Yule in his\n[L02] <i>Marco Polo</i>, II, 434, says %E2%80%9CTo the 10th century at least, the whole\n[L03] coast-country of the Red Sea, from near Berbera probably to Suakin,\n[L04] was still subject to Abyssinia. At this time we hear only of %E2%80%98Musal-\n[L05] man families%E2%80%99 residing in Zeila and the other ports and tributary to the\n[L06] Christians.%E2%80%9D (See also Mas%E2%80%99udi, III, 34.)",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "body",
+    "bbox": [
+     136,
+     830,
+     902,
+     885
+    ],
+    "text": "[L01] 5. <b>Zoscales.</b>%E2%80%94Salt (<i>op. cit.</i> 460-5) identifies this name with Za\n[L02] Hakale, which appears in the Abyssinian Chronicles. The reign is\n[L03] said to have lasted 13 years, and Salt fixes the dates as 76 to 89 A. D.",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   }
+  ],
+  "warning_codes": [],
+  "page_orientation": "upright"
+ },
+ "provenance": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "api_version": "v1alpha",
+  "is_batch": true,
+  "cached_content": "cachedContents/i5xiins04xznbnoeug7v4f2extpp74zbu67uxsd6",
+  "thinking_level": "low",
+  "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+  "finish_reason": "STOP",
+  "input_tokens": 9909,
+  "cached_input_tokens": 7700,
+  "output_tokens": 2208,
+  "thoughts_tokens": 0,
+  "cost_estimate_usd": 0.00554587,
+  "latency_ms": 542158,
+  "timestamp": "2026-11-12T08:01:14.324541+00:00",
+  "response_hash": "e4af43bc591d514b1d2596f9c24842d8e815d77d7780c355dfe1b325af1f74ce",
+  "exam_copied_from": "workspace/runs/periplus-erythraean-sea/g38-batch-v1/evidence/raw_pages/page_0076.json"
+ }
+}

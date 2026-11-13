@@ -1,0 +1,193 @@
+{
+ "wire": {
+  "printed_folio": "109",
+  "page_orientation": "upright",
+  "warning_codes": [
+   "dense_apparatus",
+   "multi_column"
+  ],
+  "blocks": [
+   {
+    "type": "running_header",
+    "bbox": [
+     378,
+     73,
+     621,
+     88
+    ],
+    "text": "THE PĀLAS OF BENGAL."
+   },
+   {
+    "type": "folio",
+    "bbox": [
+     886,
+     74,
+     912,
+     88
+    ],
+    "text": "109"
+   },
+   {
+    "type": "body",
+    "bbox": [
+     83,
+     102,
+     914,
+     175
+    ],
+    "text": "[L01] name of Nālanda (?) as the place of copying.<sup>1</sup> So it may be assumed with a tolerable\n[L02] degree of certainty that Govindapāla ruled a portion, probably the eastern one, of\n[L03] Magadha. The records which mention this king contain some curious phrases and\n[L04] will be edited before we come to discuss the events of the king's reign :—",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "heading",
+    "bbox": [
+     234,
+     192,
+     764,
+     206
+    ],
+    "text": "<sc>I. The Gaya Stone Inscription of Govindapāla</sc>.",
+    "heading_level": 2
+   },
+   {
+    "type": "body",
+    "bbox": [
+     85,
+     219,
+     913,
+     331
+    ],
+    "text": "[L01] This record was found in the walls of a small shrine to the south of the main shrine\n[L02] of Gadādhara, just below the courtyard of the Viṣṇupad Temple at Gayā It has\n[L03] already been mentioned by Cunningham,<sup>2</sup> who reproduced it in a lithograph, and by\n[L04] Kielhorn.<sup>3</sup> It is incised on the back-slab of an image of a female deity with four\n[L05] hands and consists of fifteen horizontal and one vertical lines. A <i>liṅgaṁ</i> is to be\n[L06] found at the top of the record, which runs as follows :—",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "verse",
+    "bbox": [
+     133,
+     336,
+     913,
+     715
+    ],
+    "text": "[L01] 1. <i>Om<sup>4</sup> om̐ svasti namo bhagavate Vāsudevāya . Vrahmaṇo dvitīya parārdhe</i> ।\n[L02] 2. <i>Vārāha-kalpe vaivasvata manvantare Aṣṭāviṁśatime yuge kalau pūrvvasaṁ-</i>\n[L03] 3. <i>-ndhyāyāṁ saṁvat 1232 Vikāri saṁmvatsare Śrī Govindapāla-de-</i>\n[L04] 4. <i>-va-gatarājye caturddaśa saṁmvatsare Gayāyāṁ</i> ॥ <i>Vaśiṣṭha-gotro-</i>\n[L05] 5. <i>-ti-guṇo dvivedaḥ Śrī Dallaṇo [s] sūta-sūtaṁ mahāntaṁ</i> । <i>Vidyādharaṁ gu</i>\n[L06] 6. <i>guliṇaṁ Gadābhṛn-maṭhe anākīri dhanī dvijānāṁ</i> ॥ <i>bhokṣāthaṁ-avdaṁ pra-</i>\n[L07] 7. <i>ti-ṣoḍaś-aiva kārṣāpaṇī vṛddhita-eva ladhvāḥ Mūlañ-ca</i> । <i>pañcāsad-i</i>\n[L08] 8. <i>-h-āsti sākṣī Padm-ābhidhāno-tha ca Viśvarūpa</i> ॥ <i>Nṛsiṁha Śrī-dharodeva</i>\n[L09] 9. <i>Dharo Śrī (?) daṇḍa (?) nī(ya)kau</i> । <i>Viṣṇu-seva-karau c-aite tapovana-</i>\n[L10] <i>nivāsinaḥ</i> ॥ <i>Rāghavaḥ</i>\n[L11] 10. <i>Śrīkaro s Sūko Dāmodarakaḥ Hīdharau Bhikhodeva nidhirddharmmī c-aite pāla-</i>\n[L12] 11. <i>-na-kāriṇaḥ</i> । <i>A-candrārkam-imaṁ dharmmaṁ pālayiṣyanti ye sukhaṁ</i> ।\n[L13] <i>pratyavdaṁ te-</i>\n[L14] 12. <i>-śvamedhasya phalaṁ prāpsanti mānavāḥ</i> ॥ <i>Āśvine śukla-pañcamyāṁ bhojyaṁ yo</i>\n[L15] 13. <i>vārayed-idaṁ</i> । <i>Labhate sāv-asaṁligdhaṁ mahāpātaka-pañcakaṁ</i> । <i>praśasti-</i>\n[L16] 14. <i>-r-iyaṁ kṛtā Śrī-Yuktendreṇa likhitā c-eyaṁ Kājasīyī-Jaya-kumārābhyāṁ</i> ॥\n[L17] 15. <i>Om<sup>5</sup> Someśvaro-tra sākṣasti Padmanābho Gayādvija Devarūpasya purato dattā c-aite Kaparddakā</i> ।."
+   },
+   {
+    "type": "body",
+    "bbox": [
+     88,
+     723,
+     915,
+     762
+    ],
+    "text": "[L01] The only peculiarity noticeable in this inscription is the use of the word <i>gate</i>. The\n[L02] words giving the regnal year may be taken—",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "list_item",
+    "bbox": [
+     132,
+     765,
+     916,
+     803
+    ],
+    "text": "(1) to mean that the <i>Vikāri Saṁvatsara</i> and <sc>v.s.</sc> 1232 fell in the 15th regnal year, <i>i.e.</i> when the 14th was expired ;"
+   },
+   {
+    "type": "list_item",
+    "bbox": [
+     132,
+     803,
+     914,
+     843
+    ],
+    "text": "(2) to mean that Govindapāla himself was dead, but this was the 14th year from the date of his consecration ;"
+   },
+   {
+    "type": "footnote",
+    "bbox": [
+     88,
+     862,
+     919,
+     893
+    ],
+    "text": "<sup>1</sup> R. L. Mitra, <i>Aṣṭasāhasrikā Prajñāpāramitā</i> (Bib. Ind.), p. xxii Note: but see also the Catalogue of the Hodgson MSS. in the Royal Asiatic Society's Collection—J.R.A.S. (N.S.), Vol. VIII, p. 3.",
+    "note_label": "1",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "footnote",
+    "bbox": [
+     119,
+     894,
+     661,
+     908
+    ],
+    "text": "<sup>2</sup> Cunningham's Arch. Survey Report, Vol. III, p. 125, pl. XXXVIII, No. 18.",
+    "note_label": "2",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "footnote",
+    "bbox": [
+     119,
+     910,
+     403,
+     922
+    ],
+    "text": "<sup>3</sup> Epi. Ind., Vol. V, App. p. 24, No. 166.",
+    "note_label": "3",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "footnote",
+    "bbox": [
+     119,
+     924,
+     301,
+     936
+    ],
+    "text": "<sup>4</sup> Expressed by a symbol.",
+    "note_label": "4",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   },
+   {
+    "type": "footnote",
+    "bbox": [
+     489,
+     923,
+     600,
+     934
+    ],
+    "text": "<sup>5</sup> On right side.",
+    "note_label": "5",
+    "continues_from_prev": false,
+    "continues_to_next": false
+   }
+  ]
+ },
+ "provenance": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "api_version": "v1alpha",
+  "is_batch": false,
+  "cached_content": "cachedContents/o1kbpz2o212rr3btp3u6awpcnpurldcu938rgvkh",
+  "thinking_level": "low",
+  "media_resolution": "MEDIA_RESOLUTION_HIGH",
+  "finish_reason": "STOP",
+  "input_tokens": 8761,
+  "cached_input_tokens": 7656,
+  "output_tokens": 2283,
+  "thoughts_tokens": 0,
+  "cost_estimate_usd": 0.0099642,
+  "latency_ms": 21039,
+  "timestamp": "2026-11-11T15:55:25.753062+00:00",
+  "response_hash": "15d92a3acb16685d5a446af1b855dc81e14a533804ae45e0dba3b656dc35ebc9",
+  "exam_copied_from": "workspace/runs/palas-of-bengal/g38-canonical-v1/evidence/raw_pages/page_0079.json"
+ }
+}

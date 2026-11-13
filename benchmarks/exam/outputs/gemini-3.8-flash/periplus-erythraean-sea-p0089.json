@@ -1,0 +1,138 @@
+{
+ "wire": {
+  "printed_folio": "79",
+  "blocks": [
+   {
+    "type": "folio",
+    "bbox": [
+     454,
+     50,
+     480,
+     63
+    ],
+    "text": "79",
+    "box_2d": [
+     50,
+     454,
+     63,
+     480
+    ],
+    "cells": null,
+    "continues_from_prev": false,
+    "continues_to_next": false,
+    "heading_level": null,
+    "note_label": null,
+    "table_role": null
+   },
+   {
+    "type": "body",
+    "bbox": [
+     81,
+     79,
+     850,
+     150
+    ],
+    "text": "[L01] language, borrowed from the Greek with the metal itself; which, as\n[L02] stated by the Periplus in §§ 49 and 56, came to India from the west.\n[L03] See also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II,\n[L04] 206-230.",
+    "box_2d": [
+     79,
+     81,
+     150,
+     850
+    ],
+    "cells": null,
+    "continues_from_prev": true,
+    "continues_to_next": false,
+    "heading_level": null,
+    "note_label": null,
+    "table_role": null
+   },
+   {
+    "type": "body",
+    "bbox": [
+     82,
+     172,
+     847,
+     226
+    ],
+    "text": "[L01] 8. <b>Malao</b> is the modern Berbera, 10° 25′ N., 45° 5′ E. It is\n[L02] now the leading port of this coast, the capital of British Somaliland,\n[L03] and the center of the caravan trade to the interior. Glaser (<i>Skizze</i>,",
+    "box_2d": [
+     172,
+     82,
+     226,
+     847
+    ],
+    "cells": null,
+    "continues_from_prev": false,
+    "continues_to_next": true,
+    "heading_level": null,
+    "note_label": null,
+    "table_role": null
+   },
+   {
+    "type": "illustration",
+    "bbox": [
+     78,
+     241,
+     848,
+     874
+    ],
+    "text": "Map of Berberah showing soundings in fathoms, Bunder Abbas, town, Old Fort & Reservoir, English Agency, and coastal features.",
+    "box_2d": [
+     241,
+     78,
+     874,
+     848
+    ],
+    "cells": null,
+    "continues_from_prev": false,
+    "continues_to_next": false,
+    "heading_level": null,
+    "note_label": null,
+    "table_role": null
+   },
+   {
+    "type": "caption",
+    "bbox": [
+     250,
+     885,
+     665,
+     899
+    ],
+    "text": "From Burton: <i>First Footsteps in East Africa</i>.",
+    "box_2d": [
+     885,
+     250,
+     899,
+     665
+    ],
+    "cells": null,
+    "continues_from_prev": false,
+    "continues_to_next": false,
+    "heading_level": null,
+    "note_label": null,
+    "table_role": null
+   }
+  ],
+  "warning_codes": [],
+  "page_orientation": "upright"
+ },
+ "provenance": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "api_version": "v1alpha",
+  "is_batch": true,
+  "cached_content": "cachedContents/i5xiins04xznbnoeug7v4f2extpp74zbu67uxsd6",
+  "thinking_level": "low",
+  "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+  "finish_reason": "STOP",
+  "input_tokens": 9909,
+  "cached_input_tokens": 7700,
+  "output_tokens": 901,
+  "thoughts_tokens": 0,
+  "cost_estimate_usd": 0.00309525,
+  "latency_ms": 542170,
+  "timestamp": "2026-11-12T08:01:14.336621+00:00",
+  "response_hash": "ee4a39634d5b24faf13aed4614081e5381c1026a265786c92c3fd2d5ddb0b7a6",
+  "exam_copied_from": "workspace/runs/periplus-erythraean-sea/g38-batch-v1/evidence/raw_pages/page_0089.json"
+ }
+}

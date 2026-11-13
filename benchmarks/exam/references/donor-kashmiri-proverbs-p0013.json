@@ -1,0 +1,113 @@
+{
+ "id": "donor-kashmiri-proverbs-p0013",
+ "status": "adjudicated",
+ "draft_source": "none",
+ "notes": [
+  "Transcribed from scan (draft was empty). Scan is low resolution (1311 px wide), so the PDF text layer and the 2000 px overview were cross-checked against 6x crops",
+  "'kranḍ' has a clear dot below the d both in the headword 'Ábas andar kranḍ.' and in the gloss 'like a kranḍ in the water' (matches the old regression seed)",
+  "'ṭoṭh' (twice) and 'ṭhukanih': dots below the t's are printed; the text layer drops them",
+  "'watshah'/'ratshah': a short rule is printed under the 'ts' pair; transcribed with U+035F COMBINING DOUBLE MACRON BELOW between t and s (t͟s) as the closest single mark for a tie under two letters",
+  "Accents read from the scan: Ábah, shrák, Áb, Hindús, pání, poní, Ábas, káni, ján, gáshah, Kashmírí. The text layer's 'Hind4s', 'pani', 'hdni', 'gdshah' are wrong",
+  "'Ab tih' (first entry): no acute visible over this A, unlike 'Ábah' and 'Ábas' just below; left unaccented (medium confidence at this resolution)",
+  "Headwords are heavy italic in a heavily inked print; marked <i> only, not <b>. 'ex officio' is italic",
+  "Bottom '1' could be a page number or a printer's signature mark; typed as folio",
+  "Entry structure: one body block per printed line group (headword, translation, each indented explanation paragraph)"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "KASHMIRI PROVERBS.",
+   "heading_level": 1
+  },
+  {
+   "type": "heading",
+   "text": "A",
+   "heading_level": 2
+  },
+  {
+   "type": "body",
+   "text": "<i>Ab tih ṭoṭh bab tih ṭoṭh.</i>"
+  },
+  {
+   "type": "body",
+   "text": "I love myself and I love my father."
+  },
+  {
+   "type": "body",
+   "text": "The reply of a very covetous man to a friend, when that friend\nsaid that he would give him only one out of the two things which\nhe coveted."
+  },
+  {
+   "type": "body",
+   "text": "A grasping disposition."
+  },
+  {
+   "type": "body",
+   "text": "<i>Ábah tali shrák.</i>"
+  },
+  {
+   "type": "body",
+   "text": "A knife in the water."
+  },
+  {
+   "type": "body",
+   "text": "A traitor in the camp."
+  },
+  {
+   "type": "body",
+   "text": "<i>Áb</i> is the word generally used by Muhammedans in the valley.\nThe Hindús invariably say pání or poní."
+  },
+  {
+   "type": "body",
+   "text": "<i>Ábas andar kranḍ.</i>"
+  },
+  {
+   "type": "body",
+   "text": "A big basket in the water."
+  },
+  {
+   "type": "body",
+   "text": "A man, who <i>ex officio</i> is a person of some position and influence,\nis like a kranḍ in the water. So long as he retains his employment,\nhe retains his authority, but as soon as he is dismissed, he loses\nthat authority and honour. The basket as long as it floats in the\nstream is filled with water, but immediately you take it out of the\nstream it is emptied."
+  },
+  {
+   "type": "body",
+   "text": "<i>Achh káni ján tah wat káni nah.</i>"
+  },
+  {
+   "type": "body",
+   "text": "Better that the eye be blind than that the way be blind."
+  },
+  {
+   "type": "body",
+   "text": "He that goes a-borrowing goes a-sorrowing."
+  },
+  {
+   "type": "body",
+   "text": "<i>Achh wat͟shah tah gáshah rat͟shah.</i>"
+  },
+  {
+   "type": "body",
+   "text": "May your eyes be opened but see nothing."
+  },
+  {
+   "type": "body",
+   "text": "A Kashmírí curse."
+  },
+  {
+   "type": "body",
+   "text": "<i>Achhin ungujeh ṭhukanih.</i>"
+  },
+  {
+   "type": "body",
+   "text": "To strike the eyes with the fingers."
+  },
+  {
+   "type": "body",
+   "text": "To tease, to bother."
+  },
+  {
+   "type": "folio",
+   "text": "1"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

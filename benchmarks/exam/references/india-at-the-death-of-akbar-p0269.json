@@ -1,0 +1,64 @@
+{
+ "id": "india-at-the-death-of-akbar-p0269",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "running header: <sc>COMMERCE</sc> -> COMMERCE (full capitals; only the chapter numeral VI is in small caps)",
+  "all 17 volume numerals of Purchas written <sc>i</sc>/<sc>ii</sc>/<sc>iii</sc> -> I/II/III: at 10x they are full capital height, same as P and C",
+  "straight apostrophes -> ’ (Manrique’s, Health’s, Thorne’s, Purchas’s, Lancaster’s) as printed",
+  "'ff.' printed with the ff ligature, transcribed as plain ff"
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "<sc>vi</sc>"
+  },
+  {
+   "type": "running_header",
+   "text": "COMMERCE"
+  },
+  {
+   "type": "folio",
+   "text": "251"
+  },
+  {
+   "type": "body",
+   "text": "trade with Pegu, see <i>Purchas</i>, II. x. 1718, 1733, 1739. References to the\nBengal ports are given in Appendix C; the position of the Portuguese\nresidents can be learned from the missionary narratives in <i>Hay</i>, 728 ff.",
+   "continues_from_prev": true
+  },
+  {
+   "type": "body",
+   "text": "<sc>Section</sc> 3.—Descriptions of the ports and trade of Pegu, given by\nCaesar Frederic, Balbi, and Fitch, will be found in <i>Purchas</i>, II. x. 1716 ff.,\n1625 ff., 1737 ff. ; see also <i>Hobson-Jobson</i>, under “Cosmin,” “Syriam,” and\n“Martaban.” For Tenasserim, see <i>Barbosa</i>, 369, <i>Purchas</i>, II. x. 1712, 1741,\nand <i>Hobson-Jobson</i> under “Tavoy,” “Tenasserim,” and “Nipa.” The\nclassical account of Malacca is that of <i>Barbosa</i>, 370 ff. ; the curtailment of\nChinese navigation is dealt with in Yule, <i>Cathay</i>, i. 83 ff. For Bantam as\na competing centre of trade, see <i>Jourdain</i>, 308 ; and for Achin, <i>Purchas</i>,\nI. iii. 123, 157."
+  },
+  {
+   "type": "body",
+   "text": "The conditions prevailing in South Africa are noticed by various travellers,\n<i>e.g.</i> <i>Purchas</i>, I. iii. 149 ; the nature of the trade farther north is indicated\nin <i>Barbosa</i>, 233 ff., and <i>Pyrard</i>, translation, ii. 224 ff., as well as in occasional\nreferences in the <i>Decadas</i>. For the Red Sea, see <i>Jourdain</i>, 77, 103, 353,\nand the narratives of Sir Henry Middleton and Downton in <i>Purchas</i>,\nI. iii. For Ormuz, see Fitch in <i>Purchas</i>, II. x. 1731, <i>Barbosa</i>, 260 ff., and\n<i>Linschoten</i>, c. 6."
+  },
+  {
+   "type": "body",
+   "text": "<sc>Section</sc> 4.—The references to the north-eastern route are <i>Roe</i>, 97, <i>Hay</i>,\n798, <i>Ain</i>, translation, ii. 172, 280, 312, and <i>Purchas</i>, I. iv. 434. Kabul is\ndescribed by <i>Monserrate</i>, 617 ; <i>Manrique’s</i> experience is in c. lxxi. The\njourney made by Goez is in <i>Purchas</i>, III. ii. 311 ; that of the English\nmerchants in <i>Purchas</i>, I. iv. 519."
+  },
+  {
+   "type": "body",
+   "text": "<sc>Section</sc> 5.—The European side of the matters dealt with in this section\nmay be studied in <i>Cunningham</i>, <i>Thorold Rogers</i>, <i>Heath</i>, <i>Epstein</i>, and <i>Scott</i>.\n<i>Thorold Rogers</i> (V. c. xvii.) writes pungently regarding the style of English\ncookery which rendered spices necessary ; readers who wish to know more\nof this subject will find a full description in a little book called <i>Health’s</i>\n<i>Improvement</i>, by Thos. Muffett, corrected and enlarged by Christopher\nBennet, published in London in 1655 : incidental references will also be\nfound scattered through the <i>Paston Letters</i>."
+  },
+  {
+   "type": "body",
+   "text": "The motives and conduct of the Portuguese enterprise are clearly set\nout in <i>Whiteway</i>. The figures given for the export of pepper are taken\nfrom Xth <i>Decada</i>, ii. 121 ; <i>Garcia da Orta</i> (367) points out that little of it\nwas consumed in Portugal, and gives the ultimate destination. Thorne’s\npamphlet will be found in the second volume of <i>Hakluyt</i>. For the Letters\nPatent of the English Company, see <i>Purchas</i>, I. iii. 140 ff. ; for the Laws\nand Ordinances, <i>Stevens</i>, 198 ; and for <i>Purchas’s</i> own account, I. iii. 147."
+  },
+  {
+   "type": "body",
+   "text": "The quotations as to the flow of silver to India are taken from <i>Purchas</i>, I.\niii. 221, and II. ix. 1470. The efforts to sell English goods in India can be\nread of in the early volumes of <i>Letters Received</i>."
+  },
+  {
+   "type": "body",
+   "text": "<sc>Section</sc> 6.—The influence of the seasons on commerce is mentioned by\nmost writers of the period : Lancaster’s memorandum on the voyage from\nEurope may be consulted as an example (<i>First Letter Book</i>, 136). The\ncourse of the Portuguese carracks is given by <i>Pyrard</i> among other writers\n(translation, ii. 196 ff.). The season for the Red Sea is discussed in various\nplaces, <i>e.g.</i> Xth <i>Decada</i>, ii. 170 ; the case of the S. Thomé ship is taken from\n<i>Purchas</i>, II. x. 1716."
+  },
+  {
+   "type": "body",
+   "text": "References to the history of the shipping ton are given in Appendix D.\nFor the size of carracks, see <i>Linschoten</i>, c. 1., <i>Pyrard</i>, translation, ii. 180,\n<i>Purchas</i>, I. iii. 159 ; for pilgrim ships, <i>Major</i>, 27, and <i>Purchas</i>, I. iii. 308 ;",
+   "continues_to_next": true
+  }
+ ]
+}

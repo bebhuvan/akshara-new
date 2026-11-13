@@ -1,0 +1,56 @@
+{
+ "id": "periplus-erythraean-sea-p0076",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "b1: Wissenschaften -> Wissenchaften (printer's spelling; no 's' before 'ch' in the print)",
+  "All other lines (æ in Alalæi, degree/prime marks, curly quotes, italics, bold side-heads, both '5.' numbers as printed) checked against the scan at 3x and match the draft."
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "66"
+  },
+  {
+   "type": "body",
+   "text": "See Glaser: <i>Die Abessinier in Arabien und Afrika</i>, Munich, 1895. (A\nmasterly marshaling of inscriptions in support of his thesis, above summarized.)\n<i>Punt und die südarabischen Reiche</i>, Berlin, 1899; <i>Skizze der Geschichte und\nGeographie Arabiens</i>, Berlin, 1890; Dillmann: <i>Geschichte des Axumitischen Reiches</i>,\nin Kön. Preuss. Akad. d. Wissenchaften, Berlin, 1880. For the interrelation\nbetween Buddhism and early Christianity, and the historical causes leading thereto,\nsee Edmunds: <i>Buddhist and Christian Gospels now first compared from the\noriginals</i>, Philadelphia (4th edition), 1908."
+  },
+  {
+   "type": "body",
+   "text": "4. <b>Alalæi Islands.</b>—These preserve the name, being called\nDahalak. They lie at the entrance to Annesley Bay."
+  },
+  {
+   "type": "body",
+   "text": "5. <b>Bay of the Opsian stone.</b>—This is identified with\nHauakil Bay, north of Ras Hanfilah, 14° 44′ N., 40° 49′ E. “Hanfilah”\nis Amphila, the <i>Antiphili Portus</i> of Artemidorus."
+  },
+  {
+   "type": "body",
+   "text": "Pliny (<i>op. cit.</i> XXXVI, 67) says the obsian stone (as he spells\nit) of Aethiopia was very dark, sometimes transparent, but dull to the\nsight, and reflected the shadow rather than the image. It was used in\nhis day for jewelry and for statues and votive offerings."
+  },
+  {
+   "type": "body",
+   "text": "It was used by the Emperor Domitian to face a portico, so that\nfrom the reflections on the polished surface he might detect any one\napproaching from behind."
+  },
+  {
+   "type": "body",
+   "text": "It seems to have been a volcanic glass, feldspar in a more or less\npure state, and the same as our obsidian."
+  },
+  {
+   "type": "body",
+   "text": "It was found also, according to Pliny, in India, at Samnium in\nItaly, and in Portugal; and it was extensively imitated in glass."
+  },
+  {
+   "type": "body",
+   "text": "Henry Salt (<i>A Voyage into Abyssinia</i>, pp. 190-4), describes his visit\nto the Bay of the Opsian stone, which was marked by a hill, near\nwhich he “was delighted with the sight of a great many pieces of a\nblack substance, bearing a very high polish, much resembling glass,\nthat lay scattered about on the ground at a short distance from the sea;\nand I collected nearly a hundred specimens of it, most of which were\ntwo, three, or four inches in diameter. One of the natives told me\nthat a few miles farther in the interior, pieces are found of much larger\ndimensions. This substance has been analyzed since my return to\nEngland and found to be true obsidian.”"
+  },
+  {
+   "type": "body",
+   "text": "5. <b>Coast subject to Zoscales.</b>—Col. Henry Yule in his\n<i>Marco Polo</i>, II, 434, says “To the 10th century at least, the whole\ncoast-country of the Red Sea, from near Berbera probably to Suakin,\nwas still subject to Abyssinia. At this time we hear only of ‘Musal-\nman families’ residing in Zeila and the other ports and tributary to the\nChristians.” (See also Mas’udi, III, 34.)"
+  },
+  {
+   "type": "body",
+   "text": "5. <b>Zoscales.</b>—Salt (<i>op. cit.</i> 460-5) identifies this name with Za\nHakale, which appears in the Abyssinian Chronicles. The reign is\nsaid to have lasted 13 years, and Salt fixes the dates as 76 to 89 A. D."
+  }
+ ]
+}

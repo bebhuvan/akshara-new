@@ -1,0 +1,79 @@
+{
+ "id": "donor-weber-literature-p0018",
+ "status": "adjudicated",
+ "draft_source": "none",
+ "notes": [
+  "Transcribed from scan (draft was empty); the PDF text layer is badly wrong (e.g. 'Sinkfa^yana', 'BrElhmanas') and was not used for characters",
+  "Scan is low resolution (1403 px wide); diacritics were settled on pixel-level (nearest-neighbour) renders at native resolution",
+  "'Śáñkháyana' (3x): the mark over the n is a short tilde, flattened to almost a bar in the first instance but clearly wavy in the third; transcribed ñ, not ṅ as the manifest's 'why' line has it (medium confidence)",
+  "'Pañchaviṅśa' and 'Shaḍviṅśa': the mark over n here is a round dot (ṅ), distinct from the tilde in Pañchála/Pañcha-",
+  "'Saṃhitá', 'Śaṃ-kara': dot below the m (ṃ), not above",
+  "Ṛ/ṛ dot-below in Ṛigveda, Ṛik, Gṛihya, Bṛihaddevatá, Ṛigvidhána, Vṛihad-; ṇ in Bráhmaṇa(s), Áraṇyaka, Sáyaṇa, maṇís, Táṇḍya, Dráhyáyaṇa, Brahmaṇical; ṭ in Pariśishṭas, ṭyáyana",
+  "'Gánas' (63–66 entry): no dot below the n visible, left as n",
+  "A stray dot sits above the 'h' of 'Shaḍviṅśa' and under the n of 'composition'; read as specks and ignored",
+  "Spacing before semicolons and colons varies slightly in the print; normalised to ' ; ' / ' :' as the dominant form",
+  "Leader dots in the SÁMAVEDA line: printed as about 11 spaced dots; count approximate",
+  "'(c) Sútras, 52, 62.' is printed with a comma (not a dash) between 52 and 62; kept as printed"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "xvi"
+  },
+  {
+   "type": "running_header",
+   "text": "<i>TABLE OF CONTENTS.</i>"
+  },
+  {
+   "type": "toc_entry",
+   "continues_from_prev": true,
+   "text": "32 ; Várkali, the school of the Śunakas, 33 ; Śaunaka,\nPañchála Bábhravya, 34 ; mythology of the primitive\nIndo-Germanic time, 35 ; Persian and Indian cycles of\nlegend, 36, 37 ; mode of life of the Indians in their\nancient home, 37, 38 ; reasons why they left their\nancient homes, 38, 39 ; different constituents of Ṛigveda-\nSaṃhitá, 39 ; gods to whom the hymns are addressed,\n40 ; exegetic literature connected with the Saṃhitá :\nYáska, 41 ; Sáyaṇa, 41, 42 ; editions, translations, &c.,\n43, 44."
+  },
+  {
+   "type": "toc_entry",
+   "text": "(<i>b</i>) <i>Bráhmaṇas</i>, 44–52."
+  },
+  {
+   "type": "toc_entry",
+   "text": "Aitareya- and Śáñkháyana-Bráhmaṇas, 44 ; data therein\nbearing on time of their composition, 45 ; they presup-\npose earlier compositions with similar contents, 45–47 ;\nfables and legends contained in these two Bráhmaṇas,\n47 ; the Áraṇyakas of the Ṛik : Aitareya-Áraṇyaka, 48 ff. ;\nKaushítakáraṇyaka, Kaushítakopanishad, 50, 51 ; Śaṃ-\nkara's commentaries on the Upanishads, 51 ; Váshkala-\nUpanishad, 52."
+  },
+  {
+   "type": "toc_entry",
+   "text": "(<i>c</i>) <i>Sútras</i>, 52, 62."
+  },
+  {
+   "type": "toc_entry",
+   "text": "The Śrauta-Sútras of Áśvaláyana and Śáñkháyana, 52 ff. ;\ncommentaries thereon, 54, 55 ; the Gṛihya-Sútras of\nÁśvaláyana and Śáñkháyana, 55 ff. ; the literature pre-\nsupposed in these, 56, 57 ; Ṛik-Prátiśákhya, Upalekha,\n59, 60 ; Śikshá, Chhandas, Jyotisha, 60, 61 ; Anukra-\nmaṇís, 61 ; Bṛihaddevatá, Ṛigvidhána, Pariśishṭas, 62."
+  },
+  {
+   "type": "toc_entry",
+   "text": "<i>B.</i>—SÁMAVEDA, . . . . . . . . . . . 63–85"
+  },
+  {
+   "type": "toc_entry",
+   "text": "(<i>a</i>) <i>Saṃhitá</i>, 63–66."
+  },
+  {
+   "type": "toc_entry",
+   "text": "Its arrangement, 63 ; the Gánas, 64 ; antiquity of the\nreadings of the Sáma-Saṃhitá, 64, 65 ; recensions, 65 ;\neditions, &c., 65, 66."
+  },
+  {
+   "type": "toc_entry",
+   "text": "(<i>b</i>) <i>Bráhmaṇas</i>, 66–75."
+  },
+  {
+   "type": "toc_entry",
+   "text": "The Táṇḍya-Pañchaviṅśa-Bráhmaṇa, 66 ff. ; geographical\nand other data contained therein, 67–68 ; Shaḍviṅśa-\nBráhmaṇa, 69 ; Chhándogyopanishad, its relation to the\nVṛihad-Áraṇyaka, 70, 71 ; literary and other data in the\nChhándogyop., 71, 72 ; Kenopanishad, 73 ; the smaller\nBráhmaṇas of the Sáman—Sámavidhána, &c., 74, 75."
+  },
+  {
+   "type": "toc_entry",
+   "text": "(<i>c</i>) <i>Sútras</i>, 75–85."
+  },
+  {
+   "type": "toc_entry",
+   "continues_to_next": true,
+   "text": "Śrauta-Sútras : the Kalpa-Sútra of Maśaka, 75–76 ; Lá-\nṭyáyana-Sútra, 76 ff. ; literature therein presupposed,\n76, 77 ; position of non-Brahmaṇical tribes in this work,\n77 ; existence of Buddhism presupposed, 78 ; Sútra of\nDráhyáyaṇa, 79 ; its relation to the Sútras of the other"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "from-akbar-to-aurangzeb-p0022",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "b2: '1600–1660' -> '1600 - 1660' (a spaced hyphen is printed, not an en dash)",
+  "b6: 'To face page 1.' is italic in the print -> <i>...</i>",
+  "page is a sideways folding map; checked title, scale and imprint in rotated crops. The scale-bar numerals (0 100 200 300 400 500) and the many place-name labels are treated as part of the illustration and not transcribed as text blocks"
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "INDIA",
+   "heading_level": 1
+  },
+  {
+   "type": "heading",
+   "text": "1600 - 1660",
+   "heading_level": 2
+  },
+  {
+   "type": "caption",
+   "text": "English Miles"
+  },
+  {
+   "type": "illustration",
+   "text": "Folding map of India 1600-1660, printed sideways (rotated 90 degrees), with a scale bar 0-500 English miles; labels regions (Kabul, Kashmir, Lahore, Multan, Tatta (Sind), Delhi, Agra, Oudh, Allahabad, Bihar, Bengal, Kuch, Orissa, Ajmir (Rajputana), Malwa, Gujarat, Khandesh, Berar, Ahmadnagar, Golconda, Bijapur, Chiefs), cities, rivers, the Konkan, Malabar and Coromandel coasts, and Ceylon."
+  },
+  {
+   "type": "imprint",
+   "text": "Emery Walker Ltd. sc."
+  },
+  {
+   "type": "caption",
+   "text": "<i>To face page 1.</i>"
+  }
+ ]
+}

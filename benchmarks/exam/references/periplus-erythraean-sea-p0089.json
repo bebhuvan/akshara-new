@@ -1,0 +1,40 @@
+{
+ "id": "periplus-erythraean-sea-p0089",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "b1: split the draft's first body block in two: 'See also Movers, ...' starts a new indented paragraph in the print (only the first part continues from p. 78).",
+  "b4 (illustration): rewrote the description to name the printed map title; map labels themselves are not transcribed (illustration text is not scored).",
+  "Text lines, degree/prime marks, bold 'Malao', italics (Phönizier, op. cit., Skizze, caption title) and the continues_to_next break after 'Glaser (Skizze,' checked at 3.5x against the scan; no character changes needed.",
+  "Lead adjudicator (Claude, 2026-11-13): restored the printed '8. Malao is the modern Berbera...' paragraph (ends mid-sentence, continues to next page); the first adjudication pass had overwritten it with a map description typed as body."
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "79"
+  },
+  {
+   "type": "body",
+   "text": "language, borrowed from the Greek with the metal itself; which, as\nstated by the Periplus in §§ 49 and 56, came to India from the west.",
+   "continues_from_prev": true
+  },
+  {
+   "type": "body",
+   "text": "See also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II,\n206-230."
+  },
+  {
+   "type": "body",
+   "text": "8. <b>Malao</b> is the modern Berbera, 10° 25′ N., 45° 5′ E. It is\nnow the leading port of this coast, the capital of British Somaliland,\nand the center of the caravan trade to the interior. Glaser (<i>Skizze</i>,",
+   "continues_to_next": true
+  },
+  {
+   "type": "illustration",
+   "text": "Map of Berberah showing soundings in fathoms, Bunder Abbas, town, Old Fort & Reservoir, English Agency, and coastal features."
+  },
+  {
+   "type": "caption",
+   "text": "From Burton: <i>First Footsteps in East Africa</i>."
+  }
+ ]
+}

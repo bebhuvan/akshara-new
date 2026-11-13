@@ -40,11 +40,12 @@ akshara_new/
   library/              Canonical published editions: Web HTML, Hugo, EPUB 3, Print HTML/PDF, Markdown,
                         TEI P5 XML, Diplomatic + Tidy CSV/JSON datasets, EDITORIAL_NOTE.md, EDITION_REPORT.md,
                         PROOFING_BRIEFING.md, & zero-storage static Proofing Studio
-  config/               Fail-closed model pricing table (with scheduled_rates) & hostile page matrix
+  config/               Fail-closed model pricing table (with scheduled_rates)
   schemas/ prompts/     Lean VLM wire contracts & deterministic AST schemas (6 schemas, 7 prompts)
   src/akshara/          Clean compiler package (41 focused modules, 1 unified CLI with 19 subcommands)
   workers/pr_relay/     Stateless ~195-line Cloudflare Worker turning browser edits into GitHub PRs
-  benchmarks/ tests/    Adjudicated table/page ground truth & pytest verification suite
+  benchmarks/exam/      The fixed hard-page exam (scans, answer key, stored outputs, baseline); see `akshara benchmark --exam`
+  tests/                pytest verification suite
 ```
 
 ---

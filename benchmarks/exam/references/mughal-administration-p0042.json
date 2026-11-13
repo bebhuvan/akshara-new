@@ -1,0 +1,63 @@
+{
+ "id": "mughal-administration-p0042",
+ "status": "adjudicated",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "b9: '(<i>Wilson</i>, 43.)' -> '(Wilson, 43.)' (Wilson is roman in the print; only Ibid is italic in the next note)",
+  "b10: added note_label null; the Mustaufi note is printed with no marker and does not continue from a previous page",
+  "b2 'Khalsa' (line 1): the l is a broken/short sort that looks like 'Khaisa' at low zoom; at 16x it is a damaged l, not a dotted i, so kept 'Khalsa'",
+  "b3 'his master' prints as 'hi3' and b4 'merely' has a broken m: damaged type, transcribed as the intended letters",
+  "b8 'tahvil': a small curved mark sits above the italic h; read as ink/type damage, not a diacritic, so left as plain h (uncertain)",
+  "b5 'mutálıba': the italic i's dot is not visible; treated as a worn dot and kept as i",
+  "Stray marks ('very |frequently', '[had |to') and the spacing before quote marks ('fund ’') ignored"
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "32"
+  },
+  {
+   "type": "running_header",
+   "text": "MUGHAL ADMINISTRATION."
+  },
+  {
+   "type": "body",
+   "text": "The Diwan of Khalsa was left free to report to the Emperor\nthe summary of the despatches of the lower diwani officers at his\ndiscretion, and to reply to those that required reply. The other\ndespatches were to be initialled by him without reporting to the\nEmperor."
+  },
+  {
+   "type": "body",
+   "text": "Then we have lists of the papers which had to be read to the\nEmperor by this Diwan and of those that had to be merely\ninitialled by him without submission to his master. Even in the\ncase of the former class, the Diwan could withhold unimportant\npapers if he thought fit. He had also to report to His Majesty\nthe cash balances of the treasuries very frequently and the doing\nof the zamindars."
+  },
+  {
+   "type": "body",
+   "text": "All parwanahs for cash payment in the imperial Household\ndepartment were issued by the Khan-i-saman, and the Diwan\nmerely endorsed them."
+  },
+  {
+   "type": "body",
+   "text": "The Diwan of Khalsa had to endorse the security-bond\n(<i>tamassuk-i-zámini</i>) of the workmen and for the repayment of\nState loans (<i>mutáliba</i>), and the indemnity-bonds (<i>muchilka</i>)\nsigned by certain officers binding themselves to carry out certain\nspecified tasks on pain of fine."
+  },
+  {
+   "type": "body",
+   "text": "Reports from the fotahdars and khazanchis of the parganah\nand provinces stating the amounts they had recovered from the\nloans or advances made by Government, [had to be read by the\nDiwan of Khalsa.]"
+  },
+  {
+   "type": "body",
+   "text": "The High Diwan should write ‘sanctioned’ (<i>manzur shud</i>)\nand the Diwan of Khalsa ‘seen’ on the <i>badar-navisi</i><sup>*</sup> of the\n<i>amlas</i> in the Khalsa office."
+  },
+  {
+   "type": "body",
+   "text": "The High Diwan should write ‘entrust to such and such\na fund’ (<i>tahvil-i-falan numáid</i>) on the audit-reports that are\nbrought [to him] for signature by the <i>mustaufis</i>, <i>viz.</i>, the mustau-\nfis of revenue [or of the <i>amlas</i>, variant], the mustaufi of <i>rás-ul-mál</i>\n(=trading stock or the original prices of articles), the mustaufi of\ntreasuries, the mustaufis of arrears, the mustaufi of <i>ámuál</i> [attached\nproperty of officers who died indebted to Government], and the\nmustaufi of <i>jaziya</i>. He should also sign the attestation copy of\nthe fixed salaries of workmen."
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>*</sup> <i>Badar-navisi</i>—writing off items of an accouut which are objectionable or\nexcessive audit of an account. (Wilson, 43.)",
+   "note_label": "*"
+  },
+  {
+   "type": "footnote",
+   "text": "<i>Mustaufi</i>—an examiner or auditor of accounts, the principal officer of the de-\npartment in which the accounts of ex-collectors or farmers of the revenue were\nexamined. (<i>Ibid</i>, 358.)",
+   "note_label": null
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

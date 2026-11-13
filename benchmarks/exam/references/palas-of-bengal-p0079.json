@@ -1,0 +1,87 @@
+{
+ "id": "palas-of-bengal-p0079",
+ "status": "adjudicated",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "b3: 'I.' -> '1.' (old-style figure 1, same glyph as the inscription line numbers and '(1)')",
+  "b4: 'liṅgaṁ' -> 'lingaṁ' (no dot over/under the n in the print)",
+  "b5 line 1: 'Om<sup>4</sup> om̐' -> 'Oṁ<sup>4</sup> oṁ' (dot-above anusvara like everywhere else, not candrabindu); 'Vāsudevāya' -> 'Vāsudevaya' (no macron on final a)",
+  "b5: daṇḍas are printed as short roman vertical bars inside the italic transliteration, so transcribed '|' and '||' rather than Devanagari । ॥",
+  "b5 line 5: 'Dallaṇo' -> 'Ḍallaṇo' (dot below the D is clear at 12x)",
+  "b5 line 6: 'guliṇaṁ' -> 'gulinaṁ', 'Gadābhṛn' -> 'Gadābhṛṇ', 'bhokṣāthaṁ' -> 'bhokṣātham' (first m has no dot)",
+  "b5 line 6: 'dhanī' kept but <unclear>: this fount's ā is often broken into an ı̄-like stroke (cf. 'D.āmodara', 'prāpsanti'), so ā vs ī cannot be settled from the glyph",
+  "b5 line 9: 'nī(ya)kau' -> 'n<unclear>ā</unclear>(ya)kau': the glyph is the broken ā form (dot then ı̄), consistent with the editor's insertion '(ya)' giving nāyakau",
+  "b5: restored the printed turnover lines: 'pāla-' (l.10), 'bhojyaṁ yo' (l.12) and 'c-aite Kaparddakā | .' (l.15) are on their own indented lines",
+  "b5 line 12: 'Śukla' -> 'śukla' (lower case in print)",
+  "b5 line 15: 'Om<sup>5</sup>' -> 'Oṁ<sup>5</sup>'",
+  "b5: broken sorts read as intended letters: 'c ıturddaśa' -> caturddaśa, 'sū!a' -> sūta, 'daṇ.ḍa' -> daṇḍa",
+  "b7: 'Vikāri Saṁvatsara' confirmed; 'i.e.' is roman, not italic; added printed line break",
+  "b8, b9: added printed line breaks",
+  "Manifest says 'Devanagari colophon quotations' but the page has no Devanagari: the inscription is in italic roman transliteration"
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "THE PĀLAS OF BENGAL."
+  },
+  {
+   "type": "folio",
+   "text": "109"
+  },
+  {
+   "type": "body",
+   "text": "name of Nālanda (?) as the place of copying.<sup>1</sup> So it may be assumed with a tolerable\ndegree of certainty that Govindapāla ruled a portion, probably the eastern one, of\nMagadha. The records which mention this king contain some curious phrases and\nwill be edited before we come to discuss the events of the king's reign :—"
+  },
+  {
+   "type": "heading",
+   "text": "1. <sc>The Gaya Stone Inscription of Govindapāla</sc>.",
+   "heading_level": 2
+  },
+  {
+   "type": "body",
+   "text": "This record was found in the walls of a small shrine to the south of the main shrine\nof Gadādhara, just below the courtyard of the Viṣṇupad Temple at Gayā It has\nalready been mentioned by Cunningham,<sup>2</sup> who reproduced it in a lithograph, and by\nKielhorn.<sup>3</sup> It is incised on the back-slab of an image of a female deity with four\nhands and consists of fifteen horizontal and one vertical lines. A <i>lingaṁ</i> is to be\nfound at the top of the record, which runs as follows :—"
+  },
+  {
+   "type": "verse",
+   "text": "1. <i>Oṁ<sup>4</sup> oṁ svasti namo bhagavate Vāsudevaya</i> . <i>Vrahmaṇo dvitīya parārdhe</i> |\n2. <i>Vārāha-kalpe vaivaśvata manvantare Aṣṭāviṁśatime yuge kalau pūrvvasaṁ-</i>\n3. <i>-ndhyāyāṁ saṁvat 1232 Vikāri saṁmvatsare Śrī Govindapāla-de-</i>\n4. <i>-va-gatarājye caturddaśa saṁmvatsare Gayāyāṁ</i> || <i>Vaśiṣṭha-gotro-</i>\n5. <i>-ti-guṇo dvivedaḥ Śrī Ḍallaṇo [s] sūta-sūtaṁ mahāntaṁ</i> | <i>Vidyādharaṁ gu</i>\n6. <i>gulinaṁ Gadābhṛṇ-maṭhe anākīri dhan<unclear>ī</unclear> dvijānāṁ</i> || <i>bhokṣātham-avdaṁ pra-</i>\n7. <i>ti-ṣoḍaś-aiva kārṣāpaṇī vṛddhita-eva ladhvāḥ Mūlañ-ca</i> | <i>pañcāsad-i</i>\n8. <i>-h-āsti sākṣī Padm-ābhidhāno-tha ca Viśvarūpa</i> || <i>Nṛsiṁha Śrī-dharodeva</i>\n9. <i>Dharo Śrī</i> (?) <i>daṇḍa</i> (?) <i>n<unclear>ā</unclear>(ya)kau</i> | <i>Viṣṇu-seva-karau c-aite tapovana-</i>\n<i>nivāsinaḥ</i> || <i>Rāghavaḥ</i>\n10. <i>Śrīkaro s Sūko Dāmodarakaḥ Hīdharau Bhikhodeva nidhirddharmmī c-aite</i>\n<i>pāla-</i>\n11. <i>-na-kāriṇaḥ</i> | <i>A-candrārkam-imaṁ dharmmaṁ pālayiṣyanti ye sukhaṁ</i> |\n<i>pratyavdaṁ te-</i>\n12. <i>-śvamedhasya phalaṁ prāpsanti mānavāḥ</i> || <i>Āśvine śukla-pañcamyāṁ</i>\n<i>bhojyaṁ yo</i>\n13. <i>vārayed-idaṁ</i> | <i>Labhate sāv-asaṁligdhaṁ mahāpātaka-pañcakaṁ</i> | <i>praśasti-</i>\n14. <i>-r-iyaṁ kṛtā Śrī-Yuktendreṇa likhitā c-eyaṁ Kājasīyī-Jaya-kumārābhyāṁ</i> ||\n15. <i>Oṁ<sup>5</sup> Someśvaro-tra sākṣasti Padmanābho Gayādvija Devarūpasya purato dattā</i>\n<i>c-aite Kaparddakā</i> | ."
+  },
+  {
+   "type": "body",
+   "text": "The only peculiarity noticeable in this inscription is the use of the word <i>gate</i>. The\nwords giving the regnal year may be taken—"
+  },
+  {
+   "type": "list_item",
+   "text": "(1) to mean that the <i>Vikāri Saṁvatsara</i> and <sc>v.s.</sc> 1232 fell in the 15th regnal\nyear, i.e. when the 14th was expired ;"
+  },
+  {
+   "type": "list_item",
+   "text": "(2) to mean that Govindapāla himself was dead, but this was the 14th year from\nthe date of his consecration ;"
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>1</sup> R. L. Mitra, <i>Aṣṭasāhasrikā Prajñāpāramitā</i> (Bib. Ind.), p. xxii Note: but see also the Catalogue of the Hodgson\nMSS. in the Royal Asiatic Society's Collection—J.R.A.S. (N.S.), Vol. VIII, p. 3.",
+   "note_label": "1"
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>2</sup> Cunningham's Arch. Survey Report, Vol. III, p. 125, pl. XXXVIII, No. 18.",
+   "note_label": "2"
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>3</sup> Epi. Ind., Vol. V, App. p. 24, No. 166.",
+   "note_label": "3"
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>4</sup> Expressed by a symbol.",
+   "note_label": "4"
+  },
+  {
+   "type": "footnote",
+   "text": "<sup>5</sup> On right side.",
+   "note_label": "5"
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

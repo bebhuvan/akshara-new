@@ -1,0 +1,745 @@
+{
+ "wire": {
+  "printed_folio": "126",
+  "blocks": [
+   {
+    "type": "folio",
+    "bbox": [
+     133,
+     51,
+     174,
+     66
+    ],
+    "text": "126"
+   },
+   {
+    "type": "running_header",
+    "bbox": [
+     287,
+     50,
+     755,
+     63
+    ],
+    "text": "FROM AKBAR TO AURANGZEB"
+   },
+   {
+    "type": "running_header",
+    "bbox": [
+     856,
+     52,
+     915,
+     62
+    ],
+    "text": "CHAP."
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     86,
+     913,
+     142
+    ],
+    "text": "Description. | No. of Pieces. | Value. | Average Price per Piece.",
+    "cells": [
+     {
+      "text": "Description.",
+      "rowspan": 1
+     },
+     {
+      "text": "No. of\nPieces.",
+      "rowspan": 1
+     },
+     {
+      "text": "Value.",
+      "rowspan": 1
+     },
+     {
+      "text": "Average\nPrice per\nPiece.",
+      "rowspan": 1
+     }
+    ],
+    "table_role": "header"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     158,
+     913,
+     185
+    ],
+    "text": "<sc>Calicoes</sc>— | | Ma. | Ma.",
+    "cells": [
+     {
+      "text": "<sc>Calicoes</sc>—"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "Ma."
+     },
+     {
+      "text": "Ma."
+     }
+    ],
+    "table_role": "subheader"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     175,
+     913,
+     199
+    ],
+    "text": "(a) <i>Baftas</i>— | | | ",
+    "cells": [
+     {
+      "text": "(a) <i>Baftas</i>—"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     188,
+     913,
+     214
+    ],
+    "text": "1. \"Gingames\" . . . | 40 | 276 | 6·9",
+    "cells": [
+     {
+      "text": "1. \"Gingames\""
+     },
+     {
+      "text": "40"
+     },
+     {
+      "text": "276"
+     },
+     {
+      "text": "6·9"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     203,
+     913,
+     227
+    ],
+    "text": "2. Broad . . . . | 8 | 120 | 15·0",
+    "cells": [
+     {
+      "text": "2. Broad"
+     },
+     {
+      "text": "8"
+     },
+     {
+      "text": "120"
+     },
+     {
+      "text": "15·0"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     217,
+     913,
+     243
+    ],
+    "text": "\" . . . . | 5302 | 33,195 | 6·3",
+    "cells": [
+     {
+      "text": "\""
+     },
+     {
+      "text": "5302"
+     },
+     {
+      "text": "33,195"
+     },
+     {
+      "text": "6·3"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     232,
+     913,
+     258
+    ],
+    "text": "\" . . . . | 1000 | 6,777 | 6·8",
+    "cells": [
+     {
+      "text": "\""
+     },
+     {
+      "text": "1000"
+     },
+     {
+      "text": "6,777"
+     },
+     {
+      "text": "6·8"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     247,
+     913,
+     273
+    ],
+    "text": "Extra-broad (?) . . | 1 | 24 | 24·0",
+    "cells": [
+     {
+      "text": "Extra-broad (?)"
+     },
+     {
+      "text": "1"
+     },
+     {
+      "text": "24"
+     },
+     {
+      "text": "24·0"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     262,
+     913,
+     287
+    ],
+    "text": "3. Narrow . . . | 980 | 3,680 | 3·8",
+    "cells": [
+     {
+      "text": "3. Narrow"
+     },
+     {
+      "text": "980"
+     },
+     {
+      "text": "3,680"
+     },
+     {
+      "text": "3·8"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     277,
+     913,
+     301
+    ],
+    "text": "\" . . . . | 20 | 55 | 2·7",
+    "cells": [
+     {
+      "text": "\""
+     },
+     {
+      "text": "20"
+     },
+     {
+      "text": "55"
+     },
+     {
+      "text": "2·7"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     292,
+     913,
+     318
+    ],
+    "text": "\" . . . . | 1997 | 9,950 | 5·0",
+    "cells": [
+     {
+      "text": "\""
+     },
+     {
+      "text": "1997"
+     },
+     {
+      "text": "9,950"
+     },
+     {
+      "text": "5·0"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     306,
+     913,
+     332
+    ],
+    "text": "4. For table napkins . . | 80 | 218 | 2·7",
+    "cells": [
+     {
+      "text": "4. For table napkins"
+     },
+     {
+      "text": "80"
+     },
+     {
+      "text": "218"
+     },
+     {
+      "text": "2·7"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     321,
+     913,
+     347
+    ],
+    "text": "5. \"Watchetts\" (<i>i.e.</i> blue) . | 20 | 160 | 8·0",
+    "cells": [
+     {
+      "text": "5. \"Watchetts\" (<i>i.e.</i> blue)"
+     },
+     {
+      "text": "20"
+     },
+     {
+      "text": "160"
+     },
+     {
+      "text": "8·0"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     335,
+     913,
+     361
+    ],
+    "text": "Coloured . . . | ? | 3,584 | ?",
+    "cells": [
+     {
+      "text": "Coloured"
+     },
+     {
+      "text": "?"
+     },
+     {
+      "text": "3,584"
+     },
+     {
+      "text": "?"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     350,
+     913,
+     376
+    ],
+    "text": "\"Watchetts\" . . | 200 | 635 | 3·3",
+    "cells": [
+     {
+      "text": "\"Watchetts\""
+     },
+     {
+      "text": "200"
+     },
+     {
+      "text": "635"
+     },
+     {
+      "text": "3·3"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     365,
+     913,
+     391
+    ],
+    "text": "(b) <i>Duties</i>— | | | ",
+    "cells": [
+     {
+      "text": "(b) <i>Duties</i>—"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     380,
+     913,
+     406
+    ],
+    "text": "1. Not described . . | 290 | 1,066 | 3·7",
+    "cells": [
+     {
+      "text": "1. Not described"
+     },
+     {
+      "text": "290"
+     },
+     {
+      "text": "1,066"
+     },
+     {
+      "text": "3·7"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     395,
+     913,
+     420
+    ],
+    "text": "\" . . | 480 | 2,190 | 4·6",
+    "cells": [
+     {
+      "text": "\""
+     },
+     {
+      "text": "480"
+     },
+     {
+      "text": "2,190"
+     },
+     {
+      "text": "4·6"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     409,
+     913,
+     435
+    ],
+    "text": "2. Dholka . . . | 400 | 1,291 | 3·2",
+    "cells": [
+     {
+      "text": "2. Dholka"
+     },
+     {
+      "text": "400"
+     },
+     {
+      "text": "1,291"
+     },
+     {
+      "text": "3·2"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     424,
+     913,
+     451
+    ],
+    "text": "(c) <i>Semianoes</i>— . . | 2330 | 14,075 | 6·0",
+    "cells": [
+     {
+      "text": "(c) <i>Semianoes</i>—"
+     },
+     {
+      "text": "2330"
+     },
+     {
+      "text": "14,075"
+     },
+     {
+      "text": "6·0"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     454,
+     913,
+     483
+    ],
+    "text": "<sc>Fancy Goods and Doubtful Descriptions</sc> <sup>*</sup> | | | ",
+    "cells": [
+     {
+      "text": "<sc>Fancy Goods and Doubtful Descriptions</sc> <sup>*</sup>"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     }
+    ],
+    "table_role": "subheader"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     483,
+     913,
+     509
+    ],
+    "text": "Sundry stuffs . . . | 200 | (?) 187 | (?) 0·9",
+    "cells": [
+     {
+      "text": "Sundry stuffs"
+     },
+     {
+      "text": "200"
+     },
+     {
+      "text": "(?) 187"
+     },
+     {
+      "text": "(?) 0·9"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     497,
+     913,
+     523
+    ],
+    "text": "\" Reeses \" . . . | 275 | 1,150 | 4·2",
+    "cells": [
+     {
+      "text": "\" Reeses \""
+     },
+     {
+      "text": "275"
+     },
+     {
+      "text": "1,150"
+     },
+     {
+      "text": "4·2"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     513,
+     913,
+     538
+    ],
+    "text": "\" Sahum \" . . . | 50 | 431 | 8·6",
+    "cells": [
+     {
+      "text": "\" Sahum \""
+     },
+     {
+      "text": "50"
+     },
+     {
+      "text": "431"
+     },
+     {
+      "text": "8·6"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     527,
+     913,
+     552
+    ],
+    "text": "\" Necanies \" . . . | 420 | 1,320 | 3·1",
+    "cells": [
+     {
+      "text": "\" Necanies \""
+     },
+     {
+      "text": "420"
+     },
+     {
+      "text": "1,320"
+     },
+     {
+      "text": "3·1"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "table_row",
+    "bbox": [
+     133,
+     542,
+     913,
+     576
+    ],
+    "text": "\" Eramies \" . . . | ? | 177 | ?",
+    "cells": [
+     {
+      "text": "\" Eramies \""
+     },
+     {
+      "text": "?"
+     },
+     {
+      "text": "177"
+     },
+     {
+      "text": "?"
+     }
+    ],
+    "table_role": "data"
+   },
+   {
+    "type": "footnote",
+    "bbox": [
+     133,
+     587,
+     919,
+     631
+    ],
+    "text": "[L01] <sup>*</sup> Some <i>reeses</i> had a pattern of the type known in England as dimity.\n[L02] <i>Necanies</i> were striped calico. <i>Eramies</i> may have been cloth of the type\n[L03] worn by pilgrims to Mecca (<i>Ihram</i>). I have found no description of <i>sahum</i>.",
+    "note_label": "*",
+    "table_role": null
+   },
+   {
+    "type": "body",
+    "bbox": [
+     133,
+     650,
+     921,
+     755
+    ],
+    "text": "[L01] writers when they speak of buying \" fine \" goods for England.\n[L02] They do not mean the finer qualities of Indian cloth, the\n[L03] muslins and other thin goods suited for tropical wear, but\n[L04] worthless as household linen; they mean merely the best pieces\n[L05] of calico suited for the purposes for which they were buying.",
+    "continues_from_prev": true
+   },
+   {
+    "type": "body",
+    "bbox": [
+     134,
+     757,
+     923,
+     882
+    ],
+    "text": "[L01] The demand for calico increased with remarkable rapidity.\n[L02] The shipment of 1619 totalled about 14,000 pieces (each\n[L03] ordinary piece being from 12 to 15 yards in length): the goods\n[L04] ordered in 1625 exceeded 200,000 pieces; in 1628 the actual\n[L05] consignment consisted of nearly 1000 bales, which would\n[L06] represent 150,000 pieces or more; while in 1630, when the",
+    "continues_to_next": true
+   }
+  ],
+  "warning_codes": []
+ },
+ "provenance": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "api_version": "v1alpha",
+  "is_batch": true,
+  "cached_content": "cachedContents/qyneq5a9qeeqrehr3xrao3vdc2nmw2f7i4mycho8",
+  "thinking_level": "low",
+  "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+  "finish_reason": "STOP",
+  "input_tokens": 9910,
+  "cached_input_tokens": 7700,
+  "output_tokens": 4647,
+  "thoughts_tokens": 0,
+  "cost_estimate_usd": 0.01011937,
+  "latency_ms": 532002,
+  "timestamp": "2026-11-12T17:03:59.922867+00:00",
+  "response_hash": "ede4e80887e1d3bce3d57f35d86398c1b8ab44f5638114b84768549dd12ee512",
+  "exam_copied_from": "workspace/runs/from-akbar-to-aurangzeb/g38-batch-v1/evidence/raw_pages/page_0148.json"
+ }
+}

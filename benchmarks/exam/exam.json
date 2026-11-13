@@ -1,0 +1,952 @@
+{
+ "version": "exam-v1",
+ "pages": [
+  {
+   "id": "mughal-administration-p0041",
+   "classes": [
+    "diacritics_ligatures",
+    "cross_page_joins"
+   ],
+   "why": "Reviewed 2026-11-13: lost italics on headwords, Turkish dotless ı in 'Fotahdār', stray space in 'bar-ámad-navisán'.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/mughal-administration.originals.pdf",
+    "pdf_sha256": "9bf0e964962a0e270e85f6b35cde24e3dff1dae37cfc2aa019841a1ce5ca217f",
+    "page": 41,
+    "page_count": 92,
+    "image": "scans/mughal-administration-p0041.jpg",
+    "image_sha256": "d71543162a6c04e4e9fc0e0a91b970ff97d587cc421d5b7f8f08c8501525002d"
+   },
+   "reference": "references/mughal-administration-p0041.json"
+  },
+  {
+   "id": "mughal-administration-p0042",
+   "classes": [
+    "diacritics_ligatures",
+    "cross_page_joins"
+   ],
+   "why": "Continuation of p. 41; Persian revenue terms with acutes.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/mughal-administration.originals.pdf",
+    "pdf_sha256": "9bf0e964962a0e270e85f6b35cde24e3dff1dae37cfc2aa019841a1ce5ca217f",
+    "page": 42,
+    "page_count": 92,
+    "image": "scans/mughal-administration-p0042.jpg",
+    "image_sha256": "4cd4fbac0181096078b595b4da85971cb97181cc1c4f46124f516bc819c66d97"
+   },
+   "reference": "references/mughal-administration-p0042.json"
+  },
+  {
+   "id": "palas-of-bengal-p0051",
+   "classes": [
+    "diacritics_ligatures"
+   ],
+   "why": "Densest IAST page in the corpus (macrons, dots below).",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/palas-of-bengal.originals.pdf",
+    "pdf_sha256": "1f1fb550222e61521e2de3820b498d44dbf6d94bc234071682e0e2e36736f225",
+    "page": 51,
+    "page_count": 126,
+    "image": "scans/palas-of-bengal-p0051.jpg",
+    "image_sha256": "63b31bc342aa04d129680e6c25661d7eb2d960ff439a3809b382c797f5285a88"
+   },
+   "reference": "references/palas-of-bengal-p0051.json"
+  },
+  {
+   "id": "palas-of-bengal-p0066",
+   "classes": [
+    "diacritics_ligatures",
+    "footnotes"
+   ],
+   "why": "IAST with many dots below in body and notes.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/palas-of-bengal.originals.pdf",
+    "pdf_sha256": "1f1fb550222e61521e2de3820b498d44dbf6d94bc234071682e0e2e36736f225",
+    "page": 66,
+    "page_count": 126,
+    "image": "scans/palas-of-bengal-p0066.jpg",
+    "image_sha256": "b0e6432c8a5286cd02057f302034281b7c8530925db4824f019b428f13e70667"
+   },
+   "reference": "references/palas-of-bengal-p0066.json"
+  },
+  {
+   "id": "periplus-erythraean-sea-p0076",
+   "classes": [
+    "diacritics_ligatures"
+   ],
+   "why": "Lexical æ (Alalæi Islands) that a model once percent-escaped.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/periplus-erythraean-sea.originals.pdf",
+    "pdf_sha256": "30d94d1f2e1cbed342d15ae88900810dbedc3612515da2283a142a7badb4aeac",
+    "page": 76,
+    "page_count": 342,
+    "image": "scans/periplus-erythraean-sea-p0076.jpg",
+    "image_sha256": "e25accf223b3c7cf6d789a5bb6c0c6758dbb4dfa575d928fa3e341e657e7149f"
+   },
+   "reference": "references/periplus-erythraean-sea-p0076.json"
+  },
+  {
+   "id": "palas-of-bengal-p0081",
+   "classes": [
+    "indic_or_arabic_script",
+    "diacritics_ligatures"
+   ],
+   "why": "Devanagari dandas and Sanskrit colophons inside English text.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/palas-of-bengal.originals.pdf",
+    "pdf_sha256": "1f1fb550222e61521e2de3820b498d44dbf6d94bc234071682e0e2e36736f225",
+    "page": 81,
+    "page_count": 126,
+    "image": "scans/palas-of-bengal-p0081.jpg",
+    "image_sha256": "cbe0ec8d91654a996ccc8579c8b937b38f5358c52bf577696a70212f32b0c2ff"
+   },
+   "reference": "references/palas-of-bengal-p0081.json"
+  },
+  {
+   "id": "palas-of-bengal-p0048",
+   "classes": [
+    "indic_or_arabic_script",
+    "diacritics_ligatures"
+   ],
+   "why": "Devanagari inside English with IAST.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/palas-of-bengal.originals.pdf",
+    "pdf_sha256": "1f1fb550222e61521e2de3820b498d44dbf6d94bc234071682e0e2e36736f225",
+    "page": 48,
+    "page_count": 126,
+    "image": "scans/palas-of-bengal-p0048.jpg",
+    "image_sha256": "1c4c55ffcbc540d513a509ae39dd001deb6cb3ad31fe3bf1e18fc2703cd9365d"
+   },
+   "reference": "references/palas-of-bengal-p0048.json"
+  },
+  {
+   "id": "palas-of-bengal-p0079",
+   "classes": [
+    "diacritics_ligatures"
+   ],
+   "why": "Italic transliterated inscription with dense IAST (no Devanagari on the page, despite first guess).",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/palas-of-bengal.originals.pdf",
+    "pdf_sha256": "1f1fb550222e61521e2de3820b498d44dbf6d94bc234071682e0e2e36736f225",
+    "page": 79,
+    "page_count": 126,
+    "image": "scans/palas-of-bengal-p0079.jpg",
+    "image_sha256": "31e625083dc2c0ef11e3bf886c4e251132de9bf769560dde0cabc53a6b817258"
+   },
+   "reference": "references/palas-of-bengal-p0079.json"
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0035",
+   "classes": [
+    "footnotes",
+    "cross_page_joins"
+   ],
+   "why": "Footnote 1 runs onto the next page.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/from-akbar-to-aurangzeb.originals.pdf",
+    "pdf_sha256": "149a0b7ebcc7cbf7fe13519ebdad25e810b5354f1673a00376e0c8621f6283eb",
+    "page": 35,
+    "page_count": 394,
+    "image": "scans/from-akbar-to-aurangzeb-p0035.jpg",
+    "image_sha256": "1df2f970327ba30e68b93e8bca51e1d43e0e9abe8cb3f8ac4a9ee54450f38c85"
+   },
+   "reference": "references/from-akbar-to-aurangzeb-p0035.json"
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0036",
+   "classes": [
+    "footnotes",
+    "cross_page_joins"
+   ],
+   "why": "Opens with the continuation of p. 35's footnote.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/from-akbar-to-aurangzeb.originals.pdf",
+    "pdf_sha256": "149a0b7ebcc7cbf7fe13519ebdad25e810b5354f1673a00376e0c8621f6283eb",
+    "page": 36,
+    "page_count": 394,
+    "image": "scans/from-akbar-to-aurangzeb-p0036.jpg",
+    "image_sha256": "100468310dc59716bf55967e88efef2e23421ce5b77b5ebc38bf397f858935bf"
+   },
+   "reference": "references/from-akbar-to-aurangzeb-p0036.json"
+  },
+  {
+   "id": "india-at-the-death-of-akbar-p0043",
+   "classes": [
+    "footnotes",
+    "cross_page_joins"
+   ],
+   "why": "Opens with a footnote continued from p. 42 and ends with one continued to p. 44.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/india-at-the-death-of-akbar.originals.pdf",
+    "pdf_sha256": "f55b316da7cfa4e1473e1f354d6a22ddf47202aff3d13989f4cdb5bb1887f7ba",
+    "page": 43,
+    "page_count": 354,
+    "image": "scans/india-at-the-death-of-akbar-p0043.jpg",
+    "image_sha256": "613a9ab1305e3da2dae012c35c694462fdc0d31456de15f5b5e8b9e9dfda75e5"
+   },
+   "reference": "references/india-at-the-death-of-akbar-p0043.json"
+  },
+  {
+   "id": "india-at-the-death-of-akbar-p0044",
+   "classes": [
+    "footnotes",
+    "cross_page_joins"
+   ],
+   "why": "Continuation of p. 43's footnote.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/india-at-the-death-of-akbar.originals.pdf",
+    "pdf_sha256": "f55b316da7cfa4e1473e1f354d6a22ddf47202aff3d13989f4cdb5bb1887f7ba",
+    "page": 44,
+    "page_count": 354,
+    "image": "scans/india-at-the-death-of-akbar-p0044.jpg",
+    "image_sha256": "21f1f4a98c6bf3e002e6e4381250e3f8235302915f52eea0d10ec0fbd24347c1"
+   },
+   "reference": "references/india-at-the-death-of-akbar-p0044.json"
+  },
+  {
+   "id": "palas-of-bengal-p0054",
+   "classes": [
+    "footnotes",
+    "diacritics_ligatures"
+   ],
+   "why": "Most footnotes on one page in the corpus.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/palas-of-bengal.originals.pdf",
+    "pdf_sha256": "1f1fb550222e61521e2de3820b498d44dbf6d94bc234071682e0e2e36736f225",
+    "page": 54,
+    "page_count": 126,
+    "image": "scans/palas-of-bengal-p0054.jpg",
+    "image_sha256": "b51713bf21e08de2b0f2d8ff82b750fd229bdde49d758c352f718e32e7c182ad"
+   },
+   "reference": "references/palas-of-bengal-p0054.json"
+  },
+  {
+   "id": "east-india-exchange-currency-1920-p0005",
+   "classes": [
+    "dense_small_type",
+    "cross_page_joins"
+   ],
+   "why": "Densest page in the corpus (Blue Book small type).",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/east-india-exchange-currency-1920.originals.pdf",
+    "pdf_sha256": "0dd2890094f8a1b46622c179275d0116b57a8bf57ffc00a29ddc992d36c60cb4",
+    "page": 5,
+    "page_count": 8,
+    "image": "scans/east-india-exchange-currency-1920-p0005.jpg",
+    "image_sha256": "6030ec9c503cbc1d19f8d36c5e4b1b71d47be972703c97d05a520516c9437294"
+   },
+   "reference": "references/east-india-exchange-currency-1920-p0005.json"
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0072",
+   "classes": [
+    "dense_small_type"
+   ],
+   "why": "Very dense page.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/from-akbar-to-aurangzeb.originals.pdf",
+    "pdf_sha256": "149a0b7ebcc7cbf7fe13519ebdad25e810b5354f1673a00376e0c8621f6283eb",
+    "page": 72,
+    "page_count": 394,
+    "image": "scans/from-akbar-to-aurangzeb-p0072.jpg",
+    "image_sha256": "501826ed47d589ee83200db41c8cc626a1fb9bf7b1d4a24041a8d8a5def72128"
+   },
+   "reference": "references/from-akbar-to-aurangzeb-p0072.json"
+  },
+  {
+   "id": "india-at-the-death-of-akbar-p0269",
+   "classes": [
+    "dense_small_type"
+   ],
+   "why": "Dense bibliographical notes with small caps.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/india-at-the-death-of-akbar.originals.pdf",
+    "pdf_sha256": "f55b316da7cfa4e1473e1f354d6a22ddf47202aff3d13989f4cdb5bb1887f7ba",
+    "page": 269,
+    "page_count": 354,
+    "image": "scans/india-at-the-death-of-akbar-p0269.jpg",
+    "image_sha256": "f6bcd3a625874b5a541be28070fa7814fc89679675fef7a4e9cc5d512d45140b"
+   },
+   "reference": "references/india-at-the-death-of-akbar-p0269.json"
+  },
+  {
+   "id": "palas-of-bengal-p0122",
+   "classes": [
+    "dense_small_type"
+   ],
+   "why": "Dense publisher list with italics and small caps.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/palas-of-bengal.originals.pdf",
+    "pdf_sha256": "1f1fb550222e61521e2de3820b498d44dbf6d94bc234071682e0e2e36736f225",
+    "page": 122,
+    "page_count": 126,
+    "image": "scans/palas-of-bengal-p0122.jpg",
+    "image_sha256": "b589d5b5dd65f0c400eb4bbae6be1639409ad446042154ff6c22c895490e601b"
+   },
+   "reference": "references/palas-of-bengal-p0122.json"
+  },
+  {
+   "id": "palas-of-bengal-p0041",
+   "classes": [
+    "margin_headings",
+    "diacritics_ligatures"
+   ],
+   "why": "Side-heads in the margin with IAST.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/palas-of-bengal.originals.pdf",
+    "pdf_sha256": "1f1fb550222e61521e2de3820b498d44dbf6d94bc234071682e0e2e36736f225",
+    "page": 41,
+    "page_count": 126,
+    "image": "scans/palas-of-bengal-p0041.jpg",
+    "image_sha256": "62cbe810c898b292a564deb989a4def4d830d9c0a2e6392dfbbac1435614af36"
+   },
+   "reference": "references/palas-of-bengal-p0041.json"
+  },
+  {
+   "id": "palas-of-bengal-p0057",
+   "classes": [
+    "margin_headings",
+    "diacritics_ligatures"
+   ],
+   "why": "Side-heads in the margin.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/palas-of-bengal.originals.pdf",
+    "pdf_sha256": "1f1fb550222e61521e2de3820b498d44dbf6d94bc234071682e0e2e36736f225",
+    "page": 57,
+    "page_count": 126,
+    "image": "scans/palas-of-bengal-p0057.jpg",
+    "image_sha256": "2795b21ce66f244c80f3e4f03b0f8492b45de3f5310c86553aba259b049cdecb"
+   },
+   "reference": "references/palas-of-bengal-p0057.json"
+  },
+  {
+   "id": "peishwas-diaries-intro-p0024",
+   "classes": [
+    "margin_headings"
+   ],
+   "why": "Italic marginal side-heads beside body text.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/peishwas-diaries-intro.originals.pdf",
+    "pdf_sha256": "6ed41e67f15b1991e49f257007fca038be3a762cce643963228c8235c09b7e72",
+    "page": 24,
+    "page_count": 48,
+    "image": "scans/peishwas-diaries-intro-p0024.jpg",
+    "image_sha256": "0ea65f116fc5b868a898da7433e57c8856fe2255b1707be93904e899fb4b22c1"
+   },
+   "reference": "references/peishwas-diaries-intro-p0024.json"
+  },
+  {
+   "id": "peishwas-diaries-intro-p0030",
+   "classes": [
+    "margin_headings"
+   ],
+   "why": "Italic marginal side-heads beside body text.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/peishwas-diaries-intro.originals.pdf",
+    "pdf_sha256": "6ed41e67f15b1991e49f257007fca038be3a762cce643963228c8235c09b7e72",
+    "page": 30,
+    "page_count": 48,
+    "image": "scans/peishwas-diaries-intro-p0030.jpg",
+    "image_sha256": "8a0404772ebc202d9bbc9eef157cef1bfc153f2c2747287e076fdc93cf7f6db9"
+   },
+   "reference": "references/peishwas-diaries-intro-p0030.json"
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0022",
+   "classes": [
+    "plates_maps"
+   ],
+   "why": "Folding map.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/from-akbar-to-aurangzeb.originals.pdf",
+    "pdf_sha256": "149a0b7ebcc7cbf7fe13519ebdad25e810b5354f1673a00376e0c8621f6283eb",
+    "page": 22,
+    "page_count": 394,
+    "image": "scans/from-akbar-to-aurangzeb-p0022.jpg",
+    "image_sha256": "92a584aad8f054dece1e295f680923c1ff090e2a2b5cc9c500a2256f58034d50"
+   },
+   "reference": "references/from-akbar-to-aurangzeb-p0022.json"
+  },
+  {
+   "id": "periplus-erythraean-sea-p0089",
+   "classes": [
+    "plates_maps"
+   ],
+   "why": "Map plate.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/periplus-erythraean-sea.originals.pdf",
+    "pdf_sha256": "30d94d1f2e1cbed342d15ae88900810dbedc3612515da2283a142a7badb4aeac",
+    "page": 89,
+    "page_count": 342,
+    "image": "scans/periplus-erythraean-sea-p0089.jpg",
+    "image_sha256": "d9dfc0329db92005c836d3ad19e7d19b644da44e6c0b71d93cd050bfbe6b879c"
+   },
+   "reference": "references/periplus-erythraean-sea-p0089.json"
+  },
+  {
+   "id": "periplus-erythraean-sea-p0192",
+   "classes": [
+    "plates_maps"
+   ],
+   "why": "Halftone photograph plate of boats with caption.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/periplus-erythraean-sea.originals.pdf",
+    "pdf_sha256": "30d94d1f2e1cbed342d15ae88900810dbedc3612515da2283a142a7badb4aeac",
+    "page": 192,
+    "page_count": 342,
+    "image": "scans/periplus-erythraean-sea-p0192.jpg",
+    "image_sha256": "38bb73c37349c52c406870d7398e6750253ed96f3811987c0716dd83378b4d94"
+   },
+   "reference": "references/periplus-erythraean-sea-p0192.json"
+  },
+  {
+   "id": "periplus-erythraean-sea-p0254",
+   "classes": [
+    "plates_maps"
+   ],
+   "why": "Coin plate with two captions.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/periplus-erythraean-sea.originals.pdf",
+    "pdf_sha256": "30d94d1f2e1cbed342d15ae88900810dbedc3612515da2283a142a7badb4aeac",
+    "page": 254,
+    "page_count": 342,
+    "image": "scans/periplus-erythraean-sea-p0254.jpg",
+    "image_sha256": "8cc4dc46f1e39ed888bfa2752797b64dfedb42b3a7d9c9cbdda344276510e316"
+   },
+   "reference": "references/periplus-erythraean-sea-p0254.json"
+  },
+  {
+   "id": "palas-of-bengal-p0101",
+   "classes": [
+    "plates_maps",
+    "diacritics_ligatures"
+   ],
+   "why": "Plate of inscription rubbings with IAST captions.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/palas-of-bengal.originals.pdf",
+    "pdf_sha256": "1f1fb550222e61521e2de3820b498d44dbf6d94bc234071682e0e2e36736f225",
+    "page": 101,
+    "page_count": 126,
+    "image": "scans/palas-of-bengal-p0101.jpg",
+    "image_sha256": "1dcd20ebedbd5558cc1054c0dc7960b023e6c6a23e5de904dadc2ed606d26d9c"
+   },
+   "reference": "references/palas-of-bengal-p0101.json"
+  },
+  {
+   "id": "truth-about-indian-opium-p0011",
+   "classes": [
+    "statistical_tables"
+   ],
+   "why": "Ruled statistical table with fractions in prose.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/truth-about-indian-opium.originals.pdf",
+    "pdf_sha256": "ff341fa9075fd527ff474491b2cf8278aaaa4c7ce6058ee726112b766894cba0",
+    "page": 11,
+    "page_count": 50,
+    "image": "scans/truth-about-indian-opium-p0011.jpg",
+    "image_sha256": "37b0f5d26e8f2a833440d3aeefeed8537861ebafdcf6de5bd8e006a67c5da1d8"
+   },
+   "reference": "references/truth-about-indian-opium-p0011.json"
+  },
+  {
+   "id": "truth-about-indian-opium-p0015",
+   "classes": [
+    "statistical_tables"
+   ],
+   "why": "Statistical table.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/truth-about-indian-opium.originals.pdf",
+    "pdf_sha256": "ff341fa9075fd527ff474491b2cf8278aaaa4c7ce6058ee726112b766894cba0",
+    "page": 15,
+    "page_count": 50,
+    "image": "scans/truth-about-indian-opium-p0015.jpg",
+    "image_sha256": "e82b9f4b2b78faa6161d61690b89f05c7c30a24d77fc3a42a9c37ecf449d25ac"
+   },
+   "reference": "references/truth-about-indian-opium-p0015.json"
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0183",
+   "classes": [
+    "statistical_tables"
+   ],
+   "why": "Largest table in the corpus.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/from-akbar-to-aurangzeb.originals.pdf",
+    "pdf_sha256": "149a0b7ebcc7cbf7fe13519ebdad25e810b5354f1673a00376e0c8621f6283eb",
+    "page": 183,
+    "page_count": 394,
+    "image": "scans/from-akbar-to-aurangzeb-p0183.jpg",
+    "image_sha256": "20ef427b0d9b16946f53e63575246adcfb7f530a6e97966bc6319da0fa5058e0"
+   },
+   "reference": "references/from-akbar-to-aurangzeb-p0183.json"
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0148",
+   "classes": [
+    "statistical_tables"
+   ],
+   "why": "Statistical table.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/from-akbar-to-aurangzeb.originals.pdf",
+    "pdf_sha256": "149a0b7ebcc7cbf7fe13519ebdad25e810b5354f1673a00376e0c8621f6283eb",
+    "page": 148,
+    "page_count": 394,
+    "image": "scans/from-akbar-to-aurangzeb-p0148.jpg",
+    "image_sha256": "7370a361fe171814aa275d1c5b8ece6894d3b38394938a2b5dfeda1bf99e01c3"
+   },
+   "reference": "references/from-akbar-to-aurangzeb-p0148.json"
+  },
+  {
+   "id": "periplus-erythraean-sea-p0120",
+   "classes": [
+    "statistical_tables",
+    "diacritics_ligatures"
+   ],
+   "why": "Table with transliterated names.",
+   "scan": {
+    "plane": "sources",
+    "pdf": "sources/periplus-erythraean-sea.originals.pdf",
+    "pdf_sha256": "30d94d1f2e1cbed342d15ae88900810dbedc3612515da2283a142a7badb4aeac",
+    "page": 120,
+    "page_count": 342,
+    "image": "scans/periplus-erythraean-sea-p0120.jpg",
+    "image_sha256": "a99ec1251e7efd1f4f40493f76f1d1e9def73b82325defd8505278e6a764b210"
+   },
+   "reference": "references/periplus-erythraean-sea-p0120.json"
+  },
+  {
+   "id": "donor-kashmiri-proverbs-p0013",
+   "classes": [
+    "diacritics_ligatures"
+   ],
+   "why": "Dot-below in 'kranḍ'; gemini-3.8 and deepseek folded it to 'krand' (old seed + hostile matrix).",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/dictionary of kashmiri proverbs.pdf",
+    "pdf_sha256": "8ffbe56047d57d2efaa636034c1202a7b898fcd185bf4a49d407e676b4b72abc",
+    "page": 13,
+    "page_count": 280,
+    "image": "scans/donor-kashmiri-proverbs-p0013.jpg",
+    "image_sha256": "63cab81b7f93effd8e8c785b684b5ce3182d6e4ac250d1f5e5918b450a7e8266"
+   },
+   "reference": "references/donor-kashmiri-proverbs-p0013.json"
+  },
+  {
+   "id": "donor-elphinstone-i-p0012",
+   "classes": [
+    "diacritics_ligatures",
+    "dense_small_type"
+   ],
+   "why": "Contents with acutes (Zemíndárs, Puránas); a preview model dropped every acute.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/historyindia01elph.pdf",
+    "pdf_sha256": "526ba215057f372a0482dc5b87b939baed6d965e0a69ce8380e303ff944f5d6f",
+    "page": 12,
+    "page_count": 652,
+    "image": "scans/donor-elphinstone-i-p0012.jpg",
+    "image_sha256": "7c841b5330559f0676d66ff6de0985e9af6d6c02383844cfdb8476d949745518"
+   },
+   "reference": "references/donor-elphinstone-i-p0012.json"
+  },
+  {
+   "id": "donor-elphinstone-i-p0060",
+   "classes": [
+    "diacritics_ligatures",
+    "footnotes",
+    "margin_headings"
+   ],
+   "why": "'Súdra' (not Sūdra), 8 letter footnotes, margin labels.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/historyindia01elph.pdf",
+    "pdf_sha256": "526ba215057f372a0482dc5b87b939baed6d965e0a69ce8380e303ff944f5d6f",
+    "page": 60,
+    "page_count": 652,
+    "image": "scans/donor-elphinstone-i-p0060.jpg",
+    "image_sha256": "38b600e092671399e91dead3bcf2c8d161153d4b147fd237234286430b15adf0"
+   },
+   "reference": "references/donor-elphinstone-i-p0060.json"
+  },
+  {
+   "id": "donor-elphinstone-i-p0430",
+   "classes": [
+    "footnotes"
+   ],
+   "why": "Symbol footnotes * † ‡ § ‖ in order; the year 1297 is not a marker.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/historyindia01elph.pdf",
+    "pdf_sha256": "526ba215057f372a0482dc5b87b939baed6d965e0a69ce8380e303ff944f5d6f",
+    "page": 430,
+    "page_count": 652,
+    "image": "scans/donor-elphinstone-i-p0430.jpg",
+    "image_sha256": "33e1df70e02126f29464251c984879fc3a33832cdcca7229f9dff8a490930939"
+   },
+   "reference": "references/donor-elphinstone-i-p0430.json"
+  },
+  {
+   "id": "donor-ferishta-dekkan-p0040",
+   "classes": [
+    "diacritics_ligatures"
+   ],
+   "why": "Long s (ſ) must be kept.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/Ferishta's History of Dekkan.pdf",
+    "pdf_sha256": "2a8a69156ff313580eaacb877d01bbaeb5d6322d968ca40bc534ee65efba2ebd",
+    "page": 40,
+    "page_count": 434,
+    "image": "scans/donor-ferishta-dekkan-p0040.jpg",
+    "image_sha256": "7170a04b04547a447df401b6b74ce3529691832bb30bb4e7f8ef98b2f7041d43"
+   },
+   "reference": "references/donor-ferishta-dekkan-p0040.json"
+  },
+  {
+   "id": "donor-derozio-poems-p0084",
+   "classes": [
+    "diacritics_ligatures"
+   ],
+   "why": "Ligature Æ in THERMOPYLÆ; verse lines.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/Poems-Of-Henry-Louis-Vivian-Derozio_text.pdf",
+    "pdf_sha256": "4d22b4fc62aa5e7c2957f8c1660644d56201dd2d9a732a7cebe068d91491f48f",
+    "page": 84,
+    "page_count": 290,
+    "image": "scans/donor-derozio-poems-p0084.jpg",
+    "image_sha256": "717acdb3cd3594eabf207f45025b8da9e9e39e323fd640a51263340878708730"
+   },
+   "reference": "references/donor-derozio-poems-p0084.json"
+  },
+  {
+   "id": "donor-weber-literature-p0018",
+   "classes": [
+    "diacritics_ligatures",
+    "dense_small_type"
+   ],
+   "why": "Dense contents with acute-style IAST (Bráhmaṇa, Śáñkháyana as printed).",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/history of Indian literature.pdf",
+    "pdf_sha256": "f990571d0365bbb25459c5f07013d563cd4f4700106d1a3cca68469489f8a5ce",
+    "page": 18,
+    "page_count": 392,
+    "image": "scans/donor-weber-literature-p0018.jpg",
+    "image_sha256": "3c980a8855e5cb9371d38b86df996120caf479ec62ba45a6730968d1984ffbb8"
+   },
+   "reference": "references/donor-weber-literature-p0018.json"
+  },
+  {
+   "id": "donor-alberuni-ii-p0125",
+   "classes": [
+    "margin_headings",
+    "diacritics_ligatures"
+   ],
+   "why": "Margin citations must stay separate from body; 'Tvashtṛi'.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/Alberuni's India 2.pdf",
+    "pdf_sha256": "d0b8d0bcca568a57434802033c29f3ee91e6df85856d4754f28097ccb87674ed",
+    "page": 125,
+    "page_count": 444,
+    "image": "scans/donor-alberuni-ii-p0125.jpg",
+    "image_sha256": "5028853d9532bd62da211819db21f92c8262ce7514bede746a5621fd0ce27644"
+   },
+   "reference": "references/donor-alberuni-ii-p0125.json"
+  },
+  {
+   "id": "donor-alberuni-ii-p0225",
+   "classes": [
+    "statistical_tables",
+    "diacritics_ligatures"
+   ],
+   "why": "Sideways table with 120-cell ground truth in the old repo.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/Alberuni's India 2.pdf",
+    "pdf_sha256": "d0b8d0bcca568a57434802033c29f3ee91e6df85856d4754f28097ccb87674ed",
+    "page": 225,
+    "page_count": 444,
+    "image": "scans/donor-alberuni-ii-p0225.jpg",
+    "image_sha256": "26822e2586791d2ab04befab253e4635c1d9d2d4b506f1532749fcfb752c1df0"
+   },
+   "reference": "references/donor-alberuni-ii-p0225.json"
+  },
+  {
+   "id": "donor-alberuni-ii-p0435",
+   "classes": [
+    "dense_small_type",
+    "diacritics_ligatures"
+   ],
+   "why": "Dense index; 'Viviṁśa' never recovered.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/Alberuni's India 2.pdf",
+    "pdf_sha256": "d0b8d0bcca568a57434802033c29f3ee91e6df85856d4754f28097ccb87674ed",
+    "page": 435,
+    "page_count": 444,
+    "image": "scans/donor-alberuni-ii-p0435.jpg",
+    "image_sha256": "55bd0d08f59dbad369e925a0ba663d91bcc30883230f1ea1320b0b13a1cd6f62"
+   },
+   "reference": "references/donor-alberuni-ii-p0435.json"
+  },
+  {
+   "id": "donor-behar-proverbs-p0164",
+   "classes": [
+    "indic_or_arabic_script"
+   ],
+   "why": "Devanagari proverbs; the hard word is नहोँ (o-matra + chandrabindu), which the old glyph seed itself had wrong.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/Behar proverbs_.pdf",
+    "pdf_sha256": "4f04d0701123d2f68acd2bf03d3ee46cc4edec3b7b9ec75ab676c9965936576d",
+    "page": 164,
+    "page_count": 324,
+    "image": "scans/donor-behar-proverbs-p0164.jpg",
+    "image_sha256": "f1ed06f71cfa789f3c94040e0ada27d7a316392f7511765def6860dd18847f09"
+   },
+   "reference": "references/donor-behar-proverbs-p0164.json"
+  },
+  {
+   "id": "donor-behar-proverbs-p0307",
+   "classes": [
+    "indic_or_arabic_script",
+    "dense_small_type"
+   ],
+   "why": "Two-column Devanagari + transliteration verbal index.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/Behar proverbs_.pdf",
+    "pdf_sha256": "4f04d0701123d2f68acd2bf03d3ee46cc4edec3b7b9ec75ab676c9965936576d",
+    "page": 307,
+    "page_count": 324,
+    "image": "scans/donor-behar-proverbs-p0307.jpg",
+    "image_sha256": "e03500b06ad46d90b463b9d976c9d3a48553273f0be472a89c4d5c8db5b410c1"
+   },
+   "reference": "references/donor-behar-proverbs-p0307.json"
+  },
+  {
+   "id": "donor-elliot-v-p0305",
+   "classes": [
+    "indic_or_arabic_script",
+    "diacritics_ligatures",
+    "footnotes"
+   ],
+   "why": "Persian گجرانی / کلکرانی (keheh/yeh), acutes, footnotes.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/cu31924073036752.pdf",
+    "pdf_sha256": "4c0384fa7d4d2fc5a5820e3efcfc7ab620c9c1b582c88d7b40212d1eeb84a6d9",
+    "page": 305,
+    "page_count": 594,
+    "image": "scans/donor-elliot-v-p0305.jpg",
+    "image_sha256": "420b42a51556dc145d27722f7bfaf5388ffe40c00ac3dd430f1504673bf71c57"
+   },
+   "reference": "references/donor-elliot-v-p0305.json"
+  },
+  {
+   "id": "donor-elliot-i-p0066",
+   "classes": [
+    "indic_or_arabic_script",
+    "footnotes"
+   ],
+   "why": "Undotted Arabic in notes must stay undotted.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/historyofindiaas01elli.pdf",
+    "pdf_sha256": "262c517677d2ff4f80ce511f3f7bc3d6d8d00bb7428f379e8d46116cff4faf22",
+    "page": 66,
+    "page_count": 606,
+    "image": "scans/donor-elliot-i-p0066.jpg",
+    "image_sha256": "e34b4a780ad60674bafdd9b59798165c874ab1ade6f0db8f0dd60f962c881fb1"
+   },
+   "reference": "references/donor-elliot-i-p0066.json"
+  },
+  {
+   "id": "donor-rukaat-alamgiri-p0020",
+   "classes": [
+    "footnotes"
+   ],
+   "why": "Raised numerals link to notes labelled '3.'",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/rukaatialamgirio00aurarich.pdf",
+    "pdf_sha256": "2d117a67ba0b77bdd027895a64f82298094b4880f95da77799dbed050c824145",
+    "page": 20,
+    "page_count": 200,
+    "image": "scans/donor-rukaat-alamgiri-p0020.jpg",
+    "image_sha256": "7512cd9c6074c00b875958b6555fb66a97cfccf7a35af84d5ebc84a0838951f3"
+   },
+   "reference": "references/donor-rukaat-alamgiri-p0020.json"
+  },
+  {
+   "id": "donor-rukaat-alamgiri-p0041",
+   "classes": [
+    "footnotes",
+    "diacritics_ligatures"
+   ],
+   "why": "Numbering restarts per letter; a carried-over note must stay unlinked.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/rukaatialamgirio00aurarich.pdf",
+    "pdf_sha256": "2d117a67ba0b77bdd027895a64f82298094b4880f95da77799dbed050c824145",
+    "page": 41,
+    "page_count": 200,
+    "image": "scans/donor-rukaat-alamgiri-p0041.jpg",
+    "image_sha256": "684006d510c8e01a850b255530360b8ec2dfa78ad4ce5dc96bbbc957d2dceeb1"
+   },
+   "reference": "references/donor-rukaat-alamgiri-p0041.json"
+  },
+  {
+   "id": "donor-watters-yuan-chwang-p0015",
+   "classes": [
+    "footnotes",
+    "indic_or_arabic_script"
+   ],
+   "why": "Three side-by-side notes; Han characters.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/cu31924071132769.pdf",
+    "pdf_sha256": "91702898d62e0e40f03131b497cb9d5e0752b28ef5aab295ff6df83241d897f6",
+    "page": 15,
+    "page_count": 428,
+    "image": "scans/donor-watters-yuan-chwang-p0015.jpg",
+    "image_sha256": "36201422cd312165e3a58cc4192917916d3b00f2a8ea1d055491d6ced75f465d"
+   },
+   "reference": "references/donor-watters-yuan-chwang-p0015.json"
+  },
+  {
+   "id": "donor-naoroji-poverty-p0501",
+   "classes": [
+    "statistical_tables"
+   ],
+   "why": "Rotated 196-cell table with ground truth in this repo.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/naoroji_poverty_1901_uoft.pdf",
+    "pdf_sha256": "740fe2375e0ffcd1de866d75f050bb25985a9f9a6a53010b96385557a9a3604e",
+    "page": 501,
+    "page_count": 700,
+    "image": "scans/donor-naoroji-poverty-p0501.jpg",
+    "image_sha256": "29234c104c5d2f57ec5f6517ace71c65c84361b5ba6bbf097e4d041f1f9bf2f6"
+   },
+   "reference": "references/donor-naoroji-poverty-p0501.json"
+  },
+  {
+   "id": "donor-dutt-famines-p0314",
+   "classes": [
+    "statistical_tables",
+    "footnotes"
+   ],
+   "why": "Contested 3/8 digits: old repo adjudicated 1,88,175, but column arithmetic supports 1,83,175 (see reference notes).",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/famines_and_land_assessments_dutt_1900.pdf",
+    "pdf_sha256": "fc0d694bb220da1fdcf135bd13bfe6faa37307489639bbf8c503ee7a63b32433",
+    "page": 314,
+    "page_count": 352,
+    "image": "scans/donor-dutt-famines-p0314.jpg",
+    "image_sha256": "8960a82a55181e8e3e7cc9b0af0f6f1aa51bedf393c8be26525a741f8061b0c4"
+   },
+   "reference": "references/donor-dutt-famines-p0314.json"
+  },
+  {
+   "id": "donor-pirie-kashmir-p0010",
+   "classes": [
+    "plates_maps"
+   ],
+   "why": "Sideways colour plate 'GATE OF CHUNGIZ SERAI' (caption cut by page edge); dropped or called noise by earlier routes.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/kashmirlandofstr00piririch.pdf",
+    "pdf_sha256": "2c8f94848f2668850ce631ea3c13ebbd90d3e060f964b60f4777c7bacd14aabe",
+    "page": 10,
+    "page_count": 284,
+    "image": "scans/donor-pirie-kashmir-p0010.jpg",
+    "image_sha256": "cee932fee1bdfc2b228ae43e41d934c9aae35f241f5a14d31c8b33317bef7be6"
+   },
+   "reference": "references/donor-pirie-kashmir-p0010.json"
+  },
+  {
+   "id": "donor-buchanan-madras-p0021",
+   "classes": [
+    "plates_maps"
+   ],
+   "why": "Map plate.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/journeyfrommadra01hami_2.pdf",
+    "pdf_sha256": "4fdb7ed68e6cf4cd4ee988374eaf73f676556b690751a7840d17f732236135db",
+    "page": 21,
+    "page_count": 476,
+    "image": "scans/donor-buchanan-madras-p0021.jpg",
+    "image_sha256": "f84685f2f0dc715f59387c06f2955476852de8f17a5054ad0bc0fe6a83191196"
+   },
+   "reference": "references/donor-buchanan-madras-p0021.json"
+  },
+  {
+   "id": "donor-rockhill-buddha-p0077",
+   "classes": [
+    "diacritics_ligatures"
+   ],
+   "why": "Trap: Tibetan transliteration with no marks; models insert ṅ or a barred Ł.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/thelifeofbuddha00rockuoft.pdf",
+    "pdf_sha256": "07df551ec30ce5f9c60b700e2c4d350a49a6e9740673672f760147c3f04eeeed",
+    "page": 77,
+    "page_count": 318,
+    "image": "scans/donor-rockhill-buddha-p0077.jpg",
+    "image_sha256": "3b488d1b7355168c29d6b03d888ffdad7f264a73510eaf78289ab9839fe07ddc"
+   },
+   "reference": "references/donor-rockhill-buddha-p0077.json"
+  },
+  {
+   "id": "donor-buchanan-madras-p0243",
+   "classes": [
+    "diacritics_ligatures"
+   ],
+   "why": "'Agulasunti'; every Pro attempt wrote 'Agalasunti'.",
+   "scan": {
+    "plane": "donor_akshara_rebuild",
+    "pdf": "input/journeyfrommadra01hami_2.pdf",
+    "pdf_sha256": "4fdb7ed68e6cf4cd4ee988374eaf73f676556b690751a7840d17f732236135db",
+    "page": 243,
+    "page_count": 476,
+    "image": "scans/donor-buchanan-madras-p0243.jpg",
+    "image_sha256": "e64a09eb5552a8837ea40759c41448cb63b49508e2bbb00391d848c82b44fff8"
+   },
+   "reference": "references/donor-buchanan-madras-p0243.json"
+  }
+ ]
+}

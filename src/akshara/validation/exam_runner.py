@@ -1,0 +1,57 @@
+"""Doing side of the exam: read stored files, write the scorecard, compare with the baseline."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from akshara.core.atomic import atomic_write_json
+from akshara.core.paths import RepoPaths
+from akshara.validation.exam import METRICS, find_regressions, score_candidate
+
+
+def exam_paths(repo: RepoPaths, candidate: str) -> tuple[Path, Path, Path]:
+    exam_dir = repo.root / "benchmarks" / "exam"
+    return exam_dir, exam_dir / "scorecards" / f"{candidate}.json", exam_dir / "baselines" / f"{candidate}.json"
+
+
+def format_scorecard(card: dict) -> str:
+    lines = [
+        f"Exam scorecard for {card['candidate']}: {card['pages_scored']} of {card['pages_total']} pages scored "
+        f"(references: {card['reference_status_counts']})",
+        "Error rates, lower is better ('-' = nothing of that kind on these pages):",
+    ]
+    short = {m: m.replace("_error_rate", "").replace("character", "char") for m in METRICS}
+    lines.append(f"{'class':24} {'pages':>7} " + " ".join(f"{short[m]:>12}" for m in METRICS))
+    for cls, row in card["by_class"].items():
+        cells = []
+        for m in METRICS:
+            r = row["metrics"][m]["rate"]
+            cells.append(f"{'-' if r is None else f'{r:.4f}':>12}")
+        lines.append(f"{cls:24} {row['pages_scored']:>3}/{row['pages_in_exam']:<3} " + " ".join(cells))
+    if card["pages_without_output"]:
+        lines.append(f"No stored output yet for {len(card['pages_without_output'])} page(s): {', '.join(card['pages_without_output'])}")
+    return "\n".join(lines)
+
+
+def run_exam_command(repo: RepoPaths, candidate: str, *, check: bool, write_baseline: bool) -> int:
+    exam_dir, card_path, base_path = exam_paths(repo, candidate)
+    card = score_candidate(exam_dir, candidate)
+    atomic_write_json(card_path, card)
+    print(format_scorecard(card))
+    print(f"Scorecard written to {card_path.relative_to(repo.root)}")
+    if write_baseline:
+        atomic_write_json(base_path, card)
+        print(f"Baseline written to {base_path.relative_to(repo.root)}")
+        return 0
+    if check:
+        if not base_path.is_file():
+            print(f"No baseline at {base_path.relative_to(repo.root)}; run with --write-baseline first.")
+            return 1
+        problems = find_regressions(card, json.loads(base_path.read_text(encoding="utf-8")))
+        for p in problems:
+            print(f"WORSE: {p}")
+        if problems:
+            return 1
+        print("Exam guard: no class is worse than the baseline.")
+    return 0

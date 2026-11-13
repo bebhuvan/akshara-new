@@ -1,0 +1,67 @@
+{
+ "id": "donor-rukaat-alamgiri-p0041",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "none",
+ "notes": [
+  "Transcribed from scan (no draft); read at 6x. Scan is clean but has show-through speckle; specks were ignored.",
+  "Two letters' notes share the foot: notes 3 and 4 belong to the previous letter (XXII; marker 4 is at 'Kūrá' on this page, marker 3 is on p. 28), then notes 1-4 belong to LETTER XXIII. Note numbering restarts; each note kept as its own footnote block in printed order. The first note 3 starts with its own printed label, so it is a full note (note_label '3', no continues flag); its callout is on the previous page, so it must stay unlinked on this page.",
+  "Marker 5 ('patelships ’.5') has no note on this page; its note must be on p. 30.",
+  "Footnote labels are printed full size with a stop ('3.', '1.'), so they are kept as plain text, not <sup>; callouts in the body are raised and encoded <sup>.",
+  "Note 1 contains three printed paragraphs (Bernier quotation, Mir-At-i-Alam quotation, Khafi Khan sentence); kept in one footnote block with line breaks because they belong to one note.",
+  "Diacritics as printed: Miyán (body) but Miyan (note 3), Kūrá, Naváh, Ahmedábád, Kūtbūdin; old-style figures 1704, 1664, 1410 transcribed as digits.",
+  "The short decorative rule above '1704. LETTER XXIII.' and the footnote separator rule are not transcribed.",
+  "The embedded text layer's '* patelships \\B', 'to< the king', 'b,y' are OCR noise and were not used."
+ ],
+ "blocks": [
+  {
+   "type": "folio",
+   "text": "29"
+  },
+  {
+   "type": "body",
+   "text": "see increase in your happiness ”. Immediately these words\nof the Miyán reminded me of the complaints of the inhabi-\ntants of Chakleh Kūrá,<sup>4</sup> and so involuntarily I wrote this\nletter to you. May you be happy.",
+   "continues_from_prev": true
+  },
+  {
+   "type": "heading",
+   "heading_level": 2,
+   "text": "1704. LETTER XXIII.<sup>1</sup>"
+  },
+  {
+   "type": "body",
+   "text": "Exalted son, the artillery and palace superintendent<sup>2</sup>\nhas been appointed (by you) the police officer of Naváh<sup>3</sup> of\nAhmedábád.<sup>4</sup> He appoints his vulture-like (<i>i.e.</i> bribe-receiv-\ning) relatives and friends to ‘ patelships ’.<sup>5</sup> The complainants\nagainst the power of the above-mentioned superintendent\ndo not get admittance into your court. Robbers and vaga-",
+   "continues_to_next": true
+  },
+  {
+   "type": "footnote",
+   "note_label": "3",
+   "text": "3. Aurungzebe seems to have approved of and acted according to the\nadvice given by the Miyan."
+  },
+  {
+   "type": "footnote",
+   "note_label": "4",
+   "text": "4. Cf. Let. XIV."
+  },
+  {
+   "type": "footnote",
+   "note_label": "1",
+   "text": "1. This letter is a further evidence of Aurungzebe’s sense of justice to-\nwards his subjects and his care for their welfare. “ On another day of the\nweek he (Aurungzebe) devotes two hours to hear in private the petitions of\nten persons, selected from the lower orders, and presented to the king by a\ngood and rich old man. Nor does he fail to attend the justice chamber,\ncalled ‘ adalat khaneh ’, on another day of the week, attended by the two\nprincipal cadis, or chief justices. It is evident, therefore, that barbarous as\nwe are apt to consider the sovereigns of Asia, they are not always unmindful\nof the justice that is due to their subjects ”. Bernier.\n“ He (Aurungzebe) appears two or three times everyday in his court of\naudience with a pleasing countenance and mild look, to dispense justice to\ncomplainants who come in numbers without any hindrance, and as he listens\nthem with great attention, they make their representations without any fear\nor hesitation, and obtain redress from his impartiality ”. (Mir-At-i-Alam).\nKhafi Khan says that Aurungzebe was a very just king."
+  },
+  {
+   "type": "footnote",
+   "note_label": "2",
+   "text": "2. <i>I.e.</i> Aman Allah Beg. Cf. Let. XXXVII."
+  },
+  {
+   "type": "footnote",
+   "note_label": "3",
+   "text": "3. Possibly it might be Navanagar, a town in Kathiawar, annexed to\nGujarat by Kūtbūdin, viceroy of Gujarat, and named Islamabad, 1664."
+  },
+  {
+   "type": "footnote",
+   "note_label": "4",
+   "text": "4. A district and large town in Gujarat. This city stands on the\nSabarmati and was founded in 1410 by Ahmed Shah I of Gujarat. It was the\ncapital of the Mohemadan kings of Gujarat. Afterwards it became the seat\nof the Mogul governors of Gujarat. Now it is a centre of many industries,\nesp., cotton."
+  }
+ ]
+}

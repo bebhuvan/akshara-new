@@ -1,0 +1,53 @@
+{
+ "id": "donor-alberuni-ii-p0125",
+ "status": "adjudicated",
+ "draft_source": "none",
+ "notes": [
+  "transcribed from scan (no draft); text layer used only as a starting point (it reads 'Tvashtri', 'Tf', 'Ifa man' and garbles the margin notes)",
+  "Tvashṭṛi: dot below both t and r confirmed at 9x",
+  "margin citations 'Chap. iii.\\nv. 6.' (beside 'If the sun is eclipsed') and 'Ibid. v. 4, 5.' (beside the second quotation's first line) kept as separate margin_note blocks, each placed before the paragraph it stands beside",
+  "opening quotes are printed “ followed by a thin space (“ If); kept the space. 'passage :' has a space before the colon; '(V. 24):' does not",
+  "b3 starts mid-quotation ('and there will be...'): continues_from_prev",
+  "'north' in the second quotation has a damaged r; read as north"
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "<i>CHAPTER LX.</i>"
+  },
+  {
+   "type": "folio",
+   "text": "117"
+  },
+  {
+   "type": "body",
+   "continues_from_prev": true,
+   "text": "and there will be much hunger and killing.” If in\nthis passage the translator has not made a blunder,\nwe can only say that this description applies to each\n<i>parvan</i> preceding such a one in which there occurs an\neclipse."
+  },
+  {
+   "type": "margin_note",
+   "text": "Chap. iii.\nv. 6."
+  },
+  {
+   "type": "body",
+   "text": "Stranger still is the following remark of his (V. 24):\n“ If an eclipse occurs earlier than has been calculated,\nthere is little rain and the sword is drawn. If it\noccurs later than has been calculated, there will be\npestilence, and death, and destruction in the corn, the\nfruit, and flowers. (V. 25.) This is part of what I have\nfound in the books of the ancients and transferred to\nthis place. If a man properly knows how to calculate,\nit will not happen to him in his calculations that an\neclipse falls too early or too late. If the sun is eclipsed\nand darkened outside a <i>parvan</i>, you must know that an\nangel called Tvashṭṛi has eclipsed him.”"
+  },
+  {
+   "type": "margin_note",
+   "text": "Ibid. v. 4, 5."
+  },
+  {
+   "type": "body",
+   "text": "Similar to this is what he says in another passage :\n“ If the turning to the north takes place before the sun\nenters the sign Capricornus, the south and the west\nwill be ruined. If the turning to the south takes place\nbefore the sun enters Cancer, the east and the north\nwill be ruined. If the turning coincides with the sun’s\nentering the first degrees of these two signs, or takes\nplace after it, happiness will be common to all four\nsides, and bliss in them will increase.”"
+  },
+  {
+   "type": "body",
+   "text": "Such sentences, understood as they seem intended\nto be understood, sound like the ravings of a madman,\nbut perhaps there is an esoteric meaning concealed\nbehind them which we do not know."
+  },
+  {
+   "type": "body",
+   "text": "After this we must continue to speak of the <i>domini\ntemporum</i>, for these two are of a cyclical nature, adding\nsuch materials as are related to them."
+  }
+ ],
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+}

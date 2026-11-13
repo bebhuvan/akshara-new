@@ -1,0 +1,72 @@
+{
+ "id": "palas-of-bengal-p0041",
+ "status": "adjudicated",
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "draft_source": "gemini-3.8-flash output, normalized",
+ "notes": [
+  "margin: 'Invasion of' + 'Rājendra Coḷa I.' merged into one side-head 'Invasion of\\nRājendra Cola I.' (one heading split around body lines); Coḷa -> Cola (no dot in the side-head)",
+  "margin: 'Conquest of Oḍra' -> 'Conquest of Odra' (no dot printed); 'Daṇḍabhukti' -> 'Daṇḍabukti' (side-head prints no h)",
+  "b1: Gaṅgegoṇḍa -> Gaṅgegoṇḍā; “Gaṅgā-vijayi” -> “Gangā-vijayī” (plain n, long ī); Oḍḍa-viṣaya: hyphen and Oḍḍa roman, only viṣaya italic",
+  "b1: 'the Oḍra Viṣaya' -> 'the Odra Viṣaya' (no dot under d in body here); Mahāmahopādhyāya -> Mahāmahopādhvāya and Śāstrī -> Śastrī (print typos kept)",
+  "b2: Karṇa-Keśari -> Karṇa-Keśarī; Takkaṇa-Lāḍam -> Takkaṇa-Ḷāḍam (first, roman) and Dakṣiṇa Lāṭa -> Dakṣiṇa Ḷāṭa (L with dot below printed); italic Takkana-Lāḍam and later roman Takkana-Ḷāḍam: n has no dot below",
+  "b2: “Ilaḍa” quote: closing (Berar)”. kept as printed",
+  "fn4: 'Epigraphy.Madras' -> 'Epigraphy<unclear>,</unclear> Madras': a displaced low mark between the words, most likely a broken comma",
+  "fn1/fn2 are printed side by side on one line; kept in numeric order"
+ ],
+ "blocks": [
+  {
+   "type": "running_header",
+   "text": "THE PĀLAS OF BENGAL."
+  },
+  {
+   "type": "folio",
+   "text": "71"
+  },
+  {
+   "type": "margin_note",
+   "text": "Invasion of\nRājendra Cola I."
+  },
+  {
+   "type": "margin_note",
+   "text": "Conquest of Odra and\nKośala."
+  },
+  {
+   "type": "margin_note",
+   "text": "Daṇḍabukti and\nSouthern Rāḍhā."
+  },
+  {
+   "type": "body",
+   "continues_from_prev": true,
+   "text": "and Karṇadeva and the invasion of the Coḷa king Rājendra Coḷa I. The invasion of\nthe Coḷa king took place before the 13th year of that prince,\ni.e. before 1025 <sc>a.d.</sc> Rājendra Coḷa earned the <i>viruda</i> of\n“<i>Gaṅgegoṇḍā</i>” or “Gangā-vijayī” by pushing as far North as the Ganges during this\nraid. The Tirumalai Rock inscription of the great conqueror\nrecords the Northern Campaign in detail. It is said that\nthe king seized the “Oḍḍa-<i>viṣaya</i>” which was difficult to approach. This is clearly\nthe Odra <i>Viṣaya</i> of the copper-plate inscriptions of Orissa.\nThen he entered “Koṣalaināḍu,” i.e. the Kośala of the in-\nscriptions of the Soma-vaṁśī kings of Orissa.<sup>1</sup> Next in\norder comes the subjugation of Daṇḍabhukti. The province\nhas been identified by Mahāmahopādhvāya Hara Prasāda\nŚastrī with the modern province of Bihar, because the\nancient name of the town of Bihar was called Otantapuri by the Tibetans and\nAdwand Bihār by the Muhammadans. But this identification is scarcely tenable."
+  },
+  {
+   "type": "margin_note",
+   "text": "Uddandapura,"
+  },
+  {
+   "type": "body",
+   "continues_to_next": true,
+   "text": "The place is mentioned in the <i>Rāmacarita</i> of Sandhyā-\nkaranandi where a person named Jayasiṁha is said to\nhave been its ruler and is said to have aided Rāmapāla in his wars in Northern\nBengal. This man is said to have defeated Karṇa-Keśarī, the king of Orissa.<sup>2</sup>\nMost probably Daṇḍabhukti was the march-land between Orissa and Bengal, corres-\nponding to the modern British districts of Midnapur and Balasore, and the man\nhad defeated the king of Orissa in one of his expeditions against Bengal. It is\nmore probable for a king of the march-lands to come into conflict with the king\nof Orissa than for the ruler of Magadha. Moreover the order in which the names\nof the countries are mentioned prevents us from supposing that Bihar is the\ncountry mentioned as we shall see later on. From Daṇḍabhukti the king passed\non to Bengal, attacking and occupying the province of “Takkaṇa-Ḷāḍam.” This\nname has been taken to be the equivalent of “Dakṣiṇa Ḷāṭa” by the late Dr.\nKielhorn, which is the ancient name of Southern Gujarat.<sup>3</sup> But Messrs. Hultzsch\nand Venkayya take it to mean “Dakṣiṇa Virāṭa” or Southern Berar.<sup>4</sup> Mr. Ven-\nkayya is a great authority on Tamil, and he supposes that “the Tamil term\n“<i>Ilaḍa</i>” does not correspond to Sanskrit <i>Lāṭa</i> (Gujarat) but to <i>Virāṭa</i> (Berar)”.\nBut nowhere did it strike the learned scholars that the order in which the countries\nare mentioned, prevents us from supposing that either Berar or Gujarat is men-\ntioned. In fact the country mentioned is Southern Rāḍhā. Mr. Venkayya will\nfind, on re-considering the question, that <i>Dakṣiṇa-Rāḍhā</i> is a better equivalent for\nTamil <i>Takkana-Lāḍam</i> than <i>Dakṣiṇa-Virāṭa</i>. Immediately after “Takkana-Ḷāḍam”\nwe have the mention of <i>Vaṅgāla-deśa</i>, which all authorities agree as being equal\nto Vaṅga or Eastern Bengal. No sane man would turn from Orissa to conquer\nSouthern Gujarat or Berar and then return to the East to conquer East Bengal,"
+  },
+  {
+   "type": "footnote",
+   "note_label": "1",
+   "text": "<sup>1</sup> Epi Ind., Vol. III, p. 323"
+  },
+  {
+   "type": "footnote",
+   "note_label": "2",
+   "text": "<sup>2</sup> Mem. A.S.B., Vol. III, p. 36."
+  },
+  {
+   "type": "footnote",
+   "note_label": "3",
+   "text": "<sup>3</sup> Epi. Ind., Vol. App. p. 120, No. 733, Vol. VIII, App. II, p. 22, No. 11."
+  },
+  {
+   "type": "footnote",
+   "note_label": "4",
+   "text": "<sup>4</sup> Ann. Rep. on Epigraphy<unclear>,</unclear> Madras, 1906-07, p. 87f."
+  }
+ ]
+}
