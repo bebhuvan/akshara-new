@@ -1,0 +1,186 @@
+{
+  "wire": {
+    "printed_folio": "106",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          44,
+          126,
+          58
+        ],
+        "text": "106"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          409,
+          46,
+          594,
+          59
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          77,
+          912,
+          130
+        ],
+        "text": "[L01] record can be cited as evidence, it cannot be said, on the basis of the verses in the\n[L02] Dān asāgara and the Adbhūtasāgara, that Vallālasena came to the throne in 1159 <sc>a.d.</sc>\n[L03] and wrote a book on Law ten years later. Only one inscription of this King has been",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          156,
+          142,
+          246,
+          156
+        ],
+        "text": "Inscription."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          134,
+          912,
+          420
+        ],
+        "text": "[L01] discovered up to date This is a copper-plate grant dis-\n[L02] covered in January, 1911, at Sītāhāṭi, near Kātwā, in the\n[L03] Burdwan District of Bengal. It records the grant of the village of Vāllahiṭṭa in the\n[L04] Uttara Rāḍhā <i>Maṇḍala</i> of the Varddhamāna <i>bhukti</i> to a Brāhmaṇa named Ovāsudeva-\n[L05] Śarmman as the <i>Dakṣiṇā</i> of the <i>Hemāśva-Mahādāna</i> (the gift of a golden horse), per-\n[L06] formed by the Queen Vilāsadevi, the King's mother, on the 16th Vaiśākha in the 11th\n[L07] year of his reign.<sup>1</sup> The Dūtaka of this grant was the King's minister of peace and\n[L08] war, <i>Hari-ghoṣa</i>, who is the only officer of Vallālasena whose name has come down to\n[L09] us. Vallālasena married Rāmadevī of the Calukya family and was succeeded by his\n[L10] son Lakṣmaṇasena. As the initial year of the Laksmanasena era is 1119-20 <sc>a.d.</sc>,\n[L11] so Lakṣmaṇasena must have ascended the throne in that year, consequently, Vallāla-\n[L12] sena cannot be taken to have reigned more than 12 or 13 years. He seems to have\n[L13] been a peaceably inclined, weak, old man, studious in his habits, and a patron of\n[L14] Brāhmanism. Both he and his father seem to have belonged to the Śaiva sect, as\n[L15] their inscriptions begin with an invocation to Śiva.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          138,
+          422,
+          912,
+          439
+        ],
+        "text": "[L01] Step by step, the Gāhaḍavāla Kings of Kanauj advanced towards the East.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          130,
+          453,
+          301,
+          480
+        ],
+        "text": "Gāhaḍavāla Conquest\nof Magadha."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          97,
+          440,
+          912,
+          570
+        ],
+        "text": "[L01] Govindacandra seems to have conquered the whole of Maga-\n[L02] dha in the earlier part of his reign (1114 = 54 <sc>a.d.</sc>). In 1127\n[L03] he was in a position to grant a village in the Patna Dis-\n[L04] trict to a Brāhmaṇa. An unpublished grant, a photograph of which has been kindly\n[L05] lent to me by Prof. Jadunath Sircar, M.A., of the Patna College, records the dona-\n[L06] tion of the village of Pādoli, together with the village of Guṇāve in the Maṇiari <i>Pattalā</i>,\n[L07] to a Brāhmaṇa of the Kāśyapa Gotra named Gaṇeśvara-Śarman, after bathing in the",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          94,
+          587,
+          310,
+          613
+        ],
+        "text": "The Patna Grant of Govinda-\ncandra, v.s. 1183."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          574,
+          912,
+          722
+        ],
+        "text": "[L01] Ganges at Kānyakubja, on Sunday, the 11th of the dark\n[L02] half of Jyaiṣṭha of the Vikrama year 1183 = 1127 <sc>a.d.</sc> I\n[L03] have been given to understand by Prof. Sircar that this new\n[L04] inscription will shortly be published in the Journal of the Asiatic Society of Bengal.\n[L05] The invasion of Magadha by the Gāhaḍavāla King seems to have led to hostilities\n[L06] between Govindacandra and Lakṣmaṇasena. In the Madanapāḍa Grant of Viśvarū-\n[L07] pasena and Edilpur Grant of Keśavasena, Lakṣmaṇasena is said to have erected\n[L08] pillars of victory at Benares (<i>Vārāṇasī</i>) and at Allahabad (<i>Triveṇī</i>).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          726,
+          912,
+          781
+        ],
+        "text": "[L01] <i>Belāyāṁ dakṣiṇavdher-mmūśala-dhara gadāpāṇi saṁvāsavedyāṁ Tīrotsaṅge triveṇ-</i>\n[L02] <i>yāh kamalabhava-makhārambha nirvvyājapute yen-occair-yajña-yūpaiḥ saha</i>\n[L03] <i>samara-jayastambhamālā nyadhāyi.</i> v.<sup>2</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          789,
+          912,
+          861
+        ],
+        "text": "[L01] The Maṇiari <i>Pattalā</i> mentioned in the copper-plate grant of Govindacandra men-\n[L02] tioned above has been identified with the modern Muner, a village of considerable\n[L03] importance in the Patna District, which was a well-known place in the 12th century.\n[L04] Bakhtiyar Khilji directed some of his expeditions against this town before the",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          278,
+          876,
+          729,
+          889
+        ],
+        "text": "<sup>1</sup> Vaṅgiya Sāhitya Pariṣat Patrikā, Vol. XVII, Pt. IV, pp. 237-38.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          280,
+          891,
+          642,
+          903
+        ],
+        "text": "<sup>2</sup> J.A.S.B., Vol. VII, p. 43, and Vol. 1896, Pt. I, p. 9.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9969,
+    "cached_input_tokens": 0,
+    "output_tokens": 2230,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01583925,
+    "latency_ms": 17639,
+    "timestamp": "2026-11-13T11:47:05.755785+00:00",
+    "response_hash": "b84b80433f589779dbc2d0c1881f9be6480df3a8f7135fdc299568174680d0cb"
+  }
+}

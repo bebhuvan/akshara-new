@@ -1,0 +1,270 @@
+{
+  "wire": {
+    "printed_folio": "102",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          38,
+          119,
+          53
+        ],
+        "text": "102"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          409,
+          39,
+          595,
+          53
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          89,
+          68,
+          915,
+          124
+        ],
+        "text": "[L01] Nothing is known about the extent of Kumārapāla's reign or the date of his\n[L02] death. But he does not appear to have reigned more than two or three years. He\n[L03] was succeeded by his infant son Gopāladeva (Gopāla III) III:—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          131,
+          915,
+          185
+        ],
+        "text": "[L01] <i>Pratyarthi-pramadā-kadamvaka-śiraḥ-sindūra-lopakrama-krīḍā-paṭala-pāṇir-eṣa su-</i>\n[L02] <i>ṣuve Gopālam-ūrvvi-bhujam</i> | <i>Dhātrī-pālana-jṛmbhamāna-mahimā-karpūra-pāṁ-</i>\n[L03] <i>ś-ūtkarair-devaḥ kīrttim-a-yonijaṁ vitanute yaḥ śaiśave krīḍitam.</i><sup>1</sup> v. 17."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          132,
+          187,
+          888,
+          203
+        ],
+        "text": "[L01] The infant king seems to have been murdered very soon after his accession:—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          207,
+          915,
+          244
+        ],
+        "text": "[L01] <i>Api śatrughnopāyād-gopālaḥ svar-jagāma tatsūnuḥ</i> | <i>Hantu</i> (<i>ḥ</i>) <i>kumbhīnasyās-tana-</i>\n[L02] <i>yasy-aitasya sāmayikam-etat.</i><sup>2</sup> v. 12."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          252,
+          915,
+          324
+        ],
+        "text": "[L01] A posthumous record of this king has been discovered by Babu Aksaya Kumāra\n[L02] Maitreya at Manda in the District of Rajshahi and presented to the Indian Museum.\n[L03] The palaeography points to the later part of the 11th and the earlier part of the 12th\n[L04] century as its date. The record is full of mistakes and is untranslatable:—"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          135,
+          331,
+          885,
+          347
+        ],
+        "text": "1. <i>Oṁ sura-sarid-uru-vīcīḥ sīkarau kunda-gauraur-vviracita parabhāgo vāla ca-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          136,
+          351,
+          911,
+          366
+        ],
+        "text": "2. <i>ndr-āvataṁsaḥ diśatu sivamajansraṁ</i> | <i>śambhu-koṭīra-bhāra kalama-kaṇisa roci-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          136,
+          370,
+          840,
+          386
+        ],
+        "text": "3. <i>rmmamjarī piṁjarīsu</i> || <i>Śrī-mad-Gopāladevas-tridīva muṣarātaḥ svepva-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          135,
+          390,
+          912,
+          422
+        ],
+        "text": "4. <i>-yā tyakta kāsas-tasy-āhaṁ pāda-dhūli-prathita iti nijaṁ nāḥ</i> , <i>Vuddhām-asthīta-</i>\n<i>pre-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          136,
+          426,
+          805,
+          442
+        ],
+        "text": "5. <i>-trājñā-pratijño nisita-sarasavai Purasenasakṛsāṣṭau nisyajā-dallirā</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          136,
+          446,
+          914,
+          477
+        ],
+        "text": "6. <i>jā tṛidaśapuram-agād-Aiḍadeva kṛtajñaḥ</i> || <i>Svataṁ tvato vadhū ya saṁgarāt</i>\n<i>prāpya</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          136,
+          482,
+          912,
+          513
+        ],
+        "text": "7. <i>Candra-kiraṇ-āmalaṁ yasaḥ krīḍati tṛdaśasundarī Dṛso deva-eva Śūbhadeva</i>\n<i>nanda-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          136,
+          520,
+          912,
+          551
+        ],
+        "text": "8. <i>-naḥ</i> || <i>Artha tadanuga-gīta-vilāsaḥ dharmmadhvara-masthara-galavāsaḥ Dāma-</i>\n<i>śūra sasa-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          136,
+          558,
+          912,
+          590
+        ],
+        "text": "9. <i>-maṁ vāhitaveśaḥ sa yayate Śrī-sāṁbhāvakadāsaḥ dagdhā yatra madadbhūtāḥ</i>\n<i>śara-śa-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          128,
+          598,
+          856,
+          613
+        ],
+        "text": "10. <i>-ndhāna-pūritā yatra Bhāvakadāsena Kṛtā kīrṇṇā virājateḥ</i> || <i>Rātokena le-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          129,
+          618,
+          259,
+          633
+        ],
+        "text": "11. <i>khitavya.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          639,
+          914,
+          694
+        ],
+        "text": "[L01] We can recognize only a number of names:—\n[L02] (1) <i>Gopāladeva</i>, (2) <i>Dāmaśūra</i>, (3) <i>Aiḍadeva</i>, (4) <i>Subhadeva</i>, (5) <i>Purasena</i>,\n[L03] (6) <i>Sāmbhāvakadāsa</i>, (7) <i>Bhāvakadasa</i> and (8) <i>Rātoka</i>, the scribe."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          121,
+          769,
+          303,
+          794
+        ],
+        "text": "His murder by Uadana-\npāla."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          91,
+          698,
+          911,
+          865
+        ],
+        "text": "[L01] The murder of the infant king and the subsequent accession of his uncle\n[L02] Madanapāla seems to point to a parallel of the murder of the infant King Edward V\n[L03] by his uncle Richard III. About this time some dispute seems to have arisen about\n[L04] the succession, and ultimately Madanapāla's party seems to\n[L05] have triumphed. Vaidyadeva ignores Madanapāla completely\n[L06] in the Kamauli copper-plate grant issued in the fourth year\n[L07] of his reign, and so it must be admitted that Vaidyadeva declared his independence\n[L08] after the murder of Gopala III. Till the reign of Madanapāla the Pāla Kingdom\n[L09] consisted of Eastern Magadha and Northern Bengal."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          91,
+          874,
+          912,
+          878
+        ],
+        "text": "—"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          236,
+          882,
+          434,
+          893
+        ],
+        "text": "<sup>1</sup> J.A.S.B., 1900, Pt. I, p. 71.",
+        "note_label": "1"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          573,
+          881,
+          781,
+          893
+        ],
+        "text": "<sup>2</sup> Mem. A.S.B., Vol. III, p. 51.",
+        "note_label": "2"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9969,
+    "cached_input_tokens": 0,
+    "output_tokens": 2475,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.016758,
+    "latency_ms": 19792,
+    "timestamp": "2026-11-13T11:46:59.413241+00:00",
+    "response_hash": "c9fb71ba94cb1fa4ac4afe14e8e74ef8fb47029732c9109677f83562de203bec"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "wire": {
+    "printed_folio": "253",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          464,
+          71,
+          495,
+          84
+        ],
+        "text": "253"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          93,
+          864,
+          249
+        ],
+        "text": "[L01] The difficulties of travel through the Andhra kingdom are noted\n[L02] under § 50. Fa-Hien also found the kingdom of Dakshina ‘‘out of\n[L03] the way and perilous to traverse. There are difficulties in connection\n[L04] with the roads; but those who know how to manage such difficulties\n[L05] and wish to proceed should bring with them money and various\n[L06] articles and give them to the king. He will send men to escort them.\n[L07] These will, at different stages, pass them over to others, who will\n[L08] show them the shortest routes.’’ (<i>Travels</i>, xxxv.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          91,
+          261,
+          864,
+          417
+        ],
+        "text": "[L01] <b>62. Dosarene.</b>—This is the Sanscrit <i>Dasarna</i>, the modern\n[L02] Orissa, the ‘‘Holy Land of India.’’ The name appears in the <i>Vishnu</i>\n[L03] <i>Purāna</i> and the <i>Rāmāyana</i>, as a populous and powerful country.\n[L04] Ptolemy mentions also a river <i>Dosarōn</i>, the modern Mahānadi. The\n[L05] ivory from this region has long been famous. It is mentioned both\n[L06] in the <i>Mahābhārata</i> and the <i>Vishnu Purāna</i>, as the most acceptable\n[L07] offering which ‘‘king of the Odras’’ could take to the Pāndu\n[L08] sovereign. (See also Mitra, <i>Antiquities of Orissa</i>, I, 6.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          429,
+          864,
+          603
+        ],
+        "text": "[L01] <b>62. Cirrhadæ.</b>—This was a Bhota tribe, whose descendants,\n[L02] still known as <i>Kirāta</i>, live in the Morung, west of Sikkim. They\n[L03] are of Turanian race, with marked Mongolian features as described;\n[L04] and were formerly independent and powerful, having provided a dy-\n[L05] nasty of considerable duration in Nepāl. Their location is not on the\n[L06] sea, as indicated by the text, but in the valleys of the Himalayas; we\n[L07] need only omit the words ‘‘the course trending,’’ easily inserted by a\n[L08] scribe, to make our author’s information correct. The <i>Mahābhārata</i>\n[L09] locates them on the Brahmaputra.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          91,
+          606,
+          865,
+          854
+        ],
+        "text": "[L01] Lassen (I, 441-450) fully describes the Bhota race, whose name\n[L02] survives in the modern Bhutān. They were allied to the Tibetans,\n[L03] and inhabited much of Bengal at the time of the Aryan migration.\n[L04] Lassen names ten different tribes, one being the Kirāta. Their native\n[L05] capital was at Mokwanpur in Eastern Nepāl. They were a warlike,\n[L06] uncultivated, polygamous race, whose native animism yielded imper-\n[L07] fectly to Brahman or Buddhist teaching, and whose neglect of religious\n[L08] rites caused the Brahman Hindus to reduce them to the rank of\n[L09] Sudras. Hence the contemptuous description of their Mongolian\n[L10] faces as ‘‘noseless.’’ Pliny calls them <i>Scyrites</i> (VII, 2), and says\n[L11] ‘‘they have merely holes in their heads instead of nostrils, and flexible\n[L12] feet, like the body of a serpent.’’ Ptolemy calls their country <i>Kir-</i>\n[L13] <i>rhadia.</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          855,
+          862,
+          913
+        ],
+        "text": "[L01] The Kirāta were under-sized, and by the Aryan Hindus were\n[L02] called ‘‘pigmies.’’ In the Brahman mythology there was a bird of\n[L03] Vishnu, called Garuda, who was a special enemy of the Kirāta, and",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11232,
+    "cached_input_tokens": 0,
+    "output_tokens": 1360,
+    "thoughts_tokens": 1152,
+    "cost_estimate_usd": 0.035688,
+    "latency_ms": 17014,
+    "timestamp": "2026-11-13T11:49:16.592886+00:00",
+    "response_hash": "318fa2458b6f1064422e883615d9e8d572e537f5208e168ad37e2ddf38c31a59"
+  }
+}

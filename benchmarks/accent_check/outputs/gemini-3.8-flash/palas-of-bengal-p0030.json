@@ -1,0 +1,239 @@
+{
+  "wire": {
+    "printed_folio": "60",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          41,
+          115,
+          59
+        ],
+        "text": "60"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          412,
+          44,
+          599,
+          59
+        ],
+        "text": "<sc>R. D. Banerji on</sc>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          88,
+          73,
+          917,
+          131
+        ],
+        "text": "[L01] annexed Magdha to his territories. The Rāṣṭrakūṭa invasion was not a lasting one,\n[L02] like the previous ones, and, at the close of the war, the Gurjjara-Pratīhāras re-\n[L03] occupied Magadha.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          88,
+          131,
+          917,
+          245
+        ],
+        "text": "[L01] According to the Bhagalpur grant, up to the seventeenth year of the king\n[L02] Mudgagiri was in his occupation. After that nothing is known about him. He was\n[L03] succeeded by his son Rājyapāladeva. The names of the other relations of the king\n[L04] are not known. The earliest record of Nārāyaṇapāla is the Gayā inscription of the\n[L05] seventh year. This is at present in the courtyard of the Viṣṇupāda temple in Gaya",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          144,
+          243,
+          266,
+          273
+        ],
+        "text": "Inscriptions of\nNarayanapala."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          328,
+          226,
+          917,
+          285
+        ],
+        "text": "[L01] City. Its discovery was announced by the late Sir Alexander\n[L02] Cunningham in his reports, with a drawing.<sup>1</sup> As this in-\n[L03] scription has never before been properly edited, I edit it",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          89,
+          283,
+          290,
+          303
+        ],
+        "text": "[L01] from the original :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          303,
+          917,
+          362
+        ],
+        "text": "[L01] 1. <i>Om namo Puruṣottamāya namaḥ || Oṁ jayati jagati nāthaḥ prasphurac=cārumūrttir</i>\n[L02] =<i>jagad-ari-vinihantā Śrī-mad=eko murāris=tadanu-muni-janoya[ṁ] sthira-</i>\n[L03] <i>saṁkleśa-rāśiḥ sphura-</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          360,
+          916,
+          417
+        ],
+        "text": "[L01] 2. <i>-d=amala-guṇāyāṁ dhyāna-vṛttau sthirātmā</i> || <i>Prodbhūt-āti-darppa-pravala-mana-</i>\n[L02] <i>saṁtrāsa-hetu-svabhāvaṁ Kṛtv-aitan-nārasiṁghaṁ sphuṭa-vikaṭa-saṭaṁ rūpam</i>\n[L03] =<i>aty-ugra-raudraṁ</i> ၊ <i>ye-</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          417,
+          916,
+          474
+        ],
+        "text": "[L01] 3. <i>-n=odīrṇṇaḥ pṛthivyāṁ khara-nakhara-karair=bhedito daityarājaḥ Śrī-mān=</i>\n[L02] <i>lokaikanātho bhuvana-hita-vidhātā pātu yuṣmān=sa viṣṇuḥ || Śrī-mān=aśeṣa-</i>\n[L03] <i>śubha-saṁbhṛta-cāru-mū-</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          473,
+          916,
+          530
+        ],
+        "text": "[L01] 4. <i>-rttiḥ bhadraḥ sunirmmala-dhiyāṁ pravaro Śrīgrāha (?)</i> | <i>Prāptodayādita kule</i>\n[L02] <i>sukṛti vabhūva yo Vāmadeva iti sarvva-jagat=pratītaḥ</i> ၊ <i>Tasy=ātmajaḥ priya-</i>\n[L03] <i>tamo viduṣāṁ samā-</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          529,
+          916,
+          587
+        ],
+        "text": "[L01] 5. <i>-sīt yaṁ Sīhadevam-iti vandhu-jano juhāva [। ] Tasyābhavat=sutavaro varadharm-</i>\n[L02] <i>mavṛttiḥ sammānito gurujanair=apı Vappadevaḥ</i> || <i>Sarvvārtha-siddhikaraṇ-aika</i>\n[L03] <i>-nidhāna-bhūtā sau-</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          585,
+          916,
+          642
+        ],
+        "text": "[L01] 6. <i>-ndarya-garbha-rucir-āmala-rūpa-sampat patnī ca tasya kamal=eva sadā praśastā</i>\n[L02] <i>khyātā bhavaj=jagati Vallabhadevy=at=īṣṭā</i> || <i>Tābhyām=ajanyām=ajāyata</i>\n[L03] <i>suto-mala-</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          641,
+          916,
+          698
+        ],
+        "text": "[L01] 7. <i>-dharmma-vṛttir=vvāk-kāya-citta-kṛta-saṁyamano-bhimānī [। ] Brahm-opavīta-carite</i>\n[L02] <i>vrata-saṁgata-śrīḥ yo Bhāṇḍadeva iti pūrvvam=iha pratītaḥ</i> || <i>Vidyul=lolāṁ</i>\n[L03] <i>kṣaṇa-pariṇatīm</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          698,
+          916,
+          755
+        ],
+        "text": "[L01] 8. <i>saṁskṛtānāṁ viditvā janmottrāsād=amala-bhuvana prāptum=abhyudgatena [। ]</i>\n[L02] <i>yen=āty=arthaṁ sukṛta-matibhis=sevite dhyāna-mārgge ceto-nyastaṁ [su]vima-</i>\n[L03] <i>lamalaṁ jñānam=āsvādanā-</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          753,
+          916,
+          811
+        ],
+        "text": "[L01] 9. <i>-ya</i> || <i>Ten=āneka-dvija-jana bhuvi prema-vṛttyā Gayāyāṁ Śrī-mād=eṣo yatiṣu</i>\n[L02] <i>vihita[ḥ] sad-guṇ-āvāsa-vāsaḥ jñātaṁ śreyo yad=amala-guṇaṁ vrahma-cāryāśra-</i>\n[L03] <i>meṇa tenā-</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          128,
+          810,
+          916,
+          868
+        ],
+        "text": "[L01] 10. <i>stvataj=jagad=amalinam kṣīṇa-samkleśa-rāśiḥ || Cātur-vvidyaṁ-samastaṁ prasa-</i>\n[L02] <i>mita-kaluśaṁ vrahma-saṁnyasta-vṛttiṁ Śrīmantaṁ sat=kriyātmā prathita-</i>\n[L03] <i>pṛthu-guṇaṁ prārthaya-</i>",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          263,
+          878,
+          739,
+          897
+        ],
+        "text": "<sup>1</sup> Cunningham, Arch. Surv. Rep., Vol. III, p. 120, No. 6, pt. XXXVI.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9969,
+    "cached_input_tokens": 0,
+    "output_tokens": 2679,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.017523,
+    "latency_ms": 21280,
+    "timestamp": "2026-11-13T11:46:39.600117+00:00",
+    "response_hash": "923e1304e8efc067c784dc46cf2709b0df9f0ae55b45f0d2b0393a01df77e6a6"
+  }
+}

@@ -1,10 +1,10 @@
-"""Read the table-check pages with one reader, exactly as the exam reads pages (DECISIONS.md D17).
+"""Read a page check's pages with one reader, exactly as the exam reads pages (DECISIONS.md D17, D20).
 
 Same request builder, prompts and settings as the pipeline's primary read; no rescues, no table double-checks,
 no spelling note. Pages are rendered with the pipeline's renderer (300 DPI target, native pixels kept).
 
-  uv run --frozen python benchmarks/table_check/read_pages.py render              # free: page images
-  uv run --frozen python benchmarks/table_check/read_pages.py MODEL --cap-usd N   # paid: one reader
+  uv run --frozen python benchmarks/table_check/read_pages.py render [--check accent_check]   # free: images
+  uv run --frozen python benchmarks/table_check/read_pages.py MODEL --cap-usd N [--check ...] # paid: one reader
 """
 
 from __future__ import annotations
@@ -24,6 +24,15 @@ from akshara.source.pdf_ingest import inspect_and_render_page
 
 HERE = Path("benchmarks/table_check")
 RENDERS = Path("workspace/experiments/table-check/renders")
+
+
+def use_check(name: str) -> None:
+    """Point the script at another page check folder (`benchmarks/<name>/pages.json`)."""
+    global HERE, RENDERS
+    HERE = Path("benchmarks") / name
+    RENDERS = Path("workspace/experiments") / name.replace("_", "-") / "renders"
+
+
 MODELS = ("gemini-3.8-flash", "gemini-4-hydrogen")
 
 
@@ -78,7 +87,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=["render", *MODELS])
     ap.add_argument("--cap-usd", type=float)
+    ap.add_argument("--check", default="table_check", choices=["table_check", "accent_check"])
     args = ap.parse_args()
+    use_check(args.check)
     if args.what == "render":
         render()
     elif args.cap_usd is None:

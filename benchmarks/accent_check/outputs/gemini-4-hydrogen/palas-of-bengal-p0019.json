@@ -1,0 +1,191 @@
+{
+  "wire": {
+    "printed_folio": "49",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          381,
+          69,
+          626,
+          85
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          898,
+          72,
+          918,
+          86
+        ],
+        "text": "49"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          89,
+          104,
+          918,
+          332
+        ],
+        "text": "[L01] on near the city of Gwalior, and a pencil rubbing of which with a photograph\n[L02] was handed over to the late Dr. Kielhorn by Dr. A. F. R. Hœrnle. A summary\n[L03] of this inscription was published by Dr. Kielhorn and it became known that\n[L04] Nāgabhaṭa II, son of Vatsarāja of the Gurjara-Pratīhāra family, conquered a\n[L05] king named Cakrāyudha, ‘‘whose low state was manifested by his dependence\n[L06] on another (or others),’’ and defeated the Lord of Vaṅga.<sup>1</sup> The Cakrāyudha\n[L07] mentioned in this inscription is evidently the same Cakrāyudha who received\n[L08] the sovereignty of Mahodaya from Dharmmapāla of Bengal, and this identity\n[L09] is made doubly certain by the phrase ‘‘<i>parāśrayakṛta-sphuṭa-nīca-bhāvaṁ</i>.’’ The\n[L10] inscription has since been edited by Pandit Hīrānanda Sāstrī of the Archæological\n[L11] Survey, Northern Circle, and the verses about the conquests of Nagabhaṭa II\n[L12] run thus:—",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          336,
+          918,
+          412
+        ],
+        "text": "[L01] <i>Trayy = āspadasya sukṛtasya samṛddhim = icchur = yaḥ kṣatradhārā-vidhi-vaddha</i>\n[L02] <i>vali-prabandhaḥ,</i>\n[L03] <i>Jitvā parāśraya-kṛta-sphuṭa-nīca-bhāvaṁ Cakrāyudhaṁ vinayanamra-pūrvvarājat.</i>\n[L04] —verse 9.<sup>2</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          91,
+          424,
+          918,
+          498
+        ],
+        "text": "[L01] As a confirmation of the above statement came the verses of an unpublished\n[L02] grant of Amoghavarṣa I, now in the possession of Prof. Śrīdhara R. Bhandarkar,\n[L03] according to which during the victorious march of Govinda III, Dharmma and\n[L04] Cakrāyudha submitted of their own accord to that king:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          503,
+          918,
+          578
+        ],
+        "text": "[L01] <i>Himavat = parvvata-nirjjhar = āmbu turagaiḥ pītañ = ca gāḍhaṅ-gajair-ddhanitaṁ</i>\n[L02] <i>majjan-turyakair = dviguṇitaṁ bhuyopi tat-kandare, svayam = ev = opanatau</i>\n[L03] <i>ca yasya mahatas = tau Dharmma-Cakrāyudhau Himavān-kīrttisarūpatām-</i>\n[L04] <i>upagatas-tat = kīrttinārāyaṇaḥ.</i>—verse 23.<sup>3</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          91,
+          591,
+          918,
+          722
+        ],
+        "text": "[L01] As Nāgabhaṭa is mentioned in the preceding verse there remains no doubt\n[L02] about the identity of Dharmma and Cakrāyudha and the Cakrāyudha and the\n[L03] King of Bengal of the Gwalior inscription. He is the very same person who was\n[L04] seated on the throne of Mahodaya or Kanauj by Dharmmapāla of Bengal and who\n[L05] was defeated by the Gurjara king Nāgabhaṭa at the same time as the Pāla king. The\n[L06] mention of Nāgabhaṭa in the preceding verse makes this identification doubly\n[L07] certain:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          727,
+          920,
+          801
+        ],
+        "text": "[L01] <i>Sa Nāgabhaṭa-Candragupta-nṛpayor-yaśo(?)r-yaṁ raṇe svahāryam = apahārya</i>\n[L02] <i>dhairya-vikalān-ath-onmulayan.</i>\n[L03] <i>Yasor-jjanaparo nṛpān-svabhuvi śāli sasyān-iva puṇaḥ punaratiṣṭhipat-svapada</i>\n[L04] <i>eva c = ānyān = api.</i>—verse 22,<sup>4</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          816,
+          918,
+          871
+        ],
+        "text": "[L01] So it is evident that the Kings Nāgabhaṭa II and Govinda III were the\n[L02] contemporaries of Dharmmapāla and Cakrāyudha. We possess a certain date for\n[L03] Nāgabhaṭa II, in the Buchkala inscription; the Vikrama year 872 = 815 A.D.<sup>5</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          116,
+          896,
+          756,
+          908
+        ],
+        "text": "[L01] <sup>1</sup> Nachrichten von der Konigl. Ges. der Wiss. zu Gottingen, Phil. Hist. klasse, 1905, p. 301.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          115,
+          912,
+          495,
+          923
+        ],
+        "text": "[L01] <sup>2</sup> Ann. Rep. Archl. Surv., 1903–04, pp. 281 and 284.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          115,
+          927,
+          430,
+          938
+        ],
+        "text": "[L01] <sup>3</sup> J.B.B.R.A.S., Vol. XXII, pt. LXI, p 118.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          495,
+          927,
+          542,
+          936
+        ],
+        "text": "[L01] <sup>4</sup> Ibid.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          605,
+          927,
+          811,
+          938
+        ],
+        "text": "[L01] <sup>5</sup> Epi. Ind., Vol. IX, p. 198.",
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11218,
+    "cached_input_tokens": 0,
+    "output_tokens": 2189,
+    "thoughts_tokens": 1547,
+    "cost_estimate_usd": 0.044847,
+    "latency_ms": 19605,
+    "timestamp": "2026-11-13T11:47:59.521602+00:00",
+    "response_hash": "d69ad5ccdbaa2215e4c8b4ff3c7f2002f54e4c13307e18a30199744988f5cdd8"
+  }
+}

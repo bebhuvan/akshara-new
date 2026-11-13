@@ -1,0 +1,107 @@
+{
+  "wire": {
+    "printed_folio": "69",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          327,
+          62,
+          764,
+          76
+        ],
+        "text": "R. D. BANERJI ON THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          940,
+          62,
+          957,
+          76
+        ],
+        "text": "69"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          93,
+          957,
+          453
+        ],
+        "text": "[L01] Gupta era as in that case it would be equal to 1207 <sc>A.D.</sc>, which is certainly too late.\n[L02] The Kalacuri-Cedī era has never been found to have been used in Bengal. The Śaka\n[L03] era suits best though it has but been sparsely used in the North-East. In that case\n[L04] S. 888 = 966 <sc>A.D.</sc> falls just after the reign of Devapāla, the Pratīhāra King of Kanauj.\n[L05] At that time the invaders must have settled down so that the invasion itself must\n[L06] have taken place some time earlier. Northern Bengal was in the undisputed posses-\n[L07] sion of Nārāyaṇapāla at the time of the incision of Guravamiśra's record. So this\n[L08] invasion must have taken place some time between 850-950 <sc>A.D.</sc> The irruption of\n[L09] these Mongolian hordes must have taken place through the Himalayas, and most\n[L10] probably they were dispossessed of their former homes in the hills by some other\n[L11] invaders. So the Pālas after Nārāyaṇapāla, <i>i.e.</i> Rājyapāla, Gopāla II, and Vigraha-\n[L12] pāla II, were having a rather bad time of it with the Gurjara Empire in the West\n[L13] and occasional Rāṣṭrakūṭa raids thrown in, and with Barbarian hordes advancing\n[L14] in untold numbers through the mountain passes of the North. No wonder that\n[L15] Magadha was annexed to the Gurjara-Pratīhāra Empire. At the time of the invasion\n[L16] of Indra III, the Eastern Frontier of the Gurjara-Pratīhāra Empire most probably\n[L17] extended right up to the modern Bhagirathi, and its confluence near Saugor Island.\n[L18] North Bengal must have remained in the possession of the Mongolian kings up to\n[L19] the end of the tenth century <sc>A.D.</sc> In the beginning of the eleventh century we find",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          139,
+          471,
+          345,
+          484
+        ],
+        "text": "Kāmboja kings of Gauḍa."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          458,
+          958,
+          745
+        ],
+        "text": "[L20] that the Pālas have recovered possession of Northern Bengal,\n[L21] and from this time onwards right up to the end of the second\n[L22] Pāla Empire, Northern Bengal continued to be in their possession. At the time of\n[L23] the Dinajpur inscription the Pālas seem to have been deprived of Gauḍa and conse-\n[L24] quently the Mongolian king became <i>Gauḍeśvara</i>. The name Kāmboja itself is of\n[L25] great interest. Thus far the Kāmbojas or Kamvojas were known to be a northern\n[L26] tribe who lived side by side with the Greeks in Afghanistan and the Western\n[L27] Punjab, as shown by the phrase “<i>Yona-Kāmbojesu</i>” in the XIII Rock Edict of\n[L28] Asoka.<sup>1</sup> The occurrence of the name in a Bengal inscription does not mean that\n[L29] the Kāmbojas, whole or part, immigrated into Bengal from the Punjab across the\n[L30] whole of Northern India, because that would have been an impossibility in those\n[L31] days, but shows that all Mongolians were called Kāmbojas, and that people with\n[L32] Mongolian features crossed over into Bengal through the Northern Mountains and\n[L33] as Kāmbojas. They may or may not have been a part of the people who became\n[L34] known during the Maurya period as the Kāmbojas.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          749,
+          960,
+          882
+        ],
+        "text": "[L35] The occupation of Gauḍa by a barbarian tribe, at a time when the whole of\n[L36] Magadha was in the possession of the Gurjaras, shows that the kings of the Pāla\n[L37] dynasty between Nārāyaṇapāla and Vigrahapāla II and Mahīpāla I were kings in\n[L38] name only. Most probably they ruled over an insignficant kingdom surrounded\n[L39] by a large number of petty monarchies. The Tirumalai inscription of Rājendra\n[L40] Coḷa I shows that the ancient Gauḍa and Vaṅga had become divided into a large\n[L41] number of small kingdoms. The exact state and extent of the Pāla dominions under",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          454,
+          917,
+          644,
+          929
+        ],
+        "text": "<sup>1</sup> Epi Iud., Vol. II, p. 465.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9969,
+    "cached_input_tokens": 0,
+    "output_tokens": 1580,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01340175,
+    "latency_ms": 12684,
+    "timestamp": "2026-11-13T11:46:31.193990+00:00",
+    "response_hash": "be9e75d473a0a196efacfa7ae11e4c29fb88a599cf86891b31921c777f958454"
+  }
+}

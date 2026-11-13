@@ -1,0 +1,120 @@
+{
+  "wire": {
+    "printed_folio": "98",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          43,
+          108,
+          54
+        ],
+        "text": "98"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          408,
+          44,
+          592,
+          54
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          89,
+          74,
+          912,
+          260
+        ],
+        "text": "[L01] man, was, as we have seen, the contemporary of Vigrahapāla III, who defeated the\n[L02] Cedi King Karṇṇa in Aṅga, and obtained the hand of his daughter Vīra-Śrī,\n[L03] conquered Kāmarūpa and Govarddhana, and acquired paramount power. His son\n[L04] was Sāmalavarman, about whom we do not know much. The accounts of Sāmala-\n[L05] varman as found in the genealogical works are wholly imaginary. He was succeeded\n[L06] by his son Bhojavarman. The characters of the new grant show that Harivarman and\n[L07] his father Jyotirvarman cannot either be placed before Vajravarman or taken to be\n[L08] his descendants, because most probably Sāmantasena made an end of the Yādava\n[L09] kingdom of Eastern Bengal shortly afterwards. So it appears probable that the two\n[L10] dynasties were to some extent contemporaneous.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          266,
+          912,
+          414
+        ],
+        "text": "[L01] The first inscription has indeed been published by the late Dr. Kielhorn, but no\n[L02] facsimile was published at that time. A complete analysis of the characters of\n[L03] these three records or an attempt to fix the date of Harivarman would be out of\n[L04] place here. I intend very shortly to publish another paper on the inscription and the\n[L05] chronology of the Varman kings. It might suffice here to say that the copperplate\n[L06] of Harivarmmadeva, though in a very bad state of preservation, gives us the name\n[L07] of the king and his father. The last line of the first side and the first line of the\n[L08] second contained the following sentences:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          90,
+          420,
+          913,
+          453
+        ],
+        "text": "[L01] <i>Mahārājādhirāja-Srīmad-Jyotirvarmmadeva-pādānudhyāta Paramavaiṣṇava-Param-\n[L02] eśvara-Paramabhaṭṭāraka-Mahārājādhirāja Śrīmad-Harivarmmadeva kuśalī.</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          465,
+          913,
+          726
+        ],
+        "text": "[L01] The grant itself was issued from the victorious camp of Vikramapura, and from\n[L02] it we learn that part at least of Eastern Bengal belonged to Harivarmmadeva and\n[L03] that he was preceded by his father Jyotirvarmmadeva on the throne. The charac-\n[L04] ters of the records of those dynasties show that Harivarman cannot be placed in the\n[L05] 12th century <sc>A.D.</sc> Consequently it must be admitted that his father Jyotirvarmman\n[L06] has to be placed in the earlier decades of the 11th century. The dynasty seems to\n[L07] have continued for three or four generations. We learn from Bhuvanesvara in-\n[L08] scription that Bhavadeva I received the village of Hastinībhiṭṭa from the King of\n[L09] Gauḍa. His son was Rathāṅga, whose son was Atyaṅga, and from him was descen-\n[L10] ded Ādideva, who was the minister of peace and war (<i>Sāndhivigrahika</i>) of the king\n[L11] of Vaṅga. It is stated in verse 3 that the family settled in the village of Siddhala in\n[L12] Rāḍhā. Ādideva's son was Govarddhana who was renowned as a warrior and most\n[L13] probably served under Jyotirvarmmadeva. His son Bhavadeva II was the minister\n[L14] of Harivarmmadeva and of his son also.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          729,
+          913,
+          858
+        ],
+        "text": "[L01] The newly discovered Belabo plate records the grant of 9 <i>droṇas</i> of land in the\n[L02] village of Upyalikā, in the sub-division of Kauśāmvi-Aṣṭagaccha in the <i>Maṇḍala</i> or\n[L03] District of Adhaḥpattana, in the Division or <i>Bhukti</i> of Pauṇḍravarddhana, to a\n[L04] Brāhmaṇa of the Yajur-deva, named Rāmadevaśarman, son of Viśvarūpadevaśarman,\n[L05] grandson of Jagannāthadevaśarman and great-grandson of Pitāmbaradevaśarman,\n[L06] who was an inhabitant of the village of Siddhala, in Northern Rāḍhā, and had\n[L07] emigrated from Madhyadeśa or Kanauj.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          863,
+          908,
+          894
+        ],
+        "text": "[L01] The last line of the Bhuvaneswar inscription of Bhavadeva contained his sur-\n[L02] name—",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9969,
+    "cached_input_tokens": 0,
+    "output_tokens": 1668,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01373175,
+    "latency_ms": 19405,
+    "timestamp": "2026-11-13T11:46:55.959823+00:00",
+    "response_hash": "1235d011818cda3bf2abbe5df93ff571e762f135d0add631f493500b1767ec2f"
+  }
+}

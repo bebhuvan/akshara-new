@@ -1,0 +1,174 @@
+{
+  "wire": {
+    "printed_folio": "102",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          37,
+          118,
+          49
+        ],
+        "text": "102"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          409,
+          38,
+          594,
+          51
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          66,
+          914,
+          121
+        ],
+        "text": "[L01] Nothing is known about the extent of Kumārapāla's reign or the date of his\n[L02] death. But he does not appear to have reigned more than two or three years. He\n[L03] was succeeded by his infant son Gopāladeva (Gopāla III) III :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          127,
+          913,
+          181
+        ],
+        "text": "[L01] <i>Pratyarthi-pramadā-kadamvaka-śiraḥ-sindūra-lopakrama-krīḍā-paṭala-pāṇir-eṣa su-</i>\n[L02] <i>ṣuve Gopālam-ūrvvi-bhujam | Dhātrī-pālana-jṛmbhamāṇa-mahimā-karpūra-pāṁ-</i>\n[L03] <i>ś-ūtkarair-devaḥ kīrttim-a-yonijaṁ vitanute yaḥ śaiśave krīḍitam.</i><sup>1</sup> v. 17."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          133,
+          184,
+          886,
+          200
+        ],
+        "text": "[L01] The infant king seems to have been murdered very soon after his accession :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          203,
+          912,
+          237
+        ],
+        "text": "[L01] <i>Api śatrughnopāyād-gopālaḥ svar-jagāma tatsūnuḥ | Hantu (ḥ) kumbhīnasyās-tana-</i>\n[L02] <i>yasy-aitasya sāmayikam-etat.</i><sup>2</sup> v. 12."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          91,
+          250,
+          912,
+          323
+        ],
+        "text": "[L01] A posthumous record of this king has been discovered by Babu Aksaya Kumāra\n[L02] Maitreya at Manda in the District of Rajshahi and presented to the Indian Museum.\n[L03] The palaeography points to the later part of the 11th and the earlier part of the 12th\n[L04] century as its date. The record is full of mistakes and is untranslatable :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          127,
+          330,
+          912,
+          631
+        ],
+        "text": "[L01] 1. <i>Oṁ sura-sarid-uru-vīcīḥ sīkarau kunda-gauraur-vviracita parabhāgo vāla ca-</i>\n[L02] 2. <i>ndr-āvatansaḥ diśatu śivamajansram | śambhu-koṭīra-bhāra kalama-kaṇisa roci-</i>\n[L03] 3. <i>rmmaṁjarī piṁjarīsu || Śrī-mad-Gopāladevas-tridīva muṣarātaḥ sveṣva-</i>\n[L04] 4. <i>-yā tyakta kāsas-tasy-āhaṁ pāda-dhūli-prathita iti nijaṁ nāḥ . Vuddhām-asthīta-</i>\n[L05] <i>pre-</i>\n[L06] 5. <i>-trājñā-pratijño nisita-sarasavaı Purasenasakṛsāṣṭau nisyajā-dallirā</i>\n[L07] 6. <i>jā tridaśapuram-agād-Aiḍadeva kṛtajñaḥ || Svataṁ tvato vadhū ya saṅgarāt</i>\n[L08] <i>prāpya</i>\n[L09] 7. <i>Candra-kiraṇ-āmalaṁ yasaḥ krīḍati tṛdaśasundarī Dṛśo deva-eva Śūbhadeva</i>\n[L10] <i>nanda-</i>\n[L11] 8. <i>-naḥ || Artha tadanuga-gīta-vilāsaḥ dharmmadhvara-masthara-galavāsaḥ Dāma-</i>\n[L12] <i>śūra sasa-</i>\n[L13] 9. <i>-maṁ vāhitaveśaḥ sa yayate Śrī-sāmbhāvakadāsaḥ dagdhā yatra madadbhūtāḥ</i>\n[L14] <i>śara-śa-</i>\n[L15] 10. <i>-ndhāna-pūritā yatra Bhāvakadāsena Kṛtā kīrṇṇā virājateḥ || Rātokena le-</i>\n[L16] 11. <i>khitavya.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          639,
+          910,
+          694
+        ],
+        "text": "[L01] We can recognize only a number of names :—\n[L02] (1) <i>Gopāladeva</i>, (2) <i>Dāmaśūra</i>, (3) <i>Aiḍadeva</i>, (4) <i>Subhadeva</i>, (5) <i>Purasena</i>,\n[L03] (6) <i>Sāmbhāvakadāsa</i>, (7) <i>Bhāvakadasa</i> and (8) <i>Rātoka</i>, the scribe.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          122,
+          767,
+          305,
+          795
+        ],
+        "text": "His murder by Uadana-\npāla."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          91,
+          696,
+          911,
+          864
+        ],
+        "text": "[L01] The murder of the infant king and the subsequent accession of his uncle\n[L02] Madanapāla seems to point to a parallel of the murder of the infant King Edward V\n[L03] by his uncle Richard III. About this time some dispute seems to have arisen about\n[L04] the succession, and ultimately Madanapāla's party seems to\n[L05] have triumphed. Vaidyadeva ignores Madanapāla completely\n[L06] in the Kamauli copper-plate grant issued in the fourth year\n[L07] of his reign, and so it must be admitted that Vaidyadeva declared his independence\n[L08] after the murder of Gopala III. Till the reign of Madanapāla the Pāla Kingdom\n[L09] consisted of Eastern Magadha and Northern Bengal.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          237,
+          882,
+          433,
+          895
+        ],
+        "text": "[L01] <sup>1</sup> J.A.S.B., 1900, Pt. I, p. 71.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          572,
+          882,
+          780,
+          894
+        ],
+        "text": "[L01] <sup>2</sup> Mem. A.S.B., Vol. III, p. 51.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11218,
+    "cached_input_tokens": 0,
+    "output_tokens": 2223,
+    "thoughts_tokens": 1745,
+    "cost_estimate_usd": 0.046587,
+    "latency_ms": 18026,
+    "timestamp": "2026-11-13T11:48:36.282120+00:00",
+    "response_hash": "a2e12e35d441fa03e86f8695755ec023145cc435dc29eea7885aa3ddb4c8cfd4"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "wire": {
+    "printed_folio": "49",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          379,
+          74,
+          627,
+          89
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          900,
+          77,
+          918,
+          90
+        ],
+        "text": "49"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          88,
+          103,
+          919,
+          329
+        ],
+        "text": "[L01] on near the city of Gwalior, and a pencil rubbing of which with a photograph\n[L02] was handed over to the late Dr. Kielhorn by Dr. A. F. R. Hœrnle. A summary\n[L03] of this inscription was published by Dr. Kielhorn and it became known that\n[L04] Nāgabhaṭa II, son of Vatsarāja of the Gurjara-Pratīhāra family, conquered a\n[L05] king named Cakrāyudha, \"whose low state was manifested by his dependence\n[L06] on another (or others),\" and defeated the Lord of Vaṅga.' The Cakrāyudha\n[L07] mentioned in this inscription is evidently the same Cakrāyudha who received\n[L08] the sovereignty of Mahodaya from Dharmmapāla of Bengal, and this identity\n[L09] is made doubly certain by the phrase \"<i>parāśrayakṛta-sphuṭa-nīca-bhāvaṁ</i>.\" The\n[L10] inscription has since been edited by Pandit Hīrānanda Sāstrī of the Archæological\n[L11] Survey, Northern Circle, and the verses about the conquests of Nagabhata II\n[L12] run thus :—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          335,
+          918,
+          411
+        ],
+        "text": "[L01] <i>Trayy = āspadasya sukṛtasya samṛddhim = icchur = yaḥ kṣatradhārā-vidhi-vaddha</i>\n[L02] <i>vali-prabandhaḥ,</i>\n[L03] <i>Jitvā parāśraya-kṛta-sphuṭa-nīca-bhāvaṁ Cakrāyudhaṁ vinayanamra-pūrvvarājat.</i>\n[L04] —verse 9.<sup>2</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          88,
+          423,
+          919,
+          497
+        ],
+        "text": "[L01] As a confirmation of the above statement came the verses of an unpublished\n[L02] grant of Amoghavarṣa I, now in the possession of Prof. Śrīdhara R. Bhandarkar,\n[L03] according to which during the victorious march of Govinda III, Dharmma and\n[L04] Cakrāyudha submitted of their own accord to that king :—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          132,
+          502,
+          918,
+          577
+        ],
+        "text": "[L01] <i>Himavat = parvvata-nirjjhar = āmbu turagaiḥ pītañ = ca gāḍhaṅ-gajair-ddhanitaṁ</i>\n[L02] <i>majjan-turyakair = dviguṇitaṁ bhuyopi tat-kandare, svayam = ev = opanatau</i>\n[L03] <i>ca yasya mahatas = tau Dharmma-Cakrāyudhau Himavān-kīrttisarūpatām-</i>\n[L04] <i>upagatas-tat = kīrttinārāyaṇaḥ.—verse</i> 23.<sup>3</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          88,
+          589,
+          919,
+          722
+        ],
+        "text": "[L01] As Nāgabhaṭa is mentioned in the preceding verse there remains no doubt\n[L02] about the identity of Dharmma and Cakrāyudha and the Cakrāyudha and the\n[L03] King of Bengal of the Gwalior inscription. He is the very same person who was\n[L04] seated on the throne of Mahodaya or Kanauj by Dharmmapāla of Bengal and who\n[L05] was defeated by the Gurjara king Nāgabhaṭa at the same time as the Pāla king. The\n[L06] mention of Nāgabhaṭa in the preceding verse makes this identification doubly\n[L07] certain :—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          727,
+          919,
+          802
+        ],
+        "text": "[L01] <i>Sa Nāgabhaṭa-Candragupta-nṛpayor-yaśo(?) r-yaṁ raṇe svahāryam = apahārya</i>\n[L02] <i>dhairya-vikalān-ath-onmulayan.</i>\n[L03] <i>Yasor-jjanaparo nṛpān-svābhuvi śāli sasyān-iva puṇaḥ punaratiṣṭhipat-svapada</i>\n[L04] <i>eva c = ānyān = api.—verse</i> 22,<sup>4</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          816,
+          919,
+          871
+        ],
+        "text": "[L01] So it is evident that the Kings Nāgabhaṭa II and Govinda III were the\n[L02] contemporaries of Dharmmapāla and Cakrāyudha. We possess a certain date for\n[L03] Nāgabhaṭa II, in the Buchkala inscription; the Vikrama year 872=815 A. D.<sup>5</sup>"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          115,
+          896,
+          756,
+          910
+        ],
+        "text": "<sup>1</sup> Nachrichten von der Konigl. Ges. der Wiss. zu Gottingen, Phil. Hist. klasse, 1905, p. 301.",
+        "note_label": "1"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          115,
+          910,
+          496,
+          924
+        ],
+        "text": "<sup>2</sup> Ann. Rep. Archl. Surv., 1903—04, pp. 281 and 284.",
+        "note_label": "2"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          115,
+          924,
+          431,
+          938
+        ],
+        "text": "<sup>3</sup> J.B.B.R.A.S., Vol. XXII, pt. LXI, p. 118.",
+        "note_label": "3"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          495,
+          925,
+          542,
+          936
+        ],
+        "text": "<sup>4</sup> Ibid.",
+        "note_label": "4"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          606,
+          924,
+          811,
+          938
+        ],
+        "text": "<sup>5</sup> Epi. Ind., Vol. IX, p. 198.",
+        "note_label": "5"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9969,
+    "cached_input_tokens": 0,
+    "output_tokens": 1937,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0147405,
+    "latency_ms": 15823,
+    "timestamp": "2026-11-13T11:46:18.303384+00:00",
+    "response_hash": "4ee10988397ed3b5c6e6365fe40ac09689b37af5e4dd6e3baf8f440ccef19587"
+  }
+}

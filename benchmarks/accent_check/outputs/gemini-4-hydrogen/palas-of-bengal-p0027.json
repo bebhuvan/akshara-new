@@ -1,0 +1,164 @@
+{
+  "wire": {
+    "printed_folio": "57",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          381,
+          72,
+          625,
+          89
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          900,
+          74,
+          919,
+          88
+        ],
+        "text": "57"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          117,
+          132,
+          276,
+          160
+        ],
+        "text": "Inscriptions and Mss.\nrecords."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          87,
+          99,
+          918,
+          249
+        ],
+        "text": "[L01] in Bengal recording the descent of Brāhmaṇas. For the most part these MSS.\n[L02] are carelessly copied and hardly reliable, save for the names\n[L03] and descent of Brāhmaṇas. These records are said to con-\n[L04] tain historical allusions. Devapāla is mentioned in one of\n[L05] these genealogical works, the old Kārikā of Hari-Miśra-Ghaṭaka.<sup>1</sup> But it is quite\n[L06] possible that the name is a modern interpolation, added to prove the authenticity\n[L07] of the work. The śloka itself as quoted by Babu Nagendra Nātha Vasu runs as\n[L08] follows :—",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          130,
+          255,
+          718,
+          294
+        ],
+        "text": "[L01] <i>Kṣmāpāla-pratibhūr-bhuvaḥ patir-abhūd Gauḍe ca rāṣṭre tataḥ,</i>\n[L02] <i>Rājā-bhūt pravalaḥ sadaiva śaraṇaḥ Śrī-Devapālas=tataḥ.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          87,
+          371,
+          307,
+          400
+        ],
+        "text": "His successor and relations.\nLength of reign."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          87,
+          303,
+          919,
+          898
+        ],
+        "text": "[L01] The Prince Rājyapāla was made a Yuvarāja before the grant of the copper-\n[L02] plate in the 33rd regnal year, but he must have died during the lifetime of his father\n[L03] as we find that the king Devapāla was succeeded by Vigrahapāla I, the son of his\n[L04] cousin Jayapāla and the grandson of Vakpāla, the younger\n[L05] brother of Dharmmapāla. In the Badal pillar inscription,\n[L06] the next king after Devapāla is named Śūrapāla. But\n[L07] these two names belong to one and the same person as we shall have to see later\n[L08] on. In the Monghyr grant the date is given as the 33rd regnal year, but\n[L09] according to Tārānātha, Devapāla is said to have reigned forty-eight years. This\n[L10] is most probably incorrect, though we find that both Darbhapāṇi and his grandson\n[L11] Kedāramiśra were his ministers and contemporaries. Devapāla’s successor was Vigra-\n[L12] hapāla I or Śūrapāla I, whose father Jayapāla had led the expedition against the\n[L13] king of Utkala or Orissa at the request of his cousin and conquered Prāgjyotiṣa for\n[L14] him.<sup>2</sup> Vigrahapāla I is no doubt the same as the Śūrapāla mentioned in the Badal\n[L15] pillar inscription because it is the only name mentioned be-\n[L16] tween Devapāla and Nārāyaṇapāla, and again in the Bhagal-\n[L17] pur grant, Vigrahapāla’s name is the only one mentioned\n[L18] between Devapāla and Nārāyaṇapāla. Moreover in the Manahali grant of Madana-\n[L19] pāla we do not find the name of Śūrapāla before or close to the name of\n[L20] Nārāyaṇapāla. Had there been a different prince of the name of Śūrapāla, his\n[L21] name would surely have been mentioned in it as that inscription contains\n[L22] almost all the names of the Pāla dynasty. Only two small inscriptions of Śūrapāla I\n[L23] have been discovered as yet. Both of them are dated in the second year\n[L24] of this king and record the erection of images at the Vihāra in Uddaṇḍapura\n[L25] by an old Buddhist monk named Pūrṇadāsa. These two inscriptions have been\n[L26] assigned to Śūrapāla II on palæographical grounds by Prof. Nilmoni Chakravartti\n[L27] but that is hardly tenable, as inscriptions of Mahīpāla I and Rāmapāla are written\n[L28] in Proto-Bengali character and it is hardly possible that the inscriptions of Rāmapāla’s\n[L29] brother should be written in the acute-angled form of Nagari characters. The name\n[L30] of the Vihāra was read by Prof. Chakravartti as Uddaṇḍacura,<sup>3</sup> but in reality it is\n[L31] Uddaṇḍapura.<sup>4</sup> Uddaṇḍapura is the ancient name of the modern town of Bihar. It",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          131,
+          585,
+          261,
+          613
+        ],
+        "text": "Vigrahapāla I or\nSurapāla I."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          181,
+          912,
+          385,
+          926
+        ],
+        "text": "<sup>1</sup> J.A.S.B., Pt. I, 1896, p. 21.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          179,
+          927,
+          410,
+          940
+        ],
+        "text": "<sup>3</sup> J.A.S.B., N.S., Vol. IV, p. 108.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          590,
+          912,
+          829,
+          925
+        ],
+        "text": "<sup>2</sup> Ind. Ant., Vol. XV, p. 305, v. 6.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          590,
+          927,
+          804,
+          940
+        ],
+        "text": "<sup>4</sup> Mem. A.S.B., Vol III, p. 13.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11218,
+    "cached_input_tokens": 0,
+    "output_tokens": 1985,
+    "thoughts_tokens": 2004,
+    "cost_estimate_usd": 0.0467445,
+    "latency_ms": 18502,
+    "timestamp": "2026-11-13T11:47:58.398144+00:00",
+    "response_hash": "12b870216b1257f259bee08b9d874c41cb4b903e14351d74efabb87dafc36da0"
+  }
+}

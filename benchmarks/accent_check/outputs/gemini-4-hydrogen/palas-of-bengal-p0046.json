@@ -1,0 +1,179 @@
+{
+  "wire": {
+    "printed_folio": "76",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          43,
+          108,
+          56
+        ],
+        "text": "76"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          409,
+          43,
+          595,
+          57
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          71,
+          914,
+          507
+        ],
+        "text": "[L01] The conquest of Northern Bengal must have taken place some years earlier. In\n[L02] his ninth year Mahīpāla granted the village of Kuraṭapallikā, with the exception of\n[L03] Cuṭapallikā, in the Gokalikā <i>maṇḍala</i>, Koṭivarṣa <i>viṣaya</i> of the Pauṇḍravarddhana\n[L04] <i>bhukti</i> to a Brāhmaṇa named Kṛṣṇādityaśarman. It has been proved by another\n[L05] inscription, the Maṇahali grant of Madanapāla, that the Koṭivarṣa <i>viṣaya</i> was\n[L06] situated in Northern Bengal, as both inscriptions have been discovered in the Dināj-\n[L07] pur district.<sup>1</sup> An inscription incised on the pedestal of a colossal image of Bud-\n[L08] dha, still in situ, at Tetrawan, an ancient site six miles from Bihār in the Patna\n[L09] District of Bengal, contains the name of Mahīpāla, the rest having become illegible.<sup>2</sup>\n[L10] Most probably it was dedicated during the reign of Mahīpāladeva. The images\n[L11] discovered at Imādpur in the Muzaffarpur district of Bengal in 1881 were most pro-\n[L12] bably dedicated in the 48th year of Mahīpāla I,<sup>3</sup> as Mahīpāla II had a very short\n[L13] reign. The 48th year of Mahīpāla I must have fallen before 1020 A.D., as in that\n[L14] year the Cedī Emperor Gāṅgeyadeva was in possession of Tirabhukti or Tirhut. The\n[L15] last inscription of Mahīpāla is the Sarnath inscription of the Vikrama year 1083.\n[L16] This inscription was either posthumous, or incised when the city of Benares had passed\n[L17] from the hands of the Pālas to those of the Cedīs. The repair of the Wheel of Law\n[L18] and the building of the temple seem to have begun some time before and the work\n[L19] was completed either after Mahīpāla’s death or in his last year, when he had lost\n[L20] Benares and Tirhut. Mahīpāla was succeeded by his son Nayapāla, called Nyāyapāla\n[L21] by Mahāmahopādhyāya Hara Praśāda Śāstri, on some unknown authority. His minis-\n[L22] ter’s name was Vāmaṇabhaṭṭa, who is the Dūtaka of the Bangarh grant of this king\n[L23] called the Dinājpur grant by Dr. Kielhorn.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          105,
+          581,
+          297,
+          603
+        ],
+        "text": "Nayapāla Acc. 1025—30\nA.D."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          511,
+          914,
+          639
+        ],
+        "text": "[L01] Nayapāla succeeded the throne of the Pālas some time between 1025—30 A.D.\n[L02] At that time the extent of the Pāla Empire had been considerably diminished by the\n[L03] loss of Benares and Tīrabhukti. Gāṅgeyadeva was succeeded by his son Karṇa,\n[L04] who with the help of some Southerners overran the whole\n[L05] of Northern India. The Nāgpur praśasti of Udayāditya of\n[L06] Mālava speaks of him as one who, joined by the Karṇāṭakas,\n[L07] had swept over the earth like a mighty ocean :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          136,
+          646,
+          913,
+          725
+        ],
+        "text": "[L01] <i>Tasmin=vāsava-vandhutām=upagate rājye ca kuly=ākule</i>\n[L02] <i>Magnasvāmini tasya vandhur=Udayādityo-bhavad-bhūpatiḥ</i>\n[L03] <i>Yen=oddhṛitya mahārṇṇav = opama-milat = Karṇṇāṭa-Karṇṇa-prabhum = urvvīpā-</i>\n[L04] <i>lakadarthitāṁ bhuvam=imāṁ Śrīmad-Varāhāyitaṁ—verse 32.</i><sup>4</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          736,
+          676,
+          752
+        ],
+        "text": "[L01] According to the Bheraghat inscription of Alhaṇadevī, we find :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          136,
+          759,
+          859,
+          828
+        ],
+        "text": "[L01] <i>Pāṇḍyaś=caṇḍimatāṁ=mumoca Muralas=tatyāja garvva-graham</i>\n[L02] <i>Kuṅgaḥ sadgatim=ājagāma cakape Vaṅgaḥ Kaliṅgaiḥ saha,</i>\n[L03] <i>Kīra Kīravadāsa pañjaragṛhe Hūṇaḥ praharṣaṁ jahau</i>\n[L04] <i>Yasmin=rājani Śaurya-bibhrama bharaṁ vibhraty-apūrvva-prabhe—verse 12.</i><sup>5</sup>"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          205,
+          856,
+          382,
+          868
+        ],
+        "text": "<sup>1</sup> Ibid , 1893, pt. I, p. 77.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          205,
+          871,
+          474,
+          882
+        ],
+        "text": "<sup>3</sup> Ind. Ant., Vol. XIV, p. 105, note 17.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          553,
+          855,
+          806,
+          866
+        ],
+        "text": "<sup>2</sup> Arch. Surv. Rep., Vol. III, p. 123.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          554,
+          870,
+          740,
+          881
+        ],
+        "text": "<sup>4</sup> Epi. Ind , Vol. II, p. 185.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          437,
+          885,
+          539,
+          896
+        ],
+        "text": "<sup>5</sup> Ibid., p. 11.",
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11218,
+    "cached_input_tokens": 0,
+    "output_tokens": 2169,
+    "thoughts_tokens": 1832,
+    "cost_estimate_usd": 0.0468345,
+    "latency_ms": 20390,
+    "timestamp": "2026-11-13T11:48:21.113950+00:00",
+    "response_hash": "58c25a8d02326b0c7f4a3907e6ba1afb55a81b38f988e89733cc51096a32a0ec"
+  }
+}

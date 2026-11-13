@@ -1,0 +1,196 @@
+{
+  "wire": {
+    "printed_folio": "60",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          92,
+          43,
+          111,
+          56
+        ],
+        "text": "60"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          410,
+          44,
+          596,
+          56
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          71,
+          913,
+          126
+        ],
+        "text": "[L01] annexed Magdha to his territories. The Rāṣṭrakūṭa invasion was not a lasting one,\n[L02] like the previous ones, and, at the close of the war, the Gurjjara-Pratīhāras re-\n[L03] occupied Magadha.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          144,
+          242,
+          268,
+          270
+        ],
+        "text": "Inscriptions of\nNarayanapala."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          130,
+          913,
+          300
+        ],
+        "text": "[L01] According to the Bhagalpur grant, up to the seventeenth year of the king\n[L02] Mudgagiri was in his occupation. After that nothing is known about him. He was\n[L03] succeeded by his son Rājyapāladeva. The names of the other relations of the king\n[L04] are not known. The earliest record of Nārāyaṇapāla is the Gayā inscription of the\n[L05] seventh year. This is at present in the courtyard of the Viṣṇupāda temple in Gaya\n[L06] City. Its discovery was announced by the late Sir Alexander\n[L07] Cunningham in his reports, with a drawing.<sup>1</sup> As this in-\n[L08] scription has never before been properly edited, I edit it\n[L09] from the original :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          140,
+          305,
+          913,
+          360
+        ],
+        "text": "1. <i>Om namo Puruṣottamāya namaḥ || Oṁ jayati jagati nāthaḥ prasphurac=cārumūrttir</i>\n<i>=jagad-ari-vinihantā Śrī-mad=eko murāris=tadanu-muni-janoya[ṁ] sthira-</i>\n<i>saṁkleśa-rāśiḥ sphura-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          140,
+          363,
+          913,
+          417
+        ],
+        "text": "2. <i>-d=amala-guṇāyāṁ dhyāna-vṛttau sthirātmā || Prodbhūt-āti-darppa-pravala-mana-</i>\n<i>saṁtrāsa-hetu-svabhāvaṁ Kṛtv-aitan-nārasiṁghaṁ sphuṭa-vikaṭa-saṭaṁ rūpam</i>\n<i>=aty-ugra-raudraṁ । ye-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          140,
+          419,
+          913,
+          474
+        ],
+        "text": "3. <i>-n=odīrṇṇaḥ pṛthivyāṁ khara-nakhara-karair=bhedito daityarājaḥ Śrī-mān=</i>\n<i>lokaikanātho bhuvana-hita-vidhātā pātu yuṣmān=sa viṣṇuḥ || Śrī-mān=aśeṣa-</i>\n<i>śubha-saṁbhṛta-cāru-mū-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          140,
+          476,
+          913,
+          530
+        ],
+        "text": "4. <i>-rttiḥ bhadraḥ sunirmmala-dhiyāṁ pravaro Śrīgrāha (?) । Prāptodayādita kule</i>\n<i>sukṛti vabhūva yo Vāmadeva iti sarvva-jagat=pratītaḥ । Tasy=ātmajaḥ priya-</i>\n<i>tamo viduṣāṁ samā-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          140,
+          532,
+          913,
+          586
+        ],
+        "text": "5. <i>-sīt yaṁ Sīhadevam-iti vandhu-jano juhāva [।] Tasyābhavat=sutavaro varadharm-</i>\n<i>mavṛttiḥ sammānito gurujanair=api Vappadevaḥ || Sarvvārtha-siddhikaraṇ-aika</i>\n<i>-nidhāna-bhūtā sau-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          140,
+          589,
+          913,
+          643
+        ],
+        "text": "6. <i>-ndarya-garbha-rucir-āmala-rūpa-saṁpat patnī ca tasya kamal=eva sadā praśastā</i>\n<i>khyātā bhavaj=jagati Vallabhadevy=at=īṣṭā || Tābhyām=ajanyām=ajāyata</i>\n<i>suto-mala-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          140,
+          645,
+          913,
+          699
+        ],
+        "text": "7. <i>-dharmma-vṛttir=vvāk-kāya-citta-kṛta-saṁyamano-bhimānī [।] Brahm-opavīta-carite</i>\n<i>vrata-saṁgata-śrīḥ yo Bhāṇḍadeva iti pūrvvam=iha pratītaḥ || Vidyul=lolāṁ</i>\n<i>kṣaṇa-pariṇatīṁ</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          140,
+          702,
+          913,
+          755
+        ],
+        "text": "8. <i>saṁskṛtānāṁ viditvā janmottrāsād=amala-bhuvana prāptum=abhyudgatena [।]</i>\n<i>yen=āty=arthaṁ sukṛta-matibhis=sevite dhyāna-mārgge ceto-nyastaṁ [su]vima-</i>\n<i>lamalaṁ jñānam=āsvādanā-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          140,
+          758,
+          913,
+          811
+        ],
+        "text": "9. <i>-ya || Ten=āneka-dvija-jana bhuvi prema-vṛttyā Gayāyāṁ Śrī-mād=eṣo yatiṣu</i>\n<i>vihita [ḥ] sad-guṇ-āvāsa-vāsaḥ jñātaṁ śreyo yad=amala-guṇaṁ vrahma-cāryāśra-</i>\n<i>meṇa tenā-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          132,
+          815,
+          913,
+          868
+        ],
+        "text": "10. <i>stvataj=jagad=amalinaṁ kṣīṇa-saṁkleśa-rāśiḥ || Cātur-vvidyaṁ-samastaṁ prasa-</i>\n<i>mita-kaluśaṁ vrahma-saṁnyasta-vṛttiṁ Śrīmantaṁ sat=kriyātmā prathita-</i>\n<i>pṛthu-guṇaṁ prārthaya-</i>",
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          264,
+          882,
+          740,
+          896
+        ],
+        "text": "<sup>1</sup> Cunningham, Arch. Surv. Rep., Vol. III, p. 120, No. 6, pt. XXXVI,",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11218,
+    "cached_input_tokens": 0,
+    "output_tokens": 2212,
+    "thoughts_tokens": 1918,
+    "cost_estimate_usd": 0.047802,
+    "latency_ms": 20444,
+    "timestamp": "2026-11-13T11:48:18.221723+00:00",
+    "response_hash": "018559f80cfb2917eb056cc91323ed02a7715da245bad114b6fd9aeb2be8e5ff"
+  }
+}

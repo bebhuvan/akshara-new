@@ -1,0 +1,251 @@
+{
+  "wire": {
+    "printed_folio": "44",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          92,
+          44,
+          117,
+          57
+        ],
+        "text": "44"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          408,
+          44,
+          595,
+          57
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          334,
+          75,
+          912,
+          131
+        ],
+        "text": "[L01] the king, and freed him from the subjection of his liege-\n[L02] lord.<sup>1</sup> According to the able translator of the Rājatarangiṇī,",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          116,
+          107,
+          290,
+          120
+        ],
+        "text": "From Kanauj, Assam."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          75,
+          912,
+          209
+        ],
+        "text": "[L01] story of the banished king, Jayāpīḍa, who came to Bengal, married the daughter of\n[L02] the true date of this king is between 760 and 800 <sc>A. D.</sc> Finally Bengal was con-\n[L03] quered by the Gurjara and Rāṣṭrakūṭa kings. The Gurjara king Vatsarāja, accord-\n[L04] ing to the Gwalior inscription of Mihira-Bhoja, had seized by main force the imperial\n[L05] sway from the house of Bhāṇḍi:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          182,
+          210,
+          912,
+          246
+        ],
+        "text": "[L01] <i>Khyātād=Bhaṇḍi-kulān=madotkaṭa-kari-prākāra durllaṅghato yaḥ sāmrājy-</i>\n[L02] <i>am=adhijya-kārmmuka-sakhā samkhye haṭhād=agrahīt—verse 7.</i><sup>2</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          255,
+          911,
+          385
+        ],
+        "text": "[L01] Most probably after the fall of Harṣavarddhana, the family of his cousin\n[L02] Bhaṇḍi succeeded to the Empire. Bhaṇḍi is mentioned in the <i>Harṣacarita</i> as the\n[L03] mother's brother's son of Harṣa.<sup>3</sup> Vatsarāja is said to have conquered Bengal very\n[L04] easily and taken away from its king the radiantly white royal umbrellas. In the\n[L05] Wani grant of the Rāṣṭrakūṭa king Govinda III, his father Dhruvarāja is said to\n[L06] have taken away these umbrellas from Vatsarāja and driven him away into the\n[L07] desert:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          135,
+          389,
+          910,
+          460
+        ],
+        "text": "[L01] <i>Helā-svīkṛta-Gauḍa-rājya-kamalā-mattaṁ praveśy-ācirād = durmārgam = maruma-</i>\n[L02] <i>dhyaṁ=aprati-balair=yo Vatsarājaṁ balaiḥ Gauḍīyaṁ Śaradindupāda-</i>\n[L03] <i>dhavalaṁ chatradvayaṁ kevalaṁ tasmān = n = āhṛta tad-yaśo = pi kakubhaṁ</i>\n[L04] <i>prānte sthitaṁ tat-kṣaṇāt.</i>"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          91,
+          471,
+          910,
+          600
+        ],
+        "text": "[L01] “Having with his armies, which no other army could withstand, quickly caused\n[L02] Vatsarāja, intoxicated with the goddess of the sovereignty of the country of Gauḍa,\n[L03] that he had acquired with ease, to enter upon the path of misfortune in the centre\n[L04] of the deserts or Maru, he took away from him not only the two royal umbrellas\n[L05] of Gauḍa, that were as radiantly white as the rays of the autumn moon, but\n[L06] almost, at the same moment, his fame that had reached to the extremities of\n[L07] the regions.” <sup>4</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          91,
+          604,
+          910,
+          676
+        ],
+        "text": "[L01] The late Mr. A. M. T. Jackson supposed that the country conquered by\n[L02] Vatsarāja was Thanesar.<sup>5</sup> But the Gurjara king conquered Gauḍa and Vaṅga at\n[L03] the same time and the two umbrellas were, most probably, one for Gauḍa and\n[L04] the other for Vaṅga like the double crown of Egypt:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          680,
+          910,
+          751
+        ],
+        "text": "[L01] <i>Gauḍendra-Vaṅgapati nirjjaya-durvvidagdha sad=gurjjareśvara dig=arggalatāṁ ca</i>\n[L02] <i>yasya,</i>\n[L03] <i>Nītvā bhujaṁ vihata-mālava-rakṣaṇārthaṁ svāmī tath=ānyam-api rājya-phalaṁ</i>\n[L04] <i>bhuṅkte.—</i>Baroda plates of Karkarāja.<sup>6</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          767,
+          911,
+          843
+        ],
+        "text": "[L01] The Radhanpur grant also contains the verse about the defeat of Vatsarāja by\n[L02] Dhruva.<sup>7</sup> So according to the Wani and Radhanpur grants Dhruva, father of the\n[L03] Rāṣṭrakūṭa king Govinda III, drove Vatsarāja back into the desert, and wrested\n[L04] from him the double royal umbrellas of Gauḍa, and according to the Baroda grant",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          126,
+          856,
+          376,
+          868
+        ],
+        "text": "<sup>1</sup> Mem. A.S.B., Vol. III, p. 3, note 2.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          443,
+          855,
+          762,
+          868
+        ],
+        "text": "<sup>2</sup> Anu. Rep. Arch. Surv. Ind., 1903-04, p. 281.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          126,
+          869,
+          558,
+          881
+        ],
+        "text": "<sup>3</sup> Cowell and Thomas, <i>Harṣacarita</i>, Or. Tr. Fund Series, p. 116.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          608,
+          870,
+          800,
+          882
+        ],
+        "text": "<sup>4</sup> Ind. Ant., Vol. XI, p. 157.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          125,
+          883,
+          324,
+          894
+        ],
+        "text": "<sup>5</sup> J.R.A.S., 1905, pp. 103-04.",
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          374,
+          882,
+          638,
+          895
+        ],
+        "text": "<sup>6</sup> Ind. Ant., Vol. XII, p. 160, ll. 39-40.",
+        "note_label": "6",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          691,
+          883,
+          882,
+          896
+        ],
+        "text": "<sup>7</sup> Epi. Ind., Vol. VI, p. 243.",
+        "note_label": "7",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9969,
+    "cached_input_tokens": 0,
+    "output_tokens": 2544,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01701675,
+    "latency_ms": 34055,
+    "timestamp": "2026-11-13T11:46:36.543367+00:00",
+    "response_hash": "57afb084aa8f52d7640e5dad2c7520365badfcfcceaa888358c4def389c65890"
+  }
+}

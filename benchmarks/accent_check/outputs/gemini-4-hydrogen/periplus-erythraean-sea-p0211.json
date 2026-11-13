@@ -1,0 +1,146 @@
+{
+  "wire": {
+    "printed_folio": "201",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          443,
+          66,
+          474,
+          78
+        ],
+        "text": "201"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          75,
+          92,
+          839,
+          130
+        ],
+        "text": "[L01] nected with the reign of Krīshna in Gujarāt. (See McCrindle,\n[L02] <i>Ancient India</i>, 161; <i>Imp. Gaz.</i>, X, 184; Müller, I, 295.)",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          75,
+          138,
+          840,
+          267
+        ],
+        "text": "[L01] 53. <b>Mandagora.</b>—This is probably the modern Bānkot (17° 59′\n[L02] N., 73° 3′ E.) at the mouth of the Sāvitri River. The port is closed\n[L03] during the S. W. monsoon. It is now a fishing village of no im-\n[L04] portance, but in former times it was a great center for the trade in\n[L05] teak and blackwood, and for shipbuilding. (See <i>Imp. Gaz.</i>, VI, 383;\n[L06] Müller, I, 295.) The name suggests the Sanscrit <i>Mandara-giri</i>. (In\n[L07] Ptolemy the positions of this and the following port are reversed.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          74,
+          276,
+          841,
+          411
+        ],
+        "text": "[L01] 53. <b>Palæpatmæ.</b>—This is probably the modern Dābhol (17°\n[L02] 35′ N., 73° 10′ E.), the name being from the Sanscrit <i>Dābhileshwar</i>,\n[L03] a name of Siva. It is of considerable historical importance, being the\n[L04] principal port of the South Konkan. From the 14th to the 16th cen-\n[L05] turies it had an extensive trade with the Persian Gulf and Red Sea\n[L06] ports. Here is the underground temple of Chandikābai, dating from\n[L07] the 6th century. (<i>Imp. Gaz.</i>, XI, 100.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          75,
+          413,
+          841,
+          489
+        ],
+        "text": "[L01] The name <i>Palæpatmæ</i> is probably the Sanscrit <i>Pāripatana</i>—the\n[L02] suffix meaning ‘‘town,’’ while <i>Pāri</i> was a general term applying to\n[L03] the Western Vindhya mountains and the coast south of them. (Nundo\n[L04] Lal Dey, <i>Geographical Dictionary of Ancient and Mediæval India</i>, p. 68.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          75,
+          498,
+          841,
+          648
+        ],
+        "text": "[L01] 53. <b>Melizigara.</b>—This is placed by Müller and McCrindle at\n[L02] the modern Jaigarh (17° 17′ N., 72° 13′ E.), formerly a port of\n[L03] some size, but now little more than a fishing-village. It is not im-\n[L04] possible that it may be the modern Rājāpur (16° 34′ N., 73° 31′ E.),\n[L05] which lies at the head of a tidal creek, and is the only port on this\n[L06] Ratnāgiri coast to which Arab boats still trade direct, though vessels\n[L07] of any size cannot approach within three miles of the old stone quay.\n[L08] (See <i>Imp. Gaz.</i>, XIII, 379; XXI, 66.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          652,
+          744,
+          669
+        ],
+        "text": "[L01] This is the <i>Sigerus</i> of Pliny—the <i>Melizēgyris</i> of Ptolemy.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          74,
+          672,
+          840,
+          726
+        ],
+        "text": "[L01] The name seems to suggest the Sanscrit <i>Malaya-giri</i>, ‘‘Malaya\n[L02] hills,’’ a name which covered the southern part of the Western Ghāts.\n[L03] The same name appears in the <i>Malê</i> of Cosmas and our Malabar.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          73,
+          731,
+          840,
+          862
+        ],
+        "text": "[L01] 53. <b>Byzantium.</b>—This is evidently a corruption. Lassen\n[L02] (III, 6) assumes it to have been a colony of Byzantine Greeks, but\n[L03] there is not the slightest evidence of the existence of such a colony.\n[L04] It is probably the modern Vizadrog (Sanscrit, <i>Vijayadurga</i>; 16° 33′\n[L05] N., 73° 20′ E.), described as being one of the best harbors on the\n[L06] western coast. (<i>Imp. Gaz.</i>, XXIV, 310; so Vincent, Müller and\n[L07] McCrindle.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          74,
+          866,
+          840,
+          902
+        ],
+        "text": "[L01] 53. <b>Togarum.</b>—This is probably the modern Devgarh (16°\n[L02] 23′ N., 73° 22′ E.) described as ‘‘a safe and beautiful landlocked",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11232,
+    "cached_input_tokens": 0,
+    "output_tokens": 1802,
+    "thoughts_tokens": 1525,
+    "cost_estimate_usd": 0.0418005,
+    "latency_ms": 18573,
+    "timestamp": "2026-11-13T11:48:59.550418+00:00",
+    "response_hash": "8b5baad315d8bd8662c3146675ed826c6fb4431cde29f4e62a84b7d01d0de9ac"
+  }
+}

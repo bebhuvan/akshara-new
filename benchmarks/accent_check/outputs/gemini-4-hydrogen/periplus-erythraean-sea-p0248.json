@@ -1,0 +1,134 @@
+{
+  "wire": {
+    "printed_folio": "238",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          507,
+          56,
+          540,
+          71
+        ],
+        "text": "238"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          140,
+          86,
+          907,
+          344
+        ],
+        "text": "[L01] was said to have been established by the descendants of Pāndu, who\n[L02] was the father of the Pāndava brothers, the heroes of the North\n[L03] Indian war recounted in the <i>Mahābhārata</i>. Whether the dynastic\n[L04] connection was real, or whether it was attached to the legend like\n[L05] Pushkalāvati and Takshasilā through Pushkala and Taksha, sons of\n[L06] Bhārata in the <i>Rāmāyana</i>, is less important than the obvious Aryan\n[L07] descent of the dynasty in this Dravidian land, and their rigid institution\n[L08] of the caste-system which still prevails here in a completeness long\n[L09] since outgrown in other parts of India. Those who would see in the\n[L10] northern spread of this dynasty a southern origin for the Dravidian\n[L11] race do not take into account the late origin of the dynasty, probably\n[L12] the 5th or 4th century B. C., and its alien character among a people\n[L13] already settled and developed.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          142,
+          349,
+          909,
+          482
+        ],
+        "text": "[L01] Arrian (<i>Indica</i>, VIII) gives another version of the origin of this\n[L02] dynasty, from Pandæa, who, he says, was ‘‘the only daughter of\n[L03] Heracles, among many sons; the land where she was born, and over\n[L04] which she ruled, was named Pandæa after her.’’ No worthy con-\n[L05] sort appearing, Heracles made her marriageable at the age of seven\n[L06] years, and married her himself, ‘‘that the family born from him and\n[L07] her might supply kings to the Indians.’’",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          145,
+          485,
+          910,
+          597
+        ],
+        "text": "[L01] The story is not accepted by Arrian in entire faith; he observes\n[L02] that the power exerted by Heracles in hastening the maturity of\n[L03] Pandæa might more naturally have been applied to the postponement\n[L04] of his own senility; but, as he says in another connection (XXXI),\n[L05] ‘‘I know, however, that it is a very difficult task for one who reads\n[L06] the ancient tales to prove that they are false.’’",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          145,
+          602,
+          910,
+          636
+        ],
+        "text": "[L01] In Greek literature concerning India, Heracles is usually iden-\n[L02] tified with Vishnu, and Bacchus with Siva.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          146,
+          640,
+          913,
+          754
+        ],
+        "text": "[L01] The dominion of the Pāndyas was divided among three reputed\n[L02] brothers, Chēra, Chōla and Pāndya, in which form it appears in\n[L03] Asoka’s inscription of the 3d century B. C., and in the Periplus.\n[L04] The capital had been removed, as Pliny states, to Madura (9° 55′\n[L05] N., 78° 7′ E.), which the <i>Rāmāyana</i> describes as a great city, its\n[L06] gates being of gold inlaid with gems.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          147,
+          756,
+          912,
+          811
+        ],
+        "text": "[L01] The seceding kingdoms were larger and more powerful than the\n[L02] original, the most important being the Chōla, the ‘‘Coast Country’’\n[L03] of § 59.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          147,
+          814,
+          914,
+          869
+        ],
+        "text": "[L01] The dynastic succession of these kingdoms forms the longest un-\n[L02] broken chain in Indian history, covering a period of at least two\n[L03] thousand years.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          149,
+          871,
+          914,
+          907
+        ],
+        "text": "[L01] (See <i>Imperial Gazetteer</i>, XVI, 389;—Vincent Smith, <i>Early History</i>,\n[L02] 341-7; and authorities quoted on p. 209.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11232,
+    "cached_input_tokens": 0,
+    "output_tokens": 1529,
+    "thoughts_tokens": 1261,
+    "cost_estimate_usd": 0.037773,
+    "latency_ms": 16011,
+    "timestamp": "2026-11-13T11:49:11.263510+00:00",
+    "response_hash": "767666d43b38283e5853e757a601a1547373b0c815e6a86ae1a0416c00746683"
+  }
+}

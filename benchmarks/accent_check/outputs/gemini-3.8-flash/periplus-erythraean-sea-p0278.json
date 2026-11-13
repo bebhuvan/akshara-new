@@ -1,0 +1,98 @@
+{
+  "wire": {
+    "printed_folio": "268",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          510,
+          56,
+          546,
+          70
+        ],
+        "text": "268"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          146,
+          85,
+          912,
+          196
+        ],
+        "text": "[L01] <i>Geography</i>, Vol. I;—Heyd, <i>Histoire du Commerce du Levant au Moyen</i>\n[L02] <i>Age</i>;—D’Anville, <i>Recherches géographiques et historiques sur la Sérique des</i>\n[L03] <i>anciens</i> (1768) in <i>Mémoires de l’ Académie Royale des Inscriptions et Belles-</i>\n[L04] <i>Lettres</i>, xxxii, 573-603;—Reinaud, <i>Relations politiques et commerciales</i>\n[L05] <i>de l’ Empire Romain avec l’ Asie Orientale pendant les cinq premiers siècles</i>\n[L06] <i>de l’ ère chrétienne</i>.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          144,
+          203,
+          912,
+          373
+        ],
+        "text": "[L01] See also Richthofen, <i>China</i>, I, chap. x;—Stein, <i>Sand-buried</i>\n[L02] <i>Ruins of Khotan</i>;—Götz, <i>Verkehrswege im Dienste des Welthandels</i>,\n[L03] 496-511;—Speck, <i>Handelsgeschichte des Altertums</i>, I;—Letourneau,\n[L04] <i>L’Evolution du Commerce</i>;—Noël, <i>Histoire du Commerce du Monde</i>, I;\n[L05] —Lindsay, <i>History of Merchant Shipping and Ancient Commerce</i>, I;—\n[L06] Mayr, <i>Lehrbuch der Handelsgeschichte</i>, I, § 16;—Tozer, <i>A History of</i>\n[L07] <i>Ancient Geography</i>, 281;—Bunbury, <i>History of Ancient Geography</i>, I,\n[L08] 565; II, 166, 658;—Edmunds, <i>Buddhist and Christian Gospels</i>, 4th\n[L09] ed., introduction.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          144,
+          396,
+          912,
+          526
+        ],
+        "text": "[L01] 64. <b>Through Bactria to Barygaza.</b>—The overland travel\n[L02] from the Yellow River to Bactra, first instituted, possibly, early in\n[L03] the 2d century B. C. and then obstructed for nearly two centuries,\n[L04] followed two routes. The earlier, and to the Chinese the most im-\n[L05] portant because it led to the Khotan jade-field, was the <i>Nan-lu</i> or\n[L06] “southern way,” the stages of which may be traced on the map as\n[L07] follows:",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          144,
+          532,
+          912,
+          759
+        ],
+        "text": "[L01] Singanfu, Lanchowfu, Kanchow, Yümenhsien, Ansichow, Lop\n[L02] Nor to Tsiemo (the <i>Asmiræa</i> of the Greeks) where the routes divided.\n[L03] The <i>Nan-lu</i> followed south of the Tarim River to Khotan and Yar-\n[L04] kand, thence over the Pamirs and westward to the Oxus and Bactra.\n[L05] This was the earliest route opened by the Chinese army under Pan\n[L06] Chao, being cleared in 74 A. D. The second route, the <i>Péi-lu</i> or\n[L07] “northern way,” followed the same course from Singanfu to Tsiemo,\n[L08] thence north of the Tarim through Kuché and Aksu to Kashgar, and\n[L09] over the tremendous heights of the Terek to the Jaxartes and Samar-\n[L10] cand. Thence a route led southward to Bactra, while another led\n[L11] southwestward more directly to Antiochia Margiana (Merv.) This\n[L12] second route was opened by Pan Chao in 94 A. D.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          144,
+          767,
+          910,
+          897
+        ],
+        "text": "[L01] A variant of the <i>Péi-lu</i> led from Yümenhsien to Hami, Turfan\n[L02] and Kharachar, meeting the above route at Kuché; this was preferable\n[L03] in some respects, being close to the mountains, but was subjected to\n[L04] constant attacks by the savage Tartar tribes, Hami especially being a\n[L05] storm-center in the Chinese annals, and an important outpost for the\n[L06] defence of the main route. Another variant led from Turfan through\n[L07] the Tian-shan to Urumtsi and Kuldja, thence by the Ili River and",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9983,
+    "cached_input_tokens": 0,
+    "output_tokens": 1470,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01299975,
+    "latency_ms": 15268,
+    "timestamp": "2026-11-13T11:47:38.959611+00:00",
+    "response_hash": "610c9629bcbebd2916d86f6df42d2d4b4a5f8bc3183b58779a333482e44cd7be"
+  }
+}

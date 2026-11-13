@@ -1,0 +1,221 @@
+{
+ "flash_marked_words": 838,
+ "disagreements": [
+  {
+   "page": "palas-of-bengal-p0019",
+   "flash": "Nagabhata",
+   "hydrogen": "Nagabhaṭa",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0019",
+   "flash": "nṛpān-svābhuvi",
+   "hydrogen": "nṛpān-svabhuvi",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0023",
+   "flash": "Raṇṇādevi.3",
+   "hydrogen": "Raṇṇādevī.3",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0027",
+   "flash": "Vākpāla",
+   "hydrogen": "Vakpāla",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0030",
+   "flash": "ndarya-garbha-rucir-āmala-rūpa-sampat",
+   "hydrogen": "ndarya-garbha-rucir-āmala-rūpa-saṁpat",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0030",
+   "flash": "kṣaṇa-pariṇatīm",
+   "hydrogen": "kṣaṇa-pariṇatīṁ",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0030",
+   "flash": "stvataj=jagad=amalinam",
+   "hydrogen": "stvataj=jagad=amalinaṁ",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0030",
+   "flash": "kṣīṇa-samkleśa-rāśiḥ",
+   "hydrogen": "kṣīṇa-saṁkleśa-rāśiḥ",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0034",
+   "flash": "Rīṣi",
+   "hydrogen": "Riṣi",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0034",
+   "flash": "Rīṣi",
+   "hydrogen": "Riṣi",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0034",
+   "flash": "Saüḍi",
+   "hydrogen": "Sauḍi",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0039",
+   "flash": "Yona-Kāmbojesu",
+   "hydrogen": "Yona-Kāmbojeṣu",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0046",
+   "flash": "Cedi",
+   "hydrogen": "Cedī",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0046",
+   "flash": "Tīrabhukti",
+   "hydrogen": "Tirabhukti",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0046",
+   "flash": "Cedis",
+   "hydrogen": "Cedīs",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0046",
+   "flash": "Pāṇḍyaś=caṇḍimatām=mumoca",
+   "hydrogen": "Pāṇḍyaś=caṇḍimatāṁ=mumoca",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0046",
+   "flash": "Mūralas=tatyāja",
+   "hydrogen": "Muralas=tatyāja",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0046",
+   "flash": "garvva-grahaṁ",
+   "hydrogen": "garvva-graham",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0068",
+   "flash": "Cedi",
+   "hydrogen": "Cedī",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0068",
+   "flash": "Bhuvanesvara",
+   "hydrogen": "Bhuvaneśvara",
+   "right": "hydrogen"
+  },
+  {
+   "page": "palas-of-bengal-p0068",
+   "flash": "Pitāmbaradevaśarman",
+   "hydrogen": "Pītāmbaradevaśarman",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0072",
+   "flash": "Dhātrī-pālana-jṛmbhamāna-mahimā-karpūra-pāṁś-ūtkarair-devaḥ",
+   "hydrogen": "Dhātrī-pālana-jṛmbhamāṇa-mahimā-karpūra-pāṁś-ūtkarair-devaḥ",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0072",
+   "flash": "sivamajansraṁ",
+   "hydrogen": "śivamajansram",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0072",
+   "flash": "tṛidaśapuram-agād-Aiḍadeva",
+   "hydrogen": "tridaśapuram-agād-Aiḍadeva",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0072",
+   "flash": "Dṛso",
+   "hydrogen": "Dṛśo",
+   "right": "flash"
+  },
+  {
+   "page": "palas-of-bengal-p0072",
+   "flash": "Śrī-sāṁbhāvakadāsaḥ",
+   "hydrogen": "Śrī-sāmbhāvakadāsaḥ",
+   "right": "unverified (crop missed the line)"
+  },
+  {
+   "page": "palas-of-bengal-p0076",
+   "flash": "triveṇyāh",
+   "hydrogen": "triveṇyāḥ",
+   "right": "unverified (crop missed the line)"
+  },
+  {
+   "page": "periplus-erythraean-sea-p0028",
+   "flash": "Ioanninôn",
+   "hydrogen": "Iôanninôn",
+   "right": "hydrogen"
+  },
+  {
+   "page": "periplus-erythraean-sea-p0210",
+   "flash": "Sātakarṇi",
+   "hydrogen": "Sātakarni",
+   "right": "hydrogen"
+  },
+  {
+   "page": "periplus-erythraean-sea-p0210",
+   "flash": "Indrajī",
+   "hydrogen": "Indraji",
+   "right": "hydrogen"
+  },
+  {
+   "page": "periplus-erythraean-sea-p0247",
+   "flash": "Pāṇḍya",
+   "hydrogen": "Pāndya",
+   "right": "hydrogen"
+  },
+  {
+   "page": "periplus-erythraean-sea-p0247",
+   "flash": "Pāṇḍyan",
+   "hydrogen": "Pāndyan",
+   "right": "hydrogen"
+  },
+  {
+   "page": "periplus-erythraean-sea-p0247",
+   "flash": "Pāṇḍyas",
+   "hydrogen": "Pāndyas",
+   "right": "hydrogen"
+  }
+ ],
+ "method": "Each disagreement checked on the page image by the lead (Claude, 2026-11-13), line by line.",
+ "spend_usd": {
+  "gemini-3.8-flash": 0.2931,
+  "gemini-4-hydrogen": 0.8523
+ },
+ "tally": {
+  "hydrogen_right": 19,
+  "flash_right": 12,
+  "unverified": 2,
+  "palas": {
+   "hydrogen_right": 13,
+   "flash_right": 12
+  },
+  "periplus": {
+   "hydrogen_right": 6,
+   "flash_right": 0
+  }
+ }
+}

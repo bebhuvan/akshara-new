@@ -1,0 +1,174 @@
+{
+  "wire": {
+    "printed_folio": "53",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          386,
+          73,
+          630,
+          89
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          901,
+          74,
+          918,
+          90
+        ],
+        "text": "53"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          101,
+          918,
+          172
+        ],
+        "text": "[L01] the campaign of Dharmmapāla and Govinda III against Nāgabhaṭa II, the Pāla and\n[L02] Rāṣṭrakūṭa kings fell out and in the struggle which ensued Dharmmapāla was\n[L03] defeated. This must have taken place after the defeat of Nāgabhaṭa II by the\n[L04] confederate armies:—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          136,
+          182,
+          918,
+          214
+        ],
+        "text": "[L01] <i>Kerala-Mālava-Gauḍān = sa-Gurjjarā[ṁ]ś = Citrakūṭagiridu[r]-ggasthān baddhvā</i>\n[L02] <i>Kāñcīśān = atha sa Kīrttinārāyaṇo jātaḥ.</i><sup>1</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          230,
+          919,
+          364
+        ],
+        "text": "[L01] Dharmmapāla must have reigned for at least thirty-two years as his Khalimpur\n[L02] grant is dated in that year. Tārānātha says that he ruled for sixty-four years, which\n[L03] is impossible as we shall see in the following pages. The late Dr. Kielhorn was also of\n[L04] opinion that Dharmmapāla had a long reign.<sup>2</sup> In the Monghyr grant it is stated that\n[L05] Dharmmapāla married the daughter of the Rāṣṭrakūṭa chief Parabala, a lady named\n[L06] Raṇṇādevi.<sup>3</sup> Recently Dr. Kielhorn has published an inscription found on a pillar\n[L07] at Pathari, in the Native State of Bhopal in Central India. According to this"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          134,
+          385,
+          269,
+          411
+        ],
+        "text": "Length of reign,\nand relations."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          88,
+          366,
+          918,
+          574
+        ],
+        "text": "[L01] inscription a king of the Rāṣṭrakūṭas named Parabala was\n[L02] reigning in the Vikrama year 917 = 861 <sc>A.D.</sc><sup>4</sup> This Parabala\n[L03] is most probably the father-in-law of Dharmmapāladeva. So\n[L04] if Parabala married his daughter to the Pāla king, the latter must have had reigned\n[L05] for a very long time. Parabala and his father were very long-lived men. His\n[L06] father Karkarāja defeated a king named Nāgāvaloka, who was a contemporary of\n[L07] Chāhamāna Guvāka I of Sākambharī and one of whose grants is dated in the year\n[L08] 813 of the Vikrama era = 756 <sc>A.D.</sc><sup>5</sup> Dharmmapāla had a son named Tribhuvanapāla,\n[L09] who is mentioned in the Kha'impur grant as the <i>dūtaka</i>, and who seems to have died\n[L10] during the lifetime of his father as Dharmmapāla was succeeded by his second son\n[L11] Devapāladeva after a reign of about forty years."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          86,
+          580,
+          917,
+          866
+        ],
+        "text": "[L01] No coins of Dharmmapāla have been discovered as yet, and the only other\n[L02] inscription of Dharmmapāla besides the Khalimpur grant is a small votive inscrip-\n[L03] tion of the 26th year of his reign, found at Bodh-Gaya in the Gaya district of\n[L04] Bengal. The sculpture, on which the inscription has been incised, was removed to\n[L05] the Indian Museum in 1895 when Mr. Broadley's collection of antiquities was sent to\n[L06] Calcutta by the order of the Government of Bengal. The inscription was published\n[L07] in 1908 by Pandit Nilmoni Chakravartti, Professor of Pali and Sanskrit in the\n[L08] Presidency College, Calcutta. It records the erection of a four-faced Mahādeva in a\n[L09] place called Campaśāyatana, by a man named Keśava, the son of a sculptor named\n[L10] Ujvala, and the excavation of a tank at the cost of three thousand drammas, in\n[L11] the 26th regnal year of Dharmmapāla.<sup>6</sup> His Khalimpur grant was issued from\n[L12] Pāṭaliputra. It is well known that he is the king of Bengal repeatedly referred to\n[L13] in the Rāṣṭrakūṭa and Gurjara records. In the Monghyr grant of his son Devapāla,\n[L14] Dharmmapāla's followers are said to have bathed at Kedāra, and at the mouth of\n[L15] the Ganges during his expeditions, and this bears out the statements made in the"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          165,
+          891,
+          331,
+          907
+        ],
+        "text": "<sup>1</sup> Ibid., Vol. VI, p. 103.",
+        "note_label": "1"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          426,
+          890,
+          814,
+          905
+        ],
+        "text": "<sup>2</sup> Nach. Kon. Ges. der Wiss. zu Gottengen, 1905, p. 303.",
+        "note_label": "2"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          165,
+          906,
+          376,
+          921
+        ],
+        "text": "<sup>3</sup> Ind. Ant., Vol. XXI, p. 255.",
+        "note_label": "3"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          423,
+          905,
+          617,
+          920
+        ],
+        "text": "<sup>4</sup> Epi. Ind., Vol. IX, p. 250.",
+        "note_label": "4"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          680,
+          904,
+          836,
+          919
+        ],
+        "text": "<sup>5</sup> Ibid., p. 231, note 4.",
+        "note_label": "5"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          165,
+          922,
+          442,
+          936
+        ],
+        "text": "<sup>6</sup> J.A.S.B., Vol. IV, New Series, p. 102.",
+        "note_label": "6"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9969,
+    "cached_input_tokens": 0,
+    "output_tokens": 1951,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.014793,
+    "latency_ms": 16028,
+    "timestamp": "2026-11-13T11:46:18.492971+00:00",
+    "response_hash": "4bba738001396213c46875287157f89c6862a9c5b3444d3dd04bd37f3423dc4b"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "wire": {
+    "printed_folio": "200",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          530,
+          56,
+          563,
+          72
+        ],
+        "text": "200"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          165,
+          81,
+          932,
+          179
+        ],
+        "text": "[L01] There are other explanations of these three names. Fabricius\n[L02] alters both Mambarus and Sandanes to <i>Sanabares</i>, supposing him to\n[L03] have been an Indo-Parthian successor to Gondophares; McCrindle\n[L04] thinks Sandanes was a tribe-name, and refers to the <i>Ariakê Sadinôn</i> of\n[L05] Ptolemy. But neither supposition is convincing.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          165,
+          181,
+          932,
+          336
+        ],
+        "text": "[L01] The explanation based on the Puranic lists and the coinage has\n[L02] inherent probability, and is confirmed by the description of political\n[L03] conditions in § 52 of the Periplus, if that be applied to the reign of\n[L04] the Andhra king Arishta Sātakarni (44-69 A. D.), through the\n[L05] medium of his heir-presumptive Sundara, ruling as viceroy at Paithān,\n[L06] and displaying in the Konkans the only show of Andhra authority\n[L07] which would have come under the observation of a Græco-Roman\n[L08] merchant and shipmaster.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          165,
+          337,
+          932,
+          809
+        ],
+        "text": "[L01] (See A.-M. Boyer, <i>Nahapāna et l'ère Çaka</i>, in <i>Journal Asiatique</i>,\n[L02] July-Aug., 1897, pp. 120-151; an excellent paper, in which the only\n[L03] matter for criticism is that the inscriptions of the Nabatæan Malichas\n[L04] should be thought less trustworthy than the chronology of the Abys-\n[L05] sinian Chronicles, compiled much later.—C. R. Wilson, <i>Proposed</i>\n[L06] <i>identification of the name of an Andhra king in the Periplus</i>, in <i>Journal of</i>\n[L07] <i>the Asiatic Society of Bengal</i>, June, 1904; with which the foregoing\n[L08] suggestions are in accord, except as to their sequel.—Vincent Smith,\n[L09] <i>Andhra History and Coinage</i>, in <i>Zeitschrift der Deutschen Morgenländ-</i>\n[L10] <i>ischen Gesellschaft</i>, Sept., 1903.—Pandit Bhagvānlāl Indraji, <i>The Western</i>\n[L11] <i>Kshatrapas</i>, in <i>Journal of the Royal Asiatic Society</i>, 1890, pp. 639-662.\n[L12] —E. J. Rapson, <i>The Coinage of the Mahākshatrapas and Kshatrapas</i>,\n[L13] J. R. A. S., 1899, 357-404; same author, <i>Ancient India</i>, in Nu-\n[L14] mismatic Supplement, J. A. S. B., 1904, p. 227. Col. J. Biddulph,\n[L15] in a note to Mr. Rapson's first article, observes that our knowledge of\n[L16] the Satraps is derived solely from their coins, of which the former are\n[L17] undated; that each ruler puts his father's name on his coins as well as\n[L18] his own; that the dates overlap frequently; and that of the two titles,\n[L19] Mahākshatrapa indicates the monarch, and Kshatrapa the heir-appar-\n[L20] ent.—Vincent Smith, <i>Catalogue of the Coins in the Indian Museum</i>,\n[L21] <i>Calcutta</i>; also Chronology of Andhra Dynasty, in his <i>Early History</i>,\n[L22] p. 190.—E. J. Rapson, <i>Coins of the Andhra Dynasty, the Western</i>\n[L23] <i>Kshatrapas</i>, etc., British Museum. See also Cunningham, <i>Book of</i>\n[L24] <i>Indian Eras</i>; Duff, <i>The Chronology of India from the Earliest Times to</i>\n[L25] <i>the Beginning of the 16th Century</i>.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          165,
+          813,
+          932,
+          895
+        ],
+        "text": "[L01] <b>53. Semylla.</b>—This is the <i>Symulla</i> of Ptolemy, the <i>Chimolo</i> of\n[L02] Yuan Chwang, the <i>Saimur</i> of the early Mohammedan travellers; the\n[L03] modern Chaul (18° 34′ N., 72° 55′ E.), about 25 miles south of\n[L04] Bombay. The ancient Hindu name was <i>Champāvati</i>, and was con-",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11232,
+    "cached_input_tokens": 0,
+    "output_tokens": 1481,
+    "thoughts_tokens": 1411,
+    "cost_estimate_usd": 0.038538,
+    "latency_ms": 263645,
+    "timestamp": "2026-11-13T11:52:59.953423+00:00",
+    "response_hash": "cad3e4c9cf8a0545c858231bdc9c30eeb3d103cc75ffb7f96101148e25e31b24"
+  }
+}

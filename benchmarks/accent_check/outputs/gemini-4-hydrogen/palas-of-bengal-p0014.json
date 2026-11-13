@@ -1,0 +1,239 @@
+{
+  "wire": {
+    "printed_folio": "44",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          92,
+          43,
+          113,
+          56
+        ],
+        "text": "44"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          410,
+          44,
+          595,
+          58
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          116,
+          108,
+          290,
+          121
+        ],
+        "text": "From Kanauj, Assam."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          72,
+          913,
+          211
+        ],
+        "text": "[L01] story of the banished king, Jayāpīḍa, who came to Bengal, married the daughter of\n[L02] the king, and freed him from the subjection of his liege-\n[L03] lord.<sup>1</sup> According to the able translator of the Rājataraṅgiṇī,\n[L04] the true date of this king is between 760 and 800 <sc>A.D.</sc> Finally Bengal was con-\n[L05] quered by the Gurjara and Rāṣṭrakūṭa kings. The Gurjara king Vatsarāja, accord-\n[L06] ing to the Gwalior inscription of Mihira-Bhoja, had seized by main force the imperial\n[L07] sway from the house of Bhāṇḍi :—",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          182,
+          213,
+          910,
+          249
+        ],
+        "text": "[L01] <i>Khyātād = Bhaṇḍi-kulān = madotkaṭa-kari-prākāra durllaṅghato yaḥ sāmrājy-</i>\n[L02] <i>am = adhijya-kārmmuka-sakhā saṁkhye haṭhād = agrahīt—verse 7.</i><sup>2</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          255,
+          912,
+          381
+        ],
+        "text": "[L01] Most probably after the fall of Harṣavarddhana, the family of his cousin\n[L02] Bhaṇḍi succeeded to the Empire. Bhaṇḍi is mentioned in the <i>Harṣacarita</i> as the\n[L03] mother’s brother’s son of Harṣa.<sup>3</sup> Vatsarāja is said to have conquered Bengal very\n[L04] easily and taken away from its king the radiantly white royal umbrellas. In the\n[L05] Wani grant of the Rāṣṭrakūṭa king Govinda III, his father Dhruvarāja is said to\n[L06] have taken away these umbrellas from Vatsarāja and driven him away into the\n[L07] desert :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          389,
+          910,
+          463
+        ],
+        "text": "[L01] <i>Helā-svīkṛta-Gauḍa-rājya-kamalā-mattaṁ praveśy-ācirād = durmārggam = maruma-</i>\n[L02] <i>dhyam = aprati-balair = yo Vatsarājaṁ balaiḥ Gauḍīyaṁ Śaradindupāda-</i>\n[L03] <i>dhavalaṁ chatradvayaṁ kevalaṁ tasmān = n = āhṛta tad-yaśo = pi kakubhaṁ</i>\n[L04] <i>prānte sthitaṁ tat-kṣaṇāt.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          91,
+          471,
+          911,
+          601
+        ],
+        "text": "[L01] “Having with his armies, which no other army could withstand, quickly caused\n[L02] Vatsarāja, intoxicated with the goddess of the sovereignty of the country of Gauḍa,\n[L03] that he had acquired with ease, to enter upon the path of misfortune in the centre\n[L04] of the deserts or Maru, he took away from him not only the two royal umbrellas\n[L05] of Gauḍa, that were as radiantly white as the rays of the autumn moon, but\n[L06] almost, at the same moment, his fame that had reached to the extremities of\n[L07] the regions.”<sup>4</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          603,
+          910,
+          678
+        ],
+        "text": "[L01] The late Mr. A. M. T. Jackson supposed that the country conquered by\n[L02] Vatsarāja was Thanesar.<sup>5</sup> But the Gurjara king conquered Gauḍa and Vaṅga at\n[L03] the same time and the two umbrellas were, most probably, one for Gauḍa and\n[L04] the other for Vaṅga like the double crown of Egypt :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          681,
+          909,
+          756
+        ],
+        "text": "[L01] <i>Gauḍendra-Vaṅgapati nirjjaya-durvvidagdha sad = gurjjareśvara dig = arggalatāṁ ca</i>\n[L02] <i>yasya,</i>\n[L03] <i>Nītvā bhujaṁ vihata-mālava-rakṣaṇārthaṁ svāmī tath = ānyam-api rājya-phalaṁ</i>\n[L04] <i>bhuṅkte.</i>—Baroda plates of Karkarāja.<sup>6</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          761,
+          911,
+          838
+        ],
+        "text": "[L01] The Radhanpur grant also contains the verse about the defeat of Vatsarāja by\n[L02] Dhruva.<sup>7</sup> So according to the Wani and Radhanpur grants Dhruva, father of the\n[L03] Rāṣṭrakūṭa king Govinda III, drove Vatsarāja back into the desert, and wrested\n[L04] from him the double royal umbrellas of Gauḍa, and according to the Baroda grant",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          127,
+          853,
+          381,
+          865
+        ],
+        "text": "<sup>1</sup> Mem. A.S.B., Vol. III, p. 3, note 2.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          433,
+          853,
+          761,
+          866
+        ],
+        "text": "<sup>2</sup> Ann. Rep. Arch. Surv. Ind., 1903-04, p. 281.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          126,
+          868,
+          558,
+          881
+        ],
+        "text": "<sup>3</sup> Cowell and Thomas, <i>Harṣacarita</i>, Or. Tr. Fund Series, p. 116.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          610,
+          868,
+          800,
+          881
+        ],
+        "text": "<sup>4</sup> Ind. Ant., Vol. XI, p. 157.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          127,
+          883,
+          323,
+          896
+        ],
+        "text": "<sup>5</sup> J.R.A.S., 1905, pp. 103-04.",
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          375,
+          883,
+          638,
+          896
+        ],
+        "text": "<sup>6</sup> Ind. Ant., Vol. XII, p. 160, ll. 39-40.",
+        "note_label": "6",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          690,
+          883,
+          881,
+          896
+        ],
+        "text": "<sup>7</sup> Epi. Ind., Vol. VI, p. 243.",
+        "note_label": "7",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11218,
+    "cached_input_tokens": 0,
+    "output_tokens": 2502,
+    "thoughts_tokens": 1821,
+    "cost_estimate_usd": 0.0492495,
+    "latency_ms": 20785,
+    "timestamp": "2026-11-13T11:48:00.686358+00:00",
+    "response_hash": "4e45113155797087c9a2ae4068bc36cae56580b4abf39a23c14e5bb5c5b85303"
+  }
+}

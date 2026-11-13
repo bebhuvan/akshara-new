@@ -1,0 +1,152 @@
+{
+  "wire": {
+    "printed_folio": "64",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          48,
+          110,
+          60
+        ],
+        "text": "64"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          410,
+          48,
+          597,
+          60
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          131,
+          76,
+          606,
+          112
+        ],
+        "text": "[L01] (1) <i>Oṁ Saṁvat</i> 8 । <i>Śrī-Mahīndrapāla</i> । <i>rājyābhiṣe-</i>\n[L02] (2) <i>-ka</i> । <i>Saüḍi Rīṣi putra Sahadevasya.</i>"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          87,
+          122,
+          915,
+          159
+        ],
+        "text": "[L01] “Om, the year 8 (from) the coronation of Mahīndrapāla. (The gift) of Saha-\n[L02] deva, the son of the Rīṣi (<i>Ṛṣi</i>) Saüḍi (<i>Sauri</i>).”"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          89,
+          163,
+          915,
+          423
+        ],
+        "text": "[L01] Mahendrapāla, in the ninth or tenth centuries <sc>a.d.</sc>, immediately suggests the\n[L02] name of the son of Bhoja I, the great Pratīhāra Emperor Mahendrapāladeva. A\n[L03] comparison with the Asni inscription of Mahīpāla confirmed me in the opinion that\n[L04] no other person than the great Pratīhāra monarch was being referred to. The forms\n[L05] of <i>P</i> and <i>J</i> are very much similar to those used in Asni inscription and the Ghos-\n[L06] rawan inscription of Devapāla. Moreover, the form of the name is identical with that\n[L07] used in the Asni inscription, where we find the name as <i>Mahīndrapāla</i>, and not\n[L08] Mahendrapāla as in other inscriptions. Dr. Fleet read this name as Mahīṣapāla.<sup>1</sup>\n[L09] I saw a beautiful impression of this inscription in the Allahabad exibition of 1910-\n[L10] 11, and there the name is clearly legible as Mahīndrapāla. Another inscription of\n[L11] Mahendrapāla is to be found at Gunariya, near the Grand Trunk Road, in the Gayā\n[L12] District, which was brought to notice by Major Kittoe. Kittoe’s drawing of the\n[L13] inscribed portion of the sculpture is very clear and the record can be edited from\n[L14] it :—"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          133,
+          424,
+          617,
+          555
+        ],
+        "text": "[L01] (1) <i>Ye dharmmā hetu prabhavā hetun=teṣāṁ ta-</i>\n[L02] (2) <i>-thāgato hy=avadat teṣāṁca yo nirodho evaṁ vā-</i>\n[L03] (3) <i>-dī mahāśramaṇaḥ</i> । <i>Saṁvat</i> 9 <i>Vaiśākha.</i>\n[L04] (4) <i>śudī</i> 5 <i>Śrī-Guṇa-</i>\n[L05] (5) <i>-carita Śrī-Mahīndrapā-</i>\n[L06] (6) <i>-ladevarājye devadha-</i>\n[L07] (7) <i>-rmmeyaṁ . . .</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          91,
+          563,
+          908,
+          637
+        ],
+        "text": "[L01] Kittoe found a third inscription of this king somewhere in Bihār, but as he did\n[L02] not state the exact locality, it is no use searching for it. Some day it will come up\n[L03] as a new discovery of some one who chances to stumble on it. According to Major\n[L04] Kittoe this inscription was dated in the 19th year of the king :--"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          642,
+          909,
+          865
+        ],
+        "text": "[L01] “One mentions the fact of the party having apostatized, and again returned to\n[L02] the worship of the Śākya, in the 19th year of the reign of Śrī Mahendrapāladeva.”\n[L03] There are two votive inscriptions of Mahendrapāladeva in the British Museum. One\n[L04] of these records the erection, most probably, of an image by a Buddhist monk named\n[L05] Kusuma in the ninth year of Mahendrapāla.<sup>3</sup> The nature of the contents of the other\n[L06] inscription is not known, but it is dated in the second year of Mahendrapāladeva.\n[L07] It may be that the third inscription mentioned by Major Kittoe, has found its way,\n[L08] by some means or other, into the British Museum. As for the reading of the date,\n[L09] there need not be any difficulty about that, as Kittoe’s readings are invariably faulty.\n[L10] So we have definite proof that in the eight and ninth years of the king Mahendra-\n[L11] pāla, Magadha formed an integral part of the Gurjara-Pratīhāra Empire, which at\n[L12] that time extended from the Arabian Sea to the Bay of Bengal.<sup>4</sup>"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          123,
+          878,
+          332,
+          891
+        ],
+        "text": "<sup>1</sup> Ind. Ant., Vol. XVI, p. 174.",
+        "note_label": "1"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          397,
+          876,
+          686,
+          889
+        ],
+        "text": "<sup>2</sup> J.A.S B., Vol. XVII, 1848 pt. I, p. 238.",
+        "note_label": "2"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          124,
+          893,
+          652,
+          905
+        ],
+        "text": "<sup>3</sup> Nachr. v. d. Konigl. Ges. d. Wis. z. Gotting., phil.-hist. Kl. 1904, pp. 210-11",
+        "note_label": "3"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          715,
+          893,
+          888,
+          905
+        ],
+        "text": "<sup>4</sup> Epi. Ind., Vol IX, p. 4",
+        "note_label": "4"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9969,
+    "cached_input_tokens": 0,
+    "output_tokens": 1853,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0144255,
+    "latency_ms": 15356,
+    "timestamp": "2026-11-13T11:46:33.692168+00:00",
+    "response_hash": "a99cde88ac2d795a81fe9e2d1b0f3cae71d2d71436550da470c2aede2ff249dc"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "wire": {
+    "printed_folio": "18",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          520,
+          46,
+          543,
+          62
+        ],
+        "text": "18"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          148,
+          72,
+          916,
+          180
+        ],
+        "text": "[L01] <sc>ARRIANI HISTORICI ET PHILOSOPHI PONTI EUXINI & MARIS ERYTHRÆI</sc>\n[L02] <sc>PERIPLUS, AD ADRIANUM CÆSAREM.</sc> <i>Nunc primum e Græco</i>\n[L03] <i>sermone in Latinum versus, plurimusque mendis repurgatus. Jo. Gvi-</i>\n[L04] <i>lielmo Stvckio Tigvrino avthore. Genevæ, apvd Evstathivm Vignon,</i>\n[L05] <i>1577.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          201,
+          182,
+          914,
+          222
+        ],
+        "text": "[L01] This text is based on that of Gelenius, with few material\n[L02] emendations."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          142,
+          232,
+          914,
+          300
+        ],
+        "text": "[L01] <sc>ARRIANI ARS TACTICA, ACIES CONTRA ALANOS, PERIPLUS PONTI</sc>\n[L02] <sc>EUXINI, PERIPLUS MARIS ERYTHRÆI, LIBER DE VENATIONE,</sc>\n[L03] etc., etc. <i>Cum Interpretibus Latinis, & Notis. Ex Recensione &</i>\n[L04] <i>Museo. Nicolai Blancardi, Amstelodami, Janssonio-Waesbergii, 1683.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          258,
+          302,
+          770,
+          320
+        ],
+        "text": "[L01] This text is professedly based on that of Stuck."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          142,
+          330,
+          915,
+          417
+        ],
+        "text": "[L01] <sc>GEOGRAPHIÆ VETERIS SCRIPTORES GRÆCI MINORES.</sc> <i>Cum Inter-</i>\n[L02] <i>pretatione Latina, Dissertationibus, ac Annotationibus. Oxoniæ. E</i>\n[L03] <i>Theatro Sheldoniano, MDCXCVIII.</i> (Præstitit Joannes Hud-\n[L04] sonus. Dissertationes Henrici Dodwelli.)"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          202,
+          420,
+          915,
+          458
+        ],
+        "text": "[L01] This contains as its fifth title, <i>Periplus Maris Erythræi eidem</i>\n[L02] (<i>Arriano</i>) <i>vulgo adscriptus. Interprete Jo. Guilielmo Stuckio Tigurino.</i>\n[L03] The text is based on Gelenius and Stuck."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          139,
+          468,
+          917,
+          558
+        ],
+        "text": "[L01] <sc>SYLLOGÊS TÔN EN EPITOMÊI TOIS PALAI GEÔGRAPHÊTHENTON</sc> <i>typois</i>\n[L02] <i>ekdothentôn philotimôi dapanêi tôn ex Iôanninôn philogenestatôn adel-</i>\n[L03] <i>phôn</i> <sc>ZOSIMIADÔN</sc> <i>charin tôn tês Hellênikês paideias ephiemenôn</i>\n[L04] <i>Hellênôn. En Biennêi tês Austrias ek tês Schraimblikês Typographias,</i>\n[L05] <i>1807.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          205,
+          563,
+          917,
+          600
+        ],
+        "text": "[L01] It contains, pp. 295-333 <i>Arrianou Periplous tês Erythras</i>\n[L02] <i>Thalassês</i>, with notes translated from Hudson."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          151,
+          607,
+          917,
+          643
+        ],
+        "text": "[L01] <sc>FLAVII ARRIANI NICOMEDIENSIS OPERA GRÆCE</sc> <i>ad optimas editiones</i>\n[L02] <i>collata. Studio Augusti Christiani Borheck. Lemgoviæ, Meyer, 1809.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          205,
+          646,
+          917,
+          682
+        ],
+        "text": "[L01] This contains, pp. 91-121, <i>Arrianou Periplous tês Erythras</i>\n[L02] <i>Thalassês.</i> The text is from Hudson."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          148,
+          690,
+          918,
+          763
+        ],
+        "text": "[L01] <sc>THE PERIPLUS OF THE ERYTHREAN SEA.</sc> Part the first, containing :\n[L02] <i>An Account of the Navigation of the Ancients, from the Sea of Suez</i>\n[L03] <i>to the Coast of Zanguebar.</i> With Dissertations. By William Vin-\n[L04] cent. <i>London: Cadell, Jun., & Davies, 1800.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          148,
+          769,
+          919,
+          900
+        ],
+        "text": "[L01] <sc>THE COMMERCE AND NAVIGATION OF THE ANCIENTS IN THE INDIAN</sc>\n[L02] <sc>OCEAN.</sc> By <i>William Vincent, D.D., Dean of Westminster.</i> In\n[L03] two volumes. <i>London: Cadell & Davies, 1807.</i> Vol. I, <i>The</i>\n[L04] <i>Voyage of Nearchus.</i> Vol. II, <i>The Periplus of the Erythrean Sea.</i>\n[L05] Part the first containing, <i>An Account of the Navigation of the</i>\n[L06] <i>Ancients from the Sea of Suez to the coast of Zanguebar.</i> With\n[L07] Dissertations. Part the second containing, <i>An Account of the</i>",
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11230,
+    "cached_input_tokens": 0,
+    "output_tokens": 1786,
+    "thoughts_tokens": 2169,
+    "cost_estimate_usd": 0.0465075,
+    "latency_ms": 21247,
+    "timestamp": "2026-11-13T11:48:51.661981+00:00",
+    "response_hash": "352b3f49559529267b69e21612aa7a6b030a0f774ecf579d2efd14c9b33c6850"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "wire": {
+    "printed_folio": "237",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          451,
+          68,
+          485,
+          83
+        ],
+        "text": "237"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          96,
+          853,
+          191
+        ],
+        "text": "[L01] was no mere extravagance, but reflected the early faith in the existence\n[L02] of departed spirits in serpent form. The funeral of Sabina Poppæa,\n[L03] with its fabulous store of spices burned, was not mere show, but was\n[L04] intended to provide Nero's consort with a countless array of protect-\n[L05] ing spirits in the under-world.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          195,
+          852,
+          344
+        ],
+        "text": "[L01] This formless faith was the common property of those trading\n[L02] between east and west. Incorporated by Brahmanism, it persisted\n[L03] almost unmodified among the caste of those trading by sea, defiled\n[L04] beyond hope in Brahman eyes; it permeates the <i>Book of the Dead</i>\n[L05] and the Gilgamesh epic; it is the background of the Old Testament\n[L06] and the Koran, and it is still addressed to their <i>jinni</i> by those whom\n[L07] the Bents visited in Dhofar and Socotra, whose ancestors were among\n[L08] its earliest devotees and carried it to the ends of the earth.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          84,
+          357,
+          851,
+          584
+        ],
+        "text": "[L01] 59. <b>Colchi.</b>—This is the modern Kolkai (8° 40′ N., 78° 5′\n[L02] E.). By tradition this was the earliest seat of Dravidian power in\n[L03] Southern India, where Chēra, Chōla and Pāṇḍya, the legendary pro-\n[L04] genitors of the great dynasties, ruled in common before their domin-\n[L05] ions were separated. At the time of the Periplus it was one of the\n[L06] chief ports of the Pāṇḍyan kingdom, being more accessible to the\n[L07] capital than Nelcynda. Owing to the deposit of silt by the Tāmra-\n[L08] parni River the sea retired from Kolkai, and in mediæval times\n[L09] another nearby place, Kayal (the <i>Coil</i> of Marco Polo), became the\n[L10] port. At present the trade of this district passes through Tuticorin.\n[L11] (<i>Imp. Gaz.</i>, XV, 387; a good map is given in Yule's <i>Marco Polo</i>,\n[L12] Cordier's edition, II, 373-4.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          84,
+          589,
+          852,
+          814
+        ],
+        "text": "[L01] This is the country from which Hanumān, the monkey-god,\n[L02] made his leap across the sea from the Mahendragiri mountain to Cey-\n[L03] lon, and so helped Rāma to the rescue of his consort Sītā from\n[L04] Rāvana, the demon king of Ceylon, as told in the <i>Rāmāyana</i>; and\n[L05] here was consequently a center of the worship of Hanumān, which\n[L06] was carried afar by the Dravidian sea-folk. In the rich Wadi Tyin\n[L07] in Oman, the trade of which passed through the port of Kalhat—that\n[L08] <i>Acila</i> of Pliny (VI, 32), \"from which persons embarked for India,\"\n[L09] General Miles found a town Sibal, which, he observes, means \"mon-\n[L10] key,\" and was the name of a \"famous pre-Islamic idol. No monkeys\n[L11] exist in Oman, but a temple stood here dedicated to that image.\"\n[L12] (<i>Geographical Journal</i>, VII, 522-537).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          820,
+          848,
+          852
+        ],
+        "text": "[L01] Two shrines of Hanumān are still venerated at Surat on the\n[L02] Cambay coast, which was also in constant communication with Arabia.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          857,
+          851,
+          911
+        ],
+        "text": "[L01] According to local tradition, this was the original capital of <i>Drā-</i>\n[L02] <i>vida-dēsam</i>, and the birthplace of the dynasties ruling in Southern\n[L03] India at the time of the Periplus. This \"dominion of the Pāṇḍyas\"",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9983,
+    "cached_input_tokens": 0,
+    "output_tokens": 1447,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0129135,
+    "latency_ms": 15545,
+    "timestamp": "2026-11-13T11:47:27.620934+00:00",
+    "response_hash": "243ab1ce17ef73324379c2195acf7ed0eb2f76f64ff71c3da14fca66020aeaa0"
+  }
+}

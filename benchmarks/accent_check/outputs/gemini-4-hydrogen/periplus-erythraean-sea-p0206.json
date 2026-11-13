@@ -1,0 +1,110 @@
+{
+  "wire": {
+    "printed_folio": "196",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          530,
+          56,
+          562,
+          74
+        ],
+        "text": "196"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          161,
+          86,
+          930,
+          162
+        ],
+        "text": "[L01] According to the Periplus, Paithān was an important center of the\n[L02] textile industry. To-day it retains a considerable manufacture of cot-\n[L03] ton and silk. Almost all traces of the ancient city are said to have\n[L04] disappeared.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          161,
+          169,
+          930,
+          355
+        ],
+        "text": "[L01] <b>51. Tagara.—</b>The Sanscrit name had the same form, appear-\n[L02] ing in several records between the 6th and 10th centuries A. D. The\n[L03] place is identified by Fleet with the modern Tēr (Thair) (18° 19'\n[L04] N., 76° 9' E.), being a contraction of <i>Tayara</i>, the <i>g</i> and <i>y</i> being\n[L05] frequently interchanged. It is about 95 miles southeast of Paithān,\n[L06] and agrees substantially with the distance and direction given in the\n[L07] text. From Broach to Paithān the actual distance, by road, is about\n[L08] 240 miles, and from Paithān to Tēr 104 miles, being 20 and 9 days'\n[L09] journey of 12 miles, respectively. There are said to be some very\n[L10] interesting remains of the ancient city.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          161,
+          360,
+          930,
+          511
+        ],
+        "text": "[L01] As pointed out by Campbell, the “merchandise from the regions\n[L02] along the sea-coast” was not from the west coast, but from the Bay\n[L03] of Bengal; and Fleet traces briefly the routes—the first starting at\n[L04] Masulipatam (16° 11' N., 81° 8' E.), and the second from Vinu-\n[L05] konda (16° 3' N., 79° 44' E.), joining about 25 miles southeast of\n[L06] Haidarābād, and proceeding through Tēr, Paithān, and Daulatābād,\n[L07] to Mārkinda (in the Ajanta Hills). Here the main difficulties began,\n[L08] through the Western Ghāts, over the 100 miles to Broach.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          161,
+          515,
+          930,
+          608
+        ],
+        "text": "[L01] This was the great highway of the Andhra kingdom, and its\n[L02] natural terminus was at Calliena in Bombay Harbor, as suggested in\n[L03] § 52. The obstruction of that port by the Saka power in Gujarāt\n[L04] forced the tedious overland extension of the route, through the moun-\n[L05] tains, to Barygaza.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          161,
+          612,
+          930,
+          686
+        ],
+        "text": "[L01] (See J. F. Fleet, <i>Tagara: Tēr</i>, in <i>Journal of the Royal Asiatic So-</i>\n[L02] <i>ciety</i>, 1901, pp. 537-552; Sir James Campbell, in <i>Gazetteer of the</i>\n[L03] <i>Bombay Presidency</i>, xvi, 181; H. Cousens, <i>Archæological Survey of India</i>,\n[L04] <i>Annual Report</i>, 1902-3, p. 195; <i>Imperial Gazetteer</i>, II, 82; xxiii, 284.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          161,
+          691,
+          930,
+          902
+        ],
+        "text": "[L01] <b>51. Country without roads.—</b>Tavernier says of the Dec-\n[L02] can (I, xi) “wheel carriages do not travel, the roads being too much\n[L03] interrupted by high mountains, tanks, and rivers, and there being\n[L04] many narrow and difficult passes. It is with the greatest difficulty that\n[L05] one takes a small cart. I was obliged to take mine to pieces fre-\n[L06] quently in order to pass bad places. There are no wagons, and you\n[L07] only see oxen and pack-horses for the conveyance of men, and for\n[L08] the transport of goods and merchandise. But in default of chariots,\n[L09] you have the convenience of much larger palanquins than in the rest\n[L10] of India; for one is carried much more easily, more quickly, and at\n[L11] less cost.”",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11232,
+    "cached_input_tokens": 0,
+    "output_tokens": 1522,
+    "thoughts_tokens": 1251,
+    "cost_estimate_usd": 0.0376455,
+    "latency_ms": 19306,
+    "timestamp": "2026-11-13T11:48:55.227626+00:00",
+    "response_hash": "c8b92cc688e9c6415f0e30f053760a86b04e1ade07880a9bf6538339ab26df2a"
+  }
+}

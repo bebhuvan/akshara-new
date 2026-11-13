@@ -1,0 +1,150 @@
+{
+  "wire": {
+    "printed_folio": "106",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          45,
+          117,
+          58
+        ],
+        "text": "106"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          408,
+          46,
+          594,
+          60
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          74,
+          913,
+          417
+        ],
+        "text": "[L01] record can be cited as evidence, it cannot be said, on the basis of the verses in the\n[L02] Dānasāgara and the Adbhūtasāgara, that Vallālasena came to the throne in 1159 A.D.\n[L03] and wrote a book on Law ten years later. Only one inscription of this King has been\n[L04] discovered up to date This is a copper-plate grant dis-\n[L05] covered in January, 1911, at Sītāhāṭi, near Kātwā, in the\n[L06] Burdwan District of Bengal. It records the grant of the village of Vāllahiṭṭa in the\n[L07] Uttara Rāḍhā <i>Maṇḍala</i> of the Varddhamāna <i>bhukti</i> to a Brāhmaṇa named Ovāsudeva-\n[L08] Śarmman as the <i>Dakṣiṇā</i> of the <i>Hemāśva-Mahādāna</i> (the gift of a golden horse), per-\n[L09] formed by the Queen Vilāsadevi, the King's mother, on the 16th Vaiśākha in the 11th\n[L10] year of his reign.<sup>1</sup> The Dūtaka of this grant was the King's minister of peace and\n[L11] war, <i>Hari-ghoṣa</i>, who is the only officer of Vallālasena whose name has come down to\n[L12] us. Vallālasena married Rāmadevī of the Calukya family and was succeeded by his\n[L13] son Lakṣmaṇasena. As the initial year of the Laksmanasena era is 1119-20 A.D.,\n[L14] so Lakṣmaṇasena must have ascended the throne in that year, consequently, Vallāla-\n[L15] sena cannot be taken to have reigned more than 12 or 13 years. He seems to have\n[L16] been a peaceably inclined, weak, old man, studious in his habits, and a patron of\n[L17] Brāhmanism. Both he and his father seem to have belonged to the Śaiva sect, as\n[L18] their inscriptions begin with an invocation to Śiva.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          155,
+          143,
+          245,
+          156
+        ],
+        "text": "Inscription."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          417,
+          912,
+          722
+        ],
+        "text": "[L01] Step by step, the Gāhaḍavāla Kings of Kanauj advanced towards the East.\n[L02] Govindacandra seems to have conquered the whole of Maga-\n[L03] dha in the earlier part of his reign (1114 = 54 A.D.). In 1127\n[L04] he was in a position to grant a village in the Patna Dis-\n[L05] trict to a Brāhmaṇa. An unpublished grant, a photograph of which has been kindly\n[L06] lent to me by Prof. Jadunath Sircar, M.A., of the Patna College, records the dona-\n[L07] tion of the village of Pādoli, together with the village of Guṇāve in the Maṇiari <i>Pattalā</i>,\n[L08] to a Brāhmaṇa of the Kāśyapa Gotra named Gaṇeśvara-Śarman, after bathing in the\n[L09] Ganges at Kānyakubja, on Sunday, the 11th of the dark\n[L10] half of Jyaiṣṭha of the Vikrama year 1183 = 1127 A.D. I\n[L11] have been given to understand by Prof. Sircar that this new\n[L12] inscription will shortly be published in the Journal of the Asiatic Society of Bengal.\n[L13] The invasion of Magadha by the Gāhaḍavāla King seems to have led to hostilities\n[L14] between Govindacandra and Lakṣmaṇasena. In the Madanapāḍa Grant of Viśvarū-\n[L15] pasena and Edilpur Grant of Keśavasena, Lakṣmaṇasena is said to have erected\n[L16] pillars of victory at Benares (<i>Vārāṇasī</i>) and at Allahabad (<i>Triveṇī</i>).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          126,
+          455,
+          300,
+          488
+        ],
+        "text": "Gāhaḍavāla Conquest\nof Magadha."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          93,
+          587,
+          309,
+          618
+        ],
+        "text": "The Patna Grant of Govinda-\ncandra, <sc>v.s.</sc> 1183."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          140,
+          725,
+          912,
+          783
+        ],
+        "text": "[L01] <i>Belāyāṁ dakṣiṇavdher-mmūśala-dhara gadāpāṇi saṁvāsavedyāṁ Tīrotsaṅge triveṇ-</i>\n[L02] <i>yāḥ kamalabhava-makhārambha nirvvyājapute yen-occair-yajña-yūpaiḥ saha</i>\n[L03] <i>samara-jayastambhamālā nyadhāyi.</i> v.<sup>2</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          789,
+          914,
+          864
+        ],
+        "text": "[L01] The Maṇiari <i>Pattalā</i> mentioned in the copper-plate grant of Govindacandra men-\n[L02] tioned above has been identified with the modern Muner, a village of considerable\n[L03] importance in the Patna District, which was a well-known place in the 12th century.\n[L04] Bakhtiyar Khilji directed some of his expeditions against this town before the",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          278,
+          876,
+          730,
+          891
+        ],
+        "text": "<sup>1</sup> Vaṅgiya Sāhitya Pariṣat Patrikā, Vol. XVII, Pt. IV, pp. 237-38.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          278,
+          892,
+          641,
+          907
+        ],
+        "text": "<sup>2</sup> J.A.S.B., Vol. VII, p. 43, and Vol. 1896, Pt. I, p. 9.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11218,
+    "cached_input_tokens": 0,
+    "output_tokens": 2055,
+    "thoughts_tokens": 1885,
+    "cost_estimate_usd": 0.046377,
+    "latency_ms": 19821,
+    "timestamp": "2026-11-13T11:48:40.958573+00:00",
+    "response_hash": "096814d47afbe642d9f754c0aa4b8d5390221a90e9be33c3387f8befb4ddcf5f"
+  }
+}

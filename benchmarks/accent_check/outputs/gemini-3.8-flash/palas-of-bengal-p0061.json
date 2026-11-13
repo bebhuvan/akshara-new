@@ -1,0 +1,360 @@
+{
+  "wire": {
+    "printed_folio": "91",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          390,
+          71,
+          638,
+          86
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          912,
+          77,
+          929,
+          90
+        ],
+        "text": "91"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          98,
+          93,
+          929,
+          137
+        ],
+        "text": "[L01] crossed the Ganges by a ‘Naukā-melaka’<sup>1</sup>, which has been interpreted by Mahāmaho-\n[L02] pādhyāya Hara Prasāda Śāstri as “a bridge of boats.” The commentary on the work",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          116,
+          148,
+          319,
+          172
+        ],
+        "text": "The campaign, a bridge of\nboats on the Ganges."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          337,
+          139,
+          928,
+          203
+        ],
+        "text": "[L01] does not specify the place where the battle took place, but\n[L02] it is quite certain that the contending armies met somewhere\n[L03] in the south-western part of the modern District of Rāj-",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          96,
+          190,
+          928,
+          252
+        ],
+        "text": "[L01] shāhī, or the southern part of the Maldah District. According to the commentary\n[L02] on verse 16, Bhīma was captured alive during the battle, and the soldiers of Rāma-\n[L03] pāla received a fresh impetus from the news.<sup>2</sup> The commentary on another verse",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          93,
+          264,
+          317,
+          302
+        ],
+        "text": "The battle. Capture of\nBhīma on the back of an\nelephant."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          339,
+          253,
+          924,
+          329
+        ],
+        "text": "[L01] states that Bhīma was captured on the back of an elephant.<sup>3</sup>\n[L02] Bhīma’s army most probably dispersed on the capture of\n[L03] their leader, and Rāmapāla seems to have obtained an easy\n[L04] victory, which was followed by the sack of the town of",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          93,
+          327,
+          437,
+          345
+        ],
+        "text": "[L01] Ḍamara, the capital of Bhīma.<sup>4</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          105,
+          360,
+          303,
+          385
+        ],
+        "text": "The sack of Ḍamara, the\nenemy's capital."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          336,
+          329,
+          924,
+          403
+        ],
+        "text": "[L01] The commentary on another verse states that\n[L02] Rāmapāla destroyed Ḍamara, a small town. The adjective\n[L03] <i>Upapura</i> is no doubt applied slightingly because it happened\n[L04] to be the capital of the enemy.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          387,
+          923,
+          482
+        ],
+        "text": "[L01] Bhīma remained a captive\n[L02] and was placed in charge of a certain Vittapāla.<sup>5</sup> The scattered forces of Bhīma\n[L03] were rallied by one of his friends named Hari. In the ensuing battle Rāmapāla’s son\n[L04] contested every inch of ground and at last succeeded in defeating the <i>Kaivarttas</i>.\n[L05] Hari was, at last, deprived of his forces, captured and executed with Bhīma.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          98,
+          498,
+          303,
+          536
+        ],
+        "text": "Rebellion of Hari, defeat,\ncapture and execution\nwith Bhīma."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          331,
+          468,
+          922,
+          558
+        ],
+        "text": "[L01] Ḍamara\n[L02] seems to have continued its existence after its sack by\n[L03] Rāmapāla, and even to this day a village named Ḍamara-\n[L04] nagara exists close to Rāmapāla’s capital. In another\n[L05] verse, Rāmapāla is said to have taken into employ the",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          88,
+          558,
+          917,
+          576
+        ],
+        "text": "[L01] soldiers of Bhīma.<sup>6</sup> Rāmapāla founded a city named Rāmāvatī at the confluence of",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          96,
+          591,
+          301,
+          615
+        ],
+        "text": "Foundation of a capital—\nRāmāvatī."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          328,
+          579,
+          917,
+          634
+        ],
+        "text": "[L01] the Karatoyā and the Ganges.<sup>7</sup> The site seems to have\n[L02] been selected for Rāmapāla by a chief named Caṇḍeśvara of\n[L03] Śrī-hetu (not Śrī-haṭṭa) and one Kṣemeśvara.<sup>8</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          78,
+          621,
+          914,
+          871
+        ],
+        "text": "[L01] The city\n[L02] was beautified within a very short time, and the author has devoted the best part of\n[L03] a chapter to its praise. The only feature, worth mentioning, is a Buddhist Vihāra\n[L04] named Jagaddala-Mahāvihāra, which was built by Rāmapāla in the new city. It is\n[L05] interesting to note that there is a village named Jagaddala close to the ruins of\n[L06] Rāmāvatī. Rāmāvatī continued to be the capital of the Pālas for some time, and\n[L07] Madanapāla's Manahali grant was issued from this place.<sup>9</sup> It continued to be a\n[L08] place of importance for several centuries. In the sixteenth century it gave its name\n[L09] to a fiscal division, and one of the circles in the Sirkar of Lakhnauti was named\n[L10] Ramauti<sup>10</sup> in Akbar's time. Ramauti is an exact transliteration of <i>Rāmāvatī</i> as\n[L11] Lakhnauti is of <i>Lakṣmaṇāvatī</i>, and the identity of Ramauti with Rāmāvatī has been\n[L12] made certain by the discoveries of Babu Haridās Pālit in the Maldah District. This\n[L13] gentleman has industriously searched the environments of Rāmāvatī and has traced",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          92,
+          878,
+          307,
+          893
+        ],
+        "text": "<sup>1</sup> L. C. Comm. on V. 10, p. 38.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          384,
+          880,
+          595,
+          894
+        ],
+        "text": "<sup>2</sup> Comm. on V. 16, L.C., p. 40.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          640,
+          882,
+          850,
+          896
+        ],
+        "text": "<sup>3</sup> Comm. on V. 20, L.C.. p. 41.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          92,
+          894,
+          370,
+          908
+        ],
+        "text": "<sup>4</sup> Comm. on V. 27, Chap. I, L.C., p. 27.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          386,
+          894,
+          624,
+          908
+        ],
+        "text": "<sup>5</sup> L.C., p. 14 ; V. 36, Ch. II, p. 45.",
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          641,
+          895,
+          888,
+          908
+        ],
+        "text": "<sup>6</sup> V. 38. Mem. A.S B., Vol. III. p. 46",
+        "note_label": "6",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          91,
+          907,
+          289,
+          920
+        ],
+        "text": "<sup>7</sup> V. 10, Ch. III, L.C., p. 47.",
+        "note_label": "7",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          386,
+          907,
+          529,
+          919
+        ],
+        "text": "<sup>8</sup> V. 2, Ch. III, L.C.",
+        "note_label": "8",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          640,
+          908,
+          797,
+          921
+        ],
+        "text": "<sup>9</sup> J. A S. B., 1900, pt. I.",
+        "note_label": "9",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          292,
+          920,
+          693,
+          934
+        ],
+        "text": "<sup>10</sup> J.R.A.S., 1894, Ain-i-Akbari, Bib. Ind., Vol. II, p. 131.",
+        "note_label": "10",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9969,
+    "cached_input_tokens": 0,
+    "output_tokens": 3205,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0194955,
+    "latency_ms": 21672,
+    "timestamp": "2026-11-13T11:46:55.381120+00:00",
+    "response_hash": "cadffd3f819609d442967a319f88a884d894cf05fdefe3e8ab557d210816de36"
+  }
+}
