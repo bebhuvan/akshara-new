@@ -93,14 +93,19 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
             "native_long_px": None,
             "optical_dpi": None,
             "is_mrc_derivative": False,
+            "is_bitonal_1bit": False,
+            "uses_jbig2": False,
             "large_illustration_count": large_illustrations,
         }
 
     # MRC derivative PDFs embed multiple overlapping full-page layers (e.g. 100-DPI color background + 1-bpc mask);
-    # rebuilt `.originals.pdf` overlays a single high-resolution 8-bpc JP2 scan at the end.
+    # all-1-bpc (bitonal) pages lose faint strokes and accents; only JBIG2-compressed ones also risk symbol-dictionary
+    # glyph substitution ('8' stored as '3'), so the compression filter is read from the PDF rather than assumed.
     high_bpc = [s for s in spanning if s["bpc"] > 1]
     best = max(high_bpc or spanning, key=lambda s: s["width_px"] * s["height_px"])
     has_1bit_mask = any(s["bpc"] == 1 for s in spanning)
+    is_bitonal_1bit = all(s["bpc"] == 1 for s in spanning)
+    uses_jbig2 = any(str(img[8]) == "JBIG2Decode" for img in page.get_images(full=True))
     low_res_bg = any(s["bpc"] > 1 and s["optical_dpi"] < 190 for s in spanning)
     top_layer_sharp = spanning[-1]["bpc"] > 1 and spanning[-1]["optical_dpi"] >= 240
     is_mrc = len(spanning) >= 2 and (has_1bit_mask or low_res_bg) and not top_layer_sharp
@@ -110,6 +115,8 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
         "native_long_px": max(best["width_px"], best["height_px"]),
         "optical_dpi": float(best["optical_dpi"]),
         "is_mrc_derivative": is_mrc,
+        "is_bitonal_1bit": is_bitonal_1bit,
+        "uses_jbig2": uses_jbig2,
         "large_illustration_count": large_illustrations,
     }
 

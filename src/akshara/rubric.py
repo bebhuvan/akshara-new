@@ -53,6 +53,8 @@ def profile_pdf_and_select_canary(
         index_pages: list[int] = []
         plate_candidate_pages: list[int] = []
         mrc_split_pages: list[int] = []
+        bitonal_1bit_pages: list[int] = []
+        jbig2_pages: list[int] = []
         optical_dpis: list[float] = []
         non_latin_script_chars: Counter[str] = Counter()
         total_alpha_chars = 0
@@ -112,6 +114,10 @@ def profile_pdf_and_select_canary(
                     optical_dpis.append(float(opt["optical_dpi"]))
                 if opt.get("is_mrc_derivative"):
                     mrc_split_pages.append(pnum)
+                if opt.get("is_bitonal_1bit"):
+                    bitonal_1bit_pages.append(pnum)
+                if opt.get("uses_jbig2"):
+                    jbig2_pages.append(pnum)
                 if opt.get("large_illustration_count", 0) > 0 and pnum not in plate_candidate_pages:
                     plate_candidate_pages.append(pnum)
                 pf = preflight_page(doc, pnum)
@@ -131,7 +137,20 @@ def profile_pdf_and_select_canary(
     median_optical_dpi = round(sorted_dpis[len(sorted_dpis) // 2], 1) if sorted_dpis else None
     is_originals_pdf = src.name.endswith(".originals.pdf")
     source_quality_warning: str | None = None
-    if not is_originals_pdf and (mrc_split_pages or (median_optical_dpi is not None and median_optical_dpi < 210.0)):
+    if not is_originals_pdf and bitonal_1bit_pages:
+        jbig2_risk = (
+            f" JBIG2 compression found on pages {jbig2_pages[:6]}: in lossy mode it can store one digit's shape for "
+            "another ('8' as '3'), so treat digits as suspect."
+            if jbig2_pages
+            else ""
+        )
+        source_quality_warning = (
+            "1-bit black-and-white derivative scan PDF detected "
+            f"(sample pages={bitonal_1bit_pages[:6]}, median optical DPI={median_optical_dpi}): faint strokes, "
+            f"accents and dots may be lost.{jbig2_risk} "
+            "Run `akshara fetch-archive <book_id> --archive-id <id>` (or `prepare-source`) to rebuild from grayscale/color `_jp2.zip` camera scans before extraction."
+        )
+    elif not is_originals_pdf and (mrc_split_pages or (median_optical_dpi is not None and median_optical_dpi < 210.0)):
         source_quality_warning = (
             "Derivative MRC/low-DPI scan PDF detected "
             f"(median optical DPI={median_optical_dpi}, MRC sample pages={mrc_split_pages[:6]}). "
@@ -142,26 +161,27 @@ def profile_pdf_and_select_canary(
     non_latin_ratio = non_latin_total / max(1, total_alpha_chars)
     estimated_table_pages = len({p for p, _ in rule_heavy_pages} | set(table_cue_pages))
 
-    # Classify C1 - C4 per docs/DIGITIZATION_RUBRIC.md
+    # Classify C1 - C4 aligned with the reader profiles in `reader_profiles.py` (DECISIONS.md D15, D16)
     if non_latin_ratio >= 0.20:
         complexity_class = "C4"
         archetype = "Primary Indic / Multi-Script Typography"
-        rec_model = "gemini-3.8-flash"
+        rec_model = "gemini-4-hydrogen"
         rec_dpi = 350
-        rec_thinking = "high"
+        rec_thinking = "low"
         rec_media_res = "MEDIA_RESOLUTION_ULTRA_HIGH"
-        per_page_batch_usd = 0.0042
+        per_page_batch_usd = 0.0054  # ~2.7x Flash per page, measured on the exam (D12)
     elif len(diacritic_pages) >= max(5, total_pages // 15) and len(footnote_cue_pages) >= max(8, total_pages // 12):
         complexity_class = "C3"
         archetype = "Polyglot Indology & Heavy Apparatus"
-        rec_model = "gemini-3.8-flash"
+        rec_model = "gemini-4-hydrogen"
         rec_dpi = 300
-        rec_thinking = "medium"
+        rec_thinking = "low"
         rec_media_res = "MEDIA_RESOLUTION_ULTRA_HIGH"
-        per_page_batch_usd = 0.0024
+        per_page_batch_usd = 0.0054  # ~2.7x Flash per page, measured on the exam (D12)
     elif estimated_table_pages >= 4 or landscape_pages:
         complexity_class = "C2"
         archetype = "Statistical & Colonial Ledger (Indian Economic History)"
+        # D15 `tables` profile stays on Flash until Hydrogen is confirmed on table pages beyond the exam (D16).
         rec_model = "gemini-3.8-flash"
         rec_dpi = 300
         rec_thinking = "low"
@@ -170,11 +190,11 @@ def profile_pdf_and_select_canary(
     else:
         complexity_class = "C1"
         archetype = "Clean Historical Prose"
-        rec_model = "gemini-3.5-flash-lite"
-        rec_dpi = 250
+        rec_model = "gemini-3.8-flash"
+        rec_dpi = 300
         rec_thinking = "low"
-        rec_media_res = "MEDIA_RESOLUTION_HIGH"
-        per_page_batch_usd = 0.0007
+        rec_media_res = "MEDIA_RESOLUTION_ULTRA_HIGH"
+        per_page_batch_usd = 0.0020
 
     canary = _select_stratified_canary(
         total_pages=total_pages,

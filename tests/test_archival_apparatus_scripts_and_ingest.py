@@ -113,6 +113,19 @@ def test_native_pixel_adaptive_zoom_and_mrc_optical_triage(tmp_path: Path):
     assert triage["source_quality_warning"] is not None
     assert "fetch-archive" in triage["source_quality_warning"]
 
+    # 4. A 1-bit black-and-white scan is flagged for lost strokes, but JBIG2 digit substitution is claimed only
+    # when the PDF actually uses JBIG2 (this one is Flate-compressed).
+    bw_pdf = tmp_path / "bitonal.pdf"
+    buf_bw = io.BytesIO()
+    Image.new("1", (1800, 2700), color=1).save(buf_bw, format="PNG")
+    doc4 = fitz.open()
+    p4 = doc4.new_page(width=432, height=648)
+    p4.insert_image(p4.rect, stream=buf_bw.getvalue())
+    doc4.save(bw_pdf)
+    doc4.close()
+    warning = profile_pdf_and_select_canary(bw_pdf)["source_quality_warning"]
+    assert warning is not None and "1-bit black-and-white" in warning and "JBIG2" not in warning
+
     blank_pdf = Image.new("L", (200, 300), color=255)
     blank_jp2 = Image.new("L", (200, 300), color=248)
     assert _pair_correlation(blank_pdf, blank_jp2) == 1.0
