@@ -605,7 +605,7 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
                     }
                 )
 
-    allowed_root_md = {"README.md", "AGENTS.md", "CATALOG_STATUS.md"}
+    allowed_root_md = {"README.md", "AGENTS.md", "CATALOG_STATUS.md", "DECISIONS.md"}
     allowed_docs_md = {
         "MANIFESTO_AND_EVOLUTION.md",
         "DIGITIZATION_RUBRIC.md",
