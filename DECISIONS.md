@@ -133,3 +133,14 @@ non-programmer can run and read ("verify: all checks passed") is the guard again
 **Rejected:** `pip-audit` (a new dependency; `uv audit` is built into the uv we already use, though it
 is marked experimental); failing on size today (would block all work until a refactor that is out of
 scope); a pre-commit framework (another dependency; CI plus `./verify` is enough for a solo repo).
+
+## D8 — gemini-4-hydrogen prices verified against Google's published page (2026-11-13)
+
+**Decided:** The Hydrogen rows typed into `config/pricing.json` this morning (commit a9a3672, flagged
+"unverified") match https://aistudio.google.com/docs/pricing.md as read on 2026-11-13: $1.50 input,
+$7.50 output (thinking billed as output), $0.075 cached per 1M tokens; Batch and Flex at half. The same
+docs confirm the code's assumptions: model id `gemini-4-hydrogen`; thinking levels low/medium/high/xhigh
+(default high, no `minimal`); Gemini 4 has implicit caching only, no explicit `client.caches`.
+`gemini-3.8-flash` rows also match ($0.75 / $3.75 / $0.075 until 2026-12-31, doubling on 2027-01-01).
+
+**Rejected:** leaving the warning in place (it would block an approved run for no reason).
