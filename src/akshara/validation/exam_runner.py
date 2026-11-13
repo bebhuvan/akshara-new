@@ -36,6 +36,38 @@ def format_scorecard(card: dict) -> str:
     return "\n".join(lines)
 
 
+def import_exam_run(repo: RepoPaths, run_id: str, candidate: str, *, book_id: str = "exam-v1") -> dict:
+    """Copy an extraction run of the exam book into `outputs/<candidate>/`, one file per exam page.
+
+    Exam-book page N is the N-th entry of `exam.json`. A page the model failed on gets an empty
+    reading, so it is scored as a total miss rather than quietly skipped. A page never attempted
+    because the run's cost ceiling was reached is left out and listed as not run.
+    """
+    exam_dir = repo.root / "benchmarks" / "exam"
+    manifest = json.loads((exam_dir / "exam.json").read_text(encoding="utf-8"))
+    run_dir = repo.find_run_dir(book_id, run_id)
+    envelope = json.loads((run_dir / "ir" / "blocks.json").read_text(encoding="utf-8"))
+    status = {int(p["page_number"]): p for p in envelope.get("pages") or []}
+    out_dir = exam_dir / "outputs" / candidate
+    failed: list[str] = []
+    not_run: list[str] = []
+    for n, page in enumerate(manifest["pages"], start=1):
+        raw = run_dir / "evidence" / "raw_pages" / f"page_{n:04d}.json"
+        rec = status.get(n) or {}
+        reason = str((rec.get("provenance") or {}).get("reason") or "")
+        if raw.is_file() and rec.get("status") == "extracted":
+            doc = json.loads(raw.read_text(encoding="utf-8"))
+        elif reason.startswith("halted_by_cost_ceiling"):
+            not_run.append(page["id"])
+            continue
+        else:
+            failed.append(page["id"])
+            doc = {"wire": {"blocks": []}, "provenance": {"fail_closed": rec.get("provenance") or "no output"}}
+        doc.setdefault("provenance", {})["exam_copied_from"] = f"{book_id}/{run_id}/page_{n:04d}"
+        atomic_write_json(out_dir / f"{page['id']}.json", doc)
+    return {"candidate": candidate, "pages": len(manifest["pages"]), "failed_pages": failed, "not_run_pages": not_run}
+
+
 def run_exam_command(repo: RepoPaths, candidate: str, *, check: bool, write_baseline: bool) -> int:
     exam_dir, card_path, base_path = exam_paths(repo, candidate)
     card = score_candidate(exam_dir, candidate)

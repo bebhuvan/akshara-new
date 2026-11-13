@@ -1,0 +1,145 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [
+      "clipped_margin"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          19,
+          735,
+          41,
+          966
+        ],
+        "text": "Memoirs As. Soc. Beng., Vol. V"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          21,
+          52,
+          45,
+          164
+        ],
+        "text": "PLATE XXX."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          86,
+          68,
+          224,
+          994
+        ],
+        "text": "Long narrow ink squeeze (rubbing) of a stone inscription, printed sideways as a single continuous strip"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          213,
+          256,
+          234,
+          617
+        ],
+        "text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          232,
+          343,
+          301,
+          648
+        ],
+        "text": "Short ink squeeze of an inscription strip, printed sideways"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          342,
+          312,
+          363,
+          636
+        ],
+        "text": "Indian Museum image inscription of the 3rd year of Vigrahapāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          378,
+          296,
+          752,
+          802
+        ],
+        "text": "Large rectangular ink squeeze of an inscription in early Bengali characters, printed sideways in many ruled lines"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          804,
+          123,
+          872,
+          296
+        ],
+        "text": "Two narrow ink squeezes of inscription strips at the outer margin, printed sideways and clipped at the edge"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          754,
+          448,
+          776,
+          628
+        ],
+        "text": "The Manda Inscription of Gopāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          794,
+          352,
+          866,
+          558
+        ],
+        "text": "Narrow ink squeeze of an inscription strip, printed sideways and clipped at the outer edge"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          845,
+          368,
+          864,
+          618
+        ],
+        "text": "Bodh Gaya image inscription of the 1st year of Mahīpāla I."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          748,
+          590,
+          866,
+          995
+        ],
+        "text": "Long ink squeeze of an inscription strip, printed sideways and clipped at the outer edge"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9549,
+    "cached_input_tokens": 8320,
+    "output_tokens": 634,
+    "thoughts_tokens": 8192,
+    "cost_estimate_usd": 0.01100982,
+    "latency_ms": 46133,
+    "timestamp": "2026-11-13T03:13:35.104322+00:00",
+    "response_hash": "e91aa30f6ee2cc867eb62f5a2e695414d588541820ab937e0deb3ee7459215e7",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash/page_0026"
+  }
+}

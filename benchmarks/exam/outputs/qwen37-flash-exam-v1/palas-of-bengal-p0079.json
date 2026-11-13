@@ -1,0 +1,167 @@
+{
+  "wire": {
+    "printed_folio": "109",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          375,
+          68,
+          622,
+          88
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          880,
+          68,
+          912,
+          88
+        ],
+        "text": "109"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          98,
+          912,
+          178
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "name of Nālanda (?) as the place of copying.<sup>1</sup> So it may be assumed with a tolerable degree of certainty that Govindapāla ruled a portion, probably the eastern one, of Magadha. The records which mention this king contain some curious phrases and will be edited before we come to discuss the events of the king’s reign :—"
+      },
+      {
+        "type": "heading",
+        "heading_level": 3,
+        "bbox": [
+          232,
+          192,
+          762,
+          210
+        ],
+        "text": "I. THE GAYA STONE INSCRIPTION OF GOVINDAPĀLA."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          218,
+          912,
+          332
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "This record was found in the walls of a small shrine to the south of the main shrine of Gadādhara, just below the courtyard of the Viṣṇupad Temple at Gayā It has already been mentioned by Cunningham,<sup>2</sup> who reproduced it in a lithograph, and by Kielhorn.<sup>3</sup> It is incised on the back-slab of an image of a female deity with four hands and consists of fifteen horizontal and one vertical lines. A *lingam* is to be found at the top of the record, which runs as follows :—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          336,
+          918,
+          722
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] I. Om<sup>4</sup> oṁ svasti namo bhagavate Vāsudevaya . Vrahmaṇo dvitīya parārdhe |\n[L02] 2. Vārāha-kalpe vaivaśvata manvantare Aṣṭāviṁśatime yuge kalau pūrvvasam-\n[L03] -ndhyāyām saṁvat 1232 Vikāri saṁmvatsare Śrī Govindapāla-de-\n[L04] 4. -va-gatarājye c iturddaśa saṁmvatsare Gayāyām ‖ Vaśiṣṭha-gotro-\n[L05] 5. -ti-guṇo dvivedaḥ Śrī Daḷḷao [s] sūta-sūtaṁ mahāntaṁ | Vidyādharaṁ gu\n[L06] 6. gulinaṁ Gadābhṛṇ-maṭhe anākīri dhanī duijānām || bhokṣātham-avdaṁ pra-\n[L07] 7. ti-ṣoḍaś-aiva kārṣāpaṇī vṛddhita-eva ladhvāḥ Mūlañ-ca | pañcāsad-i\n[L08] 8. -h-āsti sākṣī Padm-ābhidhāno-tha ca Viśvarūpa ‖ Nṛsiṁha Śrī-dharodeva\n[L09] 9. Dharo Śrī (?) daṇḍa (?) nī(ya)kau | Viṣṇu-seva-karau c-aite tapovana-\n[L10] nivāsinah || Rāghavaḥ\n[L11] 10. Śrīkaro s Sūko Dāmodarakaḥ Hīdharau Bhikhodeva nidhirddharmmī c-aite\n[L12] pāla-\n[L13] 11. -na-kāriṇaḥ | A-candrārkam-imam dharmmam pālayiṣyanti ye sukham |\n[L14] pratyavdaṁ te-\n[L15] 12. -śvamedhasya phalam prāpsanti mānavāḥ  Āsvine sukla-pañcamyām\n[L16] bhojyam yo\n[L17] 13. vīrayed-idam | Labhate sāv-asamligdham mahāpātaka-pañcakaṁ | praśasti-\n[L18] 14. -r-iyam kṛtā Śrī-Yuktendrena likhitā c-eyam Kājasīyī-Jaya-kumārabhyām ||\n[L19] 15. Om<sup>5</sup> Someśvaro-tra sākṣasti Padmanābho Gayādvija Devarūpasya purato dattā\n[L20] c-aite Kaparddakā | ."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          728,
+          918,
+          842
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "The only peculiarity noticeable in this inscription is the use of the word gate. The words giving the regnal year may be taken—\n(1) to mean that the Vikāri Samvatsara and v.s. 1232 fell in the 15th regnal year, i.e. when the 14th was expired;\n(2) to mean that Govindapāla himself was dead, but this was the 14th year from the date of his consecration;"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          85,
+          862,
+          918,
+          906
+        ],
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>1</sup> R. L. Mitra, Aṣṭasāhasrikā Prajñāpāramitā (Bib. Ind.), p. xxii Note: but see also the Catalogue of the Hodgson MSS. in the Royal Asiatic Society’s Collection—J.R.A.S. (N.S.), Vol. VIII, p. 3."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          85,
+          908,
+          918,
+          924
+        ],
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>2</sup> Cunningham’s Arch. Survey Report, Vol. III, p. 125, pl. XXXVIII, No. 18."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          85,
+          926,
+          918,
+          940
+        ],
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>3</sup> Epi. Ind., Vol. V, App. p. 24, No. 166."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          110,
+          944,
+          300,
+          960
+        ],
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>4</sup> Expressed by a symbol."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          485,
+          944,
+          600,
+          960
+        ],
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>5</sup> On right side."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16260,
+    "cached_input_tokens": 0,
+    "output_tokens": 2129,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0049552,
+    "latency_ms": 26004,
+    "timestamp": "2026-11-13T03:06:37.571176+00:00",
+    "response_hash": "f5245f337222acd5bf6e8d351d5315d3e546bd4670355561061241ba4f65364f",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0008"
+  }
+}

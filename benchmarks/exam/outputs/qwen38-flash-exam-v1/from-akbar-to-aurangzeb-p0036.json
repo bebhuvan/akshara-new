@@ -1,0 +1,78 @@
+{
+  "wire": {
+    "printed_folio": "14",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          127,
+          53,
+          160,
+          71
+        ],
+        "text": "14"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          285,
+          50,
+          755,
+          70
+        ],
+        "text": "FROM AKBAR TO AURANGZEB"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          856,
+          54,
+          936,
+          69
+        ],
+        "text": "CHAP."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          90,
+          918,
+          755
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] Their earliest ventures were strictly commercial : it is true\n[L02] that from about 1603 onwards, the Dutch fleets went out\n[L03] prepared to fight as well as trade, but for nearly ten years\n[L04] previously their ruling policy had been to reach the East\n[L05] without encountering Spanish or Portuguese, and to establish\n[L06] commercial relations with those Asiatic countries which were\n[L07] not under direct Portuguese influence or control. In theory\n[L08] three routes to the East were available, round the north of\n[L09] Asia, round the south of America, and round the Cape of\n[L10] Good Hope. The first of these appeared to offer exceptional\n[L11] attractions, mainly owing to the fact that neither Spain nor\n[L12] Portugal was established in the Northern seas, and ships were\n[L13] despatched northwards in 1594 and 1595, but the difficulties\n[L14] of navigation proved to be insuperable. The route by the\n[L15] south of America was also tried, and in the year 1600 Dutch\n[L16] ships succeeded in reaching the intended markets by this\n[L17] course, but it was unsuitable for trade, mainly because the\n[L18] Spaniards were established in strength on the west coast\n[L19] of South America, and also in the Philippines, where it was\n[L20] necessary for ships to refresh after crossing the Pacific. There\n[L21] remained the route round Africa, and this was attempted for\n[L22] the first time in the year 1595, when four vessels were\n[L23] despatched from Amsterdam with the object of bringing\n[L24] direct to Western Europe supplies of the spices, drugs, and\n[L25] other goods available in the East. In view of the vast\n[L26] political changes which eventually resulted from this small\n[L27] beginning, it may be well to insist on the fact that at the\n[L28] outset there is no trace of any design to acquire territory, or\n[L29] establish what are now called colonies. The projectors of this\n[L30] first voyage did not even provide for the establishment of\n[L31] \" factories \" or agencies in the Eastern markets: their in-\n[L32] tention was merely that their ships should visit Eastern ports,"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          125,
+          778,
+          918,
+          885
+        ],
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] on the first voyage round the Cape; vide <i>Houtman</i>, i. xxxii, 62, and\n[L02] <i>passim</i>. As he was a member of the Northern expeditions of 1594 and\n[L03] 1595, his knowledge was obviously at the disposal of their promoters. The\n[L04] details of Houtman's proceedings in Lisbon are obscure (<i>van der Chijs</i>, 29),\n[L05] as might be expected from the fact that he was in search of information\n[L06] which the Portuguese endeavoured to keep absolutely secret ; but the fact\n[L07] of his visit is clear (<i>Houtman</i>, i. xxxi, n.)."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 13615,
+    "cached_input_tokens": 8704,
+    "output_tokens": 1104,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00269728,
+    "latency_ms": 12535,
+    "timestamp": "2026-11-13T03:14:38.017968+00:00",
+    "response_hash": "60925bf7a5a0eadc931b3a402e9f94150caa3db07fd33c8f1f9ffd6df1246e20",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0010"
+  }
+}

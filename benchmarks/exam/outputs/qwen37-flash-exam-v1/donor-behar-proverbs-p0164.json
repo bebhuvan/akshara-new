@@ -1,0 +1,187 @@
+{
+  "wire": {
+    "printed_folio": "100",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          382,
+          48,
+          618,
+          72
+        ],
+        "text": "BIHAR PROVERBS."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          115,
+          48,
+          172,
+          72
+        ],
+        "text": "100"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          115,
+          96,
+          885,
+          358
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] the <i>bel</i> (wood-apple), with its hard shell, too tough for its\n[L02] beak; therefore it is of very little concern, interest, or\n[L03] profit to the crow whether the <i>bel</i> is ripe or not.\n[L04] बाप “<i>Bāp</i>” is the “intensive” form with the common\n[L05] people, as you are naturally supposed to look after the\n[L06] interest of your father, who is taken for granted to be\n[L07] greater than the son—the inference being that if anything\n[L08] does not concern the father, it ought not the more to con-\n[L09] cern the son. Said when one can afford to regard anything\n[L10] with perfect indifference."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          152,
+          392,
+          885,
+          422
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] 248. If she disappoints, the bed only will remain empty."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          200,
+          430,
+          755,
+          460
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] २४८ आई तो आई नहीँ तो खाली चारपाइ"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          290,
+          468,
+          665,
+          498
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] <i>Āi to āi, nahīñ to khāli chārpāi.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          115,
+          506,
+          885,
+          568
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] If she comes (well and good), otherwise the bed will\n[L02] remain unoccupied.\n[L03] Expressing indifference or unconcern at one’s coming\n[L04] or not coming. (Said usually in reference to a female.)"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          152,
+          602,
+          462,
+          632
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] 249. Without restraint."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          280,
+          640,
+          700,
+          670
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] २४९ चागा नाथ न पाछा पगहा"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          280,
+          678,
+          640,
+          708
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] जैसे धूर में लोटे गद्हा"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          290,
+          716,
+          665,
+          746
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] <i>Aga nāth na pāchha pagha</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          290,
+          754,
+          665,
+          784
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] <i>Jaise dhūr meñ lote gadha.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          115,
+          792,
+          885,
+          854
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] Neither has he the nose string nor the heel rope (tether-\n[L02] ing rope): like an ass that rolls about in the dust (<i>i.e.</i>\n[L03] without any check or restraint, uncared for like an ass)."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          115,
+          862,
+          885,
+          924
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] पगहा “<i>Pagha</i>” is the rope generally used for tether-\n[L02] ing cattle. The नाथ <i>nāth</i> and <i>pagha</i> are used for the\n[L03] better class of cattle: never for the ass, who is usually\n[L04] hobbled."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 11941,
+    "cached_input_tokens": 5760,
+    "output_tokens": 1479,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0035714,
+    "latency_ms": 13785,
+    "timestamp": "2026-11-13T03:07:40.950333+00:00",
+    "response_hash": "bccad3da3396f3c4344ae84a53d43cf47f1c19484286fae87886a5a98246bfb1",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0042"
+  }
+}

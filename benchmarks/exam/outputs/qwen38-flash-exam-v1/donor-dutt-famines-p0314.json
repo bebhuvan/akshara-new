@@ -1,0 +1,1263 @@
+{
+  "wire": {
+    "printed_folio": "290",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          145,
+          36,
+          205,
+          57
+        ],
+        "text": "290"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          440,
+          28,
+          650,
+          58
+        ],
+        "text": "<i>Appendix V</i>"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          885,
+          60,
+          1000,
+          85
+        ],
+        "text": "Pensions",
+        "heading_level": 2
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          95,
+          1000,
+          140
+        ],
+        "text": "| R.1,000 to less than R.2,000. | R.2,000 to less than R.3,000. | R.3,000 to less than R.4,000. | R.4,000 to less than R.5,000. | R.5,000 to less than R.6,000. | R.6,000 to less than R.7,000.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "R.1,000 to less than R.2,000.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "R.2,000 to less than R.3,000.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "R.3,000 to less than R.4,000.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "R.4,000 to less than R.5,000.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "R.5,000 to less than R.6,000.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "R.6,000 to less than R.7,000.",
+            "colspan": 2,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          140,
+          1000,
+          180
+        ],
+        "text": "| No. | Amount. | No. | Amount. | No. | Amount. | No. | Amount. | No. | Amount. | No. | Amount.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": ""
+          },
+          {
+            "text": "No."
+          },
+          {
+            "text": "Amount."
+          },
+          {
+            "text": "No."
+          },
+          {
+            "text": "Amount."
+          },
+          {
+            "text": "No."
+          },
+          {
+            "text": "Amount."
+          },
+          {
+            "text": "No."
+          },
+          {
+            "text": "Amount."
+          },
+          {
+            "text": "No."
+          },
+          {
+            "text": "Amount."
+          },
+          {
+            "text": "No."
+          },
+          {
+            "text": "Amount."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          180,
+          1000,
+          200
+        ],
+        "text": "CIVIL DEPT.: | | | | | | | | | | | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "<sc>Civil Dept.</sc>:",
+            "colspan": 13
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          200,
+          1000,
+          220
+        ],
+        "text": "R. | R. | R. | R. | R. | R.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "R."
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "R."
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "R."
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "R."
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "R."
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "R."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          220,
+          1000,
+          240
+        ],
+        "text": "Europeans Eurasiands } | 261 | 2,28,200 | 112 | 2,44,571 | 51 | 1,63,405 | 38 | 1,42,127 | 24 | 1,15,415 | 8 | 4...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Europeans\nEurasiands }"
+          },
+          {
+            "text": "261"
+          },
+          {
+            "text": "2,28,200"
+          },
+          {
+            "text": "112"
+          },
+          {
+            "text": "2,44,571"
+          },
+          {
+            "text": "51"
+          },
+          {
+            "text": "1,63,405"
+          },
+          {
+            "text": "38"
+          },
+          {
+            "text": "1,42,127"
+          },
+          {
+            "text": "24"
+          },
+          {
+            "text": "1,15,415"
+          },
+          {
+            "text": "8"
+          },
+          {
+            "text": "4..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          240,
+          1000,
+          260
+        ],
+        "text": "Natives . | 626 | 7,72,971 | 149 | 3,30,586 | 82 | 2,48,521 | 44 | 1,81,247 | 20 | 95,470 | 4 | 2...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Natives ."
+          },
+          {
+            "text": "626"
+          },
+          {
+            "text": "7,72,971"
+          },
+          {
+            "text": "149"
+          },
+          {
+            "text": "3,30,586"
+          },
+          {
+            "text": "82"
+          },
+          {
+            "text": "2,48,521"
+          },
+          {
+            "text": "44"
+          },
+          {
+            "text": "1,81,247"
+          },
+          {
+            "text": "20"
+          },
+          {
+            "text": "95,470"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "2..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          260,
+          1000,
+          280
+        ],
+        "text": "MILITARY DEPT.: | | | | | | | | | | | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "<sc>Military Dept.</sc>:",
+            "colspan": 13
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          280,
+          1000,
+          320
+        ],
+        "text": "(a) Pensd. under Civil Reguls. : | | | | | | | | | | | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "(<i>a</i>) Pensd. under Civil Reguls. :",
+            "colspan": 13
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          320,
+          1000,
+          340
+        ],
+        "text": "Europeans Eurasiands } | 34 | 47,485 | 8 | 15,807 | 5 | 17,100 | 2 | 8,000 | ... | ... | ... | ...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Europeans\nEurasiands }"
+          },
+          {
+            "text": "34"
+          },
+          {
+            "text": "47,485"
+          },
+          {
+            "text": "8"
+          },
+          {
+            "text": "15,807"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "17,100"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "8,000"
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          340,
+          1000,
+          360
+        ],
+        "text": "Natives . | 49 | 60,938 | 14 | 32,608 | ... | ... | ... | ... | ... | ... | ... | ...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Natives ."
+          },
+          {
+            "text": "49"
+          },
+          {
+            "text": "60,938"
+          },
+          {
+            "text": "14"
+          },
+          {
+            "text": "32,608"
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          360,
+          1000,
+          400
+        ],
+        "text": "(b) Pensd. under Army and Marine Reguls. : | | | | | | | | | | | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "(<i>b</i>) Pensd. under Army and Marine Reguls. :",
+            "colspan": 13
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          400,
+          1000,
+          420
+        ],
+        "text": "Europeans Eurasiands } | 196 | 2,51,416 | 91 | 3,11,975 | 11 | 38,144 | 4 | 17,436 | 6 | 28,956 | 1 | ...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Europeans\nEurasiands }"
+          },
+          {
+            "text": "196"
+          },
+          {
+            "text": "2,51,416"
+          },
+          {
+            "text": "91"
+          },
+          {
+            "text": "3,11,975"
+          },
+          {
+            "text": "11"
+          },
+          {
+            "text": "38,144"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "17,436"
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "28,956"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          420,
+          1000,
+          440
+        ],
+        "text": "Natives . | 324 | 4,58,014 | 17 | 36,273 | 1 | 3,530 | ... | ... | ... | ... | ... | ...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Natives ."
+          },
+          {
+            "text": "324"
+          },
+          {
+            "text": "4,58,014"
+          },
+          {
+            "text": "17"
+          },
+          {
+            "text": "36,273"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "3,530"
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          440,
+          1000,
+          460
+        ],
+        "text": "PUBLIC WORKS DEPT.: | | | | | | | | | | | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "<sc>Public Works Dept.</sc>:",
+            "colspan": 13
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          460,
+          1000,
+          480
+        ],
+        "text": "Europeans Eurasiands } | 50 | 63,470 | 38 | 86,236 | 5 | 15,048 | 8 | 29,116 | 8 | 38,804 | 1 | ...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Europeans\nEurasiands }"
+          },
+          {
+            "text": "50"
+          },
+          {
+            "text": "63,470"
+          },
+          {
+            "text": "38"
+          },
+          {
+            "text": "86,236"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "15,048"
+          },
+          {
+            "text": "8"
+          },
+          {
+            "text": "29,116"
+          },
+          {
+            "text": "8"
+          },
+          {
+            "text": "38,804"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          480,
+          1000,
+          500
+        ],
+        "text": "Natives . | 95 | 1,27,081 | 23 | 50,788 | 2 | 5,335 | ... | ... | ... | ... | ... | ...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Natives ."
+          },
+          {
+            "text": "95"
+          },
+          {
+            "text": "1,27,081"
+          },
+          {
+            "text": "23"
+          },
+          {
+            "text": "50,788"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "5,335"
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          500,
+          1000,
+          520
+        ],
+        "text": "POLITICAL: | | | | | | | | | | | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "<sc>Political</sc>:",
+            "colspan": 13
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          520,
+          1000,
+          540
+        ],
+        "text": "Europeans Eurasiands } | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Europeans\nEurasiands }"
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          540,
+          1000,
+          560
+        ],
+        "text": "Natives . | 445 | 5,34,700 | 129 | 2,91,542 | 72 | 2,36,469 | 26 | 1,17,605 | 10 | 54,857 | 41 | 2,...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Natives ."
+          },
+          {
+            "text": "445"
+          },
+          {
+            "text": "5,34,700"
+          },
+          {
+            "text": "129"
+          },
+          {
+            "text": "2,91,542"
+          },
+          {
+            "text": "72"
+          },
+          {
+            "text": "2,36,469"
+          },
+          {
+            "text": "26"
+          },
+          {
+            "text": "1,17,605"
+          },
+          {
+            "text": "10"
+          },
+          {
+            "text": "54,857"
+          },
+          {
+            "text": "41"
+          },
+          {
+            "text": "2,..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          560,
+          1000,
+          600
+        ],
+        "text": "COMPASSIONATE ALLOWANCES: | | | | | | | | | | | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "<sc>Compassionate Allowances</sc>:",
+            "colspan": 13
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          600,
+          1000,
+          620
+        ],
+        "text": "Europeans Eurasiands } | 8 | 8,220 | 1 | 2,400 | ... | ... | ... | ... | ... | ... | ... | ...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Europeans\nEurasiands }"
+          },
+          {
+            "text": "8"
+          },
+          {
+            "text": "8,220"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "2,400"
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          620,
+          1000,
+          640
+        ],
+        "text": "Natives . | 13 | 12,896 | 4 | 5,162 | 3 | 7,886 | ... | ... | ... | ... | ... | ...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Natives ."
+          },
+          {
+            "text": "13"
+          },
+          {
+            "text": "12,896"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "5,162"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "7,886"
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          640,
+          1000,
+          680
+        ],
+        "text": "FROM INCORPORATED LOCAL FUNDS: | | | | | | | | | | | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "<sc>From Incorporated Local Funds</sc>:",
+            "colspan": 13
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          680,
+          1000,
+          700
+        ],
+        "text": "Europeans Eurasiands } | 1 | 945 | ... | ... | ... | ... | ... | ... | ... | ... | ... | ...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Europeans\nEurasiands }"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "945"
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          700,
+          1000,
+          720
+        ],
+        "text": "Natives . | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ...",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Natives ."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          720,
+          1000,
+          740
+        ],
+        "text": "TOTAL Europeans Eurasiands } | 550 | 5,99,736 | 250 | 6,61,039 | 72 | 2,33,692 | 52 | 1,96,879 | 38 | 1,83,175 | 10 | ...",
+        "table_role": "subtotal",
+        "cells": [
+          {
+            "text": "<sc>Total</sc>\nEuropeans\nEurasiands }"
+          },
+          {
+            "text": "550"
+          },
+          {
+            "text": "5,99,736"
+          },
+          {
+            "text": "250"
+          },
+          {
+            "text": "6,61,039"
+          },
+          {
+            "text": "72"
+          },
+          {
+            "text": "2,33,692"
+          },
+          {
+            "text": "52"
+          },
+          {
+            "text": "1,96,879"
+          },
+          {
+            "text": "38"
+          },
+          {
+            "text": "1,83,175"
+          },
+          {
+            "text": "10"
+          },
+          {
+            "text": "..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          740,
+          1000,
+          760
+        ],
+        "text": "Natives . | 1,552 | 20,16,600 | 336 | 7,46,959 | 160 | 5,01,741 | 70 | 2,98,852 | 30 | 1,50,327 | 45 | 2...",
+        "table_role": "subtotal",
+        "cells": [
+          {
+            "text": "Natives ."
+          },
+          {
+            "text": "1,552"
+          },
+          {
+            "text": "20,16,600"
+          },
+          {
+            "text": "336"
+          },
+          {
+            "text": "7,46,959"
+          },
+          {
+            "text": "160"
+          },
+          {
+            "text": "5,01,741"
+          },
+          {
+            "text": "70"
+          },
+          {
+            "text": "2,98,852"
+          },
+          {
+            "text": "30"
+          },
+          {
+            "text": "1,50,327"
+          },
+          {
+            "text": "45"
+          },
+          {
+            "text": "2..."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          760,
+          1000,
+          780
+        ],
+        "text": "TOTAL . | 2,102 | 26,16,336 | 586 | 14,07,998 | 232 | 7,35,433 | 122 | 4,95,581 | 68 | 3,33,502 | 55 | 3...",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "<sc>Total</sc> ."
+          },
+          {
+            "text": "2,102"
+          },
+          {
+            "text": "26,16,336"
+          },
+          {
+            "text": "586"
+          },
+          {
+            "text": "14,07,998"
+          },
+          {
+            "text": "232"
+          },
+          {
+            "text": "7,35,433"
+          },
+          {
+            "text": "122"
+          },
+          {
+            "text": "4,95,581"
+          },
+          {
+            "text": "68"
+          },
+          {
+            "text": "3,33,502"
+          },
+          {
+            "text": "55"
+          },
+          {
+            "text": "3..."
+          }
+        ]
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          595,
+          785,
+          1000,
+          805
+        ],
+        "text": "<i>Note.</i>—The percentage of Europeans drawing p",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          425,
+          805,
+          1000,
+          825
+        ],
+        "text": "* Amount drawn by members of the Indian Civil Service, who p",
+        "note_label": "*",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 11485,
+    "cached_input_tokens": 8704,
+    "output_tokens": 5292,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00432484,
+    "latency_ms": 51844,
+    "timestamp": "2026-11-13T03:16:30.054033+00:00",
+    "response_hash": "a90d073a2a088156032bff9eb1cb6c6cab5b61f6b0819f161a8d911bb0885780",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0050"
+  }
+}

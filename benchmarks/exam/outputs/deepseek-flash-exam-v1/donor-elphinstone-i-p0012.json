@@ -1,0 +1,413 @@
+{
+  "wire": {
+    "printed_folio": "vi",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          435,
+          77,
+          570,
+          89
+        ],
+        "text": "CONTENTS."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          153,
+          78,
+          171,
+          88
+        ],
+        "text": "vi"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          822,
+          118,
+          876,
+          127
+        ],
+        "text": "Page"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          139,
+          880,
+          150
+        ],
+        "text": "Property in the Soil - - - 137"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          156,
+          880,
+          167
+        ],
+        "text": "Other Branches of the Revenue - - - 139"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          174,
+          880,
+          184
+        ],
+        "text": "Alienations - - - 140"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          191,
+          880,
+          202
+        ],
+        "text": "Lands alienated for military Service - - - 141"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          209,
+          880,
+          237
+        ],
+        "text": "Lands for military Service among the Ráj-\npútas - - - - 144"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          243,
+          880,
+          254
+        ],
+        "text": "Lands for Services not military - - - 145"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          260,
+          880,
+          271
+        ],
+        "text": "Lands held free of Service - - - 146"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          278,
+          880,
+          289
+        ],
+        "text": "Tributary and other dependent Territories <i>ib.</i>"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          295,
+          880,
+          306
+        ],
+        "text": "Zemíndárs, what - - - 147"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          312,
+          880,
+          323
+        ],
+        "text": "Changes in War and Policy - - - 148"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          178,
+          341,
+          650,
+          352
+        ],
+        "text": "<sc>CHAP. III.</sc> <sc>CHANGES IN THE LAW.</sc>"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          365,
+          880,
+          375
+        ],
+        "text": "Changes in the written Law - - - 156"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          382,
+          880,
+          393
+        ],
+        "text": "Civil Law - - - <i>ib.</i>"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          399,
+          880,
+          410
+        ],
+        "text": "Changes in Practice - - - 158"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          417,
+          880,
+          428
+        ],
+        "text": "Criminal Law - - - <i>ib.</i>"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          434,
+          880,
+          445
+        ],
+        "text": "Local Laws - - - 159"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          178,
+          461,
+          650,
+          472
+        ],
+        "text": "<sc>CHAP. IV.</sc> <sc>PRESENT STATE OF RELIGION.</sc>"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          485,
+          880,
+          496
+        ],
+        "text": "Changes since Menu - - - 161"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          502,
+          880,
+          513
+        ],
+        "text": "The Puránas - - - 164"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          520,
+          880,
+          531
+        ],
+        "text": "Present Objects of Worship - - - 165"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          537,
+          880,
+          548
+        ],
+        "text": "Siva - - - 167"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          555,
+          880,
+          565
+        ],
+        "text": "Dévi or Bhawáni - - - 169"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          572,
+          880,
+          583
+        ],
+        "text": "Vishnu and his Incarnations - - - 171"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          589,
+          880,
+          600
+        ],
+        "text": "Ráma - - - 173"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          607,
+          880,
+          618
+        ],
+        "text": "Crishna - - - 174"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          624,
+          880,
+          635
+        ],
+        "text": "Other Gods - - - 177"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          641,
+          880,
+          652
+        ],
+        "text": "Good and bad Spirits - - - 179"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          659,
+          880,
+          670
+        ],
+        "text": "Local Gods - - - <i>ib.</i>"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          676,
+          880,
+          687
+        ],
+        "text": "General Character of the Hindú Religion 180"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          693,
+          880,
+          704
+        ],
+        "text": "Future State - - - 185"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          711,
+          880,
+          722
+        ],
+        "text": "Moral Effects - - - 186"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          728,
+          880,
+          739
+        ],
+        "text": "Sects - - - 188"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          746,
+          880,
+          756
+        ],
+        "text": "New Ritual - - - 192"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          763,
+          880,
+          774
+        ],
+        "text": "Ascendancy of the Monastic Orders - - - 194"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          780,
+          880,
+          791
+        ],
+        "text": "Religion of the Báudhas and Jáinas - - - 196"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          340,
+          798,
+          880,
+          826
+        ],
+        "text": "Comparative Antiquity of those Religions\nand that of Brahma - - - 207"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9510,
+    "cached_input_tokens": 8320,
+    "output_tokens": 1204,
+    "thoughts_tokens": 12365,
+    "cost_estimate_usd": 0.01668972,
+    "latency_ms": 68143,
+    "timestamp": "2026-11-13T03:14:48.031311+00:00",
+    "response_hash": "2cba2748756848b1693af0acf54569ddb10266cc0d5a9fd683ebbcc77995c6b5",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash/page_0033"
+  }
+}

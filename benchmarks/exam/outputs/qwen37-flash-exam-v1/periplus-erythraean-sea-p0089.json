@@ -1,0 +1,77 @@
+{
+  "wire": {
+    "printed_folio": "79",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          468,
+          50,
+          492,
+          68
+        ],
+        "text": "79"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          78,
+          850,
+          152
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "language, borrowed from the Greek with the metal itself; which, as\nstated by the Periplus in §§ 49 and 56, came to India from the west.\nSee also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II,\n206-230."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          168,
+          850,
+          228
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "8. <b>Malao</b> is the modern Berbera, 10° 25′ N., 45° 5′ E. It is\nnow the leading port of this coast, the capital of British Somaliland,\nand the center of the caravan trade to the interior. Glaser (<i>Skizze</i>,"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          80,
+          240,
+          845,
+          868
+        ],
+        "text": "Map of Berberah showing the Ras or Spit, Bundar Abbass, Town, Old Fort & Reservoir, English Agency site, and soundings in fathoms."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          250,
+          880,
+          665,
+          900
+        ],
+        "text": "From Burton: <i>First Footsteps in East Africa.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16461,
+    "cached_input_tokens": 0,
+    "output_tokens": 515,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0037042,
+    "latency_ms": 8170,
+    "timestamp": "2026-11-13T03:07:04.804571+00:00",
+    "response_hash": "69682a6d5733db56119bfc16e6027f136ac29799ea2b10ec3bbe172113c21555",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0023"
+  }
+}

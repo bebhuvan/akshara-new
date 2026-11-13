@@ -1,0 +1,195 @@
+{
+  "wire": {
+    "printed_folio": "109",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          378,
+          70,
+          622,
+          85
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          884,
+          70,
+          912,
+          84
+        ],
+        "text": "109"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          102,
+          912,
+          173
+        ],
+        "text": "[L01] name of Nālanda (?) as the place of copying.<sup>1</sup> So it may be assumed with a tolerable\n[L02] degree of certainty that Govindapāla ruled a portion, probably the eastern one, of\n[L03] Magadha. The records which mention this king contain some curious phrases and\n[L04] will be edited before we come to discuss the events of the king’s reign:—",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          235,
+          193,
+          763,
+          210
+        ],
+        "text": "I. <sc>The Gaya Stone Inscription of Govindapāla.</sc>",
+        "heading_level": 3
+      },
+      {
+        "type": "body",
+        "bbox": [
+          86,
+          224,
+          913,
+          338
+        ],
+        "text": "[L01] This record was found in the walls of a small shrine to the south of the main shrine\n[L02] of Gadādhara, just below the courtyard of the Viṣṇupad Temple at Gayā It has\n[L03] already been mentioned by Cunningham,<sup>2</sup> who reproduced it in a lithograph, and by\n[L04] Kielhorn.<sup>3</sup> It is incised on the back-slab of an image of a female deity with four\n[L05] hands and consists of fifteen horizontal and one vertical lines. A <i>lingaṁ</i> is to be\n[L06] found at the top of the record, which runs as follows:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          139,
+          342,
+          917,
+          710
+        ],
+        "text": "[L01] 1. <i>Oṁ<sup>4</sup> oṁ svasti namo bhagavate Vāsudevaya . Vrahmaṇo dvitīya parārdhe |</i>\n[L02] 2. <i>Vārāha-kalpe vaivaśvata manvantare Aṣṭāviṁśatime yuge kalau pūrvvasaṁ-</i>\n[L03] 3. <i>-ndhyāyāṁ saṁvat 1232 Vikāri saṁmvatsare Śrī Govindapāla-de-</i>\n[L04] 4. <i>-va-gatarājye caturddaśa saṁmvatsare Gayāyāṁ || Vaśiṣṭha-gotro-</i>\n[L05] 5. <i>-ti-guṇo dvivedaḥ Śrī Ḍallaṇo [s] sūta-sūtaṁ mahāntaṁ | Vidyādharaṁ gu</i>\n[L06] 6. <i>gulinaṁ Gadābhṛn-maṭhe anākāri dhanā dvijānāṁ || bhokṣāthaṁ-avdaṁ pra-</i>\n[L07] 7. <i>ti-ṣoḍaś-aiva kārṣāpaṇi vṛddhita-eva ladhvāḥ Mūlañ-ca | pañcāsad-i</i>\n[L08] 8. <i>-h-āsti sākṣī Padm-ābhidhāno-tha ca Viśvarūpa || Nṛsiṁha Śrī-dharodeva</i>\n[L09] 9. <i>Dharo Śrī (?) daṇḍa (?) nī(ya)kau | Viṣṇu-seva-karau c-aite tapovana-</i>\n[L10] <i>nivāsinaḥ || Rāghavaḥ</i>\n[L11] 10. <i>Śrīkaro s Sūko Dāmodarakaḥ Hīdharau Bhikhodeva nidhirdharmmī c-aite</i>\n[L12] <i>pāla-</i>\n[L13] 11. <i>-na-kāriṇaḥ | A-candrārkam-imaṁ dharmmaṁ pālayiṣyanti ye sukhaṁ |</i>\n[L14] <i>pratyavdaṁ te-</i>\n[L15] 12. <i>-śvamedhasya phalaṁ prāpsanti mānavāḥ || Āśvine śukla-pañcamyāṁ</i>\n[L16] <i>bhojyaṁ yo</i>\n[L17] 13. <i>vīrayed-idaṁ | Labhate sāv-asaṁdigdhaṁ mahāpātaka-pañcakaṁ | praśasti-</i>\n[L18] 14. <i>-r-iyaṁ kṛtā Śrī-Yuktendreṇa likhitā c-eyaṁ Kājasīyī-Jaya-kumārābhyāṁ ||</i>\n[L19] 15. <i>Oṁ<sup>5</sup> Someśvaro-tra sākṣasti Padmanābho Gayādvija Devarūpasya purato dattā</i>\n[L20] <i>c-aite Kaparddakā | .</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          88,
+          720,
+          916,
+          761
+        ],
+        "text": "[L01] The only peculiarity noticeable in this inscription is the use of the word <i>gate</i>. The\n[L02] words giving the regnal year may be taken—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          142,
+          763,
+          917,
+          804
+        ],
+        "text": "(1) to mean that the <i>Vikāri Saṁvatsara</i> and <sc>v.s.</sc> 1232 fell in the 15th regnal\nyear, i.e. when the 14th was expired;"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          142,
+          804,
+          917,
+          845
+        ],
+        "text": "(2) to mean that Govindapāla himself was dead, but this was the 14th year from\nthe date of his consecration;"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          88,
+          860,
+          918,
+          892
+        ],
+        "text": "[L01] <sup>1</sup> R. L. Mitra, <i>Aṣṭasāhasrikā Prajñāpāramitā</i> (Bib. Ind.), p. xxii Note : but see also the Catalogue of the Hodgson\n[L02] MSS. in the Royal Asiatic Society’s Collection—J.R.A.S. (N.S.), Vol. VIII, p. 3.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          120,
+          893,
+          661,
+          907
+        ],
+        "text": "<sup>2</sup> Cunningham’s Arch. Survey Report, Vol. III, p. 125, pl. XXXVIII, No. 18.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          120,
+          907,
+          403,
+          920
+        ],
+        "text": "<sup>3</sup> Epi. Ind., Vol. V, App. p. 24, No. 166.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          120,
+          922,
+          301,
+          935
+        ],
+        "text": "<sup>4</sup> Expressed by a symbol.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          491,
+          920,
+          599,
+          932
+        ],
+        "text": "<sup>5</sup> On right side.",
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11144,
+    "cached_input_tokens": 0,
+    "output_tokens": 2336,
+    "thoughts_tokens": 1978,
+    "cost_estimate_usd": 0.049071,
+    "latency_ms": 20734,
+    "timestamp": "2026-11-13T03:10:03.518117+00:00",
+    "response_hash": "384eb6bc445a538628d61234507d270c5e251cc1d6ba604935571e62f65ba386",
+    "exam_copied_from": "exam-v1/exam-g4-hydrogen/page_0008"
+  }
+}

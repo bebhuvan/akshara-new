@@ -1,0 +1,153 @@
+{
+  "wire": {
+    "printed_folio": "66",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          485,
+          38,
+          515,
+          55
+        ],
+        "text": "66"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          65,
+          900,
+          195
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] See Glaser: <i>Die Abessinier in Arabien und Afrika</i>, Munich, 1895. (A\n[L02] masterly marshaling of inscriptions in support of his thesis, above summarized.)\n[L03] <i>Punt und die südarabischen Reiche</i>, Berlin, 1899; <i>Skizze der Geschichte und\n[L04] Geographie Arabiens</i>, Berlin, 1890; Dillmann: <i>Geschichte des Axumitischen Reiches</i>,\n[L05] in Kön. Preuss. Akad. d. Wissenchaften, Berlin, 1880. For the interrelation\n[L06] between Buddhism and early Christianity, and the historical causes leading thereto,\n[L07] see Edmunds: <i>Buddhist and Christian Gospels now first compared from the\n[L08] originals</i>, Philadelphia (4th edition), 1908."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          210,
+          900,
+          248
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 4. <b>Alalæi Islands.</b>—These preserve the name, being called\n[L02] Dahalak. They lie at the entrance to Annesley Bay."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          248,
+          900,
+          306
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 5. <b>Bay of the Opsian stone.</b>—This is identified with\n[L02] Hauakil Bay, north of Ras Hanfilah, 14° 44′ N., 40° 49′ E. ‘Hanfilah’\n[L03] is Amphila, the <i>Antiphili Portus</i> of Artemidorus."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          306,
+          900,
+          382
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Pliny (<i>op. cit.</i> XXXVI, 67) says the obsian stone (as he spells\n[L02] it) of Aethiopia was very dark, sometimes transparent, but dull to the\n[L03] sight, and reflected the shadow rather than the image. It was used in\n[L04] his day for jewelry and for statues and votive offerings."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          382,
+          900,
+          440
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] It was used by the Emperor Domitian to face a portico, so that\n[L02] from the reflections on the polished surface he might detect any one\n[L03] approaching from behind."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          440,
+          900,
+          478
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] It seems to have been a volcanic glass, feldspar in a more or less\n[L02] pure state, and the same as our obsidian."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          478,
+          900,
+          518
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] It was found also, according to Pliny, in India, at Samnium in\n[L02] Italy, and in Portugal; and it was extensively imitated in glass."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          518,
+          900,
+          706
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Henry Salt (<i>A Voyage into Abyssinia</i>, pp. 190-4), describes his visit\n[L02] to the Bay of the Opsian stone, which was marked by a hill, near\n[L03] which he ‘‘was delighted with the sight of a great many pieces of a\n[L04] black substance, bearing a very high polish, much resembling glass,\n[L05] that lay scattered about on the ground at a short distance from the sea;\n[L06] and I collected nearly a hundred specimens of it, most of which were\n[L07] two, three, or four inches in diameter. One of the natives told me\n[L08] that a few miles farther in the interior, pieces are found of much larger\n[L09] dimensions. This substance has been analyzed since my return to\n[L10] England and found to be true obsidian.’’"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          706,
+          900,
+          822
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 5. <b>Coast subject to Zoscales.</b>—Col. Henry Yule in his\n[L02] <i>Marco Polo</i>, II, 434, says ‘‘To the 10th century at least, the whole\n[L03] coast-country of the Red Sea, from near Berbera probably to Suakin,\n[L04] was still subject to Abyssinia. At this time we hear only of ‘Musal-\n[L05] man families’ residing in Zeila and the other ports and tributary to the\n[L06] Christians.’’ (See also Mas’ udi, III, 34.)"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          822,
+          900,
+          882
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 5. <b>Zoscales.</b>—Salt (<i>op. cit.</i> 460-5) identifies this name with Za\n[L02] Hakale, which appears in the Abyssinian Chronicles. The reign is\n[L03] said to have lasted 13 years, and Salt fixes the dates as 76 to 89 A. D."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16460,
+    "cached_input_tokens": 0,
+    "output_tokens": 1757,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0046976,
+    "latency_ms": 22075,
+    "timestamp": "2026-11-13T03:06:33.513434+00:00",
+    "response_hash": "a48e16a36c748efe011c85c247c0e01fd03489a3918d8f7b955fad77dae5b043",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0005"
+  }
+}

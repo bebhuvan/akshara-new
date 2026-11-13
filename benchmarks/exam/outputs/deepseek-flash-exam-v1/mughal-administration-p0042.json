@@ -1,0 +1,153 @@
+{
+  "wire": {
+    "printed_folio": "32",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          80,
+          103,
+          122,
+          122
+        ],
+        "text": "32"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          285,
+          103,
+          648,
+          122
+        ],
+        "text": "MUGHAL ADMINISTRATION."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          209,
+          145,
+          852,
+          207
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The Diwan of Khalsa was left free to report to the Emperor\n[L02] the summary of the despatches of the lower diwani officers at his\n[L03] discretion, and to reply to those that required reply. The other\n[L04] despatches were to be initialled by him without reporting to the\n[L05] Emperor."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          209,
+          219,
+          852,
+          301
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Then we have lists of the papers which had to be read to the\n[L02] Emperor by this Diwan and of those that had to be merely\n[L03] initialled by him without submission to his master. Even in the\n[L04] case of the former class, the Diwan could withhold unimportant\n[L05] papers if he thought fit. He had also to report to His Majesty\n[L06] the cash balances of the treasuries very frequently and the doing\n[L07] of the zamindars."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          209,
+          313,
+          852,
+          348
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] All parwanahs for cash payment in the imperial Household\n[L02] department were issued by the Khan-i-saman, and the Diwan\n[L03] merely endorsed them."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          209,
+          361,
+          852,
+          434
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The Diwan of Khalsa had to endorse the security-bond\n[L02] (<i>tamassuk-i-zamini</i>) of the workmen and for the repayment of\n[L03] State loans (<i>mutaliba</i>), and the indemnity-bonds (<i>muchilka</i>)\n[L04] signed by certain officers binding themselves to carry out certain\n[L05] specified tasks on pain of fine."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          209,
+          447,
+          852,
+          490
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Reports from the fotahdars and khazanchis of the parganah\n[L02] and provinces stating the amounts they had recovered from the\n[L03] loans or advances made by Government, [had to be read by the\n[L04] Diwan of Khalsa.]"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          209,
+          503,
+          852,
+          543
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The High Diwan should write 'sanctioned' (<i>manzur shud</i>)\n[L02] and the Diwan of Khalsa 'seen' on the <i>badar-navisi</i><sup>*</sup> of the\n[L03] <i>amlas</i> in the Khalsa office."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          209,
+          556,
+          852,
+          690
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The High Diwan should write 'entrust to such and such\n[L02] a fund' (<i>tahvil-i-falan numaid</i>) on the audit-reports that are\n[L03] brought [to him] for signature by the <i>mustaufis</i>, viz., the mustau-\n[L04] fis of revenue [or of the <i>amlas</i>, variant], the <i>mustaufi</i> of <i>ras-ul-mal</i>\n[L05] (=trading stock or the original prices of articles), the <i>mustaufi</i> of\n[L06] treasuries, the <i>mustaufis</i> of arrears, the <i>mustaufi</i> of <i>ámval</i> [attached\n[L07] property of officers who died indebted to Government], and the\n[L08] <i>mustaufi</i> of <i>jaziya</i>. He should also sign the attestation copy of\n[L09] the fixed salaries of workmen."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          209,
+          713,
+          852,
+          740
+        ],
+        "note_label": "*",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>*</sup> <i>Badar-navisi</i>—writing off items of an account which are objectionable or\n[L02] excessive audit of an account. (Wilson, 43.)"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          209,
+          743,
+          852,
+          795
+        ],
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Mustaufi</i>—an examiner or auditor of accounts, the principal officer of the de-\n[L02] partment in which the accounts of ex-collectors or farmers of the revenue were\n[L03] examined. (Ibid, 358.)"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9510,
+    "cached_input_tokens": 8320,
+    "output_tokens": 1438,
+    "thoughts_tokens": 2664,
+    "cost_estimate_usd": 0.00532932,
+    "latency_ms": 20614,
+    "timestamp": "2026-11-13T03:10:22.553471+00:00",
+    "response_hash": "d2cc2a78aa651a0313b1305ac564b8e3f4184859e6746c7ac05dd35d35da8843",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash/page_0002"
+  }
+}

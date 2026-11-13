@@ -1,0 +1,87 @@
+{
+  "wire": {
+    "printed_folio": "203",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          190,
+          105,
+          610,
+          125
+        ],
+        "text": "MYSORE, CANARA, AND MALABAR."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          795,
+          105,
+          835,
+          125
+        ],
+        "text": "203"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          745,
+          135,
+          840,
+          210
+        ],
+        "text": "CHAPTER\nIV.\nJune 22, &c.\nCotton wool."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          70,
+          135,
+          730,
+          600
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] The importation of cotton wool to <i>Bangalore</i> is very great, and\n[L02] is carried on entirely by the <i>Pancham Banijigaru</i>. There are two\nkinds of cotton wool; one called red, and another white; which\n[L03] distinction does not arise from any difference in the plants, but\nfrom the quality of the soil in which they are raised. The white is\nthe best; and both are imported clean, and fit for use. It comes\n[L04] mostly from the dominions of the <i>Marattahs</i>, and the <i>Nizam</i>; and is\nbrought hither by the merchants from <i>Naragunda</i>, <i>Navalagunda</i>,\nand <i>Savonuru</i> in the <i>Duab</i>; from <i>Jalalu</i>, the district in which <i>Gajén-\n[L05] draghur</i> is situated; and from <i>Hubuli</i>, in which stands <i>Darwara</i>, all\nof which belong to the former: and from <i>Balahari</i> and <i>Advany</i>,\nwhich belong to the latter power. All the merchants are natives of\nthese places, and in the <i>Marattah</i> country are very well protected.\nThey sell by wholesale to the traders of <i>Bangalore</i>, who retail it out\nin the town and neighbourhood. A bullock-load of cotton, coming\nfrom the <i>Marattah</i> country to <i>Bangalore</i>, and worth from 14 to 20\n<i>Ikeri Pagodas</i>, or from 5l. 10s. 3d. to 8l. 1s. 8d. pays in all, of transit\nduties, nearly two <i>Canter'raia Pagodas</i>, or 13s. 5d. In this neigh-\n[L06] bourhood it has been in vain attempted to cultivate cotton. For\nfamily use a little has been raised; but the produce has been very\nsmall."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          745,
+          605,
+          790,
+          625
+        ],
+        "text": "Drugs."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          70,
+          600,
+          730,
+          870
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] A kind of drug merchants at <i>Bangalore</i>, called <i>Gandhaki</i>, trade to\na considerable extent. Some of them are <i>Banijigaru</i>, and others are\n<i>Ladaru</i>, a kind of Mussulmans. They procure the medicinal plants\nof the country by means of a set of people called <i>Pacanat Jogalu</i>,\nwho have huts in the woods, and, for leave to collect the drugs, pay\na small rent to the <i>Gaudas</i> of the villages. They bring the drugs\nhither in small caravans of ten or twelve oxen, and sell them to the\n<i>Gandhaki</i>, who retail them. None of them are exported. Small\ntraders from the neighbouring towns bring <i>Popli</i> and <i>Muddi</i> barks;\nhoney, and wax; <i>Agulasunti</i>, and <i>Hayguntigay</i>, two medicinal\nroots; <i>Myrobalans</i>; and <i>Dinduga</i> gum; all which they procure from\nthe <i>Eriligaru</i>. The whole wax of the country used formerly to be"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 17593,
+    "cached_input_tokens": 5760,
+    "output_tokens": 1175,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0044586,
+    "latency_ms": 12291,
+    "timestamp": "2026-11-13T03:08:11.867798+00:00",
+    "response_hash": "150336c3331926f0ed9423ce6530c1626be094875632418edc0e9ce2707fa5e7",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0054"
+  }
+}

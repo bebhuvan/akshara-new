@@ -1,0 +1,56 @@
+{
+  "wire": {
+    "printed_folio": "11",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "heading_level": 1,
+        "bbox": [
+          310,
+          78,
+          584,
+          102
+        ],
+        "text": "THERMOPYLÆ"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          135,
+          130,
+          800,
+          850
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] IS there none to say, ‘Twas well’ ?\n[L02] Shall not Fame their story tell,\n[L03] Why they fought, and why they fell ?\n[L04] ’Twas to be free !\n\n[L05] O! who would live a crouching slave,\n[L06] While yet this earth can give a grave ?\n[L07] Who would not rather death than shame,\n[L08] While thinking on thine awful name,\n[L09] Thermopylæ !\n\n[L10] Small their number, high their pride,\n[L11] Great they lived, and nobly died,\n[L12] Friends and brothers, side by side,\n[L13] Within that pass :\n\n[L14] His barbarous hordes, and countless hosts\n[L15] The Persian brought from distant coasts;\n[L16] Like hunted deer those hosts were slain;\n[L17] Before thine arm their might was vain,\n[L18] Leonidas !\n\n[L19] Curse on him who did betray\n[L20] Sparta’s sons, and showed the way\n[L21] Where every hope of victory lay\n[L22] To Persia’s bands !\n\n[L23] But Sparta’s sons, a hero each,\n[L24] Did, on that day, a lesson teach"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          445,
+          940,
+          480,
+          965
+        ],
+        "text": "11"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9549,
+    "cached_input_tokens": 8320,
+    "output_tokens": 424,
+    "thoughts_tokens": 8950,
+    "cost_estimate_usd": 0.01166742,
+    "latency_ms": 62283,
+    "timestamp": "2026-11-13T03:17:49.973468+00:00",
+    "response_hash": "3a9f34dff6cdda6090f9bfad03b9bad40b2cfe098042fc909989bdb5d348f0e8",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash-rest/page_0037"
+  }
+}

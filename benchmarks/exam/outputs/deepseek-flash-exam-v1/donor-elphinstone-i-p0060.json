@@ -1,0 +1,206 @@
+{
+  "wire": {
+    "printed_folio": "32",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          372,
+          51,
+          630,
+          71
+        ],
+        "text": "HISTORY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          55,
+          51,
+          86,
+          70
+        ],
+        "text": "32"
+      },
+      {
+        "type": "heading",
+        "heading_level": 1,
+        "bbox": [
+          80,
+          157,
+          137,
+          191
+        ],
+        "text": "CHAP.\nI."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          188,
+          156,
+          816,
+          213
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] he may subsist by handicrafts, especially joinery\n[L02] and masonry, painting and writing.<sup>a</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          188,
+          223,
+          816,
+          337
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] A Súdra may perform sacrifices with the omission\n[L02] of the holy texts <sup>b</sup> ; yet it is an offence requiring\n[L03] expiation for a Bramin to assist him in sacrificing.<sup>c</sup>\n[L04] A Bramin must not read the Véda, even to himself,\n[L05] in the presence of a Súdra.<sup>d</sup> To teach him the law,\n[L06] or to instruct him in the mode of expiating sin,\n[L07] sinks a Bramin into the hell called Asanvrita."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          188,
+          350,
+          816,
+          455
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] It is even forbidden to give him temporal advice.<sup>e</sup>\n[L02] No offence is more repeatedly or more strongly\n[L03] inveighed against than that of a Bramin receiving\n[L04] a gift from a Súdra : it cannot even be expiated\n[L05] by penance, until the gift has been restored.<sup>f</sup> A\n[L06] Bramin, starving, may take dry grain from a Súdra,\n[L07] but must never eat meat cooked by him. A Súdra\n[L08] is to be fed by the leavings of his master, or by his\n[L09] refuse grain, and clad in his worn-out garments.<sup>g</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          188,
+          466,
+          816,
+          514
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] He must amass no wealth, even if he has the\n[L02] power, lest he become proud, and give pain to\n[L03] Bramins.<sup>h</sup>"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          188,
+          558,
+          816,
+          675
+        ],
+        "note_label": "a",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>a</sup> Chap. X. 99, 100. I do not observe in <i>Menu</i> the permission\n[L02] which is stated to be somewhere expressly given to a Súdra to\n[L03] become a trader or a husbandman (Colebrooke, <i>Asiatic Researches</i>,\n[L04] vol. v. p. 63.). Their employment in husbandry, however, is now\n[L05] so common, that most people conceive it to be the special busi-\n[L06] ness of the cast."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          188,
+          696,
+          430,
+          716
+        ],
+        "note_label": "b",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>b</sup> Chap. X. 127, 128."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          188,
+          721,
+          680,
+          741
+        ],
+        "note_label": "c",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>c</sup> Chap. X. 109, 110, 111 ; Chap. XI. 42, 43."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          188,
+          747,
+          395,
+          767
+        ],
+        "note_label": "d",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>d</sup> Chap. IV. 99."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          610,
+          747,
+          816,
+          767
+        ],
+        "note_label": "e",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>e</sup> Chap. IV. 80, 81."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          188,
+          773,
+          660,
+          793
+        ],
+        "note_label": "f",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>f</sup> Chap. XI. 194,—197 ; Chap. X. 111."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          188,
+          799,
+          395,
+          819
+        ],
+        "note_label": "g",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>g</sup> Chap. X. 125."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          610,
+          799,
+          816,
+          819
+        ],
+        "note_label": "h",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>h</sup> Chap. X. 129."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9510,
+    "cached_input_tokens": 8320,
+    "output_tokens": 1516,
+    "thoughts_tokens": 12370,
+    "cost_estimate_usd": 0.01707012,
+    "latency_ms": 75493,
+    "timestamp": "2026-11-13T03:15:00.284626+00:00",
+    "response_hash": "592ed8a76ded5131cd5f9463a00b237a677b312b192c1b570018555bc76d78f9",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash/page_0034"
+  }
+}

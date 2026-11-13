@@ -1,0 +1,129 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          19,
+          745,
+          60,
+          949
+        ],
+        "text": "PLATE XXX."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          71,
+          98,
+          936,
+          196
+        ],
+        "text": "Chandimau image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          245,
+          206,
+          769,
+          235
+        ],
+        "text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          328,
+          237,
+          668,
+          335
+        ],
+        "text": "Indian Museum image inscription of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          287,
+          345,
+          726,
+          373
+        ],
+        "text": "Indian Museum image inscription of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          272,
+          392,
+          722,
+          792
+        ],
+        "text": "The Manda Inscription of Gopāla III."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          390,
+          798,
+          627,
+          822
+        ],
+        "text": "The Manda Inscription of Gopāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          126,
+          843,
+          907,
+          955
+        ],
+        "text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          322,
+          960,
+          700,
+          985
+        ],
+        "text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I."
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          744,
+          18,
+          957,
+          43
+        ],
+        "text": "<i>Memoirs As. Soc. Beng., Vol. V</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9895,
+    "cached_input_tokens": 0,
+    "output_tokens": 646,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00984375,
+    "latency_ms": 9335,
+    "timestamp": "2026-11-13T03:06:10.236425+00:00",
+    "response_hash": "2cf54f8fc131296a46ea93d7e5d61f69dede449a7112c565e94d28476b27870f",
+    "exam_copied_from": "exam-v1/exam-g38-flash/page_0026"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "wire": {
+    "printed_folio": "31",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          386,
+          129,
+          640,
+          150
+        ],
+        "text": "DIWAN-I-KHALSA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          876,
+          129,
+          909,
+          150
+        ],
+        "text": "31"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          161,
+          164,
+          858,
+          193
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] On <i>farmáns</i> he wrote ' Enter in the book' (<i>sabat numáid.</i>)"
+      },
+      {
+        "type": "heading",
+        "heading_level": 3,
+        "bbox": [
+          251,
+          195,
+          765,
+          220
+        ],
+        "text": "§ 4. Duties of the Diwan of Crown lands."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          114,
+          224,
+          909,
+          260
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] So much for the High Diwan. The duties of the Diwan of\n[L02] Crownlands (<i>khalsa</i>) were the following [D. 87 <i>b</i>; Z. 30 <i>b</i>] :—"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          114,
+          260,
+          909,
+          401
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The posting of the subahdars, faujdars, amins, diwani officers,\n[L02] kroris,<sup>*</sup> and daroghas of the provinces,—of the amins, mushrifs and\n[L03] tahvildars of mahals,—of the fotahdars, clerks of issue (<i>bar-ámad-</i>\n[L04] <i>navisán</i>), daroghas, amins, mushrifs and khazanchis of [provincial]\n[L05] treasuries,—of the sazawals of papers,—the amins and kroris of\n[L06] arrears,—the collectors of the <i>mutálaba</i> (recovery of loans or ad-\n[L07] vances made by Government) and [the dues from] the zamin-\n[L08] dars."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          114,
+          401,
+          909,
+          442
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] On parwanahs the High Diwan should write ' correct' (<i>sad</i>)\n[L02] and the Diwan of Khalsa should write ' seen' (<i>muláhiza shud</i>)."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          114,
+          442,
+          909,
+          798
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Among the duties of the Diwan of Khalsa were to answer the\n[L02] inquiries of the lower officials ('<i>amál</i>); to issue letters-patent\n[L03] (<i>sanad</i>) for services; to issue orders (parwanahs) on the parganahs\n[L04] assigning the cash salary (<i>tankha</i>) of the Emperor's sons and\n[L05] grandsons, according to the <i>daul</i> prepared by the cash department\n[L06] [of the Treasury];—also parwanahs for the recovery of Govern-\n[L07] ment advances, for the payment of the fixed salaries of the ser-\n[L08] vants (<i>áhal-i-khidmat</i>), the customary commission of the fotah-\n[L09] dars, and the collection fee of the kroris ;—parwanahs on com-\n[L10] plaints,—for the attachment [of property or crops] for unpaid\n[L11] arrears,—for calling up money from the [subordinate] treasuries,—\n[L12] for cash assignment in payment of things ordered to be manufac-\n[L13] tured [for the State, <i>farmáish</i>] and whatever is ordered on the\n[L14] provinces and troops,—for investigating any matter reported in the\n[L15] news-letters;—to write letters by order (<i>husb-ul-hukm</i>) on any\n[L16] subject as desired by the Emperor ;—to issue permits (<i>dasta</i>)\n[L17] addressed to the clerks (<i>mutasaddi</i>) of the treasuries about the\n[L18] fixed <i>tankha</i> which might be ordered to be paid out of the Public\n[L19] Treasury (<i>i.e.</i>, the Central Treasury?),—permits addressed to the\n[L20] khazanchis about the <i>tankha</i> that may be ordered on [sub] trea-\n[L21] suries and the troops,—passports for roads, passes for workmen."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          114,
+          801,
+          909,
+          844
+        ],
+        "note_label": "*",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>*</sup><i>Krori</i>—the collector of a revenue area yielding one <i>kror of dam</i> i.e., 2½ lakhs\nof rupees. The office was instituted by Akbar, but the jurisdiction of a <i>krori</i> soon\nlost all relation to the above amount of revenue."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          114,
+          844,
+          909,
+          871
+        ],
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<i>Mushrif</i>—an examiner (of accounts), i.e., auditor; an officer of the treasury\nwho authenticates accounts and documents. (Wilson, 358.)"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          114,
+          871,
+          909,
+          901
+        ],
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<i>Fotahdar</i>—a cash-keeper, a money changer, an officer in public establishments\nfor weighing money and bullion, and examining and valuing coins. (Wilson, 160.)"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          114,
+          901,
+          909,
+          944
+        ],
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<i>Sazawal</i>—a bailiff or agent appointed to compel payment or attendance; an\nofficer specially appointed to take charge of and collect the revenue of an estate from\nthe management of which the owner or farmer has been removed. (Wilson, 473.)"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16124,
+    "cached_input_tokens": 8704,
+    "output_tokens": 1910,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00347754,
+    "latency_ms": 28269,
+    "timestamp": "2026-11-13T03:14:33.797741+00:00",
+    "response_hash": "f26cae699ef3fb3bea48c7bbeb0a121940777a4131456ba96b1fb248b2ff827a",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0001"
+  }
+}

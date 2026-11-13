@@ -1,0 +1,130 @@
+{
+  "wire": {
+    "printed_folio": "244",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          513,
+          65,
+          546,
+          78
+        ],
+        "text": "244"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          146,
+          90,
+          910,
+          163
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] “The maritime traffic, to which the ship type bears witness, is also\n[L02] attested by the large numbers of Roman coins which are found on the\n[L03] Coromandel Coast.” (E. J. Rapson, <i>Coins of the Andhra Dynasty</i>,\n[L04] lxxxii)."
+      },
+      {
+        "type": "heading",
+        "heading_level": 2,
+        "bbox": [
+          364,
+          181,
+          697,
+          196
+        ],
+        "text": "<sc>Early South Indian Coins</sc>"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          247,
+          205,
+          811,
+          234
+        ],
+        "text": "(re-drawn and restored from Elliot, <i>Coins of Southern India</i>)\nPlate I, fig. 38\tPlate II, fig. 45"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          142,
+          271,
+          515,
+          495
+        ],
+        "text": "Line drawing of a two-masted sailing vessel with square sails within a circle."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          142,
+          522,
+          494,
+          582
+        ],
+        "text": "Kurumbar or Pallava coin of the Coromandel coast; showing a two-masted ship like the modern coasting vessel or <i>d'honi</i>."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          545,
+          266,
+          914,
+          489
+        ],
+        "text": "Line drawing of a two-masted sailing vessel with detailed rigging within a circle."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          556,
+          522,
+          910,
+          582
+        ],
+        "text": "Andhra coin, showing a two-masted ship presenting details like those of the Gujarāti ship at Boroboedor, and the Persian ship at Ajanta."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          142,
+          614,
+          910,
+          650
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The shipping of the Andhra and Pallava coins doubtless survives\n[L02] in the modern “masula boats” at Madras:"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          142,
+          653,
+          910,
+          899
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] “The harbor (of Madras) can never be a harbor of refuge, and\n[L02] all that the works will secure is immunity for landing and shipping\n[L03] operations from the tremendous surf which is so general along the\n[L04] whole of the Coromandel coast. . . . Passenger traffic from the\n[L05] shore to the vessels is carried on by jolly-boats from the pier, or masulah\n[L06] boats from the shore. These latter are relics of a bygone day, when\n[L07] Madras was an open roadstead and when landing through the surf by\n[L08] any form of jolly-boat was a matter extremely difficult, if not impos-\n[L09] sible. These masulah boats are flat-bottomed barges constructed of\n[L10] planks sewn together with rope of cocoanut fibre, caulked with oakum,\n[L11] and are able to withstand better than far more solidly built craft the\n[L12] shock of being landed on the sandy beach from the crest of a seething\n[L13] breaker.” (Furneaux, <i>India</i>, 254.)"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16461,
+    "cached_input_tokens": 8704,
+    "output_tokens": 1092,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.003147,
+    "latency_ms": 13216,
+    "timestamp": "2026-11-13T03:14:57.402150+00:00",
+    "response_hash": "878166d859a02ffe5dc5a0769ab86884e651c52752dd8b01c748ee04554a0893",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0025"
+  }
+}

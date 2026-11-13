@@ -1,0 +1,147 @@
+{
+  "wire": {
+    "printed_folio": "100",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          120,
+          65,
+          160,
+          85
+        ],
+        "text": "100"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          380,
+          65,
+          620,
+          85
+        ],
+        "text": "BIHAR PROVERBS."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          110,
+          890,
+          180
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] the <i>bel</i> (wood-apple), with its hard shell, too tough for its\n[L02] beak ; therefore it is of very little concern, interest, or\n[L03] profit to the crow whether the <i>bel</i> is ripe or not."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          185,
+          890,
+          350
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] बाप \"<i>Bāp</i>\" is the \"intensive\" form with the common\n[L02] people, as you are naturally supposed to look after the\n[L03] interest of your father, who is taken for granted to be\n[L04] greater than the son—the inference being that if anything\n[L05] does not concern the father, it ought not the more to con-\n[L06] cern the son. Said when one can afford to regard anything\n[L07] with perfect indifference."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          150,
+          380,
+          890,
+          405
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 248. If she disappoints, the bed only will remain empty."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          190,
+          410,
+          890,
+          460
+        ],
+        "text": "[L01] २४८ आई तो आई नहौँ तो खाली चारपाइ\n[L02] <i>Āi to āi, nahīñ to khāli chārpaĩ.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          465,
+          890,
+          515
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] If she comes (well and good), otherwise the bed will\n[L02] remain unoccupied.\n[L03] Expressing indifference or unconcern at one's coming\n[L04] or not coming. (Said usually in reference to a female.)"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          150,
+          585,
+          890,
+          610
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 249. Without restraint."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          280,
+          615,
+          890,
+          720
+        ],
+        "text": "[L01] २४५ आगा नाथ न पाछा पगहा\n[L02] जैसे धूर मैं लोटै गदहा\n[L03] <i>Aga nāth na pāchha pagha</i>\n[L04] <i>Jaise dhūr meñ lote gadha.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          725,
+          890,
+          795
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Neither has he the nose string nor the heel rope (tether-\n[L02] ing rope) : like an ass that rolls about in the dust (<i>i.e.</i>\n[L03] without any check or restraint, uncared for like an ass)."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          800,
+          890,
+          895
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] पगहा \"<i>Pagha</i>\" is the rope generally used for tether-\n[L02] ing cattle. The नाथ <i>nāth</i> and <i>pagha</i> are used for the\n[L03] better class of cattle: never for the ass, who is usually\n[L04] hobbled."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 11941,
+    "cached_input_tokens": 8704,
+    "output_tokens": 1243,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00249477,
+    "latency_ms": 16045,
+    "timestamp": "2026-11-13T03:15:31.110146+00:00",
+    "response_hash": "0f0c6072f1d3bb15ab70fbfe92e335fa8487ac36faf2ad09fcb082dd0d43fbef",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0042"
+  }
+}

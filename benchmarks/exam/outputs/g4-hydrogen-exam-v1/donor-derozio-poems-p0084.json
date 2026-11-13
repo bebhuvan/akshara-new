@@ -1,0 +1,122 @@
+{
+  "wire": {
+    "printed_folio": "11",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          310,
+          82,
+          586,
+          108
+        ],
+        "text": "THERMOPYLÆ",
+        "heading_level": 1
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          136,
+          124,
+          706,
+          238
+        ],
+        "text": "[L01] I<sc>S</sc> there none to say, ‘Twas well’ ?\n[L02] Shall not Fame their story tell,\n[L03] Why they fought, and why they fell ?\n[L04] ’Twas to be free !",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          253,
+          761,
+          400
+        ],
+        "text": "[L01] O! who would live a crouching slave,\n[L02] While yet this earth can give a grave ?\n[L03] Who would not rather death than shame,\n[L04] While thinking on thine awful name,\n[L05] Thermopylæ ?",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          135,
+          412,
+          711,
+          529
+        ],
+        "text": "[L01] Small their number, high their pride,\n[L02] Great they lived, and nobly died,\n[L03] Friends and brothers, side by side,\n[L04] Within that pass :",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          540,
+          759,
+          681
+        ],
+        "text": "[L01] His barbarous hordes, and countless hosts\n[L02] The Persian brought from distant coasts ;\n[L03] Like hunted deer those hosts were slain ;\n[L04] Before thine arm their might was vain,\n[L05] Leonidas !",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          132,
+          696,
+          728,
+          811
+        ],
+        "text": "[L01] Curse on him who did betray\n[L02] Sparta’s sons, and showed the way\n[L03] Where every hope of victory lay\n[L04] To Persia’s bands !",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          132,
+          825,
+          613,
+          881
+        ],
+        "text": "[L01] But Sparta’s sons, a hero each,\n[L02] Did, on that day, a lesson teach",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          414,
+          900,
+          444,
+          918
+        ],
+        "text": "11"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11161,
+    "cached_input_tokens": 0,
+    "output_tokens": 893,
+    "thoughts_tokens": 771,
+    "cost_estimate_usd": 0.0292215,
+    "latency_ms": 10564,
+    "timestamp": "2026-11-13T03:11:13.197742+00:00",
+    "response_hash": "7297f24466b11bd6165ae9c637c7c7c0ef419c245a5bcd193544456622fc0332",
+    "exam_copied_from": "exam-v1/exam-g4-hydrogen/page_0037"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "wire": {
+    "printed_folio": "79",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          456,
+          52,
+          480,
+          65
+        ],
+        "text": "79"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          83,
+          78,
+          851,
+          152
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] language, borrowed from the Greek with the metal itself; which, as\n[L02] stated by the Periplus in §§ 49 and 56, came to India from the west.\n[L03] See also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II,\n[L04] 206-230."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          83,
+          168,
+          851,
+          225
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01]     8. <b>Malao</b> is the modern Berbera, 10° 25′ N., 45° 5′ E. It is\n[L02] now the leading port of this coast, the capital of British Somaliland,\n[L03] and the center of the caravan trade to the interior. Glaser (<i>Skizze,</i>"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          78,
+          240,
+          846,
+          870
+        ],
+        "text": "Map of the port of Berbera showing soundings in fathoms, the town layout, Bunder Abbas, burial place, wells, old line of beach, English Agency site, and water course."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          250,
+          882,
+          666,
+          898
+        ],
+        "text": "From Burton: <i>First Footsteps in East Africa.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16461,
+    "cached_input_tokens": 8704,
+    "output_tokens": 550,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00289226,
+    "latency_ms": 9558,
+    "timestamp": "2026-11-13T03:14:53.190610+00:00",
+    "response_hash": "c7260f52380692ffcbad012fdb06b8f6bb9490af3ba42ef9ea5479d2ba354c5e",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0023"
+  }
+}

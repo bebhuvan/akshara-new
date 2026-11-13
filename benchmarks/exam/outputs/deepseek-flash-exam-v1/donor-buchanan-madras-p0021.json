@@ -1,0 +1,43 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          15,
+          15,
+          985,
+          985
+        ],
+        "text": "Antique map of southern India showing the country ceded to the Nizam, the route, and regions shaded in pink, yellow, and blue, with place names, rivers, and a coordinate border."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          85,
+          665,
+          220,
+          880
+        ],
+        "text": "Map\n(Explanatory of)\nTHE ROUTE."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9558,
+    "cached_input_tokens": 8320,
+    "output_tokens": 118,
+    "thoughts_tokens": 2505,
+    "cost_estimate_usd": 0.00356892,
+    "latency_ms": 18353,
+    "timestamp": "2026-11-13T03:18:43.828291+00:00",
+    "response_hash": "f9ca6bafc89ef718f07168726a7c132aa75ecc6ced3e2cea2810136bf8eb0045",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash-rest/page_0052"
+  }
+}

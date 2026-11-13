@@ -1,0 +1,125 @@
+{
+  "wire": {
+    "printed_folio": "1",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "heading_level": 1,
+        "bbox": [
+          216,
+          231,
+          785,
+          260
+        ],
+        "text": "KASHMIRI PROVERBS."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          340,
+          292,
+          654,
+          299
+        ],
+        "text": "—————"
+      },
+      {
+        "type": "heading",
+        "heading_level": 2,
+        "bbox": [
+          495,
+          333,
+          516,
+          358
+        ],
+        "text": "A"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          114,
+          371,
+          738,
+          472
+        ],
+        "text": "[L01] <i>Ab tih toth bab tih toth.</i>\n[L02] <b>I love myself and I love my father.</b>\n[L03] The reply of a very covetous man to a friend, when that friend\n[L04] said that he would give him only one out of the two things which\n[L05] he coveted.\n[L06] A grasping disposition."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          114,
+          480,
+          825,
+          535
+        ],
+        "text": "[L01] <i>Ábah tali shrák.</i>\n[L02] <b>A knife in the water.</b>\n[L03] A traitor in the camp.\n[L04] <i>Ab</i> is the word generally used by Muhammedans in the valley.\n[L05] The Hindus invariably say <i>páni</i> or <i>poni</i>."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          114,
+          557,
+          829,
+          701
+        ],
+        "text": "[L01] <i>Abas andar krand.</i>\n[L02] <b>A big basket in the water.</b>\n[L03] A man, who <i>ex officio</i> is a person of some position and influence,\n[L04] is like a <i>krand</i> in the water. So long as he retains his employment,\n[L05] he retains his authority, but as soon as he is dismissed, he loses\n[L06] that authority and honour. The basket as long as it floats in the\n[L07] stream is filled with water, but immediately you take it out of the\n[L08] stream it is emptied."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          114,
+          720,
+          828,
+          777
+        ],
+        "text": "[L01] <i>Achh káni ján tah wat káni nah.</i>\n[L02] <b>Better that the eye be blind than that the way be blind.</b>\n[L03] He that goes a-borrowing goes a-sorrowing."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          114,
+          801,
+          632,
+          857
+        ],
+        "text": "[L01] <i>Achh watshah tah gáshah ratshah.</i>\n[L02] <b>May your eyes be opened but see nothing.</b>\n[L03] A Kashmíri curse."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          114,
+          864,
+          545,
+          910
+        ],
+        "text": "[L01] <i>Achhin ungujeh thukanih.</i>\n[L02] <b>To strike the eyes with the fingers.</b>\n[L03] To tease, to bother."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          180,
+          924,
+          194,
+          940
+        ],
+        "text": "1"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9564,
+    "cached_input_tokens": 8320,
+    "output_tokens": 738,
+    "thoughts_tokens": 14492,
+    "cost_estimate_usd": 0.01869912,
+    "latency_ms": 81965,
+    "timestamp": "2026-11-13T03:14:57.296848+00:00",
+    "response_hash": "9ff70bf67ad3bca944b59c7c1da3358330019ac858d6b9b3bf605d1b519c9254",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash/page_0032"
+  }
+}

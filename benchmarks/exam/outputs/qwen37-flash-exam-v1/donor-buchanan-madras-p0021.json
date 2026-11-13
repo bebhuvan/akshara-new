@@ -1,0 +1,43 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          20,
+          15,
+          980,
+          970
+        ],
+        "text": "Map of the Ceded Districts, Hyderabad, Mysore, Coorg, and parts of Madras Presidency, showing territorial boundaries. Includes labels for 'COUNTRY CEDED TO THE NIZAM', 'HYDERABAD COUNTRIES', 'GRANTED to the RAJA OF SIRA', 'MYSSORE', 'COORG', 'NORTH COIMBATORE', 'SOUTH COIMBATORE', 'MADRAS'. Top margin displays longitude degrees from Greenwich (74 to 80). Bottom left contains an ornamental cartouche titled 'Map Explanatory of THE ROYTES.' with a legend describing color coding: Yellow (Pargunnahs held by the Nizam), Red (Acquired by the British Government), Blue (Territories of the Nizam), and Black (Boundaries). Scale bars for British Miles and Miles of the Gurnee are present."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          430,
+          975,
+          560,
+          990
+        ],
+        "text": "Pubd June 1st 1866 by Cadell & Davies, Strand."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 20801,
+    "cached_input_tokens": 6912,
+    "output_tokens": 333,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0044266,
+    "latency_ms": 8780,
+    "timestamp": "2026-11-13T03:08:04.344775+00:00",
+    "response_hash": "3d7b7d76a234f5d823e47507dd5fa0788a97904cbd500627daf5879eee5907cd",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0052"
+  }
+}

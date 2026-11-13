@@ -1,0 +1,114 @@
+{
+  "wire": {
+    "printed_folio": "244",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          506,
+          62,
+          548,
+          82
+        ],
+        "text": "244"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          143,
+          90,
+          912,
+          164
+        ],
+        "text": "“The maritime traffic, to which the ship type bears witness, is also attested by the large numbers of Roman coins which are found on the Coromandel Coast.” (E. J. Rapson, <i>Coins of the Andhra Dynasty</i>, lxxxii)."
+      },
+      {
+        "type": "heading",
+        "heading_level": 2,
+        "bbox": [
+          361,
+          178,
+          698,
+          196
+        ],
+        "text": "EARLY SOUTH INDIAN COINS"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          242,
+          200,
+          812,
+          234
+        ],
+        "text": "(re-drawn and restored from Elliot, <i>Coins of Southern India</i>)\nPlate I, fig. 38\nPlate II, fig. 45"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          142,
+          268,
+          518,
+          496
+        ],
+        "text": "Line drawing of a two-masted sailing vessel enclosed in a circle."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          542,
+          264,
+          914,
+          492
+        ],
+        "text": "Line drawing of a two-masted sailing vessel with rectangular sails enclosed in a circle."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          143,
+          520,
+          498,
+          584
+        ],
+        "text": "Kurumbar or Pallava coin of the Coromandel coast; showing a two-masted ship like the modern coasting vessel or d'honi."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          556,
+          520,
+          912,
+          584
+        ],
+        "text": "Andhra coin, showing a two-masted ship presenting details like those of the Gujarāti ship at Boroboedor, and the Persian ship at Ajanta."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          143,
+          614,
+          912,
+          900
+        ],
+        "text": "[L01] The shipping of the Andhra and Pallava coins doubtless survives\n[L02] in the modern “masula boats” at Madras:\n[L03] “The harbor (of Madras) can never be a harbor of refuge, and\n[L04] all that the works will secure is immunity for landing and shipping\n[L05] operations from the tremendous surf which is so general along the\n[L06] whole of the Coromandel coast. . . . Passenger traffic from the\n[L07] shore to the vessels is carried on by jolly-boats from the pier, or masulah\n[L08] boats from the shore. These latter are relics of a bygone day, when\n[L09] Madras was an open roadstead and when landing through the surf by\n[L10] any form of jolly-boat was a matter extremely difficult, if not impos-\n[L11] sible. These masulah boats are flat-bottomed barges constructed of\n[L12] planks sewn together with rope of cocoanut fibre, caulked with oakum,\n[L13] and are able to withstand better than far more solidly built craft the\n[L14] shock of being landed on the sandy beach from the crest of a seething\n[L15] breaker.” (Furneaux, <i>India</i>, 254.)"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16461,
+    "cached_input_tokens": 5760,
+    "output_tokens": 960,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0040602,
+    "latency_ms": 10328,
+    "timestamp": "2026-11-13T03:07:07.766914+00:00",
+    "response_hash": "ff0940131cd973ac03cb1561d7e5ea12861dfc2b018d29b4f9574fc7e9430181",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0025"
+  }
+}

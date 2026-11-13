@@ -1,0 +1,103 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "blocks": [
+      {
+        "bbox": [
+          0,
+          125,
+          968,
+          967
+        ],
+        "text": "A detailed historical map of Southern India, specifically focusing on the regions of Mysore and the surrounding territories. The map shows political boundaries with colored areas representing different jurisdictions: pink for British territory (including 'MADRAS', 'SOUTH COIMBATORE', 'NORTH COIMBATORE'), yellow for 'COUNTRY GRANTED to the RAJA OF MYSORE' (including 'SERINGAPATAM'), and blue/green for other native states like 'TRAVANCORE'. Topographical features such as mountain ranges ('GHATS') are depicted with hachures. Rivers are drawn in blue lines. Key cities and locations labeled include 'BANGALORE', 'SALEM', 'COIMBATORE', 'MADRAS', 'CALICUT', 'CANARA', 'TULAVA', 'MALABAR'. A compass rose is visible in the top left corner. Latitude and longitude coordinates frame the map.",
+        "type": "illustration"
+      },
+      {
+        "bbox": [
+          42,
+          636,
+          250,
+          826
+        ],
+        "text": "Map\nExplanatory of\nTHE RAYOTS.\n\nThe Tracts coloured to be investigated as coloured\nThose belonging to the ... (?)\nThose acquired by the H.C. by the Treaty of Seringapatam...\nThe Sovereignty of ...",
+        "type": "body"
+      },
+      {
+        "bbox": [
+          65,
+          852,
+          240,
+          862
+        ],
+        "text": "British Miles 69½ to a Degree.",
+        "type": "body"
+      },
+      {
+        "bbox": [
+          65,
+          862,
+          240,
+          875
+        ],
+        "text": "Scale of Distance",
+        "type": "body"
+      },
+      {
+        "bbox": [
+          65,
+          880,
+          240,
+          890
+        ],
+        "text": "Degrees of the Globe 37½ to a Degree.",
+        "type": "body"
+      },
+      {
+        "bbox": [
+          65,
+          890,
+          240,
+          900
+        ],
+        "text": "Scale of Latitude",
+        "type": "body"
+      },
+      {
+        "bbox": [
+          170,
+          932,
+          320,
+          942
+        ],
+        "text": "Longitude E. from Greenwich.",
+        "type": "body"
+      },
+      {
+        "bbox": [
+          440,
+          962,
+          600,
+          972
+        ],
+        "text": "Pub'd June 1st 1800 by Cadell & Davies Strand.",
+        "type": "imprint"
+      }
+    ],
+    "page_orientation": "upright",
+    "warning_codes": []
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 20801,
+    "cached_input_tokens": 8704,
+    "output_tokens": 582,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0036017,
+    "latency_ms": 14699,
+    "timestamp": "2026-11-13T03:15:58.330470+00:00",
+    "response_hash": "5a02a1a41083c5a3ee022e1456a49b0248a51551778deaf6645c9eeb6c2ad3e0",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0052"
+  }
+}

@@ -37,9 +37,9 @@
       "pages_in_exam": 26,
       "metrics": {
         "character_error_rate": {
-          "errors": 571,
+          "errors": 517,
           "out_of": 32621,
-          "rate": 0.017504
+          "rate": 0.015849
         },
         "special_character_error_rate": {
           "errors": 91,
@@ -119,9 +119,9 @@
       "pages_in_exam": 14,
       "metrics": {
         "character_error_rate": {
-          "errors": 44,
+          "errors": 48,
           "out_of": 16145,
-          "rate": 0.002725
+          "rate": 0.002973
         },
         "special_character_error_rate": {
           "errors": 19,
@@ -160,9 +160,9 @@
       "pages_in_exam": 7,
       "metrics": {
         "character_error_rate": {
-          "errors": 24,
+          "errors": 28,
           "out_of": 20243,
-          "rate": 0.001186
+          "rate": 0.001383
         },
         "special_character_error_rate": {
           "errors": 2,
@@ -242,9 +242,9 @@
       "pages_in_exam": 6,
       "metrics": {
         "character_error_rate": {
-          "errors": 134,
+          "errors": 76,
           "out_of": 10466,
-          "rate": 0.012803
+          "rate": 0.007262
         },
         "special_character_error_rate": {
           "errors": 19,
@@ -324,9 +324,9 @@
       "pages_in_exam": 8,
       "metrics": {
         "character_error_rate": {
-          "errors": 1031,
+          "errors": 969,
           "out_of": 10133,
-          "rate": 0.101747
+          "rate": 0.095628
         },
         "special_character_error_rate": {
           "errors": 0,
@@ -364,7 +364,7 @@
   "by_page": {
     "mughal-administration-p0041": {
       "character_error_rate": [
-        12,
+        14,
         2881
       ],
       "special_character_error_rate": [
@@ -604,7 +604,7 @@
     },
     "from-akbar-to-aurangzeb-p0035": {
       "character_error_rate": [
-        2,
+        3,
         2281
       ],
       "special_character_error_rate": [
@@ -694,7 +694,7 @@
     },
     "india-at-the-death-of-akbar-p0044": {
       "character_error_rate": [
-        8,
+        9,
         2951
       ],
       "special_character_error_rate": [
@@ -724,7 +724,7 @@
     },
     "palas-of-bengal-p0054": {
       "character_error_rate": [
-        9,
+        11,
         3067
       ],
       "special_character_error_rate": [
@@ -874,7 +874,7 @@
     },
     "palas-of-bengal-p0041": {
       "character_error_rate": [
-        17,
+        20,
         3180
       ],
       "special_character_error_rate": [
@@ -904,7 +904,7 @@
     },
     "palas-of-bengal-p0057": {
       "character_error_rate": [
-        116,
+        55,
         3253
       ],
       "special_character_error_rate": [
@@ -1204,7 +1204,7 @@
     },
     "from-akbar-to-aurangzeb-p0183": {
       "character_error_rate": [
-        775,
+        713,
         3106
       ],
       "special_character_error_rate": [

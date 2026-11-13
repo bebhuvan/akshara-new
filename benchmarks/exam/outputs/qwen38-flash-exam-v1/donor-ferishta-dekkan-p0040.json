@@ -1,0 +1,91 @@
+{
+  "wire": {
+    "printed_folio": "22",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          183,
+          95,
+          206,
+          107
+        ],
+        "text": "22"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          393,
+          89,
+          735,
+          104
+        ],
+        "text": "FERISHTA'S HISTORY OF DEKKAN."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          250,
+          121,
+          875,
+          162
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] would prefent him with a curiofity, worthy only to be laid at the\n[L02] feet of a great king."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          250,
+          185,
+          879,
+          458
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Bahadur Khan having communicated their offers to the fultan,\n[L02] he was impatient to receive the promifed gift; and the ambaffadors,\n[L03] being introduced, repeated their promife. Mahummad Shaw, find-\n[L04] ing them fincere, drew up a paper in his own hand, fixing Golconda\n[L05] as the boundary between its kingdom and the roy's poffeffions, con-\n[L06] juring his fucceffors, as long as the roies of Telingana fhould refrain\n[L07] from breaking their faith, not to moleft them. The treaty, being\n[L08] ratified with his own feal and thofe of the judges and principal nobi-\n[L09] lity, was given to the ambaffadors. In performance of their pro-\n[L10] mife, they prefented to the fultan a throne fet with valuable jewels,\n[L11] which had been prepared by the roy of Telingana fome years before,\n[L12] and intended as a prefent to fultan Mahummud Tughluk Shaw of\n[L13] Dhely."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          250,
+          481,
+          882,
+          628
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Mahummad Shaw was highly fatisfied, and difmiffed the am-\n[L02] baffadors with great marks of honour and approbation. On his\n[L03] return to Koolburga, he made a great feftival, and mounted this\n[L04] throne with much pomp and magnificence, calling it, Firozeh, or\n[L05] Cerulean. He conferred prefents and honours on thofe who had\n[L06] merited his notice during the war. The filver throne of his father\n[L07] was ordered to be laid up in the treafury, as a valuable memorial."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          250,
+          651,
+          884,
+          834
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] I have heard fome old perfons, who faw the throne Firozeh in\n[L02] the reign of fultan Mhamood Bhamenee, defcribe it. They faid,\n[L03] that it was in length nine feet, and three in breadth; made of ebony,\n[L04] covered with plates of pure gold, and fet with precious ftones of\n[L05] immenfe value. The jewels were fo contrived, as to be taken off\n[L06] and put on with eafe in a fhort time. Every prince of the houfe of\n[L07] Bhamenee, who poffeffed this throne, made a point of adding to it\n[L08] fome rich ftones; fo that when, in the reign of fultan Mhamood, it\n[L09] was"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 15397,
+    "cached_input_tokens": 8704,
+    "output_tokens": 1045,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00295467,
+    "latency_ms": 15782,
+    "timestamp": "2026-11-13T03:15:13.374196+00:00",
+    "response_hash": "dbfcce3342024e29deef4abecc372e0dfa2bcc71b4b057a882dca891854b5929",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0036"
+  }
+}

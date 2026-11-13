@@ -1,0 +1,130 @@
+{
+  "wire": {
+    "printed_folio": "402",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          438,
+          95,
+          612,
+          112
+        ],
+        "text": "HISTORY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          95,
+          95,
+          158,
+          112
+        ],
+        "text": "402"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          95,
+          130,
+          195,
+          175
+        ],
+        "text": "BOOK\nIV.\nCanouj."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          212,
+          130,
+          945,
+          660
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] throne till A. D. 1228, when they were deposed by\n[L02] another dynasty, which in 1297 <sup>*</sup> sunk in its turn\n[L03] before the Mussulman conquerors.\n[L04] Few of the ancient Hindú states have attracted\n[L05] more notice than Canacubya or Canouj. It is one\n[L06] of the most ancient places in India; it gave rise,\n[L07] and gives a name, to one of the greatest divisions\n[L08] of the Bramin class; its capital was perhaps the\n[L09] wealthiest visited by the first Mahometan invaders;\n[L10] and its wars with the neighbouring state of Delhi\n[L11] contributed to accelerate the ruin of Hindú inde-\n[L12] pendence.\n[L13] This kingdom appears in early times to have\n[L14] been called Panchála. It seems to have been a\n[L15] long, but narrow territory, extending on the east to\n[L16] Nepál (which it included), and on the west along\n[L17] the Chambal <sup>†</sup> and Banás, as far as Ajmír. We\n[L18] know little else of its early history, except the\n[L19] Rájput writings and traditions collected by Colonel\n[L20] Tod<sup>‡</sup>, and the inscriptions examined by Professor\n[L21] Wilson<sup>§</sup>, with those translated and discussed by\n[L22] Principal Mill.<sup>¶</sup> The former relate that it was"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          250,
+          680,
+          945,
+          705
+        ],
+        "note_label": "*",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "* Briggs's Ferishta."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          212,
+          705,
+          945,
+          835
+        ],
+        "note_label": "†",
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "The identity of Canouj and Panchála is assumed in Menu,\nII. 19. Its limits, as assigned in the “Mahá Bhárat,” are made\nout by connecting the following notes in the “Oriental Magazine,”\nvol. iii. p. 135., vol. iv. p. 142. It is remarkable that these\nboundaries, enlarged a little on the south and on the west, are\nthe same as those assigned by Colonel Tod to the same king-\ndom at the time of the Mussulman invasion.—Rajasthan, vol. ii.\np. 9."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          250,
+          835,
+          420,
+          860
+        ],
+        "note_label": "‡",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "Vol. ii. p. 2."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          565,
+          835,
+          920,
+          860
+        ],
+        "note_label": "§",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "Asiatic Researches, vol. xv."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          250,
+          860,
+          900,
+          885
+        ],
+        "note_label": "¶",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "Journal of the Royal Asiatic Society, vol. iii. for 1834."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 15145,
+    "cached_input_tokens": 5760,
+    "output_tokens": 1187,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0039786,
+    "latency_ms": 10977,
+    "timestamp": "2026-11-13T03:07:18.771000+00:00",
+    "response_hash": "2d6e46883c0fbe319402df239b64cdfd02167d08fdb0d5da235b8b410d1f060a",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0035"
+  }
+}

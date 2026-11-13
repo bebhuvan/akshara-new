@@ -1,0 +1,143 @@
+{
+  "wire": {
+    "printed_folio": "78",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          405,
+          42,
+          610,
+          58
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          92,
+          42,
+          122,
+          58
+        ],
+        "text": "78"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          68,
+          920,
+          845
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] Bloch in 1902.<sup>1</sup> But as this inscription has never been properly edited I am taking\n[L02] this opportunity of transcribing it :—\n[L03] (1) Om Lakṣmīś=cirañ=jayati vāri-nidher-aneka-manthā-kulād-adhigatā puru-\n[L04] ṣottamasya ‖ Snihyat=tirovalita-sammada ghūrṇṇamāna-netrāvalokana niras-\n[L05] ta-samasta vighnā ‖\n[L06] (2) S=eyaṁ vrahmapurī Gay=eti jagati khyātā svayaṁ vedhasā sthātuṁ brahmavi-\n[L07] dāṁ pur=īva ghaṭitā mokṣasya saukhyasya ca ‖ vrumaḥ kiñ=ca bhavanti yatra\n[L08] pitarah̥ pretā-\n[L09] (3) -layāvāsinah̥ pādaspṛṣṭa-jala-pradāna-vidhinā nāk=āṅganā-nāyakah̥ ‖ Asyām\n[L10] vabhūva puri vakragati-dvijihva-samrāḍ-bhujaṅga-ripur-acyuta-pādasevī ‖ yo\n[L11] (4) nāma viṣṇur-rathavad<sup>2</sup>-dvijarājavaryah̥ prītyā satām ca Paritoṣa iti prasidddah̥ ‖\n[L12] Tasmād=vidher=iva vabhūva sanatkumārah̥ Śrī Sūdrako vimala-vuddir=ane-\n[L13] kavidyah̥ ‖\n[L14] (5) Bhūy-opi yena vidhin=aiva kṛtā Gay=eyaṁ vāhvor-valena suciram paripālitā\n[L15] ca ‖ Tasmād=ajāyata sutaḥ sutavad=dvijānām yo-bhūt suvismaya-rasāvaha-\n[L16] kartaka-<sup>3</sup>\n[L17] (6) ś=ca ‖ Viśvāpakāraka-nirākṛtaye-vatīrṇṇah̥ Śrī Viśvarūpa iti kīrttita viśvarū-\n[L18] pah̥ ‖ Yaṁ prāpya c=ārthijana-vṛndam-akalpa-dānam=āpurbhavat<sup>4</sup> pulaka-\n[L19] jālam—ana-\n[L20] (7) -nta-modam ‖ Sphīti-sphurad=dhana-kṛtārthatayā durāpa-cintāmaṇi-grahaṇakaṁ\n[L21] na kadāpi dadhmau ‖ Yen=āsurāri-caritena mahodayēna yanti rasātalam-iv-\n[L22] āvani-\n[L23] (8) -r=uddhṛt-eyaṁ . Śrī-mad-Gayā-kali-mala-dvija-rāja-pakṣa-saṁkṣobha-kampita-\n[L24] tanur=bhuja-vikrameṇa ‖ Yasmai viśuddha-caritāya nisagra<sup>5</sup>-sauryarāśi-\n[L25] priyāya vi-\n[L26] (9) -nay-āmala-bhūṣaṇāya āvālyatah̥ prabhṛti deva-manuṣya-loko vaddhāñjaliś=cira-\n[L27] taraṁ spṛhayām cakāra ‖ Ten=emāñ=ca GADĀDHAR=ĀDI-nilayavyājena\n[L28] tāh̥ kī-<sup>6</sup>\n[L29] (10) kīrttayah̥ svetañśor=iva raśmayaḥ sughaṭitā[h] santāpa-śāntyai sadā Yatrāmbho-\n[L30] nidhi vīcivad=daśadiśām prakṣālan-aikacchaṭāh̥ pātāla-prativāsi-ghora-timi-\n[L31] (11) -ra-pradhvansa-dīpā iva ‖ Etāh̥ santu Gayāpurī sutaruṇī bhūṣāvalī kīrttayo yāvac\n[L32] =candra-divākarau ca gaganam Śrī-viśvarūp-āhvayah̥ Kartāsām ca tathā pu-\n[L33] (12) -rāṇa-puruṣān rājño-pi dhikkṛtya sad-yen-ākasmika-vismay-aika-rasiko loko\n[L34] muhur=murcchitaḥ ‖ Dākṣiṇyād=uparuddhena prītis-timita cetasā ‖ Praśas-\n[L35] tir-e-\n[L36] (13) -ṣā vihitā VAIDYA ŚRĪ-VAJRAPAṆIṆĀ ‖ Vijñāna-kausal-ollāsa-jāta-\n[L37] naipuṇa karmmanā . praśastir = eṣā likhitā Sarvvānandena dhīmatā ‖ Kī-\n[L38] rāmbho-nidhi- mekha-\n[L39] (14) -lā-maṇi-guṇ-ālamkāritāyā bhuvo bharttuḥ ŚRĪ-NAYAPĀLA-DEVA-nṛpate\n[L40] rājñāśrīyaṁ vibhrataḥ savṛtte tarasaiva PAÑCA-DASAME RĀJYASYA\n[L41] SAMVATSARE kīrttiḥ siddhim = upāgatā bhagavataḥ\n[L42] (15) Śrī-mad-GADĀDHĀRIṆAH̥ ‖"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          135,
+          860,
+          355,
+          878
+        ],
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>1</sup> Proc. A.S.B., 1902, pp. 66-67."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          435,
+          860,
+          600,
+          878
+        ],
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>2</sup> va added afterwards."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          660,
+          860,
+          750,
+          878
+        ],
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>3</sup> Or—Kautaka—"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          135,
+          878,
+          420,
+          896
+        ],
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>4</sup> Read—manalpa-dānam = avirbhavat—"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          480,
+          878,
+          570,
+          896
+        ],
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>5</sup> Read nisarga—"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          630,
+          878,
+          920,
+          896
+        ],
+        "note_label": "6",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>6</sup> The last syllable of this line is superfluous."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          680,
+          920,
+          700,
+          935
+        ],
+        "text": "."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16260,
+    "cached_input_tokens": 0,
+    "output_tokens": 2420,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.005188,
+    "latency_ms": 32344,
+    "timestamp": "2026-11-13T03:06:43.816500+00:00",
+    "response_hash": "80943fc87cb99682692e83f40b60a3292e1eacd03baaa79d33c0860de60e7611",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0007"
+  }
+}

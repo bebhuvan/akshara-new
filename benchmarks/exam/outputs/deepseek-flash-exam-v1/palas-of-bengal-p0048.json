@@ -1,0 +1,293 @@
+{
+  "wire": {
+    "printed_folio": "78",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          382,
+          33,
+          556,
+          48
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          60,
+          33,
+          95,
+          48
+        ],
+        "text": "78"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          70,
+          57,
+          862,
+          90
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Bloch in 1902.<sup>1</sup> But as this inscription has never been properly edited I am taking\n[L02] this opportunity of transcribing it :—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          85,
+          866,
+          127
+        ],
+        "text": "[L01] (1) Om Lakṣmīs=ciraṃ=jayati vāri-nidher-aneka-manthā-kulād-adhigatā pūru-\n[L02] ṣottamasya | Snihyat=tīvrovalita-sammada-ghūrṇṇamāna-netrāvalokana niras-\n[L03] ta-samasta vighna ‖"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          138,
+          866,
+          177
+        ],
+        "text": "[L01] (2) S=eyaṃ vrahmapurī<sup>2</sup> Gay=eti jagati khyātā svayaṃ vedhaśā sthātum brahmavī-\n[L02] dām pur=iva ghaṭitā mokṣasya saukhyasya ca | vrumah kīṃ=ca bhavanti yatra\n[L03] pitarah pretā-"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          177,
+          866,
+          204
+        ],
+        "continues_from_prev": true,
+        "text": "[L01] (3) -layāvāsinah pādasprṣṭa-jala-pradāna-vidhinā nāk=āṅganā-nāyakaḥ ‖ Asyāṃ\n[L02] vabhūva puri vakragaṭi-dvijihva-samrāḍ-bhujaṅga-ripur-acyuta-pādasēvī | yo"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          204,
+          866,
+          254
+        ],
+        "text": "[L01] (4) nāma viṣṇur-āhvayad= dvijarājavaryah prīyā salāṃ ca Paritosa iti prasiddhah‖\n[L02] Tasmād=vidher=iva vabhūva sanatkumārah Srī Sūdrako vimala-vuddhir=ane-\n[L03] kavidyah |"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          251,
+          866,
+          295
+        ],
+        "text": "[L01] (5) Bhūy=opi yena vidhin=aiva kṛtā Gay=eyaṃ vahvor-valena suciraṃ paripālitā\n[L02] ca ‖ Tasmād=ajāyata sutah sutavad=dvijānāṃ yo-bhūt sviṣmayarasāvaha-\n[L03] kartaka-<sup>3</sup>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          292,
+          866,
+          339
+        ],
+        "text": "[L01] (6) s=ca ‖ Viśvāpahāraka-nirākṛtaye-vatīrṇṇah Śrī Viśvarūpa iti kīrtita viśvarū-\n[L02] pah ‖ Yam prāpya c=arthijana-vṛndam-akalpa-dānam=āpurhbhavat<sup>4</sup> pulaka-\n[L03] jālam—ana-"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          336,
+          866,
+          383
+        ],
+        "continues_from_prev": true,
+        "text": "[L01] (7) -nta-modam | Sphīti-sphurad=dhana-kṛtārthatayā durāpa-cintāmaṇi-grahaṇakam\n[L02] na kadāpi daddhīmau ‖ Yena=āsarvāri-cartena mahodayena yānti rasātalam-tv-\n[L03] āvani-"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          380,
+          866,
+          425
+        ],
+        "continues_from_prev": true,
+        "text": "[L01] (8) -r=uddhṛt-eyam . Śrī-mad-Gayā-kali-mala-dvija-rāja-pakṣa-saṃkṣobha-kampita-\n[L02] tanur=bhuja-vikrameṇa ‖ Yasmai viśuddha-cāritāya nisargā<sup>5</sup>-sauryarāṣṭ-\n[L03] priyāya vi-"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          422,
+          866,
+          460
+        ],
+        "continues_from_prev": true,
+        "text": "[L01] (9) -nay-āmala-bhūṣaṇāya āvālyataḥ prabhṛti deva-manuṣya-loko vaddhāñjalis=cira-\n[L02] taraṃ spṛhayāṃ cakāra ‖ Tena=emūn=ca GAḌĀDHAR=ĀDI-nilayavyājena\n[L03] tāḥ kṛ-<sup>6</sup>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          457,
+          866,
+          489
+        ],
+        "continues_from_prev": true,
+        "text": "[L01] (10) kīrttayaḥ svetāṃśor=iva raśmayāḥ sughaṭitā[ḥ] santāpa-śāntyai sadā Yatrāmbho-\n[L02] nidhi vicivad=daśādiśaṃ prakāśan-aikacchalāḥ pātāla-prativāsi-ghora-timi-"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          486,
+          866,
+          522
+        ],
+        "continues_from_prev": true,
+        "text": "[L01] (11) -ra-pradhvaṃsa-dīpa iva ‖ Etāḥ santu Gayāpurī sutaruṇī bhūṣāvali kīrttayo yāvac\n[L02] =candra-divākarau ca gaganam Śrī-viśvarūp-āhvayah . kārtāśam ca tathā pū-"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          519,
+          866,
+          560
+        ],
+        "continues_from_prev": true,
+        "text": "[L01] (12) -rṇṇa-puruṣāṃ rajño-pi dhikkṛtya sad-yen-ākasmika-vismay-aika-rasiko loko\n[L02] muhur=mūrcchitah . Dākṣiṇyad=uparuddhena prītis-timita cetasā | Prasas-\n[L03] tir=e-"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          557,
+          866,
+          601
+        ],
+        "continues_from_prev": true,
+        "text": "[L01] (13) -ṣā vihitā VAIDYA ŚRĪ-VAJRAPĀṆINĀ | Vijñāna-kauśal-ollāsa-jāta-\n[L02] naiṣuṇya karmmaṇā . praśastir=eṣā likhitā Sarvvānandena dhīmatā | Kṣi-\n[L03] rāmbho-nidhi- mekha-"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          598,
+          866,
+          654
+        ],
+        "continues_from_prev": true,
+        "text": "[L01] (14) -lā-maṇi-guṇ-ālaṃkāritāyā bhuvo bharttuḥ ŚRĪ-NAYAPĀLA-DEVA-nṛpate\n[L02] rājyaśriyam vibhrataḥ samvorte tarasaiva PĀNCA-DAŚAME RĀJYASYA\n[L03] SAṂVATSARE kīrttiḥ siddhim = upāgātā bhagavataḥ"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          138,
+          651,
+          866,
+          671
+        ],
+        "continues_from_prev": true,
+        "text": "[L01] (15) Śrī-mad-GAḌĀDHĀRINAḤ |"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          815,
+          470,
+          833
+        ],
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>1</sup> Proc. A.S.B., 1902, pp. 66-67."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          834,
+          470,
+          852
+        ],
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>2</sup> va added afterwards."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          853,
+          470,
+          871
+        ],
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>3</sup> Or—Kautaka—"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          872,
+          470,
+          892
+        ],
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>4</sup> Read—manalpa-dānam = avīrllabhavat—"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          495,
+          815,
+          880,
+          833
+        ],
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>5</sup> Read nisarga—"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          495,
+          834,
+          880,
+          852
+        ],
+        "note_label": "6",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>6</sup> The last syllable of this line is superfluous."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9549,
+    "cached_input_tokens": 1920,
+    "output_tokens": 2666,
+    "thoughts_tokens": 8582,
+    "cost_estimate_usd": 0.01579782,
+    "latency_ms": 56945,
+    "timestamp": "2026-11-13T03:10:59.208830+00:00",
+    "response_hash": "37ba704d9a3475f36fee4a295a7150b2f68ef84adb5169f78d068b791f76cd61",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash/page_0007"
+  }
+}

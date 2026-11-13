@@ -1,0 +1,190 @@
+{
+  "wire": {
+    "printed_folio": "29",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          453,
+          67,
+          497,
+          86
+        ],
+        "text": "29"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          55,
+          110,
+          903,
+          199
+        ],
+        "text": "[L01] see increase in your happiness \". Immediately these words\n[L02] of the Miyán reminded me of the complaints of the inhabi-\n[L03] tants of Chakleh Kūrá,<sup>4</sup> and so involuntarily I wrote this\n[L04] letter to you. May you be happy.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          399,
+          212,
+          558,
+          220
+        ],
+        "text": "————"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          294,
+          237,
+          663,
+          256
+        ],
+        "text": "1704. LETTER XXIII.<sup>1</sup>",
+        "heading_level": 1
+      },
+      {
+        "type": "body",
+        "bbox": [
+          56,
+          269,
+          903,
+          401
+        ],
+        "text": "[L01] Exalted son, the artillery and palace superintendent<sup>2</sup>\n[L02] has been appointed (by you) the police officer of Naváh<sup>3</sup> of\n[L03] Ahmedábád.<sup>4</sup> He appoints his vulture-like (<i>i.e.</i> bribe-receiv-\n[L04] ing) relatives and friends to ‘patelships’.<sup>5</sup> The complainants\n[L05] against the power of the above-mentioned superintendent\n[L06] do not get admittance into your court. Robbers and vaga-",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          59,
+          419,
+          903,
+          454
+        ],
+        "text": "[L01] <sup>3.</sup> Aurungzebe seems to have approved of and acted according to the\n[L02] advice given by the Miyan.",
+        "note_label": "3.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          108,
+          464,
+          296,
+          480
+        ],
+        "text": "<sup>4.</sup> Cf. Let. XIV.",
+        "note_label": "4.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          59,
+          490,
+          907,
+          650
+        ],
+        "text": "[L01] <sup>1.</sup> This letter is a further evidence of Aurungzebe’s sense of justice to-\n[L02] wards his subjects and his care for their welfare. “On another day of the\n[L03] week he (Aurungzebe) devotes two hours to hear in private the petitions of\n[L04] ten persons, selected from the lower orders, and presented to the king by a\n[L05] good and rich old man. Nor does he fail to attend the justice chamber,\n[L06] called ‘adalat khaneh ’, on another day of the week, attended by the two\n[L07] principal cadis, or chief justices. It is evident, therefore, that barbarous as\n[L08] we are apt to consider the sovereigns of Asia, they are not always unmindful\n[L09] of the justice that is due to their subjects ”. Bernier.",
+        "note_label": "1.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          60,
+          655,
+          909,
+          745
+        ],
+        "text": "[L01] “ He (Aurungzebe) appears two or three times everyday in his court of\n[L02] audience with a pleasing countenance and mild look, to dispense justice to\n[L03] complainants who come in numbers without any hindrance, and as he listens\n[L04] them with great attention, they make their representations without any fear\n[L05] or hesitation, and obtain redress from his impartiality ”. (Mir-At-i-Alam).",
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          109,
+          755,
+          718,
+          772
+        ],
+        "text": "Khafi Khan says that Aurungzebe was a very just king.",
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          109,
+          779,
+          602,
+          796
+        ],
+        "text": "<sup>2.</sup> <i>I.e.</i> Aman Allah Beg. Cf. Let. XXXVII.",
+        "note_label": "2.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          62,
+          804,
+          905,
+          839
+        ],
+        "text": "[L01] <sup>3.</sup> Possibly it might be Navanagar, a town in Kathiawar, annexed to\n[L02] Gujarat by Kūtbūdin, viceroy of Gujarat, and named Islamabad, 1664.",
+        "note_label": "3.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          63,
+          843,
+          908,
+          929
+        ],
+        "text": "[L01] <sup>4.</sup> A district and large town in Gujarat. This city stands on the\n[L02] Sabarmati and was founded in 1410 by Ahmed Shah I of Gujarat. It was the\n[L03] capital of the Mohemadan kings of Gujarat. Afterwards it became the seat\n[L04] of the Mogul governors of Gujarat. Now it is a centre of many industries,\n[L05] esp., cotton.",
+        "note_label": "4.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9907,
+    "cached_input_tokens": 0,
+    "output_tokens": 1714,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01385775,
+    "latency_ms": 13427,
+    "timestamp": "2026-11-13T03:07:07.208599+00:00",
+    "response_hash": "6ffe7dfb56f9fcfb26ca1cc04bab2ac5ac15ab883119f07b16665d039af65044",
+    "exam_copied_from": "exam-v1/exam-g38-flash/page_0047"
+  }
+}

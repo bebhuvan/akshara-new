@@ -1,0 +1,93 @@
+{
+  "wire": {
+    "printed_folio": "xvi",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "toc_entry",
+        "bbox": [
+          130,
+          52,
+          870,
+          96
+        ],
+        "text": "32; Várkali, the school of the Śunakas, 33; Śaunaka, Pañchála Bābhravya, 34; mythology of the primitive Indo-Germanic time, 35; Persian and Indian cycles of legend, 36, 37; mode of life of the Indians in their ancient home, 37, 38; reasons why they left their ancient homes, 38, 39; different constituents of Rigveda-Samhitá, 39; gods to whom the hymns are addressed, 40; exegetic literature connected with the Samhitá: Yaska, 41; Sāyaṇa, 41, 42; editions, translations, &c., 43, 44."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          130,
+          98,
+          870,
+          178
+        ],
+        "text": "(b) Brāhmaṇas, 44–52.\nAitareya- and Śāṅkhāyana-Brāhmaṇas, 44; data therein bearing on time of their composition, 45; they presuppose earlier compositions with similar contents, 45–47; fables and legends contained in these two Brāhmaṇas, 47; the Āraṇyakas of the Ṛik: Aitareya-Ārayaka, 48 ff.; Kaushītakáraṇyaka, Kaushītakopanishad, 50, 51; Śaṃkara's commentaries on the Upanishads, 51; Vāshkala-Upanishad, 52."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          130,
+          180,
+          870,
+          260
+        ],
+        "text": "(c) Sūtras, 52, 62.\nThe Śrauta-Sūtras of Āśvalāyana and Śāṅkhāyana, 52 ff.; commentaries thereon, 54, 55; the Gṛihya-Sūtras of Āśvalāyana and Śāṅkhāyana, 55 ff.; the literature presupposed in these, 56, 57; Ṛik-Prātiśākhyā, Upalekha, 59, 60; Śikshā, Chhandas, Jyotisha, 60, 61; Anukramaṇīs, 61; Brihaddevatá, Ṛigvidhāna, Pariśiṣṭas, 62."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          130,
+          262,
+          870,
+          284
+        ],
+        "text": "B.—SĀMAVEDA, . . . . . . . . . . . . . . . . . . 63–85"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          130,
+          286,
+          870,
+          322
+        ],
+        "text": "(a) Samhitá, 63–66.\nIts arrangement, 63; the Gānas, 64; antiquity of the readings of the Sāma-Samhitá, 64, 65; recensions, 65; editions, &c., 65, 66."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          130,
+          324,
+          870,
+          392
+        ],
+        "text": "(b) Brāhmaṇas, 66–75.\nThe Tāṇḍya-Pañchaviṃśa-Brāhmaṇa, 66 ff.; geographical and other data contained therein, 67–68; Shadviṃśa-Brāhmaṇa, 69; Chhándogyopanishad, its relation to the Vṛihad-Ārayaka, 70, 71; literary and other data in the Chhándogyop., 71, 72; Kenopanishad, 73; the smaller Brāhmaṇas of the Sáman—Sāmavidhāna, &c., 74, 75."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          130,
+          394,
+          870,
+          462
+        ],
+        "text": "(c) Sūtras, 75–85.\nŚrauta-Sūtras: the Kalpa-Sūtra of Maśaka, 75–76; Lātyāyana-Sūtra, 76 ff.; literature therein presupposed, 76, 77; position of non-Brahmanical tribes in this work, 77; existence of Buddhism presupposed, 78; Sūtra of Dráhyāyaṇa, 79; its relation to the Sūtras of the other"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 11881,
+    "cached_input_tokens": 5760,
+    "output_tokens": 1333,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0034426,
+    "latency_ms": 10303,
+    "timestamp": "2026-11-13T03:07:28.702692+00:00",
+    "response_hash": "eeca99bd5842f73e1ee4485d617bc7d21ebd94aa9d82e6433e43c0e9d92000e6",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0038"
+  }
+}

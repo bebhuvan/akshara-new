@@ -1,0 +1,221 @@
+{
+  "wire": {
+    "printed_folio": "32",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          70,
+          84,
+          108,
+          99
+        ],
+        "text": "32"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          429,
+          87,
+          706,
+          98
+        ],
+        "text": "<sc>HISTORY OF INDIA.</sc>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          88,
+          127,
+          166,
+          153
+        ],
+        "text": "<sc>CHAP.</sc>\nI."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          71,
+          162,
+          178,
+          165
+        ],
+        "text": "—"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          194,
+          123,
+          928,
+          166
+        ],
+        "text": "[L01] he may subsist by handicrafts, especially joinery\n[L02] and masonry, painting and writing.<sup>a</sup>",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          193,
+          170,
+          929,
+          335
+        ],
+        "text": "[L03] A Súdra may perform sacrifices with the omission\n[L04] of the holy texts<sup>b</sup>; yet it is an offence requiring\n[L05] expiation for a Bramin to assist him in sacrificing.<sup>c</sup>\n[L06] A Bramin must not read the Véda, even to himself,\n[L07] in the presence of a Súdra.<sup>d</sup> To teach him the law,\n[L08] or to instruct him in the mode of expiating sin,\n[L09] sinks a Bramin into the hell called Asamvrita.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          190,
+          339,
+          927,
+          555
+        ],
+        "text": "[L10] It is even forbidden to give him temporal advice.<sup>e</sup>\n[L11] No offence is more repeatedly or more strongly\n[L12] inveighed against than that of a Bramin receiving\n[L13] a gift from a Súdra : it cannot even be expiated\n[L14] by penance, until the gift has been restored.<sup>f</sup> A\n[L15] Bramin, starving, may take dry grain from a Súdra,\n[L16] but must never eat meat cooked by him. A Súdra\n[L17] is to be fed by the leavings of his master, or by his\n[L18] refuse grain, and clad in his worn-out garments.<sup>g</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          190,
+          560,
+          924,
+          629
+        ],
+        "text": "[L19] He must amass no wealth, even if he has the\n[L20] power, lest he become proud, and give pain to\n[L21] Bramins.<sup>h</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          191,
+          658,
+          923,
+          767
+        ],
+        "text": "[L22] <sup>a</sup> Chap. X. 99, 100. I do not observe in Menu the permission\n[L23] which is stated to be somewhere expressly given to a Súdra to\n[L24] become a trader or a husbandman (Colebrooke, <i>Asiatic Researches</i>,\n[L25] vol. v. p. 63.). Their employment in husbandry, however, is now\n[L26] so common, that most people conceive it to be the special busi-\n[L27] ness of the cast.",
+        "note_label": "a",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          218,
+          770,
+          462,
+          786
+        ],
+        "text": "[L28] <sup>b</sup> Chap. X. 127, 128.",
+        "note_label": "b",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          217,
+          789,
+          735,
+          804
+        ],
+        "text": "[L29] <sup>c</sup> Chap. X. 109, 110, 111 ; Chap. XI. 42, 43.",
+        "note_label": "c",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          219,
+          808,
+          400,
+          824
+        ],
+        "text": "[L30] <sup>d</sup> Chap. IV. 99.",
+        "note_label": "d",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          599,
+          808,
+          822,
+          824
+        ],
+        "text": "[L31] <sup>e</sup> Chap. IV. 80, 81.",
+        "note_label": "e",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          220,
+          827,
+          666,
+          843
+        ],
+        "text": "[L32] <sup>f</sup> Chap. XI. 194,—197 ; Chap. X. 111.",
+        "note_label": "f",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          218,
+          845,
+          396,
+          861
+        ],
+        "text": "[L33] <sup>g</sup> Chap. X. 125.",
+        "note_label": "g",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          599,
+          845,
+          780,
+          861
+        ],
+        "text": "[L34] <sup>h</sup> Chap. X. 129.",
+        "note_label": "h",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9881,
+    "cached_input_tokens": 0,
+    "output_tokens": 1808,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01419075,
+    "latency_ms": 13672,
+    "timestamp": "2026-11-13T03:06:27.202919+00:00",
+    "response_hash": "ad205aaf85561200a918ebc37cbdf819e4d3958b6c0b949305d4e6e74050347a",
+    "exam_copied_from": "exam-v1/exam-g38-flash/page_0034"
+  }
+}

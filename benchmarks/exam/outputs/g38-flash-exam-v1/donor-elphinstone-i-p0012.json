@@ -1,0 +1,420 @@
+{
+  "wire": {
+    "printed_folio": "vi",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          151,
+          84,
+          178,
+          97
+        ],
+        "text": "vi"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          433,
+          85,
+          581,
+          98
+        ],
+        "text": "<sc>contents</sc>."
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          828,
+          118,
+          873,
+          131
+        ],
+        "text": "Page",
+        "heading_level": 4
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          137,
+          878,
+          150
+        ],
+        "text": "Property in the Soil - - - 137"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          345,
+          153,
+          878,
+          166
+        ],
+        "text": "Other Branches of the Revenue - - 139"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          174,
+          876,
+          187
+        ],
+        "text": "Alienations - - - - 140"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          344,
+          192,
+          874,
+          206
+        ],
+        "text": "Lands alienated for military Service - 141"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          211,
+          882,
+          245
+        ],
+        "text": "Lands for military Service among the Ráj-\npúts - - - - 144"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          345,
+          248,
+          877,
+          264
+        ],
+        "text": "Lands for Services not military - - 145"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          267,
+          879,
+          280
+        ],
+        "text": "Lands held free of Service - - 146"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          345,
+          285,
+          876,
+          301
+        ],
+        "text": "Tributary and other dependent Territories ib."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          344,
+          303,
+          877,
+          318
+        ],
+        "text": "Zemíndárs, what - - - 147"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          323,
+          877,
+          338
+        ],
+        "text": "Changes in War and Policy - - 148"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          183,
+          353,
+          606,
+          365
+        ],
+        "text": "<sc>Chap. iii. Changes in the Law.</sc>"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          372,
+          878,
+          386
+        ],
+        "text": "Changes in the written Law - - 156"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          391,
+          877,
+          404
+        ],
+        "text": "Civil Law - - - - ib."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          410,
+          879,
+          423
+        ],
+        "text": "Changes in Practice - - - 158"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          429,
+          879,
+          442
+        ],
+        "text": "Criminal Law - - - - ib."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          447,
+          879,
+          461
+        ],
+        "text": "Local Laws - - - - 159"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          184,
+          477,
+          691,
+          490
+        ],
+        "text": "<sc>Chap. iv. Present State of Religion.</sc>"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          496,
+          880,
+          513
+        ],
+        "text": "Changes since Menu - - - 161"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          516,
+          880,
+          529
+        ],
+        "text": "The Puránas - - - - 164"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          534,
+          878,
+          550
+        ],
+        "text": "Present Objects of Worship - - 165"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          554,
+          879,
+          567
+        ],
+        "text": "Siva - - - - 167"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          572,
+          881,
+          586
+        ],
+        "text": "Dévi or Bhawáni - - - 169"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          592,
+          879,
+          605
+        ],
+        "text": "Vishnu and his Incarnations - - 171"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          345,
+          611,
+          881,
+          624
+        ],
+        "text": "Ráma - - - - 173"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          629,
+          880,
+          643
+        ],
+        "text": "Crishna - - - - - 174"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          648,
+          878,
+          661
+        ],
+        "text": "Other Gods - - - - 177"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          667,
+          879,
+          683
+        ],
+        "text": "Good and bad Spirits - - - 179"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          686,
+          877,
+          700
+        ],
+        "text": "Local Gods - - - - ib."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          345,
+          702,
+          877,
+          718
+        ],
+        "text": "General Character of the Hindú Religion 180"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          722,
+          877,
+          735
+        ],
+        "text": "Future State - - - - 185"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          345,
+          740,
+          877,
+          754
+        ],
+        "text": "Moral Effects - - - - 186"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          759,
+          877,
+          773
+        ],
+        "text": "Sects - - - - 188"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          777,
+          878,
+          792
+        ],
+        "text": "New Ritual - - - .. 192"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          794,
+          880,
+          810
+        ],
+        "text": "Ascendancy of the Monastic Orders - 194"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          346,
+          812,
+          878,
+          829
+        ],
+        "text": "Religion of the Báudhas and Jáinas - 196"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          347,
+          830,
+          877,
+          864
+        ],
+        "text": "Comparative Antiquity of those Religions\nand that of Brama - - 207"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9943,
+    "cached_input_tokens": 0,
+    "output_tokens": 2323,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0161685,
+    "latency_ms": 17218,
+    "timestamp": "2026-11-13T03:06:30.639265+00:00",
+    "response_hash": "19c251672c69176f316805a987485b8b5897619bf883bf18e3a500e5ba826991",
+    "exam_copied_from": "exam-v1/exam-g38-flash/page_0033"
+  }
+}

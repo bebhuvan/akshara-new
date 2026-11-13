@@ -1,0 +1,127 @@
+{
+  "wire": {
+    "printed_folio": "28",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          275,
+          64,
+          805,
+          92
+        ],
+        "text": "INDIA AT THE DEATH OF AKBAR"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          150,
+          68,
+          185,
+          90
+        ],
+        "text": "28"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          870,
+          68,
+          935,
+          88
+        ],
+        "text": "CHAP."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          150,
+          100,
+          935,
+          260
+        ],
+        "text": "[L01] The classification which I have indicated will furnish the\n[L02] framework of the remainder of this book, but before we take\n[L03] up the study of the first group it is necessary to say a little\n[L04] about the nature of the administration, so far as it influenced\n[L05] the conditions under which the processes of production and\n[L06] consumption were carried on, and this subject is dealt with in\n[L07] the following chapter."
+      },
+      {
+        "type": "heading",
+        "heading_level": 2,
+        "bbox": [
+          325,
+          305,
+          750,
+          325
+        ],
+        "text": "AUTHORITIES FOR CHAPTER I"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          150,
+          335,
+          935,
+          385
+        ],
+        "text": "[L01] <i>NOTE.</i>—In these Notes on Authorities, reference is made by means of\n[L02] abbreviations or key-words, which are printed in italics, and are explained in\n[L03] alphabetical order in Appendix E."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          150,
+          400,
+          935,
+          495
+        ],
+        "text": "[L01] SECTION 1.—For an account of the various meanings of the word India,\n[L02] the article with that heading in <i>Hobson-Jobson</i> may be consulted. For\n[L03] Vijayanagar at this period, see <i>Sewell</i>, 199 ff. Father N. Pimenta, in\n[L04] reporting on his missionary journey of 1598, noted that Vijayanagar was\n[L05] regarded as King of Kings (<i>Hay</i>, 741), and Father Simon Sa, writing in the\n[L06] same year, described his visit to the Imperial Court (<i>Hay</i>, 762 ff.)."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          150,
+          495,
+          935,
+          665
+        ],
+        "text": "[L01] The constitutional organisation of Akbar's Empire has to be inferred\n[L02] from a detailed study of the <i>Ain</i> and the <i>Akbarnama</i>. Some of the passages\n[L03] bearing on it were discussed by Mr. Yusuf Ali and the present writer in\n[L04] the <i>Journal of the R.A.S.</i> (January, 1918, “ Akbar’s Land-Revenue System,”\n[L05] etc.). As regards the smaller Indian States, the position on the west coast\n[L06] can best be studied in the later <i>Decadas</i> (x.-xii.), while Portuguese activities\n[L07] on the east coast are referred to frequently in the same work, and also in\n[L08] <i>Hay</i>, 737. The existence of Hindu States to the south of Orissa is mentioned\n[L09] by Jahangir (<i>Tuzuk</i>, i. 433); for Kūch, see the “ Account ” of Bengal in\n[L10] the <i>Ain</i> (translation, ii. 117), Fitch’s journey (<i>Purchas</i>, II. x. 1736), and\n[L11] <i>Hobson-Jobson</i> (s.v. Cooch Bahar)."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          150,
+          665,
+          935,
+          795
+        ],
+        "text": "[L01] For the boundaries of the Mogul Empire, I have made use of the map\n[L02] facing p. 322 of Mr. Vincent Smith’s <i>Akbar, the Great Mogul</i>, but the details\n[L03] have been drawn mainly from the <i>Ain</i>, especially the “ Account of the\n[L04] XII. Subas.” The conditions in the hills beyond the Indus are clearly\n[L05] indicated in the narratives of travellers such as Steel and Crowther (<i>Purchas</i>,\n[L06] I. iv. 521). As regards the portion of Bengal lying east of the Meghna\n[L07] estuary, the <i>Ain</i> includes the country as far as Chittagong in the revenue\n[L08] roll of Bengal (translation, ii. 139), and twice mentions Chittagong itself"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          150,
+          810,
+          935,
+          940
+        ],
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] or beasts. . . . The beasts taken, if man’s meat, are sold, and their money\n[L02] given to the poor; if men, they remain the King’s slaves, which he sends\n[L03] yearly to Kabul to barter for horses and dogs: these being poor, miserable,\n[L04] thievish people, that live in woods and deserts, little differing from beasts.”\n[L05] I do not know if this story be true: other writers tell it besides Finch, but\n[L06] the fact that it was told may be safely accepted as evidence of the estimation\n[L07] in which these unfortunate people were held by their more highly civilised\n[L08] brothers."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16685,
+    "cached_input_tokens": 5760,
+    "output_tokens": 1561,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0045858,
+    "latency_ms": 17174,
+    "timestamp": "2026-11-13T03:06:50.715186+00:00",
+    "response_hash": "ecde3434081bf1d3410530dbb45941b94b50f58319b28bc1c4bc9e6f2e48f1fc",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0012"
+  }
+}

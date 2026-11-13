@@ -1,0 +1,169 @@
+{
+  "wire": {
+    "printed_folio": "26",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "handwritten_annotation"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          480,
+          15,
+          520,
+          45
+        ],
+        "text": "26"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          70,
+          910,
+          150
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The slaves, on the whole, appear to have been kindly treated, especially\n[L02] those women-slaves who were made to work in the <i>Peishwa's Kothis</i>, or\n[L03] in private houses."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          200,
+          170,
+          910,
+          193
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] There was one kind of criminal offence not known to our modern"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          50,
+          190,
+          180,
+          230
+        ],
+        "text": "Casting\nevil spirits."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          200,
+          190,
+          910,
+          370
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "text": "[L01] code, which seems to have been severely punished\n[L02] under the <i>Peishwas</i>. It refers to the charge of casting\n[L03] evil spirits, and offences under this head seem to have\n[L04] been an important feature of criminal administration,\n[L05] especially in the Konkan. In fact, under the last two <i>Peishwas</i>, regular\n[L06] officers with establishments were employed for the discovery and\n[L07] punishments of witches and wizards who were accused of troubling\n[L08] their neighbours by the agency of evil spirits. It formed a part of the\n[L09] Police duty of the District officers to exterminate the evil spirits. For"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          50,
+          370,
+          150,
+          393
+        ],
+        "text": "Perjury."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          200,
+          370,
+          910,
+          415
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "text": "[L01] perjury and forgery, the usual punishment was fine, and\n[L02] imprisonment where fine could not be levied by reason"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          50,
+          410,
+          180,
+          433
+        ],
+        "text": "Cow-killing."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          200,
+          410,
+          910,
+          455
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "text": "[L01] of poverty. Cow-killing was punished severely. False\n[L02] coinage, and offences regarding weights and measures were"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          50,
+          450,
+          180,
+          495
+        ],
+        "text": "Other\noffences."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          200,
+          450,
+          910,
+          690
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "text": "[L01] punished with fines and imprisonment. Abduction\n[L02] and seduction, theft and cheating were punished with\n[L03] fines. This brief conspectus of the way, in which criminal justice\n[L04] was administered, will show that, except under Nana\n[L05] Fadnavis, the administration of the law was never vindictive\n[L06] or cruel, but was sympathetic and mild to a degree unknown\n[L07] before or since. The punishments were adequate to the offence and\n[L08] not too severe. Nana Fadnavis' administration was exceptional\n[L09] for the reasons stated above, and he appears to have been"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          50,
+          690,
+          180,
+          735
+        ],
+        "text": "State pri-\nsoners."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          200,
+          690,
+          910,
+          870
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "text": "[L01] equally severe in the way in which he treated his\n[L02] political enemies. Sakharampant Bapu, who was\n[L03] at one time a pillar of the State, was imprisoned in the\n[L04] forts for the part he took in siding with Raghoba Dada,\n[L05] and the same fate over-took Raghoba's other friends, chiefly\n[L06] Parbhus, Raghunath Hari, Baburao Hari, and others. Nana Fadnavis'\n[L07] own near relative Moro Baburao was similarly sent to prison, and in"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9550,
+    "cached_input_tokens": 8320,
+    "output_tokens": 1220,
+    "thoughts_tokens": 13389,
+    "cost_estimate_usd": 0.01794972,
+    "latency_ms": 64467,
+    "timestamp": "2026-11-13T03:13:30.816154+00:00",
+    "response_hash": "d3d800e466de6af155670338869a02c3a28b7149ad4b18d4895341fead8ac8aa",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash/page_0021"
+  }
+}

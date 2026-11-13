@@ -8,6 +8,13 @@
 
 ---
 
+## 2026-11-13 — Hard-page exam, five readers (`$4.54` total incl. `$0.014` rehearsal slip)
+- **Question**: On the fixed 54-page exam, how do gemini-3.8-flash, gemini-4-hydrogen, qwen3.8-flash, qwen3.7-flash and deepseek-flash compare, primary read only (no rescue, fallbacks off)?
+- **Runs** (`workspace/experiments/exam-v1/`): `exam-g38-flash` $0.882 (54/54 read), `exam-g4-hydrogen` $2.422 (54/54), `exam-qwen38-flash` $0.153 (34/54; empty/invalid JSON, 4 images over its size limit), `exam-qwen37-flash` $0.224 (44/54), `exam-deepseek-flash` $0.572 + `-rest` $0.283 (33/54; 20 truncated, overshot its $0.50 cap by $0.07 with 8 workers in flight).
+- **Result**: Hydrogen best on reading (special-character errors 3% vs Flash 5%; altered diacritic words 3.4% vs 6.0%); Flash slightly better on tables/plates and on continuation flags. Qwen alters ~20% of marked words; DeepSeek 25%, converting Hunterian acutes to IAST macrons (`navisán` -> `navīsān`). As a flagger on Hydrogen, Flash is best (26% of flags real, catches 44% of errors).
+- **Scoring changes made during analysis** (all baselines regenerated): note/margin order ignored with exclusive matching; italics compared word by word; leader dots, small-caps case and space before `;:` ignored.
+- **Decision**: see `DECISIONS.md` D9; primary-model switch left to Bhuvanesh. Status rewritten in `docs/BUILD_PLAN.md` §4.
+
 ## 2026-11-13 — Accidental paid call during a "free" mock rehearsal (`$0.0144`)
 - **What happened**: `akshara extract exam-v1 --model mock/mock-v1 --pages 1,2 --cost-ceiling-usd 0.01` (run `exam-mock-rehearsal`) was meant to test plumbing for free. The mock's empty page was vetoed, and the pipeline fell back to a real `gemini-3.6-flash` call on page 1: `$0.01439`, over the `$0.01` cap because the ceiling is checked after each call.
 - **Fix**: mock runs never build fallback or rescue providers; books can set `allow_fallback_models = false` (the exam book does, so each page is read only by the model under test). Regression test: `tests/test_spend_free_runs.py`.

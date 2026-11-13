@@ -1,0 +1,86 @@
+{
+  "wire": {
+    "printed_folio": "13",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          86,
+          44,
+          697,
+          61
+        ],
+        "text": "I THE ASIATIC ENVIRONMENT"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          835,
+          44,
+          865,
+          61
+        ],
+        "text": "13"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          87,
+          79,
+          865,
+          349
+        ],
+        "text": "[L01] to face the possibility that their trade with Portugal might\n[L02] cease, and among the alternatives open to them that which\n[L03] offered the most hopeful prospect was the extension of their\n[L04] business to a wider area, and the establishment of direct com-\n[L05] mercial relations with countries where Spain and Portugal still\n[L06] enjoyed a practical monopoly. Such a project was in harmony\n[L07] with the new ideas which were spreading rapidly in Holland.\n[L08] The material resources of the country were increased very\n[L09] greatly by the transfer of trade from Antwerp to Amsterdam,\n[L10] while a strong national spirit was developing, and enterprises\n[L11] which ten years earlier would have seemed to be impracticable\n[L12] quickly came to be regarded as reasonable commercial pro-\n[L13] positions.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          87,
+          355,
+          865,
+          833
+        ],
+        "text": "[L01] About the same time English merchants also were becoming\n[L02] eager to secure a share in the Eastern trade, and were studying\n[L03] in particular the possibilities of the Mediterranean route,\n[L04] because the voyage round the Cape of Good Hope was barred\n[L05] to them by the Spanish or Portuguese claim to a monopoly.\n[L06] The main result of their efforts at this time was the increase\n[L07] of knowledge furnished by the reports of John Newbery, who,\n[L08] along with Ralph Fitch, reached India overland. The pros-\n[L09] pects of the Mediterranean route were found to be unattract-\n[L10] ive, but the Cape voyage became practicable after the defeat\n[L11] of the Spanish Armada in 1588, which relieved the Dutch, no\n[L12] less than the English, from their most immediate political\n[L13] anxieties. Three years later an English expedition under\n[L14] George Raymond started for the East, but it led to nothing,\n[L15] and the Dutch were probably wise in waiting until they had\n[L16] procured more detailed information regarding the conditions\n[L17] of the enterprise. The data upon which they acted came\n[L18] mainly from two sources; in the year 1592 van Linschoten\n[L19] arrived in Holland after more than five years’ residence in\n[L20] Goa, while about the same time Cornelis Houtman was sent\n[L21] by a group of merchants to collect secret information in Lisbon;\n[L22] and on his return two years later the Dutch were in a position\n[L23] to make a definite attempt to enter the Eastern trade.<sup>1</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          87,
+          851,
+          865,
+          892
+        ],
+        "text": "[L01] <sup>1</sup> Some of van Linschoten’s results were not actually published until 1596,\n[L02] but it is clear that the information he brought was available to Houtman",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11120,
+    "cached_input_tokens": 0,
+    "output_tokens": 1081,
+    "thoughts_tokens": 1252,
+    "cost_estimate_usd": 0.0341775,
+    "latency_ms": 15361,
+    "timestamp": "2026-11-13T03:10:14.665630+00:00",
+    "response_hash": "0888323e8b5afc56aa3902479b358590c423a7e7da0c8e0996c5ee83a7430e10",
+    "exam_copied_from": "exam-v1/exam-g4-hydrogen/page_0009"
+  }
+}

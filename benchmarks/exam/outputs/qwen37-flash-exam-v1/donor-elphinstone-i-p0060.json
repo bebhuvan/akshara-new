@@ -1,0 +1,169 @@
+{
+  "wire": {
+    "printed_folio": "32",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          75,
+          82,
+          140,
+          106
+        ],
+        "text": "32"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          430,
+          86,
+          710,
+          102
+        ],
+        "text": "HISTORY OF INDIA."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          95,
+          124,
+          180,
+          168
+        ],
+        "text": "CHAP.\nI."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          200,
+          120,
+          925,
+          630
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] he may subsist by handicrafts, especially joinery\n[L02] and masonry, painting and writing.<sup>a</sup>\n[L03] A Súdra may perform sacrifices with the omission\n[L04] of the holy texts<sup>b</sup>; yet it is an offence requiring\n[L05] expiation for a Bramin to assist him in sacrificing.<sup>c</sup>\n[L06] A Bramin must not read the Véda, even to himself,\n[L07] in the presence of a Súdra.<sup>d</sup> To teach him the law,\n[L08] or to instruct him in the mode of expiating sin,\n[L09] sinks a Bramin into the hell called Asamvrita.\n[L10] It is even forbidden to give him temporal advice.<sup>e</sup>\n[L11] No offence is more repeatedly or more strongly\n[L12] inveighed against than that of a Bramin receiving\n[L13] a gift from a Súdra: it cannot even be expiated\n[L14] by penance, until the gift has been restored.<sup>f</sup> A\n[L15] Bramin, starving, may take dry grain from a Súdra,\n[L16] but must never eat meat cooked by him. A Súdra\n[L17] is to be fed by the leavings of his master, or by his\n[L18] refuse grain, and clad in his worn-out garments.<sup>g</sup>\n[L19] He must amass no wealth, even if he has the\n[L20] power, lest he become proud, and give pain to\n[L21] Bramins.<sup>h</sup>"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          190,
+          660,
+          925,
+          770
+        ],
+        "note_label": "a",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] a Chap. X. 99, 100. I do not observe in Menu the permission\n[L02] which is stated to be somewhere expressly given to a Súdra to\n[L03] become a trader or a husbandman (Colebrooke, <i>Asiatic Researches</i>,\n[L04] vol. v. p. 63.). Their employment in husbandry, however, is now\n[L05] so common, that most people conceive it to be the special busi-\n[L06] ness of the cast."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          220,
+          770,
+          470,
+          790
+        ],
+        "note_label": "b",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "b Chap. X. 127, 128."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          220,
+          790,
+          730,
+          810
+        ],
+        "note_label": "c",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "c Chap. X. 109, 110, 111; Chap. XI. 42, 43."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          220,
+          810,
+          420,
+          830
+        ],
+        "note_label": "d",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "d Chap. IV. 99."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          590,
+          810,
+          820,
+          830
+        ],
+        "note_label": "e",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "e Chap. IV. 80, 81."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          220,
+          830,
+          670,
+          850
+        ],
+        "note_label": "f",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "f Chap. XI. 194,—197; Chap. X. 111."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          220,
+          850,
+          420,
+          870
+        ],
+        "note_label": "g",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "g Chap. X. 125."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          600,
+          850,
+          780,
+          870
+        ],
+        "note_label": "h",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "h Chap. X. 129."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 15145,
+    "cached_input_tokens": 5760,
+    "output_tokens": 1476,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0042098,
+    "latency_ms": 14855,
+    "timestamp": "2026-11-13T03:07:22.639863+00:00",
+    "response_hash": "4a6f4722e2c91abc82ab00f812d08b0dea9d393a113935b285a0b7c344f248c5",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0034"
+  }
+}

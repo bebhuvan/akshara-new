@@ -57,6 +57,7 @@ _STREAMS = {
     "footnote": "notes",
     "margin_note": "margin",
 }
+_ORDER_FREE_STREAMS = frozenset({"notes", "margin"})
 _NOT_TRANSCRIBED = frozenset({"illustration", "scanner_residue", "noise"})
 _MARKUP_STYLES = frozenset({"italic", "bold", "small_caps", "subscript"})
 
@@ -126,14 +127,41 @@ def candidate_blocks(output_doc: dict[str, Any], *, page_number: int, page_count
     return blocks
 
 
-def _stream_texts(blocks: list[dict[str, Any]]) -> dict[str, str]:
+def _stream_pieces(blocks: list[dict[str, Any]]) -> dict[str, list[str]]:
     streams: dict[str, list[str]] = {}
     for b in blocks:
         if b["type"] in _NOT_TRANSCRIBED:
             continue
         text = " | ".join(b["cells"]) if b["cells"] else _norm(b["plain"])
         streams.setdefault(_STREAMS.get(b["type"], "main"), []).append(text)
-    return {k: " ".join(v) for k, v in streams.items()}
+    return streams
+
+
+def _stream_texts(blocks: list[dict[str, Any]]) -> dict[str, str]:
+    return {k: " ".join(v) for k, v in _stream_pieces(blocks).items()}
+
+
+def _order_free_alignment(ref_pieces: list[str], cand_text: str) -> tuple[int, int]:
+    """Edits when order does not matter: each reference piece is matched wherever it sits in the
+    candidate text (so notes read across instead of down, or two notes printed on one line and read as
+    one block, cost nothing); unmatched characters on either side count as errors."""
+    used = [False] * len(cand_text)
+    edits = special = 0
+    # Longest pieces first, and each candidate character can be credited to one piece only, so a missing
+    # note cannot borrow the characters of a similar-looking note that was read.
+    for piece in sorted(ref_pieces, key=len, reverse=True):
+        available = "".join("\0" if u else ch for ch, u in zip(cand_text, used))
+        sm = difflib.SequenceMatcher(None, piece, available, autojunk=False)
+        matched = [False] * len(piece)
+        for m in sm.get_matching_blocks():
+            for k in range(m.size):
+                matched[m.a + k] = True
+                used[m.b + k] = True
+        edits += matched.count(False)
+        special += sum(1 for ch, ok in zip(piece, matched) if not ok and _is_special(ch))
+    edits += sum(1 for ch, ok in zip(cand_text, used) if not ok and not ch.isspace())
+    special += sum(1 for ch, ok in zip(cand_text, used) if not ok and _is_special(ch))
+    return edits, special
 
 
 def _char_alignment(ref: str, hyp: str) -> tuple[int, int]:
@@ -223,11 +251,15 @@ def score_page(reference_blocks: list[dict[str, Any]], candidate: list[dict[str,
     ref = [_prepare(b) for b in reference_blocks]
     cand = [_prepare(b) for b in candidate]
 
-    ref_streams, cand_streams = _stream_texts(ref), _stream_texts(cand)
+    ref_pieces, cand_pieces = _stream_pieces(ref), _stream_pieces(cand)
     edits = special_edits = ref_chars = ref_special = 0
-    for name in set(ref_streams) | set(cand_streams):
-        r, h = ref_streams.get(name, ""), cand_streams.get(name, "")
-        e, s = _char_alignment(r, h)
+    for name in set(ref_pieces) | set(cand_pieces):
+        r, h = " ".join(ref_pieces.get(name, [])), " ".join(cand_pieces.get(name, []))
+        if name in _ORDER_FREE_STREAMS:
+            # Footnotes and margin notes attach by label or position, not by the order they are listed.
+            e, s = _order_free_alignment(ref_pieces.get(name, []), h)
+        else:
+            e, s = _char_alignment(r, h)
         edits, special_edits = edits + e, special_edits + s
         ref_chars += len(r)
         ref_special += sum(1 for ch in r if _is_special(ch))

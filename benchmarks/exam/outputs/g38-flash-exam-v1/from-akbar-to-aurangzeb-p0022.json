@@ -1,0 +1,80 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          137,
+          67,
+          272,
+          90
+        ],
+        "text": "INDIA\n1600–1660",
+        "heading_level": 1
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          99,
+          99,
+          144,
+          320
+        ],
+        "text": "English Miles\n0  100  200  300  400  500"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          49,
+          33,
+          923,
+          926
+        ],
+        "text": "Historical map of India from 1600 to 1660, showing political regions, major cities, trading ports, and rivers across the Mughal Empire and Deccan sultanates."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          927,
+          30,
+          935,
+          134
+        ],
+        "text": "Emery Walker Ltd. sc."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          931,
+          940,
+          958,
+          1000
+        ],
+        "text": "To face page 1."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9904,
+    "cached_input_tokens": 0,
+    "output_tokens": 240,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.008328,
+    "latency_ms": 9563,
+    "timestamp": "2026-11-13T03:06:00.863954+00:00",
+    "response_hash": "26e3376561d60bda95d2a3072a1be7ec04d149e1d21ea35f8e578f7c742ec2de",
+    "exam_copied_from": "exam-v1/exam-g38-flash/page_0022"
+  }
+}

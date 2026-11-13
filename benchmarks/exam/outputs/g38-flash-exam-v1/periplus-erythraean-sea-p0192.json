@@ -1,0 +1,119 @@
+{
+  "wire": {
+    "printed_folio": "182",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          527,
+          61,
+          563,
+          73
+        ],
+        "text": "182"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          159,
+          87,
+          925,
+          140
+        ],
+        "text": "[L01] 42. <b>The great river Mais</b> is the modern Mahi, emptying\n[L02] into the head of the gulf, at the city of Cambay. (22° 18′ N., 72°\n[L03] 40′ E.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          160,
+          154,
+          924,
+          191
+        ],
+        "text": "[L01] 42. <b>The river Nammados</b>—Hindu, Narmada—is the mod-\n[L02] ern Narbada or Nerbudda.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          159,
+          203,
+          925,
+          335
+        ],
+        "text": "[L01] 43. <b>Hard to navigate.</b>—The sketch-map on the preceding\n[L02] page, from Réclus, <i>Asia</i>, Vol. III, illustrates the difficulties.\n[L03] Herone shoal is no doubt the long bar at the eastern side of the\n[L04] gulf, and Cammoni would be at the end of the promontory that lies\n[L05] to the N. W. of the mouth of the Tapti River, the entrance to the\n[L06] prosperous mediæval port of Surat. This is, perhaps, the same as\n[L07] the Camanes of Ptolemy.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          159,
+          349,
+          925,
+          442
+        ],
+        "text": "[L01] 44. <b>Trappaga and Cotymba.</b>—The first word Lassen de-\n[L02] rives (II, 539) from <i>trapâka</i>, a type of fishing boat mentioned by other\n[L03] travellers to this region. The second suggests the modern <i>kotia</i>, a\n[L04] craft from these waters found by Burton in the Somaliland ports (<i>First\n[L05] Footsteps</i>, 408).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          153,
+          464,
+          925,
+          740
+        ],
+        "text": "Photograph of fishing-boats under sail entering Bombay Harbor."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          357,
+          755,
+          725,
+          768
+        ],
+        "text": "Fishing-boats entering Bombay Harbor"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          159,
+          790,
+          925,
+          903
+        ],
+        "text": "[L01] 44. <b>Anchorages and basins.</b>—The maintenance of this\n[L02] regular service of pilotage, under which incoming vessels were met\n[L03] at least 100 miles from Barygaza, indicates an active and regular com-\n[L04] merce, such as our author describes. The use of “stations” in the\n[L05] river is still necessary here, and in other rivers such as those of Burma,\n[L06] where modern sailing traffic is more active.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9907,
+    "cached_input_tokens": 7958,
+    "output_tokens": 1047,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00598485,
+    "latency_ms": 13553,
+    "timestamp": "2026-11-13T03:06:13.477150+00:00",
+    "response_hash": "7332fd9abf8d0bbcca9c06f737e49a847c807832432b8ac00d67607ec0c1462e",
+    "exam_copied_from": "exam-v1/exam-g38-flash/page_0024"
+  }
+}

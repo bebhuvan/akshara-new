@@ -100,10 +100,10 @@ def test_committed_exam_is_complete_and_intact():
             assert ref.get("adjudicated_by") and ref.get("notes"), page["id"]
 
 
-def test_no_class_is_worse_than_the_committed_baseline():
-    baseline_path = EXAM_DIR / "baselines" / f"{CANDIDATE}.json"
+@pytest.mark.parametrize("baseline_path", sorted((EXAM_DIR / "baselines").glob("*.json")), ids=lambda p: p.stem)
+def test_no_class_is_worse_than_the_committed_baseline(baseline_path: Path):
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
-    card = score_candidate(EXAM_DIR, CANDIDATE)
+    card = score_candidate(EXAM_DIR, baseline_path.stem)
     problems = find_regressions(card, baseline)
     assert not problems, "\n".join(problems)
 
@@ -112,3 +112,17 @@ def test_no_class_is_worse_than_the_committed_baseline():
 def test_baseline_reports_every_class(cls: str):
     baseline = json.loads((EXAM_DIR / "baselines" / f"{CANDIDATE}.json").read_text(encoding="utf-8"))
     assert cls in baseline["by_class"]
+
+
+def test_footnote_order_does_not_count_as_a_reading_error():
+    notes = [
+        {"type": "footnote", "note_label": "3", "text": "3 Comm. on V 33, L.C., p. 29."},
+        {"type": "footnote", "note_label": "4", "text": "4 Comm. on V 28, L.C., p. 28."},
+        {"type": "footnote", "note_label": "6", "text": "6 Comm. on V 36, L.C., p. 36."},
+    ]
+    read_across = [notes[0], notes[2], notes[1]]  # two-column notes read across instead of down
+    merged = [notes[0], {"type": "footnote", "note_label": "4", "text": notes[1]["text"] + " " + notes[2]["text"]}]
+    assert score_page(notes, read_across)["character_error_rate"][0] == 0
+    assert score_page(notes, merged)["character_error_rate"][0] == 0
+    dropped = score_page(notes, notes[:2])["character_error_rate"]
+    assert dropped[0] >= len("6 Comm. on V 36, L.C., p. 36.") - 2  # a stray space or stop may still match

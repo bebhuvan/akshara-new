@@ -1,0 +1,12 @@
+{
+  "wire": {
+    "blocks": []
+  },
+  "provenance": {
+    "fail_closed": {
+      "stage": "fail_closed",
+      "reason": "unknown: qwen_cloud HTTP 400: {\"error\":{\"message\":\"Exceeded limit on max bytes per data-uri item : 20971520\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null},\"request_id\":\"cd35f50e-f2e6-9fba-8d86-7c9802d6113a\"}"
+    },
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0020"
+  }
+}

@@ -1,0 +1,882 @@
+{
+  "wire": {
+    "printed_folio": "217",
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          350,
+          68,
+          620,
+          88
+        ],
+        "text": "CHAPTER LXXX."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          740,
+          68,
+          800,
+          88
+        ],
+        "text": "217"
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          90,
+          110,
+          910,
+          930
+        ],
+        "text": "Zodiacal Sign Attributes Table (Rotated)"
+      },
+      {
+        "type": "table_row",
+        "table_role": "header",
+        "bbox": [
+          90,
+          110,
+          910,
+          140
+        ],
+        "text": "The Zodiacal Signs. | Their dominants. | Altitudes Degrees. | Altitude. | Dominants of the málatrikóṇa. | Whether male or female. | Whether lucky or unlucky. | The colours. | The directions. | In what manner they rise.",
+        "cells": [
+          {
+            "text": "The Zodiacal Signs.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Their dominants.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Altitudes Degrees.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Altitude.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Dominants of the málatrikóṇa.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Whether male or female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Whether lucky or unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "The colours.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "The directions.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "In what manner they rise.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          140,
+          910,
+          175
+        ],
+        "text": "Aries. | Mars. | 10 | Sun. | Mars. | Male. | Unlucky. | Reddish. | Due east. | Stretched on the ground.",
+        "cells": [
+          {
+            "text": "Aries.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mars.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Sun.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mars.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Reddish.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Due east.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Stretched on the ground.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          175,
+          910,
+          210
+        ],
+        "text": "Taurus. | Venus. | 3 | Moon. | Moon. | Female. | Lucky. | White. | S.S.E. | Stretched on the ground.",
+        "cells": [
+          {
+            "text": "Taurus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Venus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Moon.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Moon.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "White.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "S.S.E.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Stretched on the ground.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          210,
+          910,
+          245
+        ],
+        "text": "Gemini. | Mercury. | 0 | 0 | 0 | Male. | Unlucky. | Green. | W.S.W. | Lying on the side.",
+        "cells": [
+          {
+            "text": "Gemini.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mercury.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Green.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "W.S.W.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lying on the side.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          245,
+          910,
+          280
+        ],
+        "text": "Cancer. | Moon. | 0 | Jupiter. | 0 | Female. | Lucky. | Yellowish. | N.N.W. | Stretched on the ground.",
+        "cells": [
+          {
+            "text": "Cancer.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Moon.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Jupiter.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Yellowish.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "N.N.W.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Stretched on the ground.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          280,
+          910,
+          315
+        ],
+        "text": "Leo. | Sun. | 0 | 0 | Sun. | Male. | Unlucky. | Gray. | E.N.E. | Standing erect.",
+        "cells": [
+          {
+            "text": "Leo.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Sun.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Sun.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Gray.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "E.N.E.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          315,
+          910,
+          350
+        ],
+        "text": "Virgo. | Mercury. | 15 | Mercury. | Mercury. | Female. | Lucky. | Many coloured. | Due south. | Standing erect.",
+        "cells": [
+          {
+            "text": "Virgo.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mercury.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "15",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mercury.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mercury.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Many coloured.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Due south.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          350,
+          910,
+          385
+        ],
+        "text": "Libra. | Venus. | 20 | Saturn. | Venus. | Male. | Unlucky. | Black. | Due west. | Standing erect.",
+        "cells": [
+          {
+            "text": "Libra.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Venus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Saturn.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Venus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Black.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Due west.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          385,
+          910,
+          420
+        ],
+        "text": "Scorpio. | Mars. | 0 | 0 | 0 | Female. | Lucky. | Golden. | Due north. | Standing erect.",
+        "cells": [
+          {
+            "text": "Scorpio.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mars.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Golden.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Due north.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          420,
+          910,
+          455
+        ],
+        "text": "Arci-tenens. | Jupiter. | 0 | 0 | Jupiter. | Male. | Unlucky. | ... | E.S.E. | Stretched on the ground.",
+        "cells": [
+          {
+            "text": "Arci-tenens.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Jupiter.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Jupiter.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "E.S.E.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Stretched on the ground.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          455,
+          910,
+          490
+        ],
+        "text": "Capri-cornus. | Saturn. | 28 | Mars. | 0 | Female. | Lucky. | Striped white and black. | S.S.W. | Stretched on the ground.",
+        "cells": [
+          {
+            "text": "Capri-cornus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Saturn.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "28",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mars.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Striped white and black.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "S.S.W.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Stretched on the ground.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          490,
+          910,
+          525
+        ],
+        "text": "An-phora. | Saturn. | 0 | 0 | Saturn. | Male. | Unlucky. | Brown. | W.N.W. | Standing erect.",
+        "cells": [
+          {
+            "text": "An-phora.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Saturn.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Saturn.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Brown.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "W.N.W.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [
+          90,
+          525,
+          910,
+          560
+        ],
+        "text": "Pisces. | Jupiter. | 27 | Venus. | 0 | Female. | Lucky. | Dust-coloured. | N.N.E. | Standing erect.",
+        "cells": [
+          {
+            "text": "Pisces.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Jupiter.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "27",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Venus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Dust-coloured.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "N.N.E.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          15,
+          900,
+          45,
+          930
+        ],
+        "text": "Page 395."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 14529,
+    "cached_input_tokens": 5760,
+    "output_tokens": 4715,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0066778,
+    "latency_ms": 36902,
+    "timestamp": "2026-11-13T03:07:59.558547+00:00",
+    "response_hash": "46362c31d29556b8513e6aa7374df327d13a36cce03159061d84b0e60fef7f75",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0040"
+  }
+}

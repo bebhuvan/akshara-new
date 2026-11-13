@@ -1,0 +1,54 @@
+{
+  "wire": {
+    "printed_folio": "11",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "heading_level": 1,
+        "bbox": [
+          305,
+          82,
+          695,
+          112
+        ],
+        "text": "THERMOPYLÆ"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          130,
+          122,
+          870,
+          885
+        ],
+        "text": "[L01] IS there none to say, ‘Twas well’?\n[L02] Shall not Fame their story tell,\n[L03] Why they fought, and why they fell?\n[L04]                 ’Twas to be free!\n[L05]\n[L06] O! who would live a crouching slave,\n[L07] While yet this earth can give a grave?\n[L08] Who would not rather death than shame,\n[L09] While thinking on thine awful name,\n[L10]                  Thermopylæ?\n[L11]\n[L12] Small their number, high their pride,\n[L13] Great they lived, and nobly died,\n[L14] Friends and brothers, side by side,\n[L15]                  Within that pass :\n[L16]\n[L17] His barbarous hordes, and countless hosts\n[L18] The Persian brought from distant coasts;\n[L19] Like hunted deer those hosts were slain;\n[L20] Before thine arm their might was vain,\n[L21]                  Leonidas!\n[L22]\n[L23] Curse on him who did betray\n[L24] Sparta’s sons, and showed the way\n[L25] Where every hope of victory lay\n[L26]                  To Persia’s bands!\n[L27]\n[L28] But Sparta’s sons, a hero each,\n[L29] Did, on that day, a lesson teach"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          425,
+          900,
+          475,
+          925
+        ],
+        "text": "11"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 17805,
+    "cached_input_tokens": 6912,
+    "output_tokens": 532,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0039866,
+    "latency_ms": 6265,
+    "timestamp": "2026-11-13T03:07:18.381418+00:00",
+    "response_hash": "54caebf913c28fe0a5f71d3ce92019423b0a8e0a381831947fcd243c39de88d9",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0037"
+  }
+}

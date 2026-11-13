@@ -1,0 +1,180 @@
+{
+  "wire": {
+    "printed_folio": "29",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          460,
+          65,
+          515,
+          95
+        ],
+        "text": "29"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          60,
+          115,
+          910,
+          200
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": true,
+        "text": "[L01] see increase in your happiness ”. Immediately these words[L02] of the Miyán reminded me of the complaints of the inhabi-[L03] tants of Chakleh Kūrá,<sup>4</sup> and so involuntarily I wrote this[L04] letter to you. May you be happy."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          390,
+          210,
+          570,
+          225
+        ],
+        "text": "—————"
+      },
+      {
+        "type": "heading",
+        "heading_level": 1,
+        "bbox": [
+          280,
+          235,
+          670,
+          265
+        ],
+        "text": "1704. LETTER XXIII.<sup>1</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          60,
+          265,
+          910,
+          405
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] Exalted son, the artillery and palace superintendent<sup>2</sup>[L02] has been appointed (by you) the police officer of Naváh<sup>3</sup> of[L03] Ahmedábád.<sup>4</sup> He appoints his vulture-like (<i>i.e.</i> bribe-receiv-[L04] ing) relatives and friends to ‘ patelships ’.<sup>5</sup> The complainants[L05] against the power of the above-mentioned superintendent[L06] do not get admittance into your court. Robbers and vaga-"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          60,
+          415,
+          910,
+          455
+        ],
+        "note_label": "3.",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 3. Aurungzebe seems to have approved of and acted according to the[L02] advice given by the Miyan."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          60,
+          460,
+          910,
+          485
+        ],
+        "note_label": "4.",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 4. Cf. Let. XIV."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          60,
+          490,
+          910,
+          650
+        ],
+        "note_label": "1.",
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] 1. This letter is a further evidence of Aurungzebe’s sense of justice to-[L02] wards his subjects and his care for their welfare. “On another day<sup>1</sup> of the[L03] week he (Aurungzebe) devotes two hours to hear in private the petitions of[L04] ten persons, selected from the lower orders, and presented to the king by a[L05] good and rich old man. Nor does he fail to attend the justice chamber,[L06] called ‘ adalat khaneh ’, on another day of the week, attended by the two[L07] principal cadis, or chief justices. It is evident, therefore, that barbarous as[L08] we are apt to consider the sovereigns of Asia, they are not always unmindful[L09] of the justice that is due to their subjects ”. Bernier."
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          60,
+          655,
+          910,
+          750
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] “ He (Aurungzebe) appears two or three times everyday in his court of[L02] audience with a pleasing countenance and mild look, to dispense justice to[L03] complainants who come in numbers without any hindrance, and as he listens[L04] them with great attention, they make their representations without any fear[L05] or hesitation, and obtain redress from his impartiality ”. (Mir-At-i-Alam)."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          755,
+          730,
+          780
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "Khafi Khan says that Aurungzebe was a very just king."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          110,
+          785,
+          610,
+          810
+        ],
+        "note_label": "2.",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "2. <i>I.e.</i> Aman Allah Beg. Cf. Let. XXXVII."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          110,
+          815,
+          910,
+          845
+        ],
+        "note_label": "3.",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "3. Possibly it might be Navanagar, a town in Kathiawar, annexed to Gujarat by Kūtbūdin, viceroy of Gujarat, and named Islamabad, 1664."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          60,
+          850,
+          910,
+          940
+        ],
+        "note_label": "4.",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "4. A district and large town in Gujarat. This city stands on the Sabarmati and was founded in 1410 by Ahmed Shah I of Gujarat. It was the capital of the Mohemadan kings of Gujarat. Afterwards it became the seat of the Mogul governors of Gujarat. Now it is a centre of many industries, esp., cotton."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16237,
+    "cached_input_tokens": 5760,
+    "output_tokens": 1615,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0045394,
+    "latency_ms": 13401,
+    "timestamp": "2026-11-13T03:07:55.532438+00:00",
+    "response_hash": "a23de7fd3636ed7374217dd8fbb77c22db201f630adc5337d3b65cade5199c90",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0047"
+  }
+}

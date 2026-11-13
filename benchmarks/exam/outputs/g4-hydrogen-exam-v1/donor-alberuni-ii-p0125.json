@@ -1,0 +1,129 @@
+{
+  "wire": {
+    "printed_folio": "117",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          355,
+          62,
+          548,
+          76
+        ],
+        "text": "<i>CHAPTER LX.</i>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          772,
+          63,
+          811,
+          76
+        ],
+        "text": "117"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          92,
+          811,
+          194
+        ],
+        "text": "[L01] and there will be much hunger and killing.” If in\n[L02] this passage the translator has not made a blunder,\n[L03] we can only say that this description applies to each\n[L04] <i>parvan</i> preceding such a one in which there occurs an\n[L05] eclipse.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          197,
+          811,
+          447
+        ],
+        "text": "[L01] Stranger still is the following remark of his (V. 24):\n[L02] “If an eclipse occurs earlier than has been calculated,\n[L03] there is little rain and the sword is drawn. If it\n[L04] occurs later than has been calculated, there will be\n[L05] pestilence, and death, and destruction in the corn, the\n[L06] fruit, and flowers. (V. 25.) This is part of what I have\n[L07] found in the books of the ancients and transferred to\n[L08] this place. If a man properly knows how to calculate,\n[L09] it will not happen to him in his calculations that an\n[L10] eclipse falls too early or too late. If the sun is eclipsed\n[L11] and darkened outside a <i>parvan</i>, you must know that an\n[L12] angel called Tvashṭṛi has eclipsed him.”",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          822,
+          389,
+          902,
+          412
+        ],
+        "text": "Chap. iii.\nv. 6."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          450,
+          811,
+          637
+        ],
+        "text": "[L01] Similar to this is what he says in another passage:\n[L02] “If the turning to the north takes place before the sun\n[L03] enters the sign Capricornus, the south and the west\n[L04] will be ruined. If the turning to the south takes place\n[L05] before the sun enters Cancer, the east and the north\n[L06] will be ruined. If the turning coincides with the sun’s\n[L07] entering the first degrees of these two signs, or takes\n[L08] place after it, happiness will be common to all four\n[L09] sides, and bliss in them will increase.”",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          822,
+          474,
+          931,
+          487
+        ],
+        "text": "Ibid. v. 4, 5."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          640,
+          811,
+          722
+        ],
+        "text": "[L01] Such sentences, understood as they seem intended\n[L02] to be understood, sound like the ravings of a madman,\n[L03] but perhaps there is an esoteric meaning concealed\n[L04] behind them which we do not know.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          725,
+          811,
+          785
+        ],
+        "text": "[L01] After this we must continue to speak of the <i>domini</i>\n[L02] <i>temporum</i>, for these two are of a cyclical nature, adding\n[L03] such materials as are related to them.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11157,
+    "cached_input_tokens": 0,
+    "output_tokens": 1184,
+    "thoughts_tokens": 1249,
+    "cost_estimate_usd": 0.034983,
+    "latency_ms": 12279,
+    "timestamp": "2026-11-13T03:11:23.952859+00:00",
+    "response_hash": "cddb6b994cdafe7cef4862290500dfd354be3ff249eb15f374150ee311d241de",
+    "exam_copied_from": "exam-v1/exam-g4-hydrogen/page_0039"
+  }
+}

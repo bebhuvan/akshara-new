@@ -1,0 +1,165 @@
+{
+  "wire": {
+    "printed_folio": "100",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          117,
+          68,
+          164,
+          83
+        ],
+        "text": "100"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          381,
+          70,
+          610,
+          84
+        ],
+        "text": "BIHAR PROVERBS."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          117,
+          108,
+          882,
+          180
+        ],
+        "text": "[L01] the <i>bel</i> (wood-apple), with its hard shell, too tough for its\n[L02] beak ; therefore it is of very little concern, interest, or\n[L03] profit to the crow whether the <i>bel</i> is ripe or not.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          190,
+          885,
+          344
+        ],
+        "text": "[L01] <b>बाप</b> “<i>Bāp</i>” is the “intensive” form with the common\n[L02] people, as you are naturally supposed to look after the\n[L03] interest of your father, who is taken for granted to be\n[L04] greater than the son—the inference being that if anything\n[L05] does not concern the father, it ought not the more to con-\n[L06] cern the son. Said when one can afford to regard anything\n[L07] with perfect indifference.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          153,
+          381,
+          882,
+          399
+        ],
+        "text": "248. If she disappoints, the bed only will remain empty.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          191,
+          412,
+          745,
+          459
+        ],
+        "text": "[L01] २४८ आई तो आई नहीँ तो खाली चारपाइ\n[L02] <i>Āi to āi, nahīñ to khāli chārpāi.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          122,
+          469,
+          885,
+          513
+        ],
+        "text": "[L01] If she comes (well and good), otherwise the bed will\n[L02] remain unoccupied.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          122,
+          518,
+          885,
+          562
+        ],
+        "text": "[L01] Expressing indifference or unconcern at one's coming\n[L02] or not coming. (Said usually in reference to a female.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          155,
+          588,
+          465,
+          603
+        ],
+        "text": "249. Without restraint.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          283,
+          619,
+          703,
+          720
+        ],
+        "text": "[L01] २४९ आगा नाथ न पाछा पगहा\n[L02] जैसे धूर् मेँ लोटे गदहा\n[L03] <i>Aga nāth na pāchha pagha</i>\n[L04] <i>Jaise dhūr meñ lote gadha.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          731,
+          886,
+          800
+        ],
+        "text": "[L01] Neither has he the nose string nor the heel rope (tether-\n[L02] ing rope) : like an ass that rolls about in the dust (<i>i.e.</i>\n[L03] without any check or restraint, uncared for like an ass).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          805,
+          889,
+          895
+        ],
+        "text": "[L01] <b>पगहा</b> “<i>Pagha</i>” is the rope generally used for tether-\n[L02] ing cattle. The <b>नाथ</b> <i>nāth</i> and <i>pagha</i> are used for the\n[L03] better class of cattle : never for the ass, who is usually\n[L04] hobbled.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11121,
+    "cached_input_tokens": 0,
+    "output_tokens": 1322,
+    "thoughts_tokens": 1025,
+    "cost_estimate_usd": 0.034284,
+    "latency_ms": 12589,
+    "timestamp": "2026-11-13T03:11:25.809884+00:00",
+    "response_hash": "c0cc8a75fc133243c8d6253cc734137918e9fdd12bf9ae344a1ae732e7d7be1d",
+    "exam_copied_from": "exam-v1/exam-g4-hydrogen/page_0042"
+  }
+}

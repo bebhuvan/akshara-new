@@ -1,0 +1,223 @@
+{
+  "wire": {
+    "printed_folio": "81",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          375,
+          76,
+          625,
+          94
+        ],
+        "text": "THE PALAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          870,
+          76,
+          905,
+          94
+        ],
+        "text": "81"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          105,
+          915,
+          142
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] maheśvara close by, in the fifth year of the reign of Vigrahapāladeva. As the record\n[L02] has never been properly edited before I do so from the original stone :—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          142,
+          915,
+          202
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (I) Om Om namaḥ Śivāya || Dayābhāṇḍāgāram niravadhi-jagad-doṣa-vijayi\n[L02]     sphuraj=jñāna-jyotiḥ prasara-nihata-dhvānta-nicayam | Kim-apy-antaḥ\n[L03]     sāntaṁ sahaja-sukha-pīyuṣa-laharī . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          202,
+          915,
+          262
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (2) -ra hṛdayamaṅgho haratu vaḥ || Āsandhāyā-kalaṅkān=prati-vapuṣa iva\n[L02]     brāhmaṇān=avja-janmā svargga-dvārādhirohām=amṛta-pada-sukha-prāptaye\n[L03]     pretya bhājaha | Sākṣāt saṁsāra-bhūṣāva . . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          262,
+          915,
+          322
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (3) Śrīmad-bhūmiṁ śaśvat=trailokya-lakṣmī=nilayam=iva purīm Śrī Gayām=esa\n[L02]     cakre || Gayāyām=etasyām puri sakala-saundarya nilaye dvijātinām mānyo\n[L03]     dvija-pada-sarojāka . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          322,
+          915,
+          382
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (4) -ma premnā parama-paritoṣasya jananād=abhūd=dhanyaḥ Śrīmān sī khalu\n[L02]     Paritoṣ-āhvaya iti || Tasmād=abhūj=jalanidher=iva sitarasmiḥ Śrī Śū-\n[L03]     drako vimalakāntir=ananta-lakṣmī [h] . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          382,
+          915,
+          442
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (5) kaṇṭha-sravābhirāmam=ānanditāni yaśasā bhuvan-āntarani || Āsādy=āmara-\n[L02]     rāja-rājya-padavīṁ devībhir=ākrīḍitaṁ divy-ātmatvam=anaṅga-darppa-dalan\n[L03]     =odgār-aika-modam vapu [h . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          442,
+          915,
+          502
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (6) -nti (?) kautuka-rasān :: marttyo' vatirṇṇas-tato jāto deva-kumāra-murttirasamaḥ\n[L02]     Śrī Viśvarūp=āhvayaḥ || Yo vidhvasta-samasta-vairi-nivahaḥ sphuryat=\n[L03]     pratāp-ānalaḥ saujanyasya nidāna . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          502,
+          915,
+          562
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (7) -ma keli-drumaḥ | sāndrānandamayo nisargga-madhura-vyāhāra-ratnākaro dīn=\n[L02]     ānātha-vipanna-cāraṇa-gaṇa-trāṇāya cintāmaṇiḥ || Gaṇḍasthale mṛgamad-\n[L03]     āmala-patra-bhaṅgān svairam . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          562,
+          915,
+          622
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (8) -lekhanībhīḥ | Adyāpi yasya sura-kinnara-gīyamānām devyaḥ silāsu vijaya-\n[L02]     stutim=ālikhanti || Dharmmeṇ=otvasitaṁ mudrā vihasitaṁ saṁloka maryā-\n[L03]     dayā trayyā visphuritaṁ . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          622,
+          915,
+          682
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (9) -ttribhir-jjṛmbhitaṁ|yasmin-āsvāmini sarvvataḥ samudaye tepy-arthinaḥ sāhasam\n[L02]     sāndrānandamayāḥ sva-dainya-virahān-nṛtyanti pūrṇṇāśayaḥ || N=occais-\n[L03]     caṇḍa-karo na c=āpi vigata . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          682,
+          915,
+          742
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (10) ten-āstam yāti jaḷātmabhiḥ pratihato n-ānyair=apūrṇṇio bhavaḥ | Jihvāgreṇa\n[L02]     vināgasah prati muhūrtt-āpya sthirān-agrahīn-naivāsaṁga-digamvar-aika\n[L03]     nirato yo viśvarūpaḥ..||. . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          742,
+          915,
+          802
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (II) -marādhipo pi cakito Vrahmāpi yad-vismito devo Viṣurapi phuṭam vihasito\n[L02]     Rudropi romāñcitaḥ | Uddāma-prasarat-prasanna-vahule yat-kīrtti-kallolinī\n[L03]     -gambhīr-āmbhasi majja . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          802,
+          915,
+          862
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (12) -pi saṁvodhita || Yad=durggamaṁ sarati dūrataraṁ durāpaṁ yac=cetasā\n[L02]     | yaṁ lavdha . . . . . ta . . . āsit | sahasra . . . sramavirāhana caturdasyām-\n[L03]     ārambha-rāma iti yaḥ phuṭatām=upetaḥ || Asyām bhū . . . . . . . . . . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          862,
+          915,
+          922
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (13) -pā dharmmeṇa maryādayā rājya-Śribhir-alamkṛtāḥ punar-amī bhog-aikadā ..\n[L02]     . . . . . Śrī-viśvāvidhe (?) eṣa kīrttana-kathā gīya . . . . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          922,
+          915,
+          982
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] (14) Kīrtti . . . tvām vismayakara . . . . . āpi sauryyād=asau . . . nta Śrīr-api . . . . .\n[L02]     ni . . ddhi punar-idriśī bhavati kim Śrī Viśvarūp=oddhṛta-rekh-eva prati-\n[L03]     pa . . . . . . ."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16260,
+    "cached_input_tokens": 0,
+    "output_tokens": 2844,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0055272,
+    "latency_ms": 29756,
+    "timestamp": "2026-11-13T03:06:41.161759+00:00",
+    "response_hash": "37f968d4269d14e8cbac398f4ae932ffda13931daf53c247c9a2ee44accc8192",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0003"
+  }
+}

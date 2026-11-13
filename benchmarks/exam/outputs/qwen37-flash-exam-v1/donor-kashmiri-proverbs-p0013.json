@@ -1,0 +1,77 @@
+{
+  "wire": {
+    "printed_folio": "1",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "heading_level": 1,
+        "bbox": [
+          205,
+          238,
+          795,
+          282
+        ],
+        "text": "KASHMIRI PROVERBS."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          340,
+          298,
+          660,
+          308
+        ],
+        "text": "— — —"
+      },
+      {
+        "type": "heading",
+        "heading_level": 2,
+        "bbox": [
+          485,
+          328,
+          515,
+          352
+        ],
+        "text": "A"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          115,
+          368,
+          895,
+          935
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] <i>Ab tih toth bab tih toth.</i>\n[L02] I love myself and I love my father.\n[L03] The reply of a very covetous man to a friend, when that friend\n[L04] said that he would give him only one out of the two things which\n[L05] he coveted.\n[L06] A grasping disposition.\n[L07] <i>Ábah tali shrák.</i>\n[L08] A knife in the water.\n[L09] A traitor in the camp.\n[L10] Áb is the word generally used by Muhammedans in the valley.\n[L11] The Hindús invariably say pání or poní.\n[L12] <i>Ábas andar krand.</i>\n[L13] A big basket in the water.\n[L14] A man, who <i>ex officio</i> is a person of some position and influence,\n[L15] is like a krand in the water. So long as he retains his employment,\n[L16] he retains his authority, but as soon as he is dismissed, he loses\n[L17] that authority and honour. The basket as long as it floats in the\n[L18] stream is filled with water, but immediately you take it out of the\n[L19] stream it is emptied.\n[L20] <i>Achh káni ján tah wat káni nah.</i>\n[L21] Better that the eye be blind than that the way be blind.\n[L22] He that goes a-borrowing goes a-sorrowing.\n[L23] <i>Achh watshah tah gáshah ratshah.</i>\n[L24] May your eyes be opened but see nothing.\n[L25] A Kashmírí curse.\n[L26] <i>Achhin ungujeh ṭhukanih.</i>\n[L27] To strike the eyes with the fingers.\n[L28] To tease, to bother."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          175,
+          948,
+          195,
+          968
+        ],
+        "text": "1"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 11469,
+    "cached_input_tokens": 6912,
+    "output_tokens": 788,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0029242,
+    "latency_ms": 7090,
+    "timestamp": "2026-11-13T03:07:11.919420+00:00",
+    "response_hash": "4000e6dd6f7c8a0cff2fe81e67da204e1ee7bfef1114183dcf5bec801a12250b",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0032"
+  }
+}

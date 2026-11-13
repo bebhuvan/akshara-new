@@ -1,0 +1,91 @@
+{
+  "wire": {
+    "printed_folio": "22",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          390,
+          85,
+          740,
+          105
+        ],
+        "text": "FERISHTA’S HISTORY OF DEKKAN."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          180,
+          90,
+          215,
+          110
+        ],
+        "text": "22"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          245,
+          115,
+          880,
+          165
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] would preſent him with a curioſity, woſthy only to be laid at the\n[L02] feet of a great king."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          245,
+          180,
+          880,
+          460
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Bahadur Khan having communicated their offers to the ſultan,\n[L02] he was impatient to receive the promiſed gift; and the ambaſſadors,\n[L03] being introduced, repeated their promiſe. Mahummud Shaw, find-\n[L04] ing them ſincere, drew up a paper in his own hand, fixing Golconda\n[L05] as the boundary between its kingdom and the roy’s poſſeſſions, con-\n[L06] juring his ſucceſſors, as long as the roies of Telingana ſhould refrain\n[L07] from breaking their faith, not to moleſt them. The treaty, being\n[L08] ratified with his own ſeal and thoſe of the judges and principal nobi-\n[L09] lity, was given to the ambaſſadors. In performance of their pro-\n[L10] miſe, they preſented to the ſultan a throne ſet with valuable jewels,\n[L11] which had been prepared by the roy of Telingana ſome years before,\n[L12] and intended as a preſent to ſultan Mahummud Tughluk Shaw of\n[L13] Dhely."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          245,
+          475,
+          880,
+          630
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Mahummud Shaw was highly ſatisfied, and diſmiſſed the am-\n[L02] baſſadors with great marks of honour and approbation. On his\n[L03] return to Koolburga, he made a great feſtival, and mounted this\n[L04] throne with much pomp and magnificence, calling it, Firozeh, or\n[L05] Cerulean. He conferred preſents and honours on thoſe who had\n[L06] merited his notice during the war. The ſilver throne of his father\n[L07] was ordered to be laid up in the treafury, as a valuable memorial."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          245,
+          645,
+          880,
+          835
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] I have heard ſome old perſons, who ſaw the throne Firozeh in\n[L02] the reign of ſultan Mhamood Bhamenee, deſcribe it.. They ſaid,\n[L03] that it was in length nine feet, and three in breadth; made of ebony,\n[L04] covered with plates of pure gold, and ſet with precious ſtones of\n[L05] immenſe value. The jewels were ſo contrived, as to be taken off\n[L06] and put on with eaſe in a ſhort time. Every prince of the houſe of\n[L07] Bhamenee, who poſſeſſed this throne, made a point of adding to it\n[L08] ſome rich ſtones; o that when, in the reign of ſultan Mhamood, it\n[L09] was"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 15397,
+    "cached_input_tokens": 5760,
+    "output_tokens": 1146,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0039962,
+    "latency_ms": 13817,
+    "timestamp": "2026-11-13T03:07:25.759349+00:00",
+    "response_hash": "808a85b60174fe889df78cc7181edca5b607db48a2cbfcdd26e3a878ceada4d8",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0036"
+  }
+}

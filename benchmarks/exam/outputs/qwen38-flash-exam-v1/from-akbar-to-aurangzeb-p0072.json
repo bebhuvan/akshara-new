@@ -1,0 +1,12 @@
+{
+  "wire": {
+    "blocks": []
+  },
+  "provenance": {
+    "fail_closed": {
+      "stage": "fail_closed",
+      "reason": "schema_invalid: Schema invalid: page_extract_wire invalid at <root>: [] is not of type 'object'"
+    },
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0015"
+  }
+}

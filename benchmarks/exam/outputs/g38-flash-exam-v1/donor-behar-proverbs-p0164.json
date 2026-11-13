@@ -1,0 +1,183 @@
+{
+  "wire": {
+    "printed_folio": "100",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          116,
+          68,
+          163,
+          83
+        ],
+        "text": "100"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          383,
+          70,
+          614,
+          82
+        ],
+        "text": "BIHAR PROVERBS."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          119,
+          110,
+          885,
+          178
+        ],
+        "text": "[L01] the <i>bel</i> (wood-apple), with its hard shell, too tough for its\n[L02] beak; therefore it is of very little concern, interest, or\n[L03] profit to the crow whether the <i>bel</i> is ripe or not.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          119,
+          185,
+          886,
+          350
+        ],
+        "text": "[L01] <b>बाप</b> “<i>Bāp</i>” is the “intensive” form with the common\n[L02] people, as you are naturally supposed to look after the\n[L03] interest of your father, who is taken for granted to be\n[L04] greater than the son—the inference being that if anything\n[L05] does not concern the father, it ought not the more to con-\n[L06] cern the son. Said when one can afford to regard anything\n[L07] with perfect indifference.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          151,
+          381,
+          884,
+          401
+        ],
+        "text": "248. If she disappoints, the bed only will remain empty.",
+        "heading_level": 3
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          192,
+          409,
+          746,
+          434
+        ],
+        "text": "[L01] २४८ <b>आई तो आई नहीं तो खाली चारपाइ</b>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          278,
+          439,
+          682,
+          461
+        ],
+        "text": "[L01] <i>Āi to āi, nahīñ to khālī chārpāi.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          122,
+          469,
+          885,
+          513
+        ],
+        "text": "[L01] If she comes (well and good), otherwise the bed will\n[L02] remain unoccupied.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          122,
+          517,
+          885,
+          560
+        ],
+        "text": "[L01] Expressing indifference or unconcern at one's coming\n[L02] or not coming. (Said usually in reference to a female.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          154,
+          588,
+          467,
+          604
+        ],
+        "text": "249. Without restraint.",
+        "heading_level": 3
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          283,
+          616,
+          681,
+          668
+        ],
+        "text": "[L01] २४९ <b>आगा नाथ न पाछा पगहा</b>\n[L02] <b>जैसे धूर में लोटे गदहा</b>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          363,
+          674,
+          701,
+          722
+        ],
+        "text": "[L01] <i>Aga nāth na pāchha pagha</i>\n[L02] <i>Jaise dhūr meñ lote gadha.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          730,
+          886,
+          799
+        ],
+        "text": "[L01] Neither has he the nose string nor the heel rope (tether-\n[L02] ing rope): like an ass that rolls about in the dust (<i>i.e.</i>\n[L03] without any check or restraint, uncared for like an ass).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          804,
+          886,
+          896
+        ],
+        "text": "[L01] <b>पगहा</b> “<i>Pagha</i>” is the rope generally used for tether-\n[L02] ing cattle. The <b>नाथ</b> <i>nāth</i> and <i>pagha</i> are used for the\n[L03] better class of cattle: never for the ass, who is usually\n[L04] hobbled.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9871,
+    "cached_input_tokens": 0,
+    "output_tokens": 1375,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0125595,
+    "latency_ms": 10499,
+    "timestamp": "2026-11-13T03:06:53.755561+00:00",
+    "response_hash": "6d2d3890edb9e7634b2e427287245758e39e714fa407005ab7ad363eb8566277",
+    "exam_copied_from": "exam-v1/exam-g38-flash/page_0042"
+  }
+}

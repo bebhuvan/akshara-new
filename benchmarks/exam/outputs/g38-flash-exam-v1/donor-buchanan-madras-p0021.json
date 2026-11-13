@@ -1,0 +1,71 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "handwritten_annotation"
+    ],
+    "blocks": [
+      {
+        "type": "caption",
+        "bbox": [
+          81,
+          686,
+          219,
+          786
+        ],
+        "text": "<sc>Map</sc>\n<i>Explanatory of</i>\n<sc>the Route</sc>."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          15,
+          23,
+          982,
+          977
+        ],
+        "text": "Map Explanatory of the Route through Southern India (Mysore, Malabar, Canara, Coimbatore, and adjacent territories), showing territorial divisions ceded to the Nizam, the Marathas, the East India Company, and granted to the Raja of Mysore, with handwritten ink legend and notes."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          431,
+          987,
+          568,
+          999
+        ],
+        "text": "<i>Pub.<sup>d</sup> June 17, 1806, by Cadell & Davies, Strand.</i>"
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          923,
+          984,
+          968,
+          995
+        ],
+        "text": "Neele sculp. 352, Strand"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9895,
+    "cached_input_tokens": 0,
+    "output_tokens": 346,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00871875,
+    "latency_ms": 8217,
+    "timestamp": "2026-11-13T03:07:11.936620+00:00",
+    "response_hash": "e07f9a78c366a48c33faf20e7ccf665eeffcd6a394338d35e82e6ab3d6f961fc",
+    "exam_copied_from": "exam-v1/exam-g38-flash/page_0052"
+  }
+}

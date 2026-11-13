@@ -1,0 +1,67 @@
+{
+  "wire": {
+    "printed_folio": "96",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          380,
+          42,
+          610,
+          58
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          85,
+          42,
+          115,
+          58
+        ],
+        "text": "96"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          70,
+          910,
+          280
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] Gadādhara temple inscription of Govindapāladeva, it will be found that the characters\n[L02] of the inscription of Yakṣapala are more akin to those of Kṛṣṇa-Dvārika, Narasiṁha\n[L03] temple and Akṣayavaṭa than to the latter. In my humble opinion the characters\n[L04] belong to the middle of the 11th century A.D. The inscription was edited without\n[L05] a facsimile and could not be traced easily. Kielhorn had stated that it had been\n[L06] found at Satighat in Gayā, but I could not find any Satighat or any old inscrip-\n[L07] tion. The inscription was eventually found hidden behind a door inside a small\n[L08] temple, on the side of a paved tank, called the Śītālā temple, close to the river\n[L09] Phalgu, and just behind the Gaya Zilla School. Dr. Kielhorn’s edition is transcribed\n[L10] below, with the exception of the last word which he could not read from the rub-\n[L11] bings :—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          90,
+          280,
+          910,
+          890
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] 1. Om namaḥ Sūryāya ‖ Viaya-madhūtkara-pūrṇṇam Prāṇi-nikāy-āli viśva-śata\n[L02] patraṃ Aṣṭāśā-dala-ramyam prakāśayan-navatu vo bhānuḥ .\n[L03] 2. Tīrthaṃ phalgu-taṭ-ādi-tīrtha-ghaṭanā-vyājena sopāninī gaṇṭṇām paramasya\n[L04] dhauta-tamasām dhāmno Gayā rājate ¦ Śrī maty-aiva ya-\n[L05] 3. —yā mahīmaya-milac-citrasya jīv-ātmanā śilp-otkarṣam-amanyat-ātmani vidhiḥ\n[L06] kṛtvā trilokīm-api ‖ Asyāṃ vabhūva ripu-vṛndam-a-\n[L07] 4. —nindya-sauryaḥ kuruvan-vana-praṇayi pattra-niketanastham ¦ Śrī Śūdrakaḥ\n[L08] svayam-apujayad-indra-kalpo Gauḍeśvaro nṛpati-lakṣaa-puja-\n[L09] 5. —yāyaṃ ‖ Tasmād-adbuta-pauruṣāmvudhir-abhūt Śrī-Viśvarūpo nṛpaḥ kīrtti-\n[L10] śrī-matayaḥ svayamvaratayā bhejur-yam-ekaṃ patim A\n[L11] 6. —dyāpisphurad-ugra-vikrama-kathām-ākarnṇayad-yasya ca svāsambhūtim-arāti-\n[L12] cakram-asama-ttrāsāt-tadā ślāghate ‖ Laksmīm ripoh\n[L13] 7. sva-bhuja-vīrya-vasīkṛtāṃ yo bhogyām tathā vihitavān dvijapuṅgavānām Eṣām\n[L14] yathā yuvatayo dyutim-ādadhānā nā-\n[L15] 8. —kāṅganā iva virejur-ilātalepi ‖ Yasy-ojvalena yaśasā bhramatā samantāccakre\n[L16] ciram dhavalite vidiśām di-\n[L17] 9. —Śāñ-ca lokeṣv-abhiprathayitum mṛga-lāñchanah svammeṇāṅkam-ulvaṇa mahar-\n[L18] -nniśam-ādadhāti ‖ Yen-ādy-āpi cakāśati prati-di-\n[L19] 10. —saṃ devalayaḥ kāritā bhuyāṅso hima-dīdhiti-dyuti-muṣo mediny-alamkāri-\n[L20] ṇaḥ ¦ Murtyāyāmatayā himādri-śikhara-spa-\n[L21] 11. —rddh-occhritair-mūrddhabhiḥ kuruvanto viyati skhaladgativathaṃ prasthā\n[L22] nadusthaṃ raviṃ ‖ Dharmmasya hṛdya iva sūnur-ajātaśatrus-tasy-ātha-\n[L23] 12. dhairya-nilayo-jani Yakṣapālaḥ : Luptakratau Kaliyugasya vijṛmbhite yaḥ\n[L24] kāmān-bhṛśaṃ kratubhajaḥ kratubhiḥ pu-\n[L25] 13. -poṣa ‖ Pluṭo-nagatayā pareṣv-ayam-ayaṃ bhikṣā-bhujā-nirjjitaḥ sarvveṇ\n[L26] āpy-avalā-valoyaṃ-acirasthāyī mano-bhūr-a-\n[L27] 14. yaṃ ¦ Ity-anyo vidhinā manojña tanu-bhṛj-jetā dviṣām yo bhujādaṇḍ-aika\n[L28] pravalaḥ sthiro yudhi sadā mīnadhvajo nirmmi-\n[L29] 15. —taḥ ‖ Bhūbhāro rohana-bhūditara-taru-tulām-āśritaḥ kalpa-śākhī kimdhenuḥ\n[L30] kāmadhenuḥ kṣititala-parikhā kīrtti-\n[L31] 16. —pātraṃ payodhiḥ | Ity-āśann-ādi-dāṭrin-prati jagati giro gīyamānā narendre\n[L32] yasminn-abhyarthamānair-vvasubhir-avirataṃ tarppayaty-arthisā-"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16260,
+    "cached_input_tokens": 0,
+    "output_tokens": 1899,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0047712,
+    "latency_ms": 22862,
+    "timestamp": "2026-11-13T03:06:34.270293+00:00",
+    "response_hash": "4f89b6d97513de51374707ed9dd44fe3799ae2275e459f1e4006f4e048760684",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0004"
+  }
+}

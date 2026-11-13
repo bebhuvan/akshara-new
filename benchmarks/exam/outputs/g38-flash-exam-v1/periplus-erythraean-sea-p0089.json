@@ -1,0 +1,83 @@
+{
+  "wire": {
+    "printed_folio": "79",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          454,
+          50,
+          480,
+          64
+        ],
+        "text": "79"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          81,
+          75,
+          850,
+          150
+        ],
+        "text": "[L01] language, borrowed from the Greek with the metal itself; which, as\n[L02] stated by the Periplus in §§ 49 and 56, came to India from the west.\n[L03] See also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II,\n[L04] 206-230.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          81,
+          169,
+          850,
+          226
+        ],
+        "text": "[L01] 8. <b>Malao</b> is the modern Berbera, 10° 25′ N., 45° 5′ E. It is\n[L02] now the leading port of this coast, the capital of British Somaliland,\n[L03] and the center of the caravan trade to the interior. Glaser (<i>Skizze</i>,",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          78,
+          239,
+          847,
+          871
+        ],
+        "text": "Map of Berberah showing soundings in fathoms, Bunder Abbas, old fort and reservoir, English Agency site, remains of aqueduct, and coastal topography."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          251,
+          883,
+          670,
+          898
+        ],
+        "text": "From Burton: <i>First Footsteps in East Africa</i>."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9907,
+    "cached_input_tokens": 0,
+    "output_tokens": 538,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00944775,
+    "latency_ms": 11317,
+    "timestamp": "2026-11-13T03:06:05.012232+00:00",
+    "response_hash": "36cfc8bbeec1309bb80da5c36bcbedf3e4b69f651a1bf58e8d4c9a89f8d40e4e",
+    "exam_copied_from": "exam-v1/exam-g38-flash/page_0023"
+  }
+}

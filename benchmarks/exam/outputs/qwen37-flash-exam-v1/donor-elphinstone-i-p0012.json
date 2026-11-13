@@ -1,0 +1,12 @@
+{
+  "wire": {
+    "blocks": []
+  },
+  "provenance": {
+    "fail_closed": {
+      "stage": "fail_closed",
+      "reason": "schema_invalid: Schema invalid: page_extract_wire invalid at blocks.35.bbox.3: 1010 is greater than the maximum of 1000"
+    },
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0033"
+  }
+}

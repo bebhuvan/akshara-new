@@ -1,0 +1,325 @@
+{
+  "wire": {
+    "printed_folio": "109",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          376,
+          71,
+          621,
+          85
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          884,
+          71,
+          910,
+          85
+        ],
+        "text": "109"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          81,
+          98,
+          910,
+          173
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] name of Nālanda (?) as the place of copying.<sup>1</sup> So it may be assumed with a tolerable\n[L02] degree of certainty that Govindapāla ruled a portion, probably the eastern one, of\n[L03] Magadha. The records which mention this king contain some curious phrases and\n[L04] will be edited before we come to discuss the events of the king's reign:—"
+      },
+      {
+        "type": "heading",
+        "heading_level": 3,
+        "bbox": [
+          234,
+          191,
+          763,
+          205
+        ],
+        "text": "I. THE GAYA STONE INSCRIPTION OF GOVINDAPĀLA."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          81,
+          218,
+          910,
+          326
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] This record was found in the walls of a small shrine to the south of the main shrine\n[L02] of Gadādhara, just below the courtyard of the Viṣṇupad Temple at Gayā It has\n[L03] already been mentioned by Cunningham,<sup>2</sup> who reproduced it in a lithograph, and by\n[L04] Kielhorn.<sup>3</sup> It is incised on the back-slab of an image of a female deity with four\n[L05] hands and consists of fifteen horizontal and one vertical lines. A <i>lingam</i> is to be\n[L06] found at the top of the record, which runs as follows :—"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          333,
+          910,
+          351
+        ],
+        "text": "1. <i>Oṃ<sup>†</sup> oṃ svasti namo bhagavate Vāsudevaya . Vrahmaṇo dvitīya parārdhe |</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          352,
+          910,
+          368
+        ],
+        "text": "2. <i>Vārāha-kalpe vaivaśvata manvantare Aṣṭāviṁśatime yuge kalau pūrvvasaṁ-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          370,
+          910,
+          388
+        ],
+        "text": "3. <i>-ndhyāyāṁ saṁvat 1232 Vikāri saṁmvatsare Śrī Govindapāla-de-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          391,
+          910,
+          407
+        ],
+        "text": "4. <i>-va-gatarājye caturddaśa saṁmvatsare Gayāyām || Vaśiṣṭha-gotro-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          410,
+          910,
+          426
+        ],
+        "text": "5. <i>-ti-guṇo dvivedaḥ Śrī Daḷaṇo [s] sūta-sūtaiṁ mahāntaṁ | Vidyādharaṁ gu</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          429,
+          910,
+          447
+        ],
+        "text": "6. <i>gulinaṁ Gadābhṛṇ-maṇe anākīri dhanā dvijānām || bhokṣātham-avdaṁ pra-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          449,
+          910,
+          465
+        ],
+        "text": "7. <i>ti-ṣoḍaś-aiva kārṣāpaṇī vṛddhita-eva ladhvāḥ Mūlañ-ca | pañcāsad-i</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          468,
+          910,
+          484
+        ],
+        "text": "8. <i>-h-āsti sākṣī Padm-abhidhāno-tha ca Viśvarūpa || Nṛsiṁha Śrī-dharodeva</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          487,
+          910,
+          521
+        ],
+        "text": "9. <i>Dharo Śrī (?) daṇḍa (?) nī(ya)kau | Viṣṇu-seva-karau c-aite tapovana-nivāsinah || Rāghavah</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          521,
+          910,
+          556
+        ],
+        "text": "10. <i>Śrīkaro s Sūko Dāmodarakaḥ Hīdharau Bhikhodeva nidhirddharmmī c-aite pāla-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          558,
+          910,
+          593
+        ],
+        "text": "11. <i>-na-kāriṇaḥ | A-candrārkam-imam dharmmaṁ pālayiṣyanti ye sukhaṁ | pratyavdaṁ te-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          595,
+          910,
+          630
+        ],
+        "text": "12. <i>-śvamedhasya phalaṁ prāpsanti mānavāḥ || Āśvine śukla-pañcamyāṁ bhojyaṁ yo</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          633,
+          910,
+          649
+        ],
+        "text": "13. <i>vārayed-idam | Labhate sāva-saṁtigdhaṁ mahāpātaka-pañcakaṁ | praśasti-</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          652,
+          910,
+          668
+        ],
+        "text": "14. <i>-r-iyaṁ kṛtā Śrī-Yuktendreṇa likhitā c-eyam Kājasīyi-Jaya-kumārābhyām ||</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          147,
+          671,
+          910,
+          706
+        ],
+        "text": "15. <i>Oṃ<sup>5</sup> Someśvaro-tra sākṣasti Padmanābho Gayādvija Devarūpasya purato dattā c-aite Kapārdakā |.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          81,
+          718,
+          910,
+          754
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The only peculiarity noticeable in this inscription is the use of the word <i>gate</i>. The\n[L02] words giving the regnal year may be taken—"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          122,
+          760,
+          910,
+          796
+        ],
+        "text": "(1) to mean that the <i>Vikāri Samvatsara</i> and v.s. 1232 fell in the 15th regnal year, i.e. when the 14th was expired;"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          122,
+          799,
+          910,
+          835
+        ],
+        "text": "(2) to mean that Govindapāla himself was dead, but this was the 14th year from the date of his consecration;"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          81,
+          854,
+          910,
+          884
+        ],
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>1</sup> R. L. Mitra, <i>Aṣṭasāhasrikā Prajñāpāramitā</i> (Bib. Ind.), p. xxii Note: but see also the Catalogue of the Hodgson MSS. in the Royal Asiatic Society's Collection—J.R.A.S. (N.S.), Vol. VIII, p. 3."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          114,
+          888,
+          658,
+          898
+        ],
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>2</sup> Cunningham's Arch. Survey Report, Vol. III, p. 125, pl. XXXVIII, No. 18."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          114,
+          904,
+          401,
+          916
+        ],
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>3</sup> Epi. Ind., Vol. V, App. p. 24, No. 166."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          114,
+          919,
+          300,
+          931
+        ],
+        "note_label": "†",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>†</sup> Expressed by a symbol."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          494,
+          919,
+          596,
+          931
+        ],
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>5</sup> On right side."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16260,
+    "cached_input_tokens": 0,
+    "output_tokens": 2911,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00396977,
+    "latency_ms": 32264,
+    "timestamp": "2026-11-13T03:14:37.798596+00:00",
+    "response_hash": "b8d9b54cd26bc54c3d38db9d18b44185e441ceafb9e307259261feedcdb93da0",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0008"
+  }
+}

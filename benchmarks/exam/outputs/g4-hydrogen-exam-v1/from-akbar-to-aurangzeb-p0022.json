@@ -1,0 +1,59 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          42,
+          24,
+          932,
+          928
+        ],
+        "text": "Map of India, 1600–1660, showing provinces, kingdoms, rivers, and major cities from Kabul and Kashmir to Ceylon, with a scale of English Miles."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          926,
+          31,
+          936,
+          126
+        ],
+        "text": "Emery Walker Ltd. sc."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          941,
+          31,
+          956,
+          114
+        ],
+        "text": "<i>To face page 1.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11154,
+    "cached_input_tokens": 0,
+    "output_tokens": 249,
+    "thoughts_tokens": 496,
+    "cost_estimate_usd": 0.0223185,
+    "latency_ms": 10251,
+    "timestamp": "2026-11-13T03:10:36.096530+00:00",
+    "response_hash": "4bb07f092f2cb13c25e44abfb020efdc003b6d5268277aab197ee114b886fe07",
+    "exam_copied_from": "exam-v1/exam-g4-hydrogen/page_0022"
+  }
+}

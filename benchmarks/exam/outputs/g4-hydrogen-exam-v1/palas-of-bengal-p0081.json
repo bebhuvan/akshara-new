@@ -1,0 +1,147 @@
+{
+  "wire": {
+    "printed_folio": "111",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          392,
+          69,
+          632,
+          85
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          898,
+          72,
+          926,
+          85
+        ],
+        "text": "111"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          163,
+          96,
+          920,
+          173
+        ],
+        "text": "[L01] 2. <i>-nalinī-suhaṁsaḥ</i> || <i>Guhy-āvalī-vivṛtiḥ</i> || <i>Vivṛtiḥ paṇḍita-sthavira-Śrī-Ghanade-</i>\n[L02] <i>vasya</i> ||\n[L03] 3. <i>Govindapāladevānāṁ saṁ 37 Śrāmaṇa dine 11 likhitam-idaṁ pustakaṁ kā</i>\n[L04] <i>Śrī-Gayākareṇ-eti</i> ||",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          178,
+          919,
+          213
+        ],
+        "text": "[L01] (5) Colophone of a MS. of the <i>Pañcākāra</i> in the collection of the University of\n[L02] Cambridge:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          161,
+          218,
+          919,
+          491
+        ],
+        "text": "[L01] 1. <i>Hemante Ratnasambhavaḥ</i> | <i>Vasante Amitābhaḥ</i> | <i>Grīṣme Amogha-siddhiḥ</i> |\n[L02] <i>Śiśire Vajrasattvaḥ</i> | <i>Dharmma-dhātu Vajrasatvaḥ dvāre Vajrasa-</i>\n[L03] 2. <i>-tvaḥ</i> | <i>Sarvva-trailokyam-ekākāra-vajrasatvaḥ praśasyate</i> | <i>pañcakār-ātmakam</i>\n[L04] <i>sarvvaṁ trailokyaṁ sacarācaraṁ</i> | <i>yady-api rājyaṁ nirvvika-</i>\n[L05] 3. <i>-lpamayaṁ dṛśyate</i> | <i>Jagat pañcaskandha-svabhāvena pañca-Vuddhāḥ pra-</i>\n[L06] <i>kīrttitāḥ</i> | <i>Pañcāvaraṇa-nirmmuktā Vuddhāḥ syuḥ pañca-</i>\n[L07] 4. <i>Kaulikāḥ</i> | <i>Kāni pañc-āvaraṇāni jñeyāni kleśas-tathā janma-karmma-saṁjñ-</i>\n[L08] <i>ānaṁ-ajñānañ-ca tath-aiva-ca</i> | <i>pañcāvaraṇāni</i>\n[L09] 5. <i>c-aitāni kathitāni tathāgataiḥ</i> | <i>Evaṁ vimṛṣyamāṇo bhāvayet satataṁ prāp-</i>\n[L10] <i>ṇotyagrajāṁ vodhim</i> | <i>Samyak-sambuddha-bhāṣitaḥ pañcākā-</i>\n[L11] 6. <i>-raḥ samāptaḥ</i> || <i>Parameśvar-ety-ādi rājāvalī pūrvvavat</i> | <i>Śrīmad-Govinda-pāla-</i>\n[L12] <i>devānāṁ vinaṣṭa-rājye aṣṭa-triṁśat-saṁvatsare s</i>\n[L13] 7. <i>bhilikhyamāne</i> | <i>Jyaiṣṭha-Kṛṣṇ-āṣṭmyāṁ tithau Yatra saṁ 38 Jyaiṣṭhadine 8</i>\n[L14] <i>likhitam-idaṁ pustakaṁ Kā Śrī-Gayākareṇ-eti</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          492,
+          916,
+          528
+        ],
+        "text": "[L01] (6) Colophone of a MS. of the <i>Yoga-ratna-mālā</i> by Kāhṇa or <i>Kṛṣṇācārya</i> in the\n[L02] collection of the University of Cambridge<sup>1</sup>:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          157,
+          533,
+          916,
+          725
+        ],
+        "text": "[L01] 1. <i>-de</i> | <i>Mahāsūkṣma-savāg-gocaratvāt</i> | <i>Vajrastathāgatāḥ</i> | <i>Teṣāṁ maṇḍaṁ sāraṁ.</i> |\n[L02] <i>Nabho-ghanam-anābhāṣatvāt</i> | <i>Virajaskaṁ kleśakṣayāt Mokṣadaṁ</i>\n[L03] 2. <i>Saṁsārātikrāntavāt</i> | <i>Pitā te tvam-as-īti</i> | <i>Tath-aiva praty-ātma-vedytvāt</i> |\n[L04] <i>Vajrapadmayor-adhiṣṭhānaṁ yen-ādhiṣṭhyate</i> | <i>Yogaratnasya mālā</i>\n[L05] 3. <i>-yāṁ kṛtvā Hevajra-pañjikāṁ</i> | <i>yat-puṇyam-ācitaṁ tena nikleśaḥ syād-akhilo</i>\n[L06] <i>janaḥ</i> || <i>Śrī-Hevajrapañjikā Yogaratnamālā sa-</i>\n[L07] 4. <i>-māptā</i> || <i>Kṛtir-iyaṁ Paṇḍit-ācārya Śrī-Kahṇa-pādānāṁ-iti</i> | <i>Parameśvar-</i>\n[L08] <i>ety-ādi rājāvalī pūrvvavat</i> | <i>Śrīma-</i>\n[L09] 5. <i>-dgovindapāladevānāṁ saṁ 39 bhādradine 14 likhitam-idaṁ pustakaṁ kā</i>\n[L10] <i>Śrī Gayākareṇa</i> ||",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          81,
+          730,
+          914,
+          882
+        ],
+        "text": "[L01] (7) A MS. of the <i>Aṣṭasāhasrikā Prajñāpāramitā</i> examined by Mahāmahopādhyāya\n[L02] Hara Prasāda Śāstrī in 1893. ‘‘The work is on palm-leaves pressed between two\n[L03] wooden boards, with sticks inserted through holes in place of strings. One of the\n[L04] boards is besmeared with sandal paste, which has accumulated there for ages. The\n[L05] MS. was evidently an object of worship, and as Prajñāpāramitā is also called Rakshā-\n[L06] Bhagavatī, it appears to have been regarded as a charm for protection against evils.\n[L07] The MS. was copied in the 38th year of Govindapāla, who is styled Gauṛeśvara, i.e.\n[L08] the year 1198 <sc>A.D.</sc><sup>2</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          168,
+          902,
+          825,
+          916
+        ],
+        "text": "[L01] <sup>1</sup> Bendall's Catalogue of Buddhist Sanskrit MSS. in the University Library, Cambridge, p 190.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          167,
+          920,
+          381,
+          934
+        ],
+        "text": "[L01] <sup>2</sup> J.A.S.B., 1893, Pt. I, p. 253.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11144,
+    "cached_input_tokens": 0,
+    "output_tokens": 2330,
+    "thoughts_tokens": 1960,
+    "cost_estimate_usd": 0.048891,
+    "latency_ms": 20435,
+    "timestamp": "2026-11-13T03:10:03.222919+00:00",
+    "response_hash": "c8b062b2cabd177669f49d0452d31ed757c4314910f20c8691d2e35f3be61a1a",
+    "exam_copied_from": "exam-v1/exam-g4-hydrogen/page_0006"
+  }
+}

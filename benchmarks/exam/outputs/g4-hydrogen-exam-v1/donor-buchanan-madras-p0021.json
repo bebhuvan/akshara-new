@@ -1,0 +1,59 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          11,
+          14,
+          987,
+          977
+        ],
+        "text": "Hand-colored engraved map titled \"Map Explanatory of THE ROUTE.\", depicting Mysore, Canara, Malabar, North and South Coimbatore, and surrounding territories in South India, with rivers, towns, boundaries, legend, and scale bars."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          440,
+          985,
+          576,
+          997
+        ],
+        "text": "Pub.<sup>d</sup> June 15. 1806 by Cadell &amp; Davies, Strand."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          931,
+          981,
+          993,
+          992
+        ],
+        "text": "Neele sculp. Strand."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11145,
+    "cached_input_tokens": 0,
+    "output_tokens": 271,
+    "thoughts_tokens": 356,
+    "cost_estimate_usd": 0.02142,
+    "latency_ms": 8971,
+    "timestamp": "2026-11-13T03:11:44.285651+00:00",
+    "response_hash": "ac3dbecccb09acaacede85a15297d680267fc8092ec954a1a85d014deac8120b",
+    "exam_copied_from": "exam-v1/exam-g4-hydrogen/page_0052"
+  }
+}

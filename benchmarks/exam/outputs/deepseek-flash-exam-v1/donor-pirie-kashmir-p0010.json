@@ -1,0 +1,45 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "illegible_region"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          150,
+          120,
+          865,
+          835
+        ],
+        "text": "Color plate depicting a pale central figure before a brown crenellated wall, with dark foliage at the right."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          960,
+          95,
+          995,
+          220
+        ],
+        "text": "<unclear>CAMEL AND RIDER.</unclear>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9538,
+    "cached_input_tokens": 8320,
+    "output_tokens": 108,
+    "thoughts_tokens": 14119,
+    "cost_estimate_usd": 0.01748772,
+    "latency_ms": 113105,
+    "timestamp": "2026-11-13T03:20:12.933746+00:00",
+    "response_hash": "2d0460cd6ff2b40587a7ae29a3be16e9bdc0cb453e96cfaf08979452d503336d",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash-rest/page_0051"
+  }
+}

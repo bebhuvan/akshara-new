@@ -1,0 +1,12 @@
+{
+  "wire": {
+    "blocks": []
+  },
+  "provenance": {
+    "fail_closed": {
+      "stage": "fail_closed",
+      "reason": "unknown: qwen_cloud HTTP 400: {\"error\":{\"message\":\"<400> InternalError.Algo.InvalidParameter: Model output became abnormal while generating a JSON response for response_format. The generation was aborted because the partial output may be incomplete or invalid JSON. Please retry the request or adjust your prompt or JSON schema.\","
+    },
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0049"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "wire": {
+    "printed_folio": "117",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          350,
+          45,
+          600,
+          80
+        ],
+        "text": "<i>CHAPTER LX.</i>",
+        "heading_level": 1
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          780,
+          45,
+          820,
+          80
+        ],
+        "text": "117"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          85,
+          820,
+          190
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] and there will be much hunger and killing.” If in\n[L02] this passage the translator has not made a blunder,\n[L03] we can only say that this description applies to each\n[L04] <i>parvan</i> preceding such a one in which there occurs an\n[L05] eclipse."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          825,
+          385,
+          905,
+          420
+        ],
+        "text": "Chap. iii.\nv. 6."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          195,
+          820,
+          445
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Stranger still is the following remark of his (V. 24):\n[L02] “If an eclipse occurs earlier than has been calculated,\n[L03] there is little rain and the sword is drawn. If it\n[L04] occurs later than has been calculated, there will be\n[L05] pestilence, and death, and destruction in the corn, the\n[L06] fruit, and flowers. (V. 25.) This is part of what I have\n[L07] found in the books of the ancients and transferred to\n[L08] this place. If a man properly knows how to calculate,\n[L09] it will not happen to him in his calculations that an\n[L10] eclipse falls too early or too late. If the sun is eclipsed\n[L11] and darkened outside a <i>parvan</i>, you must know that an\n[L12] angel called Tvashṭri has eclipsed him.”"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          825,
+          465,
+          930,
+          490
+        ],
+        "text": "Ibid. v. 4, 5."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          450,
+          820,
+          635
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Similar to this is what he says in another passage:\n[L02] “If the turning to the north takes place before the sun\n[L03] enters the sign Capricornus, the south and the west\n[L04] will be ruined. If the turning to the south takes place\n[L05] before the sun enters Cancer, the east and the north\n[L06] will be ruined. If the turning coincides with the sun’s\n[L07] entering the first degrees of these two signs, or takes\n[L08] place after it, happiness will be common to all four\n[L09] sides, and bliss in them will increase.”"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          640,
+          820,
+          720
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Such sentences, understood as they seem intended\n[L02] to be understood, sound like the ravings of a madman,\n[L03] but perhaps there is an esoteric meaning concealed\n[L04] behind them which we do not know."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          725,
+          820,
+          785
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] After this we must continue to speak of the <i>domini\n[L02] temporum</i>, for these two are of a cyclical nature, adding\n[L03] such materials as are related to them."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 14529,
+    "cached_input_tokens": 8704,
+    "output_tokens": 1132,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00285668,
+    "latency_ms": 14792,
+    "timestamp": "2026-11-13T03:15:17.135739+00:00",
+    "response_hash": "aeacdca33c6cce96a959d8250c8b7ea309b53d386ec6b3949c95daf93df323b1",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0039"
+  }
+}

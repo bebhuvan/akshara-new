@@ -44,7 +44,7 @@ from akshara.proofing import build_static_proofing_site, intake_community_propos
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
 from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
 from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
-from akshara.validation.exam_runner import run_exam_command
+from akshara.validation.exam_runner import import_exam_run, run_exam_command
 from akshara.validation.compiled_edition import validate_compiled_edition
 
 
@@ -253,6 +253,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_bench.add_argument("--exam", action="store_true", help="Score stored outputs against benchmarks/exam/")
     p_bench.add_argument("--candidate", default="gemini-3.8-flash", help="Folder under benchmarks/exam/outputs/")
     p_bench.add_argument("--check", action="store_true", help="Exit 1 if any class is worse than the baseline")
+    p_bench.add_argument(
+        "--import-run", default=None, help="Copy an exam-v1 run's outputs into the candidate folder first"
+    )
     p_bench.add_argument(
         "--write-baseline", action="store_true", help="Commit-worthy: make this scorecard the new baseline"
     )
@@ -576,6 +579,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "benchmark" and args.exam:
+        if args.import_run:
+            print(json.dumps(import_exam_run(repo, args.import_run, args.candidate)))
         return run_exam_command(repo, args.candidate, check=args.check, write_baseline=args.write_baseline)
 
     if args.command == "benchmark":

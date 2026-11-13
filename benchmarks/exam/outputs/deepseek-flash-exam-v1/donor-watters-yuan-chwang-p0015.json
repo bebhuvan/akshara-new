@@ -1,0 +1,184 @@
+{
+  "wire": {
+    "printed_folio": "XI",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          270,
+          30,
+          610,
+          44
+        ],
+        "text": "YÜAN CHWĀNG OR HIOUEN THSANG."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          860,
+          30,
+          895,
+          44
+        ],
+        "text": "XI"
+      },
+      {
+        "type": "heading",
+        "heading_level": 1,
+        "bbox": [
+          120,
+          138,
+          900,
+          168
+        ],
+        "text": "YÜAN CHWĀNG OR HIOUEN THSANG ?"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          198,
+          895,
+          250
+        ],
+        "text": "[L01] The name of the celebrated Chinese pilgrim and trans-\n[L02] lator is spelt in English in the following ways (among\n[L03] others):—"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          180,
+          264,
+          890,
+          282
+        ],
+        "text": "1. M. Stanislas Julien . . . . . . . Hiouen Thsang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          180,
+          283,
+          890,
+          300
+        ],
+        "text": "2. Mr. Mayers<sup>1</sup> . . . . . . . . Huan Chwang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          180,
+          301,
+          890,
+          318
+        ],
+        "text": "3. Mr. Wylie . . . . . . . . Yüen Chwäng."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          180,
+          319,
+          890,
+          336
+        ],
+        "text": "4. Mr. Beal . . . . . . . . Hiuen Tsiang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          180,
+          337,
+          890,
+          354
+        ],
+        "text": "5. Prof. Legge<sup>2</sup> . . . . . . . Hsüan Chwang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          180,
+          355,
+          890,
+          372
+        ],
+        "text": "6. Prof. Buniyu Nanjio<sup>3</sup> . . . . . . Hhüen Kwân."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          397,
+          895,
+          431
+        ],
+        "text": "[L01] Sir Thomas Wade has been kind enough to explain\n[L02] this diversity in the following note :—"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          120,
+          440,
+          895,
+          800
+        ],
+        "continues_to_next": true,
+        "text": "[L01] “The pilgrim’s family name was 陳, now pronounced\n[L02] ch’ên, but more anciently ch’in. His ‘style’ (official or\n[L03] honorary title) appears to have been both written\n[L04] 玄 1 and 元 2.\n[L05] 奘      奘\n[L06] In modern Pekinese these would read in my trans-\n[L07] literation (which is that here adopted by Dr. Legge)—\n[L08] 1 hsüan chuang.\n[L09] 2 yüan chuang.\n[L10] The French still write for these two characters—\n[L11] 1 hiouen thsang,\n[L12] 2 youan thsang,\n[L13] following the orthography of the Romish Missionaries,\n[L14] Premare and others, which was the one adapted to English\n[L15] usage by Dr. Morrison  I doubt, <i>pace</i> Dr. Edkins, that\n[L16] we are quite sure of the contemporary pronunciation, and\n[L17] should prefer, therefore, myself, to adhere to the French"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          170,
+          842,
+          460,
+          864
+        ],
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>1</sup> Readers Manual, p. 290."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          470,
+          842,
+          760,
+          864
+        ],
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>2</sup> Fa Hien, p. 83, etc."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          770,
+          842,
+          920,
+          864
+        ],
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>3</sup> Catalogue, p. 435."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9525,
+    "cached_input_tokens": 8320,
+    "output_tokens": 1195,
+    "thoughts_tokens": 12375,
+    "cost_estimate_usd": 0.01669542,
+    "latency_ms": 75198,
+    "timestamp": "2026-11-13T03:19:13.068728+00:00",
+    "response_hash": "5d4d0d9518e465b297cd322cb3fe0fb2e891a8bf2ea020fbd0fefab31be4d1a7",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash-rest/page_0048"
+  }
+}

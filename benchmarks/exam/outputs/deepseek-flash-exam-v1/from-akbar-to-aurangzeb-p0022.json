@@ -1,0 +1,73 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "caption",
+        "bbox": [
+          40,
+          125,
+          170,
+          372
+        ],
+        "text": "INDIA\n1600-1660"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          108,
+          96,
+          172,
+          302
+        ],
+        "text": "English Miles\n0  100  200  300  400  500"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          36,
+          36,
+          925,
+          920
+        ],
+        "text": "Map of India, 1600-1660, showing the Mughal territories and the Deccan sultanates of Golconda, Bijapur and Ahmadnagar, with the Portuguese, English and Dutch settlements and factories along the coasts, and the neighbouring regions of Kabul, Kandahar, Kashmir, Sind and Ceylon."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          892,
+          30,
+          918,
+          216
+        ],
+        "text": "Emery Walker Ltd. sc."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          920,
+          38,
+          943,
+          138
+        ],
+        "text": "To face page 1."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9565,
+    "cached_input_tokens": 8320,
+    "output_tokens": 307,
+    "thoughts_tokens": 7539,
+    "cost_estimate_usd": 0.00983862,
+    "latency_ms": 45545,
+    "timestamp": "2026-11-13T03:13:15.658993+00:00",
+    "response_hash": "02beb606915c272d6941f6639eceadd1c0f4f93bf2541d416ede2f9d3b318c27",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash/page_0022"
+  }
+}

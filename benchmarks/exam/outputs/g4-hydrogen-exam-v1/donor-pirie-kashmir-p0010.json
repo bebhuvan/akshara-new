@@ -1,0 +1,51 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "clipped_margin"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          88,
+          114,
+          891,
+          868
+        ],
+        "text": "Color illustration of an arched brick gateway with crenellations, surrounded by trees and foliage."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          985,
+          25,
+          1000,
+          305
+        ],
+        "text": "GATE OF CHINGIZ SERAI"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11165,
+    "cached_input_tokens": 0,
+    "output_tokens": 185,
+    "thoughts_tokens": 357,
+    "cost_estimate_usd": 0.0208125,
+    "latency_ms": 13301,
+    "timestamp": "2026-11-13T03:11:47.265271+00:00",
+    "response_hash": "3a414e121fab43b34da354c8b36c97906df12dce0e5c3cd49e43bc3459f006fb",
+    "exam_copied_from": "exam-v1/exam-g4-hydrogen/page_0051"
+  }
+}

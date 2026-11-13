@@ -1,0 +1,168 @@
+{
+  "wire": {
+    "printed_folio": "29",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          465,
+          55,
+          525,
+          80
+        ],
+        "text": "29"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          80,
+          105,
+          900,
+          205
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] see increase in your happiness ”. Immediately these words\n[L02] of the Miyán reminded me of the complaints of the inhabi-\n[L03] tants of Chakleh Kúrá,<sup>4</sup> and so involuntarily I wrote this\n[L04] letter to you. May you be happy."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          415,
+          215,
+          585,
+          225
+        ],
+        "text": "———"
+      },
+      {
+        "type": "heading",
+        "heading_level": 1,
+        "bbox": [
+          275,
+          235,
+          725,
+          265
+        ],
+        "text": "1704. LETTER XXIII.<sup>1</sup>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          270,
+          900,
+          415
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] Exalted son, the artillery and palace superintendent<sup>2</sup>\n[L02] has been appointed (by you) the police officer of Naváh<sup>3</sup> of\n[L03] Ahmedábád.<sup>4</sup> He appoints his vulture-like (i.e. bribe-receiv-\n[L04] ing) relatives and friends to ‘patelships’.<sup>5</sup> The complainants\n[L05] against the power of the above-mentioned superintendent\n[L06] do not get admittance into your court. Robbers and vaga-"
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          80,
+          425,
+          900,
+          435
+        ],
+        "text": "————————"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          82,
+          440,
+          900,
+          480
+        ],
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>3</sup> Aurangzebe seems to have approved of and acted according to the\n[L02] advice given by the Miyan."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          82,
+          480,
+          900,
+          510
+        ],
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>4</sup> Cf. Let. XIV."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          82,
+          510,
+          900,
+          725
+        ],
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>1</sup> This letter is a further evidence of Aurangzebe's sense of justice to-\n[L02] wards his subjects and his care for their welfare. “On another day of the\n[L03] week he (Aurangzebe) devotes two hours to hear in private the petitions of\n[L04] ten persons, selected from the lower orders, and presented to the king by a\n[L05] good and rich old man. Nor does he fail to attend the justice chamber,\n[L06] called ‘adalat khaneh’, on another day of the week, attended by the two\n[L07] principal cadis, or chief justices. It is evident, therefore, that barbarous as\n[L08] we are apt to consider the sovereigns of Asia, they are not always unmindful\n[L09] of the justice that is due to their subjects”. Bernier.\n[L10] “He (Aurangzebe) appears two or three times everyday in his court of\n[L11] audience with a pleasing countenance and mild look, to dispense justice to\n[L12] complainants who come in numbers without any hindrance, and as he listens\n[L13] them with great attention, they make their representations without any fear\n[L14] or hesitation, and obtain redress from his impartiality”. (Mir-At-i-Alam).\n[L15] Khafi Khan says that Aurangzebe was a very just king."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          82,
+          730,
+          900,
+          765
+        ],
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>2</sup> I.e. Aman Allah Beg. Cf. Let. XXXVII."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          82,
+          770,
+          900,
+          815
+        ],
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>3</sup> Possibly it might be Navanagar, a town in Kathiawar, annexed to\n[L02] Gujarat by Kútbúdín, viceroy of Gujarat, and named Islamabad, 1664."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          82,
+          818,
+          900,
+          948
+        ],
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <sup>4</sup> A district and large town in Gujarat. This city stands on the\n[L02] Sabarmati and was founded in 1410 by Ahmed Shah I of Gujarat. It was the\n[L03] capital of the Mohemadan kings of Gujarat. Afterwards it became the seat\n[L04] of the Mogul governors of Gujarat. Now it is a centre of many industries,\n[L05] esp., cotton."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9510,
+    "cached_input_tokens": 8320,
+    "output_tokens": 1189,
+    "thoughts_tokens": 13767,
+    "cost_estimate_usd": 0.01835412,
+    "latency_ms": 76261,
+    "timestamp": "2026-11-13T03:19:06.256957+00:00",
+    "response_hash": "458ca6222ce8a773dad9c2f6f63e07f98caacc85558f246657f1a909ad6b592e",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash-rest/page_0047"
+  }
+}

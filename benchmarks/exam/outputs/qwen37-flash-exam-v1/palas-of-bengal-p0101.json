@@ -1,0 +1,133 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          18,
+          65,
+          52,
+          930
+        ],
+        "text": "Memoirs As. Soc. Beng., Vol. V"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          28,
+          65,
+          48,
+          170
+        ],
+        "text": "PLATE XXX."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          100,
+          70,
+          200,
+          950
+        ],
+        "text": "Long vertical rubbing of an inscription on a stone fragment, heavily damaged with significant portions missing along the edges."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          205,
+          240,
+          235,
+          930
+        ],
+        "text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          235,
+          320,
+          330,
+          670
+        ],
+        "text": "Small rectangular rubbing of an inscription fragment, appearing broken or damaged in the center."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          345,
+          280,
+          375,
+          670
+        ],
+        "text": "Indian Museum image inscription of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          390,
+          270,
+          790,
+          720
+        ],
+        "text": "Large rectangular rubbing of 'The Manda Inscription', showing multiple horizontal lines of dense script (Bengali/Oriya style) on a dark background."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          800,
+          385,
+          825,
+          720
+        ],
+        "text": "The Manda Inscription of Gopāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          840,
+          120,
+          950,
+          300
+        ],
+        "text": "Upper section of a vertical inscription rubbing, partially damaged and faded."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          840,
+          340,
+          950,
+          900
+        ],
+        "text": "Lower, longer section of a vertical inscription rubbing, containing distinct rows of script characters."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          960,
+          320,
+          985,
+          900
+        ],
+        "text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16261,
+    "cached_input_tokens": 5760,
+    "output_tokens": 726,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.003833,
+    "latency_ms": 9893,
+    "timestamp": "2026-11-13T03:07:07.374852+00:00",
+    "response_hash": "ad8b05aea78fac2b47c93a2becd12d5e7b89d44e847d2c5d3bafac471596b958",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0026"
+  }
+}

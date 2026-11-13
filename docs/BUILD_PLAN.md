@@ -38,7 +38,7 @@ Instead of 246 scattered modules and 127 standalone scripts, `akshara_new` organ
 
 ---
 
-## 3. Standard Solo-Operator Workflow (All 19 CLI Subcommands)
+## 3. Standard Solo-Operator Workflow (CLI Subcommands)
 
 ```bash
 # Step 1: Register book in a thematic collection (with Internet Archive ID for JP2 ingest & zero-storage scan streaming)
@@ -86,21 +86,44 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
 
 ---
 
-## 4. Current Project Status & Next-Session Handoff (`2026-11-12`)
+## 4. Current Status (2026-11-13): what the exam says is weakest, and what to fix next
 
-### Completed & Verified (`67 passed` in `pytest -q`, `validate-edition --all --strict-shelf` `valid: true`, `akshara doctor` `"ok": true`)
-- **Clean-Slate 5-Plane Compiler (`src/akshara/`, 41 modules, 19 CLI subcommands, 5 Python dependencies)**:
-  - `collections/`, `books/`, `sources/`, `workspace/` (`runs/`, `experiments/`, `builds/previews/`), and `library/` cleanly segregated; `--kind experiment`, `--model <provider/model>`, `verify-hotspots`, and partial-page runs never overwrite canonical `library/` or mutate completed `evidence/`.
-  - **Zero-Decision Resolution, Multi-Shard Batch & Concurrency Hardening**: `akshara fetch-archive <book_id>` builds verified `.originals.pdf` from `_jp2.zip` + `scandata`; `pdf_ingest.py` renders `1:1` native camera pixels (`2200–3600 px` portrait / `4000 px` landscape, immutable `.oriented.png` for sideways transpositions); `gemini.py` streams `<= 450 MiB` JSONL shards with 48h cache TTL + Files API cleanup, `cost_ledger.jsonl` crash recovery, and `run.lock` / `.portal.lock` flock safety.
-- **Generalizable Archival Typography, Apparatus, Marginalia & Multi-Format Compiler**:
-  - Presentation ligatures (`U+FB00..U+FB06`) decompose and VLM multi-byte UTF-8 percent-escapes decode inside `nfc_text()` while keeping lexical `æ`, `œ`, `ſ`, and IAST/Hunterian diacritics 100% diplomatic; witness-excluded corpus dehyphenation joins soft wraps across `body`, `blockquote`, `footnote`, `list_item`, `caption`, `epigraph`, `index_entry`, and `toc_entry` while preserving genuine English, Perso-Arabic clitic, and fiscal/material compounds.
-  - Semantic `epigraph`, grouped `list_item`, and `#page-N`-linked `index_entry` nodes, plus vertical-containment shoulder/margin anchoring (`_margin_vertical_distance`) with `locus` (`[p. 42a]`, `fol. 14b`, `A.D. 1030`) vs `gloss` styling for complex Orientalist layouts (e.g. Sachau's *Alberuni's India*).
-- **Two-Layer Publishing Architecture Across All `11/11` Library Editions (`2,454` Pages, `296` Tables, `12,794` Tidy Observations)**:
-  - Every volume exports **Web HTML**, **Hugo**, **EPUB 3** (progressive JPEG + `cover.png`), **Archival PDF**, **Scholarly Markdown**, **TEI P5 XML** (`tei/<book_id>.tei.xml`), **2D Rectangular Diplomatic & Two-Up Unpivoted Tidy CSV/JSON Datasets** (`datapackage.json`), and a **Zero-Storage Static Proofing Studio**, all gated by `validate_compiled_edition`.
-  - **Portfolio as of 2026-11-13** (see [`CATALOG_STATUS.md`](../CATALOG_STATUS.md) and `DECISIONS.md` D4): `6` `machine_checked` (no open validator hotspots; between 2 and 26 pages each had flagged passages re-read by a second machine pass; no pages checked by a person), `7` `community`, `0` `source_certified`. The earlier "Scan-Audited 100%" claims rested on bulk stamps with no evidence and were withdrawn.
+Measured on the fixed 54-page exam (`benchmarks/exam/`, `akshara benchmark --exam`), primary read only,
+answer keys checked by AI against the scans (not yet by a person). Error rates, lower is better.
 
-### Queued Next-Session Priorities
-1. **Ingest & Extract Next Priority Volume (Curated via `akshara_radar` or Marginalia-Heavy Orientalist Classics like Sachau's *Alberuni's India*)**:
-   - Register via `akshara init-book`, fetch clean `_jp2.zip` via `akshara fetch-archive`, validate an 8–12 page `--kind experiment` canary, and run full `--kind canonical --batch` extraction.
-2. **Surgical 450-DPI Hotspot Pass on Remaining `Community` Volumes (`palas-of-bengal` 126 pp. & `musalmans-and-money-lenders` 216 pp.)**:
-   - Run `akshara verify-hotspots` to resolve remaining footnote/table hotspots toward `machine_checked` (no open hotspots), while open Proofing Studios gather independent `P1 -> P2` human sign-offs toward `source_certified`.
+**Model comparison** (54 pages each; cost of one live read of all 54 pages):
+
+| Reader | Cost | Pages read | Wrong diacritics | Diacritic words altered | Notes |
+|---|---|---|---|---|---|
+| gemini-4-hydrogen | $2.42 | 54 | 3% | 3.4% | Best reader overall |
+| gemini-3.8-flash | $0.88 | 54 | 5% | 6.0% | Slightly better on tables and plates |
+| qwen3.7-flash | $0.22 | 44 | 15-19% | ~20% | Folds ṁ to m, adds marks |
+| qwen3.8-flash | $0.15 | 34 | 13-50% | ~20% | Many empty/invalid replies |
+| deepseek-flash | $0.86 | 33 | 46-84% | 25% | Modernizes: `bar-ámad-navisán` -> `bar-āmad-navīsān`; often truncates |
+
+"Wrong diacritics" counts pages a reader failed on as total misses; "diacritic words altered" counts
+only the words a reader returned, so it isolates folding and modernizing.
+
+**Weakest, in order** (best Gemini figures):
+1. Statistical tables: 25-28% of cells wrong, 8-9% of characters. Some of this is contested answer-key
+   convention (hyphen vs en dash in ranges, ditto marks), which needs a person to settle.
+2. "Continues on the next page" flags: wrong about as often as they are right (Hydrogen worse than Flash).
+3. Block types on Indic/Arabic pages: 24-30% wrong (colophon lines and side-heads typed as body).
+4. Diacritics: 3% (Hydrogen) to 5% (Flash) of marked letters wrong, mostly Sanskrit anusvāra (ṁ vs ṃ vs m)
+   and acute vs macron in 19th-century spellings.
+5. Italics/small caps: 12-20% of styled words wrong.
+6. Plates and maps: about 10% of caption/legend characters (partly unreadable small map text).
+Footnote callout-to-note linking: no errors with either Gemini.
+
+**Fix next, in order:**
+1. Decide the primary reader: Hydrogen cuts diacritic errors by about 40% at about 2.7x Flash's cost
+   (about $0.045 vs $0.016 per page live; Batch halves both). This is Bhuvanesh's call.
+2. Have a person settle the three lowest-confidence answer keys (Dutt p. 314 digits, Buchanan map p. 21,
+   Elliot V Persian p. 305) and the table conventions, then promote checked pages to `human_verified`.
+3. Re-run the exam with the full pipeline (table double-check, Argon adjudicator, continuation arbiter)
+   to measure whether those stages actually fix items 1-3, before paying for them on whole books.
+4. Stop trusting model continuation flags; let the compiler/arbiter decide and score it on the exam.
+5. Use Flash as a cross-reader on Hydrogen output only to flag spots for a look at the scan
+   (26% of its flags are real errors; it catches 44% of Hydrogen's word errors). Never use DeepSeek or
+   Qwen text; their flags are about 90% noise.
+6. Split the six source files over 1,000 lines (`akshara size-budget`), then turn on `--fail`.

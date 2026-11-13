@@ -1,0 +1,89 @@
+{
+  "wire": {
+    "printed_folio": "79",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          453,
+          46,
+          484,
+          58
+        ],
+        "text": "79"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          75,
+          920,
+          110
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] language, borrowed from the Greek with the metal itself; which, as\n[L02] stated by the Periplus in §§ 49 and 56, came to India from the west."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          113,
+          914,
+          147
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] See also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II,\n[L02] 206-230."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          184,
+          925,
+          248
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] 8. <b>Malao</b> is the modern Berbera, 10° 25′ N., 45° 5′ E. It is\n[L02] now the leading port of this coast, the capital of British Somaliland,\n[L03] and the center of the caravan trade to the interior. Glaser (<i>Skizze</i>,"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          81,
+          249,
+          843,
+          866
+        ],
+        "text": "Map titled BERBERAH (Soundings in fathoms), showing the coast, soundings, springs, wells, and routes."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          253,
+          881,
+          655,
+          897
+        ],
+        "text": "From Burton: <i>First Footsteps in East Africa</i>."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9550,
+    "cached_input_tokens": 8320,
+    "output_tokens": 397,
+    "thoughts_tokens": 10572,
+    "cost_estimate_usd": 0.01358172,
+    "latency_ms": 61630,
+    "timestamp": "2026-11-13T03:13:39.828274+00:00",
+    "response_hash": "737f83c48e89ddda3c40af231bc2dc6b63babde62a2d8de2136857463042165b",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash/page_0023"
+  }
+}

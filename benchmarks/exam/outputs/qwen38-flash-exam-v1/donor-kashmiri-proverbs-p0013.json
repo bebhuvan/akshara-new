@@ -1,0 +1,305 @@
+{
+  "wire": {
+    "printed_folio": "1",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          215,
+          224,
+          778,
+          263
+        ],
+        "text": "KASHMIRI PROVERBS.",
+        "heading_level": 1
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          340,
+          290,
+          640,
+          300
+        ],
+        "text": ""
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          488,
+          326,
+          518,
+          348
+        ],
+        "text": "A",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          363,
+          425,
+          384
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Ab tih toth bab tih toth.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          386,
+          550,
+          406
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <b>I love myself and I love my father.</b>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          406,
+          880,
+          452
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The reply of a very covetous man to a friend, when that friend\n[L02] said that he would give him only one out of the two things which\n[L03] he coveted."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          135,
+          452,
+          400,
+          472
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] A grasping disposition."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          478,
+          330,
+          498
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Ábah tali shrák.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          500,
+          400,
+          520
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <b>A knife in the water.</b>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          135,
+          520,
+          400,
+          540
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] A traitor in the camp."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          536,
+          880,
+          572
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Áb is the word generally used by Mahommedans in the valley.\n[L02] The Hindús invariably say páni or poní."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          578,
+          345,
+          598
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Ábas andar krand.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          598,
+          450,
+          618
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <b>A big basket in the water.</b>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          618,
+          880,
+          718
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] A man, who <i>ex officio</i> is a person of some position and influence,\n[L02] is like a krand in the water. So long as he retains his employment,\n[L03] he retains his authority, but as soon as he is dismissed, he loses\n[L04] that authority and honour. The basket as long as it floats in the\n[L05] stream is filled with water, but immediately you take it out of the\n[L06] stream it is emptied."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          722,
+          535,
+          742
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Achh káni ján tah wat káni nah.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          742,
+          825,
+          762
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <b>Better that the eye be blind than that the way be blind.</b>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          135,
+          762,
+          635,
+          782
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] He that goes a-borrowing goes a-sorrowing."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          792,
+          560,
+          812
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Achh watshah tah gáshah ratshah.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          812,
+          650,
+          832
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <b>May your eyes be opened but see nothing.</b>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          135,
+          832,
+          360,
+          852
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] A Kashmíri curse."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          858,
+          450,
+          878
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Achhin ungujeh thuknih.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          105,
+          878,
+          565,
+          898
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <b>To strike the eyes with the fingers.</b>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          135,
+          898,
+          375,
+          918
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] To tease, to bother."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          185,
+          924,
+          205,
+          944
+        ],
+        "text": "1"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 11469,
+    "cached_input_tokens": 8704,
+    "output_tokens": 2020,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00278444,
+    "latency_ms": 21835,
+    "timestamp": "2026-11-13T03:15:15.048832+00:00",
+    "response_hash": "9272ce2af580f6951223a0726d5c035a10fd84e14e305067990e0e98c6196541",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0032"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "sideways_table"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          56,
+          728,
+          1000,
+          748
+        ],
+        "text": "Memoirs As. Soc. Beng., Vol. V"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          30,
+          38,
+          98,
+          728
+        ],
+        "text": "PLATE XXX."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          198,
+          250,
+          220,
+          762
+        ],
+        "text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          108,
+          72,
+          198,
+          942
+        ],
+        "text": "Inscription in Sanskrit script."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          245,
+          325,
+          330,
+          662
+        ],
+        "text": "Fragmentary inscription in Sanskrit script."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          345,
+          288,
+          368,
+          725
+        ],
+        "text": "Indian Museum image inscription of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          392,
+          272,
+          790,
+          718
+        ],
+        "text": "Large rectangular stone slab with multiple lines of inscription in Sanskrit script."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          800,
+          388,
+          822,
+          628
+        ],
+        "text": "The Manda Inscription of Gopāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          835,
+          122,
+          950,
+          888
+        ],
+        "text": "Two fragments of an inscription in Sanskrit script."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          965,
+          318,
+          988,
+          698
+        ],
+        "text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 16261,
+    "cached_input_tokens": 8704,
+    "output_tokens": 507,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00284005,
+    "latency_ms": 10247,
+    "timestamp": "2026-11-13T03:14:55.418037+00:00",
+    "response_hash": "a2ad7f6cfe19d55b1e6065b61ba388cfbe0a020182f3ca5a501888c34ed721cc",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0026"
+  }
+}

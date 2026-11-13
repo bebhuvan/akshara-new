@@ -1,0 +1,12 @@
+{
+  "wire": {
+    "blocks": []
+  },
+  "provenance": {
+    "fail_closed": {
+      "stage": "fail_closed",
+      "reason": "max_tokens: deepseek truncated output"
+    },
+    "exam_copied_from": "exam-v1/exam-deepseek-flash/page_0004"
+  }
+}

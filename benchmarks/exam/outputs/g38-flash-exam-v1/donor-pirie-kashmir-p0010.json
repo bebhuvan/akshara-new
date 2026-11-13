@@ -1,0 +1,51 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [
+      "clipped_margin"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          88,
+          128,
+          893,
+          866
+        ],
+        "text": "Colour plate showing a historic arched stone gate or fortress entrance (Gate of Chingiz Shah) surrounded by overgrown vegetation and ruined stone ramparts."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          984,
+          88,
+          1000,
+          305
+        ],
+        "text": "<unclear>GATE OF CHINGIZ SHAH</unclear>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9915,
+    "cached_input_tokens": 0,
+    "output_tokens": 179,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0081075,
+    "latency_ms": 5477,
+    "timestamp": "2026-11-13T03:07:05.729642+00:00",
+    "response_hash": "0477a9ed65994d9529ab807ee04a2fd06b733cd33ac2b4937807e20defc021b3",
+    "exam_copied_from": "exam-v1/exam-g38-flash/page_0051"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "wire": {
+    "printed_folio": "79",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          455,
+          45,
+          480,
+          60
+        ],
+        "text": "79"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          76,
+          848,
+          114
+        ],
+        "text": "[L01] language, borrowed from the Greek with the metal itself; which, as\n[L02] stated by the Periplus in §§ 49 and 56, came to India from the west.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          118,
+          848,
+          154
+        ],
+        "text": "[L01] See also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II,\n[L02] 206-230.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          173,
+          848,
+          230
+        ],
+        "text": "[L01] 8. <b>Malao</b> is the modern Berbera, 10° 25′ N., 45° 5′ E. It is\n[L02] now the leading port of this coast, the capital of British Somaliland,\n[L03] and the center of the caravan trade to the interior. Glaser (<i>Skizze</i>,",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          78,
+          240,
+          845,
+          875
+        ],
+        "text": "Map of Berbera (BERBERAH) showing soundings in fathoms, Bunder Abbas, Old line of Beach, English Agency, and Water Course."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          250,
+          884,
+          670,
+          900
+        ],
+        "text": "From Burton: <i>First Footsteps in East Africa.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11157,
+    "cached_input_tokens": 0,
+    "output_tokens": 522,
+    "thoughts_tokens": 607,
+    "cost_estimate_usd": 0.025203,
+    "latency_ms": 11368,
+    "timestamp": "2026-11-13T03:10:40.140974+00:00",
+    "response_hash": "429220436a07c4db3568b5e8a6a803f19123d53e282280eb63bfd0ec0af5c938",
+    "exam_copied_from": "exam-v1/exam-g4-hydrogen/page_0023"
+  }
+}

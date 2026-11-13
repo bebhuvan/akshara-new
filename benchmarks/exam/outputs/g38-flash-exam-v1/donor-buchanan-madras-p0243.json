@@ -1,0 +1,110 @@
+{
+  "wire": {
+    "printed_folio": "203",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          193,
+          103,
+          608,
+          120
+        ],
+        "text": "MYSORE, CANARA, AND MALABAR."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          801,
+          105,
+          838,
+          121
+        ],
+        "text": "203"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          743,
+          139,
+          832,
+          172
+        ],
+        "text": "<sc>chapter</sc>\nIV."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          749,
+          173,
+          829,
+          184
+        ],
+        "text": "~~~~~"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          738,
+          186,
+          840,
+          213
+        ],
+        "text": "June 22, &c.\nCotton wool."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          67,
+          137,
+          734,
+          597
+        ],
+        "text": "[L01] The importation of cotton wool to <i>Bangalore</i> is very great, and\n[L02] is carried on entirely by the <i>Pancham Banijigaru</i>. There are two\n[L03] kinds of cotton wool; one called red, and another white; which\n[L04] distinction does not arise from any difference in the plants, but\n[L05] from the quality of the soil in which they are raised. The white is\n[L06] the best; and both are imported clean, and fit for use. It comes\n[L07] mostly from the dominions of the <i>Marattahs</i>, and the <i>Nizam</i>; and is\n[L08] brought hither by the merchants from <i>Naragunda</i>, <i>Navalagunda</i>,\n[L09] and <i>Savonuru</i> in the <i>Duab</i>; from <i>Jalalu</i>, the district in which <i>Gajén-</i>\n[L10] <i>draghur</i> is situated; and from <i>Hubuli</i>, in which stands <i>Darwara</i>, all\n[L11] of which belong to the former: and from <i>Balahari</i> and <i>Advany</i>,\n[L12] which belong to the latter power. All the merchants are natives of\n[L13] these places, and in the <i>Marattah</i> country are very well protected.\n[L14] They sell by wholesale to the traders of <i>Bangalore</i>, who retail it out\n[L15] in the town and neighbourhood. A bullock-load of cotton, coming\n[L16] from the <i>Marattah</i> country to <i>Bangalore</i>, and worth from 14 to 20\n[L17] <i>Ikeri Pagodas</i>, or from 5<i>l</i>. 10<i>s</i>. 3<i>d</i>. to 8<i>l</i>. 1<i>s</i>. 8<i>d</i>. pays in all, of transit\n[L18] duties, nearly two <i>Canter'raia Pagodas</i>, or 13<i>s</i>. 5<i>d</i>. In this neigh-\n[L19] bourhood it has been in vain attempted to cultivate cotton. For\n[L20] family use a little has been raised; but the produce has been very\n[L21] small."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          737,
+          608,
+          788,
+          622
+        ],
+        "text": "Drugs."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          65,
+          603,
+          731,
+          866
+        ],
+        "text": "[L01] A kind of drug merchants at <i>Bangalore</i>, called <i>Gandhaki</i>, trade to\n[L02] a considerable extent. Some of them are <i>Banijigaru</i>, and others are\n[L03] <i>Ladaru</i>, a kind of Mussulmans. They procure the medicinal plants\n[L04] of the country by means of a set of people called <i>Pacanat Jogalu</i>,\n[L05] who have huts in the woods, and, for leave to collect the drugs, pay\n[L06] a small rent to the <i>Gaudas</i> of the villages. They bring the drugs\n[L07] hither in small caravans of ten or twelve oxen, and sell them to the\n[L08] <i>Gandhaki</i>, who retail them. None of them are exported. Small\n[L09] traders from the neighbouring towns bring <i>Popli</i> and <i>Muddi</i> barks;\n[L10] honey, and wax; <i>Agalasunti</i>, and <i>Hayguntigay</i>, two medicinal\n[L11] roots; <i>Myrobalans</i>; and <i>Dinduga gum</i>; all which they procure from\n[L12] the <i>Eriligaru</i>. The whole wax of the country used formerly to be",
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9871,
+    "cached_input_tokens": 0,
+    "output_tokens": 1342,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01243575,
+    "latency_ms": 12312,
+    "timestamp": "2026-11-13T03:07:18.059289+00:00",
+    "response_hash": "128b029c551bff6ecdf5f6943b48f874d1e4a11ea8ac4488c651b3498fb1a0ca",
+    "exam_copied_from": "exam-v1/exam-g38-flash/page_0054"
+  }
+}

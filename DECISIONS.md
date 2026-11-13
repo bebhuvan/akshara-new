@@ -144,3 +144,23 @@ docs confirm the code's assumptions: model id `gemini-4-hydrogen`; thinking leve
 `gemini-3.8-flash` rows also match ($0.75 / $3.75 / $0.075 until 2026-12-31, doubling on 2027-01-01).
 
 **Rejected:** leaving the warning in place (it would block an approved run for no reason).
+
+## D9 — Exam results for five readers; how readers are compared (2026-11-13)
+
+**Decided:**
+- Readers are compared on the exam book `exam-v1` with fallbacks, rescue passes, table double-checks
+  and the continuation arbiter switched off, so each page is read only by the model under test. A
+  failed page counts as a total miss; a page skipped by a cost ceiling is "not run".
+- Scoring ignores footnote and margin-note order (matched order-free, each character credited once),
+  compares italics word by word, and ignores leader-dot counts, small-caps letter case and space before
+  `; : ! ?`. All baselines were regenerated after these changes, deliberately.
+- Results (approved paid run, $4.54 total): gemini-4-hydrogen is the best reader (3% of marked letters
+  wrong vs 5% for gemini-3.8-flash; 3.4% vs 6.0% of diacritic words altered) at about 2.7x the cost.
+  Qwen 3.7/3.8 alter about 20% of diacritic words and fail on 10-20 pages; DeepSeek alters 25%,
+  systematically turning 19th-century acutes into modern macrons, and truncates on 20 pages. None of the
+  three may supply text. As a disagreement flagger on Hydrogen, Flash is far better than any of them.
+- Not decided here: whether to switch the primary reader to Hydrogen (a cost decision for Bhuvanesh).
+
+**Rejected:** comparing with the full pipeline on (would mix in Argon and Qwen rescues and hide which
+reader did what); counting failed pages as skipped (would reward models that fail on hard pages);
+strict note order (penalized two-column notes read across instead of down, which is the same text).

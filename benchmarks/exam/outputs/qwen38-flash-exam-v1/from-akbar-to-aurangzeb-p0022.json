@@ -1,0 +1,55 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "sideways_table"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          45,
+          30,
+          928,
+          926
+        ],
+        "text": "Map of India showing political divisions and major cities from 1600 to 1660."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          70,
+          30,
+          925,
+          110
+        ],
+        "text": "INDIA\n1600 - 1660"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          895,
+          28,
+          925,
+          110
+        ],
+        "text": "Emery Walker Ltd. sc.\nTo face page 1."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.8-flash",
+    "finish_reason": "stop",
+    "input_tokens": 15609,
+    "cached_input_tokens": 8704,
+    "output_tokens": 180,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00258204,
+    "latency_ms": 8607,
+    "timestamp": "2026-11-13T03:14:52.015021+00:00",
+    "response_hash": "9220463779ae2b1acbe79fcfe51abd31ef300f3cc82ff17aeda4254a8c833631",
+    "exam_copied_from": "exam-v1/exam-qwen38-flash/page_0022"
+  }
+}

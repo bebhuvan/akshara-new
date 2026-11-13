@@ -1,0 +1,170 @@
+{
+  "wire": {
+    "printed_folio": "402",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          91,
+          91,
+          143,
+          105
+        ],
+        "text": "402"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          443,
+          96,
+          717,
+          107
+        ],
+        "text": "HISTORY OF INDIA."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          109,
+          134,
+          181,
+          158
+        ],
+        "text": "BOOK\nIV."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          215,
+          130,
+          946,
+          198
+        ],
+        "text": "[L01] throne till <sc>a. d.</sc> 1228, when they were deposed by\n[L02] another dynasty, which in 1297 <sup>*</sup> sunk in its turn\n[L03] before the Mussulman conquerors.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          92,
+          207,
+          166,
+          217
+        ],
+        "text": "Canouj."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          202,
+          203,
+          948,
+          415
+        ],
+        "text": "[L01] Few of the ancient Hindú states have attracted\n[L02] more notice than Canacubya or Canouj. It is one\n[L03] of the most ancient places in India ; it gave rise,\n[L04] and gives a name, to one of the greatest divisions\n[L05] of the Bramin class ; its capital was perhaps the\n[L06] wealthiest visited by the first Mahometan invaders ;\n[L07] and its wars with the neighbouring state of Delhi\n[L08] contributed to accelerate the ruin of Hindú inde-\n[L09] pendence.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          215,
+          422,
+          950,
+          661
+        ],
+        "text": "[L01] This kingdom appears in early times to have\n[L02] been called Panchála. It seems to have been a\n[L03] long, but narrow territory, extending on the east to\n[L04] Nepál (which it included), and on the west along\n[L05] the Chambal <sup>†</sup> and Banás, as far as Ajmír. We\n[L06] know little else of its early history, except the\n[L07] Rájpút writings and traditions collected by Colonel\n[L08] Tod<sup>‡</sup>, and the inscriptions examined by Professor\n[L09] Wilson<sup>§</sup>, with those translated and discussed by\n[L10] Principal Mill.<sup>‖</sup> The former relate that it was",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          242,
+          675,
+          471,
+          691
+        ],
+        "text": "[L01] <sup>*</sup> Briggs's Ferishta.",
+        "note_label": "<sup>*</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          215,
+          697,
+          948,
+          840
+        ],
+        "text": "[L01] <sup>†</sup> The identity of Canouj and Panchála is assumed in Menu,\n[L02] II. 19. Its limits, as assigned in the “ Mahá Bhárat,” are made\n[L03] out by connecting the following notes in the “ Oriental Magazine,”\n[L04] vol. iii. p. 135., vol. iv. p. 142. It is remarkable that these\n[L05] boundaries, enlarged a little on the south and on the west, are\n[L06] the same as those assigned by Colonel Tod to the same king-\n[L07] dom at the time of the Mussulman invasion.—<i>Rajasthan</i>, vol. ii.\n[L08] p. 9.",
+        "note_label": "†",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          242,
+          843,
+          415,
+          859
+        ],
+        "text": "[L01] <sup>‡</sup> Vol. ii. p. 2.",
+        "note_label": "‡",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          243,
+          862,
+          898,
+          878
+        ],
+        "text": "[L01] <sup>‖</sup> Journal of the Royal Asiatic Society, vol. iii. for 1834.",
+        "note_label": "‖",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          574,
+          842,
+          918,
+          859
+        ],
+        "text": "[L01] <sup>§</sup> Asiatic Researches, vol. xv.",
+        "note_label": "§",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11131,
+    "cached_input_tokens": 0,
+    "output_tokens": 1487,
+    "thoughts_tokens": 1379,
+    "cost_estimate_usd": 0.0381915,
+    "latency_ms": 14187,
+    "timestamp": "2026-11-13T03:11:11.802948+00:00",
+    "response_hash": "79e6eb9283c950e40787a80ddbfca617a61e4d3fdc8192b3dfa07281033ac6d0",
+    "exam_copied_from": "exam-v1/exam-g4-hydrogen/page_0035"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          50,
+          40,
+          930,
+          920
+        ],
+        "text": "Map of India showing political divisions and major cities circa 1600-1660. Key regions labeled include KABUL, KASHMIR, DELHI, AGRA, OUDH, BENGAL, ORISSA, AHMADNAGAR, GOLCONDA, and MADRAS. Scale bar indicates English Miles."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          55,
+          130,
+          110,
+          280
+        ],
+        "text": "INDIA\n1600–1660"
+      },
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          870,
+          30,
+          930,
+          120
+        ],
+        "text": "Emery Walker Ltd. sc.\nTo face page 1."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "qwen_cloud",
+    "model": "qwen3.7-flash",
+    "finish_reason": "stop",
+    "input_tokens": 15609,
+    "cached_input_tokens": 5760,
+    "output_tokens": 276,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0033426,
+    "latency_ms": 4973,
+    "timestamp": "2026-11-13T03:06:57.468386+00:00",
+    "response_hash": "ea0d725c2fb198e735fc29c1fb519a3875ce6121256caac56747ba0e06ae3264",
+    "exam_copied_from": "exam-v1/exam-qwen37-flash/page_0022"
+  }
+}

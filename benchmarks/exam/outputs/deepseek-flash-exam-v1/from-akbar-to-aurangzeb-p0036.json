@@ -1,0 +1,88 @@
+{
+  "wire": {
+    "printed_folio": "14",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          122,
+          54,
+          154,
+          70
+        ],
+        "text": "14"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          285,
+          54,
+          709,
+          70
+        ],
+        "text": "FROM AKBAR TO AURANGZEB"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          853,
+          54,
+          902,
+          70
+        ],
+        "text": "CHAP."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          143,
+          84,
+          915,
+          727
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] Their earliest ventures were strictly commercial : it is true\n[L02] that from about 1603 onwards, the Dutch fleets went out\n[L03] prepared to fight as well as trade, but for nearly ten years\n[L04] previously their ruling policy had been to reach the East\n[L05] without encountering Spanish or Portuguese, and to establish\n[L06] commercial relations with those Asiatic countries which were\n[L07] not under direct Portuguese influence or control. In theory\n[L08] three routes to the East were available, round the north of\n[L09] Asia, round the south of America, and round the Cape of\n[L10] Good Hope. The first of these appeared to offer exceptional\n[L11] attractions, mainly owing to the fact that neither Spain nor\n[L12] Portugal was established in the Northern seas, and ships were\n[L13] despatched northwards in 1594 and 1595, but the difficulties\n[L14] of navigation proved to be insuperable. The route by the\n[L15] south of America was also tried, and in the year 1600 Dutch\n[L16] ships succeeded in reaching the intended markets by this\n[L17] course, but it was unsuitable for trade, mainly because the\n[L18] Spaniards were established in strength on the west coast\n[L19] of South America, and also in the Philippines, where it was\n[L20] necessary for ships to refresh after crossing the Pacific. There\n[L21] remained the route round Africa, and this was attempted for\n[L22] the first time in the year 1595, when four vessels were\n[L23] despatched from Amsterdam with the object of bringing\n[L24] direct to Western Europe supplies of the spices, drugs, and\n[L25] other goods available in the East. In view of the vast\n[L26] political changes which eventually resulted from this small\n[L27] beginning, it may be well to insist on the fact that at the\n[L28] outset there is no trace of any design to acquire territory, or\n[L29] establish what are now called colonies. The projectors of this\n[L30] first voyage did not even provide for the establishment of\n[L31] “factories” or agencies in the Eastern markets: their in-\n[L32] tention was merely that their ships should visit Eastern ports,"
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          143,
+          748,
+          915,
+          752
+        ],
+        "text": ""
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          144,
+          775,
+          914,
+          886
+        ],
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] on the first voyage round the Cape; vide <i>Houtman</i>, i. xxxii, 62, and\n[L02] <i>passim</i>. As he was a member of the Northern expeditions of 1594 and\n[L03] 1595, his knowledge was obviously at the disposal of their promoters. The\n[L04] details of <i>Houtman’s</i> proceedings in Lisbon are obscure (<i>van der Chijs</i>, 29),\n[L05] as might be expected from the fact that he was in search of information\n[L06] which the Portuguese endeavoured to keep absolutely secret; but the fact\n[L07] of his visit is clear (<i>Houtman</i>, i. xxxi, n.)."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "input_tokens": 9550,
+    "cached_input_tokens": 8320,
+    "output_tokens": 896,
+    "thoughts_tokens": 8103,
+    "cost_estimate_usd": 0.01121772,
+    "latency_ms": 47853,
+    "timestamp": "2026-11-13T03:11:24.898069+00:00",
+    "response_hash": "305cb7f11bad33f3ccc4d79d430c806be929221561b83d77963161ba62075ac3",
+    "exam_copied_from": "exam-v1/exam-deepseek-flash/page_0010"
+  }
+}
