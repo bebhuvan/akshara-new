@@ -1,0 +1,59 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          8,
+          12,
+          987,
+          981
+        ],
+        "text": "Hand-colored engraved map titled 'Map Explanatory of THE ROUTE.' depicting southern India, including Mysore, Canara, Malabar, Coimbatore, the Countries Ceded to the Nizam, and territories granted to the Raja of Mysore, with a color key (Yellow, Red, Blue), British and geographical mile scale bars, and longitude east from Greenwich."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          450,
+          988,
+          585,
+          999
+        ],
+        "text": "Pub.<sup>d</sup> June 17. 1806 by Cadell &amp; Davies, Strand."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          935,
+          981,
+          998,
+          994
+        ],
+        "text": "Neele sculp. <unclear>...</unclear>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "high",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11145,
+    "cached_input_tokens": 0,
+    "output_tokens": 297,
+    "thoughts_tokens": 1448,
+    "cost_estimate_usd": 0.029805,
+    "latency_ms": 13355,
+    "timestamp": "2026-11-13T04:24:40.343258+00:00",
+    "response_hash": "870889de336b5e8069d30143425dda514aa94a660ac145447c03ea540e0409f6",
+    "variant": "hydrogen-high"
+  }
+}

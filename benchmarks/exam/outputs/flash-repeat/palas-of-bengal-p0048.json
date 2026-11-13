@@ -1,0 +1,151 @@
+{
+  "wire": {
+    "printed_folio": "78",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          41,
+          108,
+          54
+        ],
+        "text": "78"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          412,
+          42,
+          597,
+          54
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          88,
+          71,
+          917,
+          107
+        ],
+        "text": "[L01] Bloch in 1902.<sup>1</sup> But as this inscription has never been properly edited I am taking\n[L02] this opportunity of transcribing it :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          130,
+          109,
+          919,
+          856
+        ],
+        "text": "[L01] (1) <i>Om Lakṣmīś=cirañ=jayati vāri-nidher-aneka-manthā-kulād-adhigatā puru-</i>\n[L02] <i>ṣottamasya</i> ; <i>Snihyat=tirovalita-sammada ghūrṇṇamāna-netrāvalokana niras-</i>\n[L03] <i>ta-samasta vighnā</i> ¦\n[L04] (2) <i>S=eyaṁ vrahmapurī Gay=eti jagati khyātā svayaṁ vedhasā sthātuṁ brahmavi-</i>\n[L05] <i>dāṁ pur=īva ghaṭitā mokṣasya saukhyasya ca</i> ⸤ <i>vrumaḥ kiñ=ca bhavanti yatra</i>\n[L06] <i>pitaraḥ pretā-</i>\n[L07] (3) <i>-layāvāsinaḥ pādasprṣṭa-jala-pradāna-vidhinā nāk=āṅganā-nāyakāḥ</i> ¦ <i>Asyāṁ</i>\n[L08] <i>vabhūva puri vakragati-dvijihva-samrāḍ-bhujaṅga-ripur-acyuta-pādasevī</i> ¦ <i>yo</i>\n[L09] (4) <i>nāma viṣṇur-rathavad</i><sup>2</sup><i>-dvijarājavaryaḥ prītyā satāṁ ca Paritoṣa iti prasiddhaḥ</i> ¦\n[L10] <i>Tasmād=vidher=iva vabhūva sanatkumāraḥ Śrī Sūdrako vimala-vuddir=ane-</i>\n[L11] <i>kavidyaḥ</i> ¦\n[L12] (5) <i>Bhūy-opi yena vidhin=aiva kṛtā Gay=eyaṁ vāhvor-valena suciraṁ paripālitā</i>\n[L13] <i>ca</i> ¦ <i>Tasmād=ajāyata sutaḥ sutavad=dvijānāṁ yo-bhūt suvismaya-rasāvaha-</i>\n[L14] <i>kartaka-</i><sup>3</sup>\n[L15] (6) <i>ś=ca</i> ¦ <i>Viśvāpakāraka-nirākṛtaye-vatīrṇṇaḥ Śrī Viśvarūpa iti kīrttita viśvarū-</i>\n[L16] <i>paḥ</i> ¦ <i>Yaṁ prāpya c=ārthijana-vṛndam-akalpa-dānam=āpurbhavat</i><sup>4</sup> <i>pulaka-</i>\n[L17] <i>jālam—ana-</i>\n[L18] (7) <i>-nta-modaṁ</i> ¦ <i>Sphīti-sphurad=dhana-kṛtārthatayā durāpa-cintāmaṇi-grahaṇakaṁ</i>\n[L19] <i>na kadāpi dadhmau</i> ¦ <i>Yen=āsurāri-caritena mahodayena yantī rasātalam-iv-</i>\n[L20] <i>āvani-</i>\n[L21] (8) <i>-r=uddhṛt-eyaṁ . Śrī-mad-Gayā-kali-mala-dvija-rāja-pakṣa-saṁkṣobha-kampita-</i>\n[L22] <i>tanur=bhuja-vikrameṇa</i> ¦ <i>Yasmai viśuddha-caritāya nisagra</i><sup>5</sup><i>-śauryarāśi-</i>\n[L23] <i>priyāya vi-</i>\n[L24] (9) <i>-nay-āmala-bhūṣaṇāya āvālyataḥ prabhṛti deva-manuṣya-loko vuddhāñjaliś=cira-</i>\n[L25] <i>taraṁ spṛhayāṁ cakāra</i> ⸤ <i>Ten=emāñ=ca GADĀDHAR=ĀDI-nilayavyājena</i>\n[L26] <i>tāḥ kī-</i><sup>6</sup>\n[L27] (10) <i>kīrttayaḥ svetanśor=iva raśmayaḥ sughaṭitā</i>[<i>ḥ</i>] <i>santāpa-śāntyai sadā Yatrāmbho-</i>\n[L28] <i>nidhi vīcivad=daśadiśaṁ prakṣālan-aikacchaṭāḥ pātāla-prativāsi-ghora-timi-</i>\n[L29] (11) <i>-ra-pradhvansa-dīpā iva</i> ⸤ <i>Etāḥ santu Gayāpurī sutaruṇī bhūṣāvalī kīrttayo yāvac</i>\n[L30] <i>=candra-divākarau ca gaganaṁ Śri-viśvarūp-āhvay.ḥ Kartāsāṁ ca tathā pu-</i>\n[L31] (12) <i>-rāṇa-puruṣān rājño-pi dhikkṛtya sad-yen-ākasmika-vismay-aika-rasiko loko</i>\n[L32] <i>muhur=murcchitaḥ ¦ Dākṣiṇyād=uparuddhena prītis-timita cetasā ¦ Praśas-</i>\n[L33] <i>tir-e-</i>\n[L34] (13) <i>-ṣā vihitā VAIDYA ŚRĪ-VAJRAPAṆIṆĀ ¦ Vijñāna-kauśal-ollāsa-jāta-</i>\n[L35] <i>naipuṇa karmmaṇā . praśastir = eṣā likhitā Sarvvānandena dhīmatā ¦ Kṣī-</i>\n[L36] <i>rāmbho-nidhi- mekha-</i>\n[L37] (14) <i>-lā-maṇi-guṇ-ālaṁkāritāyā bhuvo bharttuḥ ŚRI-NAYAPĀLA-DEVA-nṛpate</i>\n[L38] <i>rājñāśrīyaṁ vibhrataḥ saṁvṛtte tarasaiva PAÑCA-DAŚAME RĀJYASYA</i>\n[L39] <i>SAMVATSARE kīrttiḥ siddhim = upāgatā bhagavataḥ</i>\n[L40] (15) <i>Śrī-mad-GADĀDHĀRIṆAḤ ¦</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          130,
+          867,
+          342,
+          878
+        ],
+        "text": "<sup>1</sup> Proc. A.S.B., 1902, pp. 66-67.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          435,
+          866,
+          595,
+          878
+        ],
+        "text": "<sup>2</sup> va added afterwards.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          614,
+          868,
+          730,
+          878
+        ],
+        "text": "<sup>3</sup> Or—Kautaka—",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          130,
+          881,
+          412,
+          893
+        ],
+        "text": "<sup>4</sup> Read—manalpa-dānam = āvirbhavat—",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          435,
+          880,
+          563,
+          892
+        ],
+        "text": "<sup>5</sup> Read nisarga—",
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          614,
+          880,
+          917,
+          895
+        ],
+        "text": "<sup>6</sup> The last syllable of this line is superfluous.",
+        "note_label": "6",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9894,
+    "cached_input_tokens": 0,
+    "output_tokens": 2492,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0167655,
+    "latency_ms": 25044,
+    "timestamp": "2026-11-13T04:28:13.343588+00:00",
+    "response_hash": "1e0864775ecd58b44996c76322b4753d56ef678c39bdb0205e64374b1f77c39e",
+    "variant": "flash-repeat"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "handwritten_annotation"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          16,
+          21,
+          982,
+          974
+        ],
+        "text": "Map Explanatory of the Route, showing the territories of the Mysore Raja, the Honourable Company, and the Nizam, 1806"
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          435,
+          984,
+          565,
+          996
+        ],
+        "text": "Pub.<sup>d</sup> June 1.<sup>st</sup> 1806, by Cadell & Davies, Strand."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          922,
+          982,
+          978,
+          993
+        ],
+        "text": "Neele sculp.<sup>t</sup> 352, Strand"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "high",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9895,
+    "cached_input_tokens": 0,
+    "output_tokens": 252,
+    "thoughts_tokens": 12197,
+    "cost_estimate_usd": 0.054105,
+    "latency_ms": 98770,
+    "timestamp": "2026-11-13T04:22:51.132923+00:00",
+    "response_hash": "da8ac88fa457dd174c0d850f321c583b0430e63299a3dcff339ae3e372a335ba",
+    "variant": "flash-high"
+  }
+}

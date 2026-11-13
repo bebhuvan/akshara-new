@@ -1,0 +1,92 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0021-b0001",
+      "page_number": 21,
+      "reading_order": 1,
+      "type": "illustration",
+      "bbox": [
+        11,
+        14,
+        987,
+        977
+      ],
+      "tagged_text": "Hand-colored engraved map titled \"Map Explanatory of THE ROUTE.\", depicting Mysore, Canara, Malabar, North and South Coimbatore, and surrounding territories in South India, with rivers, towns, boundaries, legend, and scale bars.",
+      "plain_text": "Hand-colored engraved map titled \"Map Explanatory of THE ROUTE.\", depicting Mysore, Canara, Malabar, North and South Coimbatore, and surrounding territories in South India, with rivers, towns, boundaries, legend, and scale bars.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0021-b0002",
+      "page_number": 21,
+      "reading_order": 2,
+      "type": "imprint",
+      "bbox": [
+        440,
+        985,
+        576,
+        997
+      ],
+      "tagged_text": "<i>Pub.<sup>d</sup> June <unclear>12</unclear> 1806 by Cadell & Davies, Strand.</i>",
+      "plain_text": "Pub.d June 12 1806 by Cadell & Davies, Strand.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 46,
+          "text": "Pub.d June 12 1806 by Cadell & Davies, Strand."
+        },
+        {
+          "style": "superscript",
+          "start": 4,
+          "end": 5,
+          "text": "d"
+        },
+        {
+          "style": "unclear",
+          "start": 11,
+          "end": 13,
+          "text": "12"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0021-b0003",
+      "page_number": 21,
+      "reading_order": 3,
+      "type": "imprint",
+      "bbox": [
+        931,
+        981,
+        993,
+        992
+      ],
+      "tagged_text": "Neele sculp. Strand.",
+      "plain_text": "Neele sculp. Strand.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g4-hydrogen-exam-v1",
+    "lever": "tiebreak",
+    "reader": "gemini-4-hydrogen",
+    "rereads": 1
+  }
+}

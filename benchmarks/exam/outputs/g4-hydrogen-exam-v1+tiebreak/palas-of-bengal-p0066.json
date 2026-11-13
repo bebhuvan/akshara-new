@@ -1,0 +1,288 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0066-b0001",
+      "page_number": 66,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        88,
+        41,
+        108,
+        56
+      ],
+      "tagged_text": "96",
+      "plain_text": "96",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0066-b0002",
+      "page_number": 66,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        408,
+        42,
+        591,
+        56
+      ],
+      "tagged_text": "R. D. BANERJI ON",
+      "plain_text": "R. D. BANERJI ON",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0066-b0003",
+      "page_number": 66,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        88,
+        70,
+        915,
+        281
+      ],
+      "tagged_text": "Gadādhara temple inscription of Govindapāladeva, it will be found that the characters of the inscription of Yakṣapala are more akin to those of Krisṇa-Dvārika, Narasiṁha temple and Akṣayavaṭa than to the latter. In my humble opinion the characters belong to the middle of the 11th century <sc>a.d.</sc> The inscription was edited without a facsimile and could not be traced easily. Kielhorn had stated that it had been found at Satighat in Gayā, but I could not find any Satighat or any old inscrip-tion. The inscription was eventually found hidden behind a door inside a small temple, on the side of a paved tank, called the Śītalā temple, close to the river Phalgu, and just behind the Gaya Zilla School. Dr. Kielhorn’s edition is transcribed below, with the exception of the last word which he could not read from the rub-bings :—",
+      "plain_text": "Gadādhara temple inscription of Govindapāladeva, it will be found that the characters of the inscription of Yakṣapala are more akin to those of Krisṇa-Dvārika, Narasiṁha temple and Akṣayavaṭa than to the latter. In my humble opinion the characters belong to the middle of the 11th century a.d. The inscription was edited without a facsimile and could not be traced easily. Kielhorn had stated that it had been found at Satighat in Gayā, but I could not find any Satighat or any old inscrip-tion. The inscription was eventually found hidden behind a door inside a small temple, on the side of a paved tank, called the Śītalā temple, close to the river Phalgu, and just behind the Gaya Zilla School. Dr. Kielhorn’s edition is transcribed below, with the exception of the last word which he could not read from the rub-bings :—",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 289,
+          "end": 293,
+          "text": "a.d."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0066-b0004",
+      "page_number": 66,
+      "reading_order": 4,
+      "type": "blockquote",
+      "bbox": [
+        88,
+        288,
+        914,
+        892
+      ],
+      "tagged_text": "1. <i>Om namaḥ Sūryāya</i> || <i>Viṣaya-madhūtkara-pūrṇṇaṁ Prāṇi-nikāy-āli viśva-śata patraṁ Aṣṭāśā-dala-ramyaṁ prakāśayan-navatu vo bhānuḥ</i> ||. 2. <i>Tīrthaṁ phalgu-taṭ-ādi-tīrtha-ghaṭanā-vyājena sopāninī gantṛṇāṁ paramasya dhauta-tamasāṁ dhāmno Gayā rājate</i> । <i>Śrī maty-aiva ya-</i> 3. —<i>yā mahīmaya-milac-citrasya jīv-ātmanā śilp-otkarṣam-amanyat-ātmani vidhiḥ kṛtvā trilokīm-api</i> || <i>Asyāṁ vabhūva ripu-vṛndam-a-</i> 4. —<i>nindya-sauryaḥ kurvvan-vana-praṇayi pattra-niketanasthaṁ</i> । <i>Śrī Śūdrakaḥ svayam-apujayad-indra-kalpo Gauḍeśvaro nṛpati-lakṣaṇa-puja-</i> 5. —<i>yāyaṁ</i> || <i>Tasmād-adbuta-pauruṣāṁvudhir-abhūt Śrī-Viśvarūpo nṛpaḥ kīrtti-śrī-matayaḥ svayaṁvaratayā bhejur-yam-ekaṁ patiṁ A</i> 6. —<i>dyāpisphurad-ugra-vikrama-kathām-ākarṇṇayad-yasya ca svāsaṁbhūtim-arāti-cakram-asama-ttrāsāt-tadā ślāghate</i> || <i>Lakṣmīṁ ripoḥ</i> 7. <i>sva-bhuja-vīrya-vasīkṛtāṁ yo bhogyāṁ tathā vihitavān dvijapuṅgavānāṁ Eṣāṁ yathā yuvatayo dyutim-ādadhānā nā-</i> 8. —<i>kāṅganā iva virejur-ilātalepi</i> || <i>Yasy-ojvalena yaśasā bhramatā samantāccakre ciraṁ dhavalite vidiśāṁ di-</i> 9. —<i>Śāñ-ca lokeṣv-abhiprathayituṁ mṛga-lāñchanaḥ svaṁmeṇāṅkam-ulvaṇa mahar--nniśam-ādadhāti</i> || <i>Yen-ādy-āpi cakāśati prati-di-</i> 10. —<i>śaṁ devalayāḥ kāritā bhuyāṁso hima-dīdhiti-dyuti-muṣo mediny-alaṁkāri-ṇaḥ</i> । <i>Murtyāyāmatayā himādri-śikhara-spa-</i> 11. —<i>rddh-occhritair-mūrddhabhiḥ kurvvanto viyati skhaladgatirathaṁ prasthā nadusthaṁ raviṁ</i> || <i>Dharmmasya hṛdya iva sūnur-ajātaśatrus-tasy-ātha-</i> 12. <i>dhairya-nilayo-jani Yakṣapālaḥ</i> : <i>Luptakratau Kaliyugasya vijṛmbhite yaḥ kāmān-bhṛśaṁ kratubhujaḥ kratubhiḥ pu-</i> 13. —<i>poṣa</i> || <i>Pluṣṭo-naṅgatayā pareṣv-ayam-ayaṁ bhikṣā-bhujā-nirjjitaḥ sarvveṇ āpy-avalā-valoyaṁ-acirasthāyī mano-bhūr-a-</i> 14. <i>yaṁ</i> । <i>Ity-anyo vidhinā manojña tanu-bhṛj-jetā dviṣāṁ yo bhujādaṇḍ-aika pravalaḥ sthiro yudhi sadā mīnadhvajo nirmmi-</i> 15. —<i>taḥ</i> || <i>Bhūbhāro rohana-bhūditara-taru-tulām-āśritaḥ kalpa-śākhī kiṁdhenuḥ kāmadhenuḥ kṣititala-parikhā kīrtti-</i> 16. —<i>pātraṁ payodhiḥ</i> | <i>Ity-āsann-ādi-dātṛin-prati jagati giro gīyamānā narendre yasminn-abhyarthamānair-vvasubhir-avirataṁ tarppayaty-arthisā-</i>",
+      "plain_text": "1. Om namaḥ Sūryāya || Viṣaya-madhūtkara-pūrṇṇaṁ Prāṇi-nikāy-āli viśva-śata patraṁ Aṣṭāśā-dala-ramyaṁ prakāśayan-navatu vo bhānuḥ ||. 2. Tīrthaṁ phalgu-taṭ-ādi-tīrtha-ghaṭanā-vyājena sopāninī gantṛṇāṁ paramasya dhauta-tamasāṁ dhāmno Gayā rājate । Śrī maty-aiva ya- 3. —yā mahīmaya-milac-citrasya jīv-ātmanā śilp-otkarṣam-amanyat-ātmani vidhiḥ kṛtvā trilokīm-api || Asyāṁ vabhūva ripu-vṛndam-a- 4. —nindya-sauryaḥ kurvvan-vana-praṇayi pattra-niketanasthaṁ । Śrī Śūdrakaḥ svayam-apujayad-indra-kalpo Gauḍeśvaro nṛpati-lakṣaṇa-puja- 5. —yāyaṁ || Tasmād-adbuta-pauruṣāṁvudhir-abhūt Śrī-Viśvarūpo nṛpaḥ kīrtti-śrī-matayaḥ svayaṁvaratayā bhejur-yam-ekaṁ patiṁ A 6. —dyāpisphurad-ugra-vikrama-kathām-ākarṇṇayad-yasya ca svāsaṁbhūtim-arāti-cakram-asama-ttrāsāt-tadā ślāghate || Lakṣmīṁ ripoḥ 7. sva-bhuja-vīrya-vasīkṛtāṁ yo bhogyāṁ tathā vihitavān dvijapuṅgavānāṁ Eṣāṁ yathā yuvatayo dyutim-ādadhānā nā- 8. —kāṅganā iva virejur-ilātalepi || Yasy-ojvalena yaśasā bhramatā samantāccakre ciraṁ dhavalite vidiśāṁ di- 9. —Śāñ-ca lokeṣv-abhiprathayituṁ mṛga-lāñchanaḥ svaṁmeṇāṅkam-ulvaṇa mahar--nniśam-ādadhāti || Yen-ādy-āpi cakāśati prati-di- 10. —śaṁ devalayāḥ kāritā bhuyāṁso hima-dīdhiti-dyuti-muṣo mediny-alaṁkāri-ṇaḥ । Murtyāyāmatayā himādri-śikhara-spa- 11. —rddh-occhritair-mūrddhabhiḥ kurvvanto viyati skhaladgatirathaṁ prasthā nadusthaṁ raviṁ || Dharmmasya hṛdya iva sūnur-ajātaśatrus-tasy-ātha- 12. dhairya-nilayo-jani Yakṣapālaḥ : Luptakratau Kaliyugasya vijṛmbhite yaḥ kāmān-bhṛśaṁ kratubhujaḥ kratubhiḥ pu- 13. —poṣa || Pluṣṭo-naṅgatayā pareṣv-ayam-ayaṁ bhikṣā-bhujā-nirjjitaḥ sarvveṇ āpy-avalā-valoyaṁ-acirasthāyī mano-bhūr-a- 14. yaṁ । Ity-anyo vidhinā manojña tanu-bhṛj-jetā dviṣāṁ yo bhujādaṇḍ-aika pravalaḥ sthiro yudhi sadā mīnadhvajo nirmmi- 15. —taḥ || Bhūbhāro rohana-bhūditara-taru-tulām-āśritaḥ kalpa-śākhī kiṁdhenuḥ kāmadhenuḥ kṣititala-parikhā kīrtti- 16. —pātraṁ payodhiḥ | Ity-āsann-ādi-dātṛin-prati jagati giro gīyamānā narendre yasminn-abhyarthamānair-vvasubhir-avirataṁ tarppayaty-arthisā-",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 3,
+          "end": 19,
+          "text": "Om namaḥ Sūryāya"
+        },
+        {
+          "style": "italic",
+          "start": 23,
+          "end": 129,
+          "text": "Viṣaya-madhūtkara-pūrṇṇaṁ Prāṇi-nikāy-āli viśva-śata patraṁ Aṣṭāśā-dala-ramyaṁ prakāśayan-navatu vo bhānuḥ"
+        },
+        {
+          "style": "italic",
+          "start": 137,
+          "end": 244,
+          "text": "Tīrthaṁ phalgu-taṭ-ādi-tīrtha-ghaṭanā-vyājena sopāninī gantṛṇāṁ paramasya dhauta-tamasāṁ dhāmno Gayā rājate"
+        },
+        {
+          "style": "italic",
+          "start": 247,
+          "end": 264,
+          "text": "Śrī maty-aiva ya-"
+        },
+        {
+          "style": "italic",
+          "start": 269,
+          "end": 361,
+          "text": "yā mahīmaya-milac-citrasya jīv-ātmanā śilp-otkarṣam-amanyat-ātmani vidhiḥ kṛtvā trilokīm-api"
+        },
+        {
+          "style": "italic",
+          "start": 365,
+          "end": 393,
+          "text": "Asyāṁ vabhūva ripu-vṛndam-a-"
+        },
+        {
+          "style": "italic",
+          "start": 398,
+          "end": 454,
+          "text": "nindya-sauryaḥ kurvvan-vana-praṇayi pattra-niketanasthaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 457,
+          "end": 529,
+          "text": "Śrī Śūdrakaḥ svayam-apujayad-indra-kalpo Gauḍeśvaro nṛpati-lakṣaṇa-puja-"
+        },
+        {
+          "style": "italic",
+          "start": 534,
+          "end": 539,
+          "text": "yāyaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 543,
+          "end": 655,
+          "text": "Tasmād-adbuta-pauruṣāṁvudhir-abhūt Śrī-Viśvarūpo nṛpaḥ kīrtti-śrī-matayaḥ svayaṁvaratayā bhejur-yam-ekaṁ patiṁ A"
+        },
+        {
+          "style": "italic",
+          "start": 660,
+          "end": 766,
+          "text": "dyāpisphurad-ugra-vikrama-kathām-ākarṇṇayad-yasya ca svāsaṁbhūtim-arāti-cakram-asama-ttrāsāt-tadā ślāghate"
+        },
+        {
+          "style": "italic",
+          "start": 770,
+          "end": 783,
+          "text": "Lakṣmīṁ ripoḥ"
+        },
+        {
+          "style": "italic",
+          "start": 787,
+          "end": 895,
+          "text": "sva-bhuja-vīrya-vasīkṛtāṁ yo bhogyāṁ tathā vihitavān dvijapuṅgavānāṁ Eṣāṁ yathā yuvatayo dyutim-ādadhānā nā-"
+        },
+        {
+          "style": "italic",
+          "start": 900,
+          "end": 929,
+          "text": "kāṅganā iva virejur-ilātalepi"
+        },
+        {
+          "style": "italic",
+          "start": 933,
+          "end": 1004,
+          "text": "Yasy-ojvalena yaśasā bhramatā samantāccakre ciraṁ dhavalite vidiśāṁ di-"
+        },
+        {
+          "style": "italic",
+          "start": 1009,
+          "end": 1096,
+          "text": "Śāñ-ca lokeṣv-abhiprathayituṁ mṛga-lāñchanaḥ svaṁmeṇāṅkam-ulvaṇa mahar--nniśam-ādadhāti"
+        },
+        {
+          "style": "italic",
+          "start": 1100,
+          "end": 1130,
+          "text": "Yen-ādy-āpi cakāśati prati-di-"
+        },
+        {
+          "style": "italic",
+          "start": 1136,
+          "end": 1209,
+          "text": "śaṁ devalayāḥ kāritā bhuyāṁso hima-dīdhiti-dyuti-muṣo mediny-alaṁkāri-ṇaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 1212,
+          "end": 1247,
+          "text": "Murtyāyāmatayā himādri-śikhara-spa-"
+        },
+        {
+          "style": "italic",
+          "start": 1253,
+          "end": 1339,
+          "text": "rddh-occhritair-mūrddhabhiḥ kurvvanto viyati skhaladgatirathaṁ prasthā nadusthaṁ raviṁ"
+        },
+        {
+          "style": "italic",
+          "start": 1343,
+          "end": 1392,
+          "text": "Dharmmasya hṛdya iva sūnur-ajātaśatrus-tasy-ātha-"
+        },
+        {
+          "style": "italic",
+          "start": 1397,
+          "end": 1427,
+          "text": "dhairya-nilayo-jani Yakṣapālaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 1430,
+          "end": 1507,
+          "text": "Luptakratau Kaliyugasya vijṛmbhite yaḥ kāmān-bhṛśaṁ kratubhujaḥ kratubhiḥ pu-"
+        },
+        {
+          "style": "italic",
+          "start": 1513,
+          "end": 1517,
+          "text": "poṣa"
+        },
+        {
+          "style": "italic",
+          "start": 1521,
+          "end": 1628,
+          "text": "Pluṣṭo-naṅgatayā pareṣv-ayam-ayaṁ bhikṣā-bhujā-nirjjitaḥ sarvveṇ āpy-avalā-valoyaṁ-acirasthāyī mano-bhūr-a-"
+        },
+        {
+          "style": "italic",
+          "start": 1633,
+          "end": 1636,
+          "text": "yaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 1639,
+          "end": 1749,
+          "text": "Ity-anyo vidhinā manojña tanu-bhṛj-jetā dviṣāṁ yo bhujādaṇḍ-aika pravalaḥ sthiro yudhi sadā mīnadhvajo nirmmi-"
+        },
+        {
+          "style": "italic",
+          "start": 1755,
+          "end": 1758,
+          "text": "taḥ"
+        },
+        {
+          "style": "italic",
+          "start": 1762,
+          "end": 1865,
+          "text": "Bhūbhāro rohana-bhūditara-taru-tulām-āśritaḥ kalpa-śākhī kiṁdhenuḥ kāmadhenuḥ kṣititala-parikhā kīrtti-"
+        },
+        {
+          "style": "italic",
+          "start": 1871,
+          "end": 1886,
+          "text": "pātraṁ payodhiḥ"
+        },
+        {
+          "style": "italic",
+          "start": 1889,
+          "end": 2008,
+          "text": "Ity-āsann-ādi-dātṛin-prati jagati giro gīyamānā narendre yasminn-abhyarthamānair-vvasubhir-avirataṁ tarppayaty-arthisā-"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g4-hydrogen-exam-v1",
+    "lever": "tiebreak",
+    "reader": "gemini-4-hydrogen",
+    "rereads": 2
+  }
+}

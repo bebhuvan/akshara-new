@@ -1,0 +1,105 @@
+{
+  "wire": {
+    "printed_folio": "27",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          60,
+          58,
+          665,
+          75
+        ],
+        "text": "I   THE COUNTRY AND PEOPLE"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          802,
+          59,
+          830,
+          74
+        ],
+        "text": "27"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          58,
+          96,
+          832,
+          725
+        ],
+        "box_2d": [
+          96,
+          58,
+          725,
+          832
+        ],
+        "text": "[L01] few if any professional teachers, no journalists or politicians,\n[L02] no engineers, no forms of employment corresponding to the\n[L03] modern railway, postal or irrigation services, or to factories\n[L04] and large workshops, few landholders in the modern sense,\n[L05] and, unless I am mistaken, scarcely any families living\n[L06] upon accumulated property; and if we remove these\n[L07] elements from the middle classes as they exist to-day,\n[L08] we shall find that there is very little left, beyond the\n[L09] families dependent on the various public offices. Materials\n[L10] do not exist for a precise or scientific classification of the\n[L11] remaining elements of the population, but for our pre-\n[L12] sent purposes they can be studied most conveniently in\n[L13] two groups, the first of which is of interest mainly from the\n[L14] point of view of consumption, while the second comprises the\n[L15] classes whose principal importance is found in production.\n[L16] The former group includes (1) the Court and the Imperial\n[L17] Service, (2) the professional and religious classes, including\n[L18] mendicants and ascetics, and (3) domestic servants and slaves.\n[L19] In the second group we have to consider the classes engaged\n[L20] in (1) agriculture, (2) industry, and (3) commerce. The\n[L21] precise economic position of the men known in Akbar’s days\n[L22] as zamindars may fairly be regarded as arguable; there are\n[L23] very few definite data as to their activities, and what little\n[L24] there is to say can be said appropriately in connection with the\n[L25] agricultural interest. Another class which is not provided for\n[L26] in this scheme consists of the tribes inhabiting the mountains\n[L27] and the forests, but they are scarcely mentioned in the\n[L28] authorities and can be left out of account in an economic\n[L29] study.<sup>1</sup>",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          740,
+          829,
+          799
+        ],
+        "box_2d": [
+          740,
+          55,
+          799,
+          829
+        ],
+        "text": "[L01] suggests the presence of something like a middle class, but my ignorance\n[L02] of the language has prevented me from following up the subject in detail.\n[L03] There is no trace of such a distinctive feature in the authorities within\n[L04] my reach, but they are not conclusive on this particular point.",
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          801,
+          830,
+          924
+        ],
+        "box_2d": [
+          801,
+          55,
+          924,
+          830
+        ],
+        "text": "[L01] <sup>1</sup> Some idea of the importance attached to these classes may be gathered\n[L02] from the story current in the early years of Jahangir’s reign that in hunting\n[L03] the men of the jungle were on the same footing as the beasts. A favourite\n[L04] form of sport was the <i>Kamargha</i>, which consisted in enclosing a tract of\n[L05] country by a line of guards, and then gradually contracting the enclosure\n[L06] until a large quantity of game was encircled in a space of convenient size.\n[L07] Finch, writing at Agra about 1610, says (<i>Purchas</i>, I. iv. 430) : “Whatever\n[L08] is taken in this enclosure is called the King’s <i>shikar</i> or game, whether men",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11235,
+    "cached_input_tokens": 1781,
+    "output_tokens": 1248,
+    "thoughts_tokens": 1307,
+    "cost_estimate_usd": 0.03347707,
+    "latency_ms": 20552,
+    "timestamp": "2026-11-13T04:33:09.825346+00:00",
+    "response_hash": "31d26e2f35d23bd983427504307d4ec0ebf329b559fa8655c6d4a32f3aabdc09",
+    "variant": "hydrogen-conventions"
+  }
+}

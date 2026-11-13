@@ -1,0 +1,219 @@
+{
+  "wire": {
+    "printed_folio": "96",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          42,
+          108,
+          56
+        ],
+        "text": "96"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          408,
+          45,
+          592,
+          57
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          89,
+          74,
+          915,
+          281
+        ],
+        "text": "[L01] Gadādhara temple inscription of Govindapāladeva, it will be found that the characters\n[L02] of the inscription of Yakṣapala are more akin to those of Kṛisṇa-Dvārika, Narasiṁha\n[L03] temple and Akṣayavaṭa than to the latter. In my humble opinion the characters\n[L04] belong to the middle of the 11th century <sc>a.d.</sc> The inscription was edited without\n[L05] a facsimile and could not be traced easily. Kielhorn had stated that it had been\n[L06] found at Satighat in Gayā, but I could not find any Satighat or any old inscrip-\n[L07] tion. The inscription was eventually found hidden behind a door inside a small\n[L08] temple, on the side of a paved tank, called the Śītalā temple, close to the river\n[L09] Phalgu, and just behind the Gaya Zilla School. Dr. Kielhorn's edition is transcribed\n[L10] below, with the exception of the last word which he could not read from the rub-\n[L11] bings :—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          90,
+          287,
+          915,
+          323
+        ],
+        "text": "[L01] 1. <i>Om̐ namaḥ Sūryāya || Viṣaya-madhūtkara-pūrṇṇaṁ Prāṇi-nikāy-āli viśva-śata\n[L02] patraṁ Aṣṭāśā-dala-ramyaṁ prakāśayan-navatu vo bhānuḥ ||.</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          92,
+          327,
+          914,
+          360
+        ],
+        "text": "[L01] 2. <i>Tīrthaṁ phalgu-taṭ-ādi-tīrtha-ghaṭanā-vyājena sopāninī gantṟṇāṁ paramasya\n[L02] dhauta-tamasāṁ dhāmno Gayā rājate <sub>।</sub> Śrī maty-aiva ya-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          92,
+          363,
+          915,
+          396
+        ],
+        "text": "[L01] 3. <i>—yā mahīmaya-milac-citrasya jīv-ātmanā śilp-otkarṣam-amanyat-ātmani vidhiḥ\n[L02] kṛtvā trilokīm-api || Asyāṁ vabhūva ripu-vṛndam-a-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          92,
+          402,
+          914,
+          434
+        ],
+        "text": "[L01] 4. <i>—nindya-śauryaḥ kurvvan-vana-praṇayi pattra-niketastham <sub>।</sub> Śrī Śūdrakaḥ\n[L02] svayam-apūjayad-indra-kalpo Gauḍeśvaro nṛpati-lakṣaṇa-pūja-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          93,
+          438,
+          914,
+          471
+        ],
+        "text": "[L01] 5. <i>—yāyāṁ || Tasmād-adbuta-pauruṣāmvudhir-abhūt Śrī-Viśvarūpo nṛpaḥ kīrtti-\n[L02] śrī-matayaḥ svayaṁvaratayā bhejur-yam-ekaṁ patiṁ A</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          94,
+          475,
+          914,
+          510
+        ],
+        "text": "[L01] 6. <i>—dyāpisphurad-ugra-vikrama-kathām-ākarṇṇayad-yasya ca svāsambhūtim-arāti-\n[L02] cakram-asama-ttrāsāt-tadā ślāghate || Laksmīṁ ripoḥ</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          96,
+          513,
+          915,
+          547
+        ],
+        "text": "[L01] 7. <i>sva-bhuja-vīrya-vaśīkṛtāṁ yo bhogyāṁ tathā vihitavān dvijapuṅgavānāṁ Eṣāṁ\n[L02] yathā yuvatayo dyutim-ādadhanā nā-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          96,
+          551,
+          915,
+          584
+        ],
+        "text": "[L01] 8. <i>—kāṅganā iva virejur-ilātale'pi || Yasy-ojvalena yaśasā bhramatā samantāccakre\n[L02] ciraṁ dhavalite vidiśāṁ di-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          97,
+          588,
+          914,
+          621
+        ],
+        "text": "[L01] 9. <i>—Śāñ-ca lokeṣv-abhiprathayituṁ mṛga-lāñchanaḥ svammeṇāṅkam-ulvaṇa mahar-\n[L02] -nniśam-ādadhāti || Yen-ādy-āpi cakāśati prati-di-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          97,
+          626,
+          914,
+          660
+        ],
+        "text": "[L01] 10. <i>—śaṁ devalayāḥ kāritā bhuyāṁso hima-dīdhiti-dyuti-muṣo mediny-alaṁkāri-\n[L02] ṇaḥ <sub>।</sub> Murtyāyāmatayā himādri-śikhara-spa-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          97,
+          663,
+          913,
+          696
+        ],
+        "text": "[L01] 11. <i>—rddh-occhritair-mūrddhabhiḥ kurvvanto viyati skhaladgatirathaṁ prasthā\n[L02] nadusthaṁ raviṁ || Dharmmasya hṛdya iva sūnur-ajātaśatrus-tasy-ātha-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          97,
+          701,
+          914,
+          736
+        ],
+        "text": "[L01] 12. <i>dhairya-nilayo-jani Yakṣapālaḥ : Luptakratau Kaliyugasya vijṛmbhite yaḥ\n[L02] kāmān-bhṛśaṁ kratubhujah kratubhiḥ pu—</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          96,
+          739,
+          915,
+          773
+        ],
+        "text": "[L01] 13. <i>—poṣa || Pluṣṭo-naṅgatayā pareṣv-ayam-ayaṁ bhikṣā-bhujā-nirjjitaḥ sarvveṇ\n[L02] āpy-avalā-valoyam-acirasthāyī mano-bhūr-a-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          96,
+          777,
+          914,
+          811
+        ],
+        "text": "[L01] 14. <i>yaṁ <sub>।</sub> Ity-anyo vidhinā manojña tanu-bhṛj-jetā dviṣāṁ yo bhujādaṇḍ-aika\n[L02] pravalaḥ sthiro yudhi sadā mīnadhvajo nirmmi-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          96,
+          813,
+          914,
+          848
+        ],
+        "text": "[L01] 15. <i>—taḥ || Bhūbhāro rohana-bhūditara-taru-tulām-āśritaḥ kalpa-śākhī kiṁdhenuḥ\n[L02] kāmadhenuḥ kṣititala-parikhā kīrtti-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          92,
+          851,
+          914,
+          885
+        ],
+        "text": "[L01] 16. <i>—pātraṁ payodhiḥ <sub>।</sub> Ity-āśann-ādi-dātṟin-prati jagati giro gīyamānā narendre\n[L02] yasminn-abhyarthamānair-vvasubhir-avirataṁ tarppayaty-arthisā-</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9894,
+    "cached_input_tokens": 0,
+    "output_tokens": 2444,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0165855,
+    "latency_ms": 23191,
+    "timestamp": "2026-11-13T04:10:01.743202+00:00",
+    "response_hash": "35546d338bffe40e5b8dfa46471451c6785614a1785f8fcefbc08b29fa7a61f2",
+    "variant": "flash-repeat"
+  }
+}

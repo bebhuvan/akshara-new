@@ -1,0 +1,327 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0041-b0001",
+      "page_number": 41,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        459,
+        68,
+        504,
+        88
+      ],
+      "tagged_text": "29",
+      "plain_text": "29",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0002",
+      "page_number": 41,
+      "reading_order": 2,
+      "type": "body",
+      "bbox": [
+        58,
+        108,
+        902,
+        200
+      ],
+      "tagged_text": "see increase in your happiness ”. Immediately these words of the Miyán reminded me of the complaints of the inhabitants of Chakleh Kūrá,<sup>4</sup> and so involuntarily I wrote this letter to you. May you be happy.",
+      "plain_text": "see increase in your happiness ”. Immediately these words of the Miyán reminded me of the complaints of the inhabitants of Chakleh Kūrá,4 and so involuntarily I wrote this letter to you. May you be happy.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 136,
+          "end": 137,
+          "text": "4"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0003",
+      "page_number": 41,
+      "reading_order": 3,
+      "type": "noise",
+      "bbox": [
+        404,
+        214,
+        558,
+        218
+      ],
+      "tagged_text": "—",
+      "plain_text": "—",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0004",
+      "page_number": 41,
+      "reading_order": 4,
+      "type": "heading",
+      "bbox": [
+        297,
+        236,
+        659,
+        257
+      ],
+      "tagged_text": "1704. LETTER XXIII.<sup>1</sup>",
+      "plain_text": "1704. LETTER XXIII.1",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 19,
+          "end": 20,
+          "text": "1"
+        }
+      ],
+      "heading_level": 1,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0005",
+      "page_number": 41,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        58,
+        272,
+        905,
+        400
+      ],
+      "tagged_text": "Exalted son, the artillery and palace superintendent<sup>2</sup> has been appointed (by you) the police officer of Naváh<sup>3</sup> of Ahmedábád.<sup>4</sup> He appoints his vulture-like (<i>i.e.</i> bribe-receiving) relatives and friends to ‘ patelships ’.<sup>5</sup> The complainants against the power of the above-mentioned superintendent do not get admittance into your court. Robbers and vaga-",
+      "plain_text": "Exalted son, the artillery and palace superintendent2 has been appointed (by you) the police officer of Naváh3 of Ahmedábád.4 He appoints his vulture-like (i.e. bribe-receiving) relatives and friends to ‘ patelships ’.5 The complainants against the power of the above-mentioned superintendent do not get admittance into your court. Robbers and vaga-",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 52,
+          "end": 53,
+          "text": "2"
+        },
+        {
+          "style": "superscript",
+          "start": 109,
+          "end": 110,
+          "text": "3"
+        },
+        {
+          "style": "superscript",
+          "start": 124,
+          "end": 125,
+          "text": "4"
+        },
+        {
+          "style": "italic",
+          "start": 156,
+          "end": 160,
+          "text": "i.e."
+        },
+        {
+          "style": "superscript",
+          "start": 218,
+          "end": 219,
+          "text": "5"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0006",
+      "page_number": 41,
+      "reading_order": 6,
+      "type": "footnote",
+      "bbox": [
+        58,
+        419,
+        905,
+        456
+      ],
+      "tagged_text": "<sup>3.</sup> Aurungzebe seems to have approved of and acted according to the\nadvice given by the Miyan.",
+      "plain_text": "3. Aurungzebe seems to have approved of and acted according to the\nadvice given by the Miyan.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 2,
+          "text": "3."
+        }
+      ],
+      "heading_level": null,
+      "note_label": "3",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0007",
+      "page_number": 41,
+      "reading_order": 7,
+      "type": "footnote",
+      "bbox": [
+        104,
+        466,
+        294,
+        480
+      ],
+      "tagged_text": "<sup>4.</sup> Cf. Let. XIV.",
+      "plain_text": "4. Cf. Let. XIV.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 2,
+          "text": "4."
+        }
+      ],
+      "heading_level": null,
+      "note_label": "4",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0008",
+      "page_number": 41,
+      "reading_order": 8,
+      "type": "footnote",
+      "bbox": [
+        58,
+        490,
+        907,
+        771
+      ],
+      "tagged_text": "1. This letter is a further evidence of Aurungzebe’s sense of justice to-wards his subjects and his care for their welfare. “On another day of the week he (Aurungzebe) devotes two hours to hear in private the petitions of ten persons, selected from the lower orders, and presented to the king by a good and rich old man. Nor does he fail to attend the justice chamber, called ‘adalat khaneh’, on another day of the week, attended by the two principal cadis, or chief justices. It is evident, therefore, that barbarous as we are apt to consider the sovereigns of Asia, they are not always unmindful of the justice that is due to their subjects”. Bernier.\n“He (Aurungzebe) appears two or three times everyday in his court of audience with a pleasing countenance and mild look, to dispense justice to complainants who come in numbers without any hindrance, and as he listens them with great attention, they make their representations without any fear or hesitation, and obtain redress from his impartiality”. (Mir-At-i-Alam).\nKhafi Khan says that Aurungzebe was a very just king.",
+      "plain_text": "1. This letter is a further evidence of Aurungzebe’s sense of justice to-wards his subjects and his care for their welfare. “On another day of the week he (Aurungzebe) devotes two hours to hear in private the petitions of ten persons, selected from the lower orders, and presented to the king by a good and rich old man. Nor does he fail to attend the justice chamber, called ‘adalat khaneh’, on another day of the week, attended by the two principal cadis, or chief justices. It is evident, therefore, that barbarous as we are apt to consider the sovereigns of Asia, they are not always unmindful of the justice that is due to their subjects”. Bernier.\n“He (Aurungzebe) appears two or three times everyday in his court of audience with a pleasing countenance and mild look, to dispense justice to complainants who come in numbers without any hindrance, and as he listens them with great attention, they make their representations without any fear or hesitation, and obtain redress from his impartiality”. (Mir-At-i-Alam).\nKhafi Khan says that Aurungzebe was a very just king.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": "1",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0009",
+      "page_number": 41,
+      "reading_order": 9,
+      "type": "footnote",
+      "bbox": [
+        108,
+        780,
+        602,
+        795
+      ],
+      "tagged_text": "<sup>2.</sup> <i>I.e.</i> Aman Allah Beg. Cf. Let. XXXVII.",
+      "plain_text": "2. I.e. Aman Allah Beg. Cf. Let. XXXVII.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 2,
+          "text": "2."
+        },
+        {
+          "style": "italic",
+          "start": 3,
+          "end": 7,
+          "text": "I.e."
+        }
+      ],
+      "heading_level": null,
+      "note_label": "2",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0010",
+      "page_number": 41,
+      "reading_order": 10,
+      "type": "footnote",
+      "bbox": [
+        61,
+        804,
+        907,
+        838
+      ],
+      "tagged_text": "<sup>3.</sup> Possibly it might be Navanagar, a town in Kathiawar, annexed to\nGujarat by Kūtbūdin, viceroy of Gujarat, and named Islamabad, 1664.",
+      "plain_text": "3. Possibly it might be Navanagar, a town in Kathiawar, annexed to\nGujarat by Kūtbūdin, viceroy of Gujarat, and named Islamabad, 1664.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 2,
+          "text": "3."
+        }
+      ],
+      "heading_level": null,
+      "note_label": "3",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0011",
+      "page_number": 41,
+      "reading_order": 11,
+      "type": "footnote",
+      "bbox": [
+        61,
+        848,
+        907,
+        932
+      ],
+      "tagged_text": "<sup>4.</sup> A district and large town in Gujarat. This city stands on the\nSabarmati and was founded in 1410 by Ahmed Shah I of Gujarat. It was the\ncapital of the Mohemadan kings of Gujarat. Afterwards it became the seat\nof the Mogul governors of Gujarat. Now it is a centre of many industries,\nesp., cotton.",
+      "plain_text": "4. A district and large town in Gujarat. This city stands on the\nSabarmati and was founded in 1410 by Ahmed Shah I of Gujarat. It was the\ncapital of the Mohemadan kings of Gujarat. Afterwards it became the seat\nof the Mogul governors of Gujarat. Now it is a centre of many industries,\nesp., cotton.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 2,
+          "text": "4."
+        }
+      ],
+      "heading_level": null,
+      "note_label": "4",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g4-hydrogen-exam-v1",
+    "lever": "tiebreak",
+    "reader": "gemini-4-hydrogen",
+    "rereads": 3
+  }
+}

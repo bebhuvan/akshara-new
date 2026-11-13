@@ -1,0 +1,190 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0084-b0001",
+      "page_number": 84,
+      "reading_order": 1,
+      "type": "heading",
+      "bbox": [
+        308,
+        85,
+        584,
+        107
+      ],
+      "tagged_text": "THERMOPYLÆ.",
+      "plain_text": "THERMOPYLÆ.",
+      "style_spans": [],
+      "heading_level": 1,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0084-b0002",
+      "page_number": 84,
+      "reading_order": 2,
+      "type": "verse",
+      "bbox": [
+        136,
+        127,
+        706,
+        238
+      ],
+      "tagged_text": "<b>I</b><sc>S</sc> there none to say, ‘’Twas well’?\nShall not Fame their story tell,\nWhy they fought, and why they fell?\n’Twas to be free!",
+      "plain_text": "IS there none to say, ‘’Twas well’?\nShall not Fame their story tell,\nWhy they fought, and why they fell?\n’Twas to be free!",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 0,
+          "end": 1,
+          "text": "I"
+        },
+        {
+          "style": "small_caps",
+          "start": 1,
+          "end": 2,
+          "text": "S"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0084-b0003",
+      "page_number": 84,
+      "reading_order": 3,
+      "type": "verse",
+      "bbox": [
+        137,
+        256,
+        762,
+        399
+      ],
+      "tagged_text": "O! who would live a crouching slave,\nWhile yet this earth can give a grave?\nWho would not rather death than shame,\nWhile thinking on thine awful name,\nThermopylæ?",
+      "plain_text": "O! who would live a crouching slave,\nWhile yet this earth can give a grave?\nWho would not rather death than shame,\nWhile thinking on thine awful name,\nThermopylæ?",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0084-b0004",
+      "page_number": 84,
+      "reading_order": 4,
+      "type": "verse",
+      "bbox": [
+        131,
+        415,
+        712,
+        528
+      ],
+      "tagged_text": "Small their number, high their pride,\nGreat they lived, and nobly died,\nFriends and brothers, side by side,\nWithin that pass:",
+      "plain_text": "Small their number, high their pride,\nGreat they lived, and nobly died,\nFriends and brothers, side by side,\nWithin that pass:",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0084-b0005",
+      "page_number": 84,
+      "reading_order": 5,
+      "type": "verse",
+      "bbox": [
+        133,
+        542,
+        761,
+        684
+      ],
+      "tagged_text": "His barbarous hordes, and countless hosts\nThe Persian brought from distant coasts;\nLike hunted deer those hosts were slain;\nBefore thine arm their might was vain,\nLeonidas!",
+      "plain_text": "His barbarous hordes, and countless hosts\nThe Persian brought from distant coasts;\nLike hunted deer those hosts were slain;\nBefore thine arm their might was vain,\nLeonidas!",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0084-b0006",
+      "page_number": 84,
+      "reading_order": 6,
+      "type": "verse",
+      "bbox": [
+        131,
+        698,
+        729,
+        810
+      ],
+      "tagged_text": "Curse on him who did betray\nSparta’s sons, and showed the way\nWhere every hope of victory lay\nTo Persia’s bands!",
+      "plain_text": "Curse on him who did betray\nSparta’s sons, and showed the way\nWhere every hope of victory lay\nTo Persia’s bands!",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0084-b0007",
+      "page_number": 84,
+      "reading_order": 7,
+      "type": "verse",
+      "bbox": [
+        133,
+        825,
+        611,
+        880
+      ],
+      "tagged_text": "But Sparta’s sons, a hero each,\nDid, on that day, a lesson teach",
+      "plain_text": "But Sparta’s sons, a hero each,\nDid, on that day, a lesson teach",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0084-b0008",
+      "page_number": 84,
+      "reading_order": 8,
+      "type": "folio",
+      "bbox": [
+        413,
+        903,
+        444,
+        924
+      ],
+      "tagged_text": "11",
+      "plain_text": "11",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "variant": "flash-formatpass",
+    "styled_blocks_taken": 7,
+    "blocks": 8
+  }
+}

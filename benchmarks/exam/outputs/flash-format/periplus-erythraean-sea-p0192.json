@@ -1,0 +1,185 @@
+{
+  "wire": {
+    "printed_folio": "182",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          528,
+          62,
+          560,
+          74
+        ],
+        "box_2d": [
+          62,
+          528,
+          74,
+          560
+        ],
+        "text": "182"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          159,
+          87,
+          925,
+          142
+        ],
+        "box_2d": [
+          87,
+          159,
+          142,
+          925
+        ],
+        "text": "[L01] 42. <b>The great river Mais</b> is the modern Mahi, emptying\n[L02] into the head of the gulf, at the city of Cambay. (22° 18′ N., 72°\n[L03] 40′ E.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          160,
+          153,
+          926,
+          191
+        ],
+        "box_2d": [
+          153,
+          160,
+          191,
+          926
+        ],
+        "text": "[L01] 42. <b>The river Nammadus</b>—Hindu, Narmada—is the mod-\n[L02] ern Narbada or Nerbudda.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          159,
+          203,
+          925,
+          243
+        ],
+        "box_2d": [
+          203,
+          159,
+          243,
+          925
+        ],
+        "text": "[L01] 43. <b>Hard to navigate.</b>—The sketch-map on the preceding\n[L02] page, from Réclus, <i>Asia</i>, Vol. III, illustrates the difficulties.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          159,
+          242,
+          925,
+          336
+        ],
+        "box_2d": [
+          242,
+          159,
+          336,
+          925
+        ],
+        "text": "[L01] Herone shoal is no doubt the long bar at the eastern side of the\n[L02] gulf, and Cammoni would be at the end of the promontory that lies\n[L03] to the N. W. of the mouth of the Tapti River, the entrance to the\n[L04] prosperous mediæval port of Surat. This is, perhaps, the same as\n[L05] the Camanes of Ptolemy.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          158,
+          348,
+          925,
+          442
+        ],
+        "box_2d": [
+          348,
+          158,
+          442,
+          925
+        ],
+        "text": "[L01] 44. <b>Trappaga and Cotymba.</b>—The first word Lassen de-\n[L02] rives (II, 539) from <i>trapâka</i>, a type of fishing boat mentioned by other\n[L03] travellers to this region. The second suggests the modern <i>kotia</i>, a\n[L04] craft from these waters found by Burton in the Somaliland ports (<i>First\n[L05] Footsteps</i>, 408).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          153,
+          465,
+          925,
+          741
+        ],
+        "box_2d": [
+          465,
+          153,
+          741,
+          925
+        ],
+        "text": "Photograph of fishing-boats entering Bombay Harbor."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          357,
+          755,
+          725,
+          768
+        ],
+        "box_2d": [
+          755,
+          357,
+          768,
+          725
+        ],
+        "text": "Fishing-boats entering Bombay Harbor"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          158,
+          790,
+          924,
+          903
+        ],
+        "box_2d": [
+          790,
+          158,
+          903,
+          924
+        ],
+        "text": "[L01] 44. <b>Anchorages and basins.</b>—The maintenance of this\n[L02] regular service of pilotage, under which incoming vessels were met\n[L03] at least 100 miles from Barygaza, indicates an active and regular com-\n[L04] merce, such as our author describes. The use of “stations” in the\n[L05] river is still necessary here, and in other rivers such as those of Burma,\n[L06] where modern sailing traffic is more active.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9974,
+    "cached_input_tokens": 0,
+    "output_tokens": 1358,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.012573,
+    "latency_ms": 14126,
+    "timestamp": "2026-11-13T04:11:35.373120+00:00",
+    "response_hash": "2f317ffc7b50ffdefe52a1f2b1cc3100fbe5d5dab36b46017bd99e1ed271488c",
+    "variant": "flash-format"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "wire": {
+    "printed_folio": "81",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          374,
+          78,
+          627,
+          95
+        ],
+        "text": "THE PALAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          892,
+          79,
+          915,
+          96
+        ],
+        "text": "81"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          78,
+          107,
+          918,
+          147
+        ],
+        "text": "[L01] maheśvara close by, in the fifth year of the reign of Vigrahapāladeva. As the record\n[L02] has never been properly edited before I do so from the original stone :—",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          110,
+          149,
+          922,
+          942
+        ],
+        "text": "[L01] (1) <i>Oṁ Oṁ namaḥ Śivāya</i> || <i>Dayābhāṇḍāgāraṁ niravadhi-jagad-doṣa-vijayi</i>\n[L02] <i>sphuraj=jñāna-jyotiḥ prasara-nihata-dhvānta-nicayaṁ</i> | <i>Kim-apy-antaḥ</i>\n[L03] <i>śāntaṁ sahaja-sukha-pīyuṣa-laharī......</i>\n[L04] (2) <i>-ra hṛdayamaṅgho haratu vaḥ</i> || <i>Āsandhāyā-kalaṅkān=prati-vapuṣa iva</i>\n[L05] <i>brāhmaṇān=avja-janmā svargga-dvār-ādhirohām=amṛta-pada-sukha-prāptaye</i>\n[L06] <i>pretya bhājaḥ</i> | <i>Sākṣāt saṁsāra-bhūṣāva........</i>\n[L07] (3) <i>Śrīmad-bhūmiṁ śaśvat=trailokya-lakṣmī=nilayam=iva purīm Śrī Gayām=eṣa</i>\n[L08] <i>cakre</i> || <i>Gayāyām=etasyāṁ puri sakala-saundarya nilaye dvijātīnāṁ mānyo</i>\n[L09] <i>dvija-pada-sarojāka......</i>\n[L10] (4) <i>-ma premnā parama-paritoṣasya jananād=abhūd=dhanyaḥ Śrīmān sı khalu</i>\n[L11] <i>Paritoṣ-āhvaya iti</i> || <i>Tasmād=abhūj=jalanidher=iva śītaraśmiḥ Śrī Śū-</i>\n[L12] <i>drako vimalakāntir=ananta-lakṣmī</i> [<i>ḥ</i>] <i>......</i>\n[L13] (5) <i>kaṇṭha-sravābhirāmam=ānanditāni yaśasā bhuvan-āntarani</i> || <i>Āsādy=āmara-</i>\n[L14] <i>rāja-rājya-padavīṁ devībhir=ākrīḍitaṁ divy-ātmatvam=anaṅga-darppa-dalan</i>\n[L15] <i>=odgār-aika-modaṁ vapu</i> [<i>ḥ ......</i>\n[L16] (6) <i>-nti</i> (?) <i>kautuka-rasān ∷ marttyo' vatīrṇṇas-tato jāto deva-kumāra-murttirasamaḥ</i>\n[L17] <i>Śrī Viśvarūp=āhvayaḥ</i> || <i>Yo vidhvasta-samasta-vairi-nivahaḥ sphuryat=</i>\n[L18] <i>pratāp-ānalaḥ saujanyasya nidāna......</i>\n[L19] (7) <i>-ma keli-drumaḥ</i> | <i>sāndrānandamayo nisargga-madhura-vyāhāra-ratnākaro dīn=</i>\n[L20] <i>ānātha-vipanna-cāraṇa-gaṇa-trāṇāya cintāmaṇiḥ</i> || <i>Gaṇḍasthale mṛgamad-</i>\n[L21] <i>āmala-patra-bhaṅgān svairaṁ......</i>\n[L22] (8) <i>-lekhanībhiḥ</i> | <i>Adyāpi yasya sura-kinnara-gīyamānāṁ devyaḥ śilāsu vijaya-</i>\n[L23] <i>stutim=ālikhanti</i> || <i>Dharmmeṇ=otsvasitaṁ mudā vihasitaṁ saṁloka maryā-</i>\n[L24] <i>dayā trayyā visphuritaṁ......</i>\n[L25] (9) <i>-ttribhir-jjṛmbhitaṁ|yasmin-āsvāmini sarvvataḥ samudaye tepy-arthinaḥ sāhasaṁ</i>\n[L26] <i>sāndrānandamayāḥ sva-dainya-virahān-nṛtyanti pūrṇṇāśayāḥ</i> || <i>N=occaiś-</i>\n[L27] <i>caṇḍa-karo na c=āpi vigata ......</i>\n[L28] (10) <i>ten-āstam yāti ja lātmabhiḥ pratihato n-ānyair=apūrṇṇo bhavaḥ</i> | <i>Jihvāgreṇa</i>\n[L29] <i>vināgasaḥ prati muhūrtt-āpya sthirān-agrahīn-naivāsaṁga·digamvar-aika</i>\n[L30] <i>nirato yo viśvarūpaḥ..||......</i>\n[L31] (11) <i>-marādhipo pi cakito Vrahmāpi yad-vismito devo Viṣṇurapi sphuṭaṁ vihasito</i>\n[L32] <i>Rudropi romāñcitaḥ</i> | <i>Uddāma-prasarat-prasanna-vahule yat-kīrtti-kallolinī</i>\n[L33] <i>-gambhīr-āmbhasi majja......</i>\n[L34] (12) <i>-pi saṁvodhita</i> || <i>Yad=durggamaṁ sarati dūrataraṁ durāpaṁ yac=cetasā</i>\n[L35] | <i>yaṁ lavdha......ta....āsīt</i> | <i>sahasra....sramavirāhana caturdasyām-</i>\n[L36] <i>ārambha-rāma iti yaḥ sphuṭatām=upetaḥ</i> || <i>Asyāṁ bhū................</i>\n[L37] (13) <i>-pā dharmmeṇa maryādayā rājya-Śribhir-alaṁkṛtāḥ punar-amī bhog-aikadā..</i>\n[L38] <i>......Śrī-viśvāvidhe</i> (?) <i>eṣa kīrttana-kathā gīya..........</i>\n[L39] (14) <i>ṛ Kīrtti....tvām vismayakara......āpi sauryyād=asau....nta! Śrīr-api.......</i>\n[L40] <i>ni..ddhi punar-īdrisi bhavati kiṁ Śrī Viśvarūp=oddhṛta-rekh-eva prati-</i>\n[L41] <i>pa........</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10234,
+    "cached_input_tokens": 0,
+    "output_tokens": 1969,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01505925,
+    "latency_ms": 16519,
+    "timestamp": "2026-11-13T04:14:37.129919+00:00",
+    "response_hash": "ea573042edfed5438b8ec8e9a11ec7f19032569052867cb275708f751adf51aa",
+    "variant": "flash-conventions"
+  }
+}

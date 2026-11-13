@@ -1,0 +1,119 @@
+{
+  "wire": {
+    "printed_folio": "xvi",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          136,
+          62,
+          172,
+          79
+        ],
+        "text": "xvi"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          343,
+          62,
+          665,
+          77
+        ],
+        "text": "<i>TABLE OF CONTENTS.</i>"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          223,
+          93,
+          778,
+          274
+        ],
+        "text": "32; Várkali, the school of the Śunakas, 33; Śaunaka, Pañchála Bábhravya, 34; mythology of the primitive Indo-Germanic time, 35; Persian and Indian cycles of legend, 36, 37; mode of life of the Indians in their ancient home, 37, 38; reasons why they left their ancient homes, 38, 39; different constituents of Ṛigveda-Saṃhitá, 39; gods to whom the hymns are addressed, 40; exegetic literature connected with the Saṃhitá: Yáska, 41; Sáyaṇa, 41, 42; editions, translations, &c., 43, 44."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          159,
+          279,
+          776,
+          437
+        ],
+        "text": "(<i>b</i>) <i>Bráhmaṇas</i>, 44–52.\nAitareya- and Śáṅkháyana-Bráhmaṇas, 44; data therein bearing on time of their composition, 45; they presup-pose earlier compositions with similar contents, 45–47; fables and legends contained in these two Bráhmaṇas, 47; the Áraṇyakas of the Ṛik: Aitareya-Áraṇyaka, 48 ff.; Kaushítakáraṇyaka, Kaushítakopanishad, 50, 51; Śaṃ-kara's commentaries on the Upanishads, 51; Váshkala-Upanishad, 52."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          155,
+          441,
+          776,
+          567
+        ],
+        "text": "(<i>c</i>) <i>Sútras</i>, 52, 62.\nThe Śrauta-Sútras of Áśvaláyana and Śáṅkháyana, 52 ff.; commentaries thereon, 54, 55; the Gṛihya-Sútras of Áśvaláyana and Śáṅkháyana, 55 ff.; the literature pre-supposed in these, 56, 57; Ṛik-Prátiśákhya, Upalekha, 59, 60; Śikshá, Chhandas, Jyotisha, 60, 61; Anukra-maṇís, 61; Bṛihaddevatá, Ṛigvidhána, Pariśishṭas, 62."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          133,
+          569,
+          865,
+          589
+        ],
+        "text": "<i>B.</i>—SÁMAVEDA, . . . . . . 63–85"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          156,
+          594,
+          777,
+          663
+        ],
+        "text": "(<i>a</i>) <i>Saṃhitá</i>, 63–66.\nIts arrangement, 63; the Gánas, 64; antiquity of the readings of the Sáma-Saṃhitá, 64, 65; recensions, 65; editions, &c., 65, 66."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          156,
+          667,
+          776,
+          792
+        ],
+        "text": "(<i>b</i>) <i>Bráhmaṇas</i>, 66–75.\nThe Táṇḍya-Pañchaviṅśa-Bráhmaṇa, 66 ff.; geographical and other data contained therein, 67–68; Shaḍviṅśa-Bráhmaṇa, 69; Chhándogyopanishad, its relation to the Vṛihad-Áraṇyaka, 70, 71; literary and other data in the Chhándogyop., 71, 72; Kenopanishad, 73; the smaller Bráhmaṇas of the Sáman—Sámavidhána, &c., 74, 75."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          155,
+          794,
+          775,
+          902
+        ],
+        "text": "(<i>c</i>) <i>Sútras</i>, 75–85.\nŚrauta-Sútras: the Kalpa-Sútra of Maśaka, 75–76; Lá-ṭyáyana-Sútra, 76 ff.; literature therein presupposed, 76, 77; position of non-Brahmanical tribes in this work, 77; existence of Buddhism presupposed, 78; Sútra of Dráhyáyaṇa, 79; its relation to the Sútras of the other"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9894,
+    "cached_input_tokens": 0,
+    "output_tokens": 1388,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0126255,
+    "latency_ms": 18158,
+    "timestamp": "2026-11-13T04:28:35.427291+00:00",
+    "response_hash": "56b4c692e5e75477d163d88b69c818871e57c9b81ceac8ad0d7313407143f452",
+    "variant": "flash-repeat"
+  }
+}

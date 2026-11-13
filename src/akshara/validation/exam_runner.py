@@ -51,8 +51,8 @@ def import_exam_run(repo: RepoPaths, run_id: str, candidate: str, *, book_id: st
     """Copy an extraction run of the exam book into `outputs/<candidate>/`, one file per exam page.
 
     Exam-book page N is the N-th entry of `exam.json`. A page the model failed on gets an empty
-    reading, so it is scored as a total miss rather than quietly skipped. A page never attempted
-    because the run's cost ceiling was reached is left out and listed as not run.
+    reading, so it is scored as a total miss rather than quietly skipped. A page the run never attempted
+    (outside its `--pages`, or stopped by its cost ceiling) is left out and listed as not run.
     """
     exam_dir = repo.root / "benchmarks" / "exam"
     manifest = json.loads((exam_dir / "exam.json").read_text(encoding="utf-8"))
@@ -68,7 +68,7 @@ def import_exam_run(repo: RepoPaths, run_id: str, candidate: str, *, book_id: st
         reason = str((rec.get("provenance") or {}).get("reason") or "")
         if raw.is_file() and rec.get("status") == "extracted":
             doc = json.loads(raw.read_text(encoding="utf-8"))
-        elif reason.startswith("halted_by_cost_ceiling"):
+        elif not rec or reason.startswith("halted_by_cost_ceiling"):
             not_run.append(page["id"])
             continue
         else:

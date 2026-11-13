@@ -1,0 +1,147 @@
+{
+  "wire": {
+    "printed_folio": "111",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          390,
+          71,
+          637,
+          85
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          896,
+          78,
+          925,
+          91
+        ],
+        "text": "111"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          163,
+          97,
+          924,
+          172
+        ],
+        "text": "[L01] 2. <i>-nalinī-suhaṁsaḥ || Guhy-āvalī-vivṛtiḥ || Vivṛtiḥ paṇḍita-sthavira-Śrī-Ghanade-</i>\n[L02] <i>vasya ||</i>\n[L03] 3. <i>Govindapāladevānāṁ saṁ 37 Śrāmaṇa dine 11 likhitam-idaṁ pustakaṁ kā</i>\n[L04] <i>Śrī-Gayākareṇ-eti ||</i>",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          179,
+          921,
+          213
+        ],
+        "text": "[L01] (5) Colophone of a MS. of the <i>Pañcākāra</i> in the collection of the University of\n[L02] Cambridge :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          156,
+          217,
+          921,
+          484
+        ],
+        "text": "[L01] 1. <i>Hemante Ratnasambhavaḥ | Vasante Amitābhaḥ | Grīṣme Amogha-siddhiḥ |</i>\n[L02] <i>Śiśire Vajrasattvaḥ | Dharmma-dhātu Vajrasatvaḥ dvāre Vajrasa-</i>\n[L03] 2. <i>-tvaḥ | Sarvva-trailokyam-ekākāra-vajrasatvaḥ praśasyate | pañcākār-ātmakaṁ</i>\n[L04] <i>sarvvaṁ trailokyaṁ sacarācaraṁ | yady-api rājyaṁ nirvavika-</i>\n[L05] 3. <i>-lpamayaṁ dṛśyate | Jagat pañcaskandha-svabhāvena pañca-Vuddhāḥ pra-</i>\n[L06] <i>kīrttitāḥ | Pañcāvaraṇa-nirmmuktā Vuddhāḥ syuḥ pañca-</i>\n[L07] 4. <i>Kaulikāḥ | Kāni pañc-āvaraṇāni jñeyāni kleśas-tathā janma-karmma-saṁjñ-</i>\n[L08] <i>ānam-ajñānañ-ca tath-aiva-ca | pañcāvaraṇāni</i>\n[L09] 5. <i>c-aitāni kathitāni tathāgataiḥ | Evaṁ vimṛṣyamāṇo bhāvayet satataṁ prāp-</i>\n[L10] <i>ṇotyagrajāṁ vodhim | Samyak-sambuddha-bhāṣitaḥ pañcākā-</i>\n[L11] 6. <i>-raḥ samāptaḥ || Parameśvar-ety-ādi rājāvalī pūrvvavat Śrīmad-Govinda-pāla-</i>\n[L12] <i>devānām vinaṣṭa-rājye aṣṭa-triṁśat-saṁvatsare s</i>\n[L13] 7. <i>bhilikhyamāne Jyaiṣṭha-Kṛṣṇ-āṣṭmyāṁ tithau Yatra saṁ 38 Jyaiṣṭhadine 8</i>\n[L14] <i>likhitam-idaṁ pustakaṁ Kā Śrī-Gayākareṇ-eti</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          91,
+          491,
+          919,
+          526
+        ],
+        "text": "[L01] (6) Colophone of a MS. of the <i>Yoga-ratna-mālā</i> by Kāhṇa or Kṛṣṇācārya in the\n[L02] collection of the University of Cambridge<sup>1</sup> :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          152,
+          532,
+          921,
+          727
+        ],
+        "text": "[L01] 1. <i>-de | Mahāsūkṣma-savāg-gocaratvāt | Vajrastathāgatāḥ | Teṣāṁ maṇḍaṁ sāraṁ. |</i>\n[L02] <i>Nabho-ghanam-anābhāṣatvāt | Virajaskaṁ kleśakṣayāt Mokṣadaṁ</i>\n[L03] 2. <i>Saṁsārātikrāntavāt | Pitā te tvam-as-īti | Tath-aiva praty-ātma-vedytvāt |</i>\n[L04] <i>Vajrapadmayor-adhiṣṭhānaṁ yen-ādhiṣṭhyate | Yogaratnasya mālā</i>\n[L05] 3. <i>-yāṁ kṛtvā Hevajra-pañjikām | yat-puṇyam-ācitaṁ tena nikleśaḥ syād-akhilo</i>\n[L06] <i>janaḥ || Śrī-Hevajrapañjikā Yogaratnamālā sa-</i>\n[L07] 4. <i>-māptā || Kṛtir-iyaṁ Paṇḍit-ācārya Śrī-Kahṇa-pādānām-iti | Parameśvar-</i>\n[L08] <i>ety-ādi rājāvalī pūrvvavat | Śrīma-</i>\n[L09] 5. <i>-dgovindapāladevānāṁ saṁ 39 bhādradine 14 likhitam-idaṁ pustakaṁ kā</i>\n[L10] <i>Śrī Gayākareṇa ||</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          80,
+          736,
+          918,
+          891
+        ],
+        "text": "[L01] (7) A MS. of the <i>Aṣṭasāhasrikā Prajñāpāramitā</i> examined by Mahāmahopādhyāya\n[L02] Hara Prasāda Śāstri in 1893. “The work is on palm-leaves pressed between two\n[L03] wooden boards, with sticks inserted through holes in place of strings. One of the\n[L04] boards is besmeared with sandal paste, which has accumulated there for ages. The\n[L05] MS. was evidently an object of worship, and as Prajñāpāramitā is also called Rakshā-\n[L06] Bhagavatī, it appears to have been regarded as a charm for protection against evils.\n[L07] The MS. was copied in the 38th year of Govindapāla, who is styled Gauṛeśvara, i.e.\n[L08] the year 1198 A.D.<sup>2</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          168,
+          907,
+          828,
+          919
+        ],
+        "text": "<sup>1</sup> Bendall's Catalcgue of Buddhist Sanskrit MSS. in the University Library, Cambridge, p 190.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          168,
+          922,
+          388,
+          935
+        ],
+        "text": "<sup>2</sup> J.A.S.B., 1893, Pt. I, p. 253.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9894,
+    "cached_input_tokens": 0,
+    "output_tokens": 2193,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01564425,
+    "latency_ms": 18231,
+    "timestamp": "2026-11-13T04:09:56.786041+00:00",
+    "response_hash": "6ca4b6388b007f293e9e076e0d81f8e535b6d144bfe1fd0fc9da43a0475b7e24",
+    "variant": "flash-repeat"
+  }
+}

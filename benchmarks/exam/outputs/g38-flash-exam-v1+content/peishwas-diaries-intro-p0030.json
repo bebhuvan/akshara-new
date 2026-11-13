@@ -1,0 +1,297 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0030-b0001",
+      "page_number": 30,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        529,
+        36,
+        568,
+        59
+      ],
+      "tagged_text": "26",
+      "plain_text": "26",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0002",
+      "page_number": 30,
+      "reading_order": 2,
+      "type": "body",
+      "bbox": [
+        78,
+        71,
+        982,
+        146
+      ],
+      "tagged_text": "The slaves, on the whole, appear to have been kindly treated, especially\nthose women-slaves who were made to work in the Peishwa's Kothis, or\nin private houses.",
+      "plain_text": "The slaves, on the whole, appear to have been kindly treated, especially\nthose women-slaves who were made to work in the Peishwa's Kothis, or\nin private houses.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0003",
+      "page_number": 30,
+      "reading_order": 3,
+      "type": "margin_note",
+      "bbox": [
+        97,
+        218,
+        237,
+        259
+      ],
+      "tagged_text": "<i>Casting evil spirits.</i>",
+      "plain_text": "Casting evil spirits.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 21,
+          "text": "Casting evil spirits."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0004",
+      "page_number": 30,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        77,
+        172,
+        981,
+        411
+      ],
+      "tagged_text": "There was one kind of criminal offence not known to our modern\ncode, which seems to have been severely punished\nunder the Peishwas. It refers to the charge of casting\nevil spirits, and offences under this head seem to have\nbeen an important feature of criminal administration,\nespecially in the Konkan. In fact, under the last two Peishwas, regular\nofficers with establishments were employed for the discovery and\npunishments of witches and wizards who were accused of troubling\ntheir neighbours by the agency of evil spirits. It formed a part of the\nPolice duty of the District officers to exterminate the evil spirits. For",
+      "plain_text": "There was one kind of criminal offence not known to our modern\ncode, which seems to have been severely punished\nunder the Peishwas. It refers to the charge of casting\nevil spirits, and offences under this head seem to have\nbeen an important feature of criminal administration,\nespecially in the Konkan. In fact, under the last two Peishwas, regular\nofficers with establishments were employed for the discovery and\npunishments of witches and wizards who were accused of troubling\ntheir neighbours by the agency of evil spirits. It formed a part of the\nPolice duty of the District officers to exterminate the evil spirits. For",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0005",
+      "page_number": 30,
+      "reading_order": 5,
+      "type": "margin_note",
+      "bbox": [
+        108,
+        413,
+        218,
+        430
+      ],
+      "tagged_text": "<i>Perjury.</i>",
+      "plain_text": "Perjury.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 8,
+          "text": "Perjury."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0006",
+      "page_number": 30,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        248,
+        414,
+        977,
+        456
+      ],
+      "tagged_text": "perjury and forgery, the usual punishment was fine, and\nimprisonment where fine could not be levied by reason",
+      "plain_text": "perjury and forgery, the usual punishment was fine, and\nimprisonment where fine could not be levied by reason",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0007",
+      "page_number": 30,
+      "reading_order": 7,
+      "type": "margin_note",
+      "bbox": [
+        78,
+        458,
+        230,
+        477
+      ],
+      "tagged_text": "<i>Cow-killing.</i>",
+      "plain_text": "Cow-killing.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 12,
+          "text": "Cow-killing."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0008",
+      "page_number": 30,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        257,
+        461,
+        976,
+        501
+      ],
+      "tagged_text": "of poverty. Cow-killing was punished severely. False\ncoinage, and offences regarding weights and measures were",
+      "plain_text": "of poverty. Cow-killing was punished severely. False\ncoinage, and offences regarding weights and measures were",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0009",
+      "page_number": 30,
+      "reading_order": 9,
+      "type": "margin_note",
+      "bbox": [
+        106,
+        506,
+        212,
+        549
+      ],
+      "tagged_text": "<i>Other offences.</i>",
+      "plain_text": "Other offences.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 15,
+          "text": "Other offences."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0010",
+      "page_number": 30,
+      "reading_order": 10,
+      "type": "body",
+      "bbox": [
+        74,
+        507,
+        976,
+        715
+      ],
+      "tagged_text": "punished with fines and imprisonment. Abduction\nand seduction, theft and cheating were punished with\nfines. This brief conspectus of the way, in which criminal justice\nwas administered, will show that, except under Nana\nFadnavis, the administration of the law was never vindictive\nor cruel, but was sympathetic and mild to a degree unknown\nbefore or since. The punishments were adequate to the offence and\nnot too severe. Nana Fadnavis' administration was exceptional\nfor the reasons stated above, and he appears to have been",
+      "plain_text": "punished with fines and imprisonment. Abduction\nand seduction, theft and cheating were punished with\nfines. This brief conspectus of the way, in which criminal justice\nwas administered, will show that, except under Nana\nFadnavis, the administration of the law was never vindictive\nor cruel, but was sympathetic and mild to a degree unknown\nbefore or since. The punishments were adequate to the offence and\nnot too severe. Nana Fadnavis' administration was exceptional\nfor the reasons stated above, and he appears to have been",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0011",
+      "page_number": 30,
+      "reading_order": 11,
+      "type": "margin_note",
+      "bbox": [
+        88,
+        725,
+        219,
+        761
+      ],
+      "tagged_text": "<i>State pri-\nsoners.</i>",
+      "plain_text": "State pri-\nsoners.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 18,
+          "text": "State pri-\nsoners."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0012",
+      "page_number": 30,
+      "reading_order": 12,
+      "type": "body",
+      "bbox": [
+        65,
+        720,
+        972,
+        882
+      ],
+      "tagged_text": "equally severe in the way in which he treated his\npolitical enemies. Sakharampant Bapu, who was\nat one time a pillar of the State, was imprisoned in the\nforts for the part he took in siding with Raghoba Dada,\nand the same fate over-took Raghoba's other friends, chiefly\nParbhus, Raghunath Hari, Baburao Hari, and others. Nana Fadnavis'\nown near relative Moro Baburao was similarly sent to prison, and in",
+      "plain_text": "equally severe in the way in which he treated his\npolitical enemies. Sakharampant Bapu, who was\nat one time a pillar of the State, was imprisoned in the\nforts for the part he took in siding with Raghoba Dada,\nand the same fate over-took Raghoba's other friends, chiefly\nParbhus, Raghunath Hari, Baburao Hari, and others. Nana Fadnavis'\nown near relative Moro Baburao was similarly sent to prison, and in",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g38-flash-exam-v1",
+    "lever": "content",
+    "reader": "gemini-3.8-flash",
+    "rereads": 0
+  }
+}

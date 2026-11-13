@@ -1,0 +1,175 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0043-b0001",
+      "page_number": 43,
+      "reading_order": 1,
+      "type": "running_header",
+      "bbox": [
+        57,
+        57,
+        72,
+        73
+      ],
+      "tagged_text": "<sc>i</sc>",
+      "plain_text": "i",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 1,
+          "text": "i"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0043-b0002",
+      "page_number": 43,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        227,
+        56,
+        665,
+        73
+      ],
+      "tagged_text": "THE COUNTRY AND PEOPLE",
+      "plain_text": "THE COUNTRY AND PEOPLE",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0043-b0003",
+      "page_number": 43,
+      "reading_order": 3,
+      "type": "folio",
+      "bbox": [
+        803,
+        58,
+        831,
+        74
+      ],
+      "tagged_text": "27",
+      "plain_text": "27",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0043-b0004",
+      "page_number": 43,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        53,
+        91,
+        836,
+        721
+      ],
+      "tagged_text": "few if any professional teachers, no journalists or politicians,\nno engineers, no forms of employment corresponding to the\nmodern railway, postal or irrigation services, or to factories\nand large workshops, few landholders in the modern sense,\nand, unless I am mistaken, scarcely any families living\nupon accumulated property; and if we remove these\nelements from the middle classes as they exist to-day,\nwe shall find that there is very little left, beyond the\nfamilies dependent on the various public offices. Materials\ndo not exist for a precise or scientific classification of the\nremaining elements of the population, but for our pre-\nsent purposes they can be studied most conveniently in\ntwo groups, the first of which is of interest mainly from the\npoint of view of consumption, while the second comprises the\nclasses whose principal importance is found in production.\nThe former group includes (1) the Court and the Imperial\nService, (2) the professional and religious classes, including\nmendicants and ascetics, and (3) domestic servants and slaves.\nIn the second group we have to consider the classes engaged\nin (1) agriculture, (2) industry, and (3) commerce. The\nprecise economic position of the men known in Akbar's days\nas zamindars may fairly be regarded as arguable; there are\nvery few definite data as to their activities, and what little\nthere is to say can be said appropriately in connection with the\nagricultural interest. Another class which is not provided for\nin this scheme consists of the tribes inhabiting the mountains\nand the forests, but they are scarcely mentioned in the\nauthorities and can be left out of account in an economic\nstudy.<sup>1</sup>",
+      "plain_text": "few if any professional teachers, no journalists or politicians,\nno engineers, no forms of employment corresponding to the\nmodern railway, postal or irrigation services, or to factories\nand large workshops, few landholders in the modern sense,\nand, unless I am mistaken, scarcely any families living\nupon accumulated property; and if we remove these\nelements from the middle classes as they exist to-day,\nwe shall find that there is very little left, beyond the\nfamilies dependent on the various public offices. Materials\ndo not exist for a precise or scientific classification of the\nremaining elements of the population, but for our pre-\nsent purposes they can be studied most conveniently in\ntwo groups, the first of which is of interest mainly from the\npoint of view of consumption, while the second comprises the\nclasses whose principal importance is found in production.\nThe former group includes (1) the Court and the Imperial\nService, (2) the professional and religious classes, including\nmendicants and ascetics, and (3) domestic servants and slaves.\nIn the second group we have to consider the classes engaged\nin (1) agriculture, (2) industry, and (3) commerce. The\nprecise economic position of the men known in Akbar's days\nas zamindars may fairly be regarded as arguable; there are\nvery few definite data as to their activities, and what little\nthere is to say can be said appropriately in connection with the\nagricultural interest. Another class which is not provided for\nin this scheme consists of the tribes inhabiting the mountains\nand the forests, but they are scarcely mentioned in the\nauthorities and can be left out of account in an economic\nstudy.1",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 1668,
+          "end": 1669,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0043-b0005",
+      "page_number": 43,
+      "reading_order": 5,
+      "type": "footnote",
+      "bbox": [
+        55,
+        735,
+        830,
+        800
+      ],
+      "tagged_text": "suggests the presence of something like a middle class, but my ignorance\nof the language has prevented me from following up the subject in detail.\nThere is no trace of such a distinctive feature in the authorities within\nmy reach, but they are not conclusive on this particular point.",
+      "plain_text": "suggests the presence of something like a middle class, but my ignorance\nof the language has prevented me from following up the subject in detail.\nThere is no trace of such a distinctive feature in the authorities within\nmy reach, but they are not conclusive on this particular point.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0043-b0006",
+      "page_number": 43,
+      "reading_order": 6,
+      "type": "footnote",
+      "bbox": [
+        54,
+        800,
+        831,
+        925
+      ],
+      "tagged_text": "<sup>1</sup> Some idea of the importance attached to these classes may be gathered\nfrom the story current in the early years of Jahangir's reign that in hunting\nthe men of the jungle were on the same footing as the beasts. A favourite\nform of sport was the <i>Kamargha</i>, which consisted in enclosing a tract of\ncountry by a line of guards, and then gradually contracting the enclosure\nuntil a large quantity of game was encircled in a space of convenient size.\nFinch, writing at Agra about 1610, says (<i>Purchas</i>, I. iv. 430): \"Whatever\nis taken in this enclosure is called the King's <i>shikar</i> or game, whether men",
+      "plain_text": "1 Some idea of the importance attached to these classes may be gathered\nfrom the story current in the early years of Jahangir's reign that in hunting\nthe men of the jungle were on the same footing as the beasts. A favourite\nform of sport was the Kamargha, which consisted in enclosing a tract of\ncountry by a line of guards, and then gradually contracting the enclosure\nuntil a large quantity of game was encircled in a space of convenient size.\nFinch, writing at Agra about 1610, says (Purchas, I. iv. 430): \"Whatever\nis taken in this enclosure is called the King's shikar or game, whether men",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "1"
+        },
+        {
+          "style": "italic",
+          "start": 246,
+          "end": 254,
+          "text": "Kamargha"
+        },
+        {
+          "style": "italic",
+          "start": 487,
+          "end": 494,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 567,
+          "end": 573,
+          "text": "shikar"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "1",
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g38-flash-exam-v1",
+    "lever": "tables",
+    "reader": "gemini-3.8-flash",
+    "rereads": 0
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0013-b0001",
+      "page_number": 13,
+      "reading_order": 1,
+      "type": "heading",
+      "bbox": [
+        219,
+        230,
+        778,
+        263
+      ],
+      "tagged_text": "KASHMIRI PROVERBS.",
+      "plain_text": "KASHMIRI PROVERBS.",
+      "style_spans": [],
+      "heading_level": 1,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0013-b0002",
+      "page_number": 13,
+      "reading_order": 2,
+      "type": "heading",
+      "bbox": [
+        487,
+        329,
+        521,
+        350
+      ],
+      "tagged_text": "<b>A</b>",
+      "plain_text": "A",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 0,
+          "end": 1,
+          "text": "A"
+        }
+      ],
+      "heading_level": 2,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0013-b0003",
+      "page_number": 13,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        116,
+        366,
+        882,
+        471
+      ],
+      "tagged_text": "<b><i>Ab tih ṭoṭh bab tih ṭoṭh.</i></b>\n<b>I love myself and I love my father.</b>\nThe reply of a very covetous man to a friend, when that friend\nsaid that he would give him only one out of the two things which\nhe coveted.\nA grasping disposition.",
+      "plain_text": "Ab tih ṭoṭh bab tih ṭoṭh.\nI love myself and I love my father.\nThe reply of a very covetous man to a friend, when that friend\nsaid that he would give him only one out of the two things which\nhe coveted.\nA grasping disposition.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 0,
+          "end": 25,
+          "text": "Ab tih ṭoṭh bab tih ṭoṭh."
+        },
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 25,
+          "text": "Ab tih ṭoṭh bab tih ṭoṭh."
+        },
+        {
+          "style": "bold",
+          "start": 26,
+          "end": 61,
+          "text": "I love myself and I love my father."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0013-b0004",
+      "page_number": 13,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        118,
+        477,
+        882,
+        570
+      ],
+      "tagged_text": "<b><i>Ábah tali shrák.</i></b>\n<b>A knife in the water.</b>\nA traitor in the camp.\nÁb is the word generally used by Muhammedans in the valley.\nThe Hindús invariably say pání or poní.",
+      "plain_text": "Ábah tali shrák.\nA knife in the water.\nA traitor in the camp.\nÁb is the word generally used by Muhammedans in the valley.\nThe Hindús invariably say pání or poní.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 0,
+          "end": 16,
+          "text": "Ábah tali shrák."
+        },
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 16,
+          "text": "Ábah tali shrák."
+        },
+        {
+          "style": "bold",
+          "start": 17,
+          "end": 38,
+          "text": "A knife in the water."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0013-b0005",
+      "page_number": 13,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        121,
+        576,
+        889,
+        718
+      ],
+      "tagged_text": "<b><i>Ábas andar kranḍ.</i></b>\n<b>A big basket in the water.</b>\nA man, who <i>ex officio</i> is a person of some position and influence,\nis like a kranḍ in the water. So long as he retains his employment,\nhe retains his authority, but as soon as he is dismissed, he loses\nthat authority and honour. The basket as long as it floats in the\nstream is filled with water, but immediately you take it out of the\nstream it is emptied.",
+      "plain_text": "Ábas andar kranḍ.\nA big basket in the water.\nA man, who ex officio is a person of some position and influence,\nis like a kranḍ in the water. So long as he retains his employment,\nhe retains his authority, but as soon as he is dismissed, he loses\nthat authority and honour. The basket as long as it floats in the\nstream is filled with water, but immediately you take it out of the\nstream it is emptied.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 0,
+          "end": 17,
+          "text": "Ábas andar kranḍ."
+        },
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 17,
+          "text": "Ábas andar kranḍ."
+        },
+        {
+          "style": "bold",
+          "start": 18,
+          "end": 44,
+          "text": "A big basket in the water."
+        },
+        {
+          "style": "italic",
+          "start": 56,
+          "end": 66,
+          "text": "ex officio"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0013-b0006",
+      "page_number": 13,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        121,
+        726,
+        829,
+        783
+      ],
+      "tagged_text": "<b><i>Achh káni ján tah wat káni nah.</i></b>\n<b>Better that the eye be blind than that the way be blind.</b>\nHe that goes a-borrowing goes a-sorrowing.",
+      "plain_text": "Achh káni ján tah wat káni nah.\nBetter that the eye be blind than that the way be blind.\nHe that goes a-borrowing goes a-sorrowing.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 0,
+          "end": 31,
+          "text": "Achh káni ján tah wat káni nah."
+        },
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 31,
+          "text": "Achh káni ján tah wat káni nah."
+        },
+        {
+          "style": "bold",
+          "start": 32,
+          "end": 88,
+          "text": "Better that the eye be blind than that the way be blind."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0013-b0007",
+      "page_number": 13,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        121,
+        792,
+        653,
+        850
+      ],
+      "tagged_text": "<b><i>Achh wat<u>sh</u>ah tah gáshah rat<u>sh</u>ah.</i></b>\n<b>May your eyes be opened but see nothing.</b>\nA Kashmírí curse.",
+      "plain_text": "Achh wat<u>sh</u>ah tah gáshah rat<u>sh</u>ah.\nMay your eyes be opened but see nothing.\nA Kashmírí curse.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 0,
+          "end": 46,
+          "text": "Achh wat<u>sh</u>ah tah gáshah rat<u>sh</u>ah."
+        },
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 46,
+          "text": "Achh wat<u>sh</u>ah tah gáshah rat<u>sh</u>ah."
+        },
+        {
+          "style": "bold",
+          "start": 47,
+          "end": 87,
+          "text": "May your eyes be opened but see nothing."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0013-b0008",
+      "page_number": 13,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        123,
+        857,
+        567,
+        917
+      ],
+      "tagged_text": "<b><i>Achhin ungujeh ṭhukanih.</i></b>\n<b>To strike the eyes with the fingers.</b>\nTo tease, to bother.",
+      "plain_text": "Achhin ungujeh ṭhukanih.\nTo strike the eyes with the fingers.\nTo tease, to bother.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 0,
+          "end": 24,
+          "text": "Achhin ungujeh ṭhukanih."
+        },
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 24,
+          "text": "Achhin ungujeh ṭhukanih."
+        },
+        {
+          "style": "bold",
+          "start": 25,
+          "end": 61,
+          "text": "To strike the eyes with the fingers."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0013-b0009",
+      "page_number": 13,
+      "reading_order": 9,
+      "type": "folio",
+      "bbox": [
+        178,
+        920,
+        195,
+        936
+      ],
+      "tagged_text": "<b>1</b>",
+      "plain_text": "1",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 0,
+          "end": 1,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "variant": "flash-formatpass",
+    "styled_blocks_taken": 9,
+    "blocks": 9
+  }
+}

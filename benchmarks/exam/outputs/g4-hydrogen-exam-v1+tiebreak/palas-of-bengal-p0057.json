@@ -1,0 +1,399 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0057-b0001",
+      "page_number": 57,
+      "reading_order": 1,
+      "type": "running_header",
+      "bbox": [
+        375,
+        69,
+        621,
+        84
+      ],
+      "tagged_text": "THE PĀLAS OF BENGAL.",
+      "plain_text": "THE PĀLAS OF BENGAL.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0002",
+      "page_number": 57,
+      "reading_order": 2,
+      "type": "folio",
+      "bbox": [
+        891,
+        71,
+        909,
+        84
+      ],
+      "tagged_text": "87",
+      "plain_text": "87",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0003",
+      "page_number": 57,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        83,
+        100,
+        910,
+        173
+      ],
+      "tagged_text": "Devarakṣita did not continue to be the ruler of Pīṭhī for a long time, as we find\nanother king in that country when Rāmapāla led his expedition into Northern\nBengal. The relationship between the Pālas, the Gāhaḍavālas, the Rāṣṭrakūṭas of\nMagadha and the rulers of Pīṭhī are shown in the table on following page.",
+      "plain_text": "Devarakṣita did not continue to be the ruler of Pīṭhī for a long time, as we find\nanother king in that country when Rāmapāla led his expedition into Northern\nBengal. The relationship between the Pālas, the Gāhaḍavālas, the Rāṣṭrakūṭas of\nMagadha and the rulers of Pīṭhī are shown in the table on following page.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0004",
+      "page_number": 57,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        84,
+        176,
+        912,
+        270
+      ],
+      "tagged_text": "Pīṭhī has been identified by Dr. Sten Konow with the modern Pīṭhapuram in\nthe Madras Presidency.<sup>1</sup> But this is perhaps wide of the mark. It is mentioned\nas a separate principality, the ruler of which makes war upon the Pāla Kings of Bengal,\nand later on during the war between the Pālas and the Kaivartta King of Bengal,\nanother prince of Pīṭhī is mentioned as a feudatory or as an ally of the Pāla King.",
+      "plain_text": "Pīṭhī has been identified by Dr. Sten Konow with the modern Pīṭhapuram in\nthe Madras Presidency.1 But this is perhaps wide of the mark. It is mentioned\nas a separate principality, the ruler of which makes war upon the Pāla Kings of Bengal,\nand later on during the war between the Pālas and the Kaivartta King of Bengal,\nanother prince of Pīṭhī is mentioned as a feudatory or as an ally of the Pāla King.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 96,
+          "end": 97,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0005",
+      "page_number": 57,
+      "reading_order": 5,
+      "type": "margin_note",
+      "bbox": [
+        102,
+        286,
+        285,
+        297
+      ],
+      "tagged_text": "The Position of Pīṭhī.",
+      "plain_text": "The Position of Pīṭhī.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0006",
+      "page_number": 57,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        86,
+        272,
+        914,
+        520
+      ],
+      "tagged_text": "It was hardly possible for the Pāla Kings after Nayapāla and Vigrahapāla III to wage war with the princes of Piṭhapuram or to demand an acknowledgment of suzerainty from them for any length of time. On the other hand, Piṭhī should be somewhere near Magadha or a province with a boundary contiguous to the possession of the Pālas. A place named Pīṭhaghaṭṭā is mentioned in an ancient geographical work called Deśāvalī,<sup>2</sup> a copy of which is in the manuscript collection of the Asiatic Society of Bengal. The addition of the word <i>ghaṭṭā</i> probably means that his place was situated on the Ganges. This Piṭha or Piṭhī was most probably on the western or northern boundary of Magadha and is perhaps represented by the trans-Son districts or Tirhut in the modern days. Some coins bearing the name Paṭha (most probably Pīṭhī) are preserved in the Cabinet of the Indian Museum,<sup>3</sup> but no records are available to prove their find-spots.",
+      "plain_text": "It was hardly possible for the Pāla Kings after Nayapāla and Vigrahapāla III to wage war with the princes of Piṭhapuram or to demand an acknowledgment of suzerainty from them for any length of time. On the other hand, Piṭhī should be somewhere near Magadha or a province with a boundary contiguous to the possession of the Pālas. A place named Pīṭhaghaṭṭā is mentioned in an ancient geographical work called Deśāvalī,2 a copy of which is in the manuscript collection of the Asiatic Society of Bengal. The addition of the word ghaṭṭā probably means that his place was situated on the Ganges. This Piṭha or Piṭhī was most probably on the western or northern boundary of Magadha and is perhaps represented by the trans-Son districts or Tirhut in the modern days. Some coins bearing the name Paṭha (most probably Pīṭhī) are preserved in the Cabinet of the Indian Museum,3 but no records are available to prove their find-spots.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 417,
+          "end": 418,
+          "text": "2"
+        },
+        {
+          "style": "italic",
+          "start": 526,
+          "end": 532,
+          "text": "ghaṭṭā"
+        },
+        {
+          "style": "superscript",
+          "start": 866,
+          "end": 867,
+          "text": "3"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0007",
+      "page_number": 57,
+      "reading_order": 7,
+      "type": "margin_note",
+      "bbox": [
+        105,
+        558,
+        283,
+        569
+      ],
+      "tagged_text": "Campaign in Varendrī.",
+      "plain_text": "Campaign in Varendrī.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0008",
+      "page_number": 57,
+      "reading_order": 8,
+      "type": "margin_note",
+      "bbox": [
+        105,
+        616,
+        282,
+        628
+      ],
+      "tagged_text": "Allies and feudatories.",
+      "plain_text": "Allies and feudatories.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0009",
+      "page_number": 57,
+      "reading_order": 9,
+      "type": "margin_note",
+      "bbox": [
+        88,
+        672,
+        309,
+        700
+      ],
+      "tagged_text": "Bhīmaysas of Pīṭhī and\nMagadha",
+      "plain_text": "Bhīmaysas of Pīṭhī and\nMagadha",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0010",
+      "page_number": 57,
+      "reading_order": 10,
+      "type": "body",
+      "bbox": [
+        87,
+        520,
+        918,
+        888
+      ],
+      "tagged_text": "The great event of Rāmapāla’s reign was his campaign in Northern Bengal, against the descendants of the rebel Divvoka, in which he was assisted and accompanied by a large number of allies and feudatories. A long list of these princes is given, at the beginning of the second Chapter of Sandhyākaranandi’s Rāmacarita Unfortunately very few of the localities mentioned in this list can be identified at present. At the head of the list is the name of Bhīmayaśas, Prince of Pīṭhī and Magadha. This prince is apparently the sucessor of Devarakṣita, as in one of the following verses the commentary describes the defeat of Devarakṣita by Mahaṇa as an already accomplished fact.<sup>4</sup> It may be that Devarakṣita had placed his son Bhīmayaśas on the throne after his defeat by Mahaṇa. The commentary distinctly states, that Bhimayaśas was Lord of Pīṭhī and Magadha,<sup>5</sup> but in the commentary on the Rāmacarita Mahaṇa is called Lord of Magadha, and Devarakṣita, King of Sindhu and Pīṭhī. Mahaṇa may have been divested of the possession of Magadha by Bhīmayaśas of Pīṭhī, after his defeat of Devarakṣita and the marriage of Mahaṇa’s daughter with him. It also appears that though Devarakṣita was the Lord of Pīṭhī and Sindhu, his successor Bhīmayaśas was not. The position of Sindhu is doubtful. Bhīmayaśas is said to have",
+      "plain_text": "The great event of Rāmapāla’s reign was his campaign in Northern Bengal, against the descendants of the rebel Divvoka, in which he was assisted and accompanied by a large number of allies and feudatories. A long list of these princes is given, at the beginning of the second Chapter of Sandhyākaranandi’s Rāmacarita Unfortunately very few of the localities mentioned in this list can be identified at present. At the head of the list is the name of Bhīmayaśas, Prince of Pīṭhī and Magadha. This prince is apparently the sucessor of Devarakṣita, as in one of the following verses the commentary describes the defeat of Devarakṣita by Mahaṇa as an already accomplished fact.4 It may be that Devarakṣita had placed his son Bhīmayaśas on the throne after his defeat by Mahaṇa. The commentary distinctly states, that Bhimayaśas was Lord of Pīṭhī and Magadha,5 but in the commentary on the Rāmacarita Mahaṇa is called Lord of Magadha, and Devarakṣita, King of Sindhu and Pīṭhī. Mahaṇa may have been divested of the possession of Magadha by Bhīmayaśas of Pīṭhī, after his defeat of Devarakṣita and the marriage of Mahaṇa’s daughter with him. It also appears that though Devarakṣita was the Lord of Pīṭhī and Sindhu, his successor Bhīmayaśas was not. The position of Sindhu is doubtful. Bhīmayaśas is said to have",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 672,
+          "end": 673,
+          "text": "4"
+        },
+        {
+          "style": "superscript",
+          "start": 853,
+          "end": 854,
+          "text": "5"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0011",
+      "page_number": 57,
+      "reading_order": 11,
+      "type": "footnote",
+      "bbox": [
+        121,
+        915,
+        169,
+        926
+      ],
+      "tagged_text": "<sup>1</sup> Ibid.",
+      "plain_text": "1 Ibid.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "1",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0012",
+      "page_number": 57,
+      "reading_order": 12,
+      "type": "footnote",
+      "bbox": [
+        232,
+        913,
+        501,
+        926
+      ],
+      "tagged_text": "<sup>2</sup> J.A.S.B. 1904, Pt. I, p. 178, note 1.",
+      "plain_text": "2 J.A.S.B. 1904, Pt. I, p. 178, note 1.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "2"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "2",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0013",
+      "page_number": 57,
+      "reading_order": 13,
+      "type": "footnote",
+      "bbox": [
+        121,
+        929,
+        450,
+        940
+      ],
+      "tagged_text": "<sup>4</sup> Mem. A.S.B., Vol. III, p. 38, Comm. on V. 9.",
+      "plain_text": "4 Mem. A.S.B., Vol. III, p. 38, Comm. on V. 9.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "4"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "4",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0014",
+      "page_number": 57,
+      "reading_order": 14,
+      "type": "footnote",
+      "bbox": [
+        549,
+        910,
+        918,
+        922
+      ],
+      "tagged_text": "<sup>3</sup> V. A. Smith Cat. of Coins, Ind. Mus, Vol. I, p. 263.",
+      "plain_text": "3 V. A. Smith Cat. of Coins, Ind. Mus, Vol. I, p. 263.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "3"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "3",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0057-b0015",
+      "page_number": 57,
+      "reading_order": 15,
+      "type": "footnote",
+      "bbox": [
+        549,
+        925,
+        749,
+        936
+      ],
+      "tagged_text": "<sup>5</sup> L.C. p. 36, Comm. on V. 5.",
+      "plain_text": "5 L.C. p. 36, Comm. on V. 5.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "5"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "5",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g4-hydrogen-exam-v1",
+    "lever": "tiebreak",
+    "reader": "gemini-4-hydrogen",
+    "rereads": 3
+  }
+}

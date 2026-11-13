@@ -1,0 +1,132 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0021-b0001",
+      "page_number": 21,
+      "reading_order": 1,
+      "type": "caption",
+      "bbox": [
+        81,
+        686,
+        219,
+        786
+      ],
+      "tagged_text": "<i>Map</i>\n<i>Explanatory of</i>\n<sc>the Route</sc>.",
+      "plain_text": "Map\nExplanatory of\nthe Route.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 3,
+          "text": "Map"
+        },
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 18,
+          "text": "Explanatory of"
+        },
+        {
+          "style": "small_caps",
+          "start": 19,
+          "end": 28,
+          "text": "the Route"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0021-b0002",
+      "page_number": 21,
+      "reading_order": 2,
+      "type": "illustration",
+      "bbox": [
+        15,
+        23,
+        982,
+        977
+      ],
+      "tagged_text": "Map Explanatory of the Route through Southern India (Mysore, Malabar, Canara, Coimbatore, and adjacent territories), showing territorial divisions ceded to the Nizam, the Marathas, the East India Company, and granted to the Raja of Mysore, with handwritten ink legend and notes.",
+      "plain_text": "Map Explanatory of the Route through Southern India (Mysore, Malabar, Canara, Coimbatore, and adjacent territories), showing territorial divisions ceded to the Nizam, the Marathas, the East India Company, and granted to the Raja of Mysore, with handwritten ink legend and notes.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0021-b0003",
+      "page_number": 21,
+      "reading_order": 3,
+      "type": "imprint",
+      "bbox": [
+        431,
+        987,
+        568,
+        999
+      ],
+      "tagged_text": "<i>Pub.<sup>d</sup> June 17, 1806, by Cadell & Davies, Strand.</i>",
+      "plain_text": "Pub.d June 17, 1806, by Cadell & Davies, Strand.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 48,
+          "text": "Pub.d June 17, 1806, by Cadell & Davies, Strand."
+        },
+        {
+          "style": "superscript",
+          "start": 4,
+          "end": 5,
+          "text": "d"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0021-b0004",
+      "page_number": 21,
+      "reading_order": 4,
+      "type": "noise",
+      "bbox": [
+        923,
+        984,
+        968,
+        995
+      ],
+      "tagged_text": "<i>Neele sculp. 352, Strand</i>",
+      "plain_text": "Neele sculp. 352, Strand",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 24,
+          "text": "Neele sculp. 352, Strand"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "variant": "flash-formatpass",
+    "styled_blocks_taken": 4,
+    "blocks": 4
+  }
+}

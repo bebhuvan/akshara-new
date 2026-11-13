@@ -1,0 +1,59 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          15,
+          14,
+          982,
+          978
+        ],
+        "text": "Detailed colored geographical map showing southern India with regional boundaries, rivers, settlements, and territorial divisions titled 'Map Explanatory of The Route', with color legend delineating territories belonging to the Raja of Mysore, acquired by the H.E.I.C., and the Province of Malabar."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          435,
+          984,
+          552,
+          994
+        ],
+        "text": "<i>Pub.<sup>d</sup> June 17, 1806, by Cadell & Davies, Strand.</i>"
+      },
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          923,
+          980,
+          963,
+          990
+        ],
+        "text": "<i>Neele sculp.<sup>t</sup> 352 Strand</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9962,
+    "cached_input_tokens": 0,
+    "output_tokens": 280,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0085215,
+    "latency_ms": 8395,
+    "timestamp": "2026-11-13T04:12:00.660430+00:00",
+    "response_hash": "ae7aeb92c4aed78cb7e7942b03fece8fc113e95e8a246a4edcec07691056087c",
+    "variant": "flash-format"
+  }
+}

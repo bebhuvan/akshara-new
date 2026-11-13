@@ -1,0 +1,211 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          218,
+          229,
+          777,
+          263
+        ],
+        "text": "KASHMIRI PROVERBS.",
+        "heading_level": 1
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          344,
+          297,
+          646,
+          300
+        ],
+        "text": "—"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          489,
+          329,
+          520,
+          350
+        ],
+        "text": "A",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          368,
+          554,
+          405
+        ],
+        "text": "[L01] <b><i>Ab tih ṭoṭh bab tih ṭoṭh.</i></b>\n[L02] I love myself and I love my father."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          405,
+          881,
+          454
+        ],
+        "text": "[L01] The reply of a very covetous man to a friend, when that friend\n[L02] said that he would give him only one out of the two things which\n[L03] he coveted."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          144,
+          454,
+          400,
+          472
+        ],
+        "text": "A grasping disposition."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          119,
+          478,
+          382,
+          519
+        ],
+        "text": "[L01] <b><i>Ábah tali shrák.</i></b>\n[L02] A knife in the water."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          144,
+          520,
+          394,
+          537
+        ],
+        "text": "A traitor in the camp."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          534,
+          883,
+          570
+        ],
+        "text": "[L01] <i>Áb</i> is the word generally used by Muhammedans in the valley.\n[L02] The Hindús invariably say pání or poní."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          577,
+          447,
+          619
+        ],
+        "text": "[L01] <b><i>Ábas andar kranḍ.</i></b>\n[L02] A big basket in the water."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          619,
+          890,
+          717
+        ],
+        "text": "[L01] A man, who <i>ex officio</i> is a person of some position and influence,\n[L02] is like a kranḍ in the water. So long as he retains his employment,\n[L03] he retains his authority, but as soon as he is dismissed, he loses\n[L04] that authority and honour. The basket as long as it floats in the\n[L05] stream is filled with water, but immediately you take it out of the\n[L06] stream it is emptied."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          121,
+          725,
+          828,
+          766
+        ],
+        "text": "[L01] <b><i>Achh káni ján tah wat káni nah.</i></b>\n[L02] Better that the eye be blind than that the way be blind."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          149,
+          767,
+          638,
+          784
+        ],
+        "text": "He that goes a-borrowing goes a-sorrowing."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          122,
+          791,
+          653,
+          833
+        ],
+        "text": "[L01] <b><i>Achh waṯs̱hah tah gáshah raṯs̱hah.</i></b>\n[L02] May your eyes be opened but see nothing."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          150,
+          833,
+          358,
+          849
+        ],
+        "text": "A Kashmírí curse."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          122,
+          859,
+          566,
+          899
+        ],
+        "text": "[L01] <b><i>Achhin ungujeh ṭhukanih.</i></b>\n[L02] To strike the eyes with the fingers."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          151,
+          899,
+          373,
+          914
+        ],
+        "text": "To tease, to bother."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          181,
+          920,
+          195,
+          934
+        ],
+        "text": "1"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "high",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11144,
+    "cached_input_tokens": 0,
+    "output_tokens": 1127,
+    "thoughts_tokens": 5691,
+    "cost_estimate_usd": 0.067851,
+    "latency_ms": 33245,
+    "timestamp": "2026-11-13T04:24:22.111210+00:00",
+    "response_hash": "64fa8dfdd8e7d7d9afd24459e3e6cd0f4fb588e7f9c3f87619d68652116c4c7f",
+    "variant": "hydrogen-high"
+  }
+}

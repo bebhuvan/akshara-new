@@ -1,0 +1,139 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          19,
+          747,
+          38,
+          979
+        ],
+        "text": "<i>Memoirs As. Soc. Beng., Vol. V</i>"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          62,
+          29,
+          80,
+          183
+        ],
+        "text": "PLATE XXX."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          74,
+          100,
+          240,
+          904
+        ],
+        "text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          247,
+          208,
+          269,
+          795
+        ],
+        "text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          330,
+          242,
+          668,
+          340
+        ],
+        "text": "Indian Museum image inscription of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          287,
+          346,
+          310,
+          658
+        ],
+        "text": "Indian Museum image inscription of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          272,
+          392,
+          722,
+          792
+        ],
+        "text": "The Manda Inscription of Gopāla III."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          588,
+          799,
+          628,
+          822
+        ],
+        "text": "The Manda Inscription of Gopāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          125,
+          842,
+          308,
+          954
+        ],
+        "text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I (upper fragment)."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          347,
+          838,
+          903,
+          904
+        ],
+        "text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I (lower main inscription)."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          326,
+          964,
+          699,
+          985
+        ],
+        "text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10235,
+    "cached_input_tokens": 0,
+    "output_tokens": 484,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00949125,
+    "latency_ms": 7232,
+    "timestamp": "2026-11-13T04:14:44.417289+00:00",
+    "response_hash": "7b8cff1c7f835a636d385943c275c7778b93ede817450fc936d7c21a6f97ec32",
+    "variant": "flash-conventions"
+  }
+}

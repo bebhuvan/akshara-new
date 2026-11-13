@@ -1,0 +1,1150 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0011-b0001",
+      "page_number": 11,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        492,
+        33,
+        513,
+        52
+      ],
+      "tagged_text": "7",
+      "plain_text": "7",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0011-b0002",
+      "page_number": 11,
+      "reading_order": 2,
+      "type": "body",
+      "bbox": [
+        116,
+        70,
+        891,
+        147
+      ],
+      "tagged_text": "opium manufactured at the Ghazipur factory. It will be\nremembered that a chest of provision or export opium contains\n140 <sup>1</sup>/<sub>7</sub> lbs., and a chest of excise opium, for consumption in\nBritish India, 123 <sup>3</sup>/<sub>7</sub> lbs.:—",
+      "plain_text": "opium manufactured at the Ghazipur factory. It will be\nremembered that a chest of provision or export opium contains\n140 1/7 lbs., and a chest of excise opium, for consumption in\nBritish India, 123 3/7 lbs.:—",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 121,
+          "end": 122,
+          "text": "1"
+        },
+        {
+          "style": "subscript",
+          "start": 123,
+          "end": 124,
+          "text": "7"
+        },
+        {
+          "style": "superscript",
+          "start": 198,
+          "end": 199,
+          "text": "3"
+        },
+        {
+          "style": "subscript",
+          "start": 200,
+          "end": 201,
+          "text": "7"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0011-b0003-r0",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "Year. | Acreage. | Chests of\nProvision\nOpium made.",
+      "plain_text": "Year. | Acreage. | Chests of\nProvision\nOpium made.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "header",
+      "cells": [
+        {
+          "text": "Year.",
+          "plain_text": "Year."
+        },
+        {
+          "text": "Acreage.",
+          "plain_text": "Acreage."
+        },
+        {
+          "text": "Chests of\nProvision\nOpium made.",
+          "plain_text": "Chests of\nProvision\nOpium made."
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r1",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1905–06 | 613,996 | 48,750",
+      "plain_text": "1905–06 | 613,996 | 48,750",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1905–06",
+          "plain_text": "1905–06"
+        },
+        {
+          "text": "613,996",
+          "plain_text": "613,996"
+        },
+        {
+          "text": "48,750",
+          "plain_text": "48,750"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r2",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1906–07 | 564,585 | 38,126",
+      "plain_text": "1906–07 | 564,585 | 38,126",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1906–07",
+          "plain_text": "1906–07"
+        },
+        {
+          "text": "564,585",
+          "plain_text": "564,585"
+        },
+        {
+          "text": "38,126",
+          "plain_text": "38,126"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r3",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1907–08 | 488,548 | 40,001",
+      "plain_text": "1907–08 | 488,548 | 40,001",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1907–08",
+          "plain_text": "1907–08"
+        },
+        {
+          "text": "488,548",
+          "plain_text": "488,548"
+        },
+        {
+          "text": "40,001",
+          "plain_text": "40,001"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r4",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1908–09 | 361,832 | 28,125",
+      "plain_text": "1908–09 | 361,832 | 28,125",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1908–09",
+          "plain_text": "1908–09"
+        },
+        {
+          "text": "361,832",
+          "plain_text": "361,832"
+        },
+        {
+          "text": "28,125",
+          "plain_text": "28,125"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r5",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1909–10 | 354,577 | 29,000",
+      "plain_text": "1909–10 | 354,577 | 29,000",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1909–10",
+          "plain_text": "1909–10"
+        },
+        {
+          "text": "354,577",
+          "plain_text": "354,577"
+        },
+        {
+          "text": "29,000",
+          "plain_text": "29,000"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r6",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1910–11 | 362,868 | 15,000",
+      "plain_text": "1910–11 | 362,868 | 15,000",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1910–11",
+          "plain_text": "1910–11"
+        },
+        {
+          "text": "362,868",
+          "plain_text": "362,868"
+        },
+        {
+          "text": "15,000",
+          "plain_text": "15,000"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r7",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1911–12 | 200,672 | 14,000",
+      "plain_text": "1911–12 | 200,672 | 14,000",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1911–12",
+          "plain_text": "1911–12"
+        },
+        {
+          "text": "200,672",
+          "plain_text": "200,672"
+        },
+        {
+          "text": "14,000",
+          "plain_text": "14,000"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r8",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1912–13 | 178,263 | 7,000",
+      "plain_text": "1912–13 | 178,263 | 7,000",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1912–13",
+          "plain_text": "1912–13"
+        },
+        {
+          "text": "178,263",
+          "plain_text": "178,263"
+        },
+        {
+          "text": "7,000",
+          "plain_text": "7,000"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r9",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1913–14 | 144,561 | 12,000",
+      "plain_text": "1913–14 | 144,561 | 12,000",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1913–14",
+          "plain_text": "1913–14"
+        },
+        {
+          "text": "144,561",
+          "plain_text": "144,561"
+        },
+        {
+          "text": "12,000",
+          "plain_text": "12,000"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r10",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1914–15 | 164,911 | 10,000",
+      "plain_text": "1914–15 | 164,911 | 10,000",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1914–15",
+          "plain_text": "1914–15"
+        },
+        {
+          "text": "164,911",
+          "plain_text": "164,911"
+        },
+        {
+          "text": "10,000",
+          "plain_text": "10,000"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r11",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1915–16 | 167,155 | 12,000",
+      "plain_text": "1915–16 | 167,155 | 12,000",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1915–16",
+          "plain_text": "1915–16"
+        },
+        {
+          "text": "167,155",
+          "plain_text": "167,155"
+        },
+        {
+          "text": "12,000",
+          "plain_text": "12,000"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r12",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1916–17 | 204,186 | 12,000",
+      "plain_text": "1916–17 | 204,186 | 12,000",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1916–17",
+          "plain_text": "1916–17"
+        },
+        {
+          "text": "204,186",
+          "plain_text": "204,186"
+        },
+        {
+          "text": "12,000",
+          "plain_text": "12,000"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r13",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1917–18 | 207,010 | 14,499",
+      "plain_text": "1917–18 | 207,010 | 14,499",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1917–18",
+          "plain_text": "1917–18"
+        },
+        {
+          "text": "207,010",
+          "plain_text": "207,010"
+        },
+        {
+          "text": "14,499",
+          "plain_text": "14,499"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r14",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1918–19 | 177,124 | 12,500",
+      "plain_text": "1918–19 | 177,124 | 12,500",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1918–19",
+          "plain_text": "1918–19"
+        },
+        {
+          "text": "177,124",
+          "plain_text": "177,124"
+        },
+        {
+          "text": "12,500",
+          "plain_text": "12,500"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r15",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1919–20 | 163,125 | —",
+      "plain_text": "1919–20 | 163,125 | —",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1919–20",
+          "plain_text": "1919–20"
+        },
+        {
+          "text": "163,125",
+          "plain_text": "163,125"
+        },
+        {
+          "text": "—",
+          "plain_text": "—"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r16",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1920–21 (estimated) | 143,750 | —",
+      "plain_text": "1920–21 (estimated) | 143,750 | —",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1920–21 (estimated)",
+          "plain_text": "1920–21 (estimated)"
+        },
+        {
+          "text": "143,750",
+          "plain_text": "143,750"
+        },
+        {
+          "text": "—",
+          "plain_text": "—"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r17",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "Year. | Excise Chests of\n123 <sup>3</sup>/<sub>7</sub> lbs. | Year. | Excise Chests of\n123 <sup>3</sup>/<sub>7</sub> lbs.",
+      "plain_text": "Year. | Excise Chests of\n123 3/7 lbs. | Year. | Excise Chests of\n123 3/7 lbs.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 29,
+          "end": 30,
+          "text": "3"
+        },
+        {
+          "style": "subscript",
+          "start": 31,
+          "end": 32,
+          "text": "7"
+        },
+        {
+          "style": "superscript",
+          "start": 69,
+          "end": 70,
+          "text": "3"
+        },
+        {
+          "style": "subscript",
+          "start": 71,
+          "end": 72,
+          "text": "7"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "header",
+      "cells": [
+        {
+          "text": "Year.",
+          "plain_text": "Year."
+        },
+        {
+          "text": "Excise Chests of\n123<sup>3</sup>/<sub>7</sub> lbs.",
+          "plain_text": "Excise Chests of\n123 3/7 lbs."
+        },
+        {
+          "text": "Year.",
+          "plain_text": "Year."
+        },
+        {
+          "text": "Excise Chests of\n123<sup>3</sup>/<sub>7</sub> lbs.",
+          "plain_text": "Excise Chests of\n123 3/7 lbs."
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r18",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1912–13 | 4,163 | 1916–17 | 5,257",
+      "plain_text": "1912–13 | 4,163 | 1916–17 | 5,257",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1912–13",
+          "plain_text": "1912–13"
+        },
+        {
+          "text": "4,163",
+          "plain_text": "4,163"
+        },
+        {
+          "text": "1916–17",
+          "plain_text": "1916–17"
+        },
+        {
+          "text": "5,257",
+          "plain_text": "5,257"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r19",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1913–14 | 7,001 | 1917–18 | 4,916",
+      "plain_text": "1913–14 | 7,001 | 1917–18 | 4,916",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1913–14",
+          "plain_text": "1913–14"
+        },
+        {
+          "text": "7,001",
+          "plain_text": "7,001"
+        },
+        {
+          "text": "1917–18",
+          "plain_text": "1917–18"
+        },
+        {
+          "text": "4,916",
+          "plain_text": "4,916"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r20",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1914–15 | 9,034 | 1918–19 | 5,314",
+      "plain_text": "1914–15 | 9,034 | 1918–19 | 5,314",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1914–15",
+          "plain_text": "1914–15"
+        },
+        {
+          "text": "9,034",
+          "plain_text": "9,034"
+        },
+        {
+          "text": "1918–19",
+          "plain_text": "1918–19"
+        },
+        {
+          "text": "5,314",
+          "plain_text": "5,314"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r21",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1915–16 | 13,990 |  | ",
+      "plain_text": "1915–16 | 13,990 |  | ",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1915–16",
+          "plain_text": "1915–16"
+        },
+        {
+          "text": "13,990",
+          "plain_text": "13,990"
+        },
+        {
+          "text": "",
+          "plain_text": ""
+        },
+        {
+          "text": "",
+          "plain_text": ""
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r22",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "Year. | Acres. | Production in Excise\nChests of 123 <sup>3</sup>/<sub>7</sub> lbs.",
+      "plain_text": "Year. | Acres. | Production in Excise\nChests of 123 3/7 lbs.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 52,
+          "end": 53,
+          "text": "3"
+        },
+        {
+          "style": "subscript",
+          "start": 54,
+          "end": 55,
+          "text": "7"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "header",
+      "cells": [
+        {
+          "text": "Year.",
+          "plain_text": "Year."
+        },
+        {
+          "text": "Acres.",
+          "plain_text": "Acres."
+        },
+        {
+          "text": "Production in Excise\nChests of 123<sup>3</sup>/<sub>7</sub> lbs.",
+          "plain_text": "Production in Excise\nChests of 123 3/7 lbs."
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r23",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1916–17 | 14,695 | 2,223",
+      "plain_text": "1916–17 | 14,695 | 2,223",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1916–17",
+          "plain_text": "1916–17"
+        },
+        {
+          "text": "14,695",
+          "plain_text": "14,695"
+        },
+        {
+          "text": "2,223",
+          "plain_text": "2,223"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r24",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1917–18 | 26,479 | 2,315",
+      "plain_text": "1917–18 | 26,479 | 2,315",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1917–18",
+          "plain_text": "1917–18"
+        },
+        {
+          "text": "26,479",
+          "plain_text": "26,479"
+        },
+        {
+          "text": "2,315",
+          "plain_text": "2,315"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r25",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1918–19 | 10,350 | 1,200",
+      "plain_text": "1918–19 | 10,350 | 1,200",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1918–19",
+          "plain_text": "1918–19"
+        },
+        {
+          "text": "10,350",
+          "plain_text": "10,350"
+        },
+        {
+          "text": "1,200",
+          "plain_text": "1,200"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r26",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1919–20 | 30,813 | 1,803",
+      "plain_text": "1919–20 | 30,813 | 1,803",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1919–20",
+          "plain_text": "1919–20"
+        },
+        {
+          "text": "30,813",
+          "plain_text": "30,813"
+        },
+        {
+          "text": "1,803",
+          "plain_text": "1,803"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0003-r27",
+      "page_number": 11,
+      "reading_order": 3,
+      "type": "table_row",
+      "bbox": [
+        284,
+        149,
+        785,
+        190
+      ],
+      "tagged_text": "1920–21 | 84,000 (about) | 2,835",
+      "plain_text": "1920–21 | 84,000 (about) | 2,835",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1920–21",
+          "plain_text": "1920–21"
+        },
+        {
+          "text": "84,000 (about)",
+          "plain_text": "84,000 (about)"
+        },
+        {
+          "text": "2,835",
+          "plain_text": "2,835"
+        }
+      ]
+    },
+    {
+      "block_id": "p0011-b0020",
+      "page_number": 11,
+      "reading_order": 20,
+      "type": "body",
+      "bbox": [
+        114,
+        493,
+        888,
+        603
+      ],
+      "tagged_text": "Opium purchased from the Malwa States is used only for\nthe manufacture of excise opium, and is not exported. 60,000\nchests of opium were left on the hands of the States when the\nChina trade came to an end, and in order to ease the\nposition the Government of India have bought the following\nquantities:—",
+      "plain_text": "Opium purchased from the Malwa States is used only for\nthe manufacture of excise opium, and is not exported. 60,000\nchests of opium were left on the hands of the States when the\nChina trade came to an end, and in order to ease the\nposition the Government of India have bought the following\nquantities:—",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0011-b0026",
+      "page_number": 11,
+      "reading_order": 26,
+      "type": "body",
+      "bbox": [
+        112,
+        718,
+        885,
+        796
+      ],
+      "tagged_text": "There also has to be taken into account the produce of the\narea specially cultivated in order to supply the deficiency in the\nUnited Provinces output. The acreage cultivated under these\narrangements has been as follows:—",
+      "plain_text": "There also has to be taken into account the produce of the\narea specially cultivated in order to supply the deficiency in the\nUnited Provinces output. The acreage cultivated under these\narrangements has been as follows:—",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0011-b0033",
+      "page_number": 11,
+      "reading_order": 33,
+      "type": "body",
+      "bbox": [
+        112,
+        928,
+        883,
+        966
+      ],
+      "tagged_text": "All these sources have contributed to maintain the supply\nof excise opium at the necessary level during recent years.",
+      "plain_text": "All these sources have contributed to maintain the supply\nof excise opium at the necessary level during recent years.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g38-flash-exam-v1",
+    "lever": "tables",
+    "reader": "gemini-3.8-flash",
+    "rereads": 1
+  }
+}

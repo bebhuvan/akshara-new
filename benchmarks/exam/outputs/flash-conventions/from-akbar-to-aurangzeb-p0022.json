@@ -1,0 +1,83 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [
+      "sideways_table"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          67,
+          70,
+          93,
+          192
+        ],
+        "text": "INDIA",
+        "heading_level": 1
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          48,
+          97,
+          80,
+          230
+        ],
+        "text": "1600-1660",
+        "heading_level": 2
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          32,
+          50,
+          929,
+          930
+        ],
+        "text": "Map of India from 1600 to 1660 showing political divisions, rivers, and prominent trading posts and cities including Kabul, Kandahar, Lahore, Delhi, Agra, Ahmedabad, Surat, Bombay, Golconda, Masulipatam, Madras, and Ceylon with scale of English Miles."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          927,
+          28,
+          935,
+          137
+        ],
+        "text": "Emery Walker Ltd. sc."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          941,
+          33,
+          953,
+          114
+        ],
+        "text": "To face page 1."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10035,
+    "cached_input_tokens": 0,
+    "output_tokens": 371,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0089175,
+    "latency_ms": 11189,
+    "timestamp": "2026-11-13T04:27:12.261001+00:00",
+    "response_hash": "f307b8707a706bd88608445fbbbc8750862eef1e5e0d5ee12a3984bca768e2fe",
+    "variant": "flash-conventions"
+  }
+}

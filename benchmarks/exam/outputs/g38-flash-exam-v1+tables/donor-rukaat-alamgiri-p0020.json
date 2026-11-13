@@ -1,0 +1,147 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0020-b0001",
+      "page_number": 20,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        504,
+        76,
+        529,
+        99
+      ],
+      "tagged_text": "8",
+      "plain_text": "8",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0020-b0002",
+      "page_number": 20,
+      "reading_order": 2,
+      "type": "body",
+      "bbox": [
+        88,
+        117,
+        939,
+        372
+      ],
+      "tagged_text": "I was a prince I used to treat the nobles in such a way\nthat all were pleased and whether present or absent\npraised me much. Nay, notwithstanding the merit and\ndignity of the unfriendly brother<sup>3</sup> some of them deserted him\nand entered my service.<sup>4</sup> I closed my eyes upon some of\nthem, who, at the instigation of the unfriendly brother,\npractised unworthy actions and used abusive words. For\nthe sake of justice they admitted my patience and endur-\nance. And the impression of my generalship and bravery<sup>5</sup>\nwas made upon the tablet of the noble heart of His Holy\n<i>Majesty</i> (Sháh Jehán). Difficult acts were performed by",
+      "plain_text": "I was a prince I used to treat the nobles in such a way\nthat all were pleased and whether present or absent\npraised me much. Nay, notwithstanding the merit and\ndignity of the unfriendly brother3 some of them deserted him\nand entered my service.4 I closed my eyes upon some of\nthem, who, at the instigation of the unfriendly brother,\npractised unworthy actions and used abusive words. For\nthe sake of justice they admitted my patience and endur-\nance. And the impression of my generalship and bravery5\nwas made upon the tablet of the noble heart of His Holy\nMajesty (Sháh Jehán). Difficult acts were performed by",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 193,
+          "end": 194,
+          "text": "3"
+        },
+        {
+          "style": "superscript",
+          "start": 244,
+          "end": 245,
+          "text": "4"
+        },
+        {
+          "style": "superscript",
+          "start": 499,
+          "end": 500,
+          "text": "5"
+        },
+        {
+          "style": "italic",
+          "start": 557,
+          "end": 564,
+          "text": "Majesty"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0020-b0003",
+      "page_number": 20,
+      "reading_order": 3,
+      "type": "footnote",
+      "bbox": [
+        88,
+        381,
+        942,
+        836
+      ],
+      "tagged_text": "3. <i>i.e.</i> Dara Shekuh, Buland Ikbal, Aurangzebe's eldest brother. He\nlaid seige to Kandahar unsuccessfully. 1653. During his father's illness\n(1657) he carried on the government. He defeated Shuja, his brother\nnear Benaras by sending an army under his son Soliman. He was defeated\nby the combined armies of Murad and Aurangzebe at Fatehbad\n(Samugarh) near the Chambal, through the mistake of dismounting from\nhis elephant at the request of the treacherous Khalil Allah when every-\nthing was in his favour. 1658. Then he was pursued by Aurangzebe.\nDuring his flight to Gujarat (near Ahmedabad), Bernier, the French\ntraveller and physician to Aurangzebe, happened to meet Dara and stayed\nwith him for three days. At last Dara was treacherously handed over to\nAurangzebe by Malik Jivan, the wretched prince of Jun, in Sinde, at\nwhose place he was his guest. After a mock trial Aurangzebe put him\nto a horrible death in 1659. He was a free thinker and of tolerant\nviews like the great Akbar. Had he come to the throne he would have\nproved a second Akbar and the history of India would have been quite\ndifferent. He was polite and extremely liberal; but at the same time\nproud. His mind had a poetic and philosophic tendency. His poetical\nname was 'Kadiri'. He got translated from Sanskrit into Persian the\nUpanishads, the philosophical appendices of the Vedas, especially of the\nAtharva Veda. Aurangzebe calls him everywhere in these letters 'unfriendly\nbrother', because he was jealous of his power and did not like him as being\na free thinker and Shiah. Khafi Khan calls him 'unfortunate'. He had\ntwo sons, Soliman Shekuh and Sipher Shekuh, both of whom were impri-\nsoned by Aurangzebe for life.",
+      "plain_text": "3. i.e. Dara Shekuh, Buland Ikbal, Aurangzebe's eldest brother. He\nlaid seige to Kandahar unsuccessfully. 1653. During his father's illness\n(1657) he carried on the government. He defeated Shuja, his brother\nnear Benaras by sending an army under his son Soliman. He was defeated\nby the combined armies of Murad and Aurangzebe at Fatehbad\n(Samugarh) near the Chambal, through the mistake of dismounting from\nhis elephant at the request of the treacherous Khalil Allah when every-\nthing was in his favour. 1658. Then he was pursued by Aurangzebe.\nDuring his flight to Gujarat (near Ahmedabad), Bernier, the French\ntraveller and physician to Aurangzebe, happened to meet Dara and stayed\nwith him for three days. At last Dara was treacherously handed over to\nAurangzebe by Malik Jivan, the wretched prince of Jun, in Sinde, at\nwhose place he was his guest. After a mock trial Aurangzebe put him\nto a horrible death in 1659. He was a free thinker and of tolerant\nviews like the great Akbar. Had he come to the throne he would have\nproved a second Akbar and the history of India would have been quite\ndifferent. He was polite and extremely liberal; but at the same time\nproud. His mind had a poetic and philosophic tendency. His poetical\nname was 'Kadiri'. He got translated from Sanskrit into Persian the\nUpanishads, the philosophical appendices of the Vedas, especially of the\nAtharva Veda. Aurangzebe calls him everywhere in these letters 'unfriendly\nbrother', because he was jealous of his power and did not like him as being\na free thinker and Shiah. Khafi Khan calls him 'unfortunate'. He had\ntwo sons, Soliman Shekuh and Sipher Shekuh, both of whom were impri-\nsoned by Aurangzebe for life.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 3,
+          "end": 7,
+          "text": "i.e."
+        }
+      ],
+      "heading_level": null,
+      "note_label": "3",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0020-b0004",
+      "page_number": 20,
+      "reading_order": 4,
+      "type": "footnote",
+      "bbox": [
+        92,
+        836,
+        936,
+        893
+      ],
+      "tagged_text": "4. After Dara's defeat at Samugarh many nobles, such as, Raja Jasvant\nSingh, Raja Jai Singh, Shayista Khan and others deserted Dara and joined\nAurangzebe.",
+      "plain_text": "4. After Dara's defeat at Samugarh many nobles, such as, Raja Jasvant\nSingh, Raja Jai Singh, Shayista Khan and others deserted Dara and joined\nAurangzebe.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": "4",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0020-b0005",
+      "page_number": 20,
+      "reading_order": 5,
+      "type": "footnote",
+      "bbox": [
+        94,
+        896,
+        936,
+        930
+      ],
+      "tagged_text": "5. Aurangzebe displayed his bravery and generalship at Balkh and at\nKandahar when he was a prince though he was forced to retreat.",
+      "plain_text": "5. Aurangzebe displayed his bravery and generalship at Balkh and at\nKandahar when he was a prince though he was forced to retreat.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": "5",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g38-flash-exam-v1",
+    "lever": "tables",
+    "reader": "gemini-3.8-flash",
+    "rereads": 0
+  }
+}

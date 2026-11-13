@@ -8,6 +8,14 @@
 
 ---
 
+## 2026-11-13 — Quality levers on the exam (`$10.01`, approved)
+- **Question**: Which levers raise quality on hard pages, beyond noise? Tuned on 27 pages, winners confirmed on 27 held-out pages (`DECISIONS.md` D10, D12).
+- **Noise**: a plain Flash repeat moves character errors 1,485->1,962 and table cells 136->240, but diacritic errors only 54->57. Judge by diacritics and italics.
+- **Winners**: Hydrogen as reader (diacritic errors -28% tuning, -50% held-out); book spelling note for Flash (-19% on both halves, no extra marks added, but hurts tables); rare-character flag (71% precise, low reach).
+- **Losers**: zoomed re-reads (add marks), tiebreak, table re-read, formatting prompt/pass, high thinking (Flash truncates on 18/27 pages), continuation rules, accent-variant trigger.
+- **Mistake**: first crop round ($1.74) was invalid: loose block outlines made crops include neighbouring paragraphs, which replaced the original text. Fixed by trimming re-reads to the matching passage and requiring 85% similarity.
+- **Spend**: crop levers $1.74 (invalid) + $1.51 + $1.24; whole-page variants $3.68; held-out confirmation $0.66; Hydrogen+note $1.17.
+
 ## 2026-11-13 — Hard-page exam, five readers (`$4.54` total incl. `$0.014` rehearsal slip)
 - **Question**: On the fixed 54-page exam, how do gemini-3.8-flash, gemini-4-hydrogen, qwen3.8-flash, qwen3.7-flash and deepseek-flash compare, primary read only (no rescue, fallbacks off)?
 - **Runs** (`workspace/experiments/exam-v1/`): `exam-g38-flash` $0.882 (54/54 read), `exam-g4-hydrogen` $2.422 (54/54), `exam-qwen38-flash` $0.153 (34/54; empty/invalid JSON, 4 images over its size limit), `exam-qwen37-flash` $0.224 (44/54), `exam-deepseek-flash` $0.572 + `-rest` $0.283 (33/54; 20 truncated, overshot its $0.50 cap by $0.07 with 8 workers in flight).

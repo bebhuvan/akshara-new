@@ -1,0 +1,654 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0081-b0001",
+      "page_number": 81,
+      "reading_order": 1,
+      "type": "running_header",
+      "bbox": [
+        390,
+        70,
+        633,
+        85
+      ],
+      "tagged_text": "THE PĀLAS OF BENGAL.",
+      "plain_text": "THE PĀLAS OF BENGAL.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0081-b0002",
+      "page_number": 81,
+      "reading_order": 2,
+      "type": "folio",
+      "bbox": [
+        899,
+        77,
+        922,
+        90
+      ],
+      "tagged_text": "111",
+      "plain_text": "111",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0081-b0003",
+      "page_number": 81,
+      "reading_order": 3,
+      "type": "blockquote",
+      "bbox": [
+        163,
+        98,
+        924,
+        172
+      ],
+      "tagged_text": "2. <i>-nalinī-suhaṁsaḥ</i> || <i>Guhy-āvalī-vivṛtiḥ</i> || <i>Vivṛtiḥ paṇḍita-sthavira-Śrī-Ghanade-</i>\n<i>vasya</i> ||\n3. <i>Govindapāladevānāṁ saṁ</i> 37 <i>Śrāvaṇa dine</i> 11 <i>likhitam-idaṁ pustakaṁ kā</i>\n<i>Śrī-Gayākareṇ-eti</i> ||",
+      "plain_text": "2. -nalinī-suhaṁsaḥ || Guhy-āvalī-vivṛtiḥ || Vivṛtiḥ paṇḍita-sthavira-Śrī-Ghanade-\nvasya ||\n3. Govindapāladevānāṁ saṁ 37 Śrāvaṇa dine 11 likhitam-idaṁ pustakaṁ kā\nŚrī-Gayākareṇ-eti ||",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 3,
+          "end": 19,
+          "text": "-nalinī-suhaṁsaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 23,
+          "end": 41,
+          "text": "Guhy-āvalī-vivṛtiḥ"
+        },
+        {
+          "style": "italic",
+          "start": 45,
+          "end": 82,
+          "text": "Vivṛtiḥ paṇḍita-sthavira-Śrī-Ghanade-"
+        },
+        {
+          "style": "italic",
+          "start": 83,
+          "end": 88,
+          "text": "vasya"
+        },
+        {
+          "style": "italic",
+          "start": 95,
+          "end": 117,
+          "text": "Govindapāladevānāṁ saṁ"
+        },
+        {
+          "style": "italic",
+          "start": 121,
+          "end": 133,
+          "text": "Śrāvaṇa dine"
+        },
+        {
+          "style": "italic",
+          "start": 137,
+          "end": 162,
+          "text": "likhitam-idaṁ pustakaṁ kā"
+        },
+        {
+          "style": "italic",
+          "start": 163,
+          "end": 180,
+          "text": "Śrī-Gayākareṇ-eti"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0081-b0004",
+      "page_number": 81,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        95,
+        179,
+        918,
+        214
+      ],
+      "tagged_text": "(5) Colophone of a MS. of the <i>Pañcākāra</i> in the collection of the University of Cambridge :—",
+      "plain_text": "(5) Colophone of a MS. of the Pañcākāra in the collection of the University of Cambridge :—",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 30,
+          "end": 39,
+          "text": "Pañcākāra"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0081-b0005",
+      "page_number": 81,
+      "reading_order": 5,
+      "type": "blockquote",
+      "bbox": [
+        159,
+        219,
+        921,
+        483
+      ],
+      "tagged_text": "1.  <i>Hemante Ratnasambhavaḥ</i> । <i>Vasante Amitābhaḥ</i> । <i>Grīṣme Amogha-siddhiḥ</i> ।\n      <i>Śiśire Vajrasattvaḥ</i> । <i>Dharmma-dhātu Vajrasatvaḥ dvāre Vajrasa-</i>\n2.  <i>-tvaḥ</i> , <i>Sarvva-trailokyam-ekákára-vajrasatvaḥ praśasyate</i> । <i>pañcākār-ātmakaṁ</i>\n      <i>sarvvaṁ trailokyaṁ sacarācaraṁ</i> । <i>yady-api rājyaṁ nirvvi-ka-</i>\n3.  <i>-lpamayaṁ dṛśyate</i> । <i>Jagat pañcaskandha-svabhāvena pañca-Vuddhāḥ pra-</i>\n      <i>kīrttitāḥ</i> । <i>Pañcāvaraṇa-nirmmuktā Vuddhāḥ syuḥ pañca-</i>\n4.  <i>Kaulikāḥ</i> । <i>Kāni pañc-āvaraṇāni jñeyāni kleśas-tathā janma-karmma-saṁjñ-</i>\n      <i>ānaṁ-ajñānañ-ca tath-aiva-ca</i> । <i>pañcāvaraṇāni</i>\n5.  <i>c-aitāni kathitāni tathāgataiḥ</i> । <i>Evaṁ vimṛṣyamāṇo bhāvayet satataṁ prāp-</i>\n      <i>ṇotyagrajāṁ vodhim</i> । <i>Samyak-sambuddha-bhāṣitaḥ pañcākā-</i>\n6.  <i>-raḥ samāptaḥ</i> .। <i>Parameśvar-ety-ādi rājāvalī pūrvvavat</i> <i>Śrīmad-Govinda-pāla-</i>\n      <i>devānāṁ vinaṣṭa-rājye aṣṭa-triṁśat-saṁvatsare ’s</i>\n7.  <i>bhilikhyamāne</i> <i>Jyaiṣṭha-Kṛṣṇ-āṣṭmyāṁ tithau Yatra saṁ</i> 38 <i>Jyaiṣṭhadine</i> 8\n      <i>likhitam-idaṁ pustakaṁ Kā Śrī-Gayākareṇ-eti</i>",
+      "plain_text": "1.  Hemante Ratnasambhavaḥ । Vasante Amitābhaḥ । Grīṣme Amogha-siddhiḥ ।\n      Śiśire Vajrasattvaḥ । Dharmma-dhātu Vajrasatvaḥ dvāre Vajrasa-\n2.  -tvaḥ , Sarvva-trailokyam-ekákára-vajrasatvaḥ praśasyate । pañcākār-ātmakaṁ\n      sarvvaṁ trailokyaṁ sacarācaraṁ । yady-api rājyaṁ nirvvi-ka-\n3.  -lpamayaṁ dṛśyate । Jagat pañcaskandha-svabhāvena pañca-Vuddhāḥ pra-\n      kīrttitāḥ । Pañcāvaraṇa-nirmmuktā Vuddhāḥ syuḥ pañca-\n4.  Kaulikāḥ । Kāni pañc-āvaraṇāni jñeyāni kleśas-tathā janma-karmma-saṁjñ-\n      ānaṁ-ajñānañ-ca tath-aiva-ca । pañcāvaraṇāni\n5.  c-aitāni kathitāni tathāgataiḥ । Evaṁ vimṛṣyamāṇo bhāvayet satataṁ prāp-\n      ṇotyagrajāṁ vodhim । Samyak-sambuddha-bhāṣitaḥ pañcākā-\n6.  -raḥ samāptaḥ .। Parameśvar-ety-ādi rājāvalī pūrvvavat Śrīmad-Govinda-pāla-\n      devānāṁ vinaṣṭa-rājye aṣṭa-triṁśat-saṁvatsare ’s\n7.  bhilikhyamāne Jyaiṣṭha-Kṛṣṇ-āṣṭmyāṁ tithau Yatra saṁ 38 Jyaiṣṭhadine 8\n      likhitam-idaṁ pustakaṁ Kā Śrī-Gayākareṇ-eti",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 26,
+          "text": "Hemante Ratnasambhavaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 29,
+          "end": 46,
+          "text": "Vasante Amitābhaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 49,
+          "end": 70,
+          "text": "Grīṣme Amogha-siddhiḥ"
+        },
+        {
+          "style": "italic",
+          "start": 79,
+          "end": 98,
+          "text": "Śiśire Vajrasattvaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 101,
+          "end": 141,
+          "text": "Dharmma-dhātu Vajrasatvaḥ dvāre Vajrasa-"
+        },
+        {
+          "style": "italic",
+          "start": 146,
+          "end": 151,
+          "text": "-tvaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 154,
+          "end": 202,
+          "text": "Sarvva-trailokyam-ekákára-vajrasatvaḥ praśasyate"
+        },
+        {
+          "style": "italic",
+          "start": 205,
+          "end": 221,
+          "text": "pañcākār-ātmakaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 228,
+          "end": 258,
+          "text": "sarvvaṁ trailokyaṁ sacarācaraṁ"
+        },
+        {
+          "style": "italic",
+          "start": 261,
+          "end": 287,
+          "text": "yady-api rājyaṁ nirvvi-ka-"
+        },
+        {
+          "style": "italic",
+          "start": 292,
+          "end": 309,
+          "text": "-lpamayaṁ dṛśyate"
+        },
+        {
+          "style": "italic",
+          "start": 312,
+          "end": 360,
+          "text": "Jagat pañcaskandha-svabhāvena pañca-Vuddhāḥ pra-"
+        },
+        {
+          "style": "italic",
+          "start": 367,
+          "end": 376,
+          "text": "kīrttitāḥ"
+        },
+        {
+          "style": "italic",
+          "start": 379,
+          "end": 420,
+          "text": "Pañcāvaraṇa-nirmmuktā Vuddhāḥ syuḥ pañca-"
+        },
+        {
+          "style": "italic",
+          "start": 425,
+          "end": 433,
+          "text": "Kaulikāḥ"
+        },
+        {
+          "style": "italic",
+          "start": 436,
+          "end": 496,
+          "text": "Kāni pañc-āvaraṇāni jñeyāni kleśas-tathā janma-karmma-saṁjñ-"
+        },
+        {
+          "style": "italic",
+          "start": 503,
+          "end": 531,
+          "text": "ānaṁ-ajñānañ-ca tath-aiva-ca"
+        },
+        {
+          "style": "italic",
+          "start": 534,
+          "end": 547,
+          "text": "pañcāvaraṇāni"
+        },
+        {
+          "style": "italic",
+          "start": 552,
+          "end": 582,
+          "text": "c-aitāni kathitāni tathāgataiḥ"
+        },
+        {
+          "style": "italic",
+          "start": 585,
+          "end": 624,
+          "text": "Evaṁ vimṛṣyamāṇo bhāvayet satataṁ prāp-"
+        },
+        {
+          "style": "italic",
+          "start": 631,
+          "end": 649,
+          "text": "ṇotyagrajāṁ vodhim"
+        },
+        {
+          "style": "italic",
+          "start": 652,
+          "end": 686,
+          "text": "Samyak-sambuddha-bhāṣitaḥ pañcākā-"
+        },
+        {
+          "style": "italic",
+          "start": 691,
+          "end": 704,
+          "text": "-raḥ samāptaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 708,
+          "end": 745,
+          "text": "Parameśvar-ety-ādi rājāvalī pūrvvavat"
+        },
+        {
+          "style": "italic",
+          "start": 746,
+          "end": 766,
+          "text": "Śrīmad-Govinda-pāla-"
+        },
+        {
+          "style": "italic",
+          "start": 773,
+          "end": 821,
+          "text": "devānāṁ vinaṣṭa-rājye aṣṭa-triṁśat-saṁvatsare ’s"
+        },
+        {
+          "style": "italic",
+          "start": 826,
+          "end": 839,
+          "text": "bhilikhyamāne"
+        },
+        {
+          "style": "italic",
+          "start": 840,
+          "end": 878,
+          "text": "Jyaiṣṭha-Kṛṣṇ-āṣṭmyāṁ tithau Yatra saṁ"
+        },
+        {
+          "style": "italic",
+          "start": 882,
+          "end": 894,
+          "text": "Jyaiṣṭhadine"
+        },
+        {
+          "style": "italic",
+          "start": 903,
+          "end": 946,
+          "text": "likhitam-idaṁ pustakaṁ Kā Śrī-Gayākareṇ-eti"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0081-b0006",
+      "page_number": 81,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        92,
+        492,
+        917,
+        528
+      ],
+      "tagged_text": "(6) Colophone of a MS. of the <i>Yoga-ratna-mālā</i> by Kāhṇa or <i>Kṛṣṇācārya</i> in the collection of the University of Cambridge<sup>1</sup> :—",
+      "plain_text": "(6) Colophone of a MS. of the Yoga-ratna-mālā by Kāhṇa or Kṛṣṇācārya in the collection of the University of Cambridge1 :—",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 30,
+          "end": 45,
+          "text": "Yoga-ratna-mālā"
+        },
+        {
+          "style": "italic",
+          "start": 58,
+          "end": 68,
+          "text": "Kṛṣṇācārya"
+        },
+        {
+          "style": "superscript",
+          "start": 117,
+          "end": 118,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0081-b0007",
+      "page_number": 81,
+      "reading_order": 7,
+      "type": "blockquote",
+      "bbox": [
+        152,
+        532,
+        919,
+        727
+      ],
+      "tagged_text": "1. <i>-de</i> | <i>Mahāsūkṣma-savāg-gocaratvāt</i> | <i>Vajrastathāgatāḥ</i> | <i>Teṣāṁ maṇḍaṁ sāraṁ</i> |\n<i>Nabho-ghanam-anābhāṣatvāt</i> | <i>Virajaskaṁ kleśakṣayāt Mokṣadaṁ</i>\n2. <i>Saṁsārātikrāntavāt</i> | <i>Pitā te tvam-as-īti</i> | <i>Tath-aiva praty-ātma-vedytvāt</i> |\n<i>Vajrapadmayor-adhiṣṭhānaṁ yen-ādhiṣṭhyate</i> | <i>Yogaratnasya mālā</i>\n3. <i>-yāṁ kṛtvā Hevajra-pañjikāṁ</i> | <i>yat-puṇyam-ācitaṁ tena nikleśaḥ syād-akhilo</i>\n<i>janaḥ</i> || <i>Śrī-Hevajrapañjikā Yogaratnamālā sa-</i>\n4. <i>-māptā</i> || <i>Kṛtir-iyaṁ Paṇḍit-ācārya Śrī-Kahṇa-pādānām-iti</i> | <i>Parameśvar-</i>\n<i>ety-ādi rājāvalī pūrvvavat</i> | <i>Śrīma-</i>\n5. <i>-dgovindapāladevānāṁ saṁ</i> 39 <i>bhādradine</i> 14 <i>likhitam-idaṁ pustakaṁ kā</i>\n<i>Śrī Gayākareṇa</i> ||",
+      "plain_text": "1. -de | Mahāsūkṣma-savāg-gocaratvāt | Vajrastathāgatāḥ | Teṣāṁ maṇḍaṁ sāraṁ |\nNabho-ghanam-anābhāṣatvāt | Virajaskaṁ kleśakṣayāt Mokṣadaṁ\n2. Saṁsārātikrāntavāt | Pitā te tvam-as-īti | Tath-aiva praty-ātma-vedytvāt |\nVajrapadmayor-adhiṣṭhānaṁ yen-ādhiṣṭhyate | Yogaratnasya mālā\n3. -yāṁ kṛtvā Hevajra-pañjikāṁ | yat-puṇyam-ācitaṁ tena nikleśaḥ syād-akhilo\njanaḥ || Śrī-Hevajrapañjikā Yogaratnamālā sa-\n4. -māptā || Kṛtir-iyaṁ Paṇḍit-ācārya Śrī-Kahṇa-pādānām-iti | Parameśvar-\nety-ādi rājāvalī pūrvvavat | Śrīma-\n5. -dgovindapāladevānāṁ saṁ 39 bhādradine 14 likhitam-idaṁ pustakaṁ kā\nŚrī Gayākareṇa ||",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 3,
+          "end": 6,
+          "text": "-de"
+        },
+        {
+          "style": "italic",
+          "start": 9,
+          "end": 36,
+          "text": "Mahāsūkṣma-savāg-gocaratvāt"
+        },
+        {
+          "style": "italic",
+          "start": 39,
+          "end": 55,
+          "text": "Vajrastathāgatāḥ"
+        },
+        {
+          "style": "italic",
+          "start": 58,
+          "end": 76,
+          "text": "Teṣāṁ maṇḍaṁ sāraṁ"
+        },
+        {
+          "style": "italic",
+          "start": 79,
+          "end": 104,
+          "text": "Nabho-ghanam-anābhāṣatvāt"
+        },
+        {
+          "style": "italic",
+          "start": 107,
+          "end": 138,
+          "text": "Virajaskaṁ kleśakṣayāt Mokṣadaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 142,
+          "end": 160,
+          "text": "Saṁsārātikrāntavāt"
+        },
+        {
+          "style": "italic",
+          "start": 163,
+          "end": 182,
+          "text": "Pitā te tvam-as-īti"
+        },
+        {
+          "style": "italic",
+          "start": 185,
+          "end": 214,
+          "text": "Tath-aiva praty-ātma-vedytvāt"
+        },
+        {
+          "style": "italic",
+          "start": 217,
+          "end": 258,
+          "text": "Vajrapadmayor-adhiṣṭhānaṁ yen-ādhiṣṭhyate"
+        },
+        {
+          "style": "italic",
+          "start": 261,
+          "end": 278,
+          "text": "Yogaratnasya mālā"
+        },
+        {
+          "style": "italic",
+          "start": 282,
+          "end": 309,
+          "text": "-yāṁ kṛtvā Hevajra-pañjikāṁ"
+        },
+        {
+          "style": "italic",
+          "start": 312,
+          "end": 355,
+          "text": "yat-puṇyam-ācitaṁ tena nikleśaḥ syād-akhilo"
+        },
+        {
+          "style": "italic",
+          "start": 356,
+          "end": 361,
+          "text": "janaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 365,
+          "end": 401,
+          "text": "Śrī-Hevajrapañjikā Yogaratnamālā sa-"
+        },
+        {
+          "style": "italic",
+          "start": 405,
+          "end": 411,
+          "text": "-māptā"
+        },
+        {
+          "style": "italic",
+          "start": 415,
+          "end": 461,
+          "text": "Kṛtir-iyaṁ Paṇḍit-ācārya Śrī-Kahṇa-pādānām-iti"
+        },
+        {
+          "style": "italic",
+          "start": 464,
+          "end": 475,
+          "text": "Parameśvar-"
+        },
+        {
+          "style": "italic",
+          "start": 476,
+          "end": 502,
+          "text": "ety-ādi rājāvalī pūrvvavat"
+        },
+        {
+          "style": "italic",
+          "start": 505,
+          "end": 511,
+          "text": "Śrīma-"
+        },
+        {
+          "style": "italic",
+          "start": 515,
+          "end": 539,
+          "text": "-dgovindapāladevānāṁ saṁ"
+        },
+        {
+          "style": "italic",
+          "start": 543,
+          "end": 553,
+          "text": "bhādradine"
+        },
+        {
+          "style": "italic",
+          "start": 557,
+          "end": 582,
+          "text": "likhitam-idaṁ pustakaṁ kā"
+        },
+        {
+          "style": "italic",
+          "start": 583,
+          "end": 597,
+          "text": "Śrī Gayākareṇa"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0081-b0008",
+      "page_number": 81,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        81,
+        737,
+        914,
+        891
+      ],
+      "tagged_text": "(7) A MS. of the <i>Aṣṭasāhasrikā Prajñāpāramitā</i> examined by Mahāmahopādhyāya Hara Prasāda Śāstrī in 1893. “The work is on palm-leaves pressed between two wooden boards, with sticks inserted through holes in place of strings. One of the boards is besmeared with sandal paste, which has accumulated there for ages. The MS. was evidently an object of worship, and as Prajñāpāramitā is also called Rakshā-Bhagavatī, it appears to have been regarded as a charm for protection against evils. The MS. was copied in the 38th year of Govindapāla, who is styled Gauṛeśvara, i.e. the year 1198 <sc>a.d.</sc><sup>2</sup>",
+      "plain_text": "(7) A MS. of the Aṣṭasāhasrikā Prajñāpāramitā examined by Mahāmahopādhyāya Hara Prasāda Śāstrī in 1893. “The work is on palm-leaves pressed between two wooden boards, with sticks inserted through holes in place of strings. One of the boards is besmeared with sandal paste, which has accumulated there for ages. The MS. was evidently an object of worship, and as Prajñāpāramitā is also called Rakshā-Bhagavatī, it appears to have been regarded as a charm for protection against evils. The MS. was copied in the 38th year of Govindapāla, who is styled Gauṛeśvara, i.e. the year 1198 a.d.2",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 17,
+          "end": 45,
+          "text": "Aṣṭasāhasrikā Prajñāpāramitā"
+        },
+        {
+          "style": "small_caps",
+          "start": 581,
+          "end": 585,
+          "text": "a.d."
+        },
+        {
+          "style": "superscript",
+          "start": 585,
+          "end": 586,
+          "text": "2"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0081-b0009",
+      "page_number": 81,
+      "reading_order": 9,
+      "type": "footnote",
+      "bbox": [
+        168,
+        907,
+        827,
+        920
+      ],
+      "tagged_text": "<sup>1</sup> Bendall's Catalogue of Buddhist Sanskrit MSS. in the University Library, Cambridge, p. 190.",
+      "plain_text": "1 Bendall's Catalogue of Buddhist Sanskrit MSS. in the University Library, Cambridge, p. 190.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "1",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0081-b0010",
+      "page_number": 81,
+      "reading_order": 10,
+      "type": "footnote",
+      "bbox": [
+        167,
+        922,
+        386,
+        934
+      ],
+      "tagged_text": "<sup>2</sup> J.A.S.B., 1893, Pt. I, p. 253.",
+      "plain_text": "2 J.A.S.B., 1893, Pt. I, p. 253.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "2"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "2",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g38-flash-exam-v1",
+    "lever": "content",
+    "reader": "gemini-3.8-flash",
+    "rereads": 8
+  }
+}

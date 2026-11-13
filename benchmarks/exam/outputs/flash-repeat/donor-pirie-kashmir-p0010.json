@@ -1,0 +1,51 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [
+      "clipped_margin"
+    ],
+    "blocks": [
+      {
+        "type": "caption",
+        "bbox": [
+          979,
+          93,
+          1000,
+          292
+        ],
+        "text": "<sc>GATE OF CHITTOR FORT</sc>"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          90,
+          126,
+          888,
+          861
+        ],
+        "text": "Color illustration of the fortified red-stone archway and battlements of the Gate of Chittor Fort, overgrown with foliage."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9915,
+    "cached_input_tokens": 0,
+    "output_tokens": 179,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0081075,
+    "latency_ms": 5917,
+    "timestamp": "2026-11-13T04:28:41.362924+00:00",
+    "response_hash": "3084617e6f9f2aa95a238a31f5bffa22e5a39ee994ac449d0f2ec3d53dd226af",
+    "variant": "flash-repeat"
+  }
+}

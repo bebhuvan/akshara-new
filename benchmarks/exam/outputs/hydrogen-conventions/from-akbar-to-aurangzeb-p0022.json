@@ -1,0 +1,59 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          47,
+          29,
+          932,
+          927
+        ],
+        "text": "Map of India, 1600–1660, showing major cities, rivers, and regions from Kabul and Kashmir to Ceylon, with a scale of English Miles (0 to 500)."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          926,
+          30,
+          936,
+          123
+        ],
+        "text": "Emery Walker Ltd. sc."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          942,
+          31,
+          954,
+          118
+        ],
+        "text": "<i>To face page 1.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11284,
+    "cached_input_tokens": 0,
+    "output_tokens": 254,
+    "thoughts_tokens": 651,
+    "cost_estimate_usd": 0.0237135,
+    "latency_ms": 10771,
+    "timestamp": "2026-11-13T04:34:28.647897+00:00",
+    "response_hash": "9a5cafb6ae749a9e81b350b98acbcd4167a130ef9d06bbba215491c38c5dee53",
+    "variant": "hydrogen-conventions"
+  }
+}

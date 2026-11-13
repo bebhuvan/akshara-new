@@ -1,0 +1,765 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0051-b0001",
+      "page_number": 51,
+      "reading_order": 1,
+      "type": "running_header",
+      "bbox": [
+        374,
+        80,
+        627,
+        98
+      ],
+      "tagged_text": "<sc>the palas of bengal</sc>.",
+      "plain_text": "the palas of bengal.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 19,
+          "text": "the palas of bengal"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0002",
+      "page_number": 51,
+      "reading_order": 2,
+      "type": "folio",
+      "bbox": [
+        889,
+        81,
+        915,
+        99
+      ],
+      "tagged_text": "81",
+      "plain_text": "81",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0003",
+      "page_number": 51,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        84,
+        107,
+        917,
+        169
+      ],
+      "tagged_text": "maheśvara close by, in the fifth year of the reign of Vigrahapāladeva. As the record\nhas never been properly edited before I do so from the original stone :—",
+      "plain_text": "maheśvara close by, in the fifth year of the reign of Vigrahapāladeva. As the record\nhas never been properly edited before I do so from the original stone :—",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0004",
+      "page_number": 51,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        128,
+        149,
+        918,
+        203
+      ],
+      "tagged_text": "(1) <i>Oṁ Oṁ namaḥ Śivāya</i> || <i>Dayābhāṇḍāgāraṁ niravadhi-jagad-doṣa-vijayi</i>\n<i>sphuraj=jñāna-jyotiḥ prasara-nihata-dhvānta-nicayaṁ</i> | <i>Kim-apy-antaḥ</i>\n<i>śāntaṁ sahaja-sukha-pīyuṣa-laharī......</i>",
+      "plain_text": "(1) Oṁ Oṁ namaḥ Śivāya || Dayābhāṇḍāgāraṁ niravadhi-jagad-doṣa-vijayi\nsphuraj=jñāna-jyotiḥ prasara-nihata-dhvānta-nicayaṁ | Kim-apy-antaḥ\nśāntaṁ sahaja-sukha-pīyuṣa-laharī......",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 22,
+          "text": "Oṁ Oṁ namaḥ Śivāya"
+        },
+        {
+          "style": "italic",
+          "start": 26,
+          "end": 69,
+          "text": "Dayābhāṇḍāgāraṁ niravadhi-jagad-doṣa-vijayi"
+        },
+        {
+          "style": "italic",
+          "start": 70,
+          "end": 121,
+          "text": "sphuraj=jñāna-jyotiḥ prasara-nihata-dhvānta-nicayaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 124,
+          "end": 137,
+          "text": "Kim-apy-antaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 138,
+          "end": 177,
+          "text": "śāntaṁ sahaja-sukha-pīyuṣa-laharī......"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0005",
+      "page_number": 51,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        128,
+        204,
+        916,
+        258
+      ],
+      "tagged_text": "(2) <i>-ra hṛdayamaṅgho haratu vaḥ</i> || <i>Āsandhāyā-kalaṅkān=prati-vapuṣa iva</i>\n<i>brāhmaṇān=avja-janmā svargga-dvār-ādhirohām=amṛta-pada-sukha-prāptaye</i>\n<i>pretya bhājaḥ | Sākṣāt saṁsāra-bhūṣāva........</i>",
+      "plain_text": "(2) -ra hṛdayamaṅgho haratu vaḥ || Āsandhāyā-kalaṅkān=prati-vapuṣa iva\nbrāhmaṇān=avja-janmā svargga-dvār-ādhirohām=amṛta-pada-sukha-prāptaye\npretya bhājaḥ | Sākṣāt saṁsāra-bhūṣāva........",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 31,
+          "text": "-ra hṛdayamaṅgho haratu vaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 35,
+          "end": 70,
+          "text": "Āsandhāyā-kalaṅkān=prati-vapuṣa iva"
+        },
+        {
+          "style": "italic",
+          "start": 71,
+          "end": 140,
+          "text": "brāhmaṇān=avja-janmā svargga-dvār-ādhirohām=amṛta-pada-sukha-prāptaye"
+        },
+        {
+          "style": "italic",
+          "start": 141,
+          "end": 187,
+          "text": "pretya bhājaḥ | Sākṣāt saṁsāra-bhūṣāva........"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0006",
+      "page_number": 51,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        128,
+        260,
+        916,
+        314
+      ],
+      "tagged_text": "(3) <i>Śrīmad-bhūmiṁ śaśvat=trailokya-lakṣmī=nilayam=iva purīṁ Śrī Gayām=eṣa</i>\n<i>cakre</i> || <i>Gayāyām=etasyāṁ puri sakala-saundarya nilaye dvijātīnāṁ mānyo</i>\n<i>dvija-pada-sarojāka......</i>",
+      "plain_text": "(3) Śrīmad-bhūmiṁ śaśvat=trailokya-lakṣmī=nilayam=iva purīṁ Śrī Gayām=eṣa\ncakre || Gayāyām=etasyāṁ puri sakala-saundarya nilaye dvijātīnāṁ mānyo\ndvija-pada-sarojāka......",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 73,
+          "text": "Śrīmad-bhūmiṁ śaśvat=trailokya-lakṣmī=nilayam=iva purīṁ Śrī Gayām=eṣa"
+        },
+        {
+          "style": "italic",
+          "start": 74,
+          "end": 79,
+          "text": "cakre"
+        },
+        {
+          "style": "italic",
+          "start": 83,
+          "end": 144,
+          "text": "Gayāyām=etasyāṁ puri sakala-saundarya nilaye dvijātīnāṁ mānyo"
+        },
+        {
+          "style": "italic",
+          "start": 145,
+          "end": 170,
+          "text": "dvija-pada-sarojāka......"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0007",
+      "page_number": 51,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        129,
+        317,
+        916,
+        370
+      ],
+      "tagged_text": "(4) <i>-ma premnā parama-paritoṣasya jananād=abhūd=dhanyaḥ Śrīmān sı khalu</i>\n<i>Paritoṣ-āhvaya iti</i> || <i>Tasmād=abhūj=jalanidher=iva śītaraśmiḥ Śrī Śū-</i>\n<i>drako vimalakāntir=ananta-lakṣmī</i> [<i>ḥ</i>] <i>......</i>",
+      "plain_text": "(4) -ma premnā parama-paritoṣasya jananād=abhūd=dhanyaḥ Śrīmān sı khalu\nParitoṣ-āhvaya iti || Tasmād=abhūj=jalanidher=iva śītaraśmiḥ Śrī Śū-\ndrako vimalakāntir=ananta-lakṣmī [ḥ] ......",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 71,
+          "text": "-ma premnā parama-paritoṣasya jananād=abhūd=dhanyaḥ Śrīmān sı khalu"
+        },
+        {
+          "style": "italic",
+          "start": 72,
+          "end": 90,
+          "text": "Paritoṣ-āhvaya iti"
+        },
+        {
+          "style": "italic",
+          "start": 94,
+          "end": 140,
+          "text": "Tasmād=abhūj=jalanidher=iva śītaraśmiḥ Śrī Śū-"
+        },
+        {
+          "style": "italic",
+          "start": 141,
+          "end": 173,
+          "text": "drako vimalakāntir=ananta-lakṣmī"
+        },
+        {
+          "style": "italic",
+          "start": 175,
+          "end": 176,
+          "text": "ḥ"
+        },
+        {
+          "style": "italic",
+          "start": 178,
+          "end": 184,
+          "text": "......"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0008",
+      "page_number": 51,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        128,
+        375,
+        916,
+        428
+      ],
+      "tagged_text": "(5) <i>kaṇṭha-sravābhirāmam=ānanditāni yaśasā bhuvan-āntarani</i> || <i>Āsādy=āmara-</i>\n<i>rāja-rājya-padavīṁ devībhir=ākrīḍitaṁ divy-ātmatvam=anaṅga-darppa-dalan</i>\n<i>=odgār-aika-modaṁ vapu</i> [<i>ḥ ......</i>",
+      "plain_text": "(5) kaṇṭha-sravābhirāmam=ānanditāni yaśasā bhuvan-āntarani || Āsādy=āmara-\nrāja-rājya-padavīṁ devībhir=ākrīḍitaṁ divy-ātmatvam=anaṅga-darppa-dalan\n=odgār-aika-modaṁ vapu [ḥ ......",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 58,
+          "text": "kaṇṭha-sravābhirāmam=ānanditāni yaśasā bhuvan-āntarani"
+        },
+        {
+          "style": "italic",
+          "start": 62,
+          "end": 74,
+          "text": "Āsādy=āmara-"
+        },
+        {
+          "style": "italic",
+          "start": 75,
+          "end": 146,
+          "text": "rāja-rājya-padavīṁ devībhir=ākrīḍitaṁ divy-ātmatvam=anaṅga-darppa-dalan"
+        },
+        {
+          "style": "italic",
+          "start": 147,
+          "end": 169,
+          "text": "=odgār-aika-modaṁ vapu"
+        },
+        {
+          "style": "italic",
+          "start": 171,
+          "end": 179,
+          "text": "ḥ ......"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0009",
+      "page_number": 51,
+      "reading_order": 9,
+      "type": "body",
+      "bbox": [
+        129,
+        434,
+        917,
+        487
+      ],
+      "tagged_text": "(6) <i>-nti</i> (?) <i>kautuka-rasān = marttyo' vatīrṇṇas-tato jāto deva-kumāra-mūrttirasamaḥ</i>\n<i>Śrī Viśvarūp=āhvayaḥ</i> || <i>Yo vidhvasta-samasta-vairi-nivahaḥ sphuryat=</i>\n<i>pratāp-ānalaḥ saujanyasya nidāna......</i>",
+      "plain_text": "(6) -nti (?) kautuka-rasān = marttyo' vatīrṇṇas-tato jāto deva-kumāra-mūrttirasamaḥ\nŚrī Viśvarūp=āhvayaḥ || Yo vidhvasta-samasta-vairi-nivahaḥ sphuryat=\npratāp-ānalaḥ saujanyasya nidāna......",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 8,
+          "text": "-nti"
+        },
+        {
+          "style": "italic",
+          "start": 13,
+          "end": 83,
+          "text": "kautuka-rasān = marttyo' vatīrṇṇas-tato jāto deva-kumāra-mūrttirasamaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 84,
+          "end": 104,
+          "text": "Śrī Viśvarūp=āhvayaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 108,
+          "end": 152,
+          "text": "Yo vidhvasta-samasta-vairi-nivahaḥ sphuryat="
+        },
+        {
+          "style": "italic",
+          "start": 153,
+          "end": 191,
+          "text": "pratāp-ānalaḥ saujanyasya nidāna......"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0010",
+      "page_number": 51,
+      "reading_order": 10,
+      "type": "body",
+      "bbox": [
+        128,
+        492,
+        916,
+        546
+      ],
+      "tagged_text": "(7) <i>-ma keli-drumaḥ</i> | <i>sāndrānandamayo nisargga-madhura-vyāhāra-ratnākaro dīn=</i>\n<i>ānātha-vipanna-cāraṇa-gaṇa-trāṇāya cintāmaṇiḥ</i> || <i>Gaṇḍasthale mṛgamad-</i>\n<i>āmala-patra-bhaṅgān svairaṁ......</i>",
+      "plain_text": "(7) -ma keli-drumaḥ | sāndrānandamayo nisargga-madhura-vyāhāra-ratnākaro dīn=\nānātha-vipanna-cāraṇa-gaṇa-trāṇāya cintāmaṇiḥ || Gaṇḍasthale mṛgamad-\nāmala-patra-bhaṅgān svairaṁ......",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 19,
+          "text": "-ma keli-drumaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 22,
+          "end": 77,
+          "text": "sāndrānandamayo nisargga-madhura-vyāhāra-ratnākaro dīn="
+        },
+        {
+          "style": "italic",
+          "start": 78,
+          "end": 123,
+          "text": "ānātha-vipanna-cāraṇa-gaṇa-trāṇāya cintāmaṇiḥ"
+        },
+        {
+          "style": "italic",
+          "start": 127,
+          "end": 147,
+          "text": "Gaṇḍasthale mṛgamad-"
+        },
+        {
+          "style": "italic",
+          "start": 148,
+          "end": 181,
+          "text": "āmala-patra-bhaṅgān svairaṁ......"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0011",
+      "page_number": 51,
+      "reading_order": 11,
+      "type": "body",
+      "bbox": [
+        129,
+        550,
+        916,
+        603
+      ],
+      "tagged_text": "(8) <i>-lekhanībhiḥ | Adyāpi yasya sura-kinnara-gīyamānāṁ devyaḥ śilāsu vijaya-</i>\n<i>stutim=ālikhanti</i> || <i>Dharmmeṇ=otsvasitaṁ mudā vihasitaṁ saṁloka maryā-</i>\n<i>dayā trayyā visphuritaṁ......</i>",
+      "plain_text": "(8) -lekhanībhiḥ | Adyāpi yasya sura-kinnara-gīyamānāṁ devyaḥ śilāsu vijaya-\nstutim=ālikhanti || Dharmmeṇ=otsvasitaṁ mudā vihasitaṁ saṁloka maryā-\ndayā trayyā visphuritaṁ......",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 76,
+          "text": "-lekhanībhiḥ | Adyāpi yasya sura-kinnara-gīyamānāṁ devyaḥ śilāsu vijaya-"
+        },
+        {
+          "style": "italic",
+          "start": 77,
+          "end": 93,
+          "text": "stutim=ālikhanti"
+        },
+        {
+          "style": "italic",
+          "start": 97,
+          "end": 146,
+          "text": "Dharmmeṇ=otsvasitaṁ mudā vihasitaṁ saṁloka maryā-"
+        },
+        {
+          "style": "italic",
+          "start": 147,
+          "end": 176,
+          "text": "dayā trayyā visphuritaṁ......"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0012",
+      "page_number": 51,
+      "reading_order": 12,
+      "type": "body",
+      "bbox": [
+        128,
+        607,
+        916,
+        661
+      ],
+      "tagged_text": "(9) <i>-ttribhir-jjṛmbhitaṁ|yasmin-āsvāmini sarvvataḥ samudaye tepy-arthinaḥ sāhasaṁ</i>\n<i>sāndrānandamayāḥ sva-dainya-virahān-nṛtyanti pūrṇṇāśayāḥ</i> || <i>N=occaiś-</i>\n<i>caṇḍa-karo na c=āpi vigata......</i>",
+      "plain_text": "(9) -ttribhir-jjṛmbhitaṁ|yasmin-āsvāmini sarvvataḥ samudaye tepy-arthinaḥ sāhasaṁ\nsāndrānandamayāḥ sva-dainya-virahān-nṛtyanti pūrṇṇāśayāḥ || N=occaiś-\ncaṇḍa-karo na c=āpi vigata......",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 81,
+          "text": "-ttribhir-jjṛmbhitaṁ|yasmin-āsvāmini sarvvataḥ samudaye tepy-arthinaḥ sāhasaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 82,
+          "end": 138,
+          "text": "sāndrānandamayāḥ sva-dainya-virahān-nṛtyanti pūrṇṇāśayāḥ"
+        },
+        {
+          "style": "italic",
+          "start": 142,
+          "end": 151,
+          "text": "N=occaiś-"
+        },
+        {
+          "style": "italic",
+          "start": 152,
+          "end": 184,
+          "text": "caṇḍa-karo na c=āpi vigata......"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0013",
+      "page_number": 51,
+      "reading_order": 13,
+      "type": "body",
+      "bbox": [
+        116,
+        662,
+        918,
+        719
+      ],
+      "tagged_text": "(10) <i>ten-āstaṁ yāti ja lātmadbhiḥ pratihato n-ānyair=apūrṇṇo bhavaḥ</i> | <i>Jihvāgreṇa</i>\n<i>vināgasaḥ prati muhūrtt-āpya sthirān-agrahīn-naivāsaṁga·digamvar-aika</i>\n<i>nirato yo viśvarūpaḥ..||......</i>",
+      "plain_text": "(10) ten-āstaṁ yāti ja lātmadbhiḥ pratihato n-ānyair=apūrṇṇo bhavaḥ | Jihvāgreṇa\nvināgasaḥ prati muhūrtt-āpya sthirān-agrahīn-naivāsaṁga·digamvar-aika\nnirato yo viśvarūpaḥ..||......",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 5,
+          "end": 67,
+          "text": "ten-āstaṁ yāti ja lātmadbhiḥ pratihato n-ānyair=apūrṇṇo bhavaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 70,
+          "end": 80,
+          "text": "Jihvāgreṇa"
+        },
+        {
+          "style": "italic",
+          "start": 81,
+          "end": 150,
+          "text": "vināgasaḥ prati muhūrtt-āpya sthirān-agrahīn-naivāsaṁga·digamvar-aika"
+        },
+        {
+          "style": "italic",
+          "start": 151,
+          "end": 181,
+          "text": "nirato yo viśvarūpaḥ..||......"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0014",
+      "page_number": 51,
+      "reading_order": 14,
+      "type": "body",
+      "bbox": [
+        116,
+        722,
+        917,
+        777
+      ],
+      "tagged_text": "(11) <i>-marādhipo pi cakito Vrahmāpi yad-vismito devo Viṣṇurapi sphuṭaṁ vihasito</i>\n<i>Rudropi romāñcitaḥ</i> | <i>Uddāma-prasarat-prasanna-vahule yat-kīrtti-kallolinī</i>\n<i>-gambhīr-āmbhasi majja......</i>",
+      "plain_text": "(11) -marādhipo pi cakito Vrahmāpi yad-vismito devo Viṣṇurapi sphuṭaṁ vihasito\nRudropi romāñcitaḥ | Uddāma-prasarat-prasanna-vahule yat-kīrtti-kallolinī\n-gambhīr-āmbhasi majja......",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 5,
+          "end": 78,
+          "text": "-marādhipo pi cakito Vrahmāpi yad-vismito devo Viṣṇurapi sphuṭaṁ vihasito"
+        },
+        {
+          "style": "italic",
+          "start": 79,
+          "end": 97,
+          "text": "Rudropi romāñcitaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 100,
+          "end": 152,
+          "text": "Uddāma-prasarat-prasanna-vahule yat-kīrtti-kallolinī"
+        },
+        {
+          "style": "italic",
+          "start": 153,
+          "end": 181,
+          "text": "-gambhīr-āmbhasi majja......"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0015",
+      "page_number": 51,
+      "reading_order": 15,
+      "type": "body",
+      "bbox": [
+        115,
+        781,
+        918,
+        834
+      ],
+      "tagged_text": "(12) <i>-pi saṁvodhita</i> || <i>Yad=durggamaṁ sarati dūrataraṁ durāpaṁ yac=cetasā</i>\n| <i>yaṁ lavdha......ta....āsīt</i> | <i>sahasra....sramavirāhana caturdasyām-</i>\n<i>ārambha-rāma iti yaḥ sphuṭatām=upetaḥ</i> || <i>Asyāṁ bhū................</i>",
+      "plain_text": "(12) -pi saṁvodhita || Yad=durggamaṁ sarati dūrataraṁ durāpaṁ yac=cetasā\n| yaṁ lavdha......ta....āsīt | sahasra....sramavirāhana caturdasyām-\nārambha-rāma iti yaḥ sphuṭatām=upetaḥ || Asyāṁ bhū................",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 5,
+          "end": 19,
+          "text": "-pi saṁvodhita"
+        },
+        {
+          "style": "italic",
+          "start": 23,
+          "end": 72,
+          "text": "Yad=durggamaṁ sarati dūrataraṁ durāpaṁ yac=cetasā"
+        },
+        {
+          "style": "italic",
+          "start": 75,
+          "end": 101,
+          "text": "yaṁ lavdha......ta....āsīt"
+        },
+        {
+          "style": "italic",
+          "start": 104,
+          "end": 141,
+          "text": "sahasra....sramavirāhana caturdasyām-"
+        },
+        {
+          "style": "italic",
+          "start": 142,
+          "end": 179,
+          "text": "ārambha-rāma iti yaḥ sphuṭatām=upetaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 183,
+          "end": 208,
+          "text": "Asyāṁ bhū................"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0016",
+      "page_number": 51,
+      "reading_order": 16,
+      "type": "body",
+      "bbox": [
+        114,
+        838,
+        917,
+        874
+      ],
+      "tagged_text": "(13) <i>-pā dharmmeṇa maryādayā rājya-Śribhir-alaṁkṛtāḥ punar-amī bhog-aikadā..</i>\n<i>......Śrī-viśvāvidhe</i> (?) <i>eṣa kīrttana-kathā gīya..........</i>",
+      "plain_text": "(13) -pā dharmmeṇa maryādayā rājya-Śribhir-alaṁkṛtāḥ punar-amī bhog-aikadā..\n......Śrī-viśvāvidhe (?) eṣa kīrttana-kathā gīya..........",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 5,
+          "end": 76,
+          "text": "-pā dharmmeṇa maryādayā rājya-Śribhir-alaṁkṛtāḥ punar-amī bhog-aikadā.."
+        },
+        {
+          "style": "italic",
+          "start": 77,
+          "end": 97,
+          "text": "......Śrī-viśvāvidhe"
+        },
+        {
+          "style": "italic",
+          "start": 102,
+          "end": 135,
+          "text": "eṣa kīrttana-kathā gīya.........."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0051-b0017",
+      "page_number": 51,
+      "reading_order": 17,
+      "type": "body",
+      "bbox": [
+        114,
+        877,
+        917,
+        936
+      ],
+      "tagged_text": "(14) <sup>r</sup> <i>Kīrtti....tvāṁ vismayakara......āpi sauryyād=asau....ntaḷ Śrīr-api.......</i>\n<i>ni...ddhi punar-īdṛiśī bhavati kiṁ Śrī Viśvarūp=oddhṛta-rekh-eva prati-</i>\n<i>pa........</i>",
+      "plain_text": "(14) r Kīrtti....tvāṁ vismayakara......āpi sauryyād=asau....ntaḷ Śrīr-api.......\nni...ddhi punar-īdṛiśī bhavati kiṁ Śrī Viśvarūp=oddhṛta-rekh-eva prati-\npa........",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 5,
+          "end": 6,
+          "text": "r"
+        },
+        {
+          "style": "italic",
+          "start": 7,
+          "end": 80,
+          "text": "Kīrtti....tvāṁ vismayakara......āpi sauryyād=asau....ntaḷ Śrīr-api......."
+        },
+        {
+          "style": "italic",
+          "start": 81,
+          "end": 152,
+          "text": "ni...ddhi punar-īdṛiśī bhavati kiṁ Śrī Viśvarūp=oddhṛta-rekh-eva prati-"
+        },
+        {
+          "style": "italic",
+          "start": 153,
+          "end": 163,
+          "text": "pa........"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "variant": "flash-formatpass",
+    "styled_blocks_taken": 17,
+    "blocks": 17
+  }
+}

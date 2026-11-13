@@ -1,0 +1,83 @@
+{
+  "wire": {
+    "printed_folio": "79",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          455,
+          36,
+          476,
+          51
+        ],
+        "text": "79"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          80,
+          68,
+          847,
+          151
+        ],
+        "text": "[L01] language, borrowed from the Greek with the metal itself; which, as\n[L02] stated by the Periplus in §§ 49 and 56, came to India from the west.\n[L03] See also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II,\n[L04] 206-230.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          80,
+          173,
+          847,
+          224
+        ],
+        "text": "[L01] 8. <b>Malao</b> is the modern Berbera, 10° 25' N., 45° 5' E. It is\n[L02] now the leading port of this coast, the capital of British Somaliland,\n[L03] and the center of the caravan trade to the interior. Glaser (<i>Skizze</i>,",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          78,
+          240,
+          845,
+          871
+        ],
+        "text": "Map of Berbera (BERBERAH) showing soundings in fathoms, Bunder Abbas, Town, Old line of Beach, English Agency, Old Fort & Reservoir, and Water Course."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          251,
+          882,
+          675,
+          900
+        ],
+        "text": "From Burton: <i>First Footsteps in East Africa.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11453,
+    "cached_input_tokens": 0,
+    "output_tokens": 561,
+    "thoughts_tokens": 549,
+    "cost_estimate_usd": 0.0255045,
+    "latency_ms": 10146,
+    "timestamp": "2026-11-13T04:34:30.967116+00:00",
+    "response_hash": "db18098e40c087daa94565345060919209f367c8b299d7486a582fb819644e4d",
+    "variant": "hydrogen-conventions"
+  }
+}

@@ -1,0 +1,609 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0072-b0001",
+      "page_number": 72,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        146,
+        49,
+        178,
+        68
+      ],
+      "tagged_text": "50",
+      "plain_text": "50",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0072-b0002",
+      "page_number": 72,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        305,
+        48,
+        773,
+        67
+      ],
+      "tagged_text": "FROM AKBAR TO AURANGZEB",
+      "plain_text": "FROM AKBAR TO AURANGZEB",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0072-b0003",
+      "page_number": 72,
+      "reading_order": 3,
+      "type": "running_header",
+      "bbox": [
+        874,
+        52,
+        935,
+        62
+      ],
+      "tagged_text": "<sc>chap.</sc>",
+      "plain_text": "chap.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 5,
+          "text": "chap."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0072-b0004",
+      "page_number": 72,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        146,
+        82,
+        937,
+        264
+      ],
+      "tagged_text": "narratives of the earliest Dutch and English visits; after the first voyage\nor two, such matters were usually taken for granted by the narrators. The\nfollowing passages may be cited: <i>Houtman</i>, i. 72-122; <i>Renneville</i>, i. 3,\n369 ff. (Bantam), ii. 1 (Java), ii. 220 ff. (Moluccas), ii. 158 ff. (Achin),\nii. 371 ff. (Amboina); <i>de Jonge</i>, II. 448, III. 149; <i>Terpstra's Koromandel</i>,\n1 ff.; <i>Terpstra's Surat</i>, 3, 35; <i>Purchas</i>, I. iii. 153 ff. (Achin), 161 ff.\n(Bantam), 194 ff. (Priaman); <i>First Letter Book</i>, 73, 74, 77, 84, 131,\n148, 427; <i>Letters Received</i>, i. 18, 68 ff. 77 ff.; ii. 275, 314, 336; iii. 139.\nThe danger to ships in Eastern harbours is a common topic; see, <i>e.g.</i>,\n<i>Purchas</i>, I. iii. 179, 180; iv. 522; <i>Letters Received</i>, iii. 22; <i>Jourdain</i>, 234,\n236, 303, 311 <i>n.</i>; and for losses by disease or disorder, see <i>Renneville</i>, i. 101;\nScott's Discourse, in <i>Purchas</i>, I. iii., and <i>idem</i>, I. iii. 186; <i>Middleton</i>, 19 ff.",
+      "plain_text": "narratives of the earliest Dutch and English visits; after the first voyage\nor two, such matters were usually taken for granted by the narrators. The\nfollowing passages may be cited: Houtman, i. 72-122; Renneville, i. 3,\n369 ff. (Bantam), ii. 1 (Java), ii. 220 ff. (Moluccas), ii. 158 ff. (Achin),\nii. 371 ff. (Amboina); de Jonge, II. 448, III. 149; Terpstra's Koromandel,\n1 ff.; Terpstra's Surat, 3, 35; Purchas, I. iii. 153 ff. (Achin), 161 ff.\n(Bantam), 194 ff. (Priaman); First Letter Book, 73, 74, 77, 84, 131,\n148, 427; Letters Received, i. 18, 68 ff. 77 ff.; ii. 275, 314, 336; iii. 139.\nThe danger to ships in Eastern harbours is a common topic; see, e.g.,\nPurchas, I. iii. 179, 180; iv. 522; Letters Received, iii. 22; Jourdain, 234,\n236, 303, 311 n.; and for losses by disease or disorder, see Renneville, i. 101;\nScott's Discourse, in Purchas, I. iii., and idem, I. iii. 186; Middleton, 19 ff.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 183,
+          "end": 190,
+          "text": "Houtman"
+        },
+        {
+          "style": "italic",
+          "start": 203,
+          "end": 213,
+          "text": "Renneville"
+        },
+        {
+          "style": "italic",
+          "start": 321,
+          "end": 329,
+          "text": "de Jonge"
+        },
+        {
+          "style": "italic",
+          "start": 350,
+          "end": 371,
+          "text": "Terpstra's Koromandel"
+        },
+        {
+          "style": "italic",
+          "start": 380,
+          "end": 396,
+          "text": "Terpstra's Surat"
+        },
+        {
+          "style": "italic",
+          "start": 405,
+          "end": 412,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 476,
+          "end": 493,
+          "text": "First Letter Book"
+        },
+        {
+          "style": "italic",
+          "start": 526,
+          "end": 542,
+          "text": "Letters Received"
+        },
+        {
+          "style": "italic",
+          "start": 659,
+          "end": 663,
+          "text": "e.g."
+        },
+        {
+          "style": "italic",
+          "start": 665,
+          "end": 672,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 701,
+          "end": 717,
+          "text": "Letters Received"
+        },
+        {
+          "style": "italic",
+          "start": 728,
+          "end": 736,
+          "text": "Jourdain"
+        },
+        {
+          "style": "italic",
+          "start": 757,
+          "end": 759,
+          "text": "n."
+        },
+        {
+          "style": "italic",
+          "start": 804,
+          "end": 814,
+          "text": "Renneville"
+        },
+        {
+          "style": "italic",
+          "start": 846,
+          "end": 853,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 868,
+          "end": 872,
+          "text": "idem"
+        },
+        {
+          "style": "italic",
+          "start": 887,
+          "end": 896,
+          "text": "Middleton"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0072-b0005",
+      "page_number": 72,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        148,
+        263,
+        936,
+        428
+      ],
+      "tagged_text": "The first Dutch visits to Surat are recounted in <i>Terpstra's Surat</i>, 17 ff.;\nsome of the relevant documents are also in <i>de Jonge</i>, II. 491 ff. The con-\ncentration of the Dutch on essentials, and the consequent temporary neglect\nof Gujarat trade, are obvious in many passages in the <i>Hague Transcripts</i>,\n<i>e.g.</i>, II. 1, 5; see also <i>van Dijk</i>, 29. The early settlements on the East\nCoast are described in <i>Terpstra's Koromandel</i>, 34 ff. For the capture of\nPulicat by the Portuguese, see <i>Hague Transcripts</i>, I. 69; <i>Lisbon Transcripts</i>,\nI. 424; and <i>van Dijk</i>, 20 ff. The arrival of the English on the East Coast\nis in <i>Purchas</i>, I. iii. 315, 320 ff.; for the English at Pulicat, see <i>English\nFactories</i>, i. p. xliii; at Armagon, <i>idem</i>, iii. p. xlii ff., and <i>passim</i>; at Madras,\n<i>idem</i>, vi. pp. xxxvii, 153 ff.",
+      "plain_text": "The first Dutch visits to Surat are recounted in Terpstra's Surat, 17 ff.;\nsome of the relevant documents are also in de Jonge, II. 491 ff. The con-\ncentration of the Dutch on essentials, and the consequent temporary neglect\nof Gujarat trade, are obvious in many passages in the Hague Transcripts,\ne.g., II. 1, 5; see also van Dijk, 29. The early settlements on the East\nCoast are described in Terpstra's Koromandel, 34 ff. For the capture of\nPulicat by the Portuguese, see Hague Transcripts, I. 69; Lisbon Transcripts,\nI. 424; and van Dijk, 20 ff. The arrival of the English on the East Coast\nis in Purchas, I. iii. 315, 320 ff.; for the English at Pulicat, see English\nFactories, i. p. xliii; at Armagon, idem, iii. p. xlii ff., and passim; at Madras,\nidem, vi. pp. xxxvii, 153 ff.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 49,
+          "end": 65,
+          "text": "Terpstra's Surat"
+        },
+        {
+          "style": "italic",
+          "start": 118,
+          "end": 126,
+          "text": "de Jonge"
+        },
+        {
+          "style": "italic",
+          "start": 279,
+          "end": 296,
+          "text": "Hague Transcripts"
+        },
+        {
+          "style": "italic",
+          "start": 298,
+          "end": 302,
+          "text": "e.g."
+        },
+        {
+          "style": "italic",
+          "start": 323,
+          "end": 331,
+          "text": "van Dijk"
+        },
+        {
+          "style": "italic",
+          "start": 394,
+          "end": 415,
+          "text": "Terpstra's Koromandel"
+        },
+        {
+          "style": "italic",
+          "start": 474,
+          "end": 491,
+          "text": "Hague Transcripts"
+        },
+        {
+          "style": "italic",
+          "start": 500,
+          "end": 518,
+          "text": "Lisbon Transcripts"
+        },
+        {
+          "style": "italic",
+          "start": 532,
+          "end": 540,
+          "text": "van Dijk"
+        },
+        {
+          "style": "italic",
+          "start": 600,
+          "end": 607,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 663,
+          "end": 680,
+          "text": "English\nFactories"
+        },
+        {
+          "style": "italic",
+          "start": 707,
+          "end": 711,
+          "text": "idem"
+        },
+        {
+          "style": "italic",
+          "start": 735,
+          "end": 741,
+          "text": "passim"
+        },
+        {
+          "style": "italic",
+          "start": 754,
+          "end": 758,
+          "text": "idem"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0072-b0006",
+      "page_number": 72,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        146,
+        440,
+        936,
+        646
+      ],
+      "tagged_text": "<sc>Section 2.</sc>—The motives of the first English voyage to Surat can be\ntraced in <i>First Letter Book</i>, 38, 114 ff., 291; that the Dutch also experienced\na glut of pepper appears from <i>de Jonge</i>, III. 120. The determination of\nthe Portuguese to exclude other European nations from Surat is well\nbrought out in <i>Lisbon Transcripts</i>, I. 58, 444. Hawkins' narrative is in\n<i>Purchas</i>, I. iii. 206 ff., and also <i>Early Travels</i>, 70 ff. For the wreck of the\n<i>Ascension</i>, see <i>Purchas</i>, I. iii. 230, and <i>Jourdain</i>, 124 ff.; for Middleton's\nvisit, <i>Purchas</i>, I. iii. 267 ff.; and for Best, <i>idem</i>, I. iv. 458 ff. The Mogul-\nPortuguese war is frequently referred to in the English records, <i>e.g.</i>, <i>Letters\nReceived</i>, iii. p. xxxvii; the Portuguese view will be found in <i>Faria y\nSousa</i>, iii. 195 ff. For the reappearance of the Dutch in Gujarat, see\n<i>Terpstra's Surat</i>, especially Appendices V. and VI. Roe is the chief auth-\nority for the English position at this time. Van den Broecke's narrative\nis in <i>Begin ende Voortgangh</i> (<i>Renneville</i>, vii. 380 ff.).",
+      "plain_text": "Section 2.—The motives of the first English voyage to Surat can be\ntraced in First Letter Book, 38, 114 ff., 291; that the Dutch also experienced\na glut of pepper appears from de Jonge, III. 120. The determination of\nthe Portuguese to exclude other European nations from Surat is well\nbrought out in Lisbon Transcripts, I. 58, 444. Hawkins' narrative is in\nPurchas, I. iii. 206 ff., and also Early Travels, 70 ff. For the wreck of the\nAscension, see Purchas, I. iii. 230, and Jourdain, 124 ff.; for Middleton's\nvisit, Purchas, I. iii. 267 ff.; and for Best, idem, I. iv. 458 ff. The Mogul-\nPortuguese war is frequently referred to in the English records, e.g., Letters\nReceived, iii. p. xxxvii; the Portuguese view will be found in Faria y\nSousa, iii. 195 ff. For the reappearance of the Dutch in Gujarat, see\nTerpstra's Surat, especially Appendices V. and VI. Roe is the chief auth-\nority for the English position at this time. Van den Broecke's narrative\nis in Begin ende Voortgangh (Renneville, vii. 380 ff.).",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 10,
+          "text": "Section 2."
+        },
+        {
+          "style": "italic",
+          "start": 77,
+          "end": 94,
+          "text": "First Letter Book"
+        },
+        {
+          "style": "italic",
+          "start": 176,
+          "end": 184,
+          "text": "de Jonge"
+        },
+        {
+          "style": "italic",
+          "start": 300,
+          "end": 318,
+          "text": "Lisbon Transcripts"
+        },
+        {
+          "style": "italic",
+          "start": 357,
+          "end": 364,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 392,
+          "end": 405,
+          "text": "Early Travels"
+        },
+        {
+          "style": "italic",
+          "start": 435,
+          "end": 444,
+          "text": "Ascension"
+        },
+        {
+          "style": "italic",
+          "start": 450,
+          "end": 457,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 476,
+          "end": 484,
+          "text": "Jourdain"
+        },
+        {
+          "style": "italic",
+          "start": 518,
+          "end": 525,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 558,
+          "end": 562,
+          "text": "idem"
+        },
+        {
+          "style": "italic",
+          "start": 655,
+          "end": 659,
+          "text": "e.g."
+        },
+        {
+          "style": "italic",
+          "start": 661,
+          "end": 677,
+          "text": "Letters\nReceived"
+        },
+        {
+          "style": "italic",
+          "start": 732,
+          "end": 745,
+          "text": "Faria y\nSousa"
+        },
+        {
+          "style": "italic",
+          "start": 810,
+          "end": 826,
+          "text": "Terpstra's Surat"
+        },
+        {
+          "style": "italic",
+          "start": 963,
+          "end": 984,
+          "text": "Begin ende Voortgangh"
+        },
+        {
+          "style": "italic",
+          "start": 986,
+          "end": 996,
+          "text": "Renneville"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0072-b0007",
+      "page_number": 72,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        148,
+        647,
+        937,
+        810
+      ],
+      "tagged_text": "The conditions prevailing in the Red Sea trade are explained in <i>Jourdain</i>,\n77, 103, and in the narratives of Middleton and Downton in <i>Purchas</i>, I. iii.\nThe English activities can be followed in <i>English Factories</i>, beginning with\ni. p. xi ff.; those of the Dutch in <i>Terpstra's Surat</i>, 106 ff., and from 1624\nonwards in the <i>Dagh Register</i>. For the unsatisfactory nature of the trade,\nsee, <i>e.g.</i>, <i>English Factories</i>, vi. 59. The Persian attempts to divert the silk-\ntrade are mentioned from time to time in the <i>Calendar S.P.</i>, <i>e.g.</i>, No. 486\nof 1513-1616, and 16, 210 of 1617-21. For the beginnings of the English\nenterprise in Persia, see Roe, <i>passim</i>, <i>English Factories</i>, i. p. xxv, and ii.\npp. vii ff.; for the Dutch, <i>Terpstra's Surat</i>, 137 ff. The cessation of English\ntrade in silk is recorded in <i>English Factories</i>, x. 24, 46, 119.",
+      "plain_text": "The conditions prevailing in the Red Sea trade are explained in Jourdain,\n77, 103, and in the narratives of Middleton and Downton in Purchas, I. iii.\nThe English activities can be followed in English Factories, beginning with\ni. p. xi ff.; those of the Dutch in Terpstra's Surat, 106 ff., and from 1624\nonwards in the Dagh Register. For the unsatisfactory nature of the trade,\nsee, e.g., English Factories, vi. 59. The Persian attempts to divert the silk-\ntrade are mentioned from time to time in the Calendar S.P., e.g., No. 486\nof 1513-1616, and 16, 210 of 1617-21. For the beginnings of the English\nenterprise in Persia, see Roe, passim, English Factories, i. p. xxv, and ii.\npp. vii ff.; for the Dutch, Terpstra's Surat, 137 ff. The cessation of English\ntrade in silk is recorded in English Factories, x. 24, 46, 119.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 64,
+          "end": 72,
+          "text": "Jourdain"
+        },
+        {
+          "style": "italic",
+          "start": 133,
+          "end": 140,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 192,
+          "end": 209,
+          "text": "English Factories"
+        },
+        {
+          "style": "italic",
+          "start": 262,
+          "end": 278,
+          "text": "Terpstra's Surat"
+        },
+        {
+          "style": "italic",
+          "start": 318,
+          "end": 331,
+          "text": "Dagh Register"
+        },
+        {
+          "style": "italic",
+          "start": 382,
+          "end": 386,
+          "text": "e.g."
+        },
+        {
+          "style": "italic",
+          "start": 388,
+          "end": 405,
+          "text": "English Factories"
+        },
+        {
+          "style": "italic",
+          "start": 501,
+          "end": 514,
+          "text": "Calendar S.P."
+        },
+        {
+          "style": "italic",
+          "start": 516,
+          "end": 520,
+          "text": "e.g."
+        },
+        {
+          "style": "italic",
+          "start": 633,
+          "end": 639,
+          "text": "passim"
+        },
+        {
+          "style": "italic",
+          "start": 641,
+          "end": 658,
+          "text": "English Factories"
+        },
+        {
+          "style": "italic",
+          "start": 707,
+          "end": 723,
+          "text": "Terpstra's Surat"
+        },
+        {
+          "style": "italic",
+          "start": 787,
+          "end": 804,
+          "text": "English Factories"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0072-b0008",
+      "page_number": 72,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        147,
+        811,
+        940,
+        885
+      ],
+      "tagged_text": "For extensions in Northern India, see <i>Letters Received</i>, <i>English Factories</i>,\nand <i>Dagh Register</i>, <i>passim</i>, and also <i>Terpstra's Surat</i>, 74, 75, etc. The first\nEnglish attempt in Sind is in <i>Purchas</i>, I. iv. 497 ff.; the volume of the\ntrade is discussed in <i>English Factories</i>, i. 12, 14; the Dutch voyage of 1631\nis mentioned in <i>idem</i>, iv. 207, and <i>Hague Transcripts</i>, I. 318; and the",
+      "plain_text": "For extensions in Northern India, see Letters Received, English Factories,\nand Dagh Register, passim, and also Terpstra's Surat, 74, 75, etc. The first\nEnglish attempt in Sind is in Purchas, I. iv. 497 ff.; the volume of the\ntrade is discussed in English Factories, i. 12, 14; the Dutch voyage of 1631\nis mentioned in idem, iv. 207, and Hague Transcripts, I. 318; and the",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 38,
+          "end": 54,
+          "text": "Letters Received"
+        },
+        {
+          "style": "italic",
+          "start": 56,
+          "end": 73,
+          "text": "English Factories"
+        },
+        {
+          "style": "italic",
+          "start": 79,
+          "end": 92,
+          "text": "Dagh Register"
+        },
+        {
+          "style": "italic",
+          "start": 94,
+          "end": 100,
+          "text": "passim"
+        },
+        {
+          "style": "italic",
+          "start": 111,
+          "end": 127,
+          "text": "Terpstra's Surat"
+        },
+        {
+          "style": "italic",
+          "start": 182,
+          "end": 189,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 247,
+          "end": 264,
+          "text": "English Factories"
+        },
+        {
+          "style": "italic",
+          "start": 318,
+          "end": 322,
+          "text": "idem"
+        },
+        {
+          "style": "italic",
+          "start": 337,
+          "end": 354,
+          "text": "Hague Transcripts"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "variant": "flash-formatpass",
+    "styled_blocks_taken": 8,
+    "blocks": 8
+  }
+}

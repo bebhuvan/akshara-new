@@ -1,0 +1,89 @@
+{
+  "wire": {
+    "printed_folio": "79",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          453,
+          53,
+          477,
+          66
+        ],
+        "text": "79"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          81,
+          78,
+          850,
+          114
+        ],
+        "text": "[L01] language, borrowed from the Greek with the metal itself; which, as\n[L02] stated by the Periplus in §§ 49 and 56, came to India from the west."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          81,
+          116,
+          850,
+          153
+        ],
+        "text": "[L01] See also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II,\n[L02] 206-230."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          81,
+          172,
+          850,
+          227
+        ],
+        "text": "[L01] 8. <b>Malao</b> is the modern Berbera, 10° 25′ N., 45° 5′ E. It is\n[L02] now the leading port of this coast, the capital of British Somaliland,\n[L03] and the center of the caravan trade to the interior. Glaser (<i>Skizze</i>,"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          78,
+          241,
+          846,
+          871
+        ],
+        "text": "Map of Berberah (Berbera) harbor, soundings in fathoms, landmarks including Old Fort & Reservoir, Remains of Aqueduct, English Agency, Bunder Abbas, and Shaykh Ishak."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          250,
+          883,
+          666,
+          898
+        ],
+        "text": "From Burton: <i>First Footsteps in East Africa</i>."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10201,
+    "cached_input_tokens": 0,
+    "output_tokens": 546,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00969825,
+    "latency_ms": 8232,
+    "timestamp": "2026-11-13T04:27:14.350470+00:00",
+    "response_hash": "e3d0062046f58d05d3018f10e14a9cf98f81eb20bdea55371c95a1b2d624c9e9",
+    "variant": "flash-conventions"
+  }
+}

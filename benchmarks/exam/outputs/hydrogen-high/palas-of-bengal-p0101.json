@@ -1,0 +1,129 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          19,
+          756,
+          40,
+          958
+        ],
+        "text": "<i>Memoirs As. Soc. Beng., Vol. V</i>"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          30,
+          61,
+          50,
+          166
+        ],
+        "text": "PLATE XXX."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          95,
+          72,
+          204,
+          954
+        ],
+        "text": "Ink rubbing of the Chandimau image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          205,
+          245,
+          225,
+          771
+        ],
+        "text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          228,
+          326,
+          354,
+          673
+        ],
+        "text": "Ink rubbing of the Indian Museum image inscription of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          356,
+          278,
+          376,
+          729
+        ],
+        "text": "Indian Museum image inscription of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          392,
+          295,
+          795,
+          704
+        ],
+        "text": "Ink rubbing of the Manda inscription of Gopāla III in ten lines of Gauḍīya script."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          802,
+          378,
+          822,
+          628
+        ],
+        "text": "The Manda Inscription of Gopāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          827,
+          94,
+          962,
+          942
+        ],
+        "text": "Ink rubbing of the Bodh-Gayā image inscription of the 11th year of Mahīpāla I."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          963,
+          301,
+          983,
+          706
+        ],
+        "text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "high",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11145,
+    "cached_input_tokens": 0,
+    "output_tokens": 684,
+    "thoughts_tokens": 2207,
+    "cost_estimate_usd": 0.0384,
+    "latency_ms": 16776,
+    "timestamp": "2026-11-13T04:23:52.062685+00:00",
+    "response_hash": "feba836661ee05ee3e4eda4dffc1079a0c2e4fe8c189b6bffb095f4fe12ea36f",
+    "variant": "hydrogen-high"
+  }
+}

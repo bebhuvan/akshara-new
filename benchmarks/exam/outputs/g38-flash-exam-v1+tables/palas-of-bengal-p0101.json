@@ -1,0 +1,227 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0101-b0001",
+      "page_number": 101,
+      "reading_order": 1,
+      "type": "running_header",
+      "bbox": [
+        19,
+        745,
+        60,
+        949
+      ],
+      "tagged_text": "PLATE XXX.",
+      "plain_text": "PLATE XXX.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0002",
+      "page_number": 101,
+      "reading_order": 2,
+      "type": "illustration",
+      "bbox": [
+        71,
+        98,
+        936,
+        196
+      ],
+      "tagged_text": "Chandimau image inscription of the 42nd year of Rāmapāla.",
+      "plain_text": "Chandimau image inscription of the 42nd year of Rāmapāla.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0003",
+      "page_number": 101,
+      "reading_order": 3,
+      "type": "caption",
+      "bbox": [
+        245,
+        206,
+        769,
+        235
+      ],
+      "tagged_text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla.",
+      "plain_text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0004",
+      "page_number": 101,
+      "reading_order": 4,
+      "type": "illustration",
+      "bbox": [
+        328,
+        237,
+        668,
+        335
+      ],
+      "tagged_text": "Indian Museum image inscription of the 13th year of Vigrahapāla III.",
+      "plain_text": "Indian Museum image inscription of the 13th year of Vigrahapāla III.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0005",
+      "page_number": 101,
+      "reading_order": 5,
+      "type": "caption",
+      "bbox": [
+        287,
+        345,
+        726,
+        373
+      ],
+      "tagged_text": "Indian Museum image inscription of the 13th year of Vigrahapāla III.",
+      "plain_text": "Indian Museum image inscription of the 13th year of Vigrahapāla III.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0006",
+      "page_number": 101,
+      "reading_order": 6,
+      "type": "illustration",
+      "bbox": [
+        272,
+        392,
+        722,
+        792
+      ],
+      "tagged_text": "The Manda Inscription of Gopāla III.",
+      "plain_text": "The Manda Inscription of Gopāla III.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0007",
+      "page_number": 101,
+      "reading_order": 7,
+      "type": "caption",
+      "bbox": [
+        390,
+        798,
+        627,
+        822
+      ],
+      "tagged_text": "The Manda Inscription of Gopāla III.",
+      "plain_text": "The Manda Inscription of Gopāla III.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0008",
+      "page_number": 101,
+      "reading_order": 8,
+      "type": "illustration",
+      "bbox": [
+        126,
+        843,
+        907,
+        955
+      ],
+      "tagged_text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I.",
+      "plain_text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0009",
+      "page_number": 101,
+      "reading_order": 9,
+      "type": "caption",
+      "bbox": [
+        322,
+        960,
+        700,
+        985
+      ],
+      "tagged_text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I.",
+      "plain_text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0010",
+      "page_number": 101,
+      "reading_order": 10,
+      "type": "running_header",
+      "bbox": [
+        744,
+        18,
+        957,
+        43
+      ],
+      "tagged_text": "<i>Memoirs As. Soc. Beng., Vol. V</i>",
+      "plain_text": "Memoirs As. Soc. Beng., Vol. V",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 30,
+          "text": "Memoirs As. Soc. Beng., Vol. V"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g38-flash-exam-v1",
+    "lever": "tables",
+    "reader": "gemini-3.8-flash",
+    "rereads": 0
+  }
+}

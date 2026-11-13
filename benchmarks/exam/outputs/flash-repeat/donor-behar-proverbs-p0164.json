@@ -1,0 +1,163 @@
+{
+  "wire": {
+    "printed_folio": "100",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          116,
+          68,
+          163,
+          83
+        ],
+        "text": "100"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          383,
+          72,
+          611,
+          84
+        ],
+        "text": "<sc>BIHAR PROVERBS</sc>."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          117,
+          109,
+          884,
+          180
+        ],
+        "text": "[L01] the <i>bel</i> (wood-apple), with its hard shell, too tough for its\n[L02] beak ; therefore it is of very little concern, interest, or\n[L03] profit to the crow whether the <i>bel</i> is ripe or not.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          185,
+          885,
+          350
+        ],
+        "text": "[L04] <b>बाप</b> “<i>Bāp</i>” is the “intensive” form with the common\n[L05] people, as you are naturally supposed to look after the\n[L06] interest of your father, who is taken for granted to be\n[L07] greater than the son—the inference being that if anything\n[L08] does not concern the father, it ought not the more to con-\n[L09] cern the son. Said when one can afford to regard anything\n[L10] with perfect indifference.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          151,
+          381,
+          884,
+          401
+        ],
+        "text": "248. If she disappoints, the bed only will remain empty.",
+        "heading_level": 3
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          190,
+          408,
+          746,
+          458
+        ],
+        "text": "[L01] २४८ <b>आई तो आई नहोँ तो खाली चारपाइ</b>\n[L02] <i>Āi to āi, nahīñ to khāli chārpāi.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          121,
+          467,
+          886,
+          513
+        ],
+        "text": "[L03] If she comes (well and good), otherwise the bed will\n[L04] remain unoccupied.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          121,
+          517,
+          885,
+          562
+        ],
+        "text": "[L05] Expressing indifference or unconcern at one's coming\n[L06] or not coming. (Said usually in reference to a female.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          153,
+          587,
+          465,
+          603
+        ],
+        "text": "249. Without restraint.",
+        "heading_level": 3
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          287,
+          614,
+          703,
+          719
+        ],
+        "text": "[L01] २४९ <b>आगा नाथ न पाछा पगहा</b>\n[L02] <b>जैसे धूर मेँ लोटे गदहा</b>\n[L03] <i>Aga nāth na pāchha pagha</i>\n[L04] <i>Jaise dhūr meñ lote gadha.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          124,
+          731,
+          888,
+          800
+        ],
+        "text": "[L05] Neither has he the nose string nor the heel rope (tether-\n[L06] ing rope) : like an ass that rolls about in the dust (<i>i.e.</i>\n[L07] without any check or restraint, uncared for like an ass).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          804,
+          888,
+          897
+        ],
+        "text": "[L08] <b>पगहा</b> “<i>Pagha</i>” is the rope generally used for tether-\n[L09] ing cattle. The <b>नाथ</b> <i>nāth</i> and <i>pagha</i> are used for the\n[L10] better class of cattle : never for the ass, who is usually\n[L11] hobbled.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9871,
+    "cached_input_tokens": 0,
+    "output_tokens": 1298,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01227075,
+    "latency_ms": 10316,
+    "timestamp": "2026-11-13T04:10:21.645342+00:00",
+    "response_hash": "1ae9922865c516a456849051ba2da95030c37c84bda9b29c2975dadedaf7f94f",
+    "variant": "flash-repeat"
+  }
+}

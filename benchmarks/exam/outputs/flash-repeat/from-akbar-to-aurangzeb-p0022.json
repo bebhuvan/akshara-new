@@ -1,0 +1,80 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          137,
+          67,
+          272,
+          90
+        ],
+        "text": "INDIA\n1600-1660",
+        "heading_level": 1
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          99,
+          101,
+          154,
+          321
+        ],
+        "text": "English Miles\n0  100  200  300  400  500"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          42,
+          40,
+          929,
+          927
+        ],
+        "text": "Historical map of India (1600-1660) showing regional kingdoms, Mughal provinces, river systems, and European trading posts/factories."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          927,
+          30,
+          935,
+          124
+        ],
+        "text": "Emery Walker Ltd. sc."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          933,
+          942,
+          949,
+          1000
+        ],
+        "text": "To face page 1."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9904,
+    "cached_input_tokens": 0,
+    "output_tokens": 236,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.008313,
+    "latency_ms": 7044,
+    "timestamp": "2026-11-13T04:28:10.747144+00:00",
+    "response_hash": "df35d4e17fd7b37c1c5569d5ecca6ebf883d87dc6ab4a9c242c191b3ee0f9753",
+    "variant": "flash-repeat"
+  }
+}

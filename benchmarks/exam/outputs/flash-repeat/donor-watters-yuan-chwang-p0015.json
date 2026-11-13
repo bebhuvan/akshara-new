@@ -1,0 +1,347 @@
+{
+  "wire": {
+    "printed_folio": "XI",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          277,
+          53,
+          715,
+          68
+        ],
+        "text": "YÜAN CHWĀNG OR HIOUEN THSANG."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          857,
+          53,
+          882,
+          67
+        ],
+        "text": "XI"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          128,
+          154,
+          882,
+          175
+        ],
+        "text": "YÜAN CHWĀNG <sc>or</sc> HIOUEN THSANG?",
+        "heading_level": 1
+      },
+      {
+        "type": "body",
+        "bbox": [
+          127,
+          219,
+          882,
+          281
+        ],
+        "text": "[L01] The name of the celebrated Chinese pilgrim and trans-\n[L02] lator is spelt in English in the following ways (among\n[L03] others): —",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          186,
+          284,
+          839,
+          305
+        ],
+        "text": "1. M. Stanislas Julien | Hiouen Thsang.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1. M. Stanislas Julien"
+          },
+          {
+            "text": "Hiouen Thsang."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          186,
+          307,
+          822,
+          327
+        ],
+        "text": "2. Mr. Mayers<sup>1</sup> | Huan Chwang.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "2. Mr. Mayers<sup>1</sup>"
+          },
+          {
+            "text": "Huan Chwang."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          186,
+          330,
+          824,
+          351
+        ],
+        "text": "3. Mr. Wylie | Yuén Chwàng.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "3. Mr. Wylie"
+          },
+          {
+            "text": "Yuén Chwàng."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          187,
+          353,
+          814,
+          373
+        ],
+        "text": "4. Mr. Beal | Hiuen Tsiang.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "4. Mr. Beal"
+          },
+          {
+            "text": "Hiuen Tsiang."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          186,
+          376,
+          831,
+          396
+        ],
+        "text": "5. Prof. Legge<sup>2</sup> | Hsüan Chwang.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "5. Prof. Legge<sup>2</sup>"
+          },
+          {
+            "text": "Hsüan Chwang."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          187,
+          398,
+          814,
+          419
+        ],
+        "text": "6. Prof. Bunyiu Nanjio<sup>3</sup> | Hhüen Kwân.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "6. Prof. Bunyiu Nanjio<sup>3</sup>"
+          },
+          {
+            "text": "Hhüen Kwân."
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          126,
+          434,
+          882,
+          473
+        ],
+        "text": "[L01] Sir Thomas Wade has been kind enough to explain\n[L02] this diversity in the following note:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          126,
+          492,
+          882,
+          555
+        ],
+        "text": "[L01] “The pilgrim’s family name was 陳, now pronounced\n[L02] <i>ch‘ên</i>, but more anciently <i>ch‘in</i>. His ‘style’ (official or\n[L03] honorary title) appears to have been both written",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          400,
+          569,
+          604,
+          610
+        ],
+        "text": "[L01] 玄 1 and 元 2.\n[L02] 奘              奘",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          126,
+          617,
+          882,
+          656
+        ],
+        "text": "[L01] In modern Pekinese these would read in my trans-\n[L02] literation (which is that here adopted by Dr. Legge)—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          266,
+          663,
+          479,
+          681
+        ],
+        "text": "1 hsüan chuang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          266,
+          686,
+          467,
+          705
+        ],
+        "text": "2 yüan chuang."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          154,
+          706,
+          814,
+          725
+        ],
+        "text": "[L01] The French still write for these two characters —",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          265,
+          730,
+          475,
+          749
+        ],
+        "text": "1 <i>hiouen thsang</i>,"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          265,
+          752,
+          471,
+          770
+        ],
+        "text": "2 <i>youan thsang</i>,"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          121,
+          773,
+          878,
+          878
+        ],
+        "text": "[L01] following the orthography of the Romish Missionaries,\n[L02] Premare and others, which was the one adapted to English\n[L03] usage by Dr. Morrison I doubt, <i>pace</i> Dr. Edkins, that\n[L04] we are quite sure of the contemporary pronunciation, and\n[L05] should prefer, therefore, myself, to adhere to the French",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          124,
+          887,
+          879,
+          891
+        ],
+        "text": "—"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          146,
+          898,
+          412,
+          915
+        ],
+        "text": "<sup>1</sup> Readers Manual, p. 290.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          435,
+          900,
+          649,
+          916
+        ],
+        "text": "<sup>2</sup> Fa Hien, p. 83, etc.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          672,
+          899,
+          879,
+          917
+        ],
+        "text": "<sup>3</sup> Catalogue, p. 435.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9931,
+    "cached_input_tokens": 0,
+    "output_tokens": 2243,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0158595,
+    "latency_ms": 14573,
+    "timestamp": "2026-11-13T04:10:36.235091+00:00",
+    "response_hash": "a6dbf567e7b8e646748f28b63ba596f0c8f61ee438d1ea4516c77f0ff4b8ae59",
+    "variant": "flash-repeat"
+  }
+}

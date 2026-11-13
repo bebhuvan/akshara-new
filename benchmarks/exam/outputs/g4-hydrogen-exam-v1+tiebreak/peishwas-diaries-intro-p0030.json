@@ -1,0 +1,213 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0030-b0001",
+      "page_number": 30,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        525,
+        34,
+        567,
+        56
+      ],
+      "tagged_text": "26",
+      "plain_text": "26",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0002",
+      "page_number": 30,
+      "reading_order": 2,
+      "type": "body",
+      "bbox": [
+        80,
+        68,
+        985,
+        149
+      ],
+      "tagged_text": "The slaves, on the whole, appear to have been kindly treated, especially\nthose women-slaves who were made to work in the Peishwa's Kothis, or\nin private houses.",
+      "plain_text": "The slaves, on the whole, appear to have been kindly treated, especially\nthose women-slaves who were made to work in the Peishwa's Kothis, or\nin private houses.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0003",
+      "page_number": 30,
+      "reading_order": 3,
+      "type": "margin_note",
+      "bbox": [
+        96,
+        219,
+        224,
+        260
+      ],
+      "tagged_text": "<i>Casting\nevil spirits.</i>",
+      "plain_text": "Casting\nevil spirits.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 21,
+          "text": "Casting\nevil spirits."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0004",
+      "page_number": 30,
+      "reading_order": 4,
+      "type": "margin_note",
+      "bbox": [
+        112,
+        417,
+        211,
+        439
+      ],
+      "tagged_text": "<i>Perjury.</i>",
+      "plain_text": "Perjury.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 8,
+          "text": "Perjury."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0005",
+      "page_number": 30,
+      "reading_order": 5,
+      "type": "margin_note",
+      "bbox": [
+        75,
+        470,
+        212,
+        492
+      ],
+      "tagged_text": "<i>Cow-killing.</i>",
+      "plain_text": "Cow-killing.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 12,
+          "text": "Cow-killing."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0006",
+      "page_number": 30,
+      "reading_order": 6,
+      "type": "margin_note",
+      "bbox": [
+        101,
+        524,
+        200,
+        569
+      ],
+      "tagged_text": "<i>Other\noffiences.</i>",
+      "plain_text": "Other\noffiences.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 16,
+          "text": "Other\noffiences."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0007",
+      "page_number": 30,
+      "reading_order": 7,
+      "type": "margin_note",
+      "bbox": [
+        97,
+        712,
+        211,
+        756
+      ],
+      "tagged_text": "<i>State pri-\nsoners.</i>",
+      "plain_text": "State pri-\nsoners.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 18,
+          "text": "State pri-\nsoners."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0030-b0008",
+      "page_number": 30,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        65,
+        166,
+        985,
+        882
+      ],
+      "tagged_text": "There was one kind of criminal offence not known to our modern code, which seems to have been severely punished under the Peishwas. It refers to the charge of casting evil spirits, and offences under this head seem to have been an important feature of criminal administration, especially in the Konkan. In fact, under the last two Peishwas, regular officers with establishments were employed for the discovery and punishments of witches and wizards who were accused of troubling their neighbours by the agency of evil spirits. It formed a part of the Police duty of the District officers to exterminate the evil spirits. For perjury and forgery, the usual punishment was fine, and imprisonment where fine could not be levied by reason of poverty. Cow-killing was punished severely. False coinage, and offences regarding weights and measures were punished with fines and imprisonment. Abduction and seduction, theft and cheating were punished with fines. This brief conspectus of the way, in which criminal justice was administered, will show that, except under Nana Fadnavis, the administration of the law was never vindictive or cruel, but was sympathetic and mild to a degree unknown before or since. The punishments were adequate to the offence and not too severe. Nana Fadnavis' administration was exceptional for the reasons stated above, and he appears to have been equally severe in the way in which he treated his political enemies. Sakharampant Bapu, who was at one time a pillar of the State, was imprisoned in the forts for the part he took in siding with Raghoba Dada, and the same fate over-took Raghoba's other friends, chiefly Parbhus, Raghunath Hari, Baburao Hari, and others. Nana Fadnavis' own near relative Moro Baburao was similarly sent to prison, and in",
+      "plain_text": "There was one kind of criminal offence not known to our modern code, which seems to have been severely punished under the Peishwas. It refers to the charge of casting evil spirits, and offences under this head seem to have been an important feature of criminal administration, especially in the Konkan. In fact, under the last two Peishwas, regular officers with establishments were employed for the discovery and punishments of witches and wizards who were accused of troubling their neighbours by the agency of evil spirits. It formed a part of the Police duty of the District officers to exterminate the evil spirits. For perjury and forgery, the usual punishment was fine, and imprisonment where fine could not be levied by reason of poverty. Cow-killing was punished severely. False coinage, and offences regarding weights and measures were punished with fines and imprisonment. Abduction and seduction, theft and cheating were punished with fines. This brief conspectus of the way, in which criminal justice was administered, will show that, except under Nana Fadnavis, the administration of the law was never vindictive or cruel, but was sympathetic and mild to a degree unknown before or since. The punishments were adequate to the offence and not too severe. Nana Fadnavis' administration was exceptional for the reasons stated above, and he appears to have been equally severe in the way in which he treated his political enemies. Sakharampant Bapu, who was at one time a pillar of the State, was imprisoned in the forts for the part he took in siding with Raghoba Dada, and the same fate over-took Raghoba's other friends, chiefly Parbhus, Raghunath Hari, Baburao Hari, and others. Nana Fadnavis' own near relative Moro Baburao was similarly sent to prison, and in",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g4-hydrogen-exam-v1",
+    "lever": "tiebreak",
+    "reader": "gemini-4-hydrogen",
+    "rereads": 1
+  }
+}

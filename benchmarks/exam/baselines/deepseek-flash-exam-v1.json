@@ -115,9 +115,9 @@
           "rate": 0.295455
         },
         "join_error_rate": {
-          "errors": 44,
-          "out_of": 58,
-          "rate": 0.758621
+          "errors": 17,
+          "out_of": 31,
+          "rate": 0.548387
         },
         "block_type_error_rate": {
           "errors": 95,
@@ -320,9 +320,9 @@
           "rate": 0.0
         },
         "join_error_rate": {
-          "errors": 32,
-          "out_of": 34,
-          "rate": 0.941176
+          "errors": 5,
+          "out_of": 7,
+          "rate": 0.714286
         },
         "block_type_error_rate": {
           "errors": 218,
@@ -776,9 +776,9 @@
             "rate": 0.454545
           },
           "join_error_rate": {
-            "errors": 31,
-            "out_of": 37,
-            "rate": 0.837838
+            "errors": 4,
+            "out_of": 10,
+            "rate": 0.4
           },
           "block_type_error_rate": {
             "errors": 48,
@@ -981,9 +981,9 @@
             "rate": 0.0
           },
           "join_error_rate": {
-            "errors": 32,
-            "out_of": 34,
-            "rate": 0.941176
+            "errors": 5,
+            "out_of": 7,
+            "rate": 0.714286
           },
           "block_type_error_rate": {
             "errors": 99,
@@ -2488,8 +2488,8 @@
         0
       ],
       "join_error_rate": [
-        30,
-        30
+        3,
+        3
       ],
       "block_type_error_rate": [
         32,

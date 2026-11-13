@@ -115,15 +115,14 @@ only the words a reader returned, so it isolates folding and modernizing.
 6. Plates and maps: about 10% of caption/legend characters (partly unreadable small map text).
 Footnote callout-to-note linking: no errors with either Gemini.
 
-**Fix next, in order:**
-1. Decide the primary reader: Hydrogen cuts diacritic errors by about 40% at about 2.7x Flash's cost
-   (about $0.045 vs $0.016 per page live; Batch halves both). This is Bhuvanesh's call.
-2. Have a person settle the three lowest-confidence answer keys (Dutt p. 314 digits, Buchanan map p. 21,
-   Elliot V Persian p. 305) and the table conventions, then promote checked pages to `human_verified`.
-3. Re-run the exam with the full pipeline (table double-check, Argon adjudicator, continuation arbiter)
-   to measure whether those stages actually fix items 1-3, before paying for them on whole books.
-4. Stop trusting model continuation flags; let the compiler/arbiter decide and score it on the exam.
-5. Use Flash as a cross-reader on Hydrogen output only to flag spots for a look at the scan
-   (26% of its flags are real errors; it catches 44% of Hydrogen's word errors). Never use DeepSeek or
-   Qwen text; their flags are about 90% noise.
+**Fix next, in order** (updated after the lever tests, `DECISIONS.md` D12):
+1. Choose the reader per book type: Hydrogen for transliteration-heavy books (half the diacritic errors of
+   Flash on held-out pages, at about 2.7x the cost); Flash for ordinary prose and table-heavy reports.
+2. Build the book spelling note into the pipeline for Flash runs on prose pages (derive it from the canary
+   sample), keeping it off table pages; add the rare-character flag to the review queue.
+3. Tables are still the weakest class and no tested lever helped: try a different approach (e.g. a person
+   checking totals in the proofing site, or row-by-row reading) and measure it on the exam.
+4. Have a person settle the lowest-confidence answer keys (Dutt p. 314, Buchanan map p. 21, Elliot V p. 305)
+   and table conventions, then promote checked pages to `human_verified`.
+5. Confirm the zoomed re-read of non-Latin blocks on the held-out half before using it.
 6. Split the six source files over 1,000 lines (`akshara size-budget`), then turn on `--fail`.

@@ -233,3 +233,43 @@ one wrong join was seen in passing (`shop-tax` -> `shoptax`, Peishwas p. 24).
 
 **Rejected:** scoring compiled output with line-end joins applied (the answer key keeps printed
 hyphens, so every correct join would count as an error).
+
+## D12 — Quality levers tested on the exam; recommended reader per book type (2026-11-13)
+
+**Method:** each lever was scored against its own base on the 27 tuning pages; only a winner was
+re-run on the 27 held-out pages. A plain repeat of the Flash read measured run-to-run noise: character
+and table-cell counts swing by a third between identical runs (1,485 vs 1,962 character errors;
+136 vs 240 wrong cells), diacritic errors barely move (54 vs 57; 78 vs 82). So decisions rest on
+diacritic ("special character") and italics errors; character and table figures are treated as noise
+unless very large. Paid spend for this round: $10.01 (approved), including $1.74 for a first crop round
+that was invalid (crops pulled in neighbouring paragraphs; fixed and re-run).
+
+**Results, best first** (diacritic errors; lower is better):
+
+| Lever | Effect | Extra cost/page | Verdict |
+|---|---|---|---|
+| Hydrogen as reader instead of Flash | -28% tuning (54->39), -50% held-out (78->40); italics better; tables a wash | +$0.029 (2.7x) | Adopt for transliteration-heavy books |
+| Book spelling note (book's own recurring marked spellings from a first pass) with Flash | -19% held-out (47->38; repeat 49), -19% tuning (43->35); added marks did not rise (13->10); italics better | ~$0 + a first pass or canary sample | Adopt for Flash on prose pages; NOT on table pages (wrong cells 38->70) |
+| Same note with Hydrogen | tuning 30->28, held-out 22->28, more added marks | ~$0 | Reject |
+| Rare-character trigger (character seen <=2 times in the book) | 71% of flagged Flash words are real errors, but catches 3% | $0 | Adopt as a cheap flag for a human or zoomed look |
+| Zoomed re-read limited to non-Latin blocks | not run on its own; both crop levers improved the Indic/Arabic/Persian pages (Hydrogen tiebreak specials 12->8, Flash zoom 21->17) | ~$0.01 | Promising; test on its own, then confirm on held-out |
+| Zoomed re-read of all diacritic-dense/footnote blocks (Flash) | worse overall (54->70) and ADDS marks (17->28) | +$0.010 | Reject (fidelity risk) |
+| Hydrogen tiebreak on enlarged crops where Flash disagrees | worse overall (39->46); helps footnotes and Indic only | +$0.036 | Reject as a general step |
+| Whole-table re-read from an enlarged crop (Flash) | wrong cells 122->199 | +$0.019 | Reject |
+| Italics/small-caps prompt note; separate formatting-only pass | no gain beyond noise | ~$0 / +$0.014 | Reject |
+| High thinking: Flash / Hydrogen | Flash fails on 18/27 pages (output limit); Hydrogen no better (39->45) | +$0.037 / +$0.022 | Reject |
+| Media resolution | already at maximum in every run | — | Pointless |
+| Continuation flags decided by rules in code | worse than the models' own flags (held-out 22/55 vs 54/84) | $0 | Reject |
+| Accent-variant trigger | 95% false alarms (books print words inconsistently) | $0 | Reject |
+
+**Recommended default per book type:**
+- Transliteration-heavy prose (Sanskrit, Persian, Arabic terms; 19th-century accents): Hydrogen, thinking low,
+  no extra passes; rare-character flags for review. Budget fallback: Flash plus the book spelling note.
+- Ordinary English prose with few diacritics: Flash (cheapest; Hydrogen's edge is mostly on marked letters).
+- Statistical tables and Blue Books: Flash, no note, no re-read; tables remain the weakest class and none of
+  the tested levers fixes them; a person checking totals is still needed.
+- Indic/Arabic/Persian script inside English: Hydrogen; consider the non-Latin zoomed re-read after it is
+  confirmed on held-out pages.
+
+**Rejected as method:** adopting any lever on tuning results alone; judging levers by character error rate
+(swamped by run-to-run noise on tables).

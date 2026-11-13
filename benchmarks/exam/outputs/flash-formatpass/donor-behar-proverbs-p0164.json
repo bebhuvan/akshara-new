@@ -1,0 +1,407 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0164-b0001",
+      "page_number": 164,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        116,
+        68,
+        163,
+        83
+      ],
+      "tagged_text": "100",
+      "plain_text": "100",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0002",
+      "page_number": 164,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        383,
+        70,
+        614,
+        82
+      ],
+      "tagged_text": "BIHAR PROVERBS.",
+      "plain_text": "BIHAR PROVERBS.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0003",
+      "page_number": 164,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        119,
+        110,
+        885,
+        178
+      ],
+      "tagged_text": "the <i>bel</i> (wood-apple), with its hard shell, too tough for its\nbeak; therefore it is of very little concern, interest, or\nprofit to the crow whether the <i>bel</i> is ripe or not.",
+      "plain_text": "the bel (wood-apple), with its hard shell, too tough for its\nbeak; therefore it is of very little concern, interest, or\nprofit to the crow whether the bel is ripe or not.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 7,
+          "text": "bel"
+        },
+        {
+          "style": "italic",
+          "start": 151,
+          "end": 154,
+          "text": "bel"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0004",
+      "page_number": 164,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        119,
+        185,
+        886,
+        350
+      ],
+      "tagged_text": "<b>बाप</b> “<i>Bāp</i>” is the “intensive” form with the common\npeople, as you are naturally supposed to look after the\ninterest of your father, who is taken for granted to be\ngreater than the son—the inference being that if anything\ndoes not concern the father, it ought not the more to con-\ncern the son. Said when one can afford to regard anything\nwith perfect indifference.",
+      "plain_text": "बाप “Bāp” is the “intensive” form with the common\npeople, as you are naturally supposed to look after the\ninterest of your father, who is taken for granted to be\ngreater than the son—the inference being that if anything\ndoes not concern the father, it ought not the more to con-\ncern the son. Said when one can afford to regard anything\nwith perfect indifference.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 0,
+          "end": 3,
+          "text": "बाप"
+        },
+        {
+          "style": "italic",
+          "start": 5,
+          "end": 8,
+          "text": "Bāp"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0005",
+      "page_number": 164,
+      "reading_order": 5,
+      "type": "heading",
+      "bbox": [
+        151,
+        381,
+        884,
+        401
+      ],
+      "tagged_text": "248. If she disappoints, the bed only will remain empty.",
+      "plain_text": "248. If she disappoints, the bed only will remain empty.",
+      "style_spans": [],
+      "heading_level": 3,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0006",
+      "page_number": 164,
+      "reading_order": 6,
+      "type": "verse",
+      "bbox": [
+        192,
+        409,
+        746,
+        434
+      ],
+      "tagged_text": "२४८ <b>आई तो आई नहीं तो खाली चारपाइ</b>",
+      "plain_text": "२४८ आई तो आई नहीं तो खाली चारपाइ",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 4,
+          "end": 32,
+          "text": "आई तो आई नहीं तो खाली चारपाइ"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0007",
+      "page_number": 164,
+      "reading_order": 7,
+      "type": "verse",
+      "bbox": [
+        278,
+        439,
+        682,
+        461
+      ],
+      "tagged_text": "<i>Āi to āi, nahīñ to khālī chārpāi.</i>",
+      "plain_text": "Āi to āi, nahīñ to khālī chārpāi.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 33,
+          "text": "Āi to āi, nahīñ to khālī chārpāi."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0008",
+      "page_number": 164,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        122,
+        469,
+        885,
+        513
+      ],
+      "tagged_text": "If she comes (well and good), otherwise the bed will\nremain unoccupied.",
+      "plain_text": "If she comes (well and good), otherwise the bed will\nremain unoccupied.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0009",
+      "page_number": 164,
+      "reading_order": 9,
+      "type": "body",
+      "bbox": [
+        122,
+        517,
+        885,
+        560
+      ],
+      "tagged_text": "Expressing indifference or unconcern at one's coming\nor not coming. (Said usually in reference to a female.)",
+      "plain_text": "Expressing indifference or unconcern at one's coming\nor not coming. (Said usually in reference to a female.)",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0010",
+      "page_number": 164,
+      "reading_order": 10,
+      "type": "heading",
+      "bbox": [
+        154,
+        588,
+        467,
+        604
+      ],
+      "tagged_text": "249. Without restraint.",
+      "plain_text": "249. Without restraint.",
+      "style_spans": [],
+      "heading_level": 3,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0011",
+      "page_number": 164,
+      "reading_order": 11,
+      "type": "verse",
+      "bbox": [
+        283,
+        616,
+        681,
+        668
+      ],
+      "tagged_text": "२४९ <b>आगा नाथ न पाछा पगहा</b>\n<b>जैसे धूर में लोटे गदहा</b>",
+      "plain_text": "२४९ आगा नाथ न पाछा पगहा\nजैसे धूर में लोटे गदहा",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 4,
+          "end": 23,
+          "text": "आगा नाथ न पाछा पगहा"
+        },
+        {
+          "style": "bold",
+          "start": 24,
+          "end": 46,
+          "text": "जैसे धूर में लोटे गदहा"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0012",
+      "page_number": 164,
+      "reading_order": 12,
+      "type": "verse",
+      "bbox": [
+        363,
+        674,
+        701,
+        722
+      ],
+      "tagged_text": "<i>Aga nāth na pāchha pagha</i>\n<i>Jaise dhūr meñ lote gadha.</i>",
+      "plain_text": "Aga nāth na pāchha pagha\nJaise dhūr meñ lote gadha.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 24,
+          "text": "Aga nāth na pāchha pagha"
+        },
+        {
+          "style": "italic",
+          "start": 25,
+          "end": 51,
+          "text": "Jaise dhūr meñ lote gadha."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0013",
+      "page_number": 164,
+      "reading_order": 13,
+      "type": "body",
+      "bbox": [
+        125,
+        730,
+        886,
+        799
+      ],
+      "tagged_text": "Neither has he the nose string nor the heel rope (tether-\ning rope): like an ass that rolls about in the dust (<i>i.e.</i>\nwithout any check or restraint, uncared for like an ass).",
+      "plain_text": "Neither has he the nose string nor the heel rope (tether-\ning rope): like an ass that rolls about in the dust (i.e.\nwithout any check or restraint, uncared for like an ass).",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 111,
+          "end": 115,
+          "text": "i.e."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0164-b0014",
+      "page_number": 164,
+      "reading_order": 14,
+      "type": "body",
+      "bbox": [
+        125,
+        804,
+        886,
+        896
+      ],
+      "tagged_text": "<b>पगहा</b> “<i>Pagha</i>” is the rope generally used for tether-\ning cattle. The <b>नाथ</b> <i>nāth</i> and <i>pagha</i> are used for the\nbetter class of cattle: never for the ass, who is usually\nhobbled.",
+      "plain_text": "पगहा “Pagha” is the rope generally used for tether-\ning cattle. The नाथ nāth and pagha are used for the\nbetter class of cattle: never for the ass, who is usually\nhobbled.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 0,
+          "end": 4,
+          "text": "पगहा"
+        },
+        {
+          "style": "italic",
+          "start": 6,
+          "end": 11,
+          "text": "Pagha"
+        },
+        {
+          "style": "bold",
+          "start": 68,
+          "end": 71,
+          "text": "नाथ"
+        },
+        {
+          "style": "italic",
+          "start": 72,
+          "end": 76,
+          "text": "nāth"
+        },
+        {
+          "style": "italic",
+          "start": 81,
+          "end": 86,
+          "text": "pagha"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "variant": "flash-formatpass",
+    "styled_blocks_taken": 9,
+    "blocks": 14
+  }
+}

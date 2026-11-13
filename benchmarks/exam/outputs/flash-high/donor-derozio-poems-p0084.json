@@ -1,0 +1,62 @@
+{
+  "wire": {
+    "printed_folio": "11",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          308,
+          83,
+          583,
+          108
+        ],
+        "text": "THERMOPYLÆ",
+        "heading_level": 1
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          126,
+          764,
+          880
+        ],
+        "text": "[L01] I<sup>S</sup> there none to say, ‘'Twas well’ ?\n[L02] Shall not Fame their story tell,\n[L03] Why they fought, and why they fell ?\n[L04] 'Twas to be free !\n[L05] O! who would live a crouching slave,\n[L06] While yet this earth can give a grave ?\n[L07] Who would not rather death than shame,\n[L08] While thinking on thine awful name,\n[L09] Thermopylæ ?\n[L10] Small their number, high their pride,\n[L11] Great they lived, and nobly died,\n[L12] Friends and brothers, side by side,\n[L13] Within that pass :\n[L14] His barbarous hordes, and countless hosts\n[L15] The Persian brought from distant coasts ;\n[L16] Like hunted deer those hosts were slain ;\n[L17] Before thine arm their might was vain,\n[L18] Leonidas !\n[L19] Curse on him who did betray\n[L20] Sparta's sons, and showed the way\n[L21] Where every hope of victory lay\n[L22] To Persia's bands !\n[L23] But Sparta's sons, a hero each,\n[L24] Did, on that day, a lesson teach",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          413,
+          898,
+          444,
+          918
+        ],
+        "text": "11"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "high",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9911,
+    "cached_input_tokens": 0,
+    "output_tokens": 552,
+    "thoughts_tokens": 15724,
+    "cost_estimate_usd": 0.06846825,
+    "latency_ms": 116228,
+    "timestamp": "2026-11-13T04:21:12.345808+00:00",
+    "response_hash": "cb52ecd3d5e763c0bcf9301b96ef17b88d42c4501fb76b886cc04883b0ca6eba",
+    "variant": "flash-high"
+  }
+}

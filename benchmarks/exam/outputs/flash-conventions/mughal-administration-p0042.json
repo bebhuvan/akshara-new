@@ -1,0 +1,145 @@
+{
+  "wire": {
+    "printed_folio": "32",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          115,
+          120,
+          131
+        ],
+        "text": "32"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          297,
+          116,
+          666,
+          127
+        ],
+        "text": "<sc>mughal administration.</sc>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          78,
+          151,
+          871,
+          233
+        ],
+        "text": "[L01] The Diwan of Khaisa was left free to report to the Emperor\n[L02] the summary of the despatches of the lower diwani officers at his\n[L03] discretion, and to reply to those that required reply. The other\n[L04] despatches were to be initialled by him without reporting to the\n[L05] Emperor."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          79,
+          245,
+          873,
+          357
+        ],
+        "text": "[L01] Then we have lists of the papers which had to be read to the\n[L02] Emperor by this Diwan and of those that had to be merely\n[L03] initialled by him without submission to his master. Even in the\n[L04] case of the former class, the Diwan could withhold unimportant\n[L05] papers if he thought fit. He had also to report to His Majesty\n[L06] the cash balances of the treasuries very frequently and the doing\n[L07] of the zamindars."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          79,
+          369,
+          866,
+          420
+        ],
+        "text": "[L01] All parwanahs for cash payment in the imperial Household\n[L02] department were issued by the Khan-i-saman, and the Diwan\n[L03] merely endorsed them."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          79,
+          430,
+          871,
+          513
+        ],
+        "text": "[L01] The Diwan of Khalsa had to endorse the security-bond\n[L02] (<i>tamassuk-i-zámini</i>) of the workmen and for the repayment of\n[L03] State loans (<i>mutáliba</i>), and the indemnity-bonds (<i>muchilka</i>)\n[L04] signed by certain officers binding themselves to carry out certain\n[L05] specified tasks on pain of fine."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          79,
+          526,
+          874,
+          595
+        ],
+        "text": "[L01] Reports from the fotahdars and khazanchis of the parganah\n[L02] and provinces stating the amounts they had recovered from the\n[L03] loans or advances made by Government, [had to be read by the\n[L04] Diwan of Khalsa.]"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          81,
+          608,
+          871,
+          655
+        ],
+        "text": "[L01] The High Diwan should write ‘sanctioned’ (<i>manzur shud</i>)\n[L02] and the Diwan of Khalsa ‘seen’ on the <i>badar-navisi</i><sup>*</sup> of the\n[L03] <i>amlas</i> in the Khalsa office."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          79,
+          672,
+          876,
+          818
+        ],
+        "text": "[L01] The High Diwan should write ‘entrust to such and such\n[L02] a fund’ (<i>tahvil-i-falan numáid</i>) on the audit-reports that are\n[L03] brought [to him] for signature by the <i>mustaufis</i>, <i>viz.</i>, the mustau-\n[L04] fis of revenue [or of the <i>amlas</i>, variant], the mustaufi of <i>rás-ul-mál</i>\n[L05] (=trading stock or the original prices of articles), the mustaufi of\n[L06] treasuries, the mustaufis of arrears, the mustaufi of <i>ámuál</i> [attached\n[L07] property of officers who died indebted to Government], and the\n[L08] mustaufi of <i>jaziya</i>. He should also sign the attestation copy of\n[L09] the fixed salaries of workmen."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          79,
+          839,
+          872,
+          866
+        ],
+        "text": "[L01] <sup>*</sup> <i>Badar-navisi</i>—writing off items of an accouut which are objectionable or\n[L02] excessive audit of an account. (<i>Wilson</i>, 43.)",
+        "note_label": "*",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          80,
+          872,
+          871,
+          910
+        ],
+        "text": "[L01] <i>Mustaufi</i>—an examiner or auditor of accounts, the principal officer of the de-\n[L02] partment in which the accounts of ex-collectors or farmers of the revenue were\n[L03] examined. (<i>Ibid</i>, 358.)",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9995,
+    "cached_input_tokens": 0,
+    "output_tokens": 1464,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01298625,
+    "latency_ms": 18080,
+    "timestamp": "2026-11-13T04:27:06.251710+00:00",
+    "response_hash": "c2b545ee1365cd6655d4194af4467809ff088581f99971d68671cb34fdd06644",
+    "variant": "flash-conventions"
+  }
+}

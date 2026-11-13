@@ -1,0 +1,115 @@
+{
+  "wire": {
+    "printed_folio": "26",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "handwritten_annotation"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          527,
+          36,
+          566,
+          56
+        ],
+        "text": "26"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          81,
+          70,
+          985,
+          149
+        ],
+        "text": "[L01] The slaves, on the whole, appear to have been kindly treated, especially\n[L02] those women-slaves who were made to work in the Peishwa's Kothis, or\n[L03] in private houses.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          96,
+          217,
+          224,
+          258
+        ],
+        "text": "<i>Casting\nevil spirits.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          112,
+          412,
+          216,
+          434
+        ],
+        "text": "<i>Perjury.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          79,
+          462,
+          226,
+          483
+        ],
+        "text": "<i>Cow-killing.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          102,
+          509,
+          204,
+          549
+        ],
+        "text": "<i>Other\noffiences.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          98,
+          702,
+          221,
+          743
+        ],
+        "text": "<i>State pri-\nsoners.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          74,
+          169,
+          981,
+          885
+        ],
+        "text": "[L01] There was one kind of criminal offence not known to our modern\n[L02] code, which seems to have been severely punished\n[L03] under the Peishwas. It refers to the charge of casting\n[L04] evil spirits, and offences under this head seem to have\n[L05] been an important feature of criminal administration,\n[L06] especially in the Konkan. In fact, under the last two Peishwas, regular\n[L07] officers with establishments were employed for the discovery and\n[L08] punishments of witches and wizards who were accused of troubling\n[L09] their neighbours by the agency of evil spirits. It formed a part of the\n[L10] Police duty of the District officers to exterminate the evil spirits. For\n[L11] perjury and forgery, the usual punishment was fine, and\n[L12] imprisonment where fine could not be levied by reason\n[L13] of poverty. Cow-killing was punished severely. False\n[L14] coinage, and offences regarding weights and measures were\n[L15] punished with fines and imprisonment. Abduction\n[L16] and seduction, theft and cheating were punished with\n[L17] fines. This brief conspectus of the way, in which criminal justice\n[L18] was administered, will show that, except under Nana\n[L19] Fadnavis, the administration of the law was never vindictive\n[L20] or cruel, but was sympathetic and mild to a degree unknown\n[L21] before or since. The punishments were adequate to the offence and\n[L22] not too severe. Nana Fadnavis' administration was exceptional\n[L23] for the reasons stated above, and he appears to have been\n[L24] equally severe in the way in which he treated his\n[L25] political enemies. Sakharampant Bapu, who was\n[L26] at one time a pillar of the State, was imprisoned in the\n[L27] forts for the part he took in siding with Raghoba Dada,\n[L28] and the same fate over-took Raghoba's other friends, chiefly\n[L29] Parbhus, Raghunath Hari, Baburao Hari, and others. Nana Fadnavis'\n[L30] own near relative Moro Baburao was similarly sent to prison, and in",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "high",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11157,
+    "cached_input_tokens": 0,
+    "output_tokens": 1135,
+    "thoughts_tokens": 3873,
+    "cost_estimate_usd": 0.0542955,
+    "latency_ms": 27186,
+    "timestamp": "2026-11-13T04:23:53.236184+00:00",
+    "response_hash": "1ba67f5ba4e9470e59eaffe82037cb2aa52b09675191f180efdab55311dec366",
+    "variant": "hydrogen-high"
+  }
+}

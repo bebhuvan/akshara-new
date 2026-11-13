@@ -1,0 +1,73 @@
+{
+  "wire": {
+    "printed_folio": "96",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          86,
+          40,
+          108,
+          56
+        ],
+        "text": "96"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          405,
+          42,
+          594,
+          58
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          86,
+          69,
+          916,
+          281
+        ],
+        "text": "[L01] Gadādhara temple inscription of Govindapāladeva, it will be found that the characters\n[L02] of the inscription of Yakṣapala are more akin to those of Krisṇa-Dvārika, Narasiṁha\n[L03] temple and Akṣayavaṭa than to the latter. In my humble opinion the characters\n[L04] belong to the middle of the 11th century <sc>A.D.</sc> The inscription was edited without\n[L05] a facsimile and could not be traced easily. Kielhorn had stated that it had been\n[L06] found at Satighat in Gayā, but I could not find any Satighat or any old inscrip-\n[L07] tion. The inscription was eventually found hidden behind a door inside a small\n[L08] temple, on the side of a paved tank, called the Śītalā temple, close to the river\n[L09] Phalgu, and just behind the Gaya Zilla School. Dr. Kielhorn’s edition is transcribed\n[L10] below, with the exception of the last word which he could not read from the rub-\n[L11] bings :—",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          86,
+          283,
+          916,
+          895
+        ],
+        "text": "[L01] 1. <i>Oṁ namaḥ Sūryāya</i> || <i>Viṣaya-madhūtkara-pūrṇṇaṁ Prāṇi-nikāy-āli viśva-śata</i>\n[L02] <i>patraṁ Aṣṭāśā-dala-ramyaṁ prakāśayan-navatu vo bhānuḥ</i> ||.\n[L03] 2. <i>Tīrthaṁ phalgu-taṭ-ādi-tīrtha-ghaṭanā-vyājena sopāninī gantṛṇāṁ paramasya</i>\n[L04] <i>dhauta-tamasāṁ dhāmno Gayā rājate</i> | <i>Śrī maty-aiva ya-</i>\n[L05] 3. <i>—yā mahīmaya-milac-citrasya jīv-ātmanā śilp-otkarṣam-amanyat-ātmani vidhiḥ</i>\n[L06] <i>kṛtvā trilokīm-api</i> || <i>Asyāṁ vabhūva ripu-vṛndam-a-</i>\n[L07] 4. <i>—nindya-sauryaḥ kurvvan-vana-praṇayi pattra-niketastham</i> | <i>Śrī Śūdrakaḥ</i>\n[L08] <i>svayam-apujayad-indra-kalpo Gauḍeśvaro nṛpati-lakṣaṇa-puja-</i>\n[L09] 5. <i>—yāyaṁ</i> || <i>Tasmād-adbuta-pauruṣāṁvudhir-abhūt Śrī-Viśvarūpo nṛpaḥ kīrtti-</i>\n[L10] <i>śrī-matayaḥ svayaṁvaratayā bhejur-yam-ekaṁ patiṁ A</i>\n[L11] 6. <i>—dyāpi sphurad-ugra-vikrama-kathām-ākarṇṇayad-yasya ca svāsambhūtim-arāti-</i>\n[L12] <i>cakram-asama-ttrāsāt-tadā ślāghate</i> || <i>Lakṣmīṁ ripoḥ</i>\n[L13] 7. <i>sva-bhuja-vīrya-vasīkṛtāṁ yo bhogyāṁ tathā vihitavān dvijapuṅgavānāṁ Eṣāṁ</i>\n[L14] <i>yathā yuvatayo dyutim-ādadhānā nā-</i>\n[L15] 8. <i>—kāṅganā iva virejur-ilātalepi</i> || <i>Yasy-ojvalena yaśasā bhramatā samantāccakre</i>\n[L16] <i>ciraṁ dhavalite vidiśāṁ di-</i>\n[L17] 9. <i>—Śāñ-ca lokeṣv-abhiprathayituṁ mṛga-lāñchanaḥ svammenāṅkam-ulvaṇa mahar-</i>\n[L18] <i>-nniśam-ādadhāti</i> || <i>Yen-ādy-āpi cakāśati prati-di-</i>\n[L19] 10. <i>—śaṁ devalayāḥ kāritā bhuyāṁso hima-dīdhiti-dyuti-muṣo mediny-alaṁkāri-</i>\n[L20] <i>ṇaḥ</i> | <i>Murtyāyāmatayā himādri-śikhara-spa-</i>\n[L21] 11. <i>—rddh-occhritair-mūrddhabhiḥ kurvvanto viyati skhaladgatirathaṁ prasthā</i>\n[L22] <i>nadusthaṁ raviṁ</i> || <i>Dharmmasya hṛdya iva sūnur-ajātaśatrus-tasy-ātha-</i>\n[L23] 12. <i>dhairya-nilayo-jani Yakṣapālaḥ</i> : <i>Luptakratau Kaliyugasya vijṛmbhite yaḥ</i>\n[L24] <i>kāmān-bhṛśaṁ kratubhujaḥ kratubhiḥ pu-</i>\n[L25] 13. <i>—poṣa</i> || <i>Pluṣṭo-naṅgatayā pareṣv-ayam-ayaṁ bhikṣā-bhujā-nirjjitaḥ sarvveṇ</i>\n[L26] <i>āpy-avalā-valoyaṁ-acirasthāyī mano-bhūr-a-</i>\n[L27] 14. <i>yaṁ</i> | <i>Ity-anyo vidhinā manojña tanu-bhṛj-jetā dviṣāṁ yo bhujādaṇḍ-aika</i>\n[L28] <i>pravalaḥ sthiro yudhi sadā mīnadhvajo nirmmi-</i>\n[L29] 15. <i>—taḥ</i> || <i>Bhūbhāro rohana-bhūditara-taru-tulām-āśritaḥ kalpa-śākhī kiṁdhenuḥ</i>\n[L30] <i>kāmadhenuḥ kṣititala-parikhā kīrtti-</i>\n[L31] 16. <i>—pātraṁ payodhiḥ</i> | <i>Ity-āśann-ādi-dātṛin-prati jagati giro gīyamānā narendre</i>\n[L32] <i>yasminn-abhyarthamānair-vvasubhir-avirataṁ tarppayaty-arthisā-</i>",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "high",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11144,
+    "cached_input_tokens": 0,
+    "output_tokens": 1857,
+    "thoughts_tokens": 9312,
+    "cost_estimate_usd": 0.1004835,
+    "latency_ms": 53248,
+    "timestamp": "2026-11-13T04:23:48.849232+00:00",
+    "response_hash": "c027174d4d53b95ed57c021610d5d246a0c347755486055cd520fb15def7ee33",
+    "variant": "hydrogen-high"
+  }
+}

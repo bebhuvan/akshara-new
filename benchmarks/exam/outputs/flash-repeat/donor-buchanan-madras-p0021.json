@@ -1,0 +1,71 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "handwritten_annotation"
+    ],
+    "blocks": [
+      {
+        "type": "caption",
+        "bbox": [
+          81,
+          686,
+          219,
+          786
+        ],
+        "text": "<sc>Map</sc>\n<i>Explanatory of</i>\n<sc>the Route</sc>."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          15,
+          23,
+          984,
+          977
+        ],
+        "text": "Map of Southern India showing territories ceded to the Nizam and the Mahrattas, country granted to the Raja of Mysore, and regions added to the Company, with handwritten explanatory legend in lower left."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          431,
+          989,
+          568,
+          998
+        ],
+        "text": "Pub.<sup>d</sup> June 17, 1806, by Cadell & Davies, Strand."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          907,
+          982,
+          986,
+          994
+        ],
+        "text": "Neele sculp.<sup>t</sup> 352 Strand."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9895,
+    "cached_input_tokens": 0,
+    "output_tokens": 326,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00864375,
+    "latency_ms": 7275,
+    "timestamp": "2026-11-13T04:10:35.382470+00:00",
+    "response_hash": "9f7a03b3acd77a93e42bee828c5cda40ad63eae5feedb381173967bf4dcd7578",
+    "variant": "flash-repeat"
+  }
+}

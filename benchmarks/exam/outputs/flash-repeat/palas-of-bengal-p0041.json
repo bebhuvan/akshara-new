@@ -1,0 +1,185 @@
+{
+  "wire": {
+    "printed_folio": "71",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          384,
+          69,
+          629,
+          81
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          901,
+          71,
+          917,
+          82
+        ],
+        "text": "71"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          151,
+          131,
+          243,
+          142
+        ],
+        "text": "Invasion of"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          86,
+          155,
+          270,
+          199
+        ],
+        "text": "“<i>Gaṅgegoṇḍa</i>” or “Gaṅgā-vijayī”\nRājendra Cola I."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          104,
+          252,
+          284,
+          275
+        ],
+        "text": "Conquest of Oḍra and\nKośala."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          128,
+          298,
+          266,
+          323
+        ],
+        "text": "Daṇḍabukti and\nSouthern Rāḍhā."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          88,
+          350,
+          301,
+          412
+        ],
+        "text": "ancient name of the town of\nAdwand Bihār by the Muham-\nUddaṇḍapura,"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          83,
+          99,
+          918,
+          383
+        ],
+        "text": "[L01] and Karṇadeva and the invasion of the Coḷa king Rājendra Coḷa I. The invasion of\n[L02] the Coḷa king took place before the 13th year of that prince,\n[L03] i.e. before 1025 A.D. Rājendra Coḷa earned the <i>viruda</i> of\n[L04] by pushing as far North as the Ganges during this\n[L05] raid. The Tirumalai Rock inscription of the great conqueror\n[L06] records the Northern Campaign in detail. It is said that\n[L07] the king seized the “<i>Oḍḍa-viṣaya</i>” which was difficult to approach. This is clearly\n[L08] the Oḍra <i>Viṣaya</i> of the copper-plate inscriptions of Orissa.\n[L09] Then he entered “Koṣalaināḍu,” i.e. the Kośala of the in-\n[L10] scriptions of the Soma-vaṁśī kings of Orissa.<sup>1</sup> Next in\n[L11] order comes the subjugation of Daṇḍabhukti. The province\n[L12] has been identified by Mahāmahopādhvāya Hara Prasāda\n[L13] Śāstri with the modern province of Bihar, because the\n[L14] Bihar was called Otantapuri by the Tibetans and\n[L15] madans. But this identification is scarcely tenable.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          89,
+          386,
+          917,
+          867
+        ],
+        "text": "[L16] The place is mentioned in the <i>Rāmacarita</i> of Sandhyā-\n[L17] karanandī where a person named Jayasiṁha is said to\n[L18] have been its ruler and is said to have aided Rāmapāla in his wars in Northern\n[L19] Bengal. This man is said to have defeated Karṇa-Keśarī, the king of Orissa.<sup>2</sup>\n[L20] Most probably Daṇḍabhukti was the march-land between Orissa and Bengal, corres-\n[L21] ponding to the modern British districts of Midnapur and Balasore, and the man\n[L22] had defeated the king of Orissa in one of his expeditions against Bengal. It is\n[L23] more probable for a king of the march-lands to come into conflict with the king\n[L24] of Orissa than for the ruler of Magadha. Moreover the order in which the names\n[L25] of the countries are mentioned prevents us from supposing that Bihar is the\n[L26] country mentioned as we shall see later on. From Daṇḍabhukti the king passed\n[L27] on to Bengal, attacking and occupying the province of “Takkaṇa-Lāḍam.” This\n[L28] name has been taken to be the equivalent of “Dakṣiṇa Lāṭa” by the late Dr.\n[L29] Kielhorn, which is the ancient name of Southern Gujarat.<sup>3</sup> But Messrs. Hultzsch\n[L30] and Venkayya take it to mean “Dakṣiṇa Virāṭa” or Southern Berar.<sup>4</sup> Mr. Ven-\n[L31] kayya is a great authority on Tamil, and he supposes that “the Tamil term\n[L32] “<i>Ilaḍa</i>” does not correspond to Sanskrit <i>Lāṭa</i> (Gujarat) but to <i>Virāṭa</i> (Berar)”.\n[L33] But nowhere did it strike the learned scholars that the order in which the countries\n[L34] are mentioned, prevents us from supposing that either Berar or Gujarat is men-\n[L35] tioned. In fact the country mentioned is Southern Rāḍhā. Mr. Venkayya will\n[L36] find, on re-considering the question, that <i>Dakṣiṇa-Rāḍhā</i> is a better equivalent for\n[L37] Tamil <i>Takkaṇa-Lāḍam</i> than <i>Dakṣiṇa-Virāṭa</i>. Immediately after “Takkaṇa-Lāḍam”\n[L38] we have the mention of <i>Vaṅgāla-deśa</i>, which all authorities agree as being equal\n[L39] to Vaṅga or Eastern Bengal. No sane man would turn from Orissa to conquer\n[L40] Southern Gujarat or Berar and then return to the East to conquer East Bengal,",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          92,
+          874,
+          915,
+          879
+        ],
+        "text": "—"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          123,
+          891,
+          321,
+          903
+        ],
+        "text": "<sup>1</sup> Epi Ind., Vol. III, p. 323",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          458,
+          890,
+          673,
+          900
+        ],
+        "text": "<sup>2</sup> Mem. A.S.B., Vol. III, p. 36.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          122,
+          904,
+          638,
+          916
+        ],
+        "text": "<sup>3</sup> Epi. Ind., Vol. App. p. 120, No. 733, Vol. VIII, App. II, p. 22, No. 11.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          123,
+          919,
+          484,
+          931
+        ],
+        "text": "<sup>4</sup> Ann. Rep. on Epigraphy, Madras, 1906-07, p. 87f.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9895,
+    "cached_input_tokens": 0,
+    "output_tokens": 2086,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01524375,
+    "latency_ms": 20335,
+    "timestamp": "2026-11-13T04:28:19.739452+00:00",
+    "response_hash": "fd22c62c655848a2d353d267ad189a9aaefafe107400ede7cc6617456371f8e7",
+    "variant": "flash-repeat"
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0076-b0001",
+      "page_number": 76,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        504,
+        39,
+        538,
+        59
+      ],
+      "tagged_text": "66",
+      "plain_text": "66",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0002",
+      "page_number": 76,
+      "reading_order": 2,
+      "type": "body",
+      "bbox": [
+        130,
+        68,
+        903,
+        196
+      ],
+      "tagged_text": "See Glaser: <i>Die Abessinier in Arabien und Afrika</i>, Munich, 1895. (A\nmasterly marshaling of inscriptions in support of his thesis, above summarized.)\n<i>Punt und die südarabischen Reiche</i>, Berlin, 1899; <i>Skizze der Geschichte und</i>\n<i>Geographie Arabiens</i>, Berlin, 1890; Dillmann: <i>Geschichte des Axumitischen Reiches</i>,\nin Kön. Preuss. Akad. d. Wissenschaften, Berlin, 1880. For the interrelation\nbetween Buddhism and early Christianity, and the historical causes leading thereto,\nsee Edmunds: <i>Buddhist and Christian Gospels now first compared from the</i>\n<i>originals</i>, Philadelphia (4th edition), 1908.",
+      "plain_text": "See Glaser: Die Abessinier in Arabien und Afrika, Munich, 1895. (A\nmasterly marshaling of inscriptions in support of his thesis, above summarized.)\nPunt und die südarabischen Reiche, Berlin, 1899; Skizze der Geschichte und\nGeographie Arabiens, Berlin, 1890; Dillmann: Geschichte des Axumitischen Reiches,\nin Kön. Preuss. Akad. d. Wissenschaften, Berlin, 1880. For the interrelation\nbetween Buddhism and early Christianity, and the historical causes leading thereto,\nsee Edmunds: Buddhist and Christian Gospels now first compared from the\noriginals, Philadelphia (4th edition), 1908.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 12,
+          "end": 48,
+          "text": "Die Abessinier in Arabien und Afrika"
+        },
+        {
+          "style": "italic",
+          "start": 148,
+          "end": 181,
+          "text": "Punt und die südarabischen Reiche"
+        },
+        {
+          "style": "italic",
+          "start": 197,
+          "end": 222,
+          "text": "Skizze der Geschichte und"
+        },
+        {
+          "style": "italic",
+          "start": 223,
+          "end": 242,
+          "text": "Geographie Arabiens"
+        },
+        {
+          "style": "italic",
+          "start": 268,
+          "end": 303,
+          "text": "Geschichte des Axumitischen Reiches"
+        },
+        {
+          "style": "italic",
+          "start": 479,
+          "end": 537,
+          "text": "Buddhist and Christian Gospels now first compared from the"
+        },
+        {
+          "style": "italic",
+          "start": 538,
+          "end": 547,
+          "text": "originals"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0003",
+      "page_number": 76,
+      "reading_order": 3,
+      "type": "noise",
+      "bbox": [
+        130,
+        197,
+        897,
+        203
+      ],
+      "tagged_text": "—",
+      "plain_text": "—",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0004",
+      "page_number": 76,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        131,
+        212,
+        900,
+        252
+      ],
+      "tagged_text": "4. <b>Alalæi Islands.</b>—These preserve the name, being called\nDahalak. They lie at the entrance to Annesley Bay.",
+      "plain_text": "4. Alalæi Islands.—These preserve the name, being called\nDahalak. They lie at the entrance to Annesley Bay.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 3,
+          "end": 18,
+          "text": "Alalæi Islands."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0005",
+      "page_number": 76,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        130,
+        251,
+        897,
+        313
+      ],
+      "tagged_text": "5. <b>Bay of the Opsian stone.</b>—This is identified with\nHauakil Bay, north of Ras Hanfilah, 14° 44′ N., 40° 49′ E. “Hanfilah”\nis Amphila, the <i>Antiphili Portus</i> of Artemidorus.",
+      "plain_text": "5. Bay of the Opsian stone.—This is identified with\nHauakil Bay, north of Ras Hanfilah, 14° 44′ N., 40° 49′ E. “Hanfilah”\nis Amphila, the Antiphili Portus of Artemidorus.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 3,
+          "end": 27,
+          "text": "Bay of the Opsian stone."
+        },
+        {
+          "style": "italic",
+          "start": 138,
+          "end": 154,
+          "text": "Antiphili Portus"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0006",
+      "page_number": 76,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        131,
+        309,
+        898,
+        386
+      ],
+      "tagged_text": "Pliny (<i>op. cit.</i> XXXVI, 67) says the obsian stone (as he spells\nit) of Aethiopia was very dark, sometimes transparent, but dull to the\nsight, and reflected the shadow rather than the image. It was used in\nhis day for jewelry and for statues and votive offerings.",
+      "plain_text": "Pliny (op. cit. XXXVI, 67) says the obsian stone (as he spells\nit) of Aethiopia was very dark, sometimes transparent, but dull to the\nsight, and reflected the shadow rather than the image. It was used in\nhis day for jewelry and for statues and votive offerings.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 7,
+          "end": 15,
+          "text": "op. cit."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0007",
+      "page_number": 76,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        130,
+        387,
+        898,
+        444
+      ],
+      "tagged_text": "It was used by the Emperor Domitian to face a portico, so that\nfrom the reflections on the polished surface he might detect any one\napproaching from behind.",
+      "plain_text": "It was used by the Emperor Domitian to face a portico, so that\nfrom the reflections on the polished surface he might detect any one\napproaching from behind.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0008",
+      "page_number": 76,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        130,
+        444,
+        898,
+        482
+      ],
+      "tagged_text": "It seems to have been a volcanic glass, feldspar in a more or less\npure state, and the same as our obsidian.",
+      "plain_text": "It seems to have been a volcanic glass, feldspar in a more or less\npure state, and the same as our obsidian.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0009",
+      "page_number": 76,
+      "reading_order": 9,
+      "type": "body",
+      "bbox": [
+        133,
+        482,
+        899,
+        520
+      ],
+      "tagged_text": "It was found also, according to Pliny, in India, at Samnium in\nItaly, and in Portugal; and it was extensively imitated in glass.",
+      "plain_text": "It was found also, according to Pliny, in India, at Samnium in\nItaly, and in Portugal; and it was extensively imitated in glass.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0010",
+      "page_number": 76,
+      "reading_order": 10,
+      "type": "body",
+      "bbox": [
+        131,
+        520,
+        901,
+        712
+      ],
+      "tagged_text": "Henry Salt (<i>A Voyage into Abyssinia</i>, pp. 190-4), describes his visit\nto the Bay of the Opsian stone, which was marked by a hill, near\nwhich he “was delighted with the sight of a great many pieces of a\nblack substance, bearing a very high polish, much resembling glass,\nthat lay scattered about on the ground at a short distance from the sea;\nand I collected nearly a hundred specimens of it, most of which were\ntwo, three, or four inches in diameter. One of the natives told me\nthat a few miles farther in the interior, pieces are found of much larger\ndimensions. This substance has been analyzed since my return to\nEngland and found to be true obsidian.”",
+      "plain_text": "Henry Salt (A Voyage into Abyssinia, pp. 190-4), describes his visit\nto the Bay of the Opsian stone, which was marked by a hill, near\nwhich he “was delighted with the sight of a great many pieces of a\nblack substance, bearing a very high polish, much resembling glass,\nthat lay scattered about on the ground at a short distance from the sea;\nand I collected nearly a hundred specimens of it, most of which were\ntwo, three, or four inches in diameter. One of the natives told me\nthat a few miles farther in the interior, pieces are found of much larger\ndimensions. This substance has been analyzed since my return to\nEngland and found to be true obsidian.”",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 12,
+          "end": 35,
+          "text": "A Voyage into Abyssinia"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0011",
+      "page_number": 76,
+      "reading_order": 11,
+      "type": "body",
+      "bbox": [
+        134,
+        712,
+        902,
+        829
+      ],
+      "tagged_text": "5. <b>Coast subject to Zoscales.</b>—Col. Henry Yule in his\n<i>Marco Polo</i>, II, 434, says “To the 10th century at least, the whole\ncoast-country of the Red Sea, from near Berbera probably to Suakin,\nwas still subject to Abyssinia. At this time we hear only of ‘Musal-\nman families’ residing in Zeila and the other ports and tributary to the\nChristians.” (See also Mas’udi, III, 34.)",
+      "plain_text": "5. Coast subject to Zoscales.—Col. Henry Yule in his\nMarco Polo, II, 434, says “To the 10th century at least, the whole\ncoast-country of the Red Sea, from near Berbera probably to Suakin,\nwas still subject to Abyssinia. At this time we hear only of ‘Musal-\nman families’ residing in Zeila and the other ports and tributary to the\nChristians.” (See also Mas’udi, III, 34.)",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 3,
+          "end": 29,
+          "text": "Coast subject to Zoscales."
+        },
+        {
+          "style": "italic",
+          "start": 53,
+          "end": 63,
+          "text": "Marco Polo"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0012",
+      "page_number": 76,
+      "reading_order": 12,
+      "type": "body",
+      "bbox": [
+        135,
+        829,
+        902,
+        887
+      ],
+      "tagged_text": "5. <b>Zoscales.</b>—Salt (<i>op. cit.</i> 460-5) identifies this name with Za\nHakale, which appears in the Abyssinian Chronicles. The reign is\nsaid to have lasted 13 years, and Salt fixes the dates as 76 to 89 A. D.",
+      "plain_text": "5. Zoscales.—Salt (op. cit. 460-5) identifies this name with Za\nHakale, which appears in the Abyssinian Chronicles. The reign is\nsaid to have lasted 13 years, and Salt fixes the dates as 76 to 89 A. D.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 3,
+          "end": 12,
+          "text": "Zoscales."
+        },
+        {
+          "style": "italic",
+          "start": 19,
+          "end": 27,
+          "text": "op. cit."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g38-flash-exam-v1",
+    "lever": "content",
+    "reader": "gemini-3.8-flash",
+    "rereads": 0
+  }
+}

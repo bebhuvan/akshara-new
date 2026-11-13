@@ -1,0 +1,467 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0060-b0001",
+      "page_number": 60,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        70,
+        84,
+        108,
+        99
+      ],
+      "tagged_text": "32",
+      "plain_text": "32",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0002",
+      "page_number": 60,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        429,
+        87,
+        706,
+        98
+      ],
+      "tagged_text": "<sc>HISTORY OF INDIA.</sc>",
+      "plain_text": "HISTORY OF INDIA.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 17,
+          "text": "HISTORY OF INDIA."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0003",
+      "page_number": 60,
+      "reading_order": 3,
+      "type": "margin_note",
+      "bbox": [
+        88,
+        127,
+        166,
+        153
+      ],
+      "tagged_text": "<sc>CHAP.</sc>\nI.",
+      "plain_text": "CHAP.\nI.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 5,
+          "text": "CHAP."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0004",
+      "page_number": 60,
+      "reading_order": 4,
+      "type": "noise",
+      "bbox": [
+        71,
+        162,
+        178,
+        165
+      ],
+      "tagged_text": "—",
+      "plain_text": "—",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0005",
+      "page_number": 60,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        194,
+        123,
+        928,
+        166
+      ],
+      "tagged_text": "he may subsist by handicrafts, especially joinery\nand masonry, painting and writing.<sup>a</sup>",
+      "plain_text": "he may subsist by handicrafts, especially joinery\nand masonry, painting and writing.a",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 84,
+          "end": 85,
+          "text": "a"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0006",
+      "page_number": 60,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        193,
+        170,
+        929,
+        335
+      ],
+      "tagged_text": "A Súdra may perform sacrifices with the omission\nof the holy texts<sup>b</sup>; yet it is an offence requiring\nexpiation for a Bramin to assist him in sacrificing.<sup>c</sup>\nA Bramin must not read the Véda, even to himself,\nin the presence of a Súdra.<sup>d</sup> To teach him the law,\nor to instruct him in the mode of expiating sin,\nsinks a Bramin into the hell called Asamvrita.",
+      "plain_text": "A Súdra may perform sacrifices with the omission\nof the holy textsb; yet it is an offence requiring\nexpiation for a Bramin to assist him in sacrificing.c\nA Bramin must not read the Véda, even to himself,\nin the presence of a Súdra.d To teach him the law,\nor to instruct him in the mode of expiating sin,\nsinks a Bramin into the hell called Asamvrita.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 66,
+          "end": 67,
+          "text": "b"
+        },
+        {
+          "style": "superscript",
+          "start": 152,
+          "end": 153,
+          "text": "c"
+        },
+        {
+          "style": "superscript",
+          "start": 231,
+          "end": 232,
+          "text": "d"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0007",
+      "page_number": 60,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        190,
+        339,
+        927,
+        555
+      ],
+      "tagged_text": "It is even forbidden to give him temporal advice.<sup>e</sup>\nNo offence is more repeatedly or more strongly\ninveighed against than that of a Bramin receiving\na gift from a Súdra : it cannot even be expiated\nby penance, until the gift has been restored.<sup>f</sup> A\nBramin, starving, may take dry grain from a Súdra,\nbut must never eat meat cooked by him. A Súdra\nis to be fed by the leavings of his master, or by his\nrefuse grain, and clad in his worn-out garments.<sup>g</sup>",
+      "plain_text": "It is even forbidden to give him temporal advice.e\nNo offence is more repeatedly or more strongly\ninveighed against than that of a Bramin receiving\na gift from a Súdra : it cannot even be expiated\nby penance, until the gift has been restored.f A\nBramin, starving, may take dry grain from a Súdra,\nbut must never eat meat cooked by him. A Súdra\nis to be fed by the leavings of his master, or by his\nrefuse grain, and clad in his worn-out garments.g",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 49,
+          "end": 50,
+          "text": "e"
+        },
+        {
+          "style": "superscript",
+          "start": 242,
+          "end": 243,
+          "text": "f"
+        },
+        {
+          "style": "superscript",
+          "start": 446,
+          "end": 447,
+          "text": "g"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0008",
+      "page_number": 60,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        190,
+        560,
+        924,
+        629
+      ],
+      "tagged_text": "He must amass no wealth, even if he has the\npower, lest he become proud, and give pain to\nBramins.<sup>h</sup>",
+      "plain_text": "He must amass no wealth, even if he has the\npower, lest he become proud, and give pain to\nBramins.h",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 98,
+          "end": 99,
+          "text": "h"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0009",
+      "page_number": 60,
+      "reading_order": 9,
+      "type": "footnote",
+      "bbox": [
+        191,
+        658,
+        923,
+        767
+      ],
+      "tagged_text": "<sup>a</sup> Chap. X. 99, 100. I do not observe in Menu the permission which is stated to be somewhere expressly given to a Sùdra to become a trader or a husbandman (Colebrooke, <i>Asiatic Researches</i>, vol. v. p. 63.). Their employment in husbandry, however, is now so common, that most people conceive it to be the special business of the cast.",
+      "plain_text": "a Chap. X. 99, 100. I do not observe in Menu the permission which is stated to be somewhere expressly given to a Sùdra to become a trader or a husbandman (Colebrooke, Asiatic Researches, vol. v. p. 63.). Their employment in husbandry, however, is now so common, that most people conceive it to be the special business of the cast.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "a"
+        },
+        {
+          "style": "italic",
+          "start": 167,
+          "end": 185,
+          "text": "Asiatic Researches"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "a",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0010",
+      "page_number": 60,
+      "reading_order": 10,
+      "type": "footnote",
+      "bbox": [
+        218,
+        770,
+        462,
+        786
+      ],
+      "tagged_text": "<sup>b</sup> Chap. X. 127, 128.",
+      "plain_text": "b Chap. X. 127, 128.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "b"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "b",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0011",
+      "page_number": 60,
+      "reading_order": 11,
+      "type": "footnote",
+      "bbox": [
+        217,
+        789,
+        735,
+        804
+      ],
+      "tagged_text": "<sup>c</sup> Chap. X. 109, 110, 111 ; Chap. XI. 42, 43.",
+      "plain_text": "c Chap. X. 109, 110, 111 ; Chap. XI. 42, 43.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "c"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "c",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0012",
+      "page_number": 60,
+      "reading_order": 12,
+      "type": "footnote",
+      "bbox": [
+        219,
+        808,
+        400,
+        824
+      ],
+      "tagged_text": "<sup>d</sup> Chap. IV. 99.",
+      "plain_text": "d Chap. IV. 99.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "d"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "d",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0013",
+      "page_number": 60,
+      "reading_order": 13,
+      "type": "footnote",
+      "bbox": [
+        599,
+        808,
+        822,
+        824
+      ],
+      "tagged_text": "<sup>e</sup> Chap. IV. 80, 81.",
+      "plain_text": "e Chap. IV. 80, 81.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "e"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "e",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0014",
+      "page_number": 60,
+      "reading_order": 14,
+      "type": "footnote",
+      "bbox": [
+        220,
+        827,
+        666,
+        843
+      ],
+      "tagged_text": "<sup>f</sup> Chap. XI. 194,—197; Chap. XIII.",
+      "plain_text": "f Chap. XI. 194,—197; Chap. XIII.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "f"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "f",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0015",
+      "page_number": 60,
+      "reading_order": 15,
+      "type": "footnote",
+      "bbox": [
+        218,
+        845,
+        396,
+        861
+      ],
+      "tagged_text": "Chap. X. 125.",
+      "plain_text": "Chap. X. 125.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": "g",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0060-b0016",
+      "page_number": 60,
+      "reading_order": 16,
+      "type": "footnote",
+      "bbox": [
+        599,
+        845,
+        780,
+        861
+      ],
+      "tagged_text": "<sup>h</sup> Chap. X. 129.",
+      "plain_text": "h Chap. X. 129.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "h"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "h",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g38-flash-exam-v1",
+    "lever": "content",
+    "reader": "gemini-3.8-flash",
+    "rereads": 8
+  }
+}

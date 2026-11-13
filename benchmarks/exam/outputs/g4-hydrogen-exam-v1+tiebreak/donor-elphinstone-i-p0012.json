@@ -1,0 +1,843 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0012-b0001",
+      "page_number": 12,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        151,
+        86,
+        177,
+        100
+      ],
+      "tagged_text": "vi",
+      "plain_text": "vi",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0002",
+      "page_number": 12,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        434,
+        86,
+        579,
+        102
+      ],
+      "tagged_text": "CONTENTS.",
+      "plain_text": "CONTENTS.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0003",
+      "page_number": 12,
+      "reading_order": 3,
+      "type": "heading",
+      "bbox": [
+        826,
+        121,
+        875,
+        135
+      ],
+      "tagged_text": "Page",
+      "plain_text": "Page",
+      "style_spans": [],
+      "heading_level": 4,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0004",
+      "page_number": 12,
+      "reading_order": 4,
+      "type": "toc_entry",
+      "bbox": [
+        345,
+        137,
+        875,
+        152
+      ],
+      "tagged_text": "Property in the Soil - - - 137",
+      "plain_text": "Property in the Soil - - - 137",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0005",
+      "page_number": 12,
+      "reading_order": 5,
+      "type": "toc_entry",
+      "bbox": [
+        345,
+        157,
+        875,
+        170
+      ],
+      "tagged_text": "Other Branches of the Revenue - - 139",
+      "plain_text": "Other Branches of the Revenue - - 139",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0006",
+      "page_number": 12,
+      "reading_order": 6,
+      "type": "toc_entry",
+      "bbox": [
+        345,
+        177,
+        875,
+        190
+      ],
+      "tagged_text": "Alienations - - - - 140",
+      "plain_text": "Alienations - - - - 140",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0007",
+      "page_number": 12,
+      "reading_order": 7,
+      "type": "toc_entry",
+      "bbox": [
+        345,
+        196,
+        873,
+        211
+      ],
+      "tagged_text": "Lands alienated for military Service - 141",
+      "plain_text": "Lands alienated for military Service - 141",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0008",
+      "page_number": 12,
+      "reading_order": 8,
+      "type": "toc_entry",
+      "bbox": [
+        345,
+        215,
+        875,
+        251
+      ],
+      "tagged_text": "Lands for military Service among the Ráj-púts - - - - - 144",
+      "plain_text": "Lands for military Service among the Ráj-púts - - - - - 144",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0009",
+      "page_number": 12,
+      "reading_order": 9,
+      "type": "toc_entry",
+      "bbox": [
+        345,
+        255,
+        875,
+        270
+      ],
+      "tagged_text": "Lands for Services not military - - 145",
+      "plain_text": "Lands for Services not military - - 145",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0010",
+      "page_number": 12,
+      "reading_order": 10,
+      "type": "toc_entry",
+      "bbox": [
+        345,
+        275,
+        875,
+        289
+      ],
+      "tagged_text": "Lands held free of Service - - 146",
+      "plain_text": "Lands held free of Service - - 146",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0011",
+      "page_number": 12,
+      "reading_order": 11,
+      "type": "toc_entry",
+      "bbox": [
+        345,
+        294,
+        868,
+        309
+      ],
+      "tagged_text": "Tributary and other dependent Territories ib.",
+      "plain_text": "Tributary and other dependent Territories ib.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0012",
+      "page_number": 12,
+      "reading_order": 12,
+      "type": "toc_entry",
+      "bbox": [
+        345,
+        314,
+        875,
+        329
+      ],
+      "tagged_text": "Zemíndárs, what - - - 147",
+      "plain_text": "Zemíndárs, what - - - 147",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0013",
+      "page_number": 12,
+      "reading_order": 13,
+      "type": "toc_entry",
+      "bbox": [
+        345,
+        333,
+        875,
+        349
+      ],
+      "tagged_text": "Changes in War and Policy - - 148",
+      "plain_text": "Changes in War and Policy - - 148",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0014",
+      "page_number": 12,
+      "reading_order": 14,
+      "type": "heading",
+      "bbox": [
+        183,
+        366,
+        616,
+        381
+      ],
+      "tagged_text": "<sc>Chap. III. Changes in the Law.</sc>",
+      "plain_text": "Chap. III. Changes in the Law.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 30,
+          "text": "Chap. III. Changes in the Law."
+        }
+      ],
+      "heading_level": 2,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0015",
+      "page_number": 12,
+      "reading_order": 15,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        386,
+        875,
+        401
+      ],
+      "tagged_text": "Changes in the written Law - - 156",
+      "plain_text": "Changes in the written Law - - 156",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0016",
+      "page_number": 12,
+      "reading_order": 16,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        406,
+        868,
+        419
+      ],
+      "tagged_text": "Civil Law - - - - ib.",
+      "plain_text": "Civil Law - - - - ib.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0017",
+      "page_number": 12,
+      "reading_order": 17,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        426,
+        875,
+        441
+      ],
+      "tagged_text": "Changes in Practice - - - 158",
+      "plain_text": "Changes in Practice - - - 158",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0018",
+      "page_number": 12,
+      "reading_order": 18,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        446,
+        868,
+        459
+      ],
+      "tagged_text": "Criminal Law - - - - ib.",
+      "plain_text": "Criminal Law - - - - ib.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0019",
+      "page_number": 12,
+      "reading_order": 19,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        466,
+        875,
+        479
+      ],
+      "tagged_text": "Local Laws - - - - 159",
+      "plain_text": "Local Laws - - - - 159",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0020",
+      "page_number": 12,
+      "reading_order": 20,
+      "type": "heading",
+      "bbox": [
+        183,
+        498,
+        688,
+        513
+      ],
+      "tagged_text": "<sc>Chap. IV. Present State of Religion.</sc>",
+      "plain_text": "Chap. IV. Present State of Religion.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 36,
+          "text": "Chap. IV. Present State of Religion."
+        }
+      ],
+      "heading_level": 2,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0021",
+      "page_number": 12,
+      "reading_order": 21,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        518,
+        873,
+        533
+      ],
+      "tagged_text": "Changes since Menu - - - 161",
+      "plain_text": "Changes since Menu - - - 161",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0022",
+      "page_number": 12,
+      "reading_order": 22,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        537,
+        875,
+        550
+      ],
+      "tagged_text": "The Puránas - - - - 164",
+      "plain_text": "The Puránas - - - - 164",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0023",
+      "page_number": 12,
+      "reading_order": 23,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        557,
+        875,
+        572
+      ],
+      "tagged_text": "Present Objects of Worship - - 165",
+      "plain_text": "Present Objects of Worship - - 165",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0024",
+      "page_number": 12,
+      "reading_order": 24,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        577,
+        875,
+        590
+      ],
+      "tagged_text": "Siva - - - - 167",
+      "plain_text": "Siva - - - - 167",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0025",
+      "page_number": 12,
+      "reading_order": 25,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        597,
+        875,
+        610
+      ],
+      "tagged_text": "Dévi or Bhawáni - - - 169",
+      "plain_text": "Dévi or Bhawáni - - - 169",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0026",
+      "page_number": 12,
+      "reading_order": 26,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        616,
+        873,
+        629
+      ],
+      "tagged_text": "Vishnu and his Incarnations - - 171",
+      "plain_text": "Vishnu and his Incarnations - - 171",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0027",
+      "page_number": 12,
+      "reading_order": 27,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        636,
+        875,
+        649
+      ],
+      "tagged_text": "Ráma - - - - - 173",
+      "plain_text": "Ráma - - - - - 173",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0028",
+      "page_number": 12,
+      "reading_order": 28,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        656,
+        875,
+        669
+      ],
+      "tagged_text": "Crishna - - - - - 174",
+      "plain_text": "Crishna - - - - - 174",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0029",
+      "page_number": 12,
+      "reading_order": 29,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        676,
+        875,
+        689
+      ],
+      "tagged_text": "Other Gods - - - - 177",
+      "plain_text": "Other Gods - - - - 177",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0030",
+      "page_number": 12,
+      "reading_order": 30,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        695,
+        875,
+        710
+      ],
+      "tagged_text": "Good and bad Spirits - - - 179",
+      "plain_text": "Good and bad Spirits - - - 179",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0031",
+      "page_number": 12,
+      "reading_order": 31,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        715,
+        868,
+        728
+      ],
+      "tagged_text": "Local Gods - - - - ib.",
+      "plain_text": "Local Gods - - - - ib.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0032",
+      "page_number": 12,
+      "reading_order": 32,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        735,
+        875,
+        750
+      ],
+      "tagged_text": "General Character of the Hindú Religion 180",
+      "plain_text": "General Character of the Hindú Religion 180",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0033",
+      "page_number": 12,
+      "reading_order": 33,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        754,
+        875,
+        767
+      ],
+      "tagged_text": "Future State - - - - 185",
+      "plain_text": "Future State - - - - 185",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0034",
+      "page_number": 12,
+      "reading_order": 34,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        774,
+        875,
+        787
+      ],
+      "tagged_text": "Moral Effects - - - - 186",
+      "plain_text": "Moral Effects - - - - 186",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0035",
+      "page_number": 12,
+      "reading_order": 35,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        794,
+        875,
+        807
+      ],
+      "tagged_text": "Sects - - - - - 188",
+      "plain_text": "Sects - - - - - 188",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0036",
+      "page_number": 12,
+      "reading_order": 36,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        813,
+        875,
+        826
+      ],
+      "tagged_text": "New Ritual - - - - 192",
+      "plain_text": "New Ritual - - - - 192",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0037",
+      "page_number": 12,
+      "reading_order": 37,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        833,
+        875,
+        848
+      ],
+      "tagged_text": "Ascendancy of the Monastic Orders - 194",
+      "plain_text": "Ascendancy of the Monastic Orders - 194",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0038",
+      "page_number": 12,
+      "reading_order": 38,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        853,
+        875,
+        868
+      ],
+      "tagged_text": "Religion of the Báudhas and Jáinas - 196",
+      "plain_text": "Religion of the Báudhas and Jáinas - 196",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0012-b0039",
+      "page_number": 12,
+      "reading_order": 39,
+      "type": "toc_entry",
+      "bbox": [
+        346,
+        872,
+        875,
+        906
+      ],
+      "tagged_text": "Comparative Antiquity of those Religions\nand that of Brama - - - 207",
+      "plain_text": "Comparative Antiquity of those Religions\nand that of Brama - - - 207",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g4-hydrogen-exam-v1",
+    "lever": "tiebreak",
+    "reader": "gemini-4-hydrogen",
+    "rereads": 1
+  }
+}

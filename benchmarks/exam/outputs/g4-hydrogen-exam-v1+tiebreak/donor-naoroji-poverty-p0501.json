@@ -1,0 +1,1942 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0501-b0001",
+      "page_number": 501,
+      "reading_order": 1,
+      "type": "running_header",
+      "bbox": [
+        59,
+        321,
+        77,
+        623
+      ],
+      "tagged_text": "THE POVERTY OF INDIA.",
+      "plain_text": "THE POVERTY OF INDIA.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0501-b0002",
+      "page_number": 501,
+      "reading_order": 2,
+      "type": "folio",
+      "bbox": [
+        56,
+        818,
+        79,
+        860
+      ],
+      "tagged_text": "481",
+      "plain_text": "481",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0501-b0003",
+      "page_number": 501,
+      "reading_order": 3,
+      "type": "table_caption",
+      "bbox": [
+        496,
+        64,
+        564,
+        87
+      ],
+      "tagged_text": "INDIANS.",
+      "plain_text": "INDIANS.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0501-b0004",
+      "page_number": 501,
+      "reading_order": 4,
+      "type": "table_row",
+      "bbox": [
+        108,
+        108,
+        954,
+        396
+      ],
+      "tagged_text": "PRESIDENCY OR PROVINCE. | 1. COVENANTED CIVIL SERVICE. | 1a. SPECIAL OFFICERS. | 2. STATUTORY CIVIL SERVICE. | 3a. UNCOV. SERVICE. Judicial and Executive. | 3b. EDUCATIONAL DEPARTMENT. | 3c. UNCOV. SERVICE. Unclassified. | 4a. GENERAL PUBLIC. Barristers, Vakils, etc. | 4b. ZEMINDARS. | 4c. MERCHANTS. | 4d. GENERAL PUBLIC. Unclassified. | 5. ENGLISH NEWSPAPERS. | 6. VERNACULAR NEWSPAPERS. | 7. ASSOCIATIONS AND SOCIETIES. | 8. MEMBERS OF COUNCIL AND HIGH COURT JUDGES.",
+      "plain_text": "PRESIDENCY OR PROVINCE. | 1. COVENANTED CIVIL SERVICE. | 1a. SPECIAL OFFICERS. | 2. STATUTORY CIVIL SERVICE. | 3a. UNCOV. SERVICE. Judicial and Executive. | 3b. EDUCATIONAL DEPARTMENT. | 3c. UNCOV. SERVICE. Unclassified. | 4a. GENERAL PUBLIC. Barristers, Vakils, etc. | 4b. ZEMINDARS. | 4c. MERCHANTS. | 4d. GENERAL PUBLIC. Unclassified. | 5. ENGLISH NEWSPAPERS. | 6. VERNACULAR NEWSPAPERS. | 7. ASSOCIATIONS AND SOCIETIES. | 8. MEMBERS OF COUNCIL AND HIGH COURT JUDGES.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "header",
+      "cells": [
+        {
+          "text": "PRESIDENCY OR PROVINCE.",
+          "plain_text": "PRESIDENCY OR PROVINCE.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "1. COVENANTED CIVIL SERVICE.",
+          "plain_text": "1. COVENANTED CIVIL SERVICE.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "1a. SPECIAL OFFICERS.",
+          "plain_text": "1a. SPECIAL OFFICERS.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "2. STATUTORY CIVIL SERVICE.",
+          "plain_text": "2. STATUTORY CIVIL SERVICE.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "3a. UNCOV. SERVICE. Judicial and Executive.",
+          "plain_text": "3a. UNCOV. SERVICE. Judicial and Executive.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "3b. EDUCATIONAL DEPARTMENT.",
+          "plain_text": "3b. EDUCATIONAL DEPARTMENT.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "3c. UNCOV. SERVICE. Unclassified.",
+          "plain_text": "3c. UNCOV. SERVICE. Unclassified.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "4a. GENERAL PUBLIC. Barristers, Vakils, etc.",
+          "plain_text": "4a. GENERAL PUBLIC. Barristers, Vakils, etc.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "4b. ZEMINDARS.",
+          "plain_text": "4b. ZEMINDARS.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "4c. MERCHANTS.",
+          "plain_text": "4c. MERCHANTS.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "4d. GENERAL PUBLIC. Unclassified.",
+          "plain_text": "4d. GENERAL PUBLIC. Unclassified.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "5. ENGLISH NEWSPAPERS.",
+          "plain_text": "5. ENGLISH NEWSPAPERS.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "6. VERNACULAR NEWSPAPERS.",
+          "plain_text": "6. VERNACULAR NEWSPAPERS.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "7. ASSOCIATIONS AND SOCIETIES.",
+          "plain_text": "7. ASSOCIATIONS AND SOCIETIES.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "8. MEMBERS OF COUNCIL AND HIGH COURT JUDGES.",
+          "plain_text": "8. MEMBERS OF COUNCIL AND HIGH COURT JUDGES.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0005",
+      "page_number": 501,
+      "reading_order": 5,
+      "type": "table_row",
+      "bbox": [
+        108,
+        400,
+        954,
+        428
+      ],
+      "tagged_text": "FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG.",
+      "plain_text": "FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "header",
+      "cells": [
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "FOR",
+          "plain_text": "FOR",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AG.",
+          "plain_text": "AG.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0006",
+      "page_number": 501,
+      "reading_order": 6,
+      "type": "table_row",
+      "bbox": [
+        108,
+        432,
+        954,
+        456
+      ],
+      "tagged_text": "1. BENGAL | 4 | 0 | 0 | 0 | 3 | 0 | 22 | 5 | 9 | 0 | 1 | 1 | 39 | 1 | 20 | 1 | 2 | 0 | 8 | 1 | 4 | 0 | 10 | 0 | 6 | 0 | 1 | 0",
+      "plain_text": "1. BENGAL | 4 | 0 | 0 | 0 | 3 | 0 | 22 | 5 | 9 | 0 | 1 | 1 | 39 | 1 | 20 | 1 | 2 | 0 | 8 | 1 | 4 | 0 | 10 | 0 | 6 | 0 | 1 | 0",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "1. BENGAL",
+          "plain_text": "1. BENGAL",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "plain_text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22",
+          "plain_text": "22",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "plain_text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "plain_text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "39",
+          "plain_text": "39",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20",
+          "plain_text": "20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "plain_text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "plain_text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "plain_text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "plain_text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0007",
+      "page_number": 501,
+      "reading_order": 7,
+      "type": "table_row",
+      "bbox": [
+        108,
+        459,
+        954,
+        483
+      ],
+      "tagged_text": "2. MADRAS | 0 | 0 | 0 | 0 | 1 | 1 | 13 | 0 | 3 | 0 | 4 | 5 | 10 | 0 | 0 | 0 | 1 | 0 | 8 | 5 | 2 | 0 | 2 | 0 | 7 | 2 | 3 | 0",
+      "plain_text": "2. MADRAS | 0 | 0 | 0 | 0 | 1 | 1 | 13 | 0 | 3 | 0 | 4 | 5 | 10 | 0 | 0 | 0 | 1 | 0 | 8 | 5 | 2 | 0 | 2 | 0 | 7 | 2 | 3 | 0",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "2. MADRAS",
+          "plain_text": "2. MADRAS",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "plain_text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "plain_text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "plain_text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "plain_text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "plain_text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "plain_text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "plain_text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0008",
+      "page_number": 501,
+      "reading_order": 8,
+      "type": "table_row",
+      "bbox": [
+        108,
+        486,
+        954,
+        510
+      ],
+      "tagged_text": "3. BOMBAY. | 2 | 0 | 0 | 0 | 2 | 1 | 9 | 4 | 5 | 2 | 1 | 0 | 7 | 1 | 0 | 0 | 0 | 1 | 11 | 3 | 3 | 0 | 5 | 0 | 6 | 2 | 2 | 1",
+      "plain_text": "3. BOMBAY. | 2 | 0 | 0 | 0 | 2 | 1 | 9 | 4 | 5 | 2 | 1 | 0 | 7 | 1 | 0 | 0 | 0 | 1 | 11 | 3 | 3 | 0 | 5 | 0 | 6 | 2 | 2 | 1",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "3. BOMBAY.",
+          "plain_text": "3. BOMBAY.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "plain_text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "plain_text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "plain_text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "plain_text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "plain_text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "plain_text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "plain_text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0009",
+      "page_number": 501,
+      "reading_order": 9,
+      "type": "table_row",
+      "bbox": [
+        108,
+        513,
+        954,
+        561
+      ],
+      "tagged_text": "4. N.-W. PROVS. AND OUDH | 0 | 1 | 0 | 0 | 1 | 1 | 4 | 7 | 0 | 0 | 0 | 0 | 4 | 1 | 9 | 3 | 0 | 0 | 1 | 2 | 0 | 0 | 0 | 1 | 5 | 2 | 1 | 0",
+      "plain_text": "4. N.-W. PROVS. AND OUDH | 0 | 1 | 0 | 0 | 1 | 1 | 4 | 7 | 0 | 0 | 0 | 0 | 4 | 1 | 9 | 3 | 0 | 0 | 1 | 2 | 0 | 0 | 0 | 1 | 5 | 2 | 1 | 0",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "4. N.-W. PROVS. AND OUDH",
+          "plain_text": "4. N.-W. PROVS. AND OUDH",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "plain_text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "plain_text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "plain_text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "plain_text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "plain_text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0010",
+      "page_number": 501,
+      "reading_order": 10,
+      "type": "table_row",
+      "bbox": [
+        108,
+        564,
+        954,
+        591
+      ],
+      "tagged_text": "5. THE PUNJAB | 0 | 0 | 0 | 0 | 4 | 2 | 10 | 2 | 1 | 2 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 3 | 1 | 7 | 4 | 0 | 0",
+      "plain_text": "5. THE PUNJAB | 0 | 0 | 0 | 0 | 4 | 2 | 10 | 2 | 1 | 2 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 3 | 1 | 7 | 4 | 0 | 0",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "5. THE PUNJAB",
+          "plain_text": "5. THE PUNJAB",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "plain_text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "plain_text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "plain_text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "plain_text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0011",
+      "page_number": 501,
+      "reading_order": 11,
+      "type": "table_row",
+      "bbox": [
+        108,
+        594,
+        954,
+        642
+      ],
+      "tagged_text": "6. CENTRAL PROVINCES | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 2 | 0 | 0 | 0 | 3 | 0 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 0",
+      "plain_text": "6. CENTRAL PROVINCES | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 2 | 0 | 0 | 0 | 3 | 0 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 0",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "6. CENTRAL PROVINCES",
+          "plain_text": "6. CENTRAL PROVINCES",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "plain_text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "plain_text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "plain_text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0012",
+      "page_number": 501,
+      "reading_order": 12,
+      "type": "table_row",
+      "bbox": [
+        108,
+        673,
+        954,
+        706
+      ],
+      "tagged_text": "TOTALS | 6 | 1 | 0 | 0 | 11 | 5 | 63 | 23 | 19 | 4 | 6 | 6 | 67 | 3 | 31 | 4 | 3 | 1 | 33 | 12 | 10 | 0 | 22 | 2 | 34 | 11 | 7 | 1",
+      "plain_text": "TOTALS | 6 | 1 | 0 | 0 | 11 | 5 | 63 | 23 | 19 | 4 | 6 | 6 | 67 | 3 | 31 | 4 | 3 | 1 | 33 | 12 | 10 | 0 | 22 | 2 | 34 | 11 | 7 | 1",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "total",
+      "cells": [
+        {
+          "text": "TOTALS",
+          "plain_text": "TOTALS",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "plain_text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "plain_text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "plain_text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "63",
+          "plain_text": "63",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "23",
+          "plain_text": "23",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "plain_text": "19",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "plain_text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "plain_text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "plain_text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "67",
+          "plain_text": "67",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31",
+          "plain_text": "31",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "plain_text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "33",
+          "plain_text": "33",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12",
+          "plain_text": "12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "plain_text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22",
+          "plain_text": "22",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34",
+          "plain_text": "34",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "plain_text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "plain_text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "plain_text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0013",
+      "page_number": 501,
+      "reading_order": 13,
+      "type": "table_row",
+      "bbox": [
+        144,
+        750,
+        862,
+        777
+      ],
+      "tagged_text": "European Witnesses: For | 49; | Against | 90; | Total | 139",
+      "plain_text": "European Witnesses: For | 49; | Against | 90; | Total | 139",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "European Witnesses: For",
+          "plain_text": "European Witnesses: For",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "49;",
+          "plain_text": "49;",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Against",
+          "plain_text": "Against",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90;",
+          "plain_text": "90;",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total",
+          "plain_text": "Total",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "139",
+          "plain_text": "139",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0014",
+      "page_number": 501,
+      "reading_order": 14,
+      "type": "table_row",
+      "bbox": [
+        144,
+        791,
+        862,
+        816
+      ],
+      "tagged_text": "Indian \" \" | 312; | \" | 73; | \" | 385",
+      "plain_text": "Indian \" \" | 312; | \" | 73; | \" | 385",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "data",
+      "cells": [
+        {
+          "text": "Indian \" \"",
+          "plain_text": "Indian \" \"",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "312;",
+          "plain_text": "312;",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "plain_text": "\"",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73;",
+          "plain_text": "73;",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "plain_text": "\"",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "385",
+          "plain_text": "385",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0015",
+      "page_number": 501,
+      "reading_order": 15,
+      "type": "table_row",
+      "bbox": [
+        144,
+        841,
+        862,
+        866
+      ],
+      "tagged_text": " | 361 | | 163 | | 524",
+      "plain_text": " | 361 | | 163 | | 524",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": "total",
+      "cells": [
+        {
+          "text": "",
+          "plain_text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "361",
+          "plain_text": "361",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "plain_text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "163",
+          "plain_text": "163",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "plain_text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "524",
+          "plain_text": "524",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "block_id": "p0501-b0016",
+      "page_number": 501,
+      "reading_order": 16,
+      "type": "noise",
+      "bbox": [
+        965,
+        780,
+        982,
+        868
+      ],
+      "tagged_text": "I I 2",
+      "plain_text": "I I 2",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "base": "g4-hydrogen-exam-v1",
+    "lever": "tiebreak",
+    "reader": "gemini-4-hydrogen",
+    "rereads": 0
+  }
+}
