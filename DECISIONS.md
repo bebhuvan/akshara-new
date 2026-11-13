@@ -449,3 +449,15 @@ the print).
 
 **Open:** whether the `transliteration` threshold (0.5% marked words) is too low. Mughal (0.6%) gained
 nothing; the next test is a Hydrogen re-read of a heavily accented book against its Flash edition.
+
+## D18 — Reverses the two-person part of D17 (2026-11-13)
+
+**Decided (Bhuvanesh: "2 person was not my reco"):** the stricter two-person rule in D17 is withdrawn. D17
+recorded it as his choice; it was not, it was the lead's reading of an unclear message. "Verified" goes back
+to the earlier rule: a reviewer cannot promote their own first sign-off to verified, and a single named
+sign-off may still record `verified`. The rest of D17 stands.
+
+**Why:** what "verified" requires is a product decision for Bhuvanesh, not the lead.
+
+**Open:** what "verified" should mean for a solo project, decided by him. The withdrawn version is in
+commit d01c5f9 if he wants it back.
