@@ -8,6 +8,11 @@
 
 ---
 
+## 2026-11-13 — Better-scan test for Dutt *Famines* (`$0`, download approved)
+- **Question**: do archive.org's original camera images (`cu31924022938264_jp2.zip`, 139 MB) resolve Dutt's 3-vs-8 figures?
+- **Result**: no. The originals are 1,283 x 2,100 px, the same images already inside the PDF; p. 316 crops are identical. `book.toml` left unchanged (the build was run without repointing the source).
+- **Decision**: the contested Dutt figures stay `<unclear>`/unsettled until a person checks a physical copy or another scan (HathiTrust, Google Books). Check `original_px` before fetching originals for other books.
+
 ## 2026-11-13 — Re-reads of Dutt *Famines* and Naoroji *Poverty* with Flash (`$5.10`, approved)
 - **Runs**: `workspace/experiments/{famines-and-land-assessments,poverty-and-un-british-rule}/g38-batch-v1`; $1.88 and $3.23 (Flash batch $1.11 + $3.02; gemini-4-argon table adjudicator $0.76 + $0.21, unbudgeted). All pages read; both halted at their ceilings in Stage 2.5.
 - **Result**: 99.8% word agreement with the library editions. New readings fix line-break hyphens and a few words and mark `<unclear>`; new Naoroji writes `*` for the raised decimal point 60 times (old edition: 886 correct `·`).
