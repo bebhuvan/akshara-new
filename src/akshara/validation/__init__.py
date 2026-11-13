@@ -69,9 +69,8 @@ def run_all_validators(
             rec = ledger_pages.get(str(pnum))
             if not rec or rec.get("source_page_sha256") != p.get("source_page_sha256"):
                 continue
-            if (
-                is_human_verified_record(rec)
-                and rec.get("page_text_sha256") == compute_page_text_sha256(by_p.get(pnum, []))
+            if is_human_verified_record(rec) and rec.get("page_text_sha256") == compute_page_text_sha256(
+                by_p.get(pnum, [])
             ):
                 verified_set.add(pnum)
             elif rec.get("signoff_method") == "machine_reread" and is_reread_record(rec, run_id=run_id):
@@ -79,7 +78,9 @@ def run_all_validators(
         if verified_set or confirmed_blocks:
             upgraded_verified: list[ReviewItem] = []
             for it in items:
-                looked_at = it.page_number in verified_set or (it.block_id is not None and it.block_id in confirmed_blocks)
+                looked_at = it.page_number in verified_set or (
+                    it.block_id is not None and it.block_id in confirmed_blocks
+                )
                 if looked_at and it.category == "orthographic_diacritic_drift":
                     upgraded_verified.append(
                         ReviewItem(
@@ -108,7 +109,13 @@ def run_all_validators(
                     upgraded_verified.append(it)
             items = upgraded_verified
 
-    items.sort(key=lambda it: ({"critical": 0, "review": 1, "informational": 2}.get(it.severity, 3), it.page_number, it.block_id or ""))
+    items.sort(
+        key=lambda it: (
+            {"critical": 0, "review": 1, "informational": 2}.get(it.severity, 3),
+            it.page_number,
+            it.block_id or "",
+        )
+    )
     readiness = evaluate_edition_readiness(pages, items, blocks=blocks, proof_ledger=proof_ledger, run_id=run_id)
     return {
         "version": "review-queue-v2",

@@ -12,7 +12,14 @@ from pathlib import Path
 
 import pytest
 
-from akshara.validation.exam import HARD_CLASSES, find_regressions, load_exam, load_reference, score_candidate, score_page
+from akshara.validation.exam import (
+    HARD_CLASSES,
+    find_regressions,
+    load_exam,
+    load_reference,
+    score_candidate,
+    score_page,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EXAM_DIR = REPO_ROOT / "benchmarks" / "exam"
@@ -44,7 +51,10 @@ def test_each_hard_failure_shows_up_in_its_own_metric():
     ]
     bad = [
         {"type": "body", "text": "Side-head."},  # margin heading read as body
-        {"type": "body", "text": "The Fotahdır wrote1 of the Rajput"},  # lost italics, dotless ı, flattened callout, folded acute, no join
+        {
+            "type": "body",
+            "text": "The Fotahdır wrote1 of the Rajput",
+        },  # lost italics, dotless ı, flattened callout, folded acute, no join
         {"type": "footnote", "note_label": "1", "text": "<sup>1</sup> <i>Ain</i>, i. 3."},
         {"type": "table_row", "text": "1905–06 | 1,83,175", "cells": [{"text": "1905–06"}, {"text": "1,83,175"}]},
     ]

@@ -73,7 +73,9 @@ def test_anchor_matched_corrections_survive_block_id_shift_and_page_proof_isolat
     assert updated[1]["plain_text"] == "The revenue of 1,88,175 rupees was collected."
 
     # Page-scoped proof_ledger: verifying p. 5 leaves p. 6 untouched, and modifying p. 6 never invalidates p. 5!
-    cfg = BookConfig(book_id="dutt-test", title="Test Book", authors=["R. C. Dutt"], collection="indian-economic-history")
+    cfg = BookConfig(
+        book_id="dutt-test", title="Test Book", authors=["R. C. Dutt"], collection="indian-economic-history"
+    )
     cfg.save(paths=repo)
     record_page_proof(
         "dutt-test",
@@ -107,9 +109,31 @@ def test_end_to_end_compile_all_formats_epub_xml_csv_proofing_and_scrubber(tmp_p
         "source_pdf_sha256": "a" * 64,
         "page_count": 3,
         "pages": [
-            {"page_number": 1, "printed_folio": "1", "status": "extracted", "page_orientation": "upright", "source_page_sha256": "1" * 64, "warning_codes": []},
-            {"page_number": 2, "printed_folio": "2", "status": "extracted", "page_orientation": "upright", "source_page_sha256": "2" * 64, "warning_codes": []},
-            {"page_number": 3, "printed_folio": "3", "status": "fail_closed", "page_orientation": "upright", "source_page_sha256": "3" * 64, "warning_codes": [], "provenance": {"reason": "simulated timeout"}},
+            {
+                "page_number": 1,
+                "printed_folio": "1",
+                "status": "extracted",
+                "page_orientation": "upright",
+                "source_page_sha256": "1" * 64,
+                "warning_codes": [],
+            },
+            {
+                "page_number": 2,
+                "printed_folio": "2",
+                "status": "extracted",
+                "page_orientation": "upright",
+                "source_page_sha256": "2" * 64,
+                "warning_codes": [],
+            },
+            {
+                "page_number": 3,
+                "printed_folio": "3",
+                "status": "fail_closed",
+                "page_orientation": "upright",
+                "source_page_sha256": "3" * 64,
+                "warning_codes": [],
+                "provenance": {"reason": "simulated timeout"},
+            },
         ],
         "blocks": [
             {
@@ -264,7 +288,9 @@ def test_end_to_end_compile_all_formats_epub_xml_csv_proofing_and_scrubber(tmp_p
 
     # Stage public bundle & verify /home/testuser/ local path was scrubbed!
     staged = stage_public_library_bundle("indian-economic-history", "econ-sample", tmp_path / "staged", paths=repo)
-    staged_html = list((Path(staged["git_tree_dir"]) / "web" / "chapters").glob("*.html"))[0].read_text(encoding="utf-8")
+    staged_html = list((Path(staged["git_tree_dir"]) / "web" / "chapters").glob("*.html"))[0].read_text(
+        encoding="utf-8"
+    )
     assert "/home/testuser/" not in staged_html
     assert "[REDACTED_LOCAL]" in staged_html
 

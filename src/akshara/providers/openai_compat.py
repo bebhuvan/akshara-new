@@ -69,7 +69,9 @@ class OpenAICompatProvider:
             if provider_name == "qwen_cloud"
             else None
         )
-        self.endpoint_url = endpoint_url or (f"{custom_base.rstrip('/')}/chat/completions" if custom_base else default_url)
+        self.endpoint_url = endpoint_url or (
+            f"{custom_base.rstrip('/')}/chat/completions" if custom_base else default_url
+        )
         self.max_retries = max_retries
 
     def generate(self, request: ProviderRequest) -> ProviderResult:
@@ -90,7 +92,7 @@ class OpenAICompatProvider:
                 resp = requests.post(self.endpoint_url, headers=headers, json=payload, timeout=timeout_s)
             except requests.Timeout:
                 if attempt < self.max_retries:
-                    time.sleep(1.5 * (2 ** attempt))
+                    time.sleep(1.5 * (2**attempt))
                     continue
                 return ProviderError(ProviderErrorKind.TIMEOUT, f"{self.name} timed out")
             except Exception as exc:
@@ -100,12 +102,18 @@ class OpenAICompatProvider:
                 return ProviderError(ProviderErrorKind.AUTH, f"{self.name} auth error ({resp.status_code})")
             if resp.status_code == 429 or resp.status_code >= 500:
                 if attempt < self.max_retries:
-                    time.sleep(1.5 * (2 ** attempt) + random.uniform(0.1, 0.5))
+                    time.sleep(1.5 * (2**attempt) + random.uniform(0.1, 0.5))
                     continue
-                kind = ProviderErrorKind.RATE_LIMITED if resp.status_code == 429 else ProviderErrorKind.PROVIDER_UNAVAILABLE
+                kind = (
+                    ProviderErrorKind.RATE_LIMITED
+                    if resp.status_code == 429
+                    else ProviderErrorKind.PROVIDER_UNAVAILABLE
+                )
                 return ProviderError(kind, f"{self.name} HTTP {resp.status_code}")
             if resp.status_code >= 400:
-                return ProviderError(ProviderErrorKind.UNKNOWN, f"{self.name} HTTP {resp.status_code}: {resp.text[:300]}")
+                return ProviderError(
+                    ProviderErrorKind.UNKNOWN, f"{self.name} HTTP {resp.status_code}: {resp.text[:300]}"
+                )
 
             raw = resp.json()
             return self._parse_response(request, raw, started)
@@ -180,19 +188,25 @@ class OpenAICompatProvider:
             "response_hash": sha256_json(raw),
         }
         if finish == "length":
-            return ProviderError(ProviderErrorKind.MAX_TOKENS, f"{self.name} truncated output", raw_response=raw, provenance=prov)
+            return ProviderError(
+                ProviderErrorKind.MAX_TOKENS, f"{self.name} truncated output", raw_response=raw, provenance=prov
+            )
 
         content = (choices[0].get("message") or {}).get("content", "") if choices else ""
         cleaned = _FENCE_RE.sub("", str(content)).strip()
         try:
             data = json.loads(cleaned)
         except Exception:
-            return ProviderError(ProviderErrorKind.SCHEMA_INVALID, f"{self.name} returned non-JSON", raw_response=raw, provenance=prov)
+            return ProviderError(
+                ProviderErrorKind.SCHEMA_INVALID, f"{self.name} returned non-JSON", raw_response=raw, provenance=prov
+            )
 
         if request.schema_name:
             try:
                 validate_data(request.schema_name, data)
             except SchemaValidationError as exc:
-                return ProviderError(ProviderErrorKind.SCHEMA_INVALID, f"Schema invalid: {exc}", raw_response=raw, provenance=prov)
+                return ProviderError(
+                    ProviderErrorKind.SCHEMA_INVALID, f"Schema invalid: {exc}", raw_response=raw, provenance=prov
+                )
 
         return ProviderSuccess(data=data, raw_response=raw, provenance=prov)

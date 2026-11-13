@@ -67,6 +67,7 @@ def _portal_build_lock(library_dir: Path) -> Iterator[None]:
         finally:
             fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
 
+
 UNIFIED_TIDY_FIELDNAMES = [
     "collection",
     "book_id",
@@ -112,7 +113,9 @@ def build_library_portals(
                     slug_set.add(p.stem)
             if repo.library_dir.is_dir():
                 for d in sorted(repo.library_dir.iterdir()):
-                    if d.is_dir() and any((sub / "edition_manifest.json").is_file() for sub in d.iterdir() if sub.is_dir()):
+                    if d.is_dir() and any(
+                        (sub / "edition_manifest.json").is_file() for sub in d.iterdir() if sub.is_dir()
+                    ):
                         slug_set.add(d.name)
             discovered_slugs = sorted(slug_set)
 
@@ -387,7 +390,9 @@ def build_collection_portal(
                     "pdf": f"{book_id}/print/{book_id}.pdf" if has_pdf else f"{book_id}/print/{book_id}.print.html",
                     "has_binary_pdf": has_pdf,
                     "markdown": f"{book_id}/markdown/{book_id}.md",
-                    "tei": f"{book_id}/tei/{book_id}.tei.xml" if (ed_dir / "tei" / f"{book_id}.tei.xml").is_file() else "",
+                    "tei": f"{book_id}/tei/{book_id}.tei.xml"
+                    if (ed_dir / "tei" / f"{book_id}.tei.xml").is_file()
+                    else "",
                     "datasets": f"{book_id}/datasets/datapackage.json" if book_table_count > 0 else "",
                     "proofing": f"{book_id}/proofing/index.html" if has_proofing else "",
                     "editorial_note": f"{book_id}/EDITORIAL_NOTE.md",
@@ -490,8 +495,14 @@ def build_collection_portal(
     }
 
     atomic_write_json(coll_dir / "collection_catalog.json", catalog_doc)
-    atomic_write_json(coll_dir / "tables_atlas.json", {"version": "tables-atlas-v1", "collection": collection_slug, "tables": tables_atlas})
-    atomic_write_json(coll_dir / "sections_index.json", {"version": "sections-index-v1", "collection": collection_slug, "sections": sections_index})
+    atomic_write_json(
+        coll_dir / "tables_atlas.json",
+        {"version": "tables-atlas-v1", "collection": collection_slug, "tables": tables_atlas},
+    )
+    atomic_write_json(
+        coll_dir / "sections_index.json",
+        {"version": "sections-index-v1", "collection": collection_slug, "sections": sections_index},
+    )
     atomic_write_text(coll_dir / "portal.css", PORTAL_CSS)
     atomic_write_text(coll_dir / "portal.js", PORTAL_JS)
     atomic_write_text(
@@ -615,9 +626,9 @@ def _render_master_library_html(master: dict[str, Any]) -> str:
         ver_p = int(st.get("verified_pages") or 0)
         aud_p = int(st.get("machine_checked_pages") or 0)
         page_metric = (
-            f'<span><strong>{ver_p:,}</strong> human-verified pages</span>'
+            f"<span><strong>{ver_p:,}</strong> human-verified pages</span>"
             if ver_p > 0
-            else f'<span><strong>{aud_p:,}</strong> pages re-read</span>'
+            else f"<span><strong>{aud_p:,}</strong> pages re-read</span>"
         )
         coll_cards.append(
             f"""<article class="collection-dossier">

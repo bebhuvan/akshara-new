@@ -157,7 +157,9 @@ def _coverage(ref: str, hyp: str) -> float:
     return sum(m.size for m in sm.get_matching_blocks()) / len(ref)
 
 
-def _match_blocks(ref: list[dict[str, Any]], cand: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any] | None]]:
+def _match_blocks(
+    ref: list[dict[str, Any]], cand: list[dict[str, Any]]
+) -> list[tuple[dict[str, Any], dict[str, Any] | None]]:
     """For each transcribed reference block, the candidate block holding most of its text (or None)."""
     out: list[tuple[dict[str, Any], dict[str, Any] | None]] = []
     cand_texts = [(c, _norm(c["plain"])) for c in cand if c["type"] not in {"scanner_residue", "noise"}]
@@ -178,7 +180,9 @@ def _match_blocks(ref: list[dict[str, Any]], cand: list[dict[str, Any]]) -> list
 
 
 def _markup_words(blocks: list[dict[str, Any]]) -> Counter:
-    return Counter(sp for b in blocks if b["type"] not in _NOT_TRANSCRIBED for sp in b["spans"] if sp[0] in _MARKUP_STYLES)
+    return Counter(
+        sp for b in blocks if b["type"] not in _NOT_TRANSCRIBED for sp in b["spans"] if sp[0] in _MARKUP_STYLES
+    )
 
 
 def _footnote_links(blocks: list[dict[str, Any]]) -> set[str]:
@@ -196,7 +200,9 @@ def _table_rows(blocks: list[dict[str, Any]]) -> list[list[str]]:
 
 def _table_cell_errors(ref_rows: list[list[str]], cand_rows: list[list[str]]) -> int:
     errors = 0
-    sm = difflib.SequenceMatcher(None, [" | ".join(r) for r in ref_rows], [" | ".join(r) for r in cand_rows], autojunk=False)
+    sm = difflib.SequenceMatcher(
+        None, [" | ".join(r) for r in ref_rows], [" | ".join(r) for r in cand_rows], autojunk=False
+    )
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal":
             continue
@@ -204,7 +210,11 @@ def _table_cell_errors(ref_rows: list[list[str]], cand_rows: list[list[str]]) ->
         for k in range(max(len(rr), len(cr))):
             a = rr[k] if k < len(rr) else []
             b = cr[k] if k < len(cr) else []
-            errors += sum(1 for x in range(max(len(a), len(b))) if (a[x] if x < len(a) else None) != (b[x] if x < len(b) else None))
+            errors += sum(
+                1
+                for x in range(max(len(a), len(b)))
+                if (a[x] if x < len(a) else None) != (b[x] if x < len(b) else None)
+            )
     return errors
 
 
@@ -304,7 +314,9 @@ def score_candidate(exam_dir: Path, candidate: str) -> dict[str, Any]:
         by_class[cls] = {
             "pages_scored": len(ids),
             "pages_in_exam": sum(1 for p in manifest["pages"] if cls in p["classes"]),
-            "metrics": {m: {"errors": e, "out_of": d, "rate": round(e / d, 6) if d else None} for m, (e, d) in sums.items()},
+            "metrics": {
+                m: {"errors": e, "out_of": d, "rate": round(e / d, 6) if d else None} for m, (e, d) in sums.items()
+            },
         }
     return {
         "version": "exam-scorecard-v1",

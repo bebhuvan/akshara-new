@@ -344,9 +344,30 @@ def test_full_compile_formats_two_up_datasets_epub_webp_search_and_public_stagin
         "source_pdf_sha256": "b" * 64,
         "page_count": 3,
         "pages": [
-            {"page_number": 1, "printed_folio": "156", "status": "extracted", "page_orientation": "upright", "source_page_sha256": "1" * 64, "warning_codes": []},
-            {"page_number": 2, "printed_folio": "157", "status": "extracted", "page_orientation": "upright", "source_page_sha256": "2" * 64, "warning_codes": []},
-            {"page_number": 3, "printed_folio": "158", "status": "extracted", "page_orientation": "upright", "source_page_sha256": "3" * 64, "warning_codes": []},
+            {
+                "page_number": 1,
+                "printed_folio": "156",
+                "status": "extracted",
+                "page_orientation": "upright",
+                "source_page_sha256": "1" * 64,
+                "warning_codes": [],
+            },
+            {
+                "page_number": 2,
+                "printed_folio": "157",
+                "status": "extracted",
+                "page_orientation": "upright",
+                "source_page_sha256": "2" * 64,
+                "warning_codes": [],
+            },
+            {
+                "page_number": 3,
+                "printed_folio": "158",
+                "status": "extracted",
+                "page_orientation": "upright",
+                "source_page_sha256": "3" * 64,
+                "warning_codes": [],
+            },
         ],
         "blocks": [
             _mk_block("p0001-b001", 1, 1, "heading", "CHAPTER I. ERYTHRÆAN TRADE IN KARŪR", heading_level=1),
@@ -488,7 +509,9 @@ def test_full_compile_formats_two_up_datasets_epub_webp_search_and_public_stagin
     corrupted_ed = tmp_path / "corrupted_ed"
     shutil.copytree(staged_ed, corrupted_ed)
     corrupt_ch = next((corrupted_ed / "web" / "chapters").glob("*.html"))
-    corrupt_ch.write_text(corrupt_ch.read_text(encoding="utf-8") + '<a href="#ref-does-not-exist">bad</a>', encoding="utf-8")
+    corrupt_ch.write_text(
+        corrupt_ch.read_text(encoding="utf-8") + '<a href="#ref-does-not-exist">bad</a>', encoding="utf-8"
+    )
     corrupt_csv = next((corrupted_ed / "datasets" / "tables").glob("*.csv"))
     corrupt_csv.write_text("a,b,c\n1,2\n", encoding="utf-8")
     bad_val = validate_compiled_edition(corrupted_ed, require_shelf_and_proofing=False)
@@ -499,7 +522,9 @@ def test_full_compile_formats_two_up_datasets_epub_webp_search_and_public_stagin
     orig_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     atomic_write_json(manifest_path, {**orig_manifest, "edition_tier": "blocked"})
     with pytest.raises(ValueError, match="blocked"):
-        stage_public_library_bundle("indian-economic-history", "audit-bench", tmp_path / "blocked_out", allow_blocked=False, paths=repo)
+        stage_public_library_bundle(
+            "indian-economic-history", "audit-bench", tmp_path / "blocked_out", allow_blocked=False, paths=repo
+        )
     atomic_write_json(manifest_path, orig_manifest)
 
 
@@ -508,7 +533,9 @@ def test_cost_ledger_jsonl_recovery_batch_streaming_and_gc_active_lock(tmp_path:
     ledger_json = tmp_path / "run_a" / "cost_ledger.json"
     l1 = CostLedger(ledger_json, ceiling_usd=5.0)
     res = l1.acquire_slot(0.02)
-    l1.release_and_record(res, stage="page_extract", provider="gemini", model="gemini-3.8-flash", cost_usd=0.0125, page_number=1)
+    l1.release_and_record(
+        res, stage="page_extract", provider="gemini", model="gemini-3.8-flash", cost_usd=0.0125, page_number=1
+    )
     # Simulate crash where snapshot JSON was stale/deleted but JSONL survived
     ledger_json.unlink(missing_ok=True)
     l2 = CostLedger(ledger_json, ceiling_usd=5.0)

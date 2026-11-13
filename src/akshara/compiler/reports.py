@@ -122,11 +122,7 @@ def _collect_verification_context(
     failed_pages = [int(p["page_number"]) for p in pages if p.get("status") == "fail_closed"]
     rotated_pages = sorted(
         set(run_summary.get("rotated_sideways_pages") or [])
-        | {
-            int(p["page_number"])
-            for p in pages
-            if str(p.get("page_orientation") or "upright") not in {"upright", ""}
-        }
+        | {int(p["page_number"]) for p in pages if str(p.get("page_orientation") or "upright") not in {"upright", ""}}
     )
 
     # Model attribution & rescue/retry pages
@@ -181,7 +177,9 @@ def _collect_verification_context(
     total_footnotes = 0
     for sec in sections:
         for nd in sec.get("nodes") or []:
-            if nd.get("kind") in {"paragraph", "blockquote"} and int(nd.get("end_page") or nd["page_number"]) > int(nd["page_number"]):
+            if nd.get("kind") in {"paragraph", "blockquote"} and int(nd.get("end_page") or nd["page_number"]) > int(
+                nd["page_number"]
+            ):
                 rejoined_paragraphs += 1
             elif nd.get("kind") == "table" and int(nd.get("end_page") or nd["start_page"]) > int(nd["start_page"]):
                 multipage_tables.append(
@@ -230,7 +228,9 @@ def _collect_verification_context(
                     {
                         "page_number": int(site.get("page_number") or 0),
                         "block_id": site.get("block_id"),
-                        "word_joined": f"{pair[0]}{pair[1]}" if site.get("verdict") == "join" else f"{pair[0]}-{pair[1]}",
+                        "word_joined": f"{pair[0]}{pair[1]}"
+                        if site.get("verdict") == "join"
+                        else f"{pair[0]}-{pair[1]}",
                         "verdict": site.get("verdict"),
                         "basis": basis,
                     }
@@ -426,7 +426,9 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
     rubric = ctx["rubric"]
     sha = envelope.get("source_pdf_sha256") or book.source_pdf_sha256 or "not recorded"
     src_name = Path(book.source_pdf).name if book.source_pdf else "archival scan PDF"
-    models_desc = ", ".join(f"`{m}` ({cnt} pp.)" for m, cnt in sorted(ctx["model_page_counts"].items())) or "recorded in BlockIR"
+    models_desc = (
+        ", ".join(f"`{m}` ({cnt} pp.)" for m, cnt in sorted(ctx["model_page_counts"].items())) or "recorded in BlockIR"
+    )
 
     by_cat = Counter(str(it.get("category") or it.get("code") or "review") for it in ctx["review_items"])
     human_labels = {
@@ -468,7 +470,9 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
     if book.imprint:
         md_out.append(f"- **Imprint**: {book.imprint}")
     if book.archive_id:
-        md_out.append(f"- **Internet Archive Scan**: [`{book.archive_id}`](https://archive.org/details/{book.archive_id})")
+        md_out.append(
+            f"- **Internet Archive Scan**: [`{book.archive_id}`](https://archive.org/details/{book.archive_id})"
+        )
     md_out.extend(
         [
             f"- **Source File**: `{src_name}`",
@@ -501,11 +505,17 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
     if not by_cat:
         md_out.append("- **Automated Validator Findings**: `0` open structural, arithmetic, or orthographic warnings.")
     else:
-        md_out.append("Rather than pretend machine transcription is infallible, here is what our validators still flag:")
+        md_out.append(
+            "Rather than pretend machine transcription is infallible, here is what our validators still flag:"
+        )
         md_out.append("")
         for cat, cnt in by_cat.most_common():
             affected_pages = sorted(
-                {int(it.get("page_number") or 1) for it in ctx["review_items"] if (it.get("category") or it.get("code")) == cat}
+                {
+                    int(it.get("page_number") or 1)
+                    for it in ctx["review_items"]
+                    if (it.get("category") or it.get("code")) == cat
+                }
             )
             desc = human_labels.get(cat, cat.replace("_", " "))
             md_out.append(
@@ -620,11 +630,9 @@ def _render_operator_edition_report_md(ctx: dict[str, Any]) -> str:
             f"- **Suppressed Non-Authorial / Scanner Residue Blocks (`{len(ctx['suppressed_blocks'])}` — verify no epigraph/dedication was caught)**:"
         )
         for sb in ctx["suppressed_blocks"][:12]:
-            lines.append(f"  - Leaf `{sb['page_number']}` `{sb['block_id']}` (`{sb['type']}`): *\"{sb['snippet']}\"*")
+            lines.append(f'  - Leaf `{sb["page_number"]}` `{sb["block_id"]}` (`{sb["type"]}`): *"{sb["snippet"]}"*')
     if ctx["unattested_wraps"]:
-        sample_wraps = ", ".join(
-            f"`{w['word_joined']}` (p.{w['page_number']})" for w in ctx["unattested_wraps"][:18]
-        )
+        sample_wraps = ", ".join(f"`{w['word_joined']}` (p.{w['page_number']})" for w in ctx["unattested_wraps"][:18])
         lines.append(
             f"- **Unattested Line-Wrap Hyphenation Decisions (`{len(ctx['unattested_wraps'])}` unique words out of `{ctx['wrap_site_count']}` total wraps)**: {sample_wraps}"
         )
@@ -664,7 +672,9 @@ def _render_proofing_briefing_md(ctx: dict[str, Any]) -> str:
         f"- **Human Leaf Sign-Off Progress**: **{ctx['readiness'].get('human_verified_page_count', 0)} / {len(ctx['extracted_pages'])}** leaves verified",
     ]
     if book.archive_id:
-        lines.append(f"- **Original Camera Scans**: [Internet Archive (`{book.archive_id}`)](https://archive.org/details/{book.archive_id})")
+        lines.append(
+            f"- **Original Camera Scans**: [Internet Archive (`{book.archive_id}`)](https://archive.org/details/{book.archive_id})"
+        )
 
     # Mission 1
     lines.extend(["", "---", "", "## Mission 1 — Statistical Ledgers & Numerical Checks", ""])
@@ -692,7 +702,9 @@ def _render_proofing_briefing_md(ctx: dict[str, Any]) -> str:
             loc = f"Leaf **{it['page_number']}**" + (f" (`{it['block_id']}`)" if it.get("block_id") else "")
             lines.append(f"- [ ] {loc}: {it['message']}")
         for a, b, sym in ctx["split_footnotes"][:15]:
-            lines.append(f"- [ ] Leaves **{a} -> {b}**: Confirm cross-page footnote `{sym or '(continued)'}` joins smoothly across the page turn.")
+            lines.append(
+                f"- [ ] Leaves **{a} -> {b}**: Confirm cross-page footnote `{sym or '(continued)'}` joins smoothly across the page turn."
+            )
 
     # Mission 3
     lines.extend(["", "---", "", "## Mission 3 — Faded Ink (`<unclear>`), Diacritics & Hyphenation", ""])
@@ -703,7 +715,7 @@ def _render_proofing_briefing_md(ctx: dict[str, Any]) -> str:
             lines.append(f"- [ ] Leaf **{it['page_number']}**: {it['message']}")
         for uc in ctx["unclear_contexts"][:20]:
             lines.append(
-                f"- [ ] Leaf **{uc['page_number']}** (`{uc['block_id']}`): Faded ink `<unclear>{uc['unclear_text']}</unclear>` in *\"…{uc['context']}…\"*"
+                f'- [ ] Leaf **{uc["page_number"]}** (`{uc["block_id"]}`): Faded ink `<unclear>{uc["unclear_text"]}</unclear>` in *"…{uc["context"]}…"*'
             )
         if ctx["unattested_wraps"]:
             wraps_s = ", ".join(f"`{w['word_joined']}` (leaf {w['page_number']})" for w in ctx["unattested_wraps"][:15])
@@ -717,7 +729,7 @@ def _render_proofing_briefing_md(ctx: dict[str, Any]) -> str:
             "",
             "## Mission 4 — Adopt a Chapter for Fresh-Eyes Sign-Off",
             "",
-            "Pick any short section below in the Proofing Studio, compare against the scan, and click **\"Page Matches Scan\"**:",
+            'Pick any short section below in the Proofing Studio, compare against the scan, and click **"Page Matches Scan"**:',
             "",
             "| Section | PDF Leaves | Leaves | Open Hotspots | Verified |",
             "| :--- | :---: | ---: | ---: | ---: |",

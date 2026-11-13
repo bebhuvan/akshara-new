@@ -30,7 +30,9 @@ def format_scorecard(card: dict) -> str:
             cells.append(f"{'-' if r is None else f'{r:.4f}':>12}")
         lines.append(f"{cls:24} {row['pages_scored']:>3}/{row['pages_in_exam']:<3} " + " ".join(cells))
     if card["pages_without_output"]:
-        lines.append(f"No stored output yet for {len(card['pages_without_output'])} page(s): {', '.join(card['pages_without_output'])}")
+        lines.append(
+            f"No stored output yet for {len(card['pages_without_output'])} page(s): {', '.join(card['pages_without_output'])}"
+        )
     return "\n".join(lines)
 
 

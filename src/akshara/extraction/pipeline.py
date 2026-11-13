@@ -306,8 +306,10 @@ def _run_extraction_pipeline_locked(
 
     system_prompt = load_prompt("page_extract_system")
     extract_prompt = load_prompt("page_extract")
-    cached_reused = len(target_pages) - len(extract_candidates) - sum(
-        1 for r in page_records.values() if r.get("status") == "blank_preflight"
+    cached_reused = (
+        len(target_pages)
+        - len(extract_candidates)
+        - sum(1 for r in page_records.values() if r.get("status") == "blank_preflight")
     )
     blank_count = sum(1 for r in page_records.values() if r.get("status") == "blank_preflight")
     logger.info(
@@ -371,7 +373,9 @@ def _run_extraction_pipeline_locked(
                 display_name=f"akshara-{book.book_id}",
             )
             if cache_name:
-                logger.info("Context Cache", f"active -> {cache_name} ({primary_provider.model})", cache_name=cache_name)
+                logger.info(
+                    "Context Cache", f"active -> {cache_name} ({primary_provider.model})", cache_name=cache_name
+                )
             elif primary_provider.last_cache_error:
                 logger.warn("Context Cache", f"skipped -> {primary_provider.last_cache_error}")
             if not cache_meta_path.is_file():
@@ -388,7 +392,9 @@ def _run_extraction_pipeline_locked(
 
     adjudications: list[dict[str, Any]] = []
     witness_diffs: list[dict[str, Any]] = []
-    batch_primary_mode = bool(use_batch and isinstance(primary_provider, GeminiProvider) and len(extract_candidates) >= 2)
+    batch_primary_mode = bool(
+        use_batch and isinstance(primary_provider, GeminiProvider) and len(extract_candidates) >= 2
+    )
     batch_primary_completed = not batch_primary_mode
     try:
         if batch_primary_mode:
@@ -696,9 +702,7 @@ def _build_page_request(
     )
 
 
-_CLEAN_ALPHA_WORD_RE = re.compile(
-    r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0600-\u06FF\u0900-\u0DFF]{3,}"
-)
+_CLEAN_ALPHA_WORD_RE = re.compile(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0600-\u06FF\u0900-\u0DFF]{3,}")
 _REPETITION_LOOP_RE = re.compile(r"([^\s.…_─—\-][^.…_─—\n]{23,}?)\1{5,}")
 
 
@@ -1253,8 +1257,7 @@ def _compute_witness_numeric_diffs(
                 close = [
                     w
                     for w in wit_nums
-                    if len(w) == len(norm_num)
-                    and sum(1 for a, b in zip(w, norm_num) if a != b) == 1
+                    if len(w) == len(norm_num) and sum(1 for a, b in zip(w, norm_num) if a != b) == 1
                 ]
                 if close:
                     findings.append(
@@ -1324,9 +1327,13 @@ def _rescue_failed_page(
             ledger.release_without_spend(reserved)
 
     # Step A2: Fast same-key secondary Gemini fallback (e.g. `gemini-3.6-flash` at $0.50/$3.00, `thinking_level=minimal`)
-    if secondary_fallback is not None and getattr(secondary_fallback, "model", None) != getattr(primary_provider, "model", None):
+    if secondary_fallback is not None and getattr(secondary_fallback, "model", None) != getattr(
+        primary_provider, "model", None
+    ):
         reserved = ledger.acquire_slot()
-        sec_prompt = load_prompt("recitation_retry") if err.kind == ProviderErrorKind.RECITATION else load_prompt("page_extract")
+        sec_prompt = (
+            load_prompt("recitation_retry") if err.kind == ProviderErrorKind.RECITATION else load_prompt("page_extract")
+        )
         sec_req = ProviderRequest(
             prompt=sec_prompt,
             schema_name="page_extract_wire",
@@ -1350,9 +1357,8 @@ def _rescue_failed_page(
                 cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                 page_number=pnum,
             )
-            if (
-                _veto_corrupted_wire_page(sec_res.data, pf) is None
-                and not should_veto_rescue_diacritic_loss(baseline_text, _wire_plain_text(sec_res.data))
+            if _veto_corrupted_wire_page(sec_res.data, pf) is None and not should_veto_rescue_diacritic_loss(
+                baseline_text, _wire_plain_text(sec_res.data)
             ):
                 atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": sec_res.data, "provenance": prov})
                 p_rec, p_blocks = normalize_wire_page(
@@ -1403,9 +1409,8 @@ def _rescue_failed_page(
             cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
             page_number=pnum,
         )
-        if (
-            _veto_corrupted_wire_page(fb_res.data, pf) is None
-            and not should_veto_rescue_diacritic_loss(baseline_text, _wire_plain_text(fb_res.data))
+        if _veto_corrupted_wire_page(fb_res.data, pf) is None and not should_veto_rescue_diacritic_loss(
+            baseline_text, _wire_plain_text(fb_res.data)
         ):
             atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": fb_res.data, "provenance": prov})
             p_rec, p_blocks = normalize_wire_page(
@@ -1537,8 +1542,7 @@ def _rescue_recitation_split_bands(
                 raw_entry["table_role"] = nb["table_role"]
             if nb.get("cells") is not None:
                 raw_entry["cells"] = [
-                    {"text": c["text"], "colspan": c["colspan"], "rowspan": c["rowspan"]}
-                    for c in nb["cells"]
+                    {"text": c["text"], "colspan": c["colspan"], "rowspan": c["rowspan"]} for c in nb["cells"]
                 ]
             if label == "top":
                 top_blocks.append(raw_entry)
@@ -1648,7 +1652,9 @@ def _run_blind_totals_strip_checks(
                 strip_blocks = res.data.get("blocks") or []
                 if strip_blocks and strip_blocks[0].get("cells"):
                     blind_cells = [str(c.get("text") or "").strip() for c in strip_blocks[0]["cells"]]
-                    full_cells = [str(c.get("plain_text") or c.get("text") or "").strip() for c in (blk.get("cells") or [])]
+                    full_cells = [
+                        str(c.get("plain_text") or c.get("text") or "").strip() for c in (blk.get("cells") or [])
+                    ]
                     if blind_cells and full_cells and totals_cells_materially_disagree(full_cells, blind_cells):
                         findings.append(
                             {
@@ -1873,7 +1879,9 @@ def _boundary_needs_vlm_arbiter(left_blocks: list[dict[str, Any]], right_blocks:
     """Invoke VLM arbiter only when split footnotes, cross-page tables, margin notes, or ambiguous prose joins exist."""
     if any(b["type"] == "footnote" and b.get("continues_to_next") for b in left_blocks):
         return True
-    if any(b["type"] == "footnote" and (b.get("continues_from_prev") or b.get("note_label") is None) for b in right_blocks):
+    if any(
+        b["type"] == "footnote" and (b.get("continues_from_prev") or b.get("note_label") is None) for b in right_blocks
+    ):
         return True
     if any(b["type"] == "margin_note" for b in left_blocks):
         return True
@@ -1890,7 +1898,9 @@ def _boundary_needs_vlm_arbiter(left_blocks: list[dict[str, Any]], right_blocks:
     return False
 
 
-def _deterministic_boundary_decision(left_blocks: list[dict[str, Any]], right_blocks: list[dict[str, Any]]) -> dict[str, Any]:
+def _deterministic_boundary_decision(
+    left_blocks: list[dict[str, Any]], right_blocks: list[dict[str, Any]]
+) -> dict[str, Any]:
     left_prose = [b for b in left_blocks if b["type"] in {"body", "blockquote"}]
     right_prose = [b for b in right_blocks if b["type"] in {"body", "blockquote"}]
     verdict = "not_applicable"

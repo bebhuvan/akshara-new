@@ -66,8 +66,7 @@ def split_note_label_markers(note_label: str | None) -> tuple[str, ...]:
     if "," in raw:
         parts = [p.strip().strip("()[]").rstrip(".") for p in raw.split(",") if p.strip()]
         if len(parts) >= 2 and all(
-            p in _TYPO_FN_SYMBOLS or (p.isdigit() and len(p) <= 3) or (len(p) == 1 and p.isalpha())
-            for p in parts
+            p in _TYPO_FN_SYMBOLS or (p.isdigit() and len(p) <= 3) or (len(p) == 1 and p.isalpha()) for p in parts
         ):
             return tuple(dict.fromkeys(parts))
     cleaned = raw.strip("()[]").rstrip(".")
@@ -120,8 +119,15 @@ def roman_to_int(text: str) -> int | None:
 
 def int_to_roman(num: int, *, upper: bool = False) -> str:
     pairs = [
-        (100, "c"), (90, "xc"), (50, "l"), (40, "xl"),
-        (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"),
+        (100, "c"),
+        (90, "xc"),
+        (50, "l"),
+        (40, "xl"),
+        (10, "x"),
+        (9, "ix"),
+        (5, "v"),
+        (4, "iv"),
+        (1, "i"),
     ]
     out: list[str] = []
     rem = max(1, num)
@@ -226,14 +232,18 @@ def solve_monotonic_folios(pages: list[dict[str, Any]]) -> dict[int, str]:
             off = pnum - arabic_obs[pnum]
             # Verify not a 1-page outlier vs immediate left & right neighbors
             neighbors = [arabic_obs[np] for np in (pnum - 2, pnum - 1, pnum + 1, pnum + 2) if np in arabic_obs]
-            if not neighbors or any((np - arabic_obs[np]) == off for np in (pnum - 2, pnum - 1, pnum + 1, pnum + 2) if np in arabic_obs):
+            if not neighbors or any(
+                (np - arabic_obs[np]) == off for np in (pnum - 2, pnum - 1, pnum + 1, pnum + 2) if np in arabic_obs
+            ):
                 solved[pnum] = str(arabic_obs[pnum])
                 continue
 
         # 2. Interpolate Arabic body region
         if first_arabic_page is not None and pnum >= first_arabic_page and sorted_arabic:
             # Pick nearest observed Arabic page's offset (preferring preceding page within same gathering)
-            nearest_p, nearest_f = min(sorted_arabic, key=lambda item: (abs(item[0] - pnum), 0 if item[0] <= pnum else 1))
+            nearest_p, nearest_f = min(
+                sorted_arabic, key=lambda item: (abs(item[0] - pnum), 0 if item[0] <= pnum else 1)
+            )
             inferred = pnum - (nearest_p - nearest_f)
             if inferred >= 1:
                 solved[pnum] = str(inferred)
@@ -341,7 +351,11 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
                     if parsed is not None:
                         label_t, maj_t, mid_t, mnr_t, is_tot = parsed
                         new_cells = [_mk_cell(label_t), _mk_cell(maj_t), _mk_cell(mid_t), _mk_cell(mnr_t)]
-                        role = "total" if (is_tot or (offset == len(run) - 1 and not label_t.strip())) else (b.get("table_role") or "data")
+                        role = (
+                            "total"
+                            if (is_tot or (offset == len(run) - 1 and not label_t.strip()))
+                            else (b.get("table_role") or "data")
+                        )
                         if role == "total" and not new_cells[0]["plain_text"]:
                             new_cells[0] = _mk_cell("Total")
                         joined_t = " | ".join(c["text"] for c in new_cells)
@@ -452,9 +466,7 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
     return _upgrade_page_footnote_apparatus(out)
 
 
-_SIDE_BY_SIDE_FN_SPLIT_RE = re.compile(
-    r"(?:\n|\s{2,})(?=<sup>\s*\(?(\d+)\)?\s*</sup>\s+[A-Z“\"'(\[])"
-)
+_SIDE_BY_SIDE_FN_SPLIT_RE = re.compile(r"(?:\n|\s{2,})(?=<sup>\s*\(?(\d+)\)?\s*</sup>\s+[A-Z“\"'(\[])")
 
 
 def _split_side_by_side_footnotes(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -609,9 +621,7 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
     return upgraded
 
 
-_PAREN_ALPHA_CELL_CALLOUT_RE = re.compile(
-    r"\(\s*(?:<(?:i|em)>)?([a-z])(?:</(?:i|em)>)?\s*\)"
-)
+_PAREN_ALPHA_CELL_CALLOUT_RE = re.compile(r"\(\s*(?:<(?:i|em)>)?([a-z])(?:</(?:i|em)>)?\s*\)")
 
 
 def _wrap_paren_alpha_notes_in_tagged(tagged: str, alpha_notes: set[str]) -> tuple[str, int]:
@@ -776,9 +786,13 @@ def normalize_wire_page(
         raw_text = strip_scanline_markers(nfc_text(str(raw.get("text") or "")))
         canonical_tagged, plain_text, spans = parse_tagged_text(raw_text)
 
-        if btype in {"illustration", "illustration_marker", "caption", "body", "imprint"} and is_library_or_scanner_residue(
-            plain_text, page_number, page_count
-        ):
+        if btype in {
+            "illustration",
+            "illustration_marker",
+            "caption",
+            "body",
+            "imprint",
+        } and is_library_or_scanner_residue(plain_text, page_number, page_count):
             btype = "scanner_residue"
         elif btype == "illustration_marker":
             btype = "illustration"
@@ -915,9 +929,7 @@ def _detect_yx_swapped_wire_bboxes(raw_blocks: list[dict[str, Any]]) -> bool:
 
 def _normalize_bbox(raw_bbox: Any, raw_box_2d: Any = None) -> list[int]:
     """Normalize `[x0, y0, x1, y1]` `bbox` or Gemini native `[ymin, xmin, ymax, xmax]` `box_2d` into `[x0, y0, x1, y1]`."""
-    if isinstance(raw_box_2d, list) and len(raw_box_2d) == 4 and (
-        raw_bbox is None or raw_bbox == [0, 0, 1000, 1000]
-    ):
+    if isinstance(raw_box_2d, list) and len(raw_box_2d) == 4 and (raw_bbox is None or raw_bbox == [0, 0, 1000, 1000]):
         y0, x0, y1, x1 = [max(0, min(1000, int(v))) for v in raw_box_2d]
         return [min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)]
     if isinstance(raw_bbox, list) and len(raw_bbox) == 4:
@@ -954,7 +966,11 @@ def _normalize_cells(raw_cells: Any, fallback_tagged_text: str, btype: str) -> l
         return out
 
     # Fallback for pipe-separated rows (e.g. legacy run imports)
-    parts = [seg.strip() for seg in fallback_tagged_text.split("|")] if "|" in fallback_tagged_text else [fallback_tagged_text.strip()]
+    parts = (
+        [seg.strip() for seg in fallback_tagged_text.split("|")]
+        if "|" in fallback_tagged_text
+        else [fallback_tagged_text.strip()]
+    )
     result: list[dict[str, Any]] = []
     for seg in parts:
         ctagged, cplain, _ = parse_tagged_text(seg)

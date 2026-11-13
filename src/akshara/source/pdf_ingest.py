@@ -200,11 +200,7 @@ def inspect_and_render_page(
 
     clean_witness_chars = len("".join(ch for ch in witness_text if not ch.isspace()))
     # Tissue guards & flyleaf blanks have minuscule global ink and no dense local text block
-    is_blank = (
-        global_ink <= BLANK_GLOBAL_INK_MAX
-        and max_tile_ink <= BLANK_LOCAL_TILE_MAX
-        and clean_witness_chars < 12
-    )
+    is_blank = global_ink <= BLANK_GLOBAL_INK_MAX and max_tile_ink <= BLANK_LOCAL_TILE_MAX and clean_witness_chars < 12
     return PagePreflight(
         page_number=page_number,
         width_pt=width_pt,
@@ -373,11 +369,7 @@ def preflight_page(doc: Any, page_number: int, *, dpi: int = 110) -> PagePreflig
     global_ink, max_tile_ink = measure_ink_density(img)
     likely_sideways = _detect_sideways_hint(img, witness_text, global_ink=global_ink)
     clean_witness_chars = len("".join(ch for ch in witness_text if not ch.isspace()))
-    is_blank = (
-        global_ink <= BLANK_GLOBAL_INK_MAX
-        and max_tile_ink <= BLANK_LOCAL_TILE_MAX
-        and clean_witness_chars < 12
-    )
+    is_blank = global_ink <= BLANK_GLOBAL_INK_MAX and max_tile_ink <= BLANK_LOCAL_TILE_MAX and clean_witness_chars < 12
     return PagePreflight(
         page_number=page_number,
         width_pt=float(page.rect.width),

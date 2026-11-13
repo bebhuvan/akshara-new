@@ -82,7 +82,9 @@ def test_run_logger_and_run_summary_emitted_during_extraction(tmp_path: Path):
     assert "Stage 2/5 Primary" in log_text
     assert "Stage 5/5 Complete" in log_text
 
-    events = [json.loads(line) for line in (run_dir / "events.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    events = [
+        json.loads(line) for line in (run_dir / "events.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()
+    ]
     stages = {e["stage"] for e in events}
     assert "Run Start" in stages and "Stage 5/5 Complete" in stages
     assert any(e.get("event") == "page_complete" for e in events)
@@ -311,7 +313,9 @@ def test_reports_verification_context_experiment_isolation_and_missions_dialog(t
     assert '"missions"' in proof_js
 
     # Verify stage_public_library_bundle stages EDITORIAL_NOTE.md & PROOFING_BRIEFING.md
-    staged = stage_public_library_bundle("indian-economic-history", "dutt-verify", tmp_path / "public_stage", paths=repo)
+    staged = stage_public_library_bundle(
+        "indian-economic-history", "dutt-verify", tmp_path / "public_stage", paths=repo
+    )
     assert (Path(staged["git_tree_dir"]) / "EDITORIAL_NOTE.md").is_file()
     assert (Path(staged["git_tree_dir"]) / "PROOFING_BRIEFING.md").is_file()
 
@@ -323,7 +327,9 @@ def test_reports_verification_context_experiment_isolation_and_missions_dialog(t
     assert part_manifest["is_preview"] is True
     # Copy preview manifest onto canonical edition_dir to prove stage_public_library_bundle refuses it
     ed_dir = repo.edition_dir("indian-economic-history", "dutt-verify")
-    disk_preview = json.loads((Path(part_manifest["edition_root"]) / "edition_manifest.json").read_text(encoding="utf-8"))
+    disk_preview = json.loads(
+        (Path(part_manifest["edition_root"]) / "edition_manifest.json").read_text(encoding="utf-8")
+    )
     atomic_write_json(ed_dir / "edition_manifest.json", disk_preview)
     with pytest.raises(ValueError, match="preview|partial"):
         stage_public_library_bundle("indian-economic-history", "dutt-verify", tmp_path / "bad_stage", paths=repo)
@@ -331,20 +337,23 @@ def test_reports_verification_context_experiment_isolation_and_missions_dialog(t
 
 def test_catalog_status_stale_edits_gc_safety_doctor_and_cli_commands(tmp_path: Path):
     repo = _setup_mini_repo(tmp_path)
-    assert cli_main(
-        [
-            "--root",
-            str(repo.root),
-            "init-book",
-            "naoroji-gc",
-            "--title",
-            "Poverty in India",
-            "--author",
-            "Dadabhai Naoroji",
-            "--year",
-            "1901",
-        ]
-    ) == 0
+    assert (
+        cli_main(
+            [
+                "--root",
+                str(repo.root),
+                "init-book",
+                "naoroji-gc",
+                "--title",
+                "Poverty in India",
+                "--author",
+                "Dadabhai Naoroji",
+                "--year",
+                "1901",
+            ]
+        )
+        == 0
+    )
 
     # Seed canonical run with heavy regenerable PNG renders + JSON evidence + 2 experiments
     can_dir = repo.run_dir("naoroji-gc", "full-g38", kind="canonical")
@@ -403,7 +412,9 @@ def test_catalog_status_stale_edits_gc_safety_doctor_and_cli_commands(tmp_path: 
     time.sleep(0.05)
     corr_dir = repo.book_dir("naoroji-gc") / "corrections"
     corr_dir.mkdir(parents=True, exist_ok=True)
-    atomic_write_json(corr_dir / "patch1.json", {"version": "correction-v2", "book_id": "naoroji-gc", "corrections": []})
+    atomic_write_json(
+        corr_dir / "patch1.json", {"version": "correction-v2", "book_id": "naoroji-gc", "corrections": []}
+    )
 
     status_summary = build_catalog_status(paths=repo, write_markdown=True)
     assert status_summary["books"][0]["has_uncompiled_edits"] is True
@@ -419,9 +430,7 @@ def test_catalog_status_stale_edits_gc_safety_doctor_and_cli_commands(tmp_path: 
     assert exp1.is_dir()
 
     # Now apply GC via CLI (`akshara gc --apply --prune-experiments --keep-experiments 1`)
-    assert cli_main(
-        ["--root", str(repo.root), "gc", "--apply", "--prune-experiments", "--keep-experiments", "1"]
-    ) == 0
+    assert cli_main(["--root", str(repo.root), "gc", "--apply", "--prune-experiments", "--keep-experiments", "1"]) == 0
     # Regenerable PNG renders, preview builds, and older experiment `exp-old` deleted:
     assert not (can_dir / "evidence" / "renders").exists()
     assert not (repo.previews_dir / "naoroji-gc").exists()

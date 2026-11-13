@@ -77,7 +77,12 @@ def test_bulk_stamp_claiming_human_without_attestation_counts_for_nothing():
 
 
 def test_human_looking_names_never_make_a_record_human():
-    rec = {"status": "verified", "signoff_method": "machine_reread", "reviewer": "Ananya Sharma", "p1_reviewer": "Rahul"}
+    rec = {
+        "status": "verified",
+        "signoff_method": "machine_reread",
+        "reviewer": "Ananya Sharma",
+        "p1_reviewer": "Rahul",
+    }
     assert is_human_verified_record(rec) is False
 
 
@@ -272,14 +277,18 @@ def test_machine_reread_clears_only_the_confirmed_block():
     assert "orthographic_diacritic_drift" in _cats(run_all_validators(_drift_env(), proof_ledger=stamp))
 
 
-@pytest.mark.parametrize("ledger_path", sorted(REPO_ROOT.glob("books/*/proof_ledger.json")), ids=lambda p: p.parent.name)
+@pytest.mark.parametrize(
+    "ledger_path", sorted(REPO_ROOT.glob("books/*/proof_ledger.json")), ids=lambda p: p.parent.name
+)
 def test_committed_ledgers_are_honest(ledger_path: Path):
     """Every committed ledger loads, and every claim is backed by its own kind of evidence."""
     data = json.loads(ledger_path.read_text(encoding="utf-8"))
     validate_data("correction_and_proof", data)
     proposals_dir = ledger_path.parent / "proposals"
     proposal_shas = (
-        {hashlib.sha256(p.read_bytes()).hexdigest() for p in proposals_dir.glob("*.json")} if proposals_dir.is_dir() else set()
+        {hashlib.sha256(p.read_bytes()).hexdigest() for p in proposals_dir.glob("*.json")}
+        if proposals_dir.is_dir()
+        else set()
     )
     for pn, rec in data["pages"].items():
         assert not ledger_record_problems(rec), (pn, ledger_record_problems(rec))

@@ -54,7 +54,7 @@ _ARCHIVAL_SAFETY_CATEGORIES: tuple[str, ...] = (
 )
 
 MAX_FILES_API_BYTES = 2 * 1024 * 1024 * 1024  # 2 GB Gemini Files API limit
-INLINE_BATCH_MAX_BYTES = 16 * 1024 * 1024     # Switch to JSONL Files API above 16 MB
+INLINE_BATCH_MAX_BYTES = 16 * 1024 * 1024  # Switch to JSONL Files API above 16 MB
 
 _MEDIA_RES_ALIASES: dict[str, str] = {
     "ultra_high": "MEDIA_RESOLUTION_ULTRA_HIGH",
@@ -204,8 +204,16 @@ class GeminiProvider:
             except genai_errors.APIError as exc:
                 err = _error_from_api_exception(exc)
                 last_err = err
-                if err.kind in {ProviderErrorKind.RATE_LIMITED, ProviderErrorKind.PROVIDER_UNAVAILABLE, ProviderErrorKind.TIMEOUT} and attempt < self.max_retries:
-                    sleep_s = self.base_backoff_s * (2 ** attempt) + random.uniform(0.05, 0.6)
+                if (
+                    err.kind
+                    in {
+                        ProviderErrorKind.RATE_LIMITED,
+                        ProviderErrorKind.PROVIDER_UNAVAILABLE,
+                        ProviderErrorKind.TIMEOUT,
+                    }
+                    and attempt < self.max_retries
+                ):
+                    sleep_s = self.base_backoff_s * (2**attempt) + random.uniform(0.05, 0.6)
                     time.sleep(sleep_s)
                     continue
                 break
@@ -213,7 +221,7 @@ class GeminiProvider:
                 err = ProviderError(_exception_kind(exc), _safe_message(exc))
                 last_err = err
                 if err.kind == ProviderErrorKind.TIMEOUT and attempt < self.max_retries:
-                    time.sleep(self.base_backoff_s * (2 ** attempt))
+                    time.sleep(self.base_backoff_s * (2**attempt))
                     continue
                 break
 
@@ -221,7 +229,8 @@ class GeminiProvider:
         if (
             requested_tier == "flex"
             and last_err is not None
-            and last_err.kind in {ProviderErrorKind.RATE_LIMITED, ProviderErrorKind.PROVIDER_UNAVAILABLE, ProviderErrorKind.TIMEOUT}
+            and last_err.kind
+            in {ProviderErrorKind.RATE_LIMITED, ProviderErrorKind.PROVIDER_UNAVAILABLE, ProviderErrorKind.TIMEOUT}
         ):
             std_cfg_dict = dict(config_dict)
             std_cfg_dict.pop("service_tier", None)
@@ -362,9 +371,7 @@ class GeminiProvider:
         if item.request.settings.get("cached_content") and gemini_supports_explicit_cache(self.model):
             req_body["cached_content"] = item.request.settings["cached_content"]
         elif item.request.settings.get("system_instruction"):
-            req_body["system_instruction"] = {
-                "parts": [{"text": str(item.request.settings["system_instruction"])}]
-            }
+            req_body["system_instruction"] = {"parts": [{"text": str(item.request.settings["system_instruction"])}]}
         return {"key": item.key, "request": req_body}
 
     def submit_batch_jobs(
@@ -427,9 +434,7 @@ class GeminiProvider:
                 cur_handle.close()
 
         prior_by_idx: dict[int, dict[str, Any]] = {
-            int(s["shard_index"]): dict(s)
-            for s in (existing_shards or [])
-            if s.get("job_name") and "shard_index" in s
+            int(s["shard_index"]): dict(s) for s in (existing_shards or []) if s.get("job_name") and "shard_index" in s
         }
 
         submitted: list[dict[str, Any]] = []
@@ -576,7 +581,7 @@ class GeminiProvider:
                     if code in {401, 403, 404}:
                         break
                     if poll_try < 4:
-                        time.sleep(min(30.0, self.base_backoff_s * (2 ** poll_try) + random.uniform(0.1, 0.8)))
+                        time.sleep(min(30.0, self.base_backoff_s * (2**poll_try) + random.uniform(0.1, 0.8)))
             if job is None:
                 return {
                     key: ProviderError(
@@ -594,7 +599,9 @@ class GeminiProvider:
                 src_file = src_ref if isinstance(src_ref, str) and src_ref.startswith("files/") else uploaded_file_name
                 _cleanup_remote_files(src_file)
                 return {
-                    key: ProviderError(ProviderErrorKind.PROVIDER_UNAVAILABLE, f"Batch job {job_name} ended in {state_name}")
+                    key: ProviderError(
+                        ProviderErrorKind.PROVIDER_UNAVAILABLE, f"Batch job {job_name} ended in {state_name}"
+                    )
                     for key in items_by_key
                 }
             if (time.time() - started) > timeout_s:
@@ -619,7 +626,7 @@ class GeminiProvider:
                     except Exception:
                         if dl_try == 3:
                             raise
-                        time.sleep(self.base_backoff_s * (2 ** dl_try))
+                        time.sleep(self.base_backoff_s * (2**dl_try))
                 lines_text = raw_bytes.decode("utf-8") if isinstance(raw_bytes, bytes) else str(raw_bytes)
                 for line in lines_text.splitlines():
                     if not line.strip():
@@ -730,7 +737,9 @@ class GeminiProvider:
                 types.SafetySetting(category=cat, threshold="BLOCK_NONE") for cat in _ARCHIVAL_SAFETY_CATEGORIES
             ]
         if request.settings.get("timeout_ms"):
-            cfg["http_options"] = types.HttpOptions(**build_http_options(self.api_version, request.settings["timeout_ms"]))
+            cfg["http_options"] = types.HttpOptions(
+                **build_http_options(self.api_version, request.settings["timeout_ms"])
+            )
         return cfg
 
     def _parse_sdk_response(
@@ -742,7 +751,11 @@ class GeminiProvider:
         is_batch: bool,
         service_tier: str | None = None,
     ) -> ProviderResult:
-        raw = response.model_dump(mode="json") if hasattr(response, "model_dump") else {"text": getattr(response, "text", "")}
+        raw = (
+            response.model_dump(mode="json")
+            if hasattr(response, "model_dump")
+            else {"text": getattr(response, "text", "")}
+        )
         return self._parse_raw_dict_response(
             request,
             raw,

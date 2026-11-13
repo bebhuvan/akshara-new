@@ -17,7 +17,7 @@ _TYPOGRAPHIC_LIGATURE_MAP = str.maketrans(
         "\ufb02": "fl",
         "\ufb03": "ffi",
         "\ufb04": "ffl",
-        "\ufb05": "\u017ft",  #ﬅ -> ſt (preserves archival long-s while decomposing presentation glyph)
+        "\ufb05": "\u017ft",  # ﬅ -> ſt (preserves archival long-s while decomposing presentation glyph)
         "\ufb06": "st",
     }
 )

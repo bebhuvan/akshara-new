@@ -24,9 +24,7 @@ class RunLogger:
         self.started_monotonic = time.monotonic()
         self.started_at_iso = datetime.now(timezone.utc).isoformat()
         if quiet is None:
-            self.quiet = bool(
-                os.environ.get("AKSHARA_QUIET") == "1" or os.environ.get("PYTEST_CURRENT_TEST")
-            )
+            self.quiet = bool(os.environ.get("AKSHARA_QUIET") == "1" or os.environ.get("PYTEST_CURRENT_TEST"))
         else:
             self.quiet = bool(quiet)
 
@@ -51,7 +49,7 @@ class RunLogger:
         duration_s: float | None = None,
         note: str = "",
     ) -> None:
-        pct = (done * 100.0 / max(1, total))
+        pct = done * 100.0 / max(1, total)
         parts = [f"[{done:>3d}/{total:<3d} {pct:5.1f}%] p.{page_number:04d} {status} ({model}"]
         if duration_s is not None:
             parts.append(f", {duration_s:.1f}s")

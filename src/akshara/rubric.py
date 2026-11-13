@@ -59,9 +59,12 @@ def profile_pdf_and_select_canary(
 
         # Sample ink preflight lightly on up to 60 evenly spaced pages for speed on 600-page tomes,
         # while inspecting fast metadata/text/drawings on every page.
-        ink_sample_set = set(
-            range(1, total_pages + 1, max(1, total_pages // 60))
-        ) | {1, 2, max(1, total_pages - 1), total_pages}
+        ink_sample_set = set(range(1, total_pages + 1, max(1, total_pages // 60))) | {
+            1,
+            2,
+            max(1, total_pages - 1),
+            total_pages,
+        }
 
         for idx in range(total_pages):
             pnum = idx + 1
@@ -97,7 +100,10 @@ def profile_pdf_and_select_canary(
                     chapter_pages.append(pnum)
                 if pnum >= max(1, int(total_pages * 0.8)) and INDEX_CUE_RE.search(txt):
                     index_pages.append(pnum)
-                if re.search(r"\b(?:plate|fig\.|illustration|map\s+of)\b", txt, re.IGNORECASE) and len(txt.strip()) <= 260:
+                if (
+                    re.search(r"\b(?:plate|fig\.|illustration|map\s+of)\b", txt, re.IGNORECASE)
+                    and len(txt.strip()) <= 260
+                ):
                     plate_candidate_pages.append(pnum)
 
             if pnum in ink_sample_set:
@@ -111,7 +117,12 @@ def profile_pdf_and_select_canary(
                 pf = preflight_page(doc, pnum)
                 if pf.is_blank_or_tissue:
                     blank_pages.append(pnum)
-                elif pf.witness_char_count < 90 and pf.global_ink_ratio >= 0.06 and pnum > 4 and pnum not in plate_candidate_pages:
+                elif (
+                    pf.witness_char_count < 90
+                    and pf.global_ink_ratio >= 0.06
+                    and pnum > 4
+                    and pnum not in plate_candidate_pages
+                ):
                     plate_candidate_pages.append(pnum)
     finally:
         doc.close()
@@ -282,6 +293,7 @@ def _select_stratified_canary(
 
 # --- Gate 3: 100-Point Quantitative Edition Quality Scorer ---
 
+
 def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
     """Compute the objective 0–100 Edition Quality Score across the 4 scholarly pillars
     defined in `docs/DIGITIZATION_RUBRIC.md`.
@@ -340,7 +352,9 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
     p3 = 25.0
     p3_deductions: list[str] = []
     if tables_idx:
-        blind_conflicts = by_code.get("table_blind_total_disagreement", 0) + by_code.get("table_blind_strip_conflict", 0)
+        blind_conflicts = by_code.get("table_blind_total_disagreement", 0) + by_code.get(
+            "table_blind_strip_conflict", 0
+        )
         tot_mismatch = by_code.get("table_total_mismatch", 0)
         ocr_digits = by_code.get("table_suspect_ocr_digit", 0)
         ragged = by_code.get("table_ragged_columns", 0)

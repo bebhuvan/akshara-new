@@ -89,17 +89,13 @@ def render_web_edition(
         atomic_write_text(hugo_dir / f"{sec['slug']}.md", hugo_md)
 
     book_id = str(ast_doc["book_id"])
-    resolved_has_pdf = (
-        has_pdf if has_pdf is not None else (out.parent / "print" / f"{book_id}.pdf").is_file()
-    )
+    resolved_has_pdf = has_pdf if has_pdf is not None else (out.parent / "print" / f"{book_id}.pdf").is_file()
     resolved_has_datasets = (
         has_datasets
         if has_datasets is not None
         else (bool(ast_doc.get("tables_index")) or (out.parent / "datasets" / "datapackage.json").is_file())
     )
-    resolved_has_tei = (
-        has_tei if has_tei is not None else (out.parent / "tei" / f"{book_id}.tei.xml").is_file()
-    )
+    resolved_has_tei = has_tei if has_tei is not None else (out.parent / "tei" / f"{book_id}.tei.xml").is_file()
     index_html = _render_book_landing_html(
         ast_doc,
         proof_base_url=proof_base_url,
@@ -305,7 +301,9 @@ def _resolve_note_links_html(
     def _sub_folio(m: re.Match[str]) -> str:
         pnum = int(m.group(1))
         folio_txt = html.escape(html.unescape(m.group(2)))
-        primary_scan, fallback_scan = _scan_urls_for_page(pnum, archive_id=archive_id, scans_rel_prefix=scans_rel_prefix)
+        primary_scan, fallback_scan = _scan_urls_for_page(
+            pnum, archive_id=archive_id, scans_rel_prefix=scans_rel_prefix
+        )
         id_attr = ""
         if seen_page_ids is None or pnum not in seen_page_ids:
             if seen_page_ids is not None:
@@ -355,7 +353,7 @@ def _render_book_landing_html(
             f'<span class="toc-kind">{html.escape(sec["kind"])}</span>'
             f'<a class="toc-link" href="chapters/{html.escape(sec["slug"])}.html">{html.escape(sec["title"])}</a>'
             f'<span class="toc-folio">{html.escape(fol_disp)}</span>'
-            f'</li>'
+            f"</li>"
         )
     tables_stat = ""
     if ast_doc.get("tables_index"):
@@ -386,9 +384,7 @@ def _render_book_landing_html(
     download_items.append((pdf_href, pdf_label, pdf_meta))
     download_items.append((f"../markdown/{book_id}.md", "Scholarly Markdown", "Plain Text + Footnotes + GFM Tables"))
     if has_tei:
-        download_items.append(
-            (f"../tei/{book_id}.tei.xml", "TEI P5 XML", "Archival Scholarly XML · Pandoc/DOCX Ready")
-        )
+        download_items.append((f"../tei/{book_id}.tei.xml", "TEI P5 XML", "Archival Scholarly XML · Pandoc/DOCX Ready"))
     if has_datasets:
         download_items.append(
             ("../datasets/datapackage.json", "Economic Datasets (CSV · JSON)", "Diplomatic Matrix + Tidy Series")
@@ -400,23 +396,23 @@ def _render_book_landing_html(
         f'<a class="shelf-item" href="{href}">'
         f'<span class="shelf-format">{html.escape(fmt)}</span>'
         f'<span class="shelf-desc">{html.escape(desc)}</span>'
-        f'</a>'
+        f"</a>"
         for href, fmt, desc in download_items
     )
 
     return f"""<!DOCTYPE html>
-<html lang="{html.escape(meta.get('language') or 'en')}">
+<html lang="{html.escape(meta.get("language") or "en")}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(meta['title'])} — Akshara</title>
+  <title>{html.escape(meta["title"])} — Akshara</title>
   <link rel="stylesheet" href="editorial.css">
 </head>
 <body class="editorial-shell" data-search-index="search_index.json" data-chapters-prefix="chapters/">
   <header class="masthead">
-    <div class="masthead-brand"><a href="../../../index.html">AKSHARA</a> · <a href="../../index.html">{html.escape(str(meta.get('collection_title') or '').upper())}</a></div>
+    <div class="masthead-brand"><a href="../../../index.html">AKSHARA</a> · <a href="../../index.html">{html.escape(str(meta.get("collection_title") or "").upper())}</a></div>
     <nav class="masthead-actions">
-      <span class="edition-pill" title="{html.escape(str(qs.get('provenance_statement') or ''))}">{html.escape(tier_badge)}</span>
+      <span class="edition-pill" title="{html.escape(str(qs.get("provenance_statement") or ""))}">{html.escape(tier_badge)}</span>
       <button type="button" class="ghost-action js-open-book-search" aria-label="Search inside this book">Search [Ctrl+K]</button>
       <a class="ghost-action" href="{html.escape(proof_base_url)}">Inspect Scans &amp; Proofread</a>
     </nav>
@@ -424,8 +420,8 @@ def _render_book_landing_html(
 
   <main class="landing-grid">
     <section class="title-monument">
-      <p class="imprint-kicker">{html.escape(str(meta.get('publication_year') or ''))} · {html.escape(meta.get('imprint') or 'Archival Public Domain')}</p>
-      <h1 class="book-display-title">{html.escape(meta['title'])}</h1>
+      <p class="imprint-kicker">{html.escape(str(meta.get("publication_year") or ""))} · {html.escape(meta.get("imprint") or "Archival Public Domain")}</p>
+      <h1 class="book-display-title">{html.escape(meta["title"])}</h1>
       <p class="book-byline">By <em>{html.escape(authors)}</em></p>
       <svg class="botanical-divider" viewBox="0 0 240 24" aria-hidden="true">
         <line x1="0" y1="12" x2="96" y2="12" stroke="currentColor" stroke-width="0.8"/>
@@ -434,11 +430,11 @@ def _render_book_landing_html(
         <line x1="144" y1="12" x2="240" y2="12" stroke="currentColor" stroke-width="0.8"/>
       </svg>
       <div class="provenance-strip">
-        <div class="metric"><span class="metric-val">{meta.get('page_count', 0)}</span><span class="metric-lbl">Source Leaves</span></div>
+        <div class="metric"><span class="metric-val">{meta.get("page_count", 0)}</span><span class="metric-lbl">Source Leaves</span></div>
         {ver_metric}
         {tables_stat}
       </div>
-      <p class="provenance-statement">{html.escape(str(qs.get('provenance_statement') or ''))}</p>
+      <p class="provenance-statement">{html.escape(str(qs.get("provenance_statement") or ""))}</p>
       <div class="download-shelf" aria-labelledby="download-shelf-heading">
         <h2 id="download-shelf-heading" class="ledger-heading">Download &amp; Reuse This Edition (CC0 Public Domain)</h2>
         <div class="shelf-grid">
@@ -529,13 +525,17 @@ def _render_section_html(
                 emitted_ref_ids=emitted_ref_ids,
                 seen_page_ids=seen_page_ids,
             )
-            body_parts.append(f'<div class="prose-unit">{sidenotes_html}<ul class="editorial-list">{"".join(li_html)}</ul></div>')
+            body_parts.append(
+                f'<div class="prose-unit">{sidenotes_html}<ul class="editorial-list">{"".join(li_html)}</ul></div>'
+            )
             continue
 
         if kind == "page_anchor":
             pnum = int(node["page_number"])
             folio = html.escape(str(node["printed_folio"]))
-            primary_scan, fallback_scan = _scan_urls_for_page(pnum, archive_id=archive_id, scans_rel_prefix=scans_rel_prefix)
+            primary_scan, fallback_scan = _scan_urls_for_page(
+                pnum, archive_id=archive_id, scans_rel_prefix=scans_rel_prefix
+            )
             id_attr = ""
             if pnum not in seen_page_ids:
                 seen_page_ids.add(pnum)
@@ -545,7 +545,7 @@ def _render_section_html(
                 f'<button type="button" class="folio-trigger" data-page="{pnum}" '
                 f'data-scan="{html.escape(primary_scan)}" data-fallback-scan="{html.escape(fallback_scan)}" '
                 f'aria-label="Open facsimile scan for page {folio}">[p. {folio}]</button>'
-                f'</div>'
+                f"</div>"
             )
         elif kind == "missing_page_banner":
             pnum = int(node["page_number"])
@@ -555,14 +555,16 @@ def _render_section_html(
                 id_attr = f' id="page-{pnum}"'
             body_parts.append(
                 f'<aside class="missing-page-alert" role="alert"{id_attr}>'
-                f'<strong>Archival Gap · Page {pnum}:</strong> {html.escape(node["message"])} '
+                f"<strong>Archival Gap · Page {pnum}:</strong> {html.escape(node['message'])} "
                 f'<a href="../{html.escape(proof_base_url)}#page-{pnum}">Transcribe from Scan →</a>'
-                f'</aside>'
+                f"</aside>"
             )
         elif kind == "heading":
             lvl = max(1, min(3, int(node.get("level") or 2)))
             tag = f"h{lvl + 1}"
-            body_parts.append(f'<{tag} class="sec-h{lvl}">{_resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</{tag}>')
+            body_parts.append(
+                f'<{tag} class="sec-h{lvl}">{_resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</{tag}>'
+            )
         elif kind in {"paragraph", "blockquote", "imprint"}:
             sidenotes_html = _render_sidenote_stack_html(
                 node.get("margin_notes") or [],
@@ -571,9 +573,17 @@ def _render_section_html(
                 emitted_ref_ids=emitted_ref_ids,
                 seen_page_ids=seen_page_ids,
             )
-            inner = _resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)
+            inner = _resolve_note_links_html(
+                node["tagged_text"],
+                scans_rel_prefix=scans_rel_prefix,
+                archive_id=archive_id,
+                emitted_ref_ids=emitted_ref_ids,
+                seen_page_ids=seen_page_ids,
+            )
             if kind == "blockquote":
-                body_parts.append(f'<div class="prose-unit">{sidenotes_html}<blockquote><p>{inner}</p></blockquote></div>')
+                body_parts.append(
+                    f'<div class="prose-unit">{sidenotes_html}<blockquote><p>{inner}</p></blockquote></div>'
+                )
             else:
                 cls = "imprint-line" if kind == "imprint" else "prose-p"
                 body_parts.append(f'<div class="prose-unit">{sidenotes_html}<p class="{cls}">{inner}</p></div>')
@@ -586,11 +596,19 @@ def _render_section_html(
                 seen_page_ids=seen_page_ids,
             )
             lines_html = "<br>\n".join(
-                _resolve_note_links_html(ln, scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)
+                _resolve_note_links_html(
+                    ln,
+                    scans_rel_prefix=scans_rel_prefix,
+                    archive_id=archive_id,
+                    emitted_ref_ids=emitted_ref_ids,
+                    seen_page_ids=seen_page_ids,
+                )
                 for ln in str(node["tagged_text"]).splitlines()
                 if ln.strip()
             )
-            body_parts.append(f'<div class="prose-unit">{sidenotes_html}<div class="verse-stanza">{lines_html}</div></div>')
+            body_parts.append(
+                f'<div class="prose-unit">{sidenotes_html}<div class="verse-stanza">{lines_html}</div></div>'
+            )
         elif kind == "epigraph":
             sidenotes_html = _render_sidenote_stack_html(
                 node.get("margin_notes") or [],
@@ -600,13 +618,23 @@ def _render_section_html(
                 seen_page_ids=seen_page_ids,
             )
             elines_html = "<br>\n".join(
-                _resolve_note_links_html(ln, scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)
+                _resolve_note_links_html(
+                    ln,
+                    scans_rel_prefix=scans_rel_prefix,
+                    archive_id=archive_id,
+                    emitted_ref_ids=emitted_ref_ids,
+                    seen_page_ids=seen_page_ids,
+                )
                 for ln in str(node["tagged_text"]).splitlines()
                 if ln.strip()
             )
-            body_parts.append(f'<div class="prose-unit">{sidenotes_html}<blockquote class="epigraph-block"><p>{elines_html}</p></blockquote></div>')
+            body_parts.append(
+                f'<div class="prose-unit">{sidenotes_html}<blockquote class="epigraph-block"><p>{elines_html}</p></blockquote></div>'
+            )
         elif kind == "toc_entry":
-            body_parts.append(f'<p class="printed-toc-line">{_resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</p>')
+            body_parts.append(
+                f'<p class="printed-toc-line">{_resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</p>'
+            )
         elif kind == "index_entry":
             idx_lines_html = []
             for ln in str(node["tagged_text"]).splitlines():
@@ -624,18 +652,22 @@ def _render_section_html(
                 )
             body_parts.append(f'<p class="index-entry">{"<br>".join(idx_lines_html)}</p>')
         elif kind == "figure":
-            placeholder_txt = node.get("placeholder_label") or f"[Plate on p. {node['printed_folio']}: {node['alt_text']}]"
+            placeholder_txt = (
+                node.get("placeholder_label") or f"[Plate on p. {node['printed_folio']}: {node['alt_text']}]"
+            )
             img_html = (
                 f'<img src="../../{html.escape(node["image_src"])}" alt="{html.escape(node["alt_text"])}" loading="lazy">'
                 if node.get("image_src")
                 else f'<div class="figure-placeholder">{html.escape(str(placeholder_txt))}</div>'
             )
             cap_html = (
-                f'<figcaption>{_resolve_note_links_html(node["caption_tagged"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</figcaption>'
+                f"<figcaption>{_resolve_note_links_html(node['caption_tagged'], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</figcaption>"
                 if node.get("caption_tagged")
                 else ""
             )
-            body_parts.append(f'<figure class="archival-plate" id="{html.escape(node["figure_id"])}">{img_html}{cap_html}</figure>')
+            body_parts.append(
+                f'<figure class="archival-plate" id="{html.escape(node["figure_id"])}">{img_html}{cap_html}</figure>'
+            )
         elif kind == "table":
             body_parts.append(
                 _render_html_table(
@@ -662,46 +694,56 @@ def _render_section_html(
                 back_html = f'<a class="fn-backlink" href="#{target_ref}" aria-label="Return to text">{lbl_disp}</a>'
             elif fn.get("is_unlinked"):
                 lbl_prefix = f"{lbl} · " if fn["label"] not in {"Unmarked", "Note"} else ""
-                back_html = f'<strong class="fn-backlink fn-unlinked">{lbl_prefix}[Unlinked note, p. {fol_esc}]</strong>'
+                back_html = (
+                    f'<strong class="fn-backlink fn-unlinked">{lbl_prefix}[Unlinked note, p. {fol_esc}]</strong>'
+                )
             else:
                 back_html = f'<strong class="fn-backlink">{lbl_disp}</strong>'
             fn_items.append(
                 f'<li id="{nid}" class="apparatus-item" role="doc-endnote">'
-                f'{back_html} '
+                f"{back_html} "
                 f'<span class="fn-body">{_resolve_note_links_html(fn["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</span>'
-                f'</li>'
+                f"</li>"
             )
         footnotes_html = (
             f'<section class="apparatus-zone" aria-label="Footnotes">'
             f'<h2 class="apparatus-heading">Critical Apparatus &amp; Notes</h2>'
             f'<ol class="apparatus-list">{"".join(fn_items)}</ol>'
-            f'</section>'
+            f"</section>"
         )
 
-    prev_link = f'<a href="{html.escape(prev_sec["slug"])}.html">← {html.escape(prev_sec["title"])}</a>' if prev_sec else '<span></span>'
-    next_link = f'<a href="{html.escape(next_sec["slug"])}.html">{html.escape(next_sec["title"])} →</a>' if next_sec else '<span></span>'
+    prev_link = (
+        f'<a href="{html.escape(prev_sec["slug"])}.html">← {html.escape(prev_sec["title"])}</a>'
+        if prev_sec
+        else "<span></span>"
+    )
+    next_link = (
+        f'<a href="{html.escape(next_sec["slug"])}.html">{html.escape(next_sec["title"])} →</a>'
+        if next_sec
+        else "<span></span>"
+    )
 
     return f"""<!DOCTYPE html>
-<html lang="{html.escape(meta.get('language') or 'en')}">
+<html lang="{html.escape(meta.get("language") or "en")}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(sec['title'])} — {html.escape(meta['title'])}</title>
+  <title>{html.escape(sec["title"])} — {html.escape(meta["title"])}</title>
   <link rel="stylesheet" href="../editorial.css">
 </head>
 <body class="editorial-shell" data-search-index="../search_index.json" data-chapters-prefix="">
   <header class="masthead">
-    <div class="masthead-brand"><a href="../index.html">← {html.escape(meta['title'])}</a></div>
+    <div class="masthead-brand"><a href="../index.html">← {html.escape(meta["title"])}</a></div>
     <nav class="masthead-actions">
       <button type="button" class="ghost-action js-open-book-search" aria-label="Search inside this book">Search [Ctrl+K]</button>
-      <a class="ghost-action" href="../{html.escape(proof_base_url)}#page-{sec['start_page']}">Proofread This Chapter</a>
+      <a class="ghost-action" href="../{html.escape(proof_base_url)}#page-{sec["start_page"]}">Proofread This Chapter</a>
     </nav>
   </header>
 
   <article class="reading-grid">
     <header class="chapter-monument">
-      <p class="imprint-kicker">{html.escape(sec['kind'].upper())} · FOLIOS {sec['start_page']}–{sec['end_page']}</p>
-      <h1 class="chapter-display-title">{html.escape(sec['title'])}</h1>
+      <p class="imprint-kicker">{html.escape(sec["kind"].upper())} · FOLIOS {sec["start_page"]}–{sec["end_page"]}</p>
+      <h1 class="chapter-display-title">{html.escape(sec["title"])}</h1>
     </header>
 
     <div class="chapter-stream">
@@ -756,7 +798,7 @@ def _render_html_table(
         )
         cap = f"<caption>{cap_inner}</caption>"
     elif table_node.get("caption"):
-        cap = f'<caption>{html.escape(str(table_node["caption"]))}</caption>'
+        cap = f"<caption>{html.escape(str(table_node['caption']))}</caption>"
     else:
         cap = ""
     thead_html = ""
@@ -770,8 +812,8 @@ def _render_html_table(
                 ths.append(
                     f'<th scope="col"{cs}{rs}>{_resolve_note_links_html(c["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</th>'
                 )
-            h_rows.append(f'<tr>{"".join(ths)}</tr>')
-        thead_html = f'<thead>{"".join(h_rows)}</thead>'
+            h_rows.append(f"<tr>{''.join(ths)}</tr>")
+        thead_html = f"<thead>{''.join(h_rows)}</thead>"
 
     b_rows = []
     for r in table_node["body_rows"]:
@@ -782,14 +824,14 @@ def _render_html_table(
             rs = f' rowspan="{c["rowspan"]}"' if int(c.get("rowspan") or 1) > 1 else ""
             al = ' class="num"' if c.get("align") == "right" else ""
             tds.append(
-                f'<td{al}{cs}{rs}>{_resolve_note_links_html(c["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</td>'
+                f"<td{al}{cs}{rs}>{_resolve_note_links_html(c['tagged_text'], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</td>"
             )
-        b_rows.append(f'<tr{role_cls}>{"".join(tds)}</tr>')
+        b_rows.append(f"<tr{role_cls}>{''.join(tds)}</tr>")
 
     return (
         f'<div class="ledger-table-wrap" role="region" aria-label="Statistical table" tabindex="0">'
         f'<table class="ledger-table" id="{html.escape(table_node["table_id"])}">'
-        f'{cap}{thead_html}<tbody>{"".join(b_rows)}</tbody></table></div>'
+        f"{cap}{thead_html}<tbody>{''.join(b_rows)}</tbody></table></div>"
     )
 
 
@@ -801,8 +843,8 @@ def _render_hugo_section(ast_doc: dict[str, Any], sec: dict[str, Any], *, weight
         f'book_id: "{ast_doc["book_id"]}"',
         f'collection: "{ast_doc["collection"]}"',
         f'edition_tier: "{ast_doc["edition_tier"]}"',
-        f'start_page: {sec["start_page"]}',
-        f'end_page: {sec["end_page"]}',
+        f"start_page: {sec['start_page']}",
+        f"end_page: {sec['end_page']}",
         "---",
         "",
     ]
@@ -852,7 +894,9 @@ def _render_hugo_section(ast_doc: dict[str, Any], sec: dict[str, Any], *, weight
             fol = fn.get("printed_folio") or fn.get("page_number") or ""
             if fn.get("is_unlinked"):
                 lbl_prefix = f"({fn['label']}) " if fn["label"] not in {"Unmarked", "Note"} else ""
-                lines.append(f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}] {_md_notes(fn['tagged_text'])}")
+                lines.append(
+                    f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}] {_md_notes(fn['tagged_text'])}"
+                )
             else:
                 lbl_fmt = str(fn["label"]) if str(fn["label"]).startswith("[") else f"({fn['label']})"
                 lines.append(f"[^{fn['note_id']}]: {lbl_fmt} {_md_notes(fn['tagged_text'])}")

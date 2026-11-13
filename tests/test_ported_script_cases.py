@@ -75,7 +75,11 @@ def test_nfd_input_becomes_nfc_and_keeps_the_dot_below():
 # --- Legitimate scholarly text must not raise script alarms ---
 
 LEGIT = [
-    (["Ab tih ṭoṭh bab tih ṭoṭh.", "Dĕminen koṅg.", "Paṇḍit kaṇh broṇt Kashmírí Hindús."], ["Latin"], "Knowles romanization"),
+    (
+        ["Ab tih ṭoṭh bab tih ṭoṭh.", "Dĕminen koṅg.", "Paṇḍit kaṇh broṇt Kashmírí Hindús."],
+        ["Latin"],
+        "Knowles romanization",
+    ),
     (["saṃskṛta śāstra ṛṣi jñāna Viṣṇu.", "paṅkti aṅga saṅgha"], ["Latin"], "IAST incl. velar nasal"),
     (["The verse स हि गगनविहारी कल्पते is quoted."], ["Latin", "Devanagari"], "quoted Devanagari"),
     (["The word கதை (story) appears."], ["Latin", "Tamil"], "quoted Tamil"),

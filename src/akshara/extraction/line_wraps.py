@@ -17,12 +17,8 @@ from akshara.core.tags import parse_tagged_text
 PROSE_TYPES = frozenset({"body", "blockquote", "footnote", "margin_note", "list_item"})
 LINE_PRESERVING_WRAP_TYPES = frozenset({"caption", "epigraph", "index_entry", "toc_entry"})
 HEADING_TYPES = frozenset({"heading"})
-_CARDINAL_TENS = frozenset(
-    {"twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"}
-)
-_CARDINAL_ONES = frozenset(
-    {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
-)
+_CARDINAL_TENS = frozenset({"twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"})
+_CARDINAL_ONES = frozenset({"one", "two", "three", "four", "five", "six", "seven", "eight", "nine"})
 _PRODUCTIVE_COMPOUND_PREFIXES = frozenset(
     {
         "non",
@@ -130,9 +126,7 @@ _ARABIC_PERSIAN_CLITICS = frozenset(
         "cum",
     }
 )
-_FISCAL_COMPOUND_HEADS = frozenset(
-    {"tax", "taxes", "allowance", "allowances", "duty", "duties"}
-)
+_FISCAL_COMPOUND_HEADS = frozenset({"tax", "taxes", "allowance", "allowances", "duty", "duties"})
 _COMPOUND_NOUN_HEADS = frozenset(
     {
         "tax",
@@ -441,8 +435,7 @@ _NON_COMPOUND_HEAD_PREFIXES = frozenset(
 def _has_adjacent_compound_hyphen(text: str, match_start: int, match_end: int) -> bool:
     """Return True when a wrap sits inside a multi-hyphenated compound (`farmers-\\nin-chief`, `commander-in-\\nchief`)."""
     return bool(
-        _ADJACENT_LEFT_HYPHEN_RE.search(text[:match_start])
-        or _ADJACENT_RIGHT_HYPHEN_RE.match(text[match_end:])
+        _ADJACENT_LEFT_HYPHEN_RE.search(text[:match_start]) or _ADJACENT_RIGHT_HYPHEN_RE.match(text[match_end:])
     )
 
 
@@ -510,9 +503,7 @@ def resolve_book_line_wraps(
         p_num = int(blk.get("page_number") or 0)
         t_str = str(blk.get("tagged_text") or "")
         for m_w in _TAGGED_HYPHEN_WRAP_RE.finditer(t_str):
-            explicit_wraps_by_page.setdefault(p_num, Counter())[
-                (m_w.group(1).casefold(), m_w.group(5).casefold())
-            ] += 1
+            explicit_wraps_by_page.setdefault(p_num, Counter())[(m_w.group(1).casefold(), m_w.group(5).casefold())] += 1
 
     remaining_inline_by_page: dict[int, Counter[tuple[str, str]]] = {}
     for p_num, w_cnt in witness_counts.items():
@@ -530,11 +521,7 @@ def resolve_book_line_wraps(
 
     for block in blocks:
         btype = block.get("type")
-        if (
-            btype not in PROSE_TYPES
-            and btype not in LINE_PRESERVING_WRAP_TYPES
-            and btype not in HEADING_TYPES
-        ):
+        if btype not in PROSE_TYPES and btype not in LINE_PRESERVING_WRAP_TYPES and btype not in HEADING_TYPES:
             updated_blocks.append(block)
             continue
 
@@ -575,6 +562,7 @@ def resolve_book_line_wraps(
         # Check inline hyphens attested at physical line ends, strongly attested heading splits,
         # OR overwhelming bound-suffix splits in legacy-imported runs lacking witness files
         if page_inline_budget or btype in HEADING_TYPES or not has_global_witness_context:
+
             def _replace_witnessed_inline(match: re.Match[str]) -> str:
                 left, close_t, _hyp, open_t, right = (
                     match.group(1),
@@ -588,9 +576,8 @@ def resolve_book_line_wraps(
                 in_witness = bool(page_inline_budget and page_inline_budget[(l_cf, r_cf)] > 0)
                 joined_key = f"{l_cf}{r_cf}"
                 hyphen_key = f"{l_cf}-{r_cf}"
-                strong_heading_repair = (
-                    btype in HEADING_TYPES
-                    and joined_counts[joined_key] >= max(3, hyphen_counts[hyphen_key] * 5)
+                strong_heading_repair = btype in HEADING_TYPES and joined_counts[joined_key] >= max(
+                    3, hyphen_counts[hyphen_key] * 5
                 )
                 legacy_bound_repair = (
                     not has_global_witness_context
@@ -813,9 +800,7 @@ def _count_corpus_usage(
             p_num = int(blk.get("page_number") or 0)
             plain_b = str(blk.get("plain_text") or "")
             for m_w in _HYPHEN_WRAP_RE.finditer(plain_b):
-                explicit_by_page.setdefault(p_num, Counter())[
-                    (m_w.group(1).casefold(), m_w.group(3).casefold())
-                ] += 1
+                explicit_by_page.setdefault(p_num, Counter())[(m_w.group(1).casefold(), m_w.group(3).casefold())] += 1
 
     remaining_suppress_by_page: dict[int, Counter[tuple[str, str]]] = {}
     for p_num, w_cnt in (witness_counts or {}).items():
@@ -866,7 +851,5 @@ def _load_witness_counts(witness_dir: Path) -> dict[int, Counter[tuple[str, str]
             end_m = _LINE_END_RE.search(ln_a)
             start_m = _LINE_START_RE.match(ln_b)
             if end_m and start_m:
-                counts.setdefault(page_num, Counter())[
-                    (end_m.group(1).casefold(), start_m.group(1).casefold())
-                ] += 1
+                counts.setdefault(page_num, Counter())[(end_m.group(1).casefold(), start_m.group(1).casefold())] += 1
     return counts

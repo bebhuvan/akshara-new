@@ -30,11 +30,69 @@ from akshara.proofing.corrections import (
 from akshara.source.pdf_ingest import export_scans_webp
 
 DIACRITIC_PALETTE = [
-    "ā", "ī", "ū", "ṛ", "ṝ", "ḷ", "ḹ", "ṭ", "ḍ", "ṇ", "ś", "ṣ", "ṃ", "ṁ", "ḿ", "m̐", "ḥ", "ṅ", "ñ",
-    "Ā", "Ī", "Ū", "Ṛ", "Ṭ", "Ḍ", "Ṇ", "Ś", "Ṣ", "Ṅ", "Ñ",
-    "ẓ", "ż", "ẕ", "ġ", "ḫ", "ḳ", "ḏ", "ṯ", "ṡ", "ʿ", "ʾ",
-    "á", "í", "ú", "â", "î", "û", "Á", "Í", "Ú",
-    "ſ", "£", "₹", "½", "¼", "¾", "†", "‡", "§", "‖", "¶", "—", "–",
+    "ā",
+    "ī",
+    "ū",
+    "ṛ",
+    "ṝ",
+    "ḷ",
+    "ḹ",
+    "ṭ",
+    "ḍ",
+    "ṇ",
+    "ś",
+    "ṣ",
+    "ṃ",
+    "ṁ",
+    "ḿ",
+    "m̐",
+    "ḥ",
+    "ṅ",
+    "ñ",
+    "Ā",
+    "Ī",
+    "Ū",
+    "Ṛ",
+    "Ṭ",
+    "Ḍ",
+    "Ṇ",
+    "Ś",
+    "Ṣ",
+    "Ṅ",
+    "Ñ",
+    "ẓ",
+    "ż",
+    "ẕ",
+    "ġ",
+    "ḫ",
+    "ḳ",
+    "ḏ",
+    "ṯ",
+    "ṡ",
+    "ʿ",
+    "ʾ",
+    "á",
+    "í",
+    "ú",
+    "â",
+    "î",
+    "û",
+    "Á",
+    "Í",
+    "Ú",
+    "ſ",
+    "£",
+    "₹",
+    "½",
+    "¼",
+    "¾",
+    "†",
+    "‡",
+    "§",
+    "‖",
+    "¶",
+    "—",
+    "–",
 ]
 
 
@@ -70,9 +128,7 @@ def build_static_proofing_site(
 
     strips_path = run_dir / "evidence" / "blind_totals_strips.json"
     blind_findings = (
-        json.loads(strips_path.read_text(encoding="utf-8")).get("findings", [])
-        if strips_path.is_file()
-        else []
+        json.loads(strips_path.read_text(encoding="utf-8")).get("findings", []) if strips_path.is_file() else []
     )
 
     # Compile canonical BookAST once so Assembled Reading View, folios, and hotspots match all published formats (AGENTS.md Rule 3)

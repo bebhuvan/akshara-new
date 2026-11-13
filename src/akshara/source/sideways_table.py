@@ -54,7 +54,7 @@ def orient_sideways_page(
     dst.parent.mkdir(parents=True, exist_ok=True)
 
     angle_map = {
-        "rotated_cw_90": 90,    # Counter-clockwise 90 brings CW-rotated text upright
+        "rotated_cw_90": 90,  # Counter-clockwise 90 brings CW-rotated text upright
         "rotated_ccw_90": -90,  # Clockwise 90 brings CCW-rotated text upright
         "upside_down": 180,
     }

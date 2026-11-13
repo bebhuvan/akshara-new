@@ -110,7 +110,9 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                         lines.append(f"- {_md_notes(iln)}")
             elif k == "figure":
                 cap = node.get("caption_plain") or node["alt_text"]
-                placeholder_txt = node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {cap}]"
+                placeholder_txt = (
+                    node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {cap}]"
+                )
                 if node.get("image_src"):
                     lines.append(f"\n![{cap}](../{node['image_src']})\n")
                 else:
@@ -124,7 +126,9 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 fol = fn.get("printed_folio") or fn.get("page_number") or ""
                 if fn.get("is_unlinked"):
                     lbl_prefix = f"({fn['label']}) " if fn["label"] not in {"Unmarked", "Note"} else ""
-                    lines.append(f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}] {_md_notes(fn['tagged_text'])}")
+                    lines.append(
+                        f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}] {_md_notes(fn['tagged_text'])}"
+                    )
                 else:
                     lbl_fmt = str(fn["label"]) if str(fn["label"]).startswith("[") else f"({fn['label']})"
                     lines.append(f"[^{fn['note_id']}]: {lbl_fmt} {_md_notes(fn['tagged_text'])}")
@@ -195,7 +199,9 @@ def export_table_datasets(ast_doc: dict[str, Any], out_datasets_dir: str | Path)
         brows = list(tbl.get("body_rows") or [])
         target_w = max(2, int(tbl.get("column_count") or 1))
         hdr_grid, _, hdr_w = expand_table_grid_2d(hrows, target_width=target_w) if hrows else ([], [], target_w)
-        body_grid, _, body_w = expand_table_grid_2d(brows, target_width=max(target_w, hdr_w)) if brows else ([], [], target_w)
+        body_grid, _, body_w = (
+            expand_table_grid_2d(brows, target_width=max(target_w, hdr_w)) if brows else ([], [], target_w)
+        )
         final_w = max(target_w, hdr_w, body_w)
         hdr_grid = [(r + [""] * (final_w - len(r)))[:final_w] for r in hdr_grid]
         body_grid = [(r + [""] * (final_w - len(r)))[:final_w] for r in body_grid]
@@ -215,16 +221,11 @@ def export_table_datasets(ast_doc: dict[str, Any], out_datasets_dir: str | Path)
         # Determine honest arithmetic verification status (True ONLY when an actual Total row was checked with 0 flags!)
         page_flagged = any(p in flagged_table_pages for p in range(start_p, end_p + 1))
         has_total_row = any(
-            str(br.get("role") or "") == "total"
-            or bool(_GRAND_TOTAL_ROW_RE.match((bg[0] if bg else "").strip()))
+            str(br.get("role") or "") == "total" or bool(_GRAND_TOTAL_ROW_RE.match((bg[0] if bg else "").strip()))
             for br, bg in zip(brows, body_grid)
         )
         verified = bool(has_total_row and not page_flagged and len(brows) >= 2)
-        arith_status = (
-            "flagged_for_review"
-            if page_flagged
-            else ("verified_total" if verified else "no_total_row")
-        )
+        arith_status = "flagged_for_review" if page_flagged else ("verified_total" if verified else "no_total_row")
 
         # 2. Tidy Long-Form Observations
         tidy_rows = _build_tidy_observations(
@@ -468,7 +469,9 @@ def _unpivot_panel(
             raw_val = expanded[c_idx].strip()
             is_zero_word = bool(_ZERO_WORD_RE.match(raw_val))
             is_standalone_ditto = bool(_STANDALONE_DITTO_RE.match(raw_val))
-            is_leader = bool(not raw_val or (_LEADER_ONLY_RE.match(raw_val) and not is_zero_word and not is_standalone_ditto))
+            is_leader = bool(
+                not raw_val or (_LEADER_ONLY_RE.match(raw_val) and not is_zero_word and not is_standalone_ditto)
+            )
 
             unit = panel_units[c_idx]
             if not is_leader:
@@ -482,7 +485,11 @@ def _unpivot_panel(
                             if not unit:
                                 unit = u_lbl
                             break
-                    if not unit and (_DITTO_SUFFIX_RE.search(raw_val) or is_standalone_ditto) and c_idx in last_unit_by_col:
+                    if (
+                        not unit
+                        and (_DITTO_SUFFIX_RE.search(raw_val) or is_standalone_ditto)
+                        and c_idx in last_unit_by_col
+                    ):
                         unit = last_unit_by_col[c_idx]
                 if unit:
                     last_unit_by_col[c_idx] = unit
@@ -570,7 +577,11 @@ def _infer_column_unit(col_header: str, caption: str) -> str:
 
     if re.search(r"\bno\.?\b|\bnumber\b", leaf_low) and "amount" not in leaf_low:
         return "count"
-    if "£" in col_header or re.search(r"\b(?:pounds?|shillings?|pence|sterling)\b", low) or re.fullmatch(r"l\.?\s*s\.?\s*d\.?", leaf_low):
+    if (
+        "£" in col_header
+        or re.search(r"\b(?:pounds?|shillings?|pence|sterling)\b", low)
+        or re.fullmatch(r"l\.?\s*s\.?\s*d\.?", leaf_low)
+    ):
         return "GBP"
     if re.search(r"(?:^|\W)(?:a\.?\s*p\.?|as\.?\s*p\.?)(?:\W|$)", leaf_low) and not re.search(r"\brs?\.?\b", leaf_low):
         return "annas_pies"
@@ -615,9 +626,7 @@ def _infer_column_unit(col_header: str, caption: str) -> str:
 
 def _print_inline(tagged: str) -> str:
     rendered = render_tagged_to_html(tagged)
-    rendered = NOTE_PLACEHOLDER_MD_RE.sub(
-        lambda m: f"<sup>{html.escape(html.unescape(m.group(3)))}</sup>", rendered
-    )
+    rendered = NOTE_PLACEHOLDER_MD_RE.sub(lambda m: f"<sup>{html.escape(html.unescape(m.group(3)))}</sup>", rendered)
     rendered = FOLIO_PLACEHOLDER_MD_RE.sub(
         lambda m: f'<span class="folio-turn">[p. {html.escape(html.unescape(m.group(2)))}]</span>', rendered
     )
@@ -737,7 +746,9 @@ def render_print_html_and_optional_pdf(
                 tag = f"h{lvl + 1}"
                 nodes_html.append(f"<{tag}>{_print_inline(node['tagged_text'])}</{tag}>")
             elif k == "figure":
-                placeholder_txt = node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {node['alt_text']}]"
+                placeholder_txt = (
+                    node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {node['alt_text']}]"
+                )
                 bbox = node.get("bbox") or [0, 0, 1000, 1000]
                 is_wide_fig = bool(
                     re.search(r"\bmap\b", str(node.get("caption_plain") or node.get("alt_text") or ""), re.I)
@@ -749,7 +760,11 @@ def render_print_html_and_optional_pdf(
                     if node.get("image_src")
                     else f"<p class='plate-placeholder'>{html.escape(str(placeholder_txt))}</p>"
                 )
-                cap_el = f"<figcaption>{_print_inline(node['caption_tagged'])}</figcaption>" if node.get("caption_tagged") else ""
+                cap_el = (
+                    f"<figcaption>{_print_inline(node['caption_tagged'])}</figcaption>"
+                    if node.get("caption_tagged")
+                    else ""
+                )
                 nodes_html.append(f"<figure{fig_cls}>{img_el}{cap_el}</figure>")
             elif k == "table":
                 nodes_html.append(_print_table_html(node))

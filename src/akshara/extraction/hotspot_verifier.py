@@ -241,9 +241,7 @@ def compute_table_row_internal_disagreements(
             if blk.get("type") != "table_row" or not blk.get("cells"):
                 continue
             tt_nums = num_re.findall(tag_strip.sub(" ", str(blk.get("tagged_text") or "")))
-            cell_nums = num_re.findall(
-                " ".join(tag_strip.sub(" ", str(c.get("text") or "")) for c in blk["cells"])
-            )
+            cell_nums = num_re.findall(" ".join(tag_strip.sub(" ", str(c.get("text") or "")) for c in blk["cells"]))
             if tt_nums != cell_nums:
                 findings.append(
                     {
@@ -338,7 +336,9 @@ def collect_run_hotspots(
     for pnum, msgs in sorted(apparatus_pages.items()):
         p_blks = blocks_by_page.get(pnum, [])
         fn_blks = [
-            b for b in p_blks if b.get("type") == "footnote" and (b.get("bbox") or [0, 0, 1000, 1000]) != [0, 0, 1000, 1000]
+            b
+            for b in p_blks
+            if b.get("type") == "footnote" and (b.get("bbox") or [0, 0, 1000, 1000]) != [0, 0, 1000, 1000]
         ]
         if not fn_blks:
             continue
@@ -556,7 +556,11 @@ def verify_existing_run_hotspots(
                         "anchor_text": str(blk.get("plain_text") or "")[:160],
                         "op": "set_cells",
                         "replacement_cells": [
-                            {"text": str(c.get("text") or ""), "colspan": int(c.get("colspan") or 1), "rowspan": int(c.get("rowspan") or 1)}
+                            {
+                                "text": str(c.get("text") or ""),
+                                "colspan": int(c.get("colspan") or 1),
+                                "rowspan": int(c.get("rowspan") or 1),
+                            }
                             for c in updated_cells
                         ],
                         "reviewer": reviewer_tag,
@@ -585,7 +589,9 @@ def verify_existing_run_hotspots(
                     }
                 )
         else:
-            z_tagged = " ".join(str(zb.get("text") or "").strip() for zb in z_blocks if str(zb.get("text") or "").strip())
+            z_tagged = " ".join(
+                str(zb.get("text") or "").strip() for zb in z_blocks if str(zb.get("text") or "").strip()
+            )
             _, z_plain, _ = parse_tagged_text(z_tagged)
             orig_tagged = str(blk.get("tagged_text") or "")
             orig_plain = str(blk.get("plain_text") or "")
@@ -677,7 +683,9 @@ def verify_existing_run_hotspots(
         except CostCeilingExceeded:
             break
         except Exception as exc:
-            verifications.append({"page_number": pnum, "block_id": "apparatus", "verdict": "crop_failed", "error": str(exc)})
+            verifications.append(
+                {"page_number": pnum, "block_id": "apparatus", "verdict": "crop_failed", "error": str(exc)}
+            )
             continue
 
         app_settings: dict[str, Any] = {

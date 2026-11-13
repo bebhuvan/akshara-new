@@ -408,12 +408,18 @@ def test_surgical_hotspot_verifier_tidy_units_bracket_notes_and_download_shelf(t
     assert "[21] Report dated May 6th, 1853." in md_text
 
     # Verify normalized 4-column diplomatic CSV & Tidy numeric/unit/ditto extraction
-    dipl_csv = list(csv.reader((ed_root / "datasets" / "tables" / "tbl-001_p0002.csv").read_text(encoding="utf-8").splitlines()))
+    dipl_csv = list(
+        csv.reader((ed_root / "datasets" / "tables" / "tbl-001_p0002.csv").read_text(encoding="utf-8").splitlines())
+    )
     assert dipl_csv[0] == ["Year.", "Crop", "Profit", "Dividend."]
     assert dipl_csv[1] == ["1858", "366,687 lbs.", "£13,262", "5 ”"]
     assert dipl_csv[2] == ["1854", "478,258 „", "£20,641", "6 per cent."]
 
-    tidy_rows = list(csv.DictReader((ed_root / "datasets" / "tidy" / "tbl-001_p0002.tidy.csv").read_text(encoding="utf-8").splitlines()))
+    tidy_rows = list(
+        csv.DictReader(
+            (ed_root / "datasets" / "tidy" / "tbl-001_p0002.tidy.csv").read_text(encoding="utf-8").splitlines()
+        )
+    )
     by_key = {(r["row_label"], r["column_header"]): r for r in tidy_rows}
     assert float(by_key[("1858", "Crop")]["value_numeric"]) == 366687.0
     assert by_key[("1858", "Crop")]["unit"] == "lbs"
@@ -830,7 +836,9 @@ def test_collection_portal_and_cross_book_tables_atlas(tmp_path: Path) -> None:
     assert atlas["tables"][0]["caption"] == "Assam Tea Output."
     assert atlas["tables"][0]["units"] == ["lbs"]
 
-    all_tidy = list(csv.DictReader((coll_dir / "datasets" / "all_observations.tidy.csv").read_text(encoding="utf-8").splitlines()))
+    all_tidy = list(
+        csv.DictReader((coll_dir / "datasets" / "all_observations.tidy.csv").read_text(encoding="utf-8").splitlines())
+    )
     assert len(all_tidy) == 1
     assert float(all_tidy[0]["value_numeric"]) == 366687.0
     assert all_tidy[0]["book_id"] == book_id
@@ -907,7 +915,12 @@ def test_sharded_batch_upload_cream_preflight_and_sideways_figure_upright(tmp_pa
             target_key = f"page_000{shard_idx + 1}"
             return {
                 target_key: ProviderSuccess(
-                    data={"printed_folio": str(shard_idx + 1), "page_orientation": "upright", "warning_codes": [], "blocks": []},
+                    data={
+                        "printed_folio": str(shard_idx + 1),
+                        "page_orientation": "upright",
+                        "warning_codes": [],
+                        "blocks": [],
+                    },
                     raw_response={},
                     provenance={"provider": "gemini", "model": self.model},
                 )
@@ -915,8 +928,7 @@ def test_sharded_batch_upload_cream_preflight_and_sideways_figure_upright(tmp_pa
 
     prov = _ShardedMockGemini()
     reqs = {
-        f"page_000{i}": ProviderRequest(prompt="extract " + ("X" * 400), image_paths=[str(small_png)])
-        for i in (1, 2)
+        f"page_000{i}": ProviderRequest(prompt="extract " + ("X" * 400), image_paths=[str(small_png)]) for i in (1, 2)
     }
     batch_items = [BatchItemRequest(key=k, request=r) for k, r in reqs.items()]
     shards = prov.submit_batch_jobs(
@@ -929,6 +941,3 @@ def test_sharded_batch_upload_cream_preflight_and_sideways_figure_upright(tmp_pa
     assert [s["jsonl_file"] for s in shards] == ["batch_requests_part01.jsonl", "batch_requests_part02.jsonl"]
     merged = prov.wait_and_collect_batches([s["job_name"] for s in shards], reqs)
     assert set(merged.keys()) == {"page_0001", "page_0002"}
-
-
-

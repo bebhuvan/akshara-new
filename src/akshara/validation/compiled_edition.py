@@ -89,9 +89,7 @@ def validate_compiled_edition(
     # 1. Web Reader checks
     if check_web:
         web_dir = root / "web"
-        html_files = sorted(
-            [p for p in [web_dir / "index.html", *(web_dir / "chapters").glob("*.html")] if p.exists()]
-        )
+        html_files = sorted([p for p in [web_dir / "index.html", *(web_dir / "chapters").glob("*.html")] if p.exists()])
         if not html_files:
             _err("web", "missing_web_html", f"No web HTML files found under {web_dir}")
         id_cache: dict[Path, set[str]] = {}
@@ -204,7 +202,9 @@ def validate_compiled_edition(
                         continue
                     raw_xml = zf.read(name).decode("utf-8")
                     if _RAW_PLACEHOLDER_RE.search(raw_xml):
-                        _err("epub", "leaked_placeholder", f"Raw placeholder leaked in {rel_epub}:{name}", file=rel_epub)
+                        _err(
+                            "epub", "leaked_placeholder", f"Raw placeholder leaked in {rel_epub}:{name}", file=rel_epub
+                        )
                     if name.endswith(".xhtml") and _SELF_CLOSING_SPAN_RE.search(raw_xml):
                         _err("epub", "self_closing_span", f"Self-closing <span/> in {rel_epub}:{name}", file=rel_epub)
                     try:
@@ -300,7 +300,12 @@ def validate_compiled_edition(
             with csv_path.open("r", encoding="utf-8", newline="") as fh:
                 rows = list(csv.reader(fh))
             if len(rows) < 2:
-                _err("datasets", "degenerate_diplomatic_csv", f"{rel_csv} has fewer than 2 rows ({len(rows)})", file=rel_csv)
+                _err(
+                    "datasets",
+                    "degenerate_diplomatic_csv",
+                    f"{rel_csv} has fewer than 2 rows ({len(rows)})",
+                    file=rel_csv,
+                )
                 continue
             widths = {len(r) for r in rows}
             if len(widths) > 1 or 0 in widths:

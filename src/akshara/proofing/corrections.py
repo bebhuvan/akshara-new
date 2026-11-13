@@ -682,7 +682,10 @@ def intake_community_proposal(
 
     signoff_items: list[dict[str, Any]] = []
     seen_signoff_pages: set[int] = set()
-    for raw_s in [*(proposal.get("page_signoffs") or []), *([proposal["page_signoff"]] if proposal.get("page_signoff") else [])]:
+    for raw_s in [
+        *(proposal.get("page_signoffs") or []),
+        *([proposal["page_signoff"]] if proposal.get("page_signoff") else []),
+    ]:
         if isinstance(raw_s, dict) and "page_number" in raw_s:
             pn = int(raw_s["page_number"])
             if pn not in seen_signoff_pages:

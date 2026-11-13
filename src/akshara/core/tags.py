@@ -49,9 +49,7 @@ _TAG_RANK: dict[str, int] = {STYLE_TO_TAG[k]: v for k, v in _STYLE_RANK.items()}
 
 _TAG_TOKEN_RE = re.compile(r"<(/?)(i|em|b|strong|sc|sup|sub|unclear)\s*>", re.IGNORECASE)
 _HTML_BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
-_SMALL_CAPS_SPAN_RE = re.compile(
-    r"<span\b[^>]*(?:small[-_ ]?caps|\bsc\b)[^>]*>([\s\S]*?)</span>", re.IGNORECASE
-)
+_SMALL_CAPS_SPAN_RE = re.compile(r"<span\b[^>]*(?:small[-_ ]?caps|\bsc\b)[^>]*>([\s\S]*?)</span>", re.IGNORECASE)
 _BARE_SPAN_TAG_RE = re.compile(r"</?span(?:\s[^>]*)?>", re.IGNORECASE)
 _SPELLED_FRAC_TAG_RE = re.compile(
     r"<(?:one|two|three|four|five|six|seven|eight|nine|ten)[a-z-]*>\s*(\d+)\s*([/\u2044\u2215])\s*(\d+)\s*</[a-z-]+>",
@@ -95,7 +93,7 @@ def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
     cursor = 0
     plain_len = 0
     for match in _TAG_TOKEN_RE.finditer(source):
-        literal = source[cursor:match.start()]
+        literal = source[cursor : match.start()]
         if literal:
             plain_parts.append(literal)
             plain_len += len(literal)
@@ -135,10 +133,7 @@ def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
             spans.append(StyleSpan(style=style, start=start_pos, end=plain_len, text=plain_text[start_pos:plain_len]))
 
     # Deduplicate identical (style, start, end) intervals and sort outer-first
-    unique_spans = {
-        (s.style, s.start, s.end): s
-        for s in spans
-    }
+    unique_spans = {(s.style, s.start, s.end): s for s in spans}
     ordered_spans = sorted(
         unique_spans.values(),
         key=lambda s: (s.start, -(s.end - s.start), _STYLE_RANK.get(s.style, 99)),

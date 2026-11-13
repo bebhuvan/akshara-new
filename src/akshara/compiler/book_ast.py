@@ -185,7 +185,7 @@ def build_book_ast(
     envelope: dict[str, Any],
     *,
     continuation_decisions: dict[str, Any] | None = None,
-    blind_totals_findings: list[dict[str, Any] ] | None = None,
+    blind_totals_findings: list[dict[str, Any]] | None = None,
     source_pdf_path: str | Path | None = None,
     figures_out_dir: str | Path | None = None,
     run_dir: str | Path | None = None,
@@ -341,8 +341,10 @@ def build_book_ast(
                 _apply_ast_header_colspans(open_table)
                 # Guard against 0-data-row, 1-row pseudo-tables, or 1-cell index column labels (e.g. 'Page')
                 total_table_rows = len(open_table["header_rows"]) + len(open_table["body_rows"])
-                if not open_table["body_rows"] or total_table_rows < 2 or (
-                    open_table["column_count"] < 2 and len(open_table["body_rows"]) < 2
+                if (
+                    not open_table["body_rows"]
+                    or total_table_rows < 2
+                    or (open_table["column_count"] < 2 and len(open_table["body_rows"]) < 2)
                 ):
                     orphan_rows = [*(open_table.get("header_rows") or []), *(open_table.get("body_rows") or [])]
                     orphan_parts = [
@@ -375,7 +377,11 @@ def build_book_ast(
                 inferred_cap_tagged = open_table.get("caption_tagged")
                 if not inferred_cap:
                     # Check if immediately preceding node in `nodes` is a short subheading on the same start_page
-                    if nodes and nodes[-1].get("kind") == "heading" and nodes[-1].get("page_number") == open_table["start_page"]:
+                    if (
+                        nodes
+                        and nodes[-1].get("kind") == "heading"
+                        and nodes[-1].get("page_number") == open_table["start_page"]
+                    ):
                         cand_h = str(nodes[-1].get("plain_text") or "").replace("\n", " ").strip()
                         if 2 <= len(cand_h) <= 140 and not CHAPTER_HEAD_RE.match(cand_h):
                             inferred_cap = cand_h
@@ -421,7 +427,9 @@ def build_book_ast(
 
             p_blocks = blocks_by_page.get(pnum, [])
             active_p_blocks = [
-                b for b in p_blocks if b["block_id"] not in consumed_caption_ids and b["block_id"] not in dropped_repeated_headers
+                b
+                for b in p_blocks
+                if b["block_id"] not in consumed_caption_ids and b["block_id"] not in dropped_repeated_headers
             ]
             if active_p_blocks:
                 pair_dec = cont_map.get(f"{pnum - 1:04d}_{pnum:04d}", {})
@@ -613,15 +621,21 @@ def build_book_ast(
                         hyphen_counts=cell_hyphen_counts,
                     )
                     combined_title = caption_plain or cleaned_illus_title
-                    if caption_plain and cleaned_illus_title and cleaned_illus_title.lower() not in caption_plain.lower():
+                    if (
+                        caption_plain
+                        and cleaned_illus_title
+                        and cleaned_illus_title.lower() not in caption_plain.lower()
+                    ):
                         if re.search(r"\b(?:plate|fig\.?|map)\b", cleaned_illus_title, re.I) and not re.search(
                             r"\b(?:plate|fig\.?|map)\b", caption_plain, re.I
                         ):
                             combined_title = f"{cleaned_illus_title} — {caption_plain}"
 
                     image_rel_path: str | None = None
-                    if source_pdf_path and figures_out_dir and (
-                        blk.get("bbox") != [0, 0, 1000, 1000] or blk.get("full_bleed")
+                    if (
+                        source_pdf_path
+                        and figures_out_dir
+                        and (blk.get("bbox") != [0, 0, 1000, 1000] or blk.get("full_bleed"))
                     ):
                         out_img = Path(figures_out_dir) / f"{fig_id}_p{pnum:04d}.webp"
                         try:
@@ -765,7 +779,9 @@ def build_book_ast(
                         prev_txt = open_paragraph["tagged_text"].rstrip()
                         right_txt = tagged_with_notes.lstrip()
                         drop_hyph = pjoin.get("hyphen_action") == "drop_soft_hyphen" or (
-                            pjoin.get("hyphen_action") is None and prev_txt.endswith(("-", "‐")) and right_txt[:1].islower()
+                            pjoin.get("hyphen_action") is None
+                            and prev_txt.endswith(("-", "‐"))
+                            and right_txt[:1].islower()
                         )
                         if drop_hyph and re.search(r"[-‐](?:</(?:i|b|sc|sup|sub|unclear)>)*$", prev_txt):
                             parts_right = right_txt.split(None, 1)
@@ -949,7 +965,19 @@ def _is_repeated_section_furniture(
     ):
         clean_tok = raw_txt.strip(" .,:;—–-()[]")
         if clean_tok.upper() in {
-            "CHAP", "CHAPTER", "CH", "SECT", "SECTION", "SEC", "BK", "BOOK", "PT", "PART", "VOL", "APP", "APPENDIX"
+            "CHAP",
+            "CHAPTER",
+            "CH",
+            "SECT",
+            "SECTION",
+            "SEC",
+            "BK",
+            "BOOK",
+            "PT",
+            "PART",
+            "VOL",
+            "APP",
+            "APPENDIX",
         }:
             return True
         r_val = roman_to_int(clean_tok)
@@ -1075,11 +1103,7 @@ def _resolve_section_specs(
         first_alpha = next((ch for ch in title if ch.isalpha()), "")
         starts_lowercase = bool(first_alpha and first_alpha.islower())
         is_plates_div = bool(re.match(r"^\s*PLATES\s+TO\s+ILLUSTRATE\b", title, re.IGNORECASE))
-        if (
-            (lvl == 1 and len(title) <= 120 and not starts_lowercase)
-            or CHAPTER_HEAD_RE.match(title)
-            or is_plates_div
-        ):
+        if (lvl == 1 and len(title) <= 120 and not starts_lowercase) or CHAPTER_HEAD_RE.match(title) or is_plates_div:
             consumed_next = False
             # Combine `CHAPTER I.` + immediate subtitle (`Introduction.`, etc.), OR multi-line lvl=1 display title
             if idx + 1 < len(clean_blocks):
@@ -1107,12 +1131,17 @@ def _resolve_section_specs(
                 if _BARE_SECTION_HEAD_RE.match(title):
                     m_cur_code = _SECTION_CODE_RE.match(norm_upper)
                     m_prev_code = _SECTION_CODE_RE.match(prev_norm)
-                    if m_cur_code and m_prev_code and (
-                        m_cur_code.group(1).upper(),
-                        m_cur_code.group(2).upper(),
-                    ) == (
-                        m_prev_code.group(1).upper(),
-                        m_prev_code.group(2).upper(),
+                    if (
+                        m_cur_code
+                        and m_prev_code
+                        and (
+                            m_cur_code.group(1).upper(),
+                            m_cur_code.group(2).upper(),
+                        )
+                        == (
+                            m_prev_code.group(1).upper(),
+                            m_prev_code.group(2).upper(),
+                        )
                     ):
                         idx += 1
                         continue
@@ -1280,9 +1309,7 @@ def _resolve_toc_anchored_specs(
 
         cand_pages = [p for p in pages_for_folio.get(f_key, []) if p > max_toc_page]
         if not cand_pages and f_key.isdigit():
-            cand_pages = _interpolate_missing_arabic_folio_page(
-                int(f_key), pages_for_folio, max_toc_page, page_count
-            )
+            cand_pages = _interpolate_missing_arabic_folio_page(int(f_key), pages_for_folio, max_toc_page, page_count)
         if not cand_pages:
             cand_pages = pages_for_folio.get(f_key, [])
         if not cand_pages:
@@ -1323,25 +1350,17 @@ def _resolve_toc_anchored_specs(
     # Filter numbered analytic chapter sub-sections (`1. The Country`, `2. The Numbers...`) when explicit
     # top-level `CHAPTER` / `BOOK` / `PART` / `LECTURE` TOC entries precede them and share the chapter opening page
     explicit_chap_pages = {
-        tp
-        for _, t, tp in parsed_entries
-        if re.match(r"^\s*(?:CHAPTER|BOOK|PART|LECTURE)\b", t, re.IGNORECASE)
+        tp for _, t, tp in parsed_entries if re.match(r"^\s*(?:CHAPTER|BOOK|PART|LECTURE)\b", t, re.IGNORECASE)
     }
-    has_analytic_numbered_subs = (
-        len(explicit_chap_pages) >= 2
-        and any(
-            re.match(r"^\s*1\.\s+", t) and tp in explicit_chap_pages
-            for _, t, tp in parsed_entries
-        )
+    has_analytic_numbered_subs = len(explicit_chap_pages) >= 2 and any(
+        re.match(r"^\s*1\.\s+", t) and tp in explicit_chap_pages for _, t, tp in parsed_entries
     )
     if has_analytic_numbered_subs:
-        parsed_entries = [
-            entry
-            for entry in parsed_entries
-            if not re.match(r"^\s*\d+\.\s+", entry[1])
-        ]
+        parsed_entries = [entry for entry in parsed_entries if not re.match(r"^\s*\d+\.\s+", entry[1])]
 
-    non_landmark_ratio = sum(1 for _, t, _ in parsed_entries if not CHAPTER_HEAD_RE.match(t)) / max(1, len(parsed_entries))
+    non_landmark_ratio = sum(1 for _, t, _ in parsed_entries if not CHAPTER_HEAD_RE.match(t)) / max(
+        1, len(parsed_entries)
+    )
     effective_entries: list[tuple[str, int]] = []
     if len(toc_group_headings) >= 2 and len(parsed_entries) >= 25 and non_landmark_ratio >= 0.70:
         for gh_idx, gh_raw in toc_group_headings:
@@ -1501,7 +1520,13 @@ def _resolve_toc_anchored_specs(
             b_idx += 1
             continue
         bp = int(blk["page_number"])
-        if not seen_pub_ads and (seen_post_index or seen_the_end) and starts and bp > starts[-1][1] and POST_BOOK_ADVERTISEMENTS_RE.match(htxt):
+        if (
+            not seen_pub_ads
+            and (seen_post_index or seen_the_end)
+            and starts
+            and bp > starts[-1][1]
+            and POST_BOOK_ADVERTISEMENTS_RE.match(htxt)
+        ):
             starts.append((b_idx, bp, "backmatter", "Publisher's Advertisements"))
             seen_pub_ads = True
             b_idx += 1
@@ -1512,10 +1537,7 @@ def _resolve_toc_anchored_specs(
             continue
         is_post_landmark = bool(POST_TOC_LANDMARK_RE.match(htxt))
         is_truncated_sec = bool(
-            not seen_post_index
-            and starts
-            and bp >= starts[-1][1] + 2
-            and truncated_landmark_re.match(htxt)
+            not seen_post_index and starts and bp >= starts[-1][1] + 2 and truncated_landmark_re.match(htxt)
         )
         if is_post_landmark or is_truncated_sec:
             norm_post = htxt.rstrip(".").strip().upper()
@@ -1527,7 +1549,12 @@ def _resolve_toc_anchored_specs(
                 nxt = clean_blocks[b_idx + 1]
                 if nxt.get("type") == "heading" and int(nxt["page_number"]) == bp:
                     sub = nxt["plain_text"].replace("\n", " ").strip()
-                    if sub and not POST_TOC_LANDMARK_RE.match(sub) and not truncated_landmark_re.match(sub) and len(sub) > 2:
+                    if (
+                        sub
+                        and not POST_TOC_LANDMARK_RE.match(sub)
+                        and not truncated_landmark_re.match(sub)
+                        and len(sub) > 2
+                    ):
                         htxt = f"{htxt.rstrip('.')}: {sub}"
                         consumed_sub = True
             p_kind = _infer_section_kind(htxt, bp)
@@ -1703,7 +1730,15 @@ def _stitch_section_horizontal_spreads(sec_blocks: list[dict[str, Any]]) -> list
                     ):
                         l_plain = lh["plain_text"].strip()
                         r_plain = rh["plain_text"].strip()
-                        sep = "" if (r_plain[:1].islower() and len(l_plain.split()[-1]) <= 6 and not l_plain.endswith(("in", "on", "of", "to", "by", "at"))) else " "
+                        sep = (
+                            ""
+                            if (
+                                r_plain[:1].islower()
+                                and len(l_plain.split()[-1]) <= 6
+                                and not l_plain.endswith(("in", "on", "of", "to", "by", "at"))
+                            )
+                            else " "
+                        )
                         # e.g. "Active" + "rvice" -> "Active Service" vs "Pensions" + "in India." -> "Pensions in India."
                         if l_plain.endswith("Active") and r_plain.startswith("rvice"):
                             comb_plain = f"{l_plain} Se{r_plain}"
@@ -1759,12 +1794,18 @@ def _normalize_ast_table_columns(table_node: dict[str, Any]) -> None:
     if (
         h_width == b_width
         and h_width >= 3
-        and all(len(r.get("cells") or []) == h_width and all(int(c.get("colspan") or 1) == 1 for c in r["cells"]) for r in hrows + brows)
+        and all(
+            len(r.get("cells") or []) == h_width and all(int(c.get("colspan") or 1) == 1 for c in r["cells"])
+            for r in hrows + brows
+        )
     ):
         drop_cols = {
             col_i
             for col_i in range(1, h_width - 1)
-            if all(_SPACER_LEADER_OR_DASH_ONLY_RE.match(str(r["cells"][col_i].get("plain_text") or "")) for r in hrows + brows)
+            if all(
+                _SPACER_LEADER_OR_DASH_ONLY_RE.match(str(r["cells"][col_i].get("plain_text") or ""))
+                for r in hrows + brows
+            )
         }
         if drop_cols and h_width - len(drop_cols) >= 2:
             for r in hrows + brows:
@@ -1833,7 +1874,9 @@ def _apply_ast_header_colspans(table_node: dict[str, Any]) -> None:
         return
     hrows = table_node["header_rows"]
     has_left_stub = any(
-        (r.get("cells") or []) and str(r["cells"][0].get("plain_text") or "").strip() and int(r["cells"][0].get("colspan") or 1) == 1
+        (r.get("cells") or [])
+        and str(r["cells"][0].get("plain_text") or "").strip()
+        and int(r["cells"][0].get("colspan") or 1) == 1
         for r in hrows
     )
     blank_stub = {"tagged_text": "", "plain_text": "", "colspan": 1, "rowspan": 1, "align": "left"}
@@ -1973,8 +2016,10 @@ def _assemble_global_footnotes(
                 parent_entry = assembled[-1]
             if parent_entry["tagged_text"].rstrip().endswith(("-", "‐")):
                 hyphen_act = "drop_soft_hyphen"
-        elif eff_label is None and pnum in last_fn_on_page and not is_unnumbered_bibliographic_note(
-            plain, prev_non_fn_type_by_page.get(pnum)
+        elif (
+            eff_label is None
+            and pnum in last_fn_on_page
+            and not is_unnumbered_bibliographic_note(plain, prev_non_fn_type_by_page.get(pnum))
         ):
             cand_same = last_fn_on_page[pnum]
             cand_left = cand_same["tagged_text"].rstrip()
@@ -1982,7 +2027,12 @@ def _assemble_global_footnotes(
             if not (cand_same.get("is_bibliographic") and cand_left.endswith(".") and plain[:1].isupper()):
                 parent_entry = cand_same
                 same_page_para_join = True
-        elif eff_label is None and assembled and assembled[-1].get("continues_to_next") and assembled[-1]["end_page"] == pnum - 1:
+        elif (
+            eff_label is None
+            and assembled
+            and assembled[-1].get("continues_to_next")
+            and assembled[-1]["end_page"] == pnum - 1
+        ):
             parent_entry = assembled[-1]
             if parent_entry["tagged_text"].rstrip().endswith(("-", "‐")):
                 hyphen_act = "drop_soft_hyphen"
@@ -2007,7 +2057,9 @@ def _assemble_global_footnotes(
                         merged_w, did_m = merge_hyphenated_tagged_pair(left_txt, cont_txt)
                         if not did_m:
                             merged_w = left_txt + cont_txt
-                        parent_entry["tagged_text"] = merged_w + (turn_tag.rstrip() if pnum != parent_entry["end_page"] else "")
+                        parent_entry["tagged_text"] = merged_w + (
+                            turn_tag.rstrip() if pnum != parent_entry["end_page"] else ""
+                        )
                 else:
                     parent_entry["tagged_text"] = left_txt + turn_tag + cont_txt
             parent_entry["end_page"] = max(int(parent_entry["end_page"]), pnum)
@@ -2025,9 +2077,7 @@ def _assemble_global_footnotes(
         )
         label = str(eff_label) if eff_label is not None else ("Note" if is_biblio else "Unmarked")
         match_labels = (
-            list(split_note_label_markers(str(eff_label)) or (str(eff_label),))
-            if eff_label is not None
-            else []
+            list(split_note_label_markers(str(eff_label)) or (str(eff_label),)) if eff_label is not None else []
         )
         body_tagged = LEADING_MARKER_STRIP_RE.sub("", blk["tagged_text"]).strip() or blk["tagged_text"]
         entry = {
@@ -2088,7 +2138,11 @@ def _attach_inline_note_refs(
 
     def _sub_sup(match: re.Match[str]) -> str:
         marker = match.group(1).strip()
-        if marker.lower() in {"d", "st", "nd", "rd", "th"} and match.start() > 0 and tagged[match.start() - 1].isdigit():
+        if (
+            marker.lower() in {"d", "st", "nd", "rd", "th"}
+            and match.start() > 0
+            and tagged[match.start() - 1].isdigit()
+        ):
             return match.group(0)
         target_note_id = explicit.get(marker)
         target_entry: dict[str, Any] | None = None
@@ -2251,9 +2305,8 @@ def _build_ast_table_cells(
         )
         stripped_for_num = _CELL_TRAILING_UNIT_OR_DITTO_RE.sub("", c_plain).strip() if c_idx > 0 else c_plain
         is_num = (
-            (parse_colonial_number(c_plain) is not None or parse_colonial_number(stripped_for_num) is not None)
-            and any(ch.isdigit() for ch in c_plain)
-        )
+            parse_colonial_number(c_plain) is not None or parse_colonial_number(stripped_for_num) is not None
+        ) and any(ch.isdigit() for ch in c_plain)
         out.append(
             {
                 "tagged_text": linked_tagged,
@@ -2349,10 +2402,7 @@ def _map_margin_notes(
             }
             raw_mapped.setdefault(target_id, []).append((int(m_bbox[1]), int(m_bbox[0]), note_obj))
 
-    return {
-        tid: [item[2] for item in sorted(items, key=lambda t: (t[0], t[1]))]
-        for tid, items in raw_mapped.items()
-    }
+    return {tid: [item[2] for item in sorted(items, key=lambda t: (t[0], t[1]))] for tid, items in raw_mapped.items()}
 
 
 def _collect_dropped_table_headers(cont_map: dict[str, Any]) -> set[str]:

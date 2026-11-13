@@ -26,9 +26,7 @@ from typing import Any
 from akshara.core.atomic import atomic_write_text
 from akshara.core.tags import render_tagged_to_tei
 
-_NOTE_PLACEHOLDER_TEI_RE = re.compile(
-    r'<hi rend="sup">\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</hi>'
-)
+_NOTE_PLACEHOLDER_TEI_RE = re.compile(r'<hi rend="sup">\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</hi>')
 _BARE_NOTE_PLACEHOLDER_TEI_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
 _FOLIO_PLACEHOLDER_TEI_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
 
@@ -90,21 +88,19 @@ def _build_tei_header(
 ) -> str:
     title_esc = html.escape(str(meta.get("title") or book_id))
     sub_raw = str(meta.get("subtitle") or "").strip()
-    subtitle_xml = f"\n        <title type=\"sub\">{html.escape(sub_raw)}</title>" if sub_raw else ""
+    subtitle_xml = f'\n        <title type="sub">{html.escape(sub_raw)}</title>' if sub_raw else ""
     authors = list(meta.get("authors") or ["Public Domain"])
     authors_xml = "\n        ".join(f"<author>{html.escape(str(a))}</author>" for a in authors)
 
     pub_year = str(meta.get("publication_year") or "").strip()
-    date_xml = f'<date when="{html.escape(pub_year)}">{html.escape(pub_year)}</date>' if pub_year.isdigit() else (
-        f"<date>{html.escape(pub_year)}</date>" if pub_year else "<date>Public Domain</date>"
+    date_xml = (
+        f'<date when="{html.escape(pub_year)}">{html.escape(pub_year)}</date>'
+        if pub_year.isdigit()
+        else (f"<date>{html.escape(pub_year)}</date>" if pub_year else "<date>Public Domain</date>")
     )
     imprint_esc = html.escape(str(meta.get("imprint") or "Public Domain Archival Source"))
     archive_id = str(meta.get("archive_id") or "").strip()
-    ia_idno_xml = (
-        f'\n          <idno type="internet_archive">{html.escape(archive_id)}</idno>'
-        if archive_id
-        else ""
-    )
+    ia_idno_xml = f'\n          <idno type="internet_archive">{html.escape(archive_id)}</idno>' if archive_id else ""
 
     ext_cnt = int(readiness.get("extracted_page_count") or 0)
     scan_cnt = int(readiness.get("reread_page_count") or 0)
@@ -310,7 +306,9 @@ def _render_section_div(
             if pnum not in global_seen_pages:
                 global_seen_pages.add(pnum)
                 out.append(f'  <pb xml:id="page-{pnum}" n="{folio_esc}" edRef="#scan-leaf-{pnum}"/>')
-            out.append(f'  <gap reason="illegible" unit="page" quantity="1"><desc>{html.escape(str(node.get("message") or ""))}</desc></gap>')
+            out.append(
+                f'  <gap reason="illegible" unit="page" quantity="1"><desc>{html.escape(str(node.get("message") or ""))}</desc></gap>'
+            )
         elif kind == "heading":
             lvl = max(1, min(3, int(node.get("level") or 2)))
             inner = _resolve_tei_inline(
@@ -372,13 +370,9 @@ def _render_section_div(
             out.append(f'  <p rend="toc-entry">{inner}</p>')
         elif kind == "figure":
             fig_id = html.escape(str(node.get("figure_id") or "fig"))
-            graphic_xml = (
-                f'<graphic url="../{html.escape(str(node["image_src"]))}"/>'
-                if node.get("image_src")
-                else ""
-            )
+            graphic_xml = f'<graphic url="../{html.escape(str(node["image_src"]))}"/>' if node.get("image_src") else ""
             head_xml = (
-                f'<head>{_resolve_tei_inline(str(node["caption_tagged"]), global_seen_pages=global_seen_pages, emitted_ref_ids=emitted_ref_ids)}</head>'
+                f"<head>{_resolve_tei_inline(str(node['caption_tagged']), global_seen_pages=global_seen_pages, emitted_ref_ids=emitted_ref_ids)}</head>"
                 if node.get("caption_tagged")
                 else ""
             )
@@ -400,15 +394,17 @@ def _render_section_div(
         for fn in sec["footnotes"]:
             nid = html.escape(str(fn["note_id"]))
             lbl = html.escape(str(fn.get("label") or ""))
-            corresp = f' target="#{html.escape(emitted_ref_ids[str(fn["note_id"])])}"' if str(fn["note_id"]) in emitted_ref_ids else ""
+            corresp = (
+                f' target="#{html.escape(emitted_ref_ids[str(fn["note_id"])])}"'
+                if str(fn["note_id"]) in emitted_ref_ids
+                else ""
+            )
             inner = _resolve_tei_inline(
                 str(fn.get("tagged_text") or ""),
                 global_seen_pages=global_seen_pages,
                 emitted_ref_ids=emitted_ref_ids,
             )
-            fn_xml_rows.append(
-                f'    <note xml:id="{nid}" place="foot" n="{lbl}"{corresp}>{inner}</note>'
-            )
+            fn_xml_rows.append(f'    <note xml:id="{nid}" place="foot" n="{lbl}"{corresp}>{inner}</note>')
         out.append('  <div type="apparatus">\n' + "\n".join(fn_xml_rows) + "\n  </div>")
 
     out.append("</div>")

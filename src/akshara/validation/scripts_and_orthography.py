@@ -43,10 +43,10 @@ TRANSLITERATION_LATIN = frozenset(
 
 ALLOWED_COMBINING = frozenset(
     "\u0300\u0301\u0302\u0303"
-    "\u0304\u0306\u0307\u0308\u030C\u0310"
+    "\u0304\u0306\u0307\u0308\u030c\u0310"
     "\u0313\u0314\u0342\u0345"
-    "\u0323\u0324\u0325\u0327\u0328\u032E\u0331\u0332"
-    "\u035E\u035F\u0360\u0361"
+    "\u0323\u0324\u0325\u0327\u0328\u032e\u0331\u0332"
+    "\u035e\u035f\u0360\u0361"
 )
 
 LOOKALIKE_TARGETS: dict[str, str] = {
@@ -90,11 +90,7 @@ def validate_scripts_and_orthography(
             if msg in seen_msgs:
                 continue
             seen_msgs.add(msg)
-            is_hard_corruption = (
-                "U+FFFD" in msg
-                or "Private Use Area" in msg
-                or "Control character" in msg
-            )
+            is_hard_corruption = "U+FFFD" in msg or "Private Use Area" in msg or "Control character" in msg
             items.append(
                 ReviewItem(
                     page_number=pnum,
@@ -309,12 +305,7 @@ def _validate_indic_script_consistency(blocks: list[dict[str, Any]]) -> list[Rev
         pnum = int(blk["page_number"])
         bid = str(blk["block_id"])
         for token in str(blk.get("plain_text") or "").split():
-            indic_scripts = {
-                name
-                for ch in token
-                for name, low, high in INDIC_SCRIPT_RANGES
-                if low <= ord(ch) <= high
-            }
+            indic_scripts = {name for ch in token for name, low, high in INDIC_SCRIPT_RANGES if low <= ord(ch) <= high}
             if len(indic_scripts) > 1:
                 items.append(
                     ReviewItem(

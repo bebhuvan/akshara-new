@@ -37,7 +37,7 @@ def test_monotonic_folio_solver_filters_binder_signatures_and_interpolates_runs(
 
     pages = [
         {"page_number": 5, "printed_folio": "v"},
-        {"page_number": 6, "printed_folio": "b"},   # Binder signature noise!
+        {"page_number": 6, "printed_folio": "b"},  # Binder signature noise!
         {"page_number": 7, "printed_folio": "vii"},
         {"page_number": 20, "printed_folio": "1"},
         {"page_number": 21, "printed_folio": "G"},  # Octavo gathering mark!
@@ -103,7 +103,15 @@ def test_leader_dot_rs_as_p_upgrade_and_2d_tomographic_pinpoint():
             "bbox": [100, 100, 900, 180],
             "tagged_text": "Rs. As. P.\nValue of bullocks ............ 20 10 6",
             "plain_text": "Rs. As. P.\nValue of bullocks ............ 20 10 6",
-            "cells": [{"text": "Rs. As. P.\nValue of bullocks ............ 20 10 6", "plain_text": "Rs. As. P.\nValue of bullocks ............ 20 10 6", "spans": [], "colspan": 1, "rowspan": 1}],
+            "cells": [
+                {
+                    "text": "Rs. As. P.\nValue of bullocks ............ 20 10 6",
+                    "plain_text": "Rs. As. P.\nValue of bullocks ............ 20 10 6",
+                    "spans": [],
+                    "colspan": 1,
+                    "rowspan": 1,
+                }
+            ],
         },
         {
             "block_id": "p0010-b0002",
@@ -114,7 +122,15 @@ def test_leader_dot_rs_as_p_upgrade_and_2d_tomographic_pinpoint():
             "bbox": [100, 190, 900, 230],
             "tagged_text": "Seed grain .................. 5 5 6",
             "plain_text": "Seed grain .................. 5 5 6",
-            "cells": [{"text": "Seed grain .................. 5 5 6", "plain_text": "Seed grain .................. 5 5 6", "spans": [], "colspan": 1, "rowspan": 1}],
+            "cells": [
+                {
+                    "text": "Seed grain .................. 5 5 6",
+                    "plain_text": "Seed grain .................. 5 5 6",
+                    "spans": [],
+                    "colspan": 1,
+                    "rowspan": 1,
+                }
+            ],
         },
         {
             "block_id": "p0010-b0003",
@@ -125,7 +141,15 @@ def test_leader_dot_rs_as_p_upgrade_and_2d_tomographic_pinpoint():
             "bbox": [100, 240, 900, 280],
             "tagged_text": "Total ....................... 26 0 0",
             "plain_text": "Total ....................... 26 0 0",
-            "cells": [{"text": "Total ....................... 26 0 0", "plain_text": "Total ....................... 26 0 0", "spans": [], "colspan": 1, "rowspan": 1}],
+            "cells": [
+                {
+                    "text": "Total ....................... 26 0 0",
+                    "plain_text": "Total ....................... 26 0 0",
+                    "spans": [],
+                    "colspan": 1,
+                    "rowspan": 1,
+                }
+            ],
         },
     ]
     upgraded = upgrade_colonial_table_blocks(raw_leader)
@@ -231,7 +255,11 @@ def test_horizontal_verso_recto_spread_merge_with_gutter_clipped_padding():
             "reading_order": 0,
             "type": "table_row",
             "table_role": "header",
-            "cells": [{"text": "1.", "plain_text": "1.", "colspan": 1, "rowspan": 1}, {"text": "Department", "plain_text": "Department", "colspan": 1, "rowspan": 1}, {"text": "No.", "plain_text": "No.", "colspan": 1, "rowspan": 1}],
+            "cells": [
+                {"text": "1.", "plain_text": "1.", "colspan": 1, "rowspan": 1},
+                {"text": "Department", "plain_text": "Department", "colspan": 1, "rowspan": 1},
+                {"text": "No.", "plain_text": "No.", "colspan": 1, "rowspan": 1},
+            ],
         },
         {
             "block_id": "p0314-b0002",
@@ -239,7 +267,11 @@ def test_horizontal_verso_recto_spread_merge_with_gutter_clipped_padding():
             "reading_order": 1,
             "type": "table_row",
             "table_role": "data",
-            "cells": [{"text": "1", "plain_text": "1", "colspan": 1, "rowspan": 1}, {"text": "Land Revenue", "plain_text": "Land Revenue", "colspan": 1, "rowspan": 1}, {"text": "412", "plain_text": "412", "colspan": 1, "rowspan": 1}],
+            "cells": [
+                {"text": "1", "plain_text": "1", "colspan": 1, "rowspan": 1},
+                {"text": "Land Revenue", "plain_text": "Land Revenue", "colspan": 1, "rowspan": 1},
+                {"text": "412", "plain_text": "412", "colspan": 1, "rowspan": 1},
+            ],
         },
         {
             "block_id": "p0314-b0003",
@@ -247,7 +279,11 @@ def test_horizontal_verso_recto_spread_merge_with_gutter_clipped_padding():
             "reading_order": 2,
             "type": "table_row",
             "table_role": "total",
-            "cells": [{"text": "", "plain_text": "", "colspan": 1, "rowspan": 1}, {"text": "TOTAL", "plain_text": "TOTAL", "colspan": 1, "rowspan": 1}, {"text": "412", "plain_text": "412", "colspan": 1, "rowspan": 1}],
+            "cells": [
+                {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1},
+                {"text": "TOTAL", "plain_text": "TOTAL", "colspan": 1, "rowspan": 1},
+                {"text": "412", "plain_text": "412", "colspan": 1, "rowspan": 1},
+            ],
         },
     ]
     recto = [
@@ -257,7 +293,10 @@ def test_horizontal_verso_recto_spread_merge_with_gutter_clipped_padding():
             "reading_order": 0,
             "type": "table_row",
             "table_role": "header",
-            "cells": [{"text": "4.", "plain_text": "4.", "colspan": 1, "rowspan": 1}, {"text": "Total Salaries", "plain_text": "Total Salaries", "colspan": 1, "rowspan": 1}],
+            "cells": [
+                {"text": "4.", "plain_text": "4.", "colspan": 1, "rowspan": 1},
+                {"text": "Total Salaries", "plain_text": "Total Salaries", "colspan": 1, "rowspan": 1},
+            ],
         },
         {
             "block_id": "p0315-b0002",
@@ -274,7 +313,10 @@ def test_horizontal_verso_recto_spread_merge_with_gutter_clipped_padding():
             "reading_order": 2,
             "type": "table_row",
             "table_role": "total",
-            "cells": [{"text": "10,000", "plain_text": "10,000", "colspan": 1, "rowspan": 1}, {"text": "1,88,175", "plain_text": "1,88,175", "colspan": 1, "rowspan": 1}],
+            "cells": [
+                {"text": "10,000", "plain_text": "10,000", "colspan": 1, "rowspan": 1},
+                {"text": "1,88,175", "plain_text": "1,88,175", "colspan": 1, "rowspan": 1},
+            ],
         },
     ]
     merged = merge_horizontal_spread_groups(verso, recto)
@@ -283,11 +325,13 @@ def test_horizontal_verso_recto_spread_merge_with_gutter_clipped_padding():
 
 
 def test_gemini_batch_jsonl_media_resolution_box2d_and_35_flash_lite_pricing(tmp_path: Path):
-    ensure_priced_routes([
-        ("gemini", "gemini-3.8-flash"),
-        ("gemini", "gemini-3.5-flash-lite"),
-        ("gemini", "gemini-3.1-pro-preview"),
-    ])
+    ensure_priced_routes(
+        [
+            ("gemini", "gemini-3.8-flash"),
+            ("gemini", "gemini-3.5-flash-lite"),
+            ("gemini", "gemini-3.1-pro-preview"),
+        ]
+    )
     lite_cost = estimate_cost_usd("gemini", "gemini-3.5-flash-lite", 1_000_000, 100_000, is_batch=True)
     flash_cost = estimate_cost_usd("gemini", "gemini-3.8-flash", 1_000_000, 100_000, is_batch=True)
     assert 0 < lite_cost < flash_cost
@@ -366,7 +410,15 @@ def test_toc_multisection_leaf_tidy_datapackage_zero_storage_proofing_and_pro_ad
             return {
                 "printed_folio": None,
                 "warning_codes": [],
-                "blocks": [{"type": "table_row", "table_role": "total", "bbox": [80, 260, 900, 300], "text": "Total | 1,500", "cells": [{"text": "Total"}, {"text": "1,500"}]}],
+                "blocks": [
+                    {
+                        "type": "table_row",
+                        "table_role": "total",
+                        "bbox": [80, 260, 900, 300],
+                        "text": "Total | 1,500",
+                        "cells": [{"text": "Total"}, {"text": "1,500"}],
+                    }
+                ],
             }
         if req.dynamic_suffix and "leaf 1 of" in req.dynamic_suffix:
             return {
@@ -383,15 +435,55 @@ def test_toc_multisection_leaf_tidy_datapackage_zero_storage_proofing_and_pro_ad
             "warning_codes": [],
             "blocks": [
                 {"type": "heading", "heading_level": 1, "bbox": [100, 80, 900, 115], "text": "APPENDIX A."},
-                {"type": "table_row", "table_role": "header", "bbox": [100, 120, 900, 150], "text": "Province | Revenue (Rs.)", "cells": [{"text": "Province"}, {"text": "Revenue (Rs.)"}]},
-                {"type": "table_row", "table_role": "data", "bbox": [100, 155, 900, 185], "text": "Bengal<sup>*</sup> | 300", "cells": [{"text": "Bengal<sup>*</sup>"}, {"text": "300"}]},
-                {"type": "table_row", "table_role": "data", "bbox": [100, 190, 900, 215], "text": "Madras<sup>*</sup> | 200", "cells": [{"text": "Madras<sup>*</sup>"}, {"text": "200"}]},
-                {"type": "table_row", "table_role": "data", "bbox": [100, 218, 900, 240], "text": "Bombay | 500", "cells": [{"text": "Bombay"}, {"text": "500"}]},
-                {"type": "table_row", "table_role": "total", "bbox": [100, 245, 900, 275], "text": "Total | 1,500", "cells": [{"text": "Total"}, {"text": "1,500"}]},
+                {
+                    "type": "table_row",
+                    "table_role": "header",
+                    "bbox": [100, 120, 900, 150],
+                    "text": "Province | Revenue (Rs.)",
+                    "cells": [{"text": "Province"}, {"text": "Revenue (Rs.)"}],
+                },
+                {
+                    "type": "table_row",
+                    "table_role": "data",
+                    "bbox": [100, 155, 900, 185],
+                    "text": "Bengal<sup>*</sup> | 300",
+                    "cells": [{"text": "Bengal<sup>*</sup>"}, {"text": "300"}],
+                },
+                {
+                    "type": "table_row",
+                    "table_role": "data",
+                    "bbox": [100, 190, 900, 215],
+                    "text": "Madras<sup>*</sup> | 200",
+                    "cells": [{"text": "Madras<sup>*</sup>"}, {"text": "200"}],
+                },
+                {
+                    "type": "table_row",
+                    "table_role": "data",
+                    "bbox": [100, 218, 900, 240],
+                    "text": "Bombay | 500",
+                    "cells": [{"text": "Bombay"}, {"text": "500"}],
+                },
+                {
+                    "type": "table_row",
+                    "table_role": "total",
+                    "bbox": [100, 245, 900, 275],
+                    "text": "Total | 1,500",
+                    "cells": [{"text": "Total"}, {"text": "1,500"}],
+                },
                 {"type": "heading", "heading_level": 1, "bbox": [100, 320, 900, 355], "text": "APPENDIX B."},
                 {"type": "body", "bbox": [100, 365, 900, 440], "text": "Pensions paid in London<sup>(1)</sup>."},
-                {"type": "footnote", "note_label": "*", "bbox": [100, 740, 900, 780], "text": "<sup>*</sup> Net collections."},
-                {"type": "footnote", "note_label": "(1)", "bbox": [100, 790, 900, 830], "text": "<sup>(1)</sup> Parliamentary Return."},
+                {
+                    "type": "footnote",
+                    "note_label": "*",
+                    "bbox": [100, 740, 900, 780],
+                    "text": "<sup>*</sup> Net collections.",
+                },
+                {
+                    "type": "footnote",
+                    "note_label": "(1)",
+                    "bbox": [100, 790, 900, 830],
+                    "text": "<sup>(1)</sup> Parliamentary Return.",
+                },
             ],
         }
 
@@ -405,15 +497,55 @@ def test_toc_multisection_leaf_tidy_datapackage_zero_storage_proofing_and_pro_ad
             "warning_codes": [],
             "blocks": [
                 {"type": "heading", "heading_level": 1, "bbox": [100, 80, 900, 115], "text": "APPENDIX A."},
-                {"type": "table_row", "table_role": "header", "bbox": [100, 120, 900, 150], "text": "Province | Revenue (Rs.)", "cells": [{"text": "Province"}, {"text": "Revenue (Rs.)"}]},
-                {"type": "table_row", "table_role": "data", "bbox": [100, 155, 900, 185], "text": "Bengal<sup>*</sup> | 800", "cells": [{"text": "Bengal<sup>*</sup>"}, {"text": "800"}]},
-                {"type": "table_row", "table_role": "data", "bbox": [100, 190, 900, 215], "text": "Madras<sup>*</sup> | 200", "cells": [{"text": "Madras<sup>*</sup>"}, {"text": "200"}]},
-                {"type": "table_row", "table_role": "data", "bbox": [100, 218, 900, 240], "text": "Bombay | 500", "cells": [{"text": "Bombay"}, {"text": "500"}]},
-                {"type": "table_row", "table_role": "total", "bbox": [100, 245, 900, 275], "text": "Total | 1,500", "cells": [{"text": "Total"}, {"text": "1,500"}]},
+                {
+                    "type": "table_row",
+                    "table_role": "header",
+                    "bbox": [100, 120, 900, 150],
+                    "text": "Province | Revenue (Rs.)",
+                    "cells": [{"text": "Province"}, {"text": "Revenue (Rs.)"}],
+                },
+                {
+                    "type": "table_row",
+                    "table_role": "data",
+                    "bbox": [100, 155, 900, 185],
+                    "text": "Bengal<sup>*</sup> | 800",
+                    "cells": [{"text": "Bengal<sup>*</sup>"}, {"text": "800"}],
+                },
+                {
+                    "type": "table_row",
+                    "table_role": "data",
+                    "bbox": [100, 190, 900, 215],
+                    "text": "Madras<sup>*</sup> | 200",
+                    "cells": [{"text": "Madras<sup>*</sup>"}, {"text": "200"}],
+                },
+                {
+                    "type": "table_row",
+                    "table_role": "data",
+                    "bbox": [100, 218, 900, 240],
+                    "text": "Bombay | 500",
+                    "cells": [{"text": "Bombay"}, {"text": "500"}],
+                },
+                {
+                    "type": "table_row",
+                    "table_role": "total",
+                    "bbox": [100, 245, 900, 275],
+                    "text": "Total | 1,500",
+                    "cells": [{"text": "Total"}, {"text": "1,500"}],
+                },
                 {"type": "heading", "heading_level": 1, "bbox": [100, 320, 900, 355], "text": "APPENDIX B."},
                 {"type": "body", "bbox": [100, 365, 900, 440], "text": "Pensions paid in London<sup>(1)</sup>."},
-                {"type": "footnote", "note_label": "*", "bbox": [100, 740, 900, 780], "text": "<sup>*</sup> Net collections."},
-                {"type": "footnote", "note_label": "(1)", "bbox": [100, 790, 900, 830], "text": "<sup>(1)</sup> Parliamentary Return."},
+                {
+                    "type": "footnote",
+                    "note_label": "*",
+                    "bbox": [100, 740, 900, 780],
+                    "text": "<sup>*</sup> Net collections.",
+                },
+                {
+                    "type": "footnote",
+                    "note_label": "(1)",
+                    "bbox": [100, 790, 900, 830],
+                    "text": "<sup>(1)</sup> Parliamentary Return.",
+                },
             ],
         }
 
@@ -465,8 +597,20 @@ def test_live_canary_discoveries_yx_bbox_and_dashscope_env(monkeypatch):
             "warning_codes": [],
             "blocks": [
                 {"type": "heading", "heading_level": 1, "bbox": [31, 425, 53, 642], "text": "<i>Appendix V</i>"},
-                {"type": "table_row", "table_role": "header", "bbox": [97, 140, 138, 995], "text": "Province | Rs.", "cells": [{"text": "Province"}, {"text": "Rs."}]},
-                {"type": "table_row", "table_role": "total", "bbox": [850, 140, 880, 995], "text": "Total | 1,000", "cells": [{"text": "Total"}, {"text": "1,000"}]},
+                {
+                    "type": "table_row",
+                    "table_role": "header",
+                    "bbox": [97, 140, 138, 995],
+                    "text": "Province | Rs.",
+                    "cells": [{"text": "Province"}, {"text": "Rs."}],
+                },
+                {
+                    "type": "table_row",
+                    "table_role": "total",
+                    "bbox": [850, 140, 880, 995],
+                    "text": "Total | 1,000",
+                    "cells": [{"text": "Total"}, {"text": "1,000"}],
+                },
             ],
         },
         page_number=314,
@@ -493,9 +637,15 @@ def test_gemini4_argon_carbon_pricing_and_scanline_anti_recitation():
     assert gemini_uses_default_sampling("models/gemini-4-carbon") is True
 
     # Intro rate ($2/$10, $0.10 cached) vs post-Dec-1-2026 rate ($4/$20)
-    intro = estimate_cost_usd("gemini", "gemini-4-argon", 10_000, 10_000, cached_input_tokens=5_000, on_date=date(2026, 11, 15))
-    pro31 = estimate_cost_usd("gemini", "gemini-3.1-pro-preview", 10_000, 10_000, cached_input_tokens=5_000, on_date=date(2026, 11, 15))
-    post_dec = estimate_cost_usd("gemini", "gemini-4-argon", 10_000, 10_000, cached_input_tokens=5_000, on_date=date(2026, 12, 5))
+    intro = estimate_cost_usd(
+        "gemini", "gemini-4-argon", 10_000, 10_000, cached_input_tokens=5_000, on_date=date(2026, 11, 15)
+    )
+    pro31 = estimate_cost_usd(
+        "gemini", "gemini-3.1-pro-preview", 10_000, 10_000, cached_input_tokens=5_000, on_date=date(2026, 11, 15)
+    )
+    post_dec = estimate_cost_usd(
+        "gemini", "gemini-4-argon", 10_000, 10_000, cached_input_tokens=5_000, on_date=date(2026, 12, 5)
+    )
     qwen38_or = estimate_cost_usd("openrouter", "qwen/qwen3.8-flash", 10_000, 5_000)
     assert intro < pro31
     assert post_dec > intro

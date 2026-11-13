@@ -286,7 +286,7 @@ def _build_section_xhtml(
                     for m in (lnode.get("margin_notes") or [])
                 )
                 li_items.append(
-                    f'<li>{m_lead}{_resolve_epub_notes(lnode["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</li>'
+                    f"<li>{m_lead}{_resolve_epub_notes(lnode['tagged_text'], sec_pages, seen_pages, emitted_ref_ids)}</li>"
                 )
                 n_idx += 1
             parts.append(f'<ul class="editorial-list">{"".join(li_items)}</ul>')
@@ -313,7 +313,7 @@ def _build_section_xhtml(
             lvl = max(1, min(3, int(node.get("level") or 2)))
             tag = f"h{lvl + 1}"
             parts.append(
-                f'<{tag}>{_resolve_epub_notes(node["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</{tag}>'
+                f"<{tag}>{_resolve_epub_notes(node['tagged_text'], sec_pages, seen_pages, emitted_ref_ids)}</{tag}>"
             )
         elif k in {"paragraph", "blockquote", "imprint"}:
             for m in node.get("margin_notes") or []:
@@ -366,7 +366,7 @@ def _build_section_xhtml(
                 else f'<p class="plate-note">{html.escape(str(placeholder_txt))}</p>'
             )
             cap_el = (
-                f'<figcaption>{_resolve_epub_notes(node["caption_tagged"], sec_pages, seen_pages, emitted_ref_ids)}</figcaption>'
+                f"<figcaption>{_resolve_epub_notes(node['caption_tagged'], sec_pages, seen_pages, emitted_ref_ids)}</figcaption>"
                 if node.get("caption_tagged")
                 else ""
             )
@@ -392,7 +392,7 @@ def _build_section_xhtml(
                 lead = f"<strong>{lbl_disp}</strong>"
             parts.append(
                 f'<aside id="{nid}" epub:type="footnote">'
-                f'<p>{lead} {_resolve_epub_notes(fn["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</p>'
+                f"<p>{lead} {_resolve_epub_notes(fn['tagged_text'], sec_pages, seen_pages, emitted_ref_ids)}</p>"
                 f"</aside>"
             )
         parts.append("</section>")
@@ -401,12 +401,12 @@ def _build_section_xhtml(
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{html.escape(lang)}" lang="{html.escape(lang)}">
 <head>
   <meta charset="utf-8"/>
-  <title>{html.escape(sec['title'])}</title>
+  <title>{html.escape(sec["title"])}</title>
   <link rel="stylesheet" type="text/css" href="../styles/epub.css"/>
 </head>
 <body>
   <section epub:type="chapter">
-    <h1>{html.escape(sec['title'])}</h1>
+    <h1>{html.escape(sec["title"])}</h1>
     {"".join(parts)}
   </section>
 </body>
@@ -422,9 +422,9 @@ def _build_xhtml_table(
     emitted_ref_ids: dict[str, str] | None = None,
 ) -> str:
     if table_node.get("caption_tagged"):
-        cap = f'<caption>{_resolve_epub_notes(str(table_node["caption_tagged"]), sec_pages, seen_pages, emitted_ref_ids)}</caption>'
+        cap = f"<caption>{_resolve_epub_notes(str(table_node['caption_tagged']), sec_pages, seen_pages, emitted_ref_ids)}</caption>"
     elif table_node.get("caption"):
-        cap = f'<caption>{html.escape(str(table_node["caption"]))}</caption>'
+        cap = f"<caption>{html.escape(str(table_node['caption']))}</caption>"
     else:
         cap = ""
     thead = ""
@@ -436,10 +436,10 @@ def _build_xhtml_table(
                 cs = f' colspan="{c["colspan"]}"' if int(c.get("colspan") or 1) > 1 else ""
                 rs = f' rowspan="{c["rowspan"]}"' if int(c.get("rowspan") or 1) > 1 else ""
                 cells.append(
-                    f'<th{cs}{rs}>{_resolve_epub_notes(c["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</th>'
+                    f"<th{cs}{rs}>{_resolve_epub_notes(c['tagged_text'], sec_pages, seen_pages, emitted_ref_ids)}</th>"
                 )
-            hrows.append(f'<tr>{"".join(cells)}</tr>')
-        thead = f'<thead>{"".join(hrows)}</thead>'
+            hrows.append(f"<tr>{''.join(cells)}</tr>")
+        thead = f"<thead>{''.join(hrows)}</thead>"
 
     brows = []
     for r in table_node["body_rows"]:
@@ -449,7 +449,7 @@ def _build_xhtml_table(
             rs = f' rowspan="{c["rowspan"]}"' if int(c.get("rowspan") or 1) > 1 else ""
             cls = ' class="num"' if c.get("align") == "right" else ""
             cells.append(
-                f'<td{cls}{cs}{rs}>{_resolve_epub_notes(c["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</td>'
+                f"<td{cls}{cs}{rs}>{_resolve_epub_notes(c['tagged_text'], sec_pages, seen_pages, emitted_ref_ids)}</td>"
             )
         brows.append(f'<tr class="row-{html.escape(str(r.get("role") or "data"))}">{"".join(cells)}</tr>')
     return f'<table id="{html.escape(table_node["table_id"])}">{cap}{thead}<tbody>{"".join(brows)}</tbody></table>'
@@ -471,18 +471,13 @@ def _build_nav_xhtml(
     lang: str,
 ) -> str:
     toc_lis = "".join(
-        f'<li><a href="text/{html.escape(s["slug"])}.xhtml">{html.escape(s["title"])}</a></li>'
-        for s in sections
+        f'<li><a href="text/{html.escape(s["slug"])}.xhtml">{html.escape(s["title"])}</a></li>' for s in sections
     )
     page_lis = "".join(
         f'<li><a href="{html.escape(href)}#{html.escape(pid)}">{html.escape(folio)}</a></li>'
         for href, pid, folio in page_anchors
     )
-    page_nav = (
-        f'<nav epub:type="page-list" hidden="hidden"><h2>Pages</h2><ol>{page_lis}</ol></nav>'
-        if page_lis
-        else ""
-    )
+    page_nav = f'<nav epub:type="page-list" hidden="hidden"><h2>Pages</h2><ol>{page_lis}</ol></nav>' if page_lis else ""
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{html.escape(lang)}">
 <head><meta charset="utf-8"/><title>Contents — {html.escape(title)}</title><link rel="stylesheet" type="text/css" href="styles/epub.css"/></head>
@@ -517,8 +512,8 @@ def _build_package_opf(
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id">
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:identifier id="pub-id">urn:uuid:{book_uuid}</dc:identifier>
-    <dc:title>{html.escape(str(meta.get('title') or ''))}</dc:title>
-    <dc:language>{html.escape(str(meta.get('language') or 'en'))}</dc:language>
+    <dc:title>{html.escape(str(meta.get("title") or ""))}</dc:title>
+    <dc:language>{html.escape(str(meta.get("language") or "en"))}</dc:language>
     {creators_xml}
     <dc:publisher>Akshara Digital Library ({html.escape(edition_tier)})</dc:publisher>
     <meta property="dcterms:modified">{modified_iso}</meta>

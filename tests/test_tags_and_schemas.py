@@ -117,10 +117,12 @@ def test_equal_bound_nested_tags_emit_strict_lifo_well_formed_xml(tmp_path):
     # Must NEVER produce crossed tags (`<strong><em>...</strong></em>`) that break EPUB 3 XML!
     ET.fromstring(xhtml_str.encode("utf-8"))
     assert "<strong><em>Bold Italic Title</em></strong>" in xhtml_str
-    assert "<em><span class=\"sc\">Small Caps Italic</span></em>" in xhtml_str
+    assert '<em><span class="sc">Small Caps Italic</span></em>' in xhtml_str
 
     # Stray VLM `<span>` wrappers must never leak as `&lt;span&gt;` in rendered HTML/EPUB
-    span_canon, span_plain, _ = parse_tagged_text("56 <span><sc>b.c.</sc></span> and <span class=\"small-caps\">a.d.</span>")
+    span_canon, span_plain, _ = parse_tagged_text(
+        '56 <span><sc>b.c.</sc></span> and <span class="small-caps">a.d.</span>'
+    )
     assert span_canon == "56 <sc>b.c.</sc> and <sc>a.d.</sc>"
     assert span_plain == "56 b.c. and a.d."
 

@@ -120,7 +120,8 @@ def _inspect_run_folder(run_dir: Path, book_id: str, kind: str) -> dict[str, Any
         "renders_bytes": renders_bytes,
         "mtime": mtime,
         "timestamp": ts_iso,
-        "has_blocks_ir": blocks_path.is_file() or (run_dir / "evidence" / "surgical_hotspot_verifications.json").is_file(),
+        "has_blocks_ir": blocks_path.is_file()
+        or (run_dir / "evidence" / "surgical_hotspot_verifications.json").is_file(),
         "path": str(run_dir),
     }
 
@@ -195,7 +196,9 @@ def build_catalog_status(
         scan_audit_pct = round((scan_pages * 100.0 / ext_pages), 1) if ext_pages > 0 else 0.0
 
         rubric_score = rubric_doc.get("total_score", ed_manifest.get("rubric_score"))
-        tier = ed_manifest.get("edition_tier") or ("uncompiled" if canon_runs else "canary_only" if exp_runs else "registered")
+        tier = ed_manifest.get("edition_tier") or (
+            "uncompiled" if canon_runs else "canary_only" if exp_runs else "registered"
+        )
 
         if has_uncompiled_edits:
             next_action = f"Re-run `akshara compile {cfg.book_id}` (uncompiled edits in `books/{cfg.book_id}/`)"
@@ -249,7 +252,9 @@ def build_catalog_status(
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "portfolio": {
             "total_books": len(book_rows),
-            "compiled_editions": sum(1 for b in book_rows if b["edition_tier"] not in {"registered", "canary_only", "uncompiled"}),
+            "compiled_editions": sum(
+                1 for b in book_rows if b["edition_tier"] not in {"registered", "canary_only", "uncompiled"}
+            ),
             "blocked_editions": sum(1 for b in book_rows if b["edition_tier"] == "blocked"),
             "community_editions": sum(1 for b in book_rows if b["edition_tier"] == "community"),
             "machine_checked_editions": sum(1 for b in book_rows if b["edition_tier"] == "machine_checked"),
@@ -346,7 +351,9 @@ def _render_catalog_status_md(doc: dict[str, Any]) -> str:
     else:
         for r in doc["runs"][:60]:
             mods = ", ".join(f"`{m}`({c})" for m, c in list(r["models"].items())[:2]) or "—"
-            pg_str = f"{r['extracted_pages']}/{r['pdf_page_count']}" if r["pdf_page_count"] else str(r["extracted_pages"])
+            pg_str = (
+                f"{r['extracted_pages']}/{r['pdf_page_count']}" if r["pdf_page_count"] else str(r["extracted_pages"])
+            )
             lines.append(
                 f"| `{r['timestamp']}` | `{r['book_id']}` | `{r['run_id']}` | `{r['kind']}` | "
                 f"{pg_str} | {mods} | `${r['spend_usd']:.4f}` | `{r['status']}` | {_fmt_mb(r['renders_bytes'])} |"
@@ -473,7 +480,9 @@ def garbage_collect_workspace(
         for b_dir in sorted(d for d in repo.experiments_dir.iterdir() if d.is_dir()):
             exp_dirs = sorted(
                 (d for d in b_dir.iterdir() if d.is_dir()),
-                key=lambda d: ((d / "ir" / "blocks.json") if (d / "ir" / "blocks.json").is_file() else d).stat().st_mtime,
+                key=lambda d: (
+                    ((d / "ir" / "blocks.json") if (d / "ir" / "blocks.json").is_file() else d).stat().st_mtime
+                ),
                 reverse=True,
             )
             for stale_exp in exp_dirs[keep_n:]:
@@ -548,7 +557,9 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
         "OPENROUTER_API_KEY": bool(os.environ.get("OPENROUTER_API_KEY", "").strip()),
     }
     if not env_presence["GEMINI_API_KEY"]:
-        issues.append({"severity": "warning", "check": "env", "message": "GEMINI_API_KEY is not set in environment/.env."})
+        issues.append(
+            {"severity": "warning", "check": "env", "message": "GEMINI_API_KEY is not set in environment/.env."}
+        )
 
     if repo.collections_dir.is_dir():
         for toml_p in sorted(repo.collections_dir.glob("*.toml")):

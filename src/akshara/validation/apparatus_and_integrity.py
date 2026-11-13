@@ -10,9 +10,7 @@ from akshara.extraction.normalize import split_note_label_markers, upgrade_colon
 from akshara.validation import ReviewItem
 from akshara.validation.tables import detect_horizontal_spread_page_pairs
 
-FOOTNOTE_CALLOUT_CARRIERS = frozenset(
-    {"body", "heading", "blockquote", "verse", "table_row", "caption", "list_item"}
-)
+FOOTNOTE_CALLOUT_CARRIERS = frozenset({"body", "heading", "blockquote", "verse", "table_row", "caption", "list_item"})
 VALID_SYMBOL_MARKERS = frozenset({"*", "**", "†", "††", "‡", "§", "‖", "¶"})
 
 _BIBLIO_OR_TABLE_NOTE_RE = re.compile(
@@ -33,14 +31,14 @@ def is_unnumbered_bibliographic_note(plain_text: str, prev_block_type: str | Non
         return True
     if re.search(r"\bmeans\b.*\b(?:MS\.|MSS\.|ed\.|litho\.)", txt, re.IGNORECASE):
         return True
-    if prev_block_type == "table_row" and re.search(r"\b(?:vol\.|pp?\.\s*\d+|appendix\s+[ivxlcdm]+)\b", txt, re.IGNORECASE):
+    if prev_block_type == "table_row" and re.search(
+        r"\b(?:vol\.|pp?\.\s*\d+|appendix\s+[ivxlcdm]+)\b", txt, re.IGNORECASE
+    ):
         return True
     return False
 
 
-_CLEAN_ALPHA_WORD_RE = re.compile(
-    r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0600-\u06FF\u0900-\u0DFF]{3,}"
-)
+_CLEAN_ALPHA_WORD_RE = re.compile(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0600-\u06FF\u0900-\u0DFF]{3,}")
 
 
 def _count_clean_alpha_chars(text: str) -> int:
@@ -277,10 +275,7 @@ def validate_apparatus_and_integrity(
         prose_count_mismatch = (
             not table_callouts
             and len(prose_callouts) != len(note_labels)
-            and not (
-                len(prose_callouts) > len(note_labels)
-                and distinct_callouts == distinct_note_labels
-            )
+            and not (len(prose_callouts) > len(note_labels) and distinct_callouts == distinct_note_labels)
             and (prose_callouts or note_labels)
         )
         if missing_notes or extra_notes or prose_count_mismatch:
@@ -289,7 +284,9 @@ def validate_apparatus_and_integrity(
             if extra_notes:
                 target_lbl = extra_notes[0]
                 for fn_blk in labelled_footnotes:
-                    fn_markers = split_note_label_markers(str(fn_blk.get("note_label"))) or (str(fn_blk.get("note_label")),)
+                    fn_markers = split_note_label_markers(str(fn_blk.get("note_label"))) or (
+                        str(fn_blk.get("note_label")),
+                    )
                     if target_lbl in fn_markers:
                         mismatch_block_id = str(fn_blk["block_id"])
                         rep_page = int(fn_blk["page_number"])

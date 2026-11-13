@@ -18,10 +18,7 @@ def load_pricing(root: str | None = None) -> dict[str, Any]:
 
 def lookup_rates(table: dict[str, Any], provider: str, model: str) -> dict[str, Any] | None:
     clean_model = model.removeprefix("models/")
-    return (
-        table.get(f"{provider}/{clean_model}")
-        or table.get(f"{provider}/{clean_model.split(':')[0]}")
-    )
+    return table.get(f"{provider}/{clean_model}") or table.get(f"{provider}/{clean_model.split(':')[0]}")
 
 
 def ensure_priced_routes(routes: list[tuple[str, str | None]], *, root: str | None = None) -> None:
@@ -76,7 +73,13 @@ def estimate_cost_usd(
     is_discounted = is_batch or (str(service_tier or "").strip().lower() == "flex")
     batch_mult = float(rates.get("batch_discount_multiplier", 1.0)) if is_discounted else 1.0
     uncached_cost = uncached * float(rates.get("input_per_million", 0.0)) * batch_mult
-    cached_cost = cached * float(rates.get("cached_input_per_million", rates.get("input_per_million", 0.0))) * batch_mult
+    cached_cost = (
+        cached * float(rates.get("cached_input_per_million", rates.get("input_per_million", 0.0))) * batch_mult
+    )
     output_cost = int(output_tokens) * float(rates.get("output_per_million", 0.0)) * batch_mult
-    thoughts_cost = int(thoughts_tokens) * float(rates.get("thoughts_per_million", rates.get("output_per_million", 0.0))) * batch_mult
+    thoughts_cost = (
+        int(thoughts_tokens)
+        * float(rates.get("thoughts_per_million", rates.get("output_per_million", 0.0)))
+        * batch_mult
+    )
     return round((uncached_cost + cached_cost + output_cost + thoughts_cost) / 1_000_000, 8)

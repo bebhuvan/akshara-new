@@ -26,9 +26,7 @@ from akshara.core.paths import RepoPaths
 from akshara.rubric import score_edition_rubric
 from akshara.validation.compiled_edition import validate_compiled_edition
 
-SECRET_OR_LOCAL_PATH_RE = re.compile(
-    r"(?:AIza[0-9A-Za-z\-_]{30,}|sk-[0-9A-Za-z\-_]{20,}|/home/[A-Za-z0-9._\-]+/)"
-)
+SECRET_OR_LOCAL_PATH_RE = re.compile(r"(?:AIza[0-9A-Za-z\-_]{30,}|sk-[0-9A-Za-z\-_]{20,}|/home/[A-Za-z0-9._\-]+/)")
 MAX_GIT_REPO_FILE_BYTES = 25 * 1024 * 1024  # Enforce <25MB per file so public Git repo stays well under 50MB
 
 
@@ -64,9 +62,7 @@ def compile_all_formats(
 
     strips_path = run_dir / "evidence" / "blind_totals_strips.json"
     blind_findings = (
-        json.loads(strips_path.read_text(encoding="utf-8")).get("findings", [])
-        if strips_path.is_file()
-        else []
+        json.loads(strips_path.read_text(encoding="utf-8")).get("findings", []) if strips_path.is_file() else []
     )
 
     edition_root = (
@@ -361,7 +357,10 @@ def stage_public_library_bundle(
             for hp in html_rewrite_targets:
                 t = hp.read_text(encoding="utf-8")
                 t = t.replace(f"../print/{book_id}.pdf", f"../print/{book_id}.print.html")
-                t = t.replace(f"{collection_slug}/{book_id}/print/{book_id}.pdf", f"{collection_slug}/{book_id}/print/{book_id}.print.html")
+                t = t.replace(
+                    f"{collection_slug}/{book_id}/print/{book_id}.pdf",
+                    f"{collection_slug}/{book_id}/print/{book_id}.print.html",
+                )
                 t = t.replace(f"{book_id}/print/{book_id}.pdf", f"{book_id}/print/{book_id}.print.html")
                 hp.write_text(t, encoding="utf-8")
 

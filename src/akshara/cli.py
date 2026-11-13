@@ -101,9 +101,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Download Archive.org _jp2.zip + PDF + scandata and build clean <book_id>.originals.pdf",
     )
     p_fetch.add_argument("book_id")
-    p_fetch.add_argument("--archive-id", default="", help="Archive.org identifier (defaults to archive_id in book.toml)")
+    p_fetch.add_argument(
+        "--archive-id", default="", help="Archive.org identifier (defaults to archive_id in book.toml)"
+    )
     p_fetch.add_argument("--workers", type=int, default=3)
-    p_fetch.add_argument("--purge-cache", action="store_true", help="Delete downloaded _jp2.zip cache after building .originals.pdf")
+    p_fetch.add_argument(
+        "--purge-cache", action="store_true", help="Delete downloaded _jp2.zip cache after building .originals.pdf"
+    )
 
     # extract
     p_ext = sub.add_parser("extract", help="Run VLM extraction pipeline on a book")
@@ -112,10 +116,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_ext.add_argument("--kind", choices=["experiment", "canonical"], default="experiment")
     p_ext.add_argument("--pdf", default=None, help="Override source PDF path")
     p_ext.add_argument("--pages", default=None, help="Comma/range page list, e.g. 1,5,9-12,314")
-    p_ext.add_argument("--model", default=None, help="Override primary provider/model for this run (e.g. gemini-4-hydrogen)")
-    p_ext.add_argument("--complex-model", default=None, help="Override Stage 2.5 complex table adjudicator model (e.g. gemini-4-hydrogen)")
+    p_ext.add_argument(
+        "--model", default=None, help="Override primary provider/model for this run (e.g. gemini-4-hydrogen)"
+    )
+    p_ext.add_argument(
+        "--complex-model",
+        default=None,
+        help="Override Stage 2.5 complex table adjudicator model (e.g. gemini-4-hydrogen)",
+    )
     p_ext.add_argument("--thinking-level", default=None, help="Override primary thinking level (low|medium|high|xhigh)")
-    p_ext.add_argument("--service-tier", choices=["standard", "flex", "priority"], default=None, help="Optional Gemini synchronous service tier (e.g. flex for 50%% off)")
+    p_ext.add_argument(
+        "--service-tier",
+        choices=["standard", "flex", "priority"],
+        default=None,
+        help="Optional Gemini synchronous service tier (e.g. flex for 50%% off)",
+    )
     p_ext.add_argument("--batch", action="store_true", help="Use Gemini Batch API (50%% discount)")
     p_ext.add_argument("--book-map", action="store_true", help="Run global PDF BookMap survey via Gemini Files API")
     p_ext.add_argument("--max-workers", type=int, default=None)
@@ -130,13 +145,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_imp.add_argument("--copy-renders", action="store_true")
 
     # compile
-    p_comp = sub.add_parser("compile", help="Compile BookAST -> Web, Hugo, EPUB 3, Markdown, TEI P5 XML, Print, Cover, CSV, Rubric, Reports")
+    p_comp = sub.add_parser(
+        "compile", help="Compile BookAST -> Web, Hugo, EPUB 3, Markdown, TEI P5 XML, Print, Cover, CSV, Rubric, Reports"
+    )
     p_comp.add_argument("book_id")
     p_comp.add_argument("--run-id", default=None, help="Run ID (defaults to active_run_id in book.toml)")
     p_comp.add_argument("--source-pdf", default=None)
-    p_comp.add_argument("--promote-experiment", action="store_true", help="Allow compiling an experiment/partial run into library/")
+    p_comp.add_argument(
+        "--promote-experiment", action="store_true", help="Allow compiling an experiment/partial run into library/"
+    )
     p_comp.add_argument("--set-active", action="store_true", help="Pin --run-id as active_run_id in book.toml")
-    p_comp.add_argument("--no-shelf", action="store_true", help="Skip rebuilding collection shelves & master library portal")
+    p_comp.add_argument(
+        "--no-shelf", action="store_true", help="Skip rebuilding collection shelves & master library portal"
+    )
 
     # rubric
     p_rub = sub.add_parser("rubric", help="Evaluate the 100-Point Quantitative Edition Quality Rubric")
@@ -155,8 +176,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_proof.add_argument("--source-pdf", default=None)
     p_proof.add_argument("--pr-relay-url", default="")
     p_proof.add_argument("--no-scans", action="store_true", help="Do not bundle local WebP scans")
-    p_proof.add_argument("--bundle-scans", action="store_true", help="Force bundling local WebP scans even when archive_id is set")
-    p_proof.add_argument("--promote-experiment", action="store_true", help="Allow writing experiment proofing bundle into library/")
+    p_proof.add_argument(
+        "--bundle-scans", action="store_true", help="Force bundling local WebP scans even when archive_id is set"
+    )
+    p_proof.add_argument(
+        "--promote-experiment", action="store_true", help="Allow writing experiment proofing bundle into library/"
+    )
 
     # intake
     p_int = sub.add_parser("intake", help="Ingest a community proofreading proposal JSON")
@@ -175,7 +200,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_vh.add_argument("--source-pdf", default=None)
     p_vh.add_argument("--model", default=None, help="Override verifier model (e.g. gemini-4-hydrogen)")
     p_vh.add_argument("--thinking-level", default="low", help="Verifier thinking level (low|medium|high|xhigh)")
-    p_vh.add_argument("--service-tier", choices=["standard", "flex", "priority"], default=None, help="Optional Gemini synchronous service tier")
+    p_vh.add_argument(
+        "--service-tier",
+        choices=["standard", "flex", "priority"],
+        default=None,
+        help="Optional Gemini synchronous service tier",
+    )
     p_vh.add_argument("--cost-ceiling-usd", type=float, default=0.05)
 
     # record-rereads
@@ -191,10 +221,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_pub.add_argument("book_id")
     p_pub.add_argument("--staging-dir", required=True)
     p_pub.add_argument("--allow-blocked", action="store_true", help="Allow staging a blocked edition")
-    p_pub.add_argument("--release-base-url", default=None, help="Optional GitHub Release base URL for >25 MB binary assets")
+    p_pub.add_argument(
+        "--release-base-url", default=None, help="Optional GitHub Release base URL for >25 MB binary assets"
+    )
 
     # validate-edition
-    p_val = sub.add_parser("validate-edition", help="Audit compiled Web, EPUB 3, TEI P5 XML, Print, & CSV outputs on disk")
+    p_val = sub.add_parser(
+        "validate-edition", help="Audit compiled Web, EPUB 3, TEI P5 XML, Print, & CSV outputs on disk"
+    )
     p_val.add_argument("book_id", nargs="?", default=None, help="Book ID to validate (omit with --all)")
     p_val.add_argument("--all", action="store_true", help="Validate all compiled editions in library/")
     p_val.add_argument("--strict-shelf", action="store_true", help="Require parent shelf & proofing routes to exist")
@@ -217,18 +251,37 @@ def build_parser() -> argparse.ArgumentParser:
     p_bench.add_argument("--exam", action="store_true", help="Score stored outputs against benchmarks/exam/")
     p_bench.add_argument("--candidate", default="gemini-3.8-flash", help="Folder under benchmarks/exam/outputs/")
     p_bench.add_argument("--check", action="store_true", help="Exit 1 if any class is worse than the baseline")
-    p_bench.add_argument("--write-baseline", action="store_true", help="Commit-worthy: make this scorecard the new baseline")
+    p_bench.add_argument(
+        "--write-baseline", action="store_true", help="Commit-worthy: make this scorecard the new baseline"
+    )
 
     # status
     sub.add_parser("status", help="Refresh CATALOG_STATUS.md master book matrix & chronological run ledger")
 
     # gc
-    p_gc = sub.add_parser("gc", help="Reclaim regenerable workspace PNG renders, previews, & staging (dry-run by default)")
-    p_gc.add_argument("--apply", action="store_true", help="Actually delete reclaimable items (omit for dry-run report)")
+    p_gc = sub.add_parser(
+        "gc", help="Reclaim regenerable workspace PNG renders, previews, & staging (dry-run by default)"
+    )
+    p_gc.add_argument(
+        "--apply", action="store_true", help="Actually delete reclaimable items (omit for dry-run report)"
+    )
     p_gc.add_argument("--keep-renders", action="store_true", help="Do not delete 300-DPI PNG renders on completed runs")
-    p_gc.add_argument("--prune-experiments", action="store_true", help="Also prune superseded experiment runs beyond --keep-experiments")
-    p_gc.add_argument("--keep-experiments", type=int, default=2, help="Number of newest experiments to keep per book when --prune-experiments is set")
-    p_gc.add_argument("--prune-archive-cache", action="store_true", help="Also prune sources/archive_cache/ dirs whose .originals.pdf exists")
+    p_gc.add_argument(
+        "--prune-experiments",
+        action="store_true",
+        help="Also prune superseded experiment runs beyond --keep-experiments",
+    )
+    p_gc.add_argument(
+        "--keep-experiments",
+        type=int,
+        default=2,
+        help="Number of newest experiments to keep per book when --prune-experiments is set",
+    )
+    p_gc.add_argument(
+        "--prune-archive-cache",
+        action="store_true",
+        help="Also prune sources/archive_cache/ dirs whose .originals.pdf exists",
+    )
 
     # doctor
     sub.add_parser("doctor", help="Run 1-second environment, pricing, book-config, & workspace health checks")
@@ -282,9 +335,7 @@ def main(argv: list[str] | None = None) -> int:
         book_cfg = BookConfig.load(args.book_id, paths=repo) if toml_path.is_file() else None
         arch_id = args.archive_id or (book_cfg.archive_id if book_cfg else "")
         if not arch_id:
-            raise ValueError(
-                f"No `--archive-id` passed and `archive_id` is empty in books/{args.book_id}/book.toml."
-            )
+            raise ValueError(f"No `--archive-id` passed and `archive_id` is empty in books/{args.book_id}/book.toml.")
         res = fetch_archive_source(
             arch_id,
             args.book_id,
@@ -344,7 +395,11 @@ def main(argv: list[str] | None = None) -> int:
             book.save(paths=repo)
         build_catalog_status(paths=repo, write_markdown=True)
         summary_file = run_dir / "run_summary.json"
-        out_payload = json.loads(summary_file.read_text(encoding="utf-8")) if summary_file.is_file() else {"run_dir": str(run_dir)}
+        out_payload = (
+            json.loads(summary_file.read_text(encoding="utf-8"))
+            if summary_file.is_file()
+            else {"run_dir": str(run_dir)}
+        )
         print(json.dumps(out_payload, indent=2))
         return 0
 
@@ -455,7 +510,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "record-rereads":
         verif_path = (
-            repo.run_dir(args.book_id, args.verify_id, kind="experiment") / "evidence" / "surgical_hotspot_verifications.json"
+            repo.run_dir(args.book_id, args.verify_id, kind="experiment")
+            / "evidence"
+            / "surgical_hotspot_verifications.json"
         )
         base_run_id = str(json.loads(verif_path.read_text(encoding="utf-8"))["base_run_id"])
         base_ir = repo.find_run_dir(args.book_id, base_run_id) / "ir" / "blocks.json"

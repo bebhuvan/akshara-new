@@ -79,7 +79,9 @@ def import_legacy_run(
     (dst_run / "evidence").mkdir(parents=True, exist_ok=True)
 
     raw_legacy = json.loads(blocks_file.read_text(encoding="utf-8"))
-    legacy_blocks: list[dict[str, Any]] = raw_legacy if isinstance(raw_legacy, list) else list(raw_legacy.get("blocks") or [])
+    legacy_blocks: list[dict[str, Any]] = (
+        raw_legacy if isinstance(raw_legacy, list) else list(raw_legacy.get("blocks") or [])
+    )
 
     max_page_from_blocks = max((int(b.get("page_number") or 1) for b in legacy_blocks), default=1)
     evidence_pages_dir = src_run / "evidence" / "pages"
@@ -133,7 +135,12 @@ def import_legacy_run(
                 if raw.get("heading_level") in {1, 2, 3, 4}:
                     heading_level = int(raw["heading_level"])
                 elif raw_btype in {"letter_heading", "letter_number"} or (
-                    raw_btype == "heading" and re.match(r"^\s*(?:CHAPTER|BOOK|PART|LETTER|APPENDIX|PREFACE|INTRODUCTION|CONTENTS|INDEX)\b", plain_text, re.IGNORECASE)
+                    raw_btype == "heading"
+                    and re.match(
+                        r"^\s*(?:CHAPTER|BOOK|PART|LETTER|APPENDIX|PREFACE|INTRODUCTION|CONTENTS|INDEX)\b",
+                        plain_text,
+                        re.IGNORECASE,
+                    )
                 ):
                     heading_level = 1
                 else:
@@ -157,7 +164,10 @@ def import_legacy_run(
                             note_label = m_num.group(1)
                         elif first_footnote_on_page and (
                             prev_page_had_open_footnote
-                            or (plain_text.strip() and (plain_text.strip()[0].islower() or plain_text.strip()[0] in "—–,;)]"))
+                            or (
+                                plain_text.strip()
+                                and (plain_text.strip()[0].islower() or plain_text.strip()[0] in "—–,;)]")
+                            )
                         ):
                             continues_from_prev = True
                 first_footnote_on_page = False
@@ -239,7 +249,10 @@ def import_legacy_run(
                 legacy_spent = float(
                     raw_led.get("total_spent_usd")
                     or raw_led.get("total_usd")
-                    or sum(float(e.get("estimated_cost_usd") or e.get("cost_usd") or 0.0) for e in (raw_led.get("entries") or []))
+                    or sum(
+                        float(e.get("estimated_cost_usd") or e.get("cost_usd") or 0.0)
+                        for e in (raw_led.get("entries") or [])
+                    )
                 )
         except Exception:
             legacy_spent = 0.0

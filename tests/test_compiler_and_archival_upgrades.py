@@ -176,19 +176,119 @@ def test_semantic_nodes_markdown_verse_and_tei_validation(tmp_path: Path) -> Non
         "run_id": "test-run",
         "page_count": 2,
         "pages": [
-            {"page_number": 1, "status": "extracted", "printed_folio": "1", "page_orientation": "upright", "warning_codes": [], "source_page_sha256": "a" * 64, "provenance": {}},
-            {"page_number": 2, "status": "extracted", "printed_folio": "2", "page_orientation": "upright", "warning_codes": [], "source_page_sha256": "b" * 64, "provenance": {}},
+            {
+                "page_number": 1,
+                "status": "extracted",
+                "printed_folio": "1",
+                "page_orientation": "upright",
+                "warning_codes": [],
+                "source_page_sha256": "a" * 64,
+                "provenance": {},
+            },
+            {
+                "page_number": 2,
+                "status": "extracted",
+                "printed_folio": "2",
+                "page_orientation": "upright",
+                "warning_codes": [],
+                "source_page_sha256": "b" * 64,
+                "provenance": {},
+            },
         ],
         "blocks": [
-            {"block_id": "p0001-b0001", "page_number": 1, "reading_order": 1, "type": "heading", "heading_level": 1, "bbox": [100, 100, 900, 160], "tagged_text": "CHAPTER I.", "plain_text": "CHAPTER I.", "style_spans": []},
-            {"block_id": "p0001-b0002", "page_number": 1, "reading_order": 2, "type": "epigraph", "bbox": [150, 180, 850, 240], "tagged_text": "<i> Satyameva Jayate </i>\n— Mundaka Upanishad", "plain_text": "Satyameva Jayate\n— Mundaka Upanishad", "style_spans": []},
-            {"block_id": "p0001-b0003", "page_number": 1, "reading_order": 3, "type": "list_item", "bbox": [120, 260, 880, 310], "tagged_text": "First archival provision<sup>1</sup>.", "plain_text": "First archival provision1.", "style_spans": []},
-            {"block_id": "p0001-b0004", "page_number": 1, "reading_order": 4, "type": "list_item", "bbox": [120, 320, 880, 370], "tagged_text": "Second archival provision.", "plain_text": "Second archival provision.", "style_spans": []},
-            {"block_id": "p0001-b0005", "page_number": 1, "reading_order": 5, "type": "verse", "bbox": [180, 390, 800, 470], "tagged_text": "Awake, arise, or be for ever fall'n!\nThey heard, and were abasht.", "plain_text": "Awake, arise, or be for ever fall'n!\nThey heard, and were abasht.", "style_spans": []},
-            {"block_id": "p0001-b0006", "page_number": 1, "reading_order": 6, "type": "footnote", "note_label": "1", "bbox": [100, 820, 900, 880], "tagged_text": "<sup>1</sup> See <i>Ain-i-Akbari</i>, vol. i.", "plain_text": "1 See Ain-i-Akbari, vol. i.", "style_spans": []},
-            {"block_id": "p0001-b0007", "page_number": 1, "reading_order": 7, "type": "body", "bbox": [140, 910, 280, 945], "tagged_text": "VOL. I.", "plain_text": "VOL. I.", "style_spans": []},
-            {"block_id": "p0002-b0001", "page_number": 2, "reading_order": 1, "type": "heading", "heading_level": 1, "bbox": [100, 100, 900, 160], "tagged_text": "INDEX.", "plain_text": "INDEX.", "style_spans": []},
-            {"block_id": "p0002-b0002", "page_number": 2, "reading_order": 2, "type": "index_entry", "bbox": [100, 190, 800, 230], "tagged_text": "Akbar, revenue settlement of, 1.", "plain_text": "Akbar, revenue settlement of, 1.", "style_spans": []},
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "heading",
+                "heading_level": 1,
+                "bbox": [100, 100, 900, 160],
+                "tagged_text": "CHAPTER I.",
+                "plain_text": "CHAPTER I.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0002",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "epigraph",
+                "bbox": [150, 180, 850, 240],
+                "tagged_text": "<i> Satyameva Jayate </i>\n— Mundaka Upanishad",
+                "plain_text": "Satyameva Jayate\n— Mundaka Upanishad",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0003",
+                "page_number": 1,
+                "reading_order": 3,
+                "type": "list_item",
+                "bbox": [120, 260, 880, 310],
+                "tagged_text": "First archival provision<sup>1</sup>.",
+                "plain_text": "First archival provision1.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0004",
+                "page_number": 1,
+                "reading_order": 4,
+                "type": "list_item",
+                "bbox": [120, 320, 880, 370],
+                "tagged_text": "Second archival provision.",
+                "plain_text": "Second archival provision.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0005",
+                "page_number": 1,
+                "reading_order": 5,
+                "type": "verse",
+                "bbox": [180, 390, 800, 470],
+                "tagged_text": "Awake, arise, or be for ever fall'n!\nThey heard, and were abasht.",
+                "plain_text": "Awake, arise, or be for ever fall'n!\nThey heard, and were abasht.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0006",
+                "page_number": 1,
+                "reading_order": 6,
+                "type": "footnote",
+                "note_label": "1",
+                "bbox": [100, 820, 900, 880],
+                "tagged_text": "<sup>1</sup> See <i>Ain-i-Akbari</i>, vol. i.",
+                "plain_text": "1 See Ain-i-Akbari, vol. i.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0007",
+                "page_number": 1,
+                "reading_order": 7,
+                "type": "body",
+                "bbox": [140, 910, 280, 945],
+                "tagged_text": "VOL. I.",
+                "plain_text": "VOL. I.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0002-b0001",
+                "page_number": 2,
+                "reading_order": 1,
+                "type": "heading",
+                "heading_level": 1,
+                "bbox": [100, 100, 900, 160],
+                "tagged_text": "INDEX.",
+                "plain_text": "INDEX.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0002-b0002",
+                "page_number": 2,
+                "reading_order": 2,
+                "type": "index_entry",
+                "bbox": [100, 190, 800, 230],
+                "tagged_text": "Akbar, revenue settlement of, 1.",
+                "plain_text": "Akbar, revenue settlement of, 1.",
+                "style_spans": [],
+            },
         ],
     }
 
@@ -229,7 +329,9 @@ def test_semantic_nodes_markdown_verse_and_tei_validation(tmp_path: Path) -> Non
     assert tei_tree.find(".//tei:note[@place='foot']", ns) is not None
 
     # Verify Web index_entry folio hyperlink & validate_compiled_edition passes 100%
-    idx_html = (ed_root / "web" / "chapters" / ast_doc["sections"][1]["slug"]).with_suffix(".html").read_text(encoding="utf-8")
+    idx_html = (
+        (ed_root / "web" / "chapters" / ast_doc["sections"][1]["slug"]).with_suffix(".html").read_text(encoding="utf-8")
+    )
     assert 'class="index-folio-link"' in idx_html
     assert '#page-1"' in idx_html
 
@@ -348,7 +450,9 @@ def test_rowspan_shadow_pruning_and_intensive_summary_rows() -> None:
                     {"text": str(v), "plain_text": str(v), "colspan": 1, "rowspan": 1},
                 ],
             }
-            for i, (d, v) in enumerate([("Saharanpur", 112), ("Muzaffarnagar", 99), ("Meerut", 88), ("Bulandshahr", 86)])
+            for i, (d, v) in enumerate(
+                [("Saharanpur", 112), ("Muzaffarnagar", 99), ("Meerut", 88), ("Bulandshahr", 86)]
+            )
         ],
         {
             "block_id": "p0149-b0009",
@@ -488,29 +592,158 @@ def test_cross_page_footnote_continuation_and_analytic_toc_slicing() -> None:
 
     # Analytic TOC with interleaved `PAGE`, `1. ...` sub-entries, `APPENDICES` (`A. ...`), and `MAPS`
     toc_clean_blocks = [
-        {"block_id": "b1", "page_number": 5, "type": "heading", "heading_level": 1, "plain_text": "CONTENTS", "tagged_text": "CONTENTS"},
-        {"block_id": "b2", "page_number": 5, "type": "heading", "heading_level": 2, "plain_text": "CHAPTER I", "tagged_text": "CHAPTER I"},
+        {
+            "block_id": "b1",
+            "page_number": 5,
+            "type": "heading",
+            "heading_level": 1,
+            "plain_text": "CONTENTS",
+            "tagged_text": "CONTENTS",
+        },
+        {
+            "block_id": "b2",
+            "page_number": 5,
+            "type": "heading",
+            "heading_level": 2,
+            "plain_text": "CHAPTER I",
+            "tagged_text": "CHAPTER I",
+        },
         {"block_id": "b3", "page_number": 5, "type": "toc_entry", "plain_text": "PAGE", "tagged_text": "PAGE"},
-        {"block_id": "b4", "page_number": 5, "type": "toc_entry", "plain_text": "The Country and People . . . 1", "tagged_text": "The Country and People . . . 1"},
-        {"block_id": "b5", "page_number": 5, "type": "toc_entry", "plain_text": "1. The Country . . . 1", "tagged_text": "1. The Country . . . 1"},
-        {"block_id": "b6", "page_number": 5, "type": "toc_entry", "plain_text": "2. Numbers . . . 4", "tagged_text": "2. Numbers . . . 4"},
-        {"block_id": "b7", "page_number": 5, "type": "heading", "heading_level": 2, "plain_text": "CHAPTER II", "tagged_text": "CHAPTER II"},
-        {"block_id": "b8", "page_number": 5, "type": "toc_entry", "plain_text": "The Administration . . . 10", "tagged_text": "The Administration . . . 10"},
-        {"block_id": "b9", "page_number": 5, "type": "toc_entry", "plain_text": "1. Form . . . 10", "tagged_text": "1. Form . . . 10"},
-        {"block_id": "b10", "page_number": 6, "type": "heading", "heading_level": 2, "plain_text": "APPENDICES", "tagged_text": "APPENDICES"},
-        {"block_id": "b11", "page_number": 6, "type": "toc_entry", "plain_text": "A. The Crops . . . 20", "tagged_text": "A. The Crops . . . 20"},
-        {"block_id": "b12", "page_number": 6, "type": "toc_entry", "plain_text": "INDEX . . . 25", "tagged_text": "INDEX . . . 25"},
-        {"block_id": "b13", "page_number": 6, "type": "heading", "heading_level": 2, "plain_text": "MAPS", "tagged_text": "MAPS"},
-        {"block_id": "b14", "page_number": 6, "type": "toc_entry", "plain_text": "Map of India . . . 1", "tagged_text": "Map of India . . . 1"},
-        {"block_id": "b15", "page_number": 8, "type": "heading", "heading_level": 1, "plain_text": "CHAPTER I", "tagged_text": "CHAPTER I"},
+        {
+            "block_id": "b4",
+            "page_number": 5,
+            "type": "toc_entry",
+            "plain_text": "The Country and People . . . 1",
+            "tagged_text": "The Country and People . . . 1",
+        },
+        {
+            "block_id": "b5",
+            "page_number": 5,
+            "type": "toc_entry",
+            "plain_text": "1. The Country . . . 1",
+            "tagged_text": "1. The Country . . . 1",
+        },
+        {
+            "block_id": "b6",
+            "page_number": 5,
+            "type": "toc_entry",
+            "plain_text": "2. Numbers . . . 4",
+            "tagged_text": "2. Numbers . . . 4",
+        },
+        {
+            "block_id": "b7",
+            "page_number": 5,
+            "type": "heading",
+            "heading_level": 2,
+            "plain_text": "CHAPTER II",
+            "tagged_text": "CHAPTER II",
+        },
+        {
+            "block_id": "b8",
+            "page_number": 5,
+            "type": "toc_entry",
+            "plain_text": "The Administration . . . 10",
+            "tagged_text": "The Administration . . . 10",
+        },
+        {
+            "block_id": "b9",
+            "page_number": 5,
+            "type": "toc_entry",
+            "plain_text": "1. Form . . . 10",
+            "tagged_text": "1. Form . . . 10",
+        },
+        {
+            "block_id": "b10",
+            "page_number": 6,
+            "type": "heading",
+            "heading_level": 2,
+            "plain_text": "APPENDICES",
+            "tagged_text": "APPENDICES",
+        },
+        {
+            "block_id": "b11",
+            "page_number": 6,
+            "type": "toc_entry",
+            "plain_text": "A. The Crops . . . 20",
+            "tagged_text": "A. The Crops . . . 20",
+        },
+        {
+            "block_id": "b12",
+            "page_number": 6,
+            "type": "toc_entry",
+            "plain_text": "INDEX . . . 25",
+            "tagged_text": "INDEX . . . 25",
+        },
+        {
+            "block_id": "b13",
+            "page_number": 6,
+            "type": "heading",
+            "heading_level": 2,
+            "plain_text": "MAPS",
+            "tagged_text": "MAPS",
+        },
+        {
+            "block_id": "b14",
+            "page_number": 6,
+            "type": "toc_entry",
+            "plain_text": "Map of India . . . 1",
+            "tagged_text": "Map of India . . . 1",
+        },
+        {
+            "block_id": "b15",
+            "page_number": 8,
+            "type": "heading",
+            "heading_level": 1,
+            "plain_text": "CHAPTER I",
+            "tagged_text": "CHAPTER I",
+        },
         {"block_id": "b16", "page_number": 8, "type": "body", "plain_text": "Ch 1 body.", "tagged_text": "Ch 1 body."},
-        {"block_id": "b17", "page_number": 11, "type": "body", "plain_text": "Sub 2 body.", "tagged_text": "Sub 2 body."},
-        {"block_id": "b18", "page_number": 17, "type": "heading", "heading_level": 1, "plain_text": "CHAPTER II", "tagged_text": "CHAPTER II"},
+        {
+            "block_id": "b17",
+            "page_number": 11,
+            "type": "body",
+            "plain_text": "Sub 2 body.",
+            "tagged_text": "Sub 2 body.",
+        },
+        {
+            "block_id": "b18",
+            "page_number": 17,
+            "type": "heading",
+            "heading_level": 1,
+            "plain_text": "CHAPTER II",
+            "tagged_text": "CHAPTER II",
+        },
         {"block_id": "b19", "page_number": 17, "type": "body", "plain_text": "Ch 2 body.", "tagged_text": "Ch 2 body."},
-        {"block_id": "b20", "page_number": 27, "type": "heading", "heading_level": 1, "plain_text": "APPENDIX A", "tagged_text": "APPENDIX A"},
-        {"block_id": "b21", "page_number": 27, "type": "body", "plain_text": "App A body.", "tagged_text": "App A body."},
-        {"block_id": "b22", "page_number": 32, "type": "heading", "heading_level": 1, "plain_text": "INDEX", "tagged_text": "INDEX"},
-        {"block_id": "b23", "page_number": 32, "type": "index_entry", "plain_text": "Agra, 1", "tagged_text": "Agra, 1"},
+        {
+            "block_id": "b20",
+            "page_number": 27,
+            "type": "heading",
+            "heading_level": 1,
+            "plain_text": "APPENDIX A",
+            "tagged_text": "APPENDIX A",
+        },
+        {
+            "block_id": "b21",
+            "page_number": 27,
+            "type": "body",
+            "plain_text": "App A body.",
+            "tagged_text": "App A body.",
+        },
+        {
+            "block_id": "b22",
+            "page_number": 32,
+            "type": "heading",
+            "heading_level": 1,
+            "plain_text": "INDEX",
+            "tagged_text": "INDEX",
+        },
+        {
+            "block_id": "b23",
+            "page_number": 32,
+            "type": "index_entry",
+            "plain_text": "Agra, 1",
+            "tagged_text": "Agra, 1",
+        },
     ]
     folio_map = {5: "ix", 6: "x", 8: "1", 11: "4", 17: "10", 27: "20", 32: "25"}
     specs = _resolve_toc_anchored_specs(toc_clean_blocks, folio_map, 32)
@@ -669,16 +902,19 @@ def test_rowspan_headers_index_tables_shelfmarks_shoulders_and_multi_hyphen_wrap
     assert validate_tables(upgraded_indented) == []
 
     # 3. Rule-4 compositor arithmetic variant downgrade when scan-verified in proof_ledger
-    slip_blocks = [*upgraded_indented[:-1], {
-        **upgraded_indented[-1],
-        "cells": [
-            {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1},
-            {"text": "15,010", "plain_text": "15,010", "colspan": 1, "rowspan": 1},
-            {"text": "„", "plain_text": "„", "colspan": 1, "rowspan": 1},
-        ],
-        "tagged_text": " | 15,010 | „",
-        "plain_text": "| 15,010 | „",
-    }]
+    slip_blocks = [
+        *upgraded_indented[:-1],
+        {
+            **upgraded_indented[-1],
+            "cells": [
+                {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1},
+                {"text": "15,010", "plain_text": "15,010", "colspan": 1, "rowspan": 1},
+                {"text": "„", "plain_text": "„", "colspan": 1, "rowspan": 1},
+            ],
+            "tagged_text": " | 15,010 | „",
+            "plain_text": "| 15,010 | „",
+        },
+    ]
     p_sha = compute_page_text_sha256(slip_blocks)
     res_q = run_all_validators(
         {"pages": [{"page_number": 153, "status": "extracted", "source_page_sha256": "abc"}], "blocks": slip_blocks},
@@ -760,5 +996,3 @@ def test_rowspan_headers_index_tables_shelfmarks_shoulders_and_multi_hyphen_wrap
     ):
         assert expected in body_out
     assert "pirate-king" in fn_out
-
-

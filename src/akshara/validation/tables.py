@@ -198,8 +198,11 @@ def normalize_table_header_colspans(group: list[dict[str, Any]]) -> list[dict[st
         curr_span = sum(max(1, int(c.get("colspan") or 1)) for c in cells)
         final_cells = cells
 
-        if curr_span != eff_target_w and len(cells) >= 2 and eff_target_w >= 4 and all(
-            int(c.get("colspan") or 1) == 1 for c in cells
+        if (
+            curr_span != eff_target_w
+            and len(cells) >= 2
+            and eff_target_w >= 4
+            and all(int(c.get("colspan") or 1) == 1 for c in cells)
         ):
             # Pattern 1: 1 stub column + (M - 1) double-column brackets -> 1 + 2*(M - 1) == eff_target_w
             if not col0_occupied and (1 + 2 * (len(cells) - 1)) == eff_target_w:
@@ -247,9 +250,7 @@ def is_horizontal_spread_pair(left_group: list[dict[str, Any]], right_group: lis
         return False
 
     # Left stub column must be predominantly prose labels (not numbers/empty)
-    left_prose_stubs = sum(
-        1 for r in left_data if r and r[0].strip() and parse_colonial_number(r[0]) is None
-    )
+    left_prose_stubs = sum(1 for r in left_data if r and r[0].strip() and parse_colonial_number(r[0]) is None)
     if left_prose_stubs < max(3, int(len(left_data) * 0.6)):
         return False
 
@@ -327,7 +328,11 @@ def merge_horizontal_spread_groups(
         lb = left_hdrs[h_i] if h_i < len(left_hdrs) else None
         rb = right_hdrs[h_i] if h_i < len(right_hdrs) else None
         l_cells = _cell_list(lb, left_w) if lb else [{"text": "", "plain_text": "", "colspan": left_w, "rowspan": 1}]
-        r_cells = _cell_list(rb, right_w, is_recto=True) if rb else [{"text": "", "plain_text": "", "colspan": right_w, "rowspan": 1}]
+        r_cells = (
+            _cell_list(rb, right_w, is_recto=True)
+            if rb
+            else [{"text": "", "plain_text": "", "colspan": right_w, "rowspan": 1}]
+        )
         base = lb or rb
         assert base is not None
         comb = [*l_cells, *r_cells]
@@ -348,8 +353,7 @@ def merge_horizontal_spread_groups(
 
     # Align pure group-label divider rows on left (`MILITARY DEPARTMENT: | | |`) with numeric rows on right
     left_has_nums = [
-        any(c.strip() and not _EMPTY_CELL_RE.match(c) for c in expand_row_cells(lb)[1:])
-        for lb in left_data
+        any(c.strip() and not _EMPTY_CELL_RE.match(c) for c in expand_row_cells(lb)[1:]) for lb in left_data
     ]
     if sum(1 for flag in left_has_nums if flag) != len(right_data):
         return None
@@ -383,13 +387,10 @@ def group_table_blocks(blocks: list[dict[str, Any]]) -> list[list[dict[str, Any]
                 continue
             prev = current[-1]
             same_page = int(blk["page_number"]) == int(prev["page_number"])
-            continued_across_page = (
-                int(blk["page_number"]) == int(prev["page_number"]) + 1
-                and (
-                    prev.get("continues_to_next")
-                    or blk.get("continues_from_prev")
-                    or len(expand_row_cells(blk)) == len(expand_row_cells(prev))
-                )
+            continued_across_page = int(blk["page_number"]) == int(prev["page_number"]) + 1 and (
+                prev.get("continues_to_next")
+                or blk.get("continues_from_prev")
+                or len(expand_row_cells(blk)) == len(expand_row_cells(prev))
             )
             if same_page or continued_across_page:
                 current.append(blk)
@@ -553,10 +554,7 @@ def expand_table_grid_2d(
         logical_widths.append(len(row_out))
 
     final_w = max([target_width or 0, *(len(r) for r in raw_grid)])
-    rect_grid = [
-        (r + [""] * (final_w - len(r))) if len(r) < final_w else r[:final_w]
-        for r in raw_grid
-    ]
+    rect_grid = [(r + [""] * (final_w - len(r))) if len(r) < final_w else r[:final_w] for r in raw_grid]
     return rect_grid, logical_widths, final_w
 
 
@@ -708,23 +706,17 @@ def _validate_table_group(group: list[dict[str, Any]]) -> list[ReviewItem]:
 
     # Check logical 2D geometry (`rowspan` + `colspan`) even when a table has no `Total` row!
     if len(group) >= 2:
-        hdr_grid, hdr_widths, hdr_w = expand_table_grid_2d(hdr_blocks, repeat_colspan_text=False) if hdr_blocks else ([], [], 0)
+        hdr_grid, hdr_widths, hdr_w = (
+            expand_table_grid_2d(hdr_blocks, repeat_colspan_text=False) if hdr_blocks else ([], [], 0)
+        )
         body_grid, body_widths, body_w = expand_table_grid_2d(body_blocks) if body_blocks else ([], [], 0)
         multi_col_body_widths = [w for w in body_widths if w >= 2]
         modal_body_w = max(set(multi_col_body_widths), key=multi_col_body_widths.count) if multi_col_body_widths else 0
         if modal_body_w >= 2:
-            bad_body = [
-                (body_blocks[i], w)
-                for i, w in enumerate(body_widths)
-                if w >= 2 and w != modal_body_w
-            ]
-            bad_hdr = [
-                (hdr_blocks[i], w)
-                for i, w in enumerate(hdr_widths)
-                if w >= 2 and w > modal_body_w
-            ]
+            bad_body = [(body_blocks[i], w) for i, w in enumerate(body_widths) if w >= 2 and w != modal_body_w]
+            bad_hdr = [(hdr_blocks[i], w) for i, w in enumerate(hdr_widths) if w >= 2 and w > modal_body_w]
             if bad_hdr or bad_body:
-                culprit_blk, culprit_w = (bad_hdr[0] if bad_hdr else bad_body[0])
+                culprit_blk, culprit_w = bad_hdr[0] if bad_hdr else bad_body[0]
                 items.append(
                     ReviewItem(
                         page_number=int(culprit_blk["page_number"]),
@@ -840,8 +832,10 @@ def _validate_table_group(group: list[dict[str, Any]]) -> list[ReviewItem]:
         # If the closing block is a complete breakdown summary (all rows labelled TOTAL <group>),
         # deduplicate per-column warnings when detail and breakdown flag the exact same column.
         merged_items = _dedupe_column_items(bd[0] + detail[0])
-        merged_score = min(detail[1], bd[1]) if (detail[1] < float("inf") and bd[1] < float("inf")) else (
-            bd[1] if bd[1] < float("inf") else detail[1]
+        merged_score = (
+            min(detail[1], bd[1])
+            if (detail[1] < float("inf") and bd[1] < float("inf"))
+            else (bd[1] if bd[1] < float("inf") else detail[1])
         )
         readings.append((merged_items, merged_score))
 
@@ -878,14 +872,13 @@ def _apply_2d_tomographic_pinpoints(
 
     if not domains:
         has_right_total = any(
-            len(hrow) == width and (_TOTAL_HEADER_RE.search(hrow[-1]) or (width >= 2 and _TOTAL_HEADER_RE.search(hrow[-2])))
+            len(hrow) == width
+            and (_TOTAL_HEADER_RE.search(hrow[-1]) or (width >= 2 and _TOTAL_HEADER_RE.search(hrow[-2])))
             for hrow in header_rows
         )
         if has_right_total:
             part_cols = [
-                c
-                for c in range(1, width - 1)
-                if all(parse_colonial_number(r[c]) is not None for r in data_rows)
+                c for c in range(1, width - 1) if all(parse_colonial_number(r[c]) is not None for r in data_rows)
             ]
             if len(part_cols) >= 2:
                 domains.append((part_cols, width - 1))
@@ -972,7 +965,13 @@ def _detect_currency_subcolumns(header_rows: list[list[str]], width: int) -> lis
         col = 0
         while col + 2 < width:
             triplet = (norm[col], norm[col + 1], norm[col + 2])
-            if triplet in {("rs", "a", "p"), ("rs", "as", "p"), ("r", "a", "p"), ("r", "as", "p"), ("rupees", "annas", "pies")}:
+            if triplet in {
+                ("rs", "a", "p"),
+                ("rs", "as", "p"),
+                ("r", "a", "p"),
+                ("r", "as", "p"),
+                ("rupees", "annas", "pies"),
+            }:
                 found.append((col, "Rs_a_p"))
                 col += 3
             elif triplet in {("£", "s", "d"), ("l", "s", "d"), ("pounds", "shillings", "pence")}:
@@ -1099,7 +1098,9 @@ def _judge_columns(
         actual = sum(vals[i] for i in contributing)
         if abs(actual - stated) < 0.5:
             continue
-        if (col in eff_intensive or is_mean_summary_row or is_base_100_index_table) and len(contributing) >= MIN_DATA_ROWS:
+        if (col in eff_intensive or is_mean_summary_row or is_base_100_index_table) and len(
+            contributing
+        ) >= MIN_DATA_ROWS:
             c_vals = [vals[i] for i in contributing]
             c_min, c_max = min(c_vals), max(c_vals)
             if c_max > 0 and actual > c_max + 1.0 and (c_min - 0.5) <= stated <= (c_max + 0.5):

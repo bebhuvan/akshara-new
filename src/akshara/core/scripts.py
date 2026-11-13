@@ -52,9 +52,7 @@ SHARED_KANA_CODEPOINTS: frozenset[int] = frozenset(
 )
 
 
-def script_of_codepoint(
-    codepoint: int, ranges: tuple[tuple[str, int, int], ...] = SCRIPT_RANGES
-) -> str | None:
+def script_of_codepoint(codepoint: int, ranges: tuple[tuple[str, int, int], ...] = SCRIPT_RANGES) -> str | None:
     for name, low, high in ranges:
         if low <= codepoint <= high:
             return name
@@ -71,9 +69,7 @@ def declarable_scripts_of(char: str) -> frozenset[str]:
     return frozenset(scripts)
 
 
-NATIVE_ALLOWED_SCRIPTS: frozenset[str] = frozenset(
-    {"latin", "greek"} | {name for name, _, _ in INDIC_SCRIPT_RANGES}
-)
+NATIVE_ALLOWED_SCRIPTS: frozenset[str] = frozenset({"latin", "greek"} | {name for name, _, _ in INDIC_SCRIPT_RANGES})
 
 
 def script_histogram(text: str) -> dict[str, int]:
