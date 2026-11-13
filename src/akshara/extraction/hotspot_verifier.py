@@ -382,6 +382,9 @@ def verify_existing_run_hotspots(
     run_id: str | None = None,
     source_pdf_path: str | Path | None = None,
     cost_ceiling_usd: float = 0.05,
+    model_override: str | None = None,
+    thinking_level: str = "low",
+    service_tier: str | None = None,
     provider_override: Any = None,
     paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
@@ -403,8 +406,14 @@ def verify_existing_run_hotspots(
         raise FileNotFoundError(f"Source PDF not found for `{book_id}`; needed for 450-DPI surgical crops.")
 
     settings = book.resolved_extraction_settings(paths=repo)
-    prov_name = str(settings.get("primary_provider") or "gemini")
-    model_name = str(settings.get("primary_model") or "gemini-3.8-flash")
+    if model_override:
+        if "/" in model_override:
+            prov_name, model_name = (part.strip() for part in model_override.split("/", 1))
+        else:
+            prov_name, model_name = "gemini", model_override.strip()
+    else:
+        prov_name = str(settings.get("primary_provider") or "gemini")
+        model_name = str(settings.get("primary_model") or "gemini-3.8-flash")
     if provider_override is None:
         ensure_priced_routes([(prov_name, model_name)], root=str(repo.root))
     provider = provider_override or build_provider(prov_name, model_name)
@@ -463,17 +472,21 @@ def verify_existing_run_hotspots(
                 f"Check whether the accent on `{df['extracted_word']}` is genuine printed type or a paper/bleed-through ink fleck over plain `{df['bare_candidate']}`."
             )
 
+        crop_settings: dict[str, Any] = {
+            "system_instruction": system_prompt,
+            "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+            "thinking_level": thinking_level or "low",
+            "max_output_tokens": 2048,
+        }
+        if service_tier:
+            crop_settings["service_tier"] = service_tier
+
         req = ProviderRequest(
             prompt=crop_prompt,
             schema_name="page_extract_wire",
             image_paths=[str(crop_png)],
             dynamic_suffix="\n".join(hint_notes),
-            settings={
-                "system_instruction": system_prompt,
-                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-                "thinking_level": "low",
-                "max_output_tokens": 2048,
-            },
+            settings=crop_settings,
         )
         res = provider.generate(req)
         if not isinstance(res, ProviderSuccess):
@@ -666,6 +679,15 @@ def verify_existing_run_hotspots(
             verifications.append({"page_number": pnum, "block_id": "apparatus", "verdict": "crop_failed", "error": str(exc)})
             continue
 
+        app_settings: dict[str, Any] = {
+            "system_instruction": system_prompt,
+            "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+            "thinking_level": thinking_level or "low",
+            "max_output_tokens": 2048,
+        }
+        if service_tier:
+            app_settings["service_tier"] = service_tier
+
         req = ProviderRequest(
             prompt=crop_prompt,
             schema_name="page_extract_wire",
@@ -676,12 +698,7 @@ def verify_existing_run_hotspots(
                 "Never merge an unnumbered footnote line into the preceding numbered footnote, and never invent "
                 "a footnote numeral if the compositor omitted the lead slug (leave `note_label` null on unnumbered lines)."
             ),
-            settings={
-                "system_instruction": system_prompt,
-                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-                "thinking_level": "low",
-                "max_output_tokens": 2048,
-            },
+            settings=app_settings,
         )
         res = provider.generate(req)
         if not isinstance(res, ProviderSuccess):

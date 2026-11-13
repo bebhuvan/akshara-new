@@ -60,6 +60,7 @@ def estimate_cost_usd(
     *,
     cached_input_tokens: int = 0,
     is_batch: bool = False,
+    service_tier: str | None = None,
     explicit_cost: float | None = None,
     on_date: date | None = None,
     root: str | None = None,
@@ -72,9 +73,10 @@ def estimate_cost_usd(
     rates = rates_effective_on(rates, on_date or date.today())
     cached = min(max(int(cached_input_tokens), 0), max(int(input_tokens), 0))
     uncached = max(int(input_tokens) - cached, 0)
-    batch_mult = float(rates.get("batch_discount_multiplier", 1.0)) if is_batch else 1.0
+    is_discounted = is_batch or (str(service_tier or "").strip().lower() == "flex")
+    batch_mult = float(rates.get("batch_discount_multiplier", 1.0)) if is_discounted else 1.0
     uncached_cost = uncached * float(rates.get("input_per_million", 0.0)) * batch_mult
-    cached_cost = cached * float(rates.get("cached_input_per_million", rates.get("input_per_million", 0.0)))
+    cached_cost = cached * float(rates.get("cached_input_per_million", rates.get("input_per_million", 0.0))) * batch_mult
     output_cost = int(output_tokens) * float(rates.get("output_per_million", 0.0)) * batch_mult
     thoughts_cost = int(thoughts_tokens) * float(rates.get("thoughts_per_million", rates.get("output_per_million", 0.0))) * batch_mult
     return round((uncached_cost + cached_cost + output_cost + thoughts_cost) / 1_000_000, 8)

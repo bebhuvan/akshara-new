@@ -110,7 +110,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_ext.add_argument("--kind", choices=["experiment", "canonical"], default="experiment")
     p_ext.add_argument("--pdf", default=None, help="Override source PDF path")
     p_ext.add_argument("--pages", default=None, help="Comma/range page list, e.g. 1,5,9-12,314")
-    p_ext.add_argument("--model", default=None, help="Override primary provider/model for this run (e.g. qwen_cloud/qwen3.8-flash)")
+    p_ext.add_argument("--model", default=None, help="Override primary provider/model for this run (e.g. gemini-4-hydrogen)")
+    p_ext.add_argument("--complex-model", default=None, help="Override Stage 2.5 complex table adjudicator model (e.g. gemini-4-hydrogen)")
+    p_ext.add_argument("--thinking-level", default=None, help="Override primary thinking level (low|medium|high|xhigh)")
+    p_ext.add_argument("--service-tier", choices=["standard", "flex", "priority"], default=None, help="Optional Gemini synchronous service tier (e.g. flex for 50%% off)")
     p_ext.add_argument("--batch", action="store_true", help="Use Gemini Batch API (50%% discount)")
     p_ext.add_argument("--book-map", action="store_true", help="Run global PDF BookMap survey via Gemini Files API")
     p_ext.add_argument("--max-workers", type=int, default=None)
@@ -168,6 +171,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_vh.add_argument("--verify-id", required=True, help="Experiment ID under workspace/experiments/<book_id>/")
     p_vh.add_argument("--run-id", default=None, help="Base run ID (defaults to active_run_id in book.toml)")
     p_vh.add_argument("--source-pdf", default=None)
+    p_vh.add_argument("--model", default=None, help="Override verifier model (e.g. gemini-4-hydrogen)")
+    p_vh.add_argument("--thinking-level", default="low", help="Verifier thinking level (low|medium|high|xhigh)")
+    p_vh.add_argument("--service-tier", choices=["standard", "flex", "priority"], default=None, help="Optional Gemini synchronous service tier")
     p_vh.add_argument("--cost-ceiling-usd", type=float, default=0.05)
 
     # publish
@@ -293,6 +299,17 @@ def main(argv: list[str] | None = None) -> int:
                 m_prov, m_name = "gemini", args.model
             run_book.extraction_overrides["primary_provider"] = m_prov.strip()
             run_book.extraction_overrides["primary_model"] = m_name.strip()
+        if args.complex_model:
+            if "/" in args.complex_model:
+                c_prov, c_name = args.complex_model.split("/", 1)
+            else:
+                c_prov, c_name = "gemini", args.complex_model
+            run_book.extraction_overrides["complex_rescue_provider"] = c_prov.strip()
+            run_book.extraction_overrides["complex_rescue_model"] = c_name.strip()
+        if args.thinking_level:
+            run_book.extraction_overrides["thinking_level"] = args.thinking_level.strip().lower()
+        if args.service_tier:
+            run_book.extraction_overrides["service_tier"] = args.service_tier.strip().lower()
         run_dir = repo.run_dir(args.book_id, args.run_id, kind=args.kind)
         run_extraction_pipeline(
             run_book,
@@ -410,6 +427,9 @@ def main(argv: list[str] | None = None) -> int:
             run_id=args.run_id,
             source_pdf_path=args.source_pdf,
             cost_ceiling_usd=args.cost_ceiling_usd,
+            model_override=args.model,
+            thinking_level=args.thinking_level,
+            service_tier=args.service_tier,
             paths=repo,
         )
         build_catalog_status(paths=repo, write_markdown=True)

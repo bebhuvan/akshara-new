@@ -8,14 +8,19 @@ from pathlib import Path
 
 import pytest
 
+from akshara.cli import build_parser
 from akshara.core.cost import CostCeilingExceeded, CostLedger
 from akshara.core.pricing import ensure_priced_routes, estimate_cost_usd
 from akshara.providers.base import ProviderRequest
 from akshara.providers.gemini import (
+    GeminiProvider,
+    _extract_text,
     build_http_options,
     build_ordered_parts_spec,
     gemini_resolve_thinking_level,
+    gemini_supports_explicit_cache,
     gemini_uses_default_sampling,
+    normalize_service_tier,
 )
 
 
@@ -105,3 +110,120 @@ def test_gemini_http_options_thinking_floors_and_prefix_cache_ordering(tmp_path:
     assert [p["kind"] for p in parts] == ["text", "image", "text"]
     assert parts[0]["text"] == "STATIC EXTRACTION INSTRUCTIONS"
     assert parts[1]["media_resolution"] == "ultra_high"
+
+
+def test_gemini_4_hydrogen_pricing_caching_thinking_and_cli_flags():
+    # Official Nov 12, 2026 gemini-4-hydrogen pricing ($1.50/$7.50, $0.075 cached, 50% Batch/Flex)
+    ensure_priced_routes(
+        [
+            ("gemini", "gemini-4-hydrogen"),
+            ("openrouter", "google/gemini-4-hydrogen"),
+        ]
+    )
+    std = estimate_cost_usd(
+        "gemini",
+        "gemini-4-hydrogen",
+        input_tokens=1_000_000,
+        output_tokens=100_000,
+    )
+    assert std == pytest.approx(1.50 + 0.75)
+
+    cached_std = estimate_cost_usd(
+        "gemini",
+        "gemini-4-hydrogen",
+        input_tokens=1_000_000,
+        cached_input_tokens=800_000,
+        output_tokens=100_000,
+    )
+    # 200k uncached * $1.50/M ($0.30) + 800k cached * $0.075/M ($0.06) + 100k out * $7.50/M ($0.75) = $1.11
+    assert cached_std == pytest.approx(0.30 + 0.06 + 0.75)
+
+    cached_batch = estimate_cost_usd(
+        "gemini",
+        "gemini-4-hydrogen",
+        input_tokens=1_000_000,
+        cached_input_tokens=800_000,
+        output_tokens=100_000,
+        is_batch=True,
+    )
+    cached_flex = estimate_cost_usd(
+        "gemini",
+        "gemini-4-hydrogen",
+        input_tokens=1_000_000,
+        cached_input_tokens=800_000,
+        output_tokens=100_000,
+        service_tier="flex",
+    )
+    assert cached_batch == pytest.approx(cached_std * 0.5)
+    assert cached_flex == pytest.approx(cached_std * 0.5)
+
+    # Gemini 4 behavioral guards: thinking floor ("minimal" -> "low", "xhigh" preserved) & implicit-only cache
+    assert gemini_resolve_thinking_level("gemini-4-hydrogen", "minimal") == "low"
+    assert gemini_resolve_thinking_level("models/gemini-4-hydrogen", "xhigh") == "xhigh"
+    assert gemini_uses_default_sampling("gemini-4-hydrogen") is True
+    assert gemini_supports_explicit_cache("gemini-4-hydrogen") is False
+    assert gemini_supports_explicit_cache("models/gemini-4-argon") is False
+    assert gemini_supports_explicit_cache("gemini-3.8-flash") is True
+    assert normalize_service_tier("FLEX") == "flex"
+
+    # Explicit cache creation must short-circuit cleanly on Gemini 4 without raising or setting an error
+    prov = GeminiProvider(model="gemini-4-hydrogen", api_key="dummy-key")
+    assert prov.create_context_cache(system_instruction="sys", static_handbook_text="prompt") is None
+    assert prov.last_cache_error is None
+
+    # Multi-part _extract_text hardening when prose precedes final JSON part
+    raw_multi = {
+        "candidates": [
+            {
+                "content": {
+                    "parts": [
+                        {"text": "thinking", "thought": True},
+                        {"text": "Inspecting crop first..."},
+                        {"text": '{"blocks": []}'},
+                    ]
+                }
+            }
+        ]
+    }
+    assert _extract_text(None, raw_multi) == '{"blocks": []}'
+
+    # CLI flags for extract and verify-hotspots
+    parser = build_parser()
+    ext_args = parser.parse_args(
+        [
+            "extract",
+            "palas-of-bengal",
+            "--run-id",
+            "hydrogen-bakeoff",
+            "--model",
+            "gemini-4-hydrogen",
+            "--complex-model",
+            "gemini-4-hydrogen",
+            "--thinking-level",
+            "high",
+            "--service-tier",
+            "flex",
+        ]
+    )
+    assert ext_args.model == "gemini-4-hydrogen"
+    assert ext_args.complex_model == "gemini-4-hydrogen"
+    assert ext_args.thinking_level == "high"
+    assert ext_args.service_tier == "flex"
+
+    vh_args = parser.parse_args(
+        [
+            "verify-hotspots",
+            "palas-of-bengal",
+            "--verify-id",
+            "vh-hydrogen",
+            "--model",
+            "gemini-4-hydrogen",
+            "--thinking-level",
+            "medium",
+            "--service-tier",
+            "flex",
+        ]
+    )
+    assert vh_args.model == "gemini-4-hydrogen"
+    assert vh_args.thinking_level == "medium"
+    assert vh_args.service_tier == "flex"

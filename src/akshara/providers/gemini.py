@@ -14,6 +14,7 @@ import os
 import random
 import threading
 import time
+import warnings
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -36,11 +37,14 @@ from akshara.providers.base import (
     ProviderSuccess,
 )
 
-# Hard-won empirical floor: gemini-3.7-flash and gemini-3.8-flash reject thinking_level="minimal" with HTTP 400
+# Hard-won empirical floor: gemini-3.7/3.8-flash and all gemini-4 models reject thinking_level="minimal" with HTTP 400
 _THINKING_LEVEL_FLOORS: dict[str, str] = {
     "gemini-3.7": "low",
     "gemini-3.8": "low",
+    "gemini-4": "low",
 }
+
+_VALID_SERVICE_TIERS: frozenset[str] = frozenset({"standard", "flex", "priority"})
 
 _ARCHIVAL_SAFETY_CATEGORIES: tuple[str, ...] = (
     "HARM_CATEGORY_HARASSMENT",
@@ -80,6 +84,23 @@ def normalize_media_resolution(val: str | None) -> str | None:
 def gemini_uses_default_sampling(model: str | None) -> bool:
     clean = (model or "").removeprefix("models/")
     return clean.startswith(("gemini-3", "gemini-4"))
+
+
+def gemini_supports_explicit_cache(model: str | None) -> bool:
+    """Gemini 4 models (hydrogen, argon, carbon) only support automatic Implicit Caching, not client.caches.create."""
+    clean = (model or "").removeprefix("models/").strip().lower()
+    return bool(clean) and not clean.startswith("gemini-4")
+
+
+def normalize_service_tier(val: str | None) -> str | None:
+    if not val:
+        return None
+    clean = str(val).strip().lower()
+    if not clean:
+        return None
+    if clean not in _VALID_SERVICE_TIERS:
+        raise ValueError(f"Unsupported Gemini service_tier {val!r}; expected one of {sorted(_VALID_SERVICE_TIERS)}")
+    return clean
 
 
 def gemini_resolve_thinking_level(model: str | None, level: str | None) -> str | None:
@@ -160,7 +181,9 @@ class GeminiProvider:
 
         client = self._get_client(genai)
         contents = _materialize_contents(types, request)
-        config = types.GenerateContentConfig(**self._config_args(types, request))
+        requested_tier = normalize_service_tier(request.settings.get("service_tier"))
+        config_dict = self._config_args(types, request)
+        config = types.GenerateContentConfig(**config_dict)
 
         started = time.time()
         last_err: ProviderError | None = None
@@ -171,7 +194,13 @@ class GeminiProvider:
                     contents=contents,
                     config=config,
                 )
-                return self._parse_sdk_response(request, response, started, is_batch=False)
+                return self._parse_sdk_response(
+                    request,
+                    response,
+                    started,
+                    is_batch=False,
+                    service_tier=requested_tier,
+                )
             except genai_errors.APIError as exc:
                 err = _error_from_api_exception(exc)
                 last_err = err
@@ -179,14 +208,41 @@ class GeminiProvider:
                     sleep_s = self.base_backoff_s * (2 ** attempt) + random.uniform(0.05, 0.6)
                     time.sleep(sleep_s)
                     continue
-                return err
+                break
             except Exception as exc:
                 err = ProviderError(_exception_kind(exc), _safe_message(exc))
                 last_err = err
                 if err.kind == ProviderErrorKind.TIMEOUT and attempt < self.max_retries:
                     time.sleep(self.base_backoff_s * (2 ** attempt))
                     continue
-                return err
+                break
+
+        # Flex capacity is sheddable under Google traffic spikes; fall back once to standard tier rather than failing closed
+        if (
+            requested_tier == "flex"
+            and last_err is not None
+            and last_err.kind in {ProviderErrorKind.RATE_LIMITED, ProviderErrorKind.PROVIDER_UNAVAILABLE, ProviderErrorKind.TIMEOUT}
+        ):
+            std_cfg_dict = dict(config_dict)
+            std_cfg_dict.pop("service_tier", None)
+            try:
+                response = client.models.generate_content(
+                    model=self.model,
+                    contents=contents,
+                    config=types.GenerateContentConfig(**std_cfg_dict),
+                )
+                return self._parse_sdk_response(
+                    request,
+                    response,
+                    started,
+                    is_batch=False,
+                    service_tier="standard",
+                )
+            except genai_errors.APIError as exc:
+                return _error_from_api_exception(exc)
+            except Exception as exc:
+                return ProviderError(_exception_kind(exc), _safe_message(exc))
+
         return last_err or ProviderError(ProviderErrorKind.UNKNOWN, "Exhausted Gemini retries")
 
     # --- Explicit Context Caching (client.caches) ---
@@ -200,7 +256,8 @@ class GeminiProvider:
         display_name: str = "akshara-extract-cache",
     ) -> str | None:
         """Create an Explicit Context Cache for shared instructions when token count >= model threshold."""
-        if not self.api_key:
+        if not self.api_key or not gemini_supports_explicit_cache(self.model):
+            self.last_cache_error = None
             return None
         from google import genai
         from google.genai import types
@@ -302,7 +359,7 @@ class GeminiProvider:
             req_body["safety_settings"] = [
                 {"category": cat, "threshold": "BLOCK_NONE"} for cat in _ARCHIVAL_SAFETY_CATEGORIES
             ]
-        if item.request.settings.get("cached_content"):
+        if item.request.settings.get("cached_content") and gemini_supports_explicit_cache(self.model):
             req_body["cached_content"] = item.request.settings["cached_content"]
         elif item.request.settings.get("system_instruction"):
             req_body["system_instruction"] = {
@@ -652,13 +709,18 @@ class GeminiProvider:
         if request.schema_name:
             cfg["response_mime_type"] = "application/json"
             cfg["response_json_schema"] = gemini_clean_schema(load_schema(request.schema_name))
-        if request.settings.get("cached_content"):
+        if request.settings.get("cached_content") and gemini_supports_explicit_cache(self.model):
             cfg["cached_content"] = str(request.settings["cached_content"])
         elif request.settings.get("system_instruction"):
             cfg["system_instruction"] = str(request.settings["system_instruction"])
         thinking_level = gemini_resolve_thinking_level(self.model, request.settings.get("thinking_level"))
         if thinking_level:
-            cfg["thinking_config"] = types.ThinkingConfig(thinking_level=thinking_level)
+            with warnings.catch_warnings():
+                warnings.filterwarnings("ignore", message=r".*is not a valid ThinkingLevel.*", category=UserWarning)
+                cfg["thinking_config"] = types.ThinkingConfig(thinking_level=thinking_level)
+        service_tier = normalize_service_tier(request.settings.get("service_tier"))
+        if service_tier:
+            cfg["service_tier"] = service_tier
         if request.settings.get("enable_code_execution"):
             cfg["tools"] = [types.Tool(code_execution=types.ToolCodeExecution())]
         if request.settings.get("max_output_tokens"):
@@ -671,9 +733,24 @@ class GeminiProvider:
             cfg["http_options"] = types.HttpOptions(**build_http_options(self.api_version, request.settings["timeout_ms"]))
         return cfg
 
-    def _parse_sdk_response(self, request: ProviderRequest, response: Any, started: float, *, is_batch: bool) -> ProviderResult:
+    def _parse_sdk_response(
+        self,
+        request: ProviderRequest,
+        response: Any,
+        started: float,
+        *,
+        is_batch: bool,
+        service_tier: str | None = None,
+    ) -> ProviderResult:
         raw = response.model_dump(mode="json") if hasattr(response, "model_dump") else {"text": getattr(response, "text", "")}
-        return self._parse_raw_dict_response(request, raw, started, is_batch=is_batch, sdk_response=response)
+        return self._parse_raw_dict_response(
+            request,
+            raw,
+            started,
+            is_batch=is_batch,
+            service_tier=service_tier,
+            sdk_response=response,
+        )
 
     def _parse_raw_dict_response(
         self,
@@ -682,10 +759,18 @@ class GeminiProvider:
         started: float,
         *,
         is_batch: bool,
+        service_tier: str | None = None,
         sdk_response: Any = None,
     ) -> ProviderResult:
         finish_reason = _extract_finish_reason(raw)
-        prov = self._provenance(request, raw, started, finish_reason=finish_reason, is_batch=is_batch)
+        prov = self._provenance(
+            request,
+            raw,
+            started,
+            finish_reason=finish_reason,
+            is_batch=is_batch,
+            service_tier=service_tier,
+        )
         finish_err = _classify_finish_error(finish_reason)
         if finish_err is not None:
             return ProviderError(
@@ -724,12 +809,14 @@ class GeminiProvider:
         *,
         finish_reason: str | None,
         is_batch: bool,
+        service_tier: str | None = None,
     ) -> dict[str, Any]:
         usage = raw.get("usage_metadata") or raw.get("usageMetadata") or {}
         in_tok = int(usage.get("prompt_token_count") or usage.get("promptTokenCount") or 0)
         cached_tok = int(usage.get("cached_content_token_count") or usage.get("cachedContentTokenCount") or 0)
         out_tok = int(usage.get("candidates_token_count") or usage.get("candidatesTokenCount") or 0)
         thought_tok = int(usage.get("thoughts_token_count") or usage.get("thoughtsTokenCount") or 0)
+        eff_tier = service_tier or normalize_service_tier(request.settings.get("service_tier"))
         cost = estimate_cost_usd(
             self.pricing_family,
             self.model,
@@ -738,12 +825,14 @@ class GeminiProvider:
             thought_tok,
             cached_input_tokens=cached_tok,
             is_batch=is_batch,
+            service_tier=eff_tier,
         )
         return {
             "provider": self.name,
             "model": self.model,
             "api_version": self.api_version,
             "is_batch": is_batch,
+            "service_tier": "batch" if is_batch else (eff_tier or "standard"),
             "cached_content": request.settings.get("cached_content"),
             "thinking_level": gemini_resolve_thinking_level(self.model, request.settings.get("thinking_level")),
             "media_resolution": normalize_media_resolution(request.settings.get("media_resolution")),
@@ -801,6 +890,27 @@ def _classify_finish_error(reason: str | None) -> ProviderErrorKind | None:
 
 
 def _extract_text(sdk_response: Any, raw: dict[str, Any]) -> str:
+    candidates = raw.get("candidates") or []
+    if candidates and isinstance(candidates[0], dict):
+        content = candidates[0].get("content") or {}
+        parts = content.get("parts") or [] if isinstance(content, dict) else []
+        text_parts = [
+            str(part.get("text", ""))
+            for part in parts
+            if isinstance(part, dict) and not part.get("thought") and part.get("text")
+        ]
+        if len(text_parts) > 1:
+            joined = "".join(text_parts)
+            try:
+                json.loads(joined)
+                return joined
+            except Exception:
+                last_stripped = text_parts[-1].strip()
+                if last_stripped.startswith(("{", "[")):
+                    return last_stripped
+                return joined
+        if len(text_parts) == 1:
+            return text_parts[0]
     if sdk_response is not None:
         try:
             txt = getattr(sdk_response, "text", "") or ""
@@ -808,16 +918,7 @@ def _extract_text(sdk_response: Any, raw: dict[str, Any]) -> str:
                 return txt
         except Exception:
             pass
-    candidates = raw.get("candidates") or []
-    if not candidates or not isinstance(candidates[0], dict):
-        return ""
-    content = candidates[0].get("content") or {}
-    parts = content.get("parts") or [] if isinstance(content, dict) else []
-    return "".join(
-        str(part.get("text", ""))
-        for part in parts
-        if isinstance(part, dict) and not part.get("thought") and part.get("text")
-    )
+    return ""
 
 
 def _error_from_api_exception(exc: Any) -> ProviderError:

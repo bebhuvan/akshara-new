@@ -39,6 +39,7 @@ from akshara.providers import (
     ProviderSuccess,
     build_provider,
 )
+from akshara.providers.gemini import gemini_supports_explicit_cache
 from akshara.source.pdf_ingest import (
     compute_pdf_sha256,
     crop_normalized_bbox,
@@ -344,6 +345,23 @@ def _run_extraction_pipeline_locked(
                 pass
         if cache_name is not None:
             logger.info("Context Cache", f"reusing batch cache -> {cache_name}", cache_name=cache_name)
+        elif not gemini_supports_explicit_cache(primary_provider.model):
+            logger.info(
+                "Context Cache",
+                f"implicit prefix caching active ({primary_provider.model}; explicit cache unsupported on Gemini 4)",
+                model=primary_provider.model,
+            )
+            if not cache_meta_path.is_file():
+                atomic_write_json(
+                    cache_meta_path,
+                    {
+                        "cache_name": None,
+                        "mode": "implicit_prefix_only",
+                        "model": primary_provider.model,
+                        "candidate_count": len(extract_candidates),
+                        "error": None,
+                    },
+                )
         else:
             cache_ttl = 172800 if use_batch else 3600
             cache_name = primary_provider.create_context_cache(
@@ -658,6 +676,8 @@ def _build_page_request(
         "thinking_level": settings.get("thinking_level", "low"),
         "max_output_tokens": 16384,
     }
+    if settings.get("service_tier"):
+        req_settings["service_tier"] = settings["service_tier"]
     if cache_name:
         req_settings["cached_content"] = cache_name
         prompt_text = ""
