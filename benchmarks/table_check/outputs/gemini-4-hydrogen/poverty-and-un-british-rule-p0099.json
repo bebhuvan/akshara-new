@@ -1,0 +1,433 @@
+{
+  "wire": {
+    "printed_folio": "79",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          307,
+          63,
+          617,
+          74
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          840,
+          62,
+          868,
+          76
+        ],
+        "text": "79"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          63,
+          98,
+          868,
+          154
+        ],
+        "text": "[L01] This really does not show any enormous rise during the nine\n[L02] years which of all others are supposed to have raised prices\n[L03] most.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          63,
+          158,
+          868,
+          198
+        ],
+        "text": "[L01] Take the <i>Punjab.</i>—The prices of wheat in Lahore are\n[L02] (Report of Punjab, 1850-51, page 74) as follows:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          109,
+          208,
+          821,
+          222
+        ],
+        "text": "Years. | lbs. per Rupee. | Years. | lbs. per Rupee.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Years.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "lbs. per Rupee.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Years.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "lbs. per Rupee.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          123,
+          224,
+          754,
+          237
+        ],
+        "text": "1844 | 45 | 1848 | 54",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1844",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "45",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1848",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "54",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          123,
+          239,
+          754,
+          253
+        ],
+        "text": "1845 | 46 | 1849 | 38",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1845",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "46",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1849",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "38",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          123,
+          254,
+          761,
+          270
+        ],
+        "text": "1846 | 39½ | 1850 | 43½",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1846",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "39½",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1850",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "43½",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          123,
+          270,
+          332,
+          284
+        ],
+        "text": "1847 | 46 |  | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1847",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "46",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          64,
+          294,
+          869,
+          437
+        ],
+        "text": "[L01] Mr. John (now Lord) Lawrence repeats, in his report of\n[L02] 1855-56 (page 28), that, for ten years up to 1850-51, wheat\n[L03] was Rs. 2 per maund of 82 lbs., <i>i.e.</i>, during the native rule,\n[L04] ten years previous to annexation, the price was 41 lbs. per\n[L05] rupee. Now, the Administration Report for 1855-56 (Govern-\n[L06] ment of India Selection No. XVIII, of 1856) gives the\n[L07] following table:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          349,
+          446,
+          581,
+          460
+        ],
+        "text": "<sc>Average Prices.</sc>"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          87,
+          468,
+          845,
+          483
+        ],
+        "text": "For 10 Years up to 1850-51. | Wheat Rs. 2 per maund of 82 lbs.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "For 10 Years up to 1850-51.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Wheat Rs. 2 per maund of 82 lbs.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          483,
+          779,
+          498
+        ],
+        "text": "1851-52 | Rs. 1 per maund.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1851-52",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Rs. 1 per maund.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          498,
+          703,
+          514
+        ],
+        "text": "1852-53 | „ 1<sup>3</sup>⁄<sub>8</sub> „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1852-53",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 1<sup>3</sup>⁄<sub>8</sub> „",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          514,
+          703,
+          530
+        ],
+        "text": "1853-54 | „ 1<sup>3</sup>⁄<sub>16</sub> „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1853-54",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 1<sup>3</sup>⁄<sub>16</sub> „",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          530,
+          703,
+          545
+        ],
+        "text": "1854-55 | „ 1 „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1854-55",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 1 „",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          545,
+          703,
+          561
+        ],
+        "text": "1855-56 | „ 1<sup>1</sup>⁄<sub>16</sub> „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1855-56",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 1<sup>1</sup>⁄<sub>16</sub> „",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          65,
+          571,
+          871,
+          836
+        ],
+        "text": "[L01] This table shows how prices fell after the annexation.\n[L02] Assessments were revised and lowered, railway and other\n[L03] public works created demand for labour, and another addi-\n[L04] tional very important element operated, which, in the words\n[L05] of Sir R. Temple, is this:—“ But within the last year, the\n[L06] Native Army being Punjabi, all such sums have been paid\n[L07] to them and have been spent at home. Again, many thou-\n[L08] sands of Punjabi soldiers are serving abroad. These men\n[L09] not only remit their savings, but also have sent quantities of\n[L10] prize, property, and plunder, the spoils of Hindustan, to their\n[L11] native villages. The effect of all these is already perceptible\n[L12] in an increase of agricultural capital, a freer circulation of\n[L13] money, and a fresh impetus to cultivation.”",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          67,
+          839,
+          871,
+          916
+        ],
+        "text": "[L01] Now, the prices after all such favourable circumstances,\n[L02] even as late as 1867-68, are about the same as they were in\n[L03] 1844-47—about 34 to 46 lbs. per rupee. In 1868-69 the prices\n[L04] are higher on account of bad season.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          68,
+          920,
+          872,
+          959
+        ],
+        "text": "[L01] I trust I have made it clear that the so-called rise in prices\n[L02] is only a pulling up from the depth they had sunk into under",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11194,
+    "cached_input_tokens": 0,
+    "output_tokens": 3290,
+    "thoughts_tokens": 1555,
+    "cost_estimate_usd": 0.0531285,
+    "latency_ms": 20382,
+    "timestamp": "2026-11-13T08:55:22.306501+00:00",
+    "response_hash": "7ce52e1a191d7ed1c3de7895568b3f86f22f458270f00c81467d9ec3aadd5c2d"
+  }
+}

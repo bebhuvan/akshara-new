@@ -1,0 +1,502 @@
+{
+  "wire": {
+    "printed_folio": "483",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          337,
+          65,
+          638,
+          79
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          831,
+          63,
+          874,
+          82
+        ],
+        "text": "483"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          93,
+          100,
+          875,
+          178
+        ],
+        "text": "[L01] summoned as being persons whose opinions were of special\n[L02] value. Here it may be well to set out the names of the\n[L03] Europeans who gave evidence in favour. They are as\n[L04] follows:—"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          187,
+          868,
+          579
+        ],
+        "text": "[L01] Hon. H. J. Reynolds, C.S.I.\tG. Geary\n[L02] Sir A. W. Croft, K.C.I.E.\tHon. Justice West\n[L03] H. Beveridge, C.S.\tJ. Monteath, C.S.\n[L04] C. H. Tawney, M.A.\tSir W. Wedderburn, Bart.\n[L05] H. J. S. Cotton, C.S.\tJ. Clarke\n[L06] C. B. Garret, C.S.\tA. Cotterell Tupp, C.S.\n[L07] H. M. Kisch, C.S.\tW. C. Nibbet\n[L08] A. O. Hume, C.B.\tF. C. Lewis, M.A.\n[L09] F. J. Rowe\tCol. Holroyd\n[L10] J. Kemp\tCarr Stephen, C.S.\n[L11] Hon. P. O'Sullivan\tJ. Sime, M.A.\n[L12] J. H. Garstin, C.S.I.\tG. Lewis, B.A.\n[L13] H. E. Stokes, C.S.\tW. Coldstream, C.S.\n[L14] E. Gibson, C.S.\tC. S. Arthur Wixon\n[L15] J. H. H. Ellis\tJ. P. Goodridge, C.S.\n[L16] J. R. Upshon\tF. W. Dillon\n[L17] Col. T. G. Clarke\tA. Ewbank\n[L18] H. G. Turner, C.S.\tF. Wyer\n[L19] Hon. F. Brandt\tW. M. Elliott\n[L20] G. Maddox\tRev. D. Mackenzie, M.A.,\n[L21] W. Wordsworth\t    D.D.\n[L22] G. W. Forrest"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          152,
+          593,
+          818,
+          610
+        ],
+        "text": "<sc>Record of Evidence according to Nationality.</sc>",
+        "heading_level": 3
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          88,
+          622,
+          873,
+          723
+        ],
+        "text": "PRESIDENCY\nOR\nPROVINCE. | <sc>Europeans</sc> | <sc>Hindus.</sc> | <sc>Parsees.</sc> | <sc>Mahomedans.</sc> | <sc>Population.</sc>",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "PRESIDENCY\nOR\nPROVINCE.",
+            "rowspan": 2
+          },
+          {
+            "text": "<sc>Europeans</sc>",
+            "colspan": 2
+          },
+          {
+            "text": "<sc>Hindus.</sc>",
+            "colspan": 2
+          },
+          {
+            "text": "<sc>Parsees.</sc>",
+            "colspan": 2
+          },
+          {
+            "text": "<sc>Mahomedans.</sc>",
+            "colspan": 2
+          },
+          {
+            "text": "<sc>Population.</sc>",
+            "colspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          88,
+          722,
+          873,
+          757
+        ],
+        "text": "For | Ag. | For | Ag. | For | Ag. | For | Ag. | Hindus. | Mahome-\ndans.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "For"
+          },
+          {
+            "text": "Ag."
+          },
+          {
+            "text": "For"
+          },
+          {
+            "text": "Ag."
+          },
+          {
+            "text": "For"
+          },
+          {
+            "text": "Ag."
+          },
+          {
+            "text": "For"
+          },
+          {
+            "text": "Ag."
+          },
+          {
+            "text": "Hindus."
+          },
+          {
+            "text": "Mahome-\ndans."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          88,
+          759,
+          873,
+          781
+        ],
+        "text": "1. Bengal . . . . | 14 | 26 | 118 | 5 | 1 | — | 10 | 4 | 45,452,806 | 22,704,724",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1. Bengal . . . ."
+          },
+          {
+            "text": "14"
+          },
+          {
+            "text": "26"
+          },
+          {
+            "text": "118"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "—"
+          },
+          {
+            "text": "10"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "45,452,806"
+          },
+          {
+            "text": "22,704,724"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          88,
+          777,
+          873,
+          797
+        ],
+        "text": "2. Madras . . . | 9 | 11 | 54 | 5 | — | — | — | 9 | 28,497,666 | 1,933,571",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "2. Madras . . ."
+          },
+          {
+            "text": "9"
+          },
+          {
+            "text": "11"
+          },
+          {
+            "text": "54"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "—"
+          },
+          {
+            "text": "—"
+          },
+          {
+            "text": "—"
+          },
+          {
+            "text": "9"
+          },
+          {
+            "text": "28,497,666"
+          },
+          {
+            "text": "1,933,571"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          88,
+          794,
+          873,
+          815
+        ],
+        "text": "3. Bombay . . . | 11 | 23 | 27 | 6 | 20 | 3 | 6 | 6 | 17,834,985 | 3,774,360",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "3. Bombay . . ."
+          },
+          {
+            "text": "11"
+          },
+          {
+            "text": "23"
+          },
+          {
+            "text": "27"
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "20"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "17,834,985"
+          },
+          {
+            "text": "3,774,360"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          88,
+          807,
+          873,
+          836
+        ],
+        "text": "4. N.-W. Provinces\n    and Oudh . . | 6 | 11 | 21 | 6 | — | 1 | 4 | 11 | 38,555,121 | 6,162,900",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "4. N.-W. Provinces\n    and Oudh . ."
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "11"
+          },
+          {
+            "text": "21"
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "—"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "11"
+          },
+          {
+            "text": "38,555,121"
+          },
+          {
+            "text": "6,162,900"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          88,
+          834,
+          873,
+          853
+        ],
+        "text": "5. Punjab . . . | 6 | 15 | 23 | 2 | — | — | 7 | 9 | 9,252,295 | 11,662,434",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "5. Punjab . . ."
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "15"
+          },
+          {
+            "text": "23"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "—"
+          },
+          {
+            "text": "—"
+          },
+          {
+            "text": "7"
+          },
+          {
+            "text": "9"
+          },
+          {
+            "text": "9,252,295"
+          },
+          {
+            "text": "11,662,434"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          88,
+          847,
+          873,
+          871
+        ],
+        "text": "6. Central Provs. . | 3 | 4 | 21 | 2 | — | — | — | 4 | 8,703,110 | 285,687",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "6. Central Provs. ."
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "21"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "—"
+          },
+          {
+            "text": "—"
+          },
+          {
+            "text": "—"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "8,703,110"
+          },
+          {
+            "text": "285,687"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          88,
+          871,
+          873,
+          912
+        ],
+        "text": "Totals . . . | 49 | 90 | 264 | 26 | 21 | 4 | 27 | 43 | 148,295,983 | 46,523,676",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "Totals . . ."
+          },
+          {
+            "text": "49"
+          },
+          {
+            "text": "90"
+          },
+          {
+            "text": "264"
+          },
+          {
+            "text": "26"
+          },
+          {
+            "text": "21"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "27"
+          },
+          {
+            "text": "43"
+          },
+          {
+            "text": "148,295,983"
+          },
+          {
+            "text": "46,523,676"
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          921,
+          870,
+          960
+        ],
+        "text": "[L01] The record of evidence according to Nationality shows that\n[L02] Europeans and Mahomedans are in a majority, adverse, the",
+        "continues_to_next": true
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          762,
+          967,
+          814,
+          980
+        ],
+        "text": "I I 2"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9970,
+    "cached_input_tokens": 0,
+    "output_tokens": 3635,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.02110875,
+    "latency_ms": 22140,
+    "timestamp": "2026-11-13T08:53:21.884968+00:00",
+    "response_hash": "4a806336787daa43129c9f371de41928c8daa47be4f8910f193ad2d8cf41d8ba"
+  }
+}

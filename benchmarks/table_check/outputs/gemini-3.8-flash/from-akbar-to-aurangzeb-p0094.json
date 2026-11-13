@@ -1,0 +1,260 @@
+{
+  "wire": {
+    "printed_folio": "72",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          121,
+          58,
+          149,
+          73
+        ],
+        "text": "72"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          278,
+          56,
+          904,
+          71
+        ],
+        "text": "FROM AKBAR TO AURANGZEB CHAP."
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          219,
+          104,
+          800,
+          120
+        ],
+        "text": "5. <sc>Changes in the Asiatic Export Trade</sc>",
+        "heading_level": 3
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          134,
+          903,
+          445
+        ],
+        "text": "[L01] In regard to the export trade from India to other parts of\n[L02] Asia and to East Africa two distinct questions arise, relating\n[L03] respectively to the extension of existing commerce and to the\n[L04] opening of new lines of business : we have to inquire whether\n[L05] the activities of European merchants resulted, firstly, in an\n[L06] increase in sales in markets which were already open, and\n[L07] secondly, in a development of sales in regions to which Indian\n[L08] goods had not previously been exported in noticeable quan-\n[L09] tities. The first question is not easy to answer. A recent\n[L10] writer <sup>1</sup> dealing only with English activities, and examining\n[L11] them over a longer time, has suggested that more cotton\n[L12] goods must have been carried to Asiatic markets, but I have\n[L13] not been able to find positive evidence of such an increase\n[L14] during our period, and general considerations appear to me\n[L15] to indicate the necessity for caution in regard to this question."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          119,
+          451,
+          906,
+          718
+        ],
+        "text": "[L01] Looking first at the most important aggregate of markets,\n[L02] those which were served through Malacca and the Java ports,\n[L03] there is no doubt that the quantity of cotton goods handled\n[L04] by the Dutch increased progressively. The statistics available\n[L05] are unfortunately incomplete, because, while the Batavia\n[L06] Journals purport to give the contents of each cargo despatched\n[L07] from India, there are in fact numerous blanks in the record,\n[L08] due in some cases to the disappearance of the Journals them-\n[L09] selves, and in others to the neglect of individual compilers.\n[L10] Taking years for which most of the figures have been preserved,\n[L11] and making rough allowances for those items which are\n[L12] missing, the number of bales of cotton goods carried to Batavia\n[L13] by the Dutch was probably somewhat as follows :"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          123,
+          737,
+          904,
+          764
+        ],
+        "text": "Period. | Bales exported annually from | Total.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Period.",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "Bales exported annually from",
+            "colspan": 3,
+            "rowspan": 1
+          },
+          {
+            "text": "Total.",
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          123,
+          764,
+          904,
+          792
+        ],
+        "text": "Coromandel. | Gujarat. | Bengal.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Coromandel.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Gujarat.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Bengal.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          123,
+          792,
+          904,
+          814
+        ],
+        "text": "1625 | 1700 | 800 | ... | 2500",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1625",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1700",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "800",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2500",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          123,
+          814,
+          904,
+          836
+        ],
+        "text": "1641–44 | 2500 | 1000 | Samples only | 3500",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1641–44",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2500",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Samples only",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3500",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          123,
+          836,
+          904,
+          860
+        ],
+        "text": "1657–61 | 4000 | 1200 | 500 | 5700",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1657–61",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1200",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "500",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5700",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          138,
+          874,
+          893,
+          889
+        ],
+        "text": "<sup>1</sup> C. J. Hamilton, <i>The Trade Relations between England and India</i>, p. 110.",
+        "note_label": "1"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9981,
+    "cached_input_tokens": 0,
+    "output_tokens": 1992,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01495575,
+    "latency_ms": 17869,
+    "timestamp": "2026-11-13T08:53:18.736949+00:00",
+    "response_hash": "8dde389965527600377468be552b8c937bef0f31c2d0e05b786ae2c519e83a18"
+  }
+}

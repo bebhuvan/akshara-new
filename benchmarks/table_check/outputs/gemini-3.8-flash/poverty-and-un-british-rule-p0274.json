@@ -1,0 +1,322 @@
+{
+  "wire": {
+    "printed_folio": "254",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          116,
+          52,
+          163,
+          67
+        ],
+        "text": "254"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          355,
+          52,
+          649,
+          64
+        ],
+        "text": "<sc>the poverty of india</sc>."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          117,
+          86,
+          893,
+          248
+        ],
+        "text": "[L01] 200,000,000, giving 3s. per head per annum. If proper\n[L02] information could be obtained, I believe this amount would\n[L03] turn out to be nearer £20,000,000 than £30,000,000 for the\n[L04] <i>true</i> trade exports of the people of British India. To be on\n[L05] the safe side, I keep to £30,000,000. It must be re-\n[L06] membered that this item includes all the re-exports of\n[L07] foreign merchandise, which have to be deducted to get at\n[L08] the true exports of domestic produce.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          116,
+          250,
+          893,
+          593
+        ],
+        "text": "[L01] Is this a satisfactory result of a century of management\n[L02] by British administrators? Let us compare this result with\n[L03] the trade exports of other parts of the British Empire. As I\n[L04] have no information about the foreign debt of those parts, for\n[L05] the interest of which they may have to export some of their\n[L06] produce, I make allowance for their <i>whole</i> public debt as so\n[L07] much foreign debt. This, of course is a too large allowance.\n[L08] I take interest at 5 per cent., and deduct the amount from\n[L09] the exports. I am, therefore, evidently under-estimating the\n[L10] exports of the other parts of the British Empire. As the\n[L11] exports of British India include re-exports of foreign mer-\n[L12] chandise, I have taken the exports of all other countries, in a\n[L13] similar way, for a fair comparison. No deduction for any\n[L14] payment of interest on foreign debt is made for the United\n[L15] Kingdom, as it is more a lender than a borrower. I cannot\n[L16] give here the whole calculation, but only the results, and they\n[L17] are these:—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          116,
+          597,
+          891,
+          622
+        ],
+        "text": "Countries. | True trade exports per head (1885). | Countries. | True trade exports per head (1885).",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Countries.",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "True trade exports\nper head (1885).",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "Countries.",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "True trade exports\nper head (1885).",
+            "colspan": 2,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          431,
+          621,
+          890,
+          635
+        ],
+        "text": "s. | d. | s. | d.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "s.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "d.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "s.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "d.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          116,
+          632,
+          891,
+          663
+        ],
+        "text": "The United Kingdom | 149 | 4 | Cape of Good Hope (exclusive of diamonds) | 35 | 5",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "The United Kingdom .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "149",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Cape of Good Hope (exclusive\nof diamonds) . . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "35",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          116,
+          650,
+          891,
+          679
+        ],
+        "text": "Australia (including bullion and specie which it produces) | | | North American Colonies | 70 | 5",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Australia (including bullion",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "North American Colonies .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "70",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          139,
+          666,
+          891,
+          694
+        ],
+        "text": "and specie which it produces) | 271 | 0 | West India Islands | 75 | 4",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "and specie which it pro-\nduces) . . . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "271",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "West India Islands . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "75",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          116,
+          692,
+          891,
+          708
+        ],
+        "text": "Natal | 28 | 8 | British India only | 3 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Natal . . . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "28",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "British India only . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          116,
+          715,
+          892,
+          940
+        ],
+        "text": "[L01] Let us next take some of the foreign countries, and see\n[L02] how wretched British India's trade is when compared with\n[L03] even them. For a few of the foreign countries I can get\n[L04] particulars of their public debt, but not of that portion of it\n[L05] which is foreign debt. I have taken the amount of the <i>whole</i>\n[L06] public debt, and allowed 5 per cent. interest on it, to be\n[L07] deducted from the exports, as if it were all foreign debt. In\n[L08] this way I have under-estimated the true trade exports. These\n[L09] countries I mark with an asterisk; those marked <sup>†</sup> include bul-\n[L10] lion. For these I cannot get separate returns for merchandise\n[L11] only. In the case of the United States the figure is really a great",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9970,
+    "cached_input_tokens": 0,
+    "output_tokens": 2642,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.017385,
+    "latency_ms": 18787,
+    "timestamp": "2026-11-13T08:52:59.732470+00:00",
+    "response_hash": "e4c714683e4c8810579440e89858c1b64dfd895d86374809bdc2391c9830f80e"
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "wire": {
+    "printed_folio": "104",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          112,
+          53,
+          155,
+          70
+        ],
+        "text": "104"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          268,
+          49,
+          738,
+          69
+        ],
+        "text": "FROM AKBAR TO AURANGZEB"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          834,
+          52,
+          895,
+          65
+        ],
+        "text": "CHAP."
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          132,
+          91,
+          874,
+          123
+        ],
+        "text": "<sc>Annual Exports in English Vessels from India to Europe</sc>\n<sc>(in Lakhs of Rupees)</sc>"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          115,
+          130,
+          895,
+          179
+        ],
+        "text": "Period. | From West Coast. | From East Coast and Bengal. | Total.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Period.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "From West Coast.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "From East Coast and Bengal.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Total.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          115,
+          194,
+          895,
+          212
+        ],
+        "text": "About 1620 | 2½ | .. | 2½",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "About 1620",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2½",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "..",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2½",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          115,
+          212,
+          895,
+          227
+        ],
+        "text": "„ 1628 | 6 | .. | 6",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„ 1628",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "..",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          115,
+          227,
+          895,
+          243
+        ],
+        "text": "„ 1640 | 2½–3 | .. | 2½–3",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„ 1640",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2½–3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "..",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2½–3",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          115,
+          243,
+          895,
+          259
+        ],
+        "text": "„ 1643–48 | 3½ | .. | 3½",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„ 1643–48",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3½",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "..",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3½",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          115,
+          259,
+          895,
+          274
+        ],
+        "text": "„ 1649–53 | 2 | 1 | 3",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„ 1649–53",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          115,
+          274,
+          895,
+          290
+        ],
+        "text": "„ 1658–60 | 5 | 3 | 8",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„ 1658–60",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          114,
+          314,
+          904,
+          879
+        ],
+        "text": "[L01] The volume of the Dutch trade cannot be estimated on\n[L02] similar lines, and the most that can be said with certainty is\n[L03] that, at any rate from about 1625 onwards, it was larger than\n[L04] the English. Produce from the East Coast was going to\n[L05] Holland, either direct or by way of Batavia, from about 1615,\n[L06] or for more than thirty years before this branch of trade was\n[L07] actively developed by the English : in Surat the Dutch soon\n[L08] caught up and surpassed the English, who were first in the\n[L09] field ; while their despatches from Vengurla at any rate\n[L10] exceeded the exports carried by Courteen's Association, and\n[L11] in Bengal their predominance is indisputable from the outset.\n[L12] Their commercial supremacy may come as a surprise to readers\n[L13] familiar only with ordinary text-books of Indian history, but\n[L14] it is a commonplace to those who have studied the records of\n[L15] the period ; and while the Dutch reports and journals are\n[L16] marked by frequent sneers at the poverty and inefficiency of\n[L17] their English competitors, the English correspondence is\n[L18] characterised by grudging and envious admiration of the Dutch.\n[L19] It will suffice for the present purpose to give a few illustrations\n[L20] from the latter sources, which obviously carry the greater\n[L21] weight. As early as the year 1622, the principal English\n[L22] factor at Pulicat wrote that “ the Dutch in their glory laugh\n[L23] in their sleeves at our present miseries, and much disparaged\n[L24] the sufficiency [efficiency] of Mr. Duke, which is table talk\n[L25] amongst them, and of our small means at present in Masuli-\n[L26] patam, as also in this place ; which is very true, and not in a\n[L27] tenth part comparable to theirs ; which is much noted among",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11232,
+    "cached_input_tokens": 0,
+    "output_tokens": 2149,
+    "thoughts_tokens": 502,
+    "cost_estimate_usd": 0.0367305,
+    "latency_ms": 14883,
+    "timestamp": "2026-11-13T08:56:01.118559+00:00",
+    "response_hash": "2c21075adbf96b8d7e836e36775c6a44a0c9bf847cb641c73b2595e5768cf9be"
+  }
+}

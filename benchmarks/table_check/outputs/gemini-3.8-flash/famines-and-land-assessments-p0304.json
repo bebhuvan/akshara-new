@@ -1,0 +1,393 @@
+{
+  "wire": {
+    "printed_folio": "280",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          114,
+          48,
+          172,
+          69
+        ],
+        "text": "280"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          393,
+          44,
+          603,
+          73
+        ],
+        "text": "<i>Appendix U</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          113,
+          90,
+          897,
+          321
+        ],
+        "text": "[L01] of Indian expenditure the question of agency is one of\n[L02] paramount importance. According to a Parliamentary\n[L03] return of May, 1892, we have in India in the higher\n[L04] branches of the civil and military departments a total\n[L05] of 2388 officers drawing Rs. 10,000 a year and up-\n[L06] wards, of whom only 60 are natives of India, and even\n[L07] these, with the exception of such as are judges, stop\n[L08] at a comparatively low level. And they are thus\n[L09] divided :—",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          108,
+          345,
+          893,
+          384
+        ],
+        "text": " |  |  | In Thousands of Rupees.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "In Thousands of Rupees.",
+            "colspan": 3,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          108,
+          384,
+          893,
+          447
+        ],
+        "text": " | Natives. | Eurasians. | Europeans. | Total Salaries of Natives. | Total Salaries of Eurasians. | Total Salaries of Europeans.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Natives.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Eurasians.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Europeans.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Total Salaries of Natives.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Total Salaries of Eurasians.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Total Salaries of Europeans.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          108,
+          447,
+          893,
+          482
+        ],
+        "text": "Civil Department. | 55 | 10 | 1,211 | 947 | 151 | 25,274",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Civil Department.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "55",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,211",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "947",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "151",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "25,274",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          108,
+          482,
+          893,
+          517
+        ],
+        "text": "Military . . . . | 1 | 1 | 854 | 12 | 11 | 13,268",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Military . . . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "854",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13,268",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          108,
+          517,
+          893,
+          552
+        ],
+        "text": "Public Works . . | 3 | 4 | 239 | 33 | 45 | 3,415",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Public Works . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "239",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "33",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "45",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,415",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          108,
+          552,
+          893,
+          603
+        ],
+        "text": "Incorporated Local Funds . . . | 1 | — | 9 | 10 | — | 113",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Incorporated Local Funds . . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "113",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          108,
+          603,
+          893,
+          646
+        ],
+        "text": "Total . . . | 60 | 15 | 2,313 | 1,002 | 207 | 42,070",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "Total . . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "60",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "15",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,313",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,002",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "207",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "42,070",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          116,
+          663,
+          899,
+          924
+        ],
+        "text": "[L01] In addition to these the railway companies employ 105\n[L02] officers, drawing Rs. 10,000 a year and more. They\n[L03] are all Europeans, and their total salaries come to\n[L04] 16 lakhs 28 thousand rupees. If we come down to\n[L05] officers drawing between Rs. 5000 and Rs. 10,000 a\n[L06] year, we find that we have 421 natives in the civil\n[L07] department, as against 1207 Europeans and 96 Eura-\n[L08] sians. In the military department there are 25 natives,\n[L09] as against 1699 Europeans and 22 Eurasians. In the\n[L10] public works department there are 85 natives as against",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9947,
+    "cached_input_tokens": 0,
+    "output_tokens": 2783,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0178965,
+    "latency_ms": 16751,
+    "timestamp": "2026-11-13T08:54:11.802768+00:00",
+    "response_hash": "dcf78c72083323629873e22db4bf196b6460d4cbbbde6d2076d2fdfdfd582cc3"
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "wire": {
+    "printed_folio": "31",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          316,
+          52,
+          622,
+          69
+        ],
+        "text": "<sc>the poverty of india</sc>."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          830,
+          53,
+          858,
+          70
+        ],
+        "text": "31"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          64,
+          88,
+          861,
+          169
+        ],
+        "text": "[L01] The total adults, that is, above 12 years, are 65·5 per cent.,\n[L02] and infants or children under 12 years, 34·5 per cent., which\n[L03] gives the proportion of two adults to each child, or one child\n[L04] to every three persons."
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          150,
+          180,
+          778,
+          198
+        ],
+        "text": "<sc>Production Compared with Cost of Living</sc>.",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          65,
+          203,
+          862,
+          484
+        ],
+        "text": "[L01] From taking the cost of adults per head to be <i>a</i>, and cost\n[L02] of the mass per head to be <i>x</i>, and supposing that, out of\n[L03] 34 per cent. of children under 12, only 17 per cent. cost any-\n[L04] thing, say one-half of the adult (though the Bengal provision\n[L05] is half for children from two to ten years), while the other\n[L06] 17 cost nothing at all, the problem will be—\n[L07] 66<i>a</i> + 17 <sup><i>a</i></sup>/<sub>2</sub> + 17 × 0 = 100<i>x</i>\n[L08] <i>x</i> = <sup>74½<i>a</i></sup>/<sub>100</sub>, or say <sup>75<i>a</i></sup>/<sub>100</sub> or ¾<i>a</i>;\n[L09] <i>i.e.</i>, the cost outside jail, or for the whole mass per head, will\n[L10] be about three-fourths of inside the jail, allowing the jail for\n[L11] adults only. Thus, taking the cost of three persons in the\n[L12] jail, or of three adults to four persons outside, or of the\n[L13] mass, it comes to this :—"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          71,
+          489,
+          865,
+          565
+        ],
+        "text": "Production per Head. | Three-fourths of Jail Cost of Living, or Cost per head outside Jail.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Production per Head.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Three-fourths of Jail\nCost of Living,\nor Cost per head\noutside Jail.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          71,
+          569,
+          865,
+          590
+        ],
+        "text": "Central Provinces | Rs. 21¾ or say Rs. 22 | Rs. 23",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Central Provinces",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Rs. 21¾ or say Rs. 22",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Rs. 23",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          71,
+          588,
+          865,
+          604
+        ],
+        "text": "Punjab | „ 24¾ „ „ 25 | „ 20",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Punjab",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 24¾ „ „ 25",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 20",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          71,
+          603,
+          865,
+          617
+        ],
+        "text": "North-West Provinces | „ 17¾ „ „ 18 | „ 16",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "North-West Provinces",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 17¾ „ „ 18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 16",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          71,
+          617,
+          865,
+          631
+        ],
+        "text": "Madras | „ 17¾ „ „ 18 | „ 41",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Madras",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 17¾ „ „ 18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 41",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          71,
+          631,
+          865,
+          649
+        ],
+        "text": "Bengal | „ 18¾ „ „ 19 | „ 23-12",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Bengal",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 18¾ „ „ 19",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 23-12",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          71,
+          648,
+          865,
+          666
+        ],
+        "text": "Bombay | „ 39¾ „ „ 40 | „ 35",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Bombay",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 39¾ „ „ 40",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 35",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          71,
+          663,
+          865,
+          686
+        ],
+        "text": "Oudh | „ 17¾ „ „ 18 | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Oudh",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 17¾ „ „ 18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          72,
+          707,
+          868,
+          911
+        ],
+        "text": "[L01] It will be seen, from a comparison of the above figures,\n[L02] that, even for such food and clothing as a criminal obtains,\n[L03] there is hardly enough of production even in a good season,\n[L04] leaving alone all little luxuries, all social and religious wants,\n[L05] all expenses of occasions of joy and sorrow, and any provision\n[L06] for bad season. It must, moreover, be borne in mind that\n[L07] every poor labourer does not get the full share of the average\n[L08] production. The high and middle classes get a much larger\n[L09] share, the poor classes much less, while the lowest cost of\n[L10] living is generally above the average share."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          77,
+          914,
+          867,
+          951
+        ],
+        "text": "[L01] Such appears to be the condition of the masses of India.\n[L02] They do not get enough to provide the bare necessaries of life."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10005,
+    "cached_input_tokens": 0,
+    "output_tokens": 2500,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01687875,
+    "latency_ms": 16442,
+    "timestamp": "2026-11-13T08:52:37.097890+00:00",
+    "response_hash": "63279b6b959ec27fd0db26fb11f55cf93bfa1b483976c0c97db35ab2e692cb4d"
+  }
+}

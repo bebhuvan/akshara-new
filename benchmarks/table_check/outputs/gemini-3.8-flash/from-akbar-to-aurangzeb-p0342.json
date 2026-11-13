@@ -1,0 +1,424 @@
+{
+  "wire": {
+    "printed_folio": "320",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          156,
+          56,
+          199,
+          73
+        ],
+        "text": "320"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          312,
+          56,
+          781,
+          74
+        ],
+        "text": "FROM AKBAR TO AURANGZEB"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          93,
+          939,
+          144
+        ],
+        "text": "Goods. | Quantities. | Value in\nGuilders.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Goods.",
+            "rowspan": 1
+          },
+          {
+            "text": "Quantities.",
+            "rowspan": 1
+          },
+          {
+            "text": "Value in\nGuilders.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          144,
+          939,
+          172
+        ],
+        "text": "Pepper | About 156,000 lb. avoird. | 36,457",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Pepper",
+            "rowspan": 1
+          },
+          {
+            "text": "About 156,000 lb. avoird.",
+            "rowspan": 1
+          },
+          {
+            "text": "36,457",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          172,
+          939,
+          190
+        ],
+        "text": "Saltpetre | „ 47,500 „ „ | 2,964",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Saltpetre",
+            "rowspan": 1
+          },
+          {
+            "text": "„ 47,500 „ „",
+            "rowspan": 1
+          },
+          {
+            "text": "2,964",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          190,
+          939,
+          204
+        ],
+        "text": "„ refined | „ 8,700 „ „ | 1,170",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„ refined",
+            "rowspan": 1
+          },
+          {
+            "text": "„ 8,700 „ „",
+            "rowspan": 1
+          },
+          {
+            "text": "1,170",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          204,
+          939,
+          218
+        ],
+        "text": "Diamonds | .. | 1,326",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Diamonds",
+            "rowspan": 1
+          },
+          {
+            "text": "..",
+            "rowspan": 1
+          },
+          {
+            "text": "1,326",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          218,
+          939,
+          233
+        ],
+        "text": "Borax | „ 650 lb. avoird. | 175",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Borax",
+            "rowspan": 1
+          },
+          {
+            "text": "„ 650 lb. avoird.",
+            "rowspan": 1
+          },
+          {
+            "text": "175",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          233,
+          939,
+          248
+        ],
+        "text": "Yarn | „ 5,400 „ „ | 2,390",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Yarn",
+            "rowspan": 1
+          },
+          {
+            "text": "„ 5,400 „ „",
+            "rowspan": 1
+          },
+          {
+            "text": "2,390",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          248,
+          939,
+          263
+        ],
+        "text": "Guinea cloth | 65,000 yards | 11,918",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Guinea cloth",
+            "rowspan": 1
+          },
+          {
+            "text": "65,000 yards",
+            "rowspan": 1
+          },
+          {
+            "text": "11,918",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          263,
+          939,
+          278
+        ],
+        "text": "Moorees | 900 pieces (length not given) | 3,154",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Moorees",
+            "rowspan": 1
+          },
+          {
+            "text": "900 pieces (length not given)",
+            "rowspan": 1
+          },
+          {
+            "text": "3,154",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          278,
+          939,
+          294
+        ],
+        "text": "Betilles | 100 „ =1200 yards | 1,200",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Betilles",
+            "rowspan": 1
+          },
+          {
+            "text": "100 „ =1200 yards",
+            "rowspan": 1
+          },
+          {
+            "text": "1,200",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          305,
+          939,
+          321
+        ],
+        "text": "| | 60,754",
+        "table_role": "subtotal",
+        "cells": [
+          {
+            "text": "",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "60,754",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          321,
+          939,
+          349
+        ],
+        "text": "Miscell. charges, and some small errors | 2,000",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Miscell. charges, and some small errors",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "2,000",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          158,
+          349,
+          939,
+          384
+        ],
+        "text": "Value of cargo | 62,754",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "Value of cargo",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "62,754",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          156,
+          401,
+          941,
+          492
+        ],
+        "text": "[L01] The pepper was “dear enough,” and this branch of trade did not\n[L02] become important. Of the cotton goods, I take the moorees\n[L03] (superior calico) to be a trial consignment, but no particulars are\n[L04] given. The betilles (muslins from the Deccan) were expensive,\n[L05] costing a guilder per yard."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          156,
+          511,
+          941,
+          547
+        ],
+        "text": "[L01] 5. Invoice of the <i>Dordrecht</i>, from Masulipatam, probably\n[L02] September 1622. (<i>Kol. Arch., portef.</i> X.)"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          156,
+          546,
+          942,
+          692
+        ],
+        "text": "[L01] This invoice is not dated, but there are indications that it\n[L02] relates to the voyage mentioned in <i>English Factories</i>, ii. 147.\n[L03] The bulk of the cargo consisted of Malabar pepper (200,000 lb.),\n[L04] saltpetre (180,000 lb.), indigo (60,000 lb.), and yarn (55,000 lb.),\n[L05] together with a re-export of 35,000 lb. of pepper from Achin.\n[L06] The cotton goods comprised about 325,000 yards of Guinea cloth,\n[L07] 2720 pieces (about 22,000 yards) of percalles, and 600 pieces of\n[L08] other sorts."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          156,
+          711,
+          940,
+          747
+        ],
+        "text": "[L01] 6. Invoice of the <i>Schoonhoven</i>, from Masulipatam, October\n[L02] 1624. (<i>Kol. Arch., portef.</i> DD<sup>i</sup>.)"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          156,
+          747,
+          942,
+          856
+        ],
+        "text": "[L01] The invoice is dated August 1624, but a supplement was\n[L02] added in October. This vessel carried no pepper, but there were\n[L03] ordinary quantities of indigo, yarn, and saltpetre. The cotton\n[L04] goods consisted of about 100,000 yards of Guinea cloth, nearly\n[L05] 30,000 yards of moorees, about 3000 yards of percalles, and the\n[L06] same quantity of salempores (an ordinary calico)."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          187,
+          876,
+          944,
+          894
+        ],
+        "text": "[L01] Invoices are also available of the direct shipments from Surat"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9983,
+    "cached_input_tokens": 0,
+    "output_tokens": 3024,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01882725,
+    "latency_ms": 21028,
+    "timestamp": "2026-11-13T08:53:45.448501+00:00",
+    "response_hash": "2eb19401b79ce115d0f603558d4239c733a7bb2d4f4f0052477980ae1dc2b15a"
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "wire": {
+    "printed_folio": "15",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          318,
+          35,
+          626,
+          49
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          845,
+          34,
+          871,
+          48
+        ],
+        "text": "15"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          70,
+          70,
+          871,
+          129
+        ],
+        "text": "[L01] found much under, than above, my estimate. It is very\n[L02] desirable, however, to get a correct result, and the Statistical\n[L03] Committee or Agricultural Department should give it.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          419,
+          149,
+          532,
+          163
+        ],
+        "text": "<sc>Madras.</sc>",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          71,
+          172,
+          874,
+          334
+        ],
+        "text": "[L01] I take the administration report of 1868-9 as I have not\n[L02] been able to get an opportunity of studying that of 1867-8.\n[L03] Besides, as prices have not much altered, the later report is\n[L04] the better. I am obliged to ascertain the produce per acre\n[L05] from other sources : the report does not give the information.\n[L06] I take paddy to represent the produce of wet, and cumboo\n[L07] for dry land, as they form the bulk of the produce of the\n[L08] country.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          75,
+          338,
+          877,
+          541
+        ],
+        "text": "[L01] Mr. H. Newill, the Director of Settlements for South\n[L02] Arcot, in his letter of 27th August, 1859 (Selections of the\n[L03] Madras Government, No. 14, of 1869, Appendix Y, from\n[L04] page 142), gives an elaborate table of produce per acre of the\n[L05] principal grains, as ascertained by a large number of experi-\n[L06] ments and general enquiry; and the result of his investiga-\n[L07] tions gives, for the different classes of soils, the following\n[L08] produce, from which 5 per cent. is to be deducted for\n[L09] numerous ridges for regulating irrigation channels, exterior\n[L10] boundaries, etc. :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          81,
+          553,
+          881,
+          571
+        ],
+        "text": "<i>Produce of Wet Land per acre for \"Good Crop\" first grade Land—</i>"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          574,
+          880,
+          621
+        ],
+        "text": "Description of Soils. | Value assigned for Good Crops per Acre H. C. (Bazar Huris Cullum). | Description of Soils. | Value assigned for Good Crops per Acre H. C. (Bazar Huris Cullum).",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Description of\nSoils.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Value assigned for\nGood Crops per Acre\nH. C. (Bazar Huris\nCullum).",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Description of\nSoils.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Value assigned for\nGood Crops per Acre\nH. C. (Bazar Huris\nCullum).",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          626,
+          807,
+          640
+        ],
+        "text": "1 | 45 | 10 | 30",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "45",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "30",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          641,
+          807,
+          655
+        ],
+        "text": "2 | 40 | 11 | 25",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "40",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "25",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          656,
+          807,
+          670
+        ],
+        "text": "3 | 35 | 12 | 20",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "35",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          672,
+          807,
+          686
+        ],
+        "text": "4 | 30 | 13 | 18",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "30",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          687,
+          807,
+          716
+        ],
+        "text": "5\n6 | 28\n40 | 14 }\n15 } | 15",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "5\n6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "28\n40",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14 }\n15 }",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "15",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          717,
+          809,
+          730
+        ],
+        "text": "7 | 35 | — | —",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "7",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "35",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          732,
+          808,
+          747
+        ],
+        "text": "8 | 30 | Average . . . | 30",
+        "table_role": "subtotal",
+        "cells": [
+          {
+            "text": "8",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "30",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Average",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "30",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          748,
+          808,
+          762
+        ],
+        "text": "9 | 28 | | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "28",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          84,
+          772,
+          882,
+          932
+        ],
+        "text": "[L01] Deducting 5 per cent. for ridges, etc., 30—1½ = 28½ H. C.\n[L02] For second grade land, deduct 15 per cent., which will\n[L03] give 24¼ H. C. For third grade deduct 20 per cent., which\n[L04] will give 22·8 H. C. For bad seasons Mr. Newill deducts\n[L05] 10 per cent. more, which I do not; so that the produce\n[L06] calculated by me is for \"good crop,\" or in \"good season,\" as\n[L07] in all other cases. Taking second grade as the bulk of the\n[L08] land, I take 24¼ H. C. as the average of all wet land.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10005,
+    "cached_input_tokens": 0,
+    "output_tokens": 3046,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01892625,
+    "latency_ms": 20283,
+    "timestamp": "2026-11-13T08:52:40.935366+00:00",
+    "response_hash": "2715d17249cfb57df3ae808b4ed064abb3aa4faf7fa4e70afde4b3310c45b135"
+  }
+}

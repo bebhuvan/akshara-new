@@ -1,0 +1,1096 @@
+{
+  "wire": {
+    "printed_folio": "483",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          336,
+          67,
+          632,
+          79
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          832,
+          65,
+          874,
+          81
+        ],
+        "text": "483"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          100,
+          875,
+          179
+        ],
+        "text": "[L01] summoned as being persons whose opinions were of special\n[L02] value. Here it may be well to set out the names of the\n[L03] Europeans who gave evidence in favour. They are as\n[L04] follows:—",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          190,
+          456,
+          208
+        ],
+        "text": "Hon. H. J. Reynolds, C.S.I."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          209,
+          427,
+          224
+        ],
+        "text": "Sir A. W. Croft, K.C.I.E."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          226,
+          340,
+          243
+        ],
+        "text": "H. Beveridge, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          244,
+          365,
+          261
+        ],
+        "text": "C. H. Tawney, M.A."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          262,
+          365,
+          278
+        ],
+        "text": "H. J. S. Cotton, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          279,
+          329,
+          295
+        ],
+        "text": "C. B. Garret, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          297,
+          329,
+          312
+        ],
+        "text": "H. M. Kisch, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          315,
+          330,
+          330
+        ],
+        "text": "A. O. Hume, C.B."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          333,
+          238,
+          350
+        ],
+        "text": "F. J. Rowe"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          351,
+          208,
+          368
+        ],
+        "text": "J. Kemp"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          369,
+          332,
+          383
+        ],
+        "text": "Hon. P. O'Sullivan"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          386,
+          360,
+          403
+        ],
+        "text": "J. H. Garstin, C.S.I."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          404,
+          334,
+          421
+        ],
+        "text": "H. E. Stokes, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          422,
+          307,
+          438
+        ],
+        "text": "E. Gibson, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          439,
+          286,
+          456
+        ],
+        "text": "J. H. H. Ellis"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          457,
+          281,
+          474
+        ],
+        "text": "J. R. Upshon"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          475,
+          315,
+          490
+        ],
+        "text": "Col. T. G. Clarke"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          493,
+          342,
+          509
+        ],
+        "text": "H. G. Turner, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          511,
+          297,
+          526
+        ],
+        "text": "Hon. F. Brandt"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          529,
+          252,
+          543
+        ],
+        "text": "G. Maddox"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          546,
+          303,
+          561
+        ],
+        "text": "W. Wordsworth"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          95,
+          564,
+          280,
+          579
+        ],
+        "text": "G. W. Forrest"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          191,
+          632,
+          208
+        ],
+        "text": "G. Geary"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          208,
+          753,
+          224
+        ],
+        "text": "Hon. Justice West"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          226,
+          738,
+          243
+        ],
+        "text": "J. Monteath, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          244,
+          856,
+          260
+        ],
+        "text": "Sir W. Wedderburn, Bart."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          262,
+          629,
+          279
+        ],
+        "text": "J. Clarke"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          279,
+          813,
+          296
+        ],
+        "text": "A. Cotterell Tupp, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          297,
+          690,
+          312
+        ],
+        "text": "W. C. Nibbet"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          315,
+          752,
+          331
+        ],
+        "text": "F. C. Lewis, M.A."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          333,
+          686,
+          350
+        ],
+        "text": "Col. Holroyd"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          351,
+          757,
+          368
+        ],
+        "text": "Carr Stephen, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          368,
+          704,
+          385
+        ],
+        "text": "J. Sime, M.A."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          386,
+          709,
+          403
+        ],
+        "text": "G. Lewis, B.A."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          404,
+          783,
+          421
+        ],
+        "text": "W. Coldstream, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          422,
+          767,
+          437
+        ],
+        "text": "C. S. Arthur Wixon"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          439,
+          789,
+          456
+        ],
+        "text": "J. P. Goodridge, C.S."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          457,
+          682,
+          472
+        ],
+        "text": "F. W. Dillon"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          475,
+          659,
+          490
+        ],
+        "text": "A. Ewbank"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          493,
+          626,
+          510
+        ],
+        "text": "F. Wyer"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          511,
+          688,
+          526
+        ],
+        "text": "W. M. Elliott"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          513,
+          528,
+          864,
+          561
+        ],
+        "text": "Rev. D. Mackenzie, M.A.,\nD.D."
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          155,
+          594,
+          815,
+          608
+        ],
+        "text": "<sc>Record of Evidence according to Nationality.</sc>"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          93,
+          623,
+          874,
+          725
+        ],
+        "text": "PRESIDENCY OR PROVINCE. | EUROPEANS | HINDUS. | PARSEES. | MAHOMEDANS. | POPULATION.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "PRESIDENCY\nOR\nPROVINCE.",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "EUROPEANS",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "HINDUS.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "PARSEES.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "MAHOMEDANS.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "POPULATION.",
+            "colspan": 2,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          319,
+          725,
+          874,
+          761
+        ],
+        "text": "For | Ag. | For | Ag. | For | Ag. | For | Ag. | Hindus. | Mahome-dans.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "For",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Ag.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "For",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Ag.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "For",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Ag.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "For",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Ag.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Hindus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mahome-\ndans.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          93,
+          764,
+          874,
+          780
+        ],
+        "text": "1. Bengal | 14 | 26 | 118 | 5 | 1 | — | 10 | 4 | 45,452,806 | 22,704,724",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1. Bengal",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "26",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "118",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "45,452,806",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "22,704,724",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          93,
+          780,
+          874,
+          794
+        ],
+        "text": "2. Madras | 9 | 11 | 54 | 5 | — | — | — | 9 | 28,497,666 | 1,933,571",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "2. Madras",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "54",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "28,497,666",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,933,571",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          93,
+          794,
+          874,
+          809
+        ],
+        "text": "3. Bombay | 11 | 23 | 27 | 6 | 20 | 3 | 6 | 6 | 17,834,985 | 3,774,360",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "3. Bombay",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "23",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "27",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "17,834,985",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,774,360",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          93,
+          809,
+          874,
+          838
+        ],
+        "text": "4. N.-W. Provinces and Oudh | 6 | 11 | 21 | 6 | — | 1 | 4 | 11 | 38,555,121 | 6,162,900",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "4. N.-W. Provinces\nand Oudh",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "21",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "38,555,121",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6,162,900",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          93,
+          838,
+          874,
+          853
+        ],
+        "text": "5. Punjab | 6 | 15 | 23 | 2 | — | — | 7 | 9 | 9,252,295 | 11,662,434",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "5. Punjab",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "15",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "23",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9,252,295",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11,662,434",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          93,
+          853,
+          874,
+          868
+        ],
+        "text": "6. Central Provs. | 3 | 4 | 21 | 2 | — | — | — | 4 | 8,703,110 | 285,687",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "6. Central Provs.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "21",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8,703,110",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "285,687",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          93,
+          878,
+          874,
+          898
+        ],
+        "text": "Totals | 49 | 90 | 264 | 26 | 21 | 4 | 27 | 43 | 148,295,983 | 46,523,676",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "Totals",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "49",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "90",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "264",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "26",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "21",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "27",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "43",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "148,295,983",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "46,523,676",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          93,
+          922,
+          871,
+          959
+        ],
+        "text": "[L01] The record of evidence according to Nationality shows that\n[L02] Europeans and Mahomedans are in a majority, adverse, the",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          761,
+          967,
+          813,
+          978
+        ],
+        "text": "I I 2"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11219,
+    "cached_input_tokens": 0,
+    "output_tokens": 6891,
+    "thoughts_tokens": 1342,
+    "cost_estimate_usd": 0.078576,
+    "latency_ms": 32592,
+    "timestamp": "2026-11-13T08:56:11.933114+00:00",
+    "response_hash": "22a4eb4b23ce3809d34344fcc7d45a5b9ab69ef530b7446cfd6aaa097b28f146"
+  }
+}

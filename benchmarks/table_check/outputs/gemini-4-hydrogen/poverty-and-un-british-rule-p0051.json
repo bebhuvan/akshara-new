@@ -1,0 +1,350 @@
+{
+  "wire": {
+    "printed_folio": "31",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          324,
+          54,
+          616,
+          68
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          830,
+          54,
+          858,
+          70
+        ],
+        "text": "31"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          65,
+          92,
+          856,
+          171
+        ],
+        "text": "[L01] The total adults, that is, above 12 years, are 65·5 per cent.,\n[L02] and infants or children under 12 years, 34·5 per cent., which\n[L03] gives the proportion of two adults to each child, or one child\n[L04] to every three persons.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          151,
+          180,
+          775,
+          198
+        ],
+        "text": "<sc>Production Compared with Cost of Living.</sc>",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          66,
+          204,
+          860,
+          325
+        ],
+        "text": "[L01] From taking the cost of adults per head to be <i>a</i>, and cost\n[L02] of the mass per head to be <i>x</i>, and supposing that, out of\n[L03] 34 per cent. of children under 12, only 17 per cent. cost any-\n[L04] thing, say one-half of the adult (though the Bengal provision\n[L05] is half for children from two to ten years), while the other\n[L06] 17 cost nothing at all, the problem will be—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          268,
+          331,
+          656,
+          376
+        ],
+        "text": "[L01] 66<i>a</i> + 17 <sup><i>a</i></sup>/<sub>2</sub> + 17 × 0 = 100<i>x</i>\n[L02] <i>x</i> = <sup>74½<i>a</i></sup>/<sub>100</sub>, or say <sup>75<i>a</i></sup>/<sub>100</sub> or <sup>3</sup>/<sub>4</sub><i>a</i>;",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          68,
+          381,
+          861,
+          483
+        ],
+        "text": "[L01] <i>i.e.</i>, the cost outside jail, or for the whole mass per head, will\n[L02] be about three-fourths of inside the jail, allowing the jail for\n[L03] adults only. Thus, taking the cost of three persons in the\n[L04] jail, or of three adults to four persons outside, or of the\n[L05] mass, it comes to this :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          72,
+          495,
+          862,
+          560
+        ],
+        "text": "Production per Head. | Three-fourths of Jail Cost of Living, or Cost per head outside Jail.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Production per Head.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "Three-fourths of Jail\nCost of Living,\nor Cost per head\noutside Jail.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          72,
+          571,
+          862,
+          588
+        ],
+        "text": "Central Provinces | Rs. 21¾ or say Rs. 22 | Rs. 23",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Central Provinces",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Rs. 21¾ or say Rs. 22",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Rs. 23",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          72,
+          589,
+          862,
+          604
+        ],
+        "text": "Punjab | „ 24¾ „ „ 25 | „ 20",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Punjab",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 24¾ „ „ 25",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 20",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          72,
+          604,
+          862,
+          619
+        ],
+        "text": "North-West Provinces | „ 17¾ „ „ 18 | „ 16",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "North-West Provinces",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 17¾ „ „ 18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 16",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          72,
+          619,
+          862,
+          634
+        ],
+        "text": "Madras | „ 17¾ „ „ 18 | „ 41",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Madras",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 17¾ „ „ 18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 41",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          72,
+          634,
+          862,
+          650
+        ],
+        "text": "Bengal | „ 18¾ „ „ 19 | „ 23-12",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Bengal",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 18¾ „ „ 19",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 23-12",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          72,
+          650,
+          862,
+          666
+        ],
+        "text": "Bombay | „ 39¾ „ „ 40 | „ 35",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Bombay",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 39¾ „ „ 40",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 35",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          72,
+          666,
+          862,
+          682
+        ],
+        "text": "Oudh | „ 17¾ „ „ 18 | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Oudh",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„ 17¾ „ „ 18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          71,
+          709,
+          868,
+          909
+        ],
+        "text": "[L01] It will be seen, from a comparison of the above figures,\n[L02] that, even for such food and clothing as a criminal obtains,\n[L03] there is hardly enough of production even in a good season,\n[L04] leaving alone all little luxuries, all social and religious wants,\n[L05] all expenses of occasions of joy and sorrow, and any provision\n[L06] for bad season. It must, moreover, be borne in mind that\n[L07] every poor labourer does not get the full share of the average\n[L08] production. The high and middle classes get a much larger\n[L09] share, the poor classes much less, while the lowest cost of\n[L10] living is generally above the average share.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          75,
+          911,
+          868,
+          951
+        ],
+        "text": "[L01] Such appears to be the condition of the masses of India.\n[L02] They do not get enough to provide the bare necessaries of life.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11254,
+    "cached_input_tokens": 0,
+    "output_tokens": 2754,
+    "thoughts_tokens": 1257,
+    "cost_estimate_usd": 0.0469635,
+    "latency_ms": 17541,
+    "timestamp": "2026-11-13T08:55:19.453857+00:00",
+    "response_hash": "f7fb7bd385b4be5cf96839942b42ee989864ff2d88f276b9982c1d9d7c1c8879"
+  }
+}

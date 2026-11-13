@@ -1,0 +1,1574 @@
+{
+  "wire": {
+    "printed_folio": "149",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          326,
+          46,
+          640,
+          60
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          844,
+          43,
+          891,
+          58
+        ],
+        "text": "149"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          449,
+          120,
+          524,
+          134
+        ],
+        "text": "<sc>Rice</sc>.",
+        "heading_level": 2
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          148,
+          892,
+          187
+        ],
+        "text": "Districts. | Acres. | Per Acre. | Total Quantity. | Price per\nRe. 1. | Total Value.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Districts.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Acres.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Per Acre.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Total Quantity.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Price per\nRe. 1.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Total Value.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          189,
+          892,
+          211
+        ],
+        "text": "| | lbs. | lbs. | lbs. | Rs.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "lbs.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "lbs.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "lbs.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Rs.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          211,
+          895,
+          226
+        ],
+        "text": "1 Delhi | 27,900 | 920 | 25,668,000 | 13·71 | 18,72,210",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1 Delhi",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "27,900",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "920",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "25,668,000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13·71",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18,72,210",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          226,
+          895,
+          241
+        ],
+        "text": "2 Gurgaon | 1,591 | 720 | 1,145,520 | 19·2 | 59,662",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "2 Gurgaon",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,591",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "720",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,145,520",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "19·2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "59,662",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          241,
+          895,
+          255
+        ],
+        "text": "3 Karnál | 53,113 | 1,152 | 61,186,176 | 21·94 | 27,88,795",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "3 Karnál",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "53,113",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,152",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "61,186,176",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "21·94",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "27,88,795",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          255,
+          895,
+          269
+        ],
+        "text": "4 Hissar | 10,506 | 745 | 7,826,970 | 23·31 | 3,35,777",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "4 Hissar",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10,506",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "745",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7,826,970",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "23·31",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,35,777",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          269,
+          895,
+          283
+        ],
+        "text": "5 Rohtak | 5,326 | 670 | 3,568,420 | 25·37 | 1,40,655",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "5 Rohtak",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5,326",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "670",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,568,420",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "25·37",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,40,655",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          283,
+          895,
+          298
+        ],
+        "text": "6 Sirsa | 8,285 | 869 | 7,199,665 | 21·94 | 3,28,152",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "6 Sirsa",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8,285",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "869",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7,199,665",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "21·94",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,28,152",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          298,
+          895,
+          313
+        ],
+        "text": "7 Umballa | 117,941 | 880 | 103,788,080 | 19·88 | 52,20,728",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "7 Umballa",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "117,941",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "880",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "103,788,080",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "19·88",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "52,20,728",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          313,
+          895,
+          327
+        ],
+        "text": "8 Ludhiána | 3,963 | 1,096 | 4,343,448 | 16·45 | 2,64,039",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "8 Ludhiána",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,963",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,096",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4,343,448",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "16·45",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,64,039",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          327,
+          895,
+          342
+        ],
+        "text": "9 Simla | 1,875 | 620 | 1,162,500 | 18·51 | 62,804",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "9 Simla",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,875",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "620",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,162,500",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18·51",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "62,804",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          342,
+          895,
+          356
+        ],
+        "text": "10 Jullundar | 9,192 | 1,085 | 9,973,320 | 16·45 | 6,06,281",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "10 Jullundar",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9,192",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,085",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9,973,320",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "16·45",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6,06,281",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          356,
+          895,
+          371
+        ],
+        "text": "11 Hoshiarpur | 28,835 | 752 | 21,683,920 | 17·82 | 12,16,830",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "11 Hoshiarpur",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "28,835",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "752",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "21,683,920",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "17·82",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12,16,830",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          371,
+          895,
+          385
+        ],
+        "text": "12 Kángra | 147,766 | 415 | 61,322,890 | 29·48 | 20,80,152",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "12 Kángra",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "147,766",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "415",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "61,322,890",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "29·48",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20,80,152",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          385,
+          895,
+          400
+        ],
+        "text": "13 Amritsar | 20,128 | 974 | 19,604,672 | 18·51 | 10,59,139",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "13 Amritsar",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20,128",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "974",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "19,604,672",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18·51",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10,59,139",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          400,
+          895,
+          414
+        ],
+        "text": "14 Gurdáspur | 81,583 | 755 | 61,595,165 | 15·77 | 39,05,844",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "14 Gurdáspur",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "81,583",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "755",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "61,595,165",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "15·77",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "39,05,844",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          414,
+          895,
+          429
+        ],
+        "text": "15 Siálkot | 74,100 | 1,029 | 76,248,900 | 30·85 | 24,71,601",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "15 Siálkot",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "74,100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,029",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "76,248,900",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "30·85",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "24,71,601",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          429,
+          895,
+          443
+        ],
+        "text": "16 Lahore | 22,415 | 861 | 19,299,315 | 30·17 | 6,39,685",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "16 Lahore",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "22,415",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "861",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "19,299,315",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "30·17",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6,39,685",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          443,
+          895,
+          458
+        ],
+        "text": "17 Gujránwála | 9,925 | 759 | 7,533,075 | 19·88 | 3,78,927",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "17 Gujránwála",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9,925",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "759",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7,533,075",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "19·88",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,78,927",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          458,
+          895,
+          473
+        ],
+        "text": "18 Firozepore | 6,543 | 795 | 5,201,685 | 20·91 | 2,48,765",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "18 Firozepore",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6,543",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "795",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5,201,685",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20·91",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,48,765",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          473,
+          895,
+          487
+        ],
+        "text": "19 Ráwalpindi | 1,093 | 970 | 1,060,210 | 12·34 | 85,916",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "19 Ráwalpindi",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,093",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "970",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,060,210",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12·34",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "85,916",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          487,
+          895,
+          502
+        ],
+        "text": "20 Jhelum | 233 | 943 | 219,719 | 11·65 | 18,860",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "20 Jhelum",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "233",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "943",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "219,719",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11·65",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18,860",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          502,
+          895,
+          517
+        ],
+        "text": "21 Gujrát | 6,969 | 586 | 4,083,834 | 17·82 | 2,29,171",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "21 Gujrát",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6,969",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "586",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4,083,834",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "17·82",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,29,171",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          517,
+          895,
+          532
+        ],
+        "text": "22 Shahpur | 990 | 790 | 782,100 | 22·63 | 34,560",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "22 Shahpur",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "990",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "790",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "782,100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "22·63",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "34,560",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          532,
+          895,
+          546
+        ],
+        "text": "23 Mooltan | 9,800 | 750 | 7,350,000 | 13·71 | 5,36,105",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "23 Mooltan",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9,800",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "750",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7,350,000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13·71",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5,36,105",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          546,
+          895,
+          560
+        ],
+        "text": "24 Jhang | 127 | 281 | 35,687 | 13·71 | 2,603",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "24 Jhang",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "127",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "281",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "35,687",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13·71",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,603",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          560,
+          895,
+          575
+        ],
+        "text": "25 Montgomery | 7,870 | 1,145 | 9,011,150 | 13·71 | 6,57,268",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "25 Montgomery",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7,870",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,145",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9,011,150",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13·71",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6,57,268",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          575,
+          895,
+          589
+        ],
+        "text": "26 Mazaffargarh | 10,178 | 852 | 8,671,656 | 16·45 | 5,27,152",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "26 Mazaffargarh",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10,178",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "852",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8,671,656",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "16·45",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5,27,152",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          589,
+          895,
+          604
+        ],
+        "text": "27 D. I. Khan | 1,366 | 196 | 267,736 | 12·85 | 20,835",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "27 D. I. Khan",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,366",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "196",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "267,736",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12·85",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20,835",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          604,
+          895,
+          618
+        ],
+        "text": "28 D. G. Khan | 14,001 | 513 | 7,182,513 | 18· | 3,99,028",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "28 D. G. Khan",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14,001",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "513",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7,182,513",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18·",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,99,028",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          618,
+          895,
+          633
+        ],
+        "text": "29 Bannu | 125 | 880 | 110,000 | 12·85 | 8,560",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "29 Bannu",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "125",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "880",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "110,000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12·85",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8,560",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          633,
+          895,
+          648
+        ],
+        "text": "30 Pesháwar | 10,325 | 894 | 9,230,550 | 13·45 | 6,86,286",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "30 Pesháwar",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10,325",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "894",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9,230,550",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13·45",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6,86,286",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          648,
+          895,
+          663
+        ],
+        "text": "31 Hazára | 12,274 | 1,152 | 14,139,648 | 28·8 | 4,90,960",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "31 Hazára",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12,274",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,152",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14,139,648",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "28·8",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4,90,960",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          663,
+          895,
+          679
+        ],
+        "text": "32 Kohát | 2,361 | 1,507 | 3,558,027 | 14·83 | 2,39,920",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "32 Kohát",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,361",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,507",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,558,027",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14·83",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,39,920",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          85,
+          679,
+          895,
+          712
+        ],
+        "text": "Total | 708,699 | Average\n796 | 564,054,551 | Average\n20·42 | 2,76,17,270",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "Total",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "708,699",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Average\n796",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "564,054,551",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Average\n20·42",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,76,17,270",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          89,
+          742,
+          903,
+          901
+        ],
+        "text": "[L01] I take produce of rice as 25-fold, and deduct 4 per cent.\n[L02] for seed. The quantity will then become 541,492,369 lbs.,\n[L03] and value Rs. 2,65,12,580. Again, the price of rice given in\n[L04] the Report is for \"first sort\" only. The medium or second\n[L05] sort forms the bulk, and there is a lower sort still. The\n[L06] second sort is generally about 75 per cent. of the first sort. I\n[L07] take upon the whole 85 per cent. The value, then, for the\n[L08] whole bulk will be Rs. 2,25,35,693."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9947,
+    "cached_input_tokens": 0,
+    "output_tokens": 9656,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.04367025,
+    "latency_ms": 58305,
+    "timestamp": "2026-11-13T08:53:18.960718+00:00",
+    "response_hash": "62016f96d3e97ad55a7636e060dc552595fb4f22c73773e3728d84a3084c2b0e"
+  }
+}

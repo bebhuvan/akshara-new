@@ -1,0 +1,957 @@
+{
+  "wire": {
+    "printed_folio": "61",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          456,
+          42,
+          574,
+          70
+        ],
+        "text": "<i>Bengal</i>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          870,
+          47,
+          907,
+          65
+        ],
+        "text": "61"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          103,
+          89,
+          909,
+          486
+        ],
+        "text": "[L01] realised by Bengal Zemindars were about one-sixth of\n[L02] the gross produce in some districts, and were even less\n[L03] in others. I have, since then, compared the results of\n[L04] my own inquiries with the figures contained in Sir W.\n[L05] Hunter's “Statistical Accounts of Bengal,” published\n[L06] in 1875 and subsequent years, and I note below the\n[L07] figures given in Sir William Hunter's work. The\n[L08] “Statistical Accounts” do not, unfortunately, give the\n[L09] average produce and the average rents for all districts\n[L10] in Bengal; but for almost every district for which\n[L11] figures are available in the work, they have been re-\n[L12] produced by me in the list given in the next paragraph.\n[L13] I have used the letters (a) and (b) to indicate, gener-\n[L14] ally, superior and inferior lands according to their\n[L15] produce.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          99,
+          490,
+          907,
+          540
+        ],
+        "text": "10. <i>Produce and Rent in Bengal shown in figures\nas given in “Statistical Account of Bengal.”</i>",
+        "heading_level": 3
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          159,
+          568,
+          905,
+          594
+        ],
+        "text": "District. | Produce per Acre. | Rent per Acre. | Proportion of Rent to Produce.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "District.",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "Produce per\nAcre.",
+            "colspan": 3,
+            "rowspan": 1
+          },
+          {
+            "text": "Rent per\nAcre.",
+            "colspan": 3,
+            "rowspan": 1
+          },
+          {
+            "text": "Proportion of Rent\nto Produce.",
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          437,
+          597,
+          689,
+          613
+        ],
+        "text": "£ | s. | d. | £ | s. | d.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "£",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "s.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "d.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "£",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "s.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "d.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          97,
+          608,
+          898,
+          631
+        ],
+        "text": "<sc>24 Perganas</sc> | (a) | 5 | 2 | 0 | 0 | 18 | 0 | 18·7 per cent.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "<sc>24 Perganas</sc>",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "(a)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18·7 per cent.",
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          368,
+          632,
+          687,
+          650
+        ],
+        "text": "(b) | 2 | 2 | 0 | 0 | 9 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "(b)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          96,
+          650,
+          834,
+          672
+        ],
+        "text": "<sc>Nadiya</sc> | (a) | 3 | 3 | 0 | 0 | 7 | 6 | 13·8",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "<sc>Nadiya</sc>",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "(a)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13·8   „",
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          368,
+          671,
+          687,
+          691
+        ],
+        "text": "(b) | 0 | 13 | 6 | 0 | 3 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "(b)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          96,
+          693,
+          835,
+          712
+        ],
+        "text": "<sc>Jessor</sc> | (a) | 3 | 13 | 6 | 0 | 9 | 0 | 12·3   „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "<sc>Jessor</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "(a)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12·3   „",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          97,
+          713,
+          834,
+          734
+        ],
+        "text": "<sc>Midnapur</sc> | (a) | 3 | 15 | 0 | 0 | 9 | 0 | 12·0   „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "<sc>Midnapur</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "(a)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "15",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12·0   „",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          97,
+          730,
+          835,
+          755
+        ],
+        "text": "<sc>Hugli</sc> . | (a) | 3 | 12 | 0 | 1 | 1 | 0 | 29·4   „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "<sc>Hugli</sc> .",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "(a)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "29·4   „",
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          368,
+          752,
+          687,
+          772
+        ],
+        "text": "(b) | 1 | 10 | 0 | 0 | 9 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "(b)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          96,
+          768,
+          834,
+          794
+        ],
+        "text": "<sc>Howrah</sc> | (a) | 3 | 8 | 0 | 0 | 18 | 0 | 25·0   „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "<sc>Howrah</sc>",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "(a)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "25·0   „",
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          368,
+          792,
+          688,
+          811
+        ],
+        "text": "(b) | 2 | 0 | 0 | 0 | 9 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "(b)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          95,
+          808,
+          834,
+          833
+        ],
+        "text": "<sc>Bankura</sc> | (a) | 2 | 17 | 0 | 0 | 14 | 3 | 25·5   „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "<sc>Bankura</sc>",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "(a)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "17",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "25·5   „",
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          369,
+          830,
+          687,
+          850
+        ],
+        "text": "(b) | 1 | 14 | 6 | 0 | 9 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "(b)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          94,
+          848,
+          834,
+          873
+        ],
+        "text": "<sc>Birbhum</sc> | (a) | 4 | 3 | 0 | 0 | 18 | 0 | 22·7   „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "<sc>Birbhum</sc>",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "(a)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "22·7   „",
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          368,
+          869,
+          686,
+          889
+        ],
+        "text": "(b) | 1 | 16 | 0 | 0 | 9 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "(b)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "16",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          94,
+          888,
+          834,
+          910
+        ],
+        "text": "<sc>Dacca</sc> . | (a) | 4 | 13 | 0 | 0 | 10 | 6 | 11·2   „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "<sc>Dacca</sc> .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "(a)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11·2   „",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9945,
+    "cached_input_tokens": 0,
+    "output_tokens": 5230,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.02707125,
+    "latency_ms": 30946,
+    "timestamp": "2026-11-13T08:54:09.699039+00:00",
+    "response_hash": "da833b034cad04a779cf9369387b7089366002007fa70e5bb0b235110c4d7519"
+  }
+}

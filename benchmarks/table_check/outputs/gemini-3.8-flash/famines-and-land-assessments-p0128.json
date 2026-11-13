@@ -1,0 +1,430 @@
+{
+  "wire": {
+    "printed_folio": "104",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          108,
+          62,
+          161,
+          80
+        ],
+        "text": "104"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          390,
+          56,
+          601,
+          80
+        ],
+        "text": "<i>Appendix A</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          101,
+          104,
+          897,
+          255
+        ],
+        "text": "[L01] cultivation and of rising prices towards lightening the\n[L02] incidence of leases fixed for twenty or thirty years, we\n[L03] shall find reason to admit that the assessment in most\n[L04] years probably now absorbs only one-tenth of the whole\n[L05] produce of the land which pays it (the term produce\n[L06] being understood in its fullest sense).—<i>Ibid.</i>, p. 365.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          152,
+          277,
+          843,
+          321
+        ],
+        "text": "<i>Sir Antony Macdonnell on the proportion of Land\nRevenue to Produce in the N.W. Provinces</i>",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          98,
+          336,
+          897,
+          565
+        ],
+        "text": "[L01] “I should say that the fair average share of the\n[L02] gross production taken by the landlords in rent would\n[L03] be about twenty per cent., and I think, as a rule, the\n[L04] Government takes less than half of that. I should say\n[L05] the Government assessment of land revenue in the\n[L06] North-West Provinces is represented by about eight\n[L07] per cent. of the gross produce.”—<i>Evidence taken by the\n[L08] Indian Currency Committee</i> (1898), part i. pp. 211\n[L09] and 212.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          175,
+          587,
+          829,
+          631
+        ],
+        "text": "<i>Mr Toynbee on the proportion of Land Revenue\nto Rent in Bengal</i>",
+        "heading_level": 2
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          646,
+          895,
+          688
+        ],
+        "text": "Division. | Government Revenue. | Gross Rental.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Division.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Government Revenue.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Gross Rental.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          688,
+          792,
+          707
+        ],
+        "text": " | Rupees. | Rupees.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Rupees.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Rupees.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          707,
+          895,
+          725
+        ],
+        "text": "Burdwan, . . | 79, 74, 891 | 1, 85, 40, 026",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Burdwan, . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "79, 74, 891",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1, 85, 40, 026",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          726,
+          895,
+          745
+        ],
+        "text": "Presidency, . . | 51, 16, 523 | 1, 42, 35, 364",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Presidency, . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "51, 16, 523",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1, 42, 35, 364",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          745,
+          895,
+          765
+        ],
+        "text": "Rajshahye, . . | 48, 65, 840 | 1, 59, 30, 574",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Rajshahye, . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "48, 65, 840",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1, 59, 30, 574",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          765,
+          895,
+          784
+        ],
+        "text": "Dacca, . . . | 39, 71, 399 | 1, 91, 25, 288",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Dacca, . . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "39, 71, 399",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1, 91, 25, 288",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          785,
+          895,
+          804
+        ],
+        "text": "Chittagong, . . | 12, 43, 749 | 59, 58, 881",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Chittagong, . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12, 43, 749",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "59, 58, 881",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          804,
+          895,
+          824
+        ],
+        "text": "Patna, . . . | 80, 26, 164 | 3, 73, 48, 552",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Patna, . . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "80, 26, 164",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3, 73, 48, 552",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          824,
+          895,
+          843
+        ],
+        "text": "Bhagulpore, . . | 31, 60, 941 | 1, 15, 05, 324",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Bhagulpore, . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "31, 60, 941",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1, 15, 05, 324",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          843,
+          895,
+          863
+        ],
+        "text": "Orissa, . . . | 17, 36, 845 | 40, 19, 130",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Orissa, . . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "17, 36, 845",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "40, 19, 130",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          863,
+          895,
+          887
+        ],
+        "text": "Chota Nagpur, . . | 3, 01, 102 | 37, 15, 796",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Chota Nagpur, . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3, 01, 102",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "37, 15, 796",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          98,
+          887,
+          895,
+          927
+        ],
+        "text": "Total, . . | 3, 63, 97, 454 | 13, 03, 78, 935",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "Total, . .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3, 63, 97, 454",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13, 03, 78, 935",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9947,
+    "cached_input_tokens": 0,
+    "output_tokens": 2872,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01823025,
+    "latency_ms": 17748,
+    "timestamp": "2026-11-13T08:54:03.217960+00:00",
+    "response_hash": "6ab1250be309c7f5885c8c9ebec5a435a7d221e9a85b4898dbfabc5cf10c3781"
+  }
+}

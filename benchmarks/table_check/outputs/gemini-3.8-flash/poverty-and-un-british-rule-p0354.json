@@ -1,0 +1,288 @@
+{
+  "wire": {
+    "printed_folio": "334",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          135,
+          52,
+          178,
+          66
+        ],
+        "text": "334"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          378,
+          52,
+          672,
+          65
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          135,
+          87,
+          910,
+          163
+        ],
+        "text": "[L01] <sc>Cape of Good Hope and Natal.</sc> I cannot give figures,\n[L02] as the gold brought into the Colonies from Transvaal is not\n[L03] included in the imports; while exports include gold and\n[L04] silver."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          136,
+          166,
+          908,
+          204
+        ],
+        "text": "[L01] <sc>Natal.</sc> In this also goods in transit are not included in\n[L02] imports, although included in exports."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          133,
+          207,
+          910,
+          305
+        ],
+        "text": "[L01] <sc>British India.</sc> Far from any excess of imports or trade\n[L02] profits, there is, as will be seen further on, actually a\n[L03] large deficit in imports (Rx. 774,099,570) from the actual\n[L04] exports (Rx. 944,279,318). Deficit from its own produce\n[L05] (Rx. 170,179,748)—18 per cent."
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          483,
+          326,
+          563,
+          339
+        ],
+        "text": "<sc>India.</sc>",
+        "heading_level": 3
+      },
+      {
+        "type": "body",
+        "bbox": [
+          134,
+          349,
+          909,
+          387
+        ],
+        "text": "[L01] Particulars of the Trade of India and the losses of the\n[L02] Indian people of British India; or, The Drain."
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          181,
+          402,
+          856,
+          423
+        ],
+        "text": "<sc>Ten Years</sc> (1883-1892). (Return [C. 7,193,] 1893.)",
+        "heading_level": 4
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          135,
+          424,
+          318,
+          448
+        ],
+        "text": "India's total Exports,\nincluding Treasure. | ",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "India's total Exports,\nincluding Treasure.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          168,
+          450,
+          315,
+          463
+        ],
+        "text": "Rx. 944,279,318 | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Rx. 944,279,318",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          164,
+          464,
+          908,
+          493
+        ],
+        "text": "„ 188,855,863 | Add, as in other countries, say 20 per cent. excess\nof imports or profits (U.K. is 32 per cent.).",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "„ 188,855,863",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Add, as in other countries, say 20 per cent. excess\nof imports or profits (U.K. is 32 per cent.).",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          137,
+          492,
+          847,
+          506
+        ],
+        "text": "Rx. 1,133,135,181 | or the amount which the imports should be. But",
+        "table_role": "subtotal",
+        "cells": [
+          {
+            "text": "Rx. 1,133,135,181",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "or the amount which the imports should be. But",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          151,
+          507,
+          618,
+          523
+        ],
+        "text": ",, 774,099,570 | only are the actual imports.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": ",, 774,099,570",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "only are the actual imports.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          157,
+          534,
+          907,
+          565
+        ],
+        "text": "Rx. 359,035,611 | is the loss of India for which it has not received back\na single farthing either in Merchandise or treasure.",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "Rx. 359,035,611",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "is the loss of India for which it has not received back\na single farthing either in Merchandise or treasure.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          131,
+          579,
+          905,
+          617
+        ],
+        "text": "[L01] Now the question is what has become of this Rx. 359,000,000\n[L02] which India <i>ought</i> to have received but has not received."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          619,
+          907,
+          658
+        ],
+        "text": "[L01] This amount includes the payment of interest on railway\n[L02] and other public works loans."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          128,
+          660,
+          905,
+          800
+        ],
+        "text": "[L01] Owing to our impoverishment, our utter helplessness,\n[L02] subjection to a despotism without any voice in the adminis-\n[L03] tration of our expenditure, our inability to make any capital,\n[L04] and, therefore, forced to submit to be exploited by foreign\n[L05] capital, every farthing of the above amount is a loss and\n[L06] a drain to British India. We have no choice; the whole\n[L07] position is compulsory upon us. It is no simple matter of"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          128,
+          822,
+          901,
+          936
+        ],
+        "text": "[L01] mind that Australasia, like India, is a borrowing country, and a portion of\n[L02] its exports, like that of India, goes for the payment of interest on foreign\n[L03] loans. Still, it not only pays all that interest from the profits of trade,\n[L04] but secures for itself also a balance of 10·5 per cent. profits, while India\n[L05] must not only lose all its profits of trade but also Rx. 170,000,000 of its\n[L06] own produce. Were India not \"bleeding\" politically it would also be\n[L07] in a similar condition of paying for its loans and securing something for\n[L08] itself out of the trade profits."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9970,
+    "cached_input_tokens": 0,
+    "output_tokens": 2355,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01630875,
+    "latency_ms": 19479,
+    "timestamp": "2026-11-13T08:53:00.847589+00:00",
+    "response_hash": "e10b01889c57c7688c9013fec970ae7f987c783c6b172d3c3620f844307be8ae"
+  }
+}

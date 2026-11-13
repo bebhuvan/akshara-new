@@ -1,0 +1,134 @@
+{
+ "method": "Every cell where Flash and Hydrogen disagree on a figure was checked on the page image by the lead (Claude, 2026-11-13). Where the glyph itself is ambiguous (3 vs 8 on the low-resolution Dutt scan), the printed row or column total is cited as evidence of what the print says; this decides only which reading matches the print, never what an edition should contain.",
+ "spend_usd": {
+  "gemini-3.8-flash": 0.462,
+  "gemini-4-hydrogen": 1.2802
+ },
+ "agreement": "1,930 aligned cells; 151 differ (69 contain figures). Most figure differences are layout: a fraction put in the ditto cell, ditto mark encoding, a heading row merged or split.",
+ "verdicts": [
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "22,300",
+   "hydrogen": "22,800",
+   "right": "flash",
+   "evidence": "ambiguous glyph; row total 125,360 needs 22,300"
+  },
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "125,360",
+   "hydrogen": "125,860",
+   "right": "flash",
+   "evidence": "ambiguous glyph; equals the sum of the row"
+  },
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "289",
+   "hydrogen": "258",
+   "right": "flash",
+   "evidence": "ambiguous glyph; column total 1,434 needs 289"
+  },
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "*982",
+   "hydrogen": "*983",
+   "right": "hydrogen",
+   "evidence": "scan shows 3"
+  },
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "1,533",
+   "hydrogen": "1,583",
+   "right": "flash",
+   "evidence": "ambiguous glyph; column total 9,288 needs 1,533"
+  },
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "†688,914",
+   "hydrogen": "†688,314",
+   "right": "flash",
+   "evidence": "scan shows 9"
+  },
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "†3,449",
+   "hydrogen": "‡3,449",
+   "right": "hydrogen",
+   "evidence": "double dagger printed"
+  },
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "6,910 (two cells)",
+   "hydrogen": "8,910 (two cells)",
+   "right": "flash",
+   "evidence": "ambiguous glyph; 5,000 + 6,910 = printed total 11,910"
+  },
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "7,130",
+   "hydrogen": "7,180",
+   "right": "flash",
+   "evidence": "ambiguous glyph; 220 + 6,910 = 7,130"
+  },
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "1,766",
+   "hydrogen": "1,786",
+   "right": "flash",
+   "evidence": "ambiguous glyph; 1,546 + 220 = 1,766 and 1,766 + 6,910 = printed 8,676"
+  },
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "898,053",
+   "hydrogen": "998,058",
+   "right": "neither",
+   "evidence": "scan shows 998,05?; Flash's first digit is wrong, Hydrogen's last digit is unsettled"
+  },
+  {
+   "page": "famines-and-land-assessments-p0316",
+   "flash": "FURLOUGH figures on the section-heading row",
+   "hydrogen": "heading row and figure row kept apart",
+   "right": "hydrogen",
+   "evidence": "structure: 10 cells on the wrong row (Flash's known merge of section heads, as on exam Dutt p. 314)"
+  },
+  {
+   "page": "poverty-and-un-british-rule-p0099",
+   "flash": "1 7/16",
+   "hydrogen": "1 1/16",
+   "right": "hydrogen",
+   "evidence": "scan shows 1 1/16"
+  },
+  {
+   "page": "poverty-and-un-british-rule-p0274",
+   "flash": "271 0 / 28 8 on their rows (271 0 one line early)",
+   "hydrogen": "Natal's 28 8 moved up a row",
+   "right": "flash",
+   "evidence": "structure: Hydrogen puts 2 cells on the wrong country"
+  },
+  {
+   "page": "truth-about-indian-opium-p0031",
+   "flash": "10",
+   "hydrogen": "19",
+   "right": "flash",
+   "evidence": "scan shows 10; row adds to printed total 85,518 only with 10"
+  }
+ ],
+ "tally": {
+  "figure_misreads": {
+   "flash": 2,
+   "hydrogen": 10,
+   "flash_wrong_hydrogen_unsettled": 1
+  },
+  "figures_on_wrong_row": {
+   "flash": 10,
+   "hydrogen": 2
+  },
+  "symbols": {
+   "flash": 1,
+   "hydrogen": 0
+  },
+  "on_the_one_low_resolution_scan_dutt_p316": {
+   "flash_misreads": 1,
+   "hydrogen_misreads": 9
+  }
+ }
+}

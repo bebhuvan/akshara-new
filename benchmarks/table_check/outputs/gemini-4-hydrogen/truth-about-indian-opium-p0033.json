@@ -1,0 +1,406 @@
+{
+  "wire": {
+    "printed_folio": "29",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "handwritten_annotation"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          479,
+          17,
+          507,
+          34
+        ],
+        "text": "29"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          56,
+          875,
+          92
+        ],
+        "text": "[L01] revenue of British India. In every case rupees are converted\n[L02] into sterling at the rate of 15 to the pound.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          219,
+          96,
+          804,
+          134
+        ],
+        "text": "Year. | Excise Revenue\nplus Sales\nfor Export. | Gross Revenue of\nBritish India.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Year.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Excise Revenue\nplus Sales\nfor Export.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Gross Revenue of\nBritish India.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          495,
+          148,
+          738,
+          162
+        ],
+        "text": " | £ | £",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "£",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "£",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          193,
+          167,
+          794,
+          182
+        ],
+        "text": "1910–11 | 8,216,540 | 80,682,473",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1910–11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8,216,540",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "80,682,473",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          193,
+          185,
+          794,
+          200
+        ],
+        "text": "1911–12 | 5,908,284 | 82,835,750",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1911–12",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5,908,284",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "82,835,750",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          193,
+          203,
+          794,
+          218
+        ],
+        "text": "1912–13 | 4,470,815 | 86,862,598",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1912–13",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4,470,815",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "86,862,598",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          193,
+          221,
+          794,
+          236
+        ],
+        "text": "1913–14 | 2,635,444 | 85,207,175",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1913–14",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,635,444",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "85,207,175",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          193,
+          239,
+          794,
+          254
+        ],
+        "text": "1914–15 | 2,603,152 | 81,157,666",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1914–15",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,603,152",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "81,157,666",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          193,
+          257,
+          794,
+          272
+        ],
+        "text": "1915–16 | 2,924,815 | 84,413,537",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1915–16",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,924,815",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "84,413,537",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          193,
+          275,
+          794,
+          290
+        ],
+        "text": "1916–17 | 3,828,508 | 98,050,430",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1916–17",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,828,508",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "98,050,430",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          193,
+          293,
+          794,
+          308
+        ],
+        "text": "1917–18 | 3,593,010 | 112,662,347",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1917–18",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,593,010",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "112,662,347",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          193,
+          311,
+          794,
+          326
+        ],
+        "text": "1918–19 | 4,042,054 | 123,257,744",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1918–19",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4,042,054",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "123,257,744",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          392,
+          381,
+          588,
+          397
+        ],
+        "text": "CHAPTER VI.",
+        "heading_level": 1
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          341,
+          411,
+          640,
+          426
+        ],
+        "text": "<sc>The Hague Convention.</sc>",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          109,
+          434,
+          875,
+          612
+        ],
+        "text": "[L01] While the Indian trade in opium to China was being\n[L02] terminated, and China herself was in the throes of temporary\n[L03] suppression of cultivation, the opium question began to assume\n[L04] a more widely international aspect. In 1909, on the initiative\n[L05] of the United States of America, an International Opium\n[L06] Commission met at Shanghai and formulated a series of\n[L07] recommendations for the suppression of opium smoking and\n[L08] regulation of the use of opium and morphia. The United\n[L09] States then advanced a further proposal for an International\n[L10] Conference at the Hague, which met on the 1st December 1911.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          109,
+          613,
+          875,
+          952
+        ],
+        "text": "[L01] It cannot be too emphatically stated that the terms of the\n[L02] Convention finally drawn up presented no new ideas to the\n[L03] Government of India. That Government had for long regulated\n[L04] the consumption of opium in its territories in the most complete\n[L05] manner, and had already agreed to export no opium to countries\n[L06] which prohibited its import, and to control export to countries\n[L07] desiring to restrict import. They had already expanded their\n[L08] measures for the suppression of opium smoking to embrace the\n[L09] recommendations of the Shanghai Commission, and they had\n[L10] given the world a signal instance of disinterested self-sacrifice in\n[L11] the matter of discontinuing the China trade. Independently of the\n[L12] China agreement, they had voluntarily cut down the amount of\n[L13] opium allowed to be imported to non-China markets from the\n[L14] average figure of 16,000 chests to 14,000 chests in 1911 and\n[L15] 13,200 chests in 1912, as it was not clear how much non-China\n[L16] opium was being directed to that country owing to the high\n[L17] prices prevailing there. As regards morphia and cocaine, the\n[L18] use of these drugs in India was subject to exceedingly strict\n[L19] regulations long before 1912.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11217,
+    "cached_input_tokens": 0,
+    "output_tokens": 3026,
+    "thoughts_tokens": 1554,
+    "cost_estimate_usd": 0.0511755,
+    "latency_ms": 23176,
+    "timestamp": "2026-11-13T08:57:07.826982+00:00",
+    "response_hash": "765c709aaf7123406d37fb530d84184eaf9c90c0ea4c1f2156c91aaf56b46348"
+  }
+}

@@ -1,0 +1,802 @@
+{
+  "wire": {
+    "printed_folio": "263",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          72,
+          62,
+          761,
+          80
+        ],
+        "text": "<sc>VIII</sc> ECONOMIC INFLUENCE OF ADMINISTRATION"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          772,
+          61,
+          814,
+          74
+        ],
+        "text": "263"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          73,
+          98,
+          821,
+          267
+        ],
+        "text": "[L01] increase in them may well represent mainly a recovery from\n[L02] the low state of cultivation which then prevailed. In Ajmer\n[L03] also the increase of 48 per cent probably represents a process\n[L04] of levelling up : the administration of this province was not\n[L05] very effective in Akbar’s time, when the standard of revenue\n[L06] was only one-seventh or one-eighth of the produce, and the\n[L07] extension of Mogul authority which was effected by Jahangir\n[L08] must have meant a larger revenue, which was the primary",
+        "continues_from_prev": true,
+        "continues_to_next": true
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          81,
+          286,
+          824,
+          324
+        ],
+        "text": "<sc>PROPORTIONATE INCREASE IN THE MOGUL REVENUE DEMAND</sc>\n(Stated in terms of Akbar’s revenue of about 1594, which is shown as 100.)"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          86,
+          330,
+          822,
+          375
+        ],
+        "text": "Province. | Akbar about 1594. | Shahjahan | Aurangzeb before 1668. | Aurangzeb before 1668; figures in column 3 equated to 100.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Province.",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "Akbar about 1594.",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "Shahjahan",
+            "colspan": 4,
+            "rowspan": 1
+          },
+          {
+            "text": "Aurangzeb before 1668.",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "Aurangzeb before 1668; figures in column 3 equated to 100.",
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          291,
+          357,
+          548,
+          412
+        ],
+        "text": "Acces-\nsion. | About 1647. | Late. | Late.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Acces-\nsion.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "About 1647.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Late.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Late.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          424,
+          823,
+          444
+        ],
+        "text": "1. | 2. | 3. | 4. | 5. | 6. | 7. | 8.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "1.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          445,
+          824,
+          463
+        ],
+        "text": "Bihar | 100 | 138 | 176 | 173 | 175 | ? | ?",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Bihar",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "138",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "176",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "173",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "175",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "?",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "?",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          463,
+          824,
+          478
+        ],
+        "text": "Allahabad | 100 | 146 | 194 | 202 | 214 | 208 | 142",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Allahabad",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "146",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "194",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "202",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "214",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "208",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "142",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          478,
+          824,
+          492
+        ],
+        "text": "Oudh | 100 | 114 | 147 | 136 | 155 | 157 | 138",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Oudh",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "114",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "147",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "136",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "155",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "157",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "138",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          492,
+          824,
+          506
+        ],
+        "text": "Agra | 100 | 151 | 165 | 158 | 196 | 193 | 128",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Agra",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "151",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "165",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "158",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "196",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "193",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "128",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          506,
+          824,
+          520
+        ],
+        "text": "Malwa | 100 | 119 | 170 | 174 | 166 | 181 | 152",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Malwa",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "119",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "170",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "174",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "166",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "181",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "152",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          520,
+          824,
+          534
+        ],
+        "text": "Gujarat | 100 | 117 | 122 | 117 | 105 | 102 | 87",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Gujarat",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "117",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "122",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "117",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "105",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "102",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "87",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          534,
+          824,
+          548
+        ],
+        "text": "Ajmer | 100 | 148 | 212 | 213 | 229 | 224 | 151",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Ajmer",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "148",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "212",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "213",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "229",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "224",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "151",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          548,
+          824,
+          562
+        ],
+        "text": "Delhi | 100 | 110 | 168 | 205 | 200 | 196 | 178",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Delhi",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "110",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "168",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "205",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "200",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "196",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "178",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          562,
+          824,
+          576
+        ],
+        "text": "Lahore | 100 | 147 | 161 | 160 | 153 | 162 | 110",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Lahore",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "147",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "161",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "160",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "153",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "162",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "110",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          576,
+          824,
+          591
+        ],
+        "text": "Multan | 100 | ? | 187 | 147 | 144 | 164 | ?",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Multan",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "?",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "187",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "147",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "144",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "164",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "?",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          591,
+          829,
+          622
+        ],
+        "text": "Total | 100 | 129 | 166 | 170 | 175 | 175 | 136\n(eight provinces)",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "Total",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "100",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "129",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "166",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "170",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "175",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "175",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "136\n(eight provinces)",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          94,
+          639,
+          839,
+          691
+        ],
+        "text": "[L01] <sc>Note.</sc>—As indicated in the appendix, there are uncertainties regarding the figures\n[L02] for Multan in column 3 and Bihar in column 7, and these provinces have been ignored\n[L03] in calculating the ratios of the totals of these two columns.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          707,
+          845,
+          902
+        ],
+        "text": "[L01] object of all such developments. There remains the\n[L02] anomaly that Agra and Lahore show large increases, while\n[L03] Delhi, intermediate in situation and probably in economic\n[L04] condition, shows the lowest increase of all. Various con-\n[L05] jectural explanations of these figures could be suggested, but\n[L06] I have found no positive basis for any of them, and the anomaly\n[L07] must stand until further facts come to light ; but, taking all\n[L08] the provinces together, the figures justify the statement that\n[L09] during Jahangir’s reign there was no large general increase",
+        "continues_from_prev": true,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11219,
+    "cached_input_tokens": 0,
+    "output_tokens": 4860,
+    "thoughts_tokens": 2070,
+    "cost_estimate_usd": 0.0688035,
+    "latency_ms": 30525,
+    "timestamp": "2026-11-13T08:56:31.664443+00:00",
+    "response_hash": "03b4c0f49f7165ae25aba587dabeea51059177c935de9148aa7c2903665b2cea"
+  }
+}

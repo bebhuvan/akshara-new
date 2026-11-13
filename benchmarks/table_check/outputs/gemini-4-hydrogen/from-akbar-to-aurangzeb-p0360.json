@@ -1,0 +1,318 @@
+{
+  "wire": {
+    "printed_folio": "338",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          142,
+          57,
+          187,
+          74
+        ],
+        "text": "338"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          297,
+          56,
+          771,
+          74
+        ],
+        "text": "FROM AKBAR TO AURANGZEB"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          138,
+          86,
+          932,
+          267
+        ],
+        "text": "[L01] The Portuguese on the West Coast applied <i>covado</i>, their word\n[L02] for a cubit, to whatever <i>gaz</i> they found in use in the markets,\n[L03] and the terms used by the English (covad, covett, etc.) are cor-\n[L04] ruptions of this word. In the Gujarat piece goods trade it is safe\n[L05] to take the covad as nearly ¾ yard. In Sind we are told that 17\n[L06] of the local covads made 20¾ covads of Gujarat ; this gives 32½\n[L07] inches for Sind, so we may infer that the word covad was there\n[L08] applied to the <i>Ilahi gaz</i>. I think it always refers to the <i>Ilahi gaz</i>\n[L09] in Agra also, but this is not quite clear : in Patna we have the\n[L10] Jahangiri covad of 40 inches as already mentioned."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          141,
+          268,
+          932,
+          439
+        ],
+        "text": "[L01] On the East Coast we find the true Indian cubit, described as\n[L02] <i>hasta</i> by the English and <i>asta</i> by the Dutch, and usually taken as\n[L03] half a yard or very slightly more. Covads are frequently men-\n[L04] tioned in the coast records, but in this case the word is used as a\n[L05] synonym for <i>hasta</i>, and not as denoting a different unit. An\n[L06] instance has been given in Appendix B, where 100 cobidos are\n[L07] equated to 70 Dutch ells ; the standard length of salempore cloth\n[L08] is given sometimes as 16 yards, and sometimes as 32 covads ; and\n[L09] various other incidental references establish the use."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          182,
+          440,
+          623,
+          456
+        ],
+        "text": "[L01] The measures of practical importance are thus :"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          196,
+          474,
+          804,
+          488
+        ],
+        "text": "On the East Coast | Hasta (or covad), about 18 inches.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "On the East Coast",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Hasta (or covad), about 18 inches.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          196,
+          490,
+          700,
+          503
+        ],
+        "text": "In Gujarat | Covad, nearly 27 inches.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "In Gujarat",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Covad, nearly 27 inches.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          196,
+          505,
+          808,
+          518
+        ],
+        "text": "In Sind | Covad (Ilahi gaz), about 32 inches.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "In Sind",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Covad (Ilahi gaz), about 32 inches.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          196,
+          520,
+          833,
+          533
+        ],
+        "text": "In Northern India | Ilahi gaz (or covad), about 32 inches.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "In Northern India",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Ilahi gaz (or covad), about 32 inches.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          243,
+          535,
+          933,
+          578
+        ],
+        "text": "” ” | Jahangiri gaz (or covad), about 40 inches ; the\nprecise range of the latter is uncertain, but\nit did not last for long.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” ”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Jahangiri gaz (or covad), about 40 inches ; the\nprecise range of the latter is uncertain, but\nit did not last for long.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          149,
+          594,
+          938,
+          793
+        ],
+        "text": "[L01] <i>Corge and Piece.</i>—Transactions in the piece goods trade were\n[L02] not, as a rule, carried out in terms of yards, or covads, or hastas,\n[L03] but by the corge or by the piece, a corge (or score) being 20\n[L04] pieces ; and in order to appreciate the volume of trade, it is\n[L05] desirable to form some idea of the ordinary length of the piece.\n[L06] In the case of the Gujarat calico trade to Europe, this can be done\n[L07] with reasonable accuracy, because the cloth exported in quantity\n[L08] was of a few well-known kinds, and while individual pieces varied\n[L09] with the idiosyncrasies of the weavers, variations were usually a\n[L10] matter of inches rather than of yards. The standard lengths of\n[L11] some kinds exported were as follows :"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          270,
+          807,
+          712,
+          821
+        ],
+        "text": "Baftas of Gujarat | 14 to 15 yards.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Baftas of Gujarat",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14 to 15 yards.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          271,
+          822,
+          709,
+          835
+        ],
+        "text": "Dutties of Gujarat | About 12 yards.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Dutties of Gujarat",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "About 12 yards.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          271,
+          837,
+          708,
+          850
+        ],
+        "text": "Semianoes of Samana | About 10 yards.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Semianoes of Samana",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "About 10 yards.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          270,
+          851,
+          827,
+          865
+        ],
+        "text": "Joorees of Sind | Between 12 and 15 yards.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Joorees of Sind",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Between 12 and 15 yards.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          271,
+          867,
+          708,
+          880
+        ],
+        "text": "Mercoolis of Agra | About 15 yards.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Mercoolis of Agra",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "About 15 yards.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-hydrogen",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11232,
+    "cached_input_tokens": 0,
+    "output_tokens": 2102,
+    "thoughts_tokens": 1152,
+    "cost_estimate_usd": 0.041253,
+    "latency_ms": 17137,
+    "timestamp": "2026-11-13T08:56:29.091810+00:00",
+    "response_hash": "ad3a47b023db118e5e7ac3af5fdf27088be7eef4f00b63192c74c4a6483e148d"
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "wire": {
+    "printed_folio": "79",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          342,
+          60,
+          622,
+          77
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          834,
+          61,
+          871,
+          78
+        ],
+        "text": "79"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          60,
+          93,
+          874,
+          155
+        ],
+        "text": "[L01] This really does not show any enormous rise during the nine\n[L02] years which of all others are supposed to have raised prices\n[L03] most."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          60,
+          158,
+          870,
+          200
+        ],
+        "text": "[L01] Take the <i>Punjab</i>.—The prices of wheat in Lahore are\n[L02] (Report of Punjab, 1850-51, page 74) as follows:—"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          108,
+          206,
+          825,
+          224
+        ],
+        "text": "Years. | lbs. per Rupee. | Years. | lbs. per Rupee.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Years."
+          },
+          {
+            "text": "lbs. per Rupee."
+          },
+          {
+            "text": "Years."
+          },
+          {
+            "text": "lbs. per Rupee."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          117,
+          222,
+          750,
+          240
+        ],
+        "text": "1844 . . . | 45 | 1848 . . . | 54",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1844"
+          },
+          {
+            "text": "45"
+          },
+          {
+            "text": "1848"
+          },
+          {
+            "text": "54"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          116,
+          237,
+          749,
+          256
+        ],
+        "text": "1845 . . . | 46 | 1849 . . . | 38",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1845"
+          },
+          {
+            "text": "46"
+          },
+          {
+            "text": "1849"
+          },
+          {
+            "text": "38"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          116,
+          254,
+          762,
+          272
+        ],
+        "text": "1846 . . . | 39½ | 1850 . . . | 43½",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1846"
+          },
+          {
+            "text": "39½"
+          },
+          {
+            "text": "1850"
+          },
+          {
+            "text": "43½"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          116,
+          270,
+          342,
+          287
+        ],
+        "text": "1847 . . . | 46 | | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1847"
+          },
+          {
+            "text": "46"
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          58,
+          294,
+          874,
+          436
+        ],
+        "text": "[L01] Mr. John (now Lord) Lawrence repeats, in his report of\n[L02] 1855-56 (page 28), that, for ten years up to 1850-51, wheat\n[L03] was Rs. 2 per maund of 82 lbs., <i>i.e.</i>, during the native rule,\n[L04] ten years previous to annexation, the price was 41 lbs. per\n[L05] rupee. Now, the Administration Report for 1855-56 (Govern-\n[L06] ment of India Selection No. XVIII, of 1856) gives the\n[L07] following table:—"
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          347,
+          444,
+          584,
+          461
+        ],
+        "text": "<sc>Average Prices.</sc>"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          84,
+          466,
+          856,
+          483
+        ],
+        "text": "For 10 Years up to 1850-51. | Wheat Rs. 2 per maund of 82 lbs.",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "For 10 Years up to 1850-51.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Wheat Rs. 2 per maund of 82 lbs.",
+            "colspan": 3,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          193,
+          483,
+          781,
+          499
+        ],
+        "text": "1851-52 . . . . | Rs. 1 | per maund. | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1851-52"
+          },
+          {
+            "text": "Rs. 1"
+          },
+          {
+            "text": "per maund."
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          191,
+          500,
+          706,
+          517
+        ],
+        "text": "1852-53 . . . . | „ | 1<sup>3</sup>/<sub>8</sub> | „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1852-53"
+          },
+          {
+            "text": "„"
+          },
+          {
+            "text": "1<sup>3</sup>/<sub>8</sub>"
+          },
+          {
+            "text": "„"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          191,
+          516,
+          706,
+          533
+        ],
+        "text": "1853-54 . . . . | „ | 1<sup>3</sup>/<sub>16</sub> | „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1853-54"
+          },
+          {
+            "text": "„"
+          },
+          {
+            "text": "1<sup>3</sup>/<sub>16</sub>"
+          },
+          {
+            "text": "„"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          190,
+          532,
+          705,
+          548
+        ],
+        "text": "1854-55 . . . . | „ | 1 | „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1854-55"
+          },
+          {
+            "text": "„"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "„"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          190,
+          548,
+          705,
+          565
+        ],
+        "text": "1855-56 . . . . | „ | 1<sup>7</sup>/<sub>16</sub> | „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1855-56"
+          },
+          {
+            "text": "„"
+          },
+          {
+            "text": "1<sup>7</sup>/<sub>16</sub>"
+          },
+          {
+            "text": "„"
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          60,
+          570,
+          874,
+          836
+        ],
+        "text": "[L01] This table shows how prices fell after the annexation.\n[L02] Assessments were revised and lowered, railway and other\n[L03] public works created demand for labour, and another addi-\n[L04] tional very important element operated, which, in the words\n[L05] of Sir R. Temple, is this:—\"But within the last year, the\n[L06] Native Army being Punjabi, all such sums have been paid\n[L07] to them and have been spent at home. Again, many thou-\n[L08] sands of Punjabi soldiers are serving abroad. These men\n[L09] not only remit their savings, but also have sent quantities of\n[L10] prize, property, and plunder, the spoils of Hindustan, to their\n[L11] native villages. The effect of all these is already perceptible\n[L12] in an increase of agricultural capital, a freer circulation of\n[L13] money, and a fresh impetus to cultivation.\""
+      },
+      {
+        "type": "body",
+        "bbox": [
+          65,
+          839,
+          876,
+          917
+        ],
+        "text": "[L01] Now, the prices after all such favourable circumstances,\n[L02] even as late as 1867-68, are about the same as they were in\n[L03] 1844-47—about 34 to 46 lbs. per rupee. In 1868-69 the prices\n[L04] are higher on account of bad season."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          65,
+          920,
+          874,
+          960
+        ],
+        "text": "[L01] I trust I have made it clear that the so-called rise in prices\n[L02] is only a pulling up from the depth they had sunk into under",
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9945,
+    "cached_input_tokens": 0,
+    "output_tokens": 2828,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01806375,
+    "latency_ms": 20699,
+    "timestamp": "2026-11-13T08:52:41.356743+00:00",
+    "response_hash": "03ef68e7ecdbc7d2fb52a6f8dfefd088aa396d40bb29a52b046854a2350569ef"
+  }
+}

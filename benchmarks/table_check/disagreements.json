@@ -1,0 +1,3093 @@
+{
+ "totals": {
+  "cells": 1930,
+  "numeric_cells": 1243,
+  "differing_cells": 151,
+  "differing_numeric_cells": 69,
+  "unpaired_rows": 7
+ },
+ "pages": [
+  {
+   "id": "poverty-and-un-british-rule-p0035",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "5 6",
+     "hydrogen": "5",
+     "numeric": true,
+     "row_flash": [
+      "5 6",
+      "28 40",
+      "14 } 15 }",
+      "15"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "28 40",
+     "hydrogen": "28",
+     "numeric": true,
+     "row_flash": [
+      "5 6",
+      "28 40",
+      "14 } 15 }",
+      "15"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "14 } 15 }",
+     "hydrogen": "14 }",
+     "numeric": true,
+     "row_flash": [
+      "5 6",
+      "28 40",
+      "14 } 15 }",
+      "15"
+     ]
+    },
+    {
+     "kind": "row only in gemini-4-hydrogen",
+     "row": [
+      "6",
+      "40",
+      "15 }",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "—",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "7",
+      "35",
+      "—",
+      "—"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "—",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "7",
+      "35",
+      "—",
+      "—"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poverty-and-un-british-rule-p0051",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "Three-fourths of Jail Cost of Living, or Cost per head outside Jail.",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "Production per Head.",
+      "Three-fourths of Jail Cost of Living, or Cost per head outside Jail."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": null,
+     "hydrogen": "Three-fourths of Jail Cost of Living, or Cost per head outside Jail.",
+     "numeric": false,
+     "row_flash": [
+      "Production per Head.",
+      "Three-fourths of Jail Cost of Living, or Cost per head outside Jail."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poverty-and-un-british-rule-p0099",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "",
+     "hydrogen": null,
+     "numeric": false,
+     "row_flash": [
+      "For 10 Years up to 1850-51.",
+      "Wheat Rs. 2 per maund of 82 lbs.",
+      "",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "",
+     "hydrogen": null,
+     "numeric": false,
+     "row_flash": [
+      "For 10 Years up to 1850-51.",
+      "Wheat Rs. 2 per maund of 82 lbs.",
+      "",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "Rs. 1",
+     "hydrogen": "Rs. 1 per maund.",
+     "numeric": true,
+     "row_flash": [
+      "1851-52",
+      "Rs. 1",
+      "per maund.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "per maund.",
+     "hydrogen": null,
+     "numeric": false,
+     "row_flash": [
+      "1851-52",
+      "Rs. 1",
+      "per maund.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "",
+     "hydrogen": null,
+     "numeric": false,
+     "row_flash": [
+      "1851-52",
+      "Rs. 1",
+      "per maund.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "\"",
+     "hydrogen": "\" 1 3⁄8 \"",
+     "numeric": true,
+     "row_flash": [
+      "1852-53",
+      "\"",
+      "1 3/8",
+      "\""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "1 3/8",
+     "hydrogen": null,
+     "numeric": true,
+     "row_flash": [
+      "1852-53",
+      "\"",
+      "1 3/8",
+      "\""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "\"",
+     "hydrogen": null,
+     "numeric": false,
+     "row_flash": [
+      "1852-53",
+      "\"",
+      "1 3/8",
+      "\""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "\"",
+     "hydrogen": "\" 1 3⁄16 \"",
+     "numeric": true,
+     "row_flash": [
+      "1853-54",
+      "\"",
+      "1 3/16",
+      "\""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "1 3/16",
+     "hydrogen": null,
+     "numeric": true,
+     "row_flash": [
+      "1853-54",
+      "\"",
+      "1 3/16",
+      "\""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "\"",
+     "hydrogen": null,
+     "numeric": false,
+     "row_flash": [
+      "1853-54",
+      "\"",
+      "1 3/16",
+      "\""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "\"",
+     "hydrogen": "\" 1 \"",
+     "numeric": true,
+     "row_flash": [
+      "1854-55",
+      "\"",
+      "1",
+      "\""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "1",
+     "hydrogen": null,
+     "numeric": true,
+     "row_flash": [
+      "1854-55",
+      "\"",
+      "1",
+      "\""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "\"",
+     "hydrogen": null,
+     "numeric": false,
+     "row_flash": [
+      "1854-55",
+      "\"",
+      "1",
+      "\""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "\"",
+     "hydrogen": "\" 1 1⁄16 \"",
+     "numeric": true,
+     "row_flash": [
+      "1855-56",
+      "\"",
+      "1 7/16",
+      "\""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "1 7/16",
+     "hydrogen": null,
+     "numeric": true,
+     "row_flash": [
+      "1855-56",
+      "\"",
+      "1 7/16",
+      "\""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "\"",
+     "hydrogen": null,
+     "numeric": false,
+     "row_flash": [
+      "1855-56",
+      "\"",
+      "1 7/16",
+      "\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poverty-and-un-british-rule-p0169",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "27 D. I. Khan",
+     "hydrogen": "27 D. I. Khan.",
+     "numeric": true,
+     "row_flash": [
+      "27 D. I. Khan",
+      "1,366",
+      "196",
+      "267,736",
+      "12·85",
+      "20,835"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poverty-and-un-british-rule-p0184",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "",
+     "hydrogen": "lbs.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "",
+      "lbs.",
+      "",
+      "",
+      "",
+      "lbs.",
+      "Rs."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 4,
+     "flash": "",
+     "hydrogen": "lbs.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "",
+      "lbs.",
+      "",
+      "",
+      "",
+      "lbs.",
+      "Rs."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 5,
+     "flash": "",
+     "hydrogen": "Rs.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "",
+      "lbs.",
+      "",
+      "",
+      "",
+      "lbs.",
+      "Rs."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 6,
+     "flash": "lbs.",
+     "hydrogen": null,
+     "numeric": false,
+     "row_flash": [
+      "",
+      "",
+      "lbs.",
+      "",
+      "",
+      "",
+      "lbs.",
+      "Rs."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 7,
+     "flash": "Rs.",
+     "hydrogen": null,
+     "numeric": false,
+     "row_flash": [
+      "",
+      "",
+      "lbs.",
+      "",
+      "",
+      "",
+      "lbs.",
+      "Rs."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "6 Sirsa:",
+     "hydrogen": "6 Sirsa",
+     "numeric": true,
+     "row_flash": [
+      "6 Sirsa:",
+      "6",
+      "1389",
+      "2,334",
+      "6·34",
+      "368"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "25 Montgomery.",
+     "hydrogen": "25 Montgomery",
+     "numeric": true,
+     "row_flash": [
+      "25 Montgomery.",
+      "113",
+      "646",
+      "72,998",
+      "6·17",
+      "11,831"
+     ]
+    },
+    {
+     "kind": "row only in gemini-3.8-flash",
+     "row": [
+      "Average",
+      "Average"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "646",
+     "hydrogen": "Average 646",
+     "numeric": true,
+     "row_flash": [
+      "Total",
+      "391,630",
+      "646",
+      "253,012,132",
+      "6·34",
+      "3,97,74,378 for 252,142,616 lbs., excluding the two quantities marked 3."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 4,
+     "flash": "6·34",
+     "hydrogen": "Average 6·34",
+     "numeric": true,
+     "row_flash": [
+      "Total",
+      "391,630",
+      "646",
+      "253,012,132",
+      "6·34",
+      "3,97,74,378 for 252,142,616 lbs., excluding the two quantities marked 3."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poverty-and-un-british-rule-p0274",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "Australia (including bullion",
+     "hydrogen": "Australia (including bullion and specie which it produces)",
+     "numeric": false,
+     "row_flash": [
+      "Australia (including bullion",
+      "",
+      "",
+      "North American Colonies",
+      "70",
+      "5"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "",
+     "hydrogen": "271",
+     "numeric": true,
+     "row_flash": [
+      "Australia (including bullion",
+      "",
+      "",
+      "North American Colonies",
+      "70",
+      "5"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "",
+     "hydrogen": "0",
+     "numeric": true,
+     "row_flash": [
+      "Australia (including bullion",
+      "",
+      "",
+      "North American Colonies",
+      "70",
+      "5"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "and specie which it produces)",
+     "hydrogen": "Natal",
+     "numeric": false,
+     "row_flash": [
+      "and specie which it produces)",
+      "271",
+      "0",
+      "West India Islands",
+      "75",
+      "4"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "271",
+     "hydrogen": "28",
+     "numeric": true,
+     "row_flash": [
+      "and specie which it produces)",
+      "271",
+      "0",
+      "West India Islands",
+      "75",
+      "4"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "0",
+     "hydrogen": "8",
+     "numeric": true,
+     "row_flash": [
+      "and specie which it produces)",
+      "271",
+      "0",
+      "West India Islands",
+      "75",
+      "4"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "Natal",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "Natal",
+      "28",
+      "8",
+      "British India only",
+      "3",
+      "0"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "28",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "Natal",
+      "28",
+      "8",
+      "British India only",
+      "3",
+      "0"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "8",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "Natal",
+      "28",
+      "8",
+      "British India only",
+      "3",
+      "0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poverty-and-un-british-rule-p0354",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": ",, 774,099,570",
+     "hydrogen": "\" 774,099,570",
+     "numeric": true,
+     "row_flash": [
+      ",, 774,099,570",
+      "only are the actual imports."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poverty-and-un-british-rule-p0503",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "6. Central Provs",
+     "hydrogen": "6. Central Provs.",
+     "numeric": true,
+     "row_flash": [
+      "6. Central Provs",
+      "3",
+      "4",
+      "21",
+      "2",
+      "—",
+      "—",
+      "—",
+      "4",
+      "8,703,110",
+      "285,687"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0094",
+   "differences": []
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0126",
+   "differences": []
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0153",
+   "differences": [
+    {
+     "kind": "row only in gemini-3.8-flash",
+     "row": [
+      "From Surat—",
+      "",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "Dungaree 1",
+     "hydrogen": "Dungaree1",
+     "numeric": true,
+     "row_flash": [
+      "Dungaree 1",
+      "10,000",
+      "\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0285",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "Acces- sion.",
+     "hydrogen": "Accession.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "",
+      "Acces- sion.",
+      "About 1647.",
+      "Late.",
+      "Late.",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0342",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "\" 47,500 \" \"",
+     "hydrogen": ",, 47,500 ,, ,,",
+     "numeric": true,
+     "row_flash": [
+      "Saltpetre",
+      "\" 47,500 \" \"",
+      "2,964"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "\" refined",
+     "hydrogen": ",, refined",
+     "numeric": false,
+     "row_flash": [
+      "\" refined",
+      "\" 8,700 \" \"",
+      "1,170"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "\" 8,700 \" \"",
+     "hydrogen": ",, 8,700 ,, ,,",
+     "numeric": true,
+     "row_flash": [
+      "\" refined",
+      "\" 8,700 \" \"",
+      "1,170"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "\" 650 lb. avoird.",
+     "hydrogen": ",, 650 lb. avoird.",
+     "numeric": true,
+     "row_flash": [
+      "Borax",
+      "\" 650 lb. avoird.",
+      "175"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "\" 5,400 \" \"",
+     "hydrogen": ",, 5,400 ,, ,,",
+     "numeric": true,
+     "row_flash": [
+      "Yarn",
+      "\" 5,400 \" \"",
+      "2,390"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "100 \" =1200 yards",
+     "hydrogen": "100 ,, = 1200 yards",
+     "numeric": true,
+     "row_flash": [
+      "Betilles",
+      "100 \" =1200 yards",
+      "1,200"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "Miscell. charges, and some small errors",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "Miscell. charges, and some small errors",
+      "",
+      "2,000"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "",
+     "hydrogen": "Miscell. charges, and some small errors",
+     "numeric": false,
+     "row_flash": [
+      "Miscell. charges, and some small errors",
+      "",
+      "2,000"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "Value of cargo",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "Value of cargo",
+      "",
+      "62,754"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "",
+     "hydrogen": "Value of cargo",
+     "numeric": false,
+     "row_flash": [
+      "Value of cargo",
+      "",
+      "62,754"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "from-akbar-to-aurangzeb-p0360",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "Duties of Gujarat",
+     "hydrogen": "Dutties of Gujarat",
+     "numeric": false,
+     "row_flash": [
+      "Duties of Gujarat",
+      "About 12 yards."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "famines-and-land-assessments-p0085",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "Produce per Acre.",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "District.",
+      "Produce per Acre.",
+      "",
+      "",
+      "Rent per Acre.",
+      "",
+      "",
+      "Proportion of Rent to Produce."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "",
+     "hydrogen": "Produce per Acre.",
+     "numeric": false,
+     "row_flash": [
+      "District.",
+      "Produce per Acre.",
+      "",
+      "",
+      "Rent per Acre.",
+      "",
+      "",
+      "Proportion of Rent to Produce."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 4,
+     "flash": "Rent per Acre.",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "District.",
+      "Produce per Acre.",
+      "",
+      "",
+      "Rent per Acre.",
+      "",
+      "",
+      "Proportion of Rent to Produce."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 5,
+     "flash": "",
+     "hydrogen": "Rent per Acre.",
+     "numeric": false,
+     "row_flash": [
+      "District.",
+      "Produce per Acre.",
+      "",
+      "",
+      "Rent per Acre.",
+      "",
+      "",
+      "Proportion of Rent to Produce."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 7,
+     "flash": "Proportion of Rent to Produce.",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "District.",
+      "Produce per Acre.",
+      "",
+      "",
+      "Rent per Acre.",
+      "",
+      "",
+      "Proportion of Rent to Produce."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 8,
+     "flash": null,
+     "hydrogen": "Proportion of Rent to Produce.",
+     "numeric": false,
+     "row_flash": [
+      "District.",
+      "Produce per Acre.",
+      "",
+      "",
+      "Rent per Acre.",
+      "",
+      "",
+      "Proportion of Rent to Produce."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "£",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "£",
+      "s.",
+      "d.",
+      "£",
+      "s.",
+      "d.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "s.",
+     "hydrogen": "£",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "£",
+      "s.",
+      "d.",
+      "£",
+      "s.",
+      "d.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "d.",
+     "hydrogen": "s.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "£",
+      "s.",
+      "d.",
+      "£",
+      "s.",
+      "d.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 4,
+     "flash": "£",
+     "hydrogen": "d.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "£",
+      "s.",
+      "d.",
+      "£",
+      "s.",
+      "d.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 5,
+     "flash": "s.",
+     "hydrogen": "£",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "£",
+      "s.",
+      "d.",
+      "£",
+      "s.",
+      "d.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 6,
+     "flash": "d.",
+     "hydrogen": "s.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "£",
+      "s.",
+      "d.",
+      "£",
+      "s.",
+      "d.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 7,
+     "flash": "",
+     "hydrogen": "d.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "£",
+      "s.",
+      "d.",
+      "£",
+      "s.",
+      "d.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 8,
+     "flash": null,
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "£",
+      "s.",
+      "d.",
+      "£",
+      "s.",
+      "d.",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "famines-and-land-assessments-p0128",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "Rajshahye,",
+     "hydrogen": "Rajthahye,",
+     "numeric": false,
+     "row_flash": [
+      "Rajshahye,",
+      "48, 65, 840",
+      "1, 59, 30, 574"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "famines-and-land-assessments-p0304",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "",
+     "hydrogen": "Natives.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "",
+      "",
+      "",
+      "In Thousands of Rupees.",
+      "",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "",
+     "hydrogen": "Eurasians.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "",
+      "",
+      "",
+      "In Thousands of Rupees.",
+      "",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "",
+     "hydrogen": "Europeans.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "",
+      "",
+      "",
+      "In Thousands of Rupees.",
+      "",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "Natives.",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "Natives.",
+      "Eurasians.",
+      "Europeans.",
+      "Total Salaries of Natives.",
+      "Total Salaries of Eurasians.",
+      "Total Salaries of Europeans."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "Eurasians.",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "Natives.",
+      "Eurasians.",
+      "Europeans.",
+      "Total Salaries of Natives.",
+      "Total Salaries of Eurasians.",
+      "Total Salaries of Europeans."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "Europeans.",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "Natives.",
+      "Eurasians.",
+      "Europeans.",
+      "Total Salaries of Natives.",
+      "Total Salaries of Eurasians.",
+      "Total Salaries of Europeans."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "famines-and-land-assessments-p0316",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 9,
+     "flash": "£2,000 and undar £3,000.",
+     "hydrogen": "£2,000 and under £3,000.",
+     "numeric": true,
+     "row_flash": [
+      "",
+      "£100 and under £250.",
+      "",
+      "£250 and under £500.",
+      "",
+      "£500 and under £1000.",
+      "",
+      "£1,000 and under £2,000.",
+      "",
+      "£2,000 and undar £3,000.",
+      "",
+      "£5,000 and npwards.",
+      "",
+      "TOTAL.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 11,
+     "flash": "£5,000 and npwards.",
+     "hydrogen": "£5,000 and upwards.",
+     "numeric": true,
+     "row_flash": [
+      "",
+      "£100 and under £250.",
+      "",
+      "£250 and under £500.",
+      "",
+      "£500 and under £1000.",
+      "",
+      "£1,000 and under £2,000.",
+      "",
+      "£2,000 and undar £3,000.",
+      "",
+      "£5,000 and npwards.",
+      "",
+      "TOTAL.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "Amount.",
+     "hydrogen": "£ Amount.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amonnt.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 4,
+     "flash": "Amount.",
+     "hydrogen": "£ Amount.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amonnt.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 6,
+     "flash": "Amount.",
+     "hydrogen": "£ Amount.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amonnt.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 8,
+     "flash": "Amount.",
+     "hydrogen": "£ Amount.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amonnt.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 10,
+     "flash": "Amonnt.",
+     "hydrogen": "£ Amount.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amonnt.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 12,
+     "flash": "Amount.",
+     "hydrogen": "£ Amount.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amonnt.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 14,
+     "flash": "Amount.",
+     "hydrogen": "£ Amount.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amonnt.",
+      "No.",
+      "Amount.",
+      "No.",
+      "Amount."
+     ]
+    },
+    {
+     "kind": "row only in gemini-4-hydrogen",
+     "row": [
+      "SALARIES:",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "SALARIES: European",
+     "hydrogen": "European",
+     "numeric": false,
+     "row_flash": [
+      "SALARIES: European",
+      "181",
+      "£ 27,316",
+      "84",
+      "£ 27,919",
+      "60",
+      "£ 40,825",
+      "19",
+      "£ 22,300",
+      "1",
+      "£ 2,000",
+      "1",
+      "£ 5,000",
+      "346",
+      "£ 125,360"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "£ 27,316",
+     "hydrogen": "27,316",
+     "numeric": true,
+     "row_flash": [
+      "SALARIES: European",
+      "181",
+      "£ 27,316",
+      "84",
+      "£ 27,919",
+      "60",
+      "£ 40,825",
+      "19",
+      "£ 22,300",
+      "1",
+      "£ 2,000",
+      "1",
+      "£ 5,000",
+      "346",
+      "£ 125,360"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 4,
+     "flash": "£ 27,919",
+     "hydrogen": "27,919",
+     "numeric": true,
+     "row_flash": [
+      "SALARIES: European",
+      "181",
+      "£ 27,316",
+      "84",
+      "£ 27,919",
+      "60",
+      "£ 40,825",
+      "19",
+      "£ 22,300",
+      "1",
+      "£ 2,000",
+      "1",
+      "£ 5,000",
+      "346",
+      "£ 125,360"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 6,
+     "flash": "£ 40,825",
+     "hydrogen": "40,825",
+     "numeric": true,
+     "row_flash": [
+      "SALARIES: European",
+      "181",
+      "£ 27,316",
+      "84",
+      "£ 27,919",
+      "60",
+      "£ 40,825",
+      "19",
+      "£ 22,300",
+      "1",
+      "£ 2,000",
+      "1",
+      "£ 5,000",
+      "346",
+      "£ 125,360"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 8,
+     "flash": "£ 22,300",
+     "hydrogen": "22,800",
+     "numeric": true,
+     "row_flash": [
+      "SALARIES: European",
+      "181",
+      "£ 27,316",
+      "84",
+      "£ 27,919",
+      "60",
+      "£ 40,825",
+      "19",
+      "£ 22,300",
+      "1",
+      "£ 2,000",
+      "1",
+      "£ 5,000",
+      "346",
+      "£ 125,360"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 10,
+     "flash": "£ 2,000",
+     "hydrogen": "2,000",
+     "numeric": true,
+     "row_flash": [
+      "SALARIES: European",
+      "181",
+      "£ 27,316",
+      "84",
+      "£ 27,919",
+      "60",
+      "£ 40,825",
+      "19",
+      "£ 22,300",
+      "1",
+      "£ 2,000",
+      "1",
+      "£ 5,000",
+      "346",
+      "£ 125,360"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 12,
+     "flash": "£ 5,000",
+     "hydrogen": "5,000",
+     "numeric": true,
+     "row_flash": [
+      "SALARIES: European",
+      "181",
+      "£ 27,316",
+      "84",
+      "£ 27,919",
+      "60",
+      "£ 40,825",
+      "19",
+      "£ 22,300",
+      "1",
+      "£ 2,000",
+      "1",
+      "£ 5,000",
+      "346",
+      "£ 125,360"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 14,
+     "flash": "£ 125,360",
+     "hydrogen": "125,860",
+     "numeric": true,
+     "row_flash": [
+      "SALARIES: European",
+      "181",
+      "£ 27,316",
+      "84",
+      "£ 27,919",
+      "60",
+      "£ 40,825",
+      "19",
+      "£ 22,300",
+      "1",
+      "£ 2,000",
+      "1",
+      "£ 5,000",
+      "346",
+      "£ 125,360"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "Nativa",
+     "hydrogen": "Native",
+     "numeric": false,
+     "row_flash": [
+      "Nativa",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+     "hydrogen": "FURLOUGH PAY AND ABSENTEE ALLOWANCES:",
+     "numeric": false,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": "675",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "112,518",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "528",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 4,
+     "flash": "184,086",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 5,
+     "flash": "289",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 6,
+     "flash": "188,383 *982",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 7,
+     "flash": "41",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 8,
+     "flash": "46,698",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 9,
+     "flash": ".",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 10,
+     "flash": ".",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 11,
+     "flash": ".",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 12,
+     "flash": ".",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 13,
+     "flash": "1,533",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 14,
+     "flash": "532,668",
+     "hydrogen": "",
+     "numeric": true,
+     "row_flash": [
+      "FURLOUGH PAY AND ABSENTEE ALLOWANCES: European",
+      "675",
+      "112,518",
+      "528",
+      "184,086",
+      "289",
+      "188,383 *982",
+      "41",
+      "46,698",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1,533",
+      "532,668"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "",
+     "hydrogen": "European",
+     "numeric": false,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": ".",
+     "hydrogen": "675",
+     "numeric": true,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": ".",
+     "hydrogen": "112,518",
+     "numeric": true,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": ".",
+     "hydrogen": "528",
+     "numeric": true,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 4,
+     "flash": ".",
+     "hydrogen": "184,086",
+     "numeric": true,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 5,
+     "flash": ".",
+     "hydrogen": "258",
+     "numeric": true,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 6,
+     "flash": ".",
+     "hydrogen": "188,383 *983",
+     "numeric": true,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 7,
+     "flash": ".",
+     "hydrogen": "41",
+     "numeric": true,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 8,
+     "flash": ".",
+     "hydrogen": "46,698",
+     "numeric": true,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 9,
+     "flash": ".",
+     "hydrogen": "..",
+     "numeric": false,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 13,
+     "flash": ".",
+     "hydrogen": "1,583",
+     "numeric": true,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 14,
+     "flash": ".",
+     "hydrogen": "532,668",
+     "numeric": true,
+     "row_flash": [
+      "",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "row only in gemini-4-hydrogen",
+     "row": [
+      "RETIRED PAY AND PENSIONS:",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "RETIRED PAY AND PENSIONS: European",
+     "hydrogen": "European",
+     "numeric": false,
+     "row_flash": [
+      "RETIRED PAY AND PENSIONS: European",
+      "864",
+      "137,196 *551",
+      "981",
+      "†358,567 *1,000",
+      "985",
+      "†688,914 *2,800",
+      "616",
+      "†688,707 *15,600",
+      "3",
+      "6,650",
+      ".",
+      ".",
+      "†3,449",
+      "1,897,385"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 6,
+     "flash": "†688,914 *2,800",
+     "hydrogen": "†688,314 *2,800",
+     "numeric": true,
+     "row_flash": [
+      "RETIRED PAY AND PENSIONS: European",
+      "864",
+      "137,196 *551",
+      "981",
+      "†358,567 *1,000",
+      "985",
+      "†688,914 *2,800",
+      "616",
+      "†688,707 *15,600",
+      "3",
+      "6,650",
+      ".",
+      ".",
+      "†3,449",
+      "1,897,385"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 13,
+     "flash": "†3,449",
+     "hydrogen": "‡3,449",
+     "numeric": true,
+     "row_flash": [
+      "RETIRED PAY AND PENSIONS: European",
+      "864",
+      "137,196 *551",
+      "981",
+      "†358,567 *1,000",
+      "985",
+      "†688,914 *2,800",
+      "616",
+      "†688,707 *15,600",
+      "3",
+      "6,650",
+      ".",
+      ".",
+      "†3,449",
+      "1,897,385"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 1,
+     "flash": ".",
+     "hydrogen": "..",
+     "numeric": false,
+     "row_flash": [
+      "Eurasian",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 12,
+     "flash": "6,910",
+     "hydrogen": "8,910",
+     "numeric": true,
+     "row_flash": [
+      "Native",
+      "1",
+      "220",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1",
+      "6,910",
+      "2",
+      "7,130"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 14,
+     "flash": "7,130",
+     "hydrogen": "7,180",
+     "numeric": true,
+     "row_flash": [
+      "Native",
+      "1",
+      "220",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1",
+      "6,910",
+      "2",
+      "7,130"
+     ]
+    },
+    {
+     "kind": "row only in gemini-4-hydrogen",
+     "row": [
+      "PENSIONS TOWARDS WHICH OFFICERS HAVE CONTRIBUTED:",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "PENSIONS TOWARDS WHICH OFFICERS HAVE CONTRIBUTED: European",
+     "hydrogen": "European",
+     "numeric": false,
+     "row_flash": [
+      "PENSIONS TOWARDS WHICH OFFICERS HAVE CONTRIBUTED: European",
+      "2,217",
+      "312,583",
+      "1,284",
+      "401,575",
+      "100",
+      "78,748",
+      "352",
+      "352,900",
+      "4",
+      "8,728",
+      ".",
+      ".",
+      "3,957",
+      "1,154,534"
+     ]
+    },
+    {
+     "kind": "row only in gemini-4-hydrogen",
+     "row": [
+      "GRATUITIES:",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "GRATUITIES: Enropean",
+     "hydrogen": "European",
+     "numeric": false,
+     "row_flash": [
+      "GRATUITIES: Enropean",
+      "2",
+      "278",
+      "1",
+      "453",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "3",
+      "731"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "Nativa",
+     "hydrogen": "Native",
+     "numeric": false,
+     "row_flash": [
+      "Nativa",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "\" Eurasian",
+     "hydrogen": "Eurasian",
+     "numeric": false,
+     "row_flash": [
+      "\" Eurasian",
+      "1",
+      "100",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1",
+      "100"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "\" Native",
+     "hydrogen": "Native",
+     "numeric": false,
+     "row_flash": [
+      "\" Native",
+      "12",
+      "1,766",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1",
+      "6,910",
+      "13",
+      "8,676"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "1,766",
+     "hydrogen": "1,786",
+     "numeric": true,
+     "row_flash": [
+      "\" Native",
+      "12",
+      "1,766",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1",
+      "6,910",
+      "13",
+      "8,676"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 12,
+     "flash": "6,910",
+     "hydrogen": "8,910",
+     "numeric": true,
+     "row_flash": [
+      "\" Native",
+      "12",
+      "1,766",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      ".",
+      "1",
+      "6,910",
+      "13",
+      "8,676"
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 6,
+     "flash": "898,053",
+     "hydrogen": "998,058",
+     "numeric": true,
+     "row_flash": [
+      "TOTAL",
+      "3,952",
+      "592,308",
+      "2,878",
+      "973,600",
+      "1,434",
+      "898,053",
+      "1,028",
+      "1,126,205",
+      "8",
+      "17,378",
+      "2",
+      "11,910",
+      "9,802",
+      "3,719,454"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "truth-about-indian-opium-p0031",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 2,
+     "flash": "Straits Settle- ments.",
+     "hydrogen": "Straits Settlements.",
+     "numeric": false,
+     "row_flash": [
+      "Year.",
+      "* China (including Hong Kong and Macao).",
+      "Straits Settle- ments.",
+      "United King- dom.",
+      "East Coast of Africa.",
+      "Mau- ritius.",
+      "Natal.",
+      "Re- union.",
+      "Aden.",
+      "Ceylon.",
+      "French Indo- China.",
+      "Dutch East Indies.",
+      "Philip- pines.",
+      "Aus- tralia.",
+      "Other Coun- tries. (See p. 28.)",
+      "Total.",
+      "Year."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 3,
+     "flash": "United King- dom.",
+     "hydrogen": "United Kingdom.",
+     "numeric": false,
+     "row_flash": [
+      "Year.",
+      "* China (including Hong Kong and Macao).",
+      "Straits Settle- ments.",
+      "United King- dom.",
+      "East Coast of Africa.",
+      "Mau- ritius.",
+      "Natal.",
+      "Re- union.",
+      "Aden.",
+      "Ceylon.",
+      "French Indo- China.",
+      "Dutch East Indies.",
+      "Philip- pines.",
+      "Aus- tralia.",
+      "Other Coun- tries. (See p. 28.)",
+      "Total.",
+      "Year."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 5,
+     "flash": "Mau- ritius.",
+     "hydrogen": "Mauritius.",
+     "numeric": false,
+     "row_flash": [
+      "Year.",
+      "* China (including Hong Kong and Macao).",
+      "Straits Settle- ments.",
+      "United King- dom.",
+      "East Coast of Africa.",
+      "Mau- ritius.",
+      "Natal.",
+      "Re- union.",
+      "Aden.",
+      "Ceylon.",
+      "French Indo- China.",
+      "Dutch East Indies.",
+      "Philip- pines.",
+      "Aus- tralia.",
+      "Other Coun- tries. (See p. 28.)",
+      "Total.",
+      "Year."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 7,
+     "flash": "Re- union.",
+     "hydrogen": "Re-union.",
+     "numeric": false,
+     "row_flash": [
+      "Year.",
+      "* China (including Hong Kong and Macao).",
+      "Straits Settle- ments.",
+      "United King- dom.",
+      "East Coast of Africa.",
+      "Mau- ritius.",
+      "Natal.",
+      "Re- union.",
+      "Aden.",
+      "Ceylon.",
+      "French Indo- China.",
+      "Dutch East Indies.",
+      "Philip- pines.",
+      "Aus- tralia.",
+      "Other Coun- tries. (See p. 28.)",
+      "Total.",
+      "Year."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 10,
+     "flash": "French Indo- China.",
+     "hydrogen": "French Indo-China.",
+     "numeric": false,
+     "row_flash": [
+      "Year.",
+      "* China (including Hong Kong and Macao).",
+      "Straits Settle- ments.",
+      "United King- dom.",
+      "East Coast of Africa.",
+      "Mau- ritius.",
+      "Natal.",
+      "Re- union.",
+      "Aden.",
+      "Ceylon.",
+      "French Indo- China.",
+      "Dutch East Indies.",
+      "Philip- pines.",
+      "Aus- tralia.",
+      "Other Coun- tries. (See p. 28.)",
+      "Total.",
+      "Year."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 12,
+     "flash": "Philip- pines.",
+     "hydrogen": "Philippines.",
+     "numeric": false,
+     "row_flash": [
+      "Year.",
+      "* China (including Hong Kong and Macao).",
+      "Straits Settle- ments.",
+      "United King- dom.",
+      "East Coast of Africa.",
+      "Mau- ritius.",
+      "Natal.",
+      "Re- union.",
+      "Aden.",
+      "Ceylon.",
+      "French Indo- China.",
+      "Dutch East Indies.",
+      "Philip- pines.",
+      "Aus- tralia.",
+      "Other Coun- tries. (See p. 28.)",
+      "Total.",
+      "Year."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 13,
+     "flash": "Aus- tralia.",
+     "hydrogen": "Australia.",
+     "numeric": false,
+     "row_flash": [
+      "Year.",
+      "* China (including Hong Kong and Macao).",
+      "Straits Settle- ments.",
+      "United King- dom.",
+      "East Coast of Africa.",
+      "Mau- ritius.",
+      "Natal.",
+      "Re- union.",
+      "Aden.",
+      "Ceylon.",
+      "French Indo- China.",
+      "Dutch East Indies.",
+      "Philip- pines.",
+      "Aus- tralia.",
+      "Other Coun- tries. (See p. 28.)",
+      "Total.",
+      "Year."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 14,
+     "flash": "Other Coun- tries. (See p. 28.)",
+     "hydrogen": "Other Countries. (See p. 28.)",
+     "numeric": true,
+     "row_flash": [
+      "Year.",
+      "* China (including Hong Kong and Macao).",
+      "Straits Settle- ments.",
+      "United King- dom.",
+      "East Coast of Africa.",
+      "Mau- ritius.",
+      "Natal.",
+      "Re- union.",
+      "Aden.",
+      "Ceylon.",
+      "French Indo- China.",
+      "Dutch East Indies.",
+      "Philip- pines.",
+      "Aus- tralia.",
+      "Other Coun- tries. (See p. 28.)",
+      "Total.",
+      "Year."
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 6,
+     "flash": "Chests",
+     "hydrogen": "Chests.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests",
+      "Chests",
+      "Chests",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 7,
+     "flash": "Chests",
+     "hydrogen": "Chests.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests",
+      "Chests",
+      "Chests",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 8,
+     "flash": "Chests",
+     "hydrogen": "Chests.",
+     "numeric": false,
+     "row_flash": [
+      "",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests",
+      "Chests",
+      "Chests",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      "Chests.",
+      ""
+     ]
+    },
+    {
+     "kind": "cell",
+     "col": 8,
+     "flash": "10",
+     "hydrogen": "19",
+     "numeric": true,
+     "row_flash": [
+      "1870-71",
+      "77,105",
+      "8,054",
+      "54",
+      "13",
+      "9",
+      "—",
+      "10",
+      "10",
+      "34",
+      "—",
+      "224",
+      "—",
+      "5",
+      "—",
+      "85,518",
+      "1870-71"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "truth-about-indian-opium-p0033",
+   "differences": [
+    {
+     "kind": "cell",
+     "col": 0,
+     "flash": "—",
+     "hydrogen": "",
+     "numeric": false,
+     "row_flash": [
+      "—",
+      "£",
+      "£"
+     ]
+    }
+   ]
+  }
+ ]
+}

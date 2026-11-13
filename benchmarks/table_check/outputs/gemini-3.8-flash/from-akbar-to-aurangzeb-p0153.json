@@ -1,0 +1,371 @@
+{
+  "wire": {
+    "printed_folio": "131",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          98,
+          59,
+          126,
+          74
+        ],
+        "text": "<sc>iv</sc>"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          193,
+          58,
+          755,
+          78
+        ],
+        "text": "NEW MARKETS IN WESTERN EUROPE"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          808,
+          65,
+          846,
+          81
+        ],
+        "text": "131"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          99,
+          93,
+          845,
+          134
+        ],
+        "text": "[L01] consequently depended entirely on considerations of price and\n[L02] quality.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          98,
+          137,
+          845,
+          474
+        ],
+        "text": "[L03] The next phase of the trade is marked by the growing\n[L04] importance of the East Coast, which was soon to supersede\n[L05] Gujarat as the principal source of supply for Western Europe.\n[L06] After the consignment of 1638–39, which has been mentioned\n[L07] above, there appears to have been an interruption in the\n[L08] exports from this region, for in 1644 the Company wrote that\n[L09] they had received nothing but one bale of longcloth in five\n[L10] years. In 1646, however, goods from Madras had reached\n[L11] England, and sold to advantage; while in 1650, at a time\n[L12] when European markets were depressed, it was recorded that\n[L13] sales consisted chiefly of goods from Coromandel, which “are\n[L14] now preferred before any of the Surat clothing, because they\n[L15] are best fit for French and other foreign sales.” It may\n[L16] be said, then, that the trade entered on the new phase about\n[L17] the year 1646, when the supplies from Gujarat, Agra, and\n[L18] Sind began to be supplemented regularly from the East Coast.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          96,
+          473,
+          842,
+          661
+        ],
+        "text": "[L19] I have not succeeded in finding figures to show the volume\n[L20] of exports during the next ten years, but the instructions for\n[L21] purchases at various centres suggest that trade was not ex-\n[L22] panding beyond the standard of 1640. It is clear, however,\n[L23] that exports rose largely during the years when trade was\n[L24] practically open, for when the Company’s monopoly was\n[L25] restored the English market was found to be greatly over-\n[L26] stocked. The quantities ordered for supply during the year\n[L27] 1658 were as follows:",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          97,
+          679,
+          742,
+          709
+        ],
+        "text": "<i>From Surat</i>— |  | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "<i>From Surat</i>—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          141,
+          694,
+          742,
+          712
+        ],
+        "text": "Mercoolis . | 10,000 | pieces.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Mercoolis .",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10,000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "pieces.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          141,
+          709,
+          722,
+          726
+        ],
+        "text": "Narrow baftas | 10,000 | „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Narrow baftas",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10,000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          141,
+          725,
+          722,
+          742
+        ],
+        "text": "Broad baftas | 5,000 | „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Broad baftas",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5,000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          141,
+          739,
+          721,
+          755
+        ],
+        "text": "Sind calico | 10,000 | „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Sind calico",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10,000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          140,
+          755,
+          721,
+          770
+        ],
+        "text": "Dariyabads | 10,000 | „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Dariyabads",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10,000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          141,
+          768,
+          722,
+          787
+        ],
+        "text": "Dungaree <sup>1</sup> | 10,000 | „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Dungaree <sup>1</sup>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10,000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          141,
+          784,
+          721,
+          800
+        ],
+        "text": "Other calico | 8,500 | „",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Other calico",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8,500",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          141,
+          815,
+          721,
+          832
+        ],
+        "text": " | 63,500 | „",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "63,500",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          223,
+          831,
+          715,
+          847
+        ],
+        "text": "[L28] also 1000 pieces of chintz, and 300 chintz quilts.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          96,
+          866,
+          838,
+          897
+        ],
+        "text": "[L29] <sup>1</sup> Dungaree was cloth of a very low grade (<i>Hobson-Jobson</i>, <i>s.v.</i>). It\n[L30] appears in the Dutch invoices as used for packing the bales of other goods.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 9970,
+    "cached_input_tokens": 0,
+    "output_tokens": 2696,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0175875,
+    "latency_ms": 19731,
+    "timestamp": "2026-11-13T08:53:38.718134+00:00",
+    "response_hash": "c1528c61cc1cd97f62dcbc4749b8529fadc189484791df993d26c199077d0b45"
+  }
+}
