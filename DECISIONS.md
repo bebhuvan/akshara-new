@@ -273,3 +273,16 @@ that was invalid (crops pulled in neighbouring paragraphs; fixed and re-run).
 
 **Rejected as method:** adopting any lever on tuning results alone; judging levers by character error rate
 (swamped by run-to-run noise on tables).
+
+## D13 — Briefs for outside reviewers live in `reviews/` (2026-11-13)
+
+**Decided:** Briefs written to hand the project to an independent reviewer (another model or a person)
+go in `reviews/<date>-<topic>.md`, starting with `reviews/2026-11-13-brief-for-external-review.md`,
+which summarises the day's work, results, mistakes and open questions for a sceptical second opinion.
+Replies and their outcomes are recorded here as new decisions, not by editing the brief.
+
+**Why:** Bhuvanesh asked for a document to give Gemini; it is a dated snapshot for outsiders, not a
+living project doc, so it stays out of the six canonical `docs/` files and the repo-root cap.
+
+**Rejected:** adding it to `docs/` (would break the markdown cap and go stale); pasting it only in chat
+(would be lost and could not be shared).
