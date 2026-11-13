@@ -92,6 +92,7 @@ it; the reason is given because rules changed after seeing results deserve suspi
 | A single-character fraction equals its markup form (`½` = `<sup>1</sup>/<sub>2</sub>`) (D16) | same print, two encodings |
 | In table cells only: trailing leader dots on labels ignored; `„ “ ”` compared as one ditto mark; hyphen and en dash between digits compared equal (D16) | the prompt asks for leaders to be dropped; dittos and range dashes were keyed inconsistently |
 | Numeric table cells scored separately (`table_numeric_cell_error_rate`) (D16) | separates reading figures from labelling and layout |
+| In the character metric a table row is its non-blank cells joined by spaces (D19) | the ` \| ` dividers and blank cells were charged again as character errors; layout is scored by the table metrics (Dutt p. 314: Hydrogen 363 -> 90) |
 | Tables aligned in 2D: `colspan`/`rowspan` expanded, rows matched by least cell error (D16) | a merged or split heading row shifted every later row and charged each cell again |
 | An answer key may list `alternative_blocks`, equally faithful table layouts; a reader is scored against the one it matches best. Each must hold exactly the same letters, digits and marks (checked when the exam loads) (D16) | a key written in one reader's layout rewarded that reader for layout, not reading (Opium p. 15, Naoroji p. 501, Dutt p. 314) |
 | Prompts may not quote the answer keys: `tests/test_prompts_carry_no_exam_answers.py` fails if a prompt holds a distinctive exam word, a 5-digit figure or an 8-word run from a key (D16) | an outside review had copied exam misprints into the system prompt |
@@ -201,6 +202,13 @@ Naoroji p. 501, Watters p. 15). Spelling note vs a plain Flash repeat: accents 4
    held-out.
 4. Hydrogen at thinking "medium" (only low and high were tried).
 5. A hyphenation metric, so wrong joins are scored again.
+8. Answer-key audit (D19, free): (a) numbered inscription/manuscript lines are keyed `verse` on Palas pp. 48, 51,
+   66, 79 but `list_item` on p. 81, and readers split between `blockquote`, `body`, `list_item`; the prompt has no
+   rule for them (about 75 of Hydrogen's 120 block-type errors). Needs one convention in the prompt and the
+   keys, then a measured re-read. (b) Palas p. 122 keys a publisher's series list as `toc_entry`; the prompt
+   reserves that for a book's own contents; both readers say `list_item`. (c) Real reader misses: small
+   capitals in table headings (Naoroji p. 501, 78 words, both readers); Flash bolds 73 words on Kashmiri p. 13.
+   (d) Left as judgment calls: Behar p. 307 entry numbers keyed bold; Buchanan p. 21 map lettering.
 6. Repeat each main reader at least once to put error bars on every number above.
 7. Derive the spelling note from a canary sample instead of a full first pass (cheaper, and avoids using the
    page's own first-pass reading).
@@ -212,3 +220,4 @@ Naoroji p. 501, Watters p. 15). Spelling note vs a plain Flash repeat: accents 4
 - 2026-11-13: E4 winners adopted (D15): reader profiles, spelling note for Flash prose pages, rare-character flag; held-out wins are guarded by `tests/test_exam.py`.
 - 2026-11-13: D16: outside review triaged; scorer rules added (§3) with reasons; layout-neutral keys; prompt leak guard; re-scored results (§6.5).
 - 2026-11-13: E5 (table check) and E6 (Mughal Hydrogen batch re-read) recorded; D17.
+- 2026-11-13: D19: table dividers no longer counted as character errors; answer-key audit findings (§7.8).

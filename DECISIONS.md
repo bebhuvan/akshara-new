@@ -461,3 +461,19 @@ sign-off may still record `verified`. The rest of D17 stands.
 
 **Open:** what "verified" should mean for a solo project, decided by him. The withdrawn version is in
 commit d01c5f9 if he wants it back.
+
+## D19 — Character metric no longer counts table cell dividers (2026-11-13)
+
+**Decided:** in the exam's character metric a table row is its non-blank cells joined by spaces, not the
+cells joined with ` | `. Layout differences were charged twice, once by the table metrics and again as
+characters: on Dutt p. 314 Hydrogen's 363 "character errors" were 90 real ones. Held-out character errors on
+the stored reads: Flash 671 -> 379, Hydrogen 580 -> 304, a Flash repeat 772 -> 488; the order of readers is
+unchanged. Baselines regenerated. Offline test: a different cell layout with the same figures scores 0
+character errors, and one misread digit scores 1.
+
+**Rejected:** dropping table rows from the character metric altogether (a misread figure must still count
+there for pages scored without a table key).
+
+**Also recorded (free audit, `docs/EXPERIMENTS.md` §7.8):** most remaining block-type errors come from an
+unwritten convention for numbered inscription lines, and the keys themselves are inconsistent on it. Fixing
+that needs a convention in the prompt and a measured re-read, so it is a next step, not done here.
