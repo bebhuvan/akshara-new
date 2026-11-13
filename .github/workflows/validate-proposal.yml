@@ -17,14 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.12"
-      - name: Install Akshara validation runtime
-        run: pip install -e ".[dev]"
+          version: "0.13.8"
+      - name: Install exactly what uv.lock pins
+        run: uv sync --frozen
       - name: Validate all correction, ledger, and community proposal files
         run: |
-          python - <<'PY'
+          uv run --frozen python - <<'PY'
           import json
           from pathlib import Path
           from akshara.core.schema import validate_data
@@ -44,4 +44,4 @@ jobs:
           print(f"Validated {checked} correction/proposal/ledger JSON file(s) with zero schema or tag errors.")
           PY
       - name: Run unit test suite
-        run: pytest tests -q
+        run: uv run --frozen pytest tests -q

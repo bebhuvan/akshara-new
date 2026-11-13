@@ -15,6 +15,7 @@ Replaces 24 fragmented legacy scripts with a single coherent subcommand tree:
 - `record-rereads` : Record an earlier `verify-hotspots` run as per-page re-read evidence in the proof ledger
 - `publish`        : Stage `<50 MB` scrubbed Git bundle + GitHub Release binaries for `akshara.ink`
 - `benchmark`      : `--exam` scores the fixed hard-page exam per class (offline); or score one table vs ground truth
+- `size-budget`    : Report source files over ~1,000 lines and total source lines (`--fail` to gate)
 - `status`         : Refresh `CATALOG_STATUS.md` portfolio matrix & chronological run ledger
 - `gc`             : Safely reclaim regenerable workspace PNG renders, previews, & staging trees (dry-run default)
 - `doctor`         : Run 1-second environment, pricing, book-config, & stale-correction health checks
@@ -38,6 +39,7 @@ from akshara.extraction.hotspot_verifier import verify_existing_run_hotspots
 from akshara.extraction.legacy_import import import_legacy_run
 from akshara.extraction.pipeline import run_extraction_pipeline
 from akshara.maintenance import build_catalog_status, garbage_collect_workspace, run_repo_doctor
+from akshara.size_budget import FILE_LINE_BUDGET, format_report, measure_source
 from akshara.proofing import build_static_proofing_site, intake_community_proposal, record_machine_rereads
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
 from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
@@ -254,6 +256,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_bench.add_argument(
         "--write-baseline", action="store_true", help="Commit-worthy: make this scorecard the new baseline"
     )
+
+    # size-budget
+    p_size = sub.add_parser("size-budget", help="Report source files over the line budget and total source lines")
+    p_size.add_argument("--max-lines", type=int, default=FILE_LINE_BUDGET)
+    p_size.add_argument("--fail", action="store_true", help="Exit 1 when any file is over budget")
 
     # status
     sub.add_parser("status", help="Refresh CATALOG_STATUS.md master book matrix & chronological run ledger")
@@ -579,6 +586,11 @@ def main(argv: list[str] | None = None) -> int:
         res = score_table_ground_truth(env, args.ground_truth)
         print(json.dumps(res, indent=2))
         return 0
+
+    if args.command == "size-budget":
+        report = measure_source(repo.root / "src", file_line_budget=args.max_lines)
+        print(format_report(report))
+        return 1 if (args.fail and report["files_over_budget"]) else 0
 
     if args.command == "status":
         doc = build_catalog_status(paths=repo, write_markdown=True)

@@ -115,3 +115,21 @@ own decision:
   witness (`उद्राछ` vs `उदराछ`) as high priority for a human look. Our validators flag garbage but
   not one-letter Indic substitutions.
 - **P4 Grapheme-safe truncation** in the proofing UI (never cut after a virama or combining mark).
+
+## D7 — One `./verify` gate, CI on every push, and a size budget (2026-11-13)
+
+**Decided:** `./verify` runs, in order: `ruff format --check`, `ruff check`, the offline test suite,
+the exam guard (`akshara benchmark --exam --check`), `uv audit` (OSV vulnerability database) and the
+size budget. `.github/workflows/verify.yml` runs it on every push and pull request with
+`uv sync --frozen`; the proposal workflow now also installs from `uv.lock` instead of `pip install -e`.
+All 47 unformatted files were reformatted in one formatting-only commit. `akshara size-budget`
+reports every source file over 1,000 lines and the total (today: 25,375 lines in 52 files, six files
+over budget, the largest `compiler/book_ast.py` at 2,436). It only reports; `--fail` makes it a gate
+once those files are split, which is a separate task.
+
+**Why:** generation 5 collapsed at 382 files with no single check anyone ran. One command that a
+non-programmer can run and read ("verify: all checks passed") is the guard against a seventh rewrite.
+
+**Rejected:** `pip-audit` (a new dependency; `uv audit` is built into the uv we already use, though it
+is marked experimental); failing on size today (would block all work until a refactor that is out of
+scope); a pre-commit framework (another dependency; CI plus `./verify` is enough for a solo repo).

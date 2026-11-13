@@ -42,7 +42,7 @@ akshara_new/
                         PROOFING_BRIEFING.md, & zero-storage static Proofing Studio
   config/               Fail-closed model pricing table (with scheduled_rates)
   schemas/ prompts/     Lean VLM wire contracts & deterministic AST schemas (6 schemas, 7 prompts)
-  src/akshara/          Clean compiler package (41 focused modules, 1 unified CLI with 19 subcommands)
+  src/akshara/          Compiler package (52 Python files, 1 unified CLI with 21 subcommands; `akshara size-budget` reports sizes)
   workers/pr_relay/     Stateless ~195-line Cloudflare Worker turning browser edits into GitHub PRs
   benchmarks/exam/      The fixed hard-page exam (scans, answer key, stored outputs, baseline); see `akshara benchmark --exam`
   tests/                pytest verification suite
@@ -53,8 +53,9 @@ akshara_new/
 ## Quickstart
 
 ```bash
-# 1. Run the verification suite
-uv run pytest -q
+# 1. Run the one quality gate (format, lint, offline tests, hard-page exam guard, dependency audit,
+#    size budget). CI runs the same script on every push. It makes no model calls.
+./verify
 
 # 2. Initialize a book in a collection (with Internet Archive ID for JP2 ingest & zero-storage scan streaming)
 uv run akshara init-book early-history-tea-industry \
@@ -89,4 +90,7 @@ uv run akshara publish famines-and-land-assessments --staging-dir workspace/buil
 uv run akshara status
 uv run akshara doctor
 uv run akshara gc          # dry-run preview; pass --apply to delete regenerable PNG renders
+
+# 9. Score the fixed hard-page exam for a candidate's stored outputs (free, offline)
+uv run akshara benchmark --exam --candidate gemini-3.8-flash --check
 ```

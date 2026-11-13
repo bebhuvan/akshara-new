@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# The one quality gate. Run it before saying anything is done; CI runs it on every push.
+# Everything here is free: no model calls. Only the dependency audit uses the network (OSV database).
+set -euo pipefail
+cd "$(dirname "$0")"
+
+step() { printf '\n== %s\n' "$1"; }
+
+step "Format check (ruff format --check)"
+uv run --frozen ruff format --check .
+
+step "Lint (ruff check)"
+uv run --frozen ruff check .
+
+step "Tests (pytest, offline)"
+uv run --frozen pytest -q
+
+step "Hard-page exam guard (no class may get worse than the committed baseline)"
+uv run --frozen akshara benchmark --exam --check
+
+step "Dependency audit (uv audit, OSV)"
+uv audit --frozen --preview-features audit-command
+
+step "Size budget (report only)"
+uv run --frozen akshara size-budget
+
+printf '\nverify: all checks passed\n'
