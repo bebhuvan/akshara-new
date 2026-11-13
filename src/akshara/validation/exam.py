@@ -410,8 +410,10 @@ def _table_rows(blocks: list[dict[str, Any]]) -> list[list[_MaskedText]]:
 
 
 def _block_stream_masked(b: dict[str, Any]) -> _MaskedText:
+    # A table row's reading is its cell text; cell boundaries and blank cells are layout, scored by the table
+    # metrics. Joining with " | " charged every extra or missing blank cell again as character errors (D19).
     if b["cells"]:
-        return _join_masked([c["masked"] for c in b["cells"]], " | ")
+        return _join_masked([c["masked"] for c in b["cells"] if c["masked"].text.strip()], " ")
     return b["masked"]
 
 

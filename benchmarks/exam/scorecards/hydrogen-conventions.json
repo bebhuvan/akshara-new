@@ -42,9 +42,9 @@
       "pages_in_exam": 26,
       "metrics": {
         "character_error_rate": {
-          "errors": 270,
-          "out_of": 32457,
-          "rate": 0.008319
+          "errors": 267,
+          "out_of": 32259,
+          "rate": 0.008277
         },
         "special_character_error_rate": {
           "errors": 48,
@@ -57,9 +57,9 @@
           "rate": 0.168186
         },
         "footnote_link_error_rate": {
-          "errors": 1,
+          "errors": 0,
           "out_of": 34,
-          "rate": 0.029412
+          "rate": 0.0
         },
         "join_error_rate": {
           "errors": 22,
@@ -195,9 +195,9 @@
           "rate": 0.026316
         },
         "footnote_link_error_rate": {
-          "errors": 1,
+          "errors": 0,
           "out_of": 4,
-          "rate": 0.25
+          "rate": 0.0
         },
         "join_error_rate": {
           "errors": 1,
@@ -364,9 +364,9 @@
       "pages_in_exam": 8,
       "metrics": {
         "character_error_rate": {
-          "errors": 43,
-          "out_of": 6262,
-          "rate": 0.006867
+          "errors": 22,
+          "out_of": 5604,
+          "rate": 0.003926
         },
         "special_character_error_rate": {
           "errors": 0,
@@ -736,8 +736,8 @@
         "metrics": {
           "character_error_rate": {
             "errors": 6,
-            "out_of": 3010,
-            "rate": 0.001993
+            "out_of": 2716,
+            "rate": 0.002209
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -783,9 +783,9 @@
         "pages_in_exam": 13,
         "metrics": {
           "character_error_rate": {
-            "errors": 158,
-            "out_of": 18182,
-            "rate": 0.00869
+            "errors": 155,
+            "out_of": 17984,
+            "rate": 0.008619
           },
           "special_character_error_rate": {
             "errors": 25,
@@ -798,9 +798,9 @@
             "rate": 0.30989
           },
           "footnote_link_error_rate": {
-            "errors": 1,
+            "errors": 0,
             "out_of": 27,
-            "rate": 0.037037
+            "rate": 0.0
           },
           "join_error_rate": {
             "errors": 7,
@@ -936,9 +936,9 @@
             "rate": 0.034483
           },
           "footnote_link_error_rate": {
-            "errors": 1,
+            "errors": 0,
             "out_of": 3,
-            "rate": 0.333333
+            "rate": 0.0
           },
           "join_error_rate": {
             "errors": 1,
@@ -1105,9 +1105,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 37,
-            "out_of": 3252,
-            "rate": 0.011378
+            "errors": 16,
+            "out_of": 2888,
+            "rate": 0.00554
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -1163,7 +1163,7 @@
         34
       ],
       "footnote_link_error_rate": [
-        1,
+        0,
         1
       ],
       "join_error_rate": [
@@ -1934,7 +1934,7 @@
     "from-akbar-to-aurangzeb-p0183": {
       "character_error_rate": [
         6,
-        3010
+        2716
       ],
       "special_character_error_rate": [
         0,
@@ -1967,8 +1967,8 @@
     },
     "from-akbar-to-aurangzeb-p0148": {
       "character_error_rate": [
-        34,
-        1697
+        16,
+        1531
       ],
       "special_character_error_rate": [
         0,
@@ -2001,8 +2001,8 @@
     },
     "periplus-erythraean-sea-p0120": {
       "character_error_rate": [
-        3,
-        1555
+        0,
+        1357
       ],
       "special_character_error_rate": [
         0,

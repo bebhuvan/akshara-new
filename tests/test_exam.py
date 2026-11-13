@@ -269,3 +269,19 @@ def test_adopted_reader_choices_still_win_on_held_out_pages():
     n_note, pages = _held_out_special(note, common)
     n_repeat, _ = _held_out_special(repeat, common)
     assert pages >= 10 and n_note < n_repeat
+
+
+def test_cell_layout_is_not_charged_again_as_character_errors():
+    ref = [
+        {
+            "type": "table_row",
+            "text": "Madras | | 12,345",
+            "cells": [{"text": "Madras"}, {"text": ""}, {"text": "12,345"}],
+        }
+    ]
+    same_reading_other_layout = [
+        {"type": "table_row", "text": "Madras | 12,345", "cells": [{"text": "Madras"}, {"text": "12,345"}]}
+    ]
+    misread = [{"type": "table_row", "text": "Madras | 12,845", "cells": [{"text": "Madras"}, {"text": "12,845"}]}]
+    assert score_page(ref, same_reading_other_layout)["character_error_rate"][0] == 0
+    assert score_page(ref, misread)["character_error_rate"][0] == 1

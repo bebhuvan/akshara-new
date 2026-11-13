@@ -13,9 +13,9 @@
       "pages_in_exam": 26,
       "metrics": {
         "character_error_rate": {
-          "errors": 578,
-          "out_of": 54429,
-          "rate": 0.010619
+          "errors": 575,
+          "out_of": 53991,
+          "rate": 0.01065
         },
         "special_character_error_rate": {
           "errors": 106,
@@ -59,9 +59,9 @@
       "pages_in_exam": 7,
       "metrics": {
         "character_error_rate": {
-          "errors": 183,
+          "errors": 171,
           "out_of": 12482,
-          "rate": 0.014661
+          "rate": 0.0137
         },
         "special_character_error_rate": {
           "errors": 29,
@@ -105,9 +105,9 @@
       "pages_in_exam": 14,
       "metrics": {
         "character_error_rate": {
-          "errors": 514,
-          "out_of": 31578,
-          "rate": 0.016277
+          "errors": 223,
+          "out_of": 30840,
+          "rate": 0.007231
         },
         "special_character_error_rate": {
           "errors": 29,
@@ -335,9 +335,9 @@
       "pages_in_exam": 8,
       "metrics": {
         "character_error_rate": {
-          "errors": 778,
-          "out_of": 15490,
-          "rate": 0.050226
+          "errors": 415,
+          "out_of": 13121,
+          "rate": 0.031629
         },
         "special_character_error_rate": {
           "errors": 0,
@@ -385,8 +385,8 @@
         "metrics": {
           "character_error_rate": {
             "errors": 285,
-            "out_of": 24582,
-            "rate": 0.011594
+            "out_of": 24342,
+            "rate": 0.011708
           },
           "special_character_error_rate": {
             "errors": 45,
@@ -430,9 +430,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 112,
+            "errors": 100,
             "out_of": 7147,
-            "rate": 0.015671
+            "rate": 0.013992
           },
           "special_character_error_rate": {
             "errors": 16,
@@ -476,9 +476,9 @@
         "pages_in_exam": 8,
         "metrics": {
           "character_error_rate": {
-            "errors": 125,
+            "errors": 113,
             "out_of": 17924,
-            "rate": 0.006974
+            "rate": 0.006304
           },
           "special_character_error_rate": {
             "errors": 23,
@@ -706,9 +706,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 383,
-            "out_of": 7891,
-            "rate": 0.048536
+            "errors": 304,
+            "out_of": 6726,
+            "rate": 0.045198
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -754,9 +754,9 @@
         "pages_in_exam": 13,
         "metrics": {
           "character_error_rate": {
-            "errors": 293,
-            "out_of": 29847,
-            "rate": 0.009817
+            "errors": 290,
+            "out_of": 29649,
+            "rate": 0.009781
           },
           "special_character_error_rate": {
             "errors": 61,
@@ -846,9 +846,9 @@
         "pages_in_exam": 6,
         "metrics": {
           "character_error_rate": {
-            "errors": 389,
-            "out_of": 13654,
-            "rate": 0.02849
+            "errors": 110,
+            "out_of": 12916,
+            "rate": 0.008517
           },
           "special_character_error_rate": {
             "errors": 6,
@@ -1076,9 +1076,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 395,
-            "out_of": 7599,
-            "rate": 0.051981
+            "errors": 111,
+            "out_of": 6395,
+            "rate": 0.017357
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -2006,8 +2006,8 @@
     },
     "truth-about-indian-opium-p0011": {
       "character_error_rate": [
-        304,
-        1732
+        235,
+        1608
       ],
       "special_character_error_rate": [
         0,
@@ -2040,8 +2040,8 @@
     },
     "truth-about-indian-opium-p0015": {
       "character_error_rate": [
-        15,
-        2019
+        9,
+        1917
       ],
       "special_character_error_rate": [
         0,
@@ -2074,8 +2074,8 @@
     },
     "from-akbar-to-aurangzeb-p0183": {
       "character_error_rate": [
-        64,
-        3010
+        56,
+        2716
       ],
       "special_character_error_rate": [
         0,
@@ -2108,8 +2108,8 @@
     },
     "from-akbar-to-aurangzeb-p0148": {
       "character_error_rate": [
-        15,
-        1697
+        19,
+        1531
       ],
       "special_character_error_rate": [
         0,
@@ -2142,8 +2142,8 @@
     },
     "periplus-erythraean-sea-p0120": {
       "character_error_rate": [
-        16,
-        1555
+        13,
+        1357
       ],
       "special_character_error_rate": [
         0,
@@ -2449,7 +2449,7 @@
     "donor-alberuni-ii-p0225": {
       "character_error_rate": [
         10,
-        1455
+        1215
       ],
       "special_character_error_rate": [
         0,
@@ -2720,7 +2720,7 @@
     },
     "donor-watters-yuan-chwang-p0015": {
       "character_error_rate": [
-        21,
+        9,
         1182
       ],
       "special_character_error_rate": [
@@ -2754,8 +2754,8 @@
     },
     "donor-naoroji-poverty-p0501": {
       "character_error_rate": [
-        5,
-        1694
+        3,
+        1187
       ],
       "special_character_error_rate": [
         0,
@@ -2788,8 +2788,8 @@
     },
     "donor-dutt-famines-p0314": {
       "character_error_rate": [
-        349,
-        2328
+        70,
+        1590
       ],
       "special_character_error_rate": [
         0,

@@ -37,9 +37,9 @@
       "pages_in_exam": 26,
       "metrics": {
         "character_error_rate": {
-          "errors": 533,
-          "out_of": 32457,
-          "rate": 0.016422
+          "errors": 407,
+          "out_of": 32259,
+          "rate": 0.012617
         },
         "special_character_error_rate": {
           "errors": 88,
@@ -359,9 +359,9 @@
       "pages_in_exam": 8,
       "metrics": {
         "character_error_rate": {
-          "errors": 233,
-          "out_of": 10013,
-          "rate": 0.02327
+          "errors": 116,
+          "out_of": 9129,
+          "rate": 0.012707
         },
         "special_character_error_rate": {
           "errors": 0,
@@ -730,9 +730,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 13,
-            "out_of": 4742,
-            "rate": 0.002741
+            "errors": 18,
+            "out_of": 4324,
+            "rate": 0.004163
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -778,9 +778,9 @@
         "pages_in_exam": 13,
         "metrics": {
           "character_error_rate": {
-            "errors": 310,
-            "out_of": 18182,
-            "rate": 0.01705
+            "errors": 184,
+            "out_of": 17984,
+            "rate": 0.010231
           },
           "special_character_error_rate": {
             "errors": 36,
@@ -1100,9 +1100,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 220,
-            "out_of": 5271,
-            "rate": 0.041738
+            "errors": 98,
+            "out_of": 4805,
+            "rate": 0.020395
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -2031,7 +2031,7 @@
     "truth-about-indian-opium-p0011": {
       "character_error_rate": [
         0,
-        1732
+        1608
       ],
       "special_character_error_rate": [
         0,
@@ -2065,7 +2065,7 @@
     "truth-about-indian-opium-p0015": {
       "character_error_rate": [
         1,
-        2019
+        1917
       ],
       "special_character_error_rate": [
         0,
@@ -2098,8 +2098,8 @@
     },
     "from-akbar-to-aurangzeb-p0183": {
       "character_error_rate": [
-        13,
-        3010
+        18,
+        2716
       ],
       "special_character_error_rate": [
         0,
@@ -2132,8 +2132,8 @@
     },
     "from-akbar-to-aurangzeb-p0148": {
       "character_error_rate": [
-        25,
-        1697
+        29,
+        1531
       ],
       "special_character_error_rate": [
         0,
@@ -2166,8 +2166,8 @@
     },
     "periplus-erythraean-sea-p0120": {
       "character_error_rate": [
-        194,
-        1555
+        68,
+        1357
       ],
       "special_character_error_rate": [
         0,

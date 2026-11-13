@@ -42,8 +42,8 @@
       "metrics": {
         "character_error_rate": {
           "errors": 199,
-          "out_of": 24582,
-          "rate": 0.008095
+          "out_of": 24342,
+          "rate": 0.008175
         },
         "special_character_error_rate": {
           "errors": 42,
@@ -363,9 +363,9 @@
       "pages_in_exam": 8,
       "metrics": {
         "character_error_rate": {
-          "errors": 2504,
-          "out_of": 7891,
-          "rate": 0.317324
+          "errors": 2288,
+          "out_of": 6726,
+          "rate": 0.340172
         },
         "special_character_error_rate": {
           "errors": 0,
@@ -413,8 +413,8 @@
         "metrics": {
           "character_error_rate": {
             "errors": 199,
-            "out_of": 24582,
-            "rate": 0.008095
+            "out_of": 24342,
+            "rate": 0.008175
           },
           "special_character_error_rate": {
             "errors": 42,
@@ -734,9 +734,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 2504,
-            "out_of": 7891,
-            "rate": 0.317324
+            "errors": 2288,
+            "out_of": 6726,
+            "rate": 0.340172
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -1593,7 +1593,7 @@
     "truth-about-indian-opium-p0011": {
       "character_error_rate": [
         0,
-        1732
+        1608
       ],
       "special_character_error_rate": [
         0,
@@ -1626,8 +1626,8 @@
     },
     "from-akbar-to-aurangzeb-p0183": {
       "character_error_rate": [
-        2455,
-        3010
+        2241,
+        2716
       ],
       "special_character_error_rate": [
         0,
@@ -1797,7 +1797,7 @@
     "donor-alberuni-ii-p0225": {
       "character_error_rate": [
         12,
-        1455
+        1215
       ],
       "special_character_error_rate": [
         0,
@@ -2000,8 +2000,8 @@
     },
     "donor-naoroji-poverty-p0501": {
       "character_error_rate": [
-        37,
-        1694
+        35,
+        1187
       ],
       "special_character_error_rate": [
         0,

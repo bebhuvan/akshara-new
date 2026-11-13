@@ -43,8 +43,8 @@
       "metrics": {
         "character_error_rate": {
           "errors": 230,
-          "out_of": 24582,
-          "rate": 0.009356
+          "out_of": 24342,
+          "rate": 0.009449
         },
         "special_character_error_rate": {
           "errors": 34,
@@ -365,8 +365,8 @@
       "metrics": {
         "character_error_rate": {
           "errors": 20,
-          "out_of": 6197,
-          "rate": 0.003227
+          "out_of": 5539,
+          "rate": 0.003611
         },
         "special_character_error_rate": {
           "errors": 1,
@@ -414,8 +414,8 @@
         "metrics": {
           "character_error_rate": {
             "errors": 230,
-            "out_of": 24582,
-            "rate": 0.009356
+            "out_of": 24342,
+            "rate": 0.009449
           },
           "special_character_error_rate": {
             "errors": 34,
@@ -736,8 +736,8 @@
         "metrics": {
           "character_error_rate": {
             "errors": 20,
-            "out_of": 6197,
-            "rate": 0.003227
+            "out_of": 5539,
+            "rate": 0.003611
           },
           "special_character_error_rate": {
             "errors": 1,
@@ -1594,7 +1594,7 @@
     "truth-about-indian-opium-p0011": {
       "character_error_rate": [
         0,
-        1732
+        1608
       ],
       "special_character_error_rate": [
         0,
@@ -1628,7 +1628,7 @@
     "from-akbar-to-aurangzeb-p0183": {
       "character_error_rate": [
         5,
-        3010
+        2716
       ],
       "special_character_error_rate": [
         0,
@@ -1798,7 +1798,7 @@
     "donor-alberuni-ii-p0225": {
       "character_error_rate": [
         15,
-        1455
+        1215
       ],
       "special_character_error_rate": [
         1,
