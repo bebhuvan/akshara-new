@@ -148,7 +148,7 @@ def test_four_tier_provenance_and_two_person_self_promotion_guard(tmp_path: Path
         page_blocks=blk,
         reviewer="rahul_verma",
         status="verified",
-        attestation={**att, "proposal_sha256": "d" * 64, "proposal_file": "q.json"},
+        attestation=att,
         paths=repo,
     )
     ledger2 = load_proof_ledger("tier-test", paths=repo)

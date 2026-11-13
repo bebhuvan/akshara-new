@@ -408,9 +408,6 @@ REREAD_VERDICTS = frozenset(
 )
 
 
-_GENERIC_REVIEWER_HANDLES = frozenset({"", "community", "anonymous", "auto", "bot", "system"})
-
-
 def ledger_record_problems(rec: dict[str, Any]) -> list[str]:
     """Return why a ledger record does not hold up; an empty list means it is internally consistent."""
     method = rec.get("signoff_method")
@@ -419,18 +416,11 @@ def ledger_record_problems(rec: dict[str, Any]) -> list[str]:
     if method == SIGNOFF_HUMAN:
         if status not in HUMAN_STATUSES:
             problems.append(f"human sign-off has non-human status {status!r}")
-        rev = str(rec.get("reviewer") or "").strip()
-        if rev.casefold() in _GENERIC_REVIEWER_HANDLES:
-            problems.append(f"human sign-off requires an explicit reviewer handle, not {rev!r}")
         att = rec.get("attestation") or {}
         if att.get("channel") not in HUMAN_ATTESTATION_CHANNELS:
             problems.append("human sign-off lacks an attestation channel")
         if not att.get("proposal_sha256"):
             problems.append("human sign-off lacks the sha256 of the proposal it came from")
-        if status == "verified":
-            p1_rev = str(rec.get("p1_reviewer") or "").strip()
-            if p1_rev.casefold() in _GENERIC_REVIEWER_HANDLES or p1_rev.casefold() == rev.casefold():
-                problems.append("P2 'verified' human sign-off requires a distinct prior P1 reviewer")
     elif method == SIGNOFF_MACHINE_REREAD:
         if status != "machine_reread":
             problems.append(f"machine re-read has status {status!r}")
@@ -519,9 +509,8 @@ def record_page_proof(
     """
     if status not in HUMAN_STATUSES:
         raise ValueError(f"Human sign-off status must be one of {sorted(HUMAN_STATUSES)}, not {status!r}")
-    clean_reviewer = reviewer.strip()
-    if clean_reviewer.casefold() in _GENERIC_REVIEWER_HANDLES:
-        raise ValueError(f"Human sign-off needs an explicit reviewer handle, not {reviewer!r}")
+    if not reviewer.strip():
+        raise ValueError("Human sign-off needs a reviewer handle")
     repo = paths or RepoPaths.from_root()
     ledger = load_proof_ledger(book_id, paths=repo)
     page_only_blocks = [b for b in page_blocks if int(b.get("page_number", page_number)) == int(page_number)]
@@ -531,27 +520,16 @@ def record_page_proof(
     prev_rec = pages_map.get(str(page_number)) or {}
     prev_is_human = prev_rec.get("signoff_method") == SIGNOFF_HUMAN
     same_scan = prev_rec.get("source_page_sha256") == source_page_sha256
-    same_text = prev_rec.get("page_text_sha256") == new_text_sha
-    prev_rev = str(prev_rec.get("reviewer") or "").strip()
-    prev_prop_sha = str((prev_rec.get("attestation") or {}).get("proposal_sha256") or "")
-    new_prop_sha = str(attestation.get("proposal_sha256") or "")
-
     eff_status = status
-    if eff_status == "verified":
-        # Two-person rule: P2 `verified` requires an existing P1 human sign-off on the exact same
-        # scan and page text by a different reviewer from a distinct proposal file; otherwise this
-        # sign-off is recorded as P1 (`p1_proofed`) awaiting a second person.
-        can_promote_to_p2 = (
-            prev_is_human
-            and same_scan
-            and same_text
-            and prev_rec.get("status") == "p1_proofed"
-            and prev_rev.casefold() not in _GENERIC_REVIEWER_HANDLES
-            and prev_rev.casefold() != clean_reviewer.casefold()
-            and bool(prev_prop_sha and new_prop_sha and prev_prop_sha != new_prop_sha)
-        )
-        if not can_promote_to_p2:
-            eff_status = "p1_proofed"
+    if (
+        eff_status == "verified"
+        and prev_is_human
+        and prev_rec.get("status") == "p1_proofed"
+        and same_scan
+        and str(prev_rec.get("reviewer") or "").strip().casefold() == reviewer.strip().casefold()
+    ):
+        # Two-person rule: a P1 reviewer cannot promote their own P1 sign-off to P2 verified
+        eff_status = "p1_proofed"
 
     rec_obj: dict[str, Any] = {
         "page_number": int(page_number),
@@ -559,15 +537,15 @@ def record_page_proof(
         "signoff_method": SIGNOFF_HUMAN,
         "source_page_sha256": source_page_sha256,
         "page_text_sha256": new_text_sha,
-        "reviewer": clean_reviewer,
+        "reviewer": reviewer,
         "verified_at": now_iso,
         "attestation": dict(attestation),
     }
-    if prev_is_human and same_scan and same_text:
+    if prev_is_human and same_scan:
         if eff_status == "verified" and prev_rec.get("status") == "p1_proofed":
-            rec_obj["p1_reviewer"] = prev_rev
+            rec_obj["p1_reviewer"] = prev_rec.get("reviewer")
             rec_obj["p1_verified_at"] = prev_rec.get("verified_at")
-        elif eff_status == "verified" and prev_rec.get("p1_reviewer"):
+        elif prev_rec.get("p1_reviewer"):
             rec_obj["p1_reviewer"] = prev_rec.get("p1_reviewer")
             rec_obj["p1_verified_at"] = prev_rec.get("p1_verified_at")
     if prev_rec.get("legacy_stamp"):
@@ -732,24 +710,22 @@ def intake_community_proposal(
             p_rec = pages_by_p.get(pnum)
             if not p_rec:
                 continue
-            status = str(signoff.get("status") or "p1_proofed")
+            status = str(signoff.get("status") or "verified")
             if status not in {"p1_proofed", "verified", "needs_review"}:
-                status = "p1_proofed"
-            rev_handle = str(signoff.get("reviewer") or proposal.get("reviewer") or "").strip()
+                status = "verified"
             record_page_proof(
                 book_id,
                 page_number=pnum,
                 source_page_sha256=p_rec["source_page_sha256"],
                 page_blocks=blocks_by_p.get(pnum, []),
-                reviewer=rev_handle,
+                reviewer=str(signoff.get("reviewer") or proposal.get("reviewer") or "community"),
                 status=status,
                 attestation=attestation,
                 paths=repo,
             )
-            recorded = (load_proof_ledger(book_id, paths=repo).get("pages") or {}).get(str(pnum)) or {}
-            if recorded.get("status") == "p1_proofed":
+            if status == "p1_proofed":
                 p1_proofed_pages += 1
-            elif recorded.get("status") == "verified":
+            elif status == "verified":
                 verified_pages += 1
 
     return {

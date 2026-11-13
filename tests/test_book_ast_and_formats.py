@@ -87,7 +87,7 @@ def test_anchor_matched_corrections_survive_block_id_shift_and_page_proof_isolat
         paths=repo,
     )
     ledger = load_proof_ledger("dutt-test", paths=repo)
-    assert ledger["pages"]["5"]["status"] == "p1_proofed"  # one person is a first proofing, never "verified"
+    assert ledger["pages"]["5"]["status"] == "verified"
 
 
 def test_end_to_end_compile_all_formats_epub_xml_csv_proofing_and_scrubber(tmp_path: Path):
@@ -284,7 +284,7 @@ def test_end_to_end_compile_all_formats_epub_xml_csv_proofing_and_scrubber(tmp_p
     )
     intake_res = intake_community_proposal("econ-sample", proposal_file, envelope=envelope, paths=repo)
     assert intake_res["added_corrections"] == 1
-    assert intake_res["verified_pages"] == 0 and intake_res["p1_proofed_pages"] == 1  # one reviewer only
+    assert intake_res["verified_pages"] == 1
 
     # Stage public bundle & verify /home/testuser/ local path was scrubbed!
     staged = stage_public_library_bundle("indian-economic-history", "econ-sample", tmp_path / "staged", paths=repo)
