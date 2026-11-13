@@ -6,16 +6,17 @@
   "Transcribed from scan (draft was empty). The page is the left half of a two-page table: the 'Pensions' title, the R.6,000 column and both notes are cut at the right edge and continue on p. 291, so the table rows, title and notes carry continues_to_next",
   "COLUMN 5 EUROPEAN TOTAL: I read '1,83,175', NOT the '1,88,175' that the manifest and the old repo's p314 adjudication give. At 6x-14x the two middle digits differ: the first is a closed double-loop 8, the second has the open left side that every certain 3 on this page shows (cf. '38,804', '433'). The printed column also adds to it: 1,15,415 + 28,956 + 38,804 = 1,83,175. The old adjudication's check (1,88,175 + 1,50,327 = 3,38,502) only tests the row against the grand total, which works equally for 1,83,175 + 1,50,327 = 3,33,502. A person should settle this against a better scan before it is used as the answer key",
   "Grand TOTAL row: the cells read as 7,85,433 / 4,95,581 / 3,38,502 show closed 8s where the column arithmetic needs 3s (2,33,692 + 5,01,741 = 7,35,433; 1,96,679 + 2,98,852 = 4,95,531; 1,83,175 + 1,50,327 = 3,33,502). Transcribed as the glyphs appear; on this low-resolution bitonal scan (1284 px wide, JB2-style) 3 and 8 are only a few pixels apart, so these three cells are medium-low confidence",
-  "Political Natives col 2 '2,91,542': the printed column needs 2,41,542 to reach the printed total 7,46,959; the glyph is clearly 9, so kept as printed",
+  "Military (a) Natives col 2 ('<unclear>8</unclear>2,608'): the first digit looks like an 8, but 14 pensioners in the R.2,000–3,000 bracket cannot draw R.82,608 (at most R.42,000), and with 32,608 the column adds exactly to the printed total (3,30,586+32,608+36,273+50,788+2,91,542+5,162 = 7,46,959), so 'Political Natives 2,91,542' needs no doubt. Whether the print or the scan made the 8 cannot be told: the source PDF page holds two 8-bit JPEG 2000 layers (checked 2026-11-13; not JBIG2 or 1-bit, correcting an earlier claim). Marked <unclear> so neither the visual 8 nor the arithmetic 3 is penalised.",
   "Col 3 European total: the addends give 2,33,697 against the printed 2,33,692; '15,048' (Public Works) reads as 8 at 6x though the arithmetic would want 15,043; kept 15,048",
   "Rows that do add exactly (supporting the readings): col 1 both totals, col 2 European total and No. totals, col 3 Natives total, col 4 both totals, col 5 Natives total, all No. columns",
   "Old-style figures like '13', '336', '38' read by shape; Civil 'Europeans' No. '261' has an ink blot over the 6",
   "Rightmost R.6,000 column is cut by the gutter: only its No. column and the first character of some Amount cells are visible (4, 2, 2, ... 7?, 3?), given as <unclear>; the header's cut 't'/'7' likewise",
   "Row labels in small caps (Civil Dept., Military Dept., PublicWorks Dept. [no space, as printed], Political, Compassionate Allowances, From Incorporated Local Funds, Total); the 'Europeans/Eurasians' pair is bracketed with a brace in print and given as one two-line label; 'INCORPORATED' has a damaged R",
-  "Section-head rows (no figures) are table_row subheader rows with blank cells; the Civil Dept. row carries the 'R.' unit markers under each Amount column (the R.6,000 Amount unit is cut off)",
+  "Section-head rows (no figures) are table_row subheader rows with blank cells; the Civil Dept. row carries the 'R.' unit markers under each Amount column (the R.6,000 Amount unit is cut off); top bracket header row carries rowspan=2 on the stub head and colspan=2 on each bracket head over No. | Amount.",
   "'...' cells are printed as three dots (nil)",
   "Lead adjudicator (Claude, 2026-11-13): this scan prints 3 and 8 almost identically (the leading 3 of the grand total itself looks like an 8). Column arithmetic balances only with 3s: 1,15,415+28,956+38,804=1,83,175; 1,83,175+1,50,327=3,33,502; 1,96,679+2,98,852=4,95,531; 2,33,692+5,01,741=7,35,433. Contested digits are therefore written as 3 inside <unclear>. The old repo's adjudicated 1,88,175 / 3,38,502 is very likely wrong. Needs a person with a better scan before this page is promoted.",
-  "Lead adjudicator (Claude, 2026-11-13): removed per-row continuation flags from 27 table rows. The table's right half is on the facing page (a sideways split, not text running on to the next page), and flagging every row swamped the exam's continuation metric."
+  "Lead adjudicator (Claude, 2026-11-13): removed per-row continuation flags from 27 table rows. The table's right half is on the facing page (a sideways split, not text running on to the next page), and flagging every row swamped the exam's continuation metric.",
+  "Lead adjudicator (Claude, 2026-11-13, D16): the bracket heads are given with rowspan/colspan (main blocks) and, equally faithfully, as one cell per printed head (alternative_blocks, the earlier layout). Same characters in both; the scorer uses whichever layout a reader matches best."
  ],
  "blocks": [
   {
@@ -37,25 +38,32 @@
    "table_role": "header",
    "cells": [
     {
-     "text": ""
+     "text": "",
+     "rowspan": 2
     },
     {
-     "text": "R.1,000 to less\nthan R.2,000."
+     "text": "R.1,000 to less\nthan R.2,000.",
+     "colspan": 2
     },
     {
-     "text": "R.2,000 to less\nthan R.3,000."
+     "text": "R.2,000 to less\nthan R.3,000.",
+     "colspan": 2
     },
     {
-     "text": "R.3,000 to less\nthan R.4,000."
+     "text": "R.3,000 to less\nthan R.4,000.",
+     "colspan": 2
     },
     {
-     "text": "R.4,000 to less\nthan R.5,000."
+     "text": "R.4,000 to less\nthan R.5,000.",
+     "colspan": 2
     },
     {
-     "text": "R.5,000 to less\nthan R.6,000."
+     "text": "R.5,000 to less\nthan R.6,000.",
+     "colspan": 2
     },
     {
-     "text": "R.6,000 <unclear>t</unclear>\nthan R.<unclear>7</unclear>"
+     "text": "R.6,000 <unclear>t</unclear>\nthan R.<unclear>7</unclear>",
+     "colspan": 2
     }
    ],
    "text": " | R.1,000 to less\nthan R.2,000. | R.2,000 to less\nthan R.3,000. | R.3,000 to less\nthan R.4,000. | R.4,000 to less\nthan R.5,000. | R.5,000 to less\nthan R.6,000. | R.6,000 <unclear>t</unclear>\nthan R.<unclear>7</unclear>"
@@ -64,9 +72,6 @@
    "type": "table_row",
    "table_role": "subheader",
    "cells": [
-    {
-     "text": ""
-    },
     {
      "text": "No."
     },
@@ -399,7 +404,7 @@
      "text": "14"
     },
     {
-     "text": "82,608"
+     "text": "<unclear>8</unclear>2,608"
     },
     {
      "text": "..."
@@ -426,7 +431,7 @@
      "text": ""
     }
    ],
-   "text": "Natives . | 49 | 60,938 | 14 | 82,608 | ... | ... | ... | ... | ... | ... | ... | "
+   "text": "Natives . | 49 | 60,938 | 14 | <unclear>8</unclear>2,608 | ... | ... | ... | ... | ... | ... | ... | "
   },
   {
    "type": "table_row",
@@ -1269,5 +1274,1259 @@
    "text": "* Amount drawn by members of the Indian Civil Service, who p"
   }
  ],
- "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom"
+ "adjudicated_by": "claude-opus-5.5 (AI), 2026-11-13, checked against the scan at high zoom",
+ "alternative_blocks": [
+  [
+   {
+    "type": "folio",
+    "text": "290"
+   },
+   {
+    "type": "running_header",
+    "text": "<i>Appendix V</i>"
+   },
+   {
+    "type": "heading",
+    "heading_level": 2,
+    "text": "Pensions",
+    "continues_to_next": true
+   },
+   {
+    "type": "table_row",
+    "table_role": "header",
+    "cells": [
+     {
+      "text": ""
+     },
+     {
+      "text": "R.1,000 to less\nthan R.2,000."
+     },
+     {
+      "text": "R.2,000 to less\nthan R.3,000."
+     },
+     {
+      "text": "R.3,000 to less\nthan R.4,000."
+     },
+     {
+      "text": "R.4,000 to less\nthan R.5,000."
+     },
+     {
+      "text": "R.5,000 to less\nthan R.6,000."
+     },
+     {
+      "text": "R.6,000 <unclear>t</unclear>\nthan R.<unclear>7</unclear>"
+     }
+    ],
+    "text": " | R.1,000 to less\nthan R.2,000. | R.2,000 to less\nthan R.3,000. | R.3,000 to less\nthan R.4,000. | R.4,000 to less\nthan R.5,000. | R.5,000 to less\nthan R.6,000. | R.6,000 <unclear>t</unclear>\nthan R.<unclear>7</unclear>"
+   },
+   {
+    "type": "table_row",
+    "table_role": "subheader",
+    "cells": [
+     {
+      "text": ""
+     },
+     {
+      "text": "No."
+     },
+     {
+      "text": "Amount."
+     },
+     {
+      "text": "No."
+     },
+     {
+      "text": "Amount."
+     },
+     {
+      "text": "No."
+     },
+     {
+      "text": "Amount."
+     },
+     {
+      "text": "No."
+     },
+     {
+      "text": "Amount."
+     },
+     {
+      "text": "No."
+     },
+     {
+      "text": "Amount."
+     },
+     {
+      "text": "No."
+     },
+     {
+      "text": "<unclear>Am</unclear>"
+     }
+    ],
+    "text": " | No. | Amount. | No. | Amount. | No. | Amount. | No. | Amount. | No. | Amount. | No. | <unclear>Am</unclear>"
+   },
+   {
+    "type": "table_row",
+    "table_role": "subheader",
+    "cells": [
+     {
+      "text": "<sc>Civil Dept.</sc> :"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "R."
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "R."
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "R."
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "R."
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": "R."
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "<sc>Civil Dept.</sc> : |  | R. |  | R. |  | R. |  | R. |  | R. |  | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Europeans\nEurasians"
+     },
+     {
+      "text": "261"
+     },
+     {
+      "text": "2,28,200"
+     },
+     {
+      "text": "112"
+     },
+     {
+      "text": "2,44,571"
+     },
+     {
+      "text": "51"
+     },
+     {
+      "text": "1,63,405"
+     },
+     {
+      "text": "38"
+     },
+     {
+      "text": "1,42,127"
+     },
+     {
+      "text": "24"
+     },
+     {
+      "text": "1,15,415"
+     },
+     {
+      "text": "8"
+     },
+     {
+      "text": "<unclear>4</unclear>"
+     }
+    ],
+    "text": "Europeans\nEurasians | 261 | 2,28,200 | 112 | 2,44,571 | 51 | 1,63,405 | 38 | 1,42,127 | 24 | 1,15,415 | 8 | <unclear>4</unclear>"
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Natives ."
+     },
+     {
+      "text": "626"
+     },
+     {
+      "text": "7,72,971"
+     },
+     {
+      "text": "149"
+     },
+     {
+      "text": "3,30,586"
+     },
+     {
+      "text": "82"
+     },
+     {
+      "text": "2,48,521"
+     },
+     {
+      "text": "44"
+     },
+     {
+      "text": "1,81,247"
+     },
+     {
+      "text": "20"
+     },
+     {
+      "text": "95,470"
+     },
+     {
+      "text": "4"
+     },
+     {
+      "text": "<unclear>2</unclear>"
+     }
+    ],
+    "text": "Natives . | 626 | 7,72,971 | 149 | 3,30,586 | 82 | 2,48,521 | 44 | 1,81,247 | 20 | 95,470 | 4 | <unclear>2</unclear>"
+   },
+   {
+    "type": "table_row",
+    "table_role": "subheader",
+    "cells": [
+     {
+      "text": "<sc>Military Dept.</sc> :"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "<sc>Military Dept.</sc> : |  |  |  |  |  |  |  |  |  |  |  | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "subheader",
+    "cells": [
+     {
+      "text": "(<i>a</i>) Pensd. under\nCivil Regulns. :"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "(<i>a</i>) Pensd. under\nCivil Regulns. : |  |  |  |  |  |  |  |  |  |  |  | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Europeans\nEurasians"
+     },
+     {
+      "text": "34"
+     },
+     {
+      "text": "47,485"
+     },
+     {
+      "text": "8"
+     },
+     {
+      "text": "15,807"
+     },
+     {
+      "text": "5"
+     },
+     {
+      "text": "17,100"
+     },
+     {
+      "text": "2"
+     },
+     {
+      "text": "8,000"
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "Europeans\nEurasians | 34 | 47,485 | 8 | 15,807 | 5 | 17,100 | 2 | 8,000 | ... | ... | ... | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Natives ."
+     },
+     {
+      "text": "49"
+     },
+     {
+      "text": "60,938"
+     },
+     {
+      "text": "14"
+     },
+     {
+      "text": "<unclear>8</unclear>2,608"
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "Natives . | 49 | 60,938 | 14 | <unclear>8</unclear>2,608 | ... | ... | ... | ... | ... | ... | ... | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "subheader",
+    "cells": [
+     {
+      "text": "(<i>b</i>) Pensd. under\nArmy and Mar-\nine Regulns. :"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "(<i>b</i>) Pensd. under\nArmy and Mar-\nine Regulns. : |  |  |  |  |  |  |  |  |  |  |  | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Europeans\nEurasians"
+     },
+     {
+      "text": "196"
+     },
+     {
+      "text": "2,51,416"
+     },
+     {
+      "text": "91"
+     },
+     {
+      "text": "3,11,975"
+     },
+     {
+      "text": "11"
+     },
+     {
+      "text": "38,144"
+     },
+     {
+      "text": "4"
+     },
+     {
+      "text": "17,436"
+     },
+     {
+      "text": "6"
+     },
+     {
+      "text": "28,956"
+     },
+     {
+      "text": "1"
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "Europeans\nEurasians | 196 | 2,51,416 | 91 | 3,11,975 | 11 | 38,144 | 4 | 17,436 | 6 | 28,956 | 1 | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Natives ."
+     },
+     {
+      "text": "324"
+     },
+     {
+      "text": "4,58,014"
+     },
+     {
+      "text": "17"
+     },
+     {
+      "text": "36,273"
+     },
+     {
+      "text": "1"
+     },
+     {
+      "text": "3,530"
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "Natives . | 324 | 4,58,014 | 17 | 36,273 | 1 | 3,530 | ... | ... | ... | ... | ... | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "subheader",
+    "cells": [
+     {
+      "text": "<sc>PublicWorks Dept.</sc>:"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "<sc>PublicWorks Dept.</sc>: |  |  |  |  |  |  |  |  |  |  |  | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Europeans\nEurasians"
+     },
+     {
+      "text": "50"
+     },
+     {
+      "text": "63,470"
+     },
+     {
+      "text": "38"
+     },
+     {
+      "text": "86,286"
+     },
+     {
+      "text": "5"
+     },
+     {
+      "text": "15,048"
+     },
+     {
+      "text": "8"
+     },
+     {
+      "text": "29,116"
+     },
+     {
+      "text": "8"
+     },
+     {
+      "text": "38,804"
+     },
+     {
+      "text": "1"
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "Europeans\nEurasians | 50 | 63,470 | 38 | 86,286 | 5 | 15,048 | 8 | 29,116 | 8 | 38,804 | 1 | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Natives ."
+     },
+     {
+      "text": "95"
+     },
+     {
+      "text": "1,27,081"
+     },
+     {
+      "text": "23"
+     },
+     {
+      "text": "50,788"
+     },
+     {
+      "text": "2"
+     },
+     {
+      "text": "5,335"
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "Natives . | 95 | 1,27,081 | 23 | 50,788 | 2 | 5,335 | ... | ... | ... | ... | ... | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "subheader",
+    "cells": [
+     {
+      "text": "<sc>Political</sc> :"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "<sc>Political</sc> : |  |  |  |  |  |  |  |  |  |  |  | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Europeans\nEurasians"
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "Europeans\nEurasians | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Natives ."
+     },
+     {
+      "text": "445"
+     },
+     {
+      "text": "5,84,700"
+     },
+     {
+      "text": "129"
+     },
+     {
+      "text": "2,91,542"
+     },
+     {
+      "text": "72"
+     },
+     {
+      "text": "2,36,469"
+     },
+     {
+      "text": "26"
+     },
+     {
+      "text": "1,17,605"
+     },
+     {
+      "text": "10"
+     },
+     {
+      "text": "54,857"
+     },
+     {
+      "text": "41"
+     },
+     {
+      "text": "<unclear>2,</unclear>"
+     }
+    ],
+    "text": "Natives . | 445 | 5,84,700 | 129 | 2,91,542 | 72 | 2,36,469 | 26 | 1,17,605 | 10 | 54,857 | 41 | <unclear>2,</unclear>"
+   },
+   {
+    "type": "table_row",
+    "table_role": "subheader",
+    "cells": [
+     {
+      "text": "<sc>Compassionate\nAllowances</sc> :"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "<sc>Compassionate\nAllowances</sc> : |  |  |  |  |  |  |  |  |  |  |  | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Europeans\nEurasians"
+     },
+     {
+      "text": "8"
+     },
+     {
+      "text": "8,220"
+     },
+     {
+      "text": "1"
+     },
+     {
+      "text": "2,400"
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "Europeans\nEurasians | 8 | 8,220 | 1 | 2,400 | ... | ... | ... | ... | ... | ... | ... | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Natives ."
+     },
+     {
+      "text": "13"
+     },
+     {
+      "text": "12,896"
+     },
+     {
+      "text": "4"
+     },
+     {
+      "text": "5,162"
+     },
+     {
+      "text": "3"
+     },
+     {
+      "text": "7,886"
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "Natives . | 13 | 12,896 | 4 | 5,162 | 3 | 7,886 | ... | ... | ... | ... | ... | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "subheader",
+    "cells": [
+     {
+      "text": "<sc>From Incorporated\nLocal Funds</sc> :"
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "<sc>From Incorporated\nLocal Funds</sc> : |  |  |  |  |  |  |  |  |  |  |  | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Europeans\nEurasians"
+     },
+     {
+      "text": "1"
+     },
+     {
+      "text": "945"
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "Europeans\nEurasians | 1 | 945 | ... | ... | ... | ... | ... | ... | ... | ... | ... | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "data",
+    "cells": [
+     {
+      "text": "Natives ."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": "..."
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "Natives . | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "subtotal",
+    "cells": [
+     {
+      "text": "<sc>Total</sc> Europeans\nEurasians"
+     },
+     {
+      "text": "550"
+     },
+     {
+      "text": "5,99,736"
+     },
+     {
+      "text": "250"
+     },
+     {
+      "text": "6,61,039"
+     },
+     {
+      "text": "72"
+     },
+     {
+      "text": "2,33,692"
+     },
+     {
+      "text": "52"
+     },
+     {
+      "text": "1,96,679"
+     },
+     {
+      "text": "38"
+     },
+     {
+      "text": "1,8<unclear>3</unclear>,175"
+     },
+     {
+      "text": "10"
+     },
+     {
+      "text": ""
+     }
+    ],
+    "text": "<sc>Total</sc> Europeans\nEurasians | 550 | 5,99,736 | 250 | 6,61,039 | 72 | 2,33,692 | 52 | 1,96,679 | 38 | 1,8<unclear>3</unclear>,175 | 10 | "
+   },
+   {
+    "type": "table_row",
+    "table_role": "subtotal",
+    "cells": [
+     {
+      "text": "Natives ."
+     },
+     {
+      "text": "1,552"
+     },
+     {
+      "text": "20,16,600"
+     },
+     {
+      "text": "336"
+     },
+     {
+      "text": "7,46,959"
+     },
+     {
+      "text": "160"
+     },
+     {
+      "text": "5,01,741"
+     },
+     {
+      "text": "70"
+     },
+     {
+      "text": "2,98,852"
+     },
+     {
+      "text": "30"
+     },
+     {
+      "text": "1,50,327"
+     },
+     {
+      "text": "45"
+     },
+     {
+      "text": "<unclear>7</unclear>"
+     }
+    ],
+    "text": "Natives . | 1,552 | 20,16,600 | 336 | 7,46,959 | 160 | 5,01,741 | 70 | 2,98,852 | 30 | 1,50,327 | 45 | <unclear>7</unclear>"
+   },
+   {
+    "type": "table_row",
+    "table_role": "total",
+    "cells": [
+     {
+      "text": "<sc>Total</sc> ."
+     },
+     {
+      "text": "2,102"
+     },
+     {
+      "text": "26,16,336"
+     },
+     {
+      "text": "586"
+     },
+     {
+      "text": "14,07,998"
+     },
+     {
+      "text": "232"
+     },
+     {
+      "text": "7,<unclear>3</unclear>5,433"
+     },
+     {
+      "text": "122"
+     },
+     {
+      "text": "4,95,5<unclear>3</unclear>1"
+     },
+     {
+      "text": "68"
+     },
+     {
+      "text": "3,3<unclear>3</unclear>,502"
+     },
+     {
+      "text": "55"
+     },
+     {
+      "text": "<unclear>3</unclear>"
+     }
+    ],
+    "text": "<sc>Total</sc> . | 2,102 | 26,16,336 | 586 | 14,07,998 | 232 | 7,<unclear>3</unclear>5,433 | 122 | 4,95,5<unclear>3</unclear>1 | 68 | 3,3<unclear>3</unclear>,502 | 55 | <unclear>3</unclear>"
+   },
+   {
+    "type": "footnote",
+    "note_label": null,
+    "continues_to_next": true,
+    "text": "<i>Note.</i>—The percentage of Europeans drawing p"
+   },
+   {
+    "type": "footnote",
+    "note_label": "*",
+    "continues_to_next": true,
+    "text": "* Amount drawn by members of the Indian Civil Service, who p"
+   }
+  ]
+ ]
 }

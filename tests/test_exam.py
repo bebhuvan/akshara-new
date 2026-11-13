@@ -164,6 +164,91 @@ def test_line_end_hyphen_joins_and_split_italics_compare_equal():
     assert res["markup_error_rate"][0] == 0
 
 
+def test_mid_line_compound_hyphens_are_preserved_and_scored():
+    ref = [{"type": "body", "text": "collected the shop-tax from bar-ámad officers"}]
+    dropped = [{"type": "body", "text": "collected the shoptax from barámad officers"}]
+    res = score_page(ref, dropped)
+    assert res["character_error_rate"][0] == 2
+
+
+def test_unclear_reference_spans_forgive_ambiguous_glyphs_without_hiding_real_errors():
+    ref = [
+        {
+            "type": "table_row",
+            "text": "Natives . | <unclear>8</unclear>2,608",
+            "cells": [{"text": "Natives ."}, {"text": "<unclear>8</unclear>2,608"}],
+        }
+    ]
+    arith_read = [{"type": "table_row", "text": "Natives | 32,608", "cells": [{"text": "Natives"}, {"text": "32,608"}]}]
+    visual_read = [
+        {"type": "table_row", "text": "Natives | 82,608", "cells": [{"text": "Natives"}, {"text": "82,608"}]}
+    ]
+    wrong_read = [{"type": "table_row", "text": "Natives | 99,999", "cells": [{"text": "Natives"}, {"text": "99,999"}]}]
+    assert score_page(ref, arith_read)["table_cell_error_rate"] == [0, 2]
+    assert score_page(ref, visual_read)["table_cell_error_rate"] == [0, 2]
+    assert score_page(ref, wrong_read)["table_numeric_cell_error_rate"] == [1, 1]
+    assert score_page(ref, wrong_read)["character_error_rate"][0] >= 4
+
+
+def test_colspan_rowspan_and_merged_subheaders_align_2d_without_cascading_shifts():
+    ref = [
+        {
+            "type": "table_row",
+            "cells": [{"text": "Dept.", "rowspan": 2}, {"text": "R.1,000–2,000.", "colspan": 2}],
+            "text": "Dept. | R.1,000–2,000.",
+        },
+        {"type": "table_row", "cells": [{"text": "No."}, {"text": "Amount."}], "text": "No. | Amount."},
+        {"type": "table_row", "cells": [{"text": "MILITARY:"}, {"text": ""}, {"text": ""}], "text": "MILITARY: | | "},
+        {"type": "table_row", "cells": [{"text": "(a) Civil:"}, {"text": ""}, {"text": ""}], "text": "(a) Civil: | | "},
+        {
+            "type": "table_row",
+            "cells": [{"text": "Burma . ."}, {"text": "14"}, {"text": "72 <sup>1</sup>/<sub>2</sub>"}],
+            "text": "Burma . . | 14 | 72 <sup>1</sup>/<sub>2</sub>",
+        },
+    ]
+    cand = [
+        {
+            "type": "table_row",
+            "cells": [{"text": "Dept."}, {"text": "R.1,000-2,000."}, {"text": ""}],
+            "text": "Dept. | R.1,000-2,000. | ",
+        },
+        {
+            "type": "table_row",
+            "cells": [{"text": ""}, {"text": "No."}, {"text": "Amount."}],
+            "text": " | No. | Amount.",
+        },
+        {
+            "type": "table_row",
+            "cells": [{"text": "MILITARY: (a) Civil:"}, {"text": ""}, {"text": ""}],
+            "text": "MILITARY: (a) Civil: | | ",
+        },
+        {
+            "type": "table_row",
+            "cells": [{"text": "Burma"}, {"text": "14"}, {"text": "72½"}],
+            "text": "Burma | 14 | 72½",
+        },
+    ]
+    res = score_page(ref, cand)
+    assert res["table_numeric_cell_error_rate"] == [0, 3]  # R.1,000-2,000. + 14 + 72½ all match with 0 errors
+    assert (
+        res["table_cell_error_rate"][0] == 4
+    )  # 1 merged stub cell + 3 deleted empty-subheader cells; data row 0 errors
+
+
+def test_cross_stream_block_type_error_is_not_double_counted_in_characters_and_diacritics_separate_from_markup():
+    ref = [
+        {"type": "body", "text": "Note.—The <i>Fotahdār</i> of Rájputána paid the tax."},
+    ]
+    cand = [
+        {"type": "footnote", "text": "Note.—The <i>Fotahdar</i> of Rájputána paid the tax."},
+    ]
+    res = score_page(ref, cand)
+    assert res["block_type_error_rate"] == [1, 1]
+    assert res["character_error_rate"][0] == 1  # only ā -> a, NOT deletion + insertion of the whole note
+    assert res["special_character_error_rate"][0] == 1
+    assert res["markup_error_rate"] == [0, 1]  # <i>Fotahdar</i> still carries italic markup
+
+
 def _held_out_special(card: dict, ids: set[str]) -> tuple[int, int]:
     pages = [p for p in load_exam(EXAM_DIR)["pages"] if p["set"] == "held_out" and p["id"] in ids]
     errs = sum(card["by_page"][p["id"]]["special_character_error_rate"][0] for p in pages)

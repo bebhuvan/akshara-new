@@ -42,19 +42,19 @@
       "pages_in_exam": 26,
       "metrics": {
         "character_error_rate": {
-          "errors": 427,
-          "out_of": 32049,
-          "rate": 0.013323
+          "errors": 383,
+          "out_of": 32457,
+          "rate": 0.0118
         },
         "special_character_error_rate": {
-          "errors": 70,
-          "out_of": 1744,
-          "rate": 0.040138
+          "errors": 67,
+          "out_of": 1738,
+          "rate": 0.03855
         },
         "markup_error_rate": {
-          "errors": 98,
+          "errors": 66,
           "out_of": 913,
-          "rate": 0.107338
+          "rate": 0.072289
         },
         "footnote_link_error_rate": {
           "errors": 0,
@@ -72,9 +72,14 @@
           "rate": 0.304545
         },
         "table_cell_error_rate": {
-          "errors": 44,
+          "errors": 6,
           "out_of": 116,
-          "rate": 0.37931
+          "rate": 0.051724
+        },
+        "table_numeric_cell_error_rate": {
+          "errors": 1,
+          "out_of": 41,
+          "rate": 0.02439
         }
       }
     },
@@ -83,9 +88,9 @@
       "pages_in_exam": 7,
       "metrics": {
         "character_error_rate": {
-          "errors": 118,
-          "out_of": 5021,
-          "rate": 0.023501
+          "errors": 117,
+          "out_of": 5175,
+          "rate": 0.022609
         },
         "special_character_error_rate": {
           "errors": 16,
@@ -93,9 +98,9 @@
           "rate": 0.026273
         },
         "markup_error_rate": {
-          "errors": 32,
+          "errors": 21,
           "out_of": 298,
-          "rate": 0.107383
+          "rate": 0.07047
         },
         "footnote_link_error_rate": {
           "errors": 0,
@@ -116,6 +121,11 @@
           "errors": 0,
           "out_of": 0,
           "rate": null
+        },
+        "table_numeric_cell_error_rate": {
+          "errors": 0,
+          "out_of": 0,
+          "rate": null
         }
       }
     },
@@ -125,8 +135,8 @@
       "metrics": {
         "character_error_rate": {
           "errors": 56,
-          "out_of": 16001,
-          "rate": 0.0035
+          "out_of": 16113,
+          "rate": 0.003475
         },
         "special_character_error_rate": {
           "errors": 14,
@@ -134,9 +144,9 @@
           "rate": 0.035533
         },
         "markup_error_rate": {
-          "errors": 25,
+          "errors": 13,
           "out_of": 245,
-          "rate": 0.102041
+          "rate": 0.053061
         },
         "footnote_link_error_rate": {
           "errors": 0,
@@ -157,6 +167,11 @@
           "errors": 0,
           "out_of": 0,
           "rate": null
+        },
+        "table_numeric_cell_error_rate": {
+          "errors": 0,
+          "out_of": 0,
+          "rate": null
         }
       }
     },
@@ -165,14 +180,14 @@
       "pages_in_exam": 7,
       "metrics": {
         "character_error_rate": {
-          "errors": 16,
-          "out_of": 15316,
-          "rate": 0.001045
+          "errors": 14,
+          "out_of": 15347,
+          "rate": 0.000912
         },
         "special_character_error_rate": {
-          "errors": 1,
-          "out_of": 18,
-          "rate": 0.055556
+          "errors": 0,
+          "out_of": 17,
+          "rate": 0.0
         },
         "markup_error_rate": {
           "errors": 4,
@@ -198,6 +213,11 @@
           "errors": 0,
           "out_of": 0,
           "rate": null
+        },
+        "table_numeric_cell_error_rate": {
+          "errors": 0,
+          "out_of": 0,
+          "rate": null
         }
       }
     },
@@ -207,8 +227,8 @@
       "metrics": {
         "character_error_rate": {
           "errors": 57,
-          "out_of": 10847,
-          "rate": 0.005255
+          "out_of": 10866,
+          "rate": 0.005246
         },
         "special_character_error_rate": {
           "errors": 3,
@@ -216,9 +236,9 @@
           "rate": 0.142857
         },
         "markup_error_rate": {
-          "errors": 104,
+          "errors": 101,
           "out_of": 577,
-          "rate": 0.180243
+          "rate": 0.175043
         },
         "footnote_link_error_rate": {
           "errors": 0,
@@ -239,6 +259,11 @@
           "errors": 5,
           "out_of": 5,
           "rate": 1.0
+        },
+        "table_numeric_cell_error_rate": {
+          "errors": 0,
+          "out_of": 0,
+          "rate": null
         }
       }
     },
@@ -247,9 +272,9 @@
       "pages_in_exam": 6,
       "metrics": {
         "character_error_rate": {
-          "errors": 133,
-          "out_of": 6399,
-          "rate": 0.020784
+          "errors": 135,
+          "out_of": 6414,
+          "rate": 0.021048
         },
         "special_character_error_rate": {
           "errors": 29,
@@ -257,9 +282,9 @@
           "rate": 0.134259
         },
         "markup_error_rate": {
-          "errors": 3,
+          "errors": 0,
           "out_of": 13,
-          "rate": 0.230769
+          "rate": 0.0
         },
         "footnote_link_error_rate": {
           "errors": 0,
@@ -280,6 +305,11 @@
           "errors": 0,
           "out_of": 0,
           "rate": null
+        },
+        "table_numeric_cell_error_rate": {
+          "errors": 0,
+          "out_of": 0,
+          "rate": null
         }
       }
     },
@@ -288,9 +318,9 @@
       "pages_in_exam": 7,
       "metrics": {
         "character_error_rate": {
-          "errors": 29,
-          "out_of": 3634,
-          "rate": 0.00798
+          "errors": 27,
+          "out_of": 3640,
+          "rate": 0.007418
         },
         "special_character_error_rate": {
           "errors": 0,
@@ -313,11 +343,16 @@
           "rate": 1.0
         },
         "block_type_error_rate": {
-          "errors": 7,
+          "errors": 6,
           "out_of": 42,
-          "rate": 0.166667
+          "rate": 0.142857
         },
         "table_cell_error_rate": {
+          "errors": 0,
+          "out_of": 0,
+          "rate": null
+        },
+        "table_numeric_cell_error_rate": {
           "errors": 0,
           "out_of": 0,
           "rate": null
@@ -329,9 +364,9 @@
       "pages_in_exam": 8,
       "metrics": {
         "character_error_rate": {
-          "errors": 1739,
-          "out_of": 6373,
-          "rate": 0.27287
+          "errors": 917,
+          "out_of": 6262,
+          "rate": 0.146439
         },
         "special_character_error_rate": {
           "errors": 0,
@@ -359,9 +394,14 @@
           "rate": 0.048
         },
         "table_cell_error_rate": {
-          "errors": 141,
+          "errors": 27,
           "out_of": 416,
-          "rate": 0.338942
+          "rate": 0.064904
+        },
+        "table_numeric_cell_error_rate": {
+          "errors": 4,
+          "out_of": 234,
+          "rate": 0.017094
         }
       }
     }
@@ -374,18 +414,18 @@
         "metrics": {
           "character_error_rate": {
             "errors": 185,
-            "out_of": 14009,
-            "rate": 0.013206
+            "out_of": 14275,
+            "rate": 0.01296
           },
           "special_character_error_rate": {
-            "errors": 32,
-            "out_of": 1022,
-            "rate": 0.031311
+            "errors": 31,
+            "out_of": 1020,
+            "rate": 0.030392
           },
           "markup_error_rate": {
-            "errors": 51,
+            "errors": 30,
             "out_of": 537,
-            "rate": 0.094972
+            "rate": 0.055866
           },
           "footnote_link_error_rate": {
             "errors": 0,
@@ -406,6 +446,11 @@
             "errors": 0,
             "out_of": 0,
             "rate": null
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
           }
         }
       },
@@ -414,9 +459,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 70,
-            "out_of": 2543,
-            "rate": 0.027527
+            "errors": 71,
+            "out_of": 2611,
+            "rate": 0.027193
           },
           "special_character_error_rate": {
             "errors": 7,
@@ -424,9 +469,9 @@
             "rate": 0.023411
           },
           "markup_error_rate": {
-            "errors": 13,
+            "errors": 8,
             "out_of": 133,
-            "rate": 0.097744
+            "rate": 0.06015
           },
           "footnote_link_error_rate": {
             "errors": 0,
@@ -447,6 +492,11 @@
             "errors": 0,
             "out_of": 0,
             "rate": null
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
           }
         }
       },
@@ -456,8 +506,8 @@
         "metrics": {
           "character_error_rate": {
             "errors": 34,
-            "out_of": 8258,
-            "rate": 0.004117
+            "out_of": 8370,
+            "rate": 0.004062
           },
           "special_character_error_rate": {
             "errors": 13,
@@ -465,9 +515,9 @@
             "rate": 0.044521
           },
           "markup_error_rate": {
-            "errors": 25,
+            "errors": 13,
             "out_of": 223,
-            "rate": 0.112108
+            "rate": 0.058296
           },
           "footnote_link_error_rate": {
             "errors": 0,
@@ -488,6 +538,11 @@
             "errors": 0,
             "out_of": 0,
             "rate": null
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
           }
         }
       },
@@ -497,8 +552,8 @@
         "metrics": {
           "character_error_rate": {
             "errors": 11,
-            "out_of": 5519,
-            "rate": 0.001993
+            "out_of": 5524,
+            "rate": 0.001991
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -529,6 +584,11 @@
             "errors": 0,
             "out_of": 0,
             "rate": null
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
           }
         }
       },
@@ -538,8 +598,8 @@
         "metrics": {
           "character_error_rate": {
             "errors": 39,
-            "out_of": 7283,
-            "rate": 0.005355
+            "out_of": 7299,
+            "rate": 0.005343
           },
           "special_character_error_rate": {
             "errors": 3,
@@ -547,9 +607,9 @@
             "rate": 0.15
           },
           "markup_error_rate": {
-            "errors": 101,
+            "errors": 98,
             "out_of": 507,
-            "rate": 0.199211
+            "rate": 0.193294
           },
           "footnote_link_error_rate": {
             "errors": 0,
@@ -570,6 +630,11 @@
             "errors": 5,
             "out_of": 5,
             "rate": 1.0
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
           }
         }
       },
@@ -579,8 +644,8 @@
         "metrics": {
           "character_error_rate": {
             "errors": 59,
-            "out_of": 3243,
-            "rate": 0.018193
+            "out_of": 3245,
+            "rate": 0.018182
           },
           "special_character_error_rate": {
             "errors": 6,
@@ -611,6 +676,11 @@
             "errors": 0,
             "out_of": 0,
             "rate": null
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
           }
         }
       },
@@ -620,7 +690,7 @@
         "metrics": {
           "character_error_rate": {
             "errors": 0,
-            "out_of": 1577,
+            "out_of": 1580,
             "rate": 0.0
           },
           "special_character_error_rate": {
@@ -652,6 +722,11 @@
             "errors": 0,
             "out_of": 0,
             "rate": null
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
           }
         }
       },
@@ -660,9 +735,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 1638,
-            "out_of": 3106,
-            "rate": 0.527366
+            "errors": 855,
+            "out_of": 3010,
+            "rate": 0.284053
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -690,9 +765,14 @@
             "rate": 0.105263
           },
           "table_cell_error_rate": {
-            "errors": 71,
+            "errors": 5,
             "out_of": 196,
-            "rate": 0.362245
+            "rate": 0.02551
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 1,
+            "out_of": 127,
+            "rate": 0.007874
           }
         }
       }
@@ -703,19 +783,19 @@
         "pages_in_exam": 13,
         "metrics": {
           "character_error_rate": {
-            "errors": 242,
-            "out_of": 18040,
-            "rate": 0.013415
+            "errors": 198,
+            "out_of": 18182,
+            "rate": 0.01089
           },
           "special_character_error_rate": {
-            "errors": 38,
-            "out_of": 722,
-            "rate": 0.052632
+            "errors": 36,
+            "out_of": 718,
+            "rate": 0.050139
           },
           "markup_error_rate": {
-            "errors": 47,
+            "errors": 36,
             "out_of": 376,
-            "rate": 0.125
+            "rate": 0.095745
           },
           "footnote_link_error_rate": {
             "errors": 0,
@@ -733,9 +813,14 @@
             "rate": 0.142857
           },
           "table_cell_error_rate": {
-            "errors": 44,
+            "errors": 6,
             "out_of": 116,
-            "rate": 0.37931
+            "rate": 0.051724
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 1,
+            "out_of": 41,
+            "rate": 0.02439
           }
         }
       },
@@ -744,9 +829,9 @@
         "pages_in_exam": 3,
         "metrics": {
           "character_error_rate": {
-            "errors": 48,
-            "out_of": 2478,
-            "rate": 0.01937
+            "errors": 46,
+            "out_of": 2564,
+            "rate": 0.017941
           },
           "special_character_error_rate": {
             "errors": 9,
@@ -754,9 +839,9 @@
             "rate": 0.029032
           },
           "markup_error_rate": {
-            "errors": 19,
+            "errors": 13,
             "out_of": 165,
-            "rate": 0.115152
+            "rate": 0.078788
           },
           "footnote_link_error_rate": {
             "errors": 0,
@@ -774,6 +859,11 @@
             "rate": 0.625
           },
           "table_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
+          },
+          "table_numeric_cell_error_rate": {
             "errors": 0,
             "out_of": 0,
             "rate": null
@@ -818,6 +908,11 @@
             "errors": 0,
             "out_of": 0,
             "rate": null
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
           }
         }
       },
@@ -826,14 +921,14 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 5,
-            "out_of": 9797,
-            "rate": 0.00051
+            "errors": 3,
+            "out_of": 9823,
+            "rate": 0.000305
           },
           "special_character_error_rate": {
-            "errors": 1,
-            "out_of": 17,
-            "rate": 0.058824
+            "errors": 0,
+            "out_of": 16,
+            "rate": 0.0
           },
           "markup_error_rate": {
             "errors": 4,
@@ -859,6 +954,11 @@
             "errors": 0,
             "out_of": 0,
             "rate": null
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
           }
         }
       },
@@ -868,8 +968,8 @@
         "metrics": {
           "character_error_rate": {
             "errors": 18,
-            "out_of": 3564,
-            "rate": 0.005051
+            "out_of": 3567,
+            "rate": 0.005046
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -900,6 +1000,11 @@
             "errors": 0,
             "out_of": 0,
             "rate": null
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
           }
         }
       },
@@ -908,9 +1013,9 @@
         "pages_in_exam": 3,
         "metrics": {
           "character_error_rate": {
-            "errors": 74,
-            "out_of": 3156,
-            "rate": 0.023447
+            "errors": 76,
+            "out_of": 3169,
+            "rate": 0.023982
           },
           "special_character_error_rate": {
             "errors": 23,
@@ -918,9 +1023,9 @@
             "rate": 0.216981
           },
           "markup_error_rate": {
-            "errors": 3,
+            "errors": 0,
             "out_of": 12,
-            "rate": 0.25
+            "rate": 0.0
           },
           "footnote_link_error_rate": {
             "errors": 0,
@@ -941,6 +1046,11 @@
             "errors": 0,
             "out_of": 0,
             "rate": null
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
           }
         }
       },
@@ -949,9 +1059,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 29,
-            "out_of": 2057,
-            "rate": 0.014098
+            "errors": 27,
+            "out_of": 2060,
+            "rate": 0.013107
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -974,11 +1084,16 @@
             "rate": 1.0
           },
           "block_type_error_rate": {
-            "errors": 2,
+            "errors": 1,
             "out_of": 22,
-            "rate": 0.090909
+            "rate": 0.045455
           },
           "table_cell_error_rate": {
+            "errors": 0,
+            "out_of": 0,
+            "rate": null
+          },
+          "table_numeric_cell_error_rate": {
             "errors": 0,
             "out_of": 0,
             "rate": null
@@ -990,9 +1105,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 101,
-            "out_of": 3267,
-            "rate": 0.030915
+            "errors": 62,
+            "out_of": 3252,
+            "rate": 0.019065
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -1020,9 +1135,14 @@
             "rate": 0.0
           },
           "table_cell_error_rate": {
-            "errors": 70,
+            "errors": 22,
             "out_of": 220,
-            "rate": 0.318182
+            "rate": 0.1
+          },
+          "table_numeric_cell_error_rate": {
+            "errors": 3,
+            "out_of": 107,
+            "rate": 0.028037
           }
         }
       }
@@ -1031,12 +1151,12 @@
   "by_page": {
     "mughal-administration-p0041": {
       "character_error_rate": [
-        4,
-        2853
+        2,
+        2865
       ],
       "special_character_error_rate": [
-        1,
-        10
+        0,
+        9
       ],
       "markup_error_rate": [
         1,
@@ -1057,12 +1177,16 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "mughal-administration-p0042": {
       "character_error_rate": [
         1,
-        2260
+        2274
       ],
       "special_character_error_rate": [
         0,
@@ -1087,19 +1211,23 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "palas-of-bengal-p0051": {
       "character_error_rate": [
-        31,
-        2455
+        30,
+        2542
       ],
       "special_character_error_rate": [
-        6,
-        312
+        5,
+        310
       ],
       "markup_error_rate": [
-        13,
+        9,
         179
       ],
       "footnote_link_error_rate": [
@@ -1117,19 +1245,23 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "palas-of-bengal-p0066": {
       "character_error_rate": [
         23,
-        2739
+        2846
       ],
       "special_character_error_rate": [
         13,
         291
       ],
       "markup_error_rate": [
-        25,
+        13,
         167
       ],
       "footnote_link_error_rate": [
@@ -1147,12 +1279,16 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "periplus-erythraean-sea-p0076": {
       "character_error_rate": [
         2,
-        2746
+        2747
       ],
       "special_character_error_rate": [
         0,
@@ -1177,19 +1313,23 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "palas-of-bengal-p0081": {
       "character_error_rate": [
-        70,
-        2543
+        71,
+        2611
       ],
       "special_character_error_rate": [
         7,
         299
       ],
       "markup_error_rate": [
-        13,
+        8,
         133
       ],
       "footnote_link_error_rate": [
@@ -1207,19 +1347,23 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "palas-of-bengal-p0048": {
       "character_error_rate": [
-        48,
-        2478
+        46,
+        2564
       ],
       "special_character_error_rate": [
         9,
         310
       ],
       "markup_error_rate": [
-        19,
+        13,
         165
       ],
       "footnote_link_error_rate": [
@@ -1237,19 +1381,23 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "palas-of-bengal-p0079": {
       "character_error_rate": [
-        32,
-        2663
+        29,
+        2696
       ],
       "special_character_error_rate": [
-        4,
-        185
+        3,
+        182
       ],
       "markup_error_rate": [
-        9,
+        7,
         117
       ],
       "footnote_link_error_rate": [
@@ -1265,6 +1413,10 @@
         14
       ],
       "table_cell_error_rate": [
+        0,
+        0
+      ],
+      "table_numeric_cell_error_rate": [
         0,
         0
       ]
@@ -1297,6 +1449,10 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "from-akbar-to-aurangzeb-p0036": {
@@ -1327,12 +1483,16 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "india-at-the-death-of-akbar-p0043": {
       "character_error_rate": [
         7,
-        2572
+        2573
       ],
       "special_character_error_rate": [
         0,
@@ -1357,12 +1517,16 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "india-at-the-death-of-akbar-p0044": {
       "character_error_rate": [
         4,
-        2947
+        2951
       ],
       "special_character_error_rate": [
         0,
@@ -1385,6 +1549,10 @@
         9
       ],
       "table_cell_error_rate": [
+        0,
+        0
+      ],
+      "table_numeric_cell_error_rate": [
         0,
         0
       ]
@@ -1417,6 +1585,10 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "from-akbar-to-aurangzeb-p0072": {
@@ -1447,12 +1619,16 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "india-at-the-death-of-akbar-p0269": {
       "character_error_rate": [
         18,
-        3564
+        3567
       ],
       "special_character_error_rate": [
         0,
@@ -1477,19 +1653,23 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "palas-of-bengal-p0122": {
       "character_error_rate": [
         27,
-        3364
+        3380
       ],
       "special_character_error_rate": [
         3,
         20
       ],
       "markup_error_rate": [
-        90,
+        87,
         393
       ],
       "footnote_link_error_rate": [
@@ -1507,19 +1687,23 @@
       "table_cell_error_rate": [
         5,
         5
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "palas-of-bengal-p0041": {
       "character_error_rate": [
-        74,
-        3156
+        76,
+        3169
       ],
       "special_character_error_rate": [
         23,
         106
       ],
       "markup_error_rate": [
-        3,
+        0,
         12
       ],
       "footnote_link_error_rate": [
@@ -1537,12 +1721,16 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "palas-of-bengal-p0057": {
       "character_error_rate": [
         59,
-        3243
+        3245
       ],
       "special_character_error_rate": [
         6,
@@ -1567,12 +1755,16 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "from-akbar-to-aurangzeb-p0022": {
       "character_error_rate": [
-        16,
-        69
+        14,
+        67
       ],
       "special_character_error_rate": [
         0,
@@ -1591,10 +1783,14 @@
         0
       ],
       "block_type_error_rate": [
-        2,
+        1,
         6
       ],
       "table_cell_error_rate": [
+        0,
+        0
+      ],
+      "table_numeric_cell_error_rate": [
         0,
         0
       ]
@@ -1627,12 +1823,16 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "periplus-erythraean-sea-p0192": {
       "character_error_rate": [
         0,
-        1294
+        1296
       ],
       "special_character_error_rate": [
         0,
@@ -1657,12 +1857,16 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "periplus-erythraean-sea-p0254": {
       "character_error_rate": [
         13,
-        1535
+        1540
       ],
       "special_character_error_rate": [
         0,
@@ -1687,12 +1891,16 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "palas-of-bengal-p0101": {
       "character_error_rate": [
         0,
-        283
+        284
       ],
       "special_character_error_rate": [
         0,
@@ -1717,12 +1925,16 @@
       "table_cell_error_rate": [
         0,
         0
+      ],
+      "table_numeric_cell_error_rate": [
+        0,
+        0
       ]
     },
     "from-akbar-to-aurangzeb-p0183": {
       "character_error_rate": [
-        1638,
-        3106
+        855,
+        3010
       ],
       "special_character_error_rate": [
         0,
@@ -1745,14 +1957,18 @@
         57
       ],
       "table_cell_error_rate": [
-        71,
+        5,
         196
+      ],
+      "table_numeric_cell_error_rate": [
+        1,
+        127
       ]
     },
     "from-akbar-to-aurangzeb-p0148": {
       "character_error_rate": [
         40,
-        1696
+        1697
       ],
       "special_character_error_rate": [
         0,
@@ -1775,14 +1991,18 @@
         31
       ],
       "table_cell_error_rate": [
-        26,
+        16,
         104
+      ],
+      "table_numeric_cell_error_rate": [
+        2,
+        66
       ]
     },
     "periplus-erythraean-sea-p0120": {
       "character_error_rate": [
-        61,
-        1571
+        22,
+        1555
       ],
       "special_character_error_rate": [
         0,
@@ -1805,8 +2025,12 @@
         37
       ],
       "table_cell_error_rate": [
-        44,
+        6,
         116
+      ],
+      "table_numeric_cell_error_rate": [
+        1,
+        41
       ]
     }
   }
