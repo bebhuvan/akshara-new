@@ -432,14 +432,29 @@ def evaluate_edition_readiness(
 
 def describe_provenance(readiness: dict[str, Any]) -> str:
     """One plain sentence telling readers what checking actually happened. Used by every renderer."""
+    tier = str(readiness.get("eligible_tier") or "community")
     total = int(readiness.get("extracted_page_count") or 0)
     reread = int(readiness.get("reread_page_count") or 0)
     human = int(readiness.get("human_verified_page_count") or 0)
     p1 = int(readiness.get("p1_proofed_page_count") or 0)
+    hotspots = int(readiness.get("open_hotspots") or 0)
+    blockers = int(readiness.get("critical_blockers") or 0)
+    if tier == "source_certified":
+        lead = "Source-certified edition"
+    elif tier == "machine_checked":
+        lead = "Machine-checked"
+    elif tier == "blocked":
+        lead = f"Incomplete draft ({blockers} critical blocker{'s' if blockers != 1 else ''})"
+    else:
+        lead = (
+            f"Automated reading ({hotspots} open review item{'s' if hotspots != 1 else ''})"
+            if hotspots
+            else "Automated reading"
+        )
     people = f"{human} of {total} pages verified by two people" if human else "no pages yet checked by a person"
     if p1:
         people += f", {p1} awaiting a second person"
-    return f"Machine-checked; {reread} of {total} pages had flagged passages re-read against the scan; {people}."
+    return f"{lead}; {reread} of {total} pages had flagged passages re-read against the scan; {people}."
 
 
 def _looks_like_note_marker(marker: str) -> bool:

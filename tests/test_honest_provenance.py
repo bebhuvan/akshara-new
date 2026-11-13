@@ -296,3 +296,12 @@ def test_committed_ledgers_are_honest(ledger_path: Path):
             assert rec["attestation"]["proposal_sha256"] in proposal_shas, f"page {pn}: no proposal on record"
         if rec["signoff_method"] == "legacy_unevidenced":
             assert rec["status"] == "unreviewed"
+
+
+def test_describe_provenance_does_not_call_community_or_blocked_editions_machine_checked():
+    env = _drift_env()  # has an open review warning (`orthographic_diacritic_drift`)
+    val = run_all_validators(env)
+    rd = val["readiness"]
+    assert rd["eligible_tier"] == "community"
+    assert rd["provenance_statement"].startswith("Automated reading (")
+    assert not rd["provenance_statement"].startswith("Machine-checked")
