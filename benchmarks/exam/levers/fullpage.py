@@ -21,8 +21,6 @@ from __future__ import annotations
 import argparse
 import json
 import tomllib
-import unicodedata
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import Lock
@@ -31,6 +29,7 @@ from akshara.core.atomic import atomic_write_json
 from akshara.core.env import load_env
 from akshara.core.schema import load_prompt
 from akshara.extraction.pipeline import _build_page_request
+from akshara.extraction.spelling_note import derive_spelling_note
 from akshara.providers import ProviderRequest, ProviderSuccess, build_provider
 from akshara.validation.exam import candidate_blocks, load_exam
 
@@ -59,7 +58,7 @@ VARIANTS = {
 
 
 def book_conventions(book: str) -> str | None:
-    """The book's own recurring marked spellings, from its first full pass, as a reference note."""
+    """The book's own recurring marked spellings, from its first full pass (same code the pipeline uses)."""
     toml = Path(f"books/{book}/book.toml")
     if not toml.is_file():
         return None
@@ -67,20 +66,7 @@ def book_conventions(book: str) -> str | None:
     ir = Path(f"workspace/runs/{book}/{run}/ir/blocks.json")
     if not ir.is_file():
         return None
-    words = Counter()
-    for b in json.loads(ir.read_text(encoding="utf-8"))["blocks"]:
-        for w in (b.get("plain_text") or "").split():
-            w = w.strip(".,;:()[]'\"‘’“”—")
-            if any(ord(c) > 127 and unicodedata.category(c)[0] == "L" for c in w):
-                words[unicodedata.normalize("NFC", w)] += 1
-    common = [w for w, n in words.most_common(60) if n >= 3]
-    if not common:
-        return None
-    return (
-        "For reference only, this book's printer elsewhere spells these recurring words as: "
-        + ", ".join(common)
-        + ". Transcribe only what this page shows: never add, remove or change an accent to match this list."
-    )
+    return derive_spelling_note(json.loads(ir.read_text(encoding="utf-8"))["blocks"])
 
 
 def main() -> None:

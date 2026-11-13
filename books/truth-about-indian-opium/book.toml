@@ -19,3 +19,8 @@ source_pdf_sha256 = "ff341fa9075fd527ff474491b2cf8278aaaa4c7ce6058ee726112b76689
 period_covered = "1885-1922"
 regions = ["All-India", "Bengal", "United Provinces", "Burma", "Central India", "East Asia"]
 subjects = ["Opium Trade", "Excise Revenue", "Export Statistics", "Hague Opium Convention", "State Monopoly"]
+
+[extraction]
+# Reader profile (DECISIONS.md D15): tables on 16% of pages. Rule of thumb: >=0.5% marked words or non-Latin script ->
+# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Flash, no note); else english_prose.
+reader_profile = "tables"

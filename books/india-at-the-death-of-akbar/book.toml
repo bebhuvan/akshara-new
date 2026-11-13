@@ -19,3 +19,8 @@ source_pdf_sha256 = "f55b316da7cfa4e1473e1f354d6a22ddf47202aff3d13989f4cdb5bb188
 period_covered = "1556\u20131605"
 regions = ["Mughal Empire", "Northern India", "Deccan", "South India", "Bengal", "Gujarat"]
 subjects = ["Mughal Economic History", "Agrarian Production", "Maritime & Foreign Trade", "Taxation & Revenue", "Wages & Standard of Living"]
+
+[extraction]
+# Reader profile (DECISIONS.md D15): 0.15% marked words; tables on 1% of pages. Rule of thumb: >=0.5% marked words or non-Latin script ->
+# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Flash, no note); else english_prose.
+reader_profile = "english_prose"

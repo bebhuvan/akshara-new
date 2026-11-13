@@ -19,3 +19,8 @@ source_pdf_sha256 = ""
 period_covered = "1800-1801"
 regions = ["Madras", "Mysore", "Canara", "Malabar"]
 subjects = ["agrarian_survey", "weights_and_measures", "coinage", "irrigation", "artisans", "wages_and_prices"]
+
+[extraction]
+# Reader profile (DECISIONS.md D15): 0.9% of words carry Hunterian accents. Rule of thumb: >=0.5% marked words or non-Latin script ->
+# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Flash, no note); else english_prose.
+reader_profile = "transliteration"

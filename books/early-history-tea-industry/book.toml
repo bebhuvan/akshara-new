@@ -19,3 +19,8 @@ source_pdf_sha256 = "8eb4249d4d28687becbe062a27ff2758a0aa54b77e60ce84d8a4b6ec93c
 period_covered = "1815-1856"
 regions = ["Assam", "Bengal", "North-East India"]
 subjects = ["Tea Industry", "Plantation Economy", "Assam Company", "Colonial Botany"]
+
+[extraction]
+# Reader profile (DECISIONS.md D15): 0.01% marked words; tables on 7% of pages. Rule of thumb: >=0.5% marked words or non-Latin script ->
+# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Flash, no note); else english_prose.
+reader_profile = "english_prose"

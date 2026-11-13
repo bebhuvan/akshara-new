@@ -13,6 +13,7 @@ import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +26,7 @@ from akshara.core.run_log import RunLogger
 from akshara.core.schema import load_prompt, validate_data
 from akshara.extraction.hotspot_verifier import compute_witness_proper_noun_diffs
 from akshara.extraction.line_wraps import resolve_book_line_wraps
+from akshara.extraction.spelling_note import pages_read_as_tables, plan_spelling_note
 from akshara.extraction.normalize import (
     make_blank_page_record,
     make_fail_closed_page_record,
@@ -249,6 +251,12 @@ def _run_extraction_pipeline_locked(
 
     book_map_sideways = set(int(p) for p in (book_map_data or {}).get("sideways_table_pages", []))
     book_glossary_hint = _format_book_map_hint(book_map_data)
+    note_plan = plan_spelling_note(repo, book.book_id, book.active_run_id, settings, run_root)
+    if note_plan is not None:
+        atomic_write_json(run_root / "evidence" / "spelling_note.json", note_plan.to_json())
+        logger.info(
+            "Spelling Note", f"book spelling note from run {note_plan.source_run}", source_run=note_plan.source_run
+        )
 
     # Stage 1: Deterministic Preflight (Renders + OCR Witnesses + Blank/Tissue-Guard + Sideways Detection)
     preflights = {}
@@ -421,6 +429,7 @@ def _run_extraction_pipeline_locked(
                 extract_prompt=extract_prompt,
                 cache_name=cache_name,
                 book_glossary_hint=book_glossary_hint,
+                page_hint=note_plan.hint_for if note_plan else None,
                 ledger=ledger,
                 page_records=page_records,
                 blocks_by_page=blocks_by_page,
@@ -446,6 +455,39 @@ def _run_extraction_pipeline_locked(
                 extract_prompt=extract_prompt,
                 cache_name=cache_name,
                 book_glossary_hint=book_glossary_hint,
+                page_hint=note_plan.hint_for if note_plan else None,
+                workers=workers,
+                ledger=ledger,
+                page_records=page_records,
+                blocks_by_page=blocks_by_page,
+                logger=logger,
+            )
+
+        # The spelling note harmed table cells on the exam: re-read, without it, any page that got the note
+        # and turned out to hold a table.
+        table_retry = pages_read_as_tables(note_plan, blocks_by_page) if note_plan is not None else []
+        if table_retry and not ledger.cancelled_event.is_set():
+            note_plan.skip_pages.update(table_retry)
+            atomic_write_json(run_root / "evidence" / "spelling_note.json", note_plan.to_json())
+            logger.info(
+                "Spelling Note", f"re-reading {len(table_retry)} table page(s) without the note", pages=table_retry
+            )
+            _run_concurrent_live_primary(
+                primary_provider=primary_provider,
+                secondary_fallback=secondary_fallback,
+                recitation_fallback=recitation_fallback,
+                candidates=table_retry,
+                renders_dir=renders_dir,
+                rotated_pages=rotated_pages,
+                raw_dir=raw_dir,
+                preflights=preflights,
+                total_pdf_pages=total_pdf_pages,
+                settings=settings,
+                system_prompt=system_prompt,
+                extract_prompt=extract_prompt,
+                cache_name=cache_name,
+                book_glossary_hint=book_glossary_hint,
+                page_hint=note_plan.hint_for,
                 workers=workers,
                 ledger=ledger,
                 page_records=page_records,
@@ -677,6 +719,10 @@ def _format_book_map_hint(book_map_data: dict[str, Any] | None) -> str:
     return " ".join(parts)
 
 
+def _join_hints(*hints: str) -> str:
+    return " ".join(h for h in hints if h)
+
+
 def _build_page_request(
     *,
     png_path: Path,
@@ -794,6 +840,7 @@ def _run_concurrent_live_primary(
     cache_name: str | None,
     book_glossary_hint: str,
     workers: int,
+    page_hint: Callable[[int], str] | None = None,
     ledger: CostLedger,
     page_records: dict[int, dict[str, Any]],
     blocks_by_page: dict[int, list[dict[str, Any]]],
@@ -811,7 +858,7 @@ def _run_concurrent_live_primary(
             system_prompt=system_prompt,
             extract_prompt=extract_prompt,
             cache_name=cache_name,
-            book_glossary_hint=book_glossary_hint,
+            book_glossary_hint=_join_hints(book_glossary_hint, page_hint(pnum) if page_hint else ""),
         )
         reserved = ledger.acquire_slot()
         result = primary_provider.generate(req)
@@ -936,6 +983,7 @@ def _run_gemini_batch_primary(
     page_records: dict[int, dict[str, Any]],
     blocks_by_page: dict[int, list[dict[str, Any]]],
     secondary_fallback: Any,
+    page_hint: Callable[[int], str] | None = None,
     recitation_fallback: Any,
     run_root: Path,
     logger: RunLogger | None = None,
@@ -952,7 +1000,7 @@ def _run_gemini_batch_primary(
             system_prompt=system_prompt,
             extract_prompt=extract_prompt,
             cache_name=cache_name,
-            book_glossary_hint=book_glossary_hint,
+            book_glossary_hint=_join_hints(book_glossary_hint, page_hint(pnum) if page_hint else ""),
         )
         items.append(BatchItemRequest(key=key, request=req))
         req_by_key[key] = req

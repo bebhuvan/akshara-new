@@ -116,10 +116,10 @@ only the words a reader returned, so it isolates folding and modernizing.
 Footnote callout-to-note linking: no errors with either Gemini.
 
 **Fix next, in order** (updated after the lever tests, `DECISIONS.md` D12):
-1. Choose the reader per book type: Hydrogen for transliteration-heavy books (half the diacritic errors of
-   Flash on held-out pages, at about 2.7x the cost); Flash for ordinary prose and table-heavy reports.
-2. Build the book spelling note into the pipeline for Flash runs on prose pages (derive it from the canary
-   sample), keeping it off table pages; add the rare-character flag to the review queue.
+1. Done (D15): reader per book type declared in every `book.toml`; spelling note built in for Flash prose
+   pages; rare-character flag in the review queue. Next: re-extract the four Hydrogen books when Bhuvanesh
+   approves the cost, and score the first real note-bearing Flash run on the exam.
+2. Promote rare-character flags to blocking warnings only if a person finds them worth it in practice.
 3. Tables are still the weakest class and no tested lever helped: try a different approach (e.g. a person
    checking totals in the proofing site, or row-by-row reading) and measure it on the exam.
 4. Have a person settle the lowest-confidence answer keys (Dutt p. 314, Buchanan map p. 21, Elliot V p. 305)

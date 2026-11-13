@@ -19,3 +19,8 @@ source_pdf_sha256 = "149a0b7ebcc7cbf7fe13519ebdad25e810b5354f1673a00376e0c8621f6
 period_covered = "1605\u20131658"
 regions = ["Mughal Empire", "Gujarat", "Coromandel Coast", "Bengal", "Deccan", "Indian Ocean"]
 subjects = ["Mughal Economic History", "Dutch & English East India Companies", "Indigo & Cotton Trade", "Famine of 1630\u201331", "Mughal Land Revenue & Taxation"]
+
+[extraction]
+# Reader profile (DECISIONS.md D15): 0.15% marked words; tables on 6% of pages. Rule of thumb: >=0.5% marked words or non-Latin script ->
+# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Flash, no note); else english_prose.
+reader_profile = "english_prose"

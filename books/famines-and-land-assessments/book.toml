@@ -19,3 +19,8 @@ source_pdf_sha256 = "fc0d694bb220da1fdcf135bd13bfe6faa37307489639bbf8c503ee7a63b
 period_covered = "1793-1900"
 regions = ["Central Provinces", "Madras", "Bombay", "Bengal", "N.-W. Provinces"]
 subjects = ["famine", "land_revenue", "ryotwari", "permanent_settlement", "civil_service_salaries"]
+
+[extraction]
+# Reader profile (DECISIONS.md D15): 0.03% marked words; tables on 8% of pages. Rule of thumb: >=0.5% marked words or non-Latin script ->
+# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Flash, no note); else english_prose.
+reader_profile = "english_prose"

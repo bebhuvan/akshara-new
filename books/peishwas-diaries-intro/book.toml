@@ -19,3 +19,8 @@ source_pdf_sha256 = "6ed41e67f15b1991e49f257007fca038be3a762cce643963228c8235c09
 period_covered = "1708-1817"
 regions = ["Maharashtra", "Deccan", "Bombay Presidency"]
 subjects = ["Maratha Confederacy", "Peishwa Administration", "Land Revenue", "Judicial Administration"]
+
+[extraction]
+# Reader profile (DECISIONS.md D15): 0.02% marked words; no tables. Rule of thumb: >=0.5% marked words or non-Latin script ->
+# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Flash, no note); else english_prose.
+reader_profile = "english_prose"

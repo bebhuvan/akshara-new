@@ -192,3 +192,4 @@ most 33% of Hydrogen's word errors; the rest are errors both make.
 
 ## 8. Change log
 - 2026-11-13: created from the day's work (E1–E4); comparison rules and their reasons recorded.
+- 2026-11-13: E4 winners adopted (D15): reader profiles, spelling note for Flash prose pages, rare-character flag; held-out wins are guarded by `tests/test_exam.py`.

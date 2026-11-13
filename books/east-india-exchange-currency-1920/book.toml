@@ -19,3 +19,8 @@ source_pdf_sha256 = "0dd2890094f8a1b46622c179275d0116b57a8bf57ffc00a29ddc992d36c
 period_covered = "1914-1920"
 regions = ["All-India", "London"]
 subjects = ["Exchange and Currency", "Gold Standard", "Council Bills", "Babington Smith Committee", "Silver Rupee"]
+
+[extraction]
+# Reader profile (DECISIONS.md D15): no marked words; no tables read. Rule of thumb: >=0.5% marked words or non-Latin script ->
+# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Flash, no note); else english_prose.
+reader_profile = "english_prose"

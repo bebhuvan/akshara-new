@@ -124,7 +124,13 @@ Akshara blends Wikisource's low-ceremony single-page editing with Distributed Pr
 
 ---
 
-## 7. The Hard-Page Exam (`benchmarks/exam/`, `akshara benchmark --exam`)
+## 7. Who Reads Each Book (`reader_profile`)
+
+Each book declares a `reader_profile` in `books/<id>/book.toml` (`src/akshara/extraction/reader_profiles.py`, `DECISIONS.md` D15): `transliteration` / `indic_script` -> gemini-4-hydrogen; `english_prose` -> gemini-3.8-flash with the book spelling note on prose pages (`spelling_note.py`; never on table pages, never with Gemini 4, never used to change text); `tables` -> gemini-3.8-flash without the note. Explicit book settings override the profile. Edition reports state which model read the pages. The `rare_characters` validator flags letters seen at most twice in a book for a look at the scan.
+
+---
+
+## 8. The Hard-Page Exam (`benchmarks/exam/`, `akshara benchmark --exam`)
 
 No engine change, prompt change or model swap lands unless the exam holds or improves (`DECISIONS.md` D5).
 - **54 fixed pages** across eight hard classes (diacritics and ligatures; Indic, Arabic and Persian script; footnotes; cross-page joins; dense small type; margin headings; plates and maps; statistical tables): 31 from this repo's books and 23 from the generation-5 donor repo's hardest documented pages. Each page records its source PDF, page and SHA-256, plus a stored greyscale JPEG.

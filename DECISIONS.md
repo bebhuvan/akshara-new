@@ -306,3 +306,41 @@ notebook, decisions and the build plan, and a reviewer needs one place to start.
 
 **Rejected:** keeping the record inside `reviews/` (a dated snapshot, not a living doc); merging it into
 `LAB_NOTEBOOK.md` (its entries are capped at 15 lines and are chronological, not by topic).
+
+## D15 — Adopted: reader per book type, spelling note for Flash prose pages, rare-character flag (2026-11-13)
+
+**Decided (Bhuvanesh: "Yes, adopt both", relayed by the main session):**
+- Each book declares a visible `reader_profile` in `books/<id>/book.toml` `[extraction]`
+  (`src/akshara/extraction/reader_profiles.py`): `transliteration` and `indic_script` read with
+  gemini-4-hydrogen (thinking low, no note); `english_prose` with gemini-3.8-flash plus the book spelling
+  note; `tables` with gemini-3.8-flash and no note. Explicit book settings (e.g. `primary_model`) override the
+  profile; an unknown profile fails loudly. The 13 books were declared from measurements, each with a
+  comment giving the reason (rule of thumb: >=0.5% of words carry marks or non-Latin script -> Hydrogen;
+  tables on >=15% of pages -> `tables`): Hydrogen for Palas of Bengal, Periplus, Journey from Madras, Mughal
+  Administration; `tables` for Poverty and Un-British Rule and Truth about Indian Opium; the rest
+  `english_prose`. No book was re-extracted; each edition report now says which model actually read it and
+  whether that predates its declared profile (`src/akshara/compiler/reader_statement.py`).
+- The spelling note (`src/akshara/extraction/spelling_note.py`) is derived from the book's earlier reading
+  (active run, else the newest canary or other run), uses exactly the wording tested on the exam, is sent
+  only when the profile asks for it and never with a Gemini 4 reader, is withheld from pages the earlier
+  reading saw as tables, and any page that got the note but turns out to hold a table is re-read without it.
+  The note only informs the prompt; nothing compares text with it or rewrites text to match it (a test
+  checks an unaccented reading stays unaccented). The note and its source run are stored in
+  `evidence/spelling_note.json`.
+- The rare-character flag (`src/akshara/validation/rare_characters.py`) adds an informational review item
+  for each letter seen at most twice in a book, asking for a look at the scan. It never changes text and,
+  being informational, does not change tiers or rubric scores.
+- Guards: offline tests (`tests/test_reader_profiles_and_note.py`), baselines for the adopted candidates,
+  and an exam test that fails if Hydrogen stops beating Flash, or the note stops beating a plain Flash
+  repeat, on held-out pages.
+
+**Why:** these were the only levers that won on held-out pages (D12), and both choices must be visible and
+overridable by a person rather than hidden heuristics.
+
+**Rejected:** choosing the reader automatically from page content (hidden, hard to audit); making the
+rare-character flag a blocking warning (it would change labels and scores of every book at once; it can
+be promoted later if a person finds it worth it); deriving the note from the answer keys (never).
+
+**Not checked:** no paid run was made with the new settings, so the pipeline's real Hydrogen and
+note-bearing requests are tested with a mock reader only. Existing editions still carry their Flash
+readings until a re-extraction is approved.

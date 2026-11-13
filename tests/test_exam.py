@@ -162,3 +162,25 @@ def test_line_end_hyphen_joins_and_split_italics_compare_equal():
     res = score_page(printed, joined)
     assert res["character_error_rate"][0] == 0
     assert res["markup_error_rate"][0] == 0
+
+
+def _held_out_special(card: dict, ids: set[str]) -> tuple[int, int]:
+    pages = [p for p in load_exam(EXAM_DIR)["pages"] if p["set"] == "held_out" and p["id"] in ids]
+    errs = sum(card["by_page"][p["id"]]["special_character_error_rate"][0] for p in pages)
+    return errs, len(pages)
+
+
+def test_adopted_reader_choices_still_win_on_held_out_pages():
+    """DECISIONS.md D15 adopted Hydrogen for accent-heavy books and the spelling note for Flash prose pages
+    because they won on held-out pages. If a scorer or normalizer change ever reverses that, fail loudly."""
+    flash = score_candidate(EXAM_DIR, "g38-flash-exam-v1")
+    hydrogen = score_candidate(EXAM_DIR, "g4-hydrogen-exam-v1")
+    common = set(flash["by_page"]) & set(hydrogen["by_page"])
+    assert _held_out_special(hydrogen, common)[0] < _held_out_special(flash, common)[0]
+
+    note = score_candidate(EXAM_DIR, "flash-conventions")
+    repeat = score_candidate(EXAM_DIR, "flash-repeat")
+    common = set(note["by_page"]) & set(repeat["by_page"])
+    n_note, pages = _held_out_special(note, common)
+    n_repeat, _ = _held_out_special(repeat, common)
+    assert pages >= 10 and n_note < n_repeat

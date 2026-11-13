@@ -42,6 +42,7 @@ def run_all_validators(
         evaluate_edition_readiness,
         validate_apparatus_and_integrity,
     )
+    from akshara.validation.rare_characters import validate_rare_characters
     from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
     from akshara.validation.tables import validate_tables
 
@@ -52,6 +53,7 @@ def run_all_validators(
     items.extend(validate_tables(blocks, blind_totals_findings=blind_totals_findings))
     items.extend(validate_scripts_and_orthography(blocks, declared_scripts=declared_scripts))
     items.extend(validate_apparatus_and_integrity(pages, blocks))
+    items.extend(validate_rare_characters(blocks))
 
     # A drift/arithmetic flag is downgraded only where someone actually looked: on pages a person
     # signed off (hash-matched), or on the exact blocks a recorded machine re-read confirmed as

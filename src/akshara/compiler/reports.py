@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from akshara.core.atomic import atomic_write_json, atomic_write_text
+from akshara.compiler.reader_statement import describe_reader
 from akshara.core.config import BookConfig
 from akshara.core.scripts import script_histogram
 
@@ -363,7 +364,9 @@ def _collect_verification_context(
         },
     }
 
+    reader_statement = describe_reader(pages, book.resolved_extraction_settings())
     return {
+        "reader_statement": reader_statement,
         "book": book,
         "envelope": envelope,
         "ast_doc": ast_doc,
@@ -497,6 +500,7 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
             "## 3. Transcription Provenance & Remaining Open Checks",
             "",
             f"- **Models**: {models_desc}.",
+            f"- **Reader**: {ctx['reader_statement']}",
             f"- **Human Proofing**: {proofing_summary}",
             "",
         ]
@@ -543,6 +547,7 @@ def _render_operator_edition_report_md(ctx: dict[str, Any]) -> str:
         "",
         f"- **Book ID**: `{book.book_id}` | **Run ID**: `{ast_doc.get('run_id')}` | **Collection**: `{ast_doc.get('collection')}`",
         f"- **Edition Tier**: **`{ast_doc.get('edition_tier')}`** | **Rubric Score**: **`{rubric.get('total_score')} / 100`** (`{rubric.get('recommended_gate')}`)",
+        f"- **Reader**: {ctx['reader_statement']}",
         f"- **Pages**: `{len(ctx['extracted_pages'])}` extracted, `{len(ctx['blank_pages'])}` blank/tissue, `{len(ctx['failed_pages'])}` failed (of `{ctx['total_pdf_pages']}` PDF leaves)",
         f"- **Tracked API Spend**: **`${ctx['total_spent_usd']:.4f}`** "
         + (

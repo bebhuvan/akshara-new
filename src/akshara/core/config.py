@@ -93,8 +93,15 @@ class BookConfig:
         )
 
     def resolved_extraction_settings(self, paths: RepoPaths | None = None) -> dict[str, Any]:
+        """Collection defaults, then the declared `reader_profile`, then the book's explicit settings."""
+        from akshara.extraction.reader_profiles import profile_settings
+
         coll = CollectionConfig.load(self.collection, paths=paths)
         merged = dict(coll.extraction)
+        profile = self.extraction_overrides.get("reader_profile") or merged.get("reader_profile")
+        if profile:
+            merged.update(profile_settings(str(profile)))
+            merged["reader_profile"] = str(profile)
         merged.update(self.extraction_overrides)
         return merged
 

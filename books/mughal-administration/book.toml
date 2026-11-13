@@ -19,3 +19,8 @@ source_pdf_sha256 = "9bf0e964962a0e270e85f6b35cde24e3dff1dae37cfc2aa019841a1ce5c
 period_covered = "1526-1707"
 regions = ["North India", "Deccan", "Mughal Empire"]
 subjects = ["Mughal Administration", "Imperial Bureaucracy", "Land Revenue", "Indo-Persian Historiography"]
+
+[extraction]
+# Reader profile (DECISIONS.md D15): 0.6% of words carry accents (Persian revenue terms). Rule of thumb: >=0.5% marked words or non-Latin script ->
+# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Flash, no note); else english_prose.
+reader_profile = "transliteration"
