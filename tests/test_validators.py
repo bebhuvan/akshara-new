@@ -214,3 +214,14 @@ def test_multiline_footnoted_cells_never_concatenate_and_iso15919_combining_allo
     assert stale["human_verified_page_count"] == 0
     assert stale["stale_proof_page_count"] == 1
     assert stale["source_certified_ready"] is False
+
+
+def test_footnote_label_drops_tag_and_quote_wrapping_but_keeps_the_marker():
+    from akshara.extraction.normalize import canonicalize_footnote_label
+
+    # Gemini 4 wrote these on Mughal Administration pp. 21, 36, 41 (run g4-hydrogen-batch-v1); the callout is `*`.
+    assert canonicalize_footnote_label('"*"', "The rule was ...") == "*"
+    assert canonicalize_footnote_label("<sup>*</sup>", "The rule was ...") == "*"
+    assert canonicalize_footnote_label("“2”", "Ibid.") == "2"
+    assert canonicalize_footnote_label("12", "Ibid.") == "12"
+    assert canonicalize_footnote_label('"', "Ibid.") == '"'

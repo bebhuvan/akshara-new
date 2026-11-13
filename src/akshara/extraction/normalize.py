@@ -73,8 +73,25 @@ def split_note_label_markers(note_label: str | None) -> tuple[str, ...]:
     return (cleaned,) if cleaned else ()
 
 
+_LABEL_TAG_RE = re.compile(r"</?(?:sup|sub|i|b|sc)>")
+_LABEL_QUOTE_PAIRS = (('"', '"'), ("'", "'"), ("“", "”"), ("‘", "’"))
+
+
+def _bare_label(note_label: str | None) -> str | None:
+    """`note_label` is a bare marker field; Gemini 4 sometimes wraps it in a style tag or quotes (`<sup>*</sup>`,
+    `"*"`), which are encoding noise rather than print, and would stop the label matching its callout."""
+    if note_label is None:
+        return None
+    label = _LABEL_TAG_RE.sub("", nfc_text(str(note_label))).strip()
+    for left, right in _LABEL_QUOTE_PAIRS:
+        if len(label) > 2 and label.startswith(left) and label.endswith(right):
+            label = label[1:-1].strip()
+    return label
+
+
 def canonicalize_footnote_label(note_label: str | None, plain_text: str) -> str | None:
     """Ensure a footnote's `note_label` respects an explicit leading typographic symbol (`* `, `† `) in its own text."""
+    note_label = _bare_label(note_label)
     txt = (plain_text or "").strip()
     if not txt.startswith("*;"):
         m_sym = _LEADING_PLAIN_SYMBOL_RE.match(txt)
