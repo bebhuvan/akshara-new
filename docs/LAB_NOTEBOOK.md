@@ -8,6 +8,12 @@
 
 ---
 
+## 2026-11-13 — Re-reads of Dutt *Famines* and Naoroji *Poverty* with Flash (`$5.10`, approved)
+- **Runs**: `workspace/experiments/{famines-and-land-assessments,poverty-and-un-british-rule}/g38-batch-v1`; $1.88 and $3.23 (Flash batch $1.11 + $3.02; gemini-4-argon table adjudicator $0.76 + $0.21, unbudgeted). All pages read; both halted at their ceilings in Stage 2.5.
+- **Result**: 99.8% word agreement with the library editions. New readings fix line-break hyphens and a few words and mark `<unclear>`; new Naoroji writes `*` for the raised decimal point 60 times (old edition: 886 correct `·`).
+- **Bug**: BEL control character in model output broke EPUB; now removed and flagged at entry.
+- **Decision**: D21 — library editions kept; previews only.
+
 ## 2026-11-13 — Accent check on real pages and two prompt rules (`$2.05`, approved)
 - **Accent check** (`benchmarks/accent_check/`, $1.15): 20 accent-dense pages (Palas 12, Periplus 8), both readers; 33 accent disagreements in ~838 marked words, checked on scans: Hydrogen right 19, Flash 12, 2 unverified. Periplus 6-0 Hydrogen; Palas 13-12.
 - **Prompt rules** (`flash-rules`, $0.88 + $0.03 repeat): inscription block-type errors 28/14 -> 0 (tuning), 15/0 -> 0 (held-out); table rule within noise.

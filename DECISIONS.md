@@ -507,3 +507,29 @@ Flash's two earlier reads of the same pages:
   a whole-page flip between two similar marks.
 
 **Not checked:** Hydrogen with the new rules (budget); the rules on pages outside the exam.
+
+## D21 — Re-reads of Dutt and Naoroji not promoted; control characters flagged at entry (2026-11-13)
+
+**Approved by Bhuvanesh ("Yes, both", then "Let it finish (~$5.10 total)" when the cost passed the ~$3.50
+estimate); spent $5.10.** Pushed the 18 commits to the private repo first (CI green).
+
+**Re-reads (Flash, batch, preview runs `g38-batch-v1`, library untouched):** Dutt *Famines* $1.88 (347
+pages), Naoroji *Poverty* $3.23 (691 pages); every page read, both stopped at their ceilings in the
+optional table-checker stage. Compared with the library editions: the readings agree on 99.8% of words
+(182 differing pairs in 88k words; 638 in 260k). A random sample of differences checked on the scans: the new
+readings fix leftover line-break hyphens inside words (`expres-sion`) and a few misreadings (`nines` ->
+`mines`), and mark uncertain ink (`<unclear>`, 23 on Dutt) where the old ones never did; but the new
+Naoroji reading writes `*` for the printed raised decimal point in 60 places (`65*82` for `65·82`), which the
+old edition read correctly all 886 times. **Decided: keep both library editions.** The old editions are much
+better than their "Qwen" label suggested; the re-reads stay as previews in `workspace/experiments/`.
+
+**Fixed (bug found by the re-read):** the reader emitted a BEL control character inside a word (Naoroji
+p. 412), which broke the EPUB build. Control characters are now removed where model output enters
+(`extraction/wire_text.py`), and the page gets `control_characters_removed`, which the page-integrity
+validator reports as a review item. Test added.
+
+**Cost lesson:** the Stage 2.5 table adjudicator re-reads flagged table pages with gemini-4-argon at about
+$0.15 a page; it was not in the estimate. It also accepts a re-reading when the table's sums agree better,
+which leans toward arithmetic reconciliation; to be reviewed before it runs on more books.
+
+**Next for Naoroji-type books:** a prompt line or a review flag for raised decimal points, measured first.
