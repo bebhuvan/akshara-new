@@ -1,0 +1,247 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0024-b0001",
+      "page_number": 24,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        510,
+        61,
+        554,
+        80
+      ],
+      "tagged_text": "20",
+      "plain_text": "20",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0024-b0002",
+      "page_number": 24,
+      "reading_order": 2,
+      "type": "body",
+      "bbox": [
+        73,
+        105,
+        984,
+        198
+      ],
+      "tagged_text": "required to pay off the previous holder. Owing to the necessities of the State, the Government frequently borrowed of the Kamavisdar the instalments in advance of the time fixed. On such advances, the State agreed to pay 12 per cent. interest to the",
+      "plain_text": "required to pay off the previous holder. Owing to the necessities of the State, the Government frequently borrowed of the Kamavisdar the instalments in advance of the time fixed. On such advances, the State agreed to pay 12 per cent. interest to the",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0024-b0003",
+      "page_number": 24,
+      "reading_order": 3,
+      "type": "margin_note",
+      "bbox": [
+        88,
+        199,
+        219,
+        256
+      ],
+      "tagged_text": "<i>Forced labour or wetha.</i>",
+      "plain_text": "Forced labour or wetha.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 23,
+          "text": "Forced labour or wetha."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0024-b0004",
+      "page_number": 24,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        65,
+        201,
+        983,
+        497
+      ],
+      "tagged_text": "Kamavisdar, till the debt was paid off. Under, the earlier Peishwas, the system of forced labour or ‘Wetha’ was extensively in use, and caused great annoyance to the poorer classes and artisans who were subjected to it. In the first Madhaorao’s time, these grievances were partially redressed, and money payments were allowed to be substituted, to the convenience of both the parties. The State in this respect was more liberal than private masters. The general impression, left on one’s mind by the study of the revenue portion of the record in these Diaries, is on the whole very favourable, and it will be difficult to show that there has been, during the last eighty years, any decided improvement in this respect.",
+      "plain_text": "Kamavisdar, till the debt was paid off. Under, the earlier Peishwas, the system of forced labour or ‘Wetha’ was extensively in use, and caused great annoyance to the poorer classes and artisans who were subjected to it. In the first Madhaorao’s time, these grievances were partially redressed, and money payments were allowed to be substituted, to the convenience of both the parties. The State in this respect was more liberal than private masters. The general impression, left on one’s mind by the study of the revenue portion of the record in these Diaries, is on the whole very favourable, and it will be difficult to show that there has been, during the last eighty years, any decided improvement in this respect.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0024-b0005",
+      "page_number": 24,
+      "reading_order": 5,
+      "type": "margin_note",
+      "bbox": [
+        80,
+        532,
+        163,
+        568
+      ],
+      "tagged_text": "<i>Other taxes.</i>",
+      "plain_text": "Other taxes.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 12,
+          "text": "Other taxes."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0024-b0006",
+      "page_number": 24,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        58,
+        510,
+        974,
+        599
+      ],
+      "tagged_text": "Besides the land tax, a number of other cesses were levied, chief among them being the house-tax, and shop-tax, called the ‘Mohturfa.’ In the Konkan Districts, tobaco imports were taxed at the Revadanda and",
+      "plain_text": "Besides the land tax, a number of other cesses were levied, chief among them being the house-tax, and shop-tax, called the ‘Mohturfa.’ In the Konkan Districts, tobaco imports were taxed at the Revadanda and",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0024-b0007",
+      "page_number": 24,
+      "reading_order": 7,
+      "type": "margin_note",
+      "bbox": [
+        90,
+        609,
+        161,
+        629
+      ],
+      "tagged_text": "<i>Salt.</i>",
+      "plain_text": "Salt.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 5,
+          "text": "Salt."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0024-b0008",
+      "page_number": 24,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        56,
+        599,
+        971,
+        737
+      ],
+      "tagged_text": "other ports. The manufacture of salt was made to yield a small income at Nagotna and at Bhyndar near Bassein, the duty being at Nagotna Rs. 2-10-0 per Khandy, and at Bhyndar Rs. 1-6-0 per Khandy on salt produced. These rates were 20 to 31 times lighter than what are now charged by Government. Toddy and Cocoanut trees were",
+      "plain_text": "other ports. The manufacture of salt was made to yield a small income at Nagotna and at Bhyndar near Bassein, the duty being at Nagotna Rs. 2-10-0 per Khandy, and at Bhyndar Rs. 1-6-0 per Khandy on salt produced. These rates were 20 to 31 times lighter than what are now charged by Government. Toddy and Cocoanut trees were",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0024-b0009",
+      "page_number": 24,
+      "reading_order": 9,
+      "type": "margin_note",
+      "bbox": [
+        67,
+        747,
+        172,
+        766
+      ],
+      "tagged_text": "<i>Abkari.</i>",
+      "plain_text": "Abkari.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 7,
+          "text": "Abkari."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0024-b0010",
+      "page_number": 24,
+      "reading_order": 10,
+      "type": "body",
+      "bbox": [
+        48,
+        737,
+        969,
+        920
+      ],
+      "tagged_text": "taxed when, tapped for drawing liquor, in Bassein and the territories held previously by the Portuguese on the Konkan coast. This last tax had been introduced on the express representation of the Bhandaris and the rayats of those parts, who complained that they could not carry on their trade without the use of some kind of liquor. No revenue was derived from Abkari except in the Konkan, and a little receipt from liquor farms near Poona itself. There",
+      "plain_text": "taxed when, tapped for drawing liquor, in Bassein and the territories held previously by the Portuguese on the Konkan coast. This last tax had been introduced on the express representation of the Bhandaris and the rayats of those parts, who complained that they could not carry on their trade without the use of some kind of liquor. No revenue was derived from Abkari except in the Konkan, and a little receipt from liquor farms near Poona itself. There",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage4-continuations",
+    "source": "workspace/runs/peishwas-diaries-intro/g38-canonical-v1",
+    "corrections_applied": 10
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0089-b0001",
+      "page_number": 89,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        454,
+        50,
+        480,
+        63
+      ],
+      "tagged_text": "79",
+      "plain_text": "79",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0089-b0002",
+      "page_number": 89,
+      "reading_order": 2,
+      "type": "body",
+      "bbox": [
+        81,
+        79,
+        850,
+        150
+      ],
+      "tagged_text": "language, borrowed from the Greek with the metal itself; which, as stated by the Periplus in §§ 49 and 56, came to India from the west. See also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II, 206-230.",
+      "plain_text": "language, borrowed from the Greek with the metal itself; which, as stated by the Periplus in §§ 49 and 56, came to India from the west. See also Movers, Phönizier, Vol. III; Beckmann, op. cit., II, 206-230.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 153,
+          "end": 162,
+          "text": "Phönizier"
+        },
+        {
+          "style": "italic",
+          "start": 184,
+          "end": 192,
+          "text": "op. cit."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0089-b0003",
+      "page_number": 89,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        82,
+        172,
+        847,
+        226
+      ],
+      "tagged_text": "8. <b>Malao</b> is the modern Berbera, 10° 25′ N., 45° 5′ E. It is now the leading port of this coast, the capital of British Somaliland, and the center of the caravan trade to the interior. Glaser (<i>Skizze</i>,",
+      "plain_text": "8. Malao is the modern Berbera, 10° 25′ N., 45° 5′ E. It is now the leading port of this coast, the capital of British Somaliland, and the center of the caravan trade to the interior. Glaser (Skizze,",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 3,
+          "end": 8,
+          "text": "Malao"
+        },
+        {
+          "style": "italic",
+          "start": 192,
+          "end": 198,
+          "text": "Skizze"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0089-b0004",
+      "page_number": 89,
+      "reading_order": 4,
+      "type": "illustration",
+      "bbox": [
+        78,
+        241,
+        848,
+        874
+      ],
+      "tagged_text": "Map of Berberah showing soundings in fathoms, Bunder Abbas, town, Old Fort & Reservoir, English Agency, and coastal features.",
+      "plain_text": "Map of Berberah showing soundings in fathoms, Bunder Abbas, town, Old Fort & Reservoir, English Agency, and coastal features.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0089-b0005",
+      "page_number": 89,
+      "reading_order": 5,
+      "type": "caption",
+      "bbox": [
+        250,
+        885,
+        665,
+        899
+      ],
+      "tagged_text": "From Burton: <i>First Footsteps in East Africa</i>.",
+      "plain_text": "From Burton: First Footsteps in East Africa.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 13,
+          "end": 43,
+          "text": "First Footsteps in East Africa"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage4-continuations",
+    "source": "workspace/runs/periplus-erythraean-sea/g38-batch-v1",
+    "corrections_applied": 40
+  }
+}

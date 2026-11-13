@@ -1,0 +1,156 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0035-b0001",
+      "page_number": 35,
+      "reading_order": 1,
+      "type": "running_header",
+      "bbox": [
+        88,
+        43,
+        99,
+        61
+      ],
+      "tagged_text": "<sc>i</sc>",
+      "plain_text": "i",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 1,
+          "text": "i"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0035-b0002",
+      "page_number": 35,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        259,
+        41,
+        698,
+        62
+      ],
+      "tagged_text": "THE ASIATIC ENVIRONMENT",
+      "plain_text": "THE ASIATIC ENVIRONMENT",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0035-b0003",
+      "page_number": 35,
+      "reading_order": 3,
+      "type": "folio",
+      "bbox": [
+        836,
+        44,
+        866,
+        61
+      ],
+      "tagged_text": "13",
+      "plain_text": "13",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0035-b0004",
+      "page_number": 35,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        87,
+        78,
+        865,
+        349
+      ],
+      "tagged_text": "to face the possibility that their trade with Portugal might cease, and among the alternatives open to them that which offered the most hopeful prospect was the extension of their business to a wider area, and the establishment of direct commercial relations with countries where Spain and Portugal still enjoyed a practical monopoly. Such a project was in harmony with the new ideas which were spreading rapidly in Holland. The material resources of the country were increased very greatly by the transfer of trade from Antwerp to Amsterdam, while a strong national spirit was developing, and enterprises which ten years earlier would have seemed to be impracticable quickly came to be regarded as reasonable commercial propositions.",
+      "plain_text": "to face the possibility that their trade with Portugal might cease, and among the alternatives open to them that which offered the most hopeful prospect was the extension of their business to a wider area, and the establishment of direct commercial relations with countries where Spain and Portugal still enjoyed a practical monopoly. Such a project was in harmony with the new ideas which were spreading rapidly in Holland. The material resources of the country were increased very greatly by the transfer of trade from Antwerp to Amsterdam, while a strong national spirit was developing, and enterprises which ten years earlier would have seemed to be impracticable quickly came to be regarded as reasonable commercial propositions.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0035-b0005",
+      "page_number": 35,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        87,
+        355,
+        866,
+        834
+      ],
+      "tagged_text": "About the same time English merchants also were becoming eager to secure a share in the Eastern trade, and were studying in particular the possibilities of the Mediterranean route, because the voyage round the Cape of Good Hope was barred to them by the Spanish or Portuguese claim to a monopoly. The main result of their efforts at this time was the increase of knowledge furnished by the reports of John Newbery, who, along with Ralph Fitch, reached India overland. The prospects of the Mediterranean route were found to be unattractive, but the Cape voyage became practicable after the defeat of the Spanish Armada in 1588, which relieved the Dutch, no less than the English, from their most immediate political anxieties. Three years later an English expedition under George Raymond started for the East, but it led to nothing, and the Dutch were probably wise in waiting until they had procured more detailed information regarding the conditions of the enterprise. The data upon which they acted came mainly from two sources; in the year 1592 van Linschoten arrived in Holland after more than five years' residence in Goa, while about the same time Cornelis Houtman was sent by a group of merchants to collect secret information in Lisbon; and on his return two years later the Dutch were in a position to make a definite attempt to enter the Eastern trade.<sup>1</sup>",
+      "plain_text": "About the same time English merchants also were becoming eager to secure a share in the Eastern trade, and were studying in particular the possibilities of the Mediterranean route, because the voyage round the Cape of Good Hope was barred to them by the Spanish or Portuguese claim to a monopoly. The main result of their efforts at this time was the increase of knowledge furnished by the reports of John Newbery, who, along with Ralph Fitch, reached India overland. The prospects of the Mediterranean route were found to be unattractive, but the Cape voyage became practicable after the defeat of the Spanish Armada in 1588, which relieved the Dutch, no less than the English, from their most immediate political anxieties. Three years later an English expedition under George Raymond started for the East, but it led to nothing, and the Dutch were probably wise in waiting until they had procured more detailed information regarding the conditions of the enterprise. The data upon which they acted came mainly from two sources; in the year 1592 van Linschoten arrived in Holland after more than five years' residence in Goa, while about the same time Cornelis Houtman was sent by a group of merchants to collect secret information in Lisbon; and on his return two years later the Dutch were in a position to make a definite attempt to enter the Eastern trade.1",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 1362,
+          "end": 1363,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0035-b0006",
+      "page_number": 35,
+      "reading_order": 6,
+      "type": "footnote",
+      "bbox": [
+        85,
+        850,
+        866,
+        882
+      ],
+      "tagged_text": "<sup>1</sup> Some of van Linschoten's results were not actually published until 1596, but it is clear that the information he brought was available to Houtman",
+      "plain_text": "1 Some of van Linschoten's results were not actually published until 1596, but it is clear that the information he brought was available to Houtman",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "1",
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage4-continuations",
+    "source": "workspace/runs/from-akbar-to-aurangzeb/g38-batch-v1",
+    "corrections_applied": 24
+  }
+}

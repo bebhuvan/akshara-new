@@ -1,0 +1,752 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0269-b0001",
+      "page_number": 269,
+      "reading_order": 1,
+      "type": "running_header",
+      "bbox": [
+        121,
+        44,
+        145,
+        61
+      ],
+      "tagged_text": "<sc>vi</sc>",
+      "plain_text": "vi",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 2,
+          "text": "vi"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0269-b0002",
+      "page_number": 269,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        426,
+        44,
+        595,
+        60
+      ],
+      "tagged_text": "<sc>COMMERCE</sc>",
+      "plain_text": "COMMERCE",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 8,
+          "text": "COMMERCE"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0269-b0003",
+      "page_number": 269,
+      "reading_order": 3,
+      "type": "folio",
+      "bbox": [
+        853,
+        44,
+        898,
+        62
+      ],
+      "tagged_text": "251",
+      "plain_text": "251",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0269-b0004",
+      "page_number": 269,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        116,
+        78,
+        903,
+        130
+      ],
+      "tagged_text": "trade with Pegu, see <i>Purchas</i>, <sc>ii</sc>. x. 1718, 1733, 1739. References to the Bengal ports are given in Appendix C; the position of the Portuguese residents can be learned from the missionary narratives in <i>Hay</i>, 728 ff.",
+      "plain_text": "trade with Pegu, see Purchas, ii. x. 1718, 1733, 1739. References to the Bengal ports are given in Appendix C; the position of the Portuguese residents can be learned from the missionary narratives in Hay, 728 ff.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 21,
+          "end": 28,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 30,
+          "end": 32,
+          "text": "ii"
+        },
+        {
+          "style": "italic",
+          "start": 201,
+          "end": 204,
+          "text": "Hay"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0269-b0005",
+      "page_number": 269,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        116,
+        134,
+        903,
+        275
+      ],
+      "tagged_text": "<sc>Section</sc> 3.—Descriptions of the ports and trade of Pegu, given by Caesar Frederic, Balbi, and Fitch, will be found in <i>Purchas</i>, <sc>ii</sc>. x. 1716 ff., 1625 ff., 1737 ff. ; see also <i>Hobson-Jobson</i>, under “Cosmin,” “Syriam,” and “Martaban.” For Tenasserim, see <i>Barbosa</i>, 369, <i>Purchas</i>, <sc>ii</sc>. x. 1712, 1741, and <i>Hobson-Jobson</i> under “Tavoy,” “Tenasserim,” and “Nipa.” The classical account of Malacca is that of <i>Barbosa</i>, 370 ff. ; the curtailment of Chinese navigation is dealt with in Yule, <i>Cathay</i>, i. 83 ff. For Bantam as a competing centre of trade, see <i>Jourdain</i>, 308 ; and for Achin, <i>Purchas</i>, <sc>i</sc>. iii. 123, 157.",
+      "plain_text": "Section 3.—Descriptions of the ports and trade of Pegu, given by Caesar Frederic, Balbi, and Fitch, will be found in Purchas, ii. x. 1716 ff., 1625 ff., 1737 ff. ; see also Hobson-Jobson, under “Cosmin,” “Syriam,” and “Martaban.” For Tenasserim, see Barbosa, 369, Purchas, ii. x. 1712, 1741, and Hobson-Jobson under “Tavoy,” “Tenasserim,” and “Nipa.” The classical account of Malacca is that of Barbosa, 370 ff. ; the curtailment of Chinese navigation is dealt with in Yule, Cathay, i. 83 ff. For Bantam as a competing centre of trade, see Jourdain, 308 ; and for Achin, Purchas, i. iii. 123, 157.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 7,
+          "text": "Section"
+        },
+        {
+          "style": "italic",
+          "start": 117,
+          "end": 124,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 126,
+          "end": 128,
+          "text": "ii"
+        },
+        {
+          "style": "italic",
+          "start": 173,
+          "end": 186,
+          "text": "Hobson-Jobson"
+        },
+        {
+          "style": "italic",
+          "start": 250,
+          "end": 257,
+          "text": "Barbosa"
+        },
+        {
+          "style": "italic",
+          "start": 264,
+          "end": 271,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 273,
+          "end": 275,
+          "text": "ii"
+        },
+        {
+          "style": "italic",
+          "start": 296,
+          "end": 309,
+          "text": "Hobson-Jobson"
+        },
+        {
+          "style": "italic",
+          "start": 395,
+          "end": 402,
+          "text": "Barbosa"
+        },
+        {
+          "style": "italic",
+          "start": 475,
+          "end": 481,
+          "text": "Cathay"
+        },
+        {
+          "style": "italic",
+          "start": 540,
+          "end": 548,
+          "text": "Jourdain"
+        },
+        {
+          "style": "italic",
+          "start": 571,
+          "end": 578,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 580,
+          "end": 581,
+          "text": "i"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0269-b0006",
+      "page_number": 269,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        116,
+        271,
+        903,
+        386
+      ],
+      "tagged_text": "The conditions prevailing in South Africa are noticed by various travellers, <i>e.g.</i> <i>Purchas</i>, <sc>i</sc>. iii. 149 ; the nature of the trade farther north is indicated in <i>Barbosa</i>, 233 ff., and <i>Pyrard</i>, translation, ii. 224 ff., as well as in occasional references in the <i>Decadas</i>. For the Red Sea, see <i>Jourdain</i>, 77, 103, 353, and the narratives of Sir Henry Middleton and Downton in <i>Purchas</i>, <sc>i</sc>. iii. For Ormuz, see Fitch in <i>Purchas</i>, <sc>ii</sc>. x. 1731, <i>Barbosa</i>, 260 ff., and <i>Linschoten</i>, c. 6.",
+      "plain_text": "The conditions prevailing in South Africa are noticed by various travellers, e.g. Purchas, i. iii. 149 ; the nature of the trade farther north is indicated in Barbosa, 233 ff., and Pyrard, translation, ii. 224 ff., as well as in occasional references in the Decadas. For the Red Sea, see Jourdain, 77, 103, 353, and the narratives of Sir Henry Middleton and Downton in Purchas, i. iii. For Ormuz, see Fitch in Purchas, ii. x. 1731, Barbosa, 260 ff., and Linschoten, c. 6.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 77,
+          "end": 81,
+          "text": "e.g."
+        },
+        {
+          "style": "italic",
+          "start": 82,
+          "end": 89,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 91,
+          "end": 92,
+          "text": "i"
+        },
+        {
+          "style": "italic",
+          "start": 159,
+          "end": 166,
+          "text": "Barbosa"
+        },
+        {
+          "style": "italic",
+          "start": 181,
+          "end": 187,
+          "text": "Pyrard"
+        },
+        {
+          "style": "italic",
+          "start": 258,
+          "end": 265,
+          "text": "Decadas"
+        },
+        {
+          "style": "italic",
+          "start": 288,
+          "end": 296,
+          "text": "Jourdain"
+        },
+        {
+          "style": "italic",
+          "start": 369,
+          "end": 376,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 378,
+          "end": 379,
+          "text": "i"
+        },
+        {
+          "style": "italic",
+          "start": 410,
+          "end": 417,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 419,
+          "end": 421,
+          "text": "ii"
+        },
+        {
+          "style": "italic",
+          "start": 432,
+          "end": 439,
+          "text": "Barbosa"
+        },
+        {
+          "style": "italic",
+          "start": 454,
+          "end": 464,
+          "text": "Linschoten"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0269-b0007",
+      "page_number": 269,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        116,
+        388,
+        901,
+        467
+      ],
+      "tagged_text": "<sc>Section</sc> 4.—The references to the north-eastern route are <i>Roe</i>, 97, <i>Hay</i>, 798, <i>Ain</i>, translation, ii. 172, 280, 312, and <i>Purchas</i>, <sc>i</sc>. iv. 434. Kabul is described by <i>Monserrate</i>, 617 ; <i>Manrique's</i> experience is in c. lxxi. The journey made by Goez is in <i>Purchas</i>, <sc>iii</sc>. ii. 311 ; that of the English merchants in <i>Purchas</i>, <sc>i</sc>. iv. 519.",
+      "plain_text": "Section 4.—The references to the north-eastern route are Roe, 97, Hay, 798, Ain, translation, ii. 172, 280, 312, and Purchas, i. iv. 434. Kabul is described by Monserrate, 617 ; Manrique's experience is in c. lxxi. The journey made by Goez is in Purchas, iii. ii. 311 ; that of the English merchants in Purchas, i. iv. 519.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 7,
+          "text": "Section"
+        },
+        {
+          "style": "italic",
+          "start": 57,
+          "end": 60,
+          "text": "Roe"
+        },
+        {
+          "style": "italic",
+          "start": 66,
+          "end": 69,
+          "text": "Hay"
+        },
+        {
+          "style": "italic",
+          "start": 76,
+          "end": 79,
+          "text": "Ain"
+        },
+        {
+          "style": "italic",
+          "start": 117,
+          "end": 124,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 126,
+          "end": 127,
+          "text": "i"
+        },
+        {
+          "style": "italic",
+          "start": 160,
+          "end": 170,
+          "text": "Monserrate"
+        },
+        {
+          "style": "italic",
+          "start": 178,
+          "end": 188,
+          "text": "Manrique's"
+        },
+        {
+          "style": "italic",
+          "start": 246,
+          "end": 253,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 255,
+          "end": 258,
+          "text": "iii"
+        },
+        {
+          "style": "italic",
+          "start": 303,
+          "end": 310,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 312,
+          "end": 313,
+          "text": "i"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0269-b0008",
+      "page_number": 269,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        116,
+        469,
+        901,
+        597
+      ],
+      "tagged_text": "<sc>Section</sc> 5.—The European side of the matters dealt with in this section may be studied in <i>Cunningham</i>, <i>Thorold Rogers</i>, <i>Heath</i>, <i>Epstein</i>, and <i>Scott</i>. <i>Thorold Rogers</i> (V. c. xvii.) writes pungently regarding the style of English cookery which rendered spices necessary ; readers who wish to know more of this subject will find a full description in a little book called <i>Health's</i> <i>Improvement</i>, by Thos. Muffett, corrected and enlarged by Christopher Bennet, published in London in 1655 : incidental references will also be found scattered through the <i>Paston Letters</i>.",
+      "plain_text": "Section 5.—The European side of the matters dealt with in this section may be studied in Cunningham, Thorold Rogers, Heath, Epstein, and Scott. Thorold Rogers (V. c. xvii.) writes pungently regarding the style of English cookery which rendered spices necessary ; readers who wish to know more of this subject will find a full description in a little book called Health's Improvement, by Thos. Muffett, corrected and enlarged by Christopher Bennet, published in London in 1655 : incidental references will also be found scattered through the Paston Letters.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 7,
+          "text": "Section"
+        },
+        {
+          "style": "italic",
+          "start": 89,
+          "end": 99,
+          "text": "Cunningham"
+        },
+        {
+          "style": "italic",
+          "start": 101,
+          "end": 115,
+          "text": "Thorold Rogers"
+        },
+        {
+          "style": "italic",
+          "start": 117,
+          "end": 122,
+          "text": "Heath"
+        },
+        {
+          "style": "italic",
+          "start": 124,
+          "end": 131,
+          "text": "Epstein"
+        },
+        {
+          "style": "italic",
+          "start": 137,
+          "end": 142,
+          "text": "Scott"
+        },
+        {
+          "style": "italic",
+          "start": 144,
+          "end": 158,
+          "text": "Thorold Rogers"
+        },
+        {
+          "style": "italic",
+          "start": 362,
+          "end": 370,
+          "text": "Health's"
+        },
+        {
+          "style": "italic",
+          "start": 371,
+          "end": 382,
+          "text": "Improvement"
+        },
+        {
+          "style": "italic",
+          "start": 541,
+          "end": 555,
+          "text": "Paston Letters"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0269-b0009",
+      "page_number": 269,
+      "reading_order": 9,
+      "type": "body",
+      "bbox": [
+        116,
+        592,
+        898,
+        706
+      ],
+      "tagged_text": "The motives and conduct of the Portuguese enterprise are clearly set out in <i>Whiteway</i>. The figures given for the export of pepper are taken from Xth <i>Decada</i>, ii. 121 ; <i>Garcia da Orta</i> (367) points out that little of it was consumed in Portugal, and gives the ultimate destination. Thorne's pamphlet will be found in the second volume of <i>Hakluyt</i>. For the Letters Patent of the English Company, see <i>Purchas</i>, <sc>i</sc>. iii. 140 ff. ; for the Laws and Ordinances, <i>Stevens</i>, 198 ; and for <i>Purchas's</i> own account, <sc>i</sc>. iii. 147.",
+      "plain_text": "The motives and conduct of the Portuguese enterprise are clearly set out in Whiteway. The figures given for the export of pepper are taken from Xth Decada, ii. 121 ; Garcia da Orta (367) points out that little of it was consumed in Portugal, and gives the ultimate destination. Thorne's pamphlet will be found in the second volume of Hakluyt. For the Letters Patent of the English Company, see Purchas, i. iii. 140 ff. ; for the Laws and Ordinances, Stevens, 198 ; and for Purchas's own account, i. iii. 147.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 76,
+          "end": 84,
+          "text": "Whiteway"
+        },
+        {
+          "style": "italic",
+          "start": 148,
+          "end": 154,
+          "text": "Decada"
+        },
+        {
+          "style": "italic",
+          "start": 166,
+          "end": 180,
+          "text": "Garcia da Orta"
+        },
+        {
+          "style": "italic",
+          "start": 334,
+          "end": 341,
+          "text": "Hakluyt"
+        },
+        {
+          "style": "italic",
+          "start": 394,
+          "end": 401,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 403,
+          "end": 404,
+          "text": "i"
+        },
+        {
+          "style": "italic",
+          "start": 450,
+          "end": 457,
+          "text": "Stevens"
+        },
+        {
+          "style": "italic",
+          "start": 473,
+          "end": 482,
+          "text": "Purchas's"
+        },
+        {
+          "style": "small_caps",
+          "start": 496,
+          "end": 497,
+          "text": "i"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0269-b0010",
+      "page_number": 269,
+      "reading_order": 10,
+      "type": "body",
+      "bbox": [
+        116,
+        703,
+        897,
+        755
+      ],
+      "tagged_text": "The quotations as to the flow of silver to India are taken from <i>Purchas</i>, <sc>i</sc>. iii. 221, and <sc>ii</sc>. ix. 1470. The efforts to sell English goods in India can be read of in the early volumes of <i>Letters Received</i>.",
+      "plain_text": "The quotations as to the flow of silver to India are taken from Purchas, i. iii. 221, and ii. ix. 1470. The efforts to sell English goods in India can be read of in the early volumes of Letters Received.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 64,
+          "end": 71,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 73,
+          "end": 74,
+          "text": "i"
+        },
+        {
+          "style": "small_caps",
+          "start": 90,
+          "end": 92,
+          "text": "ii"
+        },
+        {
+          "style": "italic",
+          "start": 186,
+          "end": 202,
+          "text": "Letters Received"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0269-b0011",
+      "page_number": 269,
+      "reading_order": 11,
+      "type": "body",
+      "bbox": [
+        114,
+        755,
+        896,
+        866
+      ],
+      "tagged_text": "<sc>Section</sc> 6.—The influence of the seasons on commerce is mentioned by most writers of the period : Lancaster's memorandum on the voyage from Europe may be consulted as an example (<i>First Letter Book</i>, 136). The course of the Portuguese carracks is given by <i>Pyrard</i> among other writers (translation, ii. 196 ff.). The season for the Red Sea is discussed in various places, <i>e.g.</i> Xth <i>Decada</i>, ii. 170 ; the case of the S. Thomé ship is taken from <i>Purchas</i>, <sc>ii</sc>. x. 1716.",
+      "plain_text": "Section 6.—The influence of the seasons on commerce is mentioned by most writers of the period : Lancaster's memorandum on the voyage from Europe may be consulted as an example (First Letter Book, 136). The course of the Portuguese carracks is given by Pyrard among other writers (translation, ii. 196 ff.). The season for the Red Sea is discussed in various places, e.g. Xth Decada, ii. 170 ; the case of the S. Thomé ship is taken from Purchas, ii. x. 1716.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 7,
+          "text": "Section"
+        },
+        {
+          "style": "italic",
+          "start": 178,
+          "end": 195,
+          "text": "First Letter Book"
+        },
+        {
+          "style": "italic",
+          "start": 253,
+          "end": 259,
+          "text": "Pyrard"
+        },
+        {
+          "style": "italic",
+          "start": 367,
+          "end": 371,
+          "text": "e.g."
+        },
+        {
+          "style": "italic",
+          "start": 376,
+          "end": 382,
+          "text": "Decada"
+        },
+        {
+          "style": "italic",
+          "start": 438,
+          "end": 445,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 447,
+          "end": 449,
+          "text": "ii"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0269-b0012",
+      "page_number": 269,
+      "reading_order": 12,
+      "type": "body",
+      "bbox": [
+        114,
+        863,
+        895,
+        915
+      ],
+      "tagged_text": "References to the history of the shipping ton are given in Appendix D. For the size of carracks, see <i>Linschoten</i>, c. 1., <i>Pyrard</i>, translation, ii. 180, <i>Purchas</i>, <sc>i</sc>. iii. 159 ; for pilgrim ships, <i>Major</i>, 27, and <i>Purchas</i>, <sc>i</sc>. iii. 308 ;",
+      "plain_text": "References to the history of the shipping ton are given in Appendix D. For the size of carracks, see Linschoten, c. 1., Pyrard, translation, ii. 180, Purchas, i. iii. 159 ; for pilgrim ships, Major, 27, and Purchas, i. iii. 308 ;",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 101,
+          "end": 111,
+          "text": "Linschoten"
+        },
+        {
+          "style": "italic",
+          "start": 120,
+          "end": 126,
+          "text": "Pyrard"
+        },
+        {
+          "style": "italic",
+          "start": 150,
+          "end": 157,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 159,
+          "end": 160,
+          "text": "i"
+        },
+        {
+          "style": "italic",
+          "start": 192,
+          "end": 197,
+          "text": "Major"
+        },
+        {
+          "style": "italic",
+          "start": 207,
+          "end": 214,
+          "text": "Purchas"
+        },
+        {
+          "style": "small_caps",
+          "start": 216,
+          "end": 217,
+          "text": "i"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage2-hotspot-fixes",
+    "source": "workspace/runs/india-at-the-death-of-akbar/g38-batch-v1",
+    "corrections_applied": 0
+  }
+}

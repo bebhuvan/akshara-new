@@ -210,3 +210,26 @@ Held-out pages:
 
 **Rejected:** a random split (could leave a class almost entirely on one side); splitting pairs (would
 leak a page's continuation partner across halves); F1-style scores (harder to read than "share wrong").
+
+## D11 — What the existing pipeline stages add, measured on the exam (2026-11-13)
+
+**Decided / found:** On the 31 exam pages that have stored canonical runs, the stages after the
+primary read were scored cumulatively (`benchmarks/exam/outputs/stage*`):
+- run-time stages (rescues, table adjudicator, normalization): removed 0 errors, added 12 small ones;
+  the Argon table adjudicator was never triggered on these pages;
+- the zoomed hotspot verifier's corrections: removed 3 errors;
+- all stored corrections (mostly written by earlier AI sessions working from scans): removed 215,
+  added 43, of which 38 are one convention clash (map labels dropped as part of the plate image vs
+  transcribed in the answer key);
+- the continuation arbiter: no measurable effect on flags or text.
+A perfect tiebreak between Hydrogen and Flash readings could fix at most 78 of Hydrogen's 240 word
+errors (33%); the other 162 are words both models get wrong, which only a fresh, closer look can fix.
+
+Scorer changes made while doing this (all baselines regenerated): hyphenation is not scored (a
+line-end hyphen or a hyphen between two letters compares equal to none, so a stage's correct joins are
+not errors; hyphens between digits, as in 1905-06, still count), and italics are tracked per character
+so words split across two styled runs compare correctly. Line-end joining needs its own measure;
+one wrong join was seen in passing (`shop-tax` -> `shoptax`, Peishwas p. 24).
+
+**Rejected:** scoring compiled output with line-end joins applied (the answer key keeps printed
+hyphens, so every correct join would count as an error).

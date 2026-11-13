@@ -1,0 +1,671 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0048-b0001",
+      "page_number": 48,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        88,
+        42,
+        108,
+        55
+      ],
+      "tagged_text": "78",
+      "plain_text": "78",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0048-b0002",
+      "page_number": 48,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        412,
+        44,
+        597,
+        56
+      ],
+      "tagged_text": "R. D. BANERJI ON",
+      "plain_text": "R. D. BANERJI ON",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0048-b0003",
+      "page_number": 48,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        87,
+        71,
+        108,
+        105
+      ],
+      "tagged_text": "Bloch in 1902.<sup>1</sup>  But as this inscription has never been properly edited I am taking this opportunity of transcribing it :—",
+      "plain_text": "Bloch in 1902.1  But as this inscription has never been properly edited I am taking this opportunity of transcribing it :—",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 14,
+          "end": 15,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0048-b0004",
+      "page_number": 48,
+      "reading_order": 4,
+      "type": "verse",
+      "bbox": [
+        108,
+        108,
+        856,
+        857
+      ],
+      "tagged_text": "(1) <i>Oṁ  Lakṣmīś=cirañ=jayati  vāri-nidher-aneka-manthā-kulād-adhigatā  puru-</i>\n<i>ṣottamasya</i> ; <i>Snihyat=tirovalita-sammada ghūrṇṇamāna-netrāvalokana niras-</i>\n<i>ta-samasta vighnā</i> ॥\n(2) <i>S=eyaṁ vrahmapurī Gay=eti jagati khyātā svayaṁ vedhasā sthātuṁ brahmavi-</i>\n<i>dāṁ pur=īva ghaṭitā mokṣasya saukhyasya ca</i> । <i>vrumaḥ kiñ=ca bhavanti yatra</i>\n<i>pitaraḥ pretā-</i>\n(3) <i>-layāvāsinaḥ  pādaspṛṣṭa-jala-pradāna-vidhinā  nāk=āṅganā-nāyakāḥ</i> ॥ <i>Asyāṁ</i>\n<i>vabhūva  purī vakragati-dvijihva-samrāḍ-bhujaṅga-ripur-acyuta-pādasevī</i> । <i>yo</i>\n(4) <i>nāma viṣṇur-rathavad</i> <sup>2</sup>-<i>dvijarājavaryaḥ prītyā satāṁ ca Paritoṣa iti prasiddhaḥ</i> ॥\n<i>Tasmād=vidher=iva vabhūva sanatkumāraḥ Śrī Sūdrako vimala-vuddir=ane-</i>\n<i>kavidyaḥ</i> ।\n(5) <i>Bhūy-opi yena vidhin=aiva kṛtā Gay=eyaṁ vāhvor-valena suciraṁ paripālitā</i>\n<i>ca</i> ॥ <i>Tasmād=ajāyata sutaḥ sutavad=dvijānāṁ yo-bhūt suvismaya-rasāvaha-</i>\n<i>kartaka-</i><sup>3</sup>\n(6) <i>ś=ca</i> ॥ <i>Viśvāpakāraka-nirākṛtaye-vatīrṇṇaḥ Śrī Viśvarūpa iti kīrttita viśvarū-</i>\n<i>paḥ</i> ॥ <i>Yaṁ prāpya c=ārthijana-vṛndam-akalpa-dānam=āpurbhavat</i> <sup>4</sup> <i>pulaka-</i>\n<i>jālam—ana-</i>\n(7) <i>-nta-modaṁ</i> । <i>Sphīti-sphurad=dhana-kṛtārthatayā durāpa-cintāmaṇi-grahaṇakaṁ</i>\n<i>na kadāpi dadhmau</i> ॥ <i>Yen=āsurāri-caritena mahodayena yanti rasātalam-iv-</i>\n<i>āvani-</i>\n(8) <i>-r=uddhṛt-eyaṁ  Śrī-mad-Gayā-kali-mala-dvija-rāja-pakṣa-saṁkṣobha-kampita-</i>\n<i>tanur=bhuja-vikrameṇa</i> ॥ <i>Yasmai  viśuddha-caritāya  nisagra</i> <sup>5</sup>-<i>śauryarāśi-</i>\n<i>priyāya vi-</i>\n(9) <i>-nay-āmala-bhūṣaṇāya  āvālyataḥ prabhṛti deva-manuṣya-loko vaddhāñjaliś=cira-</i>\n<i>taraṁ spṛhayāṁ cakāra</i> ॥ <i>Ten=emāñ=ca GADĀDHAR=ĀDI-nilayavyājena</i>\n<i>tāḥ kī-</i><sup>6</sup>\n(10) <i>kīrttayaḥ śvetaṁśor=iva raśmayaḥ sughaṭitā</i>[<i>ḥ</i>] <i>santāpa-śāntyai sadā  Yatrāmbho-</i>\n<i>nidhi vīcivad=daśadiśāṁ prakṣālan-aikacchatāḥ pātāla-prativāsi-ghora-timi-</i>\n(11) <i>-ra-pradhvaṁsa-dīpā iva</i> ॥ <i>Etāḥ santu Gayāpurī sutaruṇī bhūṣāvalī kīrttayo yāvac</i>\n<i>=candra-divākarau ca gaganaṁ Śri-viśvarūp-āhvay.ḥ  Kartāsāṁ ca tathā pu-</i>\n(12) <i>-rāṇa-puruṣān rājño-pi  dhikkṛtya sad-yen-ākasmika-vismay-aika-rasiko loko</i>\n<i>muhur=murcchitaḥ</i> ; <i>Dākṣiṇyād=uparuddhena prītis-timita cetasā</i> । <i>Praśas-</i>\n<i>tir-e-</i>\n(13) <i>-ṣā  vihitā  VAIDYA  ŚRI-VAJRAPAṆINĀ</i> । <i>Vijñāna-kauśal-ollāsa-jāta-</i>\n<i>naipuṇa karmmaṇā . praśastir = eṣā likhitā Sarvvānandena dhīmatā</i> । <i>Kṣī-</i>\n<i>rāmbho-nidhi- mekha-</i>\n(14) <i>-lā-maṇi-guṇ-ālaṁkāritāyā bhuvo bharttuḥ ŚRI-NAYAPĀLA-DEVA-nṛpate</i>\n<i>rājñāśrīyaṁ vibhrataḥ saṁvṛtte tarasaiva PAÑCA-DAŚAME RĀJYASYA</i>\n<i>SAMVATSARE kīrttiḥ siddhim = upāgatā bhagavataḥ</i>\n(15) <i>Śrī-mad-GADĀDHĀRIṆAḤ</i> ।",
+      "plain_text": "(1) Oṁ  Lakṣmīś=cirañ=jayati  vāri-nidher-aneka-manthā-kulād-adhigatā  puru-\nṣottamasya ; Snihyat=tirovalita-sammada ghūrṇṇamāna-netrāvalokana niras-\nta-samasta vighnā ॥\n(2) S=eyaṁ vrahmapurī Gay=eti jagati khyātā svayaṁ vedhasā sthātuṁ brahmavi-\ndāṁ pur=īva ghaṭitā mokṣasya saukhyasya ca । vrumaḥ kiñ=ca bhavanti yatra\npitaraḥ pretā-\n(3) -layāvāsinaḥ  pādaspṛṣṭa-jala-pradāna-vidhinā  nāk=āṅganā-nāyakāḥ ॥ Asyāṁ\nvabhūva  purī vakragati-dvijihva-samrāḍ-bhujaṅga-ripur-acyuta-pādasevī । yo\n(4) nāma viṣṇur-rathavad 2-dvijarājavaryaḥ prītyā satāṁ ca Paritoṣa iti prasiddhaḥ ॥\nTasmād=vidher=iva vabhūva sanatkumāraḥ Śrī Sūdrako vimala-vuddir=ane-\nkavidyaḥ ।\n(5) Bhūy-opi yena vidhin=aiva kṛtā Gay=eyaṁ vāhvor-valena suciraṁ paripālitā\nca ॥ Tasmād=ajāyata sutaḥ sutavad=dvijānāṁ yo-bhūt suvismaya-rasāvaha-\nkartaka-3\n(6) ś=ca ॥ Viśvāpakāraka-nirākṛtaye-vatīrṇṇaḥ Śrī Viśvarūpa iti kīrttita viśvarū-\npaḥ ॥ Yaṁ prāpya c=ārthijana-vṛndam-akalpa-dānam=āpurbhavat 4 pulaka-\njālam—ana-\n(7) -nta-modaṁ । Sphīti-sphurad=dhana-kṛtārthatayā durāpa-cintāmaṇi-grahaṇakaṁ\nna kadāpi dadhmau ॥ Yen=āsurāri-caritena mahodayena yanti rasātalam-iv-\nāvani-\n(8) -r=uddhṛt-eyaṁ  Śrī-mad-Gayā-kali-mala-dvija-rāja-pakṣa-saṁkṣobha-kampita-\ntanur=bhuja-vikrameṇa ॥ Yasmai  viśuddha-caritāya  nisagra 5-śauryarāśi-\npriyāya vi-\n(9) -nay-āmala-bhūṣaṇāya  āvālyataḥ prabhṛti deva-manuṣya-loko vaddhāñjaliś=cira-\ntaraṁ spṛhayāṁ cakāra ॥ Ten=emāñ=ca GADĀDHAR=ĀDI-nilayavyājena\ntāḥ kī-6\n(10) kīrttayaḥ śvetaṁśor=iva raśmayaḥ sughaṭitā[ḥ] santāpa-śāntyai sadā  Yatrāmbho-\nnidhi vīcivad=daśadiśāṁ prakṣālan-aikacchatāḥ pātāla-prativāsi-ghora-timi-\n(11) -ra-pradhvaṁsa-dīpā iva ॥ Etāḥ santu Gayāpurī sutaruṇī bhūṣāvalī kīrttayo yāvac\n=candra-divākarau ca gaganaṁ Śri-viśvarūp-āhvay.ḥ  Kartāsāṁ ca tathā pu-\n(12) -rāṇa-puruṣān rājño-pi  dhikkṛtya sad-yen-ākasmika-vismay-aika-rasiko loko\nmuhur=murcchitaḥ ; Dākṣiṇyād=uparuddhena prītis-timita cetasā । Praśas-\ntir-e-\n(13) -ṣā  vihitā  VAIDYA  ŚRI-VAJRAPAṆINĀ । Vijñāna-kauśal-ollāsa-jāta-\nnaipuṇa karmmaṇā . praśastir = eṣā likhitā Sarvvānandena dhīmatā । Kṣī-\nrāmbho-nidhi- mekha-\n(14) -lā-maṇi-guṇ-ālaṁkāritāyā bhuvo bharttuḥ ŚRI-NAYAPĀLA-DEVA-nṛpate\nrājñāśrīyaṁ vibhrataḥ saṁvṛtte tarasaiva PAÑCA-DAŚAME RĀJYASYA\nSAMVATSARE kīrttiḥ siddhim = upāgatā bhagavataḥ\n(15) Śrī-mad-GADĀDHĀRIṆAḤ ।",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 4,
+          "end": 76,
+          "text": "Oṁ  Lakṣmīś=cirañ=jayati  vāri-nidher-aneka-manthā-kulād-adhigatā  puru-"
+        },
+        {
+          "style": "italic",
+          "start": 77,
+          "end": 87,
+          "text": "ṣottamasya"
+        },
+        {
+          "style": "italic",
+          "start": 90,
+          "end": 149,
+          "text": "Snihyat=tirovalita-sammada ghūrṇṇamāna-netrāvalokana niras-"
+        },
+        {
+          "style": "italic",
+          "start": 150,
+          "end": 167,
+          "text": "ta-samasta vighnā"
+        },
+        {
+          "style": "italic",
+          "start": 174,
+          "end": 246,
+          "text": "S=eyaṁ vrahmapurī Gay=eti jagati khyātā svayaṁ vedhasā sthātuṁ brahmavi-"
+        },
+        {
+          "style": "italic",
+          "start": 247,
+          "end": 289,
+          "text": "dāṁ pur=īva ghaṭitā mokṣasya saukhyasya ca"
+        },
+        {
+          "style": "italic",
+          "start": 292,
+          "end": 320,
+          "text": "vrumaḥ kiñ=ca bhavanti yatra"
+        },
+        {
+          "style": "italic",
+          "start": 321,
+          "end": 335,
+          "text": "pitaraḥ pretā-"
+        },
+        {
+          "style": "italic",
+          "start": 340,
+          "end": 405,
+          "text": "-layāvāsinaḥ  pādaspṛṣṭa-jala-pradāna-vidhinā  nāk=āṅganā-nāyakāḥ"
+        },
+        {
+          "style": "italic",
+          "start": 408,
+          "end": 413,
+          "text": "Asyāṁ"
+        },
+        {
+          "style": "italic",
+          "start": 414,
+          "end": 484,
+          "text": "vabhūva  purī vakragati-dvijihva-samrāḍ-bhujaṅga-ripur-acyuta-pādasevī"
+        },
+        {
+          "style": "italic",
+          "start": 487,
+          "end": 489,
+          "text": "yo"
+        },
+        {
+          "style": "italic",
+          "start": 494,
+          "end": 514,
+          "text": "nāma viṣṇur-rathavad"
+        },
+        {
+          "style": "superscript",
+          "start": 515,
+          "end": 516,
+          "text": "2"
+        },
+        {
+          "style": "italic",
+          "start": 517,
+          "end": 572,
+          "text": "dvijarājavaryaḥ prītyā satāṁ ca Paritoṣa iti prasiddhaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 575,
+          "end": 644,
+          "text": "Tasmād=vidher=iva vabhūva sanatkumāraḥ Śrī Sūdrako vimala-vuddir=ane-"
+        },
+        {
+          "style": "italic",
+          "start": 645,
+          "end": 653,
+          "text": "kavidyaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 660,
+          "end": 732,
+          "text": "Bhūy-opi yena vidhin=aiva kṛtā Gay=eyaṁ vāhvor-valena suciraṁ paripālitā"
+        },
+        {
+          "style": "italic",
+          "start": 733,
+          "end": 735,
+          "text": "ca"
+        },
+        {
+          "style": "italic",
+          "start": 738,
+          "end": 803,
+          "text": "Tasmād=ajāyata sutaḥ sutavad=dvijānāṁ yo-bhūt suvismaya-rasāvaha-"
+        },
+        {
+          "style": "italic",
+          "start": 804,
+          "end": 812,
+          "text": "kartaka-"
+        },
+        {
+          "style": "superscript",
+          "start": 812,
+          "end": 813,
+          "text": "3"
+        },
+        {
+          "style": "italic",
+          "start": 818,
+          "end": 822,
+          "text": "ś=ca"
+        },
+        {
+          "style": "italic",
+          "start": 825,
+          "end": 895,
+          "text": "Viśvāpakāraka-nirākṛtaye-vatīrṇṇaḥ Śrī Viśvarūpa iti kīrttita viśvarū-"
+        },
+        {
+          "style": "italic",
+          "start": 896,
+          "end": 899,
+          "text": "paḥ"
+        },
+        {
+          "style": "italic",
+          "start": 902,
+          "end": 955,
+          "text": "Yaṁ prāpya c=ārthijana-vṛndam-akalpa-dānam=āpurbhavat"
+        },
+        {
+          "style": "superscript",
+          "start": 956,
+          "end": 957,
+          "text": "4"
+        },
+        {
+          "style": "italic",
+          "start": 958,
+          "end": 965,
+          "text": "pulaka-"
+        },
+        {
+          "style": "italic",
+          "start": 966,
+          "end": 976,
+          "text": "jālam—ana-"
+        },
+        {
+          "style": "italic",
+          "start": 981,
+          "end": 991,
+          "text": "-nta-modaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 994,
+          "end": 1055,
+          "text": "Sphīti-sphurad=dhana-kṛtārthatayā durāpa-cintāmaṇi-grahaṇakaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 1056,
+          "end": 1073,
+          "text": "na kadāpi dadhmau"
+        },
+        {
+          "style": "italic",
+          "start": 1076,
+          "end": 1127,
+          "text": "Yen=āsurāri-caritena mahodayena yanti rasātalam-iv-"
+        },
+        {
+          "style": "italic",
+          "start": 1128,
+          "end": 1134,
+          "text": "āvani-"
+        },
+        {
+          "style": "italic",
+          "start": 1139,
+          "end": 1213,
+          "text": "-r=uddhṛt-eyaṁ  Śrī-mad-Gayā-kali-mala-dvija-rāja-pakṣa-saṁkṣobha-kampita-"
+        },
+        {
+          "style": "italic",
+          "start": 1214,
+          "end": 1235,
+          "text": "tanur=bhuja-vikrameṇa"
+        },
+        {
+          "style": "italic",
+          "start": 1238,
+          "end": 1272,
+          "text": "Yasmai  viśuddha-caritāya  nisagra"
+        },
+        {
+          "style": "superscript",
+          "start": 1273,
+          "end": 1274,
+          "text": "5"
+        },
+        {
+          "style": "italic",
+          "start": 1275,
+          "end": 1286,
+          "text": "śauryarāśi-"
+        },
+        {
+          "style": "italic",
+          "start": 1287,
+          "end": 1298,
+          "text": "priyāya vi-"
+        },
+        {
+          "style": "italic",
+          "start": 1303,
+          "end": 1380,
+          "text": "-nay-āmala-bhūṣaṇāya  āvālyataḥ prabhṛti deva-manuṣya-loko vaddhāñjaliś=cira-"
+        },
+        {
+          "style": "italic",
+          "start": 1381,
+          "end": 1402,
+          "text": "taraṁ spṛhayāṁ cakāra"
+        },
+        {
+          "style": "italic",
+          "start": 1405,
+          "end": 1443,
+          "text": "Ten=emāñ=ca GADĀDHAR=ĀDI-nilayavyājena"
+        },
+        {
+          "style": "italic",
+          "start": 1444,
+          "end": 1451,
+          "text": "tāḥ kī-"
+        },
+        {
+          "style": "superscript",
+          "start": 1451,
+          "end": 1452,
+          "text": "6"
+        },
+        {
+          "style": "italic",
+          "start": 1458,
+          "end": 1500,
+          "text": "kīrttayaḥ śvetaṁśor=iva raśmayaḥ sughaṭitā"
+        },
+        {
+          "style": "italic",
+          "start": 1501,
+          "end": 1502,
+          "text": "ḥ"
+        },
+        {
+          "style": "italic",
+          "start": 1504,
+          "end": 1536,
+          "text": "santāpa-śāntyai sadā  Yatrāmbho-"
+        },
+        {
+          "style": "italic",
+          "start": 1537,
+          "end": 1611,
+          "text": "nidhi vīcivad=daśadiśāṁ prakṣālan-aikacchatāḥ pātāla-prativāsi-ghora-timi-"
+        },
+        {
+          "style": "italic",
+          "start": 1617,
+          "end": 1640,
+          "text": "-ra-pradhvaṁsa-dīpā iva"
+        },
+        {
+          "style": "italic",
+          "start": 1643,
+          "end": 1696,
+          "text": "Etāḥ santu Gayāpurī sutaruṇī bhūṣāvalī kīrttayo yāvac"
+        },
+        {
+          "style": "italic",
+          "start": 1697,
+          "end": 1769,
+          "text": "=candra-divākarau ca gaganaṁ Śri-viśvarūp-āhvay.ḥ  Kartāsāṁ ca tathā pu-"
+        },
+        {
+          "style": "italic",
+          "start": 1775,
+          "end": 1849,
+          "text": "-rāṇa-puruṣān rājño-pi  dhikkṛtya sad-yen-ākasmika-vismay-aika-rasiko loko"
+        },
+        {
+          "style": "italic",
+          "start": 1850,
+          "end": 1866,
+          "text": "muhur=murcchitaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 1869,
+          "end": 1911,
+          "text": "Dākṣiṇyād=uparuddhena prītis-timita cetasā"
+        },
+        {
+          "style": "italic",
+          "start": 1914,
+          "end": 1921,
+          "text": "Praśas-"
+        },
+        {
+          "style": "italic",
+          "start": 1922,
+          "end": 1928,
+          "text": "tir-e-"
+        },
+        {
+          "style": "italic",
+          "start": 1934,
+          "end": 1970,
+          "text": "-ṣā  vihitā  VAIDYA  ŚRI-VAJRAPAṆINĀ"
+        },
+        {
+          "style": "italic",
+          "start": 1973,
+          "end": 2000,
+          "text": "Vijñāna-kauśal-ollāsa-jāta-"
+        },
+        {
+          "style": "italic",
+          "start": 2001,
+          "end": 2065,
+          "text": "naipuṇa karmmaṇā . praśastir = eṣā likhitā Sarvvānandena dhīmatā"
+        },
+        {
+          "style": "italic",
+          "start": 2068,
+          "end": 2072,
+          "text": "Kṣī-"
+        },
+        {
+          "style": "italic",
+          "start": 2073,
+          "end": 2093,
+          "text": "rāmbho-nidhi- mekha-"
+        },
+        {
+          "style": "italic",
+          "start": 2099,
+          "end": 2164,
+          "text": "-lā-maṇi-guṇ-ālaṁkāritāyā bhuvo bharttuḥ ŚRI-NAYAPĀLA-DEVA-nṛpate"
+        },
+        {
+          "style": "italic",
+          "start": 2165,
+          "end": 2227,
+          "text": "rājñāśrīyaṁ vibhrataḥ saṁvṛtte tarasaiva PAÑCA-DAŚAME RĀJYASYA"
+        },
+        {
+          "style": "italic",
+          "start": 2228,
+          "end": 2275,
+          "text": "SAMVATSARE kīrttiḥ siddhim = upāgatā bhagavataḥ"
+        },
+        {
+          "style": "italic",
+          "start": 2281,
+          "end": 2301,
+          "text": "Śrī-mad-GADĀDHĀRIṆAḤ"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0048-b0005",
+      "page_number": 48,
+      "reading_order": 5,
+      "type": "footnote",
+      "bbox": [
+        131,
+        868,
+        345,
+        878
+      ],
+      "tagged_text": "<sup>1</sup> Proc. A.S.B., 1902, pp. 66-67.",
+      "plain_text": "1 Proc. A.S.B., 1902, pp. 66-67.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "1",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0048-b0006",
+      "page_number": 48,
+      "reading_order": 6,
+      "type": "footnote",
+      "bbox": [
+        441,
+        868,
+        595,
+        878
+      ],
+      "tagged_text": "<sup>2</sup> <i>va</i> added afterwards.",
+      "plain_text": "2 va added afterwards.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "2"
+        },
+        {
+          "style": "italic",
+          "start": 2,
+          "end": 4,
+          "text": "va"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "2",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0048-b0007",
+      "page_number": 48,
+      "reading_order": 7,
+      "type": "footnote",
+      "bbox": [
+        607,
+        869,
+        731,
+        879
+      ],
+      "tagged_text": "<sup>3</sup> Or—Kautaka—",
+      "plain_text": "3 Or—Kautaka—",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "3"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "3",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0048-b0008",
+      "page_number": 48,
+      "reading_order": 8,
+      "type": "footnote",
+      "bbox": [
+        131,
+        881,
+        417,
+        893
+      ],
+      "tagged_text": "<sup>4</sup> Read—manalpa-dānam = āvirbhavat—",
+      "plain_text": "4 Read—manalpa-dānam = āvirbhavat—",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "4"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "4",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0048-b0009",
+      "page_number": 48,
+      "reading_order": 9,
+      "type": "footnote",
+      "bbox": [
+        441,
+        881,
+        563,
+        891
+      ],
+      "tagged_text": "<sup>5</sup> Read nisarga—",
+      "plain_text": "5 Read nisarga—",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "5"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "5",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0048-b0010",
+      "page_number": 48,
+      "reading_order": 10,
+      "type": "footnote",
+      "bbox": [
+        607,
+        882,
+        917,
+        895
+      ],
+      "tagged_text": "<sup>6</sup> The last syllable of this line is superfluous.",
+      "plain_text": "6 The last syllable of this line is superfluous.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "6"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "6",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage2-hotspot-fixes",
+    "source": "workspace/runs/palas-of-bengal/g38-canonical-v1",
+    "corrections_applied": 0
+  }
+}

@@ -1,0 +1,533 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0054-b0001",
+      "page_number": 54,
+      "reading_order": 1,
+      "type": "heading",
+      "bbox": [
+        426,
+        108,
+        574,
+        121
+      ],
+      "tagged_text": "CHAPTER V.",
+      "plain_text": "CHAPTER V.",
+      "style_spans": [],
+      "heading_level": 1,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0002",
+      "page_number": 54,
+      "reading_order": 2,
+      "type": "heading",
+      "bbox": [
+        353,
+        139,
+        648,
+        153
+      ],
+      "tagged_text": "<sc>The Decline of the Pālas.</sc>",
+      "plain_text": "The Decline of the Pālas.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 25,
+          "text": "The Decline of the Pālas."
+        }
+      ],
+      "heading_level": 2,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0003",
+      "page_number": 54,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        90,
+        170,
+        914,
+        337
+      ],
+      "tagged_text": "After the death of Vigrahapāla III, his eldest son Mahīpāla II ascended the throne of his ancestors. According to the author of Rāmacarita, untoward things began to happen in this reign.<sup>1</sup> He did not act according to the advice of his ministers and was not well disposed towards his remaining brothers Śūrapāla and Rāmapāla. He was told by the people that Rāmapāla was an able Prince, as well as a popular and vigorous administrator, and that he would kill him and take away his kingdom. So, by low cunning, he tried to kill him, and at last succeeded in confining him in a prison.<sup>2</sup> It appears that Mahīpāla's",
+      "plain_text": "After the death of Vigrahapāla III, his eldest son Mahīpāla II ascended the throne of his ancestors. According to the author of Rāmacarita, untoward things began to happen in this reign.1 He did not act according to the advice of his ministers and was not well disposed towards his remaining brothers Śūrapāla and Rāmapāla. He was told by the people that Rāmapāla was an able Prince, as well as a popular and vigorous administrator, and that he would kill him and take away his kingdom. So, by low cunning, he tried to kill him, and at last succeeded in confining him in a prison.2 It appears that Mahīpāla's",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 186,
+          "end": 187,
+          "text": "1"
+        },
+        {
+          "style": "superscript",
+          "start": 580,
+          "end": 581,
+          "text": "2"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0004",
+      "page_number": 54,
+      "reading_order": 4,
+      "type": "margin_note",
+      "bbox": [
+        90,
+        259,
+        308,
+        323
+      ],
+      "tagged_text": "Accession of Mahīpāla II, imprisonment of the Princes Rāmapāla and Śūrapāla. Rebellion in Northern Bengal.",
+      "plain_text": "Accession of Mahīpāla II, imprisonment of the Princes Rāmapāla and Śūrapāla. Rebellion in Northern Bengal.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0005",
+      "page_number": 54,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        90,
+        341,
+        914,
+        572
+      ],
+      "tagged_text": "younger brother Śūrapāla was sent to prison at the same time as his youngest brother Rāmapāla :—<i>Apareṇa bhrāttrā Śūrapālena saha kaṣṭāgāraṁ kārāgṛhaṁ mahattavanaṁ rakṣaṇam yatra</i>.<sup>3</sup> This Śūrapāla was older than Rāmapāla, because the author of the Rāmacarita states, that Rāmapāla's son succeeded to the throne, though Śūrapāla was Rāmapāla's elder.<sup>4</sup> The brothers were reduced to very great straits while in prison.<sup>5</sup> The author adds in another place that both brothers were sent to prison because Mahīpāla had apprehensions of being dethroned by them.<sup>6</sup> About this time Divvoka, a former servant, by cunning, took away a part of Rāmapāla's paternal kingdom Varendrī.<sup>7</sup> Mahīpāla went to fight against the confederate rebels with the small force at his command and fell in battle. This happened while Rāmapāla was in prison. ? <sup>8</sup> Elsewhere it is specified that the Kaivartta King killed Mahīpāla.<sup>9</sup> After",
+      "plain_text": "younger brother Śūrapāla was sent to prison at the same time as his youngest brother Rāmapāla :—Apareṇa bhrāttrā Śūrapālena saha kaṣṭāgāraṁ kārāgṛhaṁ mahattavanaṁ rakṣaṇam yatra.3 This Śūrapāla was older than Rāmapāla, because the author of the Rāmacarita states, that Rāmapāla's son succeeded to the throne, though Śūrapāla was Rāmapāla's elder.4 The brothers were reduced to very great straits while in prison.5 The author adds in another place that both brothers were sent to prison because Mahīpāla had apprehensions of being dethroned by them.6 About this time Divvoka, a former servant, by cunning, took away a part of Rāmapāla's paternal kingdom Varendrī.7 Mahīpāla went to fight against the confederate rebels with the small force at his command and fell in battle. This happened while Rāmapāla was in prison. ? 8 Elsewhere it is specified that the Kaivartta King killed Mahīpāla.9 After",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 96,
+          "end": 177,
+          "text": "Apareṇa bhrāttrā Śūrapālena saha kaṣṭāgāraṁ kārāgṛhaṁ mahattavanaṁ rakṣaṇam yatra"
+        },
+        {
+          "style": "superscript",
+          "start": 178,
+          "end": 179,
+          "text": "3"
+        },
+        {
+          "style": "superscript",
+          "start": 346,
+          "end": 347,
+          "text": "4"
+        },
+        {
+          "style": "superscript",
+          "start": 412,
+          "end": 413,
+          "text": "5"
+        },
+        {
+          "style": "superscript",
+          "start": 548,
+          "end": 549,
+          "text": "6"
+        },
+        {
+          "style": "superscript",
+          "start": 662,
+          "end": 663,
+          "text": "7"
+        },
+        {
+          "style": "superscript",
+          "start": 820,
+          "end": 821,
+          "text": "8"
+        },
+        {
+          "style": "superscript",
+          "start": 888,
+          "end": 889,
+          "text": "9"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0006",
+      "page_number": 54,
+      "reading_order": 6,
+      "type": "margin_note",
+      "bbox": [
+        100,
+        528,
+        296,
+        554
+      ],
+      "tagged_text": "War in Northern Bengal. Death of Mahīpāla II.",
+      "plain_text": "War in Northern Bengal. Death of Mahīpāla II.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0007",
+      "page_number": 54,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        91,
+        570,
+        913,
+        814
+      ],
+      "tagged_text": "Mahīpāla's death Rāmapāla seems to have been set free, but driven out of the country, as the author of Rāmacarita states, that Rāmapāla became careless of his body and mind, because he was kept out of his kingdom.<sup>10</sup> Nothing is known about the period following the death of Mahīpāla II up to the accession of Rāmapāla. Śūrapāla II seems to have been recognized by the adherents of the Pāla Princes as the successor of Mahīpāla II, as he is mentioned by name in the Manahali grant of Madanapāladeva. The importance of this grant lies in the fact that it does not ignore a single king of the Pāla dynasty from Gopāla I to Madanapāla. Thus it might have omitted the names of Gopāla III and Kumārapāla, because these two Princes are not ascendants of Madanapāla and such names are usually omitted in the genealogical part of a copperplate grant. If Śūrapāla II had not actually reigned his name would have surely been omitted from this grant. For a",
+      "plain_text": "Mahīpāla's death Rāmapāla seems to have been set free, but driven out of the country, as the author of Rāmacarita states, that Rāmapāla became careless of his body and mind, because he was kept out of his kingdom.10 Nothing is known about the period following the death of Mahīpāla II up to the accession of Rāmapāla. Śūrapāla II seems to have been recognized by the adherents of the Pāla Princes as the successor of Mahīpāla II, as he is mentioned by name in the Manahali grant of Madanapāladeva. The importance of this grant lies in the fact that it does not ignore a single king of the Pāla dynasty from Gopāla I to Madanapāla. Thus it might have omitted the names of Gopāla III and Kumārapāla, because these two Princes are not ascendants of Madanapāla and such names are usually omitted in the genealogical part of a copperplate grant. If Śūrapāla II had not actually reigned his name would have surely been omitted from this grant. For a",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 213,
+          "end": 215,
+          "text": "10"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0008",
+      "page_number": 54,
+      "reading_order": 8,
+      "type": "margin_note",
+      "bbox": [
+        93,
+        699,
+        311,
+        763
+      ],
+      "tagged_text": "Accession of Śūrapāla II, ignored by Sandhyākara Nandī but recorded in the Manahali grant of Madanapāla.",
+      "plain_text": "Accession of Śūrapāla II, ignored by Sandhyākara Nandī but recorded in the Manahali grant of Madanapāla.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0009",
+      "page_number": 54,
+      "reading_order": 9,
+      "type": "footnote",
+      "bbox": [
+        125,
+        828,
+        454,
+        840
+      ],
+      "tagged_text": "<sup>1</sup> Comm. on V 31, p. 29, Mem. A.S.B., Vol. III.",
+      "plain_text": "1 Comm. on V 31, p. 29, Mem. A.S.B., Vol. III.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "1",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0010",
+      "page_number": 54,
+      "reading_order": 10,
+      "type": "footnote",
+      "bbox": [
+        642,
+        831,
+        880,
+        843
+      ],
+      "tagged_text": "<sup>2</sup> Comm. on V 37, SC. L.C., p. 31.",
+      "plain_text": "2 Comm. on V 37, SC. L.C., p. 31.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "2"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "2",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0011",
+      "page_number": 54,
+      "reading_order": 11,
+      "type": "footnote",
+      "bbox": [
+        125,
+        842,
+        328,
+        855
+      ],
+      "tagged_text": "<sup>3</sup> Comm. on V 33, L.C., p. 29.",
+      "plain_text": "3 Comm. on V 33, L.C., p. 29.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "3"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "3",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0012",
+      "page_number": 54,
+      "reading_order": 12,
+      "type": "footnote",
+      "bbox": [
+        386,
+        842,
+        589,
+        854
+      ],
+      "tagged_text": "<sup>4</sup> Comm. on V 28, L.C., p. 28.",
+      "plain_text": "4 Comm. on V 28, L.C., p. 28.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "4"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "4",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0013",
+      "page_number": 54,
+      "reading_order": 13,
+      "type": "footnote",
+      "bbox": [
+        643,
+        842,
+        852,
+        854
+      ],
+      "tagged_text": "<sup>5</sup> Comm on V 35, L.C., p. 28.",
+      "plain_text": "5 Comm on V 35, L.C., p. 28.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "5"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "5",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0014",
+      "page_number": 54,
+      "reading_order": 14,
+      "type": "footnote",
+      "bbox": [
+        125,
+        856,
+        328,
+        867
+      ],
+      "tagged_text": "<sup>6</sup> Comm. on V 36, L.C., p. 36.",
+      "plain_text": "6 Comm. on V 36, L.C., p. 36.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "6"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "6",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0015",
+      "page_number": 54,
+      "reading_order": 15,
+      "type": "footnote",
+      "bbox": [
+        387,
+        855,
+        589,
+        867
+      ],
+      "tagged_text": "<sup>7</sup> Comm. on V 38, L.C., p. 31.",
+      "plain_text": "7 Comm. on V 38, L.C., p. 31.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "7"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "7",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0016",
+      "page_number": 54,
+      "reading_order": 16,
+      "type": "footnote",
+      "bbox": [
+        644,
+        856,
+        847,
+        868
+      ],
+      "tagged_text": "<sup>8</sup> Comm. on V 31, L.C., p. 29.",
+      "plain_text": "8 Comm. on V 31, L.C., p. 29.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "8"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "8",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0017",
+      "page_number": 54,
+      "reading_order": 17,
+      "type": "footnote",
+      "bbox": [
+        276,
+        869,
+        480,
+        881
+      ],
+      "tagged_text": "<sup>9</sup> Comm. on V 29, L.C., p. 28.",
+      "plain_text": "9 Comm. on V 29, L.C., p. 28.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "9"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "9",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0054-b0018",
+      "page_number": 54,
+      "reading_order": 18,
+      "type": "footnote",
+      "bbox": [
+        533,
+        870,
+        739,
+        882
+      ],
+      "tagged_text": "<sup>10</sup> Comm. on V 41, L.C., p. 32.",
+      "plain_text": "10 Comm. on V 41, L.C., p. 32.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 2,
+          "text": "10"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "10",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage2-hotspot-fixes",
+    "source": "workspace/runs/palas-of-bengal/g38-canonical-v1",
+    "corrections_applied": 0
+  }
+}

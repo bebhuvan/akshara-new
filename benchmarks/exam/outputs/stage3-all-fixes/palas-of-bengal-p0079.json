@@ -1,0 +1,584 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0079-b0001",
+      "page_number": 79,
+      "reading_order": 1,
+      "type": "running_header",
+      "bbox": [
+        378,
+        73,
+        621,
+        88
+      ],
+      "tagged_text": "THE PĀLAS OF BENGAL.",
+      "plain_text": "THE PĀLAS OF BENGAL.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0002",
+      "page_number": 79,
+      "reading_order": 2,
+      "type": "folio",
+      "bbox": [
+        886,
+        74,
+        912,
+        88
+      ],
+      "tagged_text": "109",
+      "plain_text": "109",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0003",
+      "page_number": 79,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        83,
+        102,
+        914,
+        175
+      ],
+      "tagged_text": "name of Nālanda (?) as the place of copying.<sup>1</sup> So it may be assumed with a tolerable degree of certainty that Govindapāla ruled a portion, probably the eastern one, of Magadha. The records which mention this king contain some curious phrases and will be edited before we come to discuss the events of the king's reign :—",
+      "plain_text": "name of Nālanda (?) as the place of copying.1 So it may be assumed with a tolerable degree of certainty that Govindapāla ruled a portion, probably the eastern one, of Magadha. The records which mention this king contain some curious phrases and will be edited before we come to discuss the events of the king's reign :—",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 44,
+          "end": 45,
+          "text": "1"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0004",
+      "page_number": 79,
+      "reading_order": 4,
+      "type": "heading",
+      "bbox": [
+        234,
+        192,
+        764,
+        206
+      ],
+      "tagged_text": "<sc>I. The Gaya Stone Inscription of Govindapāla</sc>.",
+      "plain_text": "I. The Gaya Stone Inscription of Govindapāla.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 44,
+          "text": "I. The Gaya Stone Inscription of Govindapāla"
+        }
+      ],
+      "heading_level": 2,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0005",
+      "page_number": 79,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        85,
+        219,
+        913,
+        331
+      ],
+      "tagged_text": "This record was found in the walls of a small shrine to the south of the main shrine of Gadādhara, just below the courtyard of the Viṣṇupad Temple at Gayā It has already been mentioned by Cunningham,<sup>2</sup> who reproduced it in a lithograph, and by Kielhorn.<sup>3</sup> It is incised on the back-slab of an image of a female deity with four hands and consists of fifteen horizontal and one vertical lines. A <i>liṅgaṁ</i> is to be found at the top of the record, which runs as follows :—",
+      "plain_text": "This record was found in the walls of a small shrine to the south of the main shrine of Gadādhara, just below the courtyard of the Viṣṇupad Temple at Gayā It has already been mentioned by Cunningham,2 who reproduced it in a lithograph, and by Kielhorn.3 It is incised on the back-slab of an image of a female deity with four hands and consists of fifteen horizontal and one vertical lines. A liṅgaṁ is to be found at the top of the record, which runs as follows :—",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 199,
+          "end": 200,
+          "text": "2"
+        },
+        {
+          "style": "superscript",
+          "start": 252,
+          "end": 253,
+          "text": "3"
+        },
+        {
+          "style": "italic",
+          "start": 392,
+          "end": 398,
+          "text": "liṅgaṁ"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0006",
+      "page_number": 79,
+      "reading_order": 6,
+      "type": "verse",
+      "bbox": [
+        133,
+        336,
+        913,
+        715
+      ],
+      "tagged_text": "1. <i>Om<sup>4</sup> om̐ svasti namo bhagavate Vāsudevāya . Vrahmaṇo dvitīya parārdhe</i> ।\n2. <i>Vārāha-kalpe vaivasvata manvantare Aṣṭāviṁśatime yuge kalau pūrvvasaṁ-</i>\n3. <i>-ndhyāyāṁ saṁvat 1232 Vikāri saṁmvatsare Śrī Govindapāla-de-</i>\n4. <i>-va-gatarājye caturddaśa saṁmvatsare Gayāyāṁ</i> ॥ <i>Vaśiṣṭha-gotro-</i>\n5. <i>-ti-guṇo dvivedaḥ Śrī Dallaṇo [s] sūta-sūtaṁ mahāntaṁ</i> । <i>Vidyādharaṁ gu</i>\n6. <i>guliṇaṁ Gadābhṛn-maṭhe anākīri dhanī dvijānāṁ</i> ॥ <i>bhokṣāthaṁ-avdaṁ pra-</i>\n7. <i>ti-ṣoḍaś-aiva kārṣāpaṇī vṛddhita-eva ladhvāḥ Mūlañ-ca</i> । <i>pañcāsad-i</i>\n8. <i>-h-āsti sākṣī Padm-ābhidhāno-tha ca Viśvarūpa</i> ॥ <i>Nṛsiṁha Śrī-dharodeva</i>\n9. <i>Dharo Śrī (?) daṇḍa (?) nī(ya)kau</i> । <i>Viṣṇu-seva-karau c-aite tapovana-</i>\n<i>nivāsinaḥ</i> ॥ <i>Rāghavaḥ</i>\n10. <i>Śrīkaro s Sūko Dāmodarakaḥ Hīdharau Bhikhodeva nidhirddharmmī c-aite pāla-</i>\n11. <i>-na-kāriṇaḥ</i> । <i>A-candrārkam-imaṁ dharmmaṁ pālayiṣyanti ye sukhaṁ</i> ।\n<i>pratyavdaṁ te-</i>\n12. <i>-śvamedhasya phalaṁ prāpsanti mānavāḥ</i> ॥ <i>Āśvine śukla-pañcamyāṁ bhojyaṁ yo</i>\n13. <i>vārayed-idaṁ</i> । <i>Labhate sāv-asaṁligdhaṁ mahāpātaka-pañcakaṁ</i> । <i>praśasti-</i>\n14. <i>-r-iyaṁ kṛtā Śrī-Yuktendreṇa likhitā c-eyaṁ Kājasīyī-Jaya-kumārābhyāṁ</i> ॥\n15. <i>Om<sup>5</sup> Someśvaro-tra sākṣasti Padmanābho Gayādvija Devarūpasya purato dattā c-aite Kaparddakā</i> ।.",
+      "plain_text": "1. Om4 om̐ svasti namo bhagavate Vāsudevāya . Vrahmaṇo dvitīya parārdhe ।\n2. Vārāha-kalpe vaivasvata manvantare Aṣṭāviṁśatime yuge kalau pūrvvasaṁ-\n3. -ndhyāyāṁ saṁvat 1232 Vikāri saṁmvatsare Śrī Govindapāla-de-\n4. -va-gatarājye caturddaśa saṁmvatsare Gayāyāṁ ॥ Vaśiṣṭha-gotro-\n5. -ti-guṇo dvivedaḥ Śrī Dallaṇo [s] sūta-sūtaṁ mahāntaṁ । Vidyādharaṁ gu\n6. guliṇaṁ Gadābhṛn-maṭhe anākīri dhanī dvijānāṁ ॥ bhokṣāthaṁ-avdaṁ pra-\n7. ti-ṣoḍaś-aiva kārṣāpaṇī vṛddhita-eva ladhvāḥ Mūlañ-ca । pañcāsad-i\n8. -h-āsti sākṣī Padm-ābhidhāno-tha ca Viśvarūpa ॥ Nṛsiṁha Śrī-dharodeva\n9. Dharo Śrī (?) daṇḍa (?) nī(ya)kau । Viṣṇu-seva-karau c-aite tapovana-\nnivāsinaḥ ॥ Rāghavaḥ\n10. Śrīkaro s Sūko Dāmodarakaḥ Hīdharau Bhikhodeva nidhirddharmmī c-aite pāla-\n11. -na-kāriṇaḥ । A-candrārkam-imaṁ dharmmaṁ pālayiṣyanti ye sukhaṁ ।\npratyavdaṁ te-\n12. -śvamedhasya phalaṁ prāpsanti mānavāḥ ॥ Āśvine śukla-pañcamyāṁ bhojyaṁ yo\n13. vārayed-idaṁ । Labhate sāv-asaṁligdhaṁ mahāpātaka-pañcakaṁ । praśasti-\n14. -r-iyaṁ kṛtā Śrī-Yuktendreṇa likhitā c-eyaṁ Kājasīyī-Jaya-kumārābhyāṁ ॥\n15. Om5 Someśvaro-tra sākṣasti Padmanābho Gayādvija Devarūpasya purato dattā c-aite Kaparddakā ।.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 3,
+          "end": 71,
+          "text": "Om4 om̐ svasti namo bhagavate Vāsudevāya . Vrahmaṇo dvitīya parārdhe"
+        },
+        {
+          "style": "superscript",
+          "start": 5,
+          "end": 6,
+          "text": "4"
+        },
+        {
+          "style": "italic",
+          "start": 77,
+          "end": 147,
+          "text": "Vārāha-kalpe vaivasvata manvantare Aṣṭāviṁśatime yuge kalau pūrvvasaṁ-"
+        },
+        {
+          "style": "italic",
+          "start": 151,
+          "end": 211,
+          "text": "-ndhyāyāṁ saṁvat 1232 Vikāri saṁmvatsare Śrī Govindapāla-de-"
+        },
+        {
+          "style": "italic",
+          "start": 215,
+          "end": 259,
+          "text": "-va-gatarājye caturddaśa saṁmvatsare Gayāyāṁ"
+        },
+        {
+          "style": "italic",
+          "start": 262,
+          "end": 277,
+          "text": "Vaśiṣṭha-gotro-"
+        },
+        {
+          "style": "italic",
+          "start": 281,
+          "end": 334,
+          "text": "-ti-guṇo dvivedaḥ Śrī Dallaṇo [s] sūta-sūtaṁ mahāntaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 337,
+          "end": 351,
+          "text": "Vidyādharaṁ gu"
+        },
+        {
+          "style": "italic",
+          "start": 355,
+          "end": 400,
+          "text": "guliṇaṁ Gadābhṛn-maṭhe anākīri dhanī dvijānāṁ"
+        },
+        {
+          "style": "italic",
+          "start": 403,
+          "end": 424,
+          "text": "bhokṣāthaṁ-avdaṁ pra-"
+        },
+        {
+          "style": "italic",
+          "start": 428,
+          "end": 481,
+          "text": "ti-ṣoḍaś-aiva kārṣāpaṇī vṛddhita-eva ladhvāḥ Mūlañ-ca"
+        },
+        {
+          "style": "italic",
+          "start": 484,
+          "end": 494,
+          "text": "pañcāsad-i"
+        },
+        {
+          "style": "italic",
+          "start": 498,
+          "end": 543,
+          "text": "-h-āsti sākṣī Padm-ābhidhāno-tha ca Viśvarūpa"
+        },
+        {
+          "style": "italic",
+          "start": 546,
+          "end": 567,
+          "text": "Nṛsiṁha Śrī-dharodeva"
+        },
+        {
+          "style": "italic",
+          "start": 571,
+          "end": 604,
+          "text": "Dharo Śrī (?) daṇḍa (?) nī(ya)kau"
+        },
+        {
+          "style": "italic",
+          "start": 607,
+          "end": 640,
+          "text": "Viṣṇu-seva-karau c-aite tapovana-"
+        },
+        {
+          "style": "italic",
+          "start": 641,
+          "end": 650,
+          "text": "nivāsinaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 653,
+          "end": 661,
+          "text": "Rāghavaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 666,
+          "end": 740,
+          "text": "Śrīkaro s Sūko Dāmodarakaḥ Hīdharau Bhikhodeva nidhirddharmmī c-aite pāla-"
+        },
+        {
+          "style": "italic",
+          "start": 745,
+          "end": 756,
+          "text": "-na-kāriṇaḥ"
+        },
+        {
+          "style": "italic",
+          "start": 759,
+          "end": 808,
+          "text": "A-candrārkam-imaṁ dharmmaṁ pālayiṣyanti ye sukhaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 811,
+          "end": 825,
+          "text": "pratyavdaṁ te-"
+        },
+        {
+          "style": "italic",
+          "start": 830,
+          "end": 867,
+          "text": "-śvamedhasya phalaṁ prāpsanti mānavāḥ"
+        },
+        {
+          "style": "italic",
+          "start": 870,
+          "end": 903,
+          "text": "Āśvine śukla-pañcamyāṁ bhojyaṁ yo"
+        },
+        {
+          "style": "italic",
+          "start": 908,
+          "end": 920,
+          "text": "vārayed-idaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 923,
+          "end": 966,
+          "text": "Labhate sāv-asaṁligdhaṁ mahāpātaka-pañcakaṁ"
+        },
+        {
+          "style": "italic",
+          "start": 969,
+          "end": 978,
+          "text": "praśasti-"
+        },
+        {
+          "style": "italic",
+          "start": 983,
+          "end": 1052,
+          "text": "-r-iyaṁ kṛtā Śrī-Yuktendreṇa likhitā c-eyaṁ Kājasīyī-Jaya-kumārābhyāṁ"
+        },
+        {
+          "style": "italic",
+          "start": 1059,
+          "end": 1149,
+          "text": "Om5 Someśvaro-tra sākṣasti Padmanābho Gayādvija Devarūpasya purato dattā c-aite Kaparddakā"
+        },
+        {
+          "style": "superscript",
+          "start": 1061,
+          "end": 1062,
+          "text": "5"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0007",
+      "page_number": 79,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        88,
+        723,
+        915,
+        762
+      ],
+      "tagged_text": "The only peculiarity noticeable in this inscription is the use of the word <i>gate</i>. The words giving the regnal year may be taken—",
+      "plain_text": "The only peculiarity noticeable in this inscription is the use of the word gate. The words giving the regnal year may be taken—",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 75,
+          "end": 79,
+          "text": "gate"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0008",
+      "page_number": 79,
+      "reading_order": 8,
+      "type": "list_item",
+      "bbox": [
+        132,
+        765,
+        916,
+        803
+      ],
+      "tagged_text": "(1) to mean that the <i>Vikāri Saṁvatsara</i> and <sc>v.s.</sc> 1232 fell in the 15th regnal year, <i>i.e.</i> when the 14th was expired ;",
+      "plain_text": "(1) to mean that the Vikāri Saṁvatsara and v.s. 1232 fell in the 15th regnal year, i.e. when the 14th was expired ;",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 21,
+          "end": 38,
+          "text": "Vikāri Saṁvatsara"
+        },
+        {
+          "style": "small_caps",
+          "start": 43,
+          "end": 47,
+          "text": "v.s."
+        },
+        {
+          "style": "italic",
+          "start": 83,
+          "end": 87,
+          "text": "i.e."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0009",
+      "page_number": 79,
+      "reading_order": 9,
+      "type": "list_item",
+      "bbox": [
+        132,
+        803,
+        914,
+        843
+      ],
+      "tagged_text": "(2) to mean that Govindapāla himself was dead, but this was the 14th year from the date of his consecration ;",
+      "plain_text": "(2) to mean that Govindapāla himself was dead, but this was the 14th year from the date of his consecration ;",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0010",
+      "page_number": 79,
+      "reading_order": 10,
+      "type": "footnote",
+      "bbox": [
+        88,
+        862,
+        919,
+        893
+      ],
+      "tagged_text": "<sup>1</sup> R. L. Mitra, <i>Aṣṭasāhasrikā Prajñāpāramitā</i> (Bib. Ind.), p. xxii Note: but see also the Catalogue of the Hodgson MSS. in the Royal Asiatic Society's Collection—J.R.A.S. (N.S.), Vol. VIII, p. 3.",
+      "plain_text": "1 R. L. Mitra, Aṣṭasāhasrikā Prajñāpāramitā (Bib. Ind.), p. xxii Note: but see also the Catalogue of the Hodgson MSS. in the Royal Asiatic Society's Collection—J.R.A.S. (N.S.), Vol. VIII, p. 3.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "1"
+        },
+        {
+          "style": "italic",
+          "start": 15,
+          "end": 43,
+          "text": "Aṣṭasāhasrikā Prajñāpāramitā"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "1",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0011",
+      "page_number": 79,
+      "reading_order": 11,
+      "type": "footnote",
+      "bbox": [
+        119,
+        894,
+        661,
+        908
+      ],
+      "tagged_text": "<sup>2</sup> Cunningham's Arch. Survey Report, Vol. III, p. 125, pl. XXXVIII, No. 18.",
+      "plain_text": "2 Cunningham's Arch. Survey Report, Vol. III, p. 125, pl. XXXVIII, No. 18.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "2"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "2",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0012",
+      "page_number": 79,
+      "reading_order": 12,
+      "type": "footnote",
+      "bbox": [
+        119,
+        910,
+        403,
+        922
+      ],
+      "tagged_text": "<sup>3</sup> Epi. Ind., Vol. V, App. p. 24, No. 166.",
+      "plain_text": "3 Epi. Ind., Vol. V, App. p. 24, No. 166.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "3"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "3",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0013",
+      "page_number": 79,
+      "reading_order": 13,
+      "type": "footnote",
+      "bbox": [
+        119,
+        924,
+        301,
+        936
+      ],
+      "tagged_text": "<sup>4</sup> Expressed by a symbol.",
+      "plain_text": "4 Expressed by a symbol.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "4"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "4",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0079-b0014",
+      "page_number": 79,
+      "reading_order": 14,
+      "type": "footnote",
+      "bbox": [
+        489,
+        923,
+        600,
+        934
+      ],
+      "tagged_text": "<sup>5</sup> On right side.",
+      "plain_text": "5 On right side.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "5"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "5",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage3-all-fixes",
+    "source": "workspace/runs/palas-of-bengal/g38-canonical-v1",
+    "corrections_applied": 4
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0044-b0001",
+      "page_number": 44,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        152,
+        69,
+        180,
+        85
+      ],
+      "tagged_text": "28",
+      "plain_text": "28",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0044-b0002",
+      "page_number": 44,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        280,
+        68,
+        932,
+        85
+      ],
+      "tagged_text": "INDIA AT THE DEATH OF AKBAR   <sc>chap.</sc>",
+      "plain_text": "INDIA AT THE DEATH OF AKBAR   chap.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 30,
+          "end": 35,
+          "text": "chap."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0044-b0003",
+      "page_number": 44,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        148,
+        102,
+        935,
+        254
+      ],
+      "tagged_text": "The classification which I have indicated will furnish the framework of the remainder of this book, but before we take up the study of the first group it is necessary to say a little about the nature of the administration, so far as it influenced the conditions under which the processes of production and consumption were carried on, and this subject is dealt with in the following chapter.",
+      "plain_text": "The classification which I have indicated will furnish the framework of the remainder of this book, but before we take up the study of the first group it is necessary to say a little about the nature of the administration, so far as it influenced the conditions under which the processes of production and consumption were carried on, and this subject is dealt with in the following chapter.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0044-b0004",
+      "page_number": 44,
+      "reading_order": 4,
+      "type": "heading",
+      "bbox": [
+        330,
+        307,
+        750,
+        323
+      ],
+      "tagged_text": "AUTHORITIES FOR CHAPTER I",
+      "plain_text": "AUTHORITIES FOR CHAPTER I",
+      "style_spans": [],
+      "heading_level": 2,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0044-b0005",
+      "page_number": 44,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        150,
+        339,
+        937,
+        386
+      ],
+      "tagged_text": "<sc>Note.</sc>—<i>In these Notes on Authorities, reference is made by means of abbreviations or key-words, which are printed in italics, and are explained in alphabetical order in Appendix E.</i>",
+      "plain_text": "Note.—In these Notes on Authorities, reference is made by means of abbreviations or key-words, which are printed in italics, and are explained in alphabetical order in Appendix E.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 5,
+          "text": "Note."
+        },
+        {
+          "style": "italic",
+          "start": 6,
+          "end": 179,
+          "text": "In these Notes on Authorities, reference is made by means of abbreviations or key-words, which are printed in italics, and are explained in alphabetical order in Appendix E."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0044-b0006",
+      "page_number": 44,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        150,
+        401,
+        939,
+        496
+      ],
+      "tagged_text": "<sc>Section 1.</sc>—For an account of the various meanings of the word India, the article with that heading in <i>Hobson-Jobson</i> may be consulted. For Vijayanagar at this period, see <i>Sewell</i>, 199 ff. Father N. Pimenta, in reporting on his missionary journey of 1598, noted that Vijayanagar was regarded as King of Kings (<i>Hay</i>, 741), and Father Simon Sa, writing in the same year, described his visit to the Imperial Court (<i>Hay</i>, 762 ff.).",
+      "plain_text": "Section 1.—For an account of the various meanings of the word India, the article with that heading in Hobson-Jobson may be consulted. For Vijayanagar at this period, see Sewell, 199 ff. Father N. Pimenta, in reporting on his missionary journey of 1598, noted that Vijayanagar was regarded as King of Kings (Hay, 741), and Father Simon Sa, writing in the same year, described his visit to the Imperial Court (Hay, 762 ff.).",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 10,
+          "text": "Section 1."
+        },
+        {
+          "style": "italic",
+          "start": 102,
+          "end": 115,
+          "text": "Hobson-Jobson"
+        },
+        {
+          "style": "italic",
+          "start": 170,
+          "end": 176,
+          "text": "Sewell"
+        },
+        {
+          "style": "italic",
+          "start": 307,
+          "end": 310,
+          "text": "Hay"
+        },
+        {
+          "style": "italic",
+          "start": 408,
+          "end": 411,
+          "text": "Hay"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0044-b0007",
+      "page_number": 44,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        150,
+        494,
+        939,
+        668
+      ],
+      "tagged_text": "The constitutional organisation of Akbar's Empire has to be inferred from a detailed study of the <i>Ain</i> and the <i>Akbarnama</i>. Some of the passages bearing on it were discussed by Mr. Yusuf Ali and the present writer in the <i>Journal of the R.A.S.</i> (January, 1918, \" Akbar's Land-Revenue System,\" etc.). As regards the smaller Indian States, the position on the west coast can best be studied in the later <i>Decadas</i> (x.-xii.), while Portuguese activities on the east coast are referred to frequently in the same work, and also in <i>Hay</i>, 737. The existence of Hindu States to the south of Orissa is mentioned by Jahangir (<i>Tuzuk</i>, i. 433); for Kūch, see the \"Account\" of Bengal in the <i>Ain</i> (translation, ii. 117), Fitch's journey (<i>Purchas</i>, II. x. 1736), and <i>Hobson-Jobson</i> (<i>s.v.</i> Cooch Bahar).",
+      "plain_text": "The constitutional organisation of Akbar's Empire has to be inferred from a detailed study of the Ain and the Akbarnama. Some of the passages bearing on it were discussed by Mr. Yusuf Ali and the present writer in the Journal of the R.A.S. (January, 1918, \" Akbar's Land-Revenue System,\" etc.). As regards the smaller Indian States, the position on the west coast can best be studied in the later Decadas (x.-xii.), while Portuguese activities on the east coast are referred to frequently in the same work, and also in Hay, 737. The existence of Hindu States to the south of Orissa is mentioned by Jahangir (Tuzuk, i. 433); for Kūch, see the \"Account\" of Bengal in the Ain (translation, ii. 117), Fitch's journey (Purchas, II. x. 1736), and Hobson-Jobson (s.v. Cooch Bahar).",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 98,
+          "end": 101,
+          "text": "Ain"
+        },
+        {
+          "style": "italic",
+          "start": 110,
+          "end": 119,
+          "text": "Akbarnama"
+        },
+        {
+          "style": "italic",
+          "start": 218,
+          "end": 239,
+          "text": "Journal of the R.A.S."
+        },
+        {
+          "style": "italic",
+          "start": 397,
+          "end": 404,
+          "text": "Decadas"
+        },
+        {
+          "style": "italic",
+          "start": 519,
+          "end": 522,
+          "text": "Hay"
+        },
+        {
+          "style": "italic",
+          "start": 608,
+          "end": 613,
+          "text": "Tuzuk"
+        },
+        {
+          "style": "italic",
+          "start": 669,
+          "end": 672,
+          "text": "Ain"
+        },
+        {
+          "style": "italic",
+          "start": 714,
+          "end": 721,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 741,
+          "end": 754,
+          "text": "Hobson-Jobson"
+        },
+        {
+          "style": "italic",
+          "start": 756,
+          "end": 760,
+          "text": "s.v."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0044-b0008",
+      "page_number": 44,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        152,
+        666,
+        940,
+        793
+      ],
+      "tagged_text": "For the boundaries of the Mogul Empire, I have made use of the map facing p. 322 of Mr. Vincent Smith's <i>Akbar, the Great Mogul</i>, but the details have been drawn mainly from the <i>Ain</i>, especially the \"Account of the XII. Subas.\" The conditions in the hills beyond the Indus are clearly indicated in the narratives of travellers such as Steel and Crowther (<i>Purchas</i>, I. iv. 521). As regards the portion of Bengal lying east of the Meghna estuary, the <i>Ain</i> includes the country as far as Chittagong in the revenue roll of Bengal (translation, ii. 139), and twice mentions Chittagong itself",
+      "plain_text": "For the boundaries of the Mogul Empire, I have made use of the map facing p. 322 of Mr. Vincent Smith's Akbar, the Great Mogul, but the details have been drawn mainly from the Ain, especially the \"Account of the XII. Subas.\" The conditions in the hills beyond the Indus are clearly indicated in the narratives of travellers such as Steel and Crowther (Purchas, I. iv. 521). As regards the portion of Bengal lying east of the Meghna estuary, the Ain includes the country as far as Chittagong in the revenue roll of Bengal (translation, ii. 139), and twice mentions Chittagong itself",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 104,
+          "end": 126,
+          "text": "Akbar, the Great Mogul"
+        },
+        {
+          "style": "italic",
+          "start": 176,
+          "end": 179,
+          "text": "Ain"
+        },
+        {
+          "style": "italic",
+          "start": 352,
+          "end": 359,
+          "text": "Purchas"
+        },
+        {
+          "style": "italic",
+          "start": 445,
+          "end": 448,
+          "text": "Ain"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0044-b0009",
+      "page_number": 44,
+      "reading_order": 9,
+      "type": "footnote",
+      "bbox": [
+        153,
+        814,
+        940,
+        939
+      ],
+      "tagged_text": "or beasts. . . . The beasts taken, if man's meat, are sold, and their money given to the poor; if men, they remain the King's slaves, which he sends yearly to Kabul to barter for horses and dogs: these being poor, miserable, thievish people, that live in woods and deserts, little differing from beasts.\" I do not know if this story be true: other writers tell it besides Finch, but the fact that it was told may be safely accepted as evidence of the estimation in which these unfortunate people were held by their more highly civilised brothers.",
+      "plain_text": "or beasts. . . . The beasts taken, if man's meat, are sold, and their money given to the poor; if men, they remain the King's slaves, which he sends yearly to Kabul to barter for horses and dogs: these being poor, miserable, thievish people, that live in woods and deserts, little differing from beasts.\" I do not know if this story be true: other writers tell it besides Finch, but the fact that it was told may be safely accepted as evidence of the estimation in which these unfortunate people were held by their more highly civilised brothers.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage1-run-ir",
+    "source": "workspace/runs/india-at-the-death-of-akbar/g38-batch-v1",
+    "corrections_applied": 0
+  }
+}

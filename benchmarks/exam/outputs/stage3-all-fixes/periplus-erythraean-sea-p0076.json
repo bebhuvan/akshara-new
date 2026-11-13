@@ -1,0 +1,331 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0076-b0001",
+      "page_number": 76,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        504,
+        39,
+        538,
+        59
+      ],
+      "tagged_text": "66",
+      "plain_text": "66",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0002",
+      "page_number": 76,
+      "reading_order": 2,
+      "type": "body",
+      "bbox": [
+        131,
+        67,
+        898,
+        194
+      ],
+      "tagged_text": "See Glaser: <i>Die Abessinier in Arabien und Afrika</i>, Munich, 1895. (A masterly marshaling of inscriptions in support of his thesis, above summarized.) <i>Punt und die südarabischen Reiche</i>, Berlin, 1899; <i>Skizze der Geschichte und Geographie Arabiens</i>, Berlin, 1890; Dillmann: <i>Geschichte des Axumitischen Reiches</i>, in Kön. Preuss. Akad. d. Wissenschaften, Berlin, 1880. For the interrelation between Buddhism and early Christianity, and the historical causes leading thereto, see Edmunds: <i>Buddhist and Christian Gospels now first compared from the originals</i>, Philadelphia (4th edition), 1908.",
+      "plain_text": "See Glaser: Die Abessinier in Arabien und Afrika, Munich, 1895. (A masterly marshaling of inscriptions in support of his thesis, above summarized.) Punt und die südarabischen Reiche, Berlin, 1899; Skizze der Geschichte und Geographie Arabiens, Berlin, 1890; Dillmann: Geschichte des Axumitischen Reiches, in Kön. Preuss. Akad. d. Wissenschaften, Berlin, 1880. For the interrelation between Buddhism and early Christianity, and the historical causes leading thereto, see Edmunds: Buddhist and Christian Gospels now first compared from the originals, Philadelphia (4th edition), 1908.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 12,
+          "end": 48,
+          "text": "Die Abessinier in Arabien und Afrika"
+        },
+        {
+          "style": "italic",
+          "start": 148,
+          "end": 181,
+          "text": "Punt und die südarabischen Reiche"
+        },
+        {
+          "style": "italic",
+          "start": 197,
+          "end": 242,
+          "text": "Skizze der Geschichte und Geographie Arabiens"
+        },
+        {
+          "style": "italic",
+          "start": 268,
+          "end": 303,
+          "text": "Geschichte des Axumitischen Reiches"
+        },
+        {
+          "style": "italic",
+          "start": 479,
+          "end": 547,
+          "text": "Buddhist and Christian Gospels now first compared from the originals"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0003",
+      "page_number": 76,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        132,
+        214,
+        896,
+        252
+      ],
+      "tagged_text": "4. <b>Alalæi Islands.</b>—These preserve the name, being called Dahalak. They lie at the entrance to Annesley Bay.",
+      "plain_text": "4. Alalæi Islands.—These preserve the name, being called Dahalak. They lie at the entrance to Annesley Bay.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 3,
+          "end": 18,
+          "text": "Alalæi Islands."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0004",
+      "page_number": 76,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        132,
+        253,
+        895,
+        309
+      ],
+      "tagged_text": "5. <b>Bay of the Opsian stone.</b>—This is identified with Hauakil Bay, north of Ras Hanfilah, 14° 44′ N., 40° 49′ E. “Hanfilah” is Amphila, the <i>Antiphili Portus</i> of Artemidorus.",
+      "plain_text": "5. Bay of the Opsian stone.—This is identified with Hauakil Bay, north of Ras Hanfilah, 14° 44′ N., 40° 49′ E. “Hanfilah” is Amphila, the Antiphili Portus of Artemidorus.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 3,
+          "end": 27,
+          "text": "Bay of the Opsian stone."
+        },
+        {
+          "style": "italic",
+          "start": 138,
+          "end": 154,
+          "text": "Antiphili Portus"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0005",
+      "page_number": 76,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        132,
+        311,
+        897,
+        386
+      ],
+      "tagged_text": "Pliny (<i>op. cit.</i> XXXVI, 67) says the obsian stone (as he spells it) of Aethiopia was very dark, sometimes transparent, but dull to the sight, and reflected the shadow rather than the image. It was used in his day for jewelry and for statues and votive offerings.",
+      "plain_text": "Pliny (op. cit. XXXVI, 67) says the obsian stone (as he spells it) of Aethiopia was very dark, sometimes transparent, but dull to the sight, and reflected the shadow rather than the image. It was used in his day for jewelry and for statues and votive offerings.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 7,
+          "end": 15,
+          "text": "op. cit."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0006",
+      "page_number": 76,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        133,
+        389,
+        898,
+        444
+      ],
+      "tagged_text": "It was used by the Emperor Domitian to face a portico, so that from the reflections on the polished surface he might detect any one approaching from behind.",
+      "plain_text": "It was used by the Emperor Domitian to face a portico, so that from the reflections on the polished surface he might detect any one approaching from behind.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0007",
+      "page_number": 76,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        132,
+        446,
+        897,
+        482
+      ],
+      "tagged_text": "It seems to have been a volcanic glass, feldspar in a more or less pure state, and the same as our obsidian.",
+      "plain_text": "It seems to have been a volcanic glass, feldspar in a more or less pure state, and the same as our obsidian.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0008",
+      "page_number": 76,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        133,
+        484,
+        897,
+        518
+      ],
+      "tagged_text": "It was found also, according to Pliny, in India, at Samnium in Italy, and in Portugal; and it was extensively imitated in glass.",
+      "plain_text": "It was found also, according to Pliny, in India, at Samnium in Italy, and in Portugal; and it was extensively imitated in glass.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0009",
+      "page_number": 76,
+      "reading_order": 9,
+      "type": "body",
+      "bbox": [
+        133,
+        522,
+        898,
+        712
+      ],
+      "tagged_text": "Henry Salt (<i>A Voyage into Abyssinia</i>, pp. 190-4), describes his visit to the Bay of the Opsian stone, which was marked by a hill, near which he “was delighted with the sight of a great many pieces of a black substance, bearing a very high polish, much resembling glass, that lay scattered about on the ground at a short distance from the sea; and I collected nearly a hundred specimens of it, most of which were two, three, or four inches in diameter. One of the natives told me that a few miles farther in the interior, pieces are found of much larger dimensions. This substance has been analyzed since my return to England and found to be true obsidian.”",
+      "plain_text": "Henry Salt (A Voyage into Abyssinia, pp. 190-4), describes his visit to the Bay of the Opsian stone, which was marked by a hill, near which he “was delighted with the sight of a great many pieces of a black substance, bearing a very high polish, much resembling glass, that lay scattered about on the ground at a short distance from the sea; and I collected nearly a hundred specimens of it, most of which were two, three, or four inches in diameter. One of the natives told me that a few miles farther in the interior, pieces are found of much larger dimensions. This substance has been analyzed since my return to England and found to be true obsidian.”",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 12,
+          "end": 35,
+          "text": "A Voyage into Abyssinia"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0010",
+      "page_number": 76,
+      "reading_order": 10,
+      "type": "body",
+      "bbox": [
+        135,
+        714,
+        902,
+        827
+      ],
+      "tagged_text": "5. <b>Coast subject to Zoscales.</b>—Col. Henry Yule in his <i>Marco Polo</i>, II, 434, says “To the 10th century at least, the whole coast-country of the Red Sea, from near Berbera probably to Suakin, was still subject to Abyssinia. At this time we hear only of ‘Musal-man families’ residing in Zeila and the other ports and tributary to the Christians.” (See also Mas’udi, III, 34.)",
+      "plain_text": "5. Coast subject to Zoscales.—Col. Henry Yule in his Marco Polo, II, 434, says “To the 10th century at least, the whole coast-country of the Red Sea, from near Berbera probably to Suakin, was still subject to Abyssinia. At this time we hear only of ‘Musal-man families’ residing in Zeila and the other ports and tributary to the Christians.” (See also Mas’udi, III, 34.)",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 3,
+          "end": 29,
+          "text": "Coast subject to Zoscales."
+        },
+        {
+          "style": "italic",
+          "start": 53,
+          "end": 63,
+          "text": "Marco Polo"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0076-b0011",
+      "page_number": 76,
+      "reading_order": 11,
+      "type": "body",
+      "bbox": [
+        136,
+        830,
+        902,
+        885
+      ],
+      "tagged_text": "5. <b>Zoscales.</b>—Salt (<i>op. cit.</i> 460-5) identifies this name with Za Hakale, which appears in the Abyssinian Chronicles. The reign is said to have lasted 13 years, and Salt fixes the dates as 76 to 89 A. D.",
+      "plain_text": "5. Zoscales.—Salt (op. cit. 460-5) identifies this name with Za Hakale, which appears in the Abyssinian Chronicles. The reign is said to have lasted 13 years, and Salt fixes the dates as 76 to 89 A. D.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 3,
+          "end": 12,
+          "text": "Zoscales."
+        },
+        {
+          "style": "italic",
+          "start": 19,
+          "end": 27,
+          "text": "op. cit."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage3-all-fixes",
+    "source": "workspace/runs/periplus-erythraean-sea/g38-batch-v1",
+    "corrections_applied": 40
+  }
+}

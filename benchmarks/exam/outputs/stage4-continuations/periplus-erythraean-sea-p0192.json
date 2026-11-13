@@ -1,0 +1,236 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0192-b0001",
+      "page_number": 192,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        525,
+        60,
+        563,
+        73
+      ],
+      "tagged_text": "182",
+      "plain_text": "182",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0192-b0002",
+      "page_number": 192,
+      "reading_order": 2,
+      "type": "body",
+      "bbox": [
+        159,
+        87,
+        925,
+        142
+      ],
+      "tagged_text": "42. <b>The great river Mais</b> is the modern Mahi, emptying into the head of the gulf, at the city of Cambay. (22° 18′ N., 72° 40′ E.)",
+      "plain_text": "42. The great river Mais is the modern Mahi, emptying into the head of the gulf, at the city of Cambay. (22° 18′ N., 72° 40′ E.)",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 4,
+          "end": 24,
+          "text": "The great river Mais"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0192-b0003",
+      "page_number": 192,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        159,
+        155,
+        925,
+        191
+      ],
+      "tagged_text": "42. <b>The river Nammadius</b>—Hindu, Narmada—is the modern Narbada or Nerbudda.",
+      "plain_text": "42. The river Nammadius—Hindu, Narmada—is the modern Narbada or Nerbudda.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 4,
+          "end": 23,
+          "text": "The river Nammadius"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0192-b0004",
+      "page_number": 192,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        159,
+        204,
+        926,
+        336
+      ],
+      "tagged_text": "43. <b>Hard to navigate.</b>—The sketch-map on the preceding page, from Réclus, <i>Asia</i>, Vol. III, illustrates the difficulties. Herone shoal is no doubt the long bar at the eastern side of the gulf, and Cammoni would be at the end of the promontory that lies to the N. W. of the mouth of the Tapti River, the entrance to the prosperous mediæval port of Surat. This is, perhaps, the same as the Camanes of Ptolemy.",
+      "plain_text": "43. Hard to navigate.—The sketch-map on the preceding page, from Réclus, Asia, Vol. III, illustrates the difficulties. Herone shoal is no doubt the long bar at the eastern side of the gulf, and Cammoni would be at the end of the promontory that lies to the N. W. of the mouth of the Tapti River, the entrance to the prosperous mediæval port of Surat. This is, perhaps, the same as the Camanes of Ptolemy.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 4,
+          "end": 21,
+          "text": "Hard to navigate."
+        },
+        {
+          "style": "italic",
+          "start": 73,
+          "end": 77,
+          "text": "Asia"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0192-b0005",
+      "page_number": 192,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        158,
+        349,
+        925,
+        442
+      ],
+      "tagged_text": "44. <b>Trappaga and Cotymba.</b>—The first word Lassen derives (II, 539) from <i>trapâka</i>, a type of fishing boat mentioned by other travellers to this region. The second suggests the modern <i>kotia</i>, a craft from these waters found by Burton in the Somaliland ports (<i>First Footsteps</i>, 408).",
+      "plain_text": "44. Trappaga and Cotymba.—The first word Lassen derives (II, 539) from trapâka, a type of fishing boat mentioned by other travellers to this region. The second suggests the modern kotia, a craft from these waters found by Burton in the Somaliland ports (First Footsteps, 408).",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 4,
+          "end": 25,
+          "text": "Trappaga and Cotymba."
+        },
+        {
+          "style": "italic",
+          "start": 71,
+          "end": 78,
+          "text": "trapâka"
+        },
+        {
+          "style": "italic",
+          "start": 180,
+          "end": 185,
+          "text": "kotia"
+        },
+        {
+          "style": "italic",
+          "start": 254,
+          "end": 269,
+          "text": "First Footsteps"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0192-b0006",
+      "page_number": 192,
+      "reading_order": 6,
+      "type": "illustration",
+      "bbox": [
+        153,
+        465,
+        924,
+        741
+      ],
+      "tagged_text": "Halftone photograph of several traditional sailing fishing-boats on open water near Bombay Harbor.",
+      "plain_text": "Halftone photograph of several traditional sailing fishing-boats on open water near Bombay Harbor.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0192-b0007",
+      "page_number": 192,
+      "reading_order": 7,
+      "type": "caption",
+      "bbox": [
+        357,
+        755,
+        725,
+        769
+      ],
+      "tagged_text": "Fishing-boats entering Bombay Harbor",
+      "plain_text": "Fishing-boats entering Bombay Harbor",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0192-b0008",
+      "page_number": 192,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        158,
+        791,
+        925,
+        902
+      ],
+      "tagged_text": "44. <b>Anchorages and basins.</b>—The maintenance of this regular service of pilotage, under which incoming vessels were met at least 100 miles from Barygaza, indicates an active and regular commerce, such as our author describes. The use of “stations” in the river is still necessary here, and in other rivers such as those of Burma, where modern sailing traffic is more active.",
+      "plain_text": "44. Anchorages and basins.—The maintenance of this regular service of pilotage, under which incoming vessels were met at least 100 miles from Barygaza, indicates an active and regular commerce, such as our author describes. The use of “stations” in the river is still necessary here, and in other rivers such as those of Burma, where modern sailing traffic is more active.",
+      "style_spans": [
+        {
+          "style": "bold",
+          "start": 4,
+          "end": 26,
+          "text": "Anchorages and basins."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage4-continuations",
+    "source": "workspace/runs/periplus-erythraean-sea/g38-batch-v1",
+    "corrections_applied": 40
+  }
+}

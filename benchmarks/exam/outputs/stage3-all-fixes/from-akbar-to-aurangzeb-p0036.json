@@ -1,0 +1,152 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0036-b0001",
+      "page_number": 36,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        127,
+        53,
+        161,
+        70
+      ],
+      "tagged_text": "14",
+      "plain_text": "14",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0036-b0002",
+      "page_number": 36,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        287,
+        50,
+        755,
+        68
+      ],
+      "tagged_text": "FROM AKBAR TO AURANGZEB",
+      "plain_text": "FROM AKBAR TO AURANGZEB",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0036-b0003",
+      "page_number": 36,
+      "reading_order": 3,
+      "type": "running_header",
+      "bbox": [
+        855,
+        52,
+        917,
+        63
+      ],
+      "tagged_text": "<sc>chap.</sc>",
+      "plain_text": "chap.",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 5,
+          "text": "chap."
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0036-b0004",
+      "page_number": 36,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        128,
+        87,
+        919,
+        756
+      ],
+      "tagged_text": "Their earliest ventures were strictly commercial : it is true that from about 1603 onwards, the Dutch fleets went out prepared to fight as well as trade, but for nearly ten years previously their ruling policy had been to reach the East without encountering Spanish or Portuguese, and to establish commercial relations with those Asiatic countries which were not under direct Portuguese influence or control. In theory three routes to the East were available, round the north of Asia, round the south of America, and round the Cape of Good Hope. The first of these appeared to offer exceptional attractions, mainly owing to the fact that neither Spain nor Portugal was established in the Northern seas, and ships were despatched northwards in 1594 and 1595, but the difficulties of navigation proved to be insuperable. The route by the south of America was also tried, and in the year 1600 Dutch ships succeeded in reaching the intended markets by this course, but it was unsuitable for trade, mainly because the Spaniards were established in strength on the west coast of South America, and also in the Philippines, where it was necessary for ships to refresh after crossing the Pacific. There remained the route round Africa, and this was attempted for the first time in the year 1595, when four vessels were despatched from Amsterdam with the object of bringing direct to Western Europe supplies of the spices, drugs, and other goods available in the East. In view of the vast political changes which eventually resulted from this small beginning, it may be well to insist on the fact that at the outset there is no trace of any design to acquire territory, or establish what are now called colonies. The projectors of this first voyage did not even provide for the establishment of “factories” or agencies in the Eastern markets: their intention was merely that their ships should visit Eastern ports,",
+      "plain_text": "Their earliest ventures were strictly commercial : it is true that from about 1603 onwards, the Dutch fleets went out prepared to fight as well as trade, but for nearly ten years previously their ruling policy had been to reach the East without encountering Spanish or Portuguese, and to establish commercial relations with those Asiatic countries which were not under direct Portuguese influence or control. In theory three routes to the East were available, round the north of Asia, round the south of America, and round the Cape of Good Hope. The first of these appeared to offer exceptional attractions, mainly owing to the fact that neither Spain nor Portugal was established in the Northern seas, and ships were despatched northwards in 1594 and 1595, but the difficulties of navigation proved to be insuperable. The route by the south of America was also tried, and in the year 1600 Dutch ships succeeded in reaching the intended markets by this course, but it was unsuitable for trade, mainly because the Spaniards were established in strength on the west coast of South America, and also in the Philippines, where it was necessary for ships to refresh after crossing the Pacific. There remained the route round Africa, and this was attempted for the first time in the year 1595, when four vessels were despatched from Amsterdam with the object of bringing direct to Western Europe supplies of the spices, drugs, and other goods available in the East. In view of the vast political changes which eventually resulted from this small beginning, it may be well to insist on the fact that at the outset there is no trace of any design to acquire territory, or establish what are now called colonies. The projectors of this first voyage did not even provide for the establishment of “factories” or agencies in the Eastern markets: their intention was merely that their ships should visit Eastern ports,",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": true,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0036-b0005",
+      "page_number": 36,
+      "reading_order": 5,
+      "type": "footnote",
+      "bbox": [
+        133,
+        778,
+        921,
+        882
+      ],
+      "tagged_text": "on the first voyage round the Cape; <i>vide Houtman</i>, i. xxxii, 62, and <i>passim</i>. As he was a member of the Northern expeditions of 1594 and 1595, his knowledge was obviously at the disposal of their promoters. The details of Houtman’s proceedings in Lisbon are obscure (<i>van der Chijs</i>, 29), as might be expected from the fact that he was in search of information which the Portuguese endeavoured to keep absolutely secret; but the fact of his visit is clear (<i>Houtman</i>, i. xxxi, <i>n</i>.).",
+      "plain_text": "on the first voyage round the Cape; vide Houtman, i. xxxii, 62, and passim. As he was a member of the Northern expeditions of 1594 and 1595, his knowledge was obviously at the disposal of their promoters. The details of Houtman’s proceedings in Lisbon are obscure (van der Chijs, 29), as might be expected from the fact that he was in search of information which the Portuguese endeavoured to keep absolutely secret; but the fact of his visit is clear (Houtman, i. xxxi, n.).",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 36,
+          "end": 48,
+          "text": "vide Houtman"
+        },
+        {
+          "style": "italic",
+          "start": 68,
+          "end": 74,
+          "text": "passim"
+        },
+        {
+          "style": "italic",
+          "start": 265,
+          "end": 278,
+          "text": "van der Chijs"
+        },
+        {
+          "style": "italic",
+          "start": 453,
+          "end": 460,
+          "text": "Houtman"
+        },
+        {
+          "style": "italic",
+          "start": 471,
+          "end": 472,
+          "text": "n"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage3-all-fixes",
+    "source": "workspace/runs/from-akbar-to-aurangzeb/g38-batch-v1",
+    "corrections_applied": 24
+  }
+}

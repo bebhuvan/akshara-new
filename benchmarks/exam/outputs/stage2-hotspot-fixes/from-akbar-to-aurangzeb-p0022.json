@@ -1,0 +1,135 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0022-b0001",
+      "page_number": 22,
+      "reading_order": 1,
+      "type": "heading",
+      "bbox": [
+        138,
+        64,
+        273,
+        91
+      ],
+      "tagged_text": "INDIA",
+      "plain_text": "INDIA",
+      "style_spans": [],
+      "heading_level": 1,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0022-b0002",
+      "page_number": 22,
+      "reading_order": 2,
+      "type": "heading",
+      "bbox": [
+        146,
+        107,
+        271,
+        129
+      ],
+      "tagged_text": "1600–1660",
+      "plain_text": "1600–1660",
+      "style_spans": [],
+      "heading_level": 2,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0022-b0003",
+      "page_number": 22,
+      "reading_order": 3,
+      "type": "caption",
+      "bbox": [
+        121,
+        137,
+        268,
+        169
+      ],
+      "tagged_text": "English Miles",
+      "plain_text": "English Miles",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0022-b0004",
+      "page_number": 22,
+      "reading_order": 4,
+      "type": "illustration",
+      "bbox": [
+        48,
+        37,
+        882,
+        930
+      ],
+      "tagged_text": "Historical map of India, 1600–1660, showing regions such as Kabul, Kashmir, Lahore, Multan, Tatta (Sind), Delhi, Agra, Oudh, Allahabad, Bihar, Bengal, Malwa, Ahmadabad, Gujarat, Khandesh, Berar, Ahmadnagar, Golconda, Bijapur, and southern regions, along with major cities, rivers, and coastal ports.",
+      "plain_text": "Historical map of India, 1600–1660, showing regions such as Kabul, Kashmir, Lahore, Multan, Tatta (Sind), Delhi, Agra, Oudh, Allahabad, Bihar, Bengal, Malwa, Ahmadabad, Gujarat, Khandesh, Berar, Ahmadnagar, Golconda, Bijapur, and southern regions, along with major cities, rivers, and coastal ports.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0022-b0005",
+      "page_number": 22,
+      "reading_order": 5,
+      "type": "imprint",
+      "bbox": [
+        926,
+        27,
+        934,
+        125
+      ],
+      "tagged_text": "Emery Walker Ltd. sc.",
+      "plain_text": "Emery Walker Ltd. sc.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0022-b0006",
+      "page_number": 22,
+      "reading_order": 6,
+      "type": "caption",
+      "bbox": [
+        940,
+        32,
+        950,
+        110
+      ],
+      "tagged_text": "To face page 1.",
+      "plain_text": "To face page 1.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage2-hotspot-fixes",
+    "source": "workspace/runs/from-akbar-to-aurangzeb/g38-batch-v1",
+    "corrections_applied": 0
+  }
+}

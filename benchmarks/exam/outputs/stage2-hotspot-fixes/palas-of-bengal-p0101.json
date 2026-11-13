@@ -1,0 +1,247 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0101-b0001",
+      "page_number": 101,
+      "reading_order": 1,
+      "type": "running_header",
+      "bbox": [
+        745,
+        958,
+        958,
+        981
+      ],
+      "tagged_text": "<i>Memoirs As. Soc. Beng., Vol. V</i>",
+      "plain_text": "Memoirs As. Soc. Beng., Vol. V",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 30,
+          "text": "Memoirs As. Soc. Beng., Vol. V"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0002",
+      "page_number": 101,
+      "reading_order": 2,
+      "type": "folio",
+      "bbox": [
+        64,
+        952,
+        165,
+        970
+      ],
+      "tagged_text": "PLATE XXX.",
+      "plain_text": "PLATE XXX.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0003",
+      "page_number": 101,
+      "reading_order": 3,
+      "type": "caption",
+      "bbox": [
+        251,
+        768,
+        769,
+        788
+      ],
+      "tagged_text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla.",
+      "plain_text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0004",
+      "page_number": 101,
+      "reading_order": 4,
+      "type": "illustration",
+      "bbox": [
+        70,
+        801,
+        951,
+        902
+      ],
+      "tagged_text": "Rubbing of Chandimau image inscription of the 42nd year of Rāmapāla.",
+      "plain_text": "Rubbing of Chandimau image inscription of the 42nd year of Rāmapāla.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0005",
+      "page_number": 101,
+      "reading_order": 5,
+      "type": "caption",
+      "bbox": [
+        289,
+        631,
+        725,
+        652
+      ],
+      "tagged_text": "Indian Museum image inscription of the 13th year of Vigrahapāla III.",
+      "plain_text": "Indian Museum image inscription of the 13th year of Vigrahapāla III.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0006",
+      "page_number": 101,
+      "reading_order": 6,
+      "type": "illustration",
+      "bbox": [
+        327,
+        665,
+        671,
+        768
+      ],
+      "tagged_text": "Rubbing of Indian Museum image inscription of the 13th year of Vigrahapāla III.",
+      "plain_text": "Rubbing of Indian Museum image inscription of the 13th year of Vigrahapāla III.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0007",
+      "page_number": 101,
+      "reading_order": 7,
+      "type": "caption",
+      "bbox": [
+        389,
+        178,
+        626,
+        197
+      ],
+      "tagged_text": "The Manda Inscription of Gopāla III.",
+      "plain_text": "The Manda Inscription of Gopāla III.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0008",
+      "page_number": 101,
+      "reading_order": 8,
+      "type": "illustration",
+      "bbox": [
+        274,
+        208,
+        720,
+        613
+      ],
+      "tagged_text": "Rubbing of the Manda Inscription of Gopāla III.",
+      "plain_text": "Rubbing of the Manda Inscription of Gopāla III.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0009",
+      "page_number": 101,
+      "reading_order": 9,
+      "type": "caption",
+      "bbox": [
+        326,
+        14,
+        699,
+        34
+      ],
+      "tagged_text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I.",
+      "plain_text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0010",
+      "page_number": 101,
+      "reading_order": 10,
+      "type": "illustration",
+      "bbox": [
+        344,
+        48,
+        903,
+        161
+      ],
+      "tagged_text": "Rubbing of Bodh-Gayā image inscription of the 11th year of Mahīpāla I.",
+      "plain_text": "Rubbing of Bodh-Gayā image inscription of the 11th year of Mahīpāla I.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0101-b0011",
+      "page_number": 101,
+      "reading_order": 11,
+      "type": "illustration",
+      "bbox": [
+        125,
+        44,
+        312,
+        154
+      ],
+      "tagged_text": "Rubbing of another segment of Bodh-Gayā image inscription.",
+      "plain_text": "Rubbing of another segment of Bodh-Gayā image inscription.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage2-hotspot-fixes",
+    "source": "workspace/runs/palas-of-bengal/g38-canonical-v1",
+    "corrections_applied": 0
+  }
+}

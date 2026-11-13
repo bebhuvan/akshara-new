@@ -1,0 +1,359 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0042-b0001",
+      "page_number": 42,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        86,
+        112,
+        120,
+        131
+      ],
+      "tagged_text": "32",
+      "plain_text": "32",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0042-b0002",
+      "page_number": 42,
+      "reading_order": 2,
+      "type": "running_header",
+      "bbox": [
+        297,
+        112,
+        666,
+        129
+      ],
+      "tagged_text": "MUGHAL ADMINISTRATION.",
+      "plain_text": "MUGHAL ADMINISTRATION.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0042-b0003",
+      "page_number": 42,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        81,
+        151,
+        874,
+        236
+      ],
+      "tagged_text": "The Diwan of Khalsa was left free to report to the Emperor the summary of the despatches of the lower diwani officers at his discretion, and to reply to those that required reply. The other despatches were to be initialled by him without reporting to the Emperor.",
+      "plain_text": "The Diwan of Khalsa was left free to report to the Emperor the summary of the despatches of the lower diwani officers at his discretion, and to reply to those that required reply. The other despatches were to be initialled by him without reporting to the Emperor.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0042-b0004",
+      "page_number": 42,
+      "reading_order": 4,
+      "type": "body",
+      "bbox": [
+        81,
+        244,
+        872,
+        357
+      ],
+      "tagged_text": "Then we have lists of the papers which had to be read to the Emperor by this Diwan and of those that had to be merely initialled by him without submission to his master. Even in the case of the former class, the Diwan could withhold unimportant papers if he thought fit. He had also to report to His Majesty the cash balances of the treasuries very frequently and the doing of the zamindars.",
+      "plain_text": "Then we have lists of the papers which had to be read to the Emperor by this Diwan and of those that had to be merely initialled by him without submission to his master. Even in the case of the former class, the Diwan could withhold unimportant papers if he thought fit. He had also to report to His Majesty the cash balances of the treasuries very frequently and the doing of the zamindars.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0042-b0005",
+      "page_number": 42,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        81,
+        368,
+        866,
+        420
+      ],
+      "tagged_text": "All parwanahs for cash payment in the imperial Household department were issued by the Khan-i-saman, and the Diwan merely endorsed them.",
+      "plain_text": "All parwanahs for cash payment in the imperial Household department were issued by the Khan-i-saman, and the Diwan merely endorsed them.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0042-b0006",
+      "page_number": 42,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        81,
+        427,
+        870,
+        513
+      ],
+      "tagged_text": "The Diwan of Khalsa had to endorse the security-bond (<i>tamassuk-i-zámini</i>) of the workmen and for the repayment of State loans (<i>mutáliba</i>), and the indemnity-bonds (<i>muchilka</i>) signed by certain officers binding themselves to carry out certain specified tasks on pain of fine.",
+      "plain_text": "The Diwan of Khalsa had to endorse the security-bond (tamassuk-i-zámini) of the workmen and for the repayment of State loans (mutáliba), and the indemnity-bonds (muchilka) signed by certain officers binding themselves to carry out certain specified tasks on pain of fine.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 54,
+          "end": 71,
+          "text": "tamassuk-i-zámini"
+        },
+        {
+          "style": "italic",
+          "start": 126,
+          "end": 134,
+          "text": "mutáliba"
+        },
+        {
+          "style": "italic",
+          "start": 162,
+          "end": 170,
+          "text": "muchilka"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0042-b0007",
+      "page_number": 42,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        80,
+        526,
+        873,
+        592
+      ],
+      "tagged_text": "Reports from the fotahdars and khazanchis of the parganah and provinces stating the amounts they had recovered from the loans or advances made by Government, [had to be read by the Diwan of Khalsa.]",
+      "plain_text": "Reports from the fotahdars and khazanchis of the parganah and provinces stating the amounts they had recovered from the loans or advances made by Government, [had to be read by the Diwan of Khalsa.]",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0042-b0008",
+      "page_number": 42,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        82,
+        606,
+        871,
+        656
+      ],
+      "tagged_text": "The High Diwan should write ‘sanctioned’ (<i>manzur shud</i>) and the Diwan of Khalsa ‘seen’ on the <i>badar-navisi</i><sup>*</sup> of the <i>amlas</i> in the Khalsa office.",
+      "plain_text": "The High Diwan should write ‘sanctioned’ (manzur shud) and the Diwan of Khalsa ‘seen’ on the badar-navisi* of the amlas in the Khalsa office.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 42,
+          "end": 53,
+          "text": "manzur shud"
+        },
+        {
+          "style": "italic",
+          "start": 93,
+          "end": 105,
+          "text": "badar-navisi"
+        },
+        {
+          "style": "superscript",
+          "start": 105,
+          "end": 106,
+          "text": "*"
+        },
+        {
+          "style": "italic",
+          "start": 114,
+          "end": 119,
+          "text": "amlas"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0042-b0009",
+      "page_number": 42,
+      "reading_order": 9,
+      "type": "body",
+      "bbox": [
+        77,
+        668,
+        876,
+        819
+      ],
+      "tagged_text": "The High Diwan should write ‘entrust to such and such a fund’ (<i>tahvil-i-falan numáid</i>) on the audit-reports that are brought [to him] for signature by the <i>mustaufis</i>, <i>viz.</i>, the mustaufis of revenue [or of the <i>amlas</i>, variant], the mustaufi of <i>rás-ul-mál</i> (=trading stock or the original prices of articles), the mustaufi of treasuries, the mustaufis of arrears, the mustaufi of <i>ámuál</i> [attached property of officers who died indebted to Government], and the mustaufi of <i>jaziya</i>. He should also sign the attestation copy of the fixed salaries of workmen.",
+      "plain_text": "The High Diwan should write ‘entrust to such and such a fund’ (tahvil-i-falan numáid) on the audit-reports that are brought [to him] for signature by the mustaufis, viz., the mustaufis of revenue [or of the amlas, variant], the mustaufi of rás-ul-mál (=trading stock or the original prices of articles), the mustaufi of treasuries, the mustaufis of arrears, the mustaufi of ámuál [attached property of officers who died indebted to Government], and the mustaufi of jaziya. He should also sign the attestation copy of the fixed salaries of workmen.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 63,
+          "end": 84,
+          "text": "tahvil-i-falan numáid"
+        },
+        {
+          "style": "italic",
+          "start": 154,
+          "end": 163,
+          "text": "mustaufis"
+        },
+        {
+          "style": "italic",
+          "start": 165,
+          "end": 169,
+          "text": "viz."
+        },
+        {
+          "style": "italic",
+          "start": 207,
+          "end": 212,
+          "text": "amlas"
+        },
+        {
+          "style": "italic",
+          "start": 240,
+          "end": 250,
+          "text": "rás-ul-mál"
+        },
+        {
+          "style": "italic",
+          "start": 374,
+          "end": 379,
+          "text": "ámuál"
+        },
+        {
+          "style": "italic",
+          "start": 465,
+          "end": 471,
+          "text": "jaziya"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0042-b0010",
+      "page_number": 42,
+      "reading_order": 10,
+      "type": "footnote",
+      "bbox": [
+        80,
+        839,
+        870,
+        865
+      ],
+      "tagged_text": "<sup>*</sup> <i>Badar-navisi</i>—writing off items of an accouut which are objectionable or excessive audit of an account. (<i>Wilson</i>, 43.)",
+      "plain_text": "* Badar-navisi—writing off items of an accouut which are objectionable or excessive audit of an account. (Wilson, 43.)",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "*"
+        },
+        {
+          "style": "italic",
+          "start": 2,
+          "end": 14,
+          "text": "Badar-navisi"
+        },
+        {
+          "style": "italic",
+          "start": 106,
+          "end": 112,
+          "text": "Wilson"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "*",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0042-b0011",
+      "page_number": 42,
+      "reading_order": 11,
+      "type": "footnote",
+      "bbox": [
+        80,
+        870,
+        870,
+        907
+      ],
+      "tagged_text": "<i>Mustaufi</i>—an examiner or auditor of accounts, the principal officer of the department in which the accounts of ex-collectors or farmers of the revenue were examined. (<i>Ibid</i>, 358.)",
+      "plain_text": "Mustaufi—an examiner or auditor of accounts, the principal officer of the department in which the accounts of ex-collectors or farmers of the revenue were examined. (Ibid, 358.)",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 0,
+          "end": 8,
+          "text": "Mustaufi"
+        },
+        {
+          "style": "italic",
+          "start": 166,
+          "end": 170,
+          "text": "Ibid"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage1-run-ir",
+    "source": "workspace/runs/mughal-administration/g38-canonical-v1",
+    "corrections_applied": 0
+  }
+}

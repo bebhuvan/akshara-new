@@ -154,3 +154,11 @@ def test_committed_scorecards_never_count_more_errors_than_items(card_path: Path
         for metric, v in row["metrics"].items():
             if metric != "character_error_rate" and v["out_of"]:
                 assert v["errors"] <= v["out_of"], (cls, metric, v)
+
+
+def test_line_end_hyphen_joins_and_split_italics_compare_equal():
+    printed = [{"type": "body", "text": "the <i>bar-ámad-</i>\n<i>navisán</i> and neces-\nsities"}]
+    joined = [{"type": "body", "text": "the <i>bar-ámad-navisán</i> and necessities"}]
+    res = score_page(printed, joined)
+    assert res["character_error_rate"][0] == 0
+    assert res["markup_error_rate"][0] == 0

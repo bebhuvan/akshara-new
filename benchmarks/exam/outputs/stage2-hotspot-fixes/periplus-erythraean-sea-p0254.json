@@ -1,0 +1,254 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0254-b0001",
+      "page_number": 254,
+      "reading_order": 1,
+      "type": "folio",
+      "bbox": [
+        510,
+        64,
+        550,
+        78
+      ],
+      "tagged_text": "244",
+      "plain_text": "244",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0254-b0002",
+      "page_number": 254,
+      "reading_order": 2,
+      "type": "blockquote",
+      "bbox": [
+        146,
+        88,
+        915,
+        161
+      ],
+      "tagged_text": "‘‘The maritime traffic, to which the ship type bears witness, is also attested by the large numbers of Roman coins which are found on the Coromandel Coast.’’ (E. J. Rapson, <i>Coins of the Andhra Dynasty</i>, lxxxii).",
+      "plain_text": "‘‘The maritime traffic, to which the ship type bears witness, is also attested by the large numbers of Roman coins which are found on the Coromandel Coast.’’ (E. J. Rapson, Coins of the Andhra Dynasty, lxxxii).",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 173,
+          "end": 200,
+          "text": "Coins of the Andhra Dynasty"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0254-b0003",
+      "page_number": 254,
+      "reading_order": 3,
+      "type": "heading",
+      "bbox": [
+        363,
+        180,
+        699,
+        196
+      ],
+      "tagged_text": "<sc>Early South Indian Coins</sc>",
+      "plain_text": "Early South Indian Coins",
+      "style_spans": [
+        {
+          "style": "small_caps",
+          "start": 0,
+          "end": 24,
+          "text": "Early South Indian Coins"
+        }
+      ],
+      "heading_level": 2,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0254-b0004",
+      "page_number": 254,
+      "reading_order": 4,
+      "type": "caption",
+      "bbox": [
+        243,
+        204,
+        814,
+        235
+      ],
+      "tagged_text": "(re-drawn and restored from Elliot, <i>Coins of Southern India</i>)\nPlate I, fig. 38 Plate II, fig. 45",
+      "plain_text": "(re-drawn and restored from Elliot, Coins of Southern India)\nPlate I, fig. 38 Plate II, fig. 45",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 36,
+          "end": 59,
+          "text": "Coins of Southern India"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0254-b0005",
+      "page_number": 254,
+      "reading_order": 5,
+      "type": "illustration",
+      "bbox": [
+        141,
+        269,
+        524,
+        497
+      ],
+      "tagged_text": "Kurumbar or Pallava coin showing a two-masted ship like the modern coasting vessel or d'honi.",
+      "plain_text": "Kurumbar or Pallava coin showing a two-masted ship like the modern coasting vessel or d'honi.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0254-b0006",
+      "page_number": 254,
+      "reading_order": 6,
+      "type": "illustration",
+      "bbox": [
+        541,
+        267,
+        918,
+        494
+      ],
+      "tagged_text": "Andhra coin showing a two-masted ship presenting details like those of the Gujarati ship at Boroboedor, and the Persian ship at Ajanta.",
+      "plain_text": "Andhra coin showing a two-masted ship presenting details like those of the Gujarati ship at Boroboedor, and the Persian ship at Ajanta.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0254-b0007",
+      "page_number": 254,
+      "reading_order": 7,
+      "type": "caption",
+      "bbox": [
+        142,
+        521,
+        495,
+        584
+      ],
+      "tagged_text": "Kurumbar or Pallava coin of the\nCoromandel coast; showing a two-\nmasted ship like the modern coasting\nvessel or <i>d'honi</i>.",
+      "plain_text": "Kurumbar or Pallava coin of the\nCoromandel coast; showing a two-\nmasted ship like the modern coasting\nvessel or d'honi.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 112,
+          "end": 118,
+          "text": "d'honi"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0254-b0008",
+      "page_number": 254,
+      "reading_order": 8,
+      "type": "caption",
+      "bbox": [
+        556,
+        522,
+        911,
+        584
+      ],
+      "tagged_text": "Andhra coin, showing a two-masted\nship presenting details like those of\nthe Gujarāti ship at Boroboedor, and\nthe Persian ship at Ajanta.",
+      "plain_text": "Andhra coin, showing a two-masted\nship presenting details like those of\nthe Gujarāti ship at Boroboedor, and\nthe Persian ship at Ajanta.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0254-b0009",
+      "page_number": 254,
+      "reading_order": 9,
+      "type": "body",
+      "bbox": [
+        140,
+        614,
+        910,
+        652
+      ],
+      "tagged_text": "The shipping of the Andhra and Pallava coins doubtless survives in the modern ‘‘masula boats’’ at Madras:",
+      "plain_text": "The shipping of the Andhra and Pallava coins doubtless survives in the modern ‘‘masula boats’’ at Madras:",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0254-b0010",
+      "page_number": 254,
+      "reading_order": 10,
+      "type": "blockquote",
+      "bbox": [
+        139,
+        652,
+        910,
+        901
+      ],
+      "tagged_text": "‘‘The harbor (of Madras) can never be a harbor of refuge, and all that the works will secure is immunity for landing and shipping operations from the tremendous surf which is so general along the whole of the Coromandel coast. . . . Passenger traffic from the shore to the vessels is carried on by jolly-boats from the pier, or masulah boats from the shore. These latter are relics of a bygone day, when Madras was an open roadstead and when landing through the surf by any form of jolly-boat was a matter extremely difficult, if not impossible. These masulah boats are flat-bottomed barges constructed of planks sewn together with rope of cocoanut fibre, caulked with oakum, and are able to withstand better than far more solidly built craft the shock of being landed on the sandy beach from the crest of a seething breaker.’’ (Furneaux, <i>India</i>, 254.)",
+      "plain_text": "‘‘The harbor (of Madras) can never be a harbor of refuge, and all that the works will secure is immunity for landing and shipping operations from the tremendous surf which is so general along the whole of the Coromandel coast. . . . Passenger traffic from the shore to the vessels is carried on by jolly-boats from the pier, or masulah boats from the shore. These latter are relics of a bygone day, when Madras was an open roadstead and when landing through the surf by any form of jolly-boat was a matter extremely difficult, if not impossible. These masulah boats are flat-bottomed barges constructed of planks sewn together with rope of cocoanut fibre, caulked with oakum, and are able to withstand better than far more solidly built craft the shock of being landed on the sandy beach from the crest of a seething breaker.’’ (Furneaux, India, 254.)",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 839,
+          "end": 844,
+          "text": "India"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage2-hotspot-fixes",
+    "source": "workspace/runs/periplus-erythraean-sea/g38-batch-v1",
+    "corrections_applied": 0
+  }
+}

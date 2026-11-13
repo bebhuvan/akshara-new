@@ -64,6 +64,17 @@ _NOT_TRANSCRIBED = frozenset({"illustration", "scanner_residue", "noise"})
 _MARKUP_STYLES = frozenset({"italic", "bold", "small_caps", "subscript"})
 
 
+_LINE_END_HYPHEN = re.compile(r"-[ \t]*\n[ \t]*")
+_LETTER_HYPHEN = re.compile(r"(?<=[^\W\d_])-(?=[^\W\d_])")
+
+
+def _hyphen_free(text: str) -> str:
+    """Hyphenation is not scored: a line-end hyphen and a hyphen between two letters compare equal to no
+    hyphen, so "neces-\nsities", "necessities", "bar-ámad-\nnavisán" and "bar-ámad-navisán" all match
+    their joined forms. Hyphens between digits (ranges such as 1905-06) are still compared."""
+    return _LETTER_HYPHEN.sub("", _LINE_END_HYPHEN.sub("", text))
+
+
 _SPACE_BEFORE_PUNCT = re.compile(r"\s+([;:!?])")
 _LEADER = re.compile(r"(?:\.\s?){3,}|…+")
 _WORD_EDGE_PUNCT = ".,;:!?()[]{}'\"‘’“”—–-|"
@@ -79,11 +90,33 @@ def _norm(text: str) -> str:
     return _LEADER.sub("…", _SPACE_BEFORE_PUNCT.sub(r"\1", collapsed))
 
 
-def _styled_words(style: str, text: str) -> list[tuple[str, str]]:
-    """Italics and the like are compared word by word, so a misread letter inside a long italic run
-    counts once as a reading error, not again as a markup error for the whole run."""
-    words = (w.strip(_WORD_EDGE_PUNCT) for w in text.split())
-    return [(style, w) for w in words if w]
+def _styled_words(tagged: str) -> list[tuple[str, str]]:
+    """(style, word) for every word printed wholly in a style, compared word by word so a misread letter
+    inside a long italic run counts once as a reading error, not again as a markup error for the run.
+
+    Styles are tracked per character so line-end hyphen joins and words split across two styled runs
+    ("<i>bar-ámad-</i>\n<i>navisán</i>") give the same words whether or not a stage joined them."""
+    _, plain, spans = parse_tagged_text(tagged)
+    styles: list[set[str]] = [set() for _ in plain]
+    for sp in spans:
+        if sp.style in _MARKUP_STYLES:
+            for k in range(sp.start, sp.end):
+                styles[k].add(sp.style)
+    dropped = {k for m in _LINE_END_HYPHEN.finditer(plain) for k in range(m.start(), m.end())}
+    chars = [(ch, st) for k, (ch, st) in enumerate(zip(plain, styles)) if k not in dropped]
+    out: list[tuple[str, str]] = []
+    word: list[tuple[str, set[str]]] = []
+    for ch, st in [*chars, (" ", set())]:
+        if not ch.isspace():
+            word.append((ch, st))
+            continue
+        core = [(c, t) for c, t in word if c not in _WORD_EDGE_PUNCT]
+        if core:
+            text = _hyphen_free(unicodedata.normalize("NFC", "".join(c for c, _ in word).strip(_WORD_EDGE_PUNCT)))
+            for style in set.intersection(*(t for _, t in core)):
+                out.append((style, text))
+        word = []
+    return out
 
 
 def _is_special(ch: str) -> bool:
@@ -99,7 +132,7 @@ def _plain_for_comparison(tagged: str) -> str:
     for s in spans:
         if s.style == "small_caps":
             chars[s.start : s.end] = plain[s.start : s.end].upper()
-    return "".join(chars)
+    return _hyphen_free("".join(chars))
 
 
 def _prepare(block: dict[str, Any]) -> dict[str, Any]:
@@ -111,7 +144,7 @@ def _prepare(block: dict[str, Any]) -> dict[str, Any]:
         "type": str(block.get("type") or "body"),
         "tagged": canonical,
         "plain": plain,
-        "spans": [sw for s in spans for sw in _styled_words(s.style, _norm(plain[s.start : s.end]))],
+        "spans": _styled_words(tagged),
         "note_label": (str(block["note_label"]).strip() if block.get("note_label") else None),
         "continues_from_prev": bool(block.get("continues_from_prev")),
         "continues_to_next": bool(block.get("continues_to_next")),
@@ -120,9 +153,15 @@ def _prepare(block: dict[str, Any]) -> dict[str, Any]:
 
 
 def candidate_blocks(output_doc: dict[str, Any], *, page_number: int, page_count: int) -> list[dict[str, Any]]:
-    """Turn a stored candidate output into normalized blocks with today's normalizer."""
+    """Turn a stored candidate output into normalized blocks with today's normalizer.
+
+    `wire` is a raw model page (re-normalized here, so normalizer regressions show up). `blocks` is a
+    page already processed by later pipeline stages, used to measure what those stages add.
+    """
+    if "blocks" in output_doc:
+        return list(output_doc["blocks"])
     if "wire" not in output_doc:
-        raise ValueError("Exam candidate output must hold the raw model `wire` page")
+        raise ValueError("Exam candidate output must hold a raw model `wire` page or processed `blocks`")
     _, blocks = normalize_wire_page(
         output_doc["wire"], page_number=page_number, page_count=page_count, source_page_sha256=""
     )

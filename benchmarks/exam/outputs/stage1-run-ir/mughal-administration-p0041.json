@@ -1,0 +1,430 @@
+{
+  "blocks": [
+    {
+      "block_id": "p0041-b0001",
+      "page_number": 41,
+      "reading_order": 1,
+      "type": "running_header",
+      "bbox": [
+        390,
+        127,
+        638,
+        148
+      ],
+      "tagged_text": "DIWAN-I-KHALSA.",
+      "plain_text": "DIWAN-I-KHALSA.",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0002",
+      "page_number": 41,
+      "reading_order": 2,
+      "type": "folio",
+      "bbox": [
+        866,
+        128,
+        903,
+        144
+      ],
+      "tagged_text": "31",
+      "plain_text": "31",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0003",
+      "page_number": 41,
+      "reading_order": 3,
+      "type": "body",
+      "bbox": [
+        174,
+        163,
+        850,
+        182
+      ],
+      "tagged_text": "On <i>farmáns</i> he wrote 'Enter in the book' (<i>sabat numáid</i>.)",
+      "plain_text": "On farmáns he wrote 'Enter in the book' (sabat numáid.)",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 3,
+          "end": 10,
+          "text": "farmáns"
+        },
+        {
+          "style": "italic",
+          "start": 41,
+          "end": 53,
+          "text": "sabat numáid"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": true,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0004",
+      "page_number": 41,
+      "reading_order": 4,
+      "type": "heading",
+      "bbox": [
+        256,
+        193,
+        762,
+        214
+      ],
+      "tagged_text": "§ 4. <i>Duties of the Diwan of Crown lands.</i>",
+      "plain_text": "§ 4. Duties of the Diwan of Crown lands.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 5,
+          "end": 40,
+          "text": "Duties of the Diwan of Crown lands."
+        }
+      ],
+      "heading_level": 3,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0005",
+      "page_number": 41,
+      "reading_order": 5,
+      "type": "body",
+      "bbox": [
+        117,
+        219,
+        901,
+        255
+      ],
+      "tagged_text": "So much for the High Diwan. The duties of the Diwan of Crownlands (<i>khálsa</i>) were the following [D. 87 <i>b</i>; Z. 30 <i>b</i>] :—",
+      "plain_text": "So much for the High Diwan. The duties of the Diwan of Crownlands (khálsa) were the following [D. 87 b; Z. 30 b] :—",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 67,
+          "end": 73,
+          "text": "khálsa"
+        },
+        {
+          "style": "italic",
+          "start": 101,
+          "end": 102,
+          "text": "b"
+        },
+        {
+          "style": "italic",
+          "start": 110,
+          "end": 111,
+          "text": "b"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0006",
+      "page_number": 41,
+      "reading_order": 6,
+      "type": "body",
+      "bbox": [
+        115,
+        258,
+        902,
+        388
+      ],
+      "tagged_text": "The posting of the subahdars, faujdars, amins, diwani officers, kroris,<sup>*</sup> and daroghas of the provinces,—of the amins, mushrifs and tahvildars of mahals,—of the fotahdars, clerks of issue (<i>bar-ámad-</i> <i>navisán</i>), daroghas, amins, mushrifs and khazanchis of [provincial] treasuries,—of the sazawals of papers,—the amins and kroris of arrears,—the collectors of the <i>mutáliba</i> (recovery of loans or advances made by Government) and [the dues from] the zamindars.",
+      "plain_text": "The posting of the subahdars, faujdars, amins, diwani officers, kroris,* and daroghas of the provinces,—of the amins, mushrifs and tahvildars of mahals,—of the fotahdars, clerks of issue (bar-ámad- navisán), daroghas, amins, mushrifs and khazanchis of [provincial] treasuries,—of the sazawals of papers,—the amins and kroris of arrears,—the collectors of the mutáliba (recovery of loans or advances made by Government) and [the dues from] the zamindars.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 71,
+          "end": 72,
+          "text": "*"
+        },
+        {
+          "style": "italic",
+          "start": 188,
+          "end": 197,
+          "text": "bar-ámad-"
+        },
+        {
+          "style": "italic",
+          "start": 198,
+          "end": 205,
+          "text": "navisán"
+        },
+        {
+          "style": "italic",
+          "start": 359,
+          "end": 367,
+          "text": "mutáliba"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0007",
+      "page_number": 41,
+      "reading_order": 7,
+      "type": "body",
+      "bbox": [
+        110,
+        393,
+        898,
+        428
+      ],
+      "tagged_text": "On parwanahs the High Diwan should write 'correct' (<i>sad</i>) and the Diwan of Khalsa should write 'seen' (<i>muláhiza shud</i>).",
+      "plain_text": "On parwanahs the High Diwan should write 'correct' (sad) and the Diwan of Khalsa should write 'seen' (muláhiza shud).",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 52,
+          "end": 55,
+          "text": "sad"
+        },
+        {
+          "style": "italic",
+          "start": 102,
+          "end": 115,
+          "text": "muláhiza shud"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0008",
+      "page_number": 41,
+      "reading_order": 8,
+      "type": "body",
+      "bbox": [
+        101,
+        432,
+        900,
+        777
+      ],
+      "tagged_text": "Among the duties of the Diwan of Khalsa were to answer the inquiries of the lower officials ('<i>amál</i>) ; to issue letters-patent (<i>sanad</i>) for services ; to issue orders (parwanahs) on the parganahs assigning the cash salary (<i>tankha</i>) of the Emperor's sons and grandsons, according to the <i>daul</i> prepared by the cash department [of the Treasury] ;—also parwanahs for the recovery of Government advances, for the payment of the fixed salaries of the servants (á<i>hal-i-khidmat</i>), the customary commission of the fotahdars, and the collection fee of the kroris ;—parwanahs on complaints,—for the attachment [of property or crops] for unpaid arrears,—for calling up money from the [subordinate] treasuries,— for cash assignment in payment of things ordered to be manufactured [for the State, <i>farmáish</i>] and whatever is ordered on the provinces and troops,—for investigating any matter reported in the news letters ;—to write letters by order (<i>hasb-ul-hukm</i>) on any subject as desired by the Emperor ;—to issue permits (<i>dasta</i>) addressed to the clerks (<i>mutasaddi</i>) of the treasuries about the fixed <i>tankha</i> which might be ordered to be paid out of the Public Treasury (<i>i.e.</i>, the Central Treasury ?),—permits addressed to the khazanchis about the <i>tankha</i> that may be ordered on [sub] treasuries and the troops,—passports for roads, passes for workmen.",
+      "plain_text": "Among the duties of the Diwan of Khalsa were to answer the inquiries of the lower officials ('amál) ; to issue letters-patent (sanad) for services ; to issue orders (parwanahs) on the parganahs assigning the cash salary (tankha) of the Emperor's sons and grandsons, according to the daul prepared by the cash department [of the Treasury] ;—also parwanahs for the recovery of Government advances, for the payment of the fixed salaries of the servants (áhal-i-khidmat), the customary commission of the fotahdars, and the collection fee of the kroris ;—parwanahs on complaints,—for the attachment [of property or crops] for unpaid arrears,—for calling up money from the [subordinate] treasuries,— for cash assignment in payment of things ordered to be manufactured [for the State, farmáish] and whatever is ordered on the provinces and troops,—for investigating any matter reported in the news letters ;—to write letters by order (hasb-ul-hukm) on any subject as desired by the Emperor ;—to issue permits (dasta) addressed to the clerks (mutasaddi) of the treasuries about the fixed tankha which might be ordered to be paid out of the Public Treasury (i.e., the Central Treasury ?),—permits addressed to the khazanchis about the tankha that may be ordered on [sub] treasuries and the troops,—passports for roads, passes for workmen.",
+      "style_spans": [
+        {
+          "style": "italic",
+          "start": 94,
+          "end": 98,
+          "text": "amál"
+        },
+        {
+          "style": "italic",
+          "start": 127,
+          "end": 132,
+          "text": "sanad"
+        },
+        {
+          "style": "italic",
+          "start": 221,
+          "end": 227,
+          "text": "tankha"
+        },
+        {
+          "style": "italic",
+          "start": 283,
+          "end": 287,
+          "text": "daul"
+        },
+        {
+          "style": "italic",
+          "start": 452,
+          "end": 465,
+          "text": "hal-i-khidmat"
+        },
+        {
+          "style": "italic",
+          "start": 778,
+          "end": 786,
+          "text": "farmáish"
+        },
+        {
+          "style": "italic",
+          "start": 928,
+          "end": 940,
+          "text": "hasb-ul-hukm"
+        },
+        {
+          "style": "italic",
+          "start": 1003,
+          "end": 1008,
+          "text": "dasta"
+        },
+        {
+          "style": "italic",
+          "start": 1035,
+          "end": 1044,
+          "text": "mutasaddi"
+        },
+        {
+          "style": "italic",
+          "start": 1080,
+          "end": 1086,
+          "text": "tankha"
+        },
+        {
+          "style": "italic",
+          "start": 1149,
+          "end": 1153,
+          "text": "i.e."
+        },
+        {
+          "style": "italic",
+          "start": 1226,
+          "end": 1232,
+          "text": "tankha"
+        }
+      ],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0009",
+      "page_number": 41,
+      "reading_order": 9,
+      "type": "footnote",
+      "bbox": [
+        103,
+        786,
+        891,
+        824
+      ],
+      "tagged_text": "<sup>*</sup>Krori—the collector of a revenue area yielding one kror of <i>dam i.e.</i>, 2½ lakhs of rupees. The office was instituted by Akbar, but the jurisdiction of a <i>krori</i> soon lost all relation to the above amount of revenue.",
+      "plain_text": "*Krori—the collector of a revenue area yielding one kror of dam i.e., 2½ lakhs of rupees. The office was instituted by Akbar, but the jurisdiction of a krori soon lost all relation to the above amount of revenue.",
+      "style_spans": [
+        {
+          "style": "superscript",
+          "start": 0,
+          "end": 1,
+          "text": "*"
+        },
+        {
+          "style": "italic",
+          "start": 60,
+          "end": 68,
+          "text": "dam i.e."
+        },
+        {
+          "style": "italic",
+          "start": 152,
+          "end": 157,
+          "text": "krori"
+        }
+      ],
+      "heading_level": null,
+      "note_label": "*",
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0010",
+      "page_number": 41,
+      "reading_order": 10,
+      "type": "footnote",
+      "bbox": [
+        101,
+        826,
+        888,
+        850
+      ],
+      "tagged_text": "Mushrif—an examiner (of accounts), i.e., auditor ; an officer of the treasury who authenticates accounts and documents. (Wilson, 358.)",
+      "plain_text": "Mushrif—an examiner (of accounts), i.e., auditor ; an officer of the treasury who authenticates accounts and documents. (Wilson, 358.)",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0011",
+      "page_number": 41,
+      "reading_order": 11,
+      "type": "footnote",
+      "bbox": [
+        99,
+        852,
+        887,
+        878
+      ],
+      "tagged_text": "Fotahdır—a cash-keeper, a money changer, an officer in public establishments for weighing money and bullion, and examining and valuing coins. (Wilson, 160.)",
+      "plain_text": "Fotahdır—a cash-keeper, a money changer, an officer in public establishments for weighing money and bullion, and examining and valuing coins. (Wilson, 160.)",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    },
+    {
+      "block_id": "p0041-b0012",
+      "page_number": 41,
+      "reading_order": 12,
+      "type": "footnote",
+      "bbox": [
+        99,
+        881,
+        887,
+        917
+      ],
+      "tagged_text": "Sazawal—a bailiff or agent appointed to compel payment or attendance ; an officer specially appointed to take charge of and collect the revenue of an estate from the management of which the owner or farmer has been removed. (Wilson, 473.)",
+      "plain_text": "Sazawal—a bailiff or agent appointed to compel payment or attendance ; an officer specially appointed to take charge of and collect the revenue of an estate from the management of which the owner or farmer has been removed. (Wilson, 473.)",
+      "style_spans": [],
+      "heading_level": null,
+      "note_label": null,
+      "continues_from_prev": false,
+      "continues_to_next": false,
+      "table_role": null,
+      "cells": null
+    }
+  ],
+  "provenance": {
+    "stage": "stage1-run-ir",
+    "source": "workspace/runs/mughal-administration/g38-canonical-v1",
+    "corrections_applied": 0
+  }
+}
