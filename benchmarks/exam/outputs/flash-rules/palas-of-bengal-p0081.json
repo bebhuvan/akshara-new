@@ -1,0 +1,241 @@
+{
+  "wire": {
+    "printed_folio": "111",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          390,
+          71,
+          638,
+          87
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          896,
+          77,
+          925,
+          91
+        ],
+        "text": "111"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          164,
+          96,
+          924,
+          131
+        ],
+        "text": "[L01] 2. -<i>nalinī-suhaṁsaḥ</i> || <i>Guhy-āvalī-vivṛtiḥ</i> || <i>Vivṛtiḥ paṇḍita-sthavira-Śrī-Ghanade-</i>\n[L02] <i>vasya</i> ||"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          162,
+          137,
+          923,
+          170
+        ],
+        "text": "[L01] 3. <i>Govindapāladevānāṁ saṁ 37 Śrāmaṇa dine</i> 11 <i>likhitam-idaṁ pustakaṁ kā</i>\n[L02] <i>Śrī-Gayākareṇ-eti</i> ||"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          178,
+          922,
+          214
+        ],
+        "text": "[L01] (5) Colophone of a MS. of the <i>Pañcākāra</i> in the collection of the University of\n[L02] Cambridge :—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          159,
+          217,
+          923,
+          259
+        ],
+        "text": "[L01] 1. <i>Hemante Ratnasambhavaḥ</i> । <i>Vasante Amitābhaḥ</i> । <i>Grīṣme Amogha-siddhiḥ</i> ।\n[L02] <i>Śiśire Vajrasattvaḥ</i> । <i>Dharmma-dhātu Vajrasatvaḥ dvāre Vajrasa-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          161,
+          256,
+          923,
+          296
+        ],
+        "text": "[L01] 2. -<i>tvaḥ</i> । <i>Sarvva-trailokyam-ekākāra-vajrasatvaḥ praśasyate</i> । <i>pañcākār-ātmakaṁ</i>\n[L02] <i>sarvvaṁ trailokyaṁ sacarācaraṁ</i> । <i>yady-api rājyaṁ nirvviha-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          161,
+          294,
+          923,
+          332
+        ],
+        "text": "[L01] 3. -<i>lpamayaṁ dṛśyate</i> । <i>Jagat pañcaskandha-svabhāvena pañca-Vuddhāḥ pra-</i>\n[L02] <i>kīrttitāḥ</i> । <i>Pañcāvaraṇa-nirmmuktā Vuddhāḥ syuḥ pañca-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          159,
+          332,
+          923,
+          370
+        ],
+        "text": "[L01] 4. <i>Kaulikāḥ</i> । <i>Kāni pañc-āvaraṇāni jñeyāni kleśas-tathā janma-karmma-saṁjñ-</i>\n[L02] <i>ānam-ajñānañ-ca tath-aiva-ca</i> । <i>pañcāvaraṇāni</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          159,
+          370,
+          921,
+          411
+        ],
+        "text": "[L01] 5. <i>c-aitāni kathitāni tathāgataiḥ</i> । <i>Evaṁ vimṛsyamāṇo bhāvayet satataṁ prāp-</i>\n[L02] <i>ṇotyagrajāṁ vodhim</i> । <i>Samyak-sambuddha-bhāṣitaḥ pañcākā-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          158,
+          409,
+          921,
+          447
+        ],
+        "text": "[L01] 6. -<i>raḥ samāptaḥ</i> .। <i>Parameśvar-ety-ādi rājāvalī pūrvvavat</i> <i>Śrīmad-Govinda-pāla-</i>\n[L02] <i>devānāṁ vinaṣṭa-rājye aṣṭa-triṁśat-saṁvatsare s</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          159,
+          448,
+          921,
+          483
+        ],
+        "text": "[L01] 7. <i>bhilikhyamāne Jyaiṣṭha-Kṛṣṇ-āṣṭmyāṁ tithau Yatra saṁ 38 Jyaiṣṭhadine 8</i>\n[L02] <i>likhitam-idaṁ pustakaṁ Kā Śrī-Gayākareṇ-eti</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          492,
+          920,
+          529
+        ],
+        "text": "[L01] (6) Colophone of a MS. of the <i>Yoga-ratna-mālā</i> by Kāhṇa or Kṛṣṇācārya in the\n[L02] collection of the University of Cambridge<sup>1</sup>:—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          158,
+          535,
+          920,
+          574
+        ],
+        "text": "[L01] 1. -<i>de</i> । <i>Mahāsūkṣma-savāg-gocaratvāt</i> । <i>Vajrastathāgatāḥ</i> । <i>Teṣāṁ maṇḍaṁ sāraṁ.</i> ।\n[L02] <i>Nabho-ghanam-anābhāṣatvāt</i> । <i>Virajaskaṁ kleśakṣayāt Mokṣadaṁ</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          158,
+          574,
+          919,
+          614
+        ],
+        "text": "[L01] 2. <i>Saṁsārātikrāntavāt</i> । <i>Pitā te tvam-as-īti</i> । <i>Tath-aiva praty-ātma-vedytvāt</i> ।\n[L02] <i>Vajrapadmayor-adhiṣṭhānaṁ yen-ādhiṣṭhyate</i> । <i>Yogaratnasya mālā</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          156,
+          613,
+          918,
+          650
+        ],
+        "text": "[L01] 3. -<i>yāṁ kṛtvā Hevajra-pañjikām</i> । <i>yat-puṇyam-ācitaṁ tena nikleśaḥ syād-akhilo</i>\n[L02] <i>janaḥ</i> ॥ <i>Śrī-Hevajrapañjikā Yogaratnamālā sa-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          156,
+          650,
+          918,
+          687
+        ],
+        "text": "[L01] 4. -<i>māptā</i> ॥ <i>Kṛtir-iyaṁ Paṇḍit-ācārya Śrī-Kahṇa-pādānām-iti</i> .। <i>Parameśvar-</i>\n[L02] <i>ety-ādi rājāvalī pūrvvavat</i> । <i>Śrīma-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          152,
+          688,
+          919,
+          725
+        ],
+        "text": "[L01] 5. -<i>dgovindapāladevānāṁ saṁ 39 bhādradine 14 likhitam-idaṁ pustakaṁ kā</i>\n[L02] <i>Śrī Gayākareṇa</i> ||"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          80,
+          735,
+          917,
+          891
+        ],
+        "text": "[L01] (7) A MS. of the <i>Aṣṭasāhasrikā Prajñāpāramitā</i> examined by Mahāmahopādhyāya\n[L02] Hara Prasāda Śāstri in 1893. “The work is on palm-leaves pressed between two\n[L03] wooden boards, with sticks inserted through holes in place of strings. One of the\n[L04] boards is besmeared with sandal paste, which has accumulated there for ages. The\n[L05] MS. was evidently an object of worship, and as Prajñāpāramitā is also called Rakshā-\n[L06] Bhagavatī, it appears to have been regarded as a charm for protection against evils.\n[L07] The MS. was copied in the 38th year of Govindapāla, who is styled Gaureśvara, i.e.\n[L08] the year 1198 A.D.<sup>2</sup>"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          168,
+          903,
+          829,
+          919
+        ],
+        "text": "<sup>1</sup> Bendall's Catalogue of Buddhist Sanskrit MSS. in the University Library, Cambridge, p 190.",
+        "note_label": "1"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          168,
+          917,
+          388,
+          934
+        ],
+        "text": "<sup>2</sup> J.A.S.B., 1893, Pt. I, p. 253.",
+        "note_label": "2"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10110,
+    "cached_input_tokens": 0,
+    "output_tokens": 2584,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0172725,
+    "latency_ms": 22646,
+    "timestamp": "2026-11-13T11:55:58.578916+00:00",
+    "response_hash": "4c1c54109ddf0cb0feed3bccafdc68dd6d6ce155e76d2ef18ec55bc351a43a30",
+    "variant": "flash-rules"
+  }
+}

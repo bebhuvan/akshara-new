@@ -37,9 +37,9 @@
       "pages_in_exam": 26,
       "metrics": {
         "character_error_rate": {
-          "errors": 353,
-          "out_of": 32259,
-          "rate": 0.010943
+          "errors": 367,
+          "out_of": 32273,
+          "rate": 0.011372
         },
         "special_character_error_rate": {
           "errors": 88,
@@ -47,9 +47,9 @@
           "rate": 0.050633
         },
         "markup_error_rate": {
-          "errors": 160,
-          "out_of": 972,
-          "rate": 0.164609
+          "errors": 165,
+          "out_of": 977,
+          "rate": 0.168884
         },
         "footnote_link_error_rate": {
           "errors": 0,
@@ -63,8 +63,8 @@
         },
         "block_type_error_rate": {
           "errors": 16,
-          "out_of": 220,
-          "rate": 0.072727
+          "out_of": 234,
+          "rate": 0.068376
         },
         "table_cell_error_rate": {
           "errors": 4,
@@ -778,9 +778,9 @@
         "pages_in_exam": 13,
         "metrics": {
           "character_error_rate": {
-            "errors": 130,
-            "out_of": 17984,
-            "rate": 0.007229
+            "errors": 144,
+            "out_of": 17998,
+            "rate": 0.008001
           },
           "special_character_error_rate": {
             "errors": 36,
@@ -788,9 +788,9 @@
             "rate": 0.050279
           },
           "markup_error_rate": {
-            "errors": 35,
-            "out_of": 376,
-            "rate": 0.093085
+            "errors": 40,
+            "out_of": 381,
+            "rate": 0.104987
           },
           "footnote_link_error_rate": {
             "errors": 0,
@@ -804,8 +804,8 @@
           },
           "block_type_error_rate": {
             "errors": 2,
-            "out_of": 126,
-            "rate": 0.015873
+            "out_of": 140,
+            "rate": 0.014286
           },
           "table_cell_error_rate": {
             "errors": 4,
@@ -1384,16 +1384,16 @@
     },
     "palas-of-bengal-p0079": {
       "character_error_rate": [
-        36,
-        2696
+        50,
+        2710
       ],
       "special_character_error_rate": [
         10,
         185
       ],
       "markup_error_rate": [
-        4,
-        119
+        9,
+        124
       ],
       "footnote_link_error_rate": [
         0,
@@ -1405,7 +1405,7 @@
       ],
       "block_type_error_rate": [
         0,
-        14
+        28
       ],
       "table_cell_error_rate": [
         0,

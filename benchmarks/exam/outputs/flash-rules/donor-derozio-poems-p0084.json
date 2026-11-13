@@ -1,0 +1,111 @@
+{
+  "wire": {
+    "printed_folio": "11",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          308,
+          87,
+          584,
+          107
+        ],
+        "text": "THERMOPYLÆ",
+        "heading_level": 1
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          136,
+          127,
+          706,
+          237
+        ],
+        "text": "[L01] <b>I</b><sc>s</sc> there none to say, ‘’Twas well’ ?\n[L02] Shall not Fame their story tell,\n[L03] Why they fought, and why they fell ?\n[L04] ’Twas to be free!"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          255,
+          762,
+          399
+        ],
+        "text": "[L01] O! who would live a crouching slave,\n[L02] While yet this earth can give a grave ?\n[L03] Who would not rather death than shame,\n[L04] While thinking on thine awful name,\n[L05] Thermopylæ ?"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          130,
+          414,
+          712,
+          526
+        ],
+        "text": "[L01] Small their number, high their pride,\n[L02] Great they lived, and nobly died,\n[L03] Friends and brothers, side by side,\n[L04] Within that pass :"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          541,
+          761,
+          684
+        ],
+        "text": "[L01] His barbarous hordes, and countless hosts\n[L02] The Persian brought from distant coasts ;\n[L03] Like hunted deer those hosts were slain ;\n[L04] Before thine arm their might was vain,\n[L05] Leonidas !"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          132,
+          698,
+          728,
+          807
+        ],
+        "text": "[L01] Curse on him who did betray\n[L02] Sparta’s sons, and showed the way\n[L03] Where every hope of victory lay\n[L04] To Persia’s bands !"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          134,
+          826,
+          612,
+          879
+        ],
+        "text": "[L01] But Sparta’s sons, a hero each,\n[L02] Did, on that day, a lesson teach",
+        "continues_to_next": true
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          414,
+          902,
+          444,
+          920
+        ],
+        "text": "11"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10127,
+    "cached_input_tokens": 0,
+    "output_tokens": 762,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01045275,
+    "latency_ms": 8405,
+    "timestamp": "2026-11-13T11:56:19.570727+00:00",
+    "response_hash": "a04c9d125e41a40bfe4e5e825e2256b5b834b5a993cf73aa8ebcafcf694017e3",
+    "variant": "flash-rules"
+  }
+}

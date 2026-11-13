@@ -1,0 +1,954 @@
+{
+  "wire": {
+    "printed_folio": "126",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          131,
+          52,
+          175,
+          68
+        ],
+        "text": "126"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          287,
+          51,
+          756,
+          65
+        ],
+        "text": "FROM AKBAR TO AURANGZEB"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          857,
+          53,
+          915,
+          63
+        ],
+        "text": "<sc>chap.</sc>"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          86,
+          913,
+          143
+        ],
+        "text": "Description. | No. of\nPieces. | Value. | Average\nPrice per\nPiece.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Description.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "No. of\nPieces.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Value.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Average\nPrice per\nPiece.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          158,
+          913,
+          187
+        ],
+        "text": "<sc>Calicoes</sc>— | | Ma. | Ma.",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "<sc>Calicoes</sc>—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Ma.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Ma.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          172,
+          913,
+          191
+        ],
+        "text": "(<i>a</i>) <i>Baftas</i>— | | | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "(<i>a</i>) <i>Baftas</i>—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          187,
+          913,
+          207
+        ],
+        "text": "1. “Gingames” | 40 | 276 | 6·9",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1. “Gingames”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "40",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "276",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6·9",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          202,
+          913,
+          219
+        ],
+        "text": "2. Broad | 8 | 120 | 15·0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "2. Broad",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "120",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "15·0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          217,
+          913,
+          234
+        ],
+        "text": "” | 5302 | 33,195 | 6·3",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5302",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "33,195",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6·3",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          232,
+          913,
+          250
+        ],
+        "text": "” | 1000 | 6,777 | 6·8",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1000",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6,777",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6·8",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          248,
+          913,
+          267
+        ],
+        "text": "Extra-broad (?) | 1 | 24 | 24·0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Extra-broad (?)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "24",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "24·0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          264,
+          913,
+          281
+        ],
+        "text": "3. Narrow | 980 | 3,680 | 3·8",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "3. Narrow",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "980",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,680",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3·8",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          279,
+          913,
+          296
+        ],
+        "text": "” | 20 | 55 | 2·7",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "55",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2·7",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          292,
+          913,
+          313
+        ],
+        "text": "” | 1997 | 9,950 | 5·0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1997",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9,950",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5·0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          307,
+          913,
+          327
+        ],
+        "text": "4. For table napkins | 80 | 218 | 2·7",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "4. For table napkins",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "80",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "218",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2·7",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          322,
+          913,
+          342
+        ],
+        "text": "5. “Watchetts” (<i>i.e.</i> blue) | 20 | 160 | 8·0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "5. “Watchetts” (<i>i.e.</i> blue)",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "160",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8·0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          337,
+          913,
+          355
+        ],
+        "text": "Coloured | ? | 3,584 | ?",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Coloured",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "?",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3,584",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "?",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          353,
+          913,
+          370
+        ],
+        "text": "“Watchetts” | 200 | 635 | 3·3",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "“Watchetts”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "200",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "635",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3·3",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          368,
+          913,
+          386
+        ],
+        "text": "(<i>b</i>) <i>Dutties</i>— | | | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "(<i>b</i>) <i>Dutties</i>—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          382,
+          913,
+          400
+        ],
+        "text": "1. Not described | 290 | 1,066 | 3·7",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1. Not described",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "290",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,066",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3·7",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          396,
+          913,
+          416
+        ],
+        "text": "” | 480 | 2,190 | 4·6",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "480",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2,190",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4·6",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          412,
+          913,
+          430
+        ],
+        "text": "2. Dholka | 400 | 1,291 | 3·2",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "2. Dholka",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "400",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,291",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3·2",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          428,
+          913,
+          447
+        ],
+        "text": "(<i>c</i>) <i>Semianoes</i>— | 2330 | 14,075 | 6·0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "(<i>c</i>) <i>Semianoes</i>—",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2330",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "14,075",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6·0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          458,
+          913,
+          488
+        ],
+        "text": "<sc>Fancy Goods and Doubtful\nDescriptions</sc> <sup>*</sup> | | | ",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "<sc>Fancy Goods and Doubtful\nDescriptions</sc> <sup>*</sup>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          486,
+          913,
+          506
+        ],
+        "text": "Sundry stuffs | 200 | (?) 187 | (?) 0·9",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Sundry stuffs",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "200",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "(?) 187",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "(?) 0·9",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          501,
+          913,
+          520
+        ],
+        "text": "“Reeses” | 275 | 1,150 | 4·2",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "“Reeses”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "275",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,150",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4·2",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          517,
+          913,
+          534
+        ],
+        "text": "“Sahum” | 50 | 431 | 8·6",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "“Sahum”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "50",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "431",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8·6",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          531,
+          913,
+          550
+        ],
+        "text": "“Necanies” | 420 | 1,320 | 3·1",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "“Necanies”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "420",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1,320",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3·1",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          133,
+          546,
+          913,
+          574
+        ],
+        "text": "“Eramies” | ? | 177 | ?",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "“Eramies”",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "?",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "177",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "?",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          136,
+          589,
+          920,
+          634
+        ],
+        "text": "<sup>*</sup> Some <i>reeses</i> had a pattern of the type known in England as dimity.\n<i>Necanies</i> were striped calico. <i>Eramies</i> may have been cloth of the type\nworn by pilgrims to Mecca (<i>Ihram</i>). I have found no description of <i>sahum</i>.",
+        "note_label": "*",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          137,
+          654,
+          922,
+          755
+        ],
+        "text": "[L01] writers when they speak of buying “fine” goods for England.\n[L02] They do not mean the finer qualities of Indian cloth, the\n[L03] muslins and other thin goods suited for tropical wear, but\n[L04] worthless as household linen; they mean merely the best pieces\n[L05] of calico suited for the purposes for which they were buying.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          137,
+          757,
+          924,
+          884
+        ],
+        "text": "[L01] The demand for calico increased with remarkable rapidity.\n[L02] The shipment of 1619 totalled about 14,000 pieces (each\n[L03] ordinary piece being from 12 to 15 yards in length): the goods\n[L04] ordered in 1625 exceeded 200,000 pieces; in 1628 the actual\n[L05] consignment consisted of nearly 1000 bales, which would\n[L06] represent 150,000 pieces or more; while in 1630, when the",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10123,
+    "cached_input_tokens": 0,
+    "output_tokens": 6312,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.03126225,
+    "latency_ms": 36790,
+    "timestamp": "2026-11-13T11:59:26.910120+00:00",
+    "response_hash": "3da1551733f84f125e012ff3454eae15382c856b6da86328d6fe2a1235878490",
+    "variant": "flash-rules"
+  }
+}

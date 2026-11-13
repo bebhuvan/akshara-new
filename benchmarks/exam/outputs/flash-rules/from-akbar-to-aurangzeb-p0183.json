@@ -1,0 +1,1524 @@
+{
+  "wire": {
+    "printed_folio": "161",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "noise",
+        "bbox": [
+          88,
+          59,
+          103,
+          69
+        ],
+        "text": "v"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          206,
+          56,
+          723,
+          73
+        ],
+        "text": "THE COURSE OF INDIAN MARKETS"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          789,
+          58,
+          831,
+          74
+        ],
+        "text": "161"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          170,
+          92,
+          749,
+          106
+        ],
+        "text": "<sc>Prices of Sarkhej Indigo at Ahmadabad</sc>, 1609-63",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          88,
+          114,
+          832,
+          180
+        ],
+        "text": "[L01] <sc>Note.</sc>—The price is given in rupees (and decimals) for a Gujarat maund of 33 lb.\n[L02] In 1635-36 this maund was raised, and from 1636 the quotations given in the\n[L03] authorities have been reduced by 10 per cent (the new maund standing to the\n[L04] old as 20 to 18), so as to facilitate comparison for the period.\n[L05] In the references, L.R. stands for <i>Letters Received</i>, E.F. for <i>English Factories</i>,\n[L06] D.R. for <i>Dagh Register</i>, F.R. for <i>Factory Records</i>, O.C. for <i>Original Correspondence</i>."
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          192,
+          829,
+          238
+        ],
+        "text": "Year. | Price, Rs. and Decimals. | Description. | Reference.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Year.",
+            "rowspan": 1
+          },
+          {
+            "text": "Price,\nRs. and\nDecimals.",
+            "rowspan": 1
+          },
+          {
+            "text": "Description.",
+            "rowspan": 1
+          },
+          {
+            "text": "Reference.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          246,
+          829,
+          260
+        ],
+        "text": "Standard . . | 18·00 | Quoted | L.R. i. 306, and <i>passim</i>.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Standard . .",
+            "rowspan": 1
+          },
+          {
+            "text": "18·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Quoted",
+            "rowspan": 1
+          },
+          {
+            "text": "L.R. i. 306, and <i>passim</i>.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          256,
+          829,
+          270
+        ],
+        "text": "1609 . . | 10·00–12·00 | ” | L.R. i. 28.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1609 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "10·00–12·00",
+            "rowspan": 1
+          },
+          {
+            "text": "”",
+            "rowspan": 1
+          },
+          {
+            "text": "L.R. i. 28.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          273,
+          829,
+          287
+        ],
+        "text": "1612 . . | 14·00 | ” | Jourdain, 217.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1612 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "14·00",
+            "rowspan": 1
+          },
+          {
+            "text": "”",
+            "rowspan": 1
+          },
+          {
+            "text": "Jourdain, 217.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          282,
+          829,
+          296
+        ],
+        "text": "1613 . . | 14·00 | ” | L.R. i. 306.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1613 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "14·00",
+            "rowspan": 1
+          },
+          {
+            "text": "”",
+            "rowspan": 1
+          },
+          {
+            "text": "L.R. i. 306.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          293,
+          829,
+          307
+        ],
+        "text": "1614 . . | 10·00–12·00 | | L.R. ii. 214, 238.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1614 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "10·00–12·00",
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "rowspan": 1
+          },
+          {
+            "text": "L.R. ii. 214, 238.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          302,
+          829,
+          319
+        ],
+        "text": "” . . | 12·00–13·00 | Paid | ” ” 248.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” . .",
+            "rowspan": 1
+          },
+          {
+            "text": "12·00–13·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 248.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          320,
+          829,
+          335
+        ],
+        "text": "1617 . . | 12·00–15·00 | Quoted | Terpstra's Surat, App. IV.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1617 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "12·00–15·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Quoted",
+            "rowspan": 1
+          },
+          {
+            "text": "Terpstra's Surat, App. IV.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          330,
+          829,
+          344
+        ],
+        "text": "1618 . . | 15·00–18·00 | | ” App. VII.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1618 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "15·00–18·00",
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "rowspan": 1
+          },
+          {
+            "text": "” App. VII.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          338,
+          829,
+          356
+        ],
+        "text": "1619 . . | 15·00 | Paid | E.F. i. 62.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1619 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "15·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. i. 62.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          356,
+          829,
+          370
+        ],
+        "text": "1621 . . | 10·00 | Estimate | F.R. Surat, i. 16.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1621 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "10·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Estimate",
+            "rowspan": 1
+          },
+          {
+            "text": "F.R. Surat, i. 16.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          365,
+          829,
+          379
+        ],
+        "text": "” . . | 9·25–9·50 | Paid by Dutch | E.F. i. 348.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” . .",
+            "rowspan": 1
+          },
+          {
+            "text": "9·25–9·50",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid by Dutch",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. i. 348.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          374,
+          829,
+          391
+        ],
+        "text": "| 9·25 | Paid by English | ” 353.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "",
+            "rowspan": 1
+          },
+          {
+            "text": "9·25",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid by English",
+            "rowspan": 1
+          },
+          {
+            "text": "” 353.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          386,
+          829,
+          401
+        ],
+        "text": "1622 (Jan.) | 7·00 | Estimate | E.F. ii. 19.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1622 (Jan.)",
+            "rowspan": 1
+          },
+          {
+            "text": "7·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Estimate",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. ii. 19.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          396,
+          829,
+          411
+        ],
+        "text": "” (Aug.–Dec.) | 8·00–9·00 | Asked | ” ” 109, 158, 162.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” (Aug.–Dec.)",
+            "rowspan": 1
+          },
+          {
+            "text": "8·00–9·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Asked",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 109, 158, 162.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          408,
+          829,
+          423
+        ],
+        "text": "1623 (Apr.) | 7·50–8·00 | Quoted | ” ” 219.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1623 (Apr.)",
+            "rowspan": 1
+          },
+          {
+            "text": "7·50–8·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Quoted",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 219.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          418,
+          829,
+          432
+        ],
+        "text": "” (Nov.) | 8·50–8·75 | ” | ” ” 328.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” (Nov.)",
+            "rowspan": 1
+          },
+          {
+            "text": "8·50–8·75",
+            "rowspan": 1
+          },
+          {
+            "text": "”",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 328.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          429,
+          829,
+          442
+        ],
+        "text": "” ” | 12·00 | Asked | ” ” 328.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” ”",
+            "rowspan": 1
+          },
+          {
+            "text": "12·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Asked",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 328.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          438,
+          492,
+          455
+        ],
+        "text": "” (Dec.) | 10·25 | Paid | ” ” 331.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” (Dec.)",
+            "rowspan": 1
+          },
+          {
+            "text": "10·25",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 331.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          455,
+          829,
+          470
+        ],
+        "text": "1625 . . | 12·00 | Quoted | E.F. iii. 63.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1625 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "12·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Quoted",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. iii. 63.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          467,
+          829,
+          480
+        ],
+        "text": "” . . | 11·00 | Estimate | F.R. Surat, i. 100.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” . .",
+            "rowspan": 1
+          },
+          {
+            "text": "11·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Estimate",
+            "rowspan": 1
+          },
+          {
+            "text": "F.R. Surat, i. 100.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          482,
+          829,
+          497
+        ],
+        "text": "1628 (Jan.) . | 14·00–15·00 | Asked | E.F. iii. 230.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1628 (Jan.) .",
+            "rowspan": 1
+          },
+          {
+            "text": "14·00–15·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Asked",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. iii. 230.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          492,
+          829,
+          507
+        ],
+        "text": "” (Mar.) . | 12·75–14·25 | Asked | ” ” 275.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” (Mar.) .",
+            "rowspan": 1
+          },
+          {
+            "text": "12·75–14·25",
+            "rowspan": 1
+          },
+          {
+            "text": "Asked",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 275.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          509,
+          829,
+          523
+        ],
+        "text": "1630 . . | 16·00 | Quoted | F.R. Surat, 84 (ii.), 52.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1630 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "16·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Quoted",
+            "rowspan": 1
+          },
+          {
+            "text": "F.R. Surat, 84 (ii.), 52.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          526,
+          829,
+          540
+        ],
+        "text": "1632 . . | 19·00–22·00 | ” | E.F. iv. 215.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1632 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "19·00–22·00",
+            "rowspan": 1
+          },
+          {
+            "text": "”",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. iv. 215.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          534,
+          829,
+          549
+        ],
+        "text": "1633 (Jan.) | 23·00–25·00 | ” | ” ” 255.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1633 (Jan.)",
+            "rowspan": 1
+          },
+          {
+            "text": "23·00–25·00",
+            "rowspan": 1
+          },
+          {
+            "text": "”",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 255.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          545,
+          829,
+          560
+        ],
+        "text": "” (Nov.) | 16·00–18·00 | Agreed with Dutch | ” ” 328.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” (Nov.)",
+            "rowspan": 1
+          },
+          {
+            "text": "16·00–18·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Agreed with Dutch",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 328.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          555,
+          829,
+          569
+        ],
+        "text": "1634 . . | 27·00 | Monopoly price | E.F. v. 70.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1634 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "27·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Monopoly price",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. v. 70.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          566,
+          829,
+          580
+        ],
+        "text": "1635 . . | 27·00 (?) | Paid | ” ” 142.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1635 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "27·00 (?)",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 142.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          576,
+          829,
+          591
+        ],
+        "text": "1636 . . | 25·20 | Estimate | ” ” 292.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1636 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "25·20",
+            "rowspan": 1
+          },
+          {
+            "text": "Estimate",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 292.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          593,
+          829,
+          608
+        ],
+        "text": "1638 . . | Under 18·00 (?) | Quoted | E.F. vi. 92.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1638 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "Under 18·00 (?)",
+            "rowspan": 1
+          },
+          {
+            "text": "Quoted",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. vi. 92.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          604,
+          829,
+          619
+        ],
+        "text": "1639 (Jan.) | 26·90 | Paid, average | O.C. 1656.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1639 (Jan.)",
+            "rowspan": 1
+          },
+          {
+            "text": "26·90",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid, average",
+            "rowspan": 1
+          },
+          {
+            "text": "O.C. 1656.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          614,
+          829,
+          629
+        ],
+        "text": "” (Dec.) | 17·30 | ” ” | O.C. 1725.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” (Dec.)",
+            "rowspan": 1
+          },
+          {
+            "text": "17·30",
+            "rowspan": 1
+          },
+          {
+            "text": "” ”",
+            "rowspan": 1
+          },
+          {
+            "text": "O.C. 1725.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          624,
+          829,
+          638
+        ],
+        "text": "1640 (Jan.) | 20·00 | Quoted | E.F. vi. 232.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1640 (Jan.)",
+            "rowspan": 1
+          },
+          {
+            "text": "20·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Quoted",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. vi. 232.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          633,
+          829,
+          649
+        ],
+        "text": "” (Dec.) | 16·70 | Paid, average | O.C. 1764.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” (Dec.)",
+            "rowspan": 1
+          },
+          {
+            "text": "16·70",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid, average",
+            "rowspan": 1
+          },
+          {
+            "text": "O.C. 1764.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          645,
+          829,
+          660
+        ],
+        "text": "” ” | 12·60–14·40 | Anticipated | E.F. vi. 273.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” ”",
+            "rowspan": 1
+          },
+          {
+            "text": "12·60–14·40",
+            "rowspan": 1
+          },
+          {
+            "text": "Anticipated",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. vi. 273.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          655,
+          829,
+          669
+        ],
+        "text": "1641 . . | 13·50–14·40 | Asked | D.R. 3. 11. 42.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1641 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "13·50–14·40",
+            "rowspan": 1
+          },
+          {
+            "text": "Asked",
+            "rowspan": 1
+          },
+          {
+            "text": "D.R. 3. 11. 42.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          665,
+          829,
+          680
+        ],
+        "text": "1642 (late) | 14·62–14·85 | Paid | D.R. 27. 4. 43.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1642 (late)",
+            "rowspan": 1
+          },
+          {
+            "text": "14·62–14·85",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid",
+            "rowspan": 1
+          },
+          {
+            "text": "D.R. 27. 4. 43.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          682,
+          829,
+          696
+        ],
+        "text": "1644 . . | 17·00 | Paid | E.F. vii. 164.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1644 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "17·00",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. vii. 164.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          692,
+          829,
+          706
+        ],
+        "text": "1645 . . | 20·70–22·50 (?) | Asked | ” ” 254.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1645 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "20·70–22·50 (?)",
+            "rowspan": 1
+          },
+          {
+            "text": "Asked",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 254.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          702,
+          829,
+          718
+        ],
+        "text": "1646 . . | 20·25–21·60 | Asked | E.F. viii. 31.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1646 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "20·25–21·60",
+            "rowspan": 1
+          },
+          {
+            "text": "Asked",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. viii. 31.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          713,
+          829,
+          728
+        ],
+        "text": "1647 . . | 17·10–20·25 | Paid | ” ” 77.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1647 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "17·10–20·25",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 77.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          723,
+          829,
+          738
+        ],
+        "text": "1648 (Jan.) | 17·10–17·55 | Estimate } Experi- | { ” ” 189.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1648 (Jan.)",
+            "rowspan": 1
+          },
+          {
+            "text": "17·10–17·55",
+            "rowspan": 1
+          },
+          {
+            "text": "Estimate } Experi-",
+            "rowspan": 1
+          },
+          {
+            "text": "{ ” ” 189.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          735,
+          829,
+          750
+        ],
+        "text": "” (Apr.) | 19·35–19·80 | Actual } ment | { ” ” 203.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "” (Apr.)",
+            "rowspan": 1
+          },
+          {
+            "text": "19·35–19·80",
+            "rowspan": 1
+          },
+          {
+            "text": "Actual } ment",
+            "rowspan": 1
+          },
+          {
+            "text": "{ ” ” 203.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          751,
+          829,
+          765
+        ],
+        "text": "1650 . . | 12·60–13·50 | Quoted | ” ” 305.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1650 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "12·60–13·50",
+            "rowspan": 1
+          },
+          {
+            "text": "Quoted",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 305.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          768,
+          829,
+          782
+        ],
+        "text": "1653 . . | 14·22 | Paid | O.C. 2309.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1653 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "14·22",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid",
+            "rowspan": 1
+          },
+          {
+            "text": "O.C. 2309.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          783,
+          829,
+          798
+        ],
+        "text": "1655 . . | 11·81 (?) | ” | E.F. x. 18.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1655 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "11·81 (?)",
+            "rowspan": 1
+          },
+          {
+            "text": "”",
+            "rowspan": 1
+          },
+          {
+            "text": "E.F. x. 18.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          794,
+          829,
+          809
+        ],
+        "text": "1656 . . | 15·75–16·20 | Quoted | ” ” 76.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1656 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "15·75–16·20",
+            "rowspan": 1
+          },
+          {
+            "text": "Quoted",
+            "rowspan": 1
+          },
+          {
+            "text": "” ” 76.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          89,
+          810,
+          829,
+          826
+        ],
+        "text": "1663 . . | 13·25–13·50 | Paid | D.R. 21. 6. 63.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1663 . .",
+            "rowspan": 1
+          },
+          {
+            "text": "13·25–13·50",
+            "rowspan": 1
+          },
+          {
+            "text": "Paid",
+            "rowspan": 1
+          },
+          {
+            "text": "D.R. 21. 6. 63.",
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          88,
+          834,
+          831,
+          911
+        ],
+        "text": "[L01] <sc>Notes.</sc>—1635. Perhaps the figure 27·00 should be reduced to 24·30; it is not clear\n[L02] whether the size of the maund had been increased before or after this transaction\n[L03] took place.\n[L04] 1638. Suspicious; quoted by a factor on his defence.\n[L05] 1645. Price is quoted per bale, but this is impossible, and I assume maund\n[L06] to be meant.\n[L07] 1655. Greatly adulterated; described as “half dirt.”",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          748,
+          911,
+          767,
+          924
+        ],
+        "text": "M"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10110,
+    "cached_input_tokens": 0,
+    "output_tokens": 10634,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.04746,
+    "latency_ms": 63271,
+    "timestamp": "2026-11-13T11:57:03.007891+00:00",
+    "response_hash": "aa60e9c045e24965665321fb176588d48f99103cdb5193d2ecbbcec1a576b3fd",
+    "variant": "flash-rules"
+  }
+}

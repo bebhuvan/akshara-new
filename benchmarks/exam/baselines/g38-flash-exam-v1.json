@@ -13,9 +13,9 @@
       "pages_in_exam": 26,
       "metrics": {
         "character_error_rate": {
-          "errors": 433,
-          "out_of": 53991,
-          "rate": 0.00802
+          "errors": 447,
+          "out_of": 54005,
+          "rate": 0.008277
         },
         "special_character_error_rate": {
           "errors": 99,
@@ -39,8 +39,8 @@
         },
         "block_type_error_rate": {
           "errors": 52,
-          "out_of": 453,
-          "rate": 0.11479
+          "out_of": 467,
+          "rate": 0.111349
         },
         "table_cell_error_rate": {
           "errors": 5,
@@ -754,9 +754,9 @@
         "pages_in_exam": 13,
         "metrics": {
           "character_error_rate": {
-            "errors": 196,
-            "out_of": 29649,
-            "rate": 0.006611
+            "errors": 210,
+            "out_of": 29663,
+            "rate": 0.00708
           },
           "special_character_error_rate": {
             "errors": 55,
@@ -780,8 +780,8 @@
           },
           "block_type_error_rate": {
             "errors": 19,
-            "out_of": 242,
-            "rate": 0.078512
+            "out_of": 256,
+            "rate": 0.074219
           },
           "table_cell_error_rate": {
             "errors": 3,
@@ -1360,8 +1360,8 @@
     },
     "palas-of-bengal-p0079": {
       "character_error_rate": [
-        39,
-        2696
+        53,
+        2710
       ],
       "special_character_error_rate": [
         12,
@@ -1381,7 +1381,7 @@
       ],
       "block_type_error_rate": [
         0,
-        14
+        28
       ],
       "table_cell_error_rate": [
         0,

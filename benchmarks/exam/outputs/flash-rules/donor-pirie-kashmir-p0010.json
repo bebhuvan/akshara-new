@@ -1,0 +1,51 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [
+      "clipped_margin"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          88,
+          128,
+          891,
+          863
+        ],
+        "text": "Watercolour painting of a massive ruined stone fortress gate and battlement walls overgrown with foliage (Gate of Chunar Fort)."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          982,
+          85,
+          1000,
+          296
+        ],
+        "text": "GATE OF CHUNAR FORT"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10131,
+    "cached_input_tokens": 8170,
+    "output_tokens": 168,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0027135,
+    "latency_ms": 4960,
+    "timestamp": "2026-11-13T11:59:16.321292+00:00",
+    "response_hash": "90467bd4d30efd1d6db615539f33a9ce18abe1198b3dc208d94f982ed65afc8d",
+    "variant": "flash-rules"
+  }
+}

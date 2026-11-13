@@ -1,0 +1,180 @@
+{
+  "wire": {
+    "printed_folio": "29",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          454,
+          67,
+          496,
+          88
+        ],
+        "text": "29"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          53,
+          110,
+          905,
+          199
+        ],
+        "text": "[L01] see increase in your happiness \". Immediately these words\n[L02] of the Miyán reminded me of the complaints of the inhabi-\n[L03] tants of Chakleh Kūrá,<sup>4</sup> and so involuntarily I wrote this\n[L04] letter to you. May you be happy.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          295,
+          235,
+          663,
+          255
+        ],
+        "text": "1704. LETTER XXIII.<sup>1</sup>",
+        "heading_level": 1
+      },
+      {
+        "type": "body",
+        "bbox": [
+          53,
+          267,
+          903,
+          401
+        ],
+        "text": "[L01] Exalted son, the artillery and palace superintendent<sup>2</sup>\n[L02] has been appointed (by you) the police officer of Naváh<sup>3</sup> of\n[L03] Ahmedábád.<sup>4</sup> He appoints his vulture-like (<i>i.e.</i> bribe-receiv-\n[L04] ing) relatives and friends to ‘patelships ’.<sup>5</sup> The complainants\n[L05] against the power of the above-mentioned superintendent\n[L06] do not get admittance into your court. Robbers and vaga-",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          57,
+          418,
+          904,
+          455
+        ],
+        "text": "<sup>3.</sup> Aurungzebe seems to have approved of and acted according to the advice given by the Miyan.",
+        "note_label": "3.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          106,
+          463,
+          296,
+          482
+        ],
+        "text": "<sup>4.</sup> Cf. Let. XIV.",
+        "note_label": "4.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          56,
+          489,
+          908,
+          650
+        ],
+        "text": "<sup>1.</sup> This letter is a further evidence of Aurungzebe’s sense of justice to-\nwards his subjects and his care for their welfare. “On another day of the\nweek he (Aurungzebe) devotes two hours to hear in private the petitions of\nten persons, selected from the lower orders, and presented to the king by a\ngood and rich old man. Nor does he fail to attend the justice chamber,\ncalled ‘adalat khaneh ’, on another day of the week, attended by the two\nprincipal cadis, or chief justices. It is evident, therefore, that barbarous as\nwe are apt to consider the sovereigns of Asia, they are not always unmindful\nof the justice that is due to their subjects ”. Bernier.",
+        "note_label": "1.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          57,
+          654,
+          910,
+          746
+        ],
+        "text": "“He (Aurungzebe) appears two or three times everyday in his court of\naudience with a pleasing countenance and mild look, to dispense justice to\ncomplainants who come in numbers without any hindrance, and as he listens\nthem with great attention, they make their representations without any fear\nor hesitation, and obtain redress from his impartiality ”. (Mir-At-i-Alam).",
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          108,
+          752,
+          719,
+          772
+        ],
+        "text": "Khafi Khan says that Aurungzebe was a very just king.",
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          108,
+          778,
+          604,
+          796
+        ],
+        "text": "<sup>2.</sup> <i>I.e.</i> Aman Allah Beg. Cf. Let. XXXVII.",
+        "note_label": "2.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          59,
+          804,
+          906,
+          840
+        ],
+        "text": "<sup>3.</sup> Possibly it might be Navanagar, a town in Kathiawar, annexed to Gujarat by Kūtbūdin, viceroy of Gujarat, and named Islamabad, 1664.",
+        "note_label": "3.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          60,
+          844,
+          910,
+          930
+        ],
+        "text": "<sup>4.</sup> A district and large town in Gujarat. This city stands on the Sabarmati and was founded in 1410 by Ahmed Shah I of Gujarat. It was the capital of the Mohemadan kings of Gujarat. Afterwards it became the seat of the Mogul governors of Gujarat. Now it is a centre of many industries, esp., cotton.",
+        "note_label": "4.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10123,
+    "cached_input_tokens": 0,
+    "output_tokens": 1542,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01337475,
+    "latency_ms": 17166,
+    "timestamp": "2026-11-13T11:56:39.454508+00:00",
+    "response_hash": "a15ed35d930efaf83283706029ad30814ae1314db762e44153a8fd079271268c",
+    "variant": "flash-rules"
+  }
+}

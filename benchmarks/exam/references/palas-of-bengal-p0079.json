@@ -18,7 +18,8 @@
   "b5: broken sorts read as intended letters: 'c ıturddaśa' -> caturddaśa, 'sū!a' -> sūta, 'daṇ.ḍa' -> daṇḍa",
   "b7: 'Vikāri Saṁvatsara' confirmed; 'i.e.' is roman, not italic; added printed line break",
   "b8, b9: added printed line breaks",
-  "Manifest says 'Devanagari colophon quotations' but the page has no Devanagari: the inscription is in italic roman transliteration"
+  "Manifest says 'Devanagari colophon quotations' but the page has no Devanagari: the inscription is in italic roman transliteration",
+  "Lead adjudicator (Claude, 2026-11-13, D20): the 15-line inscription split into one verse block per numbered line (turnover lines stay with their numbered line), the convention of the other Palas inscription pages and of the prompt rule added in D20. Text unchanged."
  ],
  "blocks": [
   {
@@ -44,7 +45,63 @@
   },
   {
    "type": "verse",
-   "text": "1. <i>Oṁ<sup>4</sup> oṁ svasti namo bhagavate Vāsudevaya</i> . <i>Vrahmaṇo dvitīya parārdhe</i> |\n2. <i>Vārāha-kalpe vaivaśvata manvantare Aṣṭāviṁśatime yuge kalau pūrvvasaṁ-</i>\n3. <i>-ndhyāyāṁ saṁvat 1232 Vikāri saṁmvatsare Śrī Govindapāla-de-</i>\n4. <i>-va-gatarājye caturddaśa saṁmvatsare Gayāyāṁ</i> || <i>Vaśiṣṭha-gotro-</i>\n5. <i>-ti-guṇo dvivedaḥ Śrī Ḍallaṇo [s] sūta-sūtaṁ mahāntaṁ</i> | <i>Vidyādharaṁ gu</i>\n6. <i>gulinaṁ Gadābhṛṇ-maṭhe anāk<unclear>ā</unclear>ri dhan<unclear>ī</unclear> dvijānāṁ</i> || <i>bhokṣātham-avdaṁ pra-</i>\n7. <i>ti-ṣoḍaś-aiva kārṣāpaṇī vṛddhita-eva ladhvāḥ Mūlañ-ca</i> | <i>pañcāsad-i</i>\n8. <i>-h-āsti sākṣī Padm-ābhidhāno-tha ca Viśvarūpa</i> || <i>Nṛsiṁha Śrī-dharodeva</i>\n9. <i>Dharo Śrī</i> (?) <i>daṇḍa</i> (?) <i>n<unclear>ā</unclear>(ya)kau</i> | <i>Viṣṇu-seva-karau c-aite tapovana-</i>\n<i>nivāsinaḥ</i> || <i>Rāghavaḥ</i>\n10. <i>Śrīkaro s Sūko Dāmodarakaḥ Hīdharau Bhikhodeva nidhirddharmmī c-aite</i>\n<i>pāla-</i>\n11. <i>-na-kāriṇaḥ</i> | <i>A-candrārkam-imaṁ dharmmaṁ pālayiṣyanti ye sukhaṁ</i> |\n<i>pratyavdaṁ te-</i>\n12. <i>-śvamedhasya phalaṁ prāpsanti mānavāḥ</i> || <i>Āśvine śukla-pañcamyāṁ</i>\n<i>bhojyaṁ yo</i>\n13. <i>vārayed-idaṁ</i> | <i>Labhate sāv-asaṁligdhaṁ mahāpātaka-pañcakaṁ</i> | <i>praśasti-</i>\n14. <i>-r-iyaṁ kṛtā Śrī-Yuktendreṇa likhitā c-eyaṁ Kājasīyī-Jaya-kumārābhyāṁ</i> ||\n15. <i>Oṁ<sup>5</sup> Someśvaro-tra sākṣasti Padmanābho Gayādvija Devarūpasya purato dattā</i>\n<i>c-aite Kaparddakā</i> | ."
+   "text": "1. <i>Oṁ<sup>4</sup> oṁ svasti namo bhagavate Vāsudevaya</i> . <i>Vrahmaṇo dvitīya parārdhe</i> |"
+  },
+  {
+   "type": "verse",
+   "text": "2. <i>Vārāha-kalpe vaivaśvata manvantare Aṣṭāviṁśatime yuge kalau pūrvvasaṁ-</i>"
+  },
+  {
+   "type": "verse",
+   "text": "3. <i>-ndhyāyāṁ saṁvat 1232 Vikāri saṁmvatsare Śrī Govindapāla-de-</i>"
+  },
+  {
+   "type": "verse",
+   "text": "4. <i>-va-gatarājye caturddaśa saṁmvatsare Gayāyāṁ</i> || <i>Vaśiṣṭha-gotro-</i>"
+  },
+  {
+   "type": "verse",
+   "text": "5. <i>-ti-guṇo dvivedaḥ Śrī Ḍallaṇo [s] sūta-sūtaṁ mahāntaṁ</i> | <i>Vidyādharaṁ gu</i>"
+  },
+  {
+   "type": "verse",
+   "text": "6. <i>gulinaṁ Gadābhṛṇ-maṭhe anāk<unclear>ā</unclear>ri dhan<unclear>ī</unclear> dvijānāṁ</i> || <i>bhokṣātham-avdaṁ pra-</i>"
+  },
+  {
+   "type": "verse",
+   "text": "7. <i>ti-ṣoḍaś-aiva kārṣāpaṇī vṛddhita-eva ladhvāḥ Mūlañ-ca</i> | <i>pañcāsad-i</i>"
+  },
+  {
+   "type": "verse",
+   "text": "8. <i>-h-āsti sākṣī Padm-ābhidhāno-tha ca Viśvarūpa</i> || <i>Nṛsiṁha Śrī-dharodeva</i>"
+  },
+  {
+   "type": "verse",
+   "text": "9. <i>Dharo Śrī</i> (?) <i>daṇḍa</i> (?) <i>n<unclear>ā</unclear>(ya)kau</i> | <i>Viṣṇu-seva-karau c-aite tapovana-</i>\n<i>nivāsinaḥ</i> || <i>Rāghavaḥ</i>"
+  },
+  {
+   "type": "verse",
+   "text": "10. <i>Śrīkaro s Sūko Dāmodarakaḥ Hīdharau Bhikhodeva nidhirddharmmī c-aite</i>\n<i>pāla-</i>"
+  },
+  {
+   "type": "verse",
+   "text": "11. <i>-na-kāriṇaḥ</i> | <i>A-candrārkam-imaṁ dharmmaṁ pālayiṣyanti ye sukhaṁ</i> |\n<i>pratyavdaṁ te-</i>"
+  },
+  {
+   "type": "verse",
+   "text": "12. <i>-śvamedhasya phalaṁ prāpsanti mānavāḥ</i> || <i>Āśvine śukla-pañcamyāṁ</i>\n<i>bhojyaṁ yo</i>"
+  },
+  {
+   "type": "verse",
+   "text": "13. <i>vārayed-idaṁ</i> | <i>Labhate sāv-asaṁligdhaṁ mahāpātaka-pañcakaṁ</i> | <i>praśasti-</i>"
+  },
+  {
+   "type": "verse",
+   "text": "14. <i>-r-iyaṁ kṛtā Śrī-Yuktendreṇa likhitā c-eyaṁ Kājasīyī-Jaya-kumārābhyāṁ</i> ||"
+  },
+  {
+   "type": "verse",
+   "text": "15. <i>Oṁ<sup>5</sup> Someśvaro-tra sākṣasti Padmanābho Gayādvija Devarūpasya purato dattā</i>\n<i>c-aite Kaparddakā</i> | ."
   },
   {
    "type": "body",

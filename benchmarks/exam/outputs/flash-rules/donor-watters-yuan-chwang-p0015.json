@@ -1,0 +1,204 @@
+{
+  "wire": {
+    "printed_folio": "XI",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          277,
+          52,
+          715,
+          68
+        ],
+        "text": "YÜAN CHWĀNG OR HIOUEN THSANG."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          858,
+          54,
+          882,
+          67
+        ],
+        "text": "XI"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          128,
+          154,
+          883,
+          175
+        ],
+        "text": "YÜAN CHWĀNG <sc>or</sc> HIOUEN THSANG?",
+        "heading_level": 1
+      },
+      {
+        "type": "body",
+        "bbox": [
+          127,
+          219,
+          882,
+          283
+        ],
+        "text": "[L01] The name of the celebrated Chinese pilgrim and trans-\n[L02] lator is spelt in English in the following ways (among\n[L03] others): —"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          186,
+          285,
+          837,
+          305
+        ],
+        "text": "1. M. Stanislas Julien . . . . . . Hiouen Thsang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          186,
+          307,
+          822,
+          327
+        ],
+        "text": "2. Mr. Mayers<sup>1</sup>. . . . . . . . . Huan Chwang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          186,
+          328,
+          823,
+          348
+        ],
+        "text": "3. Mr. Wylie . . . . . . . . . . Yuén Chwàng."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          186,
+          350,
+          814,
+          370
+        ],
+        "text": "4. Mr. Beal . . . . . . . . . . . Hiuen Tsiang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          186,
+          371,
+          831,
+          391
+        ],
+        "text": "5. Prof. Legge<sup>2</sup>. . . . . . . . . . Hsüan Chwang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          186,
+          393,
+          813,
+          412
+        ],
+        "text": "6. Prof. Bunyiu Nanjio<sup>3</sup> . . . . . Hhüen Kwân."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          126,
+          435,
+          882,
+          477
+        ],
+        "text": "[L01] Sir Thomas Wade has been kind enough to explain\n[L02] this diversity in the following note :—"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          126,
+          493,
+          883,
+          556
+        ],
+        "text": "[L01] “The pilgrim's family name was 陳, now pronounced\n[L02] <i>ch‘ên</i>, but more anciently <i>ch‘in</i>. His ‘style’ (official or\n[L03] honorary title) appears to have been both written"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          396,
+          571,
+          604,
+          608
+        ],
+        "text": "玄 1 and 元 2.\n奘          奘"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          121,
+          618,
+          880,
+          880
+        ],
+        "text": "[L01] In modern Pekinese these would read in my trans-\n[L02] literation (which is that here adopted by Dr. Legge)—\n[L03]        1 hsüan chuang.\n[L04]        2 yüan chuang.\n[L05] The French still write for these two characters—\n[L06]        1 <i>hiouen thsang</i>,\n[L07]        2 <i>youan thsang</i>,\n[L08] following the orthography of the Romish Missionaries,\n[L09] Premare and others, which was the one adapted to English\n[L10] usage by Dr. Morrison I doubt, <i>pace</i> Dr. Edkins, that\n[L11] we are quite sure of the contemporary pronunciation, and\n[L12] should prefer, therefore, myself, to adhere to the French",
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          146,
+          897,
+          411,
+          915
+        ],
+        "text": "<sup>1</sup> Readers Manual, p. 290.",
+        "note_label": "1"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          436,
+          898,
+          646,
+          916
+        ],
+        "text": "<sup>2</sup> Fa Hien, p. 83, etc.",
+        "note_label": "2"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          672,
+          899,
+          878,
+          917
+        ],
+        "text": "<sup>3</sup> Catalogue, p. 435.",
+        "note_label": "3"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10147,
+    "cached_input_tokens": 0,
+    "output_tokens": 1436,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01299525,
+    "latency_ms": 11074,
+    "timestamp": "2026-11-13T11:56:36.751806+00:00",
+    "response_hash": "55a9f638e9f9a924088bde0c0cf1d1ea90f3e152cb4215603ca1041b5a343d12",
+    "variant": "flash-rules"
+  }
+}

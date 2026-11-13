@@ -1,0 +1,992 @@
+{
+  "wire": {
+    "printed_folio": "481",
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "sideways_table"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          316,
+          64,
+          626,
+          78
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          817,
+          60,
+          864,
+          78
+        ],
+        "text": "481"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          63,
+          495,
+          89,
+          561
+        ],
+        "text": "INDIANS.",
+        "heading_level": 1
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          107,
+          101,
+          256,
+          727
+        ],
+        "text": "PRESIDENCY\nOR\nPROVINCE. | 1. COVENANTED CIVIL\nSERVICE. | 1a. SPECIAL OFFICERS. | 2. STATUTORY CIVIL\nSERVICE. | 3a. UNCOV. SERVICE.\nJudicial and Executive. | 3b. EDUCATIONAL DEPART-\nMENT. | 3c. UNCOV. SERVICE.\nUnclassified. | 4a. GENERAL PUBLIC.\nBarristers, Vakils, etc. | 4b. ZEMINDARS. | 4c. MERCHANTS. | 4d. GENERAL PUBLIC.\nUnclassified. | 5. ENGLISH NEWSPAPERS. | 6. VERNACULAR NEWS-\nPAPERS. | 7. ASSOCIATIONS AND\nSOCIETIES. | 8. MEMBERS OF COUNCIL\nAND HIGH COURT\nJUDGES.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "PRESIDENCY\nOR\nPROVINCE.",
+            "rowspan": 2
+          },
+          {
+            "text": "1. COVENANTED CIVIL\nSERVICE.",
+            "colspan": 2
+          },
+          {
+            "text": "1a. SPECIAL OFFICERS.",
+            "colspan": 2
+          },
+          {
+            "text": "2. STATUTORY CIVIL\nSERVICE.",
+            "colspan": 2
+          },
+          {
+            "text": "3a. UNCOV. SERVICE.\nJudicial and Executive.",
+            "colspan": 2
+          },
+          {
+            "text": "3b. EDUCATIONAL DEPART-\nMENT.",
+            "colspan": 2
+          },
+          {
+            "text": "3c. UNCOV. SERVICE.\nUnclassified.",
+            "colspan": 2
+          },
+          {
+            "text": "4a. GENERAL PUBLIC.\nBarristers, Vakils, etc.",
+            "colspan": 2
+          },
+          {
+            "text": "4b. ZEMINDARS.",
+            "colspan": 2
+          },
+          {
+            "text": "4c. MERCHANTS.",
+            "colspan": 2
+          },
+          {
+            "text": "4d. GENERAL PUBLIC.\nUnclassified.",
+            "colspan": 2
+          },
+          {
+            "text": "5. ENGLISH NEWSPAPERS.",
+            "colspan": 2
+          },
+          {
+            "text": "6. VERNACULAR NEWS-\nPAPERS.",
+            "colspan": 2
+          },
+          {
+            "text": "7. ASSOCIATIONS AND\nSOCIETIES.",
+            "colspan": 2
+          },
+          {
+            "text": "8. MEMBERS OF COUNCIL\nAND HIGH COURT\nJUDGES.",
+            "colspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          261,
+          425,
+          286,
+          715
+        ],
+        "text": "FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG. | FOR | AG.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          },
+          {
+            "text": "FOR"
+          },
+          {
+            "text": "AG."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          290,
+          448,
+          316,
+          713
+        ],
+        "text": "1. BENGAL . | 4 | 0 | 0 | 0 | 3 | 0 | 22 | 5 | 9 | 0 | 1 | 1 | 39 | 1 | 20 | 1 | 2 | 0 | 8 | 1 | 4 | 0 | 10 | 0 | 6 | 0 | 1 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1. BENGAL ."
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "22"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "9"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "39"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "20"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "8"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "10"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          317,
+          472,
+          339,
+          713
+        ],
+        "text": "2. MADRAS . | 0 | 0 | 0 | 0 | 1 | 1 | 13 | 0 | 3 | 0 | 4 | 5 | 10 | 0 | 0 | 0 | 1 | 0 | 8 | 5 | 2 | 0 | 2 | 0 | 7 | 2 | 3 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "2. MADRAS ."
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "13"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "10"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "8"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "7"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "0"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          341,
+          473,
+          364,
+          713
+        ],
+        "text": "3. BOMBAY. . | 2 | 0 | 0 | 0 | 2 | 1 | 9 | 4 | 5 | 2 | 1 | 0 | 7 | 1 | 0 | 0 | 0 | 1 | 11 | 3 | 3 | 0 | 5 | 0 | 6 | 2 | 2 | 1",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "3. BOMBAY. ."
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "9"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "7"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "11"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "1"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          365,
+          452,
+          408,
+          713
+        ],
+        "text": "4. N.-W. PROVS.\nAND OUDH . | 0 | 1 | 0 | 0 | 1 | 1 | 4 | 7 | 0 | 0 | 0 | 0 | 4 | 1 | 9 | 3 | 0 | 0 | 1 | 2 | 0 | 0 | 0 | 1 | 5 | 2 | 1 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "4. N.-W. PROVS.\nAND OUDH ."
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "7"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "9"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          409,
+          448,
+          433,
+          713
+        ],
+        "text": "5. THE PUNJAB . | 0 | 0 | 0 | 0 | 4 | 2 | 10 | 2 | 1 | 2 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 3 | 1 | 7 | 4 | 0 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "5. THE PUNJAB ."
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "10"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "7"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          434,
+          449,
+          478,
+          713
+        ],
+        "text": "6. CENTRAL PRO-\nVINCES . | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 2 | 0 | 0 | 0 | 3 | 0 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "6. CENTRAL PRO-\nVINCES ."
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          484,
+          470,
+          518,
+          713
+        ],
+        "text": "TOTALS . | 6 | 1 | 0 | 0 | 11 | 5 | 63 | 23 | 19 | 4 | 6 | 6 | 67 | 3 | 31 | 4 | 3 | 1 | 33 | 12 | 10 | 0 | 22 | 2 | 34 | 11 | 7 | 1",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "TOTALS ."
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "11"
+          },
+          {
+            "text": "5"
+          },
+          {
+            "text": "63"
+          },
+          {
+            "text": "23"
+          },
+          {
+            "text": "19"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "6"
+          },
+          {
+            "text": "67"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "31"
+          },
+          {
+            "text": "4"
+          },
+          {
+            "text": "3"
+          },
+          {
+            "text": "1"
+          },
+          {
+            "text": "33"
+          },
+          {
+            "text": "12"
+          },
+          {
+            "text": "10"
+          },
+          {
+            "text": "0"
+          },
+          {
+            "text": "22"
+          },
+          {
+            "text": "2"
+          },
+          {
+            "text": "34"
+          },
+          {
+            "text": "11"
+          },
+          {
+            "text": "7"
+          },
+          {
+            "text": "1"
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          570,
+          753,
+          591,
+          813
+        ],
+        "text": "[L01] European Witnesses: For . . 49; Against . . 90; Total . . 139"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          594,
+          752,
+          617,
+          814
+        ],
+        "text": "[L01] Indian \" \" . . 312; \" . . 73; \" . . 385"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          618,
+          841,
+          642,
+          870
+        ],
+        "text": "[L01] 524"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          619,
+          838,
+          645,
+          868
+        ],
+        "text": "[L01] 163"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          620,
+          838,
+          646,
+          867
+        ],
+        "text": "[L01] 361"
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          960,
+          783,
+          975,
+          810
+        ],
+        "text": "I I"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10110,
+    "cached_input_tokens": 0,
+    "output_tokens": 5961,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.02993625,
+    "latency_ms": 34830,
+    "timestamp": "2026-11-13T11:57:05.495763+00:00",
+    "response_hash": "7196ad329f1fb841cbcb88e8dc0b71d37d16eb6da9383777a7aa03e4975d1a44",
+    "variant": "flash-rules"
+  }
+}

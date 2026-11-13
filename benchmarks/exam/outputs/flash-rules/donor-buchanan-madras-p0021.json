@@ -1,0 +1,61 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "handwritten_annotation"
+    ],
+    "blocks": [
+      {
+        "type": "caption",
+        "bbox": [
+          81,
+          686,
+          219,
+          786
+        ],
+        "text": "<sc>Map</sc>\n<i>Explanatory of</i>\n<sc>the route</sc>."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          15,
+          14,
+          984,
+          986
+        ],
+        "text": "Hand-coloured map of Southern India illustrating Buchanan's journey, showing territorial divisions including 'Country Ceded to the Nizam', 'Country Granted to the Raja of Mysore', 'Baramahal', 'Coimbatore', and 'Malabar', with route and borders highlighted in yellow, red, and blue."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          438,
+          989,
+          560,
+          999
+        ],
+        "text": "<i>Pub.<sup>d</sup> June 17, 1806, by Cadell & Davies, Strand.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10111,
+    "cached_input_tokens": 0,
+    "output_tokens": 289,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.008667,
+    "latency_ms": 9852,
+    "timestamp": "2026-11-13T11:56:41.305317+00:00",
+    "response_hash": "ae59e8878ac7119894fc5f4999783ec7886cb1aadfc2b0d75ad58a9ebf104806",
+    "variant": "flash-rules"
+  }
+}

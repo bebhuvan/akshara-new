@@ -1,0 +1,478 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          272,
+          185,
+          799,
+          210
+        ],
+        "text": "HINDI VERBAL INDEX.",
+        "heading_level": 1
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          311,
+          269,
+          755,
+          290
+        ],
+        "text": "(<i>The Numbers refer to the Proverb.</i>)",
+        "heading_level": 3
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          287,
+          319,
+          385,
+          335
+        ],
+        "text": "॥ अ a ॥",
+        "heading_level": 4
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          350,
+          420,
+          368
+        ],
+        "text": "अगनवाँ aganwāñ, 394."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          151,
+          375,
+          385,
+          395
+        ],
+        "text": "अगवार agwār, 436."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          403,
+          388,
+          420
+        ],
+        "text": "अगहन agahan, 487."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          429,
+          403,
+          447
+        ],
+        "text": "अच्छत achchhat, 315."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          151,
+          455,
+          354,
+          473
+        ],
+        "text": "अढ़ाई arhāi, 418."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          151,
+          480,
+          517,
+          520
+        ],
+        "text": "अदरा adra, 447, 448, 449, 450,\n451, 453, 476."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          528,
+          410,
+          545
+        ],
+        "text": "अधिरात adhirāt, 458."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          149,
+          554,
+          382,
+          572
+        ],
+        "text": "अधौर adhaur, 157."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          580,
+          309,
+          597
+        ],
+        "text": "अन्त ant, 251."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          606,
+          492,
+          624
+        ],
+        "text": "अन्धरा andhra, 340, 364, 397."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          149,
+          632,
+          404,
+          650
+        ],
+        "text": "अमावस amāwas, 471."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          658,
+          367,
+          676
+        ],
+        "text": "अरजन arjan, 366."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          149,
+          684,
+          368,
+          702
+        ],
+        "text": "अरिया ariya, 431."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          149,
+          710,
+          410,
+          729
+        ],
+        "text": "असलेखा aslekha, 452."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          736,
+          346,
+          755
+        ],
+        "text": "अहार ahār, 376."
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          287,
+          774,
+          393,
+          792
+        ],
+        "text": "॥ आ ā ॥",
+        "heading_level": 4
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          149,
+          804,
+          475,
+          824
+        ],
+        "text": "आँख āñkh, 47, 84, 364, 405."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          149,
+          832,
+          368,
+          849
+        ],
+        "text": "आछत āchhat, 352."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          150,
+          858,
+          354,
+          878
+        ],
+        "text": "आँजन āñjan, 220."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          885,
+          477,
+          903
+        ],
+        "text": "आन्धेर āndher, 61, 244, 330."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          564,
+          316,
+          726,
+          334
+        ],
+        "text": "आदो ādi, 57."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          565,
+          342,
+          776,
+          360
+        ],
+        "text": "आन्धी āñdhī, 101."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          565,
+          369,
+          701,
+          387
+        ],
+        "text": "आस ās, 25."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          565,
+          395,
+          822,
+          414
+        ],
+        "text": "आसिन āsin, 243, 460."
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          700,
+          439,
+          792,
+          456
+        ],
+        "text": "॥ इ i ॥",
+        "heading_level": 4
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          565,
+          469,
+          731,
+          486
+        ],
+        "text": "इजार ijār, 67."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          565,
+          492,
+          800,
+          513
+        ],
+        "text": "इतिबार itibār, 265."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          566,
+          520,
+          862,
+          537
+        ],
+        "text": "इन्दर जव indar jao, 152."
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          706,
+          555,
+          792,
+          575
+        ],
+        "text": "॥ ई ī ॥",
+        "heading_level": 4
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          566,
+          583,
+          700,
+          603
+        ],
+        "text": "ईद īd, 306."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          566,
+          608,
+          754,
+          626
+        ],
+        "text": "ईसान īsān, 460."
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          700,
+          650,
+          795,
+          668
+        ],
+        "text": "॥ उ u ॥",
+        "heading_level": 4
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          565,
+          677,
+          818,
+          696
+        ],
+        "text": "उचरुङ्ग uchrung, 105."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          565,
+          703,
+          811,
+          720
+        ],
+        "text": "उढ़ारल urhāral, 318."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          565,
+          729,
+          755,
+          747
+        ],
+        "text": "उतरा utra, 472."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          566,
+          755,
+          798,
+          773
+        ],
+        "text": "उद्राक्ष udrāchh, 2."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          566,
+          779,
+          726,
+          801
+        ],
+        "text": "उद्दी uddi, 95."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          566,
+          806,
+          776,
+          824
+        ],
+        "text": "उधार udhār, 280."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          564,
+          832,
+          785,
+          850
+        ],
+        "text": "उपतार uptār, 473."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          563,
+          857,
+          804,
+          878
+        ],
+        "text": "ऊपरौर upraur, 501."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          564,
+          882,
+          765,
+          903
+        ],
+        "text": "उपासी upāsi, 44."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10087,
+    "cached_input_tokens": 0,
+    "output_tokens": 2681,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.017619,
+    "latency_ms": 18516,
+    "timestamp": "2026-11-13T11:59:22.450787+00:00",
+    "response_hash": "37cb7d5c5b6760ecc244f3c579b08400ddae0eccd16516f13c6e5ecc513dcb5c",
+    "variant": "flash-rules"
+  }
+}

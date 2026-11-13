@@ -42,9 +42,9 @@
       "pages_in_exam": 26,
       "metrics": {
         "character_error_rate": {
-          "errors": 374,
-          "out_of": 32259,
-          "rate": 0.011594
+          "errors": 388,
+          "out_of": 32273,
+          "rate": 0.012022
         },
         "special_character_error_rate": {
           "errors": 67,
@@ -52,9 +52,9 @@
           "rate": 0.03855
         },
         "markup_error_rate": {
-          "errors": 66,
-          "out_of": 913,
-          "rate": 0.072289
+          "errors": 73,
+          "out_of": 920,
+          "rate": 0.079348
         },
         "footnote_link_error_rate": {
           "errors": 0,
@@ -67,9 +67,9 @@
           "rate": 0.611111
         },
         "block_type_error_rate": {
-          "errors": 67,
-          "out_of": 220,
-          "rate": 0.304545
+          "errors": 81,
+          "out_of": 234,
+          "rate": 0.346154
         },
         "table_cell_error_rate": {
           "errors": 6,
@@ -783,9 +783,9 @@
         "pages_in_exam": 13,
         "metrics": {
           "character_error_rate": {
-            "errors": 189,
-            "out_of": 17984,
-            "rate": 0.010509
+            "errors": 203,
+            "out_of": 17998,
+            "rate": 0.011279
           },
           "special_character_error_rate": {
             "errors": 36,
@@ -793,9 +793,9 @@
             "rate": 0.050139
           },
           "markup_error_rate": {
-            "errors": 36,
-            "out_of": 376,
-            "rate": 0.095745
+            "errors": 43,
+            "out_of": 383,
+            "rate": 0.112272
           },
           "footnote_link_error_rate": {
             "errors": 0,
@@ -808,9 +808,9 @@
             "rate": 0.636364
           },
           "block_type_error_rate": {
-            "errors": 18,
-            "out_of": 126,
-            "rate": 0.142857
+            "errors": 32,
+            "out_of": 140,
+            "rate": 0.228571
           },
           "table_cell_error_rate": {
             "errors": 6,
@@ -1389,16 +1389,16 @@
     },
     "palas-of-bengal-p0079": {
       "character_error_rate": [
-        29,
-        2696
+        43,
+        2710
       ],
       "special_character_error_rate": [
         3,
         182
       ],
       "markup_error_rate": [
-        7,
-        117
+        14,
+        124
       ],
       "footnote_link_error_rate": [
         0,
@@ -1409,8 +1409,8 @@
         1
       ],
       "block_type_error_rate": [
-        1,
-        14
+        15,
+        28
       ],
       "table_cell_error_rate": [
         0,

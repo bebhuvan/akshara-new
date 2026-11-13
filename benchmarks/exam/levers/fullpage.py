@@ -6,6 +6,8 @@ Usage (repo root):
 
 Variants (all write benchmarks/exam/outputs/<variant>/<page>.json):
   flash-repeat     the plain Flash read again, to measure run-to-run noise
+  flash-rules      Flash with the D20 prompt rules (numbered inscription lines; section headings inside tables)
+  flash-rules-repeat  the same, read again (noise check on selected pages via --only)
   flash-format     Flash with an extra instruction to capture italics and small capitals exactly
   flash-conventions  Flash with this book's own recurring printed spellings (from its first full pass)
                    as a reference note; pages from books without a stored full run are skipped
@@ -48,6 +50,8 @@ FORMAT_PASS_PROMPT = (
 )
 VARIANTS = {
     "flash-repeat": ("gemini-3.8-flash", "low"),
+    "flash-rules": ("gemini-3.8-flash", "low"),
+    "flash-rules-repeat": ("gemini-3.8-flash", "low"),
     "flash-format": ("gemini-3.8-flash", "low"),
     "flash-conventions": ("gemini-3.8-flash", "low"),
     "flash-high": ("gemini-3.8-flash", "high"),
@@ -74,6 +78,7 @@ def main() -> None:
     ap.add_argument("variant", choices=sorted(VARIANTS))
     ap.add_argument("--set", required=True, choices=["tuning", "held_out"])
     ap.add_argument("--cap-usd", type=float, required=True)
+    ap.add_argument("--only", default="", help="comma-separated exam page ids to read (default: the whole set)")
     args = ap.parse_args()
     load_env()
     model, thinking = VARIANTS[args.variant]
@@ -131,7 +136,8 @@ def main() -> None:
         atomic_write_json(EXAM / "outputs" / args.variant / f"{page['id']}.json", doc)
         return f"{page['id']}: ok"
 
-    chosen = [(n, p) for n, p in enumerate(pages, start=1) if p["set"] == args.set]
+    only = {x for x in args.only.split(",") if x}
+    chosen = [(n, p) for n, p in enumerate(pages, start=1) if p["set"] == args.set and (not only or p["id"] in only)]
     with ThreadPoolExecutor(max_workers=8) as pool:
         notes = list(pool.map(one, chosen))
     print(

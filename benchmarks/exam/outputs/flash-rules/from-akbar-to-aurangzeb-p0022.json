@@ -1,0 +1,70 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          67,
+          137,
+          287,
+          269
+        ],
+        "text": "INDIA\n1600–1660",
+        "heading_level": 1
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          53,
+          50,
+          925,
+          930
+        ],
+        "text": "Historical map of India (1600–1660) showing regional kingdoms, Mughal subahs, major river systems, ports, and European settlements with a scale of English Miles."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          927,
+          29,
+          936,
+          138
+        ],
+        "text": "Emery Walker Ltd. sc."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          941,
+          33,
+          952,
+          114
+        ],
+        "text": "To face page 1."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10120,
+    "cached_input_tokens": 0,
+    "output_tokens": 295,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00869625,
+    "latency_ms": 9819,
+    "timestamp": "2026-11-13T11:58:52.308016+00:00",
+    "response_hash": "7f6b7be7f137bf314f3e6b6b8936a9bda6016575b286e95d3653aaf291f1bb23",
+    "variant": "flash-rules"
+  }
+}

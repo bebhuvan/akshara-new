@@ -44,6 +44,7 @@ Inspect the supplied historical book scan leaf carefully and emit a single JSON 
   - Emit each entry in a back-of-book alphabetical Index as `index_entry` (reading Column 1 completely before Column 2).
 - `blockquote`, `verse`, `epigraph`, `list_item`, `imprint`:
   - Use `blockquote` for indented extracts/correspondence quotes set in smaller type; `verse` for poetry/shlokas (preserving line breaks `\n`); `epigraph` for mottoes on title/chapter pages; `imprint` for publisher/printer colophons (`LONDON: KEGAN PAUL, TRENCH, TRÜBNER & CO., LTD.`).
+  - Transcribed inscriptions, copper plates, colophons and manuscript extracts printed as numbered lines (`1.`, `(2)`) are `verse`: emit **one `verse` block per numbered line**, keeping its printed number and any indented turnover line (joined with `\n`) inside that block.
 - `illustration` & `caption`:
   - Tightly frame genuine engravings, photographic plates, maps, diagrams, coats of arms, seals, or charts as `illustration` (with a concise factual description in `text`, e.g. `"Map of famine tracts in the Central Provinces, 1897"` — do **not** prefix `"[Illustration]"` inside `text`), and emit any printed title, legend, or plate number (`PLATE IV.`, `FIG. 2.`) printed **above or below** the graphic as a separate `caption` block.
   - Never classify tiny decorative printer rules, short typographic dividers (`— * —`), library stamps, or digitization logos as `illustration` — classify printer rules/dividers as `noise` and library stamps/logos as `scanner_residue`.
@@ -81,6 +82,7 @@ Historical Indian economic and administrative tables require exact 2D structural
    - Set `"table_role"` accurately on every `table_row`:
      - `"header"` — column header rows at the top of the table (including multi-tier spanning super-headers and unit rows like `Rs. | As. | P.` or `£ | s. | d.`).
      - `"subheader"` — full-width or grouped regional/period banner rows inside the table body (e.g. `<i>BENGAL PRESIDENCY.</i>` or `1890–91.`).
+       A section heading printed on its own line inside a table (a department or category name with no figures beside it, often ending in a colon) is its own `subheader` row with blank cells. Figures printed on the following line belong to the following row: never move them up onto the heading's row, and never fold the heading into the next row's label.
      - `"data"` — normal observation/line-item rows.
      - `"subtotal"` — intermediate group sums (`Total N.-W. Provinces`, `Carried over`).
      - `"total"` — grand total, final summary, or bottom `TOTAL` row (`Total`, `Grand Total`).

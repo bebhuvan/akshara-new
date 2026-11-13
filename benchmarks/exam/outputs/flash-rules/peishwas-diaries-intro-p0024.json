@@ -1,0 +1,139 @@
+{
+  "wire": {
+    "printed_folio": "20",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          510,
+          62,
+          554,
+          79
+        ],
+        "text": "20"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          70,
+          105,
+          984,
+          198
+        ],
+        "text": "[L01] required to pay off the previous holder. Owing to the neces-\n[L02] sities of the State, the Government frequently borrowed of the\n[L03] Kamavisdar the instalments in advance of the time fixed. On\n[L04] such advances, the State agreed to pay 12 per cent. interest to the",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          74,
+          199,
+          230,
+          256
+        ],
+        "text": "<i>Forced la-\nbour or\nwetha.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          64,
+          201,
+          983,
+          497
+        ],
+        "text": "[L01] Kamavisdar, till the debt was paid off. Under,\n[L02] the earlier Peishwas, the system of forced labour\n[L03] or ‘Wetha’ was extensively in use, and caused great\n[L04] annoyance to the poorer classes and artisans who were subjected\n[L05] to it. In the first Madhaorao’s time, these grievances were\n[L06] partially redressed, and money payments were allowed to be\n[L07] substituted, to the convenience of both the parties. The State in\n[L08] this respect was more liberal than private masters. The\n[L09] general impression, left on one’s mind by the study of the\n[L10] revenue portion of the record in these Diaries, is on the whole\n[L11] very favourable, and it will be difficult to show that there\n[L12] has been, during the last eighty years, any decided improve-\n[L13] ment in this respect.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          81,
+          532,
+          169,
+          569
+        ],
+        "text": "<i>Other\ntaxes.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          57,
+          510,
+          974,
+          597
+        ],
+        "text": "[L01] Besides the land tax, a number of other cesses were levied,\n[L02] chief among them being the house-tax, and shop-\n[L03] tax, called the ‘Mohturfa.’ In the Konkan Dis-\n[L04] tricts, tobaco imports were taxed at the Revadanda and",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          90,
+          611,
+          159,
+          627
+        ],
+        "text": "<i>Salt.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          52,
+          602,
+          971,
+          735
+        ],
+        "text": "[L01] other ports. The manufacture of salt was made to\n[L02] yield a small income at Nagotna and at Bhyndar\n[L03] near Bassein, the duty being at Nagotna Rs. 2-10-0 per\n[L04] Khandy, and at Bhyndar Rs. 1-6-0 per Khandy on salt produced.\n[L05] These rates were 20 to 31 times lighter than what are now\n[L06] charged by Government. Toddy and Cocoanut trees were",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          67,
+          750,
+          172,
+          767
+        ],
+        "text": "<i>Abkari.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          47,
+          740,
+          968,
+          920
+        ],
+        "text": "[L01] taxed when, tapped for drawing liquor, in Bassein\n[L02] and the territories held previously by the Portu-\n[L03] guese on the Konkan coast. This last tax had been introduced\n[L04] on the express representation of the Bhandaris and the\n[L05] rayats of those parts, who complained that they could not\n[L06] carry on their trade without the use of some kind of liquor.\n[L07] No revenue was derived from Abkari except in the Konkan,\n[L08] and a little receipt from liquor farms near Poona itself. There",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 10123,
+    "cached_input_tokens": 0,
+    "output_tokens": 1312,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.01251225,
+    "latency_ms": 16221,
+    "timestamp": "2026-11-13T11:58:56.597659+00:00",
+    "response_hash": "df02bf33ba9c6c0a4e8e098ac69e32f07d0c63b2c8dc5e56e91f6c1380cc179a",
+    "variant": "flash-rules"
+  }
+}
