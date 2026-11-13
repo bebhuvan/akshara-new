@@ -83,3 +83,37 @@ def estimate_cost_usd(
         * batch_mult
     )
     return round((uncached_cost + cached_cost + output_cost + thoughts_cost) / 1_000_000, 8)
+
+
+def conservative_call_reservation_usd(
+    provider: str,
+    model: str | None,
+    *,
+    is_crop: bool = False,
+    on_date: date | None = None,
+    root: str | None = None,
+) -> float:
+    """Upper-bound pre-call slot reservation derived from `pricing.json` so concurrent workers
+    never overshoot `--cost-ceiling-usd` on higher-priced models such as `gemini-4-hydrogen`.
+    """
+    fallback = 0.004 if is_crop else 0.008
+    if not provider or not model:
+        return fallback
+    if lookup_rates(load_pricing(root), provider, model) is None:
+        raise ValueError(f"Unpriced model route: {provider}/{model}. Register rates in config/pricing.json first.")
+    in_tok, out_tok, th_tok = (2000, 900, 900) if is_crop else (4000, 3500, 2500)
+    return max(
+        fallback,
+        round(
+            estimate_cost_usd(
+                provider,
+                model,
+                in_tok,
+                out_tok,
+                th_tok,
+                on_date=on_date,
+                root=root,
+            ),
+            6,
+        ),
+    )

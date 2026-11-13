@@ -386,14 +386,15 @@ def test_surgical_hotspot_verifier_tidy_units_bracket_notes_and_download_shelf(t
         paths=repo,
     )
     assert summary["status"] == "complete"
-    assert summary["proposed_corrections_count"] == 3  # Rokanhabbi, 1858, and [21] split (Mackie rejected!)
+    assert summary["proposed_corrections_count"] == 3  # Rokanhabbi, 1858, and the footnote split (Mackie rejected!)
 
     intake_res = intake_community_proposal(book_id, summary["proposal_path"], envelope=envelope, paths=repo)
     assert intake_res["added_corrections"] == 3
 
     manifest = compile_all_formats(book_id, paths=repo)
-    assert manifest["rubric_score"] == 100.0
-    assert manifest["quality_summary"]["validation_summary"]["total"] == 0
+    # The split second footnote has no printed label, so none is invented: body callout 21 stays an open review item.
+    assert manifest["rubric_score"] < 100.0
+    assert manifest["quality_summary"]["validation_summary"]["total"] == 1
 
     ed_root = Path(manifest["edition_root"])
     web_index = (ed_root / "web" / "index.html").read_text(encoding="utf-8")
@@ -405,7 +406,7 @@ def test_surgical_hotspot_verifier_tidy_units_bracket_notes_and_download_shelf(t
     md_text = (ed_root / "markdown" / f"{book_id}.md").read_text(encoding="utf-8")
     assert "Rokanhabbi" in md_text
     assert "Mackie" in md_text
-    assert "[21] Report dated May 6th, 1853." in md_text
+    assert "Report dated May 6th, 1853." in md_text and "[21] Report dated" not in md_text
 
     # Verify normalized 4-column diplomatic CSV & Tidy numeric/unit/ditto extraction
     dipl_csv = list(

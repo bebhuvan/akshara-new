@@ -227,3 +227,14 @@ def test_gemini_4_hydrogen_pricing_caching_thinking_and_cli_flags():
     assert vh_args.model == "gemini-4-hydrogen"
     assert vh_args.thinking_level == "medium"
     assert vh_args.service_tier == "flex"
+
+
+def test_call_reservation_scales_with_the_model_price_and_refuses_unpriced_models():
+    from akshara.core.pricing import conservative_call_reservation_usd
+
+    flash = conservative_call_reservation_usd("gemini", "gemini-3.8-flash")
+    hydrogen = conservative_call_reservation_usd("gemini", "gemini-4-hydrogen")
+    assert flash >= 0.008 and hydrogen > flash  # a pricier reader reserves more, so a ceiling holds with workers
+    assert conservative_call_reservation_usd("gemini", "gemini-3.8-flash", is_crop=True) < flash
+    with pytest.raises(ValueError, match="Unpriced"):
+        conservative_call_reservation_usd("gemini", "gemini-no-such-model")

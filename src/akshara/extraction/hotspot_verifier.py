@@ -26,7 +26,7 @@ from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig
 from akshara.core.cost import CostCeilingExceeded, CostLedger
 from akshara.core.paths import RepoPaths
-from akshara.core.pricing import ensure_priced_routes
+from akshara.core.pricing import conservative_call_reservation_usd, ensure_priced_routes
 from akshara.core.schema import load_prompt, validate_data
 from akshara.core.tags import extract_inline_markers, parse_tagged_text
 from akshara.extraction.normalize import split_note_label_markers
@@ -422,7 +422,16 @@ def verify_existing_run_hotspots(
     verify_root = repo.run_dir(book_id, verify_id, kind="experiment")
     crops_dir = verify_root / "evidence" / "renders"
     crops_dir.mkdir(parents=True, exist_ok=True)
-    ledger = CostLedger(verify_root / "cost_ledger.json", ceiling_usd=cost_ceiling_usd)
+    crop_reserve = (
+        0.004
+        if getattr(provider, "name", "") == "mock"
+        else conservative_call_reservation_usd(prov_name, model_name, is_crop=True, root=str(repo.root))
+    )
+    ledger = CostLedger(
+        verify_root / "cost_ledger.json",
+        ceiling_usd=cost_ceiling_usd,
+        default_reservation_usd=crop_reserve,
+    )
 
     pages = envelope.get("pages") or []
     blocks = envelope.get("blocks") or []
@@ -449,7 +458,7 @@ def verify_existing_run_hotspots(
         crop_png = crops_dir / f"crop_{bid}.png"
         try:
             crop_normalized_bbox(resolved_pdf, blk["bbox"], crop_png, page_number=pnum, dpi=450, pad_norm=pad)
-            reserved = ledger.acquire_slot(0.004)
+            reserved = ledger.acquire_slot()
         except CostCeilingExceeded:
             break
         except Exception as exc:
@@ -605,12 +614,9 @@ def verify_existing_run_hotspots(
                         new_tagged = new_tagged.replace(ext_w, cand_w, 1)
                         changed_notes.append(f"{ext_w} -> {cand_w}")
 
-            for df in btarget.get("diacritic_flecks", []):
-                ext_d = df["extracted_word"]
-                bare_c = df["bare_candidate"]
-                if bare_c in z_plain and ext_d not in z_plain and ext_d in new_tagged:
-                    new_tagged = new_tagged.replace(ext_d, bare_c, 1)
-                    changed_notes.append(f"{ext_d} -> {bare_c}")
+            # Never auto-strip singleton printed diacritics (`diacritic_flecks`): a single Flash re-read can
+            # drop genuine rare French, German, or Hunterian accents (AGENTS.md Rule 4). Rare characters are
+            # surfaced informationally by `validate_rare_characters` for human inspection instead.
 
             for nd in btarget["numeric_diffs"]:
                 ext_n = nd["extracted_number"]
@@ -679,7 +685,7 @@ def verify_existing_run_hotspots(
         crop_png = crops_dir / f"crop_p{pnum:04d}_apparatus.png"
         try:
             crop_normalized_bbox(resolved_pdf, atarget["bbox"], crop_png, page_number=pnum, dpi=450, pad_norm=0)
-            reserved = ledger.acquire_slot(0.004)
+            reserved = ledger.acquire_slot()
         except CostCeilingExceeded:
             break
         except Exception as exc:
@@ -762,8 +768,9 @@ def verify_existing_run_hotspots(
                                 "note_label": str(zlbl) if zlbl is not None else None,
                             }
                         )
-                    if len(unlabelled_indices) == 1 and len(missing_markers) == 1:
-                        split_specs[unlabelled_indices[0]]["note_label"] = f"[{missing_markers[0]}]"
+                    # Diplomatic fidelity (AGENTS.md Rule 4): never invent or bracket-insert a footnote
+                    # label (`[21]`) when the compositor omitted the lead slug; keep `note_label: None`
+                    # and record any candidate callout parity hint strictly in the editorial note.
 
                     bid = str(orig_fn["block_id"])
                     proposed_corrections.append(
@@ -776,8 +783,8 @@ def verify_existing_run_hotspots(
                             "split_blocks": split_specs,
                             "reviewer": reviewer_tag,
                             "note": (
-                                f"450-DPI apparatus crop split merged footnote lines; "
-                                f"assigned diplomatic editorial label [{missing_markers[0]}]."
+                                f"450-DPI apparatus crop split merged footnote lines "
+                                f"(unnumbered line kept note_label=null; unmatched body callout: {missing_markers[0]})."
                                 if (len(unlabelled_indices) == 1 and len(missing_markers) == 1)
                                 else "450-DPI apparatus crop split merged physical footnote lines."
                             ),

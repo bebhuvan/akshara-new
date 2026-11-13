@@ -21,7 +21,7 @@ from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig
 from akshara.core.cost import CostCeilingExceeded, CostLedger
 from akshara.core.paths import RepoPaths
-from akshara.core.pricing import ensure_priced_routes, estimate_cost_usd
+from akshara.core.pricing import conservative_call_reservation_usd, ensure_priced_routes, estimate_cost_usd
 from akshara.core.run_log import RunLogger
 from akshara.core.schema import load_prompt, validate_data
 from akshara.extraction.hotspot_verifier import compute_witness_proper_noun_diffs
@@ -210,7 +210,16 @@ def _run_extraction_pipeline_locked(
         recitation_fallback = build_provider(recit_prov_name, recit_model)
     else:
         secondary_fallback = recitation_fallback = None
-    ledger = CostLedger(run_root / "cost_ledger.json", ceiling_usd=cost_ceiling_usd)
+    default_res = (
+        0.008
+        if getattr(primary_provider, "name", "") == "mock"
+        else conservative_call_reservation_usd(primary_prov_name, primary_model, root=str(repo.root))
+    )
+    ledger = CostLedger(
+        run_root / "cost_ledger.json",
+        ceiling_usd=cost_ceiling_usd,
+        default_reservation_usd=default_res,
+    )
     ledger_out.append(ledger)
     logger = RunLogger(run_root)
 
