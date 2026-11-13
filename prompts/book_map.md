@@ -5,7 +5,7 @@ Inspect the complete PDF of this historical volume and produce `BookMapOutput`:
 1. Identify bibliographic metadata from the title and imprint leaves (`title`, `subtitle`, `authors`, `imprint`, `publication_year`).
 2. Classify `romanization_convention`:
    - `"plain_english"` — bare Latin proper nouns without diacritics
-   - `"hunterian_jonesian"` — 19th-century acute/circumflex transliteration (`Rájput`, `Súdra`, `Muhammadí`, `Kâshmîr`)
+   - `"hunterian_jonesian"` — 19th-century acute/circumflex transliteration (`Rájput`, `Bráhman`, `Muhammadí`, `Kâshmîr`)
    - `"iast"` — Geneva/IAST macrons and underdots (`Rājput`, `Śūdra`, `ṛ`, `ṭ`, `ṣ`)
    - `"mixed_historical"` — combines Hunterian and IAST or archaic conventions
 3. List any East Asian scripts (`han`, `hiragana`, `katakana`, `hangul`) legitimately printed in the source under `declared_scripts` (leave `[]` unless actually printed).

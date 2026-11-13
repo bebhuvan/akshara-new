@@ -91,7 +91,7 @@ Historical Indian economic and administrative tables require exact 2D structural
      - **Blank & Nil Cells**: Always emit an explicit cell (`{"text": ""}` or `{"text": "—"}` or `{"text": "..."}`) for every empty or leader-dashed column position so rightward numbers never slide left into the wrong column!
      - **Stacked / Footnoted Numbers Inside a Single Cell**: Some colonial tables print a footnote figure or secondary sub-entry on a second line inside the same ruled box (e.g. `137,196` on line 1 and `*551` directly below it inside the same cell). Preserve the newline `\n` and `<sup>` inside that cell's `text` (`"137,196\n<sup>*</sup>551"`), or if they belong to two distinct horizontal rows, emit two `table_row` blocks — **never** fuse `137,196` and `551` into `137,196551`!
      - **Two-Page Horizontal Spreads (Verso + Recto)**: When a wide statistical statement stretches horizontally across a left (verso) page and its facing right (recto) page, extract all columns physically visible on the current leaf cleanly in left-to-right order (including any repeated stub index number on the recto leaf).
-   - Set `"text"` on every `table_row` to the pipe-joined summary of `cells` (e.g. `"Madras | 1,88,175 | 8 | 0"`).
+   - Set `"text"` on every `table_row` to the pipe-joined summary of `cells` (e.g. `"Berar | 2,45,610 | 8 | 0"`).
 
 ---
 
@@ -112,30 +112,30 @@ Historical Indian economic and administrative tables require exact 2D structural
 ### Example A: Colonial Statistical Table with Spanning Headers, `Rs. As. P.`, Stacked Cell Callout, Split Footnote & Binder Signature
 ```json
 {
-  "printed_folio": "314",
+  "printed_folio": "218",
   "page_orientation": "upright",
   "warning_codes": ["dense_apparatus"],
   "blocks": [
     {
       "type": "running_header",
       "bbox": [280, 52, 718, 74],
-      "text": "APPENDICES."
+      "text": "STATISTICAL APPENDICES."
     },
     {
       "type": "folio",
       "bbox": [858, 52, 904, 74],
-      "text": "314"
+      "text": "218"
     },
     {
       "type": "heading",
       "heading_level": 1,
       "bbox": [370, 102, 628, 128],
-      "text": "APPENDIX W."
+      "text": "APPENDIX B."
     },
     {
       "type": "table_caption",
       "bbox": [140, 142, 860, 182],
-      "text": "<i>Return of Salaries and Pensions paid in India, 1898–99.</i>"
+      "text": "<i>Statement of Land Revenue Establishments, 1891–92.</i>"
     },
     {
       "type": "table_row",
