@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from akshara.extraction.wire_text import CONTROL_CHARS_WARNING, strip_control_chars
 from akshara.core.hashes import nfc_text
 from akshara.core.tags import extract_inline_markers, parse_tagged_text
 
@@ -789,6 +790,7 @@ def normalize_wire_page(
     provenance: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Convert one `PageExtractWireOutput` dict into `(page_record, normalized_blocks)`."""
+    wire_data, control_chars = strip_control_chars(wire_data)
     printed_folio = wire_data.get("printed_folio")
     printed_folio_str = nfc_text(str(printed_folio)).strip() if printed_folio is not None else None
     if not printed_folio_str or is_binder_signature(printed_folio_str, page_number):
@@ -884,7 +886,7 @@ def normalize_wire_page(
         "status": "extracted",
         "printed_folio": printed_folio_str,
         "page_orientation": str(wire_data.get("page_orientation") or "upright"),
-        "warning_codes": list(wire_data.get("warning_codes") or []),
+        "warning_codes": [*(wire_data.get("warning_codes") or []), *([CONTROL_CHARS_WARNING] if control_chars else [])],
         "source_page_sha256": source_page_sha256,
         "provenance": provenance or {},
     }

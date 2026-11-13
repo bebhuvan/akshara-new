@@ -225,3 +225,30 @@ def test_footnote_label_drops_tag_and_quote_wrapping_but_keeps_the_marker():
     assert canonicalize_footnote_label("“2”", "Ibid.") == "2"
     assert canonicalize_footnote_label("12", "Ibid.") == "12"
     assert canonicalize_footnote_label('"', "Ibid.") == '"'
+
+
+def test_control_characters_from_a_reader_are_removed_and_flagged_never_silently():
+    from akshara.extraction.normalize import normalize_wire_page
+    from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
+
+    # Seen on Naoroji p. 412 (run g38-batch-v1): BEL inside a quotation broke the EPUB build.
+    wire = {
+        "printed_folio": "391",
+        "warning_codes": [],
+        "blocks": [
+            {"type": "body", "bbox": [100, 100, 900, 200], "text": "‘A scene of \x07most cruel oppression’"},
+            {
+                "type": "table_row",
+                "bbox": [100, 300, 900, 320],
+                "text": "",
+                "cells": [{"text": "Bengal\x0b"}, {"text": "12"}],
+            },
+        ],
+    }
+    page, blocks = normalize_wire_page(wire, page_number=412, page_count=700, source_page_sha256="a" * 64)
+    assert blocks[0]["plain_text"] == "‘A scene of most cruel oppression’"
+    assert blocks[1]["cells"][0]["text"] == "Bengal"
+    assert page["warning_codes"] == ["control_characters_removed"]
+    page["status"] = "extracted"
+    items = validate_apparatus_and_integrity([page], blocks)
+    assert any(i.category == "control_characters_removed" and i.page_number == 412 for i in items)

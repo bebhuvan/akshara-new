@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from akshara.extraction.wire_text import CONTROL_CHARS_WARNING
 from akshara.core.tags import extract_inline_markers
 from akshara.extraction.normalize import split_note_label_markers, upgrade_colonial_table_blocks
 from akshara.validation import ReviewItem
@@ -86,6 +87,17 @@ def validate_apparatus_and_integrity(
             witness_alpha = int(prov.get("witness_alpha_chars") or 0)
             warnings = set(page.get("warning_codes") or [])
             p_blks = by_page.get(pnum, [])
+            if CONTROL_CHARS_WARNING in warnings:
+                items.append(
+                    ReviewItem(
+                        page_number=pnum,
+                        severity="review",
+                        category=CONTROL_CHARS_WARNING,
+                        message=f"Page {pnum}: the reader's output held invisible control characters, which were removed.",
+                        expected_action="Compare the page with the scan in case a letter was lost where they stood.",
+                        validator="page_integrity",
+                    )
+                )
             has_illus = any(b.get("type") == "illustration" for b in p_blks)
             if witness_alpha >= 250 and "illegible_region" not in warnings:
                 ext_parts: list[str] = []
