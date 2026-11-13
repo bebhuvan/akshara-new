@@ -1,0 +1,194 @@
+# Experiments: the canonical record (`docs/EXPERIMENTS.md`)
+
+The one living record of every quality experiment in this repository: why it was run, how, what it
+cost, what it showed, and what was decided. Keep it current; when a result changes, edit the result here
+and add a dated line to the change log at the bottom. Short per-run entries with run IDs and spend still go
+in `docs/LAB_NOTEBOOK.md`; decisions (with reasons and rejected options) go in `DECISIONS.md`; durable
+laws go in `docs/HARD_WON_LESSONS.md`. This file ties them together.
+
+Last updated: 2026-11-13 (Claude).
+
+---
+
+## 1. What we are trying to do
+
+Make faithful editions of public-domain Indian books from scans: every letter, accent, italic, footnote
+and table cell as printed, nothing modernized, nothing "corrected" (see `AGENTS.md` rule 4). The aim of
+experiments is to raise that fidelity on the hardest pages without adding fragile machinery, and to know
+by measurement, not by impression, whether a change helps.
+
+Two failure modes this record exists to prevent:
+1. **Claims without evidence.** Generation 6 reported "100/100" and "Scan-Audited" on books that had real
+   errors and had not been checked page by page (`DECISIONS.md` D4, D5). Every claim here must point at a
+   scorecard or a run.
+2. **Rewrites instead of measured fixes.** Change one thing, measure it on the exam, keep it only if it wins.
+
+---
+
+## 2. How to run an experiment (protocol)
+
+1. **State the question and the class it targets** (e.g. "fewer diacritic errors on transliteration-heavy
+   prose"). Say what would count as a win before running.
+2. **Estimate the cost and get Bhuvanesh's explicit OK** for any paid call, with a hard cap per run. Caps
+   are checked after each call, so with 8 calls in flight they can overshoot by a few calls.
+3. **Tune on the tuning half only** (`set: "tuning"` in `benchmarks/exam/exam.json`, 27 pages). Never put
+   exam pages, or text from their answer keys, into a prompt.
+4. **Measure noise**: if the change is a re-read, compare against a plain repeat of the base read
+   (`flash-repeat`), not only the original run. Character and table-cell counts swing by about a third
+   between identical runs; diacritic errors barely move (section 6.1).
+5. **Judge mainly by diacritic ("special character") and italics errors per class, plus added marks**
+   (words where the reading has an accent the print does not). A lever that adds marks fails the fidelity
+   rule even if other numbers improve.
+6. **Confirm on the held-out half** (27 pages) before anything becomes a default.
+7. **Record**: scorecard committed (`benchmarks/exam/scorecards/`), a `LAB_NOTEBOOK.md` entry, a
+   `DECISIONS.md` entry, a row in section 6 here, and a law in `HARD_WON_LESSONS.md` if it is durable.
+8. **No gimmicks.** Not allowed: tuning scoring rules until a preferred model wins; prompts containing exam
+   text; "fixes" that guess or normalize text; voting that picks a reading without looking at the image;
+   anything that only helps on exam pages. Allowed: reading the print better (model, image, instructions
+   grounded in what is printed), structure decided from evidence, and flags that send a person to look.
+
+---
+
+## 3. The exam (`benchmarks/exam/`)
+
+**Pages.** 54 fixed pages: 31 from this repo's books, 23 from generation 5's documented failures (read-only
+donor repo). Classes (a page can have several): diacritics/ligatures 26, footnotes 14, dense small type 8,
+statistical tables 8, cross-page joins 7, Indic/Arabic/Persian script 7, plates/maps 7, margin headings 6.
+Each page records the source PDF, page, SHA-256 and a stored 2000-px greyscale JPEG (`scans/`). All 54 are
+also combined, in manifest order, into the book `exam-v1` (`sources/exam-v1.pdf`, sha-pinned) so a reader
+can be run on the whole exam with one command, primary read only (fallbacks, rescues, table double-checks
+and the continuation arbiter are switched off in `books/exam-v1/book.toml`).
+
+**Answer key** (`references/<id>.json`). Status `adjudicated`: the best machine reading (or, for donor
+pages, a fresh transcription) checked line by line against high-zoom crops by AI adjudicators. **No page is
+yet `human_verified`** (only a person may set that). Every correction and doubt is in the file's `notes`;
+contested characters are in `<unclear>`. Known fragile keys: Dutt p. 314 digits (3 vs 8), Buchanan map
+p. 21 small text, Elliot V p. 305 Persian, table conventions (hyphen vs en dash in ranges, ditto marks).
+
+**Disputed earlier "known answers"** (found while building the key):
+- Behar Proverbs p. 164 prints `नहोँ` (o-matra + chandrabindu), not `नहों` as the old glyph seed said.
+- Dutt's *Famines* p. 314: the old repo adjudicated `1,88,175` and total `3,38,502` and built a law on it
+  (`HARD_WON_LESSONS.md` law 6). On this scan 3 and 8 are nearly identical, and the columns balance only
+  with 3s (`1,15,415 + 28,956 + 38,804 = 1,83,175`; `1,83,175 + 1,50,327 = 3,33,502`; the same holds in two
+  other columns). The key now has the 3s inside `<unclear>`. A person with a better scan must settle it.
+
+**Metrics** (per class, error rates, lower is better; invented items count in the totals so rates stay
+within 0..1, except character error rate which uses the usual definition):
+character; special character (letters/marks outside ASCII); markup (italic/bold/small caps, word by word);
+footnote callout-to-note links; continuation flags; block types; table cells.
+
+**Comparison rules** (what counts as the same reading). Each was added on 2026-11-13 after a result exposed
+it; the reason is given because rules changed after seeing results deserve suspicion:
+| Rule | Reason |
+|---|---|
+| Space before `; : ! ?` ignored | adjudicators recorded compositor spacing inconsistently |
+| Dot-leader length ignored | layout, not reading; counted inconsistently |
+| Small-caps letter case ignored (`<sc>Roman</sc>` = `ROMAN`) | same print; the markup metric still scores the style |
+| Footnote and margin-note order ignored (order-free, each character credited once) | two-column notes read across vs down are the same text |
+| Hyphenation ignored (line-end hyphen or letter-hyphen-letter = none; digit ranges still compared) | later stages join line-end hyphens; the key keeps printed breaks. **Cost: wrong joins such as `shop-tax` -> `shoptax` are not scored** |
+| Italics compared per character, word by word | a misread letter inside a long italic run counted twice before |
+
+**Split.** 27 tuning / 27 held-out pages, each class within one or two pages of even, the three cross-page
+pairs kept together (`DECISIONS.md` D10). **Guard.** `akshara benchmark --exam --check` fails if a class gets
+worse than its committed baseline; `tests/test_exam.py` checks every baseline; `./verify` runs on every push.
+
+**Commands.**
+```bash
+uv run akshara benchmark --exam --candidate g38-flash-exam-v1            # score stored outputs (free)
+uv run akshara extract exam-v1 --kind experiment --run-id RUN --model MODEL --cost-ceiling-usd N   # paid
+uv run akshara benchmark --exam --import-run RUN --candidate NAME        # copy a run in, then score
+uv run python benchmarks/exam/levers/fullpage.py VARIANT --set tuning --cap-usd N     # paid levers
+uv run python benchmarks/exam/levers/reread.py LEVER --set tuning --cap-usd N
+```
+
+---
+
+## 4. Candidates on record (`benchmarks/exam/outputs/`)
+
+| Candidate | What it is |
+|---|---|
+| `gemini-3.8-flash` | the canonical runs' original Flash reads of the 31 current-book pages (with book-level context) |
+| `g38-flash-exam-v1`, `g4-hydrogen-exam-v1`, `qwen37-flash-exam-v1`, `qwen38-flash-exam-v1`, `deepseek-flash-exam-v1` | primary reads of all 54 pages as book `exam-v1` |
+| `stage1-run-ir` … `stage4-continuations` | the 31 current-book pages after each later pipeline stage (from stored runs) |
+| `flash-repeat` | Flash read again (noise measurement), both halves |
+| `flash-format`, `flash-formatpass`, `flash-conventions`, `flash-high`, `hydrogen-high`, `hydrogen-conventions` | whole-page levers |
+| `g38-flash-exam-v1+content`, `g4-hydrogen-exam-v1+tiebreak`, `g38-flash-exam-v1+tables` | crop re-read levers (tuning half) |
+
+---
+
+## 5. Experiments in order
+
+| # | Date | Question | Cost | Result in one line | Decision |
+|---|---|---|---|---|---|
+| E1 | 11-13 | Do the proof-ledger "verified" stamps have evidence? | $0 | 298 stamps written in seconds under invented names; real re-reads covered 137 pages | D4 |
+| E2 | 11-13 | How do five readers compare on the exam? | $4.54 | Hydrogen best; Flash close; Qwen/DeepSeek unfit as text sources | D9 |
+| E3 | 11-13 | What do the existing pipeline stages add? | $0 | Almost nothing automatic; careful re-reading against scans is what helped | D11 |
+| E4 | 11-13 | Which quality levers help beyond noise? | $10.01 | Hydrogen; book spelling note for Flash on prose; rare-character flag | D12 |
+
+---
+
+## 6. Results
+
+### 6.1 Noise (E4)
+Flash reading the same pages twice: tuning half — characters 1,485 vs 1,962, table cells 136 vs 240,
+diacritics 54 vs 57, italics 334 vs 351; held-out half — diacritics 78 vs 82. Treat character and table
+differences under about 30% as noise.
+
+### 6.2 Readers (E2; all 54 pages, primary read only)
+| Reader | Cost (54 pp) | Pages read | Char | Diacritic | Italics | Table cells | Marked words altered* |
+|---|---|---|---|---|---|---|---|
+| gemini-4-hydrogen (low) | $2.42 | 54 | 2.0% | 3.1% | 19.7% | 24.4% | 3.4% |
+| gemini-3.8-flash (low) | $0.88 | 54 | 2.0% | 5.2% | 23.3% | 28.6% | 6.0% |
+| qwen3.7-flash | $0.22 | 44 | 22.0% | 18.0% | 71.5% | 84.0% | ~20% |
+| qwen3.8-flash | $0.15 | 34 | 44.8% | 42.7% | 59.3% | 97.1% | ~20% |
+| deepseek-flash | $0.86 | 33 | 46.9% | 73.6% | 85.7% | 93.4% | 25% |
+
+\* among marked words the reader returned. Failed pages count as total misses in the rates. DeepSeek reads
+plain text and cells well on pages it finishes but turns 19th-century acutes into modern macrons
+(`bar-ámad-navisán` -> `bar-āmad-navīsān`) and truncates on many pages. As a disagreement flagger on
+Hydrogen, Flash is best (29% of flags real, catches 46% of Hydrogen's word errors); Qwen and DeepSeek flags
+are about 90% false alarms. Hydrogen vs Flash diacritic errors by half: tuning 39 vs 54, held-out 40 vs 78.
+
+### 6.3 Existing pipeline stages (E3; 31 pages with stored runs)
+Run-time stages (rescues, Argon table adjudicator, normalization): 0 errors removed, 12 added; the
+adjudicator never triggered on these pages. Hotspot verifier: 3 removed. Stored corrections by earlier AI
+sessions working from scans: 215 removed, 43 added (38 from one convention clash on a map page).
+Continuation arbiter: no measurable effect. A perfect tiebreak between Hydrogen and Flash could fix at
+most 33% of Hydrogen's word errors; the rest are errors both make.
+
+### 6.4 Levers (E4; tuning half unless noted)
+| Lever | Base | Diacritic errors | Other effects | Cost/page | Verdict |
+|---|---|---|---|---|---|
+| Hydrogen as reader | Flash | 54->39; held-out 78->40 | italics better; tables a wash | +$0.029 | **adopt** for transliteration-heavy books |
+| Book spelling note | Flash | 43->35 (repeat 49); held-out 47->38 (repeat 49) | added marks 13->10; italics better; table cells worse (38->70 vs repeat) | ~$0 (+ first pass) | **adopt** on prose pages only |
+| Book spelling note | Hydrogen | 30->28; held-out 22->28 | more added marks | ~$0 | reject |
+| Rare-character trigger (<=2 in book) | Flash | — | 71% of flags real; catches 3% | $0 | **adopt** as review flag |
+| Zoomed re-read of dense/footnote/non-Latin blocks | Flash | 54->70 | adds marks 17->28; better on Indic pages | +$0.010 | reject |
+| Tiebreak: Hydrogen re-reads crops where Flash differs | Hydrogen | 39->46 | better on footnotes and Indic | +$0.036 | reject |
+| Whole-table re-read from crop | Flash | — | cells 122->199 | +$0.019 | reject |
+| Italics prompt note / formatting-only pass | Flash | 54->52 / 54->54 | italics no better | ~$0 / +$0.014 | reject |
+| High thinking | Flash / Hydrogen | — / 39->45 | Flash truncates on 18/27 pages | +$0.037 / +$0.022 | reject |
+| Continuation flags by rules in code | models | — | held-out flag errors 22/55 -> 54/84 | $0 | reject |
+| Accent-variant trigger | Flash | — | 95% false alarms | $0 | reject |
+| Media resolution | — | — | already maximum everywhere | — | pointless |
+
+---
+
+## 7. Open questions and next experiments
+
+1. A person checks the fragile answer keys first (Dutt p. 314, Buchanan p. 21, Elliot V p. 305), then the
+   pages where Hydrogen and Flash disagree most.
+2. Tables: no lever helped. Candidates: numeric-cell-only metric; row-by-row reading; a person checking totals
+   in the proofing site. Measure before adopting.
+3. A zoomed re-read limited to non-Latin blocks (both crop levers helped those pages) — test alone, confirm on
+   held-out.
+4. Hydrogen at thinking "medium" (only low and high were tried).
+5. A hyphenation metric, so wrong joins are scored again.
+6. Repeat each main reader at least once to put error bars on every number above.
+7. Derive the spelling note from a canary sample instead of a full first pass (cheaper, and avoids using the
+   page's own first-pass reading).
+
+---
+
+## 8. Change log
+- 2026-11-13: created from the day's work (E1–E4); comparison rules and their reasons recorded.

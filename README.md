@@ -13,7 +13,7 @@ Scans & JP2 Originals -> Lean Wire Observations -> Typed BlockIR -> Deterministi
 
 ## Documentation Map
 
-Read these six canonical documents (plus auto-generated [`CATALOG_STATUS.md`](CATALOG_STATUS.md)) to understand the philosophy, architecture, operational rubric, empirical laws, live experiment log, and build topology:
+Read these seven canonical documents (plus auto-generated [`CATALOG_STATUS.md`](CATALOG_STATUS.md)) to understand the philosophy, architecture, operational rubric, empirical laws, live experiment log, and build topology:
 
 1. **[`docs/MANIFESTO_AND_EVOLUTION.md`](docs/MANIFESTO_AND_EVOLUTION.md)** — Why Akshara exists ("Project Gutenberg for India"), why historical Indian books defeat off-the-shelf OCR and naive LLM pipelines, how the project evolved across six generations, and why Akshara ships transparent **Community Editions** backed by progressive distributed proofreading.
 2. **[`docs/DIGITIZATION_RUBRIC.md`](docs/DIGITIZATION_RUBRIC.md)** — The 4-Gate Solo-Operator Digitization Framework: public-domain rights & scan provenance, `C1`–`C4` complexity classification, mandatory stratified canary protocol, the **100-Point Quantitative Edition Quality Rubric**, and the sustainable 5–8 books/week solo workflow.
@@ -21,6 +21,7 @@ Read these six canonical documents (plus auto-generated [`CATALOG_STATUS.md`](CA
 4. **[`docs/HARD_WON_LESSONS.md`](docs/HARD_WON_LESSONS.md)** — Every empirical lesson paid for across 450+ runs and 43 historical volumes across `akshara_rebuild` and `akshara_new` (Archive.org JP2 blots, native-pixel adaptive DPI, Gemini thinking floors, autoregressive table-total self-reconciliation, CSX mojibake vetoes, NFD diacritic loss, split footnotes, quarto shoulder headers, and more).
 5. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)** — Package map, schema contracts, 19-subcommand CLI workflows, 3-tier edition reports, verification suite, and current project status handoff.
 6. **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** — Anti-sprawl reverse-chronological empirical log of live model bake-offs, prompt experiments, spend telemetry, and promoted laws.
+7. **[`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md)** — The canonical record of every quality experiment: the protocol, the hard-page exam and its scoring rules, and all results with costs and decisions.
 
 ---
 

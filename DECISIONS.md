@@ -286,3 +286,23 @@ living project doc, so it stays out of the six canonical `docs/` files and the r
 
 **Rejected:** adding it to `docs/` (would break the markdown cap and go stale); pasting it only in chat
 (would be lost and could not be shared).
+
+## D14 — `docs/EXPERIMENTS.md` is the canonical record of all experiments (2026-11-13)
+
+**Decided:** A seventh canonical doc, `docs/EXPERIMENTS.md`, holds the experiment protocol (tune on the
+tuning half, measure noise with a repeat, confirm on held-out, no gimmicks), the exam's design and every
+comparison rule with its reason, the candidates on record, and all results with costs. It is edited in
+place as results change and ends with a change log. `docs/LAB_NOTEBOOK.md` keeps short per-run entries,
+`DECISIONS.md` the decisions, `docs/HARD_WON_LESSONS.md` the durable laws (new §5: measurement laws).
+AGENTS.md rule 8 and `akshara doctor` allow it. The review brief in `reviews/` now asks the reviewer to
+judge quality with its own vision against the scans, to propose only genuine (non-gimmick) improvements,
+and to keep `docs/EXPERIMENTS.md` and the other docs current.
+
+Also recorded: `docs/HARD_WON_LESSONS.md` law 6 (models "self-reconciling" Dutt p. 314 totals) is marked
+disputed, because the column sums support the reading the law calls a misread.
+
+**Why:** Bhuvanesh asked for one canonical experiments document; results were scattered across the lab
+notebook, decisions and the build plan, and a reviewer needs one place to start.
+
+**Rejected:** keeping the record inside `reviews/` (a dated snapshot, not a living doc); merging it into
+`LAB_NOTEBOOK.md` (its entries are capped at 15 lines and are chronological, not by topic).

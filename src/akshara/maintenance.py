@@ -624,6 +624,7 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
         "HARD_WON_LESSONS.md",
         "BUILD_PLAN.md",
         "LAB_NOTEBOOK.md",
+        "EXPERIMENTS.md",
     }
     extra_root_md = sorted(p.name for p in repo.root.glob("*.md") if p.name not in allowed_root_md)
     if extra_root_md:

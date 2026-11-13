@@ -7,25 +7,65 @@ Everything below is a claim to be checked, not a fact to be trusted.
 
 ## 1. What we want from you (the reviewer)
 
-You are a sceptical senior reviewer. Your job is to find what we got wrong, what we missed, and which
-conclusions do not follow from the evidence. Please:
+You are a sceptical senior reviewer with strong vision. Your job is to judge the quality of the work with
+your own eyes, find what we got wrong or missed, and say what would genuinely raise the quality of the
+editions. Read this brief, then `docs/EXPERIMENTS.md` (the canonical experiment record) in full.
 
-1. Read this brief end to end. If you can open the repository (private: `github.com/bebhuvan/akshara-new`,
-   or a copy you are given), check the claims against the files named in each section. If you cannot open
-   it, review from this brief alone and say clearly which claims you could not check.
-2. Be adversarial. Look especially for:
-   - conclusions resting on too few pages, a single run, or noisy metrics;
-   - scoring rules that were changed after the results were seen, and whether any change flatters one model;
-   - places where the answer key (the "known-correct" readings) itself may be wrong;
-   - levers or experiments we should have run but did not, and ones we dismissed too quickly;
-   - anything that silently modernizes or "corrects" the historical text (the project's one unbreakable rule);
-   - any claim of accuracy, verification or human checking that is stronger than the evidence.
-3. Do not propose a rewrite of the system. The design was judged sound and a seventh rewrite is the
-   outcome we most want to avoid. Propose small, testable changes instead.
-4. Do not run anything that costs money. Every paid model call needs Bhuvanesh's explicit approval.
-5. Reply with: (a) the five most important problems, ranked, each with the evidence and a concrete fix;
-   (b) experiments you would add, each with an expected cost; (c) claims in this brief you believe are
-   wrong or overstated; (d) anything you could not check.
+### 1.1 Judge the quality yourself, by looking at the scans
+Do not take our scores on trust. Use your own vision on the page images:
+- For each exam page, open `benchmarks/exam/scans/<id>.jpg` (2000 px; ask Bhuvanesh for the source PDF page
+  when you need more zoom for fine diacritics or small type), and compare it with:
+  - the answer key `benchmarks/exam/references/<id>.json`: is it really what is printed? List every
+    disagreement with the exact characters, and say how sure you are;
+  - the readings in `benchmarks/exam/outputs/g4-hydrogen-exam-v1/` and `g38-flash-exam-v1/`: what kinds of
+    errors do the models actually make, and do our scorecards (`benchmarks/exam/scorecards/`) reflect them?
+- Start with the fragile pages: Dutt p. 314 (is the contested digit a 3 or an 8? see `docs/EXPERIMENTS.md`
+  §3), Buchanan p. 21, Elliot V p. 305, Mughal Administration p. 41, and the Palas of Bengal verse pages.
+- Say plainly where you think the answer key is wrong, where a metric hides real errors, and where a model
+  is better or worse than its score suggests.
+
+### 1.2 Find real ways to improve quality, with no gimmicks
+We want quality gains that come from reading the print better, not from making the numbers look better.
+- **Not acceptable:** changing scoring rules until a model wins; prompts that contain exam text or its
+  answers; tricks that only help on these 54 pages; "fixes" that guess, normalize or modernize text; voting
+  or tiebreaks that choose a reading without looking at the image; adding stages whose benefit is unmeasured.
+- **Acceptable:** better reading (model choice, image preparation, instructions grounded in what is printed),
+  structure decided from evidence on the page, and flags that send a person to look at a specific spot.
+- For each proposal give: the error class it targets, why you believe it works (ideally pages you looked
+  at), how to test it on the tuning half and confirm on the held-out half, the expected cost per page, and
+  the risk to fidelity.
+
+### 1.3 Be adversarial about our conclusions
+Look especially for: conclusions resting on too few pages or a single run; scoring rules changed after the
+results were seen (listed with reasons in `docs/EXPERIMENTS.md` §3) and whether any flatters one model;
+experiments we dismissed too quickly; anything that could silently modernize text; any claim of accuracy,
+verification or human checking that is stronger than the evidence.
+
+### 1.4 Keep the documentation canonical
+If you are able to edit the repository (or you hand back edits for Bhuvanesh to apply):
+- `docs/EXPERIMENTS.md` is the **single canonical record of all experiments**. Add your findings and any
+  experiment you run or propose there (results table, open questions, change log at the bottom). Edit
+  results in place when they change; do not start a second experiments file.
+- Record durable lessons in `docs/HARD_WON_LESSONS.md` (section 5 holds the measurement laws), decisions
+  as new numbered entries appended to `DECISIONS.md` (append-only; never edit old ones), short dated run
+  entries in `docs/LAB_NOTEBOOK.md` (15 lines or fewer each), and the status list in `docs/BUILD_PLAN.md` §4.
+- If you find a disputed answer key, fix it in `references/<id>.json` with a line in its `notes` saying who
+  changed what and why; never set `human_verified` (only a person may).
+- Keep `./verify` passing; follow `AGENTS.md` (no new top-level docs, no secrets, no paid calls without
+  Bhuvanesh's OK).
+
+### 1.5 Rules
+- Do not propose a rewrite. The design was judged sound; a seventh rewrite is what we most want to avoid.
+- Do not run anything that costs money. Every paid model call needs Bhuvanesh's explicit approval.
+- If you cannot open the repository, review from this brief and `docs/EXPERIMENTS.md`, and say which claims
+  you could not check.
+
+### 1.6 What to send back
+(a) Your own visual quality assessment: answer-key errors you found, the model error patterns you saw, and
+whether the scores tell the truth; (b) the five most important problems, ranked, each with evidence and a
+concrete fix; (c) your proposals to improve quality (no gimmicks), each with test plan and cost;
+(d) claims in this brief or in `docs/EXPERIMENTS.md` you believe are wrong or overstated; (e) anything you
+could not check; (f) the documentation edits you made or propose.
 
 ---
 
@@ -94,8 +134,10 @@ keep labels honest so a community can take over proofreading later.
 | 80adbc8 | Metrics bounded to 0..1; tuning / held-out split |
 | c1b1e96 | Existing pipeline stages scored stage by stage |
 | 598540e | Quality-lever experiments (paid, approved) |
+| d12704b | This review brief |
+| (next) | Canonical `docs/EXPERIMENTS.md`, new lessons in `docs/HARD_WON_LESSONS.md` §5, brief updated |
 
-Decisions with reasons and rejected alternatives: `DECISIONS.md` D1–D12. Experiment log with spend:
+Decisions with reasons and rejected alternatives: `DECISIONS.md` D1–D14. Experiment log with spend:
 `docs/LAB_NOTEBOOK.md`. Current status and "fix next": `docs/BUILD_PLAN.md` §4.
 
 ---
@@ -119,95 +161,23 @@ strong a label for books where a few percent of pages were re-read?
 
 ---
 
-## 6. The exam (Phase 2): `benchmarks/exam/`
+## 6. The exam, the experiments and their results
 
-- **54 pages**: 31 from the current books, 23 from the previous generation's documented failures (read-only
-  donor repo). Classes and page counts: diacritics/ligatures 26, footnotes 14, dense small type 8,
-  statistical tables 8, cross-page joins 7, Indic/Arabic/Persian script 7, plates/maps 7, margin headings 6
-  (pages can be in several classes). Each page records PDF, page, SHA-256 and a stored 2000-px greyscale JPEG.
-- **Answer key** (`references/<id>.json`): status `adjudicated` = the best machine reading (or, for donor
-  pages, a fresh transcription) checked line by line against high-zoom crops **by AI adjudicators
-  (Claude subagents), not by a person**. `human_verified` may only be set by a person; none are yet.
-  Every correction and doubt is listed in each file's `notes`. Contested spots are in `<unclear>`.
-  - The lead session spot-checked a few claims (they held), and caught one adjudicator that had
-    **overwritten a printed paragraph** with a map description (Periplus p. 89; restored).
-  - The old repo's own "known answers" were wrong twice: Behar Proverbs p. 164 prints `नहोँ` (not
-    `नहों`); Dutt's *Famines* p. 314 column total is almost certainly `1,83,175`, not `1,88,175`
-    (columns balance only with 3s; this scan prints 3 and 8 almost identically). Lowest-confidence keys:
-    Dutt p. 314 digits, Buchanan map p. 21 small text, Elliot V p. 305 Persian.
-- **Scoring is offline and free**: stored raw model outputs are re-run through today's normalizer, so the
-  exam also guards our own code. Metrics per class (error rates, lower is better): characters; special
-  characters (diacritics, ligatures, non-Latin letters); markup (italics/bold/small caps, word by word);
-  footnote callout-to-note links; continuation flags; block types; table cells.
-- **Comparison rules** (each added during the day; see section 9 for why this matters): spaces before
-  `; : ! ?` ignored; dot-leader length ignored; small-caps letter case ignored; footnote and margin-note
-  order ignored (order-free matching, each candidate character credited once); hyphenation ignored (a
-  line-end hyphen or a hyphen between two letters equals none; digit ranges still compared); invented items
-  count in the totals so rates stay within 0..1; character error rate uses the usual definition.
-- **Split**: 27 tuning pages and 27 held-out pages, every class within one or two pages of even, cross-page
-  pairs kept together. Levers are tuned on tuning pages and must win on held-out pages. Exam pages are never
-  used as prompt examples.
-- **Guard**: `akshara benchmark --exam --check` fails if any class gets worse than a committed baseline;
-  tests run it for every baseline; `./verify` and CI run the tests.
-- Also ported: 31 old test cases for Arabic/Persian/Devanagari/Bengali/Kannada/Tamil text, as data against
-  the new code (`tests/test_ported_script_cases.py`). All pass.
+All of this is in **`docs/EXPERIMENTS.md`**, the canonical record: the experiment protocol (§2), how the
+54-page exam and its answer key were built and scored, including every comparison rule and why it was added
+(§3), the candidates on record (§4), the four experiments and their costs (§5), all results (§6: noise,
+five readers, pipeline stages, levers) and the open questions (§7). Please read it in full.
+
+In one paragraph: Gemini 4 Hydrogen reads best (about a third to a half fewer diacritic errors than Gemini
+3.8 Flash, at 2.7x the cost); Qwen and DeepSeek alter a fifth to a quarter of marked words and are unfit as
+text sources; the pipeline's automatic later stages add almost nothing; of eleven levers tried, only the
+stronger reader, a book-spelling note for Flash on prose pages, and a rare-character review flag helped;
+zoomed re-reads added accents the printer did not print; tables remain the weakest class and nothing fixed
+them. Paid spend for the day: about $14.6, all approved.
 
 ---
 
-## 7. Experiments and results
-
-### 7.1 Five readers, primary read only (paid, $4.54 including a $0.014 accident)
-
-The 54 pages were combined into one book (`exam-v1`) and read with rescue passes, fallbacks, table
-double-checks and the continuation arbiter switched off, so each page was read only by the model under
-test. A page a model failed on counts as a total miss; pages skipped by a cost cap are "not run".
-
-| Reader | Cost (54 pp) | Pages read | Char err | Diacritic err | Italics err | Table cells | Diacritic words altered* |
-|---|---|---|---|---|---|---|---|
-| gemini-4-hydrogen (thinking low) | $2.42 | 54 | 2.0% | 3.1% | 19.7% | 24.4% | 3.4% |
-| gemini-3.8-flash (thinking low) | $0.88 | 54 | 2.0% | 5.2% | 23.3% | 28.6% | 6.0% |
-| qwen3.7-flash | $0.22 | 44 | 22.0% | 18.0% | 71.5% | 84.0% | ~20% |
-| qwen3.8-flash | $0.15 | 34 | 44.8% | 42.7% | 59.3% | 97.1% | ~20% |
-| deepseek-flash | $0.86 | 33 | 46.9% | 73.6% | 85.7% | 93.4% | 25% |
-
-\* among words with marks that the reader returned. Rates for Qwen and DeepSeek include failed pages as
-total misses. On pages they did read, Qwen still made 4–5x Gemini's reading errors; DeepSeek read plain
-text and table cells well but altered 28% of diacritics (e.g. Sarkar's printed `bar-ámad-navisán` became
-modern `bar-āmad-navīsān`). As disagreement-flaggers on Hydrogen, Flash was best (29% of its flags were real
-errors; it caught 46% of Hydrogen's word errors); Qwen and DeepSeek flags were about 90% false alarms.
-
-### 7.2 What the existing pipeline stages add (free, 31 pages with stored canonical runs)
-
-Run-time stages (rescues, Argon table adjudicator, normalization): 0 errors removed, 12 small ones added;
-the adjudicator never triggered on these pages. Zoomed hotspot verifier: 3 removed. Corrections stored by
-earlier AI sessions working from scans: 215 removed, 43 added (38 of them one convention clash on a map
-page). Continuation arbiter: no measurable effect. A perfect tiebreak between Hydrogen and Flash readings
-could fix at most 78 of Hydrogen's 240 word errors (33%); the rest are words both models get wrong.
-
-### 7.3 Quality levers (paid, $10.01 approved; `DECISIONS.md` D12)
-
-Noise first: Flash reading the same 27 pages twice changed character errors 1,485 -> 1,962 and wrong table
-cells 136 -> 240, but diacritic errors only 54 -> 57. So diacritic and italics errors were used to judge.
-
-| Lever | Result | Verdict |
-|---|---|---|
-| Hydrogen instead of Flash | diacritic errors -28% tuning (54->39), -50% held-out (78->40) | adopt for transliteration-heavy books |
-| Flash + the book's own recurring spellings as a reference note (from a first pass) | -19% on both halves; added marks did not rise; table pages worse | adopt for Flash, prose pages only |
-| Same note with Hydrogen | no gain; more added marks | reject |
-| Rare-character trigger | 71% of flagged words are errors, but catches 3% | cheap review flag |
-| Zoomed re-read of diacritic-dense/footnote blocks | worse; ADDS marks (17->28) | reject |
-| Hydrogen tiebreak on enlarged crops where Flash disagrees | worse overall; helps footnotes and Indic | reject as general step |
-| Whole-table re-read from enlarged crop | worse | reject |
-| Italics/small-caps prompt note; formatting-only pass | no gain beyond noise | reject |
-| High thinking (Flash; Hydrogen) | Flash truncated on 18/27 pages; Hydrogen no better | reject |
-| Continuation flags decided by rules in code | worse than the models' own flags | reject |
-| Accent-variant trigger | 95% false alarms | reject |
-
-Harness code: `benchmarks/exam/levers/`. Tables remain the weakest class; nothing tested fixed them.
-
----
-
-## 8. Mistakes made today by the reviewer-of-record (Claude)
+## 7. Mistakes made today by the reviewer-of-record (Claude)
 
 Please weigh these when judging the results:
 
@@ -230,35 +200,25 @@ Please weigh these when judging the results:
 
 ---
 
-## 9. Known weaknesses and open questions (please probe these)
+## 8. Known weaknesses (please probe these first)
 
-1. **Answer keys are AI-checked, not human-checked.** If the adjudicators share a model's blind spots, the
-   exam will reward that blind spot. How should we prioritise which pages a person checks first?
-2. **Scoring rules were changed after results were seen** (note order, hyphenation, small caps, leader dots,
-   italics word-matching, bounded totals). Each change has a stated reason, but this is exactly how a metric
-   gets tuned to a preferred answer. Do any of these rules hide real fidelity errors? (E.g. ignoring
-   letter-to-letter hyphens means a wrong join such as `shop-tax` -> `shoptax` is not scored; one was seen.)
-3. **Small samples and single runs.** 27/27 pages, one run per candidate (only Flash was repeated). Are the
-   Hydrogen-vs-Flash and spelling-note conclusions strong enough to change defaults?
-4. **Noise in table and character metrics** is large. Is there a better table metric (e.g. per-row exact
-   match, or numeric-cell-only accuracy)?
-5. **The continuation-flag metric** depends on answer-key conventions (one page had every table row flagged
-   until corrected). Is it measuring anything useful?
-6. **The spelling note was derived from each book's full first pass**, which includes the exam page itself.
-   Is that a leak? (It is model output, not the answer key, but it is information about that page.)
-7. **Hydrogen was tested only at thinking "low"** and at "high" (no better); its default is "high". Medium
-   was not tested.
-8. **Donor pages** were read through today's pipeline from old PDFs; their answer keys were transcribed from
-   scratch, mostly without any prior machine reading to anchor on.
-9. **Tables**: what would you try next that we have not?
-10. **Anything that could silently modernize text** in prompts, normalizer, or the levers we adopted.
+1. **The answer keys were checked by AI, not by a person.** If the adjudicators share a model's blind spots,
+   the exam rewards that blind spot. Your own visual check (§1.1) matters most here.
+2. **Scoring rules were changed after results were seen** (`docs/EXPERIMENTS.md` §3). Each has a reason, but
+   this is how a metric gets tuned to a preferred answer. One known cost: wrong hyphen joins are not scored.
+3. **Small samples, single runs.** 27 tuning and 27 held-out pages; only Flash was repeated.
+4. **A headline lesson may rest on a wrong answer.** `docs/HARD_WON_LESSONS.md` law 6 (models
+   "self-reconciling" Dutt's totals) assumes the printed digit is 8; our check suggests it is 3.
+5. **Tables**: no lever helped; is the table metric itself sound?
+6. **The spelling note** was derived from each book's full first pass, which includes the exam page itself.
 
 ---
 
-## 10. Where things are
+## 9. Where things are
 
 - Rules: `AGENTS.md`; architecture: `docs/ARCHITECTURE.md` (§6 provenance, §7 exam)
-- Decisions: `DECISIONS.md`; experiment log: `docs/LAB_NOTEBOOK.md`; status: `docs/BUILD_PLAN.md` §4
+- **Canonical experiment record: `docs/EXPERIMENTS.md`**; laws: `docs/HARD_WON_LESSONS.md` (§5 measurement laws)
+- Decisions: `DECISIONS.md`; per-run log: `docs/LAB_NOTEBOOK.md`; status: `docs/BUILD_PLAN.md` §4
 - Exam: `benchmarks/exam/exam.json` (pages, classes, split), `references/`, `outputs/<candidate>/`,
   `scorecards/`, `baselines/`, `levers/` (paid lever harnesses)
 - Scorer: `src/akshara/validation/exam.py`, `exam_runner.py`; tests: `tests/test_exam.py`,

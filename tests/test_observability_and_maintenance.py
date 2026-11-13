@@ -449,6 +449,8 @@ def test_catalog_status_stale_edits_gc_safety_doctor_and_cli_commands(tmp_path: 
     assert cli_main(["--root", str(repo.root), "doctor"]) == 0
 
     atomic_write_text(repo.root / "DECISIONS.md", "# Decisions\n")
+    (repo.root / "docs").mkdir(exist_ok=True)
+    atomic_write_text(repo.root / "docs" / "EXPERIMENTS.md", "# Experiments\n")
     assert not any(i["check"] == "doc_sprawl" for i in run_repo_doctor(paths=repo)["issues"])
 
     atomic_write_text(repo.root / "SPRAWL_NOTES_TEMP.md", "# Unsanctioned doc sprawl\n")
