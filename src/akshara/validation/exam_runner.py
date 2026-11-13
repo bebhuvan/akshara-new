@@ -15,6 +15,10 @@ def exam_paths(repo: RepoPaths, candidate: str) -> tuple[Path, Path, Path]:
     return exam_dir, exam_dir / "scorecards" / f"{candidate}.json", exam_dir / "baselines" / f"{candidate}.json"
 
 
+def _fmt(rate: float | None) -> str:
+    return "-" if rate is None else f"{rate:.3f}"
+
+
 def format_scorecard(card: dict) -> str:
     lines = [
         f"Exam scorecard for {card['candidate']}: {card['pages_scored']} of {card['pages_total']} pages scored "
@@ -29,6 +33,13 @@ def format_scorecard(card: dict) -> str:
             r = row["metrics"][m]["rate"]
             cells.append(f"{'-' if r is None else f'{r:.4f}':>12}")
         lines.append(f"{cls:24} {row['pages_scored']:>3}/{row['pages_in_exam']:<3} " + " ".join(cells))
+    for name, rows in card.get("by_set", {}).items():
+        parts = []
+        for cls, row in rows.items():
+            c = row["metrics"]["character_error_rate"]["rate"]
+            sp = row["metrics"]["special_character_error_rate"]["rate"]
+            parts.append(f"{cls[:10]} {_fmt(c)}/{_fmt(sp)}")
+        lines.append(f"{name:>9} set (char/special): " + ", ".join(parts))
     if card["pages_without_output"]:
         lines.append(
             f"No stored output yet for {len(card['pages_without_output'])} page(s): {', '.join(card['pages_without_output'])}"

@@ -17,7 +17,8 @@
     "image": "scans/mughal-administration-p0041.jpg",
     "image_sha256": "d71543162a6c04e4e9fc0e0a91b970ff97d587cc421d5b7f8f08c8501525002d"
    },
-   "reference": "references/mughal-administration-p0041.json"
+   "reference": "references/mughal-administration-p0041.json",
+   "set": "held_out"
   },
   {
    "id": "mughal-administration-p0042",
@@ -35,7 +36,8 @@
     "image": "scans/mughal-administration-p0042.jpg",
     "image_sha256": "4cd4fbac0181096078b595b4da85971cb97181cc1c4f46124f516bc819c66d97"
    },
-   "reference": "references/mughal-administration-p0042.json"
+   "reference": "references/mughal-administration-p0042.json",
+   "set": "held_out"
   },
   {
    "id": "palas-of-bengal-p0051",
@@ -52,7 +54,8 @@
     "image": "scans/palas-of-bengal-p0051.jpg",
     "image_sha256": "63b31bc342aa04d129680e6c25661d7eb2d960ff439a3809b382c797f5285a88"
    },
-   "reference": "references/palas-of-bengal-p0051.json"
+   "reference": "references/palas-of-bengal-p0051.json",
+   "set": "tuning"
   },
   {
    "id": "palas-of-bengal-p0066",
@@ -70,7 +73,8 @@
     "image": "scans/palas-of-bengal-p0066.jpg",
     "image_sha256": "b0e6432c8a5286cd02057f302034281b7c8530925db4824f019b428f13e70667"
    },
-   "reference": "references/palas-of-bengal-p0066.json"
+   "reference": "references/palas-of-bengal-p0066.json",
+   "set": "tuning"
   },
   {
    "id": "periplus-erythraean-sea-p0076",
@@ -87,7 +91,8 @@
     "image": "scans/periplus-erythraean-sea-p0076.jpg",
     "image_sha256": "e25accf223b3c7cf6d789a5bb6c0c6758dbb4dfa575d928fa3e341e657e7149f"
    },
-   "reference": "references/periplus-erythraean-sea-p0076.json"
+   "reference": "references/periplus-erythraean-sea-p0076.json",
+   "set": "tuning"
   },
   {
    "id": "palas-of-bengal-p0081",
@@ -105,7 +110,8 @@
     "image": "scans/palas-of-bengal-p0081.jpg",
     "image_sha256": "cbe0ec8d91654a996ccc8579c8b937b38f5358c52bf577696a70212f32b0c2ff"
    },
-   "reference": "references/palas-of-bengal-p0081.json"
+   "reference": "references/palas-of-bengal-p0081.json",
+   "set": "tuning"
   },
   {
    "id": "palas-of-bengal-p0048",
@@ -123,7 +129,8 @@
     "image": "scans/palas-of-bengal-p0048.jpg",
     "image_sha256": "1c4c55ffcbc540d513a509ae39dd001deb6cb3ad31fe3bf1e18fc2703cd9365d"
    },
-   "reference": "references/palas-of-bengal-p0048.json"
+   "reference": "references/palas-of-bengal-p0048.json",
+   "set": "held_out"
   },
   {
    "id": "palas-of-bengal-p0079",
@@ -140,7 +147,8 @@
     "image": "scans/palas-of-bengal-p0079.jpg",
     "image_sha256": "31e625083dc2c0ef11e3bf886c4e251132de9bf769560dde0cabc53a6b817258"
    },
-   "reference": "references/palas-of-bengal-p0079.json"
+   "reference": "references/palas-of-bengal-p0079.json",
+   "set": "held_out"
   },
   {
    "id": "from-akbar-to-aurangzeb-p0035",
@@ -158,7 +166,8 @@
     "image": "scans/from-akbar-to-aurangzeb-p0035.jpg",
     "image_sha256": "1df2f970327ba30e68b93e8bca51e1d43e0e9abe8cb3f8ac4a9ee54450f38c85"
    },
-   "reference": "references/from-akbar-to-aurangzeb-p0035.json"
+   "reference": "references/from-akbar-to-aurangzeb-p0035.json",
+   "set": "held_out"
   },
   {
    "id": "from-akbar-to-aurangzeb-p0036",
@@ -176,7 +185,8 @@
     "image": "scans/from-akbar-to-aurangzeb-p0036.jpg",
     "image_sha256": "100468310dc59716bf55967e88efef2e23421ce5b77b5ebc38bf397f858935bf"
    },
-   "reference": "references/from-akbar-to-aurangzeb-p0036.json"
+   "reference": "references/from-akbar-to-aurangzeb-p0036.json",
+   "set": "held_out"
   },
   {
    "id": "india-at-the-death-of-akbar-p0043",
@@ -194,7 +204,8 @@
     "image": "scans/india-at-the-death-of-akbar-p0043.jpg",
     "image_sha256": "613a9ab1305e3da2dae012c35c694462fdc0d31456de15f5b5e8b9e9dfda75e5"
    },
-   "reference": "references/india-at-the-death-of-akbar-p0043.json"
+   "reference": "references/india-at-the-death-of-akbar-p0043.json",
+   "set": "tuning"
   },
   {
    "id": "india-at-the-death-of-akbar-p0044",
@@ -212,7 +223,8 @@
     "image": "scans/india-at-the-death-of-akbar-p0044.jpg",
     "image_sha256": "21f1f4a98c6bf3e002e6e4381250e3f8235302915f52eea0d10ec0fbd24347c1"
    },
-   "reference": "references/india-at-the-death-of-akbar-p0044.json"
+   "reference": "references/india-at-the-death-of-akbar-p0044.json",
+   "set": "tuning"
   },
   {
    "id": "palas-of-bengal-p0054",
@@ -230,7 +242,8 @@
     "image": "scans/palas-of-bengal-p0054.jpg",
     "image_sha256": "b51713bf21e08de2b0f2d8ff82b750fd229bdde49d758c352f718e32e7c182ad"
    },
-   "reference": "references/palas-of-bengal-p0054.json"
+   "reference": "references/palas-of-bengal-p0054.json",
+   "set": "held_out"
   },
   {
    "id": "east-india-exchange-currency-1920-p0005",
@@ -248,7 +261,8 @@
     "image": "scans/east-india-exchange-currency-1920-p0005.jpg",
     "image_sha256": "6030ec9c503cbc1d19f8d36c5e4b1b71d47be972703c97d05a520516c9437294"
    },
-   "reference": "references/east-india-exchange-currency-1920-p0005.json"
+   "reference": "references/east-india-exchange-currency-1920-p0005.json",
+   "set": "tuning"
   },
   {
    "id": "from-akbar-to-aurangzeb-p0072",
@@ -265,7 +279,8 @@
     "image": "scans/from-akbar-to-aurangzeb-p0072.jpg",
     "image_sha256": "501826ed47d589ee83200db41c8cc626a1fb9bf7b1d4a24041a8d8a5def72128"
    },
-   "reference": "references/from-akbar-to-aurangzeb-p0072.json"
+   "reference": "references/from-akbar-to-aurangzeb-p0072.json",
+   "set": "tuning"
   },
   {
    "id": "india-at-the-death-of-akbar-p0269",
@@ -282,7 +297,8 @@
     "image": "scans/india-at-the-death-of-akbar-p0269.jpg",
     "image_sha256": "f6bcd3a625874b5a541be28070fa7814fc89679675fef7a4e9cc5d512d45140b"
    },
-   "reference": "references/india-at-the-death-of-akbar-p0269.json"
+   "reference": "references/india-at-the-death-of-akbar-p0269.json",
+   "set": "held_out"
   },
   {
    "id": "palas-of-bengal-p0122",
@@ -299,7 +315,8 @@
     "image": "scans/palas-of-bengal-p0122.jpg",
     "image_sha256": "b589d5b5dd65f0c400eb4bbae6be1639409ad446042154ff6c22c895490e601b"
    },
-   "reference": "references/palas-of-bengal-p0122.json"
+   "reference": "references/palas-of-bengal-p0122.json",
+   "set": "tuning"
   },
   {
    "id": "palas-of-bengal-p0041",
@@ -317,7 +334,8 @@
     "image": "scans/palas-of-bengal-p0041.jpg",
     "image_sha256": "62cbe810c898b292a564deb989a4def4d830d9c0a2e6392dfbbac1435614af36"
    },
-   "reference": "references/palas-of-bengal-p0041.json"
+   "reference": "references/palas-of-bengal-p0041.json",
+   "set": "held_out"
   },
   {
    "id": "palas-of-bengal-p0057",
@@ -335,7 +353,8 @@
     "image": "scans/palas-of-bengal-p0057.jpg",
     "image_sha256": "2795b21ce66f244c80f3e4f03b0f8492b45de3f5310c86553aba259b049cdecb"
    },
-   "reference": "references/palas-of-bengal-p0057.json"
+   "reference": "references/palas-of-bengal-p0057.json",
+   "set": "tuning"
   },
   {
    "id": "peishwas-diaries-intro-p0024",
@@ -352,7 +371,8 @@
     "image": "scans/peishwas-diaries-intro-p0024.jpg",
     "image_sha256": "0ea65f116fc5b868a898da7433e57c8856fe2255b1707be93904e899fb4b22c1"
    },
-   "reference": "references/peishwas-diaries-intro-p0024.json"
+   "reference": "references/peishwas-diaries-intro-p0024.json",
+   "set": "held_out"
   },
   {
    "id": "peishwas-diaries-intro-p0030",
@@ -369,7 +389,8 @@
     "image": "scans/peishwas-diaries-intro-p0030.jpg",
     "image_sha256": "8a0404772ebc202d9bbc9eef157cef1bfc153f2c2747287e076fdc93cf7f6db9"
    },
-   "reference": "references/peishwas-diaries-intro-p0030.json"
+   "reference": "references/peishwas-diaries-intro-p0030.json",
+   "set": "tuning"
   },
   {
    "id": "from-akbar-to-aurangzeb-p0022",
@@ -386,7 +407,8 @@
     "image": "scans/from-akbar-to-aurangzeb-p0022.jpg",
     "image_sha256": "92a584aad8f054dece1e295f680923c1ff090e2a2b5cc9c500a2256f58034d50"
    },
-   "reference": "references/from-akbar-to-aurangzeb-p0022.json"
+   "reference": "references/from-akbar-to-aurangzeb-p0022.json",
+   "set": "held_out"
   },
   {
    "id": "periplus-erythraean-sea-p0089",
@@ -403,7 +425,8 @@
     "image": "scans/periplus-erythraean-sea-p0089.jpg",
     "image_sha256": "d9dfc0329db92005c836d3ad19e7d19b644da44e6c0b71d93cd050bfbe6b879c"
    },
-   "reference": "references/periplus-erythraean-sea-p0089.json"
+   "reference": "references/periplus-erythraean-sea-p0089.json",
+   "set": "held_out"
   },
   {
    "id": "periplus-erythraean-sea-p0192",
@@ -420,7 +443,8 @@
     "image": "scans/periplus-erythraean-sea-p0192.jpg",
     "image_sha256": "38bb73c37349c52c406870d7398e6750253ed96f3811987c0716dd83378b4d94"
    },
-   "reference": "references/periplus-erythraean-sea-p0192.json"
+   "reference": "references/periplus-erythraean-sea-p0192.json",
+   "set": "tuning"
   },
   {
    "id": "periplus-erythraean-sea-p0254",
@@ -437,7 +461,8 @@
     "image": "scans/periplus-erythraean-sea-p0254.jpg",
     "image_sha256": "8cc4dc46f1e39ed888bfa2752797b64dfedb42b3a7d9c9cbdda344276510e316"
    },
-   "reference": "references/periplus-erythraean-sea-p0254.json"
+   "reference": "references/periplus-erythraean-sea-p0254.json",
+   "set": "held_out"
   },
   {
    "id": "palas-of-bengal-p0101",
@@ -455,7 +480,8 @@
     "image": "scans/palas-of-bengal-p0101.jpg",
     "image_sha256": "1dcd20ebedbd5558cc1054c0dc7960b023e6c6a23e5de904dadc2ed606d26d9c"
    },
-   "reference": "references/palas-of-bengal-p0101.json"
+   "reference": "references/palas-of-bengal-p0101.json",
+   "set": "tuning"
   },
   {
    "id": "truth-about-indian-opium-p0011",
@@ -472,7 +498,8 @@
     "image": "scans/truth-about-indian-opium-p0011.jpg",
     "image_sha256": "37b0f5d26e8f2a833440d3aeefeed8537861ebafdcf6de5bd8e006a67c5da1d8"
    },
-   "reference": "references/truth-about-indian-opium-p0011.json"
+   "reference": "references/truth-about-indian-opium-p0011.json",
+   "set": "tuning"
   },
   {
    "id": "truth-about-indian-opium-p0015",
@@ -489,7 +516,8 @@
     "image": "scans/truth-about-indian-opium-p0015.jpg",
     "image_sha256": "e82b9f4b2b78faa6161d61690b89f05c7c30a24d77fc3a42a9c37ecf449d25ac"
    },
-   "reference": "references/truth-about-indian-opium-p0015.json"
+   "reference": "references/truth-about-indian-opium-p0015.json",
+   "set": "held_out"
   },
   {
    "id": "from-akbar-to-aurangzeb-p0183",
@@ -506,7 +534,8 @@
     "image": "scans/from-akbar-to-aurangzeb-p0183.jpg",
     "image_sha256": "20ef427b0d9b16946f53e63575246adcfb7f530a6e97966bc6319da0fa5058e0"
    },
-   "reference": "references/from-akbar-to-aurangzeb-p0183.json"
+   "reference": "references/from-akbar-to-aurangzeb-p0183.json",
+   "set": "tuning"
   },
   {
    "id": "from-akbar-to-aurangzeb-p0148",
@@ -523,7 +552,8 @@
     "image": "scans/from-akbar-to-aurangzeb-p0148.jpg",
     "image_sha256": "7370a361fe171814aa275d1c5b8ece6894d3b38394938a2b5dfeda1bf99e01c3"
    },
-   "reference": "references/from-akbar-to-aurangzeb-p0148.json"
+   "reference": "references/from-akbar-to-aurangzeb-p0148.json",
+   "set": "held_out"
   },
   {
    "id": "periplus-erythraean-sea-p0120",
@@ -541,7 +571,8 @@
     "image": "scans/periplus-erythraean-sea-p0120.jpg",
     "image_sha256": "a99ec1251e7efd1f4f40493f76f1d1e9def73b82325defd8505278e6a764b210"
    },
-   "reference": "references/periplus-erythraean-sea-p0120.json"
+   "reference": "references/periplus-erythraean-sea-p0120.json",
+   "set": "held_out"
   },
   {
    "id": "donor-kashmiri-proverbs-p0013",
@@ -558,7 +589,8 @@
     "image": "scans/donor-kashmiri-proverbs-p0013.jpg",
     "image_sha256": "63cab81b7f93effd8e8c785b684b5ce3182d6e4ac250d1f5e5918b450a7e8266"
    },
-   "reference": "references/donor-kashmiri-proverbs-p0013.json"
+   "reference": "references/donor-kashmiri-proverbs-p0013.json",
+   "set": "tuning"
   },
   {
    "id": "donor-elphinstone-i-p0012",
@@ -576,7 +608,8 @@
     "image": "scans/donor-elphinstone-i-p0012.jpg",
     "image_sha256": "7c841b5330559f0676d66ff6de0985e9af6d6c02383844cfdb8476d949745518"
    },
-   "reference": "references/donor-elphinstone-i-p0012.json"
+   "reference": "references/donor-elphinstone-i-p0012.json",
+   "set": "tuning"
   },
   {
    "id": "donor-elphinstone-i-p0060",
@@ -595,7 +628,8 @@
     "image": "scans/donor-elphinstone-i-p0060.jpg",
     "image_sha256": "38b600e092671399e91dead3bcf2c8d161153d4b147fd237234286430b15adf0"
    },
-   "reference": "references/donor-elphinstone-i-p0060.json"
+   "reference": "references/donor-elphinstone-i-p0060.json",
+   "set": "tuning"
   },
   {
    "id": "donor-elphinstone-i-p0430",
@@ -612,7 +646,8 @@
     "image": "scans/donor-elphinstone-i-p0430.jpg",
     "image_sha256": "33e1df70e02126f29464251c984879fc3a33832cdcca7229f9dff8a490930939"
    },
-   "reference": "references/donor-elphinstone-i-p0430.json"
+   "reference": "references/donor-elphinstone-i-p0430.json",
+   "set": "held_out"
   },
   {
    "id": "donor-ferishta-dekkan-p0040",
@@ -629,7 +664,8 @@
     "image": "scans/donor-ferishta-dekkan-p0040.jpg",
     "image_sha256": "7170a04b04547a447df401b6b74ce3529691832bb30bb4e7f8ef98b2f7041d43"
    },
-   "reference": "references/donor-ferishta-dekkan-p0040.json"
+   "reference": "references/donor-ferishta-dekkan-p0040.json",
+   "set": "held_out"
   },
   {
    "id": "donor-derozio-poems-p0084",
@@ -646,7 +682,8 @@
     "image": "scans/donor-derozio-poems-p0084.jpg",
     "image_sha256": "717acdb3cd3594eabf207f45025b8da9e9e39e323fd640a51263340878708730"
    },
-   "reference": "references/donor-derozio-poems-p0084.json"
+   "reference": "references/donor-derozio-poems-p0084.json",
+   "set": "tuning"
   },
   {
    "id": "donor-weber-literature-p0018",
@@ -664,7 +701,8 @@
     "image": "scans/donor-weber-literature-p0018.jpg",
     "image_sha256": "3c980a8855e5cb9371d38b86df996120caf479ec62ba45a6730968d1984ffbb8"
    },
-   "reference": "references/donor-weber-literature-p0018.json"
+   "reference": "references/donor-weber-literature-p0018.json",
+   "set": "held_out"
   },
   {
    "id": "donor-alberuni-ii-p0125",
@@ -682,7 +720,8 @@
     "image": "scans/donor-alberuni-ii-p0125.jpg",
     "image_sha256": "5028853d9532bd62da211819db21f92c8262ce7514bede746a5621fd0ce27644"
    },
-   "reference": "references/donor-alberuni-ii-p0125.json"
+   "reference": "references/donor-alberuni-ii-p0125.json",
+   "set": "held_out"
   },
   {
    "id": "donor-alberuni-ii-p0225",
@@ -700,7 +739,8 @@
     "image": "scans/donor-alberuni-ii-p0225.jpg",
     "image_sha256": "26822e2586791d2ab04befab253e4635c1d9d2d4b506f1532749fcfb752c1df0"
    },
-   "reference": "references/donor-alberuni-ii-p0225.json"
+   "reference": "references/donor-alberuni-ii-p0225.json",
+   "set": "tuning"
   },
   {
    "id": "donor-alberuni-ii-p0435",
@@ -718,7 +758,8 @@
     "image": "scans/donor-alberuni-ii-p0435.jpg",
     "image_sha256": "55bd0d08f59dbad369e925a0ba663d91bcc30883230f1ea1320b0b13a1cd6f62"
    },
-   "reference": "references/donor-alberuni-ii-p0435.json"
+   "reference": "references/donor-alberuni-ii-p0435.json",
+   "set": "held_out"
   },
   {
    "id": "donor-behar-proverbs-p0164",
@@ -735,7 +776,8 @@
     "image": "scans/donor-behar-proverbs-p0164.jpg",
     "image_sha256": "f1ed06f71cfa789f3c94040e0ada27d7a316392f7511765def6860dd18847f09"
    },
-   "reference": "references/donor-behar-proverbs-p0164.json"
+   "reference": "references/donor-behar-proverbs-p0164.json",
+   "set": "tuning"
   },
   {
    "id": "donor-behar-proverbs-p0307",
@@ -753,7 +795,8 @@
     "image": "scans/donor-behar-proverbs-p0307.jpg",
     "image_sha256": "e03500b06ad46d90b463b9d976c9d3a48553273f0be472a89c4d5c8db5b410c1"
    },
-   "reference": "references/donor-behar-proverbs-p0307.json"
+   "reference": "references/donor-behar-proverbs-p0307.json",
+   "set": "held_out"
   },
   {
    "id": "donor-elliot-v-p0305",
@@ -772,7 +815,8 @@
     "image": "scans/donor-elliot-v-p0305.jpg",
     "image_sha256": "420b42a51556dc145d27722f7bfaf5388ffe40c00ac3dd430f1504673bf71c57"
    },
-   "reference": "references/donor-elliot-v-p0305.json"
+   "reference": "references/donor-elliot-v-p0305.json",
+   "set": "tuning"
   },
   {
    "id": "donor-elliot-i-p0066",
@@ -790,7 +834,8 @@
     "image": "scans/donor-elliot-i-p0066.jpg",
     "image_sha256": "e34b4a780ad60674bafdd9b59798165c874ab1ade6f0db8f0dd60f962c881fb1"
    },
-   "reference": "references/donor-elliot-i-p0066.json"
+   "reference": "references/donor-elliot-i-p0066.json",
+   "set": "held_out"
   },
   {
    "id": "donor-rukaat-alamgiri-p0020",
@@ -807,7 +852,8 @@
     "image": "scans/donor-rukaat-alamgiri-p0020.jpg",
     "image_sha256": "7512cd9c6074c00b875958b6555fb66a97cfccf7a35af84d5ebc84a0838951f3"
    },
-   "reference": "references/donor-rukaat-alamgiri-p0020.json"
+   "reference": "references/donor-rukaat-alamgiri-p0020.json",
+   "set": "tuning"
   },
   {
    "id": "donor-rukaat-alamgiri-p0041",
@@ -825,7 +871,8 @@
     "image": "scans/donor-rukaat-alamgiri-p0041.jpg",
     "image_sha256": "684006d510c8e01a850b255530360b8ec2dfa78ad4ce5dc96bbbc957d2dceeb1"
    },
-   "reference": "references/donor-rukaat-alamgiri-p0041.json"
+   "reference": "references/donor-rukaat-alamgiri-p0041.json",
+   "set": "tuning"
   },
   {
    "id": "donor-watters-yuan-chwang-p0015",
@@ -843,7 +890,8 @@
     "image": "scans/donor-watters-yuan-chwang-p0015.jpg",
     "image_sha256": "36201422cd312165e3a58cc4192917916d3b00f2a8ea1d055491d6ced75f465d"
    },
-   "reference": "references/donor-watters-yuan-chwang-p0015.json"
+   "reference": "references/donor-watters-yuan-chwang-p0015.json",
+   "set": "tuning"
   },
   {
    "id": "donor-naoroji-poverty-p0501",
@@ -860,7 +908,8 @@
     "image": "scans/donor-naoroji-poverty-p0501.jpg",
     "image_sha256": "29234c104c5d2f57ec5f6517ace71c65c84361b5ba6bbf097e4d041f1f9bf2f6"
    },
-   "reference": "references/donor-naoroji-poverty-p0501.json"
+   "reference": "references/donor-naoroji-poverty-p0501.json",
+   "set": "tuning"
   },
   {
    "id": "donor-dutt-famines-p0314",
@@ -878,7 +927,8 @@
     "image": "scans/donor-dutt-famines-p0314.jpg",
     "image_sha256": "8960a82a55181e8e3e7cc9b0af0f6f1aa51bedf393c8be26525a741f8061b0c4"
    },
-   "reference": "references/donor-dutt-famines-p0314.json"
+   "reference": "references/donor-dutt-famines-p0314.json",
+   "set": "held_out"
   },
   {
    "id": "donor-pirie-kashmir-p0010",
@@ -895,7 +945,8 @@
     "image": "scans/donor-pirie-kashmir-p0010.jpg",
     "image_sha256": "cee932fee1bdfc2b228ae43e41d934c9aae35f241f5a14d31c8b33317bef7be6"
    },
-   "reference": "references/donor-pirie-kashmir-p0010.json"
+   "reference": "references/donor-pirie-kashmir-p0010.json",
+   "set": "held_out"
   },
   {
    "id": "donor-buchanan-madras-p0021",
@@ -912,7 +963,8 @@
     "image": "scans/donor-buchanan-madras-p0021.jpg",
     "image_sha256": "f84685f2f0dc715f59387c06f2955476852de8f17a5054ad0bc0fe6a83191196"
    },
-   "reference": "references/donor-buchanan-madras-p0021.json"
+   "reference": "references/donor-buchanan-madras-p0021.json",
+   "set": "tuning"
   },
   {
    "id": "donor-rockhill-buddha-p0077",
@@ -929,7 +981,8 @@
     "image": "scans/donor-rockhill-buddha-p0077.jpg",
     "image_sha256": "3b488d1b7355168c29d6b03d888ffdad7f264a73510eaf78289ab9839fe07ddc"
    },
-   "reference": "references/donor-rockhill-buddha-p0077.json"
+   "reference": "references/donor-rockhill-buddha-p0077.json",
+   "set": "held_out"
   },
   {
    "id": "donor-buchanan-madras-p0243",
@@ -946,7 +999,8 @@
     "image": "scans/donor-buchanan-madras-p0243.jpg",
     "image_sha256": "e64a09eb5552a8837ea40759c41448cb63b49508e2bbb00391d848c82b44fff8"
    },
-   "reference": "references/donor-buchanan-madras-p0243.json"
+   "reference": "references/donor-buchanan-madras-p0243.json",
+   "set": "held_out"
   }
  ]
 }

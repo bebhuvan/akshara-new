@@ -48,6 +48,8 @@ METRICS = (
     "table_cell_error_rate",
 )
 REFERENCE_STATUSES = frozenset({"adjudicated", "human_verified"})
+# Levers are tuned on "tuning" pages only and must then win on "held_out" pages (DECISIONS.md D10).
+EXAM_SETS = ("tuning", "held_out")
 # Rates may differ by float noise only; anything larger is a real regression.
 _TOLERANCE = 1e-9
 
@@ -141,7 +143,7 @@ def _stream_texts(blocks: list[dict[str, Any]]) -> dict[str, str]:
     return {k: " ".join(v) for k, v in _stream_pieces(blocks).items()}
 
 
-def _order_free_alignment(ref_pieces: list[str], cand_text: str) -> tuple[int, int]:
+def _order_free_alignment(ref_pieces: list[str], cand_text: str) -> tuple[int, int, int]:
     """Edits when order does not matter: each reference piece is matched wherever it sits in the
     candidate text (so notes read across instead of down, or two notes printed on one line and read as
     one block, cost nothing); unmatched characters on either side count as errors."""
@@ -160,13 +162,13 @@ def _order_free_alignment(ref_pieces: list[str], cand_text: str) -> tuple[int, i
         edits += matched.count(False)
         special += sum(1 for ch, ok in zip(piece, matched) if not ok and _is_special(ch))
     edits += sum(1 for ch, ok in zip(cand_text, used) if not ok and not ch.isspace())
-    special += sum(1 for ch, ok in zip(cand_text, used) if not ok and _is_special(ch))
-    return edits, special
+    invented = sum(1 for ch, ok in zip(cand_text, used) if not ok and _is_special(ch))
+    return edits, special + invented, invented
 
 
-def _char_alignment(ref: str, hyp: str) -> tuple[int, int]:
-    """Return (edits, special-character edits) between two strings."""
-    edits = special = 0
+def _char_alignment(ref: str, hyp: str) -> tuple[int, int, int]:
+    """Return (edits, special-character edits, special characters the candidate invented)."""
+    edits = special = invented = 0
     sm = difflib.SequenceMatcher(None, ref, hyp, autojunk=False)
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal":
@@ -175,7 +177,8 @@ def _char_alignment(ref: str, hyp: str) -> tuple[int, int]:
         ref_sp = sum(1 for ch in ref[i1:i2] if _is_special(ch))
         hyp_sp = sum(1 for ch in hyp[j1:j2] if _is_special(ch))
         special += max(ref_sp, hyp_sp)
-    return edits, special
+        invented += max(0, hyp_sp - ref_sp)
+    return edits, special, invented
 
 
 def _coverage(ref: str, hyp: str) -> float:
@@ -226,24 +229,28 @@ def _table_rows(blocks: list[dict[str, Any]]) -> list[list[str]]:
     return [b["cells"] or [_norm(b["plain"])] for b in blocks if b["type"] == "table_row"]
 
 
-def _table_cell_errors(ref_rows: list[list[str]], cand_rows: list[list[str]]) -> int:
-    errors = 0
+def _table_cell_errors(ref_rows: list[list[str]], cand_rows: list[list[str]]) -> tuple[int, int]:
+    """Return (wrong cells, cell positions compared). Positions include cells the candidate invented,
+    so the rate never exceeds 1."""
+    errors = positions = 0
     sm = difflib.SequenceMatcher(
         None, [" | ".join(r) for r in ref_rows], [" | ".join(r) for r in cand_rows], autojunk=False
     )
     for op, i1, i2, j1, j2 in sm.get_opcodes():
         if op == "equal":
+            positions += sum(len(r) for r in ref_rows[i1:i2])
             continue
         rr, cr = ref_rows[i1:i2], cand_rows[j1:j2]
         for k in range(max(len(rr), len(cr))):
             a = rr[k] if k < len(rr) else []
             b = cr[k] if k < len(cr) else []
+            positions += max(len(a), len(b))
             errors += sum(
                 1
                 for x in range(max(len(a), len(b)))
                 if (a[x] if x < len(a) else None) != (b[x] if x < len(b) else None)
             )
-    return errors
+    return errors, positions
 
 
 def score_page(reference_blocks: list[dict[str, Any]], candidate: list[dict[str, Any]]) -> dict[str, list[int]]:
@@ -252,15 +259,15 @@ def score_page(reference_blocks: list[dict[str, Any]], candidate: list[dict[str,
     cand = [_prepare(b) for b in candidate]
 
     ref_pieces, cand_pieces = _stream_pieces(ref), _stream_pieces(cand)
-    edits = special_edits = ref_chars = ref_special = 0
+    edits = special_edits = ref_chars = ref_special = invented_special = 0
     for name in set(ref_pieces) | set(cand_pieces):
         r, h = " ".join(ref_pieces.get(name, [])), " ".join(cand_pieces.get(name, []))
         if name in _ORDER_FREE_STREAMS:
             # Footnotes and margin notes attach by label or position, not by the order they are listed.
-            e, s = _order_free_alignment(ref_pieces.get(name, []), h)
+            e, s, inv = _order_free_alignment(ref_pieces.get(name, []), h)
         else:
-            e, s = _char_alignment(r, h)
-        edits, special_edits = edits + e, special_edits + s
+            e, s, inv = _char_alignment(r, h)
+        edits, special_edits, invented_special = edits + e, special_edits + s, invented_special + inv
         ref_chars += len(r)
         ref_special += sum(1 for ch in r if _is_special(ch))
 
@@ -275,23 +282,26 @@ def score_page(reference_blocks: list[dict[str, Any]], candidate: list[dict[str,
 
     pairs = _match_blocks(ref, cand)
     type_errors = sum(1 for r, c in pairs if c is None or c["type"] != r["type"])
+    # Denominators count what the reference has plus what the candidate invented, so rates stay in 0..1.
     join_errors = join_total = 0
     for r, c in pairs:
         for flag in ("continues_from_prev", "continues_to_next"):
-            if r[flag]:
+            said = bool(c and c[flag])
+            if r[flag] or said:
                 join_total += 1
-            if r[flag] != bool(c and c[flag]):
+            if r[flag] != said:
                 join_errors += 1
 
-    ref_rows = _table_rows(ref)
+    cell_errors, cell_positions = _table_cell_errors(_table_rows(ref), _table_rows(cand))
     return {
+        # Character error rate keeps the usual definition (edits per reference character).
         "character_error_rate": [edits, ref_chars],
-        "special_character_error_rate": [special_edits, ref_special],
-        "markup_error_rate": [markup_errors, sum(ref_marks.values())],
-        "footnote_link_error_rate": [link_errors, len(ref_links)],
+        "special_character_error_rate": [special_edits, ref_special + invented_special],
+        "markup_error_rate": [markup_errors, max(sum(ref_marks.values()), sum(cand_marks.values()))],
+        "footnote_link_error_rate": [link_errors, len(ref_links | cand_links)],
         "join_error_rate": [join_errors, join_total],
         "block_type_error_rate": [type_errors, len(pairs)],
-        "table_cell_error_rate": [_table_cell_errors(ref_rows, _table_rows(cand)), sum(len(r) for r in ref_rows)],
+        "table_cell_error_rate": [cell_errors, cell_positions],
     }
 
 
@@ -304,6 +314,8 @@ def load_exam(exam_dir: Path) -> dict[str, Any]:
         if page["id"] in seen:
             raise ValueError(f"Duplicate exam page id {page['id']}")
         seen.add(page["id"])
+        if page.get("set") not in EXAM_SETS:
+            raise ValueError(f"Exam page {page['id']} must be in one of {EXAM_SETS}")
         bad = set(page["classes"]) - set(HARD_CLASSES)
         if bad or not page["classes"]:
             raise ValueError(f"Exam page {page['id']} has unknown or no classes: {sorted(bad)}")
@@ -318,6 +330,21 @@ def load_reference(exam_dir: Path, page: dict[str, Any]) -> dict[str, Any]:
     if ref.get("id") != page["id"]:
         raise ValueError(f"Reference file {page['reference']} is for {ref.get('id')!r}, not {page['id']!r}")
     return ref
+
+
+def _aggregate(pages: list[dict[str, Any]], per_page: dict[str, dict[str, list[int]]]) -> dict[str, dict[str, Any]]:
+    by_class: dict[str, dict[str, Any]] = {}
+    for cls in HARD_CLASSES:
+        ids = [p["id"] for p in pages if cls in p["classes"] and p["id"] in per_page]
+        sums = {m: [sum(per_page[i][m][0] for i in ids), sum(per_page[i][m][1] for i in ids)] for m in METRICS}
+        by_class[cls] = {
+            "pages_scored": len(ids),
+            "pages_in_exam": sum(1 for p in pages if cls in p["classes"]),
+            "metrics": {
+                m: {"errors": e, "out_of": d, "rate": round(e / d, 6) if d else None} for m, (e, d) in sums.items()
+            },
+        }
+    return by_class
 
 
 def score_candidate(exam_dir: Path, candidate: str) -> dict[str, Any]:
@@ -339,17 +366,6 @@ def score_candidate(exam_dir: Path, candidate: str) -> dict[str, Any]:
         )
         per_page[page["id"]] = score_page(ref["blocks"], blocks)
 
-    by_class: dict[str, dict[str, Any]] = {}
-    for cls in HARD_CLASSES:
-        ids = [p["id"] for p in manifest["pages"] if cls in p["classes"] and p["id"] in per_page]
-        sums = {m: [sum(per_page[i][m][0] for i in ids), sum(per_page[i][m][1] for i in ids)] for m in METRICS}
-        by_class[cls] = {
-            "pages_scored": len(ids),
-            "pages_in_exam": sum(1 for p in manifest["pages"] if cls in p["classes"]),
-            "metrics": {
-                m: {"errors": e, "out_of": d, "rate": round(e / d, 6) if d else None} for m, (e, d) in sums.items()
-            },
-        }
     return {
         "version": "exam-scorecard-v1",
         "candidate": candidate,
@@ -357,7 +373,10 @@ def score_candidate(exam_dir: Path, candidate: str) -> dict[str, Any]:
         "pages_scored": len(per_page),
         "pages_without_output": missing,
         "reference_status_counts": dict(Counter(load_reference(exam_dir, p)["status"] for p in manifest["pages"])),
-        "by_class": by_class,
+        "by_class": _aggregate(manifest["pages"], per_page),
+        "by_set": {
+            name: _aggregate([p for p in manifest["pages"] if p["set"] == name], per_page) for name in EXAM_SETS
+        },
         "by_page": per_page,
     }
 

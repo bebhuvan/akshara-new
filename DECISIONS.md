@@ -164,3 +164,49 @@ docs confirm the code's assumptions: model id `gemini-4-hydrogen`; thinking leve
 **Rejected:** comparing with the full pipeline on (would mix in Argon and Qwen rescues and hide which
 reader did what); counting failed pages as skipped (would reward models that fail on hard pages);
 strict note order (penalized two-column notes read across instead of down, which is the same text).
+
+## D10 — Exam metrics bounded to 0..1; tuning and held-out halves (2026-11-13)
+
+**Decided:**
+- Every exam metric except character error rate now counts what the candidate invented in its total
+  (false continuation flags, extra table cells, added diacritics, added italics, extra footnote links),
+  so a rate can never exceed 1. Before, invented items were errors but not part of the total, which gave
+  readings like "51 join errors out of 50". Character error rate keeps its usual definition. All
+  baselines were regenerated. Tests guard both the rule and every committed scorecard.
+- The 54 pages are split into a **tuning** half and a **held-out** half (27 each; the three cross-page
+  pairs stay together; every class split within one or two pages), recorded per page in
+  `benchmarks/exam/exam.json` (`set`). Scorecards report both halves. Any quality lever is tuned and
+  compared on the tuning half only, and becomes a default only if it also wins on the held-out half.
+  Exam pages are never used as examples inside prompts.
+
+Held-out pages:
+  - mughal-administration-p0041
+  - mughal-administration-p0042
+  - palas-of-bengal-p0048
+  - palas-of-bengal-p0079
+  - from-akbar-to-aurangzeb-p0035
+  - from-akbar-to-aurangzeb-p0036
+  - palas-of-bengal-p0054
+  - india-at-the-death-of-akbar-p0269
+  - palas-of-bengal-p0041
+  - peishwas-diaries-intro-p0024
+  - from-akbar-to-aurangzeb-p0022
+  - periplus-erythraean-sea-p0089
+  - periplus-erythraean-sea-p0254
+  - truth-about-indian-opium-p0015
+  - from-akbar-to-aurangzeb-p0148
+  - periplus-erythraean-sea-p0120
+  - donor-elphinstone-i-p0430
+  - donor-ferishta-dekkan-p0040
+  - donor-weber-literature-p0018
+  - donor-alberuni-ii-p0125
+  - donor-alberuni-ii-p0435
+  - donor-behar-proverbs-p0307
+  - donor-elliot-i-p0066
+  - donor-dutt-famines-p0314
+  - donor-pirie-kashmir-p0010
+  - donor-rockhill-buddha-p0077
+  - donor-buchanan-madras-p0243
+
+**Rejected:** a random split (could leave a class almost entirely on one side); splitting pairs (would
+leak a page's continuation partner across halves); F1-style scores (harder to read than "share wrong").

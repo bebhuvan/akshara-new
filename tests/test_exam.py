@@ -126,3 +126,31 @@ def test_footnote_order_does_not_count_as_a_reading_error():
     assert score_page(notes, merged)["character_error_rate"][0] == 0
     dropped = score_page(notes, notes[:2])["character_error_rate"]
     assert dropped[0] >= len("6 Comm. on V 36, L.C., p. 36.") - 2  # a stray space or stop may still match
+
+
+def test_invented_items_count_in_the_total_so_rates_never_exceed_one():
+    ref = [
+        {"type": "body", "text": "Plain line one."},
+        {"type": "table_row", "text": "a | b", "cells": [{"text": "a"}, {"text": "b"}]},
+    ]
+    inventive = [
+        {"type": "body", "text": "<i>Pláin</i> līne ōne.", "continues_to_next": True, "continues_from_prev": True},
+        {"type": "table_row", "text": "a | b | c | d", "cells": [{"text": x} for x in "abcd"]},
+        {"type": "table_row", "text": "e | f", "cells": [{"text": "e"}, {"text": "f"}]},
+        {"type": "footnote", "note_label": "1", "text": "<sup>1</sup> Invented note."},
+    ]
+    res = score_page(ref, inventive)
+    for metric, (errors, total) in res.items():
+        if metric != "character_error_rate":
+            assert errors <= total, (metric, errors, total)
+    assert res["join_error_rate"] == [2, 2]
+    assert res["special_character_error_rate"][0] == res["special_character_error_rate"][1] == 3
+
+
+@pytest.mark.parametrize("card_path", sorted((EXAM_DIR / "scorecards").glob("*.json")), ids=lambda p: p.stem)
+def test_committed_scorecards_never_count_more_errors_than_items(card_path: Path):
+    card = json.loads(card_path.read_text(encoding="utf-8"))
+    for cls, row in card["by_class"].items():
+        for metric, v in row["metrics"].items():
+            if metric != "character_error_rate" and v["out_of"]:
+                assert v["errors"] <= v["out_of"], (cls, metric, v)
