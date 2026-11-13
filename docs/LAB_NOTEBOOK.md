@@ -8,6 +8,11 @@
 
 ---
 
+## 2026-11-13 — Accidental paid call during a "free" mock rehearsal (`$0.0144`)
+- **What happened**: `akshara extract exam-v1 --model mock/mock-v1 --pages 1,2 --cost-ceiling-usd 0.01` (run `exam-mock-rehearsal`) was meant to test plumbing for free. The mock's empty page was vetoed, and the pipeline fell back to a real `gemini-3.6-flash` call on page 1: `$0.01439`, over the `$0.01` cap because the ceiling is checked after each call.
+- **Fix**: mock runs never build fallback or rescue providers; books can set `allow_fallback_models = false` (the exam book does, so each page is read only by the model under test). Regression test: `tests/test_spend_free_runs.py`.
+- **Still true**: a cost ceiling can be overshot by up to one call's cost. Ceilings for paid runs are set with that margin.
+
 ## 2026-11-13 — Proof-ledger honesty audit (free, `$0` spend)
 - **Question**: Were the "Scan-Audited, 100% audited" stamps of 2026-11-12 backed by any record of re-reading?
 - **Finding**: No. 298 ledger records over 7 books were written in about a second per book under invented reviewer names; the only real evidence is the 8 `surgical-verify-v1` runs (137 pages, flagged passages only, e.g. 26 of 92 pages of `mughal-administration`).

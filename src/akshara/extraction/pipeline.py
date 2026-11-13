@@ -196,8 +196,18 @@ def _run_extraction_pipeline_locked(
         )
 
     primary_provider = primary_provider_override or build_provider(primary_prov_name, primary_model)
-    secondary_fallback = rescue_provider_override or build_provider(sec_prov_name, sec_model)
-    recitation_fallback = rescue_provider_override or build_provider(recit_prov_name, recit_model)
+    # A mock (spend-free) run must never escalate to a paid model, and a book may switch fallbacks off
+    # (the exam does, so every page is read by the model under test). Tests inject their own rescuer.
+    fallbacks_allowed = (
+        bool(settings.get("allow_fallback_models", True)) and getattr(primary_provider, "name", "") != "mock"
+    )
+    if rescue_provider_override is not None:
+        secondary_fallback = recitation_fallback = rescue_provider_override
+    elif fallbacks_allowed:
+        secondary_fallback = build_provider(sec_prov_name, sec_model)
+        recitation_fallback = build_provider(recit_prov_name, recit_model)
+    else:
+        secondary_fallback = recitation_fallback = None
     ledger = CostLedger(run_root / "cost_ledger.json", ceiling_usd=cost_ceiling_usd)
     ledger_out.append(ledger)
     logger = RunLogger(run_root)
@@ -447,6 +457,7 @@ def _run_extraction_pipeline_locked(
         if (
             settings.get("dual_witness_on_tables", True)
             and (complex_rescue_override is not None or primary_provider_override is None)
+            and (complex_rescue_override is not None or getattr(primary_provider, "name", "") != "mock")
             and not ledger.cancelled_event.is_set()
         ):
             complex_provider = complex_rescue_override or build_provider(complex_prov_name, complex_model)
@@ -1388,6 +1399,9 @@ def _rescue_failed_page(
             )
             if band_hit is not None:
                 return band_hit
+
+    if recitation_fallback is None:
+        return pnum, make_fail_closed_page_record(pnum, pf.source_page_sha256, f"{err.kind.value}: {err.message}"), []
 
     # Step B: Disjoint witness fallback (e.g. Qwen 3.7 Flash)
     reserved = ledger.acquire_slot()

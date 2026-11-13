@@ -1,0 +1,29 @@
+[book]
+book_id = "exam-v1"
+title = "Akshara Hard-Page Exam v1 (54 pages from many books)"
+subtitle = ""
+authors = ["Various"]
+imprint = ""
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin", "Devanagari", "Arabic", "Bengali", "Han", "Greek"]
+
+[source]
+archive_id = ""
+source_pdf = "sources/exam-v1.pdf"
+source_pdf_sha256 = "11cf6d4dbcbeaf262371757a24b6e41e85bf595b26d2ce8a4617d383899c0650"
+
+[taxonomy]
+period_covered = ""
+regions = []
+subjects = []
+
+# Exam runs compare primary readers only: no rescue by other models, no table double-checks,
+# no continuation arbiter. Page order = benchmarks/exam/exam.json order (see DECISIONS.md D5).
+[extraction]
+dual_witness_on_tables = false
+blind_totals_strip_on_tables = false
+enable_continuation_arbiter = false
+witness_numeric_diff = false
+enable_context_cache = false
+allow_fallback_models = false
