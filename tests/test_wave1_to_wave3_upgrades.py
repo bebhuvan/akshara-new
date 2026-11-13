@@ -549,6 +549,20 @@ def test_toc_multisection_leaf_tidy_datapackage_zero_storage_proofing_and_pro_ad
             ],
         }
 
+    # The table adjudicator is off by default (D22): it picked readings by arithmetic. A book may opt in.
+    run_extraction_pipeline(
+        cfg,
+        pdf_path,
+        repo.run_dir("multi-sec", "exp-default", kind="experiment"),
+        primary_provider_override=MockProvider(responder=_primary),
+        rescue_provider_override=MockProvider(responder=_primary),
+        complex_rescue_override=MockProvider(model="gemini-3.1-pro-preview", responder=_pro_adjudicator),
+        paths=repo,
+    )
+    assert pro_calls["count"] == 0
+
+    cfg.extraction_overrides = {**cfg.extraction_overrides, "dual_witness_on_tables": True}
+    cfg.save(paths=repo)
     run_dir = repo.run_dir("multi-sec", "exp-1", kind="experiment")
     run_extraction_pipeline(
         cfg,

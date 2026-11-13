@@ -30,7 +30,8 @@ recitation_fallback_model = "qwen3.7-flash"
 # Forensic & table-specific witnesses (gemini-4-argon: $2/$10 intro, $0.10 cached; gemini-4-carbon also supported)
 complex_rescue_provider = "gemini"
 complex_rescue_model = "gemini-4-argon"
-dual_witness_on_tables = true
+# Off since D22: the table adjudicator chose digits by arithmetic and normalised printed glyphs. A book may opt in.
+dual_witness_on_tables = false
 blind_totals_strip_on_tables = true
 enable_continuation_arbiter = true
 

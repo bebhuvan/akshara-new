@@ -504,9 +504,10 @@ def _run_extraction_pipeline_locked(
                 logger=logger,
             )
 
-        # Stage 2.5: Closed-Loop Surgical Pro Table Adjudicator on pages with arithmetic mismatches
+        # Stage 2.5: table adjudicator, opt-in per book only (D22): it re-read whole pages and kept the re-read when
+        # fewer totals mismatched, which chose digits by arithmetic and normalised printed glyphs.
         if (
-            settings.get("dual_witness_on_tables", True)
+            settings.get("dual_witness_on_tables", False)
             and (complex_rescue_override is not None or primary_provider_override is None)
             and (complex_rescue_override is not None or getattr(primary_provider, "name", "") != "mock")
             and not ledger.cancelled_event.is_set()
@@ -1188,9 +1189,7 @@ def _run_pro_table_adjudicator(
     page_records: dict[int, dict[str, Any]],
     blocks_by_page: dict[int, list[dict[str, Any]]],
 ) -> list[dict[str, Any]]:
-    """Invoke `gemini-3.1-pro-preview` (`MEDIA_RESOLUTION_ULTRA_HIGH`, `thinking_level=high`) surgically
-    ONLY on statistical table pages where deterministic validators found `table_total_mismatch`.
-    """
+    """Re-read table pages where validators found `table_total_mismatch` with the book's complex model (opt-in, D22)."""
     flat_blocks = [blk for p in sorted(blocks_by_page) for blk in blocks_by_page[p]]
     initial_items = validate_tables(flat_blocks)
     mismatches_by_page: dict[int, list[str]] = {}
