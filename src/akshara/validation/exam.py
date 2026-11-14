@@ -75,6 +75,15 @@ _SPACE_BEFORE_PUNCT = re.compile(r"\s+([;:!?])")
 _LEADER = re.compile(r"(?:\.\s?){3,}|…+")
 _CELL_TRAILING_LEADERS = re.compile(r"(?<=\S)(?:[ \t]+\.|[ \t]*(?:\.[ \t]*){2,}|[ \t]*…+)$")
 _CELL_QUOTE_GLYPHS = re.compile(r"[„“”]")
+# Answer keys mix straight and curly apostrophes and double quotes by typist, not by print, so those two
+# pairs compare equal. The opening single quote stays distinct: Wade-Giles prints it as a letter (`ch‘ên`).
+_APOSTROPHE = re.compile("’")
+_DOUBLE_QUOTES = re.compile(r"[“”]")
+# Printed signs scored like letters: raised decimal point, primes, dandas, daggers, pound sign.
+_SPECIAL_SYMBOLS = frozenset("·′″।॥†‡£")
+# Characters that end a styled word: a dash or a superscript callout glued to an italic headword
+# (`<i>Krori</i>—the`, `<sup>*</sup><i>Krori</i>`) would otherwise leave the headword unmeasured.
+_STYLE_WORD_BREAKS = frozenset("—–")
 _DIGIT_RANGE_DASH = re.compile(r"(?<=\d)[ \t]*[–-][ \t]*(?=\d|\?)")
 _DITTO_CELLS = frozenset({"„", "”", "“", '"', "''", ",,"})
 _WORD_EDGE_PUNCT = ".,;:!?()[]{}'\"‘’“”—–-|"
@@ -128,12 +137,15 @@ def _styled_words(tagged: str) -> list[tuple[str, str]]:
     """
     _, plain, spans = parse_tagged_text(tagged)
     styles: list[set[str]] = [set() for _ in plain]
+    breaks: set[int] = {k for k, ch in enumerate(plain) if ch in _STYLE_WORD_BREAKS}
     for sp in spans:
         if sp.style in _MARKUP_STYLES:
             for k in range(sp.start, sp.end):
                 styles[k].add(sp.style)
+        elif sp.style == "superscript":
+            breaks.update(range(sp.start, sp.end))
     dropped = {k for m in _LINE_END_HYPHEN.finditer(plain) for k in range(m.start(), m.end())}
-    chars = [(ch, st) for k, (ch, st) in enumerate(zip(plain, styles)) if k not in dropped]
+    chars = [(" " if k in breaks else ch, st) for k, (ch, st) in enumerate(zip(plain, styles)) if k not in dropped]
     out: list[tuple[str, str]] = []
     word: list[tuple[str, set[str]]] = []
     for ch, st in [*chars, (" ", set())]:
@@ -152,8 +164,8 @@ def _styled_words(tagged: str) -> list[tuple[str, str]]:
 
 
 def _is_special(ch: str) -> bool:
-    """Letters and marks outside ASCII: diacritics, ligatures (æ, ſ), and non-Latin scripts."""
-    return ord(ch) > 127 and unicodedata.category(ch)[0] in {"L", "M"}
+    """Letters and marks outside ASCII (diacritics, ligatures, non-Latin scripts) and printed signs like `·`."""
+    return ch in _SPECIAL_SYMBOLS or (ord(ch) > 127 and unicodedata.category(ch)[0] in {"L", "M"})
 
 
 def _extract_masked(tagged: str, *, track_unclear: bool, is_cell: bool = False) -> _MaskedText:
@@ -261,12 +273,15 @@ def _extract_masked(tagged: str, *, track_unclear: bool, is_cell: bool = False) 
         cur_s, cur_u = _apply_regex(_LEADER, "…", cur_s, cur_u)
         cur_s, cur_u = _apply_regex(_DIGIT_RANGE_DASH, "-", cur_s, cur_u)
         cur_s, cur_u = _apply_regex(_CELL_QUOTE_GLYPHS, '"', cur_s, cur_u)
+        cur_s, cur_u = _apply_regex(_APOSTROPHE, "'", cur_s, cur_u)
         if cur_s in _DITTO_CELLS:
             cur_s = '"'
             cur_u = [any(cur_u)]
     else:
         cur_s, cur_u = _apply_regex(_LEADER, "…", cur_s, cur_u)
         cur_s, cur_u = _apply_regex(_DIGIT_RANGE_DASH, "-", cur_s, cur_u)
+        cur_s, cur_u = _apply_regex(_APOSTROPHE, "'", cur_s, cur_u)
+        cur_s, cur_u = _apply_regex(_DOUBLE_QUOTES, '"', cur_s, cur_u)
 
     return _MaskedText(cur_s, cur_u)
 

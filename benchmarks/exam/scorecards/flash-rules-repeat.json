@@ -71,14 +71,14 @@
           "rate": 0.016306
         },
         "special_character_error_rate": {
-          "errors": 22,
-          "out_of": 490,
-          "rate": 0.044898
+          "errors": 57,
+          "out_of": 525,
+          "rate": 0.108571
         },
         "markup_error_rate": {
-          "errors": 18,
-          "out_of": 290,
-          "rate": 0.062069
+          "errors": 20,
+          "out_of": 300,
+          "rate": 0.066667
         },
         "footnote_link_error_rate": {
           "errors": 0,
@@ -117,14 +117,14 @@
           "rate": 0.016381
         },
         "special_character_error_rate": {
-          "errors": 10,
-          "out_of": 308,
-          "rate": 0.032468
+          "errors": 30,
+          "out_of": 328,
+          "rate": 0.091463
         },
         "markup_error_rate": {
-          "errors": 6,
-          "out_of": 166,
-          "rate": 0.036145
+          "errors": 8,
+          "out_of": 176,
+          "rate": 0.045455
         },
         "footnote_link_error_rate": {
           "errors": 0,
@@ -812,14 +812,14 @@
             "rate": 0.016306
           },
           "special_character_error_rate": {
-            "errors": 22,
-            "out_of": 490,
-            "rate": 0.044898
+            "errors": 57,
+            "out_of": 525,
+            "rate": 0.108571
           },
           "markup_error_rate": {
-            "errors": 18,
-            "out_of": 290,
-            "rate": 0.062069
+            "errors": 20,
+            "out_of": 300,
+            "rate": 0.066667
           },
           "footnote_link_error_rate": {
             "errors": 0,
@@ -858,14 +858,14 @@
             "rate": 0.016381
           },
           "special_character_error_rate": {
-            "errors": 10,
-            "out_of": 308,
-            "rate": 0.032468
+            "errors": 30,
+            "out_of": 328,
+            "rate": 0.091463
           },
           "markup_error_rate": {
-            "errors": 6,
-            "out_of": 166,
-            "rate": 0.036145
+            "errors": 8,
+            "out_of": 176,
+            "rate": 0.045455
           },
           "footnote_link_error_rate": {
             "errors": 0,
@@ -1179,12 +1179,12 @@
         2564
       ],
       "special_character_error_rate": [
-        10,
-        308
+        30,
+        328
       ],
       "markup_error_rate": [
-        6,
-        166
+        8,
+        176
       ],
       "footnote_link_error_rate": [
         0,
@@ -1213,8 +1213,8 @@
         2710
       ],
       "special_character_error_rate": [
-        12,
-        182
+        27,
+        197
       ],
       "markup_error_rate": [
         12,

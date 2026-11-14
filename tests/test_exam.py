@@ -285,3 +285,31 @@ def test_cell_layout_is_not_charged_again_as_character_errors():
     misread = [{"type": "table_row", "text": "Madras | 12,845", "cells": [{"text": "Madras"}, {"text": "12,845"}]}]
     assert score_page(ref, same_reading_other_layout)["character_error_rate"][0] == 0
     assert score_page(ref, misread)["character_error_rate"][0] == 1
+
+
+def test_scorer_measures_headwords_symbols_and_ignores_typist_quote_style():
+    from akshara.validation.exam import _extract_masked, _is_special, _styled_words
+
+    # Italic headwords glued to a dash or a superscript callout used to drop out of the markup metric.
+    assert _styled_words("<sup>*</sup><i>Krori</i>—the <i>Mushrif</i>—an examiner") == [
+        ("italic", "krori"),
+        ("italic", "mushrif"),
+    ]
+    # Printed signs a reader can misread (65·82 -> 65*82) count as special characters.
+    assert all(_is_special(c) for c in "·′।॥†‡£")
+    assert not _is_special("*")
+    # Keys type apostrophes and double quotes either way; the Wade-Giles opening quote stays distinct.
+    assert _extract_masked("It’s “so”", track_unclear=False).text == 'It\'s "so"'
+    assert _extract_masked("ch‘ên", track_unclear=False).text == "ch‘ên"
+
+
+def test_alternative_layout_cannot_hide_a_transposed_figure():
+    from akshara.validation.exam_layouts import layout_problems
+
+    def row(a: str, b: str) -> dict:
+        return {"type": "table_row", "text": f"{a} | {b}", "cells": [{"text": a}, {"text": b}]}
+
+    key = {"blocks": [row("65·82", "1,234")], "alternative_blocks": [[row("65.28", "1,243")]]}
+    assert layout_problems(key)
+    regrouped = {"blocks": [row("Delhi", "65·82")], "alternative_blocks": [[{"type": "body", "text": "Delhi 65·82"}]]}
+    assert layout_problems(regrouped) == []

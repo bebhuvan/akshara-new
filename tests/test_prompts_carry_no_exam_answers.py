@@ -19,6 +19,9 @@ PROMPTS = ROOT / "prompts"
 
 RUN_LENGTH = 8
 _TAG = re.compile(r"<[^>]+>")
+# Superscripts and subscripts are separate tokens (callouts, units); every other tag sits inside a word
+# (`Fotahd<unclear>ā</unclear>r`) and is removed without splitting it.
+_SEPARATE_TAG = re.compile(r"</?(?:sup|sub)>")
 _NOTE_CHANGE = re.compile(r"'([^']+)'\s*->\s*'([^']+)'|(\S+)\s*->\s*(\S+)")
 _NUMBER = re.compile(r"\d(?:[\d,.]*\d)?")
 
@@ -29,7 +32,7 @@ def _is_word_char(ch: str) -> bool:
 
 def tokens(text: str) -> list[str]:
     """Words and numbers, with Indic vowel signs kept inside their word and a possessive 's dropped."""
-    plain = _TAG.sub(" ", text)
+    plain = _TAG.sub("", _SEPARATE_TAG.sub(" ", text))
     out: list[str] = []
     word: list[str] = []
     for i, ch in enumerate(plain + " "):
@@ -129,3 +132,10 @@ def test_the_guard_catches_the_kinds_of_leak_it_exists_for(tmp_path: Path):
         "one two three four five six seven eight"
     ]
     assert leaks_in("Keep misprints such as shew, Rájput and 1,234.", answers, runs) == []
+    # A tag inside an answer word must not hide it, while a superscript stays its own token.
+    assert tokens("<i>Fotahd<unclear>ā</unclear>r</i>") == ["Fotahdār"]
+    assert tokens("1<sup>2</sup>,345") == ["1", "2", "345"]
+    ref["blocks"].append({"type": "body", "text": "the <i>Fotahd<unclear>ā</unclear>r</i> wrote"})
+    (tmp_path / "book-a-p0001.json").write_text(json.dumps(ref), encoding="utf-8")
+    answers, runs = exam_answers(tmp_path)
+    assert leaks_in("as the Fotahdār did", answers, runs) == ["Fotahdār"]

@@ -193,6 +193,20 @@ repeat swings table cells 53 vs 126 (tuning). The table gap comes mostly from th
 Naoroji p. 501, Watters p. 15). Spelling note vs a plain Flash repeat: accents 49->34 and 47->36, table cells
 9->22 (held-out). Tables in §6.2 and §6.4 were measured on the older scorer. Full table in `DECISIONS.md` D16.
 
+### 6.6 Re-scored after D23 and the 2026-11-14 scorer fixes (free)
+Same stored reads. Changes: Dutt p. 314 key corrected from the camera image (15,043; 32,608); apostrophes and
+double quotes compare equal (keys mix them by typist; the Wade-Giles `‘` stays distinct); italic headwords next
+to a dash or superscript are now measured; `· ′ ″ । ॥ † ‡ £` count as special characters.
+
+| Reader (54 pp) | Char | Special | Markup | Table cells | Numeric cells |
+|---|---|---|---|---|---|
+| gemini-4-hydrogen | 0.58% | 3.96% | 17.6% | 2.8% | 1.1% |
+| gemini-3.8-flash | 0.64% | 6.41% | 20.1% | 13.7% | 6.3% |
+| gemini-3.8-flash (repeat) | 1.04% | 7.04% | 20.3% | 19.1% | 14.7% |
+
+Caveat: these reads were made before D23, so 23 donor pages were read from JBIG2-masked images. Flash's own
+repeat moves table cells by 5 points, so routing is re-decided only after fresh reads of the rebuilt pages.
+
 ---
 
 ## 7. Open questions and next experiments
@@ -221,6 +235,7 @@ Naoroji p. 501, Watters p. 15). Spelling note vs a plain Flash repeat: accents 4
 ## 8. Change log
 - 2026-11-13: created from the day's work (E1–E4); comparison rules and their reasons recorded.
 - 2026-11-13: E4 winners adopted (D15): reader profiles, spelling note for Flash prose pages, rare-character flag; held-out wins are guarded by `tests/test_exam.py`.
+- 2026-11-14: D23: donor exam pages rebuilt from camera JP2s; Dutt p. 314 key corrected; scorer fixes; re-scored (§6.6).
 - 2026-11-13: D16: outside review triaged; scorer rules added (§3) with reasons; layout-neutral keys; prompt leak guard; re-scored results (§6.5).
 - 2026-11-13: E5 (table check) and E6 (Mughal Hydrogen batch re-read) recorded; D17.
 - 2026-11-13: D19: table dividers no longer counted as character errors; answer-key audit findings (§7.8).
