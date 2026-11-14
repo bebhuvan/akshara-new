@@ -149,6 +149,8 @@ def apply_book_corrections(
                 sub["style_spans"] = [s.to_dict() for s in sp_spans]
                 if "note_label" in spec:
                     sub["note_label"] = spec["note_label"]
+                if spec.get("unlinked_note"):
+                    sub["unlinked_note"] = True
                 replacement_list.append(sub)
             if replacement_list:
                 page_blocks[idx : idx + 1] = replacement_list

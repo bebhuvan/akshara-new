@@ -1992,13 +1992,18 @@ def _assemble_global_footnotes(
         bid = blk["block_id"]
         folio = folio_by_page.get(pnum, str(pnum))
         plain = str(blk.get("plain_text") or "").strip()
-        eff_label = blk.get("note_label") or inferred_single_labels.get(bid)
+        # A correction may mark a note whose printed number is missing (the text's callout is printed):
+        # it stays its own note, unlabelled and unlinked, never inferred or joined to the note above it.
+        unlinked_note = bool(blk.get("unlinked_note"))
+        eff_label = None if unlinked_note else blk.get("note_label") or inferred_single_labels.get(bid)
 
         parent_entry: dict[str, Any] | None = None
         hyphen_act = "none"
         same_page_para_join = False
 
-        if bid in explicit_parent_by_cont:
+        if unlinked_note:
+            pass
+        elif bid in explicit_parent_by_cont:
             p_bid, hyphen_act = explicit_parent_by_cont[bid]
             parent_entry = note_by_block_id.get(p_bid)
         elif pnum in spread_right_to_left and eff_label == "*" and plain.startswith("*;"):

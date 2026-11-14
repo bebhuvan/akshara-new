@@ -81,7 +81,8 @@
         {
           "type": "footnote",
           "tagged_text": "Report dated May 6th, 1853.",
-          "note_label": null
+          "note_label": null,
+          "unlinked_note": true
         }
       ],
       "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",

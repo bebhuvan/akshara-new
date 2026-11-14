@@ -321,3 +321,37 @@ def test_provenance_counts_one_person_as_one_person():
     )
     assert "3 of 10 pages verified by a person" in text
     assert "two people" not in text
+
+
+def test_a_note_printed_without_its_number_stays_separate_and_unlabelled():
+    # Tea p. 36 prints "season21" in the text but no "21" before the note; the edition once invented "[21]".
+    from akshara.compiler.book_ast import _assemble_global_footnotes
+
+    def fn(bid: str, text: str, label: str | None, **extra) -> dict:
+        return {
+            "block_id": bid,
+            "page_number": 36,
+            "type": "footnote",
+            "note_label": label,
+            "tagged_text": text,
+            "plain_text": text,
+            **extra,
+        }
+
+    body = {
+        "block_id": "b1",
+        "page_number": 36,
+        "type": "body",
+        "tagged_text": "season<sup>21</sup> and",
+        "plain_text": "season21 and",
+    }
+    blocks = [body, fn("n20", "Report dated May 7th, 1852.", "20"), fn("n21", "Report dated May 6th, 1853.", None)]
+    joined, _ = _assemble_global_footnotes(blocks, {}, {36: "34"}, set())
+    assert [n["tagged_text"] for n in joined] == ["Report dated May 7th, 1852. Report dated May 6th, 1853."]
+
+    blocks[2] = fn("n21", "Report dated May 6th, 1853.", None, unlinked_note=True)
+    separate, _ = _assemble_global_footnotes(blocks, {}, {36: "34"}, set())
+    assert [(n["label"], n["tagged_text"]) for n in separate] == [
+        ("20", "Report dated May 7th, 1852."),
+        ("Unmarked", "Report dated May 6th, 1853."),
+    ]
