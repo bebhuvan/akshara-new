@@ -320,7 +320,9 @@ def _run_extraction_pipeline_locked(
 
             cached_adjud = adjud_dir / f"page_{pnum:04d}.json"
             cached_raw = raw_dir / f"page_{pnum:04d}.json"
-            if cached_adjud.is_file():
+            # A saved table-adjudicator re-read is used only while the book still opts in (D22): otherwise a
+            # rebuild from evidence would bring back readings chosen by arithmetic.
+            if cached_adjud.is_file() and settings.get("dual_witness_on_tables", False):
                 saved = json.loads(cached_adjud.read_text(encoding="utf-8"))
                 p_rec, p_blocks = normalize_wire_page(
                     saved["wire"],

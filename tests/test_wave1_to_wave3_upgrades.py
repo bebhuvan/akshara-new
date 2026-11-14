@@ -574,6 +574,41 @@ def test_toc_multisection_leaf_tidy_datapackage_zero_storage_proofing_and_pro_ad
         paths=repo,
     )
     assert pro_calls["count"] == 1
+    adjudicated = sorted((run_dir / "evidence" / "pro_adjudications").glob("page_*.json"))
+    assert adjudicated
+
+    # Opting out again must drop the saved re-read on a rebuild from evidence (it once came back after D22).
+    def _ir_texts() -> list[str]:
+        blocks = json.loads((run_dir / "ir" / "blocks.json").read_text(encoding="utf-8"))["blocks"]
+        return [b.get("tagged_text") or "" for b in blocks if b.get("page_number") == adjud_page]
+
+    adjud_page = int(adjudicated[0].stem.split("_")[1])
+    with_adjudication = _ir_texts()
+    cfg.extraction_overrides = {**cfg.extraction_overrides, "dual_witness_on_tables": False}
+    cfg.save(paths=repo)
+    run_extraction_pipeline(
+        cfg,
+        pdf_path,
+        run_dir,
+        primary_provider_override=MockProvider(responder=_primary),
+        rescue_provider_override=MockProvider(responder=_primary),
+        complex_rescue_override=MockProvider(model="gemini-3.1-pro-preview", responder=_pro_adjudicator),
+        paths=repo,
+    )
+    assert pro_calls["count"] == 1
+    assert _ir_texts() != with_adjudication
+    cfg.extraction_overrides = {**cfg.extraction_overrides, "dual_witness_on_tables": True}
+    cfg.save(paths=repo)
+    run_extraction_pipeline(
+        cfg,
+        pdf_path,
+        run_dir,
+        primary_provider_override=MockProvider(responder=_primary),
+        rescue_provider_override=MockProvider(responder=_primary),
+        complex_rescue_override=MockProvider(model="gemini-3.1-pro-preview", responder=_pro_adjudicator),
+        paths=repo,
+    )
+    assert _ir_texts() == with_adjudication
 
     manifest = compile_all_formats("multi-sec", "exp-1", paths=repo)
     ast_doc = json.loads(Path(manifest["outputs"]["book_ast"]).read_text(encoding="utf-8"))
