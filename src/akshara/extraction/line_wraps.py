@@ -451,6 +451,17 @@ def _has_adjacent_compound_hyphen(text: str, match_start: int, match_end: int) -
     )
 
 
+def _joined_form_attested(left: str, right: str, joined: Counter[str], hyphenated: Counter[str]) -> bool:
+    """The book prints the joined word (`measurement` in `land-measurement`) and never the hyphenated pair.
+
+    The multi-hyphen rule keeps `bar-ámad-\nnavisán` whole, but it also kept `land-measure-\nment` until the
+    book's own spelling was consulted first.
+    """
+    l_cf, r_cf = left.casefold(), right.casefold()
+    joined_seen = joined[f"{l_cf}{r_cf}"] + sum(n for key, n in hyphenated.items() if key.endswith(f"-{l_cf}{r_cf}"))
+    return joined_seen > 0 and hyphenated[f"{l_cf}-{r_cf}"] == 0
+
+
 def _same_style_boundary(close_tag: str | None, open_tag: str | None) -> bool:
     if not close_tag or not open_tag:
         return False
@@ -549,7 +560,9 @@ def resolve_book_line_wraps(
                 match.group(4) or "",
                 match.group(5),
             )
-            if _has_adjacent_compound_hyphen(tagged, match.start(), match.end()):
+            if _has_adjacent_compound_hyphen(tagged, match.start(), match.end()) and not _joined_form_attested(
+                left, right, joined_counts, hyphen_counts
+            ):
                 verdict, basis = "keep", "multi_hyphen_compound_retain"
             else:
                 verdict, basis = _judge_pair(left, right, joined_counts, hyphen_counts)
@@ -783,7 +796,9 @@ def normalize_multiline_cell_tagged(
             match.group(4) or "",
             match.group(5),
         )
-        if _has_adjacent_compound_hyphen(tagged, match.start(), match.end()):
+        if _has_adjacent_compound_hyphen(tagged, match.start(), match.end()) and not _joined_form_attested(
+            left, right, joined_counts, hyphen_counts
+        ):
             verdict = "keep"
         else:
             verdict, _ = _judge_pair(left, right, joined_counts, hyphen_counts)

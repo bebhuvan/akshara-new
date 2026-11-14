@@ -1019,3 +1019,27 @@ def test_rowspan_headers_index_tables_shelfmarks_shoulders_and_multi_hyphen_wrap
     ):
         assert expected in body_out
     assert "pirate-king" in fn_out
+
+
+def test_multi_hyphen_wrap_joins_when_the_book_prints_the_joined_word() -> None:
+    # India at the Death of Akbar p. 97: "land-measure-\nment" kept its wrap hyphen although the book prints
+    # "land-measurement" elsewhere; genuine compounds (`bar-ámad-\nnavisán`) still keep theirs.
+    def blk(i: int, text: str) -> dict:
+        return {
+            "block_id": f"p0001-b{i:04d}",
+            "page_number": 1,
+            "reading_order": i,
+            "type": "body",
+            "bbox": [100, 100, 900, 300],
+            "tagged_text": text,
+            "plain_text": text,
+            "style_spans": [],
+        }
+
+    blocks = [
+        blk(1, "the country that land-measure-\nment means the bar-ámad-\nnavisán office"),
+        blk(2, "Records of land-measurement were kept."),
+    ]
+    resolved, _ = resolve_book_line_wraps(blocks)
+    assert "land-measurement means" in resolved[0]["plain_text"]
+    assert "bar-ámad-navisán" in resolved[0]["plain_text"]
