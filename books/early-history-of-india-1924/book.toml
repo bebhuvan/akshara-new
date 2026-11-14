@@ -8,6 +8,7 @@ imprint = "Oxford: Clarendon Press"
 collection = "general-heritage"
 language = "en"
 declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
 
 [source]
 archive_id = "earlyhistoryofin0000smit_e6k6"
@@ -20,8 +21,5 @@ regions = ["North India", "Deccan", "South India"]
 subjects = ["ancient_history", "dynasties", "alexander", "maurya", "gupta"]
 
 [extraction]
-# Reader (DECISIONS.md D15, D28; canary 2026-11-14): profile `transliteration` for its marks and apparatus, but read by
-# Flash. On 10 test pages, accent disagreements checked on the scan: Flash right 20, Hydrogen right 10; Hydrogen added
-# marks Smith's simplified system omits (Saṅghadāman, Vishṇugōpa, Śāti) and "fixed" the misprint Rāmesvarum.
 reader_profile = "transliteration"
 primary_model = "gemini-3.8-flash"

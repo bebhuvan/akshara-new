@@ -796,10 +796,15 @@ def _clean_witness_alpha_chars(text: str) -> int:
 
 
 def _wire_has_csx_mojibake(wire_data: dict[str, Any]) -> bool:
-    """Detect 1990s CSX/CSX+ -> CP1250 Indological web-scrape mojibake (`ģ` for `ī`, `ţ`/`ť` for `ū`,
-    `ř` for `ś`, `ḃ` for `ḍ`) leaked from VLM pretraining memory on dense Sanskrit/Indological pages.
+    """Detect 1990s CSX/CSX+ Indological web-scrape mojibake leaked from VLM pretraining memory on dense
+    Sanskrit/Indological pages. Two code-page variants are seen: CP1250 (`ģ` for `ī`, `ţ`/`ť` for `ū`, `ř` for `ś`,
+    `ḃ` for `ḍ`) and a second one in Smith's Early History of India (`š` for `ū`, `Ł` for `ō`, `ĥ` for `ī`, `ő`/`ŕ`
+    for `ś`, `Ń` for `ō`, `ḇ` for `ḍ`).
     """
-    csx_chars = frozenset("\u0123\u0122\u0163\u0162\u0165\u0164\u0159\u0158\u1e03\u1e02")
+    csx_chars = frozenset(
+        "\u0123\u0122\u0163\u0162\u0165\u0164\u0159\u0158\u1e03\u1e02"  # CP1250 variant
+        "\u0161\u0141\u0125\u0151\u0155\u0143\u1e07"  # š Ł ĥ ő ŕ Ń ḇ
+    )
     hits = 0
     for b in wire_data.get("blocks") or []:
         txt = str(b.get("text") or "")

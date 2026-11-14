@@ -982,6 +982,9 @@ def test_csx_mojibake_veto_candrabindu_side_by_side_footnotes_and_index_dedup(tm
 
     assert _wire_has_csx_mojibake({"blocks": [{"text": "Mahģpāla and Raṇaœţra in Rāḃhā"}]}) is True
     assert _wire_has_csx_mojibake({"blocks": [{"text": "Mahīpāla and Raṇaśūra in Rāḍhā"}]}) is False
+    # Second variant, seen on Smith's Early History of India (1924): "Mahmšd", "PŁros", "Mahāvaṃőa".
+    assert _wire_has_csx_mojibake({"blocks": [{"text": "the forces of PŁros and the raids of Mahmšd"}]}) is True
+    assert _wire_has_csx_mojibake({"blocks": [{"text": "the forces of Pōros and the raids of Mahmūd"}]}) is False
 
     epigraphy_blocks = [
         {
