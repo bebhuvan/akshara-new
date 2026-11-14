@@ -3,13 +3,12 @@
 Bake-off candidate only (DECISIONS.md D9, D26): it may supply book text only after it beats run-to-run
 noise on the exam's held-out half without corrupting diacritics.
 
-How a page is shown to Claude (D26):
-- Claude reads at most 2,576 px on the long edge and 4,784 visual tokens (28x28-px patches) per image and
-  silently downscales anything larger. Our renders are native camera pixels (up to ~3,600 px), so most
-  pages would lose about 40% of their pixels. In the default ``tiles`` mode a page that does not fit is
-  sent as one whole-page overview (for layout and bbox coordinates) plus overlapping strips at native
-  resolution, so no letter is read from resampled pixels. ``:page`` after the model id
-  (``anthropic/claude-opus-5-5:page``) sends only the downscaled whole page: cheaper, but a fidelity cost.
+How a page is shown to Claude (D26, D27):
+- Claude reads at most 2,576 px on the long edge and 4,784 visual tokens (28x28-px patches) per image. By
+  default a page is sent as one image, reduced to that limit with Lanczos when larger (most of our native
+  renders are): a fidelity cost, but measured better than the alternative (E9). ``:tiles`` after the model id
+  (``anthropic/claude-opus-5-5:tiles``) instead sends a reduced overview plus overlapping strips at native
+  resolution; on the exam it made Opus omit more text, so it is kept only for later tests.
 - Images go up as lossless WebP (pixel-identical, D25); an image over the API's size limit stops the read.
 - Output is grammar-constrained to ``page_extract_wire`` (structured outputs) and then validated against
   the full schema, since the API cannot enforce numeric bounds or exact array lengths.
@@ -58,7 +57,7 @@ MAX_IMAGE_BASE64_BYTES = 10 * 1024 * 1024
 # line whole in at least one strip.
 TILE_OVERLAP_PX = 128
 
-IMAGE_MODES = ("tiles", "page")
+IMAGE_MODES = ("page", "tiles")
 
 # The pipeline speaks Gemini thinking levels; Claude 5.5 models always think adaptively and take an effort level.
 _EFFORT_BY_LEVEL = {
@@ -226,9 +225,9 @@ def clamp_wire_boxes(data: Any) -> int:
 
 
 def parse_model_spec(model: str) -> tuple[str, str]:
-    """``claude-opus-5-5`` -> (``claude-opus-5-5``, ``tiles``); ``claude-opus-5-5:page`` -> (..., ``page``)."""
+    """``claude-opus-5-5`` -> (``claude-opus-5-5``, ``page``); ``claude-opus-5-5:tiles`` -> (..., ``tiles``)."""
     base, _, mode = model.partition(":")
-    mode = mode or "tiles"
+    mode = mode or "page"
     if mode not in IMAGE_MODES:
         raise ValueError(f"Unknown Claude image mode {mode!r} in {model!r}; use one of {', '.join(IMAGE_MODES)}")
     return base, mode

@@ -186,7 +186,7 @@ def test_nullable_enum_becomes_any_of_because_the_api_rejects_type_lists_with_en
 
 def test_payload_puts_cached_prompt_before_full_resolution_strips(tmp_path):
     session = FakeSession(FakeResponse(200, _message()))
-    result = _provider(session).generate(_request(_page_png(tmp_path, (2384, 4120))))
+    result = _provider(session, "claude-opus-5-5:tiles").generate(_request(_page_png(tmp_path, (2384, 4120))))
     assert isinstance(result, ProviderSuccess)
     call = session.calls[0]
     assert call["headers"]["anthropic-version"] == API_VERSION
@@ -221,16 +221,17 @@ def test_payload_puts_cached_prompt_before_full_resolution_strips(tmp_path):
 def test_strips_are_pixel_identical_to_the_source(tmp_path):
     path = _page_png(tmp_path, (2384, 4120))
     session = FakeSession(FakeResponse(200, _message()))
-    _provider(session).generate(_request(path))
+    _provider(session, "claude-opus-5-5:tiles").generate(_request(path))
     content = session.calls[0]["json"]["messages"][0]["content"]
     first_strip = [b for b in content if b["type"] == "image"][1]
     with Image.open(path) as src, Image.open(io.BytesIO(base64.b64decode(first_strip["source"]["data"]))) as got:
         assert got.convert("L").tobytes() == src.convert("L").crop((0, 0, *got.size)).tobytes()
 
 
-def test_page_mode_sends_one_downscaled_image_and_says_so(tmp_path):
+def test_default_sends_one_downscaled_image_and_says_so(tmp_path):
+    # D27: strips made Opus omit more text on the exam, so one reduced image is the default.
     session = FakeSession(FakeResponse(200, _message()))
-    result = _provider(session, "claude-opus-5-5:page").generate(_request(_page_png(tmp_path, (2384, 4120))))
+    result = _provider(session).generate(_request(_page_png(tmp_path, (2384, 4120))))
     body = session.calls[0]["json"]
     assert body["model"] == "claude-opus-5-5"
     assert len([b for b in body["messages"][0]["content"] if b["type"] == "image"]) == 1
@@ -341,12 +342,12 @@ def test_variant_suffix_prices_as_the_base_model():
     ensure_priced_routes(
         [
             ("anthropic", "claude-opus-5-5"),
-            ("anthropic", "claude-opus-5-5:page"),
+            ("anthropic", "claude-opus-5-5:tiles"),
             ("anthropic", "claude-sonnet-5-5"),
             ("anthropic", "claude-haiku-5-5"),
         ]
     )
-    assert estimate_cost_usd("anthropic", "claude-haiku-5-5:page", 1_000_000, 1_000_000) == pytest.approx(0.60)
+    assert estimate_cost_usd("anthropic", "claude-haiku-5-5:tiles", 1_000_000, 1_000_000) == pytest.approx(0.60)
 
 
 def test_cache_write_rate_falls_back_to_input_rate_for_models_without_one():
@@ -392,7 +393,7 @@ def test_bad_request_is_returned_without_retry(tmp_path):
 def test_registry_builds_the_claude_reader():
     provider = build_provider("anthropic", "claude-sonnet-5-5")
     assert isinstance(provider, AnthropicProvider)
-    assert provider.pricing_family == "anthropic" and provider.image_mode == "tiles"
+    assert provider.pricing_family == "anthropic" and provider.image_mode == "page"
 
 
 def test_pipeline_reads_a_page_with_the_claude_reader(tmp_path):
