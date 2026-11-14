@@ -70,6 +70,29 @@ def test_capitalized_line_wraps_vs_compounds_and_clitics() -> None:
     assert "Nandi-durga" in txt
 
 
+def test_line_end_hyphen_inside_a_closing_style_tag_is_judged_like_any_wrap() -> None:
+    # Readers close the italic after the hyphen; the wrap used to go unjudged and ship as `*tem-* *ple*`.
+    text = "the <i>bhet banjara-</i>\n<i>ha</i> custom and <i>Nandi-</i>\n<i>durga</i> fort, a <i>tem-</i>\n<i>ple</i>."
+    blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "body",
+            "bbox": [100, 100, 900, 300],
+            "tagged_text": text,
+            "plain_text": text,
+            "style_spans": [],
+        }
+    ]
+    resolved, report = resolve_book_line_wraps(blocks)
+    tagged = resolved[0]["tagged_text"]
+    assert "<i>temple</i>" in tagged
+    assert "<i>Nandi</i>-<i>durga</i>" in tagged
+    assert "-</i> <i>" not in tagged and "\n" not in tagged
+    assert {s["left"] for s in report["sites"]} >= {"tem", "Nandi", "banjara"}
+
+
 def test_prior_wrap_sites_repaired_without_self_attestation() -> None:
     # Simulate compile-time re-evaluation where an older run saved `Na-poleon` inline in `blocks.json`
     # alongside its physical wrap record in `ir/line_wraps.json`

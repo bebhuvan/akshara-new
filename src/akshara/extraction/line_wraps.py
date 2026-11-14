@@ -413,6 +413,18 @@ _TAGGED_HYPHEN_WRAP_RE = re.compile(
     re.IGNORECASE,
 )
 _HYPHEN_WRAP_RE = re.compile(rf"({_LETTERS})([-‐­])[ \t]*\n[ \t]*({_LETTERS})")
+# Readers often close a style after the line-end hyphen (`<i>Nandi-</i>\n<i>durga</i>`); moving the
+# hyphen outside the tag lets the wrap rules above judge it instead of leaving `Nandi-</i> <i>durga`.
+_HYPHEN_INSIDE_CLOSE_TAG_RE = re.compile(
+    rf"({_LETTERS})([-‐­])(</{_INLINE_TAG_NAME}>)(?=[ \t]*\n)",
+    re.IGNORECASE,
+)
+
+
+def _hyphen_outside_close_tag(tagged: str) -> str:
+    return _HYPHEN_INSIDE_CLOSE_TAG_RE.sub(r"\1\3\2", tagged)
+
+
 _INLINE_HYPHEN_RE = re.compile(
     rf"({_LETTERS})(</{_INLINE_TAG_NAME}>)?([-‐­])(<{_INLINE_TAG_NAME}>)?({_LETTERS})",
     re.IGNORECASE,
@@ -501,7 +513,7 @@ def resolve_book_line_wraps(
         if btype not in PROSE_TYPES and btype not in LINE_PRESERVING_WRAP_TYPES and btype not in HEADING_TYPES:
             continue
         p_num = int(blk.get("page_number") or 0)
-        t_str = str(blk.get("tagged_text") or "")
+        t_str = _hyphen_outside_close_tag(str(blk.get("tagged_text") or ""))
         for m_w in _TAGGED_HYPHEN_WRAP_RE.finditer(t_str):
             explicit_wraps_by_page.setdefault(p_num, Counter())[(m_w.group(1).casefold(), m_w.group(5).casefold())] += 1
 
@@ -527,7 +539,7 @@ def resolve_book_line_wraps(
 
         page_num = int(block.get("page_number") or 0)
         page_inline_budget = remaining_inline_by_page.get(page_num)
-        tagged = str(block.get("tagged_text") or "")
+        tagged = _hyphen_outside_close_tag(str(block.get("tagged_text") or ""))
 
         def _replace_newline_wrap(match: re.Match[str]) -> str:
             left, close_t, _, open_t, right = (
@@ -761,6 +773,7 @@ def normalize_multiline_cell_tagged(
     """Resolve soft end-of-line hyphens inside multi-line table cells and collapse cell newlines."""
     if "\n" not in tagged:
         return tagged
+    tagged = _hyphen_outside_close_tag(tagged)
 
     def _replace_wrap(match: re.Match[str]) -> str:
         left, close_t, _, open_t, right = (
