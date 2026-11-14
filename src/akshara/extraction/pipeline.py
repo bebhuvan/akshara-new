@@ -1697,31 +1697,35 @@ def _run_blind_totals_strip_checks(
             if bbox == [0, 0, 1000, 1000]:
                 continue
             strip_png = totals_strip_dir / f"p{pnum:04d}_{blk['block_id']}_totals_strip.png"
-            # When a sideways broadside leaf was rotated upright into renders/page_NNNN.oriented.png,
-            # crop from the oriented render so normalized bbox coordinates align with the upright table!
-            crop_src = _effective_page_png(renders_dir, pnum, rotated_pages) if pnum in rotated_pages else pdf_path
-            try:
+            # Each reading is saved, so a resumed run never pays for the same strip twice.
+            saved = strip_png.with_suffix(".json")
+            if saved.is_file():
+                strip_wire = json.loads(saved.read_text(encoding="utf-8"))["wire"]
+            else:
+                # When a sideways broadside leaf was rotated upright into renders/page_NNNN.oriented.png,
+                # crop from the oriented render so normalized bbox coordinates align with the upright table!
+                crop_src = _effective_page_png(renders_dir, pnum, rotated_pages) if pnum in rotated_pages else pdf_path
                 crop_normalized_bbox(crop_src, bbox, strip_png, page_number=pnum, dpi=450, pad_norm=6)
-                reserved = ledger.acquire_slot(0.004)
-            except CostCeilingExceeded:
-                return findings
-            except Exception:
-                continue
-
-            req = ProviderRequest(
-                prompt=crop_prompt,
-                schema_name="page_extract_wire",
-                image_paths=[str(strip_png)],
-                dynamic_suffix="Isolated TOTAL row strip; read every cell strictly from visible ink.",
-                settings={
-                    "system_instruction": system_prompt,
-                    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-                    "thinking_level": "low",
-                    "max_output_tokens": 2048,
-                },
-            )
-            res = provider.generate(req)
-            if isinstance(res, ProviderSuccess):
+                try:
+                    reserved = ledger.acquire_slot(0.004)
+                except CostCeilingExceeded:
+                    return findings
+                req = ProviderRequest(
+                    prompt=crop_prompt,
+                    schema_name="page_extract_wire",
+                    image_paths=[str(strip_png)],
+                    dynamic_suffix="Isolated TOTAL row strip; read every cell strictly from visible ink.",
+                    settings={
+                        "system_instruction": system_prompt,
+                        "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                        "thinking_level": "low",
+                        "max_output_tokens": 2048,
+                    },
+                )
+                res = provider.generate(req)
+                if not isinstance(res, ProviderSuccess):
+                    ledger.release_without_spend(reserved)
+                    continue
                 prov = res.provenance
                 ledger.release_and_record(
                     reserved,
@@ -1731,24 +1735,22 @@ def _run_blind_totals_strip_checks(
                     cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                     page_number=pnum,
                 )
-                strip_blocks = res.data.get("blocks") or []
-                if strip_blocks and strip_blocks[0].get("cells"):
-                    blind_cells = [str(c.get("text") or "").strip() for c in strip_blocks[0]["cells"]]
-                    full_cells = [
-                        str(c.get("plain_text") or c.get("text") or "").strip() for c in (blk.get("cells") or [])
-                    ]
-                    if blind_cells and full_cells and totals_cells_materially_disagree(full_cells, blind_cells):
-                        findings.append(
-                            {
-                                "page_number": pnum,
-                                "block_id": blk["block_id"],
-                                "full_page_total_cells": full_cells,
-                                "blind_strip_total_cells": blind_cells,
-                                "strip_image": str(strip_png),
-                            }
-                        )
-            else:
-                ledger.release_without_spend(reserved)
+                atomic_write_json(saved, {"wire": res.data, "provenance": prov})
+                strip_wire = res.data
+            strip_blocks = strip_wire.get("blocks") or []
+            if strip_blocks and strip_blocks[0].get("cells"):
+                blind_cells = [str(c.get("text") or "").strip() for c in strip_blocks[0]["cells"]]
+                full_cells = [str(c.get("plain_text") or c.get("text") or "").strip() for c in (blk.get("cells") or [])]
+                if blind_cells and full_cells and totals_cells_materially_disagree(full_cells, blind_cells):
+                    findings.append(
+                        {
+                            "page_number": pnum,
+                            "block_id": blk["block_id"],
+                            "full_page_total_cells": full_cells,
+                            "blind_strip_total_cells": blind_cells,
+                            "strip_image": str(strip_png),
+                        }
+                    )
     return findings
 
 

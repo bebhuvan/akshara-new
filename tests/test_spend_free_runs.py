@@ -130,3 +130,51 @@ def test_max_tokens_page_is_reread_by_the_same_reader_before_any_fallback(tmp_pa
     assert caps == [16384, 32768]
     assert rescued == []
     assert envelope["pages"][0]["status"] == "extracted"
+
+
+def test_blind_totals_strip_reading_is_saved_and_never_paid_for_twice(tmp_path: Path):
+    from akshara.core.cost import CostLedger
+
+    pdf = tmp_path / "t.pdf"
+    doc = pymupdf.open()
+    doc.new_page(width=595, height=842).insert_text((72, 400), "Total . . . 1,234 5,678")
+    doc.save(pdf)
+    total_row = {
+        "block_id": "p0001-b0005",
+        "type": "table_row",
+        "table_role": "total",
+        "bbox": [80, 450, 900, 500],
+        "cells": [{"plain_text": "1,234"}, {"plain_text": "5,678"}],
+    }
+    calls: list[int] = []
+
+    def reader(req):
+        calls.append(1)
+        return {
+            "printed_folio": "1",
+            "page_orientation": "upright",
+            "warning_codes": [],
+            "blocks": [
+                {
+                    "type": "table_row",
+                    "bbox": [0, 0, 1000, 1000],
+                    "text": "1,234 | 5,678",
+                    "cells": [{"text": "1,234"}, {"text": "5,678"}],
+                }
+            ],
+        }
+
+    kwargs = dict(
+        provider=MockProvider(responder=reader),
+        pdf_path=pdf,
+        renders_dir=tmp_path,
+        rotated_pages=set(),
+        blocks_by_page={1: [total_row]},
+        totals_strip_dir=tmp_path / "strips",
+        system_prompt="sys",
+        ledger=CostLedger(tmp_path / "ledger.jsonl", ceiling_usd=1.0),
+    )
+    (tmp_path / "strips").mkdir()
+    assert pipeline._run_blind_totals_strip_checks(**kwargs) == []
+    assert pipeline._run_blind_totals_strip_checks(**kwargs) == []
+    assert calls == [1]
