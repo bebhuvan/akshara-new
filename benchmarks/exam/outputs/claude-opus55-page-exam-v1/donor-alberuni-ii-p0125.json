@@ -1,0 +1,144 @@
+{
+  "wire": {
+    "printed_folio": "117",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          355,
+          62,
+          553,
+          77
+        ],
+        "text": "<i>CHAPTER LX.</i>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          772,
+          64,
+          810,
+          77
+        ],
+        "text": "117"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          92,
+          812,
+          193
+        ],
+        "text": "[L01] and there will be much hunger and killing.\" If in\n[L02] this passage the translator has not made a blunder,\n[L03] we can only say that this description applies to each\n[L04] <i>parvan</i> preceding such a one in which there occurs an\n[L05] eclipse.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          197,
+          812,
+          445
+        ],
+        "text": "[L01] Stranger still is the following remark of his (V. 24):\n[L02] \" If an eclipse occurs earlier than has been calculated,\n[L03] there is little rain and the sword is drawn. If it\n[L04] occurs later than has been calculated, there will be\n[L05] pestilence, and death, and destruction in the corn, the\n[L06] fruit, and flowers. (V. 25.) This is part of what I have\n[L07] found in the books of the ancients and transferred to\n[L08] this place. If a man properly knows how to calculate,\n[L09] it will not happen to him in his calculations that an\n[L10] eclipse falls too early or too late. If the sun is eclipsed\n[L11] and darkened outside a <i>parvan</i>, you must know that an\n[L12] angel called Tvashṭṛi has eclipsed him.\"",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          823,
+          393,
+          905,
+          415
+        ],
+        "text": "Chap. iii.\nv. 6."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          451,
+          812,
+          638
+        ],
+        "text": "[L01] Similar to this is what he says in another passage:\n[L02] \" If the turning to the north takes place before the sun\n[L03] enters the sign Capricornus, the south and the west\n[L04] will be ruined. If the turning to the south takes place\n[L05] before the sun enters Cancer, the east and the north\n[L06] will be ruined. If the turning coincides with the sun's\n[L07] entering the first degrees of these two signs, or takes\n[L08] place after it, happiness will be common to all four\n[L09] sides, and bliss in them will increase.\"",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          823,
+          478,
+          932,
+          490
+        ],
+        "text": "Ibid. v. 4, 5."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          642,
+          812,
+          724
+        ],
+        "text": "[L01] Such sentences, understood as they seem intended\n[L02] to be understood, sound like the ravings of a madman,\n[L03] but perhaps there is an esoteric meaning concealed\n[L04] behind them which we do not know.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          728,
+          812,
+          787
+        ],
+        "text": "[L01] After this we must continue to speak of the <i>domini</i>\n[L02] <i>temporum</i>, for these two are of a cyclical nature, adding\n[L03] such materials as are related to them.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          1857,
+          3134
+        ],
+        "sent": [
+          [
+            1484,
+            2505
+          ]
+        ],
+        "downscaled": true
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 18208,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1145,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0447588,
+    "latency_ms": 9776,
+    "timestamp": "2026-11-14T07:21:33.069272+00:00",
+    "response_hash": "dff08aa16bc4412a4f4e2cc457777c2a5710579711ccd2b7102f49ab7f457cdb",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0039"
+  }
+}

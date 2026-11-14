@@ -1,0 +1,236 @@
+{
+  "wire": {
+    "printed_folio": "481",
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "sideways_table"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          320,
+          100,
+          630,
+          125
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          815,
+          95,
+          865,
+          125
+        ],
+        "text": "481"
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          60,
+          490,
+          95,
+          910
+        ],
+        "text": "INDIANS."
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          150,
+          740,
+          1000
+        ],
+        "text": "PRESIDENCY OR PROVINCE. | I. Covenanted Civil Service. | 1a. Special Officers. | 2. Statutory Civil Service. | 3a. Uncov. Service. Judicial and Executive. | 3b. Educational Depart-ment. | 3c. Uncov. Service. Unclassified. | 4a. General Public. Barristers, Vakils, etc. | 4b. Zemindars. | 4c. Merchants. | 4d. General Public. Unclassified. | 5. English Newspapers. | 6. Vernacular News-papers. | 7. Associations and Societies. | 8. Members of Council and High Court Judges.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "PRESIDENCY OR PROVINCE."
+          },
+          {
+            "text": "I. Covenanted Civil Service."
+          },
+          {
+            "text": "1a. Special Officers."
+          },
+          {
+            "text": "2. Statutory Civil Service."
+          },
+          {
+            "text": "3a. Uncov. Service. Judicial and Executive."
+          },
+          {
+            "text": "3b. Educational Depart-ment."
+          },
+          {
+            "text": "3c. Uncov. Service. Unclassified."
+          },
+          {
+            "text": "4a. General Public. Barristers, Vakils, etc."
+          },
+          {
+            "text": "4b. Zemindars."
+          },
+          {
+            "text": "4c. Merchants."
+          },
+          {
+            "text": "4d. General Public. Unclassified."
+          },
+          {
+            "text": "5. English Newspapers."
+          },
+          {
+            "text": "6. Vernacular News-papers."
+          },
+          {
+            "text": "7. Associations and Societies."
+          },
+          {
+            "text": "8. Members of Council and High Court Judges."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          100,
+          150,
+          740,
+          1000
+        ],
+        "text": "Totals | For 6, Ag. 1 | For 0, Ag. 0 | For 11, Ag. 5 | For 63, Ag. 23 | For 19, Ag. 4 | For 6, Ag. 6 | For 67, Ag. 3 | For 31, Ag. 4 | For 3, Ag. 1 | For 33, Ag. 12 | For 10, Ag. 0 | For 22, Ag. 2 | For 34, Ag. 11 | For 7, Ag. 1",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "Totals"
+          },
+          {
+            "text": "6 | 1"
+          },
+          {
+            "text": "0 | 0"
+          },
+          {
+            "text": "11 | 5"
+          },
+          {
+            "text": "63 | 23"
+          },
+          {
+            "text": "19 | 4"
+          },
+          {
+            "text": "6 | 6"
+          },
+          {
+            "text": "67 | 3"
+          },
+          {
+            "text": "31 | 4"
+          },
+          {
+            "text": "3 | 1"
+          },
+          {
+            "text": "33 | 12"
+          },
+          {
+            "text": "10 | 0"
+          },
+          {
+            "text": "22 | 2"
+          },
+          {
+            "text": "34 | 11"
+          },
+          {
+            "text": "7 | 1"
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          760,
+          150,
+          1000,
+          1000
+        ],
+        "text": "European Witnesses: For 49; Against 90; Total 139. Indian For 312; Against 73; Total 385. Grand total 524 (163; 361).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          880,
+          940,
+          920,
+          990
+        ],
+        "text": "I I"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1903,
+          3048
+        ],
+        "sent": [
+          [
+            1512,
+            2422
+          ],
+          [
+            1903,
+            1588
+          ],
+          [
+            1903,
+            1588
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1903,
+            1588
+          ],
+          [
+            0,
+            1460,
+            1903,
+            3048
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 26096,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1223,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0389373,
+    "latency_ms": 9452,
+    "timestamp": "2026-11-14T07:09:33.724849+00:00",
+    "response_hash": "0c016b9628040710e23e3cf20d1ed533309aeec0574860693193aac43b05e9b8",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-sonnet55/page_0049"
+  }
+}

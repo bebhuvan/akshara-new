@@ -1,0 +1,156 @@
+{
+  "wire": {
+    "printed_folio": "50",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          147,
+          52,
+          178,
+          68
+        ],
+        "text": "50"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          305,
+          50,
+          775,
+          70
+        ],
+        "text": "FROM AKBAR TO AURANGZEB"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          875,
+          54,
+          935,
+          68
+        ],
+        "text": "CHAP."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          147,
+          85,
+          935,
+          428
+        ],
+        "text": "[L01] narratives of the earliest Dutch and English visits ; after the first voyage\n[L02] or two, such matters were usually taken for granted by the narrators. The\n[L03] following passages may be cited : <i>Houtman,</i> i. 72-122 ; <i>Renneville,</i> i. 3,\n[L04] 369 ff. (Bantam), ii. 1 (Java), ii. 220 ff. (Moluccas), ii. 158 ff. (Achin),\n[L05] ii. 371 ff. (Amboina) ; <i>de Jonge,</i> II. 448, III. 149 ; <i>Terpstra's Koromandel,</i>\n[L06] 1 ff. ; <i>Terpstra's Surat,</i> 3, 35; <i>Purchas,</i> I. iii. 153 ff. (Achin), 161 ff.\n[L07] (Bantam), 194 ff. (Priaman) ; <i>First Letter Book,</i> 73, 74, 77, 84, 131,\n[L08] 148, 427 ; <i>Letters Received,</i> i. 18, 68 ff. 77 ff. ; ii. 275, 314, 336 ; iii. 139.\n[L09] The danger to ships in Eastern harbours is a common topic ; see, <i>e.g.,</i>\n[L10] <i>Purchas,</i> I. iii. 179, 180 ; iv. 522 ; <i>Letters Received,</i> iii. 22 ; <i>Jourdain,</i> 234,\n[L11] 236, 303, 311 <i>n.</i> ; and for losses by disease or disorder, see <i>Renneville,</i> i. 101 ;\n[L12] Scott's Discourse, in <i>Purchas,</i> I. iii., and <i>idem,</i> I. iii. 186 ; <i>Middleton,</i> 19 ff.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          147,
+          430,
+          935,
+          700
+        ],
+        "text": "[L01] The first Dutch visits to Surat are recounted in <i>Terpstra's Surat,</i> 17 ff. ;\n[L02] some of the relevant documents are also in <i>de Jonge,</i> II. 491 ff. The con-\n[L03] centration of the Dutch on essentials, and the consequent temporary neglect\n[L04] of Gujarat trade, are obvious in many passages in the <i>Hague Transcripts,</i>\n[L05] <i>e.g.,</i> II. 1, 5 ; see also <i>van Dijk,</i> 29. The early settlements on the East\n[L06] Coast are described in <i>Terpstra's Koromandel,</i> 34 ff. For the capture of\n[L07] Pulicat by the Portuguese, see <i>Hague Transcripts,</i> I. 69 ; <i>Lisbon Transcripts,</i>\n[L08] I. 424 ; and <i>van Dijk,</i> 20 ff. The arrival of the English on the East Coast\n[L09] is in <i>Purchas,</i> I. iii. 315, 320 ff. ; for the English at Pulicat, see <i>English</i>\n[L10] <i>Factories,</i> i. p. xliii ; at Armagon, <i>idem,</i> iii. p. xlii ff., and <i>passim</i> ; at Madras,\n[L11] <i>idem,</i> vi. pp. xxxvii, 153 ff.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          147,
+          725,
+          935,
+          1000
+        ],
+        "text": "[L01] <sc>Section</sc> 2.—The motives of the first English voyage to Surat can be\n[L02] traced in <i>First Letter Book,</i> 38, 114 ff., 291 ; that the Dutch also experienced\n[L03] a glut of pepper appears from <i>de Jonge,</i> III. 120. The determination of\n[L04] the Portuguese to exclude other European nations from Surat is well\n[L05] brought out in <i>Lisbon Transcripts,</i> I. 58, 444. Hawkins' narrative is in\n[L06] <i>Purchas,</i> I. iii. 206 ff., and also <i>Early Travels,</i> 70 ff. For the wreck of the\n[L07] <i>Ascension,</i> see <i>Purchas,</i> I. iii. 230, and <i>Jourdain,</i> 124 ff. ; for Middleton's\n[L08] visit, <i>Purchas,</i> I. iii. 267 ff. ; and for Best, <i>idem,</i> I. iv. 458 ff. The Mogul-\n[L09] Portuguese war is frequently referred to in the English records, <i>e.g., Letters</i>\n[L10] <i>Received,</i> iii. p. xxxvii ; the Portuguese view will be found in <i>Faria y</i>\n[L11] <i>Sousa,</i> iii. 195 ff. For the reappearance of the Dutch in Gujarat, see\n[L12] <i>Terpstra's Surat,</i> especially Appendices V. and VI. <i>Roe</i> is the chief auth-\n[L13] ority for the English position at this time. Van den Broecke's narrative\n[L14] is in <i>Begin ende Voortgangh</i> (<i>Renneville,</i> vii. 380 ff.).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          147,
+          1000,
+          935,
+          1000
+        ],
+        "text": "[L01] The conditions prevailing in the Red Sea trade are explained in <i>Jourdain,</i>\n[L02] 77, 103, and in the narratives of Middleton and Downton in <i>Purchas,</i> I. iii.\n[L03] The English activities can be followed in <i>English Factories,</i> beginning with\n[L04] i. p. xi ff. ; those of the Dutch in <i>Terpstra's Surat,</i> 106 ff., and from 1624\n[L05] onwards in the <i>Dagh Register.</i> For the unsatisfactory nature of the trade,\n[L06] see, <i>e.g., English Factories,</i> vi. 59. The Persian attempts to divert the silk-\n[L07] trade are mentioned from time to time in the <i>Calendar S.P., e.g.,</i> No. 486\n[L08] of 1513–1616, and 16, 210 of 1617–21. For the beginnings of the English\n[L09] enterprise in Persia, see <i>Roe, passim, English Factories,</i> i. p. xxv, and ii.\n[L10] pp. vii ff. ; for the Dutch, <i>Terpstra's Surat,</i> 137 ff. The cessation of English\n[L11] trade in silk is recorded in <i>English Factories,</i> x. 24, 46, 119.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          147,
+          1000,
+          935,
+          1000
+        ],
+        "text": "[L01] For extensions in Northern India, see <i>Letters Received, English Factories,</i>\n[L02] and <i>Dagh Register, passim,</i> and also <i>Terpstra's Surat,</i> 74, 75, etc. The first\n[L03] English attempt in Sind is in <i>Purchas,</i> I. iv. 497 ff. ; the volume of the\n[L04] trade is discussed in <i>English Factories,</i> i. 12, 14 ; the Dutch voyage of 1631\n[L05] is mentioned in <i>idem,</i> iv. 207, and <i>Hague Transcripts,</i> I. 318 ; and the",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1709,
+          2876
+        ],
+        "sent": [
+          [
+            1484,
+            2498
+          ],
+          [
+            1709,
+            1502
+          ],
+          [
+            1709,
+            1502
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1709,
+            1502
+          ],
+          [
+            0,
+            1374,
+            1709,
+            2876
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 25112,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2847,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.1064186,
+    "latency_ms": 21121,
+    "timestamp": "2026-11-14T07:03:58.739333+00:00",
+    "response_hash": "d36e6e47e89a1ba7315817e2b347294372d2cf2a9fcb0da30111de2be05e8175",
+    "bbox_values_clamped": 5,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0015"
+  }
+}

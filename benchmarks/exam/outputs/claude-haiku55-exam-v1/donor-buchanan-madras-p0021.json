@@ -1,0 +1,138 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "illegible_region"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          20,
+          15,
+          980,
+          985
+        ],
+        "text": "Map of the Mysore Raja's territories, the Carnatic, Malabar and adjoining provinces, with a longitude/latitude grid, coloured by territory, engraved for Cadell & Davies, Strand, 1806."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          60,
+          640,
+          300,
+          700
+        ],
+        "text": "<sc>Map</sc> <i>Explanatory of the Route.</i>"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          160,
+          755,
+          460,
+          830
+        ],
+        "text": "The Parts ordered to be investigated are coloured Those belonging to the Mysore Raja ..... Yellow; Those acquired by the H.C. by the Treaty of Seringapatam ..... Red; The Province of Malabar ..... Blue"
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          850,
+          955,
+          930,
+          975
+        ],
+        "text": "Pub.d June 12.1806 by Cadell & Davies, Strand."
+      },
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          930,
+          985,
+          980,
+          1000
+        ],
+        "text": "Neele sculp. 352 Strand."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          3903,
+          3149
+        ],
+        "sent": [
+          [
+            2152,
+            1736
+          ],
+          [
+            2016,
+            1639
+          ],
+          [
+            2016,
+            1639
+          ],
+          [
+            2016,
+            1639
+          ],
+          [
+            2016,
+            1639
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2016,
+            1639
+          ],
+          [
+            1887,
+            0,
+            3903,
+            1639
+          ],
+          [
+            0,
+            1510,
+            2016,
+            3149
+          ],
+          [
+            1887,
+            1510,
+            3903,
+            3149
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 35481,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 406,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00254393,
+    "latency_ms": 5872,
+    "timestamp": "2026-11-14T07:10:18.910083+00:00",
+    "response_hash": "4c3a4fb65414c5908e953b4edab13da9a49b3bde08523aa8cdccfebd8080155c",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0052"
+  }
+}

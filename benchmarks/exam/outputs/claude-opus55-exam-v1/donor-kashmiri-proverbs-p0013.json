@@ -1,0 +1,146 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          218,
+          453,
+          790,
+          522
+        ],
+        "text": "KASHMIRI PROVERBS.",
+        "heading_level": 1
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          345,
+          578,
+          650,
+          586
+        ],
+        "text": "——"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          478,
+          640,
+          525,
+          690
+        ],
+        "text": "A",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          718,
+          890,
+          946
+        ],
+        "text": "[L01] <i>Ab tih toṭh bab tih toṭh.</i>\n[L02] I love myself and I love my father.\n[L03] The reply of a very covetous man to a friend, when that friend\n[L04] said that he would give him only one out of the two things which\n[L05] he coveted.\n[L06] A grasping disposition."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          960,
+          890,
+          1000
+        ],
+        "text": "[L01] <i>Ábah tali shrák.</i>\n[L02] A knife in the water.\n[L03] A traitor in the camp.\n[L04] Áb is the word generally used by Muhammedans in the valley.\n[L05] The Hindús invariably say pání or poní."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          1000,
+          890,
+          1000
+        ],
+        "text": "[L01] <i>Ábas andar kranḍ.</i>\n[L02] A big basket in the water.\n[L03] A man, who <i>ex officio</i> is a person of some position and influence,\n[L04] is like a kranḍ in the water. So long as he retains his employment,\n[L05] he retains his authority, but as soon as he is dismissed, he loses\n[L06] that authority and honour. The basket as long as it floats in the\n[L07] stream is filled with water, but immediately you take it out of the\n[L08] stream it is emptied."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          1000,
+          840,
+          1000
+        ],
+        "text": "[L01] <i>Achh káni ján tah wat káni nah.</i>\n[L02] Better that the eye be blind than that the way be blind.\n[L03] He that goes a-borrowing goes a-sorrowing."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          122,
+          1000,
+          660,
+          1000
+        ],
+        "text": "[L01] <i>Achh waṯshah tah gáshah raṯshah.</i>\n[L02] May your eyes be opened but see nothing.\n[L03] A Kashmírí curse."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          122,
+          1000,
+          580,
+          1000
+        ],
+        "text": "[L01] <i>Achhin ungujeh ṭhukanih.</i>\n[L02] To strike the eyes with the fingers.\n[L03] To tease, to bother."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          180,
+          1000,
+          200,
+          1000
+        ],
+        "text": "1"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1311,
+          2049
+        ],
+        "sent": [
+          [
+            1311,
+            2049
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 16916,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 932,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0353308,
+    "latency_ms": 9318,
+    "timestamp": "2026-11-14T07:07:25.977801+00:00",
+    "response_hash": "66a96d9f74f0eb368d304aef34a0ce605efd4ed5f986c9e157202b216db152f4",
+    "bbox_values_clamped": 11,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0032"
+  }
+}

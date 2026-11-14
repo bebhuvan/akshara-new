@@ -1,0 +1,228 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          268,
+          272,
+          795,
+          310
+        ],
+        "text": "HINDI VERBAL INDEX.",
+        "heading_level": 1
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          415,
+          338,
+          632,
+          344
+        ],
+        "text": "———"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          308,
+          383,
+          752,
+          413
+        ],
+        "text": "(<i>The Numbers refer to the Proverb.</i>)"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          285,
+          445,
+          385,
+          470
+        ],
+        "text": "॥ अ a ॥",
+        "heading_level": 3
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          490,
+          420,
+          520
+        ],
+        "text": "अगनवाँ aganwāñ, 394."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          527,
+          385,
+          556
+        ],
+        "text": "अगवार agwār, 436."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          563,
+          388,
+          592
+        ],
+        "text": "अगहन agahan, 487."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          599,
+          400,
+          628
+        ],
+        "text": "अच्छत achchhat, 315."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          635,
+          355,
+          664
+        ],
+        "text": "अढ़ाई arhāi, 418."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          671,
+          515,
+          735
+        ],
+        "text": "अद्रा adra, 447, 448, 449, 450,\n451, 453, 476."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          743,
+          410,
+          772
+        ],
+        "text": "अधिरात adhirāt, 458."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          779,
+          385,
+          808
+        ],
+        "text": "अधौर adhaur, 157."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          815,
+          310,
+          844
+        ],
+        "text": "अन्त ant, 251."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          851,
+          490,
+          880
+        ],
+        "text": "अन्धरा andhra, 340, 364, 397."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          887,
+          405,
+          916
+        ],
+        "text": "अमावस amāwas, 471."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          923,
+          370,
+          952
+        ],
+        "text": "अरजन arjan, 366."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          959,
+          370,
+          988
+        ],
+        "text": "अरिया ariya, 431."
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          148,
+          995,
+          410,
+          1000
+        ],
+        "text": "असलेखा aslekha, 452."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          1380,
+          2288
+        ],
+        "sent": [
+          [
+            1380,
+            2288
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 17538,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 802,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0352188,
+    "latency_ms": 7066,
+    "timestamp": "2026-11-14T07:21:41.908537+00:00",
+    "response_hash": "79d0820b26e34b3c948b4f75b0cf548b5b24f913544b37135c7f1bd79b3d6bf4",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0043"
+  }
+}

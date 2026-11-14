@@ -1,0 +1,104 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          18,
+          22,
+          982,
+          962
+        ],
+        "text": "Hand-coloured engraved map of southern India showing Mysore, Canara, Malabar, Coimbetore, the Bara Mahal and the countries ceded to the Nizam, with the route from Madras through Seringapatam; Mysore Raja's territory in yellow, East India Company acquisitions in red, Malabar in blue"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          60,
+          660,
+          215,
+          800
+        ],
+        "text": "Map Explanatory of THE ROUTE."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          60,
+          805,
+          260,
+          920
+        ],
+        "text": "The Parts ordered to be investigated are coloured\nThose belonging to the Mysore Raja Yellow\nThose acquired by the H.C. by the Treaty of Seringapatam Red\nThe Province of Malabar Blue\nBritish Miles 69½ to a Degree.\nCosses of the Carnatic 37½ to a Degree."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          185,
+          950,
+          280,
+          962
+        ],
+        "text": "Longitude E. from Greenwich"
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          440,
+          985,
+          540,
+          995
+        ],
+        "text": "Pub<sup>d</sup>. June 12. 1806 by Cadell & Davies, Strand."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          915,
+          976,
+          980,
+          986
+        ],
+        "text": "Neele sculp. 352 Strand."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          3903,
+          3149
+        ],
+        "sent": [
+          [
+            2152,
+            1736
+          ]
+        ],
+        "downscaled": true
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 18212,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 504,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0319548,
+    "latency_ms": 6403,
+    "timestamp": "2026-11-14T07:22:36.118861+00:00",
+    "response_hash": "049a23b7d6b5ae5322ac4039194924cb81096ac7397361b69103423b8c1ccefd",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0052"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "wire": {
+    "printed_folio": "39",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          308,
+          80,
+          672,
+          100
+        ],
+        "text": "THE FIRST DISCIPLES."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          882,
+          82,
+          911,
+          100
+        ],
+        "text": "39"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          74,
+          118,
+          915,
+          182
+        ],
+        "text": "[L01] was on this occasion that the Blessed One spoke the verse,\n[L02] “ He who, though dressed in gorgeous apparel, walks in\n[L03] the way of truth,” &c.<sup>1</sup> (f. 74).",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          74,
+          185,
+          915,
+          320
+        ],
+        "text": "[L01] Then Yaças and his father returned home, and when it\n[L02] was morning the Buddha went to his house, and, after\n[L03] having partaken of the food provided for him by the wife\n[L04] and mother of Yaças, he preached to them and converted\n[L05] them, and they became lay followers (<i>upasikas</i>), (f. 75<sup>b</sup>).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          74,
+          322,
+          915,
+          540
+        ],
+        "text": "[L01] Now Yaças had four friends,<sup>2</sup> Purṇa (<i>Gang-po</i>), Vimala\n[L02] (<i>Dri-med</i>), Gavampati (<i>Ba-lang bdag</i>), and Subahu (<i>Lag-</i>\n[L03] <i>bzangs</i>), and when they had heard that Yaças had become\n[L04] a bhikshu, they also came and asked the Blessed One to\n[L05] admit them into his order. When he had finished preach-\n[L06] ing to them they became arhats. At that time there\n[L07] were ten arhats in the world, exclusive of the Buddha\n[L08] (f. 77<sup>b</sup>).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          74,
+          540,
+          915,
+          650
+        ],
+        "text": "[L01] Fifty young men of the leading families of Benares,<sup>3</sup>\n[L02] on hearing of these conversions, entered the order (f.\n[L03] 78–79), and they also became arhats shortly after, so that\n[L04] there were sixty arhats in the world.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          74,
+          652,
+          915,
+          880
+        ],
+        "text": "[L01] While still at the deer-park of Rishivadana he sent\n[L02] the sixty out two by two (f. 79<sup>b</sup>) to spread the doctrine\n[L03] that would help all creation, and he went towards the\n[L04] Senani village at Uruvilva.<sup>4</sup> Before he left, however,\n[L05] Mâra took the appearance of a young brahman and came\n[L06] and mocked at him for saying that he had found deliver-\n[L07] ance, whereas he was yet in Mâra’s grasp. The Buddha\n[L08] recognised him, and with a few words put him to\n[L09] flight.<sup>5</sup> Then the Blessed One went towards the Senani",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          893,
+          487,
+          943
+        ],
+        "text": "<sup>1</sup> See Udânavarga, chap. xxxiii.\n1, p. 185 ; also Feer, <i>op. cit.</i>, p. 24.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          943,
+          487,
+          1000
+        ],
+        "text": "<sup>2</sup> Bigandet (p. 126) says that they\nbelonged “ to the most illustrious\nfamilies of Baranathu (Benares), and\nformerly connected with Ratha by\nthe ties of friendship.”",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          1000,
+          487,
+          1000
+        ],
+        "text": "<sup>3</sup> “Who had been the companions\nof Ratha (Yaças) while in the world,”\nadds Bigandet (p. 129).",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          1000,
+          487,
+          1000
+        ],
+        "text": "<sup>4</sup> The text is “ <i>Lteng-rgyas-kyi-</i>\n<i>grong-khyer-sde-chan,</i>” which can",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          510,
+          890,
+          915,
+          1000
+        ],
+        "text": "only be translated by the Senani\nvillage of Uruvilva. See Feer,\nEtudes Bouddhiques, Le Sûtra de\nl’Enfant, p. 67, note. Bigandet (p.\n132) says, “ The village of Thena\n(Sena), situated in the vicinity of\nthe solitude of Ooroowila (Uru-\nvilva).” Also Rhys Davids, Sacred\nBooks of the East, xiii. p. 113.",
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          510,
+          1000,
+          915,
+          1000
+        ],
+        "text": "<sup>5</sup> Cf. Bigandet, p. 132 ; Feer,\nAnnales de Musée Guimet, v. p.\n31.",
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2042,
+          3600
+        ],
+        "sent": [
+          [
+            1456,
+            2567
+          ],
+          [
+            2042,
+            1286
+          ],
+          [
+            2042,
+            1286
+          ],
+          [
+            2042,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2042,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2042,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2042,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 28539,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1933,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0509233,
+    "latency_ms": 12282,
+    "timestamp": "2026-11-14T07:10:28.985387+00:00",
+    "response_hash": "304f9d826923ffc623f8bd1917713ca85af1b4f32e2da1176d7f9da6f8428e5e",
+    "bbox_values_clamped": 8,
+    "exam_copied_from": "exam-v1/exam-claude-sonnet55/page_0053"
+  }
+}

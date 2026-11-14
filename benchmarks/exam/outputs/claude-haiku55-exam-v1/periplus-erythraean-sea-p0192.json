@@ -1,0 +1,168 @@
+{
+  "wire": {
+    "printed_folio": "182",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          477,
+          88,
+          523,
+          108
+        ],
+        "text": "182"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          138,
+          110,
+          862,
+          172
+        ],
+        "text": "[L01] 42. <b>The great river Mais</b> is the modern Mahi, emptying\n[L02] into the head of the gulf, at the city of Cambay. (22° 18′ N., 72°\n[L03] 40′ E.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          138,
+          178,
+          862,
+          226
+        ],
+        "text": "[L01] 42. <b>The river Nammadus</b>—Hindu, Narmada—is the mod-\n[L02] ern Narbada or Nerbudda.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          138,
+          228,
+          862,
+          330
+        ],
+        "text": "[L01] 43. <b>Hard to navigate.</b>—The sketch-map on the preceding\n[L02] page, from Réclus, <i>Asia</i>, Vol. III, illustrates the difficulties.\n[L03] Herone shoal is no doubt the long bar at the eastern side of the\n[L04] gulf, and Cammoni would be at the end of the promontory that lies\n[L05] to the N. W. of the mouth of the Tapti River, the entrance to the\n[L06] prosperous mediæval port of Surat. This is, perhaps, the same as\n[L07] the Camanes of Ptolemy.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          138,
+          332,
+          862,
+          426
+        ],
+        "text": "[L01] 44. <b>Trappaga and Cotymba.</b>—The first word Lassen de-\n[L02] rives (II, 539) from <i>trapâka</i>, a type of fishing boat mentioned by other\n[L03] travellers to this region. The second suggests the modern <i>kotia</i>, a\n[L04] craft from these waters found by Burton in the Somaliland ports (<i>First\n[L05] Footsteps</i>, 408).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          138,
+          450,
+          862,
+          930
+        ],
+        "text": "Photograph of sailing fishing-boats (dhows) with large lateen sails on open water, with a harbour town visible on the right horizon."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          310,
+          955,
+          690,
+          982
+        ],
+        "text": "Fishing-boats entering Bombay Harbor"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          138,
+          1000,
+          862,
+          1000
+        ],
+        "text": "[L01] 44. <b>Anchorages and basins.</b>—The maintenance of this\n[L02] regular service of pilotage, under which incoming vessels were met\n[L03] at least 100 miles from Barygaza, indicates an active and regular com-\n[L04] merce, such as our author describes. The use of “stations” in the\n[L05] river is still necessary here, and in other rivers such as those of Burma,\n[L06] where modern sailing traffic is more active.",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2160,
+          3600
+        ],
+        "sent": [
+          [
+            1484,
+            2474
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2160,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2160,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2160,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29162,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1079,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00224853,
+    "latency_ms": 6227,
+    "timestamp": "2026-11-14T07:04:35.619703+00:00",
+    "response_hash": "d3b73b2952f660440bb3db3a9dcff48582129d9dcc175c581543cb783c122efe",
+    "bbox_values_clamped": 1,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0024"
+  }
+}

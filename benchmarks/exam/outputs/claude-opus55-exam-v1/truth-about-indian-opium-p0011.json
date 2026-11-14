@@ -1,0 +1,875 @@
+{
+  "wire": {
+    "printed_folio": "7",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          490,
+          38,
+          512,
+          62
+        ],
+        "text": "7"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          115,
+          72,
+          890,
+          142
+        ],
+        "text": "[L01] opium manufactured at the Ghazipur factory. It will be\n[L02] remembered that a chest of provision or export opium contains\n[L03] 140<sup>1</sup>/<sub>7</sub> lbs., and a chest of excise opium, for consumption in\n[L04] British India, 123<sup>3</sup>/<sub>7</sub> lbs. :—",
+        "continues_from_prev": true
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          150,
+          790,
+          196
+        ],
+        "text": "Year. | | Acreage. | Chests of Provision Opium made.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Year."
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "Acreage."
+          },
+          {
+            "text": "Chests of\nProvision\nOpium made."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          200,
+          770,
+          216
+        ],
+        "text": "1905-06 | - | 613,996 | 48,750",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1905-06"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "613,996"
+          },
+          {
+            "text": "48,750"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          218,
+          770,
+          234
+        ],
+        "text": "1906-07 | - | 564,585 | 38,126",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1906-07"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "564,585"
+          },
+          {
+            "text": "38,126"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          236,
+          770,
+          252
+        ],
+        "text": "1907–08 | - | 488,548 | 40,001",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1907–08"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "488,548"
+          },
+          {
+            "text": "40,001"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          254,
+          770,
+          270
+        ],
+        "text": "1908-09 | - | 361,832 | 28,125",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1908-09"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "361,832"
+          },
+          {
+            "text": "28,125"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          272,
+          770,
+          288
+        ],
+        "text": "1909–10 | - | 354,577 | 29,000",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1909–10"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "354,577"
+          },
+          {
+            "text": "29,000"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          290,
+          770,
+          306
+        ],
+        "text": "1910–11 | - | 362,868 | 15,000",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1910–11"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "362,868"
+          },
+          {
+            "text": "15,000"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          308,
+          770,
+          324
+        ],
+        "text": "1911–12 | - | 200,672 | 14,000",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1911–12"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "200,672"
+          },
+          {
+            "text": "14,000"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          326,
+          770,
+          342
+        ],
+        "text": "1912–13 | - | 178,263 | 7,000",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1912–13"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "178,263"
+          },
+          {
+            "text": "7,000"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          344,
+          770,
+          360
+        ],
+        "text": "1913-14 | - | 144,561 | 12,000",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1913-14"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "144,561"
+          },
+          {
+            "text": "12,000"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          362,
+          770,
+          378
+        ],
+        "text": "1914–15 | - | 164,911 | 10,000",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1914–15"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "164,911"
+          },
+          {
+            "text": "10,000"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          380,
+          770,
+          396
+        ],
+        "text": "1915–16 | - | 167,155 | 12,000",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1915–16"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "167,155"
+          },
+          {
+            "text": "12,000"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          398,
+          770,
+          414
+        ],
+        "text": "1916–17 | - | 204,186 | 12,000",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1916–17"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "204,186"
+          },
+          {
+            "text": "12,000"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          416,
+          770,
+          432
+        ],
+        "text": "1917–18 | - | 207,010 | 14,499",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1917–18"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "207,010"
+          },
+          {
+            "text": "14,499"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          434,
+          770,
+          450
+        ],
+        "text": "1918–19 | - | 177,124 | 12,500",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1918–19"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "177,124"
+          },
+          {
+            "text": "12,500"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          452,
+          770,
+          468
+        ],
+        "text": "1919–20 | - | 163,125 | —",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1919–20"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "163,125"
+          },
+          {
+            "text": "—"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          260,
+          470,
+          770,
+          486
+        ],
+        "text": "1920–21 (estimated) | | 143,750 | —",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1920–21 (estimated)"
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "143,750"
+          },
+          {
+            "text": "—"
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          115,
+          490,
+          890,
+          580
+        ],
+        "text": "[L01] Opium purchased from the Malwa States is used only for\n[L02] the manufacture of excise opium, and is not exported. 60,000\n[L03] chests of opium were left on the hands of the States when the\n[L04] China trade came to an end, and in order to ease the\n[L05] position the Government of India have bought the following\n[L06] quantities :—"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          170,
+          585,
+          880,
+          622
+        ],
+        "text": "Year. | | Excise Chests of 123<sup>3</sup>/<sub>7</sub> lbs. | Year. | | Excise Chests of 123<sup>3</sup>/<sub>7</sub> lbs.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Year."
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "Excise Chests of 123<sup>3</sup>/<sub>7</sub> lbs."
+          },
+          {
+            "text": "Year."
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "Excise Chests of 123<sup>3</sup>/<sub>7</sub> lbs."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          170,
+          640,
+          840,
+          658
+        ],
+        "text": "1912–13 | - | 4,163 | 1916-17 | - | 5,257",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1912–13"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "4,163"
+          },
+          {
+            "text": "1916-17"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "5,257"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          170,
+          660,
+          840,
+          676
+        ],
+        "text": "1913-14 | - | 7,001 | 1917–18 | - | 4,916",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1913-14"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "7,001"
+          },
+          {
+            "text": "1917–18"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "4,916"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          170,
+          678,
+          840,
+          694
+        ],
+        "text": "1914–15 | - | 9,034 | 1918–19 | - | 5,314",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1914–15"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "9,034"
+          },
+          {
+            "text": "1918–19"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "5,314"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          170,
+          696,
+          840,
+          714
+        ],
+        "text": "1915–16 | - | 13,990 | | |",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1915–16"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "13,990"
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          113,
+          718,
+          890,
+          786
+        ],
+        "text": "[L01] There also has to be taken into account the produce of the\n[L02] area specially cultivated in order to supply the deficiency in the\n[L03] United Provinces output. The acreage cultivated under these\n[L04] arrangements has been as follows :—"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          225,
+          792,
+          868,
+          826
+        ],
+        "text": "Year. | | | Acres. | Production in Excise Chests of 123<sup>3</sup>/<sub>7</sub> lbs.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Year."
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "Acres."
+          },
+          {
+            "text": "Production in Excise Chests of 123<sup>3</sup>/<sub>7</sub> lbs."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          830,
+          810,
+          848
+        ],
+        "text": "1916–17 | - | - | 14,695 | 2,223",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1916–17"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "14,695"
+          },
+          {
+            "text": "2,223"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          850,
+          810,
+          866
+        ],
+        "text": "1917–18 | - | - | 26,479 | 2,315",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1917–18"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "26,479"
+          },
+          {
+            "text": "2,315"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          868,
+          810,
+          884
+        ],
+        "text": "1918–19 | - | - | 10,350 | 1,200",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1918–19"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "10,350"
+          },
+          {
+            "text": "1,200"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          886,
+          810,
+          902
+        ],
+        "text": "1919-20 | - | - | 30,813 | 1,803",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1919-20"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "30,813"
+          },
+          {
+            "text": "1,803"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          195,
+          904,
+          810,
+          922
+        ],
+        "text": "1920–21 | - | - | 84,000 (about) | 2,835",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1920–21"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "-"
+          },
+          {
+            "text": "84,000 (about)"
+          },
+          {
+            "text": "2,835"
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          112,
+          924,
+          885,
+          962
+        ],
+        "text": "[L01] All these sources have contributed to maintain the supply\n[L02] of excise opium at the necessary level during recent years."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2275,
+          3600
+        ],
+        "sent": [
+          [
+            1522,
+            2408
+          ],
+          [
+            2275,
+            1286
+          ],
+          [
+            2275,
+            1286
+          ],
+          [
+            2275,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2275,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2275,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2275,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29727,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3610,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.1401386,
+    "latency_ms": 26873,
+    "timestamp": "2026-11-14T07:07:11.516817+00:00",
+    "response_hash": "4c943fa0eb0bbab21bff0bbfd7cbe507a97cb5c0313505da5ab9c2281b97c774",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0027"
+  }
+}

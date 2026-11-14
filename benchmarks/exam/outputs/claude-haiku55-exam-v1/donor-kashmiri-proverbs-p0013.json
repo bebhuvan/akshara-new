@@ -1,0 +1,254 @@
+{
+  "wire": {
+    "printed_folio": "1",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          290,
+          70,
+          710,
+          130
+        ],
+        "text": "<i>KASHMIRI PROVERBS.</i>",
+        "heading_level": 1,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          490,
+          200,
+          520,
+          250
+        ],
+        "text": "A",
+        "heading_level": 2,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          265,
+          650,
+          300
+        ],
+        "text": "<i>Áb tih toth bab tih toth.</i>\n[L01] I love myself and I love my father.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          160,
+          305,
+          870,
+          345
+        ],
+        "text": "The reply of a very covetous man to a friend, when that friend said that he would give him only one out of the two things which he coveted.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          160,
+          345,
+          540,
+          370
+        ],
+        "text": "A grasping disposition.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          375,
+          400,
+          415
+        ],
+        "text": "<i>Ábah tali shrák.</i>\n[L01] A knife in the water.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          160,
+          420,
+          500,
+          445
+        ],
+        "text": "A traitor in the camp.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          448,
+          870,
+          530
+        ],
+        "text": "[L01] <i>Áb</i> is the word generally used by Muhammedans in the valley.\n[L02] The Hindús invariably say páni or poní.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          540,
+          870,
+          650
+        ],
+        "text": "<i>Ábas andar krand.</i>\n[L01] A big basket in the water.\n[L02] A man, who <i>ex officio</i> is a person of some position and influence, is like a krand in the water. So long as he retains his employment, he retains his authority, but as soon as he is dismissed, he loses that authority and honour. The basket as long as it floats in the stream is filled with water, but immediately you take it out of the stream it is emptied.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          655,
+          900,
+          690
+        ],
+        "text": "<i>Achh káni ján tah wat káni nah.</i>\n[L01] Better that the eye be blind than that the way be blind.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          160,
+          695,
+          800,
+          720
+        ],
+        "text": "He that goes a-borrowing goes a-sorrowing.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          725,
+          900,
+          790
+        ],
+        "text": "<i>Achh watshah tah gáshah ratshah.</i>\n[L01] May your eyes be opened but see nothing.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          160,
+          795,
+          600,
+          820
+        ],
+        "text": "A Kashmírí curse.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          830,
+          900,
+          890
+        ],
+        "text": "<i>Achhin ungujeh thukanih.</i>\n[L01] To strike the eyes with the fingers.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          160,
+          895,
+          500,
+          920
+        ],
+        "text": "To tease, to bother.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          190,
+          935,
+          260,
+          965
+        ],
+        "text": "1",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1311,
+          2049
+        ],
+        "sent": [
+          [
+            1311,
+            2049
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 16916,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1408,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00118834,
+    "latency_ms": 6678,
+    "timestamp": "2026-11-14T07:05:49.702020+00:00",
+    "response_hash": "d05a8f6ea5e865db4f0c2dbe02ac460e607c3609c5cdc7d41c40f7597971b8e0",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0032"
+  }
+}

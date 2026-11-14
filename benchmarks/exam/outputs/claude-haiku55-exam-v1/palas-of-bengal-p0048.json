@@ -1,0 +1,299 @@
+{
+  "wire": {
+    "printed_folio": "78",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          88,
+          62,
+          150,
+          90
+        ],
+        "text": "78"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          395,
+          62,
+          612,
+          90
+        ],
+        "text": "R. D. BANERJI ON"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          100,
+          905,
+          160
+        ],
+        "text": "[L01] Bloch in 1902.<sup>1</sup> But as this inscription has never been properly edited I am taking\n[L02] this opportunity of transcribing it :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          160,
+          905,
+          200
+        ],
+        "text": "(1) <i>Oṁ Lakṣmīś = cirañ = jayati vāri-nidher-aneka-manthā-kulād-adhigatā puru-\nṣottamasya | Snihyat = tirovalita-sammada ghūrṇṇamāna-netrāvalokana niras-\nta-samasta vighnā ||</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          200,
+          905,
+          262
+        ],
+        "text": "(2) <i>S = eyaṁ vrahmapurī Gay = eti jagati khyātā svayaṁ vedhasā sthātuṁ brahmavi-\ndāṁ pur = iva ghaṭitā mokṣasya saukhyasya ca | vrumaḥ kiñ = ca bhavanti yatra\npitaraḥ pretā-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          262,
+          905,
+          300
+        ],
+        "text": "(3) <i>-layāvāsinaḥ pādaspṛṣṭa-jala-pradāna-vidhinā nāk = āṅganā-nāyakāḥ || Asyāṁ\nvabhūva puri vakragati-dvijihva-samrāḍ-bhujaṅga-ripur-acyuta-pādasevī | yo</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          300,
+          905,
+          345
+        ],
+        "text": "(4) <i>nāma viṣṇur-rathavad<sup>2</sup>-dvijarājavaryaḥ prītyā satāṁ ca Paritoṣa iti prasiddhaḥ||\nTasmād = vidher = iva vabhūva sanatkumāraḥ Śrī Sūdrako vimala-vuddir = ane-\nkavidyaḥ |</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          345,
+          905,
+          385
+        ],
+        "text": "(5) <i>Bhūy-opi yena vidhin = aiva kṛtā Gay = eyaṁ vāhvor-valena suciraṁ paripālitā\nca || Tasmād = ajāyata sutaḥ sutavad = dvijānāṁ yo-bhūt suvismaya-rasāvaha-\nkartaka-.<sup>3</sup></i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          385,
+          905,
+          430
+        ],
+        "text": "(6) <i>ś = ca || Viśvāpakāraka-nirākṛtaye-vatīrṇṇaḥ Śrī Viśvarūpa iti kīrtita viśvarū-\npaḥ || Yaṁ prāpya c = ārthijana-vṛndam-akalpa-dānam = āpurbhavat<sup>4</sup> pulaka-\njālam—ana-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          430,
+          905,
+          475
+        ],
+        "text": "(7) <i>-nta-modaṁ | Sphīti-sphurad = dhana-kṛtārthatayā durāpa-cintāmaṇi-grahaṇakaṁ\nna kadāpi dadhmau || Yen = āsurāri-caritena mahodayena yanti rasātalam-iv-\nāvani-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          475,
+          905,
+          520
+        ],
+        "text": "(8) <i>-r = uddhṛt-eyaṁ . Śrī-mad-Gayā-kali-mala-dvija-rāja-pakṣa-saṁkṣobha-kampita-\ntanur = bhuja-vikrameṇa || Yasmai viśuddha-caritāya nisagra<sup>5</sup>-sauryarāśi-\npriyāya vi-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          520,
+          905,
+          565
+        ],
+        "text": "(9) <i>-nay-āmala-bhūṣaṇāya āvālyataḥ prabhṛti deva-manuṣya-loko vaddhāñjaliś = cira-\ntaraṁ spṛhayāṁ cakāra || Ten = emāñ = ca GADĀDHAR = ĀDI-nilayavyājena\ntāḥ kī-<sup>6</sup></i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          565,
+          905,
+          610
+        ],
+        "text": "(10) <i>kīrttayaḥ svetaṅśor = iva raśmayaḥ sughaṭitā[ḥ] santāpa-śāntyai sadā Yatrāmbho-\nnidhi vīcivad = daśadiśām prakṣālan-aikacchaṭāḥ pātāla-prativāsi-ghora-timi-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          610,
+          905,
+          655
+        ],
+        "text": "(11) <i>-ra-pradhvansa-dīpā iva || Etāḥ santu Gayāpurī sutaruṇī bhūṣāvalī kīrttayo yāvac\n=candra-divākarau ca gaganaṁ Śri-viśvarūp-āhvayaḥ Kartāsām ca tathā pu-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          655,
+          905,
+          700
+        ],
+        "text": "(12) <i>-rāṇa-puruṣān rājño-pi dhikkṛtya sad-yen-ākasmika-vismay-aika-rasiko loko\nmuhur = murcchitaḥ | Dākṣiṇyād = uparuddhena prītis-timita cetasā | Praśas-\ntir-e-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          700,
+          905,
+          750
+        ],
+        "text": "(13) <i>-ṣā vihitā VAIDYA ŚRĪ-VAJRAPANINĀ | Vijñāna-kauśal-ollāsa-jāta-\nnaipuṇa karmmaṇā . praśastir = eṣā likhitā Sarvvānandena dhīmatā | Kṣī-\nrāmbho-nidhi- mekha-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          750,
+          905,
+          810
+        ],
+        "text": "(14) <i>-lā-maṇi-guṇ-ālaṁkāritāyā bhuvo bharttuḥ ŚRI-NAYAPĀLA-DEVA-nṛpate\nrājñāśrīyaṁ vibhrataḥ saṁvṛtte tarasaiva PAÑCA-DAŚAME RĀJYASYA\nSAMVATSARE kīrttiḥ siddhim = upāgatā bhagavataḥ</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          810,
+          905,
+          835
+        ],
+        "text": "(15) <i>Śrī-mad-GADĀDHĀRINAḤ |</i>"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          160,
+          860,
+          905,
+          905
+        ],
+        "text": "<sup>1</sup> Proc. A.S.B., 1902, pp. 66-67.\n<sup>*</sup> Read—manalpa-dānam = āvirbhavat—",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          400,
+          860,
+          905,
+          905
+        ],
+        "text": "<sup>2</sup> va added afterwards.\n<sup>5</sup> Read nisarga—",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          700,
+          860,
+          905,
+          905
+        ],
+        "text": "<sup>3</sup> Or—Kautaka—\n<sup>6</sup> The last syllable of this line is superfluous.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2313,
+          3296
+        ],
+        "sent": [
+          [
+            1611,
+            2296
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2313,
+            1184
+          ],
+          [
+            0,
+            1056,
+            2313,
+            2240
+          ],
+          [
+            0,
+            2112,
+            2313,
+            3296
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29144,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2788,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00310123,
+    "latency_ms": 12611,
+    "timestamp": "2026-11-14T07:01:28.319475+00:00",
+    "response_hash": "17a64b75d1610d34a8cbbc1476e06301f8d136b8885fdaf09f248acfd7c505f6",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0007"
+  }
+}

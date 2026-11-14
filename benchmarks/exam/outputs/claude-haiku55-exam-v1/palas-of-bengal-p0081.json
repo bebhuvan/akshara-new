@@ -1,0 +1,283 @@
+{
+  "wire": {
+    "printed_folio": "111",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          385,
+          100,
+          615,
+          125
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          880,
+          100,
+          905,
+          125
+        ],
+        "text": "111"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          135,
+          885,
+          172
+        ],
+        "text": "[L01] 2. -nalinī-suhaṃsaḥ || Guhy-āvalī-vivṛtiḥ || Vivṛtiḥ paṇḍita-sthavira-Śrī-Ghanade-\n[L02] vasya ||"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          178,
+          885,
+          215
+        ],
+        "text": "[L01] 3. Govindapāladevānāṃ saṃ 37 Śrāmaṇa dine ॥ likhitam-idaṃ pustakaṃ kā\n[L02] Śrī-Gayākareṇ-eti ||"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          232,
+          905,
+          268
+        ],
+        "text": "[L01] (5) Colophone of a MS. of the <i>Pañcakāra</i> in the collection of the University of\n[L02] Cambridge:—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          275,
+          885,
+          310
+        ],
+        "text": "[L01] 1. <i>Hemante Ratnasambhavaḥ ǀ Vasante Amitābhaḥ ˈ Grīṣme Amogha-siddhiḥ ǀ\n[L02] Śiśire Vajrasattvaḥ ǀ Dharmma-dhātu Vajrasatvaḥ dvāre Vajrasa-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          312,
+          885,
+          348
+        ],
+        "text": "[L01] 2. <i>-tvaḥ ˌ Sarvva-trailokyaṃ-ekākāra-vajrasatvaḥ praśasyate ǀ pañcākār-ātmakaṃ\n[L02] sarvvaṃ trailokyaṃ sacarācaraṃ ǀ yady-api rājyaṃ nirvvika-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          350,
+          885,
+          390
+        ],
+        "text": "[L01] 3. <i>-lpamayaṃ dṛśyate ǀ Jagat pañcaskandha-svabhāvena pañca-Vuddhāḥ pra-\n[L02] kīrttitāḥ ǀ Pañcāvaraṇa-nirmmuktā Vuddhāḥ syuḥ pañca-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          392,
+          885,
+          430
+        ],
+        "text": "[L01] 4. <i>Kaulikāḥ ǀ Kāni pañc-āvaraṇāni jñeyāni kleśas-tathā janma-karmma-saṃjñ-\n[L02] ānam-ajñānañ-ca tath-aiva-ca ǀ pañcāvaraṇāni</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          432,
+          885,
+          470
+        ],
+        "text": "[L01] 5. <i>c-aitāni kathitāni tathāgataiḥ ǀ Evaṃ vimṛśyamāno bhāvayet satatam prāp-\n[L02] ṇotyagrajāṃ vodhim ǀ Samyak-sambuddha-bhāṣitaḥ pañcā-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          472,
+          885,
+          510
+        ],
+        "text": "[L01] 6. <i>-raḥ samāptaḥ ǁ Parameśvar-ety-ādi rājāvalī pūrvvavat ˈ Śrīmad-Govinda-pāla-\n[L02] devānāṃ vinaṣṭa-rājye aṣṭa-triṃśat-saṃvatsare s</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          512,
+          885,
+          552
+        ],
+        "text": "[L01] 7. <i>bhilikhyamānc ˌ Jyaiṣṭha-Kṛṣṇ-āṣṭmyāṃ tithau Yatra sam 38 Jyaiṣṭhadine 8\n[L02] likhitam-idaṃ pustakaṃ Kā Śrī-Gayākareṇ-eti</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          565,
+          905,
+          605
+        ],
+        "text": "[L01] (6) Colophone of a MS. of the <i>Yoga-ratna-mālā</i> by Kāhṇa or <i>Kṛṣṇācārya</i> in the\n[L02] collection of the University of Cambridge<sup>1</sup>:—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          612,
+          885,
+          650
+        ],
+        "text": "[L01] 1. <i>-de ǀ Mahāsūkṣma-savāg-gocaratvāt ǀ Vajrastathāgatāḥ ǀ Teṣāṃmaṇḍaṃ sāram. ǀ\n[L02] Nabho-ghanam-anābhāṣatvāt ˌ Virajaskaṃ kleśakṣayāt Mokṣadaṃ</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          652,
+          885,
+          692
+        ],
+        "text": "[L01] 2. <i>Saṃsārātikrāntavāt ǀ Pitā te tvam-as-īti ǀ Tath-aiva praty-ātma-vedytvāt ǀ\n[L02] Vajrapadmayor-adhiṣṭhānaṃ yen-ādhiṣṭhyate ˌ Yogaratnasya mālā</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          694,
+          885,
+          734
+        ],
+        "text": "[L01] 3. <i>-yāṃ kṛtvā Hevajra-pañjikāṃ ǀ yat-puṇyam-ācitaṃ tena niklesaḥ syād-akhilo\n[L02] janaḥ ǁ Śrī-Hevajrapañjikā Yogaratnamālā sa-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          736,
+          885,
+          776
+        ],
+        "text": "[L01] 4. <i>-māptā ǁ Kṛtir-iyaṃ Paṇḍit-ācārya Śrī-Kahṇa-pādānāṃ-iti ˌǀ Parameśvar-\n[L02] ety-ādi rājāvalī pūrvvavat ˌ Śrīma-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          155,
+          778,
+          885,
+          815
+        ],
+        "text": "[L01] 5. <i>-dgovindapāladevānāṃ saṁ 39 bhādradine 14 likhitam-idaṃ pustakaṃ kā\n[L02] Śrī Gayākareṇa ǁ</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          828,
+          905,
+          918
+        ],
+        "text": "[L01] (7) A MS. of the <i>Aṣṭasāhasrikā Prajñāpāramitā</i> examined by Mahāmahopādhyāya\n[L02] Hara Prasāda Śāstrī in 1893. \"The work is on palm-leaves pressed between two\n[L03] wooden boards, with sticks inserted through holes in place of strings. One of the\n[L04] boards is besmeared with sandal paste, which has accumulated there for ages. The\n[L05] MS. was evidently an object of worship, and as Prajñāpāramitā is also called Rakshā-\n[L06] Bhagavatī, it appears to have been regarded as a charm for protection against evils.\n[L07] The MS. was copied in the 38th year of Govindapāla, who is styled Gaureśvara, i.e.\n[L08] the year 1198 A.D.<sup>2</sup>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          110,
+          925,
+          905,
+          955
+        ],
+        "text": "[L01] <sup>1</sup> Bendall's Catalogue of Buddhist Sanskrit MSS. in the University Library, Cambridge, p 190.\n[L02] <sup>2</sup> J.A.S.B., 1893, Pt. I, p. 253.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2313,
+          3296
+        ],
+        "sent": [
+          [
+            1611,
+            2296
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2313,
+            1184
+          ],
+          [
+            0,
+            1056,
+            2313,
+            2240
+          ],
+          [
+            0,
+            2112,
+            2313,
+            3296
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29144,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2810,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00311223,
+    "latency_ms": 11376,
+    "timestamp": "2026-11-14T07:01:20.089332+00:00",
+    "response_hash": "8e388b1d17bd52e25db8623a209c9152a18058c312c1e5c9b8ea473c426ae91f",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0006"
+  }
+}

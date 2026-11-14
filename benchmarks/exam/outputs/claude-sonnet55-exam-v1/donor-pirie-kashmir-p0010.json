@@ -1,0 +1,86 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          85,
+          125,
+          890,
+          870
+        ],
+        "text": "Watercolour plate, printed sideways, of a brick gateway with a pointed arch and crenellated top, trees beside it, and a mounted figure in a red coat riding in the foreground."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          968,
+          118,
+          995,
+          445
+        ],
+        "text": "GATE OF CHINGIZ SERAI"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1831,
+          2794
+        ],
+        "sent": [
+          [
+            1560,
+            2380
+          ],
+          [
+            1831,
+            1461
+          ],
+          [
+            1831,
+            1461
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1831,
+            1461
+          ],
+          [
+            0,
+            1333,
+            1831,
+            2794
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 25402,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 176,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0270793,
+    "latency_ms": 4553,
+    "timestamp": "2026-11-14T07:09:38.236683+00:00",
+    "response_hash": "5f41ba2bdf377cd968d1e66eb01b8e05a2e76de58e16d24d70200558bf234be6",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-sonnet55/page_0051"
+  }
+}

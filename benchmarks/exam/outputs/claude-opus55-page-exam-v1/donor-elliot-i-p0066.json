@@ -1,0 +1,154 @@
+{
+  "wire": {
+    "printed_folio": "30",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          154,
+          66,
+          184,
+          80
+        ],
+        "text": "30"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          374,
+          68,
+          708,
+          80
+        ],
+        "text": "EARLY ARAB GEOGRAPHERS."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          154,
+          105,
+          924,
+          415
+        ],
+        "text": "[L01] From Kandábíl to Mansúra eight days. From Kandábíl to Multán,\n[L02] by the desert, about ten days. Between Mansúra and Kámhal<sup>1</sup> eight\n[L03] days. From Kámhal to Kambáya four days. From Kambáya to the sea\n[L04] about two parasangs. From Kambáya to Súrabáya about four days,\n[L05] and Súrabáya is about half a parasang from the sea. Between\n[L06] Súrabáya and Sindán about five days. From Sindán to Saimúr\n[L07] five days. Between Saimúr and Sarandíb fifteen days. Between\n[L08] Multán and Basmand about two days. From Basmand to\n[L09] Al Rúz three days. From Al Rúz to Annarí four days. From\n[L10] Annarí to Kallarí two days. From thence to Mansúra one day.\n[L11] From Debal to Tíz four days. From thence to Manjábarí two\n[L12] days. From Kálwí<sup>2</sup> [Kállarí] to Maldán [Multán?] about four\n[L13] days. Baband<sup>3</sup> lies between Mansúra and Kámhal at one day's\n[L14] journey from Mansúra.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          154,
+          418,
+          924,
+          705
+        ],
+        "text": "[L01] There is a river in Sind called the Mihrán.<sup>4</sup> It is said that it springs\n[L02] from the summit of a mountain from which many affluents of the\n[L03] Jíhún rise.<sup>5</sup> The Mihrán passes by the borders of Samand<sup>6</sup> and\n[L04] Al Rúr (Alor) to the neighbourhood of Multán; from thence to\n[L05] Mansúra, and onwards until it joins the sea to the east of Debal.\n[L06] Its water is very sweet. It is said that there are crocodiles in it as\n[L07] large as those of the Nile. It rises like as the Nile rises, and inun-\n[L08] dates the land, which on the subsidence of the water is sown in the\n[L09] manner we have described in the land of Egypt. The Sind Rúd is\n[L10] about three stages from Multán. Its water is very sweet, even\n[L11] before it joins the Mihrán. Makrán is mostly desert, and has very\n[L12] few rivers. Their waters flow into the Mihrán on both sides of\n[L13] Mansúra.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          180,
+          730,
+          850,
+          746
+        ],
+        "text": "<sup>1</sup> [The text has Káhal, but there can be no doubt that Kámhal is meant.]",
+        "note_label": "1"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          180,
+          752,
+          290,
+          774
+        ],
+        "text": "<sup>2</sup> [بالوي.]",
+        "note_label": "2"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          154,
+          778,
+          924,
+          816
+        ],
+        "text": "[L01] <sup>3</sup> [بانيد in the text, which can only be rendered by guess. Ibn Haukal and\n[L02] Idrísí have \" Bániya.\"]",
+        "note_label": "3"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          180,
+          820,
+          835,
+          836
+        ],
+        "text": "<sup>4</sup> [The Marásidu-l Ittilá' quotes this with some variations in the names.]",
+        "note_label": "4"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          180,
+          842,
+          440,
+          864
+        ],
+        "text": "<sup>5</sup> [ببعض انهار جيحون.]",
+        "note_label": "5"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          180,
+          868,
+          770,
+          884
+        ],
+        "text": "<sup>6</sup> [Kazwíní in quoting this passage calls the place \" Samandúr.\"]",
+        "note_label": "6"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          1748,
+          2881
+        ],
+        "sent": [
+          [
+            1495,
+            2464
+          ]
+        ],
+        "downscaled": true
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 18190,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1450,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0507868,
+    "latency_ms": 12644,
+    "timestamp": "2026-11-14T07:22:09.851878+00:00",
+    "response_hash": "fba3c53e3daec71b8f20501191943ddb5dc9db7d8fa3155bfd966f752b50ef7f",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0045"
+  }
+}

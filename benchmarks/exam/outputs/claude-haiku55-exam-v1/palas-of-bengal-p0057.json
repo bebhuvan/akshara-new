@@ -1,0 +1,200 @@
+{
+  "wire": {
+    "printed_folio": "87",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          375,
+          95,
+          625,
+          112
+        ],
+        "text": "THE <sc>PĀLAS OF BENGAL.</sc>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          885,
+          93,
+          906,
+          111
+        ],
+        "text": "87"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          80,
+          128,
+          912,
+          160
+        ],
+        "text": "[L01] Devarakṣita did not continue to be the ruler of Pīthī for a long time, as we find\n[L02] another king in that country when Rāmapāla led his expedition into Northern\n[L03] Bengal. The relationship between the Pālas, the Gāhaḍavālas, the Rāṣṭrakūṭas of\n[L04] Magadha and the rulers of Pīṭhī are shown in the table on following page.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          80,
+          162,
+          912,
+          352
+        ],
+        "text": "[L05] Pīṭhī has been identified by Dr. Sten Konow with the modern Piṭhapuram in\n[L06] the Madras Presidency.<sup>1</sup> But this is perhaps wide of the mark. It is mentioned\n[L07] as a separate principality, the ruler of which makes war upon the Pāla Kings of Bengal,\n[L08] and later on during the war between the Pālas and the Kaivartta King of Bengal,\n[L09] another prince of Pīṭhī is mentioned as a feudatory or as an ally of the Pāla King.\n[L10] It was hardly possible for the Pāla Kings after Nayapāla\n[L11] and Vigrahapāla III to wage war with the princes of Piṭha-\n[L12] puram or to demand an acknowledgment of suzerainty from them for any length of\n[L13] time. On the other hand, Pīṭhī should be somewhere near Magadha or a province with\n[L14] a boundary contiguous to the possession of the Pālas. A place named Piṭhaghaṭṭā\n[L15] is mentioned in an ancient geographical work called Deśāvalī,<sup>2</sup> a copy of\n[L16] which is in the manuscript collection of the Asiatic Society of Bengal. The\n[L17] addition of the word <i>ghaṭṭā</i> probably means that his place was situated on the\n[L18] Ganges. This Pīṭha or Pīṭhī was most probably on the western or northern boun-\n[L19] dary of Magadha and is perhaps represented by the trans-Son districts or Tirhut in\n[L20] the modern days. Some coins bearing the name Paṭha (most probably Pīṭhī) are\n[L21] preserved in the Cabinet of the Indian Museum,<sup>3</sup> but no records are available to\n[L22] prove their find-spots.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          95,
+          378,
+          275,
+          398
+        ],
+        "text": "The Position of Pīṭhī."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          80,
+          402,
+          912,
+          640
+        ],
+        "text": "[L23] The great event of Rāmapāla's reign was his campaign in Northern Bengal,\n[L24] against the descendants of the rebel Divvoka, in which he\n[L25] was assisted and accompanied by a large number of\n[L26] allies and feudatories. A long list of these princes is given, at the beginning of\n[L27] the second Chapter of Sandhyākaranandi's Rāmacarita\n[L28] list can be identified at present. At the head of the list is the name of Bhīmayaśas,\n[L29] Prince of Pīṭhī and Magadha. This prince is apparently\n[L30] the sucessor of Devarakṣita, as in one of the following\n[L31] verses the commentary describes the defeat of Devarakṣita\n[L32] by Mahana as an already accomplished fact.<sup>4</sup> It may be that Devarakṣita had\n[L33] placed his son Bhīmayaśas on the throne after his defeat by Mahana. The commen-\n[L34] tary distinctly states, that Bhimayaśas was Lord of Pīthī and Magadha,<sup>5</sup> but\n[L35] in the commentary on the Rāmacarita Mahana is called Lord of Magadha, and\n[L36] Devarakṣita, King of Sindhu and Pīṭhī. Mahana may have been divested of\n[L37] the possession of Magadha by Bhimayaśas of Pīṭhī, after his defeat of Devarak-\n[L38] ṣita and the marriage of Mahana's daughter with him. It also appears that\n[L39] though Devarakṣita was the Lord of Pīṭhī and Sindhu, his successor Bhīmayaśas\n[L40] was not. The position of Sindhu is doubtful. Bhīmayaśas is said to have",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          95,
+          462,
+          300,
+          478
+        ],
+        "text": "Campaign in Varendrī."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          95,
+          500,
+          300,
+          515
+        ],
+        "text": "Allies and feudatories."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          95,
+          545,
+          300,
+          575
+        ],
+        "text": "Bhīmaysas of Pīṭhī and Magadha"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          80,
+          840,
+          912,
+          880
+        ],
+        "text": "<sup>1</sup> Ibid. [L01] J.A.S.B. 1904, Pt. I, p. 178, note 1.\n[L02] <sup>4</sup> Mem. A.S.B., Vol. III, p. 38, Comm. on V. 9.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          580,
+          845,
+          912,
+          880
+        ],
+        "text": "<sup>5</sup> V. A. Smith Cat. of Coins, Ind. Mus, Vol. I, p. 263.\n[L03] <sup>6</sup> I.C. p. 36, Comm. on V. 5.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2313,
+          3296
+        ],
+        "sent": [
+          [
+            1611,
+            2296
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2313,
+            1184
+          ],
+          [
+            0,
+            1056,
+            2313,
+            2240
+          ],
+          [
+            0,
+            2112,
+            2313,
+            3296
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29144,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2098,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00275623,
+    "latency_ms": 8859,
+    "timestamp": "2026-11-14T07:03:39.834016+00:00",
+    "response_hash": "2de593d0ad06768cf76680a8648669cffdc64a6437e8ec892e65bf5f39e65059",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0019"
+  }
+}

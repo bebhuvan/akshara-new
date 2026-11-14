@@ -1,0 +1,516 @@
+{
+  "wire": {
+    "printed_folio": "11",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          490,
+          28,
+          520,
+          50
+        ],
+        "text": "11"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          64,
+          892,
+          360
+        ],
+        "text": "[L01] means of a special permit or licence. Exceptions are made in\n[L02] the case of visitors of distinction from countries outside India\n[L03] and foreign horse-dealers, who are allowed to import small\n[L04] quantities for the personal use of themselves and their attendants\n[L05] or for their horses. In the Punjab licensed vendors are also\n[L06] permitted to import on passes opium produced in the Simla Hill\n[L07] States and the Hill States of Chamba, Mandi, Suket and Sirmur.\n[L08] Similarly, in Ajmer-Merwara licensed wholesale and retail\n[L09] vendors may import Malwa opium on pass. The further distri-\n[L10] bution of opium thus obtained from Indian States is regulated\n[L11] in exactly the same manner as the distribution of excise opium\n[L12] described above. Imports by licensed druggists and supplies\n[L13] obtained by them from licensed vendors can only be sold for\n[L14] medicinal purposes, in quantities not in excess of the amount\n[L15] which the purchaser may legally possess, and correct accounts\n[L16] must be maintained showing the amount of opium in the\n[L17] possession of the licensee from day to day.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          360,
+          892,
+          408
+        ],
+        "text": "[L01] The following statistics form a striking commentary on the\n[L02] success of the Government's policy :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          200,
+          410,
+          880,
+          480
+        ],
+        "text": "Year. | Consumption, Excise Chests of 123<sup>3</sup>⁄<sub>7</sub> lbs. | Excise Revenue (Licence Fees and Duty) converted into sterling at Rs. 15 to the £.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Year."
+          },
+          {
+            "text": "Consumption, Excise Chests of 123<sup>3</sup>⁄<sub>7</sub> lbs."
+          },
+          {
+            "text": "Excise Revenue (Licence Fees and Duty) converted into sterling at Rs. 15 to the £."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          200,
+          480,
+          880,
+          500
+        ],
+        "text": " |  | £",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "£"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          200,
+          500,
+          880,
+          525
+        ],
+        "text": "1911–12 | 8,334 | 1,010,133",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1911–12"
+          },
+          {
+            "text": "8,334"
+          },
+          {
+            "text": "1,010,133"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          200,
+          525,
+          880,
+          550
+        ],
+        "text": "1912–13 | 8,496 | 1,150,466",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1912–13"
+          },
+          {
+            "text": "8,496"
+          },
+          {
+            "text": "1,150,466"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          200,
+          550,
+          880,
+          575
+        ],
+        "text": "1913–14 | 8,610 | 1,356,066",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1913–14"
+          },
+          {
+            "text": "8,610"
+          },
+          {
+            "text": "1,356,066"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          200,
+          575,
+          880,
+          600
+        ],
+        "text": "1914–15 | 8,311 | 1,372,666",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1914–15"
+          },
+          {
+            "text": "8,311"
+          },
+          {
+            "text": "1,372,666"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          200,
+          600,
+          880,
+          625
+        ],
+        "text": "1915–16 | 8,066 | 1,424,600",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1915–16"
+          },
+          {
+            "text": "8,066"
+          },
+          {
+            "text": "1,424,600"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          200,
+          625,
+          880,
+          650
+        ],
+        "text": "1916–17 | 8,099 | 1,373,066",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1916–17"
+          },
+          {
+            "text": "8,099"
+          },
+          {
+            "text": "1,373,066"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          200,
+          650,
+          880,
+          675
+        ],
+        "text": "1917–18 | 8,262 | 1,457,200",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1917–18"
+          },
+          {
+            "text": "8,262"
+          },
+          {
+            "text": "1,457,200"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          200,
+          675,
+          880,
+          700
+        ],
+        "text": "1918–19 | 7,893 | 1,587,733",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1918–19"
+          },
+          {
+            "text": "7,893"
+          },
+          {
+            "text": "1,587,733"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          200,
+          700,
+          880,
+          725
+        ],
+        "text": "1919–20 | 7,480 | 1,676,333",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1919–20"
+          },
+          {
+            "text": "7,480"
+          },
+          {
+            "text": "1,676,333"
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          730,
+          892,
+          780
+        ],
+        "text": "[L01] During the same period the issue price of excise opium\n[L02] has been raised as shown below :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          480,
+          785,
+          820,
+          810
+        ],
+        "text": "Issue Price Rs. per seer (2·2 lbs.).",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": ""
+          },
+          {
+            "text": "Issue Price Rs. per seer (2·2 lbs.).",
+            "colspan": 2
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          150,
+          820,
+          820,
+          850
+        ],
+        "text": "Province. | 1911–12. | 1921.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Province."
+          },
+          {
+            "text": "1911–12."
+          },
+          {
+            "text": "1921."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          150,
+          860,
+          820,
+          885
+        ],
+        "text": "Madras | 28 | 60",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Madras"
+          },
+          {
+            "text": "28"
+          },
+          {
+            "text": "60"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          150,
+          885,
+          820,
+          910
+        ],
+        "text": "Bombay | 24 and 27 | 45",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Bombay"
+          },
+          {
+            "text": "24 and 27"
+          },
+          {
+            "text": "45"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          150,
+          910,
+          820,
+          935
+        ],
+        "text": "Bengal | 29 to 35 | 50",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Bengal"
+          },
+          {
+            "text": "29 to 35"
+          },
+          {
+            "text": "50"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          150,
+          935,
+          860,
+          960
+        ],
+        "text": "Burma | 35 to 72½ | 70 to 106¼",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Burma"
+          },
+          {
+            "text": "35 to 72½"
+          },
+          {
+            "text": "70 to 106¼"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          150,
+          960,
+          820,
+          985
+        ],
+        "text": "Bihar and Orissa | 17 to 35 | 55",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Bihar and Orissa"
+          },
+          {
+            "text": "17 to 35"
+          },
+          {
+            "text": "55"
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2275,
+          3600
+        ],
+        "sent": [
+          [
+            1522,
+            2408
+          ],
+          [
+            2275,
+            1286
+          ],
+          [
+            2275,
+            1286
+          ],
+          [
+            2275,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2275,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2275,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2275,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29727,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2419,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0581593,
+    "latency_ms": 14811,
+    "timestamp": "2026-11-14T07:05:53.250982+00:00",
+    "response_hash": "8d95af1fa06e037d3bab9ee9ece1ff297ca29668aa9c2306e5c1a33e93839222",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-sonnet55/page_0028"
+  }
+}

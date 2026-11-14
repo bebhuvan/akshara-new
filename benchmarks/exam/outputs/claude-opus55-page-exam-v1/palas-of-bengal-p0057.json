@@ -1,0 +1,207 @@
+{
+  "wire": {
+    "printed_folio": "87",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          370,
+          72,
+          640,
+          86
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          880,
+          72,
+          903,
+          86
+        ],
+        "text": "87"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          100,
+          905,
+          174
+        ],
+        "text": "[L01] Devarakṣita did not continue to be the ruler of Pīthī for a long time, as we find\n[L02] another king in that country when Rāmapāla led his expedition into Northern\n[L03] Bengal. The relationship between the Pālas, the Gāhaḍavālas, the Rāṣṭrakūṭas of\n[L04] Magadha and the rulers of Piṭhī are shown in the table on following page.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          178,
+          905,
+          268
+        ],
+        "text": "[L01] Piṭhī has been identified by Dr. Sten Konow with the modern Piṭhapuram in\n[L02] the Madras Presidency.<sup>1</sup> But this is perhaps wide of the mark. It is mentioned\n[L03] as a separate principality, the ruler of which makes war upon the Pāla Kings of Bengal,\n[L04] and later on during the war between the Pālas and the Kaivartta King of Bengal,\n[L05] another prince of Piṭhī is mentioned as a feudatory or as an ally of the Pāla King.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          100,
+          286,
+          280,
+          300
+        ],
+        "text": "The Position of Piṭhī."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          272,
+          905,
+          517
+        ],
+        "text": "[L01] It was hardly possible for the Pāla Kings after Nayapāla\n[L02] and Vigrahapāla III to wage war with the princes of Piṭha-\n[L03] puram or to demand an acknowledgment of suzerainty from them for any length of\n[L04] time. On the other hand, Piṭhī should be somewhere near Magadha or a province with\n[L05] a boundary contiguous to the possession of the Pālas. A place named Piṭhaghaṭṭā\n[L06] is mentioned in an ancient geographical work called Deśāvalī,<sup>2</sup> a copy of\n[L07] which is in the manuscript collection of the Asiatic Society of Bengal. The\n[L08] addition of the word <i>ghaṭṭā</i> probably means that his place was situated on the\n[L09] Ganges. This Piṭha or Piṭhī was most probably on the western or northern boun-\n[L10] dary of Magadha and is perhaps represented by the trans-Son districts or Tirhut in\n[L11] the modern days. Some coins bearing the name Paṭha (most probably Piṭhī) are\n[L12] preserved in the Cabinet of the Indian Museum,<sup>3</sup> but no records are available to\n[L13] prove their find-spots.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          104,
+          555,
+          284,
+          570
+        ],
+        "text": "Campaign in Varendrī."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          106,
+          624,
+          284,
+          640
+        ],
+        "text": "Allies and feudatories."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          88,
+          683,
+          308,
+          712
+        ],
+        "text": "Bhīmaysas of Piṭhī and Magadha"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          522,
+          910,
+          915
+        ],
+        "text": "[L01] The great event of Rāmapāla's reign was his campaign in Northern Bengal,\n[L02] against the descendants of the rebel Divvoka, in which he\n[L03] was assisted and accompanied by a large number of\n[L04] allies and feudatories. A long list of these princes is given, at the beginning of\n[L05] the second Chapter of Sandhyākaranandi's Rāmacarita\n[L06] Unfortunately very few of the localities mentioned in this\n[L07] list can be identified at present. At the head of the list is the name of Bhīmayaśas,\n[L08] Prince of Piṭhī and Magadha. This prince is apparently\n[L09] the sucessor of Devarakṣita, as in one of the following\n[L10] verses the commentary describes the defeat of Devarakṣita\n[L11] by Mahaṇa as an already accomplished fact.<sup>4</sup> It may be that Devarakṣita had\n[L12] placed his son Bhīmayaśas on the throne after his defeat by Mahaṇa. The commen-\n[L13] tary distinctly states, that Bhimayaśas was Lord of Pīthī and Magadha,<sup>5</sup> but\n[L14] in the commentary on the Rāmacarita Mahaṇa is called Lord of Magadha, and\n[L15] Devarakṣita, King of Sindhu and Piṭhī. Mahaṇa may have been divested of\n[L16] the possession of Magadha by Bhimayaśas of Piṭhī, after his defeat of Devarak-\n[L17] ṣita and the marriage of Mahaṇa's daughter with him. It also appears that\n[L18] though Devarakṣita was the Lord of Piṭhī and Sindhu, his successor Bhīmayaśas\n[L19] was not. The position of Sindhu is doubtful. Bhīmayaśas is said to have",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          120,
+          936,
+          170,
+          950
+        ],
+        "text": "<sup>1</sup> Ibid.",
+        "note_label": "1"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          222,
+          934,
+          510,
+          950
+        ],
+        "text": "<sup>2</sup> J.A.S.B. 1904, Pt. I, p. 178, note 1.",
+        "note_label": "2"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          120,
+          952,
+          450,
+          968
+        ],
+        "text": "<sup>4</sup> Mem. A.S.B., Vol. III, p. 38, Comm. on V. 9.",
+        "note_label": "4"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          545,
+          934,
+          910,
+          950
+        ],
+        "text": "<sup>3</sup> V. A. Smith Cat. of Coins, Ind. Mus, Vol. I, p. 263.",
+        "note_label": "3"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          545,
+          952,
+          745,
+          968
+        ],
+        "text": "<sup>5</sup> L.C. p. 36, Comm. on V. 5.",
+        "note_label": "5"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          2313,
+          3296
+        ],
+        "sent": [
+          [
+            1611,
+            2296
+          ]
+        ],
+        "downscaled": true
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 18194,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2219,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0661828,
+    "latency_ms": 17525,
+    "timestamp": "2026-11-14T07:18:46.615138+00:00",
+    "response_hash": "5161c5ef581e03995aa55c0469e70d36f14a89892bc38703e61e30c3774f31c7",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0019"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "wire": {
+    "printed_folio": "20",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          512,
+          76,
+          553,
+          100
+        ],
+        "text": "20"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          62,
+          130,
+          985,
+          590
+        ],
+        "text": "[L01] required to pay off the previous holder. Owing to the neces-\n[L02] sities of the State, the Government frequently borrowed of the\n[L03] Kamavisdar the instalments in advance of the time fixed. On\n[L04] such advances, the State agreed to pay 12 per cent. interest to the\n[L05] Kamavisdar, till the debt was paid off. Under,\n[L06] the earlier Peishwas, the system of forced labour\n[L07] or ‘Wetha’ was extensively in use, and caused great\n[L08] annoyance to the poorer classes and artisans who were subjected\n[L09] to it. In the first Madhaorao’s time, these grievances were\n[L10] partially redressed, and money payments were allowed to be\n[L11] substituted, to the convenience of both the parties. The State in\n[L12] this respect was more liberal than private masters. The\n[L13] general impression, left on one’s mind by the study of the\n[L14] revenue portion of the record in these Diaries, is on the whole\n[L15] very favourable, and it will be difficult to show that there\n[L16] has been, during the last eighty years, any decided improve-\n[L17] ment in this respect.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          82,
+          238,
+          225,
+          310
+        ],
+        "text": "<i>Forced la-\nbour or\nwetha.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          55,
+          610,
+          975,
+          1000
+        ],
+        "text": "[L01] Besides the land-tax, a number of other cesses were levied,\n[L02] chief among them being the house-tax, and shop-\n[L03] tax, called the ‘Mohturfa.’ In the Konkan Dis-\n[L04] tricts, tobaco imports were taxed at the Revadanda and\n[L05] other ports. The manufacture of salt was made to\n[L06] yield a small income at Nagotna and at Bhyndar\n[L07] near Bassein, the duty being at Nagotna Rs. 2-10-0 per\n[L08] Khandy, and at Bhyndar Rs. 1-6-0 per Khandy on salt produced.\n[L09] These rates were 20 to 31 times lighter than what are now\n[L10] charged by Government. Toddy and Cocoanut trees were\n[L11] taxed when, tapped for drawing liquor, in Bassein\n[L12] and the territories held previously by the Portu-\n[L13] guese on the Konkan coast. This last tax had been introduced\n[L14] on the express representation of the Bhandaris and the\n[L15] rayats of those parts, who complained that they could not\n[L16] carry on their trade without the use of some kind of liquor.\n[L17] No revenue was derived from Abkari except in the Konkan,\n[L18] and a little receipt from liquor farms near Poona itself. There",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          85,
+          645,
+          160,
+          700
+        ],
+        "text": "<i>Other\ntaxes.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          90,
+          725,
+          165,
+          760
+        ],
+        "text": "<i>Salt.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          70,
+          895,
+          170,
+          935
+        ],
+        "text": "<i>Abkari.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2118,
+          3600
+        ],
+        "sent": [
+          [
+            1483,
+            2520
+          ],
+          [
+            2118,
+            1286
+          ],
+          [
+            2118,
+            1286
+          ],
+          [
+            2118,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2118,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2118,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2118,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 28939,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1205,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0444433,
+    "latency_ms": 9390,
+    "timestamp": "2026-11-14T07:04:39.225460+00:00",
+    "response_hash": "a4182bb44a1e27973a974936a147aa736de8e85ee2a59eeae58b498d730496b1",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-sonnet55/page_0020"
+  }
+}

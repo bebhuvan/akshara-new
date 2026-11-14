@@ -1,0 +1,118 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "sideways_table"
+    ],
+    "blocks": [
+      {
+        "type": "caption",
+        "bbox": [
+          65,
+          130,
+          115,
+          265
+        ],
+        "text": "INDIA\n1600-1660"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          48,
+          32,
+          925,
+          905
+        ],
+        "text": "Map of India, 1600-1660, printed sideways, showing Mogul provinces and towns from Kabul and Kashmir to Bengal, the Deccan, Golconda, the Coromandel and Malabar coasts and Ceylon, with a scale in English Miles; sea shown by ruled shading."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          105,
+          130,
+          165,
+          260
+        ],
+        "text": "English Miles"
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          928,
+          60,
+          945,
+          100
+        ],
+        "text": "Emery Walker Ltd. sc."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          958,
+          60,
+          985,
+          120
+        ],
+        "text": "<i>To face page 1.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2850,
+          2418
+        ],
+        "sent": [
+          [
+            2079,
+            1764
+          ],
+          [
+            1489,
+            2418
+          ],
+          [
+            1489,
+            2418
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1489,
+            2418
+          ],
+          [
+            1361,
+            0,
+            2850,
+            2418
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 27767,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 328,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0333293,
+    "latency_ms": 5650,
+    "timestamp": "2026-11-14T07:04:34.034580+00:00",
+    "response_hash": "cd79a10a3c9dafbe583c78498495e2fb0d060bddecc1f4270dcd93eb278ccd41",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-sonnet55/page_0022"
+  }
+}

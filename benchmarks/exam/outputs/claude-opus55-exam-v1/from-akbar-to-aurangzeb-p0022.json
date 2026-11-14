@@ -1,0 +1,106 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "caption",
+        "bbox": [
+          60,
+          120,
+          240,
+          330
+        ],
+        "text": "INDIA\n1600 - 1660"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          48,
+          30,
+          930,
+          930
+        ],
+        "text": "Map of India 1600–1660, showing Mughal provinces (Kabul, Kashmir, Lahore, Multan, Delhi, Agra, Oudh, Ajmir, Malwa, Gujarat, Bihar, Bengal, Orissa, Khandesh, Berar, Ahmadnagar), Golconda, Bijapur, Ceylon and coastal trading stations, with scale of English Miles"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          925,
+          25,
+          945,
+          140
+        ],
+        "text": "Emery Walker Ltd. sc."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          945,
+          40,
+          965,
+          130
+        ],
+        "text": "<i>To face page 1.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2850,
+          2418
+        ],
+        "sent": [
+          [
+            2079,
+            1764
+          ],
+          [
+            1489,
+            2418
+          ],
+          [
+            1489,
+            2418
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1489,
+            2418
+          ],
+          [
+            1361,
+            0,
+            2850,
+            2418
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 27767,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 331,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0667186,
+    "latency_ms": 5124,
+    "timestamp": "2026-11-14T07:05:37.681788+00:00",
+    "response_hash": "2cb1c107da8d2f7f2dafb8a0cba564c734457be1cde1592076230ebc83d90203",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0022"
+  }
+}

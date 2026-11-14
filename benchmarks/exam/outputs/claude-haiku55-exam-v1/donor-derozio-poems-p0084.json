@@ -1,0 +1,176 @@
+{
+  "wire": {
+    "printed_folio": "11",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "tissue_guard"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          312,
+          88,
+          588,
+          114
+        ],
+        "text": "THERMOPYLÆ",
+        "heading_level": 1,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          137,
+          127,
+          706,
+          163
+        ],
+        "text": "[L01] IS there none to say, 'Twas well'?\n[L02] Shall not Fame their story tell,\n[L03] Why they fought, and why they fell?\n[L04] 'Twas to be free!",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          137,
+          255,
+          706,
+          300
+        ],
+        "text": "[L01] O! who would live a crouching slave,\n[L02] While yet this earth can give a grave?\n[L03] Who would not rather death than shame,\n[L04] While thinking on thine awful name,\n[L05] Thermopylæ!",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          318,
+          706,
+          400
+        ],
+        "text": "[L01] Small their number, high their pride,\n[L02] Great they lived, and nobly died,\n[L03] Friends and brothers, side by side,\n[L04] Within that pass:",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          135,
+          412,
+          706,
+          520
+        ],
+        "text": "[L01] His barbarous hordes, and countless hosts\n[L02] The Persian brought from distant coasts;\n[L03] Like hunted deer those hosts were slain;\n[L04] Before thine arm their might was vain,\n[L05] Leonidas!",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          527,
+          706,
+          626
+        ],
+        "text": "[L01] Curse on him who did betray\n[L02] Sparta's sons, and showed the way\n[L03] Where every hope of victory lay\n[L04] To Persia's bands!",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          640,
+          706,
+          700
+        ],
+        "text": "[L01] But Sparta's sons, a hero each,\n[L02] Did, on that day, a lesson teach",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          480,
+          920,
+          520,
+          950
+        ],
+        "text": "11",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2576,
+          3600
+        ],
+        "sent": [
+          [
+            1624,
+            2270
+          ],
+          [
+            2576,
+            1286
+          ],
+          [
+            2576,
+            1286
+          ],
+          [
+            2576,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2576,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2576,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2576,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 31133,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 842,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00232713,
+    "latency_ms": 5011,
+    "timestamp": "2026-11-14T07:06:57.585585+00:00",
+    "response_hash": "9b3851621e44d0cf1316bdfdbbc87907487d275ddf8a62fd64f960afda44c033",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0037"
+  }
+}

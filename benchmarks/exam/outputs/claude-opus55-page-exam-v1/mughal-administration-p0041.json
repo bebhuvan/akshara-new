@@ -1,0 +1,174 @@
+{
+  "wire": {
+    "printed_folio": "31",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          385,
+          132,
+          645,
+          148
+        ],
+        "text": "DIWAN-I-KHALSA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          870,
+          128,
+          905,
+          150
+        ],
+        "text": "31"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          175,
+          165,
+          850,
+          185
+        ],
+        "text": "[L01] On <i>farmáns</i> he wrote ‘ Enter in the book ’ (<i>sabat numáid.</i>)"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          250,
+          197,
+          765,
+          218
+        ],
+        "text": "§ 4. <i>Duties of the Diwan of Crown lands.</i>",
+        "heading_level": 3
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          225,
+          905,
+          262
+        ],
+        "text": "[L01] So much for the High Diwan. The duties of the Diwan of\n[L02] Crownlands (<i>khalsa</i>) were the following [D. 87 <i>b</i>; Z. 30 <i>b</i>] :—"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          265,
+          905,
+          435
+        ],
+        "text": "[L01] The posting of the subahdars, faujdars, amins, diwani officers,\n[L02] kroris,<sup>*</sup> and daroghas of the provinces,—of the amins, mushrifs and\n[L03] tahvildars of mahals,—of the fotahdars, clerks of issue (<i>bar-ámad-</i>\n[L04] <i>navisán</i>), daroghas, amins, mushrifs and khazanchis of [provincial]\n[L05] treasuries,—of the sazawals of papers,—the amins and kroris of\n[L06] arrears,—the collectors of the <i>mutáliba</i> (recovery of loans or ad-\n[L07] vances made by Government) and [the dues from] the zamin-\n[L08] dars."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          440,
+          905,
+          477
+        ],
+        "text": "[L01] On parwanahs the High Diwan should write ‘ correct ’ (<i>sad</i>)\n[L02] and the Diwan of Khalsa should write ‘ seen ’ (<i>muláhiza shud</i>)."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          482,
+          905,
+          850
+        ],
+        "text": "[L01] Among the duties of the Diwan of Khalsa were to answer the\n[L02] inquiries of the lower officials (‘<i>amál</i>) ; to issue letters-patent\n[L03] (<i>sanad</i>) for services ; to issue orders (parwanahs) on the parganahs\n[L04] assigning the cash salary (<i>tankha</i>) of the Emperor’s sons and\n[L05] grandsons, according to the <i>daul</i> prepared by the cash department\n[L06] [of the Treasury] ;—also parwanahs for the recovery of Govern-\n[L07] ment advances, for the payment of the fixed salaries of the ser-\n[L08] vants (<i>áhal-i-khidmat</i>), the customary commission of the fotah-\n[L09] dars, and the collection fee of the kroris ;—parwanahs on com-\n[L10] plaints,—for the attachment [of property or crops] for unpaid\n[L11] arrears,—for calling up money from the [subordinate] treasuries,—\n[L12] for cash assignment in payment of things ordered to be manufac-\n[L13] tured [for the State, <i>farmáish</i>] and whatever is ordered on the\n[L14] provinces and troops,—for investigating any matter reported in the\n[L15] news-letters ;—to write letters by order (<i>hasb-ul-hukm</i>) on any\n[L16] subject as desired by the Emperor ;—to issue permits (<i>dasta</i> )\n[L17] addressed to the clerks (<i>mutasaddi</i>) of the treasuries about the\n[L18] fixed <i>tankha</i> which might be ordered to be paid out of the Public\n[L19] Treasury (<i>i.e.</i>, the Central Treasury ?),—permits addressed to the\n[L20] khazanchis about the <i>tankha</i> that may be ordered on [sub] trea-\n[L21] suries and the troops,—passports for roads, passes for workmen."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          110,
+          862,
+          895,
+          905
+        ],
+        "text": "[L01] <sup>*</sup><i>Krori</i>—the collector of a revenue area yielding one <i>kror of dam</i> i.e., 2½ lakhs\n[L02] of rupees. The office was instituted by Akbar, but the jurisdiction of a <i>krori</i> soon\n[L03] lost all relation to the above amount of revenue.",
+        "note_label": "*",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          110,
+          910,
+          895,
+          938
+        ],
+        "text": "[L01] <i>Mushrif</i>—an examiner (of accounts), i.e., auditor ; an officer of the treasury\n[L02] who authenticates accounts and documents. (Wilson, 358.)",
+        "note_label": null,
+        "continues_from_prev": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          110,
+          944,
+          895,
+          972
+        ],
+        "text": "[L01] <i>Fotahdar</i>—a cash-keeper, a money changer, an officer in public establishments\n[L02] for weighing money and bullion, and examining and valuing coins. (Wilson, 160.)",
+        "note_label": null,
+        "continues_from_prev": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          110,
+          977,
+          895,
+          1000
+        ],
+        "text": "[L01] <i>Sazawal</i>—a bailiff or agent appointed to compel payment or attendance ; an\n[L02] officer specially appointed to take charge of and collect the revenue of an estate from\n[L03] the management of which the owner or farmer has been removed. (Wilson, 473.)",
+        "note_label": null,
+        "continues_from_prev": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          2084,
+          3600
+        ],
+        "sent": [
+          [
+            1459,
+            2520
+          ]
+        ],
+        "downscaled": true
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 18208,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2007,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0619988,
+    "latency_ms": 16528,
+    "timestamp": "2026-11-14T07:16:50.202429+00:00",
+    "response_hash": "cfd9da1841c599ccffd7c1bead5688b541a04e812f7abe965919ebe1d8f5e960",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0001"
+  }
+}

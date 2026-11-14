@@ -1,0 +1,110 @@
+{
+  "wire": {
+    "printed_folio": "79",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          455,
+          52,
+          477,
+          64
+        ],
+        "text": "79"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          80,
+          850,
+          152
+        ],
+        "text": "[L01] language, borrowed from the Greek with the metal itself; which, as\n[L02] stated by the Periplus in §§ 49 and 56, came to India from the west.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          118,
+          850,
+          152
+        ],
+        "text": "[L01] See also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II,\n[L02] 206-230.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          170,
+          850,
+          226
+        ],
+        "text": "[L01] 8. <b>Malao</b> is the modern Berbera, 10° 25′ N., 45° 5′ E. It is\n[L02] now the leading port of this coast, the capital of British Somaliland,\n[L03] and the center of the caravan trade to the interior. Glaser (<i>Skizze</i>,",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          78,
+          242,
+          847,
+          920
+        ],
+        "text": "Map of Berberah harbour (soundings in fathoms), showing the spit, Bunder Abbas, the town, Shaykh Jabarti and Shaykh Ishak, old fort and reservoir, remains of aqueduct, water course, wells, and English Agency site"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          250,
+          932,
+          665,
+          948
+        ],
+        "text": "From Burton: <i>First Footsteps in East Africa.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          2160,
+          3600
+        ],
+        "sent": [
+          [
+            1484,
+            2474
+          ]
+        ],
+        "downscaled": true
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 18155,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 594,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0335268,
+    "latency_ms": 7011,
+    "timestamp": "2026-11-14T07:19:22.745324+00:00",
+    "response_hash": "2f541a4e3fbf96c85a6b218cfa7f4bcb18873782dca899e093205b35bc849695",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0023"
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "wire": {
+    "printed_folio": "1",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          218,
+          225,
+          785,
+          272
+        ],
+        "text": "KASHMIRI PROVERBS.",
+        "heading_level": 1
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          490,
+          325,
+          520,
+          358
+        ],
+        "text": "A",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          368,
+          430,
+          400
+        ],
+        "text": "[L01] <i>Ab tih toṭh bab tih toṭh.</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          400,
+          560,
+          432
+        ],
+        "text": "[L01] I love myself and I love my father.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          435,
+          890,
+          490
+        ],
+        "text": "[L01] The reply of a very covetous man to a friend, when that friend\n[L02] said that he would give him only one out of the two things which\n[L03] he coveted.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          145,
+          495,
+          405,
+          515
+        ],
+        "text": "[L01] A grasping disposition.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          530,
+          340,
+          560
+        ],
+        "text": "[L01] <i>Ábah tali shrák.</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          562,
+          390,
+          595
+        ],
+        "text": "[L01] A knife in the water.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          145,
+          600,
+          400,
+          622
+        ],
+        "text": "[L01] A traitor in the camp.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          625,
+          890,
+          665
+        ],
+        "text": "[L01] <i>Áb</i> is the word generally used by Muhammedans in the valley.\n[L02] The Hindús invariably say páni or poni.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          680,
+          360,
+          710
+        ],
+        "text": "[L01] <i>Ábas andar krand.</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          712,
+          460,
+          745
+        ],
+        "text": "[L01] A big basket in the water.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          750,
+          890,
+          905
+        ],
+        "text": "[L01] A man, who <i>ex officio</i> is a person of some position and influence,\n[L02] is like a krand in the water. So long as he retains his employment,\n[L03] he retains his authority, but as soon as he is dismissed, he loses\n[L04] that authority and honour. The basket as long as it floats in the\n[L05] stream is filled with water, but immediately you take it out of the\n[L06] stream it is emptied.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          920,
+          540,
+          950
+        ],
+        "text": "[L01] <i>Achh káni ján tah wat káni nah.</i>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          950,
+          830,
+          985
+        ],
+        "text": "[L01] Better that the eye be blind than that the way be blind.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          180,
+          1000,
+          200,
+          1000
+        ],
+        "text": "1"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1311,
+          2049
+        ],
+        "sent": [
+          [
+            1311,
+            2049
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 16916,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1160,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0199454,
+    "latency_ms": 7420,
+    "timestamp": "2026-11-14T07:06:08.554121+00:00",
+    "response_hash": "eaf78ea5a675539d51548283be6102ffd14df6a795a470812bcea5fdfdf6a396",
+    "bbox_values_clamped": 1,
+    "exam_copied_from": "exam-v1/exam-claude-sonnet55/page_0032"
+  }
+}

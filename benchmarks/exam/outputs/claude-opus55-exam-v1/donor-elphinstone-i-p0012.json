@@ -1,0 +1,338 @@
+{
+  "wire": {
+    "printed_folio": "vi",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          152,
+          147,
+          180,
+          167
+        ],
+        "text": "vi"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          434,
+          147,
+          582,
+          167
+        ],
+        "text": "CONTENTS."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          825,
+          200,
+          875,
+          218
+        ],
+        "text": "Page"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          222,
+          875,
+          247
+        ],
+        "text": "Property in the Soil - - - 137"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          253,
+          875,
+          278
+        ],
+        "text": "Other Branches of the Revenue - - 139"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          285,
+          875,
+          310
+        ],
+        "text": "Alienations - - - - 140"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          316,
+          875,
+          341
+        ],
+        "text": "Lands alienated for military Service - 141"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          347,
+          875,
+          403
+        ],
+        "text": "Lands for military Service among the Ráj-\npúts - - - - - 144"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          410,
+          875,
+          435
+        ],
+        "text": "Lands for Services not military - - 145"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          441,
+          875,
+          466
+        ],
+        "text": "Lands held free of Service - - 146"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          472,
+          875,
+          497
+        ],
+        "text": "Tributary and other dependent Territories ib."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          503,
+          875,
+          528
+        ],
+        "text": "Zemíndárs, what - - - 147"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          534,
+          875,
+          559
+        ],
+        "text": "Changes in War and Policy - - 148"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          183,
+          590,
+          610,
+          612
+        ],
+        "text": "<sc>Chap. III. Changes in the Law.</sc>",
+        "heading_level": 2
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          620,
+          875,
+          645
+        ],
+        "text": "Changes in the written Law - - 156"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          651,
+          875,
+          676
+        ],
+        "text": "Civil Law - - - - ib."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          682,
+          875,
+          707
+        ],
+        "text": "Changes in Practice - - - 158"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          713,
+          875,
+          738
+        ],
+        "text": "Criminal Law - - - - ib."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          744,
+          875,
+          769
+        ],
+        "text": "Local Laws - - - - 159"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          183,
+          796,
+          690,
+          818
+        ],
+        "text": "<sc>Chap. IV. Present State of Religion.</sc>",
+        "heading_level": 2
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          826,
+          875,
+          851
+        ],
+        "text": "Changes since Menu - - - 161"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          857,
+          875,
+          882
+        ],
+        "text": "The Puránas - - - - 164"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          888,
+          875,
+          913
+        ],
+        "text": "Present Objects of Worship - - 165"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          919,
+          875,
+          944
+        ],
+        "text": "Siva - - - - - 167"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          950,
+          875,
+          975
+        ],
+        "text": "Dévi or Bhawáni - - - 169"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          981,
+          875,
+          1000
+        ],
+        "text": "Vishnu and his Incarnations - - 171"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          343,
+          1000,
+          875,
+          1000
+        ],
+        "text": "Ráma - - - - - 173"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1950,
+          3350
+        ],
+        "sent": [
+          [
+            1467,
+            2520
+          ],
+          [
+            1950,
+            1739
+          ],
+          [
+            1950,
+            1739
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1950,
+            1739
+          ],
+          [
+            0,
+            1611,
+            1950,
+            3350
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 27236,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1196,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0818946,
+    "latency_ms": 12293,
+    "timestamp": "2026-11-14T07:07:54.178332+00:00",
+    "response_hash": "e9910b007fe4276150979713aac751d0ce5cc4e1994b83ddfef2f10f070ee66e",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0033"
+  }
+}

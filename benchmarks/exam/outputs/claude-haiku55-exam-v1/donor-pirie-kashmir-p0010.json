@@ -1,0 +1,88 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "clipped_margin"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          135,
+          190,
+          955,
+          975
+        ],
+        "text": "Watercolour plate of the Gate of Chunzi Serai, showing a crenellated brick gateway with a pointed arch, a figure in a red garment at the right, foliage and a pale sky."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          960,
+          380,
+          995,
+          640
+        ],
+        "text": "<sc>GATE OF CHUNZI SERAI</sc>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1831,
+          2794
+        ],
+        "sent": [
+          [
+            1560,
+            2380
+          ],
+          [
+            1831,
+            1461
+          ],
+          [
+            1831,
+            1461
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1831,
+            1461
+          ],
+          [
+            0,
+            1333,
+            1831,
+            2794
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 25402,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 194,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00143003,
+    "latency_ms": 4698,
+    "timestamp": "2026-11-14T07:09:33.461586+00:00",
+    "response_hash": "620901ed87955f57572b65ce026c81129250f9924a2d06563f59b6d20ee6e316",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0051"
+  }
+}

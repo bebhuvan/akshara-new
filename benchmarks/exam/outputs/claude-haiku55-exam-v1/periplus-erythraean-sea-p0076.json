@@ -1,0 +1,159 @@
+{
+  "wire": {
+    "printed_folio": "66",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          490,
+          40,
+          520,
+          62
+        ],
+        "text": "66"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          160,
+          68,
+          840,
+          195
+        ],
+        "text": "[L01] See Glaser: <i>Die Abessinier in Arabien und Afrika</i>, Munich, 1895. (A\n[L02] masterly marshaling of inscriptions in support of his thesis, above summarized.)\n[L03] <i>Punt und die südarabischen Reiche</i>, Berlin, 1899; <i>Skizze der Geschichte und</i>\n[L04] <i>Geographie Arabiens</i>, Berlin, 1890; Dillmann: <i>Geschichte des Axumitischen Reiches</i>,\n[L05] in Kön. Preuss. Akad. d. Wissenchaften, Berlin, 1880. For the interrelation\n[L06] between Buddhism and early Christianity, and the historical causes leading thereto,\n[L07] see Edmunds: <i>Buddhist and Christian Gospels now first compared from the\n[L08] originals</i>, Philadelphia (4th edition), 1908.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          160,
+          215,
+          840,
+          250
+        ],
+        "text": "4. <b>Alalæi Islands.</b>—These preserve the name, being called Dahalak. They lie at the entrance to Annesley Bay.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          160,
+          250,
+          840,
+          330
+        ],
+        "text": "5. <b>Bay of the Opsian stone.</b>—This is identified with Hauakil Bay, north of Ras Hanfilah, 14° 44′ N., 40° 49′ E. \"Hanfilah\" is Amphila, the <i>Antiphili Portus</i> of Artemidorus.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          160,
+          330,
+          840,
+          540
+        ],
+        "text": "[L01] Pliny (<i>op. cit.</i> XXXVI, 67) says the obsian stone (as he spells\n[L02] it) of Aethiopia was very dark, sometimes transparent, but dull to the\n[L03] sight, and reflected the shadow rather than the image. It was used in\n[L04] his day for jewelry and for statues and votive offerings.\n[L05] It was used by the Emperor Domitian to face a portico, so that\n[L06] from the reflections on the polished surface he might detect any one\n[L07] approaching from behind.\n[L08] It seems to have been a volcanic glass, feldspar in a more or less\n[L09] pure state, and the same as our obsidian.\n[L10] It was found also, according to Pliny, in India, at Samnium in\n[L11] Italy, and in Portugal; and it was extensively imitated in glass.\n[L12] Henry Salt (<i>A Voyage into Abyssinia</i>, pp. 190-4), describes his visit\n[L13] to the Bay of the Opsian stone, which was marked by a hill, near\n[L14] which he \"was delighted with the sight of a great many pieces of a\n[L15] black substance, bearing a very high polish, much resembling glass,\n[L16] that lay scattered about on the ground at a short distance from the sea;\n[L17] and I collected nearly a hundred specimens of it, most of which were\n[L18] two, three, or four inches in diameter. One of the natives told me\n[L19] that a few miles farther in the interior, pieces are found of much larger\n[L20] dimensions. This substance has been analyzed since my return to\n[L21] England and found to be true obsidian.\"",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          160,
+          700,
+          840,
+          760
+        ],
+        "text": "5. <b>Coast subject to Zoscales.</b>—Col. Henry Yule in his <i>Marco Polo</i>, II, 434, says \"To the 10th century at least, the whole coast-country of the Red Sea, from near Berbera probably to Suakin, was still subject to Abyssinia. At this time we hear only of 'Musalman families' residing in Zeila and the other ports and tributary to the Christians.\" (See also Mas' udi, III, 34.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          160,
+          780,
+          840,
+          870
+        ],
+        "text": "5. <b>Zoscales.</b>—Salt (<i>op. cit.</i> 460-5) identifies this name with Za Hakale, which appears in the Abyssinian Chronicles. The reign is said to have lasted 13 years, and Salt fixes the dates as 76 to 89 A. D.",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2160,
+          3600
+        ],
+        "sent": [
+          [
+            1484,
+            2474
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2160,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2160,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2160,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29162,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1662,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00254003,
+    "latency_ms": 7601,
+    "timestamp": "2026-11-14T07:01:35.693187+00:00",
+    "response_hash": "450cf4f044908926681ae9ac1c2b8812360768d9e5b140785e7492fda12d2a2f",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0005"
+  }
+}

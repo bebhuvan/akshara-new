@@ -1,0 +1,190 @@
+{
+  "wire": {
+    "printed_folio": "100",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          118,
+          68,
+          165,
+          88
+        ],
+        "text": "100"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          368,
+          72,
+          612,
+          88
+        ],
+        "text": "BIHAR PROVERBS."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          108,
+          882,
+          176
+        ],
+        "text": "[L01] the <i>bel</i> (wood-apple), with its hard shell, too tough for its\n[L02] beak ; therefore it is of very little concern, interest, or\n[L03] profit to the crow whether the <i>bel</i> is ripe or not.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          186,
+          882,
+          354
+        ],
+        "text": "[L01] बाप “<i>Bāp</i>” is the “intensive” form with the common\n[L02] people, as you are naturally supposed to look after the\n[L03] interest of your father, who is taken for granted to be\n[L04] greater than the son—the inference being that if anything\n[L05] does not concern the father, it ought not the more to con-\n[L06] cern the son. Said when one can afford to regard anything\n[L07] with perfect indifference.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          152,
+          378,
+          882,
+          402
+        ],
+        "text": "248. If she disappoints, the bed only will remain empty.",
+        "heading_level": 3
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          185,
+          410,
+          745,
+          440
+        ],
+        "text": "२४८ आई तो आई नहीँ तो खाली चारपाइ"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          265,
+          446,
+          680,
+          470
+        ],
+        "text": "<i>Āi to āi, nahīñ to khāli chārpāi.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          478,
+          882,
+          526
+        ],
+        "text": "[L01] If she comes (well and good), otherwise the bed will\n[L02] remain unoccupied."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          534,
+          882,
+          584
+        ],
+        "text": "[L01] Expressing indifference or unconcern at one’s coming\n[L02] or not coming. (Said usually in reference to a female.)"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          152,
+          608,
+          465,
+          632
+        ],
+        "text": "249. Without restraint.",
+        "heading_level": 3
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          272,
+          640,
+          680,
+          710
+        ],
+        "text": "[L01] २४९ आगा नाथ न पाछा पगहा\n[L02] जैसे धूर में लोटे गदहा"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          362,
+          718,
+          700,
+          790
+        ],
+        "text": "[L01] <i>Aga nāth na pāchha pagha</i>\n[L02] <i>Jaise dhūr meñ lote gadha.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          800,
+          882,
+          876
+        ],
+        "text": "[L01] Neither has he the nose string nor the heel rope (tether-\n[L02] ing rope) : like an ass that rolls about in the dust (<i>i.e.</i>\n[L03] without any check or restraint, uncared for like an ass)."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          884,
+          882,
+          1000
+        ],
+        "text": "[L01] पगहा “<i>Pagha</i>” is the rope generally used for tether-\n[L02] ing cattle. The नाथ <i>nāth</i> and <i>pagha</i> are used for the\n[L03] better class of cattle: never for the ass, who is usually\n[L04] hobbled."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          1380,
+          2288
+        ],
+        "sent": [
+          [
+            1380,
+            2288
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 17538,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1160,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0423788,
+    "latency_ms": 10176,
+    "timestamp": "2026-11-14T07:21:44.048339+00:00",
+    "response_hash": "3f200987d1deae90e2b3f56a0787e828dd376fc837b916034762cf095e9c0702",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0042"
+  }
+}
