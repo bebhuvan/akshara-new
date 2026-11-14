@@ -6,8 +6,8 @@
   "Transcribed from scan (draft was empty). The page is the left half of a two-page table: the 'Pensions' title, the R.6,000 column and both notes are cut at the right edge and continue on p. 291, so the table rows, title and notes carry continues_to_next",
   "COLUMN 5 EUROPEAN TOTAL: I read '1,83,175', NOT the '1,88,175' that the manifest and the old repo's p314 adjudication give. At 6x-14x the two middle digits differ: the first is a closed double-loop 8, the second has the open left side that every certain 3 on this page shows (cf. '38,804', '433'). The printed column also adds to it: 1,15,415 + 28,956 + 38,804 = 1,83,175. The old adjudication's check (1,88,175 + 1,50,327 = 3,38,502) only tests the row against the grand total, which works equally for 1,83,175 + 1,50,327 = 3,33,502. A person should settle this against a better scan before it is used as the answer key",
   "Grand TOTAL row: the cells read as 7,85,433 / 4,95,581 / 3,38,502 show closed 8s where the column arithmetic needs 3s (2,33,692 + 5,01,741 = 7,35,433; 1,96,679 + 2,98,852 = 4,95,531; 1,83,175 + 1,50,327 = 3,33,502). Transcribed as the glyphs appear; on this low-resolution bitonal scan (1284 px wide, JB2-style) 3 and 8 are only a few pixels apart, so these three cells are medium-low confidence",
-  "Military (a) Natives col 2 ('<unclear>8</unclear>2,608'): the first digit looks like an 8, but 14 pensioners in the R.2,000–3,000 bracket cannot draw R.82,608 (at most R.42,000), and with 32,608 the column adds exactly to the printed total (3,30,586+32,608+36,273+50,788+2,91,542+5,162 = 7,46,959), so 'Political Natives 2,91,542' needs no doubt. Whether the print or the scan made the 8 cannot be told: the source PDF page holds two 8-bit JPEG 2000 layers (checked 2026-11-13; not JBIG2 or 1-bit, correcting an earlier claim). Marked <unclear> so neither the visual 8 nor the arithmetic 3 is penalised.",
-  "Col 3 European total: the addends give 2,33,697 against the printed 2,33,692; '15,048' (Public Works) reads as 8 at 6x though the arithmetic would want 15,043; kept 15,048",
+  "Military (a) Natives col 2: '32,608'. Read from the camera JP2 (cu31924022938264_0313.jp2), where the first digit is a plain 3; the earlier '<unclear>8</unclear>' came from the PDF's JBIG2 mask, which draws an 8 there (D23).",
+  "Col 3 European total, Public Works: '15,043'. Read from the camera JP2, where the last digit is a plain 3; the PDF's JBIG2 mask draws 15,048 (D23). The earlier key kept 15,048 from the masked image.",
   "Rows that do add exactly (supporting the readings): col 1 both totals, col 2 European total and No. totals, col 3 Natives total, col 4 both totals, col 5 Natives total, all No. columns",
   "Old-style figures like '13', '336', '38' read by shape; Civil 'Europeans' No. '261' has an ink blot over the 6",
   "Rightmost R.6,000 column is cut by the gutter: only its No. column and the first character of some Amount cells are visible (4, 2, 2, ... 7?, 3?), given as <unclear>; the header's cut 't'/'7' likewise",
@@ -404,7 +404,7 @@
      "text": "14"
     },
     {
-     "text": "<unclear>8</unclear>2,608"
+     "text": "32,608"
     },
     {
      "text": "..."
@@ -431,7 +431,7 @@
      "text": ""
     }
    ],
-   "text": "Natives . | 49 | 60,938 | 14 | <unclear>8</unclear>2,608 | ... | ... | ... | ... | ... | ... | ... | "
+   "text": "Natives . | 49 | 60,938 | 14 | 32,608 | ... | ... | ... | ... | ... | ... | ... | "
   },
   {
    "type": "table_row",
@@ -640,7 +640,7 @@
      "text": "5"
     },
     {
-     "text": "15,048"
+     "text": "15,043"
     },
     {
      "text": "8"
@@ -661,7 +661,7 @@
      "text": ""
     }
    ],
-   "text": "Europeans\nEurasians | 50 | 63,470 | 38 | 86,286 | 5 | 15,048 | 8 | 29,116 | 8 | 38,804 | 1 | "
+   "text": "Europeans\nEurasians | 50 | 63,470 | 38 | 86,286 | 5 | 15,043 | 8 | 29,116 | 8 | 38,804 | 1 | "
   },
   {
    "type": "table_row",
@@ -1658,7 +1658,7 @@
       "text": "14"
      },
      {
-      "text": "<unclear>8</unclear>2,608"
+      "text": "32,608"
      },
      {
       "text": "..."
@@ -1685,7 +1685,7 @@
       "text": ""
      }
     ],
-    "text": "Natives . | 49 | 60,938 | 14 | <unclear>8</unclear>2,608 | ... | ... | ... | ... | ... | ... | ... | "
+    "text": "Natives . | 49 | 60,938 | 14 | 32,608 | ... | ... | ... | ... | ... | ... | ... | "
    },
    {
     "type": "table_row",
@@ -1894,7 +1894,7 @@
       "text": "5"
      },
      {
-      "text": "15,048"
+      "text": "15,043"
      },
      {
       "text": "8"
@@ -1915,7 +1915,7 @@
       "text": ""
      }
     ],
-    "text": "Europeans\nEurasians | 50 | 63,470 | 38 | 86,286 | 5 | 15,048 | 8 | 29,116 | 8 | 38,804 | 1 | "
+    "text": "Europeans\nEurasians | 50 | 63,470 | 38 | 86,286 | 5 | 15,043 | 8 | 29,116 | 8 | 38,804 | 1 | "
    },
    {
     "type": "table_row",

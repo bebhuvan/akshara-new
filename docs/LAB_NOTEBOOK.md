@@ -17,6 +17,10 @@
   276 raised decimals correctly).
 - **Decision**: D23 — masked pages refused at extraction; Dutt repointed; exam and table-check donor pages to be
   rebuilt from JP2s.
+- **Exam rebuilt** (`benchmarks/exam/rebuild_donor_scans.py`, a few MB from archive.org): all 23 donor pages now
+  carry their camera leaf (correlation >= 0.99). Keys re-checked where they differ from archive.org's OCR by a
+  JBIG2-type swap, on old vs new images: only Dutt p. 314 held mask values (15,048 -> 15,043; 82,608 -> 32,608).
+  Stored outputs were read from the masked pages, so the rescored baselines are slightly worse; Phase 2 re-reads.
 
 ## 2026-11-13 — Better-scan test for Dutt *Famines* (`$0`, download approved)
 - **Question**: do archive.org's original camera images (`cu31924022938264_jp2.zip`, 139 MB) resolve Dutt's 3-vs-8 figures?

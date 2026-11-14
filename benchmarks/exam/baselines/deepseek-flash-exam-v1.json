@@ -105,9 +105,9 @@
       "pages_in_exam": 14,
       "metrics": {
         "character_error_rate": {
-          "errors": 12586,
-          "out_of": 30840,
-          "rate": 0.408106
+          "errors": 12587,
+          "out_of": 30841,
+          "rate": 0.408126
         },
         "special_character_error_rate": {
           "errors": 462,
@@ -335,9 +335,9 @@
       "pages_in_exam": 8,
       "metrics": {
         "character_error_rate": {
-          "errors": 11615,
-          "out_of": 13121,
-          "rate": 0.885222
+          "errors": 11616,
+          "out_of": 13122,
+          "rate": 0.885231
         },
         "special_character_error_rate": {
           "errors": 4,
@@ -846,9 +846,9 @@
         "pages_in_exam": 6,
         "metrics": {
           "character_error_rate": {
-            "errors": 4679,
-            "out_of": 12916,
-            "rate": 0.362264
+            "errors": 4680,
+            "out_of": 12917,
+            "rate": 0.362313
           },
           "special_character_error_rate": {
             "errors": 110,
@@ -1076,9 +1076,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 4889,
-            "out_of": 6395,
-            "rate": 0.764504
+            "errors": 4890,
+            "out_of": 6396,
+            "rate": 0.76454
           },
           "special_character_error_rate": {
             "errors": 2,
@@ -2788,8 +2788,8 @@
     },
     "donor-dutt-famines-p0314": {
       "character_error_rate": [
-        1589,
-        1590
+        1590,
+        1591
       ],
       "special_character_error_rate": [
         0,

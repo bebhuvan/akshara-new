@@ -105,9 +105,9 @@
       "pages_in_exam": 14,
       "metrics": {
         "character_error_rate": {
-          "errors": 216,
-          "out_of": 30840,
-          "rate": 0.007004
+          "errors": 217,
+          "out_of": 30841,
+          "rate": 0.007036
         },
         "special_character_error_rate": {
           "errors": 22,
@@ -135,14 +135,14 @@
           "rate": 0.096045
         },
         "table_cell_error_rate": {
-          "errors": 137,
+          "errors": 138,
           "out_of": 365,
-          "rate": 0.375342
+          "rate": 0.378082
         },
         "table_numeric_cell_error_rate": {
-          "errors": 19,
+          "errors": 20,
           "out_of": 143,
-          "rate": 0.132867
+          "rate": 0.13986
         }
       }
     },
@@ -335,9 +335,9 @@
       "pages_in_exam": 8,
       "metrics": {
         "character_error_rate": {
-          "errors": 114,
-          "out_of": 13145,
-          "rate": 0.008672
+          "errors": 115,
+          "out_of": 13146,
+          "rate": 0.008748
         },
         "special_character_error_rate": {
           "errors": 0,
@@ -365,14 +365,14 @@
           "rate": 0.024096
         },
         "table_cell_error_rate": {
-          "errors": 170,
+          "errors": 171,
           "out_of": 1331,
-          "rate": 0.127724
+          "rate": 0.128475
         },
         "table_numeric_cell_error_rate": {
-          "errors": 39,
+          "errors": 40,
           "out_of": 758,
-          "rate": 0.051451
+          "rate": 0.05277
         }
       }
     }
@@ -846,9 +846,9 @@
         "pages_in_exam": 6,
         "metrics": {
           "character_error_rate": {
-            "errors": 113,
-            "out_of": 12916,
-            "rate": 0.008749
+            "errors": 114,
+            "out_of": 12917,
+            "rate": 0.008826
           },
           "special_character_error_rate": {
             "errors": 5,
@@ -876,14 +876,14 @@
             "rate": 0.024691
           },
           "table_cell_error_rate": {
-            "errors": 123,
+            "errors": 124,
             "out_of": 351,
-            "rate": 0.350427
+            "rate": 0.353276
           },
           "table_numeric_cell_error_rate": {
-            "errors": 11,
+            "errors": 12,
             "out_of": 135,
-            "rate": 0.081481
+            "rate": 0.088889
           }
         }
       },
@@ -1076,9 +1076,9 @@
         "pages_in_exam": 4,
         "metrics": {
           "character_error_rate": {
-            "errors": 88,
-            "out_of": 6395,
-            "rate": 0.013761
+            "errors": 89,
+            "out_of": 6396,
+            "rate": 0.013915
           },
           "special_character_error_rate": {
             "errors": 0,
@@ -1106,14 +1106,14 @@
             "rate": 0.007692
           },
           "table_cell_error_rate": {
-            "errors": 131,
+            "errors": 132,
             "out_of": 646,
-            "rate": 0.202786
+            "rate": 0.204334
           },
           "table_numeric_cell_error_rate": {
-            "errors": 11,
+            "errors": 12,
             "out_of": 299,
-            "rate": 0.036789
+            "rate": 0.040134
           }
         }
       }
@@ -2788,8 +2788,8 @@
     },
     "donor-dutt-famines-p0314": {
       "character_error_rate": [
-        64,
-        1590
+        65,
+        1591
       ],
       "special_character_error_rate": [
         0,
@@ -2812,11 +2812,11 @@
         32
       ],
       "table_cell_error_rate": [
-        123,
+        124,
         351
       ],
       "table_numeric_cell_error_rate": [
-        11,
+        12,
         135
       ]
     },

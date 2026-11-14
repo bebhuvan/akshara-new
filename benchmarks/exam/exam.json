@@ -587,7 +587,13 @@
     "page": 13,
     "page_count": 280,
     "image": "scans/donor-kashmiri-proverbs-p0013.jpg",
-    "image_sha256": "63cab81b7f93effd8e8c785b684b5ce3182d6e4ac250d1f5e5918b450a7e8266"
+    "image_sha256": "5a74fb01dfe27ff7bfd3c27ed80642209e6edc363a307c84ad2fa67b432b5915",
+    "camera_leaf": {
+     "archive_id": "cu31924023043809",
+     "leaf": "cu31924023043809_jp2/cu31924023043809_0012.jp2",
+     "sha256": "c5ccf593f1f7bad734396901578d184b8ba016f65a3ef27699795a5b161f798c",
+     "match": 0.9993
+    }
    },
    "reference": "references/donor-kashmiri-proverbs-p0013.json",
    "set": "tuning"
@@ -606,7 +612,13 @@
     "page": 12,
     "page_count": 652,
     "image": "scans/donor-elphinstone-i-p0012.jpg",
-    "image_sha256": "7c841b5330559f0676d66ff6de0985e9af6d6c02383844cfdb8476d949745518"
+    "image_sha256": "3041fd7cb07c7bb287fed53c6016340d23945ae62f17a44d39ce70bfb2d340b4",
+    "camera_leaf": {
+     "archive_id": "historyindia01elph",
+     "leaf": "historyindia01elph_jp2/historyindia01elph_0012.jp2",
+     "sha256": "35f853fa7f763aa104f8095154531396b25317a96ab0a70ec1892243158f3771",
+     "match": 0.9922
+    }
    },
    "reference": "references/donor-elphinstone-i-p0012.json",
    "set": "tuning"
@@ -626,7 +638,13 @@
     "page": 60,
     "page_count": 652,
     "image": "scans/donor-elphinstone-i-p0060.jpg",
-    "image_sha256": "38b600e092671399e91dead3bcf2c8d161153d4b147fd237234286430b15adf0"
+    "image_sha256": "4274ae39c8ddc83e12631407a38c6d2b4aa716202495e7c2735155d1a3549a02",
+    "camera_leaf": {
+     "archive_id": "historyindia01elph",
+     "leaf": "historyindia01elph_jp2/historyindia01elph_0060.jp2",
+     "sha256": "6ffeee5476ef2566279062616c2b4de01477feabbbc1a064767e2d0375acd725",
+     "match": 0.9955
+    }
    },
    "reference": "references/donor-elphinstone-i-p0060.json",
    "set": "tuning"
@@ -644,7 +662,13 @@
     "page": 430,
     "page_count": 652,
     "image": "scans/donor-elphinstone-i-p0430.jpg",
-    "image_sha256": "33e1df70e02126f29464251c984879fc3a33832cdcca7229f9dff8a490930939"
+    "image_sha256": "f4173548e2ce6bdc6a076f883aa7d1a41b8b0493ced525c2a21b9da73f461b5c",
+    "camera_leaf": {
+     "archive_id": "historyindia01elph",
+     "leaf": "historyindia01elph_jp2/historyindia01elph_0430.jp2",
+     "sha256": "55ed49b5c1a059e8af77aa7bab30e4ba235f2c4bc193cee3f9b88a5eddf759e8",
+     "match": 0.9928
+    }
    },
    "reference": "references/donor-elphinstone-i-p0430.json",
    "set": "held_out"
@@ -662,7 +686,13 @@
     "page": 40,
     "page_count": 434,
     "image": "scans/donor-ferishta-dekkan-p0040.jpg",
-    "image_sha256": "7170a04b04547a447df401b6b74ce3529691832bb30bb4e7f8ef98b2f7041d43"
+    "image_sha256": "25c95c629d41387327600fdb0f4aab3b3eb3022697eca04db3545259ababdcf2",
+    "camera_leaf": {
+     "archive_id": "ferishtashistory01firi",
+     "leaf": "ferishtashistory01firi_jp2/ferishtashistory01firi_0040.jp2",
+     "sha256": "8bf2469d322708cc031011490a3df469c9fc2056c3f7747659e346ee69e12f01",
+     "match": 0.9935
+    }
    },
    "reference": "references/donor-ferishta-dekkan-p0040.json",
    "set": "held_out"
@@ -680,7 +710,13 @@
     "page": 84,
     "page_count": 290,
     "image": "scans/donor-derozio-poems-p0084.jpg",
-    "image_sha256": "717acdb3cd3594eabf207f45025b8da9e9e39e323fd640a51263340878708730"
+    "image_sha256": "61cb27dc59676db2b14afa3057788e2914c8ae5b6323792799e8eeb3d038dd2c",
+    "camera_leaf": {
+     "archive_id": "in.ernet.dli.2015.42322",
+     "leaf": "2015.42322.Poems-Of-Henry-Louis-Vivian-Derozio_jp2/2015.42322.Poems-Of-Henry-Louis-Vivian-Derozio_0083.jp2",
+     "sha256": "a366795a1b5a2e9e0ddae25e820232339a954ea128adea0425b7cd1ed72a8efc",
+     "match": 0.9991
+    }
    },
    "reference": "references/donor-derozio-poems-p0084.json",
    "set": "tuning"
@@ -699,7 +735,13 @@
     "page": 18,
     "page_count": 392,
     "image": "scans/donor-weber-literature-p0018.jpg",
-    "image_sha256": "3c980a8855e5cb9371d38b86df996120caf479ec62ba45a6730968d1984ffbb8"
+    "image_sha256": "51292959f86fa1886c4f0fb392e397f0e6c6399bdf79abc45fcb7223d11c225a",
+    "camera_leaf": {
+     "archive_id": "cu31924022960821",
+     "leaf": "cu31924022960821_jp2/cu31924022960821_0017.jp2",
+     "sha256": "4e7735be7f200bd422a65c9ec00d938f177497f8b1860927c2e90f6d79b1afc4",
+     "match": 0.9973
+    }
    },
    "reference": "references/donor-weber-literature-p0018.json",
    "set": "held_out"
@@ -718,7 +760,13 @@
     "page": 125,
     "page_count": 444,
     "image": "scans/donor-alberuni-ii-p0125.jpg",
-    "image_sha256": "5028853d9532bd62da211819db21f92c8262ce7514bede746a5621fd0ce27644"
+    "image_sha256": "65ad56936cf25e0d02c4c164e0b8167c08a9b230d61dc2921121670f4cd07d32",
+    "camera_leaf": {
+     "archive_id": "alberunisindiaac00biruiala",
+     "leaf": "alberunisindiaac00biruiala_jp2/alberunisindiaac00biruiala_0125.jp2",
+     "sha256": "d09fd87f81390babb69ae5a6689e522d62a02a016d450f5c0afaf0d71b157fb6",
+     "match": 0.9952
+    }
    },
    "reference": "references/donor-alberuni-ii-p0125.json",
    "set": "held_out"
@@ -737,7 +785,13 @@
     "page": 225,
     "page_count": 444,
     "image": "scans/donor-alberuni-ii-p0225.jpg",
-    "image_sha256": "26822e2586791d2ab04befab253e4635c1d9d2d4b506f1532749fcfb752c1df0"
+    "image_sha256": "7de6e9dfff4a55bd8bd41e5657f97c8d93b2d13935f9d155b5278e6bee179756",
+    "camera_leaf": {
+     "archive_id": "alberunisindiaac00biruiala",
+     "leaf": "alberunisindiaac00biruiala_jp2/alberunisindiaac00biruiala_0225.jp2",
+     "sha256": "7153ee1bf50973b69e2924dc4f1e9e5d58119e3b294074fdc0943f9bd49a0547",
+     "match": 0.9911
+    }
    },
    "reference": "references/donor-alberuni-ii-p0225.json",
    "set": "tuning"
@@ -756,7 +810,13 @@
     "page": 435,
     "page_count": 444,
     "image": "scans/donor-alberuni-ii-p0435.jpg",
-    "image_sha256": "55bd0d08f59dbad369e925a0ba663d91bcc30883230f1ea1320b0b13a1cd6f62"
+    "image_sha256": "a4597618c46233295d8072cff45f338ac283c6b1e9ea9c70e56b179a81074557",
+    "camera_leaf": {
+     "archive_id": "alberunisindiaac00biruiala",
+     "leaf": "alberunisindiaac00biruiala_jp2/alberunisindiaac00biruiala_0435.jp2",
+     "sha256": "6b5b3f49dbd52dde80c4fec5fee9f4b6e1a70b177793f10e0b5feeba5b394256",
+     "match": 0.9954
+    }
    },
    "reference": "references/donor-alberuni-ii-p0435.json",
    "set": "held_out"
@@ -774,7 +834,13 @@
     "page": 164,
     "page_count": 324,
     "image": "scans/donor-behar-proverbs-p0164.jpg",
-    "image_sha256": "f1ed06f71cfa789f3c94040e0ada27d7a316392f7511765def6860dd18847f09"
+    "image_sha256": "1357d0ad8a8fa12c1634eb413e9bba47a8b39aa6fb943b092874165f3b7b64b5",
+    "camera_leaf": {
+     "archive_id": "cu31924023159787",
+     "leaf": "cu31924023159787_jp2/cu31924023159787_0163.jp2",
+     "sha256": "55b92b4505192178eecd077dd3797e952dc90451ddc48d665fd632d08da18eb4",
+     "match": 0.9953
+    }
    },
    "reference": "references/donor-behar-proverbs-p0164.json",
    "set": "tuning"
@@ -793,7 +859,13 @@
     "page": 307,
     "page_count": 324,
     "image": "scans/donor-behar-proverbs-p0307.jpg",
-    "image_sha256": "e03500b06ad46d90b463b9d976c9d3a48553273f0be472a89c4d5c8db5b410c1"
+    "image_sha256": "de2f6ff68b1288001624a931e2b2d8297fe0e4cf2f1f789c7ba2f99afca5aed5",
+    "camera_leaf": {
+     "archive_id": "cu31924023159787",
+     "leaf": "cu31924023159787_jp2/cu31924023159787_0306.jp2",
+     "sha256": "502bf73f4888d41b7317256fa14761f31f27a41cd7eb4d74a72c162d2f795663",
+     "match": 0.9977
+    }
    },
    "reference": "references/donor-behar-proverbs-p0307.json",
    "set": "held_out"
@@ -813,7 +885,13 @@
     "page": 305,
     "page_count": 594,
     "image": "scans/donor-elliot-v-p0305.jpg",
-    "image_sha256": "420b42a51556dc145d27722f7bfaf5388ffe40c00ac3dd430f1504673bf71c57"
+    "image_sha256": "812ff1d4910e2a2495bc3aebaccb2eb31f437847f340c00576c662612b77b542",
+    "camera_leaf": {
+     "archive_id": "cu31924073036752",
+     "leaf": "cu31924073036752_jp2/cu31924073036752_0304.jp2",
+     "sha256": "e8c44ccff9e04b65c428c5d718cc4840db73e8b67b45db7664773482fe0e9de7",
+     "match": 0.9954
+    }
    },
    "reference": "references/donor-elliot-v-p0305.json",
    "set": "tuning"
@@ -832,7 +910,13 @@
     "page": 66,
     "page_count": 606,
     "image": "scans/donor-elliot-i-p0066.jpg",
-    "image_sha256": "e34b4a780ad60674bafdd9b59798165c874ab1ade6f0db8f0dd60f962c881fb1"
+    "image_sha256": "3ed8f71055db4d932591730ae8675932864cbeae10b7030553af3ce66efb8833",
+    "camera_leaf": {
+     "archive_id": "historyofindiaas01elli",
+     "leaf": "historyofindiaas01elli_jp2/historyofindiaas01elli_0066.jp2",
+     "sha256": "ece4a5982349eda63908510d6ed075081d7325f1253d67150756d5ab79723087",
+     "match": 0.9917
+    }
    },
    "reference": "references/donor-elliot-i-p0066.json",
    "set": "held_out"
@@ -850,7 +934,13 @@
     "page": 20,
     "page_count": 200,
     "image": "scans/donor-rukaat-alamgiri-p0020.jpg",
-    "image_sha256": "7512cd9c6074c00b875958b6555fb66a97cfccf7a35af84d5ebc84a0838951f3"
+    "image_sha256": "eee62de5e7d68f7ce809dd58360cf69207e0f683ac76172b4906e75b5225e373",
+    "camera_leaf": {
+     "archive_id": "rukaatialamgirio00aurarich",
+     "leaf": "rukaatialamgirio00aurarich_jp2/rukaatialamgirio00aurarich_0020.jp2",
+     "sha256": "ed8d43b919253b270f094184e5f111b8d6d62d5c51b847bd48ff9d2178733576",
+     "match": 0.9939
+    }
    },
    "reference": "references/donor-rukaat-alamgiri-p0020.json",
    "set": "tuning"
@@ -869,7 +959,13 @@
     "page": 41,
     "page_count": 200,
     "image": "scans/donor-rukaat-alamgiri-p0041.jpg",
-    "image_sha256": "684006d510c8e01a850b255530360b8ec2dfa78ad4ce5dc96bbbc957d2dceeb1"
+    "image_sha256": "d73bc35ec715a5224ee516d25093d3b0d03fbca1407a80a5f0bb9930c3669953",
+    "camera_leaf": {
+     "archive_id": "rukaatialamgirio00aurarich",
+     "leaf": "rukaatialamgirio00aurarich_jp2/rukaatialamgirio00aurarich_0041.jp2",
+     "sha256": "baa42bf64b611ec83b24a9e66c925775cd22f7444374e970a2de5c31911e20d3",
+     "match": 0.9948
+    }
    },
    "reference": "references/donor-rukaat-alamgiri-p0041.json",
    "set": "tuning"
@@ -888,7 +984,13 @@
     "page": 15,
     "page_count": 428,
     "image": "scans/donor-watters-yuan-chwang-p0015.jpg",
-    "image_sha256": "36201422cd312165e3a58cc4192917916d3b00f2a8ea1d055491d6ced75f465d"
+    "image_sha256": "13b107635789b88bb882233335d338827d82e6e642131bd23871bd78353c6875",
+    "camera_leaf": {
+     "archive_id": "cu31924071132769",
+     "leaf": "cu31924071132769_jp2/cu31924071132769_0014.jp2",
+     "sha256": "aa605d49006bac982a4398e23a56d4af578f2d8f03e2a8629c3a753c2aa6054a",
+     "match": 0.9993
+    }
    },
    "reference": "references/donor-watters-yuan-chwang-p0015.json",
    "set": "tuning"
@@ -906,7 +1008,13 @@
     "page": 501,
     "page_count": 700,
     "image": "scans/donor-naoroji-poverty-p0501.jpg",
-    "image_sha256": "29234c104c5d2f57ec5f6517ace71c65c84361b5ba6bbf097e4d041f1f9bf2f6"
+    "image_sha256": "cd45fe23db8bb7e25a1a1cb3b3a6869f3c1a63b22423630682e895e958a77be2",
+    "camera_leaf": {
+     "archive_id": "povertyunbritish00naoruoft",
+     "leaf": "povertyunbritish00naoruoft_jp2/povertyunbritish00naoruoft_0501.jp2",
+     "sha256": "e1fe6d6a89dc801ec591afb20b2b19d9e7425fff8c40e483b2a8ff624a17f5a1",
+     "match": 0.9899
+    }
    },
    "reference": "references/donor-naoroji-poverty-p0501.json",
    "set": "tuning"
@@ -925,7 +1033,13 @@
     "page": 314,
     "page_count": 352,
     "image": "scans/donor-dutt-famines-p0314.jpg",
-    "image_sha256": "8960a82a55181e8e3e7cc9b0af0f6f1aa51bedf393c8be26525a741f8061b0c4"
+    "image_sha256": "a6844dd60c1b7144ed8670437f8a0161366d5660f26437a8b66ecc7426d32b6f",
+    "camera_leaf": {
+     "archive_id": "cu31924022938264",
+     "leaf": "cu31924022938264_jp2/cu31924022938264_0313.jp2",
+     "sha256": "e4c3e4b01dd2a8a899f4613e0c5be1be3688b460dfddba1e7f9c9eef498aefd2",
+     "match": 0.9955
+    }
    },
    "reference": "references/donor-dutt-famines-p0314.json",
    "set": "held_out"
@@ -943,7 +1057,13 @@
     "page": 10,
     "page_count": 284,
     "image": "scans/donor-pirie-kashmir-p0010.jpg",
-    "image_sha256": "cee932fee1bdfc2b228ae43e41d934c9aae35f241f5a14d31c8b33317bef7be6"
+    "image_sha256": "1e9eff4d3992d958da6e98565c35238e67b8a28e90b015a0e66473db00dfcd63",
+    "camera_leaf": {
+     "archive_id": "kashmirlandofstr00piririch",
+     "leaf": "kashmirlandofstr00piririch_jp2/kashmirlandofstr00piririch_0010.jp2",
+     "sha256": "877be6f605b8d38215a0be1738c054d7306c1f13b793e33dcd74142a0357e24e",
+     "match": 0.9993
+    }
    },
    "reference": "references/donor-pirie-kashmir-p0010.json",
    "set": "held_out"
@@ -961,7 +1081,13 @@
     "page": 21,
     "page_count": 476,
     "image": "scans/donor-buchanan-madras-p0021.jpg",
-    "image_sha256": "f84685f2f0dc715f59387c06f2955476852de8f17a5054ad0bc0fe6a83191196"
+    "image_sha256": "3363602849c9d2152564b64a4b03e4d03b020e68e2be17408eb5edb938011787",
+    "camera_leaf": {
+     "archive_id": "journeyfrommadra01hami_2",
+     "leaf": "journeyfrommadra01hami_2_jp2/journeyfrommadra01hami_2_0021.jp2",
+     "sha256": "0ffe486e7e9275cdc709ad7fcdf1365800d748ddf0c46e7245b2dd3562021eb4",
+     "match": 0.9939
+    }
    },
    "reference": "references/donor-buchanan-madras-p0021.json",
    "set": "tuning"
@@ -979,7 +1105,13 @@
     "page": 77,
     "page_count": 318,
     "image": "scans/donor-rockhill-buddha-p0077.jpg",
-    "image_sha256": "3b488d1b7355168c29d6b03d888ffdad7f264a73510eaf78289ab9839fe07ddc"
+    "image_sha256": "7ad24d7ece273527df463873fdc943e27a52f730be1d29c4631bc5628838e7a1",
+    "camera_leaf": {
+     "archive_id": "thelifeofbuddha00rockuoft",
+     "leaf": "thelifeofbuddha00rockuoft_jp2/thelifeofbuddha00rockuoft_0077.jp2",
+     "sha256": "5d10b6164e5c18392ca58580f4abe8b918ad69b252e608daefb22ef25d98093e",
+     "match": 0.9949
+    }
    },
    "reference": "references/donor-rockhill-buddha-p0077.json",
    "set": "held_out"
@@ -997,7 +1129,13 @@
     "page": 243,
     "page_count": 476,
     "image": "scans/donor-buchanan-madras-p0243.jpg",
-    "image_sha256": "e64a09eb5552a8837ea40759c41448cb63b49508e2bbb00391d848c82b44fff8"
+    "image_sha256": "114812f8820d553c3e31c2d373b25923f541a96796d527073137a79894283e65",
+    "camera_leaf": {
+     "archive_id": "journeyfrommadra01hami_2",
+     "leaf": "journeyfrommadra01hami_2_jp2/journeyfrommadra01hami_2_0243.jp2",
+     "sha256": "712499082b448f11d7f21fa2bc82c34dff3875d265992a769abdc2d9c0f0ce00",
+     "match": 0.9964
+    }
    },
    "reference": "references/donor-buchanan-madras-p0243.json",
    "set": "held_out"

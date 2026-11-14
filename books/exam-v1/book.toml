@@ -11,7 +11,7 @@ declared_scripts = ["Latin", "Devanagari", "Arabic", "Bengali", "Han", "Greek"]
 [source]
 archive_id = ""
 source_pdf = "sources/exam-v1.pdf"
-source_pdf_sha256 = "11cf6d4dbcbeaf262371757a24b6e41e85bf595b26d2ce8a4617d383899c0650"
+source_pdf_sha256 = "5fb70c6f5758923ff74cfa6c5324148911ced196bea034492efa251a78c4c7e2"
 
 [taxonomy]
 period_covered = ""
