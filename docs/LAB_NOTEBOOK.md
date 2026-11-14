@@ -8,6 +8,15 @@
 
 ---
 
+## 2026-11-14 — Akbar editions rebuilt from stored evidence (`$0`)
+- **Why**: D22 switched the table adjudicator off, but its saved rewrites of Akbar-to-Aurangzeb pp. 151, 285 and
+  India-at-the-Death-of-Akbar p. 149 were still live (e.g. `Acces-sion.`, leader dots dropped, `'` -> `’`).
+- **How**: re-ran both `g38-batch-v1` runs with providers that refuse every call; ledgers unchanged (372, 422 entries).
+  The attempt found two resume bugs that would have paid again (no-note table re-reads; unsaved totals strips), fixed.
+- **Result**: the three pages are Flash's reading again (no figure differed); split italics mended (`Tabakat-i-Akbari`,
+  `Hobson-Jobson`, `Barbosa`, `Houtman`); several compounds restored (`hill-country`, `water-supply`); a multi-hyphen
+  wrap rule fixed after it produced `land-measure-ment`. Library recompiled locally; nothing published.
+
 ## 2026-11-14 — JBIG2 masks in Internet Archive PDFs swap digits (`$0`)
 - **Question**: does Gemini's claim hold that Dutt's PDF hides a JBIG2 mask that changed figures?
 - **Result**: yes. Every page of every IA-derived PDF here has a 1-bit `/JBIG2Decode` soft mask. Against the raw
