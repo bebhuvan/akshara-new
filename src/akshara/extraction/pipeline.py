@@ -488,7 +488,9 @@ def _run_extraction_pipeline_locked(
 
         # The spelling note harmed table cells on the exam: re-read, without it, any page that got the note
         # and turned out to hold a table.
-        table_retry = pages_read_as_tables(note_plan, blocks_by_page) if note_plan is not None else []
+        table_retry = (
+            pages_read_as_tables(note_plan, blocks_by_page, set(extract_candidates)) if note_plan is not None else []
+        )
         if table_retry and not ledger.cancelled_event.is_set():
             note_plan.skip_pages.update(table_retry)
             atomic_write_json(run_root / "evidence" / "spelling_note.json", note_plan.to_json())

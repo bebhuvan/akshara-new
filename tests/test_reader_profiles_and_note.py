@@ -214,3 +214,15 @@ def test_reader_statement_says_who_read_and_what_is_declared():
     text = describe_reader(pages, profile_settings("transliteration") | {"reader_profile": "transliteration"})
     assert "gemini-3.8-flash on 3 of 3 pages" in text
     assert "transliteration" in text and "has not been re-read with gemini-4-hydrogen" in text
+
+
+def test_resumed_table_pages_are_not_reread_without_the_note():
+    # 2026-11-14: rebuilding a run from evidence tried to re-read 25 table pages that came from disk.
+    from akshara.extraction.spelling_note import SpellingNotePlan, pages_read_as_tables
+
+    table = [{"type": "table_row", "tagged_text": "1 | 2"}]
+    prose = [{"type": "body", "tagged_text": "text"}]
+    plan = SpellingNotePlan(note="note", source_run="r", skip_pages={4})
+    blocks = {1: table, 2: table, 3: prose, 4: table}
+    assert pages_read_as_tables(plan, blocks, read_now={2, 3, 4}) == [2]
+    assert pages_read_as_tables(plan, blocks, read_now=set()) == []

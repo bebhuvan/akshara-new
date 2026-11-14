@@ -91,10 +91,16 @@ def plan_spelling_note(
     return None
 
 
-def pages_read_as_tables(plan: SpellingNotePlan, blocks_by_page: dict[int, list[dict[str, Any]]]) -> list[int]:
-    """Pages that got the note but turned out to hold a table: they must be re-read without it."""
+def pages_read_as_tables(
+    plan: SpellingNotePlan, blocks_by_page: dict[int, list[dict[str, Any]]], read_now: set[int]
+) -> list[int]:
+    """Pages read with the note in this run that turned out to hold a table: they must be re-read without it.
+
+    Only `read_now`: a page resumed from disk was not read with the note here, and re-reading it on every
+    resume would pay for it again.
+    """
     return sorted(
         p
         for p, blocks in blocks_by_page.items()
-        if p not in plan.skip_pages and any(b.get("type") == "table_row" for b in blocks)
+        if p in read_now and p not in plan.skip_pages and any(b.get("type") == "table_row" for b in blocks)
     )
