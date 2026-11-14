@@ -81,11 +81,11 @@
         {
           "type": "footnote",
           "tagged_text": "Report dated May 6th, 1853.",
-          "note_label": "[21]"
+          "note_label": null
         }
       ],
       "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
-      "note": "450-DPI apparatus crop split merged footnote lines; assigned diplomatic editorial label [21].",
+      "note": "450-DPI apparatus crop split merged footnote lines. The third note's number is not printed (the text's callout 'season21' is), so the note stays unlabelled as printed (D16; was an invented editorial label [21], removed 2026-11-14).",
       "created_at": "2026-11-12T01:29:32.094609+00:00"
     },
     {
