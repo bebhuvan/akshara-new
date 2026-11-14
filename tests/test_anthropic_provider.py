@@ -159,6 +159,28 @@ def test_output_schema_drops_only_what_structured_outputs_cannot_enforce():
     assert "minItems: 4" in bbox["description"] and "maximum: 1000" in bbox["items"]["description"]
 
 
+def test_nullable_enum_becomes_any_of_because_the_api_rejects_type_lists_with_enum():
+    # Live 400 on 2026-11-14: "Enum value 'header' does not match declared type ['string', 'null']".
+    schema = claude_output_schema(load_schema("page_extract_wire"))
+
+    def walk(node: Any) -> None:
+        if isinstance(node, dict):
+            assert not isinstance(node.get("type"), list), node
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(schema)
+    role = schema["properties"]["blocks"]["items"]["properties"]["table_role"]
+    assert role["anyOf"] == [
+        {"type": "string", "enum": ["header", "subheader", "data", "subtotal", "total"]},
+        {"type": "null"},
+    ]
+    assert role["description"] == "Role of a table_row block."
+
+
 # --- request shape ----------------------------------------------------------------------------------------
 
 
@@ -263,9 +285,20 @@ def test_stop_reasons_map_to_error_kinds(tmp_path, stop, kind):
         assert "cyber" in result.message
 
 
-def test_bounds_the_api_cannot_enforce_are_checked_locally(tmp_path):
+def test_box_edges_past_the_page_are_pulled_onto_it_and_counted(tmp_path):
+    page = json.loads(json.dumps(GOOD_PAGE))
+    page["blocks"][0]["bbox"] = [-4, 100, 1020, 400]
+    session = FakeSession(FakeResponse(200, _message(text=json.dumps(page))))
+    result = _provider(session).generate(_request(_page_png(tmp_path, (800, 1200))))
+    assert isinstance(result, ProviderSuccess)
+    assert result.data["blocks"][0]["bbox"] == [0, 100, 1000, 400]
+    assert result.data["blocks"][0]["text"] == GOOD_PAGE["blocks"][0]["text"]
+    assert result.provenance["bbox_values_clamped"] == 2
+
+
+def test_other_bounds_the_api_cannot_enforce_are_checked_locally(tmp_path):
     bad = json.loads(json.dumps(GOOD_PAGE))
-    bad["blocks"][0]["bbox"] = [80, 100, 1200, 400]
+    bad["blocks"][0]["heading_level"] = 9
     session = FakeSession(FakeResponse(200, _message(text=json.dumps(bad))))
     result = _provider(session).generate(_request(_page_png(tmp_path, (800, 1200))))
     assert result.kind == ProviderErrorKind.SCHEMA_INVALID

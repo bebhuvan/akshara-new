@@ -180,9 +180,49 @@ def claude_output_schema(schema: dict[str, Any]) -> dict[str, Any]:
         if moved:
             note = "{" + ", ".join(moved) + "}"
             out["description"] = f"{out['description']} {note}" if out.get("description") else note
+        return _split_nullable(out)
+
+    def _split_nullable(node: dict[str, Any]) -> dict[str, Any]:
+        # The API rejects `type: [X, "null"]` alongside `enum` (found on the first live request, 2026-11-14),
+        # so a nullable field becomes "X (with its own constraints) or null".
+        types = node.get("type")
+        if not isinstance(types, list) or "null" not in types:
+            return node
+        rest = [t for t in types if t != "null"]
+        branch = {k: v for k, v in node.items() if k not in ("type", "description", "default")}
+        branch["type"] = rest[0] if len(rest) == 1 else rest
+        if "enum" in branch:
+            branch["enum"] = [v for v in branch["enum"] if v is not None]
+        out = {"anyOf": [branch, {"type": "null"}]}
+        if "description" in node:
+            out["description"] = node["description"]
         return out
 
     return clean(copy.deepcopy(schema))
+
+
+def clamp_wire_boxes(data: Any) -> int:
+    """Pull box coordinates into 0..1000 in place; returns how many values moved.
+
+    Structured outputs cannot enforce numeric bounds, and Claude sometimes puts an edge a little past the
+    page (1020 on the first live read). Boxes are layout, never text or digits, so moving an edge onto the
+    page border changes no reading; the count goes into provenance so it is never silent.
+    """
+    moved = 0
+    if not isinstance(data, dict):
+        return moved
+    for block in data.get("blocks") or []:
+        if not isinstance(block, dict):
+            continue
+        for key in ("bbox", "box_2d"):
+            box = block.get(key)
+            if not isinstance(box, list):
+                continue
+            for i, value in enumerate(box):
+                if isinstance(value, int) and not isinstance(value, bool) and not 0 <= value <= 1000:
+                    box[i] = min(1000, max(0, value))
+                    moved += 1
+    return moved
 
 
 def parse_model_spec(model: str) -> tuple[str, str]:
@@ -411,6 +451,8 @@ class AnthropicProvider:
                 raw_response=raw,
                 provenance=prov,
             )
+        if request.schema_name == "page_extract_wire":
+            prov["bbox_values_clamped"] = clamp_wire_boxes(data)
         if request.schema_name:
             try:
                 validate_data(request.schema_name, data)
