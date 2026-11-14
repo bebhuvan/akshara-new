@@ -8,6 +8,16 @@
 
 ---
 
+## 2026-11-14 — JBIG2 masks in Internet Archive PDFs swap digits (`$0`)
+- **Question**: does Gemini's claim hold that Dutt's PDF hides a JBIG2 mask that changed figures?
+- **Result**: yes. Every page of every IA-derived PDF here has a 1-bit `/JBIG2Decode` soft mask. Against the raw
+  camera JP2 (same 1,283 x 2,100 px), the PDF draws 15,048 for printed 15,043 (p. 314) and ten wrong figures on
+  p. 316. The 2026-11-13 entry below compared two renders that both drew the mask; the originals PDF renders
+  the print correctly. Batch JPEG Q92 is real but not shown to cause Naoroji's `65*82` (22 other JPEG pages read
+  276 raised decimals correctly).
+- **Decision**: D23 — masked pages refused at extraction; Dutt repointed; exam and table-check donor pages to be
+  rebuilt from JP2s.
+
 ## 2026-11-13 — Better-scan test for Dutt *Famines* (`$0`, download approved)
 - **Question**: do archive.org's original camera images (`cu31924022938264_jp2.zip`, 139 MB) resolve Dutt's 3-vs-8 figures?
 - **Result**: no. The originals are 1,283 x 2,100 px, the same images already inside the PDF; p. 316 crops are identical. `book.toml` left unchanged (the build was run without repointing the source).

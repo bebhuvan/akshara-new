@@ -12,6 +12,7 @@ import zipfile
 from pathlib import Path
 
 import pymupdf as fitz
+import pytest
 from PIL import Image
 
 from akshara.compiler.book_ast import build_book_ast
@@ -20,6 +21,7 @@ from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.core.scripts import script_histogram
+from akshara.extraction.pipeline import _refuse_jbig2_masked_pages
 from akshara.providers.base import BatchItemRequest, ProviderRequest
 from akshara.providers.gemini import GeminiProvider
 from akshara.providers.openai_compat import OpenAICompatProvider
@@ -31,7 +33,11 @@ from akshara.source.archive_originals import (
     _select_scandata_entry,
     access_leaves,
 )
-from akshara.source.pdf_ingest import compute_optimal_render_zoom, inspect_and_render_page
+from akshara.source.pdf_ingest import (
+    compute_optimal_render_zoom,
+    inspect_and_render_page,
+    inspect_page_optical_dpi,
+)
 from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
 
 
@@ -125,6 +131,31 @@ def test_native_pixel_adaptive_zoom_and_mrc_optical_triage(tmp_path: Path):
     doc4.close()
     warning = profile_pdf_and_select_canary(bw_pdf)["source_quality_warning"]
     assert warning is not None and "1-bit black-and-white" in warning and "JBIG2" not in warning
+
+    # 5. Internet Archive MRC pages keep glyph shapes in a JBIG2 soft mask on a JPEG 2000 foreground; the mask
+    # swaps look-alike digits (Dutt p. 314: print 15,043, mask 15,048). It must be detected through the SMask,
+    # and not reported once a clean camera image is drawn on top (our .originals.pdf files).
+    mrc_pdf = tmp_path / "mrc.pdf"
+    fg = io.BytesIO()
+    Image.new("L", (900, 1350), color=40).save(fg, format="PNG")
+    mask = io.BytesIO()
+    Image.new("L", (900, 1350), color=255).save(mask, format="PNG")
+    doc5 = fitz.open()
+    p5 = doc5.new_page(width=432, height=648)
+    fg_xref = p5.insert_image(p5.rect, stream=fg.getvalue(), mask=mask.getvalue())
+    smask_xref = int(doc5.xref_get_key(fg_xref, "SMask")[1].split()[0])
+    doc5.xref_set_key(smask_xref, "Filter", "/JBIG2Decode")
+    assert inspect_page_optical_dpi(p5)["uses_jbig2"] is True
+    with pytest.raises(ValueError, match="JBIG2 mask"):
+        _refuse_jbig2_masked_pages(doc5, [1], mrc_pdf)
+    clean = io.BytesIO()
+    Image.new("L", (900, 1350), color=250).save(clean, format="PNG")
+    p5.insert_image(p5.rect, stream=clean.getvalue(), overlay=True)
+    doc5.save(mrc_pdf)
+    doc5.close()
+    with fitz.open(mrc_pdf) as d5:
+        assert inspect_page_optical_dpi(d5[0])["uses_jbig2"] is False
+        _refuse_jbig2_masked_pages(d5, [1], mrc_pdf)
 
     blank_pdf = Image.new("L", (200, 300), color=255)
     blank_jp2 = Image.new("L", (200, 300), color=248)

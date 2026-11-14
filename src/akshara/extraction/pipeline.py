@@ -46,6 +46,7 @@ from akshara.source.pdf_ingest import (
     compute_pdf_sha256,
     crop_normalized_bbox,
     inspect_and_render_page,
+    inspect_page_optical_dpi,
     pdf_page_count,
 )
 from akshara.source.sideways_table import detect_sideways_orientation, orient_sideways_page
@@ -155,6 +156,21 @@ def run_extraction_pipeline(
         except OSError:
             pass
         lock_fh.close()
+
+
+def _refuse_jbig2_masked_pages(doc: Any, target_pages: list[int], pdf_path: Path) -> None:
+    """Stop before any render or model call when the visible glyphs come from a JBIG2 mask (DECISIONS D23).
+
+    Lossy JBIG2 stores one digit's shape for another (Dutt p. 314: print 15,043, mask 15,048), so no reader
+    can recover the print from such a page. `akshara fetch-archive` builds a `.originals.pdf` from the camera JP2s.
+    """
+    masked = [p for p in target_pages if inspect_page_optical_dpi(doc[p - 1])["uses_jbig2"]]
+    if masked:
+        raise ValueError(
+            f"{pdf_path.name}: {len(masked)} of {len(target_pages)} page(s) draw their text from a JBIG2 mask "
+            f"(first: {masked[:8]}), which can swap digits. Build clean originals with `akshara fetch-archive` "
+            "and point book.toml at them."
+        )
 
 
 def _run_extraction_pipeline_locked(
@@ -277,6 +293,7 @@ def _run_extraction_pipeline_locked(
     import pymupdf as fitz
 
     with fitz.open(pdf_path) as open_doc:
+        _refuse_jbig2_masked_pages(open_doc, target_pages, pdf_path)
         for pnum in target_pages:
             png_path = renders_dir / f"page_{pnum:04d}.png"
             wit_path = witness_dir / f"page_{pnum:04d}.txt"

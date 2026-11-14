@@ -56,7 +56,7 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
     page_h_pt = max(1.0, float(rect.height))
     page_area_pt = page_w_pt * page_h_pt
     try:
-        infos = page.get_image_info() or []
+        infos = page.get_image_info(xrefs=True) or []
     except Exception:
         infos = []
 
@@ -82,6 +82,7 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
                     "coverage": cov,
                     "optical_dpi": opt_dpi,
                     "bpc": int(info.get("bpc") or 8),
+                    "xref": int(info.get("xref") or 0),
                 }
             )
         elif 0.08 <= cov < 0.45 and min(iw, ih) >= 180:
@@ -105,7 +106,7 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
     best = max(high_bpc or spanning, key=lambda s: s["width_px"] * s["height_px"])
     has_1bit_mask = any(s["bpc"] == 1 for s in spanning)
     is_bitonal_1bit = all(s["bpc"] == 1 for s in spanning)
-    uses_jbig2 = any(str(img[8]) == "JBIG2Decode" for img in page.get_images(full=True))
+    uses_jbig2 = _top_layer_uses_jbig2(page, spanning[-1]["xref"])
     low_res_bg = any(s["bpc"] > 1 and s["optical_dpi"] < 190 for s in spanning)
     top_layer_sharp = spanning[-1]["bpc"] > 1 and spanning[-1]["optical_dpi"] >= 240
     is_mrc = len(spanning) >= 2 and (has_1bit_mask or low_res_bg) and not top_layer_sharp
@@ -119,6 +120,24 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
         "uses_jbig2": uses_jbig2,
         "large_illustration_count": large_illustrations,
     }
+
+
+def _top_layer_uses_jbig2(page: Any, xref: int) -> bool:
+    """True when the visible (last-drawn) full-page image, or the soft mask that shapes its glyphs, is JBIG2.
+
+    Internet Archive MRC PDFs keep letter shapes in a 1-bit JBIG2 `/SMask` on an 8-bit JPEG 2000 foreground,
+    and lossy JBIG2 swaps look-alike digits (Dutt p. 314 prints 15,043, the mask draws 15,048; DECISIONS D23).
+    Our `.originals.pdf` files draw the raw camera JP2 over those layers, so only the top layer is checked.
+    """
+    if xref <= 0:
+        return False
+    doc = page.parent
+    if doc.xref_get_key(xref, "Filter")[1] == "/JBIG2Decode":
+        return True
+    kind, smask = doc.xref_get_key(xref, "SMask")
+    if kind != "xref":
+        return False
+    return doc.xref_get_key(int(smask.split()[0]), "Filter")[1] == "/JBIG2Decode"
 
 
 def compute_optimal_render_zoom(

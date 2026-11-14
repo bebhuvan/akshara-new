@@ -12,8 +12,8 @@ active_run_id = "legacy-full-qwen37-primary-v1"
 
 [source]
 archive_id = "cu31924022938264"
-source_pdf = "sources/famines_and_land_assessments_dutt_1900.pdf"
-source_pdf_sha256 = "fc0d694bb220da1fdcf135bd13bfe6faa37307489639bbf8c503ee7a63b32433"
+source_pdf = "sources/famines-and-land-assessments.originals.pdf"
+source_pdf_sha256 = "8c8ab173be136668d36ac634a5a95132c0b751c25a9f36e95d187c12e9c29371"
 
 [taxonomy]
 period_covered = "1793-1900"

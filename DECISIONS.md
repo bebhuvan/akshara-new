@@ -553,3 +553,29 @@ table-total validator, which leaves mismatches as review items for a person with
 
 **Rejected:** keeping it with a stricter acceptance rule. Any acceptance rule based on totals agreeing has
 the same flaw, and there is no evidence the stage helps.
+
+## D23 — Never read digits from a JBIG2-masked page; Dutt repointed to its originals (2026-11-14)
+
+**Found (checking Gemini's 2026-11-14 audit, `reviews/2026-11-14-gemini-swarm-audit-and-roadmap.md`):** Internet
+Archive PDFs draw each page's letters through a 1-bit JBIG2 soft mask over a JPEG 2000 foreground. Lossy JBIG2
+stores one glyph's shape for another. Compared with the raw camera JP2s, the Dutt PDF draws 15,048 where the
+book prints 15,043 (p. 314), and on p. 316 turns 3 and 6 into 8 and one 3 into 9 (22,300, 125,360, 1,533,
+†686,314, ‡3,449, 6,910, 7,130, 1,766, 998,053 all drawn wrong). D16's note ("two 8-bit JPEG 2000 layers, not
+JBIG2") and the 2026-11-13 lab note ("originals ... identical") were wrong: the mask was missed because
+`pdf_ingest.py` checked only the main image's filter, so `uses_jbig2` was false on every PDF.
+
+Our `.originals.pdf` files are safe: `archive_originals.py` draws the camera JP2 on top of the old layers, and
+the render reads the print (†686,314).
+
+**Decided:**
+- `pdf_ingest.py` checks the visible top image and its soft mask; extraction now refuses any target page whose
+  text comes from a JBIG2 mask and says to run `akshara fetch-archive`. Test added.
+- Dutt `book.toml` points to `sources/famines-and-land-assessments.originals.pdf`. Its library edition is not
+  re-read now (owner's choice: new books first, old books re-read later beside them).
+- Affected evidence: 23 of 54 exam pages (every `donor-*` page) and 12 of 20 table-check pages (Dutt, Naoroji)
+  were read from masked images, and their keys were likely typed from them. They are rebuilt from camera JP2s
+  before any further model comparison. Until then the table routing in D17 and the Mughal routing in D20 stand
+  but are unconfirmed; they are re-decided on clean pages, by ink only.
+
+**Rejected:** a per-book switch to allow masked sources. Archive.org keeps the JP2s for its scans, so there is
+no case yet that needs it.
