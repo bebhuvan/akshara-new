@@ -258,7 +258,6 @@ def test_batch_primary_veto_triggers_rescue_and_batch_arbiter_runs_at_four_pairs
         page_records=page_records,
         blocks_by_page=blocks_by_page,
         secondary_fallback=rescue_provider,
-        recitation_fallback=rescue_provider,
         run_root=tmp_path,
     )
     assert page_records[1]["status"] == "extracted"

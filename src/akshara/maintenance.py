@@ -572,10 +572,6 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
                     str(ext.get("secondary_fallback_model") or "gemini-3.6-flash"),
                 ),
                 (
-                    str(ext.get("recitation_fallback_provider") or "qwen_cloud"),
-                    str(ext.get("recitation_fallback_model") or "qwen3.7-flash"),
-                ),
-                (
                     str(ext.get("complex_rescue_provider") or "gemini"),
                     str(ext.get("complex_rescue_model") or "gemini-4-argon"),
                 ),

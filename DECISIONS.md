@@ -579,3 +579,14 @@ the render reads the print (†686,314).
 
 **Rejected:** a per-book switch to allow masked sources. Archive.org keeps the JP2s for its scans, so there is
 no case yet that needs it.
+
+## D24 — Only Gemini readers supply text; a page that runs out of tokens is re-read once (2026-11-14)
+
+**Decided:** the pipeline no longer builds the `qwen3.7-flash` "disjoint rescue" reader. D9 disqualified
+Qwen and DeepSeek as text sources, yet both collections still named Qwen as the last fallback, and its
+diacritic-loss guard is skipped on pages with few accents (most English pages). A page that no Gemini reader
+can read now fails closed with the visible "page unavailable" banner. A page that stops at the 16,384-token
+output cap is re-read once by the same reader with 32,768 tokens before the cheaper `gemini-3.6-flash`
+fallback sees it. No shipped page came from Qwen in native runs; two came from 3.6-flash after a mojibake veto.
+
+**Rejected:** keeping Qwen behind a stricter guard (D9 already measured 18–74% diacritic corruption).

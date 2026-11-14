@@ -74,3 +74,59 @@ def test_fallbacks_off_means_no_fallback_provider_is_built(tmp_path: Path, monke
     run_dir = repo.run_dir("spend", "nofallback", kind="experiment")
     pipeline.run_extraction_pipeline(cfg, pdf, run_dir, max_workers=1, cost_ceiling_usd=1.0, paths=repo)
     assert "gemini-3.6-flash" not in built and "qwen3.7-flash" not in built
+
+
+def test_only_gemini_readers_are_built_as_fallbacks(tmp_path: Path, monkeypatch):
+    # D9: Qwen and DeepSeek may not supply text, so no non-Gemini rescue reader is ever built.
+    repo, cfg, pdf = _repo_with_text_page(tmp_path, {})
+    built: list[str] = []
+
+    def record(name: str, model: str):
+        built.append(f"{name}/{model}")
+        prov = MockProvider(model=model, responder=lambda _: {"blocks": []})
+        prov.name = "fake-gemini"  # not "mock", so the run is allowed to build fallbacks
+        return prov
+
+    monkeypatch.setattr(pipeline, "build_provider", record)
+    run_dir = repo.run_dir("spend", "geminionly", kind="experiment")
+    pipeline.run_extraction_pipeline(cfg, pdf, run_dir, max_workers=1, cost_ceiling_usd=1.0, paths=repo)
+    assert "gemini/gemini-3.6-flash" in built
+    assert all(entry.startswith("gemini/") for entry in built), built
+
+
+def test_max_tokens_page_is_reread_by_the_same_reader_before_any_fallback(tmp_path: Path):
+    from akshara.providers.base import ProviderError, ProviderErrorKind
+
+    repo, cfg, pdf = _repo_with_text_page(tmp_path, {})
+    line = "The Rájput chiefs of Rájputána paid tribute every year to the court."
+    page = {
+        "printed_folio": "1",
+        "warning_codes": [],
+        "blocks": [{"type": "body", "bbox": [80, 80, 900, 900], "text": "\n".join([line] * 30)}],
+    }
+    caps: list[int] = []
+
+    def primary(req):
+        caps.append(int(req.settings.get("max_output_tokens") or 0))
+        if caps[-1] <= 16384:
+            return ProviderError(ProviderErrorKind.MAX_TOKENS, "output cut at the token cap")
+        return page
+
+    rescued: list[str] = []
+    reader = MockProvider(model="gemini-3.8-flash", responder=primary)
+    reader.name = "fake-gemini"
+    fallback = MockProvider(model="gemini-3.6-flash", responder=lambda req: rescued.append("used") or page)
+    run_dir = repo.run_dir("spend", "maxtokens", kind="experiment")
+    envelope = pipeline.run_extraction_pipeline(
+        cfg,
+        pdf,
+        run_dir,
+        max_workers=1,
+        cost_ceiling_usd=1.0,
+        paths=repo,
+        primary_provider_override=reader,
+        rescue_provider_override=fallback,
+    )
+    assert caps == [16384, 32768]
+    assert rescued == []
+    assert envelope["pages"][0]["status"] == "extracted"

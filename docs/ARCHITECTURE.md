@@ -13,7 +13,7 @@ flowchart TD
     subgraph P2["Plane 2: Gemini-Optimized Extraction Pipeline"]
         PRE["Deterministic Preflight\n(Blank/Tissue-Guard, Skew, Sideways Rules, BookMap via Files API)"]
         EXT["Primary Extraction (Gemini 3.8 Flash / 3.5 Flash-Lite)\nExplicit Context Cache + Batch API (50% Off)\nLean Observation Wire + [L01] Anti-Recitation"]
-        RES["Targeted Rescue & Table Totals Strip Witness\n(Gemini 3.6 Flash, Gemini 4 Argon Table Adjudicator,\nBlind 450-DPI Totals Strip, Qwen 3.7 Flash Escape Hatch)"]
+        RES["Targeted Rescue & Table Totals Strip Witness\n(Gemini 3.6 Flash, Gemini 4 Argon Table Adjudicator,\nBlind 450-DPI Totals Strip)"]
         ARB["Selective 2-Page Continuation & Apparatus Arbiter\n(Split Footnotes, Multi-Page Tables, Margin Sidenotes)"]
     end
 
@@ -86,7 +86,7 @@ VLMs are phenomenal visual observers and terrible character-offset accountants. 
 3. **Model, Anti-Recitation & Parameter Discipline**:
    - Never sets `temperature=0.0` on Gemini 3.x / 4.x models.
    - Enforces `_THINKING_LEVEL_FLOORS` (`low` floor on `gemini-3.7*` and `gemini-3.8*` so `minimal` never triggers HTTP 400).
-   - Eliminates public-domain `RECITATION` halts via a **4-layer defense**: (1) proactive `[L01]` physical scanline prefixing on multi-line prose/footnotes (deterministically stripped in `normalize_wire_page`), (2) fast same-key `gemini-3.6-flash` (`thinking_level=minimal`) retry, (3) clean inter-line 2-band horizontal splitting, and (4) disjoint non-Gemini fallback (`qwen3.7-flash` via `DASHSCOPE_API_KEY`, guarded against primary-VLM diacritic loss).
+   - Eliminates public-domain `RECITATION` halts via a **3-layer defense**: (1) proactive `[L01]` physical scanline prefixing on multi-line prose/footnotes (deterministically stripped in `normalize_wire_page`), (2) fast same-key `gemini-3.6-flash` (`thinking_level=minimal`) retry, and (3) clean inter-line 2-band horizontal splitting. A page none of these can read fails closed with a visible banner; non-Gemini readers may not supply text (D9).
    - Uses `MEDIA_RESOLUTION_ULTRA_HIGH` (`2,240` image tokens per page) on `indian-economic-history` statistical ledgers (`MEDIA_RESOLUTION_HIGH` on clean prose), `MEDIA_RESOLUTION_MEDIUM` (`560` tokens/page) on whole-PDF `book_map` passes, and 450-DPI isolated crops + closed-loop surgical `gemini-4-argon` (`$2.00/$10.00` intro, `$0.10` cached) re-inspection on flagged table pages.
 4. **Crash-Durable O(1) Spend (`CostLedger`) & Multi-Process Locking**: `CostLedger` appends each transaction in O(1) time to `cost_ledger.jsonl` (recovering exact spend even after an abrupt kill) and writes periodic `cost_ledger.json` snapshots. Exclusive `fcntl.flock` locks guard active runs (`run.lock`, respected by `akshara gc`), `sources/archive_cache/<ia_id>/.lock` downloads, collection shelf builds (`.portal.lock`), and `CATALOG_STATUS.md` updates — while keeping `renders/page_NNNN.png` immutable (`page_NNNN.oriented.png` for sideways transpositions) so `--resume` never invalidates `source_page_sha256`.
 

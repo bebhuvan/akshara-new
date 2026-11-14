@@ -195,8 +195,6 @@ def _run_extraction_pipeline_locked(
     primary_model = str(settings.get("primary_model") or "gemini-3.8-flash")
     sec_prov_name = str(settings.get("secondary_fallback_provider") or "gemini")
     sec_model = str(settings.get("secondary_fallback_model") or "gemini-3.6-flash")
-    recit_prov_name = str(settings.get("recitation_fallback_provider") or "qwen_cloud")
-    recit_model = str(settings.get("recitation_fallback_model") or "qwen3.7-flash")
     complex_prov_name = str(settings.get("complex_rescue_provider") or "gemini")
     complex_model = str(settings.get("complex_rescue_model") or "gemini-4-argon")
     render_dpi = int(settings.get("render_dpi") or 300)
@@ -207,7 +205,6 @@ def _run_extraction_pipeline_locked(
             [
                 (primary_prov_name, primary_model),
                 (sec_prov_name, sec_model),
-                (recit_prov_name, recit_model),
                 (complex_prov_name, complex_model),
             ],
             root=str(repo.root),
@@ -219,13 +216,13 @@ def _run_extraction_pipeline_locked(
     fallbacks_allowed = (
         bool(settings.get("allow_fallback_models", True)) and getattr(primary_provider, "name", "") != "mock"
     )
+    # Only Gemini readers may supply text (D9); a page no Gemini reader can read fails closed.
     if rescue_provider_override is not None:
-        secondary_fallback = recitation_fallback = rescue_provider_override
+        secondary_fallback = rescue_provider_override
     elif fallbacks_allowed:
         secondary_fallback = build_provider(sec_prov_name, sec_model)
-        recitation_fallback = build_provider(recit_prov_name, recit_model)
     else:
-        secondary_fallback = recitation_fallback = None
+        secondary_fallback = None
     default_res = (
         0.008
         if getattr(primary_provider, "name", "") == "mock"
@@ -462,7 +459,6 @@ def _run_extraction_pipeline_locked(
                 page_records=page_records,
                 blocks_by_page=blocks_by_page,
                 secondary_fallback=secondary_fallback,
-                recitation_fallback=recitation_fallback,
                 run_root=run_root,
                 logger=logger,
             )
@@ -471,7 +467,6 @@ def _run_extraction_pipeline_locked(
             _run_concurrent_live_primary(
                 primary_provider=primary_provider,
                 secondary_fallback=secondary_fallback,
-                recitation_fallback=recitation_fallback,
                 candidates=extract_candidates,
                 renders_dir=renders_dir,
                 rotated_pages=rotated_pages,
@@ -503,7 +498,6 @@ def _run_extraction_pipeline_locked(
             _run_concurrent_live_primary(
                 primary_provider=primary_provider,
                 secondary_fallback=secondary_fallback,
-                recitation_fallback=recitation_fallback,
                 candidates=table_retry,
                 renders_dir=renders_dir,
                 rotated_pages=rotated_pages,
@@ -856,7 +850,6 @@ def _run_concurrent_live_primary(
     *,
     primary_provider: Any,
     secondary_fallback: Any,
-    recitation_fallback: Any,
     candidates: list[int],
     renders_dir: Path,
     rotated_pages: set[int] | None = None,
@@ -949,7 +942,6 @@ def _run_concurrent_live_primary(
             total_pdf_pages=total_pdf_pages,
             primary_provider=primary_provider,
             secondary_fallback=secondary_fallback,
-            recitation_fallback=recitation_fallback,
             system_prompt=system_prompt,
             raw_dir=raw_dir,
             ledger=ledger,
@@ -1013,7 +1005,6 @@ def _run_gemini_batch_primary(
     blocks_by_page: dict[int, list[dict[str, Any]]],
     secondary_fallback: Any,
     page_hint: Callable[[int], str] | None = None,
-    recitation_fallback: Any,
     run_root: Path,
     logger: RunLogger | None = None,
 ) -> None:
@@ -1185,7 +1176,6 @@ def _run_gemini_batch_primary(
                 total_pdf_pages=total_pdf_pages,
                 primary_provider=primary_provider,
                 secondary_fallback=secondary_fallback,
-                recitation_fallback=recitation_fallback,
                 system_prompt=system_prompt,
                 raw_dir=raw_dir,
                 ledger=ledger,
@@ -1366,7 +1356,6 @@ def _rescue_failed_page(
     total_pdf_pages: int,
     primary_provider: Any,
     secondary_fallback: Any = None,
-    recitation_fallback: Any,
     system_prompt: str,
     raw_dir: Path,
     ledger: CostLedger,
@@ -1403,6 +1392,46 @@ def _rescue_failed_page(
                 atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": retry_res.data, "provenance": prov})
                 p_rec, p_blocks = normalize_wire_page(
                     retry_res.data,
+                    page_number=pnum,
+                    page_count=total_pdf_pages,
+                    source_page_sha256=pf.source_page_sha256,
+                    provenance=prov,
+                )
+                return pnum, p_rec, p_blocks
+        else:
+            ledger.release_without_spend(reserved)
+
+    # Step A1b: A page that ran out of output tokens is re-read once by the same reader with twice the room,
+    # before any lower model sees it (dense tables and long footnote pages hit the 16,384 cap).
+    if err.kind == ProviderErrorKind.MAX_TOKENS:
+        reserved = ledger.acquire_slot()
+        long_req = ProviderRequest(
+            prompt=load_prompt("page_extract"),
+            schema_name="page_extract_wire",
+            image_paths=[str(png_path)],
+            dynamic_suffix=f"Physical PDF leaf {pnum} of {total_pdf_pages}.",
+            settings={
+                "system_instruction": system_prompt,
+                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                "thinking_level": "low",
+                "max_output_tokens": 32768,
+            },
+        )
+        long_res = primary_provider.generate(long_req)
+        if isinstance(long_res, ProviderSuccess):
+            prov = long_res.provenance
+            ledger.release_and_record(
+                reserved,
+                stage="max_tokens_retry",
+                provider=prov.get("provider", primary_provider.name),
+                model=prov.get("model", primary_provider.model),
+                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                page_number=pnum,
+            )
+            if _veto_corrupted_wire_page(long_res.data, pf) is None:
+                atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": long_res.data, "provenance": prov})
+                p_rec, p_blocks = normalize_wire_page(
+                    long_res.data,
                     page_number=pnum,
                     page_count=total_pdf_pages,
                     source_page_sha256=pf.source_page_sha256,
@@ -1474,44 +1503,6 @@ def _rescue_failed_page(
             )
             if band_hit is not None:
                 return band_hit
-
-    if recitation_fallback is None:
-        return pnum, make_fail_closed_page_record(pnum, pf.source_page_sha256, f"{err.kind.value}: {err.message}"), []
-
-    # Step B: Disjoint witness fallback (e.g. Qwen 3.7 Flash)
-    reserved = ledger.acquire_slot()
-    fb_req = ProviderRequest(
-        prompt=load_prompt("page_extract"),
-        schema_name="page_extract_wire",
-        image_paths=[str(png_path)],
-        dynamic_suffix=f"Physical PDF leaf {pnum} of {total_pdf_pages}.",
-        settings={"system_instruction": system_prompt, "max_output_tokens": 16384},
-    )
-    fb_res = recitation_fallback.generate(fb_req)
-    if isinstance(fb_res, ProviderSuccess):
-        prov = fb_res.provenance
-        ledger.release_and_record(
-            reserved,
-            stage="disjoint_rescue",
-            provider=prov.get("provider", recitation_fallback.name),
-            model=prov.get("model", recitation_fallback.model),
-            cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-            page_number=pnum,
-        )
-        if _veto_corrupted_wire_page(fb_res.data, pf) is None and not should_veto_rescue_diacritic_loss(
-            baseline_text, _wire_plain_text(fb_res.data)
-        ):
-            atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": fb_res.data, "provenance": prov})
-            p_rec, p_blocks = normalize_wire_page(
-                fb_res.data,
-                page_number=pnum,
-                page_count=total_pdf_pages,
-                source_page_sha256=pf.source_page_sha256,
-                provenance=prov,
-            )
-            return pnum, p_rec, p_blocks
-    else:
-        ledger.release_without_spend(reserved)
 
     return pnum, make_fail_closed_page_record(pnum, pf.source_page_sha256, f"{err.kind.value}: {err.message}"), []
 
