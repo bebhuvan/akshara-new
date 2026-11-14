@@ -8,6 +8,13 @@
 
 ---
 
+## 2026-11-14 — Smith *Early History of India* (1924) canary: Flash beats Hydrogen on this book (`$0.64`, approved)
+- **Runs**: `workspace/experiments/early-history-of-india-1924/canary-{hydrogen,flash}`, same 10 content pages.
+- **Result**: accent disagreements checked on the scan, Flash right 20, Hydrogen right 10. Hydrogen added marks the
+  book's simplified transliteration omits and fixed a misprint (`Rāmesvarum`); Flash dropped a few printed marks.
+- **Lesson**: D28's "Hydrogen for transliteration" is a default, not a law. Simplified-IAST books need a two-reader
+  canary; the book overrides `primary_model` to Flash (dossier has the details).
+
 ## 2026-11-14 — Claude bake-off on the exam (`$11.49`, approved by Bhuvanesh)
 - **Question**: do Claude models read the 54 hard pages better than Gemini (D26 reader, effort low, primary read only)?
 - **Runs**: `exam-claude-haiku55` $0.15, `exam-claude-sonnet55` $2.68, `exam-claude-opus55` (native strips) $5.30,

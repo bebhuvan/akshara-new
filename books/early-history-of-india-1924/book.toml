@@ -1,0 +1,27 @@
+[book]
+book_id = "early-history-of-india-1924"
+title = "The Early History of India"
+subtitle = "From 600 B.C. to the Muhammadan Conquest, Including the Invasion of Alexander the Great. Fourth edition, revised by S. M. Edwardes"
+authors = ["Vincent A. Smith"]
+publication_year = 1924
+imprint = "Oxford: Clarendon Press"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "earlyhistoryofin0000smit_e6k6"
+source_pdf = "sources/early-history-of-india-1924.originals.pdf"
+source_pdf_sha256 = "37e979023c14fc203aecd341707c1538f6ef6111d4d634591b2ca01bfadac12c"
+
+[taxonomy]
+period_covered = "600 BCE-1200 CE"
+regions = ["North India", "Deccan", "South India"]
+subjects = ["ancient_history", "dynasties", "alexander", "maurya", "gupta"]
+
+[extraction]
+# Reader (DECISIONS.md D15, D28; canary 2026-11-14): profile `transliteration` for its marks and apparatus, but read by
+# Flash. On 10 test pages, accent disagreements checked on the scan: Flash right 20, Hydrogen right 10; Hydrogen added
+# marks Smith's simplified system omits (Saṅghadāman, Vishṇugōpa, Śāti) and "fixed" the misprint Rāmesvarum.
+reader_profile = "transliteration"
+primary_model = "gemini-3.8-flash"
