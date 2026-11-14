@@ -871,22 +871,34 @@ def test_sharded_batch_upload_cream_preflight_and_sideways_figure_upright(tmp_pa
         mdraw.line([(x, 40), (x, 660)], fill=20, width=3)
     assert _detect_sideways_hint(landscape_map.convert("RGB"), "") is False
 
-    # 3. Oversized (>1.8 MB) noisy RGB PNG transcodes to compact 4:4:4 JPEG; small PNG stays lossless PNG
+    # 3. Oversized (>1.8 MB) PNG renders go up as lossless WebP (pixel-identical); small PNGs stay as they are
     small_png = tmp_path / "small.png"
     Image.new("RGB", (120, 120), "white").save(small_png)
     mime_s, bytes_s = GeminiProvider._encode_batch_inline_image(small_png, "image/png")
     assert mime_s == "image/png"
     assert bytes_s == small_png.read_bytes()
 
-    big_png = tmp_path / "big.png"
+    import io as _io
     import os
+    import random
 
-    noisy = Image.frombytes("RGB", (900, 900), os.urandom(900 * 900 * 3))
-    noisy.save(big_png, compress_level=1)
+    rng = random.Random(7)
+    paper = Image.new("L", (1800, 2600), 236)
+    pdraw = ImageDraw.Draw(paper)
+    for y in range(80, 2500, 34):
+        for x in range(90, 1700, 14):
+            if rng.random() < 0.8:
+                pdraw.rectangle([x, y, x + 8, y + 18], fill=rng.randint(10, 60))
+    grain = Image.frombytes("L", paper.size, os.urandom(paper.width * paper.height))
+    paper = Image.blend(paper, grain, 0.12).convert("RGB")
+    big_png = tmp_path / "big.png"
+    paper.save(big_png, compress_level=1)
     assert big_png.stat().st_size > 1_800_000
     mime_b, bytes_b = GeminiProvider._encode_batch_inline_image(big_png, "image/png")
-    assert mime_b == "image/jpeg"
+    assert mime_b == "image/webp"
     assert len(bytes_b) < big_png.stat().st_size
+    with Image.open(_io.BytesIO(bytes_b)) as back:
+        assert back.convert("RGB").tobytes() == paper.tobytes()
 
     # 4. Multi-shard Gemini Batch submission splits automatically when shard_cap is exceeded
     class _ShardedMockGemini(GeminiProvider):

@@ -590,3 +590,13 @@ output cap is re-read once by the same reader with 32,768 tokens before the chea
 fallback sees it. No shipped page came from Qwen in native runs; two came from 3.6-flash after a mojibake veto.
 
 **Rejected:** keeping Qwen behind a stricter guard (D9 already measured 18–74% diacritic corruption).
+
+## D25 — Batch page images go up lossless (2026-11-14)
+
+**Decided:** under `--batch`, page renders over 1.8 MB were silently re-saved as JPEG quality 92 (64% of renders
+on disk; every page of From Akbar to Aurangzeb), and encoding errors were swallowed. Live runs and every exam
+and lever experiment sent lossless PNG, so experiments did not measure what book runs read. Oversized renders
+now go up as lossless WebP (pixel-identical, about half the PNG size); an encoding error stops the run.
+
+**Not claimed:** that JPEG caused Naoroji's `65*82` misreading (D21). All of those errors were on one JPEG page,
+but 22 other JPEG pages in the same run had 276 raised decimal points read correctly.

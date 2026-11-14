@@ -312,24 +312,24 @@ class GeminiProvider:
         *,
         max_png_bytes: int = 1_800_000,
     ) -> tuple[str, bytes]:
-        """Keep crisp bilevel/grayscale PNGs lossless; transcode oversized (>1.8 MB) continuous-tone
-        paper-grain PNGs to 4:4:4 (`subsampling=0, quality=93`) JPEG so 300+ page JP2 volumes upload
-        8x faster without chroma blur on 1pt diacritics.
+        """Shrink oversized (>1.8 MB) PNG renders for batch upload without losing a pixel.
+
+        Lossless WebP roughly halves a paper-grain scan and decodes to the identical image. It replaced a
+        JPEG q92 transcode (D25): live runs and the exam sent lossless PNGs while batch book runs did not.
+        Image tokens depend on media resolution, not bytes, so the cost is unchanged.
         """
         raw_bytes = img_path.read_bytes()
         if declared_mime != "image/png" or len(raw_bytes) <= max_png_bytes:
             return declared_mime, raw_bytes
-        try:
-            from PIL import Image
+        from PIL import Image
 
-            buf = io.BytesIO()
-            with Image.open(io.BytesIO(raw_bytes)) as img:
-                img.convert("RGB").save(buf, format="JPEG", quality=92, subsampling=0)
-            jpeg_bytes = buf.getvalue()
-            if len(jpeg_bytes) < len(raw_bytes):
-                return "image/jpeg", jpeg_bytes
-        except Exception:
-            pass
+        buf = io.BytesIO()
+        with Image.open(io.BytesIO(raw_bytes)) as img:
+            mode = img.mode if img.mode in ("L", "RGB", "RGBA") else "RGB"
+            img.convert(mode).save(buf, format="WEBP", lossless=True, method=4)
+        webp_bytes = buf.getvalue()
+        if len(webp_bytes) < len(raw_bytes):
+            return "image/webp", webp_bytes
         return declared_mime, raw_bytes
 
     def build_batch_jsonl_line(self, item: BatchItemRequest) -> dict[str, Any]:
