@@ -1,0 +1,210 @@
+{
+  "wire": {
+    "printed_folio": "71",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          370,
+          95,
+          625,
+          118
+        ],
+        "text": "<sc>THE PĀLAS OF BENGAL.</sc>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          888,
+          95,
+          912,
+          118
+        ],
+        "text": "71"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          140,
+          180,
+          265,
+          215
+        ],
+        "text": "Invasion of"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          125,
+          260,
+          260,
+          290
+        ],
+        "text": "Rājendra Cola I."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          100,
+          350,
+          260,
+          385
+        ],
+        "text": "Conquest of Odra and Kosala."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          125,
+          412,
+          260,
+          440
+        ],
+        "text": "Daṇḍabukti and Southern Rāḍhā."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          190,
+          545,
+          260,
+          575
+        ],
+        "text": "Uddandapura,"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          140,
+          920,
+          600
+        ],
+        "text": "[L01] and Karṇadeva and the invasion of the Cola king Rājendra Cola I. The invasion of\n[L02] the Cola king took place before the 13th year of that prince, i.e. before 1025 A.D. Rājendra Cola earned the viruda of \"Gaṅgegoṇḍā\" or \"Gangā-vijayī\" by pushing as far North as the Ganges during this\n[L03] raid. The Tirumalai Rock inscription of the great conqueror records the Northern Campaign in detail. It is said that\n[L04] the king seized the \"Oḍḍa-viṣaya\" which was difficult to approach. This is clearly\n[L05] the Odra Viṣaya of the copper-plate inscriptions of Orissa. Then he entered \"Koṣalainādu,\" i.e. the Kosala of the inscriptions of the Soma-vaṁśī kings of Orissa.<sup>1</sup> Next in\n[L06] order comes the subjugation of Daṇḍabhukti. The province has been identified by Mahāmahopādhvāya Hara Prasāda Śastrī with the modern province of Bihar, because the\n[L07] ancient name of the town of Bihar was called Otantapuri by the Tibetans and Adwand Bihār by the Muhammadans. But this identification is scarcely tenable.\n[L08] The place is mentioned in the <i>Rāmacarita</i> of Sandhyā-karanandi where a person named Jayasiṁha is said to have been its ruler and is said to have aided Rāmapāla in his wars in Northern Bengal. This man is said to have defeated Karṇa-Keśarī, the king of Orissa.<sup>2</sup>\n[L09] Most probably Daṇḍabhukti was the march-land between Orissa and Bengal, corresponding to the modern British districts of Midnapur and Balasore, and the man had defeated the king of Orissa in one of his expeditions against Bengal. It is more probable for a king of the march-lands to come into conflict with the king of Orissa than for the ruler of Magadha. Moreover the order in which the names of the countries are mentioned prevents us from supposing that Bihar is the country mentioned as we shall see later on. From Daṇḍabhukti the king passed on to Bengal, attacking and occupying the province of \"Takkaṇa-Lāḍam.\" This name has been taken to be the equivalent of \"Dakṣiṇa Lāṭa\" by the late Dr. Kielhorn, which is the ancient name of Southern Gujarat.<sup>3</sup> But Messrs. Hultzsch and Venkayya take it to mean \"Dakṣiṇa Virāṭa\" or Southern Berar.<sup>4</sup> Mr. Venkayya is a great authority on Tamil, and he supposes that \"the Tamil term <i>Iladа</i>\" does not correspond to Sanskrit <i>Lāṭa</i> (Gujarat) but to <i>Virāṭa</i> (Berar)\". But nowhere did it strike the learned scholars that the order in which the countries are mentioned, prevents us from supposing that either Berar or Gujarat is mentioned. In fact the country mentioned is Southern Rāḍhā. Mr. Venkayya will find, on re-considering the question, that <i>Dakṣiṇa-Rāḍhā</i> is a better equivalent for Tamil <i>Takkana-Lāḍam</i> than <i>Dakṣiṇa-Virāṭa</i>. Immediately after \"Takkana-Lāḍam\" we have the mention of <i>Vaṅgāla-deśa</i>, which all authorities agree as being equal to Vaṅga or Eastern Bengal. No sane man would turn from Orissa to conquer Southern Gujarat or Berar and then return to the East to conquer East Bengal,",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          140,
+          1000,
+          700,
+          1000
+        ],
+        "text": "<sup>1</sup> Epi Ind., Vol. III, p. 323",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          580,
+          1000,
+          870,
+          1000
+        ],
+        "text": "<sup>2</sup> Mem. A.S.B., Vol. III, p. 36.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          140,
+          1000,
+          870,
+          1000
+        ],
+        "text": "<sup>3</sup> Epi. Ind., Vol. App. p. 120, No. 733, Vol. VIII, App. II, p. 22, No. 11.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          140,
+          1000,
+          700,
+          1000
+        ],
+        "text": "<sup>4</sup> Ann. Rep. on Epigraphy, Madras, 1906-07, p. 87f.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2313,
+          3296
+        ],
+        "sent": [
+          [
+            1611,
+            2296
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2313,
+            1184
+          ],
+          [
+            0,
+            1056,
+            2313,
+            2240
+          ],
+          [
+            0,
+            2112,
+            2313,
+            3296
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29144,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2068,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00274123,
+    "latency_ms": 9270,
+    "timestamp": "2026-11-14T07:03:40.102331+00:00",
+    "response_hash": "8b543894e7ec890c21ad4a467216e1971670a3577276c22a40a1c11e2a0c741e",
+    "bbox_values_clamped": 8,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0018"
+  }
+}

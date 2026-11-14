@@ -1,0 +1,401 @@
+{
+  "wire": {
+    "printed_folio": "481",
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "sideways_table",
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          320,
+          150,
+          630,
+          185
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          815,
+          150,
+          880,
+          190
+        ],
+        "text": "481"
+      },
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          70,
+          380,
+          115,
+          640
+        ],
+        "text": "INDIANS."
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          70,
+          140,
+          780,
+          880
+        ],
+        "text": "Table of votes by presidency or province and by class of witness, For and Against. Rotated on the leaf; read bottom-to-top."
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          70,
+          140,
+          780,
+          880
+        ],
+        "text": "PRESIDENCY OR PROVINCE | Covenanted Civil Service (For/Ag) | Special Officers | Statutory Civil Service | Uncov. Service Judicial and Executive | Educational Department | Uncov. Service Unclassified | General Public Barristers, Vakils | Zemindars | Merchants | General Public Unclassified | English Newspapers | Vernacular Newspapers | Associations and Societies | Members of Council and High Court Judges | Totals",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Presidency or Province",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1. Covenanted Civil Service",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1a. Special Officers",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2. Statutory Civil Service",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3a. Uncov. Service Judicial and Executive",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3b. Educational Department",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3c. Uncov. Service Unclassified",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4a. General Public Barristers, Vakils, etc.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4b. Zemindars",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4c. Merchants",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4d. General Public Unclassified",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5. English Newspapers",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6. Vernacular Newspapers",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7. Associations and Societies",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8. Members of Council and High Court Judges",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Totals",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          70,
+          140,
+          780,
+          880
+        ],
+        "text": "1. Bengal | 4/0 | 0/0 | 3/0 | 22/5 | 9/0 | 1/1 | 39/1 | 20/1 | 2/0 | 8/1 | 4/0 | 10/0 | 6/0 | 1/0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1. Bengal",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4/0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0/0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3/0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "22/5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9/0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1/1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "39/1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20/1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2/0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8/1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4/0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10/0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6/0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1/0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          70,
+          140,
+          780,
+          880
+        ],
+        "text": "Totals | 6/1 | 0/0 | 11/5 | 63/23 | 19/4 | 6/6 | 67/3 | 31/4 | 3/1 | 33/12 | 10/0 | 22/2 | 34/11 | 7/1",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "Totals",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6/1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0/0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11/5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "63/23",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "19/4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6/6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "67/3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "31/4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3/1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "33/12",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10/0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "22/2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "34/11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7/1",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          600,
+          160,
+          900,
+          640
+        ],
+        "text": "Total · · 139 · · 385 | 524; Against · · 90; · · 73; | 163; European Witnesses: For · · 49; · · 312; | 361; Indian ,, ,,",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          790,
+          950,
+          870,
+          985
+        ],
+        "text": "II 3"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1903,
+          3048
+        ],
+        "sent": [
+          [
+            1512,
+            2422
+          ],
+          [
+            1903,
+            1588
+          ],
+          [
+            1903,
+            1588
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1903,
+            1588
+          ],
+          [
+            0,
+            1460,
+            1903,
+            3048
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 26096,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2021,
+    "thoughts_tokens": 6400,
+    "cost_estimate_usd": 0.00561293,
+    "latency_ms": 35451,
+    "timestamp": "2026-11-14T07:09:53.790141+00:00",
+    "response_hash": "0ac0b480bcda43ab350c5b103b609c7e809840a3a9857adebaaa762f8275da5f",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0049"
+  }
+}

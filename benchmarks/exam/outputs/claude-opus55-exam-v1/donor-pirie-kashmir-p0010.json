@@ -1,0 +1,88 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [
+      "clipped_margin"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          85,
+          125,
+          890,
+          920
+        ],
+        "text": "Colour plate (watercolour) printed sideways: crenellated brick gateway with arch, trees, and a rider on a horse before the ruined walls"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          985,
+          80,
+          1000,
+          280
+        ],
+        "text": "<unclear>GATE OF CHUNGIZ SERAI</unclear>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1831,
+          2794
+        ],
+        "sent": [
+          [
+            1560,
+            2380
+          ],
+          [
+            1831,
+            1461
+          ],
+          [
+            1831,
+            1461
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1831,
+            1461
+          ],
+          [
+            0,
+            1333,
+            1831,
+            2794
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 25402,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 183,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0542986,
+    "latency_ms": 4871,
+    "timestamp": "2026-11-14T07:11:24.364821+00:00",
+    "response_hash": "5771ccf28e708bc4464b64a9ccea7b5bfabec022a43deba7573aa66853190876",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0051"
+  }
+}

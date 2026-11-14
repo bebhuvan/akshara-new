@@ -1,0 +1,166 @@
+{
+  "wire": {
+    "printed_folio": "182",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          528,
+          64,
+          562,
+          76
+        ],
+        "text": "182"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          158,
+          88,
+          925,
+          140
+        ],
+        "text": "[L01] 42. <b>The great river Mais</b> is the modern Mahi, emptying\n[L02] into the head of the gulf, at the city of Cambay. (22° 18′ N., 72°\n[L03] 40′ E.)"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          158,
+          155,
+          925,
+          190
+        ],
+        "text": "[L01] 42. <b>The river Nammadus</b>—Hindu, Narmada—is the mod-\n[L02] ern Narbada or Nerbudda."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          158,
+          204,
+          925,
+          238
+        ],
+        "text": "[L01] 43. <b>Hard to navigate.</b>—The sketch-map on the preceding\n[L02] page, from Réclus, <i>Asia</i>, Vol. III, illustrates the difficulties."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          158,
+          244,
+          925,
+          335
+        ],
+        "text": "[L01] Herone shoal is no doubt the long bar at the eastern side of the\n[L02] gulf, and Cammoni would be at the end of the promontory that lies\n[L03] to the N. W. of the mouth of the Tapti River, the entrance to the\n[L04] prosperous mediæval port of Surat. This is, perhaps, the same as\n[L05] the Camanes of Ptolemy."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          158,
+          346,
+          925,
+          439
+        ],
+        "text": "[L01] 44. <b>Trappaga and Cotymba.</b>—The first word Lassen de-\n[L02] rives (II, 539) from <i>trapâka</i>, a type of fishing boat mentioned by other\n[L03] travellers to this region. The second suggests the modern <i>kotia</i>, a\n[L04] craft from these waters found by Burton in the Somaliland ports (<i>First</i>\n[L05] <i>Footsteps</i>, 408)."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          153,
+          465,
+          924,
+          739
+        ],
+        "text": "Photograph of lateen-sailed fishing-boats entering a harbour"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          358,
+          757,
+          724,
+          772
+        ],
+        "text": "Fishing-boats entering Bombay Harbor"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          158,
+          784,
+          925,
+          900
+        ],
+        "text": "[L01] 44. <b>Anchorages and basins.</b>—The maintenance of this\n[L02] regular service of pilotage, under which incoming vessels were met\n[L03] at least 100 miles from Barygaza, indicates an active and regular com-\n[L04] merce, such as our author describes. The use of “stations” in the\n[L05] river is still necessary here, and in other rivers such as those of Burma,\n[L06] where modern sailing traffic is more active."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2160,
+          3600
+        ],
+        "sent": [
+          [
+            1484,
+            2474
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2160,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2160,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2160,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29162,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 980,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0852786,
+    "latency_ms": 10250,
+    "timestamp": "2026-11-14T07:05:40.982235+00:00",
+    "response_hash": "573b69f94d91f81613bfb092c2fddfe037cb05640cc50f8e28eb4fcefb4cb1b6",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0024"
+  }
+}

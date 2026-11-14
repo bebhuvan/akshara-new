@@ -1,0 +1,227 @@
+{
+  "wire": {
+    "printed_folio": "29",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          455,
+          118,
+          535,
+          160
+        ],
+        "text": "29"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          55,
+          150,
+          905,
+          210
+        ],
+        "text": "[L01] <b>see increase in your happiness</b>”. <b>Immediately these words</b>\n[L02] <b>of the Miyán reminded me of the complaints of the inhabi-</b>\n[L03] <b>tants of Chakleh Kūrá,</b><sup>4</sup> <b>and so involuntarily I wrote this</b>\n[L04] <b>letter to you. May you be happy.</b>",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          360,
+          378,
+          650,
+          420
+        ],
+        "text": "1704. LETTER XXIII.<sup>1</sup>",
+        "heading_level": 1
+      },
+      {
+        "type": "body",
+        "bbox": [
+          55,
+          425,
+          905,
+          625
+        ],
+        "text": "[L01] Exalted son, the artillery and palace superintendent<sup>2</sup>\n[L02] has been appointed (by you) the police officer of Naváh<sup>3</sup> of\n[L03] Ahmedábád.<sup>4</sup> He appoints his vulture-like (<i>i.e.</i> bribe-receiv-\n[L04] ing) relatives and friends to ‘ patelships ’.<sup>5</sup> The complainants\n[L05] against the power of the above-mentioned superintendent\n[L06] do not get admittance into your court. Robbers and vaga-",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          645,
+          905,
+          690
+        ],
+        "text": "[L01] <sup>3</sup>. Aurungzebe seems to have approved of and acted according to the\n[L02] advice given by the Miyan.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          695,
+          905,
+          720
+        ],
+        "text": "<sup>4</sup>. Cf. Let. XIV.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          722,
+          905,
+          800
+        ],
+        "text": "[L01] <sup>1</sup>. This letter is a further evidence of Aurungzebe's sense of justice towards his subjects and his care for their welfare. “On another day of the week he (Aurungzebe) devotes two hours to hear in private the petitions of ten persons, selected from the lower orders, and presented to the king by a good and rich old man. Nor does he fail to attend the justice chamber, called ‘adalat khaneh’, on another day of the week, attended by the two principal cadis, or chief justices. It is evident, therefore, that barbarous as we are apt to consider the sovereigns of Asia, they are not always unmindful of the justice that is due to their subjects”. Bernier.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          800,
+          905,
+          835
+        ],
+        "text": "[L01] “He (Aurungzebe) appears two or three times everyday in his court of audience with a pleasing countenance and mild look, to dispense justice to complainants who come in numbers without any hindrance, and as he listens them with great attention, they make their representations without any fear or hesitation, and obtain redress from his impartiality”. (Mir-At-i-Alam).",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          840,
+          905,
+          860
+        ],
+        "text": "Khafi Khan says that Aurungzebe was a very just king.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          862,
+          905,
+          880
+        ],
+        "text": "<sup>2</sup>. <i>I.e.</i> Aman Allah Beg. Cf. Let. XXXVII.",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          882,
+          905,
+          920
+        ],
+        "text": "[L01] 3. Possibly it might be Navanagar, a town in Kathiawar, annexed to Gujarat by Kūtbūdin, viceroy of Gujarat, and named Islamabad, 1664.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          55,
+          922,
+          905,
+          980
+        ],
+        "text": "[L01] 4. A district and large town in Gujarat. This city stands on the Sabarmati and was founded in 1410 by Ahmed Shah I of Gujarat. It was the capital of the Mohemadan kings of Gujarat. Afterwards it became the seat of the Mogul governors of Gujarat. Now it is a centre of many industries, esp., cotton.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2101,
+          3600
+        ],
+        "sent": [
+          [
+            1471,
+            2520
+          ],
+          [
+            2101,
+            1286
+          ],
+          [
+            2101,
+            1286
+          ],
+          [
+            2101,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2101,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2101,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2101,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 28939,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1725,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00254923,
+    "latency_ms": 8728,
+    "timestamp": "2026-11-14T07:09:28.947127+00:00",
+    "response_hash": "1e9d6daddaf4daa573cd1be280330c744d859326816fbb9999ac496bb9df0870",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0047"
+  }
+}

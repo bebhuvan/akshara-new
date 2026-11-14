@@ -1,4 +1,4 @@
-"""Fail-closed model pricing table supporting standard, cached-input, and Gemini Batch (50% off) rates."""
+"""Fail-closed model pricing table supporting standard, cached-input, cache-write, and Batch (50% off) rates."""
 
 from __future__ import annotations
 
@@ -56,6 +56,7 @@ def estimate_cost_usd(
     thoughts_tokens: int = 0,
     *,
     cached_input_tokens: int = 0,
+    cache_write_input_tokens: int = 0,
     is_batch: bool = False,
     service_tier: str | None = None,
     explicit_cost: float | None = None,
@@ -69,12 +70,17 @@ def estimate_cost_usd(
         raise ValueError(f"Cannot estimate cost for unpriced model {provider}/{model}")
     rates = rates_effective_on(rates, on_date or date.today())
     cached = min(max(int(cached_input_tokens), 0), max(int(input_tokens), 0))
-    uncached = max(int(input_tokens) - cached, 0)
+    # Claude bills the tokens it writes to the prompt cache at a premium (1.25x input for a 5-minute cache).
+    written = min(max(int(cache_write_input_tokens), 0), max(int(input_tokens) - cached, 0))
+    uncached = max(int(input_tokens) - cached - written, 0)
     is_discounted = is_batch or (str(service_tier or "").strip().lower() == "flex")
     batch_mult = float(rates.get("batch_discount_multiplier", 1.0)) if is_discounted else 1.0
     uncached_cost = uncached * float(rates.get("input_per_million", 0.0)) * batch_mult
     cached_cost = (
         cached * float(rates.get("cached_input_per_million", rates.get("input_per_million", 0.0))) * batch_mult
+    )
+    written_cost = (
+        written * float(rates.get("cache_write_per_million", rates.get("input_per_million", 0.0))) * batch_mult
     )
     output_cost = int(output_tokens) * float(rates.get("output_per_million", 0.0)) * batch_mult
     thoughts_cost = (
@@ -82,7 +88,7 @@ def estimate_cost_usd(
         * float(rates.get("thoughts_per_million", rates.get("output_per_million", 0.0)))
         * batch_mult
     )
-    return round((uncached_cost + cached_cost + output_cost + thoughts_cost) / 1_000_000, 8)
+    return round((uncached_cost + cached_cost + written_cost + output_cost + thoughts_cost) / 1_000_000, 8)
 
 
 def conservative_call_reservation_usd(

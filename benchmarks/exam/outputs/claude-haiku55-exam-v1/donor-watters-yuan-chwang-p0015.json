@@ -1,0 +1,211 @@
+{
+  "wire": {
+    "printed_folio": "XI",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          270,
+          120,
+          700,
+          165
+        ],
+        "text": "<sc>YÜAN CHWĀNG OR HIOUEN THSANG.</sc>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          920,
+          120,
+          965,
+          160
+        ],
+        "text": "XI"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          130,
+          250,
+          870,
+          320
+        ],
+        "text": "<sc>YÜAN CHWĀNG or HIOUEN THSANG?</sc>",
+        "heading_level": 1,
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          365,
+          880,
+          420
+        ],
+        "text": "[L01] The name of the celebrated Chinese pilgrim and trans-\n[L02] lator is spelt in English in the following ways (among\n[L03] others) :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          160,
+          425,
+          840,
+          460
+        ],
+        "text": "1. M. Stanislas Julien ....... Hiouen Thsang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          160,
+          462,
+          840,
+          497
+        ],
+        "text": "2. Mr. Mayers<sup>1</sup> ............. Huan Chwang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          160,
+          499,
+          840,
+          534
+        ],
+        "text": "3. Mr. Wylie ............... Yuén Chwàng."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          160,
+          536,
+          840,
+          571
+        ],
+        "text": "4. Mr. Beal ..............:... Hiuen Tsiang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          160,
+          573,
+          840,
+          608
+        ],
+        "text": "5. Prof. Legge<sup>2</sup> ............. Hsüan Chwang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          160,
+          610,
+          840,
+          645
+        ],
+        "text": "6. Prof. Bunyiu Nanjio<sup>3</sup> ...... Hhüen Kwân."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          655,
+          880,
+          705
+        ],
+        "text": "[L01] Sir Thomas Wade has been kind enough to explain\n[L02] this diversity in the following note :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          130,
+          730,
+          880,
+          790
+        ],
+        "text": "[L01] \"The pilgrim's family name was 陳, now pronounced\n[L02] <i>ch'ên</i>, but more anciently <i>ch'in</i>. His 'style' (official or\n[L03] honorary title) appears to have been both written",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          380,
+          860,
+          620,
+          920
+        ],
+        "text": "Two Chinese characters 玄 and 元 with their numerals 1 and 2 printed beside them, with phonetic glosses below."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          925,
+          880,
+          1000
+        ],
+        "text": "[L01] In modern Pekinese these would read in my trans-\n[L02] literation (which is that here adopted by Dr. Legge)—\n[L03] 1 hsüan chuang.\n[L04] 2 yüan chuang.\n[L05] The French still write for these two characters—\n[L06] 1 <i>hiouen thsang</i>,\n[L07] 2 <i>youan thsang</i>,\n[L08] following the orthography of the Romish Missionaries,\n[L09] Premare and others, which was the one adapted to English\n[L10] usage by Dr. Morrison I doubt, <i>pace</i> Dr. Edkins, that\n[L11] we are quite sure of the contemporary pronunciation, and\n[L12] should prefer, therefore, myself, to adhere to the French",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          200,
+          1000,
+          880,
+          1000
+        ],
+        "text": "<sup>1</sup> Readers Manual, p.290. <sup>2</sup> Fa Hien, p.83, etc. <sup>3</sup> Catalogue, p.435.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1456,
+          2340
+        ],
+        "sent": [
+          [
+            1456,
+            2340
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 17806,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1388,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00126734,
+    "latency_ms": 6932,
+    "timestamp": "2026-11-14T07:08:22.975122+00:00",
+    "response_hash": "8b64b2034ca9499b733ed7146db8d39bac86b4ea75f207473779f2e0cafa0130",
+    "bbox_values_clamped": 3,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0048"
+  }
+}

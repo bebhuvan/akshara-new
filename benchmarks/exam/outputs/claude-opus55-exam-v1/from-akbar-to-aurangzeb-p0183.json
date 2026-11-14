@@ -1,0 +1,180 @@
+{
+  "wire": {
+    "printed_folio": "161",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          85,
+          57,
+          830,
+          75
+        ],
+        "text": "v THE COURSE OF INDIAN MARKETS"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          790,
+          57,
+          830,
+          75
+        ],
+        "text": "161"
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          170,
+          95,
+          750,
+          110
+        ],
+        "text": "<sc>Prices of Sarkhej Indigo at Ahmadabad</sc>, 1609-63"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          85,
+          115,
+          832,
+          180
+        ],
+        "text": "[L01] <sc>Note.</sc>—The price is given in rupees (and decimals) for a Gujarat maund of 33 lb.\n[L02] In 1635–36 this maund was raised, and from 1636 the quotations given in the\n[L03] authorities have been reduced by 10 per cent (the new maund standing to the\n[L04] old as 20 to 18), so as to facilitate comparison for the period.\n[L05] In the references, L.R. stands for <i>Letters Received</i>, E.F. for <i>English Factories</i>,\n[L06] D.R. for <i>Dagh Register</i>, F.R. for <i>Factory Records</i>, O.C. for <i>Original Correspondence</i>.",
+        "note_label": null,
+        "continues_from_prev": false
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          193,
+          828,
+          237
+        ],
+        "text": "Year. | Price, Rs. and Decimals. | Description. | Reference.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "Year."
+          },
+          {
+            "text": "Price,\nRs. and\nDecimals."
+          },
+          {
+            "text": "Description."
+          },
+          {
+            "text": "Reference."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          245,
+          828,
+          840
+        ],
+        "text": "Standard–1663 rows",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Standard .\n1609 .\n1612 .\n1613 .\n1614 .\n„\n1617 .\n1618 .\n1619 .\n1621 .\n„\n„\n1622 (Jan.)\n„ (Aug.-Dec.)\n1623 (Apr.)\n„ (Nov.)\n„ „\n„ (Dec.)\n1625 .\n„\n1628 (Jan.)\n„ (Mar.)\n1630 .\n1632 .\n1633 (Jan.)\n„ (Nov.)\n1634 .\n1635 .\n1636 .\n1638 .\n1639 (Jan.)\n„ (Dec.)\n1640 (Jan.)\n„ (Dec.)\n„ „\n1641 .\n1642 (late)\n1644 .\n1645 .\n1646 .\n1647 .\n1648 (Jan.)\n„ (Apr.)\n1650 .\n1653 .\n1655 .\n1656 .\n1663 ."
+          },
+          {
+            "text": "18·00\n10·00–12·00\n14·00\n14·00\n10·00–12·00\n12·00–13·00\n12·00–15·00\n15·00–18·00\n15·00\n10·00\n9·25–9.50\n9·25\n7·00\n8·00–9·00\n7·50–8·00\n8·50–8·75\n12·00\n10·25\n12·00\n11·00\n14·00–15·00\n12·75–14·25\n16·00\n19·00–22·00\n23·00–25·00\n16·00–18·00\n27·00\n27·00 (?)\n25·20\nUnder 18·00 (?)\n26·90\n17·30\n20·00\n16·70\n12·60–14·40\n13·50–14·40\n14·62–14·85\n17·00\n20·70–22·50 (?)\n20·25–21·60\n17·10–20·25\n17·10–17·55\n19·35–19·80\n12·60–13·50\n14·22\n11·81 (?)\n15·75–16·20\n13·25–13·50"
+          },
+          {
+            "text": "Quoted\n„\n„\n„\n„\nPaid\nQuoted\n„\nPaid\nEstimate\nPaid by Dutch\nPaid by English\nEstimate\nAsked\nQuoted\n„\nAsked\nPaid\nQuoted\nEstimate\nAsked\nAsked\nQuoted\n„\n„\nAgreed with Dutch\nMonopoly price\nPaid\nEstimate\nQuoted\nPaid, average\n„ „\nQuoted\nPaid, average\nAnticipated\nAsked\nPaid\nPaid\nAsked\nAsked\nPaid\nEstimate } Experi-\nActual } ment\nQuoted\nPaid\n„\nQuoted\nPaid"
+          },
+          {
+            "text": "L.R. i. 306, and <i>passim.</i>\nL.R. i. 28.\nJourdain, 217.\nL.R. i. 306.\nL.R. ii. 214, 238.\n„ „ 248.\nTerpstra's Surat, App. IV.\n„ „ App. VII.\nE.F. i. 62.\nF.R. Surat, i. 16.\nE.F. i. 348.\n„ „ 353.\nE.F. ii. 19.\n„ „ 109, 158, 162.\n„ „ 219.\n„ „ 328.\n„ „ 328.\n„ „ 331.\nE.F. iii. 63.\nF.R. Surat, i. 100.\nE.F. iii. 230.\n„ „ 275.\nF.R. Surat, 84 (ii.), 52.\nE.F. iv. 215.\n„ „ 255.\n„ „ 328.\nE.F. v. 70.\n„ „ 142.\n„ „ 292.\nE.F. vi. 92.\nO.C. 1656.\nO.C. 1725.\nE.F. vi. 232.\nO.C. 1764.\nE.F. vi. 273.\nD.R. 3. 11. 42.\nD.R. 27. 4. 43.\nE.F. vii. 164.\n„ „ 254.\nE.F. viii. 31.\n„ „ 77.\n{ „ „ 189.\n{ „ „ 203.\n„ „ 305.\nO.C. 2309.\nE.F. x. 18.\n„ „ 76.\nD.R. 21. 6. 63."
+          }
+        ]
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          85,
+          845,
+          832,
+          912
+        ],
+        "text": "[L01] <sc>Notes.</sc>—1635. Perhaps the figure 27·00 should be reduced to 24·30 ; it is not clear\n[L02] whether the size of the maund had been increased before or after this transaction\n[L03] took place.\n[L04] 1638. Suspicious ; quoted by a factor on his defence.\n[L05] 1645. Price is quoted per bale, but this is impossible, and I assume maund\n[L06] to be meant.\n[L07] 1655. Greatly adulterated ; described as “ half dirt.”",
+        "note_label": null,
+        "continues_from_prev": false
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          743,
+          915,
+          763,
+          928
+        ],
+        "text": "M"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1811,
+          2872
+        ],
+        "sent": [
+          [
+            1518,
+            2408
+          ],
+          [
+            1811,
+            1500
+          ],
+          [
+            1811,
+            1500
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1811,
+            1500
+          ],
+          [
+            0,
+            1372,
+            1811,
+            2872
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 25396,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2439,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0993946,
+    "latency_ms": 18790,
+    "timestamp": "2026-11-14T07:07:07.471631+00:00",
+    "response_hash": "b90c2d0578a92843f2cfd2cb926a7184f425539c90d421aa4716e9441bd43795",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0029"
+  }
+}

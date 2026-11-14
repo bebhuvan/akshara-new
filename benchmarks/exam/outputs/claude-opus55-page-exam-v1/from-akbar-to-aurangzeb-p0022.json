@@ -1,0 +1,84 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "caption",
+        "bbox": [
+          65,
+          30,
+          125,
+          330
+        ],
+        "text": "INDIA\n1600 - 1660"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          47,
+          30,
+          930,
+          930
+        ],
+        "text": "Map of India 1600–1660 showing Mughal provinces (Kabul, Lahore, Multan, Delhi, Agra, Oudh, Allahabad, Bihar, Bengal, Orissa, Malwa, Gujarat, Ajmir, Khandesh, Berar, Ahmadnagar), Deccan kingdoms of Bijapur and Golconda, coastal trading stations, Ceylon, with scale of English Miles"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          928,
+          30,
+          948,
+          600
+        ],
+        "text": "Emery Walker Ltd. sc."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          940,
+          40,
+          960,
+          130
+        ],
+        "text": "<i>To face page 1.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          2850,
+          2418
+        ],
+        "sent": [
+          [
+            2079,
+            1764
+          ]
+        ],
+        "downscaled": true
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 18163,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 341,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0284988,
+    "latency_ms": 6411,
+    "timestamp": "2026-11-14T07:19:20.026794+00:00",
+    "response_hash": "43562249411e046f5c9ce180c9703cd0d4241dc1c0489e1df1db2508e397c7e9",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0022"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "wire": {
+    "printed_folio": "8",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          495,
+          85,
+          525,
+          102
+        ],
+        "text": "8"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          93,
+          128,
+          933,
+          368
+        ],
+        "text": "[L01] I was a prince I used to treat the nobles in such a way\n[L02] that all were pleased and whether present or absent\n[L03] praised me much. Nay, notwithstanding the merit and\n[L04] dignity of the unfriendly brother<sup>3</sup> some of them deserted him\n[L05] and entered my service.<sup>4</sup> I closed my eyes upon some of\n[L06] them, who, at the instigation of the unfriendly brother,\n[L07] practised unworthy actions and used abusive words. For\n[L08] the sake of justice they admitted my patience and endur-\n[L09] ance. And the impression of my generalship and bravery<sup>5</sup>\n[L10] was made upon the tablet of the noble heart of His Holy\n[L11] <i>M</i>ajesty (Sháh Jehán). Difficult acts were performed by",
+        "continues_from_prev": true,
+        "continues_to_next": true
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          93,
+          373,
+          933,
+          378
+        ],
+        "text": "—"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          93,
+          385,
+          933,
+          850
+        ],
+        "text": "[L01] <sup>3.</sup> <i>i.e.</i> Dara Shekuh, Buland Ikbal, Aurungzebe's eldest brother. He\n[L02] laid seige to Kandahar unsuccessfully. 1653. During his father's illness\n[L03] (1657) he carried on the government. He defeated Shuja, his brothe r\n[L04] near Benaras by sending an army under his son Soliman. He was defeated\n[L05] by the combined armies of Murad and Aurungzebe at Fatehabad\n[L06] (Samugarh) near the Chambal, through the mistake of dismounting from\n[L07] his elephant at the request of the treacherous Khalil Allah when every-\n[L08] thing was in his favour. 1658. Then he was pursued by Aurungzebe.\n[L09] During his flight to Gujarat (near Ahmedabad), Bernier, the French\n[L10] traveller and physician to Aurungzebe, happened to meet Dara and stayed\n[L11] with him for three days. At last Dara was treacherously handed over to\n[L12] Aurungzebe by Malik Jivan, the wretched prince of Jun, in Sinde, at\n[L13] whose place he was his guest. After a mock trial Aurungzebe put him\n[L14] to a horrible death in 1659. He was a free thinker and of tolerant\n[L15] views like the great Akbar. Had he come to the throne he would have\n[L16] proved a second Akbar and the history of India would have been quite\n[L17] different. He was polite and extremely liberal ; but at the same time\n[L18] proud. His mind had a poetic and philosophic tendency. His poetical\n[L19] name was ' Kadiri'. He got translated from Sanskrit into Persian the\n[L20] Upanishads, the philosophical appendices of the Vedas, especially of the\n[L21] Atharva Veda. Aurungzebe calls him everywhere in these letters ' unfriendly\n[L22] brother', because he was jealous of his power and did not like him as being\n[L23] a free thinker and Shiah. Khafi Khan calls him 'unfortunate'. He had\n[L24] two sons, Soliman Shekuh and Sipher Shekuh, both of whom were impri-\n[L25] soned by Aurungzebe for life.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          93,
+          857,
+          933,
+          915
+        ],
+        "text": "[L01] <sup>4.</sup> After Dara's defeat at Samugarh many nobles, such as, Raja Jasvant\n[L02] Singh, Raja Jai Singh, Shayista Khan and others deserted Dara and joined\n[L03] Aurungzebe.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          93,
+          922,
+          933,
+          963
+        ],
+        "text": "[L01] <sup>5.</sup> Aurungzebe displayed his bravery and generalship at Balkh and at\n[L02] Kandahar when he was a prince though he was forced to retreat.",
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2101,
+          3600
+        ],
+        "sent": [
+          [
+            1471,
+            2520
+          ],
+          [
+            2101,
+            1286
+          ],
+          [
+            2101,
+            1286
+          ],
+          [
+            2101,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2101,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2101,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2101,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 28939,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1556,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0959066,
+    "latency_ms": 16866,
+    "timestamp": "2026-11-14T07:10:42.791064+00:00",
+    "response_hash": "948d6dac61d3428c91850174ac71370ef15902286f8b86fc5175e29f1c97283e",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0046"
+  }
+}

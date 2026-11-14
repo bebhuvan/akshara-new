@@ -600,3 +600,70 @@ now go up as lossless WebP (pixel-identical, about half the PNG size); an encodi
 
 **Not claimed:** that JPEG caused Naoroji's `65*82` misreading (D21). All of those errors were on one JPEG page,
 but 22 other JPEG pages in the same run had 276 raised decimal points read correctly.
+
+## D26 — Claude added as a bake-off reader; how pages are shown to it (2026-11-14)
+
+**Decided (task from the main session; no paid call made):** `src/akshara/providers/anthropic.py` reads pages
+with Claude (`--model anthropic/claude-opus-5-5`, `anthropic/claude-sonnet-5-5`, `anthropic/claude-haiku-5-5`;
+ids and prices from Anthropic's docs, checked 2026-11-14, now in `config/pricing.json`). It is a bake-off
+candidate only: D9 applies, so it supplies book text only after beating run-to-run noise on the exam's held-out
+half without corrupting diacritics, and it is never a fallback.
+- **Pixels.** Claude reads at most 2,576 px on the long edge and 4,784 visual tokens (28x28-px patches) per image,
+  and silently shrinks larger images. 47 of the 54 exam renders are larger (native scans up to 3,903 px), so a
+  single image would lose about 40% of each page's pixels. By default a page that does not fit is sent as one
+  reduced whole-page image (layout, reading order, bboxes) plus 2–4 overlapping strips at native resolution
+  (128 px overlap, so a line cut by one seam is whole in the other strip), and the prompt says to read letters
+  from the strips and transcribe overlaps once. Average image input rises from ~4,650 to ~13,300 tokens per
+  exam page. `:page` after the model id (`anthropic/claude-opus-5-5:page`) sends only the reduced page: cheaper,
+  a known fidelity cost, kept as the control that tells whether the strips earn their price. Images go up as
+  lossless WebP (D25); an image over the API's 10 MB limit stops the read. Every reading records exactly
+  which pixel sizes were sent.
+- **Output.** Structured outputs (`output_config.format`, JSON schema) constrain the reply to
+  `page_extract_wire`; the API cannot enforce numeric bounds or exact array lengths, so those move into field
+  descriptions and the full schema is checked on every reply. Found on the first live request: the API also
+  rejects a nullable field that lists allowed values (`table_role`), so nullable fields are sent as "X or null";
+  and Claude put a box edge at 1020, which failed the whole page. Box coordinates (layout, never text or digits)
+  are now pulled onto 0..1000 and the number moved is kept in provenance (`bbox_values_clamped`).
+- **Thinking.** Claude 5.5 models always think; the book's `thinking_level` maps to `effort` (minimal/low ->
+  low, medium, high, xhigh, max). `max_tokens` is the requested output cap plus room for thinking (8k at low up
+  to 32k at xhigh/max), so thinking does not eat the answer; a stop at the cap is `max_tokens`, re-read once by
+  D24's rule. `refusal` -> `safety`, context overflow -> `max_tokens`, anything else but `end_turn` -> `unknown`.
+- **Cost.** The system and extraction prompts are identical on every page and cached (later pages pay 0.05x for
+  them). `estimate_cost_usd` gains cache-write tokens (`cache_write_per_million`, 1.25x input), so costs include
+  them. API version header `2026-10-21`.
+
+**Rejected:**
+- *The official `anthropic` SDK.* It is the usual default, but this is one non-streaming POST with our own
+  retries and parsing, the repo already calls OpenAI-compatible APIs with `requests`, and the owner's rules ask
+  for no new dependency unless the platform path is clearly worse. Revisit if Batch (50% off) is wired for Claude.
+- *Letting the API downscale, or downscaling the whole page ourselves (`:page` as default).* Throws away pixels
+  on 47 of 54 hard pages; kept only as the measured control.
+- *A crop/zoom tool the model calls in a loop* (Anthropic's suggestion for dense images). Several turns per page,
+  the model decides what to inspect (it may skip it at low effort), every turn re-sends the images, and results
+  vary run to run. Fixed strips give every letter native pixels in one deterministic call.
+- *Server-side refusal fallback to another Claude model* (Anthropic's default advice). A fallback would let a
+  different model read the page, which a bake-off must never do (D9). A refusal fails the page closed.
+- *Message Batches now.* The pipeline's batch path is Gemini-only; worth adding only if Claude wins.
+
+**Not checked:** no request has gone to Anthropic; payload, tiling, schema handling, stop reasons and cost math
+are tested offline (`tests/test_anthropic_provider.py`), including one run through the real pipeline with a fake
+API. Claude's token counts for our prompts and its thinking at `low` are estimates until the first paid run. The
+pipeline's per-call cost reservation (sized for Gemini) is ~10% below a tiled Opus page, so a cost ceiling can
+overshoot by a few calls.
+
+## D27 — Claude supplies no book text; one image per page by default (2026-11-14)
+
+**Decided (Bhuvanesh approved the $18-capped bake-off; it cost $11.49, E9):** no Claude model may supply text.
+On all 54 exam pages every Claude reader is behind gemini-4-hydrogen and gemini-3.8-flash on letters and accents
+(special characters: Hydrogen 3.96%, Flash 6.41%, Sonnet 5.5 8.22%, Opus 5.5 12.4%, Haiku 5.5 15.7%). The failure
+is omission, not modernisation: Opus changed or stripped accents on 33 of 1,531 accented words (Hydrogen 43) but
+left 119 out (Hydrogen 19), once replacing a ~50-row table with "Standard–1663 rows"; effort low produced no
+thinking on any page.
+
+The native-resolution strips of D26 made Opus worse, not better (character errors 7.8% vs 2.2% with one image;
+it stopped early on some pages and placed boxes off the page). The Claude reader now sends one image per page
+by default, reduced to Claude's limit; strips remain available as `:tiles` for a later test.
+
+**Rejected:** keeping strips as default because they are "more pixels" (measured worse); declaring Claude unfit
+at every setting (only effort low was tried; one tuning-half Opus run at effort high would settle it).
+

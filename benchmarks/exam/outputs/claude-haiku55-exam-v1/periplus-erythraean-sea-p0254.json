@@ -1,0 +1,195 @@
+{
+  "wire": {
+    "printed_folio": "244",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "illegible_region"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          490,
+          28,
+          515,
+          44
+        ],
+        "text": "244"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          140,
+          30,
+          912,
+          108
+        ],
+        "text": "[L01] <unclear>“</unclear>The maritime traffic, to which the ship type bears witness, is also\n[L02] attested by the large numbers of Roman coins which are found on the\n[L03] Coromandel Coast.<unclear>”</unclear> (E. J. Rapson, <i>Coins of the Andhra Dynasty</i>,\n[L04] lxxxii).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          345,
+          114,
+          700,
+          140
+        ],
+        "text": "EARLY SOUTH INDIAN COINS",
+        "heading_level": 1
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          235,
+          142,
+          765,
+          168
+        ],
+        "text": "(re-drawn and restored from Elliot, <i>Coins of Southern India</i>)"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          250,
+          168,
+          745,
+          190
+        ],
+        "text": "Plate I, fig. 38          Plate II, fig. 45"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          140,
+          195,
+          505,
+          365
+        ],
+        "text": "Line drawing of a two-masted ship on a circular coin field, with oars and waves beneath the hull."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          545,
+          198,
+          915,
+          362
+        ],
+        "text": "Line drawing of a two-masted ship with sails and rigging on a circular coin field, with an oar at the stern."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          160,
+          869,
+          495,
+          962
+        ],
+        "text": "Kurumbar or Pallava coin of the Coromandel coast; showing a two-masted ship like the modern coasting vessel or <i>d'honi</i>."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          553,
+          869,
+          910,
+          962
+        ],
+        "text": "Andhra coin, showing a two-masted ship presenting details like those of the Gujarāti ship at Boroboedor, and the Persian ship at Ajanta."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          140,
+          1000,
+          912,
+          1000
+        ],
+        "text": "[L01] The shipping of the Andhra and Pallava coins doubtless survives\n[L02] in the modern <unclear>“</unclear>masula boats<unclear>”</unclear> at Madras:",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          140,
+          1000,
+          912,
+          1000
+        ],
+        "text": "[L01] <unclear>“</unclear>The harbor (of Madras) can never be a harbor of refuge, and\n[L02] all that the works will secure is immunity for landing and shipping\n[L03] operations from the tremendous surf which is so general along the\n[L04] whole of the Coromandel coast. . . . Passenger traffic from the\n[L05] shore to the vessels is carried on by jolly-boats from the pier, or masulah\n[L06] boats from the shore. These latter are relics of a bygone day, when\n[L07] Madras was an open roadstead and when landing through the surf by\n[L08] any form of jolly-boat was a matter extremely difficult, if not impos-\n[L09] sible. These masulah boats are flat-bottomed barges constructed of\n[L10] planks sewn together with rope of cocoanut fibre, caulked with oakum,\n[L11] and are able to withstand better than far more solidly built craft the\n[L12] shock of being landed on the sandy beach from the crest of a seething\n[L13] breaker.<unclear>”</unclear> (Furneaux, <i>India</i>, 254.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2160,
+          3600
+        ],
+        "sent": [
+          [
+            1484,
+            2474
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2160,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2160,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2160,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29162,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1233,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00232553,
+    "latency_ms": 6626,
+    "timestamp": "2026-11-14T07:04:37.388726+00:00",
+    "response_hash": "f922b97936706167ac5899e1e4b5a73968be6ffb3ef592902b42babe906d568a",
+    "bbox_values_clamped": 4,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0025"
+  }
+}

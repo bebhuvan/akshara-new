@@ -1,0 +1,179 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "sideways_table"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          30,
+          640,
+          60,
+          1000
+        ],
+        "text": "<i>Memoirs As. Soc. Beng., Vol. V</i>"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          30,
+          60,
+          60,
+          230
+        ],
+        "text": "<sc>PLATE XXX.</sc>",
+        "heading_level": 1
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          95,
+          70,
+          200,
+          985
+        ],
+        "text": "Rubbing of a long Sanskrit image inscription in Nagari script, printed sideways"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          200,
+          70,
+          225,
+          330
+        ],
+        "text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          250,
+          175,
+          325,
+          560
+        ],
+        "text": "Rubbing of a short inscription in Nagari script, printed sideways"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          350,
+          180,
+          375,
+          540
+        ],
+        "text": "Indian Museum image inscription of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          395,
+          390,
+          725,
+          1000
+        ],
+        "text": "Rubbing of the Manda inscription in nine long lines of Nagari script, printed sideways"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          360,
+          560,
+          385,
+          810
+        ],
+        "text": "The Manda Inscription of Gopāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          795,
+          175,
+          990,
+          985
+        ],
+        "text": "Two rubbings of the Bodh-Gayā image inscription in Nagari script, printed sideways"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          780,
+          570,
+          810,
+          1000
+        ],
+        "text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2313,
+          3296
+        ],
+        "sent": [
+          [
+            1611,
+            2296
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2313,
+            1184
+          ],
+          [
+            0,
+            1056,
+            2313,
+            2240
+          ],
+          [
+            0,
+            2112,
+            2313,
+            3296
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29144,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 597,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0387733,
+    "latency_ms": 6805,
+    "timestamp": "2026-11-14T07:05:19.899041+00:00",
+    "response_hash": "d7654e9a873bcb5e156ea0ce39416995b87ff41e0d8cb6202c1ccb23b80033a4",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-sonnet55/page_0026"
+  }
+}

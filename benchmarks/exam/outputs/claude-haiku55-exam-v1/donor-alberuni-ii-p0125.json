@@ -1,0 +1,190 @@
+{
+  "wire": {
+    "printed_folio": "117",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          355,
+          130,
+          825,
+          162
+        ],
+        "text": "<i>CHAPTER LX.</i>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          775,
+          130,
+          828,
+          162
+        ],
+        "text": "117"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          140,
+          812,
+          286
+        ],
+        "text": "[L01] and there will be much hunger and killing.\" If in\n[L02] this passage the translator has not made a blunder,\n[L03] we can only say that this description applies to each\n[L04] <i>parvan</i> preceding such a one in which there occurs an\n[L05] eclipse.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          290,
+          812,
+          460
+        ],
+        "text": "[L01] Stranger still is the following remark of his (V. 24):\n[L02] \"If an eclipse occurs earlier than has been calculated,\n[L03] there is little rain and the sword is drawn. If it\n[L04] occurs later than has been calculated, there will be\n[L05] pestilence, and death, and destruction in the corn, the\n[L06] fruit, and flowers. (V. 25.) This is part of what I have\n[L07] found in the books of the ancients and transferred to\n[L08] this place. If a man properly knows how to calculate,\n[L09] it will not happen to him in his calculations that an\n[L10] eclipse falls too early or too late. If the sun is eclipsed\n[L11] and darkened outside a <i>parvan</i>, you must know that an\n[L12] angel called Tvashṭri has eclipsed him.\"",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          880,
+          395,
+          945,
+          430
+        ],
+        "text": "Chap. iii. v. 6."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          462,
+          812,
+          520
+        ],
+        "text": "[L01] Similar to this is what he says in another passage:\n[L02] \"If the turning to the north takes place before the sun\n[L03] enters the sign Capricornus, the south and the west\n[L04] will be ruined.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          880,
+          478,
+          945,
+          500
+        ],
+        "text": "Ibid. v. 4, 5."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          520,
+          812,
+          528
+        ],
+        "text": "[L05] If the turning to the south takes place",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          528,
+          812,
+          630
+        ],
+        "text": "[L06] before the sun enters Cancer, the east and the north\n[L07] will be ruined. If the turning coincides with the sun's\n[L08] entering the first degrees of these two signs, or takes\n[L09] place after it, happiness will be common to all four\n[L10] sides, and bliss in them will increase.\"",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          636,
+          812,
+          702
+        ],
+        "text": "[L01] Such sentences, understood as they seem intended\n[L02] to be understood, sound like the ravings of a madman,\n[L03] but perhaps there is an esoteric meaning concealed\n[L04] behind them which we do not know.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          718,
+          812,
+          784
+        ],
+        "text": "[L01] After this we must continue to speak of the <i>domini\n[L02] temporum</i>, for these two are of a cyclical nature, adding\n[L03] such materials as are related to them.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1857,
+          3134
+        ],
+        "sent": [
+          [
+            1484,
+            2505
+          ],
+          [
+            1857,
+            1631
+          ],
+          [
+            1857,
+            1631
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1857,
+            1631
+          ],
+          [
+            0,
+            1503,
+            1857,
+            3134
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 26322,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1227,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00203853,
+    "latency_ms": 6551,
+    "timestamp": "2026-11-14T07:07:48.787562+00:00",
+    "response_hash": "20c7a8a264f6df8d17fe1313d968de9c18675b2ff4550a9a0046720f48f86342",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0039"
+  }
+}

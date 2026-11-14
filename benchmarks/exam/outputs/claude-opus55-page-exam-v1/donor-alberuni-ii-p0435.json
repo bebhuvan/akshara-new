@@ -1,0 +1,716 @@
+{
+  "wire": {
+    "printed_folio": "427",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          436,
+          80,
+          540,
+          96
+        ],
+        "text": "<i>INDEX.</i>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          808,
+          82,
+          850,
+          98
+        ],
+        "text": "427"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          112,
+          252,
+          126
+        ],
+        "text": "Vivimśa, i. 254"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          126,
+          225,
+          139
+        ],
+        "text": "viyat, i. 178"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          139,
+          260,
+          152
+        ],
+        "text": "Viyattha, i. 259"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          152,
+          235,
+          165
+        ],
+        "text": "Voḍha, i. 325"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          165,
+          260,
+          178
+        ],
+        "text": "Vokkâṇa, i. 302"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          178,
+          320,
+          192
+        ],
+        "text": "Vṛihaspati, i. 131, 215"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          192,
+          226,
+          205
+        ],
+        "text": "Vṛika, i. 299"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          205,
+          288,
+          218
+        ],
+        "text": "Vṛikavaktra, i. 231"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          218,
+          248,
+          231
+        ],
+        "text": "vṛiścika, i. 220"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          231,
+          295,
+          244
+        ],
+        "text": "vriścikaloka, ii. 233"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          244,
+          285,
+          258
+        ],
+        "text": "Vṛisha, i. 301, 387"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          258,
+          305,
+          271
+        ],
+        "text": "vṛishabha (?), ii. 127"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          271,
+          325,
+          284
+        ],
+        "text": "Vṛishabadhvaja, i. 300"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          284,
+          243,
+          297
+        ],
+        "text": "vṛishan, i. 220"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          297,
+          240,
+          310
+        ],
+        "text": "vṛishṇî, i. 344"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          310,
+          305,
+          324
+        ],
+        "text": "Vṛitraghnî (?), i. 257"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          324,
+          225,
+          337
+        ],
+        "text": "vṛitta, i. 145"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          337,
+          272,
+          350
+        ],
+        "text": "vuhara (?), ii. 104"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          350,
+          277,
+          363
+        ],
+        "text": "Vyâḍi, i. 189–191"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          363,
+          308,
+          377
+        ],
+        "text": "Vyâgramukha, i. 300"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          377,
+          268,
+          390
+        ],
+        "text": "vyâkaraṇa, i. 135"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          390,
+          222,
+          403
+        ],
+        "text": "vyakta, i. 41"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          403,
+          277,
+          416
+        ],
+        "text": "Vyâlagrîva, i. 301"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          416,
+          270,
+          429
+        ],
+        "text": "Vyâna (?), ii. 121"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          429,
+          455,
+          470
+        ],
+        "text": "Vyâsa, i. 44, 104, 107, 108, 126, 127,\n131, 132, 134, 171, 238, 340, 341,\n352, 369, 394, 397, 398"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          470,
+          307,
+          483
+        ],
+        "text": "vyâsamaṇḍala, i. 238"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          483,
+          328,
+          496
+        ],
+        "text": "vyastatrairâśika, i. 313"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          496,
+          370,
+          509
+        ],
+        "text": "vyatîpâta, ii. 204, 206, 208"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          509,
+          318,
+          523
+        ],
+        "text": "Vyaya, i. 394; ii. 127"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          535,
+          350,
+          549
+        ],
+        "text": "<sc>Yâdava</sc>, i. 133, 404, 405"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          549,
+          218,
+          562
+        ],
+        "text": "yâhî, ii. 197"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          562,
+          225,
+          575
+        ],
+        "text": "Yajna, i. 242"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          575,
+          455,
+          603
+        ],
+        "text": "Yâjnavalkya, i. 128, 131, 132; ii.\n174"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          98,
+          603,
+          420,
+          617
+        ],
+        "text": "yajnopavîta, i. 181 ; ii. 130, 136"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          112,
+          712,
+          126
+        ],
+        "text": "yajurveda, i. 127, 128"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          126,
+          792,
+          139
+        ],
+        "text": "yaksha, i. 89, 91, 92, 247, 262"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          139,
+          848,
+          166
+        ],
+        "text": "Yama, i. 131, 178, 271, 291, 292,\n303, 342 ; ii. 115, 122"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          166,
+          802,
+          179
+        ],
+        "text": "Yamakoti, i. 267, 268, 272, 303"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          179,
+          632,
+          192
+        ],
+        "text": "yamala, i. 178"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          192,
+          695,
+          205
+        ],
+        "text": "Yamunâ, i. 308, 316"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          205,
+          702,
+          218
+        ],
+        "text": "Yâmuna, i. 300, 302"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          218,
+          630,
+          231
+        ],
+        "text": "yâmya, i. 358"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          231,
+          690,
+          244
+        ],
+        "text": "Yâmyodadhi, i. 301"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          244,
+          760,
+          258
+        ],
+        "text": "Yaśodâ (?), i. 382, 397, 401"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          258,
+          646,
+          271
+        ],
+        "text": "Yaśovati, i. 302"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          271,
+          612,
+          284
+        ],
+        "text": "yâtrâ, ii. 178"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          284,
+          662,
+          297
+        ],
+        "text": "Yaudheya, i. 303"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          297,
+          658,
+          310
+        ],
+        "text": "yava, i. 160, 162"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          310,
+          848,
+          324
+        ],
+        "text": "Yavana, i. 153, 158, 300, 302 ; ii. 5"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          324,
+          680,
+          337
+        ],
+        "text": "Yâvana-koṭi, i. 306"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          337,
+          662,
+          350
+        ],
+        "text": "Yavasa (?), i. 261"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          350,
+          630,
+          363
+        ],
+        "text": "Yayâti, ii. 174"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          363,
+          705,
+          377
+        ],
+        "text": "yoga, ii. 191, 204 <i>seq.</i>"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          377,
+          648,
+          390
+        ],
+        "text": "yogayâtrâ, i. 158"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          390,
+          848,
+          430
+        ],
+        "text": "yojana, i. 153, 167, 168, 169, 224,\n234, 236, 244 <i>seq</i>, 265, 311 ; ii.\n65, 67"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          430,
+          805,
+          443
+        ],
+        "text": "yojanas of heaven, ii. 72, 74, 79"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          443,
+          612,
+          456
+        ],
+        "text": "Yima, i. 119"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          456,
+          848,
+          483
+        ],
+        "text": "Yudhishṭhira, i. 340, 341, 390, 391,\n403 ; ii. 3"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          483,
+          848,
+          523
+        ],
+        "text": "yuga, i. 298, 367, 372 <i>seq.</i>, 397 ; ii.\n1, 2, 124 ; their beginnings, 186,\n187"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          523,
+          608,
+          536
+        ],
+        "text": "yûkâ, i. 162"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          536,
+          640,
+          549
+        ],
+        "text": "Yuktasa, i. 394"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          549,
+          625,
+          562
+        ],
+        "text": "yuvan, ii. 127"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          575,
+          622,
+          589
+        ],
+        "text": "<sc>Zâbaj</sc>, i. 210"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          589,
+          658,
+          603
+        ],
+        "text": "Zanba (?), ii. 142"
+      },
+      {
+        "type": "index_entry",
+        "bbox": [
+          492,
+          603,
+          705,
+          617
+        ],
+        "text": "Zindutunda (?), i. 261"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          1857,
+          3134
+        ],
+        "sent": [
+          [
+            1484,
+            2505
+          ]
+        ],
+        "downscaled": true
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 18208,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3081,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0834788,
+    "latency_ms": 23051,
+    "timestamp": "2026-11-14T07:21:49.147233+00:00",
+    "response_hash": "8fcef869e8cc84f7498c4b9bc3f8c20b6f8243b832c55e4c67de290437457f0a",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0041"
+  }
+}

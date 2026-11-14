@@ -1,0 +1,149 @@
+{
+  "wire": {
+    "printed_folio": "291",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          380,
+          180,
+          630,
+          215
+        ],
+        "text": "<sc>TABAKAT-I AKBARÍ.</sc>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          870,
+          180,
+          915,
+          215
+        ],
+        "text": "291"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          205,
+          915,
+          575
+        ],
+        "text": "[L01] In Muharram, 972 (August, 1564), the Imperial camp moved\n[L02] from Mandú, and was pitched in sight of the town of Nálcha.<sup>1</sup>\n[L03] Karra Bahádur Khán was appointed governor of Mandú, and an\n[L04] order was made directing a party of the Imperial followers who\n[L05] remained behind in Mandú to stay in that province along with\n[L06] Karra Bahádur, and zealously serve His Majesty. Two days\n[L07] after, the camp moved towards Ágra, and upon reaching Ujjain,\n[L08] it remained there four days, in consequence of heavy rain. In\n[L09] four days' march from thence it reached Sárangpúr, and in a\n[L10] week afterwards it arrived at the <i>pargana</i> of Kherár, within\n[L11] sight of the town. By regular stages it reached Siprí. Here\n[L12] the scouts brought in news of a herd of elephants, in which there\n[L13] was one very large animal.<sup>2</sup> The royal servants went in chase of\n[L14] them, and captured the whole of them. Proceeding by way of\n[L15] Narwar and Gwalior, the Emperor reached Ágra on the 3rd\n[L16] Rabí'u-l awwal. In the course of this year the Emperor had\n[L17] twins borne to him, one of whom was named Hasan, the other\n[L18] Husain ; but they lived only a month.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          580,
+          915,
+          845
+        ],
+        "text": "[L19] After His Majesty returned from Mandú, and while he was\n[L20] enjoying himself at Ágra, he often rode out to Kákrání,<sup>3</sup> a village\n[L21] in the vicinity of the capital, which was remarkable for the\n[L22] purity of its air and the excellence of its water. He deemed\n[L23] this a suitable site for a palace, so he ordered one to be built.\n[L24] In a short time fine houses arose, and a great town sprung up,\n[L25] which was called Nagar-chín.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          330,
+          850,
+          760,
+          885
+        ],
+        "text": "Account of Khwája Mu'azzam.",
+        "heading_level": 4
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          890,
+          915,
+          1000
+        ],
+        "text": "[L26] Khwája Mu'azzam was maternal uncle of the Emperor. He\n[L27] was son of 'Alí Akbar, and a descendant of Shaiku-l Islám\n[L28] Ahmad Jám. This person had been guilty of several dis-\n[L29] graceful actions during the reign of the Emperor Humáyún,",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          130,
+          1000,
+          915,
+          1000
+        ],
+        "text": "[L01] <sup>1</sup> Five or six miles north of Mandú.\n[L02] <sup>2</sup> \"In the present day there are not such forests near Sipri as to afford shelter for droves of elephants.\"—Briggs, Firishta, vol. ii. p. 216.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          130,
+          1000,
+          915,
+          1000
+        ],
+        "text": "[L03] <sup>3</sup> \"Lagráni\" in one MS.; Badáúni (vol. ii. p. 80) has \"Gahráwali.\" —T. Alfi. [L04] Akbar-náma, vol. ii. p. 298.",
+        "note_label": null,
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          760,
+          1000,
+          920,
+          1000
+        ],
+        "text": "Persian marginal note in Nastaliq script reading گلراني beside footnote 3."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1426,
+          2388
+        ],
+        "sent": [
+          [
+            1426,
+            2388
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 17824,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1475,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00131264,
+    "latency_ms": 6998,
+    "timestamp": "2026-11-14T07:07:46.500197+00:00",
+    "response_hash": "0689a8c34841298bce16bb3050ef57ee745663db355496df55435a0928ca8ab7",
+    "bbox_values_clamped": 7,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0044"
+  }
+}

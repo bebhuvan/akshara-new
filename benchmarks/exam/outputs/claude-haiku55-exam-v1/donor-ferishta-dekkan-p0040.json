@@ -1,0 +1,146 @@
+{
+  "wire": {
+    "printed_folio": "22",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          222,
+          155,
+          250,
+          172
+        ],
+        "text": "22"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          480,
+          140,
+          905,
+          172
+        ],
+        "text": "FERISHTA's HISTORY OF DEKKAN."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          307,
+          180,
+          905,
+          250
+        ],
+        "text": "[L01] would prefent him with a curiofity, wofthy only to be laid at the\n[L02] feet of a great king.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          307,
+          262,
+          905,
+          545
+        ],
+        "text": "[L01] Bahadur Khan having communicated their offers to the fultan,\n[L02] he was impatient to receive the promifed gift; and the ambafsadors,\n[L03] being introduced, repeated their promife. Mahummud Shaw, find-\n[L04] ing them fincere, drew up a paper in his own hand, fixing Golconda\n[L05] as the boundary between its kingdom and the roy's poffeffions, con-\n[L06] juring his fucceffors, as long as the roies of Telingana fhould refrain\n[L07] from breaking their faith, not to moleft them. The treaty, being\n[L08] ratified with his own feal and thofe of the judges and principal nobi-\n[L09] lity, was given to the ambafsadors. In performance of their pro-\n[L10] mife, they prefented to the fultan a throne fet with valuable jewels,\n[L11] which had been prepared by the roy of Telingana fome years before,\n[L12] and intended as a prefent to fultan Mahummud Tughluk Shaw of\n[L13] Dhely.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          307,
+          555,
+          905,
+          722
+        ],
+        "text": "[L01] Mahummud Shaw was highly fatisfied, and difmiffed the am-\n[L02] baffadors with great marks of honour and approbation. On his\n[L03] return to Koolburga, he made a great festival, and mounted this\n[L04] throne with much pomp and magnificence, calling it, Firozeh, or\n[L05] Cerulean. He conferred prefents and honours on thofe who had\n[L06] merited his notice during the war. The filver throne of his father\n[L07] was ordered to be laid up in the treasury, as a valuable memorial.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          307,
+          732,
+          905,
+          928
+        ],
+        "text": "[L01] I have heard fome old perfons, who faw the throne Firozeh in\n[L02] the reign of fultan Mhamood Bhamenee, defcribe it. They faid,\n[L03] that it was in length nine feet, and three in breadth ; made of ebony,\n[L04] covered with plates of pure gold, and fet with precious ftones of\n[L05] immenfe value. The jewels were fo contrived, as to be taken off\n[L06] and put on with eafe in a fhort time. Every prince of the houfe of\n[L07] Bhamenee, who poffeffed this throne, made a point of adding to it\n[L08] fome rich ftones; fo that when, in the reign of fultan Mhamood, it",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "body",
+        "bbox": [
+          880,
+          930,
+          905,
+          952
+        ],
+        "text": "was",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2291,
+          2912
+        ],
+        "sent": [
+          [
+            1708,
+            2171
+          ],
+          [
+            2291,
+            1520
+          ],
+          [
+            2291,
+            1520
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2291,
+            1520
+          ],
+          [
+            0,
+            1392,
+            2291,
+            2912
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 27424,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1180,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00212523,
+    "latency_ms": 7378,
+    "timestamp": "2026-11-14T07:07:00.634009+00:00",
+    "response_hash": "72257572179b7d5e85f9a423fcf08b25d6f0407ca9addf987b1a0ceace38c77c",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0036"
+  }
+}

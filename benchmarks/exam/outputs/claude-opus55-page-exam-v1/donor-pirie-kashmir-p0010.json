@@ -1,0 +1,64 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_cw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          85,
+          126,
+          890,
+          883
+        ],
+        "text": "Colour plate (watercolour) of a crenellated arched gateway in ruined walls with trees and a mounted rider in red, printed sideways on the leaf"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          935,
+          92,
+          975,
+          425
+        ],
+        "text": "GATE OF CHUNGIZ SERAI"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          1831,
+          2794
+        ],
+        "sent": [
+          [
+            1560,
+            2380
+          ]
+        ],
+        "downscaled": true
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 18198,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 168,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0251788,
+    "latency_ms": 3546,
+    "timestamp": "2026-11-14T07:22:31.102313+00:00",
+    "response_hash": "88f7c91be1e1ea7765d066b0b94db94d382605e2ff141de5f12183ab1e8013b5",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0051"
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "wire": {
+    "printed_folio": "XI",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          280,
+          52,
+          725,
+          68
+        ],
+        "text": "YÜAN CHWĀNG OR HIOUEN THSANG."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          860,
+          52,
+          892,
+          68
+        ],
+        "text": "XI"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          128,
+          155,
+          892,
+          185
+        ],
+        "text": "YÜAN CHWĀNG <sc>or</sc> HIOUEN THSANG?",
+        "heading_level": 1
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          215,
+          892,
+          278
+        ],
+        "text": "[L01] The name of the celebrated Chinese pilgrim and trans-\n[L02] lator is spelt in English in the following ways (among\n[L03] others) : —",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          282,
+          848,
+          308
+        ],
+        "text": "1. M. Stanislas Julien . . . . . . . Hiouen Thsang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          310,
+          830,
+          336
+        ],
+        "text": "2. Mr. Mayers<sup>1</sup>. . . . . . . . . . . . . Huan Chwang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          338,
+          830,
+          364
+        ],
+        "text": "3. Mr. Wylie . . . . . . . . . . . . . Yuén Chwàng."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          366,
+          830,
+          392
+        ],
+        "text": "4. Mr. Beal . . . . . . . . . . . . . . Hiuen Tsiang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          394,
+          840,
+          420
+        ],
+        "text": "5. Prof. Legge<sup>2</sup>. . . . . . . . . . . . Hsüan Chwang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          422,
+          830,
+          448
+        ],
+        "text": "6. Prof. Bunyiu Nanjio<sup>3</sup> . . . . . . Hhüen Kwân."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          468,
+          892,
+          516
+        ],
+        "text": "[L01] Sir Thomas Wade has been kind enough to explain\n[L02] this diversity in the following note :—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          545,
+          892,
+          622
+        ],
+        "text": "[L01] “The pilgrim’s family name was 陳, now pronounced\n[L02] <i>ch‘ên</i>, but more anciently <i>ch‘in</i>. His ‘style’ (official or\n[L03] honorary title) appears to have been both written",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          400,
+          635,
+          610,
+          695
+        ],
+        "text": "玄奘 1 and 元奘 2."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          705,
+          892,
+          762
+        ],
+        "text": "[L01] In modern Pekinese these would read in my trans-\n[L02] literation (which is that here adopted by Dr. Legge)—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          265,
+          765,
+          485,
+          792
+        ],
+        "text": "1 hsüan chuang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          265,
+          794,
+          470,
+          820
+        ],
+        "text": "2 yüan chuang."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          825,
+          830,
+          852
+        ],
+        "text": "[L01] The French still write for these two characters—",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          265,
+          855,
+          485,
+          882
+        ],
+        "text": "1 <i>hiouen thsang,</i>"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          265,
+          884,
+          485,
+          912
+        ],
+        "text": "2 <i>youan thsang,</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          122,
+          915,
+          892,
+          1000
+        ],
+        "text": "[L01] following the orthography of the Romish Missionaries,\n[L02] Premare and others, which was the one adapted to English\n[L03] usage by Dr. Morrison I doubt, <i>pace</i> Dr. Edkins, that\n[L04] we are quite sure of the contemporary pronunciation, and\n[L05] should prefer, therefore, myself, to adhere to the French",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          148,
+          1000,
+          892,
+          1000
+        ],
+        "text": "<sup>1</sup> Readers Manual, p.290. <sup>2</sup> Fa Hien, p.83, etc. <sup>3</sup> Catalogue, p.435.",
+        "note_label": "1, 2, 3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1456,
+          2340
+        ],
+        "sent": [
+          [
+            1456,
+            2340
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 17806,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1535,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0254754,
+    "latency_ms": 10256,
+    "timestamp": "2026-11-14T07:08:38.826378+00:00",
+    "response_hash": "00c00d97a3947f74020b9728ea9626f0fcc8ccfab97e8254acece628a605fea9",
+    "bbox_values_clamped": 3,
+    "exam_copied_from": "exam-v1/exam-claude-sonnet55/page_0048"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "wire": {
+    "printed_folio": "8",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          480,
+          30,
+          520,
+          62
+        ],
+        "text": "8"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          92,
+          88,
+          930,
+          372
+        ],
+        "text": "[L01] I was a prince I used to treat the nobles in such a way\n[L02] that all were pleased and whether present or absent\n[L03] praised me much. Nay, notwithstanding the merit and\n[L04] dignity of the unfriendly brother<sup>3</sup> some of them deserted him\n[L05] and entered my service.<sup>4</sup> I closed my eyes upon some of\n[L06] them, who, at the instigation of the unfriendly brother,\n[L07] practised unworthy actions and used abusive words. For\n[L08] the sake of justice they admitted my patience and endur-\n[L09] ance. And the impression of my generalship and bravery<sup>5</sup>\n[L10] was made upon the tablet of the noble heart of His Holy\n[L11] Majesty (Sháh Jehán). Difficult acts were performed by",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          88,
+          378,
+          930,
+          582
+        ],
+        "text": "[L01] <sup>3</sup>. <i>i.e.</i> Dara Shekuh, Buland Ikbal, Aurungzebe's eldest brother. He laid seige to Kandahar unsuccessfully. 1653. During his father's illness (1657) he carried on the government. He defeated Shuja, his brother near Benaras by sending an army under his son Soliman. He was defeated by the combined armies of Murad and Aurungzebe at Fatehabad (Samugarh) near the Chambal, through the mistake of dismounting from his elephant at the request of the treacherous <unclear>K</unclear>halil Allah when everything was in his favour. 1658. Then he was pursued by Aurungzebe. During his flight to Gujarat (near Ahmedabad), Bernier, the French traveller and physician to Aurungzebe, happened to meet Dara and stayed with him for three days. At last Dara was treacherously handed over to Aurungzebe by Malik Jivan, the wretched prince of Jun, in Sinde, at whose place he was his guest. After a mock trial Aurungzebe put him to a horrible death in 1659. He was a free thinker and of tolerant views like the great Akbar. Had he come to the throne he would have proved a second Akbar and the history of India would have been quite different. He was polite and extremely liberal; but at the same time proud. His mind had a poetic and philosophic tendency. His poetical name was 'Kadiri'. He got translated from Sanskrit into Persian the Upanishads, the philosophical appendices of the Vedas, especially of the Atharva Veda. Aurungzebe calls him everywhere in these letters 'unfriendly brother', because he was jealous of his power and did not like him as being a free thinker and Shiah. Khafi Khan calls him 'unfortunate'. He had two sons, Soliman Shekuh and Sipher Shekuh, both of whom were imprisoned by Aurungzebe for life.",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          88,
+          700,
+          930,
+          800
+        ],
+        "text": "<sup>4</sup>. After Dara's defeat at Samugarh many nobles, such as, Raja Jasvant Singh, Raja Jai Singh, Shayista Khan and others deserted Dara and joined Aurungzebe.",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          88,
+          812,
+          930,
+          870
+        ],
+        "text": "<sup>5</sup>. Aurungzebe displayed his bravery and generalship at Balkh and at Kandahar when he was a prince though he was forced to retreat.",
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2101,
+          3600
+        ],
+        "sent": [
+          [
+            1471,
+            2520
+          ],
+          [
+            2101,
+            1286
+          ],
+          [
+            2101,
+            1286
+          ],
+          [
+            2101,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2101,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2101,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2101,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 28939,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1363,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00236823,
+    "latency_ms": 7081,
+    "timestamp": "2026-11-14T07:09:25.240378+00:00",
+    "response_hash": "da6dedc328b41b5d749db81c4805b1ccdf7ccf3d58c28219cafed964e93640ca",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0046"
+  }
+}

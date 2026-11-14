@@ -1,0 +1,208 @@
+{
+  "wire": {
+    "printed_folio": "81",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          375,
+          113,
+          625,
+          130
+        ],
+        "text": "THE PALAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          878,
+          113,
+          905,
+          130
+        ],
+        "text": "81"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          83,
+          150,
+          906,
+          198
+        ],
+        "text": "[L01] maheśvara close by, in the fifth year of the reign of Vigrahapāladeva. As the record\n[L02] has never been properly edited before I do so from the original stone :—",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          205,
+          906,
+          282
+        ],
+        "text": "[L01] (1) <i>Oṁ Oṁ namaḥ Śivāya || Dayābhāṇḍāgāraṁ niravadhi-jagad-doṣa-vijayi</i>\n[L02] <i>sphuraj=jñāna-jyotiḥ prasara-nihata-dhvānta-nicayaṁ | Kim-apy-antaḥ</i>\n[L03] <i>sāntaṁ sahaja-sukha-pīyuṣa-laharī</i> . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          286,
+          906,
+          363
+        ],
+        "text": "[L01] (2) <i>-ra hṛdayamaṅgho haratu vaḥ || Āsandhāyā-kalaṅkān=prati-vapuṣa iva</i>\n[L02] <i>brāhmaṇān=avja-janmā svargga-dvār-ādhirohām=amṛta-pada-sukha-prāptaye</i>\n[L03] <i>pretya bhājaḥ | Sākṣāt saṁsāra-bhūṣāva</i> . . . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          367,
+          906,
+          444
+        ],
+        "text": "[L01] (3) <i>Śrīmad-bhūmiṁ śaśvat=trailokya-lakṣmī=nilayam=iva purīṁ Śrī Gayām=eṣa</i>\n[L02] <i>cakre || Gayāyām=etasyāṁ puri sakala-saundarya nilaye dvijātīnāṁ mānyo</i>\n[L03] <i>dvija-pada-sarojāka</i> . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          448,
+          906,
+          524
+        ],
+        "text": "[L01] (4) <i>-ma premnā parama-paritoṣasya jananād=abhūd=dhanyaḥ Śrīmān sı khalu</i>\n[L02] <i>Paritoṣ-āhvaya iti || Tasmād=abhūj=jalanidh<unclear>e</unclear>r=iva śītaraśmiḥ Śrī Śū-</i>\n[L03] <i>drako vimalakāntir=ananta-lakṣmī</i> [<i>ḥ</i>] . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          528,
+          906,
+          605
+        ],
+        "text": "[L01] (5) <i>kaṇṭha-sravābhirāmam=ānanditāni yaśasā bhuvan-āntarani || Āsādy=āmara-</i>\n[L02] <i>rāja-rājya-padavīṁ devībhir=ākrīḍitaṁ divy-ātmatvam=anaṅga-darppa-dalan</i>\n[L03] <i>=odgār-aika-modaṁ vapu</i> [<i>ḥ</i> . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          609,
+          906,
+          686
+        ],
+        "text": "[L01] (6) <i>-nti</i> (?) <i>kautuka-rasān=marttyo' vatīrṇṇas-tato jāto deva-kumāra-murttirasamaḥ</i>\n[L02] <i>Śrī Viśvarūp=āhvayaḥ || Yo vidhvasta-samasta-vairi-nivahaḥ sphuryat=</i>\n[L03] <i>pratāp-ānalaḥ saujanyasya nidāna</i> . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          690,
+          906,
+          766
+        ],
+        "text": "[L01] (7) <i>-ma keli-drumaḥ | sāndrānandamayo nisargga-madhura-vyāhāra-ratnākaro dīn=</i>\n[L02] <i>ānātha-vipanna-cāraṇa-gaṇa-trāṇāya cintāmaṇiḥ || Gaṇḍasthale mṛgamad-</i>\n[L03] <i>āmala-patra-bhaṅgān svairaṁ</i> . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          770,
+          906,
+          847
+        ],
+        "text": "[L01] (8) <i>-lekhanībhīḥ | Adyāpi yasya sura-kinnara-gīyamānāṁ devyaḥ śilāsu vijaya-</i>\n[L02] <i>stutim=ālikhanti || Dharmmeṇ=otsvasitaṁ mudā vihasitaṁ saṁloka maryā-</i>\n[L03] <i>dayā trayyā visphuritaṁ</i> . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          125,
+          851,
+          906,
+          928
+        ],
+        "text": "[L01] (9) <i>-ttribhir-jjṛmbhitaṁ | yasmin-āsvāmini sarvvataḥ samudaye tepy-arthinaḥ sāhasaṁ</i>\n[L02] <i>sāndrānandamayāḥ sva-dainya-virahān-nṛtyanti pūrṇṇāśayāḥ || N=occaiś-</i>\n[L03] <i>caṇḍa-karo na c=āpi vigata</i> . . . . . ."
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          115,
+          932,
+          906,
+          1000
+        ],
+        "text": "[L01] (10) <i>ten-āstam yāti ja<unclear>ḍ</unclear>ātmabhiḥ pratihato n-ānyair=apūrṇṇo bhavaḥ | Jihvāgreṇa</i>\n[L02] <i>vināgasaḥ prati muhūrtt-āpya sthirān-agrahīn-naivāsaṁga-digamvar-aika</i>\n[L03] <i>nirato yo viśvarūpaḥ</i> . . || . . . . . ."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2313,
+          3296
+        ],
+        "sent": [
+          [
+            1611,
+            2296
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2313,
+            1184
+          ],
+          [
+            0,
+            1056,
+            2313,
+            2240
+          ],
+          [
+            0,
+            2112,
+            2313,
+            3296
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29144,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 13413,
+    "output_tokens": 2214,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.174269,
+    "latency_ms": 19644,
+    "timestamp": "2026-11-14T07:00:55.277598+00:00",
+    "response_hash": "5702b647b3f0da94403583f93a620fe3d57a49874faee917f2542e581fc9bb02",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0003"
+  }
+}

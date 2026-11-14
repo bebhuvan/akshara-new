@@ -1,0 +1,179 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "illegible_region"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          18,
+          100,
+          50,
+          905
+        ],
+        "text": "Memoirs As. Soc. Beng., Vol. V"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          636,
+          57,
+          668,
+          163
+        ],
+        "text": "PLATE XXX.",
+        "heading_level": 1
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          99,
+          70,
+          198,
+          956
+        ],
+        "text": "Long vertical strip of carved inscription, rubbing of Chandimau (now Indian Museum) image inscription"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          210,
+          245,
+          236,
+          767
+        ],
+        "text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          241,
+          325,
+          327,
+          675
+        ],
+        "text": "Two short vertical strips of inscription, fragmentary Chandimau image inscription"
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          389,
+          276,
+          790,
+          724
+        ],
+        "text": "Rectangular rubbing of multi-column Nāgarī-type inscription on a stone slab"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          345,
+          285,
+          370,
+          728
+        ],
+        "text": "Indian Museum image inscription of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          800,
+          390,
+          820,
+          632
+        ],
+        "text": "The Manda Inscription of Gopāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          837,
+          127,
+          948,
+          912
+        ],
+        "text": "Two vertical strips of inscription, Bodh-Gayā image inscription"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          957,
+          320,
+          982,
+          702
+        ],
+        "text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2313,
+          3296
+        ],
+        "sent": [
+          [
+            1611,
+            2296
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2313,
+            1184
+          ],
+          [
+            0,
+            1056,
+            2313,
+            2240
+          ],
+          [
+            0,
+            2112,
+            2313,
+            3296
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29144,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 583,
+    "thoughts_tokens": 1316,
+    "cost_estimate_usd": 0.00265673,
+    "latency_ms": 11501,
+    "timestamp": "2026-11-14T07:04:36.719079+00:00",
+    "response_hash": "7dd33bcee64388e05a2c6d255dbb363ac8377fe24ccbdeb908c73efa2c9ce930",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0026"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "wire": {
+    "printed_folio": "79",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          490,
+          25,
+          512,
+          42
+        ],
+        "text": "79"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          80,
+          912,
+          116
+        ],
+        "text": "[L01] language, borrowed from the Greek with the metal itself; which, as\n[L02] stated by the Periplus in §§ 49 and 56, came to India from the west.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          116,
+          912,
+          152
+        ],
+        "text": "[L03] See also Movers, <i>Phönizier</i>, Vol. III; Beckmann, <i>op. cit.</i>, II,\n[L04] 206-230.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          85,
+          172,
+          912,
+          235
+        ],
+        "text": "[L05] 8. <b>Malao</b> is the modern Berbera, 10° 25′ N., 45° 5′ E. It is\n[L06] now the leading port of this coast, the capital of British Somaliland,\n[L07] and the center of the caravan trade to the interior. Glaser (<i>Skizze</i>,",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          88,
+          238,
+          912,
+          866
+        ],
+        "text": "Map of Berbera (Malao) coastline with soundings in fathoms, variation and true north arrows, Bunder Abbas, town, wells, English Agency site, old fort and reservoir, and aqueduct leading from Spring at Dubar."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          270,
+          888,
+          716,
+          912
+        ],
+        "text": "From Burton: <i>First Footsteps in East Africa.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2160,
+          3600
+        ],
+        "sent": [
+          [
+            1484,
+            2474
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2160,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2160,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2160,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29162,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 585,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00200153,
+    "latency_ms": 5432,
+    "timestamp": "2026-11-14T07:04:21.466202+00:00",
+    "response_hash": "ab5588eafe209e576519dc8719275c410d136e7c1c123a95d2fc22035a402491",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0023"
+  }
+}

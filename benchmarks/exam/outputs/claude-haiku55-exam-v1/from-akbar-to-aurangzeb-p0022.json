@@ -1,0 +1,108 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "sideways_table"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          60,
+          40,
+          940,
+          930
+        ],
+        "text": "Map of India, 1600–1660, showing the Mughal provinces, Deccan kingdoms, Portuguese settlements and Ceylon, with place names and a scale of English miles (0–500); engraved map printed sideways on the leaf."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          150,
+          60,
+          300,
+          200
+        ],
+        "text": "INDIA 1600–1660"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          930,
+          40,
+          990,
+          300
+        ],
+        "text": "To face page 1."
+      },
+      {
+        "type": "scanner_residue",
+        "bbox": [
+          930,
+          40,
+          990,
+          110
+        ],
+        "text": "Emery Walker Ltd. sc."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2850,
+          2418
+        ],
+        "sent": [
+          [
+            2079,
+            1764
+          ],
+          [
+            1489,
+            2418
+          ],
+          [
+            1489,
+            2418
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1489,
+            2418
+          ],
+          [
+            1361,
+            0,
+            2850,
+            2418
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 27767,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 271,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00170503,
+    "latency_ms": 3958,
+    "timestamp": "2026-11-14T07:04:30.022024+00:00",
+    "response_hash": "615271de9e35cf2bf4b0f374ea5842908562b0e887c3b70ed0479300f6d24686",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0022"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "wire": {
+    "printed_folio": "203",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          193,
+          140,
+          610,
+          162
+        ],
+        "text": "MYSORE, CANARA, AND MALABAR."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          798,
+          140,
+          836,
+          162
+        ],
+        "text": "203"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          740,
+          185,
+          836,
+          280
+        ],
+        "text": "CHAPTER\nIV.\nJune 22, &c.\nCotton wool."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          70,
+          183,
+          735,
+          795
+        ],
+        "text": "[L01] The importation of cotton wool to <i>Bangalore</i> is very great, and\n[L02] is carried on entirely by the <i>Pancham Banijigaru.</i> There are two\n[L03] kinds of cotton wool; one called red, and another white; which\n[L04] distinction does not arise from any difference in the plants, but\n[L05] from the quality of the soil in which they are raised. The white is\n[L06] the best; and both are imported clean, and fit for use. It comes\n[L07] mostly from the dominions of the <i>Marattahs,</i> and the <i>Nizam;</i> and is\n[L08] brought hither by the merchants from <i>Naragunda, Navalagunda,</i>\n[L09] and <i>Savonuru</i> in the <i>Duab;</i> from <i>Jalalu,</i> the district in which <i>Gajén-</i>\n[L10] <i>draghur</i> is situated; and from <i>Hubuli,</i> in which stands <i>Darwara,</i> all\n[L11] of which belong to the former: and from <i>Balahari</i> and <i>Advany,</i>\n[L12] which belong to the latter power. All the merchants are natives of\n[L13] these places, and in the <i>Marattah</i> country are very well protected.\n[L14] They sell by wholesale to the traders of <i>Bangalore,</i> who retail it out\n[L15] in the town and neighbourhood. A bullock-load of cotton, coming\n[L16] from the <i>Marattah</i> country to <i>Bangalore,</i> and worth from 14 to 20\n[L17] <i>Ikeri Pagodas,</i> or from <i>5l.</i> 10<i>s.</i> <i>3d.</i> to 8<i>l.</i> 1<i>s.</i> 8<i>d.</i> pays in all, of transit\n[L18] duties, nearly two <i>Canter'raia Pagodas,</i> or 13<i>s.</i> <i>5d.</i> In this neigh-\n[L19] bourhood it has been in vain attempted to cultivate cotton. For\n[L20] family use a little has been raised; but the produce has been very\n[L21] small."
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          740,
+          808,
+          805,
+          826
+        ],
+        "text": "Drugs."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          68,
+          805,
+          735,
+          1000
+        ],
+        "text": "[L01] A kind of drug merchants at <i>Bangalore,</i> called <i>Gandhaki,</i> trade to\n[L02] a considerable extent. Some of them are <i>Banijigaru,</i> and others are\n[L03] <i>Ladaru,</i> a kind of Mussulmans. They procure the medicinal plants\n[L04] of the country by means of a set of people called <i>Pacanat Jogalu,</i>\n[L05] who have huts in the woods, and, for leave to collect the drugs, pay\n[L06] a small rent to the <i>Gaudas</i> of the villages. They bring the drugs\n[L07] hither in small caravans of ten or twelve oxen, and sell them to the\n[L08] <i>Gandhaki,</i> who retail them. None of them are exported. Small\n[L09] traders from the neighbourmg towns bring <i>Popli</i> and <i>Muddi</i> barks;\n[L10] honey, and wax; <i>Agalasunti,</i> and <i>Hayguntigay,</i> two medicinal\n[L11] roots; <i>Myrobalans;</i> and <i>Dinduga</i> gum; all which they procure from\n[L12] the <i>Eriligaru.</i> The whole wax of the country used formerly to be",
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2579,
+          3454
+        ],
+        "sent": [
+          [
+            1652,
+            2213
+          ],
+          [
+            1354,
+            1791
+          ],
+          [
+            1354,
+            1791
+          ],
+          [
+            1354,
+            1791
+          ],
+          [
+            1354,
+            1791
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1354,
+            1791
+          ],
+          [
+            1225,
+            0,
+            2579,
+            1791
+          ],
+          [
+            0,
+            1663,
+            1354,
+            3454
+          ],
+          [
+            1225,
+            1663,
+            2579,
+            3454
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 30979,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1461,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.1021666,
+    "latency_ms": 15517,
+    "timestamp": "2026-11-14T07:12:10.009851+00:00",
+    "response_hash": "fc75f1fc8a797ed90ab7fc72d46007645bcceb1fadca8d964b7b14c803d0379b",
+    "bbox_values_clamped": 1,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0054"
+  }
+}

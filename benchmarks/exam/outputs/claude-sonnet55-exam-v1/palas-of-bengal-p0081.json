@@ -1,0 +1,288 @@
+{
+  "wire": {
+    "printed_folio": "111",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          390,
+          100,
+          640,
+          122
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          890,
+          110,
+          920,
+          126
+        ],
+        "text": "111"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          135,
+          920,
+          195
+        ],
+        "text": "[L01] 2.  <i>-nalinī-suhaṁsaḥ || Guhy-āvalī-vivṛtiḥ || Vivṛtiḥ paṇḍita-sthavira-Śrī-Ghanade-</i>\n[L02] <i>vasya ||</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          160,
+          195,
+          920,
+          250
+        ],
+        "text": "[L01] 3.  <i>Govindapāladevānāṁ saṁ</i> 37 <i>Śrāmaṇa dine</i> 11 <i>likhitam-idaṁ pustakaṁ kā</i>\n[L02] <i>Śrī-Gayākareṇ-eti ||</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          262,
+          920,
+          305
+        ],
+        "text": "[L01] (5) Colophone of a MS. of the <i>Pañcākāra</i> in the collection of the University of\n[L02] Cambridge:—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          312,
+          920,
+          375
+        ],
+        "text": "[L01] 1.  <i>Hemante Ratnasambhavaḥ | Vasante Amitābhaḥ ' Grīṣmc Amogha-siddhiḥ |</i>\n[L02] <i>Śiśire Vajrasattvaḥ | Dharmma-dhātu Vajrasatvaḥ dvāre Vajrasa-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          375,
+          920,
+          428
+        ],
+        "text": "[L01] 2.  <i>-tvaḥ , Sarvva-trailokyam-ekákára-vajrasatvaḥ praśasyate | pañcākār-ātmakaṁ</i>\n[L02] <i>sarvvaṁ trailokyaṁ sacarācaraṁ | yady-api rājyaṁ nirvvika-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          428,
+          920,
+          483
+        ],
+        "text": "[L01] 3.  <i>-lpamayaṁ dṛśyate | Jagat pañcaskandha-svabhāvena pañca-Vuddhāḥ pra-</i>\n[L02] <i>kīrttitāḥ | Pañcāvaraṇa-nirmmuktā Vuddhāḥ syuḥ pañca-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          483,
+          920,
+          540
+        ],
+        "text": "[L01] 4.  <i>Kaulikāḥ | Kāni pañc-āvaraṇāni jñeyāni kleśas-tathā janma-karmma-saṁjñ-</i>\n[L02] <i>ānam-ajñānañ-ca tath-aiva-ca | pañcāvaraṇāni</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          540,
+          920,
+          597
+        ],
+        "text": "[L01] 5.  <i>c-aitāni kathitāni tathāgataiḥ | Evaṁ vimṛṣyamāṇo bhāvayet satataṁ prāp-</i>\n[L02] <i>ṇotyagrajāṁ vodhim | Samyak-sambuddha-bhāṣitaḥ pañcākā-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          597,
+          920,
+          655
+        ],
+        "text": "[L01] 6.  <i>-raḥ samāptaḥ || Parameśvar-ety-ādi rājāvalī pūrvvavat ' Śrīmad-Govinda-pāla-</i>\n[L02] <i>devānāṁ vinaṣṭa-rājye aṣṭa-trimśat-samvatsare s</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          655,
+          920,
+          715
+        ],
+        "text": "[L01] 7.  <i>bhilikhyamānc . Jyaiṣṭha-Kṛṣṇ-āṣṭmyāṁ tithau Yatra saṁ</i> 38 <i>Jyaiṣṭhadine</i> 8\n[L02] <i>likhitam-idaṁ pustakaṁ Kā Śrī-Gayākareṇ-eti</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          735,
+          920,
+          790
+        ],
+        "text": "[L01] (6) Colophone of a MS. of the <i>Yoga-ratna-mālā</i> by Kāhṇa or <i>Kṛṣṇācārya</i> in the\n[L02] collection of the University of Cambridge<sup>1</sup> :—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          800,
+          920,
+          860
+        ],
+        "text": "[L01] 1.  <i>-de | Mahāsūkṣma-savāg-gocaratvāt | Vajrastathāgatāḥ | Teṣāṁmaṇḍaṁ sāraṁ. |</i>\n[L02] <i>Nabho-ghanam-anābhāṣatvāt , Virajaskaṁ kleśakṣayāt Mokṣadaṁ</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          860,
+          920,
+          920
+        ],
+        "text": "[L01] 2.  <i>Saṁsārātikrāntavāt | Pitā te tvam-as-īti | Tath-aiva praty-ātma-vedytvāt |</i>\n[L02] <i>Vajrapadmayor-adhiṣṭhānaṁ yen-ādhiṣṭhyate | Yogaratnasya mālā</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          920,
+          920,
+          975
+        ],
+        "text": "[L01] 3.  <i>-yāṁ kṛtvā Hevajra-pañjikāṁ | yat-puṇyam-ācitaṁ tena niklesaḥ syād-akhilo</i>\n[L02] <i>janaḥ || Śrī-Hevajrapañjikā Yogaratnamālā sa-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          975,
+          920,
+          1000
+        ],
+        "text": "[L01] 4.  <i>-māptā || Kṛtir-iyaṁ Paṇḍit-ācārya Śrī-Kahṇa-pādānāṁ-iti | Parameśvar-</i>\n[L02] <i>ety-ādi rājāvalī pūrvvavat | Śrīma-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          1000,
+          920,
+          1000
+        ],
+        "text": "[L01] 5.  <i>-dgovindapāladevānāṁ saṁ</i> 39 <i>bhādradine</i> 14 <i>likhitam-idaṁ pustakaṁ kā</i>\n[L02] <i>Śrī Gayākareṇa ||</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          80,
+          1000,
+          920,
+          1000
+        ],
+        "text": "[L01] (7) A MS. of the <i>Aṣṭasāhasrikā Prajñāpāramitā</i> examined by Mahāmahopādhyāya\n[L02] Hara Prasāda Śāstrī in 1893.  “The work is on palm-leaves pressed between two\n[L03] wooden boards, with sticks inserted through holes in place of strings.  One of the\n[L04] boards is besmeared with sandal paste, which has accumulated there for ages.  The\n[L05] MS. was evidently an object of worship, and as Prajñāpāramitā is also called Raksha-\n[L06] Bhagavatī, it appears to have been regarded as a charm for protection against evils.\n[L07] The MS. was copied in the 38th year of Govindapāla, who is styled Gauṛeśvara, i.e.\n[L08] the year 1198 <sc>A.D.</sc><sup>2</sup>"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          240,
+          1000,
+          830,
+          1000
+        ],
+        "text": "<sup>1</sup> Bendall's Catalogue of Buddhist Sanskrit MSS. in the University Library, Cambridge, p 190.",
+        "note_label": "1"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          240,
+          1000,
+          400,
+          1000
+        ],
+        "text": "<sup>2</sup> J.A.S.B., 1893, Pt. I, p. 253.",
+        "note_label": "2"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2313,
+          3296
+        ],
+        "sent": [
+          [
+            1611,
+            2296
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ],
+          [
+            2313,
+            1184
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2313,
+            1184
+          ],
+          [
+            0,
+            1056,
+            2313,
+            2240
+          ],
+          [
+            0,
+            2112,
+            2313,
+            3296
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29144,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2859,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0613933,
+    "latency_ms": 17364,
+    "timestamp": "2026-11-14T07:01:34.879052+00:00",
+    "response_hash": "77157d1e8fa8b7b7cb0937f1a444a630ebb339fa1052f04ad8b566cc08b30fe8",
+    "bbox_values_clamped": 9,
+    "exam_copied_from": "exam-v1/exam-claude-sonnet55/page_0006"
+  }
+}

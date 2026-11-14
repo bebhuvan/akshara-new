@@ -1,0 +1,878 @@
+{
+  "wire": {
+    "printed_folio": "217",
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "sideways_table"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          330,
+          100,
+          580,
+          130
+        ],
+        "text": "<sc>CHAPTER LXXX.</sc>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          850,
+          100,
+          900,
+          130
+        ],
+        "text": "217"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          160,
+          930,
+          930
+        ],
+        "text": "The Zodiacal Signs. | Aries. | Taurus. | Gemini. | Cancer. | Leo. | Virgo. | Libra. | Scorpio. | Arcitenens. | Capricornus. | Amphora. | Pisces.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "The Zodiacal Signs.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Aries.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Taurus.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Gemini.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Cancer.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Leo.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Virgo.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Libra.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Scorpio.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Arcitenens.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Capricornus.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Amphora.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<i>Pisces.</i>",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          160,
+          930,
+          930
+        ],
+        "text": "Their dominants. | Mars. | Venus. | Mercury. | Moon. | Sun. | Mercury. | Venus. | Mars. | Jupiter. | Saturn. | Saturn. | Jupiter.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Their dominants.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mars.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Venus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mercury.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Moon.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Sun.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mercury.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Venus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mars.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Jupiter.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Saturn.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Saturn.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Jupiter.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          160,
+          930,
+          930
+        ],
+        "text": "Altitudes: Degrees. | 10 | 3 | o | o | o | 15 | 20 | o | o | 28 | o | 27",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Altitudes: Degrees.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "15",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "28",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "27",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          160,
+          930,
+          930
+        ],
+        "text": "Altitude. | Sun. | Moon. | o | Jupiter. | o | Mercury. | Saturn. | o | o | Mars. | o | Venus.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Altitude.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Sun.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Moon.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Jupiter.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mercury.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Saturn.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mars.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Venus.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          160,
+          930,
+          930
+        ],
+        "text": "Dominants of the malatrikona. | Mars. | Moon. | o | o | Sun. | Mercury. | Venus. | o | Jupiter. | o | Saturn. | Jupiter.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Dominants of the malatrikona.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mars.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Moon.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Sun.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Mercury.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Venus.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Jupiter.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Saturn.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "o",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          160,
+          930,
+          930
+        ],
+        "text": "Whether male or female. | Male. | Female. | Male. | Female. | Male. | Female. | Male. | Female. | Male. | Female. | Male. | Female.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Whether male or female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Male.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Female.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          160,
+          930,
+          930
+        ],
+        "text": "Whether lucky or unlucky. | Unlucky. | Lucky. | Unlucky. | Lucky. | Unlucky. | Lucky. | Unlucky. | Lucky. | Unlucky. | Lucky. | Unlucky. | Lucky.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Whether lucky or unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Unlucky.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lucky.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          160,
+          930,
+          930
+        ],
+        "text": "The colours. | Reddish. | White. | Green. | Yellowish. | Gray. | Many coloured. | Black. | Golden. | ... | Striped white and black. | Brown. | Dust-coloured.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "The colours.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Reddish.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "White.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Green.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Yellowish.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Gray.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Many coloured.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Black.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Golden.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "...",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Striped white and black.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Brown.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Dust-coloured.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          160,
+          930,
+          930
+        ],
+        "text": "The directions. | Due east. | S.S.E. | W.S.W. | N.N.W. | E.N.E. | Due south. | Due west. | Due north. | E.S.E. | S.S.W. | W.N.W. | N.N.E.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "The directions.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Due east.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "S.S.E.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "W.S.W.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "N.N.W.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "E.N.E.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Due south.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Due west.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Due north.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "E.S.E.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "S.S.W.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "W.N.W.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "N.N.E.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          90,
+          160,
+          930,
+          930
+        ],
+        "text": "In what manner they rise. | Stretched on the ground. | Stretched on the ground. | Lying on the side. | Stretched on the ground. | Standing erect. | Standing erect. | Standing erect. | Standing erect. | Stretched on the ground. | Stretched on the ground. | Standing erect. | Standing erect.",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "In what manner they rise.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Stretched on the ground.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Stretched on the ground.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Lying on the side.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Stretched on the ground.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Stretched on the ground.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Stretched on the ground.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Standing erect.",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          700,
+          920,
+          820,
+          950
+        ],
+        "text": "Page 305."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1857,
+          3134
+        ],
+        "sent": [
+          [
+            1484,
+            2505
+          ],
+          [
+            1857,
+            1631
+          ],
+          [
+            1857,
+            1631
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            1857,
+            1631
+          ],
+          [
+            0,
+            1503,
+            1857,
+            3134
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 26322,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4549,
+    "thoughts_tokens": 2689,
+    "cost_estimate_usd": 0.00504403,
+    "latency_ms": 25295,
+    "timestamp": "2026-11-14T07:08:08.304671+00:00",
+    "response_hash": "92580db89d85b7c05f252f4e2255f7d31fbbf8f949e5da7b926fe04a30945ea2",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0040"
+  }
+}

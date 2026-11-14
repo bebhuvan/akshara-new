@@ -8,6 +8,21 @@
 
 ---
 
+## 2026-11-14 — Claude bake-off on the exam (`$11.49`, approved by Bhuvanesh)
+- **Question**: do Claude models read the 54 hard pages better than Gemini (D26 reader, effort low, primary read only)?
+- **Runs**: `exam-claude-haiku55` $0.15, `exam-claude-sonnet55` $2.68, `exam-claude-opus55` (native strips) $5.30,
+  `exam-claude-opus55-page` (one downscaled image) $3.35; probes $0.01. All 54 pages read by each, none failed.
+- **Result** (char / special / markup / numeric cells): Hydrogen 0.58 / 3.96 / 17.6 / 1.1%; Sonnet 1.63 / 8.22 /
+  14.9 / 38.9%; Opus single image 2.20 / 12.4 / 15.9 / 13.4%; Opus strips 7.84 / 16.0 / 21.5 / 33.2%; Haiku 3.89 /
+  15.7 / 43.7 / 44.2%. No Claude reader beats Hydrogen or Flash on letters or accents; Sonnet beats both on markup
+  and block types (4.2% vs Hydrogen 14.5%).
+- **Why**: not modernisation — Opus changed or stripped accents on 33 of 1,531 accented words (Hydrogen 43). It
+  leaves text out: 119 accented words missing (Hydrogen 19), and once wrote "Standard–1663 rows" in place of a
+  ~50-row table. Effort low gave zero thinking tokens on every page. Strips made Opus worse (it stopped early and
+  mislocated boxes), so the single image is the better way to show pages to Claude.
+- **Decision**: D27 — Claude supplies no text; strips are no longer the default. Next test, if wanted: Opus at
+  effort high on the tuning half (thinking on), single image.
+
 ## 2026-11-14 — Akbar editions rebuilt from stored evidence (`$0`)
 - **Why**: D22 switched the table adjudicator off, but its saved rewrites of Akbar-to-Aurangzeb pp. 151, 285 and
   India-at-the-Death-of-Akbar p. 149 were still live (e.g. `Acces-sion.`, leader dots dropped, `'` -> `’`).

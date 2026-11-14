@@ -1,0 +1,883 @@
+{
+  "wire": {
+    "printed_folio": "110",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          520,
+          70,
+          555,
+          90
+        ],
+        "text": "110"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          95,
+          900,
+          125
+        ],
+        "text": " | <sc>Roman</sc> | <sc>Parthian</sc> | ",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": ""
+          },
+          {
+            "text": "<sc>Roman</sc>"
+          },
+          {
+            "text": "<sc>Parthian</sc>"
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          113,
+          900,
+          128
+        ],
+        "text": "B.C. A.D. | | | B.C.",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "B.C. A.D."
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "B.C."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          128,
+          900,
+          150
+        ],
+        "text": "39- 14 | Augustus Cæsar | Phra.tes IV | 37- 2",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "39- 14"
+          },
+          {
+            "text": "Augustus Cæsar"
+          },
+          {
+            "text": "Phra<unclear>a</unclear>tes IV"
+          },
+          {
+            "text": "37- 2"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          148,
+          900,
+          162
+        ],
+        "text": "A.D. | | | B.C. A.D.",
+        "table_role": "subheader",
+        "cells": [
+          {
+            "text": "A.D."
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": "B.C. A.D."
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          160,
+          900,
+          180
+        ],
+        "text": "14- 37 | Tiberius | Phraataces | 2- ?",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "14- 37"
+          },
+          {
+            "text": "Tiberius"
+          },
+          {
+            "text": "Phraataces"
+          },
+          {
+            "text": "2- ?"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          180,
+          900,
+          198
+        ],
+        "text": "37- 41 | Caligula | Orodes II | ?",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "37- 41"
+          },
+          {
+            "text": "Caligula"
+          },
+          {
+            "text": "Orodes II"
+          },
+          {
+            "text": "?"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          199,
+          900,
+          217
+        ],
+        "text": "41- 54 | Claudius | Vonones I | ?- 16",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "41- 54"
+          },
+          {
+            "text": "Claudius"
+          },
+          {
+            "text": "Vonones I"
+          },
+          {
+            "text": "?- 16"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          218,
+          900,
+          236
+        ],
+        "text": "54- 68 | Nero | Artabanus III | 16- 42",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "54- 68"
+          },
+          {
+            "text": "Nero"
+          },
+          {
+            "text": "Artabanus III"
+          },
+          {
+            "text": "16- 42"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          237,
+          900,
+          255
+        ],
+        "text": "68- 69 | Galba | Vardanes | 42- 46",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "68- 69"
+          },
+          {
+            "text": "Galba"
+          },
+          {
+            "text": "Vardanes"
+          },
+          {
+            "text": "42- 46"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          256,
+          900,
+          274
+        ],
+        "text": "69 | Otho | Gotarzes | 46- 51",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "69"
+          },
+          {
+            "text": "Otho"
+          },
+          {
+            "text": "Gotarzes"
+          },
+          {
+            "text": "46- 51"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          275,
+          900,
+          293
+        ],
+        "text": "69 | Vitellius | Vonones II | 51",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "69"
+          },
+          {
+            "text": "Vitellius"
+          },
+          {
+            "text": "Vonones II"
+          },
+          {
+            "text": "51"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          294,
+          900,
+          312
+        ],
+        "text": "69- 79 | Vespasian | Volagases I | 51- 78",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "69- 79"
+          },
+          {
+            "text": "Vespasian"
+          },
+          {
+            "text": "Volagases I"
+          },
+          {
+            "text": "51- 78"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          313,
+          900,
+          331
+        ],
+        "text": "79- 81 | Titus | Pacorus | 78-108",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "79- 81"
+          },
+          {
+            "text": "Titus"
+          },
+          {
+            "text": "Pacorus"
+          },
+          {
+            "text": "78-108"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          332,
+          900,
+          350
+        ],
+        "text": "81- 96 | Domitian | Chosroes | 108-130",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "81- 96"
+          },
+          {
+            "text": "Domitian"
+          },
+          {
+            "text": "Chosroes"
+          },
+          {
+            "text": "108-130"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          351,
+          900,
+          369
+        ],
+        "text": "96- 98 | Nerva | Volagases II | 130-149",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "96- 98"
+          },
+          {
+            "text": "Nerva"
+          },
+          {
+            "text": "Volagases II"
+          },
+          {
+            "text": "130-149"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          370,
+          900,
+          388
+        ],
+        "text": "98-117 | Trajan | Volagases III | 149-191",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "98-117"
+          },
+          {
+            "text": "Trajan"
+          },
+          {
+            "text": "Volagases III"
+          },
+          {
+            "text": "149-191"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          389,
+          900,
+          407
+        ],
+        "text": "117-138 | Hadrian | Volagases IV | 191-209",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "117-138"
+          },
+          {
+            "text": "Hadrian"
+          },
+          {
+            "text": "Volagases IV"
+          },
+          {
+            "text": "191-209"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          408,
+          900,
+          426
+        ],
+        "text": "138-161 | Antoninus Pius | disputed succession: | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "138-161"
+          },
+          {
+            "text": "Antoninus Pius"
+          },
+          {
+            "text": "disputed succession:"
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          430,
+          900,
+          466
+        ],
+        "text": "161-169 | Marcus Aurelius\nLucius Verus | Volagases V\nArtabanus III | 209-215",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "161-169"
+          },
+          {
+            "text": "Marcus Aurelius\nLucius Verus"
+          },
+          {
+            "text": "Volagases V\nArtabanus III"
+          },
+          {
+            "text": "209-215"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          467,
+          900,
+          485
+        ],
+        "text": "169-180 | Marcus Aurelius | Artabanus III | 215-226",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "169-180"
+          },
+          {
+            "text": "Marcus Aurelius"
+          },
+          {
+            "text": "Artabanus III"
+          },
+          {
+            "text": "215-226"
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          486,
+          910,
+          504
+        ],
+        "text": "180-192 | Commodus | (End of Parthian Empire) | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "180-192"
+          },
+          {
+            "text": "Commodus"
+          },
+          {
+            "text": "(End of Parthian Empire)"
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          505,
+          540,
+          523
+        ],
+        "text": "193 | Pertinax | | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "193"
+          },
+          {
+            "text": "Pertinax"
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          524,
+          540,
+          542
+        ],
+        "text": "193 | Didius Julianus | | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "193"
+          },
+          {
+            "text": "Didius Julianus"
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          543,
+          540,
+          561
+        ],
+        "text": "193-211 | Septimius Severus | | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "193-211"
+          },
+          {
+            "text": "Septimius Severus"
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          565,
+          540,
+          600
+        ],
+        "text": "211-212 | Caracalla\nGeta | | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "211-212"
+          },
+          {
+            "text": "Caracalla\nGeta"
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          601,
+          540,
+          619
+        ],
+        "text": "212-217 | Caracalla | | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "212-217"
+          },
+          {
+            "text": "Caracalla"
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          620,
+          540,
+          638
+        ],
+        "text": "217-218 | Macrinus | | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "217-218"
+          },
+          {
+            "text": "Macrinus"
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          639,
+          540,
+          657
+        ],
+        "text": "218-222 | Heliogabalus | | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "218-222"
+          },
+          {
+            "text": "Heliogabalus"
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          210,
+          658,
+          540,
+          676
+        ],
+        "text": "222-235 | Alexander Severus | | ",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "222-235"
+          },
+          {
+            "text": "Alexander Severus"
+          },
+          {
+            "text": ""
+          },
+          {
+            "text": ""
+          }
+        ]
+      },
+      {
+        "type": "body",
+        "bbox": [
+          200,
+          683,
+          660,
+          708
+        ],
+        "text": "[L01] Two Roman Emperors serving together:",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          225,
+          709,
+          710,
+          733
+        ],
+        "text": "[L01] Marcus Aurelius, Lucius Verus—161-169.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          225,
+          732,
+          540,
+          752
+        ],
+        "text": "[L01] Caracalla, Geta—211-212.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          225,
+          751,
+          570,
+          775
+        ],
+        "text": "[L01] Valerian, Gallienus—253-259.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          225,
+          774,
+          920,
+          800
+        ],
+        "text": "[L01] Diocletian, Maximian—286-305, and through several succeed-\n[L02] ing reigns.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          145,
+          815,
+          920,
+          915
+        ],
+        "text": "[L01] 24. <b>Saffron</b> (<i>Crocus sativus</i>, Linn., order <i>Iridaceæ</i>).—The part\n[L02] that entered into trade was the stamens and pistils of the flower,\n[L03] which were used medicinally, as a paint or dye, a seasoning in cook-\n[L04] ery, and a perfume or ingredient of ointments.\n[L05] As a perfume, halls, theatres and courts were strewed with the",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2160,
+          3600
+        ],
+        "sent": [
+          [
+            1484,
+            2474
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ],
+          [
+            2160,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2160,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2160,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2160,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 29162,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3597,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0688093,
+    "latency_ms": 19454,
+    "timestamp": "2026-11-14T07:07:09.017416+00:00",
+    "response_hash": "19c55e05484b91ee2f5b71c289cef02fd419097fd41950b1ae0be5e5039239fa",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-sonnet55/page_0031"
+  }
+}

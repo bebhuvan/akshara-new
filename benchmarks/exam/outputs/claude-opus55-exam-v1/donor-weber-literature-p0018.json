@@ -1,0 +1,144 @@
+{
+  "wire": {
+    "printed_folio": "xvi",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          130,
+          98,
+          175,
+          122
+        ],
+        "text": "xvi"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          335,
+          95,
+          670,
+          125
+        ],
+        "text": "<i>TABLE OF CONTENTS.</i>"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          222,
+          150,
+          775,
+          425
+        ],
+        "text": "32 ; Várkali, the school of the Śunakas, 33 ; Śaunaka, Pañchála Bábhravya, 34; mythology of the primitive Indo-Germanic time, 35 ; Persian and Indian cycles of legend, 36, 37 ; mode of life of the Indians in their ancient home, 37, 38 ; reasons why they left their ancient homes, 38, 39 ; different constituents of Ṛigveda-Saṃhitá, 39 ; gods to whom the hymns are addressed, 40 ; exegetic literature connected with the Saṃhitá: Yáska, 41 ; Sáyaṇa, 41, 42 ; editions, translations, &c., 43, 44."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          160,
+          428,
+          400,
+          452
+        ],
+        "text": "(<i>b</i>) <i>Bráhmaṇas</i>, 44–52."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          200,
+          455,
+          775,
+          672
+        ],
+        "text": "Aitareya- and Śáñkháyana-Bráhmaṇas, 44 ; data therein bearing on time of their composition, 45 ; they presuppose earlier compositions with similar contents, 45–47 ; fables and legends contained in these two Bráhmaṇas, 47 ; the Áraṇyakas of the Ṛik : Aitareya-Áraṇyaka, 48 ff. ; Kaushítakáraṇyaka, Kaushítakopanishad, 50, 51 ; Śaṃkara's commentaries on the Upanishads, 51 ; Váshkala-Upanishad, 52."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          160,
+          675,
+          340,
+          700
+        ],
+        "text": "(<i>c</i>) <i>Sútras</i>, 52, 62."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          200,
+          703,
+          775,
+          890
+        ],
+        "text": "The Śrauta-Sútras of Áśvaláyana and Śáñkháyana, 52 ff. ; commentaries thereon, 54, 55 ; the Gṛihya-Sútras of Áśvaláyana and Śáñkháyana, 55 ff. ; the literature presupposed in these, 56, 57 ; Ṛik-Prátiśákhya, Upalekha, 59, 60 ; Śikshá, Chhandas, Jyotisha, 60, 61 ; Anukramaṇís, 61 ; Bṛihaddevatá, Ṛigvidhána, Pariśishṭas, 62."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          132,
+          893,
+          865,
+          922
+        ],
+        "text": "<i>B.</i>—SÁMAVEDA, . . . . . . . . . . 63–85"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          155,
+          925,
+          350,
+          950
+        ],
+        "text": "(<i>a</i>) <i>Saṃhitá</i>, 63–66."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          200,
+          952,
+          775,
+          1000
+        ],
+        "text": "Its arrangement, 63 ; the Gánas, 64 ; antiquity of the readings of the Sáma-Saṃhitá, 64, 65 ; recensions, 65 ; editions, &c., 65, 66."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1403,
+          2199
+        ],
+        "sent": [
+          [
+            1403,
+            2199
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 17467,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1210,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0430948,
+    "latency_ms": 11189,
+    "timestamp": "2026-11-14T07:08:31.385569+00:00",
+    "response_hash": "80159f31515a484c3ed7ce2b8adf1f706c822a827075b5a7b50f659a2abdaae4",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0038"
+  }
+}

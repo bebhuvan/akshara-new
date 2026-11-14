@@ -1,0 +1,182 @@
+{
+  "wire": {
+    "printed_folio": "39",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          300,
+          60,
+          680,
+          110
+        ],
+        "text": "<sc>THE FIRST DISCIPLES.</sc>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          875,
+          65,
+          912,
+          105
+        ],
+        "text": "39"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          100,
+          915,
+          160
+        ],
+        "text": "[L01] was on this occasion that the Blessed One spoke the verse,\n[L02] “ He who, though dressed in gorgeous apparel, walks in\n[L03] the way of truth,” &c.<sup>1</sup> (f. 74).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          165,
+          915,
+          262
+        ],
+        "text": "[L04] Then Yaças and his father returned home, and when it\n[L05] was morning the Buddha went to his house, and, after\n[L06] having partaken of the food provided for him by the wife\n[L07] and mother of Yaças, he preached to them and converted\n[L08] them, and they became lay followers (<i>upasikas</i>), (f. 75<sup>b</sup>).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          268,
+          915,
+          398
+        ],
+        "text": "[L09] Now Yaças had four friends,<sup>2</sup> Purna (<i>Gang-po</i>), Vimala\n[L10] (<i>Dri-med</i>), Gavampati (<i>Ba-lang bdag</i>), and Subahu (<i>Lag-\n[L11] bzangs</i>), and when they had heard that Yaças had become\n[L12] a bhikshu, they also came and asked the Blessed One to\n[L13] admit them into his order. When he had finished preach-\n[L14] ing to them they became arhats. At that time there\n[L15] were ten arhats in the world, exclusive of the Buddha\n[L16] (f. 77<sup>b</sup>).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          404,
+          915,
+          512
+        ],
+        "text": "[L17] Fifty young men of the leading families of Benares,<sup>3</sup>\n[L18] on hearing of these conversions, entered the order (f.\n[L19] 78-79), and they also became arhats shortly after, so that\n[L20] there were sixty arhats in the world.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          110,
+          520,
+          915,
+          700
+        ],
+        "text": "[L21] While still at the deer-park of Rishivadana he sent\n[L22] the sixty out two by two (f. 79<sup>b</sup>) to spread the doctrine\n[L23] that would help all creation, and he went towards the\n[L24] Senani village at Uruvilva.<sup>4</sup> Before he left, however,\n[L25] Mara took the appearance of a young brahman and came\n[L26] and mocked at him for saying that he had found deliver-\n[L27] ance, whereas he was yet in Mara's grasp. The Buddha\n[L28] recognised him, and with a few words put him to\n[L29] flight.<sup>5</sup> Then the Blessed One went towards the Senani",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          110,
+          720,
+          470,
+          870
+        ],
+        "text": "[L01] <sup>1</sup> See Udanavarga, chap. xxxiii.\n[L02] 1, p. 185 ; also Feer, <i>op. cit.</i>, p. 24.\n[L03] <sup>2</sup> Bigandet (p. 126) says that they\n[L04] belonged “to the most illustrious\n[L05] families of Baranathu (Benares), and\n[L06] formerly connected with Ratha by\n[L07] the ties of friendship.”\n[L08] <sup>3</sup> “Who had been the companions\n[L09] of Ratha (Yaças) while in the world,”\n[L10] adds Bigandet (p. 129).\n[L11] <sup>4</sup> The text is “<i>Lteng-rgyas-kyi-\n[L12] grong-khyer-sde-chan,</i>” which can",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          520,
+          720,
+          890,
+          870
+        ],
+        "text": "[L13] only be translated by the Senani\n[L14] village of Uruvilva. See Feer,\n[L15] Etudes Bouddhiques, Le Sutra de\n[L16] l'Enfant, p. 67, note. Bigandet (p.\n[L17] 132) says, “The village of Thena\n[L18] (Sena), situated in the vicinity of\n[L19] the solitude of Ooroowila (Uru-\n[L20] vilva).” Also Rhys Davids, Sacred\n[L21] Books of the East, xiii. p. 113.\n[L22] <sup>5</sup> Cf. Bigandet, p. 132; Feer,\n[L23] Annales de Musee Guimet, v. p.\n[L24] 31.",
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          2042,
+          3600
+        ],
+        "sent": [
+          [
+            1456,
+            2567
+          ],
+          [
+            2042,
+            1286
+          ],
+          [
+            2042,
+            1286
+          ],
+          [
+            2042,
+            1286
+          ]
+        ],
+        "tiles": [
+          [
+            0,
+            0,
+            2042,
+            1286
+          ],
+          [
+            0,
+            1157,
+            2042,
+            2443
+          ],
+          [
+            0,
+            2314,
+            2042,
+            3600
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 28539,
+    "cached_input_tokens": 13413,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1812,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.00255273,
+    "latency_ms": 8317,
+    "timestamp": "2026-11-14T07:10:21.282303+00:00",
+    "response_hash": "ee9bba104e4ffe46a4ae952e39c45796a3cbc51eaf37e96584a0c797256ac6ef",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-haiku55/page_0053"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "wire": {
+    "printed_folio": "291",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          375,
+          80,
+          640,
+          103
+        ],
+        "text": "TABAKA'T-I AKBARI."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          858,
+          78,
+          905,
+          105
+        ],
+        "text": "291"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          100,
+          120,
+          905,
+          640
+        ],
+        "text": "[L01] In Muharram, 972 (August, 1564), the Imperial camp moved\n[L02] from Mandú, and was pitched in sight of the town of Nálcha.<sup>1</sup>\n[L03] Karra Bahádur Khán was appointed governor of Mandú, and an\n[L04] order was made directing a party of the Imperial followers who\n[L05] remained behind in Mandú to stay in that province along with\n[L06] Karra Bahádur, and zealously serve His Majesty. Two days\n[L07] after, the camp moved towards A'gra, and upon reaching Ujjain,\n[L08] it remained there four days, in consequence of heavy rain. In\n[L09] four days' march from thence it reached Sárangpúr, and in a\n[L10] week afterwards it arrived at the <i>pargana</i> of Kherár, within\n[L11] sight of the town. By regular stages it reached Siprí. Here\n[L12] the scouts brought in news of a herd of elephants, in which there\n[L13] was one very large animal.<sup>2</sup> The royal servants went in chase of\n[L14] them, and captured the whole of them. Proceeding by way of\n[L15] Narwar and Gwalior, the Emperor reached A'gra on the 3rd\n[L16] Rabí'u-l awwal. In the course of this year the Emperor had\n[L17] twins borne to him, one of whom was named Hasan, the other\n[L18] Husain ; but they lived only a month.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          100,
+          642,
+          905,
+          925
+        ],
+        "text": "[L01] After His Majesty returned from Mandú, and while he was\n[L02] enjoying himself at A'gra, he often rode out to Kákrání,<sup>3</sup> a village\n[L03] in the vicinity of the capital, which was remarkable for the\n[L04] purity of its air and the excellence of its water. He deemed\n[L05] this a suitable site for a palace, so he ordered one to be built.\n[L06] In a short time fine houses arose, and a great town sprung up,\n[L07] which was called Nagar-chín.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          318,
+          940,
+          705,
+          975
+        ],
+        "text": "<i>Account of Khwája Mu'azzam.</i>",
+        "heading_level": 3
+      },
+      {
+        "type": "body",
+        "bbox": [
+          100,
+          985,
+          905,
+          1000
+        ],
+        "text": "[L01] Khwája Mu'azzam was maternal uncle of the Emperor. He\n[L02] was son of 'Alí Akbar, and a descendant of Shaiku-l Islám\n[L03] Ahmad Jám. This person had been guilty of several dis-\n[L04] graceful actions during the reign of the Emperor Humáyún,",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          120,
+          1000,
+          625,
+          1000
+        ],
+        "text": "<sup>1</sup> Five or six miles north of Mandú.",
+        "note_label": "1"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          100,
+          1000,
+          905,
+          1000
+        ],
+        "text": "[L01] <sup>2</sup> \"In the present day there are not such forests near Siprí as to afford shelter for\n[L02] droves of elephants.\"—Briggs, Firishta, vol. ii. p. 216.",
+        "note_label": "2"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          100,
+          1000,
+          905,
+          1000
+        ],
+        "text": "[L01] <sup>3</sup> \"Lagrání\" in one MS.; Badáúní (vol. ii. p. 80) has \"Gahráwali.\" گلراني\n[L02] —<i>T. Alfí.</i> ککلراني—<i>Akbar-náma</i>, vol. ii. p. 298.",
+        "note_label": "3"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "tiles",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "tiles",
+        "source_px": [
+          1426,
+          2388
+        ],
+        "sent": [
+          [
+            1426,
+            2388
+          ]
+        ],
+        "downscaled": false
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 17824,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1430,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0489228,
+    "latency_ms": 12271,
+    "timestamp": "2026-11-14T07:09:36.347586+00:00",
+    "response_hash": "0b47fd2297f8e8aef75d5a1659d70f9f7b8f7f43717c5789ba82a76c368db559",
+    "bbox_values_clamped": 7,
+    "exam_copied_from": "exam-v1/exam-claude-opus55/page_0044"
+  }
+}

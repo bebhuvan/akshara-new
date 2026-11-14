@@ -1,0 +1,126 @@
+{
+  "wire": {
+    "printed_folio": "11",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          310,
+          85,
+          590,
+          105
+        ],
+        "text": "THERMOPYLÆ",
+        "heading_level": 1
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          135,
+          122,
+          720,
+          232
+        ],
+        "text": "[L01] IS there none to say, ‘Twas well’ ?\n[L02] Shall not Fame their story tell,\n[L03] Why they fought, and why they fell ?\n[L04] ’Twas to be free !"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          135,
+          250,
+          770,
+          390
+        ],
+        "text": "[L01] O ! who would live a crouching slave,\n[L02] While yet this earth can give a grave ?\n[L03] Who would not rather death than shame,\n[L04] While thinking on thine awful name,\n[L05] Thermopylæ !"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          408,
+          720,
+          520
+        ],
+        "text": "[L01] Small their number, high their pride,\n[L02] Great they lived, and nobly died,\n[L03] Friends and brothers, side by side,\n[L04] Within that pass :"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          135,
+          537,
+          770,
+          676
+        ],
+        "text": "[L01] His barbarous hordes, and countless hosts\n[L02] The Persian brought from distant coasts ;\n[L03] Like hunted deer those hosts were slain ;\n[L04] Before thine arm their might was vain,\n[L05] Leonidas !"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          133,
+          693,
+          735,
+          805
+        ],
+        "text": "[L01] Curse on him who did betray\n[L02] Sparta’s sons, and showed the way\n[L03] Where every hope of victory lay\n[L04] To Persia’s bands !"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          135,
+          822,
+          620,
+          880
+        ],
+        "text": "[L01] But Sparta’s sons, a hero each,\n[L02] Did, on that day, a lesson teach",
+        "continues_to_next": true
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          415,
+          898,
+          450,
+          918
+        ],
+        "text": "11"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "image_mode": "page",
+    "effort": "low",
+    "max_tokens": 24576,
+    "images": [
+      {
+        "image_mode": "page",
+        "source_px": [
+          2576,
+          3600
+        ],
+        "sent": [
+          [
+            1624,
+            2270
+          ]
+        ],
+        "downscaled": true
+      }
+    ],
+    "finish_reason": "end_turn",
+    "input_tokens": 18194,
+    "cached_input_tokens": 13414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 693,
+    "thoughts_tokens": 0,
+    "cost_estimate_usd": 0.0356628,
+    "latency_ms": 7256,
+    "timestamp": "2026-11-14T07:21:22.445987+00:00",
+    "response_hash": "b77a59961b3ae7248b6294ef1cf1322cdd7994151452f8f00553f6033bdd8c3b",
+    "bbox_values_clamped": 0,
+    "exam_copied_from": "exam-v1/exam-claude-opus55-page/page_0037"
+  }
+}
