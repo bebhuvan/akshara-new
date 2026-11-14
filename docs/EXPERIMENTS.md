@@ -229,6 +229,10 @@ repeat moves table cells by 5 points, so routing is re-decided only after fresh 
 6. Repeat each main reader at least once to put error bars on every number above.
 7. Derive the spelling note from a canary sample instead of a full first pass (cheaper, and avoids using the
    page's own first-pass reading).
+9. Claude bake-off (D26, prepared, not run; needs Bhuvanesh's OK). All 54 pages, primary read only, Opus 5.5,
+   Sonnet 5.5 and Haiku 5.5 with native-resolution strips, plus Opus with one downscaled image (`:page`) as the
+   control for the strips. Estimated $8 / $4 / $0.20 / $6. Judge as D9 (diacritic and added-mark errors first);
+   a winner needs a repeat run for noise and a held-out confirmation before it may supply text.
 
 ---
 
@@ -240,3 +244,4 @@ repeat moves table cells by 5 points, so routing is re-decided only after fresh 
 - 2026-11-13: E5 (table check) and E6 (Mughal Hydrogen batch re-read) recorded; D17.
 - 2026-11-13: D19: table dividers no longer counted as character errors; answer-key audit findings (§7.8).
 - 2026-11-13: E7 accent check and E8 prompt rules recorded; D20.
+- 2026-11-14: D26: Claude reader added as a bake-off candidate; bake-off prepared (§7.9), not run.
