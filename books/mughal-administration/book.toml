@@ -21,6 +21,6 @@ regions = ["North India", "Deccan", "Mughal Empire"]
 subjects = ["Mughal Administration", "Imperial Bureaucracy", "Land Revenue", "Indo-Persian Historiography"]
 
 [extraction]
-# Reader profile (DECISIONS.md D20): 0.6% of words carry accents. A full Hydrogen re-read (D17) differed from Flash
-# in accents on only 6 words, so this book is read by Flash (english_prose) like other lightly accented books.
-reader_profile = "english_prose"
+# Reader profile (DECISIONS.md D28, reversing D20): 0.6% of words carry accents, but Flash silently corrected the
+# printer's misprints here (Khaisa -> Khalsa, reeovery -> recovery, tru t. -> trust) where Hydrogen kept them.
+reader_profile = "transliteration"

@@ -22,5 +22,5 @@ subjects = ["Mughal Economic History", "Dutch & English East India Companies", "
 
 [extraction]
 # Reader profile (DECISIONS.md D15): 0.15% marked words; tables on 6% of pages. Rule of thumb: >=0.5% marked words or non-Latin script ->
-# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Flash, no note); else english_prose.
+# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Hydrogen, no note; D28); else english_prose.
 reader_profile = "english_prose"

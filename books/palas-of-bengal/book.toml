@@ -22,5 +22,5 @@ subjects = ["Pala Dynasty", "Sanskrit Epigraphy", "Copper-Plate Grants", "Mediev
 
 [extraction]
 # Reader profile (DECISIONS.md D15): 12.1% of words carry diacritics (IAST, Sanskrit verse). Rule of thumb: >=0.5% marked words or non-Latin script ->
-# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Flash, no note); else english_prose.
+# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Hydrogen, no note; D28); else english_prose.
 reader_profile = "transliteration"

@@ -226,3 +226,10 @@ def test_resumed_table_pages_are_not_reread_without_the_note():
     blocks = {1: table, 2: table, 3: prose, 4: table}
     assert pages_read_as_tables(plan, blocks, read_now={2, 3, 4}) == [2]
     assert pages_read_as_tables(plan, blocks, read_now=set()) == []
+
+
+def test_table_and_accent_heavy_books_are_read_by_hydrogen_and_plain_prose_by_flash():
+    # D28: Hydrogen made about a fifth of Flash's table-cell errors on the exam; D17's "tables stay on Flash" is reversed.
+    assert profile_settings("tables")["primary_model"] == "gemini-4-hydrogen"
+    assert profile_settings("transliteration")["primary_model"] == "gemini-4-hydrogen"
+    assert profile_settings("english_prose")["primary_model"] == "gemini-3.8-flash"

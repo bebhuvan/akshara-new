@@ -667,3 +667,24 @@ by default, reduced to Claude's limit; strips remain available as `:tiles` for a
 **Rejected:** keeping strips as default because they are "more pixels" (measured worse); declaring Claude unfit
 at every setting (only effort low was tried; one tuning-half Opus run at effort high would settle it).
 
+
+## D28 — Hydrogen reads table-heavy and Indo-Persian books; Flash keeps plain English prose (2026-11-14)
+
+**Decided (Bhuvanesh agreed, without a further paid run):** the `tables` reader profile now uses gemini-4-hydrogen,
+and Mughal Administration goes back to `transliteration` (Hydrogen). This reverses D17's "tables stay on Flash"
+and D20's move of Mughal to Flash. `english_prose` stays on Flash with the spelling note.
+
+**Why:** rescored exam (EXPERIMENTS §6.6), Hydrogen vs Flash: table cells 2.8% vs 13.7%, numeric cells 1.1% vs
+6.3%, special characters 3.96% vs 6.41%, characters 0.58% vs 0.64%. Flash's own repeat swings table cells by
+about 5 points, far less than the gap. The 23 masked donor pages (D23) only worked against Hydrogen: on Dutt it
+transcribed the mask's wrong digits where Flash guessed the print. D17 rested on a table check decided partly by
+arithmetic (fresh-eyes review finding 1). On Mughal, the scans show Flash silently corrected printed misprints
+(`Khaisa` -> Khalsa, `reeovery` -> recovery, `tru t.` -> trust) that Hydrogen kept; D20 compared accents only.
+
+**Cost:** about 2.7x Flash per page; a 350-page book is roughly $7–8 in batch against $3.
+
+**Rejected:** a fresh $7 Flash-vs-Hydrogen exam first. It could only widen the gap, so it would not change the
+decision; a Hydrogen repeat (~$1) can still measure Hydrogen's own run-to-run swing later.
+
+**Not changed by this:** published editions keep the reading they were made with until re-read; the stored
+Mughal Hydrogen run (`g4-hydrogen-batch-v1`) can be promoted after its differences are checked on the scans.

@@ -1,8 +1,8 @@
 """Which model reads a book, declared per book (or collection) as a visible `reader_profile`.
 
-Measured on the hard-page exam (DECISIONS.md D12, D15): gemini-4-hydrogen halves Flash's diacritic errors,
-so it reads accent-heavy and non-Latin-script books; gemini-3.8-flash reads ordinary prose (with the book
-spelling note) and table-heavy reports (without it, because the note harmed table cells).
+Measured on the hard-page exam (DECISIONS.md D12, D15, D28): gemini-4-hydrogen makes fewer accent errors and
+far fewer table-cell errors than Flash, so it reads accent-heavy, non-Latin-script and table-heavy books;
+gemini-3.8-flash reads ordinary English prose, with the book spelling note.
 
 Set in `books/<id>/book.toml`:
 
@@ -42,8 +42,13 @@ READER_PROFILES: dict[str, dict[str, Any]] = {
         "thinking_level": "low",
         "spelling_note": True,
     },
-    # Statistical and table-heavy reports: Flash, no note (it made table cells worse).
-    "tables": {"primary_provider": "gemini", "primary_model": FLASH, "thinking_level": "low", "spelling_note": False},
+    # Statistical and table-heavy reports: Hydrogen, no note (D28: about a fifth of Flash's table-cell errors).
+    "tables": {
+        "primary_provider": "gemini",
+        "primary_model": HYDROGEN,
+        "thinking_level": "low",
+        "spelling_note": False,
+    },
 }
 
 
