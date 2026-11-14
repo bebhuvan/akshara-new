@@ -456,7 +456,7 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
     scan_aud_cnt = int(ctx["readiness"].get("reread_page_count", 0))
     proofing_summary = f"{applied_corr} replayed correction(s). " + str(
         ctx["readiness"].get("provenance_statement")
-        or f"{scan_aud_cnt} of {len(ctx['extracted_pages'])} pages re-read; {human_ver_cnt} verified by two people."
+        or f"{scan_aud_cnt} of {len(ctx['extracted_pages'])} pages re-read; {human_ver_cnt} verified by a person."
     )
     md_out = [
         f"# A Note On This Edition — *{book.title}*",

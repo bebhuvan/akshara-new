@@ -456,7 +456,7 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
         next_actions.append(f"Standardize or verify {diac_drift} proper-noun diacritic drift cluster(s).")
     if not next_actions and recommended_gate == "machine_checked":
         next_actions.append(
-            f"Ready to ship as Machine-Checked Edition (no open validator hotspots; {audit_cov * 100.0:.1f}% of pages re-read; {proof_cov * 100.0:.1f}% verified by two people toward Source-Certified)."
+            f"Ready to ship as Machine-Checked Edition (no open validator hotspots; {audit_cov * 100.0:.1f}% of pages re-read; {proof_cov * 100.0:.1f}% verified by a person toward Source-Certified)."
         )
     elif not next_actions and recommended_gate != "source_certified":
         next_actions.append(

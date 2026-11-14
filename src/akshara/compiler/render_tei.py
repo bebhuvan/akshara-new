@@ -138,7 +138,7 @@ def _build_tei_header(
         <edition n="{html.escape(edition_tier)}">Akshara {html.escape(tier_label)} Edition</edition>
         <respStmt>
           <resp>Provenance accounting</resp>
-          <name>{ext_cnt} extracted leaves · {scan_cnt} re-read against the scan · {hum_cnt} verified by two people</name>
+          <name>{ext_cnt} extracted leaves · {scan_cnt} re-read against the scan · {hum_cnt} verified by a person</name>
         </respStmt>
       </editionStmt>
       <publicationStmt>

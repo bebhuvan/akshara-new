@@ -463,7 +463,7 @@ def describe_provenance(readiness: dict[str, Any]) -> str:
             if hotspots
             else "Automated reading"
         )
-    people = f"{human} of {total} pages verified by two people" if human else "no pages yet checked by a person"
+    people = f"{human} of {total} pages verified by a person" if human else "no pages yet checked by a person"
     if p1:
         people += f", {p1} awaiting a second person"
     return f"{lead}; {reread} of {total} pages had flagged passages re-read against the scan; {people}."

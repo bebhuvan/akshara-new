@@ -305,3 +305,19 @@ def test_describe_provenance_does_not_call_community_or_blocked_editions_machine
     assert rd["eligible_tier"] == "community"
     assert rd["provenance_statement"].startswith("Automated reading (")
     assert not rd["provenance_statement"].startswith("Machine-checked")
+
+
+def test_provenance_counts_one_person_as_one_person():
+    # D18 withdrew the two-person rule, so a single human sign-off must not be described as two people.
+    from akshara.validation.apparatus_and_integrity import describe_provenance
+
+    text = describe_provenance(
+        {
+            "eligible_tier": "community",
+            "extracted_page_count": 10,
+            "reread_page_count": 2,
+            "human_verified_page_count": 3,
+        }
+    )
+    assert "3 of 10 pages verified by a person" in text
+    assert "two people" not in text
