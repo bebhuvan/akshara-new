@@ -620,7 +620,10 @@ half without corrupting diacritics, and it is never a fallback.
   which pixel sizes were sent.
 - **Output.** Structured outputs (`output_config.format`, JSON schema) constrain the reply to
   `page_extract_wire`; the API cannot enforce numeric bounds or exact array lengths, so those move into field
-  descriptions and the full schema is checked on every reply (an out-of-range bbox fails as `schema_invalid`).
+  descriptions and the full schema is checked on every reply. Found on the first live request: the API also
+  rejects a nullable field that lists allowed values (`table_role`), so nullable fields are sent as "X or null";
+  and Claude put a box edge at 1020, which failed the whole page. Box coordinates (layout, never text or digits)
+  are now pulled onto 0..1000 and the number moved is kept in provenance (`bbox_values_clamped`).
 - **Thinking.** Claude 5.5 models always think; the book's `thinking_level` maps to `effort` (minimal/low ->
   low, medium, high, xhigh, max). `max_tokens` is the requested output cap plus room for thinking (8k at low up
   to 32k at xhigh/max), so thinking does not eat the answer; a stop at the cap is `max_tokens`, re-read once by
@@ -647,3 +650,20 @@ are tested offline (`tests/test_anthropic_provider.py`), including one run throu
 API. Claude's token counts for our prompts and its thinking at `low` are estimates until the first paid run. The
 pipeline's per-call cost reservation (sized for Gemini) is ~10% below a tiled Opus page, so a cost ceiling can
 overshoot by a few calls.
+
+## D27 — Claude supplies no book text; one image per page by default (2026-11-14)
+
+**Decided (Bhuvanesh approved the $18-capped bake-off; it cost $11.49, E9):** no Claude model may supply text.
+On all 54 exam pages every Claude reader is behind gemini-4-hydrogen and gemini-3.8-flash on letters and accents
+(special characters: Hydrogen 3.96%, Flash 6.41%, Sonnet 5.5 8.22%, Opus 5.5 12.4%, Haiku 5.5 15.7%). The failure
+is omission, not modernisation: Opus changed or stripped accents on 33 of 1,531 accented words (Hydrogen 43) but
+left 119 out (Hydrogen 19), once replacing a ~50-row table with "Standard–1663 rows"; effort low produced no
+thinking on any page.
+
+The native-resolution strips of D26 made Opus worse, not better (character errors 7.8% vs 2.2% with one image;
+it stopped early on some pages and placed boxes off the page). The Claude reader now sends one image per page
+by default, reduced to Claude's limit; strips remain available as `:tiles` for a later test.
+
+**Rejected:** keeping strips as default because they are "more pixels" (measured worse); declaring Claude unfit
+at every setting (only effort low was tried; one tuning-half Opus run at effort high would settle it).
+

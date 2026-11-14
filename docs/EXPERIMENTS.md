@@ -138,6 +138,7 @@ uv run python benchmarks/exam/levers/reread.py LEVER --set tuning --cap-usd N
 | E6 | 11-13 | First Hydrogen batch re-read of a whole book (Mughal Administration) | $1.48 | Path works; only 6 accent differences from Flash; footnote-label bug fixed | D17 |
 | E7 | 11-13 | Hydrogen vs Flash on 20 accent-dense real pages | $1.15 | Hydrogen right 19, Flash 12 of 33 disagreements; tie on Palas, Hydrogen on Periplus | D20 |
 | E8 | 11-13 | Prompt rules: numbered inscription lines; section headings in tables | $0.93 | Inscription block types 28->0; table rule not proven beyond noise | D20 |
+| E9 | 11-14 | Do Claude models (Haiku/Sonnet/Opus 5.5) read the exam better? | $11.49 | No: all behind Hydrogen and Flash on letters and accents; they omit text rather than modernise; native strips hurt | D27 |
 
 ---
 
@@ -207,6 +208,22 @@ to a dash or superscript are now measured; `· ′ ″ । ॥ † ‡ £` count
 Caveat: these reads were made before D23, so 23 donor pages were read from JBIG2-masked images. Flash's own
 repeat moves table cells by 5 points, so routing is re-decided only after fresh reads of the rebuilt pages.
 
+### 6.7 Claude readers (E9; all 54 pages, primary read only, effort low, 2026-11-14)
+
+| Reader (54 pp) | Char | Special | Markup | Table cells | Numeric cells | Cost |
+|---|---|---|---|---|---|---|
+| gemini-4-hydrogen (§6.6) | 0.58% | 3.96% | 17.6% | 2.8% | 1.1% | $2.42 |
+| claude-sonnet-5-5 (strips) | 1.63% | 8.22% | 14.9% | 26.8% | 38.9% | $2.68 |
+| claude-opus-5-5, one image | 2.20% | 12.4% | 15.9% | 12.8% | 13.4% | $3.35 |
+| claude-opus-5-5 (strips) | 7.84% | 16.0% | 21.5% | 41.9% | 33.2% | $5.30 |
+| claude-haiku-5-5 (strips) | 3.89% | 15.7% | 43.7% | 43.1% | 44.2% | $0.15 |
+
+Accented words (1,531 in the keys): missing / accents stripped / accents changed — Hydrogen 19 / 9 / 34, Sonnet
+62 / 25 / 36, Opus one image 119 / 10 / 23. Claude does not modernise like DeepSeek (D9); it leaves text out
+(summarised a ~50-row table as one line once) and did no thinking at effort low. Sonnet has the best markup and
+block types of any reader (block types 4.2% vs Hydrogen 14.5%). Caveat: the Gemini reads predate D23 (masked donor
+images), the Claude reads used the rebuilt exam, which if anything favours Claude.
+
 ---
 
 ## 7. Open questions and next experiments
@@ -229,10 +246,9 @@ repeat moves table cells by 5 points, so routing is re-decided only after fresh 
 6. Repeat each main reader at least once to put error bars on every number above.
 7. Derive the spelling note from a canary sample instead of a full first pass (cheaper, and avoids using the
    page's own first-pass reading).
-9. Claude bake-off (D26, prepared, not run; needs Bhuvanesh's OK). All 54 pages, primary read only, Opus 5.5,
-   Sonnet 5.5 and Haiku 5.5 with native-resolution strips, plus Opus with one downscaled image (`:page`) as the
-   control for the strips. Estimated $8 / $4 / $0.20 / $6. Judge as D9 (diacritic and added-mark errors first);
-   a winner needs a repeat run for noise and a held-out confirmation before it may supply text.
+9. Claude (D26, D27): run as E9, lost. Worth one more test only if wanted: Opus at effort high (thinking on), one
+   image per page, tuning half (~$3), to see whether thinking stops the omissions. Sonnet's block-type lead could
+   be tested as a structure-only second opinion; it must never supply text.
 
 ---
 
@@ -245,3 +261,4 @@ repeat moves table cells by 5 points, so routing is re-decided only after fresh 
 - 2026-11-13: D19: table dividers no longer counted as character errors; answer-key audit findings (§7.8).
 - 2026-11-13: E7 accent check and E8 prompt rules recorded; D20.
 - 2026-11-14: D26: Claude reader added as a bake-off candidate; bake-off prepared (§7.9), not run.
+- 2026-11-14: E9 Claude bake-off run ($11.49) and recorded (§6.7); D27.
