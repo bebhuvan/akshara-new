@@ -707,3 +707,21 @@ outcome was called "confirmed", and those pages were credited as re-read against
 
 **Rejected:** fixing accent drift from the close-up automatically. The close-up misreads marks too, and Smith's
 printer is inconsistent (`Sātakarni` and `Sātakarṇi` both printed); those stay review items.
+
+## D30 — The AI lead's scan checks count as machine re-read evidence, in a committed file (2026-11-15)
+
+**Decided (Bhuvanesh: "Yes, record them"):** when the AI fidelity lead compares edition text with crops of the
+scan, the verdicts go into `books/<id>/scan_checks/<date>.json` (page, block, word, verdict, why, method) and
+`akshara record-scan-checks` records them in the proof ledger as machine re-read evidence of kind `scan_check`,
+with the file's sha256. A `printed_as_read` block confirms its accent-drift items as attested compositor variants,
+exactly as a verify-hotspots confirmation does. It is never a person's sign-off: `signoff_method` stays
+`machine_reread`, the reviewer names the AI, and the edition still says "no pages yet checked by a person".
+Pages already holding verify-hotspots evidence get the scan check beside it (`additional_evidence`); a later
+verifier run keeps it; a person's sign-off is never touched.
+
+**Why:** on Smith, 98 of 105 accent-drift words were checked on the scan and found printed without marks (the
+compositor was inconsistent); with nowhere to record that, they stayed open review items forever and the score
+could not reflect the check. Score 64.8 -> 74.8 (community).
+
+**Rejected:** recording the checks as `verify_hotspots` evidence (it would claim a model close-up run that did not
+happen) or as human sign-offs.

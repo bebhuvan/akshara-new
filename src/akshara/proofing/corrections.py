@@ -410,6 +410,9 @@ SIGNOFF_MACHINE_REREAD = "machine_reread"
 SIGNOFF_LEGACY = "legacy_unevidenced"
 HUMAN_STATUSES = frozenset({"p1_proofed", "verified", "needs_review"})
 HUMAN_ATTESTATION_CHANNELS = frozenset({"community_proposal"})
+# Machine evidence that a page was looked at again: a verify-hotspots close-up run, or a scan check (D30) where the
+# AI lead compared the text with crops of the scan and recorded each verdict in a committed file.
+MACHINE_EVIDENCE_KINDS = frozenset({"verify_hotspots", "scan_check"})
 # Verdicts that mean the verifier actually got a zoomed reading back from the model.
 REREAD_VERDICTS = frozenset(
     {"confirmed_original_compositor_ink", "propose_correction", "propose_split_block", "inspected_apparatus"}
@@ -432,9 +435,11 @@ def ledger_record_problems(rec: dict[str, Any]) -> list[str]:
     elif method == SIGNOFF_MACHINE_REREAD:
         if status != "machine_reread":
             problems.append(f"machine re-read has status {status!r}")
-        ev = rec.get("evidence") or {}
-        if ev.get("kind") != "verify_hotspots" or not ev.get("reread_block_ids") or not ev.get("verifications_sha256"):
-            problems.append("machine re-read lacks verify-hotspots evidence")
+        for ev in [rec.get("evidence") or {}, *(rec.get("additional_evidence") or [])]:
+            if ev.get("kind") not in MACHINE_EVIDENCE_KINDS or not ev.get("reread_block_ids"):
+                problems.append("machine re-read lacks verify-hotspots or scan-check evidence")
+            elif not ev.get("verifications_sha256"):
+                problems.append(f"{ev.get('kind')} evidence lacks the sha256 of its record")
     elif method == SIGNOFF_LEGACY:
         if status != "unreviewed":
             problems.append(f"legacy stamp must have status 'unreviewed', not {status!r}")
@@ -620,7 +625,91 @@ def record_machine_rereads(
         }
         if prev.get("legacy_stamp"):
             rec["legacy_stamp"] = prev["legacy_stamp"]
+        kept = _scan_check_evidence(prev)
+        if kept:
+            rec["additional_evidence"] = kept
         pages_map[str(pnum)] = rec
+        recorded.append(pnum)
+    _save_proof_ledger(book_id, ledger, repo)
+    return {"book_id": book_id, "recorded_pages": recorded, "skipped_human_pages": skipped_human}
+
+
+def _scan_check_evidence(rec: dict[str, Any]) -> list[dict[str, Any]]:
+    """Scan-check evidence already on a page record, so a later verifier run never erases it."""
+    found = [e for e in rec.get("additional_evidence") or [] if e.get("kind") == "scan_check"]
+    if (rec.get("evidence") or {}).get("kind") == "scan_check":
+        found.insert(0, rec["evidence"])
+    return found
+
+
+def record_scan_checks(
+    book_id: str,
+    check_path: str | Path,
+    *,
+    pages: list[dict[str, Any]],
+    paths: RepoPaths | None = None,
+) -> dict[str, Any]:
+    """Record a committed scan-check file (D30) as machine re-read evidence, page by page.
+
+    The file lists every block checked against crops of the scan with its verdict: `printed_as_read` blocks become
+    confirmed (their accent-drift items turn into attested compositor variants). Never touches a person's sign-off,
+    and is added beside verify-hotspots evidence rather than replacing it.
+    """
+    repo = paths or RepoPaths.from_root()
+    cpath = Path(check_path)
+    raw = cpath.read_bytes()
+    doc = json.loads(raw.decode("utf-8"))
+    if str(doc.get("book_id") or "") != book_id:
+        raise ValueError(f"{cpath} belongs to {doc.get('book_id')!r}, not {book_id!r}")
+    check_sha = hashlib.sha256(raw).hexdigest()
+    by_page: dict[int, list[dict[str, Any]]] = {}
+    for c in doc.get("checks") or []:
+        by_page.setdefault(int(c["page_number"]), []).append(c)
+    scan_sha = {int(p["page_number"]): str(p.get("source_page_sha256") or "") for p in pages}
+
+    ledger = load_proof_ledger(book_id, paths=repo)
+    pages_map = ledger.setdefault("pages", {})
+    recorded: list[int] = []
+    skipped_human: list[int] = []
+    for pnum, checks in sorted(by_page.items()):
+        prev = pages_map.get(str(pnum)) or {}
+        if prev.get("signoff_method") == SIGNOFF_HUMAN:
+            skipped_human.append(pnum)
+            continue
+        if not scan_sha.get(pnum):
+            raise ValueError(f"Page {pnum} of {book_id} has no source_page_sha256 in the base run")
+        evidence = {
+            "kind": "scan_check",
+            "verify_id": str(doc.get("check_id") or cpath.stem),
+            "base_run_id": str(doc.get("base_run_id") or ""),
+            "verifications_sha256": check_sha,
+            "reread_block_ids": sorted({str(c["block_id"]) for c in checks}),
+            "confirmed_block_ids": sorted(
+                {str(c["block_id"]) for c in checks if c.get("verdict") == "printed_as_read"}
+            ),
+            "verdicts": sorted({str(c.get("verdict")) for c in checks}),
+        }
+        if (
+            prev.get("signoff_method") == SIGNOFF_MACHINE_REREAD
+            and (prev.get("evidence") or {}).get("kind") != "scan_check"
+        ):
+            others = [e for e in prev.get("additional_evidence") or [] if e.get("verify_id") != evidence["verify_id"]]
+            prev["additional_evidence"] = [*others, evidence]
+            pages_map[str(pnum)] = prev
+        else:
+            rec: dict[str, Any] = {
+                "page_number": pnum,
+                "status": "machine_reread",
+                "signoff_method": SIGNOFF_MACHINE_REREAD,
+                "source_page_sha256": scan_sha[pnum],
+                "page_text_sha256": "",
+                "reviewer": str(doc.get("reviewer") or "scan-check"),
+                "verified_at": str(doc.get("checked_at") or datetime.now(timezone.utc).isoformat()),
+                "evidence": evidence,
+            }
+            if prev.get("legacy_stamp"):
+                rec["legacy_stamp"] = prev["legacy_stamp"]
+            pages_map[str(pnum)] = rec
         recorded.append(pnum)
     _save_proof_ledger(book_id, ledger, repo)
     return {"book_id": book_id, "recorded_pages": recorded, "skipped_human_pages": skipped_human}

@@ -111,13 +111,30 @@
             "type": "object",
             "required": ["kind", "verify_id", "base_run_id", "verifications_sha256", "reread_block_ids"],
             "properties": {
-              "kind": { "type": "string", "enum": ["verify_hotspots"] },
+              "kind": { "type": "string", "enum": ["verify_hotspots", "scan_check"] },
               "verify_id": { "type": "string" },
               "base_run_id": { "type": "string" },
               "verifications_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
               "reread_block_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
               "confirmed_block_ids": { "type": "array", "items": { "type": "string" } },
               "verdicts": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "additional_evidence": {
+            "type": "array",
+            "description": "Further machine evidence beside `evidence`, e.g. a scan check (D30).",
+            "items": {
+              "type": "object",
+              "required": ["kind", "verify_id", "base_run_id", "verifications_sha256", "reread_block_ids"],
+              "properties": {
+                "kind": { "type": "string", "enum": ["verify_hotspots", "scan_check"] },
+                "verify_id": { "type": "string" },
+                "base_run_id": { "type": "string" },
+                "verifications_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "reread_block_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+                "confirmed_block_ids": { "type": "array", "items": { "type": "string" } },
+                "verdicts": { "type": "array", "items": { "type": "string" } }
+              }
             }
           },
           "legacy_stamp": {

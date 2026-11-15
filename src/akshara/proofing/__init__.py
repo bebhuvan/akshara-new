@@ -11,6 +11,7 @@ from akshara.proofing.corrections import (
     load_book_corrections,
     load_proof_ledger,
     record_machine_rereads,
+    record_scan_checks,
     record_page_proof,
     save_book_corrections,
 )
@@ -26,6 +27,7 @@ __all__ = [
     "load_book_corrections",
     "load_proof_ledger",
     "record_machine_rereads",
+    "record_scan_checks",
     "record_page_proof",
     "save_book_corrections",
 ]

@@ -13,6 +13,7 @@ Replaces 24 fragmented legacy scripts with a single coherent subcommand tree:
 - `proof-site`     : Build the High-End Editorial static distributed proofreading bundle
 - `intake`         : Ingest a community proofreading proposal JSON into `books/<book_id>/`
 - `record-rereads` : Record an earlier `verify-hotspots` run as per-page re-read evidence in the proof ledger
+- `record-scan-checks`: Record a committed scan-check file as per-page machine re-read evidence (D30)
 - `publish`        : Stage `<50 MB` scrubbed Git bundle + GitHub Release binaries for `akshara.ink`
 - `benchmark`      : `--exam` scores the fixed hard-page exam per class (offline); or score one table vs ground truth
 - `size-budget`    : Report source files over ~1,000 lines and total source lines (`--fail` to gate)
@@ -40,7 +41,12 @@ from akshara.extraction.legacy_import import import_legacy_run
 from akshara.extraction.pipeline import run_extraction_pipeline
 from akshara.maintenance import build_catalog_status, garbage_collect_workspace, run_repo_doctor
 from akshara.size_budget import FILE_LINE_BUDGET, format_report, measure_source
-from akshara.proofing import build_static_proofing_site, intake_community_proposal, record_machine_rereads
+from akshara.proofing import (
+    build_static_proofing_site,
+    intake_community_proposal,
+    record_machine_rereads,
+    record_scan_checks,
+)
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
 from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
 from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
@@ -217,6 +223,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_rr.add_argument("book_id")
     p_rr.add_argument("--verify-id", required=True, help="Experiment ID under workspace/experiments/<book_id>/")
+
+    # record-scan-checks
+    p_sc = sub.add_parser(
+        "record-scan-checks",
+        help="Record a committed scan-check file (books/<id>/scan_checks/*.json) as machine re-read evidence (D30)",
+    )
+    p_sc.add_argument("book_id")
+    p_sc.add_argument("--file", required=True, help="Path to the scan-check JSON file")
 
     # publish
     p_pub = sub.add_parser("publish", help="Stage scrubbed <50MB Git bundle + Release binaries")
@@ -529,6 +543,14 @@ def main(argv: list[str] | None = None) -> int:
         base_pages = json.loads(base_ir.read_text(encoding="utf-8")).get("pages") or []
         res = record_machine_rereads(args.book_id, verif_path, pages=base_pages, paths=repo)
         print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "record-scan-checks":
+        check_path = Path(args.file)
+        base_run_id = str(json.loads(check_path.read_text(encoding="utf-8"))["base_run_id"])
+        base_ir = repo.find_run_dir(args.book_id, base_run_id) / "ir" / "blocks.json"
+        base_pages = json.loads(base_ir.read_text(encoding="utf-8")).get("pages") or []
+        print(json.dumps(record_scan_checks(args.book_id, check_path, pages=base_pages, paths=repo), indent=2))
         return 0
 
     if args.command == "publish":

@@ -76,7 +76,8 @@ def run_all_validators(
             ):
                 verified_set.add(pnum)
             elif rec.get("signoff_method") == "machine_reread" and is_reread_record(rec, run_id=run_id):
-                confirmed_blocks.update((rec.get("evidence") or {}).get("confirmed_block_ids") or [])
+                for ev in [rec.get("evidence") or {}, *(rec.get("additional_evidence") or [])]:
+                    confirmed_blocks.update(ev.get("confirmed_block_ids") or [])
         if verified_set or confirmed_blocks:
             upgraded_verified: list[ReviewItem] = []
             for it in items:

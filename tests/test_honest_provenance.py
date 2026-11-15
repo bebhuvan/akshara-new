@@ -388,3 +388,81 @@ def test_an_unnumbered_note_heading_a_page_continues_the_previous_note_even_acro
     assert out["a2"].get("continues_to_next") and out["c2"].get("continues_from_prev")
     assert out["d2"].get("continues_to_next") and out["e2"].get("continues_from_prev")
     assert not out["e3"].get("continues_from_prev")
+
+
+def test_scan_checks_are_recorded_beside_verifier_evidence_and_never_over_a_person(tmp_path: Path):
+    # D30: the AI lead's scan checks are machine evidence of their own kind, with the sha256 of the committed file.
+    from akshara.core.paths import RepoPaths
+    from akshara.proofing.corrections import (
+        ledger_record_problems,
+        load_proof_ledger,
+        record_scan_checks,
+    )
+
+    repo = RepoPaths.from_root(tmp_path)
+    book_dir = repo.book_dir("b")
+    book_dir.mkdir(parents=True)
+    verifier = {
+        "kind": "verify_hotspots",
+        "verify_id": "hv",
+        "base_run_id": "r1",
+        "verifications_sha256": "a" * 64,
+        "reread_block_ids": ["p0001-b0001"],
+        "confirmed_block_ids": [],
+        "verdicts": ["zoom_differs_unresolved"],
+    }
+    ledger = {
+        "version": "proof-ledger-v3",
+        "book_id": "b",
+        "pages": {
+            "1": {
+                "page_number": 1,
+                "status": "machine_reread",
+                "signoff_method": "machine_reread",
+                "source_page_sha256": "s1",
+                "page_text_sha256": "",
+                "reviewer": "v",
+                "verified_at": "t",
+                "evidence": verifier,
+            },
+            "3": {
+                "page_number": 3,
+                "status": "verified",
+                "signoff_method": "human",
+                "source_page_sha256": "s3",
+                "page_text_sha256": "x",
+                "reviewer": "ann",
+                "verified_at": "t",
+                "p1_reviewer": "bo",
+                "attestation": {"channel": "community_proposal", "proposal_sha256": "c" * 64},
+            },
+        },
+    }
+    (book_dir / "proof_ledger.json").write_text(json.dumps(ledger), encoding="utf-8")
+    check = tmp_path / "check.json"
+    check.write_text(
+        json.dumps(
+            {
+                "book_id": "b",
+                "check_id": "scan-1",
+                "base_run_id": "r1",
+                "reviewer": "scan-check:lead",
+                "checks": [
+                    {"page_number": 1, "block_id": "p0001-b0001", "verdict": "printed_as_read"},
+                    {"page_number": 2, "block_id": "p0002-b0004", "verdict": "printed_as_read"},
+                    {"page_number": 3, "block_id": "p0003-b0001", "verdict": "printed_as_read"},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    pages = [{"page_number": n, "source_page_sha256": f"s{n}"} for n in (1, 2, 3)]
+    res = record_scan_checks("b", check, pages=pages, paths=repo)
+    assert res["recorded_pages"] == [1, 2] and res["skipped_human_pages"] == [3]
+    out = load_proof_ledger("b", paths=repo)["pages"]
+    assert out["1"]["evidence"] == verifier
+    assert out["1"]["additional_evidence"][0]["kind"] == "scan_check"
+    assert out["1"]["additional_evidence"][0]["confirmed_block_ids"] == ["p0001-b0001"]
+    assert out["2"]["evidence"]["kind"] == "scan_check" and out["2"]["reviewer"] == "scan-check:lead"
+    assert out["3"]["signoff_method"] == "human"
+    assert not ledger_record_problems(out["1"]) and not ledger_record_problems(out["2"])
