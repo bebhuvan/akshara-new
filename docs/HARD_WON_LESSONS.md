@@ -167,4 +167,7 @@ History of India*, 1924). Decisions in `DECISIONS.md` D23–D30.
    because neither saved its results. *Law*: every paid step saves its reading and reuses it; test rebuilds with
    providers that refuse every call.
 9. **Every new note is printed with its number**: an unnumbered note heading a page's notes is the rest of the
-   previous text page's last note, even across a blank leaf or plate, and even when it starts with a capital.
+   previous text page's last note, even across a blank leaf or plate, and even when it starts with a capital; and
+   a note with its own number is never a continuation, whatever a stored continuation decision says (Smith p. 54's
+   note 2 had been swallowed by note 1). Callouts in margin notes, contents lines and table captions link to notes
+   like any other; a lone raised letter (`Vāᵒ`) is a callout only where the page labels notes with letters.

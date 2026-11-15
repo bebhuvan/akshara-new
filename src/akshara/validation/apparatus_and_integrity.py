@@ -11,7 +11,21 @@ from akshara.extraction.normalize import split_note_label_markers, upgrade_colon
 from akshara.validation import ReviewItem
 from akshara.validation.tables import detect_horizontal_spread_page_pairs
 
-FOOTNOTE_CALLOUT_CARRIERS = frozenset({"body", "heading", "blockquote", "verse", "table_row", "caption", "list_item"})
+# Every block type whose callouts the compiler links to a footnote (margin notes since 2026-11-15).
+FOOTNOTE_CALLOUT_CARRIERS = frozenset(
+    {
+        "body",
+        "heading",
+        "blockquote",
+        "verse",
+        "table_row",
+        "caption",
+        "list_item",
+        "toc_entry",
+        "table_caption",
+        "margin_note",
+    }
+)
 VALID_SYMBOL_MARKERS = frozenset({"*", "**", "†", "††", "‡", "§", "‖", "¶"})
 
 _BIBLIO_OR_TABLE_NOTE_RE = re.compile(
@@ -212,7 +226,7 @@ def validate_apparatus_and_integrity(
                 if btype == "footnote":
                     plain = str(blk.get("plain_text") or "").strip()
                     nlabel = blk.get("note_label")
-                    if blk.get("continues_from_prev"):
+                    if blk.get("continues_from_prev") and nlabel is None:
                         prev_was_footnote = True
                         continue
                     # Gutter-split continuation of verso `Note.—` misread with leading `*;`
@@ -245,13 +259,18 @@ def validate_apparatus_and_integrity(
                     if btype != "table_row":
                         prev_was_footnote = False
 
-        all_callouts = prose_callouts + table_callouts
-        distinct_callouts = list(dict.fromkeys(all_callouts))
         note_labels = [
             m
             for n in labelled_footnotes
             for m in (split_note_label_markers(str(n.get("note_label"))) or (str(n.get("note_label")),))
         ]
+        # A single raised letter is a callout only where the page labels notes with letters; otherwise it is an
+        # abbreviation or ordinal printed raised (`Vāᵒ` for Vāsishṭhīputra, `2ᵈ`).
+        if not any(lbl.isalpha() for lbl in note_labels):
+            prose_callouts = [c for c in prose_callouts if not c.isalpha()]
+            table_callouts = [c for c in table_callouts if not c.isalpha()]
+        all_callouts = prose_callouts + table_callouts
+        distinct_callouts = list(dict.fromkeys(all_callouts))
         distinct_note_labels = list(dict.fromkeys(note_labels))
 
         # 1-to-1 single unclaimed inline callout + single unlabelled footnote on the same page

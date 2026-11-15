@@ -466,3 +466,55 @@ def test_scan_checks_are_recorded_beside_verifier_evidence_and_never_over_a_pers
     assert out["2"]["evidence"]["kind"] == "scan_check" and out["2"]["reviewer"] == "scan-check:lead"
     assert out["3"]["signoff_method"] == "human"
     assert not ledger_record_problems(out["1"]) and not ledger_record_problems(out["2"])
+
+
+def test_a_numbered_note_is_never_merged_into_the_note_before_it():
+    # Smith p. 54: a stale continuation decision made note 2 a continuation of note 1, which swallowed it.
+    from akshara.compiler.book_ast import _assemble_global_footnotes
+
+    def fn(bid: str, text: str, label: str | None, **extra) -> dict:
+        return {
+            "block_id": bid,
+            "page_number": 54,
+            "type": "footnote",
+            "note_label": label,
+            "tagged_text": text,
+            "plain_text": text,
+            **extra,
+        }
+
+    blocks = [
+        fn("n1", "The complete list ... some other scholars can admit.", "1"),
+        fn("n2", "The Sākya territory, to the north of the modern Bastī.", "2", continues_from_prev=True),
+    ]
+    cont_map = {"53-54": {"footnote_continuations": [{"parent_footnote_id": "n1", "continuation_footnote_id": "n2"}]}}
+    notes, _ = _assemble_global_footnotes(blocks, cont_map, {54: "32"}, set())
+    assert [n["label"] for n in notes] == ["1", "2"]
+
+
+def test_footnote_parity_counts_margin_and_caption_callouts_and_ignores_raised_abbreviations():
+    # Smith p. 536: callout 3 sits in a margin note; p. 267: `Vāᵒ` is an abbreviation, not callout `o`.
+    from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
+
+    def b(bid: str, btype: str, text: str, label: str | None = None, page: int = 7) -> dict:
+        return {
+            "block_id": bid,
+            "page_number": page,
+            "type": btype,
+            "note_label": label,
+            "tagged_text": text,
+            "plain_text": text,
+            "bbox": [100, 100, 900, 200],
+            "reading_order": int(bid[-1]),
+        }
+
+    pages = [{"page_number": 7, "status": "extracted"}, {"page_number": 8, "status": "extracted"}]
+    blocks = [
+        b("p7b1", "body", "His temple at Tanjore.<sup>1</sup>"),
+        b("p7b2", "margin_note", "Rājendra I, acc. A. D. 1018.<sup>2</sup>"),
+        b("p7b3", "footnote", "<sup>1</sup> A coin.", "1"),
+        b("p7b4", "footnote", "<sup>2</sup> Swamikannu Pillai's dates.", "2"),
+        b("p8b1", "body", "or Śrī Pulumāyi Vā<sup>o</sup>, or Rāja Vā<sup>o</sup> Svāmī", page=8),
+    ]
+    found = [i for i in validate_apparatus_and_integrity(pages, blocks) if i.category == "footnote_marker_mismatch"]
+    assert found == []

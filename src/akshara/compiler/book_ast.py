@@ -471,6 +471,23 @@ def build_book_ast(
                         claimed_order=section_claimed_temp_nids,
                     )
                 attached_margins = margin_by_target.get(bid, [])
+                for m_note in attached_margins:
+                    # A callout printed in a margin note (`acc. A. D. 1018.³`) links to its footnote like any other.
+                    if "<sup>" in m_note["tagged_text"] and "[[NOTE:" not in m_note["tagged_text"]:
+                        m_note["plain_text"] = strip_footnote_callouts_plain(m_note["tagged_text"])
+                        m_note["tagged_text"] = _attach_inline_note_refs(
+                            {
+                                "block_id": m_note["block_id"],
+                                "page_number": m_note["page_number"],
+                                "tagged_text": m_note["tagged_text"],
+                            },
+                            footnotes_list=global_footnotes,
+                            note_id_by_block_id=global_note_id_by_block_id,
+                            cont_map=cont_map,
+                            spread_pairs=spread_pairs,
+                            occ_by_nid=occ_by_temp_nid,
+                            claimed_order=section_claimed_temp_nids,
+                        )
 
                 if btype == "table_caption":
                     _flush_paragraph()
@@ -2003,7 +2020,7 @@ def _assemble_global_footnotes(
 
         if unlinked_note:
             pass
-        elif bid in explicit_parent_by_cont:
+        elif bid in explicit_parent_by_cont and blk.get("note_label") is None:
             p_bid, hyphen_act = explicit_parent_by_cont[bid]
             parent_entry = note_by_block_id.get(p_bid)
         elif pnum in spread_right_to_left and eff_label == "*" and plain.startswith("*;"):
@@ -2012,7 +2029,7 @@ def _assemble_global_footnotes(
             cand_v = last_fn_on_page.get(verso_p)
             if cand_v is not None and cand_v.get("is_bibliographic"):
                 parent_entry = cand_v
-        elif blk.get("continues_from_prev") and assembled:
+        elif blk.get("continues_from_prev") and assembled and eff_label is None:
             # Prefer continuing the earliest or matching open footnote from `pnum - 1`
             prev_page_notes = [fn for fn in assembled if fn["end_page"] == pnum - 1]
             if prev_page_notes:
@@ -2400,6 +2417,7 @@ def _map_margin_notes(
             y_rel = round(min(1.0, max(0.0, (int(m_bbox[1]) - int(t_bbox[1])) / t_span)), 3)
             note_obj = {
                 "block_id": mid,
+                "page_number": int(mblk["page_number"]),
                 "role": _classify_margin_note_role(str(mblk.get("plain_text") or "")),
                 "y_rel": y_rel,
                 "tagged_text": mblk["tagged_text"],

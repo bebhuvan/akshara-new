@@ -303,7 +303,8 @@ def _propagate_footnote_continuations(
     for blk in blocks:
         bid = str(blk.get("block_id") or "")
         in_parent = bid in parent_ids and not blk.get("continues_to_next")
-        in_cont = bid in cont_ids and not blk.get("continues_from_prev")
+        # A note with its own printed number starts a new note; it never continues another (Smith p. 54).
+        in_cont = bid in cont_ids and not blk.get("continues_from_prev") and blk.get("note_label") is None
         if in_parent or in_cont:
             updated = dict(blk)
             if in_parent:
