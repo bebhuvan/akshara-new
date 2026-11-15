@@ -123,12 +123,13 @@ caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` �
 **Next engineering, when a real need appears:** a `review-sheets` command that builds the numbered crop sheets
 of step 6 (shape it on the next book, not on Smith alone); split the six source files over 1,000 lines.
 
-**Candidate books for the Indian economic history collection** (Radar, checked 2026-11-15):
-1. R. C. Dutt, *The Economic History of India under Early British Rule* (2nd ed., 1906; Dutt 1848–1909),
-   `ed2economichisto00dutt`, 470 leaves, 400 ppi, JP2s. The founding nationalist economic history; pairs with
-   Dutt's *Famines* and Naoroji already here. Likely Flash (English prose with tables), canary to decide.
-2. Shafaat Ahmad Khan, *The East India Trade in the 17th Century* (OUP, 1923; Khan 1893–1947),
-   `eastindiatradein00khanuoft`, 346 leaves, 500 ppi, JP2s, marked not in copyright.
-3. B. H. Baden-Powell, *The Land Systems of British India* (1892; three volumes, vol. 1 `landsystemsofbri01badeuoft`).
-4. F. D. Ascoli, *Early Revenue History of Bengal and the Fifth Report, 1812* (1917): check Ascoli's death year
+**Candidate books for the Indian economic history collection** (Radar, checked 2026-11-15). Before choosing,
+check the published Akshara site too (Hugo project, `~/Documents/Bhuvan/A main projects/Akshara/content/books/`):
+it already holds 22 books made by earlier pipelines, including Dutt's *Economic History of India under Early
+British Rule* (1906) and *India in the Victorian Age* (1904), Lajpat Rai's *England's Debt to India*,
+Mookerji's *Indian Shipping* and Moreland's *India at the Death of Akbar*. Radar does not know these yet.
+1. Shafaat Ahmad Khan, *The East India Trade in the 17th Century* (OUP, 1923; Khan 1893–1947),
+   `eastindiatradein00khanuoft`, 346 leaves, 500 ppi, JP2s, marked not in copyright. First pick.
+2. B. H. Baden-Powell, *The Land Systems of British India* (1892; three volumes, vol. 1 `landsystemsofbri01badeuoft`).
+3. F. D. Ascoli, *Early Revenue History of Bengal and the Fifth Report, 1812* (1917): check Ascoli's death year
    before treating it as public domain in India.
