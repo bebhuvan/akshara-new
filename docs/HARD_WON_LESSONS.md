@@ -134,3 +134,37 @@ Measured on the 54-page hard-page exam (`docs/EXPERIMENTS.md`); decisions in `DE
 8. **"Free" runs can spend money**: a mock rehearsal silently fell back to a paid model, and cost caps overshoot by the calls already in flight. *Law*: spend-free runs never build paid providers; set caps with that margin.
 9. **Old "known answers" can be wrong**: two generation-5 answers did not survive a high-zoom look (Behar p. 164 `नहोँ`; Dutt p. 314, see law 6). *Law*: an answer key is a claim with a status (`adjudicated` vs `human_verified`), never ground truth by default.
 
+
+## 6. Source, Reader & Review Laws (2026-11-14/15)
+
+From Gemini's audit and its verification, the Dutt and exam source check, and the first new book (Smith, *Early
+History of India*, 1924). Decisions in `DECISIONS.md` D23–D30.
+
+1. **Archive.org PDFs can swap digits in the mask, not the scan**: the downloadable PDF draws letters through a 1-bit
+   JBIG2 soft mask; lossy JBIG2 stores one digit's shape for another (Dutt p. 314 prints 15,043, the mask draws
+   15,048; p. 316 had ten such figures). Comparing two renders of masked PDFs shows "identical" and proves nothing.
+   *Law*: read only from camera JP2s (`fetch-archive` builds `.originals.pdf`); extraction refuses masked pages; check
+   the mask (`/SMask` filter) as well as the image. 23 exam pages and their keys had been built from masked images.
+2. **A reader that "reads" the print through a damaged image is guessing**: on masked Dutt pages Flash wrote figures
+   the image did not show, which matched the print only because the print's totals add up; Hydrogen transcribed the
+   damaged image faithfully. *Law*: judge readers on clean images; never credit a reading because it balances.
+3. **The better reader depends on the book's transliteration**: Hydrogen beat Flash on the exam, but on Smith's
+   simplified system it added marks the printer omitted (`Saṅghadāman`, `Vishṇugōpa`) and "fixed" a misprint
+   (`Rāmesvarum`); Flash matched the print 20 times to 10. *Law*: D28's profiles are defaults; any book with
+   simplified transliteration gets a two-reader canary on ~10 content pages, disagreements checked on the scan.
+4. **Readers recall corrupted e-texts**: Smith came back with `PŁros`, `Mahmšd`, `Mahāvaṃőa` — a second CSX code-page
+   variant from pretraining, not the page. *Law*: veto known mojibake letters; treat a letter no transliteration uses
+   as a misread, never ink.
+5. **Most "accent drift" is the printer**: of 105 unaccented words on Smith flagged as drift, 98 were printed that way.
+   *Law*: never restore marks automatically; check each on the scan and record the verdict (`scan_checks/`, D30).
+6. **A checker must say "unresolved", not "confirmed"**: the hotspot verifier labelled 360 of 368 close-ups confirmed,
+   though 240 disagreed, and credited those pages as re-read. *Law*: confirm only on agreement; keep the close-up
+   for a person; its proposals are still checked on the scan (on Smith 22 of 25 were right, one contradicted the page).
+7. **Find the exact occurrence before judging it**: a crop located by the word alone often caught another occurrence
+   on the same page (`Mahāvīra` in the text vs `Mahavira` in a footnote). *Law*: locate a flagged word by its
+   neighbours from the block text, and re-crop on the exact spelling when in doubt.
+8. **Resumes must not re-pay**: rebuilding runs from evidence tried to re-read 25 table pages and every totals strip,
+   because neither saved its results. *Law*: every paid step saves its reading and reuses it; test rebuilds with
+   providers that refuse every call.
+9. **Every new note is printed with its number**: an unnumbered note heading a page's notes is the rest of the
+   previous text page's last note, even across a blank leaf or plate, and even when it starts with a capital.

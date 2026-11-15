@@ -50,7 +50,7 @@ Every file belongs to one of five strictly separated planes so solo operation st
 
 | Plane | Path | Git Tracked? | Mutability & Purpose |
 | :--- | :--- | :---: | :--- |
-| **1. Sources** | `sources/` | No (SHA-pinned in `book.toml`) | Raw scans + `.originals.pdf` rebuilt from Archive.org `_jp2.zip`. Written once. |
+| **1. Sources** | `sources/` | No (SHA-pinned in `book.toml`) | Raw scans + `.originals.pdf` rebuilt from Archive.org `_jp2.zip` (camera JP2s drawn over the derivative PDF). Written once. Extraction refuses any page whose visible text comes from a JBIG2 mask, which can swap digits (`DECISIONS.md` D23). |
 | **2. Canonical Book State** | `books/<book_id>/` | **Yes** | Durable intellectual state of a book: `book.toml`, `dossier.md`, `chapter_map.json`, anchor-matched `corrections/*.json`, and page-scoped `proof_ledger.json`. Survives every model upgrade and rerun. |
 | **3. Collection Presets** | `collections/*.toml` | **Yes** | Declarative extraction, validation, cover palette, and dataset export presets (`indian-economic-history.toml`, `general-heritage.toml`). |
 | **4. Ephemeral Workspace** | `workspace/runs/<book>/<run>/`<br>`workspace/experiments/<book>/<exp>/`<br>`workspace/builds/` | No | Immutable extraction evidence (`evidence/`), normalized `ir/blocks.json`, `validation/review_queue.json`, and isolated canary/benchmark experiments. Safe to prune anytime. |
@@ -110,7 +110,7 @@ Collections live in `collections/<slug>.toml`. Assigning `collection = "indian-e
 Akshara blends Wikisource's low-ceremony single-page editing with Distributed Proofreaders' scan-beside-text rigor — **without maintaining a database, image CDN bill, or user-auth backend**:
 
 1. **Honest Four-Tier Provenance Hierarchy (`blocked` < `community` < `machine_checked` < `source_certified`)**:
-   - Every `proof_ledger.json` page record carries a positive `signoff_method`: `human` (came from a community proposal file; `attestation` holds that file's sha256), `machine_reread` (a `verify-hotspots` run re-read flagged passages on that page; `evidence` holds the run, blocks and the verification file's sha256), or `legacy_unevidenced` (old stamps with no evidence, kept verbatim under `legacy_stamp`, counting for nothing). Reviewer names are labels only and decide nothing. Automated proposals carry `generated_by` and may never carry page sign-offs.
+   - Every `proof_ledger.json` page record carries a positive `signoff_method`: `human` (came from a community proposal file; `attestation` holds that file's sha256), `machine_reread` (a `verify-hotspots` run re-read flagged passages on that page, or the AI lead checked them against scan crops in a committed `books/<id>/scan_checks/*.json` file; `evidence` holds the kind, blocks and that file's sha256, and a second kind sits in `additional_evidence`; D30). The verifier calls a block confirmed only when its close-up agrees; otherwise `zoom_differs_unresolved`, with no re-read credit (D29), or `legacy_unevidenced` (old stamps with no evidence, kept verbatim under `legacy_stamp`, counting for nothing). Reviewer names are labels only and decide nothing. Automated proposals carry `generated_by` and may never carry page sign-offs.
    - **`Machine-Checked Edition`** (`machine_checked`) means zero open validator hotspots; its label always states "N of M pages had flagged passages re-read; no pages yet checked by a person". **`Source-Certified Edition`** (`source_certified`) requires every page `verified` by **two distinct people (`P1 != P2`)**. See `DECISIONS.md` D4.
 2. **Zero-Storage Static Editorial Proofing UI (`akshara.proofing.proofing_site`)**:
    - Hosted statically on Cloudflare Pages (`proof.akshara.ink`) with `#page-N` URL hash deep-linking from every Web Reader chapter and `[p. N]` scan drawer.
@@ -126,7 +126,7 @@ Akshara blends Wikisource's low-ceremony single-page editing with Distributed Pr
 
 ## 7. Who Reads Each Book (`reader_profile`)
 
-Each book declares a `reader_profile` in `books/<id>/book.toml` (`src/akshara/extraction/reader_profiles.py`, `DECISIONS.md` D15): `transliteration` / `indic_script` -> gemini-4-hydrogen; `english_prose` -> gemini-3.8-flash with the book spelling note on prose pages (`spelling_note.py`; never on table pages, never with Gemini 4, never used to change text); `tables` -> gemini-3.8-flash without the note. Explicit book settings override the profile. Edition reports state which model read the pages. The `rare_characters` validator flags letters seen at most twice in a book for a look at the scan.
+Each book declares a `reader_profile` in `books/<id>/book.toml` (`src/akshara/extraction/reader_profiles.py`, `DECISIONS.md` D15): `transliteration` / `indic_script` / `tables` -> gemini-4-hydrogen (tables since D28); `english_prose` -> gemini-3.8-flash with the book spelling note on prose pages (`spelling_note.py`; never on table pages, never with Gemini 4, never used to change text). Explicit book settings override the profile. Profiles are defaults: a book in a simplified transliteration gets a two-reader canary first, and Smith's *Early History of India* is read by Flash because Hydrogen added marks its printer omitted (`docs/HARD_WON_LESSONS.md` §6). Edition reports state which model read the pages. The `rare_characters` validator flags letters seen at most twice in a book for a look at the scan.
 
 ---
 
