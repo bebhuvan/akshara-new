@@ -688,3 +688,22 @@ decision; a Hydrogen repeat (~$1) can still measure Hydrogen's own run-to-run sw
 
 **Not changed by this:** published editions keep the reading they were made with until re-read; the stored
 Mughal Hydrogen run (`g4-hydrogen-batch-v1`) can be promoted after its differences are checked on the scans.
+
+## D29 — The hotspot verifier says "confirmed" only when it is; impossible letters fixed from the close-up (2026-11-15)
+
+**Found (Smith, Early History of India, `hotspots-v1`, $1.49):** of 368 close-up re-reads the verifier labelled 360
+`confirmed_original_compositor_ink`, including blocks where the close-up read `Pōros` and the page text said `PŁros`.
+The prose path only proposes four kinds of fix (proper-noun witness, numbers, `<unclear>`, final stop); every other
+outcome was called "confirmed", and those pages were credited as re-read against the scan.
+
+**Decided:**
+- "Confirmed" only when the close-up reads the same text (figures, for table rows); otherwise
+  `zoom_differs_unresolved`, with the close-up kept for a person. Unresolved verdicts earn no re-read credit.
+- One narrow new fix: a word holding a letter no transliteration here uses (`Ł`, `š`, `ĥ`, …) is replaced by the
+  close-up's word when exactly one same-length word matches at every other position (`PŁros` -> `Pōros`).
+- Every proposal is still checked on the scan before import. On Smith 22 of 25 were right; the close-up itself
+  misread `Deīmachos` as `Deïmachos`, and `973 -> 974` contradicted the page. Re-labelled offline from the stored
+  close-ups (as-run copy kept); re-read credit fell from 229 pages to 72.
+
+**Rejected:** fixing accent drift from the close-up automatically. The close-up misreads marks too, and Smith's
+printer is inconsistent (`Sātakarni` and `Sātakarṇi` both printed); those stay review items.

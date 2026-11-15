@@ -41,9 +41,49 @@ from akshara.validation.apparatus_and_integrity import (
     FOOTNOTE_CALLOUT_CARRIERS,
     validate_apparatus_and_integrity,
 )
-from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
+from akshara.validation.scripts_and_orthography import (
+    SUSPICIOUS_LATIN_CODEPOINTS,
+    TRANSLITERATION_LATIN,
+    validate_scripts_and_orthography,
+)
 
 _MULTI_DIGIT_RE = re.compile(r"\b\d[\d,]{2,}\b")
+_WORD_RE = re.compile(r"[^\W\d_]+", re.UNICODE)
+
+
+def _impossible_char(ch: str) -> bool:
+    """A Latin letter no transliteration system in these books uses (`Ł`, `š`, `ĥ`): a misread, never ink."""
+    if ch.isascii() or not unicodedata.name(ch, "").startswith("LATIN"):
+        return False
+    return ch in SUSPICIOUS_LATIN_CODEPOINTS or ch not in TRANSLITERATION_LATIN
+
+
+def impossible_character_fixes(orig_tagged: str, zoom_plain: str) -> tuple[str, list[str]]:
+    """Replace a word holding an impossible letter by the close-up reading of the same word.
+
+    Only when the close-up has exactly one word of the same length that matches at every other position and holds
+    no impossible letter (`PŁros` -> `Pōros`). Anything less certain stays a review item.
+    """
+    zoom_words = {unicodedata.normalize("NFC", w) for w in _WORD_RE.findall(zoom_plain)}
+    new_tagged, notes = orig_tagged, []
+    for word in dict.fromkeys(_WORD_RE.findall(unicodedata.normalize("NFC", orig_tagged))):
+        bad = [i for i, ch in enumerate(word) if _impossible_char(ch)]
+        if not bad:
+            continue
+        matches = {
+            z
+            for z in zoom_words
+            if len(z) == len(word)
+            and not any(_impossible_char(c) for c in z)
+            and all(z[i] == word[i] for i in range(len(word)) if i not in bad)
+        }
+        if len(matches) == 1:
+            fixed = matches.pop()
+            new_tagged = re.sub(rf"(?<!\w){re.escape(word)}(?!\w)", fixed, new_tagged)
+            notes.append(f"{word} -> {fixed}")
+    return new_tagged, notes
+
+
 _PROPER_NOUN_RE = re.compile(r"\b[A-Z][a-z]{5,}\b")
 _LATIN_WORD_RE = re.compile(r"\b[^\W\d_]{4,}\b")
 _LEADING_SUP_NOTE_RE = re.compile(r"^\s*(?:<sup>[^<]+</sup>|\(\d+\)|\d+[.)])\s*")
@@ -588,13 +628,17 @@ def verify_existing_run_hotspots(
                     }
                 )
             else:
+                orig_nums = [
+                    n.replace(",", "") for c in orig_cells for n in _MULTI_DIGIT_RE.findall(str(c.get("text") or ""))
+                ]
+                same = all(n in z_nums_set for n in orig_nums)
                 verifications.append(
                     {
                         "page_number": pnum,
                         "block_id": bid,
                         "reasons": btarget["reasons"],
                         "zoom_read": z_text_all,
-                        "verdict": "confirmed_original_compositor_ink",
+                        "verdict": "confirmed_original_compositor_ink" if same else "zoom_differs_unresolved",
                     }
                 )
         else:
@@ -631,6 +675,9 @@ def verify_existing_run_hotspots(
                     if len(set(near_z)) == 1 and ext_n in new_tagged:
                         new_tagged = new_tagged.replace(ext_n, near_z[0], 1)
                         changed_notes.append(f"{ext_n} -> {near_z[0]}")
+
+            new_tagged, impossible_notes = impossible_character_fixes(new_tagged, z_plain)
+            changed_notes.extend(impossible_notes)
 
             if "unclear_ink_span" in btarget["reasons"] and "<unclear>" in new_tagged and "<unclear>" not in z_tagged:
                 if len(z_plain) >= max(8, int(len(orig_plain) * 0.85)):
@@ -669,13 +716,16 @@ def verify_existing_run_hotspots(
                     }
                 )
             else:
+                # "Confirmed" only when the close-up reads the same text; a difference no rule can settle is left
+                # for a person with the close-up reading attached, never reported as confirmation.
+                same = re.sub(r"\s+", " ", z_plain).strip() == re.sub(r"\s+", " ", orig_plain).strip()
                 verifications.append(
                     {
                         "page_number": pnum,
                         "block_id": bid,
                         "reasons": btarget["reasons"],
                         "zoom_read": z_tagged,
-                        "verdict": "confirmed_original_compositor_ink",
+                        "verdict": "confirmed_original_compositor_ink" if same else "zoom_differs_unresolved",
                     }
                 )
 

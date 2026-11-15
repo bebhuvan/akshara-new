@@ -954,3 +954,21 @@ def test_sharded_batch_upload_cream_preflight_and_sideways_figure_upright(tmp_pa
     assert [s["jsonl_file"] for s in shards] == ["batch_requests_part01.jsonl", "batch_requests_part02.jsonl"]
     merged = prov.wait_and_collect_batches([s["job_name"] for s in shards], reqs)
     assert set(merged.keys()) == {"page_0001", "page_0002"}
+
+
+def test_impossible_letters_are_fixed_only_from_an_unambiguous_close_up_reading():
+    # Smith (1924) came back with `PŁros`, `Mahmšd`: recalled mojibake. The close-up read the ink correctly, but the
+    # verifier called the block "confirmed" and kept the garble.
+    from akshara.extraction.hotspot_verifier import impossible_character_fixes
+    from akshara.proofing.corrections import REREAD_VERDICTS
+
+    fixed, notes = impossible_character_fixes("the forces of <i>PŁros</i> and Mahmšd", "the forces of Pōros and Mahmūd")
+    assert fixed == "the forces of <i>Pōros</i> and Mahmūd"
+    assert notes == ["PŁros -> Pōros", "Mahmšd -> Mahmūd"]
+    # A different length or two candidate words: left for a person.
+    assert impossible_character_fixes("Deĥmachos", "Dēimachos") == ("Deĥmachos", [])
+    assert impossible_character_fixes("Rājpšt", "Rājpūt or Rājpāt") == ("Rājpšt", [])
+    # Legitimate transliteration is never touched.
+    assert impossible_character_fixes("Śātakarṇi", "Satakarni") == ("Śātakarṇi", [])
+    # An unresolved close-up does not earn a page "re-read against the scan" credit.
+    assert "zoom_differs_unresolved" not in REREAD_VERDICTS
