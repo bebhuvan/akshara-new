@@ -1,0 +1,753 @@
+{
+ "version": "scan-check-v1",
+ "book_id": "early-history-of-india-1924",
+ "check_id": "scan-check-2026-11-15",
+ "base_run_id": "g38-batch-v1",
+ "reviewer": "scan-check:fidelity-lead (Claude, AI)",
+ "checked_at": "2026-11-15T12:00:00+00:00",
+ "method": "Each accent-drift word was located on the camera-JP2 originals PDF by its neighbouring words and cropped at 400 DPI; the crop was compared with the edition text by the AI fidelity lead. Where the first crop caught another occurrence on the page, the word was re-cropped on its exact spelling. No arithmetic, no model re-reading; crops are not stored.",
+ "checks": [
+  {
+   "page_number": 18,
+   "block_id": "p0018-b0014",
+   "token": "Kumaragupta",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kumāragupta' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 20,
+   "block_id": "p0020-b0008",
+   "token": "Gondophares",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Gondopharēs' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 29,
+   "block_id": "p0029-b0004",
+   "token": "Tungabhadra",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Tungabhadrā' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 41,
+   "block_id": "p0041-b0003",
+   "token": "Chitor",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Chitōr' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 45,
+   "block_id": "p0045-b0008",
+   "token": "Meghavarna",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Meghavarṇa' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 51,
+   "block_id": "p0051-b0010",
+   "token": "Nalanda",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Nālandā' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 58,
+   "block_id": "p0058-b0012",
+   "token": "Kunika",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kūnika' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 69,
+   "block_id": "p0069-b0007",
+   "token": "Mudra",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Mudrā' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 69,
+   "block_id": "p0069-b0007",
+   "token": "Rakshasa",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Rākshasa' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 73,
+   "block_id": "p0073-b0008",
+   "token": "Mahavira",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Mahāvīra' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 74,
+   "block_id": "p0074-b0005",
+   "token": "Kunika",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kūnika' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 81,
+   "block_id": "p0081-b0005",
+   "token": "Meros",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Mēros' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 87,
+   "block_id": "p0087-b0009",
+   "token": "Ambhi",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Āmbhi' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 87,
+   "block_id": "p0087-b0010",
+   "token": "Akesines",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Akesinēs' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 88,
+   "block_id": "p0088-b0011",
+   "token": "Poros",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Pōros' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 93,
+   "block_id": "p0093-b0005",
+   "token": "Karri",
+   "verdict": "corrected",
+   "printed": "Karrī",
+   "note": "Reading slip; corrected in corrections/canonical.json."
+  },
+  {
+   "page_number": 94,
+   "block_id": "p0094-b0009",
+   "token": "Rajputs",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Rājpūts' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 105,
+   "block_id": "p0105-b0012",
+   "token": "Sakala",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Sākala' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 106,
+   "block_id": "p0106-b0010",
+   "token": "Kabul",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kābul' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 130,
+   "block_id": "p0130-b0007",
+   "token": "Multan",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Multān' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 143,
+   "block_id": "p0143-b0010",
+   "token": "Makran",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Makrān' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 160,
+   "block_id": "p0160-b0009",
+   "token": "Sanchi",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Sāñchī' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 161,
+   "block_id": "p0161-b0008",
+   "token": "Surat",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Sūrat' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 188,
+   "block_id": "p0188-b0009",
+   "token": "Bhima",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Bhīma' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 188,
+   "block_id": "p0188-b0009",
+   "token": "Ghats",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Ghāts' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 192,
+   "block_id": "p0192-b0010",
+   "token": "Maharaja",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Mahārāja' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 193,
+   "block_id": "p0193-b0005",
+   "token": "Allahabad",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Allāhābād' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 193,
+   "block_id": "p0193-b0011",
+   "token": "Kautiliya",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kauṭilīya' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 209,
+   "block_id": "p0209-b0014",
+   "token": "Jalandhar",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Jālandhar' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 240,
+   "block_id": "p0240-b0003",
+   "token": "Brihadratha",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Bṛihadratha' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 244,
+   "block_id": "p0244-b0008",
+   "token": "Kanvas",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kāṇvas' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 254,
+   "block_id": "p0254-b0011",
+   "token": "Andhras",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Āndhras' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 254,
+   "block_id": "p0254-b0011",
+   "token": "Kambojas",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kāmbojas' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 256,
+   "block_id": "p0256-b0008",
+   "token": "Gondophares",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Gondopharēs' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 266,
+   "block_id": "p0266-b0003",
+   "token": "Satakarni",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Sātakarṇi' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 266,
+   "block_id": "p0266-b0003",
+   "token": "Nasik",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Nāsik' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 266,
+   "block_id": "p0266-b0004",
+   "token": "Gopala",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Gopāla' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 275,
+   "block_id": "p0275-b0010",
+   "token": "Patalene",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Patalēnē' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 293,
+   "block_id": "p0293-b0006",
+   "token": "Shahdheri",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Shāhdhērī' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 305,
+   "block_id": "p0305-b0011",
+   "token": "Nagar",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Nāgar' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 309,
+   "block_id": "p0309-b0008",
+   "token": "Vasishka",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Vāsishka' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 313,
+   "block_id": "p0313-b0012",
+   "token": "Srinagar",
+   "verdict": "corrected",
+   "printed": "Srīnagar",
+   "note": "Reading slip; corrected in corrections/canonical.json."
+  },
+  {
+   "page_number": 320,
+   "block_id": "p0320-b0009",
+   "token": "Chinabhukti",
+   "verdict": "corrected",
+   "printed": "Chīnabhukti",
+   "note": "Reading slip; corrected in corrections/canonical.json."
+  },
+  {
+   "page_number": 342,
+   "block_id": "p0342-b0008",
+   "token": "Ganjam",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Ganjām' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 345,
+   "block_id": "p0345-b0003",
+   "token": "Kanchi",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kānchī' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 346,
+   "block_id": "p0346-b0004",
+   "token": "Kangra",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kāngrā' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 346,
+   "block_id": "p0346-b0004",
+   "token": "Karatoya",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Karatōya' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 355,
+   "block_id": "p0355-b0003",
+   "token": "Bihar",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Bihār' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 398,
+   "block_id": "p0398-b0010",
+   "token": "Harsa",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Harṣa' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 429,
+   "block_id": "p0429-b0010",
+   "token": "Nepal",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Nepāl' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 438,
+   "block_id": "p0438-b0006",
+   "token": "Patanjali",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Patañjali' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 450,
+   "block_id": "p0450-b0008",
+   "token": "Hindi",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Hindī' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 455,
+   "block_id": "p0455-b0005",
+   "token": "Mahmud",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Mahmūd' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 455,
+   "block_id": "p0455-b0013",
+   "token": "Palas",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Pālas' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 457,
+   "block_id": "p0457-b0009",
+   "token": "Chandel",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Chandēl' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 458,
+   "block_id": "p0458-b0013",
+   "token": "Amoghavarsha",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Amōghavarsha' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 459,
+   "block_id": "p0459-b0009",
+   "token": "Bhopal",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Bhopāl' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 461,
+   "block_id": "p0461-b0009",
+   "token": "Lakhnauti",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Lakhnautī' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 466,
+   "block_id": "p0466-b0009",
+   "token": "Choraganga",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Choṛaganga' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 473,
+   "block_id": "p0473-b0007",
+   "token": "Kabul",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kābul' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 476,
+   "block_id": "p0476-b0008",
+   "token": "Rajputs",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Rājpūts' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 478,
+   "block_id": "p0478-b0005",
+   "token": "Solankis",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Solankīs' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 478,
+   "block_id": "p0478-b0010",
+   "token": "Hindi",
+   "verdict": "corrected",
+   "printed": "Hindī",
+   "note": "Reading slip; corrected in corrections/canonical.json."
+  },
+  {
+   "page_number": 483,
+   "block_id": "p0483-b0007",
+   "token": "kshatriyāṇāḿ",
+   "verdict": "corrected",
+   "printed": "kshatriyānāṁ",
+   "note": "Reading slip; corrected in corrections/canonical.json."
+  },
+  {
+   "page_number": 492,
+   "block_id": "p0492-b0008",
+   "token": "Gujarat",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Gujarāt' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 522,
+   "block_id": "p0522-b0007",
+   "token": "Malakotta",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Malakoṭṭa' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 529,
+   "block_id": "p0529-b0003",
+   "token": "Kulottunga",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kulottuṅga' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 529,
+   "block_id": "p0529-b0009",
+   "token": "Rajendra",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Rājendra' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 530,
+   "block_id": "p0530-b0012",
+   "token": "Uraiyur",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Uraiyūr' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 540,
+   "block_id": "p0540-b0010",
+   "token": "Kulottunga",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kulottuṅga' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 541,
+   "block_id": "p0541-b0006",
+   "token": "Vaishnava",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Vaishṇava' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 545,
+   "block_id": "p0545-b0009",
+   "token": "Sudras",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Śūdras' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 548,
+   "block_id": "p0548-b0008",
+   "token": "Paramesvara",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Parameśvara' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 551,
+   "block_id": "p0551-b0007",
+   "token": "Varaguna",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Varaguṇa' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 557,
+   "block_id": "p0557-b0035",
+   "token": "Ahavamalla",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Āhavamalla' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 557,
+   "block_id": "p0557-b0051",
+   "token": "Ambhi",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Āmbhi' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 558,
+   "block_id": "p0558-b0019",
+   "token": "Ambhi",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Āmbhi' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 558,
+   "block_id": "p0558-b0023",
+   "token": "Amoghavarsha",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Amōghavarsha' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 558,
+   "block_id": "p0558-b0031",
+   "token": "Anandapura",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Ānandapura' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 561,
+   "block_id": "p0561-b0046",
+   "token": "Bhitari",
+   "verdict": "corrected",
+   "printed": "Bhitarī",
+   "note": "Reading slip; corrected in corrections/canonical.json."
+  },
+  {
+   "page_number": 562,
+   "block_id": "p0562-b0011",
+   "token": "Andhras",
+   "verdict": "corrected",
+   "printed": "Āndhras",
+   "note": "Reading slip; corrected in corrections/canonical.json."
+  },
+  {
+   "page_number": 563,
+   "block_id": "p0563-b0014",
+   "token": "Chakshu",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Chakshū' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 563,
+   "block_id": "p0563-b0041",
+   "token": "Chasi",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Chāsi' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 565,
+   "block_id": "p0565-b0028",
+   "token": "Nepal",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Nepāl' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 567,
+   "block_id": "p0567-b0009",
+   "token": "Kashgaria",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kāshgaria' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 568,
+   "block_id": "p0568-b0031",
+   "token": "Vengi",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Vengī' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 568,
+   "block_id": "p0568-b0050",
+   "token": "Herat",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Herāt' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 569,
+   "block_id": "p0569-b0008",
+   "token": "Adityasena",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Ādityasena' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 574,
+   "block_id": "p0574-b0014",
+   "token": "Nasik",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Nāsik' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 576,
+   "block_id": "p0576-b0039",
+   "token": "Kalidasa",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kālidāsa' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 579,
+   "block_id": "p0579-b0025",
+   "token": "Mathura",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Mathurā' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 582,
+   "block_id": "p0582-b0020",
+   "token": "Malin",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Mālin' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 583,
+   "block_id": "p0583-b0004",
+   "token": "Samatata",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Samataṭa' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 589,
+   "block_id": "p0589-b0007",
+   "token": "Gangas",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Gaṅgas' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 14,
+   "block_id": "p0014-b0003",
+   "token": "Kanchi",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kānchī' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 18,
+   "block_id": "p0018-b0005",
+   "token": "Kanva",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kāṇva' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 202,
+   "block_id": "p0202-b0004",
+   "token": "Nepal",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Nepāl' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 227,
+   "block_id": "p0227-b0005",
+   "token": "Khandesh",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Khāndēsh' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 230,
+   "block_id": "p0230-b0008",
+   "token": "Patanjali",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Patañjali' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 244,
+   "block_id": "p0244-b0002",
+   "token": "KANVA",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kāṇva' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 244,
+   "block_id": "p0244-b0006",
+   "token": "Brihadratha",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Bṛihadratha' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 337,
+   "block_id": "p0337-b0002",
+   "token": "KUMARAGUPTA",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Kumāragupta' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 394,
+   "block_id": "p0394-b0009",
+   "token": "Lakhnauti",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Lakhnautī' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 468,
+   "block_id": "p0468-b0003",
+   "token": "Bihar",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Bihār' (compositor inconsistency); kept as printed."
+  },
+  {
+   "page_number": 532,
+   "block_id": "p0532-b0008",
+   "token": "Karikala",
+   "verdict": "printed_as_read",
+   "note": "Printed without the marks of the book's usual 'Karikāla' (compositor inconsistency); kept as printed."
+  }
+ ]
+}

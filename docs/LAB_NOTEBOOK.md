@@ -8,6 +8,14 @@
 
 ---
 
+## 2026-11-15 — Smith full read, hotspot pass and scan review (`$4.76`: read $3.27, hotspots $1.49, approved)
+- **Read**: `g38-batch-v1`, Flash batch, 575 pages, none failed; 16 vetoed pages fell back to 3.6-flash.
+- **Found**: a second CSX mojibake variant (`PŁros`, `Mahmšd`) on 17 pages, now vetoed; the hotspot verifier called
+  360 of 368 close-ups "confirmed" although many disagreed (D29, fixed; honest count 102).
+- **Scan review**: 47 corrections, all checked on the scan; of 105 drift words only 7 were reading slips, 98 are
+  the printer's own spellings (recorded as `scan_check` evidence, D30). Unnumbered notes heading a page now join
+  the previous note across plates. Score 54.8 -> 74.8 (community); 14 review items open.
+
 ## 2026-11-14 — Smith *Early History of India* (1924) canary: Flash beats Hydrogen on this book (`$0.64`, approved)
 - **Runs**: `workspace/experiments/early-history-of-india-1924/canary-{hydrogen,flash}`, same 10 content pages.
 - **Result**: accent disagreements checked on the scan, Flash right 20, Hydrogen right 10. Hydrogen added marks the
