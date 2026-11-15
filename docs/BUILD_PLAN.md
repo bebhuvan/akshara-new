@@ -86,43 +86,49 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
 
 ---
 
-## 4. Current Status (2026-11-13): what the exam says is weakest, and what to fix next
+## 4. Current Status (2026-11-15) and how a new book is done
 
-Measured on the fixed 54-page exam (`benchmarks/exam/`, `akshara benchmark --exam`), primary read only,
-answer keys checked by AI against the scans (not yet by a person). Error rates, lower is better.
+**State.** 14 registered books plus Smith's *Early History of India* (1924), the first book done end to end
+under the current rules. `./verify` passes; `main` is pushed; nothing is published. Measurements and their
+caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` §5–6; decisions D23–D30.
 
-**Model comparison** (54 pages each; cost of one live read of all 54 pages):
+**Readers** (`DECISIONS.md` D28; the profile is a default, not a law):
+- `english_prose` -> gemini-3.8-flash; `transliteration` / `indic_script` / `tables` -> gemini-4-hydrogen.
+- Books in a simplified transliteration get a two-reader canary first (Smith: Flash matched the print 20:10).
+- Qwen, DeepSeek and Claude never supply text (D9, D24, D27).
 
-| Reader | Cost | Pages read | Wrong diacritics | Diacritic words altered | Notes |
-|---|---|---|---|---|---|
-| gemini-4-hydrogen | $2.42 | 54 | 3% | 3.4% | Best reader overall |
-| gemini-3.8-flash | $0.88 | 54 | 5% | 6.0% | Slightly better on tables and plates |
-| qwen3.7-flash | $0.22 | 44 | 15-19% | ~20% | Folds ṁ to m, adds marks |
-| qwen3.8-flash | $0.15 | 34 | 13-50% | ~20% | Many empty/invalid replies |
-| deepseek-flash | $0.86 | 33 | 46-84% | 25% | Modernizes: `bar-ámad-navisán` -> `bar-āmad-navīsān`; often truncates |
+**A new book, step by step** (ask Bhuvanesh before each paid step, with a figure):
+1. Rights (India life+60, US pre-1930 or other PD status, UK life+70) and scan: archive.org item with a
+   `_jp2.zip`, page count, ppi, access not restricted. Radar (`../akshara_radar`, `data/radar.db`) lists scored
+   candidates. Free.
+2. `akshara init-book` (book.toml: profile with a one-line reason, taxonomy), then `akshara fetch-archive`
+   (downloads JP2s, builds `.originals.pdf`, checks every page matches). Free; the download needs his OK.
+3. Canary: 10 hand-picked content pages (dense notes, accents, a table, the index), both readers, `--kind
+   experiment`. Diff accents/figures, crop every disagreement from the originals PDF, judge on the scan. ~$0.65.
+4. Full read: `akshara extract <book> --kind canonical --batch --cost-ceiling-usd <cap>`. Flash ~$0.007/page,
+   Hydrogen ~$0.02/page in batch. Then set `active_run_id` and `akshara compile`.
+5. `akshara verify-hotspots` (cap ~$1.50): close-up re-reads of flagged spots. Check every proposal on the scan
+   before `akshara intake`; re-label verdicts honestly if needed (D29).
+6. Review every open item on the scan: locate each word by its neighbours, crop at 400 DPI, judge. Reading slips
+   become corrections (`books/<id>/corrections/canonical.json`); printer's own spellings go in
+   `books/<id>/scan_checks/<date>.json` and `akshara record-scan-checks` (D30). Recompile, `./verify`, commit.
+   Expect a 55–75 first pass rising to the 80s (Smith 54.8 -> 83.8).
 
-"Wrong diacritics" counts pages a reader failed on as total misses; "diacritic words altered" counts
-only the words a reader returned, so it isolates folding and modernizing.
+**Open decisions for Bhuvanesh** (do not decide them for him):
+- The three legacy books below 70 (Naoroji 59, Journey 60, Musalmans 62): mark `blocked` or keep `community`?
+- What "verified" means for a solo project (D18 Open).
+- Mughal Administration: promote its stored Hydrogen run (`g4-hydrogen-batch-v1`) after a scan check? (Flash
+  "fixed" printed misprints there; the reader rule now says Hydrogen.)
 
-**Weakest, in order** (best Gemini figures):
-1. Statistical tables: 25-28% of cells wrong, 8-9% of characters. Some of this is contested answer-key
-   convention (hyphen vs en dash in ranges, ditto marks), which needs a person to settle.
-2. "Continues on the next page" flags: wrong about as often as they are right (Hydrogen worse than Flash).
-3. Block types on Indic/Arabic pages: 24-30% wrong (colophon lines and side-heads typed as body).
-4. Diacritics: 3% (Hydrogen) to 5% (Flash) of marked letters wrong, mostly Sanskrit anusvāra (ṁ vs ṃ vs m)
-   and acute vs macron in 19th-century spellings.
-5. Italics/small caps: 12-20% of styled words wrong.
-6. Plates and maps: about 10% of caption/legend characters (partly unreadable small map text).
-Footnote callout-to-note linking: no errors with either Gemini.
+**Next engineering, when a real need appears:** a `review-sheets` command that builds the numbered crop sheets
+of step 6 (shape it on the next book, not on Smith alone); split the six source files over 1,000 lines.
 
-**Fix next, in order** (updated after the lever tests, `DECISIONS.md` D12):
-1. Done (D15): reader per book type declared in every `book.toml`; spelling note built in for Flash prose
-   pages; rare-character flag in the review queue. Next: re-extract the four Hydrogen books when Bhuvanesh
-   approves the cost, and score the first real note-bearing Flash run on the exam.
-2. Promote rare-character flags to blocking warnings only if a person finds them worth it in practice.
-3. Tables are still the weakest class and no tested lever helped: try a different approach (e.g. a person
-   checking totals in the proofing site, or row-by-row reading) and measure it on the exam.
-4. Have a person settle the lowest-confidence answer keys (Dutt p. 314, Buchanan map p. 21, Elliot V p. 305)
-   and table conventions, then promote checked pages to `human_verified`.
-5. Confirm the zoomed re-read of non-Latin blocks on the held-out half before using it.
-6. Split the six source files over 1,000 lines (`akshara size-budget`), then turn on `--fail`.
+**Candidate books for the Indian economic history collection** (Radar, checked 2026-11-15):
+1. R. C. Dutt, *The Economic History of India under Early British Rule* (2nd ed., 1906; Dutt 1848–1909),
+   `ed2economichisto00dutt`, 470 leaves, 400 ppi, JP2s. The founding nationalist economic history; pairs with
+   Dutt's *Famines* and Naoroji already here. Likely Flash (English prose with tables), canary to decide.
+2. Shafaat Ahmad Khan, *The East India Trade in the 17th Century* (OUP, 1923; Khan 1893–1947),
+   `eastindiatradein00khanuoft`, 346 leaves, 500 ppi, JP2s, marked not in copyright.
+3. B. H. Baden-Powell, *The Land Systems of British India* (1892; three volumes, vol. 1 `landsystemsofbri01badeuoft`).
+4. F. D. Ascoli, *Early Revenue History of Bengal and the Fifth Report, 1812* (1917): check Ascoli's death year
+   before treating it as public domain in India.

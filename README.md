@@ -2,7 +2,7 @@
 
 **An archival digitization compiler and progressive proofreading platform for India's public-domain intellectual and economic heritage.**
 
-Built for a solo operator exploiting frontier vision-language models (`gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`, `gemini-4-argon` / `gemini-4-carbon`, Gemini Batch API, and Explicit Context Caching) alongside deterministic validation, unified multi-format rendering, and static zero-ops Distributed Proofreaders (`P1 -> P2`) community proofreading.
+Built for a solo operator exploiting frontier vision-language models (readers `gemini-3.8-flash` and `gemini-4-hydrogen`, chosen per book and tested on a canary; `gemini-3.6-flash` as fallback; Gemini Batch API and Explicit Context Caching) alongside deterministic validation, unified multi-format rendering, and static zero-ops Distributed Proofreaders (`P1 -> P2`) community proofreading.
 
 ```text
 Scans & JP2 Originals -> Lean Wire Observations -> Typed BlockIR -> Deterministic Validators
@@ -19,7 +19,7 @@ Read these seven canonical documents (plus auto-generated [`CATALOG_STATUS.md`](
 2. **[`docs/DIGITIZATION_RUBRIC.md`](docs/DIGITIZATION_RUBRIC.md)** — The 4-Gate Solo-Operator Digitization Framework: public-domain rights & scan provenance, `C1`–`C4` complexity classification, mandatory stratified canary protocol, the **100-Point Quantitative Edition Quality Rubric**, and the sustainable 5–8 books/week solo workflow.
 3. **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** — The 5-plane storage contract (`sources/`, `books/`, `collections/`, `workspace/`, `library/`), Lean Wire Schema vs. `BlockIR` vs. `BookAST`, Gemini Batch + Explicit Context Caching + Selective 2-Page Continuation Arbiter, the **Indian Economic History** collection system, and the static proofing UI + stateless Cloudflare Worker PR relay.
 4. **[`docs/HARD_WON_LESSONS.md`](docs/HARD_WON_LESSONS.md)** — Every empirical lesson paid for across 450+ runs and 43 historical volumes across `akshara_rebuild` and `akshara_new` (Archive.org JP2 blots, native-pixel adaptive DPI, Gemini thinking floors, autoregressive table-total self-reconciliation, CSX mojibake vetoes, NFD diacritic loss, split footnotes, quarto shoulder headers, and more).
-5. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)** — Package map, schema contracts, 19-subcommand CLI workflows, 3-tier edition reports, verification suite, and current project status handoff.
+5. **[`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md)** — Package map, schema contracts, 22-subcommand CLI workflows, 3-tier edition reports, verification suite, and the current status with the step-by-step routine for a new book (§4).
 6. **[`docs/LAB_NOTEBOOK.md`](docs/LAB_NOTEBOOK.md)** — Anti-sprawl reverse-chronological empirical log of live model bake-offs, prompt experiments, spend telemetry, and promoted laws.
 7. **[`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md)** — The canonical record of every quality experiment: the protocol, the hard-page exam and its scoring rules, and all results with costs and decisions.
 
