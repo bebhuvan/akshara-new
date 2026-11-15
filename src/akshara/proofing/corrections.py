@@ -229,6 +229,18 @@ def _normalize_ir_block_orthography(blocks: list[dict[str, Any]]) -> list[dict[s
     return out
 
 
+_NON_TEXT_TYPES = frozenset({"illustration", "caption", "running_header", "folio", "scanner_residue", "noise"})
+
+
+def _footnotes_of_previous_text_page(by_page: dict[int, list[dict[str, Any]]], pnum: int) -> list[dict[str, Any]]:
+    """Footnotes of the nearest earlier page that holds text, skipping blank leaves and plates (at most 4 back)."""
+    for back in range(1, 5):
+        blocks = by_page.get(pnum - back) or []
+        if any(b.get("type") not in _NON_TEXT_TYPES for b in blocks):
+            return [b for b in blocks if b.get("type") == "footnote"]
+    return []
+
+
 def _propagate_footnote_continuations(
     blocks: list[dict[str, Any]],
     continuation_decisions: dict[str, Any] | None = None,
@@ -255,10 +267,7 @@ def _propagate_footnote_continuations(
         by_page.setdefault(int(blk["page_number"]), []).append(blk)
 
     for pnum in sorted(by_page):
-        prev_blocks = by_page.get(pnum - 1)
-        if not prev_blocks:
-            continue
-        prev_fns = [b for b in prev_blocks if b.get("type") == "footnote"]
+        prev_fns = _footnotes_of_previous_text_page(by_page, pnum)
         if not prev_fns:
             continue
 
@@ -280,15 +289,12 @@ def _propagate_footnote_continuations(
         if not curr_plain or is_unnumbered_bibliographic_note(curr_plain, prev_non_trivial_type):
             continue
 
+        # Every new note is printed with its number, so an unnumbered note heading a page's notes is the rest of
+        # the previous text page's last note ("(Īlichpur, …", "January, 1191, …"), even when it starts with a capital
+        # or the previous part ended at a full stop. Unnumbered bibliographic notes are excluded above.
         last_prev_fn = prev_fns[-1]
-        prev_plain = str(last_prev_fn.get("plain_text") or "").rstrip()
-        first_alpha = next((ch for ch in curr_plain if ch.isalpha()), "")
-        starts_mid_sentence = bool(first_alpha and first_alpha.islower())
-        prev_left_open = bool(prev_plain and prev_plain[-1] not in ".!?\"'”’")
-
-        if last_prev_fn.get("continues_to_next") or (prev_left_open and starts_mid_sentence):
-            parent_ids.add(str(last_prev_fn["block_id"]))
-            cont_ids.add(str(first_curr_fn["block_id"]))
+        parent_ids.add(str(last_prev_fn["block_id"]))
+        cont_ids.add(str(first_curr_fn["block_id"]))
 
     if not parent_ids and not cont_ids:
         return blocks

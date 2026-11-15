@@ -355,3 +355,36 @@ def test_a_note_printed_without_its_number_stays_separate_and_unlabelled():
         ("20", "Report dated May 7th, 1852."),
         ("Unmarked", "Report dated May 6th, 1853."),
     ]
+
+
+def test_an_unnumbered_note_heading_a_page_continues_the_previous_note_even_across_a_plate():
+    # Smith (1924): p. 432's note ends "d'Ou-"; a blank leaf and a plate follow; p. 435's notes open "kong,' in J. A.".
+    # Other pages open with "(Īlichpur, …" or "January, 1191, …": capitals, but still the rest of the previous note.
+    from akshara.proofing.corrections import _propagate_footnote_continuations
+
+    def blk(bid: str, page: int, btype: str, text: str, label: str | None = None) -> dict:
+        return {
+            "block_id": bid,
+            "page_number": page,
+            "type": btype,
+            "note_label": label,
+            "tagged_text": text,
+            "plain_text": text,
+        }
+
+    blocks = [
+        blk("a1", 432, "body", "text"),
+        blk("a2", 432, "footnote", "736 and 747 (Lévi and Chavannes, 'Itinéraire d'Ou-", "1"),
+        blk("b1", 434, "illustration", ""),
+        blk("c1", 435, "body", "text"),
+        blk("c2", 435, "footnote", "kong,' in J. A., 1895, p. 353)."),
+        blk("d1", 452, "body", "text"),
+        blk("d2", 452, "footnote", "lent to the years A. D. 1191–3, extending from 29th", "1"),
+        blk("e1", 453, "body", "text"),
+        blk("e2", 453, "footnote", "January, 1191, to 26th December, 1193."),
+        blk("e3", 453, "footnote", "A second note on the same page.", "2"),
+    ]
+    out = {b["block_id"]: b for b in _propagate_footnote_continuations(blocks, None)}
+    assert out["a2"].get("continues_to_next") and out["c2"].get("continues_from_prev")
+    assert out["d2"].get("continues_to_next") and out["e2"].get("continues_from_prev")
+    assert not out["e3"].get("continues_from_prev")
