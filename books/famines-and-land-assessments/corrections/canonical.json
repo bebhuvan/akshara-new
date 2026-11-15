@@ -1,0 +1,18 @@
+{
+  "version": "correction-v2",
+  "book_id": "famines-and-land-assessments",
+  "run_id": "legacy-full-qwen37-primary-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "corrections": [
+    {
+      "correction_id": "scan-check-2026-11-15-p0025-b0003",
+      "page_number": 25,
+      "block_id_hint": "p0025-b0003",
+      "anchor_text": "3",
+      "op": "drop_residue",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "Checked on the scan, 2026-11-15: no '3' is printed in the margin; the imported reading made a stray mark beside the first paragraph into a superscript 3.",
+      "created_at": "2026-11-15T05:52:18.607222+00:00"
+    }
+  ]
+}
