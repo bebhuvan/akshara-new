@@ -305,9 +305,9 @@
       "block_id_hint": "p0187-b0006",
       "anchor_text": "1 For the Maurya chronology see Asoka, the Buddhist Emperor of India (Clarendon Press, 3rd ed., 1909), pp. 72, 73, 74. The name Bindusāra is attested by the Hin",
       "op": "set_text",
-      "replacement_tagged_text": "<sup>1</sup> For the Maurya chronology see <i>Asoka, the Buddhist Emperor of</i> <i>India</i> (Clarendon Press, 3rd ed., 1909), pp. 72, 73, 74. The name Bindusāra is attested by the Hindū <i>Vishṇu Purāṇa</i>, the Jain <i>Pariśishṭaparvan</i>, and the Buddhist <i>Mahāvaṁśa</i> and <i>Dīpavaṁśa</i>. The variants in other Purāṇas seem to be merely clerical errors. Ἐπέμφθησαν μὲν γὰρ εἰς τὰ Παλίμβοθρα, ὁ μὲν Μεγασθένης πρὸς ᾿Ανδρόκοττον, ὁ δὲ Δηΐμαχος πρὸς ᾿Αμιτροχάδην τὸν ἐκείνου υἱὸν κατὰ πρεσβείαν (Strabo, ii, 1, 9). The more corrupt form Allitrochades occurs in some texts, and evidently is due to confusion between ΑΛΛĪ and ΑΜĪ. Hegesandros, quoted by Athenaios (Müller, <i>Frag. Hist. Graec.</i>, vol. iv, p. 421),",
+      "replacement_tagged_text": "<sup>1</sup> For the Maurya chronology see <i>Asoka, the Buddhist Emperor of</i> <i>India</i> (Clarendon Press, 3rd ed., 1909), pp. 72, 73, 74. The name Bindusāra is attested by the Hindū <i>Vishṇu Purāṇa</i>, the Jain <i>Pariśishṭaparvan</i>, and the Buddhist <i>Mahāvaṁśa</i> and <i>Dīpavaṁśa</i>. The variants in other Purāṇas seem to be merely clerical errors. Ἐπέμφθησαν μὲν γὰρ εἰς τὰ Παλίμβοθρα, ὁ μὲν Μεγασθένης πρὸς ᾿Ανδρόκοττον, ὁ δὲ Δηΐμαχος πρὸς ᾿Αμιτροχάδην τὸν ἐκείνου υἱὸν κατὰ πρεσβείαν (Strabo, ii, 1, 9). The more corrupt form Allitrochades occurs in some texts, and evidently is due to confusion between ΑΛΛΙ and ΑΜΙ. Hegesandros, quoted by Athenaios (Müller, <i>Frag. Hist. Graec.</i>, vol. iv, p. 421),",
       "reviewer": "scan-check:fidelity-lead",
-      "note": "Checked on the scan by the fidelity lead, 2026-11-15: Pariŕishṭaparvan -> Pariśishṭaparvan, Mahāvaṃőa -> Mahāvaṁśa, Dĥpavaṃőa -> Dīpavaṁśa (recalled CSX mojibake; printed forms).",
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15: Pariŕishṭaparvan -> Pariśishṭaparvan, Mahāvaṃőa -> Mahāvaṁśa, Dĥpavaṃőa -> Dīpavaṁśa (recalled CSX mojibake; printed forms). Checked on the scan by the fidelity lead, 2026-11-15: printed Greek capitals without macrons",
       "created_at": "2026-11-15T02:07:29.360974+00:00"
     },
     {
@@ -364,6 +364,174 @@
       "reviewer": "scan-check:fidelity-lead",
       "note": "Checked on the scan by the fidelity lead, 2026-11-15: nānnšrru -> nānnūrru (recalled CSX mojibake; printed forms).",
       "created_at": "2026-11-15T02:07:29.360974+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0093-b0005",
+      "page_number": 93,
+      "block_id_hint": "p0093-b0005",
+      "anchor_text": "Then, when it was too late, the son of the Indian king came hurrying up with 2,000 horse and 120 chariots. This inadequate force was speedily routed with the lo",
+      "op": "set_text",
+      "replacement_tagged_text": "Then, when it was too late, the son of the Indian king came hurrying up with 2,000 horse and 120 chariots. This inadequate force was speedily routed with the loss of 400 killed, and of all the chariots. Fugitives carried the disastrous news to the camp of Pōros, who moved out with the bulk of his army to give battle, leaving a guard to protect his baggage against Krateros, who lay in wait on the opposite bank. The Indian army deployed on the only ground available, the plain now known as Karrī, girdled on the north and east by low hills, and about 5 miles in width at its broadest part. The surface was a firm sandy soil well adapted for military movements even in the rainy season.",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15: printed Karrī",
+      "created_at": "2026-11-15T02:58:26.305070+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0313-b0012",
+      "page_number": 313,
+      "block_id_hint": "p0313-b0012",
+      "anchor_text": "the Kashmir chronicle is as follows: 'Then there were in this land three kings, called Hushka, Jushka, and Kanishka, who built three towns named after them. Tha",
+      "op": "set_text",
+      "replacement_tagged_text": "the Kashmir chronicle is as follows: 'Then there were in this land three kings, called Hushka, Jushka, and Kanishka, who built three towns named after them. That wise king Jushka, who built Jushkapura with its Vihāra, was also the founder of Jayasvāmipura. These kings, who were given to acts of piety, though descended from the Turushka race, built at Śushkaletra and other places <i>mathas</i>, <i>chaityas</i>, and similar [structures]' (Stein, transl. <i>Rājatar.</i>, Bk. I, vv. 168–71). Kalhaṇa adds that during the rule of those powerful princes Kashmīr to a large extent was in the possession of the Buddhists. He dates them 150 years after the Nirvāṇa, which is, of course, absurd. Jushka suggests an alternative form of the name to be Juvishka. His reality is attested by the continued existence of his town, now the large village of Zukur, to the north of Srīnagar. There is no sufficient",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15: printed Srīnagar",
+      "created_at": "2026-11-15T02:58:26.305070+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0320-b0009",
+      "page_number": 320,
+      "block_id_hint": "p0320-b0009",
+      "anchor_text": "Hiuen Tsang (Yuan Chwang), Records, in Watters, I, 124, and Beal I, 57, for Kapiśa; ibid., in Watters, I, 292, and Beal, I, 173 for Chinabhukti; and Life, p. 54",
+      "op": "set_text",
+      "replacement_tagged_text": "Hiuen Tsang (Yuan Chwang), <i>Records</i>, in Watters, I, 124, and Beal I, 57, for Kapiśa; ibid., in Watters, I, 292, and Beal, I, 173 for Chīnabhukti; and <i>Life</i>, p. 54, for Kapiśa. The story has been discussed by O. Franke, <i>Beiträge . . . zur Kenntnis der Türkvölker</i>, &c., Berlin (<i>Königl. Akad. d. Wissensch.</i>), 1904, pp. 80 foll. For identification of the Sītā river, see Stein, <i>Ancient Khotan</i> (1907), pp. 27, 35, 42. The correct transcription, <i>Chīnabhukti</i>, is due to Watters. The town lay to the SW. of Jālandhar, and must be sought in the Fīrōzpur District.",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15: printed Chīnabhukti",
+      "created_at": "2026-11-15T02:58:26.305070+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0561-b0046",
+      "page_number": 561,
+      "block_id_hint": "p0561-b0046",
+      "anchor_text": "Bhitari, pillar at, 327 : seal from,\n297 n., 329 n., 330.",
+      "op": "set_text",
+      "replacement_tagged_text": "Bhitarī, pillar at, 327 : seal from,\n297 <i>n.</i>, 329 <i>n.</i>, 330.",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15: printed Bhitarī",
+      "created_at": "2026-11-15T02:58:26.305070+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0562-b0011",
+      "page_number": 562,
+      "block_id_hint": "p0562-b0011",
+      "anchor_text": "Brahmanism, popular in W. India\nunder the Andhras, 224.",
+      "op": "set_text",
+      "replacement_tagged_text": "Brahmanism, popular in W. India\nunder the Āndhras, 224.",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15: printed Āndhras",
+      "created_at": "2026-11-15T02:58:26.305070+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0478-b0010",
+      "page_number": 478,
+      "block_id_hint": "p0478-b0010",
+      "anchor_text": "2 Bom. Gaz., vol. i, part i (1896), p. 465, &c. Contra, Ojha, Early History of the Solankīs (in Hindi), pp. 12–14.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>2</sup> <i>Bom. Gaz.</i>, vol. i, part i (1896), p. 465, &c. <i>Contra</i>, Ojha, <i>Early History of the Solankīs</i> (in Hindī), pp. 12–14.",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15: printed Hindī",
+      "created_at": "2026-11-15T02:58:26.305070+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0483-b0007",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0007",
+      "anchor_text": "‘We have already seen that a Chāṭsū inscription speaks of a Guhilot king Bhartṛibhaṭṭa as Brahma-Kshatr-ānvita, which I have translated by “possessed of both pr",
+      "op": "set_text",
+      "replacement_tagged_text": "‘We have already seen that a Chāṭsū inscription speaks of a Guhilot king Bhartṛibhaṭṭa as <i>Brahma-Kshatr-ānvita</i>, which I have translated by “possessed of both priestly and martial energy”, but a footnote has been added below saying that what is also implied is that Bhartṛibhaṭṭa was a Brahmakshatrī, i. e. belonged to the Brahmakshatrī caste. Bhartṛibhaṭṭa is not the only ancient king of India who is so called. In the Deopārā inscription of Vijayasena, of the well-known Sena dynasty of Bengal, Sāmantasena is described as <i>Brahma-kshatriyānāṁ kula-śiro</i>-<i>dāma</i>, which expression was rendered by Prof. Kielhorn by “head-garland of the clans of the Brahmans and Kshatriyas”, but which ought to have been rendered, I think, by “head-garland of the Brahma-kshatrī family”. That the latter is the correct translation is shown by the term <i>Brahma-kshatra</i> used with reference to the Sena kings in the <i>Ballālacharita</i> [<i>Bibl. Ind.</i>].",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15: printed kshatriyānāṁ (plain n, dot above m)",
+      "created_at": "2026-11-15T02:58:26.305070+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0020-b0007",
+      "page_number": 20,
+      "block_id_hint": "p0020-b0007",
+      "anchor_text": "5 | Kadphises I. | ΧΟΡΑΝCY ΖΑΟΟΥ\nΚΟΖΟΛΑ\nΚΑΔΑΦΕϹ.\nHead of the king r., diademed, and closely resembling that of Augustus. | Not figured. | ibid., Pl. XXV, 5.",
+      "op": "set_text",
+      "replacement_tagged_text": "5 | Kadphises I. | ΧΟΡΑΝϹΥ ΖΑΟΟΥ\nΚΟΖΟΛΑ\nΚΑΔΑΦΕϹ.\nHead of the king r., diademed, and closely resembling that of Augustus. | Not figured. | ibid., Pl. XXV, 5.",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15: Greek coin legend: lunate sigma and upsilon, as elsewhere in the legend",
+      "created_at": "2026-11-15T02:58:26.305070+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0284-b0010",
+      "page_number": 284,
+      "block_id_hint": "p0284-b0010",
+      "anchor_text": "3 Syriac—Sandarūk, or Sanadrūk; Greek—᾿Aνδράπολις; Latin —Andranopolis, Andranobolys, Andronopolis, or Adrianopolis.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>3</sup> Syriac—Sandarūk, or Sanadrūk; Greek—Ἀνδράπολις; Latin —Andranopolis, Andranobolys, Andronopolis, or Adrianopolis.",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15: Greek word: capital alpha with smooth breathing, not Latin A",
+      "created_at": "2026-11-15T02:58:26.305070+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0351-b0006",
+      "page_number": 351,
+      "block_id_hint": "p0351-b0006",
+      "anchor_text": "1 M. M. Haraprasad Shastri seems to be right in identifying Chandra of the Iron Pillar with Chandravarman, king of Pushkaraᅆa, Rājputāna, in the fourth century,",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> M. M. Haraprasad Shastri seems to be right in identifying Chandra of the Iron Pillar with Chandravarman, king of Pushkaraṇa, Rājputāna, in the fourth century, who was contemporary with Samudragupta, and was brother of Naravarman (Mandasor inscr. of v. s. 461 = <sc>a. d.</sc> 404–5). The brothers were kings of Mālwā (<i>Ep. Ind.</i>, xii, 317). Pushkaraṇa (Pokharan or Pokurna), in 26° 55′ N. and 71° 55′ E. long., is a well-known town, and in Tod's time was still ‘the most wealthy and powerful of the baronies of",
+      "reviewer": "scan-check:fidelity-lead",
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15: printed Pushkaraṇa (both occurrences)",
+      "created_at": "2026-11-15T02:58:26.305070+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0054-b0009",
+      "page_number": 54,
+      "block_id_hint": "p0054-b0009",
+      "anchor_text": "1 The complete list will be found in Rhys Davids's Buddhist India, p. 23. The first two chapters of that work furnish full references to the Pāli texts which gi",
+      "reviewer": "scan-check:fidelity-lead",
+      "created_at": "2026-11-15T03:05:32.281502+00:00",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> The complete list will be found in Rhys Davids's <i>Buddhist India</i>, p. 23. The first two chapters of that work furnish full references to the Pāli texts which give information about the clans and states in the fifth and sixth centuries. Professor Rhys Davids is inclined to attribute higher antiquity to the Pāli Buddhist scriptures than some other scholars can admit.",
+      "note": "Checked on the scan, 2026-11-15: note 1 finishes at the head of the right column ('some other scholars can admit.'); moved back from note 2."
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0054-b0010",
+      "page_number": 54,
+      "block_id_hint": "p0054-b0010",
+      "anchor_text": "some other scholars can admit. 2 The Sākya territory, to the north of the modern Bastī and Gorakhpur Districts, was a dependency of Kosala. ‘The Blessed One als",
+      "reviewer": "scan-check:fidelity-lead",
+      "created_at": "2026-11-15T03:05:32.281502+00:00",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>2</sup> The Sākya territory, to the north of the modern Bastī and Gorakhpur Districts, was a dependency of Kosala. ‘The Blessed One also is of <i>Kosala</i>’ (Rockhill, <i>Life of the Buddha</i>, p. 114). See also <i>Jātaka</i> No. 465 (Cambridge transl., iv, 92).",
+      "note": "Checked on the scan, 2026-11-15: note 2 begins at its number; the sentence before it ends note 1."
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0150-b0007",
+      "page_number": 150,
+      "block_id_hint": "p0150-b0007",
+      "anchor_text": "1. Max. Graf Yorck v. Wartenburg, Kurze Uebersicht der Feldzüge Alexanders des Grossen, Berlin, Mittler and Son, 1897. The author adopts the erroneous theory th",
+      "reviewer": "scan-check:fidelity-lead",
+      "created_at": "2026-11-15T03:05:32.281502+00:00",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "note": "Checked on the scan, 2026-11-15: a numbered item of the reading list inside note 1 (Bevan's list), not a separate footnote."
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0150-b0009",
+      "page_number": 150,
+      "block_id_hint": "p0150-b0009",
+      "anchor_text": "2. C. Schubert, ‘Die Porusschlacht’ (Rheinisches Museum für Philologie, Band lxvi (1901), pp. 543–62). Some of the author’s views differ from mine. I do not bel",
+      "reviewer": "scan-check:fidelity-lead",
+      "created_at": "2026-11-15T03:05:32.281502+00:00",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "note": "Checked on the scan, 2026-11-15: a numbered item of the reading list inside note 1 (Bevan's list), not a separate footnote."
+    },
+    {
+      "correction_id": "scan-check-2026-11-15-p0150-b0010",
+      "page_number": 150,
+      "block_id_hint": "p0150-b0010",
+      "anchor_text": "3. Hans Delbrück, Geschichte der Kriegskunst u. a., erster Teil, 2te Auflage (Stilke, Berlin, 1908), pp. 214–25. I agree that Alexander probably did not bring 1",
+      "reviewer": "scan-check:fidelity-lead",
+      "created_at": "2026-11-15T03:05:32.281502+00:00",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "note": "Checked on the scan, 2026-11-15: a numbered item of the reading list inside note 1 (Bevan's list), not a separate footnote."
     }
   ]
 }
