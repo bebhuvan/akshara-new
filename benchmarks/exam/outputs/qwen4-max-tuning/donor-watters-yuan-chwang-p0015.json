@@ -1,0 +1,277 @@
+{
+  "wire": {
+    "printed_folio": "XI",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          275,
+          50,
+          715,
+          68
+        ],
+        "text": "YÜAN CHWĀNG OR HIOUEN THSANG."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          855,
+          52,
+          890,
+          68
+        ],
+        "text": "XI"
+      },
+      {
+        "type": "heading",
+        "heading_level": 1,
+        "bbox": [
+          125,
+          150,
+          890,
+          178
+        ],
+        "text": "YÜAN CHWĀNG <sc>or</sc> HIOUEN THSANG?"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          218,
+          885,
+          282
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The name of the celebrated Chinese pilgrim and trans-\n[L02] lator is spelt in English in the following ways (among\n[L03] others): —"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          283,
+          845,
+          305
+        ],
+        "text": "1. M. Stanislas Julien . . . . . . . Hiouen Thsang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          305,
+          830,
+          327
+        ],
+        "text": "2. Mr. Mayers<sup>1</sup> . . . . . . . . . . . Huan Chwang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          327,
+          830,
+          349
+        ],
+        "text": "3. Mr. Wylie . . . . . . . . . . . Yuén Chwàng."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          349,
+          820,
+          371
+        ],
+        "text": "4. Mr. Beal . . . . . . . . . . . Hiuen Tsiang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          371,
+          835,
+          393
+        ],
+        "text": "5. Prof. Legge<sup>2</sup> . . . . . . . . . . Hsüan Chwang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          185,
+          393,
+          820,
+          415
+        ],
+        "text": "6. Prof. Bunyiu Nanjio<sup>3</sup> . . . . . . Hhüen Kwân."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          430,
+          885,
+          472
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Sir Thomas Wade has been kind enough to explain\n[L02] this diversity in the following note :—"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          125,
+          490,
+          885,
+          552
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] “The pilgrim’s family name was 陳, now pronounced\n[L02] <i>ch‘ên</i>, but more anciently <i>ch‘in</i>. His ‘style’ (official or\n[L03] honorary title) appears to have been both written"
+      },
+      {
+        "type": "blockquote",
+        "bbox": [
+          395,
+          568,
+          610,
+          612
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 玄奘 1 and 元奘 2."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          125,
+          616,
+          885,
+          660
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] In modern Pekinese these would read in my trans-\n[L02] literation (which is that here adopted by Dr. Legge)—"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          265,
+          660,
+          485,
+          682
+        ],
+        "text": "1 hsüan chuang."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          265,
+          682,
+          470,
+          704
+        ],
+        "text": "2 yüan chuang."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          150,
+          703,
+          820,
+          727
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The French still write for these two characters—"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          265,
+          725,
+          480,
+          748
+        ],
+        "text": "1 <i>hiouen thsang</i>,"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          265,
+          747,
+          475,
+          770
+        ],
+        "text": "2 <i>youan thsang</i>,"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          120,
+          768,
+          885,
+          878
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": true,
+        "text": "[L01] following the orthography of the Romish Missionaries,\n[L02] Premare and others, which was the one adapted to English\n[L03] usage by Dr. Morrison I doubt, <i>pace</i> Dr. Edkins, that\n[L04] we are quite sure of the contemporary pronunciation, and\n[L05] should prefer, therefore, myself, to adhere to the French"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          145,
+          896,
+          415,
+          916
+        ],
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>1</sup> Readers Manual, p. 290."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          435,
+          896,
+          655,
+          916
+        ],
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>2</sup> <b>Fa Hien</b>, p. 83, etc."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          670,
+          896,
+          885,
+          916
+        ],
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>3</sup> Catalogue, p. 435."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "openrouter",
+    "model": "qwen/qwen4-max",
+    "finish_reason": "stop",
+    "input_tokens": 12425,
+    "cached_input_tokens": 8960,
+    "output_tokens": 1901,
+    "thoughts_tokens": 1594,
+    "cost_estimate_usd": 0.021597,
+    "latency_ms": 59478,
+    "timestamp": "2026-11-16T07:51:38.260012+00:00",
+    "response_hash": "cf7c0f04ac999141f61cbab09836fac542685d4bd087458a4d249868a7080731",
+    "exam_copied_from": "exam-v1/exam-qwen4-max-tuning/page_0048"
+  }
+}

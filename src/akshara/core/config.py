@@ -97,7 +97,7 @@ class BookConfig:
         from akshara.extraction.reader_profiles import profile_settings
 
         coll = CollectionConfig.load(self.collection, paths=paths)
-        merged = dict(coll.extraction)
+        merged = {**coll.source_prep, **coll.extraction}
         profile = self.extraction_overrides.get("reader_profile") or merged.get("reader_profile")
         if profile:
             merged.update(profile_settings(str(profile)))

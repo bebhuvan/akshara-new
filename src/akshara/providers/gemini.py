@@ -498,6 +498,10 @@ class GeminiProvider:
             display_name=display_name,
             max_shard_bytes=2 * 1024 * 1024 * 1024,
         )
+        if len(shards) > 1:
+            raise RuntimeError(
+                f"submit_batch_job produced {len(shards)} shards; use submit_batch_jobs + wait_and_collect_batches."
+            )
         return str(shards[0]["job_name"])
 
     def wait_and_collect_batches(

@@ -1,0 +1,81 @@
+{
+  "version": "correction-v2",
+  "book_id": "journey-from-madras-vol-i",
+  "corrections": [
+    {
+      "correction_id": "scan-audit-v1-p0051-b0010",
+      "page_number": 51,
+      "block_id_hint": "p0051-b0010",
+      "anchor_text": "Strata of the Ghàts.",
+      "op": "set_text",
+      "replacement_tagged_text": "Strata of the <i>Ghats.</i>",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "280-DPI camera-JP2 crop confirmed faint paper speck above 'a' in margin note 'Strata of the Ghats.' (not a grave accent).",
+      "created_at": "2026-11-16T12:36:00+00:00"
+    },
+    {
+      "correction_id": "scan-audit-v1-p0144-b0005",
+      "page_number": 144,
+      "block_id_hint": "p0144-b0005",
+      "anchor_text": "Fruits. | Chaprada avaray | Dolichos Lablab, a va-\nriety. | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Fruits.",
+          "colspan": 1,
+          "rowspan": 4
+        },
+        {
+          "text": "<i>Chaprada avaray</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Dolichos Lablab</i>, a va-\nriety.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "280-DPI scan check confirmed outer category stub 'Fruits.' spans 4 rows (Chaprada avaray .. Musucu Jola) in 4-column botanical table.",
+      "created_at": "2026-11-16T12:36:00+00:00"
+    },
+    {
+      "correction_id": "scan-audit-v1-p0144-b0009",
+      "page_number": 144,
+      "block_id_hint": "p0144-b0009",
+      "anchor_text": "Roots and Leaves. | Dovana | Artemisia abrotanum? | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Roots and Leaves.",
+          "colspan": 1,
+          "rowspan": 18
+        },
+        {
+          "text": "<i>Dovana</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Artemisia abrotanum?</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "280-DPI scan check confirmed outer category stub 'Roots and Leaves.' spans remaining 18 rows (Dovana .. Suranu) in 4-column botanical table.",
+      "created_at": "2026-11-16T12:36:00+00:00"
+    }
+  ]
+}

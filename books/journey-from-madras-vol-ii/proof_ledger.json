@@ -1,0 +1,593 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "journey-from-madras-vol-ii",
+  "pages": {
+    "7": {
+      "page_number": 7,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "aabe015cec30c4f922e5fb07f4df76809c2b28153fa8b48423fc8ab7ab6a40f0",
+      "page_text_sha256": "",
+      "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
+      "verified_at": "2026-11-16T10:58:48.166899+00:00",
+      "evidence": {
+        "kind": "verify_hotspots",
+        "verify_id": "surgical-verify-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "745da1ea188342ad12876e4c1229b631d793e06851d6ee5adb58ea93243303e3",
+        "reread_block_ids": [
+          "p0007-b0005",
+          "p0007-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0007-b0005",
+          "p0007-b0008"
+        ],
+        "verdicts": [
+          "confirmed_original_compositor_ink"
+        ]
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-16",
+          "base_run_id": "g4-hydrogen-batch-v1",
+          "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+          "reread_block_ids": [
+            "p0007-b0005",
+            "p0007-b0008"
+          ],
+          "confirmed_block_ids": [
+            "p0007-b0005",
+            "p0007-b0008"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
+    },
+    "8": {
+      "page_number": 8,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "d628f0dac074971d23fc8abe02ca39b3a9e8d19cdabf2e779f568cb7dea0a6f0",
+      "page_text_sha256": "",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-16T10:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-16",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+        "reread_block_ids": [
+          "p0008-b0002"
+        ],
+        "confirmed_block_ids": [
+          "p0008-b0002"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "41": {
+      "page_number": 41,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "9c86c7f90c23065f7f81a70cf69ebb4bf4710c715db271913338cf8ba72de667",
+      "page_text_sha256": "",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-16T10:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-16",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+        "reread_block_ids": [
+          "p0041-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0041-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "42": {
+      "page_number": 42,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "792ca5aaa67c9b3f7bd8435612a24a85492de4338fed7e49c33a58a691d6d6a2",
+      "page_text_sha256": "",
+      "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
+      "verified_at": "2026-11-16T10:58:48.166899+00:00",
+      "evidence": {
+        "kind": "verify_hotspots",
+        "verify_id": "surgical-verify-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "745da1ea188342ad12876e4c1229b631d793e06851d6ee5adb58ea93243303e3",
+        "reread_block_ids": [
+          "p0042-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0042-b0006"
+        ],
+        "verdicts": [
+          "confirmed_original_compositor_ink"
+        ]
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-16",
+          "base_run_id": "g4-hydrogen-batch-v1",
+          "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+          "reread_block_ids": [
+            "p0042-b0008"
+          ],
+          "confirmed_block_ids": [
+            "p0042-b0008"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
+    },
+    "61": {
+      "page_number": 61,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "d9af981a6547c3179932e8a7f1884710f08a8b5d7f00638b13d33e013178ffef",
+      "page_text_sha256": "",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-16T10:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-16",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+        "reread_block_ids": [
+          "p0061-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0061-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "129": {
+      "page_number": 129,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "fec0262abdad9b2c089178c20ab577c15df4e9928a6585026c8431c6fa589d3e",
+      "page_text_sha256": "",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-16T10:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-16",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+        "reread_block_ids": [
+          "p0129-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0129-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "201": {
+      "page_number": 201,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "0b440030153df0edbdd78e8fd8b2e0a11aad3a77b74f0e261a25d8fc15563215",
+      "page_text_sha256": "",
+      "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
+      "verified_at": "2026-11-16T10:58:48.166899+00:00",
+      "evidence": {
+        "kind": "verify_hotspots",
+        "verify_id": "surgical-verify-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "745da1ea188342ad12876e4c1229b631d793e06851d6ee5adb58ea93243303e3",
+        "reread_block_ids": [
+          "p0201-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0201-b0004"
+        ],
+        "verdicts": [
+          "confirmed_original_compositor_ink"
+        ]
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-16",
+          "base_run_id": "g4-hydrogen-batch-v1",
+          "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+          "reread_block_ids": [
+            "p0201-b0004"
+          ],
+          "confirmed_block_ids": [
+            "p0201-b0004"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
+    },
+    "226": {
+      "page_number": 226,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "2685b8a77b6d64ab21ccf9b2d0baed8b04604bd444582fc79874c3ef7b14bb0d",
+      "page_text_sha256": "",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-16T10:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-16",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+        "reread_block_ids": [
+          "p0226-b0012"
+        ],
+        "confirmed_block_ids": [
+          "p0226-b0012"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "230": {
+      "page_number": 230,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "cfbc5a7d9facee7921104d5f9d01fffd52699442daf1208af095647b0cd77bab",
+      "page_text_sha256": "",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-16T10:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-16",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+        "reread_block_ids": [
+          "p0230-b0012"
+        ],
+        "confirmed_block_ids": [
+          "p0230-b0012"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "325": {
+      "page_number": 325,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "3b58662b6d5ebe9582735bb7eec620f8ce17f4ce04b5989c1c57ab6c54152ca8",
+      "page_text_sha256": "",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-16T10:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-16",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+        "reread_block_ids": [
+          "p0325-b0055"
+        ],
+        "confirmed_block_ids": [
+          "p0325-b0055"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "379": {
+      "page_number": 379,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "9a677d6d18cc1357b4d3a4ca63b8145f556fdc7c2e4699475f49507eeafb2fa0",
+      "page_text_sha256": "",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-16T10:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-16",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+        "reread_block_ids": [
+          "p0379-b0033"
+        ],
+        "confirmed_block_ids": [
+          "p0379-b0033"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "404": {
+      "page_number": 404,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "3a9797eba11c2ef9974d98dd865daa32fa6e8c7b3756e43832d03b31591ce232",
+      "page_text_sha256": "",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-16T10:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-16",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+        "reread_block_ids": [
+          "p0404-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0404-b0011"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "443": {
+      "page_number": 443,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "1f311f72f329ceb5d3cd2de71ff8d3aa99d0d53407a30c70c074bf92ee2207b1",
+      "page_text_sha256": "",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-16T10:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-16",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+        "reread_block_ids": [
+          "p0443-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0443-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "448": {
+      "page_number": 448,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "8d9cd8fcb95f7b6e9a02cc0f725d46affde7aab01cd6a2cf4ee98046b2326751",
+      "page_text_sha256": "",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-16T10:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-16",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "598b4e62e4584bd488629fa9ab388e26ab7c99cbc85114bee2a2d55fe2c1f952",
+        "reread_block_ids": [
+          "p0448-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0448-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "38": {
+      "page_number": 38,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f7b02dec59fd7fff5ff31a89dd2cc893b69fea5881bc64efec7d558c5277301a",
+      "page_text_sha256": "",
+      "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
+      "verified_at": "2026-11-16T10:58:48.166899+00:00",
+      "evidence": {
+        "kind": "verify_hotspots",
+        "verify_id": "surgical-verify-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "745da1ea188342ad12876e4c1229b631d793e06851d6ee5adb58ea93243303e3",
+        "reread_block_ids": [
+          "p0038-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0038-b0006"
+        ],
+        "verdicts": [
+          "confirmed_original_compositor_ink"
+        ]
+      }
+    },
+    "115": {
+      "page_number": 115,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "90034b7c92d78944538c7fe5ce9c9b35c9afd5b22bcc8d17c005d9858e6ec6e8",
+      "page_text_sha256": "",
+      "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
+      "verified_at": "2026-11-16T10:58:48.166899+00:00",
+      "evidence": {
+        "kind": "verify_hotspots",
+        "verify_id": "surgical-verify-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "745da1ea188342ad12876e4c1229b631d793e06851d6ee5adb58ea93243303e3",
+        "reread_block_ids": [
+          "p0115-b0011",
+          "p0115-b0014"
+        ],
+        "confirmed_block_ids": [
+          "p0115-b0011"
+        ],
+        "verdicts": [
+          "confirmed_original_compositor_ink",
+          "propose_correction"
+        ]
+      }
+    },
+    "119": {
+      "page_number": 119,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "90b6d0e2411d71dceae1c2ddaba8e4ed098298080266a046a99a1b54472b823b",
+      "page_text_sha256": "",
+      "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
+      "verified_at": "2026-11-16T10:58:48.166899+00:00",
+      "evidence": {
+        "kind": "verify_hotspots",
+        "verify_id": "surgical-verify-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "745da1ea188342ad12876e4c1229b631d793e06851d6ee5adb58ea93243303e3",
+        "reread_block_ids": [
+          "p0119-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0119-b0006"
+        ],
+        "verdicts": [
+          "confirmed_original_compositor_ink"
+        ]
+      }
+    },
+    "121": {
+      "page_number": 121,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "c83d22501d591a0ac33af5b37e8bdabf48ada343fe0579f1f71af2c0d3b0aa01",
+      "page_text_sha256": "",
+      "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
+      "verified_at": "2026-11-16T10:58:48.166899+00:00",
+      "evidence": {
+        "kind": "verify_hotspots",
+        "verify_id": "surgical-verify-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "745da1ea188342ad12876e4c1229b631d793e06851d6ee5adb58ea93243303e3",
+        "reread_block_ids": [
+          "p0121-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0121-b0004"
+        ],
+        "verdicts": [
+          "confirmed_original_compositor_ink"
+        ]
+      }
+    },
+    "122": {
+      "page_number": 122,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "ce3c6d9c7b6393a2e306f158e424ca37f79d8e4ffa37ad4fcfdde1177d317b8b",
+      "page_text_sha256": "",
+      "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
+      "verified_at": "2026-11-16T10:58:48.166899+00:00",
+      "evidence": {
+        "kind": "verify_hotspots",
+        "verify_id": "surgical-verify-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "745da1ea188342ad12876e4c1229b631d793e06851d6ee5adb58ea93243303e3",
+        "reread_block_ids": [
+          "p0122-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0122-b0006"
+        ],
+        "verdicts": [
+          "confirmed_original_compositor_ink"
+        ]
+      }
+    },
+    "132": {
+      "page_number": 132,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f7b844316cf35f947ae4b9e959c075c2307f956c29b36205f03279e1e5d93f4d",
+      "page_text_sha256": "",
+      "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
+      "verified_at": "2026-11-16T10:58:48.166899+00:00",
+      "evidence": {
+        "kind": "verify_hotspots",
+        "verify_id": "surgical-verify-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "745da1ea188342ad12876e4c1229b631d793e06851d6ee5adb58ea93243303e3",
+        "reread_block_ids": [
+          "p0132-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0132-b0006"
+        ],
+        "verdicts": [
+          "confirmed_original_compositor_ink"
+        ]
+      }
+    },
+    "140": {
+      "page_number": 140,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "4103350dedeeb357eeedc82d355f526833e3752c6dc0d639c98a026d3c43dfd2",
+      "page_text_sha256": "",
+      "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
+      "verified_at": "2026-11-16T10:58:48.166899+00:00",
+      "evidence": {
+        "kind": "verify_hotspots",
+        "verify_id": "surgical-verify-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "745da1ea188342ad12876e4c1229b631d793e06851d6ee5adb58ea93243303e3",
+        "reread_block_ids": [
+          "p0140-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0140-b0008"
+        ],
+        "verdicts": [
+          "confirmed_original_compositor_ink"
+        ]
+      }
+    },
+    "190": {
+      "page_number": 190,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "05f2cf57652f7ef20c9398d247082ea4cbc5f11f4d2110ec56f22fb2893a0289",
+      "page_text_sha256": "",
+      "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
+      "verified_at": "2026-11-16T10:58:48.166899+00:00",
+      "evidence": {
+        "kind": "verify_hotspots",
+        "verify_id": "surgical-verify-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "745da1ea188342ad12876e4c1229b631d793e06851d6ee5adb58ea93243303e3",
+        "reread_block_ids": [
+          "p0190-b0004",
+          "p0190-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0190-b0004",
+          "p0190-b0006"
+        ],
+        "verdicts": [
+          "confirmed_original_compositor_ink"
+        ]
+      }
+    }
+  }
+}

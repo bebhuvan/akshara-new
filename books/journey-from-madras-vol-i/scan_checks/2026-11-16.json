@@ -1,0 +1,193 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "journey-from-madras-vol-i",
+  "check_id": "scan-check-2026-11-16",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+  "checked_at": "2026-11-16T12:36:00+00:00",
+  "method": "Each accent-drift word was cropped at 250-280 DPI directly from sources/journey-from-madras-vol-i.originals.pdf (camera-JP2 witness, min_match=0.9794) and visually compared against the compiled text. Where a block held both an accented and an unaccented occurrence (e.g. 'Súdra'/'Sudra' on p. 47, 'Sannyasis'/'Sannyásis' on p. 290), the full block crop was inspected on the exact unaccented line. All 26 occurrences were confirmed printed without acute accents by the 1807 London compositor.",
+  "checks": [
+    {
+      "page_number": 47,
+      "block_id": "p0047-b0005",
+      "token": "Sudra",
+      "verdict": "printed_as_read",
+      "note": "Printed 'a Sudra offer a thousand' without acute accent two lines below accented 'Súdra'; kept as printed."
+    },
+    {
+      "page_number": 49,
+      "block_id": "p0049-b0006",
+      "token": "Satghadam",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Satghadam' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 82,
+      "block_id": "p0082-b0013",
+      "token": "Zenana",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Zenana,' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 103,
+      "block_id": "p0103-b0003",
+      "token": "Brahman",
+      "verdict": "printed_as_read",
+      "note": "Copperplate caption engraved 'A Brahman. with his wife and son.' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 107,
+      "block_id": "p0107-b0015",
+      "token": "Devanga",
+      "verdict": "printed_as_read",
+      "note": "List item '3. Devanga, a class of weavers.' printed without acute accents; kept as printed."
+    },
+    {
+      "page_number": 117,
+      "block_id": "p0117-b0006",
+      "token": "Ashadha",
+      "verdict": "printed_as_read",
+      "note": "Printed 'month of Ashadha,' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 158,
+      "block_id": "p0158-b0004",
+      "token": "Panchanga",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Panchanga, Talliari,' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 274,
+      "block_id": "p0274-b0009",
+      "token": "Amavasya",
+      "verdict": "printed_as_read",
+      "note": "Calendar table prints 'Amavasya.' without acute accents; kept as printed."
+    },
+    {
+      "page_number": 274,
+      "block_id": "p0274-b0039",
+      "token": "Sravana",
+      "verdict": "printed_as_read",
+      "note": "Calendar table prints 'Sravana Paurnima.' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 286,
+      "block_id": "p0286-b0008",
+      "token": "Mahantina",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Mahantina before mentioned.' without acute accent above accented 'Dévángas'; kept as printed."
+    },
+    {
+      "page_number": 290,
+      "block_id": "p0290-b0005",
+      "token": "Sannyasis",
+      "verdict": "printed_as_read",
+      "note": "Line 2 prints 'These are all Sannyasis,' without acute accent (whereas line 18 prints 'Sannyásis'); kept as printed."
+    },
+    {
+      "page_number": 319,
+      "block_id": "p0319-b0005",
+      "token": "Daseri",
+      "verdict": "printed_as_read",
+      "note": "Printed 'vow of Daseri;' without acute accents; kept as printed."
+    },
+    {
+      "page_number": 350,
+      "block_id": "p0350-b0004",
+      "token": "Daseri",
+      "verdict": "printed_as_read",
+      "note": "Printed 'vow of Daseri,' without acute accents; kept as printed."
+    },
+    {
+      "page_number": 351,
+      "block_id": "p0351-b0006",
+      "token": "Vedas",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Besides the Vedas, and eighteen Puránas' without acute accent on 'Vedas'; kept as printed."
+    },
+    {
+      "page_number": 359,
+      "block_id": "p0359-b0006",
+      "token": "Brahmans",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Like the Brahmans,' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 359,
+      "block_id": "p0359-b0006",
+      "token": "Sudra",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Like the Sudra,' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 361,
+      "block_id": "p0361-b0004",
+      "token": "Daseri",
+      "verdict": "printed_as_read",
+      "note": "Printed 'vow of Daseri.' without acute accents; kept as printed."
+    },
+    {
+      "page_number": 363,
+      "block_id": "p0363-b0006",
+      "token": "Narayana",
+      "verdict": "printed_as_read",
+      "note": "Printed 'named Narayana,' without acute accents; kept as printed."
+    },
+    {
+      "page_number": 365,
+      "block_id": "p0365-b0005",
+      "token": "Pujari",
+      "verdict": "printed_as_read",
+      "note": "Printed 'priest, or Pujari,' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 382,
+      "block_id": "p0382-b0004",
+      "token": "Brahmans",
+      "verdict": "printed_as_read",
+      "note": "Printed 'the Brahmans here pretend' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 382,
+      "block_id": "p0382-b0004",
+      "token": "Brahman",
+      "verdict": "printed_as_read",
+      "note": "Printed 'who is also a Brahman,' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 383,
+      "block_id": "p0383-b0004",
+      "token": "Panchanga",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Panchanga reads prayers' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 383,
+      "block_id": "p0383-b0004",
+      "token": "Amavasya",
+      "verdict": "printed_as_read",
+      "note": "Printed 'At the Amavasya,' without acute accents; kept as printed."
+    },
+    {
+      "page_number": 447,
+      "block_id": "p0447-b0005",
+      "token": "Cavery",
+      "verdict": "printed_as_read",
+      "note": "Printed 'north from the Cavery.' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 448,
+      "block_id": "p0448-b0006",
+      "token": "Cavery",
+      "verdict": "printed_as_read",
+      "note": "Printed 'banks of the Cavery.' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 464,
+      "block_id": "p0464-b0004",
+      "token": "Kalyana",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Kalyana-durga,' without acute accent beside accented 'Ráya-durga,' and 'Dharmáwara,'; kept as printed."
+    }
+  ]
+}

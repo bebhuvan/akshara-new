@@ -113,7 +113,13 @@ def validate_apparatus_and_integrity(
                     )
                 )
             has_illus = any(b.get("type") == "illustration" for b in p_blks)
-            if witness_alpha >= 250 and "illegible_region" not in warnings:
+            has_prose_or_table = any(
+                b.get("type")
+                in {"body", "footnote", "table_row", "list_item", "toc_entry", "index_entry", "verse", "blockquote"}
+                for b in p_blks
+            )
+            is_pure_plate_or_map = has_illus and not has_prose_or_table
+            if witness_alpha >= 250 and "illegible_region" not in warnings and not is_pure_plate_or_map:
                 ext_parts: list[str] = []
                 for b in p_blks:
                     if b.get("type") in {"scanner_residue", "noise"}:

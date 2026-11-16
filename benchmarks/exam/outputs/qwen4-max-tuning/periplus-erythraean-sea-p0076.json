@@ -1,0 +1,166 @@
+{
+  "wire": {
+    "printed_folio": "66",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "dense_apparatus"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          503,
+          44,
+          528,
+          56
+        ],
+        "text": "66"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          130,
+          68,
+          900,
+          195
+        ],
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] See Glaser: <i>Die Abessinier in Arabien und Afrika</i>, Munich, 1895. (A\n[L02] masterly marshaling of inscriptions in support of his thesis, above summarized.)\n[L03] <i>Punt und die südarabischen Reiche</i>, Berlin, 1899; <i>Skizze der Geschichte und\n[L04] Geographie Arabiens</i>, Berlin, 1890; Dillmann: <i>Geschichte des Axumitischen Reiches</i>,\n[L05] in Kön. Preuss. Akad. d. Wissenschaften, Berlin, 1880. For the interrelation\n[L06] between Buddhism and early Christianity, and the historical causes leading thereto,\n[L07] see Edmunds: <i>Buddhist and Christian Gospels now first compared from the\n[L08] originals</i>, Philadelphia (4th edition), 1908."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          133,
+          198,
+          895,
+          202
+        ],
+        "text": "—"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          212,
+          900,
+          250
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 4. <b>Alalæi Islands.</b>—These preserve the name, being called\n[L02] Dahalak. They lie at the entrance to Annesley Bay."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          251,
+          900,
+          307
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 5. <b>Bay of the Opsian stone.</b>—This is identified with\n[L02] Hauakil Bay, north of Ras Hanfilah, 14° 44′ N., 40° 49′ E. “Hanfilah”\n[L03] is Amphila, the <i>Antiphili Portus</i> of Artemidorus."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          309,
+          900,
+          383
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Pliny (<i>op. cit.</i> XXXVI, 67) says the obsian stone (as he spells\n[L02] it) of Aethiopia was very dark, sometimes transparent, but dull to the\n[L03] sight, and reflected the shadow rather than the image. It was used in\n[L04] his day for jewelry and for statues and votive offerings."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          385,
+          900,
+          440
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] It was used by the Emperor Domitian to face a portico, so that\n[L02] from the reflections on the polished surface he might detect any one\n[L03] approaching from behind."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          443,
+          900,
+          479
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] It seems to have been a volcanic glass, feldspar in a more or less\n[L02] pure state, and the same as our obsidian."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          481,
+          900,
+          517
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] It was found also, according to Pliny, in India, at Samnium in\n[L02] Italy, and in Portugal; and it was extensively imitated in glass."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          519,
+          900,
+          708
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] Henry Salt (<i>A Voyage into Abyssinia</i>, pp. 190-4), describes his visit\n[L02] to the Bay of the Opsian stone, which was marked by a hill, near\n[L03] which he “was delighted with the sight of a great many pieces of a\n[L04] black substance, bearing a very high polish, much resembling glass,\n[L05] that lay scattered about on the ground at a short distance from the sea;\n[L06] and I collected nearly a hundred specimens of it, most of which were\n[L07] two, three, or four inches in diameter. One of the natives told me\n[L08] that a few miles farther in the interior, pieces are found of much larger\n[L09] dimensions. This substance has been analyzed since my return to\n[L10] England and found to be true obsidian.”"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          710,
+          900,
+          824
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 5. <b>Coast subject to Zoscales.</b>—Col. Henry Yule in his\n[L02] <i>Marco Polo</i>, II, 434, says “To the 10th century at least, the whole\n[L03] coast-country of the Red Sea, from near Berbera probably to Suakin,\n[L04] was still subject to Abyssinia. At this time we hear only of ‘Musal-\n[L05] man families’ residing in Zeila and the other ports and tributary to the\n[L06] Christians.” (See also Mas’ udi, III, 34.)"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          130,
+          826,
+          900,
+          882
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 5. <b>Zoscales.</b>—Salt (<i>op. cit.</i> 460-5) identifies this name with Za\n[L02] Hakale, which appears in the Abyssinian Chronicles. The reign is\n[L03] said to have lasted 13 years, and Salt fixes the dates as 76 to 89 A. D."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "openrouter",
+    "model": "qwen/qwen4-max",
+    "finish_reason": "stop",
+    "input_tokens": 16682,
+    "cached_input_tokens": 8960,
+    "output_tokens": 1813,
+    "thoughts_tokens": 2428,
+    "cost_estimate_usd": 0.0313395,
+    "latency_ms": 88505,
+    "timestamp": "2026-11-16T07:44:40.324384+00:00",
+    "response_hash": "5978db78d202a13db7bab80bcd7dc233f9edaf3a11cec32734c030782d597ebe",
+    "exam_copied_from": "exam-v1/exam-qwen4-max-tuning/page_0005"
+  }
+}

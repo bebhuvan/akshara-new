@@ -1,0 +1,283 @@
+{
+  "wire": {
+    "printed_folio": "111",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          388,
+          68,
+          642,
+          88
+        ],
+        "text": "THE PĀLAS OF BENGAL."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          893,
+          70,
+          932,
+          88
+        ],
+        "text": "111"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          158,
+          94,
+          936,
+          133
+        ],
+        "continues_from_prev": true,
+        "continues_to_next": false,
+        "text": "[L01] 2. <i>-nalinī-suhaṁsaḥ</i> ॥ <i>Guhy-āvalī-vivṛtiḥ</i> ॥ <i>Vivṛtiḥ paṇḍita-sthavira-Śrī-Ghanade-</i>\n[L02] <i>vasya</i> ॥"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          158,
+          133,
+          936,
+          172
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 3. <i>Govindapāladevānāṁ saṁ</i> 37 <i>Śrāmaṇa dine</i> 11 <i>likhitam-idaṁ pustakaṁ kā</i>\n[L02] <i>Śrī-Gayākareṇ-eti</i> ॥"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          90,
+          175,
+          936,
+          214
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (5) Colophone of a MS. of the <i>Pañcākāra</i> in the collection of the University of\n[L02] Cambridge:—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          152,
+          213,
+          936,
+          253
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 1. <i>Hemante Ratnasambhavaḥ</i> । <i>Vasante Amitābhaḥ</i> । <i>Grīṣme Amogha-siddhiḥ</i> ।\n[L02] <i>Śiśire Vajrasattvaḥ</i> । <i>Dharmma-dhātu Vajrasatvaḥ dvāre Vajrasa-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          152,
+          251,
+          936,
+          291
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 2. <i>-tvaḥ</i> । <i>Sarvva-trailokyam-ekākāra-vajrasatvaḥ praśasyate</i> । <i>pañcākār-ātmakaṁ</i>\n[L02] <i>sarvvaṁ trailokyaṁ sacarācaraṁ</i> । <i>yady-api rājyaṁ nirvvika-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          152,
+          289,
+          936,
+          329
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 3. <i>-lpamayaṁ dṛśyate</i> । <i>Jagat pañcaskandha-svabhāvena pañca-Vuddhāḥ pra-</i>\n[L02] <i>kīrttitāḥ</i> । <i>Pañcāvaraṇa-nirmmuktā Vuddhāḥ syuḥ pañca-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          152,
+          327,
+          936,
+          367
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 4. <i>Kaulikāḥ</i> । <i>Kāni pañc-āvaraṇāni jñeyāni kleśas-tathā janma-karmma-saṁjñ-</i>\n[L02] <i>ānam-ajñānañ-ca tath-aiva-ca</i> । <i>pañcāvaraṇāni</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          152,
+          365,
+          936,
+          405
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 5. <i>c-aitāni kathitāni tathāgataiḥ</i> । <i>Evaṁ vimṛśyamāṇo bhāvayet satataṁ prāp-</i>\n[L02] <i>ṇotyagrajāṁ vodhim</i> । <i>Samyak-sambuddha-bhāṣitaḥ pañcākā-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          152,
+          403,
+          936,
+          443
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 6. <i>-raḥ samāptaḥ</i> ॥ <i>Paramesvar-ety-ādi rājāvalī pūrvvavat</i> । <i>Śrīmad-Govinda-pāla-</i>\n[L02] <i>devānāṁ vinaṣṭa-rājye aṣṭa-triṁśat-saṁvatsare s</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          152,
+          441,
+          936,
+          481
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 7. <i>bhilikhyamāne</i> । <i>Jyaiṣṭha-Kṛṣṇ-āṣṭmyāṁ tithau Yatra saṁ</i> 38 <i>Jyaiṣṭhadine</i> 8\n[L02] <i>likhitam-idaṁ pustakaṁ Kā Śrī-Gayākareṇ-eti</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          88,
+          484,
+          936,
+          524
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (6) Colophone of a MS. of the <i>Yoga-ratna-mālā</i> by Kāhṇa or <i>Kṛṣṇācārya</i> in the\n[L02] collection of the University of Cambridge<sup>1</sup>:—"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          525,
+          936,
+          565
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 1. <i>-de</i> । <i>Mahāsūkṣma-savāg-gocaratvāt</i> । <i>Vajrastathāgatāḥ</i> । <i>Teṣāṁ maṇḍaṁ sāraṁ.</i> ।\n[L02] <i>Nabho-ghanam-anābhāṣatvāt</i> । <i>Virajaskaṁ kleśakṣayāt Mokṣadaṁ</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          563,
+          936,
+          603
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 2. <i>Saṁsārātikrāntavāt</i> । <i>Pitā te tvam-as-īti</i> । <i>Tath-aiva praty-ātma-vedytvāt</i> ।\n[L02] <i>Vajrapadmayor-adhiṣṭhānaṁ yen-ādhiṣṭhyate</i> । <i>Yogaratnasya mālā</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          601,
+          936,
+          641
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 3. <i>-yāṁ kṛtvā Hevajra-pañjikāṁ</i> । <i>yat-puṇyam-ācitaṁ tena nikleśaḥ syād-akhilo</i>\n[L02] <i>janaḥ</i> ॥ <i>Śrī-Hevajrapañjikā Yogaratnamālā sa-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          639,
+          936,
+          679
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 4. <i>-māptā</i> ॥ <i>Kṛtir-iyaṁ Paṇḍit-ācārya Śrī-Kahṇa-pādānāṁ-iti</i> । <i>Paramesvar-</i>\n[L02] <i>ety-ādi rājāvalī pūrvvavat</i> । <i>Śrīma-</i>"
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          150,
+          677,
+          936,
+          717
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] 5. <i>-dgovindapāladevānāṁ saṁ</i> 39 <i>bhādradine</i> 14 <i>likhitam-idaṁ pustakaṁ kā</i>\n[L02] <i>Śrī Gayākareṇa</i> ॥"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          78,
+          720,
+          936,
+          872
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] (7) A MS. of the <i>Aṣṭasāhasrikā Prajñāpāramitā</i> examined by Mahāmahopādhyāya\n[L02] Hara Prasāda Śāstri in 1893. “The work is on palm-leaves pressed between two\n[L03] wooden boards, with sticks inserted through holes in place of strings. One of the\n[L04] boards is besmeared with sandal paste, which has accumulated there for ages. The\n[L05] MS. was evidently an object of worship, and as Prajñāpāramitā is also called Rakshā-\n[L06] Bhagavatī, it appears to have been regarded as a charm for protection against evils.\n[L07] The MS. was copied in the 38th year of Govindapāla, who is styled Gauṇeśvara, i.e.\n[L08] the year 1198 <sc>a.d.</sc><sup>2</sup>"
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          78,
+          874,
+          936,
+          882
+        ],
+        "text": "—"
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          160,
+          886,
+          852,
+          906
+        ],
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>1</sup> Bendall's Catalogue of Buddhist Sanskrit MSS. in the University Library, Cambridge, p 190."
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          160,
+          905,
+          400,
+          924
+        ],
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "<sup>2</sup> J.A.S.B., 1893, Pt. I, p. 253."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "openrouter",
+    "model": "qwen/qwen4-max",
+    "finish_reason": "stop",
+    "input_tokens": 16482,
+    "cached_input_tokens": 8960,
+    "output_tokens": 3436,
+    "thoughts_tokens": 6080,
+    "cost_estimate_usd": 0.054777,
+    "latency_ms": 157687,
+    "timestamp": "2026-11-16T07:45:49.506385+00:00",
+    "response_hash": "e86bdac2ea41291312694729152ad3143d34a663406a657af5b1545c037de506",
+    "exam_copied_from": "exam-v1/exam-qwen4-max-tuning/page_0006"
+  }
+}

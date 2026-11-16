@@ -157,3 +157,14 @@ def test_equal_bound_nested_tags_emit_strict_lifo_well_formed_xml(tmp_path):
     assert "<sup>1</sup>" in by_order[0]["tagged_text"]
     assert by_order[3]["note_label"] == "1"
     assert by_order[4]["continues_from_prev"] is True
+
+
+def test_stacked_sup_sub_vulgar_fractions_insert_fraction_slash_and_skip_callouts():
+    raw = "The Edangally contains 91<sup>1</sup><sub>4</sub> cubical inches, or 1,<sup>864</sup><sub>1000</sub> bushel."
+    canonical, plain, _ = parse_tagged_text(raw)
+    assert (
+        canonical
+        == "The Edangally contains 91 <sup>1</sup>\u2044<sub>4</sub> cubical inches, or 1,<sup>864</sup>\u2044<sub>1000</sub> bushel."
+    )
+    assert plain == "The Edangally contains 91 1\u20444 cubical inches, or 1,864\u20441000 bushel."
+    assert extract_inline_markers(canonical) == []

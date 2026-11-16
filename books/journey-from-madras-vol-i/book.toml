@@ -8,12 +8,12 @@ imprint = "London: T. Cadell and W. Davies (By Authority of the East India Compa
 collection = "indian-economic-history"
 language = "en"
 declared_scripts = ["Latin"]
-active_run_id = "legacy-full-g37-pro-qwen-v1"
+active_run_id = "g4-hydrogen-batch-v1"
 
 [source]
-archive_id = "journeyfrommadra01buch"
-source_pdf = "sources/buchanan_journey_madras_1807_v1.originals.pdf"
-source_pdf_sha256 = ""
+archive_id = "journeyfrommadra01hami_2"
+source_pdf = "sources/journey-from-madras-vol-i.originals.pdf"
+source_pdf_sha256 = "d082a3115166c9bd5535dfcd546dc844359405344402d2f492385a224712eeef"
 
 [taxonomy]
 period_covered = "1800-1801"
@@ -21,6 +21,4 @@ regions = ["Madras", "Mysore", "Canara", "Malabar"]
 subjects = ["agrarian_survey", "weights_and_measures", "coinage", "irrigation", "artisans", "wages_and_prices"]
 
 [extraction]
-# Reader profile (DECISIONS.md D15): 0.9% of words carry Hunterian accents. Rule of thumb: >=0.5% marked words or non-Latin script ->
-# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Hydrogen, no note; D28); else english_prose.
 reader_profile = "transliteration"

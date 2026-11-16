@@ -1,0 +1,137 @@
+{
+  "wire": {
+    "printed_folio": "1",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "heading",
+        "heading_level": 1,
+        "bbox": [
+          218,
+          232,
+          788,
+          268
+        ],
+        "text": "KASHMIRI PROVERBS."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          345,
+          293,
+          652,
+          303
+        ],
+        "text": "———"
+      },
+      {
+        "type": "heading",
+        "heading_level": 2,
+        "bbox": [
+          490,
+          328,
+          525,
+          352
+        ],
+        "text": "A"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          115,
+          365,
+          890,
+          472
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Ab tih ṭoṭh bab tih ṭoṭh.</i>\n[L02] I love myself and I love my father.\n[L03] The reply of a very covetous man to a friend, when that friend\n[L04] said that he would give him only one out of the two things which\n[L05] he coveted.\n[L06] A grasping disposition."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          115,
+          480,
+          890,
+          572
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Ábah tali shrák.</i>\n[L02] A knife in the water.\n[L03] A traitor in the camp.\n[L04] Áb is the word generally used by Muhammedans in the valley.\n[L05] The Hindús invariably say pání or poní."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          115,
+          578,
+          895,
+          720
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Ábas andar kranḍ.</i>\n[L02] A big basket in the water.\n[L03] A man, who <i>ex officio</i> is a person of some position and influence,\n[L04] is like a kranḍ in the water. So long as he retains his employment,\n[L05] he retains his authority, but as soon as he is dismissed, he loses\n[L06] that authority and honour. The basket as long as it floats in the\n[L07] stream is filled with water, but immediately you take it out of the\n[L08] stream it is emptied."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          725,
+          840,
+          783
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Achh káni ján tah wat káni nah.</i>\n[L02] Better that the eye be blind than that the way be blind.\n[L03] He that goes a-borrowing goes a-sorrowing."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          790,
+          665,
+          848
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Achh watshah tah gáshah ratshah.</i>\n[L02] May your eyes be opened but see nothing.\n[L03] A Kashmírí curse."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          855,
+          580,
+          915
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] <i>Achhin ungujeh ṭhukanih.</i>\n[L02] To strike the eyes with the fingers.\n[L03] To tease, to bother."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          178,
+          920,
+          200,
+          940
+        ],
+        "text": "1"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "openrouter",
+    "model": "qwen/qwen4-max",
+    "finish_reason": "stop",
+    "input_tokens": 11691,
+    "cached_input_tokens": 8960,
+    "output_tokens": 1125,
+    "thoughts_tokens": 2053,
+    "cost_estimate_usd": 0.0190695,
+    "latency_ms": 55051,
+    "timestamp": "2026-11-16T07:48:40.115785+00:00",
+    "response_hash": "6edeb750978687bba4715b80999cc5d4b517f5fa84f858d7a1e7329f5a8afca0",
+    "exam_copied_from": "exam-v1/exam-qwen4-max-tuning/page_0032"
+  }
+}

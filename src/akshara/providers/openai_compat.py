@@ -8,6 +8,7 @@ backoff on transient 429/5xx errors.
 from __future__ import annotations
 
 import base64
+import io
 import json
 import mimetypes
 import os
@@ -18,6 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from PIL import Image
 import requests
 
 from akshara.core.env import load_env
@@ -134,8 +136,15 @@ class OpenAICompatProvider:
         user_parts.append({"type": "text", "text": prompt_text})
 
         for image_path in request.image_paths:
+            raw_bytes = Path(image_path).read_bytes()
             mime = mimetypes.guess_type(image_path)[0] or "image/png"
-            b64 = base64.b64encode(Path(image_path).read_bytes()).decode("ascii")
+            if len(raw_bytes) > 1_800_000 and mime == "image/png":
+                with Image.open(io.BytesIO(raw_bytes)) as img:
+                    buf = io.BytesIO()
+                    img.save(buf, format="WEBP", lossless=True, exact=True, quality=100)
+                    raw_bytes = buf.getvalue()
+                    mime = "image/webp"
+            b64 = base64.b64encode(raw_bytes).decode("ascii")
             user_parts.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}})
 
         if request.dynamic_suffix:
@@ -147,14 +156,38 @@ class OpenAICompatProvider:
             "messages": messages,
             "response_format": {"type": "json_object"},
         }
+        is_qwen4 = "qwen4" in self.model.lower()
         if "temperature" in request.settings and request.settings["temperature"] is not None:
             body["temperature"] = float(request.settings["temperature"])
         if request.settings.get("max_output_tokens"):
             body["max_tokens"] = int(request.settings["max_output_tokens"])
         if self.name == "qwen_cloud":
-            # DashScope hidden alpha: unlock full high-res VLM tile budget & suppress runaway CoT truncation
             body["vl_high_resolution_images"] = bool(request.settings.get("vl_high_resolution_images", True))
-            body["enable_thinking"] = bool(request.settings.get("enable_thinking", False))
+            if is_qwen4:
+                req_level = str(request.settings.get("thinking_level") or "low").strip().lower()
+                explicit_off = request.settings.get("enable_thinking") is False or req_level in {
+                    "none",
+                    "off",
+                    "minimal",
+                }
+                if explicit_off:
+                    body["enable_thinking"] = False
+                else:
+                    effort = {"low": "low", "medium": "high", "high": "high", "xhigh": "xhigh"}.get(req_level, "low")
+                    body["enable_thinking"] = True
+                    body["reasoning_effort"] = effort
+                    body["max_tokens"] = max(32768, int(body.get("max_tokens") or 16384))
+            else:
+                # DashScope Qwen 3.x: suppress runaway CoT truncation unless explicitly requested
+                body["enable_thinking"] = bool(request.settings.get("enable_thinking", False))
+        elif self.name == "openrouter" and is_qwen4:
+            req_level = str(request.settings.get("thinking_level") or "low").strip().lower()
+            if request.settings.get("enable_thinking") is False or req_level in {"none", "off", "minimal"}:
+                body["reasoning"] = {"effort": "none"}
+            else:
+                effort = {"low": "low", "medium": "high", "high": "high", "xhigh": "xhigh"}.get(req_level, "low")
+                body["reasoning"] = {"effort": effort}
+                body["max_tokens"] = max(32768, int(body.get("max_tokens") or 16384))
         return body
 
     def _parse_response(self, request: ProviderRequest, raw: dict[str, Any], started: float) -> ProviderResult:

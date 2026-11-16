@@ -1277,7 +1277,8 @@ def _resolve_toc_anchored_specs(
                 continue
             left, right = m_tail.group(1), m_tail.group(2)
 
-        t_title = re.sub(r"[\s.…]+$", "", left).strip()
+        t_title = re.sub(r"\s+(?:pages?|pp?\.?)\s*$", "", left.strip(), flags=re.IGNORECASE)
+        t_title = re.sub(r"(?:[\s.…·]+|(?:\s+[-–—‐])+)+$", "", t_title).rstrip(",").strip()
         f_key = re.sub(r"^(?:pages?|pp?\.?)\s+", "", right.strip(), flags=re.IGNORECASE).rstrip(".").lower()
         if not t_title or not f_key or t_title.upper() in {"PAGE", "PAGES"}:
             continue

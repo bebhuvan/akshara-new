@@ -55,6 +55,10 @@ _SPELLED_FRAC_TAG_RE = re.compile(
     r"<(?:one|two|three|four|five|six|seven|eight|nine|ten)[a-z-]*>\s*(\d+)\s*([/\u2044\u2215])\s*(\d+)\s*</[a-z-]+>",
     re.IGNORECASE,
 )
+_STACKED_SUP_SUB_FRAC_RE = re.compile(
+    r"<sup\b[^>]*>\s*(\d+)\s*</sup\s*>\s*<sub\b[^>]*>\s*(\d+)\s*</sub\s*>",
+    re.IGNORECASE,
+)
 _MIXED_FRAC_TIGHT_RE = re.compile(
     r"(\d)<sup\b[^>]*>\s*(\d+)\s*</sup\s*>(?=\s*[/\u2044\u2215]\s*(?:<sub\b|[₀-₉0-9]))",
     re.IGNORECASE,
@@ -85,6 +89,7 @@ def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
         source = _SMALL_CAPS_SPAN_RE.sub(r"<sc>\1</sc>", source)
         source = _BARE_SPAN_TAG_RE.sub("", source)
         source = _SPELLED_FRAC_TAG_RE.sub(r"<sup>\1</sup>\2<sub>\3</sub>", source)
+        source = _STACKED_SUP_SUB_FRAC_RE.sub("<sup>\\1</sup>\u2044<sub>\\2</sub>", source)
         source = _MIXED_FRAC_TIGHT_RE.sub(r"\1 <sup>\2</sup>", source)
     plain_parts: list[str] = []
     open_stack: list[tuple[str, int]] = []

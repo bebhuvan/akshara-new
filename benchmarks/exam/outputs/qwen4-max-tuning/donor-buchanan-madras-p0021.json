@@ -1,0 +1,101 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "illegible_region"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          20,
+          15,
+          985,
+          985
+        ],
+        "text": "Engraved hand-coloured map of southern India (Mysore, the Country ceded to the Nizam, Canara, Malabar, Coimbetore and the Carnatic), with latitude and longitude borders, hachured hill ranges, rivers and coloured territorial boundaries in yellow, pink and blue."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          60,
+          650,
+          215,
+          800
+        ],
+        "text": "Map\nExplanatory of\nTHE ROUTE."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          40,
+          805,
+          272,
+          866
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] The Parts intended to be investigated are coloured\n[L02] Those belonging to the Mysore Raja. Yellow\n[L03] Those acquired by the H.C. by the Treaty of Seringapatam Red\n[L04] The Province of Malabar. Blue"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          75,
+          872,
+          242,
+          928
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "[L01] British Miles 69½ to a Degree.\n[L02] 5 0 10 20 30 40 50 60\n[L03] Cosses of the Carnatic 37½ to a Degree.\n[L04] 5 0 10 20 30"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          183,
+          948,
+          288,
+          962
+        ],
+        "continues_from_prev": false,
+        "continues_to_next": false,
+        "text": "Longitude E. from Greenwich."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          433,
+          984,
+          558,
+          998
+        ],
+        "text": "Pub<sup>d</sup>. June 12 1806 by Cadell & Davies, Strand."
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          922,
+          976,
+          978,
+          990
+        ],
+        "text": "<unclear>Neele sculp. 352 Strand</unclear>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "openrouter",
+    "model": "qwen/qwen4-max",
+    "finish_reason": "stop",
+    "input_tokens": 21023,
+    "cached_input_tokens": 8960,
+    "output_tokens": 677,
+    "thoughts_tokens": 934,
+    "cost_estimate_usd": 0.026016,
+    "latency_ms": 40725,
+    "timestamp": "2026-11-16T07:52:19.013683+00:00",
+    "response_hash": "eadd84fd5cc700c86e9c2cebc687c65c181a4dfdcf407367c33bb49b13d8e469",
+    "exam_copied_from": "exam-v1/exam-qwen4-max-tuning/page_0052"
+  }
+}

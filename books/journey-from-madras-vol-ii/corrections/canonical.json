@@ -1,0 +1,60 @@
+{
+  "version": "correction-v2",
+  "book_id": "journey-from-madras-vol-ii",
+  "corrections": [
+    {
+      "correction_id": "scan-audit-v1-p0170-b0004",
+      "page_number": 170,
+      "block_id_hint": "p0170-b0004",
+      "anchor_text": "on those who offend her. The Pújáris in her temples are Toreas, and the office is hereditary ; but this order of priests are not above intermarrying with the la",
+      "op": "set_text",
+      "replacement_tagged_text": "on those who offend her. The <i>Pújáris</i> in her temples are <i>Toreas</i>, and the office is hereditary ; but this order of priests are not above intermarrying with the laity. Some of the <i>Toreas</i> worship <i>Vishnu</i> also, and have for their <i>Gurus</i> the hereditary chiefs of the <i>Sri Vaishnavam Bráhmans</i>. Others again worship <i>Siva</i>, and, although they do not wear the <i>Linga</i>, consider the <i>Jangamas</i> as the persons to whom they ought to give <i>Dharma</i> ; but, by giving <i>Dhana</i> to the <i>Smartal Bráhmans</i>, the rich procure absolution ; the poor must of course trust to the mercy of God. At marriages, and at the building of a new house, the <i>Panchánga</i>, or village astrologer, reads <i>Mantrams</i>.",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "350-DPI camera-JP2 crop confirmed faint paper speck over 'n' in 'Vishnu' (not Polish ń; Buchanan uses acute accents only on vowels).",
+      "created_at": "2026-11-16T10:22:00+00:00"
+    },
+    {
+      "correction_id": "scan-audit-v1-p0333-b0006",
+      "page_number": 333,
+      "block_id_hint": "p0333-b0006",
+      "anchor_text": "Siligas. | Value, deduct-ing seed. | Bushels. | Value, deducting seed.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Siligas</i>.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Value, deduct-ing seed.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bushels.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Value, deducting seed.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "350-DPI scan check confirmed 'V. R. F.' subheader in row 4 sits beneath 'Value, deduct-ing seed.' (col 12), so its rowspan is 1 (16-column rectangular grid).",
+      "created_at": "2026-11-16T10:22:00+00:00"
+    },
+    {
+      "correction_id": "scan-audit-v1-p0449-b0004",
+      "page_number": 449,
+      "block_id_hint": "p0449-b0004",
+      "anchor_text": "dispose of the government; but his power was confined to the performance of a ceremony called Putapayshacum, which is somewhat analogous to the anointing that o",
+      "op": "set_text",
+      "replacement_tagged_text": "dispose of the government; but his power was confined to the performance of a ceremony called <i>Putapayshacum</i>, which is somewhat analogous to the anointing that our kings use. On this occasion, the <i>Tamburacul</i> and his <i>Namburis</i> received much <i>Dána</i>, and other charities; but they had no authority to reject the next heir. All the <i>Rájás</i>, except the <i>Velat</i> family, had, for many generations before the conquest, given up the ceremony of <i>Putapayshacum</i>. The <i>Rájás</i> possessed no authority to punish any <i>Namburi</i>, farther than, in case of some very atrocious crime, to banish him from their dominions. The <i>Namburis</i> were subject to the jurisdiction of the <i>Alvangheri</i>, who in his judgments was always assisted by a council of learned men, and guided by the <i>Hindu</i> law. The book that they consult on this subject is the <i>Asocha Prayaschittum</i>, composed by <i>Véda Vyása</i>, one of the gods, who assumed the form of a <i>Rishi</i>, and was also the author of the eighteen <i>Puránas</i>. The laws of <i>Menu</i> seem to be totally unknown to the <i>Namburis</i>, who all pretend to be <i>Vaidikas</i>, nor do any of them follow lay professions. Few of them, however, are men of learning. The only book on astronomical subjects that those here could mention was the <i>Jotis Sástram</i>, which, from their account, is a work on astrology. They will neither eat nor drink with the <i>Bráhmans</i> of other countries, whom they call <i>Puttar</i>, and whom they consider as very inferior to themselves in dignity. The others are equally proud; and these allege, that <i>Sankara Achárya</i>, in consequence of their disobedience, cursed the <i>Namburis</i>, and degraded them below the faithful <i>Bráhmans</i>, who adhered to his council. The <i>Namburis</i>, like other <i>Bráhmans</i>, marry, and live with their wives, of whom they take as many as they are able to support. A <i>Namburi</i>’s children are also considered as his heirs. They do not lose cast on account of fornication with a <i>Súdra</i> woman; and indeed, in order to prevent themselves from losing dignity by becoming too numerous, the younger sons of a <i>Namburi</i> family seldom marry. They live with the elder brother, and assist the ladies of the <i>Rájás</i>, and of the <i>Nairs</i> of distinction, to keep up their families;",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "350-DPI camera-JP2 crop confirmed ordinary italic i-dot in 'Alvangheri,' (matching 'Alvangheri' on p. 448), not a grave accent.",
+      "created_at": "2026-11-16T10:22:00+00:00"
+    }
+  ]
+}

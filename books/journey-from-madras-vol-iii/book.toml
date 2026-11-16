@@ -1,0 +1,23 @@
+[book]
+book_id = "journey-from-madras-vol-iii"
+title = "A Journey from Madras through the Countries of Mysore, Canara, and Malabar"
+subtitle = "Volume III \u2014 Canara, Sunda, Coorg, North Mysore, and Statistical Appendix"
+authors = ["Francis Buchanan"]
+publication_year = 1807
+imprint = "London: T. Cadell and W. Davies (By Authority of the East India Company)"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "journeyfrommadra03hami_2"
+source_pdf = "sources/journey-from-madras-vol-iii.originals.pdf"
+source_pdf_sha256 = "6ca49f1b6a2eb96aadbbd35791a97159f5cab4090cf098ee2adbfdd91e1edc54"
+
+[taxonomy]
+period_covered = "1800-1801"
+regions = ["Canara", "Mangalore", "Sunda", "Coorg", "Bednore", "Chitaldroog", "Madras"]
+subjects = ["agrarian_survey", "maritime_commerce", "land_tenures", "pepper_and_betel_cultivation", "weights_and_measures", "coinage", "customs_exports_imports"]
+
+[extraction]
+reader_profile = "transliteration"

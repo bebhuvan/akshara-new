@@ -795,22 +795,64 @@ def _clean_witness_alpha_chars(text: str) -> int:
     return sum(len(m) for m in _CLEAN_ALPHA_WORD_RE.findall(text))
 
 
+_CSX_MOJIBAKE_CHARS: frozenset[str] = frozenset(
+    "\u0123\u0122\u0163\u0162\u0165\u0164\u0159\u0158\u1e03\u1e02"  # CP1250 variant
+    "\u0161\u0141\u0125\u0151\u0155\u0143\u1e07"  # š Ł ĥ ő ŕ Ń ḇ
+)
+
+
+def _strip_csx_mojibake(text: str) -> str:
+    return "".join(ch for ch in text if ch not in _CSX_MOJIBAKE_CHARS)
+
+
+def _release_error_or_record(
+    ledger: CostLedger,
+    reserved: float,
+    stage: str,
+    provider: Any,
+    res: Any,
+    *,
+    page_number: int | None = None,
+    is_batch: bool = False,
+) -> None:
+    prov = (getattr(res, "provenance", None) or {}) if res is not None else {}
+    cost_usd = float(prov.get("cost_estimate_usd") or 0.0)
+    in_tok = int(prov.get("input_tokens") or 0)
+    out_tok = int(prov.get("output_tokens") or 0)
+    th_tok = int(prov.get("thoughts_tokens") or 0)
+    if cost_usd > 0.0 or in_tok > 0 or out_tok > 0 or th_tok > 0:
+        kind = getattr(res, "kind", None)
+        status_str = str(getattr(kind, "value", None) or "failed")
+        ledger.release_and_record(
+            reserved,
+            stage=stage,
+            provider=prov.get("provider", getattr(provider, "name", "unknown")),
+            model=prov.get("model", getattr(provider, "model", "unknown")),
+            cost_usd=cost_usd,
+            page_number=page_number,
+            input_tokens=in_tok,
+            cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+            output_tokens=out_tok,
+            thoughts_tokens=th_tok,
+            status=status_str,
+            is_batch=is_batch,
+        )
+    else:
+        ledger.release_without_spend(reserved)
+
+
 def _wire_has_csx_mojibake(wire_data: dict[str, Any]) -> bool:
     """Detect 1990s CSX/CSX+ Indological web-scrape mojibake leaked from VLM pretraining memory on dense
     Sanskrit/Indological pages. Two code-page variants are seen: CP1250 (`ģ` for `ī`, `ţ`/`ť` for `ū`, `ř` for `ś`,
     `ḃ` for `ḍ`) and a second one in Smith's Early History of India (`š` for `ū`, `Ł` for `ō`, `ĥ` for `ī`, `ő`/`ŕ`
     for `ś`, `Ń` for `ō`, `ḇ` for `ḍ`).
     """
-    csx_chars = frozenset(
-        "\u0123\u0122\u0163\u0162\u0165\u0164\u0159\u0158\u1e03\u1e02"  # CP1250 variant
-        "\u0161\u0141\u0125\u0151\u0155\u0143\u1e07"  # š Ł ĥ ő ŕ Ń ḇ
-    )
     hits = 0
     for b in wire_data.get("blocks") or []:
         txt = str(b.get("text") or "")
         for cell in b.get("cells") or []:
             txt += " " + str(cell.get("text") or "")
-        hits += sum(1 for ch in txt if ch in csx_chars)
+        hits += sum(1 for ch in txt if ch in _CSX_MOJIBAKE_CHARS)
         if hits >= 2:
             return True
     return False
@@ -926,8 +968,8 @@ def _run_concurrent_live_primary(
                 provenance=failed_prov,
             )
             fail_status = str(veto_reason or "quality_veto")
-            if veto_reason != "csx_mojibake_veto":
-                primary_baseline = _wire_plain_text(result.data)
+            raw_plain = _wire_plain_text(result.data)
+            primary_baseline = _strip_csx_mojibake(raw_plain) if veto_reason == "csx_mojibake_veto" else raw_plain
         else:
             failed_prov = result.provenance or {}
             err_for_rescue = result
@@ -939,6 +981,10 @@ def _run_concurrent_live_primary(
             model=failed_prov.get("model", primary_provider.model),
             cost_usd=float(failed_prov.get("cost_estimate_usd") or 0.0),
             page_number=pnum,
+            input_tokens=int(failed_prov.get("input_tokens") or 0),
+            cached_input_tokens=int(failed_prov.get("cached_input_tokens") or 0),
+            output_tokens=int(failed_prov.get("output_tokens") or 0),
+            thoughts_tokens=int(failed_prov.get("thoughts_tokens") or 0),
             status=fail_status,
         )
         rp, p_rec, p_blocks = _rescue_failed_page(
@@ -1169,9 +1215,12 @@ def _run_gemini_batch_primary(
                     message=f"Batch extraction vetoed ({veto_reason})",
                     provenance=prov,
                 )
-                if veto_reason != "csx_mojibake_veto":
-                    batch_baseline = _wire_plain_text(res.data)
+                raw_plain = _wire_plain_text(res.data)
+                batch_baseline = _strip_csx_mojibake(raw_plain) if veto_reason == "csx_mojibake_veto" else raw_plain
             elif isinstance(res, ProviderError):
+                _release_error_or_record(
+                    ledger, 0.0, "page_extract_batch_failed", primary_provider, res, page_number=pnum, is_batch=True
+                )
                 err = res
             else:
                 err = ProviderError(ProviderErrorKind.UNKNOWN, "Missing from batch output")
@@ -1406,7 +1455,9 @@ def _rescue_failed_page(
                 )
                 return pnum, p_rec, p_blocks
         else:
-            ledger.release_without_spend(reserved)
+            _release_error_or_record(
+                ledger, reserved, "recitation_retry", primary_provider, retry_res, page_number=pnum
+            )
 
     # Step A1b: A page that ran out of output tokens is re-read once by the same reader with twice the room,
     # before any lower model sees it (dense tables and long footnote pages hit the 16,384 cap).
@@ -1434,6 +1485,10 @@ def _rescue_failed_page(
                 model=prov.get("model", primary_provider.model),
                 cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                 page_number=pnum,
+                input_tokens=int(prov.get("input_tokens") or 0),
+                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                output_tokens=int(prov.get("output_tokens") or 0),
+                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
             )
             if _veto_corrupted_wire_page(long_res.data, pf) is None:
                 atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": long_res.data, "provenance": prov})
@@ -1446,7 +1501,58 @@ def _rescue_failed_page(
                 )
                 return pnum, p_rec, p_blocks
         else:
-            ledger.release_without_spend(reserved)
+            _release_error_or_record(ledger, reserved, "max_tokens_retry", primary_provider, long_res, page_number=pnum)
+
+    # Step A1c: Retry primary reader once live on quality veto / SCHEMA_INVALID / batch glitch before downgrading
+    if err.kind in {ProviderErrorKind.SCHEMA_INVALID, ProviderErrorKind.UNKNOWN}:
+        try:
+            reserved = ledger.acquire_slot()
+        except CostCeilingExceeded:
+            reserved = None
+        if reserved is not None:
+            prim_retry_req = ProviderRequest(
+                prompt=load_prompt("page_extract"),
+                schema_name="page_extract_wire",
+                image_paths=[str(png_path)],
+                dynamic_suffix=f"Physical PDF leaf {pnum} of {total_pdf_pages}.",
+                settings={
+                    "system_instruction": system_prompt,
+                    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                    "thinking_level": "low",
+                    "max_output_tokens": 32768,
+                },
+            )
+            prim_retry_res = primary_provider.generate(prim_retry_req)
+            if isinstance(prim_retry_res, ProviderSuccess):
+                prov = prim_retry_res.provenance
+                ledger.release_and_record(
+                    reserved,
+                    stage="primary_quality_retry",
+                    provider=prov.get("provider", primary_provider.name),
+                    model=prov.get("model", primary_provider.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                )
+                if _veto_corrupted_wire_page(prim_retry_res.data, pf) is None:
+                    atomic_write_json(
+                        raw_dir / f"page_{pnum:04d}.json", {"wire": prim_retry_res.data, "provenance": prov}
+                    )
+                    p_rec, p_blocks = normalize_wire_page(
+                        prim_retry_res.data,
+                        page_number=pnum,
+                        page_count=total_pdf_pages,
+                        source_page_sha256=pf.source_page_sha256,
+                        provenance=prov,
+                    )
+                    return pnum, p_rec, p_blocks
+            else:
+                _release_error_or_record(
+                    ledger, reserved, "primary_quality_retry", primary_provider, prim_retry_res, page_number=pnum
+                )
 
     # Step A2: Fast same-key secondary Gemini fallback (e.g. `gemini-3.6-flash` at $0.50/$3.00, `thinking_level=minimal`)
     if secondary_fallback is not None and getattr(secondary_fallback, "model", None) != getattr(
@@ -1724,12 +1830,12 @@ def _run_blind_totals_strip_checks(
                         "system_instruction": system_prompt,
                         "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
                         "thinking_level": "low",
-                        "max_output_tokens": 2048,
+                        "max_output_tokens": 8192,
                     },
                 )
                 res = provider.generate(req)
                 if not isinstance(res, ProviderSuccess):
-                    ledger.release_without_spend(reserved)
+                    _release_error_or_record(ledger, reserved, "blind_totals_strip", provider, res, page_number=pnum)
                     continue
                 prov = res.provenance
                 ledger.release_and_record(
@@ -1739,6 +1845,10 @@ def _run_blind_totals_strip_checks(
                     model=prov.get("model", provider.model),
                     cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                     page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
                 )
                 atomic_write_json(saved, {"wire": res.data, "provenance": prov})
                 strip_wire = res.data
@@ -1777,7 +1887,7 @@ def _build_arbiter_request(
                 "type": b["type"],
                 "note_label": b.get("note_label"),
                 "continues_to_next": b.get("continues_to_next"),
-                "text": b["tagged_text"][:400],
+                "text": b["tagged_text"][-400:],
             }
             for b in left_blocks
             if b["type"] not in {"running_header", "folio", "scanner_residue", "noise"}
@@ -1833,8 +1943,13 @@ def _run_selective_continuation_arbiter(
     sorted_pages = sorted(target_pages)
     vlm_pairs: list[tuple[int, int, str, Path]] = []
 
-    for left_p, right_p in zip(sorted_pages, sorted_pages[1:]):
-        if right_p != left_p + 1:
+    def _has_prose_or_notes_or_tables(blks: list[dict[str, Any]]) -> bool:
+        return any(b["type"] in {"body", "blockquote", "footnote", "table_row"} for b in blks)
+
+    prose_capable_pages = [p for p in sorted_pages if _has_prose_or_notes_or_tables(blocks_by_page.get(p) or [])]
+    for left_p, right_p in zip(prose_capable_pages, prose_capable_pages[1:]):
+        # Allow pairing across up to 4 intervening blank/plate/illustration-only leaves (e.g. copperplates + blank versos)
+        if right_p - left_p > 5:
             continue
         left_blocks = blocks_by_page.get(left_p) or []
         right_blocks = blocks_by_page.get(right_p) or []
@@ -1876,7 +1991,11 @@ def _run_selective_continuation_arbiter(
 
         batch_meta_path = arbiter_dir / "arbiter_batch_job.json"
         if batch_meta_path.is_file():
-            job_name = str(json.loads(batch_meta_path.read_text(encoding="utf-8"))["job_name"])
+            saved_meta = json.loads(batch_meta_path.read_text(encoding="utf-8"))
+            if "shards" in saved_meta:
+                shards = list(saved_meta["shards"])
+            else:
+                shards = [{"job_name": str(saved_meta["job_name"])}]
         else:
             if ledger.ceiling_usd is not None:
                 est_batch = estimate_cost_usd(
@@ -1893,14 +2012,25 @@ def _run_selective_continuation_arbiter(
                             blocks_by_page.get(right_p) or [],
                         )
                     return decisions
-            job_name = provider.submit_batch_job(
+            shards = provider.submit_batch_jobs(
                 items,
                 arbiter_dir / "arbiter_batch_requests.jsonl",
                 display_name=f"akshara-arbiter-{arbiter_dir.parent.parent.name}",
+                on_shard_submitted=lambda partial: atomic_write_json(
+                    batch_meta_path, {"shards": partial, "pair_count": len(vlm_pairs)}
+                ),
             )
-            atomic_write_json(batch_meta_path, {"job_name": job_name, "pair_count": len(vlm_pairs)})
+            atomic_write_json(batch_meta_path, {"shards": shards, "pair_count": len(vlm_pairs)})
 
-        batch_results = provider.wait_and_collect_batch(job_name, req_by_key)
+        job_names = [str(s["job_name"]) for s in shards]
+        uploaded_by_job = {
+            str(s["job_name"]): str(s["uploaded_file_name"]) for s in shards if s.get("uploaded_file_name")
+        }
+        batch_results = provider.wait_and_collect_batches(
+            job_names,
+            req_by_key,
+            uploaded_files_by_job=uploaded_by_job,
+        )
         for left_p, right_p, pair_key, cached_file in vlm_pairs:
             res = batch_results.get(f"pair_{pair_key}")
             if isinstance(res, ProviderSuccess):
@@ -1920,6 +2050,10 @@ def _run_selective_continuation_arbiter(
                 atomic_write_json(cached_file, res.data)
                 decisions[pair_key] = res.data
             else:
+                if isinstance(res, ProviderError):
+                    _release_error_or_record(
+                        ledger, 0.0, "continuation_arbiter_batch", provider, res, page_number=left_p, is_batch=True
+                    )
                 decisions[pair_key] = _deterministic_boundary_decision(
                     blocks_by_page.get(left_p) or [],
                     blocks_by_page.get(right_p) or [],
@@ -1954,25 +2088,27 @@ def _run_selective_continuation_arbiter(
                 model=prov.get("model", provider.model),
                 cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                 page_number=left_p,
+                input_tokens=int(prov.get("input_tokens") or 0),
+                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                output_tokens=int(prov.get("output_tokens") or 0),
+                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
             )
             atomic_write_json(cached_file, res.data)
             decisions[pair_key] = res.data
         else:
-            ledger.release_without_spend(reserved)
+            _release_error_or_record(ledger, reserved, "continuation_arbiter", provider, res, page_number=left_p)
             decisions[pair_key] = _deterministic_boundary_decision(left_blocks, right_blocks)
 
     return decisions
 
 
 def _boundary_needs_vlm_arbiter(left_blocks: list[dict[str, Any]], right_blocks: list[dict[str, Any]]) -> bool:
-    """Invoke VLM arbiter only when split footnotes, cross-page tables, margin notes, or ambiguous prose joins exist."""
+    """Invoke VLM arbiter only when split footnotes, cross-page tables, or ambiguous prose joins exist."""
     if any(b["type"] == "footnote" and b.get("continues_to_next") for b in left_blocks):
         return True
     if any(
         b["type"] == "footnote" and (b.get("continues_from_prev") or b.get("note_label") is None) for b in right_blocks
     ):
-        return True
-    if any(b["type"] == "margin_note" for b in left_blocks):
         return True
     left_tables = [b for b in left_blocks if b["type"] == "table_row"]
     right_tables = [b for b in right_blocks if b["type"] == "table_row"]
@@ -1982,7 +2118,7 @@ def _boundary_needs_vlm_arbiter(left_blocks: list[dict[str, Any]], right_blocks:
     right_prose = [b for b in right_blocks if b["type"] in {"body", "blockquote"}]
     if left_prose and right_prose:
         last_txt = left_prose[-1]["plain_text"].rstrip()
-        if last_txt.endswith(("-", "‐")) and not left_prose[-1].get("continues_to_next"):
+        if last_txt.endswith(("-", "‐")):
             return True
     return False
 
@@ -2006,7 +2142,11 @@ def _deterministic_boundary_decision(
         ):
             verdict = "join_same_paragraph"
             if last_txt.endswith(("-", "‐")):
-                hyphen_action = "drop_soft_hyphen"
+                last_word = last_txt.rsplit(None, 1)[-1][:-1]
+                if any(ch in last_word for ch in ("-", "‐", "'", "’")) or first_txt[:1].isupper():
+                    hyphen_action = "keep_hard_hyphen"
+                else:
+                    hyphen_action = "drop_soft_hyphen"
         else:
             verdict = "keep_separate"
     return {

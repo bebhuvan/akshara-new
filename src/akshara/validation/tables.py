@@ -50,6 +50,12 @@ _VULGAR_FRACTIONS: dict[str, float] = {
     "¾": 0.75,
     "⅓": 1 / 3,
     "⅔": 2 / 3,
+    "⅕": 0.2,
+    "⅖": 0.4,
+    "⅗": 0.6,
+    "⅘": 0.8,
+    "⅙": 1 / 6,
+    "⅚": 5 / 6,
     "⅛": 0.125,
     "⅜": 0.375,
     "⅝": 0.625,
@@ -63,34 +69,81 @@ _BLIND_DITTO_ONLY_RE = re.compile(
     r'^(?:[„"”\'\u201c\u201d\u201e]{1,2}|,{2}|-?do\.?-?)$',
     re.IGNORECASE,
 )
+_BLIND_LEADER_ONLY_RE = re.compile(r"^[\s.…·\-‐–—]+$")
+_BLIND_SUP_SUB_FRAC_RE = re.compile(
+    r"<sup>\s*(\d+)\s*</sup>\s*[/\u2044\u2215]?\s*<sub>\s*(\d+)\s*</sub>",
+    re.IGNORECASE,
+)
+_BLIND_INLINE_TAG_RE = re.compile(r"</?(?:i|b|sc|sup|sub)>", re.IGNORECASE)
 
 
 def _normalize_blind_total_cell(raw: str) -> str:
-    txt = strip_footnote_callouts_plain(str(raw or "")).replace("\n", " ").strip()
-    txt = _LEADER_TAIL_OR_HEAD_RE.sub("", txt).strip()
+    txt = str(raw or "").replace("\n", " ").strip()
+    if "<unclear>" in txt.lower():
+        return txt
+    txt = _BLIND_SUP_SUB_FRAC_RE.sub(r" \1/\2", txt)
+    txt = _BLIND_INLINE_TAG_RE.sub("", txt)
+    txt = strip_footnote_callouts_plain(txt).strip()
+    txt = txt.replace("\u2019", "'").replace("\u2018", "'").replace("\u2044", "/").replace("\u2215", "/")
+    if _BLIND_LEADER_ONLY_RE.match(txt):
+        return ""
+    txt = re.sub(r"(?:^(?:[\s.…·]+|(?:\s*[-‐–—]\s+)+)|(?:[\s.…·]+|(?:\s+[-‐–—]\s*)+)$)", "", txt).strip()
     txt = re.sub(r"\s+", " ", txt)
     if _BLIND_DITTO_ONLY_RE.match(txt):
         return '"'
     return txt
 
 
+_VULGAR_TO_ASCII: dict[str, str] = {
+    "¼": " 1/4",
+    "½": " 1/2",
+    "¾": " 3/4",
+    "⅓": " 1/3",
+    "⅔": " 2/3",
+    "⅕": " 1/5",
+    "⅖": " 2/5",
+    "⅗": " 3/5",
+    "⅘": " 4/5",
+    "⅙": " 1/6",
+    "⅚": " 5/6",
+    "⅛": " 1/8",
+    "⅜": " 3/8",
+    "⅝": " 5/8",
+    "⅞": " 7/8",
+}
+
+
+def _row_blind_signature(cells: list[str]) -> str:
+    joined = " ".join(c for c in cells if c)
+    for ch, repl in _VULGAR_TO_ASCII.items():
+        joined = joined.replace(ch, repl)
+    joined = re.sub(r",(\s+)(\d+/\d+)", r",\2", joined)
+    joined = re.sub(r"\.(?=\s|$)", "", joined)
+    joined = re.sub(r"\s+(?:[-‐–—]\s+)+", " ", joined)
+    joined = re.sub(r"\s+", " ", joined).strip().casefold()
+    return joined
+
+
 def totals_cells_materially_disagree(full_cells: list[str], blind_cells: list[str]) -> bool:
     """Return True only when 450-DPI blind strip and full-page total cells materially differ
-    (ignoring pure `. . .` leader-dot spacer cells or trailing stub leader dots when values match).
+    (ignoring pure `. . .` / `- -` leader spacers, inline formatting tags, curly quotes, or single-line
+    cell-boundary grouping when the underlying words and numbers match).
     """
+    if any("<unclear>" in str(c).lower() for c in [*full_cells, *blind_cells]):
+        return True
     norm_full = [_normalize_blind_total_cell(c) for c in full_cells]
     norm_blind = [_normalize_blind_total_cell(c) for c in blind_cells]
     if len(norm_full) != len(norm_blind):
         non_empty_full = [c for c in norm_full if c]
         non_empty_blind = [c for c in norm_blind if c]
         if len(non_empty_full) != len(non_empty_blind):
-            return True
+            return _row_blind_signature(non_empty_full) != _row_blind_signature(non_empty_blind)
         pairs = list(zip(non_empty_full, non_empty_blind))
     else:
         pairs = list(zip(norm_full, norm_blind))
 
     for fc, bc in pairs:
-        if fc.casefold() == bc.casefold():
+        if fc.casefold() == bc.casefold() or _row_blind_signature([fc]) == _row_blind_signature([bc]):
             continue
         has_digit_f = any(ch.isdigit() for ch in fc)
         has_digit_b = any(ch.isdigit() for ch in bc)
@@ -98,12 +151,12 @@ def totals_cells_materially_disagree(full_cells: list[str], blind_cells: list[st
             fv = parse_colonial_number(fc) if has_digit_f else None
             bv = parse_colonial_number(bc) if has_digit_b else None
             if fv is None or bv is None or abs(fv - bv) > 1e-6:
-                return True
+                return _row_blind_signature(norm_full) != _row_blind_signature(norm_blind)
             continue
         fc_alpha = re.sub(r"[\s.,:;—–\-]+", " ", fc).strip().casefold()
         bc_alpha = re.sub(r"[\s.,:;—–\-]+", " ", bc).strip().casefold()
         if fc_alpha != bc_alpha:
-            return True
+            return _row_blind_signature(norm_full) != _row_blind_signature(norm_blind)
     return False
 
 

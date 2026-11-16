@@ -238,3 +238,40 @@ def test_call_reservation_scales_with_the_model_price_and_refuses_unpriced_model
     assert conservative_call_reservation_usd("gemini", "gemini-3.8-flash", is_crop=True) < flash
     with pytest.raises(ValueError, match="Unpriced"):
         conservative_call_reservation_usd("gemini", "gemini-no-such-model")
+
+
+def test_qwen4_max_pricing_and_reasoning_payload():
+    from akshara.core.pricing import estimate_cost_usd
+    from akshara.providers.base import ProviderRequest
+    from akshara.providers.openai_compat import OpenAICompatProvider
+
+    qc_cost = estimate_cost_usd("qwen_cloud", "qwen4-max", 1_000_000, 100_000, 100_000, cached_input_tokens=500_000)
+    or_cost = estimate_cost_usd(
+        "openrouter", "qwen/qwen4-max", 1_000_000, 100_000, 100_000, cached_input_tokens=500_000
+    )
+    assert qc_cost == pytest.approx(0.75 + 0.0375 + 0.45 + 0.45)
+    assert or_cost == pytest.approx(qc_cost)
+
+    qc = OpenAICompatProvider("qwen_cloud", "qwen4-max", api_key="k")
+    body_low = qc._build_payload(
+        ProviderRequest(prompt="p", settings={"thinking_level": "low", "max_output_tokens": 16384}),
+        embed_schema_in_prompt=False,
+    )
+    assert body_low["enable_thinking"] is True
+    assert body_low["reasoning_effort"] == "low"
+    assert body_low["max_tokens"] == 32768
+
+    body_off = qc._build_payload(
+        ProviderRequest(prompt="p", settings={"thinking_level": "minimal", "max_output_tokens": 16384}),
+        embed_schema_in_prompt=False,
+    )
+    assert body_off["enable_thinking"] is False
+    assert "reasoning_effort" not in body_off
+
+    orp = OpenAICompatProvider("openrouter", "qwen/qwen4-max", api_key="k")
+    or_low = orp._build_payload(
+        ProviderRequest(prompt="p", settings={"thinking_level": "low", "max_output_tokens": 16384}),
+        embed_schema_in_prompt=False,
+    )
+    assert or_low["reasoning"] == {"effort": "low"}
+    assert or_low["max_tokens"] == 32768

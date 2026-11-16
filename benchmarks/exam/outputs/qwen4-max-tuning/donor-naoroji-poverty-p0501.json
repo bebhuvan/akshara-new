@@ -1,0 +1,12 @@
+{
+  "wire": {
+    "blocks": []
+  },
+  "provenance": {
+    "fail_closed": {
+      "stage": "fail_closed",
+      "reason": "schema_invalid: openrouter returned non-JSON"
+    },
+    "exam_copied_from": "exam-v1/exam-qwen4-max-tuning/page_0049"
+  }
+}

@@ -1,0 +1,24 @@
+[book]
+book_id = "journey-from-madras-vol-ii"
+title = "A Journey from Madras through the Countries of Mysore, Canara, and Malabar"
+subtitle = "Volume II \u2014 Southern Mysore, Coimbatore, Malabar, Agriculture, Commerce, and Tenures"
+authors = ["Francis Buchanan"]
+publication_year = 1807
+imprint = "London: T. Cadell and W. Davies (By Authority of the East India Company)"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin", "Greek"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "journeyfrommadra02hami_2"
+source_pdf = "sources/journey-from-madras-vol-ii.originals.pdf"
+source_pdf_sha256 = "9c5d230d6349d990c144233d735e6a5c7c0f44408b115c247ea7d778b524865f"
+
+[taxonomy]
+period_covered = "1800-1801"
+regions = ["Mysore", "Coimbatore", "Malabar", "Palghat", "Tellicherry"]
+subjects = ["agrarian_survey", "weights_and_measures", "coinage", "irrigation", "artisans", "wages_and_prices", "pepper_and_spice_trade"]
+
+[extraction]
+reader_profile = "transliteration"

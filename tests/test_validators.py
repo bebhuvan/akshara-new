@@ -252,3 +252,44 @@ def test_control_characters_from_a_reader_are_removed_and_flagged_never_silently
     page["status"] = "extracted"
     items = validate_apparatus_and_integrity([page], blocks)
     assert any(i.category == "control_characters_removed" and i.page_number == 412 for i in items)
+
+
+def test_blind_totals_comparator_ignores_hyphen_leaders_tags_and_fraction_encoding():
+    from akshara.validation.tables import totals_cells_materially_disagree
+
+    assert not totals_cells_materially_disagree(["Fanams", "276"], ["<i>Fanams 276</i>"])
+    assert not totals_cells_materially_disagree(["Large pieces", "5"], ["Large pieces", "-", "5"])
+    assert not totals_cells_materially_disagree(
+        ["Gópály Fanams", "114⅗"],
+        ["<i>Gópály Fanams</i>", "114<sup>3</sup>/<sub>5</sub>"],
+    )
+    assert not totals_cells_materially_disagree(
+        ["Clear profit", "25", "36 2/3"],
+        ["Clear profit", "‐", "‐", "‐", "25 36⅔"],
+    )
+    assert not totals_cells_materially_disagree(["", "27,1⁄2", "0", "0"], ["27,½", "0", "0"])
+    assert not totals_cells_materially_disagree(
+        ["Total population by Mr. Barber's ditto", "120,101"],
+        ["Total population by Mr. Barber’s ditto", "120,101"],
+    )
+    assert not totals_cells_materially_disagree(
+        ["Total", "83", "39,6448", "3", "10", "8¾"],
+        ["Total - -", "83", "39,6448", "3 10 8¾"],
+    )
+    assert not totals_cells_materially_disagree(["", "Fanams 247"], ["<i>Fanams</i>", "<i>247</i>"])
+    assert not totals_cells_materially_disagree(["Total buffaloes", "1410", ""], ["Total buffaloes", "-", "1410"])
+    assert not totals_cells_materially_disagree(
+        ["Total of two crops", "Bushels 22½", "£. 2", "3", "5½"],
+        ["Total of two crops - Bushels", "22½", "£. 2", "3", "5½"],
+    )
+    assert not totals_cells_materially_disagree(
+        ["", "lb. 58", "11", "5", "2", "11"],
+        ["lb.", "58", "11", "5", "2", "11"],
+    )
+    # Genuine digit differences, boundary-changing digit splits, or <unclear> spans must always flag disagreement
+    assert totals_cells_materially_disagree(
+        ["Porays", "15 8/10"],
+        ["<i>Porays</i>", "15 <sup><unclear>1</unclear></sup>/<sub>10</sub>"],
+    )
+    assert totals_cells_materially_disagree(["Total", "276"], ["Total", "278"])
+    assert totals_cells_materially_disagree(["Total", "12", "34"], ["Total", "1", "234"])

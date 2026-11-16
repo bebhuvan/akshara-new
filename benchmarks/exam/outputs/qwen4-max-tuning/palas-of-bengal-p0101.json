@@ -1,0 +1,123 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          18,
+          700,
+          48,
+          920
+        ],
+        "text": "<i>Memoirs As. Soc. Beng., Vol. V</i>"
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          28,
+          55,
+          55,
+          165
+        ],
+        "text": "PLATE XXX."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          98,
+          65,
+          205,
+          920
+        ],
+        "text": "Squeeze of a long single-line stone image inscription in proto-Bengali script, the Chandimau inscription of the 42nd year of Rāmapāla, with worn and broken patches at both ends."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          210,
+          235,
+          238,
+          735
+        ],
+        "text": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          240,
+          310,
+          345,
+          635
+        ],
+        "text": "Squeeze of a two-line stone image inscription in proto-Bengali script, damaged along the upper edge, of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          350,
+          272,
+          380,
+          695
+        ],
+        "text": "Indian Museum image inscription of the 13th year of Vigrahapāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          392,
+          260,
+          810,
+          695
+        ],
+        "text": "Squeeze of a rectangular stone slab inscription in nine lines of proto-Bengali script, the Manda Inscription of Gopāla III, with chipped right and lower margins."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          815,
+          372,
+          845,
+          608
+        ],
+        "text": "The Manda Inscription of Gopāla III."
+      },
+      {
+        "type": "illustration",
+        "bbox": [
+          840,
+          115,
+          950,
+          880
+        ],
+        "text": "Squeeze of a two-line stone image inscription in proto-Bengali script, broken into a long portion and a short detached portion at the right, of the 11th year of Mahīpāla I."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          955,
+          305,
+          985,
+          690
+        ],
+        "text": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "openrouter",
+    "model": "qwen/qwen4-max",
+    "finish_reason": "stop",
+    "input_tokens": 16483,
+    "cached_input_tokens": 8960,
+    "output_tokens": 755,
+    "thoughts_tokens": 3096,
+    "cost_estimate_usd": 0.029286,
+    "latency_ms": 78524,
+    "timestamp": "2026-11-16T07:47:50.858245+00:00",
+    "response_hash": "8a02edbb038d616739d2991ac69546205167e75c0615e7fd6a6392239e6b477e",
+    "exam_copied_from": "exam-v1/exam-qwen4-max-tuning/page_0026"
+  }
+}

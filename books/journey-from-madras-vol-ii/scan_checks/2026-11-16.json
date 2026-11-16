@@ -1,0 +1,116 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "journey-from-madras-vol-ii",
+  "check_id": "scan-check-2026-11-16",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+  "checked_at": "2026-11-16T10:22:00+00:00",
+  "method": "Each accent-drift word was cropped at 250-350 DPI directly from sources/journey-from-madras-vol-ii.originals.pdf (camera-JP2 witness, min_match=0.9821) and visually compared against the compiled text. All 15 occurrences were confirmed printed without acute accents by the 1807 London compositor.",
+  "checks": [
+    {
+      "page_number": 7,
+      "block_id": "p0007-b0005",
+      "token": "Kaveri",
+      "verdict": "printed_as_read",
+      "note": "TOC entry prints 'Kaveri-pura Ghat' without acute accents; kept as printed."
+    },
+    {
+      "page_number": 7,
+      "block_id": "p0007-b0008",
+      "token": "Panyani",
+      "verdict": "printed_as_read",
+      "note": "TOC entry prints 'Panyani' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 8,
+      "block_id": "p0008-b0002",
+      "token": "Bhawani",
+      "verdict": "printed_as_read",
+      "note": "Errata line ('228 4, for Bahwani, read Bhawani.') prints 'Bhawani' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 41,
+      "block_id": "p0041-b0004",
+      "token": "Virika",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Virika' in italics without acute accent alongside accented 'Dáséri' and 'Pujáris'; kept as printed."
+    },
+    {
+      "page_number": 42,
+      "block_id": "p0042-b0008",
+      "token": "Ijyamana",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Ijyamanas' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 61,
+      "block_id": "p0061-b0006",
+      "token": "Pysachi",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Pysachi' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 129,
+      "block_id": "p0129-b0006",
+      "token": "Nayaka",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Trimula Nayaka' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 201,
+      "block_id": "p0201-b0004",
+      "token": "KAVERI",
+      "verdict": "printed_as_read",
+      "note": "All-caps chapter subtitle prints 'KAVERI-PURA GHAT' without acute accents; kept as printed."
+    },
+    {
+      "page_number": 226,
+      "block_id": "p0226-b0012",
+      "token": "Gopaly",
+      "verdict": "printed_as_read",
+      "note": "Table stub prints 'Gopaly ditto, or ditto' without acute accent beneath accented 'Vir'-Ráya'; kept as printed."
+    },
+    {
+      "page_number": 230,
+      "block_id": "p0230-b0012",
+      "token": "Grama",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Grama Dévatas' with unaccented 'Grama' beside accented 'Dévatas'; kept as printed."
+    },
+    {
+      "page_number": 325,
+      "block_id": "p0325-b0055",
+      "token": "Pandava",
+      "verdict": "printed_as_read",
+      "note": "King-list entry '35 Pandava.' printed without acute accent beneath '34 Panáta.'; kept as printed."
+    },
+    {
+      "page_number": 379,
+      "block_id": "p0379-b0033",
+      "token": "Panyani",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Panyani-Wacul (Paniany)' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 404,
+      "block_id": "p0404-b0011",
+      "token": "Devaru",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Devaru, or lord' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 443,
+      "block_id": "p0443-b0004",
+      "token": "PANYANI",
+      "verdict": "printed_as_read",
+      "note": "All-caps chapter subtitle prints 'PANYANI' without acute accent; kept as printed."
+    },
+    {
+      "page_number": 448,
+      "block_id": "p0448-b0005",
+      "token": "Swami",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Sringa-giri Swami' without acute accent above 'Achárya' and 'Bráhmans'; kept as printed."
+    }
+  ]
+}
