@@ -108,6 +108,18 @@ def run_all_validators(
                             block_id=it.block_id,
                         )
                     )
+                elif looked_at and it.category == "table_blind_total_disagreement":
+                    upgraded_verified.append(
+                        ReviewItem(
+                            page_number=it.page_number,
+                            severity="informational",
+                            category="table_blind_total_confirmed",
+                            message=it.message,
+                            expected_action="Confirmed against scan that full-page total row matches original print.",
+                            validator=it.validator,
+                            block_id=it.block_id,
+                        )
+                    )
                 else:
                     upgraded_verified.append(it)
             items = upgraded_verified

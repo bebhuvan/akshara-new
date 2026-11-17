@@ -67,7 +67,7 @@ CHAPTER_HEAD_RE = re.compile(
 )
 
 POST_TOC_LANDMARK_RE = re.compile(
-    r"^\s*(?:ADDENDUM\b|POSTSCRIPT\b|INDEX\b|GLOSSARY\b|ERRATA\b)",
+    r"^\s*(?:ADDENDUM\b|POSTSCRIPT\b|(?:GENERAL\s+)?INDEX\b|GLOSSARY\b|ERRATA\b)",
     re.IGNORECASE,
 )
 
@@ -1519,11 +1519,11 @@ def _resolve_toc_anchored_specs(
     # Scan any blocks after the final TOC section start for explicit post-TOC additions (`ADDENDUM`, `INDEX`, `ERRATA`)
     # OR explicit `CHAPTER` / `APPENDIX` headings if the physical TOC was torn/truncated early,
     # OR end-of-volume publisher advertisements bound after `INDEX` / `THE END`.
-    seen_post_index = any(s[2] == "backmatter" and s[3].upper().startswith("INDEX") for s in starts)
+    seen_post_index = any(s[2] == "backmatter" and "INDEX" in s[3].upper() for s in starts)
     seen_the_end = False
     seen_pub_ads = False
     truncated_landmark_re = re.compile(
-        r"^\s*(?:CHAPTER|APPENDIX)\s+[A-Z0-9IVXLCDM]+\.?$",
+        r"^\s*(?:CHAPTER\s+[A-Z0-9IVXLCDM]+|APPENDIX(?:\s+[A-Z0-9IVXLCDM]+)?)\.?$",
         re.IGNORECASE,
     )
     b_idx = cursor_idx
@@ -1576,7 +1576,7 @@ def _resolve_toc_anchored_specs(
                         htxt = f"{htxt.rstrip('.')}: {sub}"
                         consumed_sub = True
             p_kind = _infer_section_kind(htxt, bp)
-            if p_kind == "backmatter" and norm_post.startswith("INDEX"):
+            if p_kind == "backmatter" and "INDEX" in norm_post:
                 seen_post_index = True
             elif seen_post_index and p_kind == "chapter":
                 p_kind = "backmatter"

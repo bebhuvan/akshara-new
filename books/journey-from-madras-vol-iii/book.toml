@@ -7,7 +7,8 @@ publication_year = 1807
 imprint = "London: T. Cadell and W. Davies (By Authority of the East India Company)"
 collection = "indian-economic-history"
 language = "en"
-declared_scripts = ["Latin"]
+declared_scripts = ["Latin", "Greek"]
+active_run_id = "g4-hydrogen-batch-v1"
 
 [source]
 archive_id = "journeyfrommadra03hami_2"

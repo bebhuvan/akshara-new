@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import html
 import re
 from typing import Any
 
@@ -83,6 +84,9 @@ def _normalize_blind_total_cell(raw: str) -> str:
         return txt
     txt = _BLIND_SUP_SUB_FRAC_RE.sub(r" \1/\2", txt)
     txt = _BLIND_INLINE_TAG_RE.sub("", txt)
+    txt = html.unescape(txt)
+    if "<unclear>" in txt.lower():
+        return txt
     txt = strip_footnote_callouts_plain(txt).strip()
     txt = txt.replace("\u2019", "'").replace("\u2018", "'").replace("\u2044", "/").replace("\u2215", "/")
     if _BLIND_LEADER_ONLY_RE.match(txt):
@@ -118,6 +122,7 @@ def _row_blind_signature(cells: list[str]) -> str:
     for ch, repl in _VULGAR_TO_ASCII.items():
         joined = joined.replace(ch, repl)
     joined = re.sub(r",(\s+)(\d+/\d+)", r",\2", joined)
+    joined = re.sub(r"\s+([;:,])", r"\1", joined)
     joined = re.sub(r"\.(?=\s|$)", "", joined)
     joined = re.sub(r"\s+(?:[-‐–—]\s+)+", " ", joined)
     joined = re.sub(r"\s+", " ", joined).strip().casefold()
@@ -167,8 +172,14 @@ def validate_tables(
 ) -> list[ReviewItem]:
     items: list[ReviewItem] = []
 
+    block_by_id = {str(b.get("block_id") or ""): b for b in blocks}
     for finding in blind_totals_findings or []:
-        full_c = [str(c) for c in (finding.get("full_page_total_cells") or [])]
+        bid = str(finding.get("block_id") or "")
+        live_blk = block_by_id.get(bid)
+        if live_blk is not None and live_blk.get("cells"):
+            full_c = [str(c.get("plain_text") or c.get("text") or "") for c in live_blk["cells"]]
+        else:
+            full_c = [str(c) for c in (finding.get("full_page_total_cells") or [])]
         blind_c = [str(c) for c in (finding.get("blind_strip_total_cells") or [])]
         if full_c and blind_c and not totals_cells_materially_disagree(full_c, blind_c):
             continue
@@ -179,12 +190,12 @@ def validate_tables(
                 category="table_blind_total_disagreement",
                 message=(
                     f"Isolated 450-DPI TOTAL strip read {finding['blind_strip_total_cells']} "
-                    f"vs. full-page pass {finding['full_page_total_cells']}. "
+                    f"vs. full-page pass {full_c}. "
                     "Full-page decoding often self-reconciles totals to misread addends above."
                 ),
                 expected_action="Inspect the TOTAL row and column addends against the high-DPI scan.",
                 validator="blind_totals_strip",
-                block_id=str(finding.get("block_id") or ""),
+                block_id=bid,
             )
         )
 
@@ -1009,7 +1020,7 @@ def _apply_2d_tomographic_pinpoints(
 
 
 def _detect_currency_subcolumns(header_rows: list[list[str]], width: int) -> list[tuple[int, str]]:
-    """Identify `[Rs., a., p.]` or `[£, s., d.]` 3-column groups from table header rows."""
+    """Identify `[Rs., a., p.]`, `[£, s., d.]`, or South Indian `[Pagodas, Fanams, Anas]` 3-column groups."""
     found: list[tuple[int, str]] = []
     for hrow in header_rows:
         if len(hrow) != width:
@@ -1030,6 +1041,14 @@ def _detect_currency_subcolumns(header_rows: list[list[str]], width: int) -> lis
             elif triplet in {("£", "s", "d"), ("l", "s", "d"), ("pounds", "shillings", "pence")}:
                 found.append((col, "GBP_s_d"))
                 col += 3
+            elif triplet in {
+                ("pagodas", "fanams", "anas"),
+                ("pagodas", "fanams", "annas"),
+                ("pag", "fan", "anas"),
+                ("pag", "fan", "annas"),
+            }:
+                found.append((col, "Pag_Fan_An"))
+                col += 3
             else:
                 col += 1
     return list(dict.fromkeys(found))
@@ -1042,22 +1061,29 @@ def _validate_compound_subcolumns(
     start_col: int,
     scheme: str,
 ) -> list[ReviewItem]:
-    mid_base = 16 if scheme == "Rs_a_p" else 20
-    minor_base = 12
+    if scheme == "Pag_Fan_An":
+        mid_base = 10
+        minor_base = 16
+    elif scheme == "Rs_a_p":
+        mid_base = 16
+        minor_base = 12
+    else:
+        mid_base = 20
+        minor_base = 12
     unit_total = mid_base * minor_base
 
-    def _to_minor_units(cells: list[str]) -> int | None:
+    def _to_minor_units(cells: list[str]) -> float | None:
         maj = parse_colonial_number(cells[start_col])
         mid = parse_colonial_number(cells[start_col + 1])
         mnr = parse_colonial_number(cells[start_col + 2])
         if maj is None or mid is None or mnr is None:
             return None
-        return int(round(maj)) * unit_total + int(round(mid)) * minor_base + int(round(mnr))
+        return float(maj) * unit_total + float(mid) * minor_base + float(mnr)
 
     stated_minor = _to_minor_units(totals_cells)
     if stated_minor is None:
         return []
-    row_minors: list[int] = []
+    row_minors: list[float] = []
     for _, cells in data_pairs:
         val = _to_minor_units(cells)
         if val is None:
@@ -1065,19 +1091,21 @@ def _validate_compound_subcolumns(
         row_minors.append(val)
 
     # Collapse subtotals in minor units
-    judged = {start_col: [float(v) for v in row_minors]}
+    judged = {start_col: list(row_minors)}
     contributing = _collapse_subtotals(judged, len(row_minors))
     actual_minor = sum(row_minors[i] for i in contributing)
-    if abs(actual_minor - stated_minor) <= 1:
+    if abs(actual_minor - stated_minor) <= 1.0 + 1e-6:
         return []
 
-    def _fmt_minor(total_m: int) -> str:
+    def _fmt_minor(total_m: float) -> str:
         sign = "-" if total_m < 0 else ""
         rem = abs(total_m)
-        maj, rem = divmod(rem, unit_total)
-        mid, mnr = divmod(rem, minor_base)
-        label = "Rs." if scheme == "Rs_a_p" else "£"
-        return f"{sign}{label} {maj}-{mid}-{mnr}"
+        maj = int(rem // unit_total)
+        rem -= maj * unit_total
+        mid = int(rem // minor_base)
+        mnr = rem - mid * minor_base
+        label = "Pag." if scheme == "Pag_Fan_An" else ("Rs." if scheme == "Rs_a_p" else "£")
+        return f"{sign}{label} {maj}-{mid}-{_fmt_num(mnr)}"
 
     return [
         ReviewItem(
@@ -1089,7 +1117,7 @@ def _validate_compound_subcolumns(
                 f"{_fmt_minor(stated_minor)}, but the {len(contributing)} contributing rows sum to "
                 f"{_fmt_minor(actual_minor)}."
             ),
-            expected_action="Compare Rupees/Annas/Pies (or £/s/d) digits against the source scan.",
+            expected_action="Compare compound currency digits (Rs/a/p, £/s/d, or Pagodas/Fanams/Anas) against the source scan.",
             validator="table_arithmetic",
             block_id=str(totals_block["block_id"]),
         )

@@ -286,6 +286,11 @@ def test_blind_totals_comparator_ignores_hyphen_leaders_tags_and_fraction_encodi
         ["", "lb. 58", "11", "5", "2", "11"],
         ["lb.", "58", "11", "5", "2", "11"],
     )
+    assert not totals_cells_materially_disagree(["", "14¾;"], ["14¾ ;"])
+    assert not totals_cells_materially_disagree(
+        ["leaves a balance of   Fanams,", "1225"],
+        ["leaves a balance of", "&#45;", "<i>Fanams</i>,", "1225"],
+    )
     # Genuine digit differences, boundary-changing digit splits, or <unclear> spans must always flag disagreement
     assert totals_cells_materially_disagree(
         ["Porays", "15 8/10"],
@@ -293,3 +298,34 @@ def test_blind_totals_comparator_ignores_hyphen_leaders_tags_and_fraction_encodi
     )
     assert totals_cells_materially_disagree(["Total", "276"], ["Total", "278"])
     assert totals_cells_materially_disagree(["Total", "12", "34"], ["Total", "1", "234"])
+
+
+def test_pagodas_fanams_anas_compound_currency_and_live_blind_totals():
+    from akshara.validation.tables import validate_tables
+
+    # Bahadury Pagodas | Fanams | Anas (1 Pagoda = 10 Fanams, 1 Fanam = 16 Anas) with fractional Anas:
+    # 1025-1-2½ + 10347-7-14½ = 11372 Pagodas, 8 Fanams + 17 Anas (= 1 Fanam + 1 Ana) -> 11372-9-1 exact!
+    blocks = [
+        _table_block("h1", "header", ["Article", "Pagodas.", "Fanams.", "Anas."], pnum=13, ro=1),
+        _table_block("r1", "data", ["Imports", "1025", "1", "2½"], pnum=13, ro=2),
+        _table_block("r2", "data", ["Exports", "10347", "7", "14½"], pnum=13, ro=3),
+        _table_block("t1", "total", ["Total ........", "11372", "9", "1"], pnum=13, ro=4),
+    ]
+    # Live block `t1` already repaired to ["Total ........", "11372", "9", "1"] vs stale raw ["Total ........", "1137", "29 1"]
+    findings = [
+        {
+            "page_number": 13,
+            "block_id": "t1",
+            "full_page_total_cells": ["Total ........", "1137", "29 1"],
+            "blind_strip_total_cells": ["Total .........", "11372", "9", "1"],
+        }
+    ]
+    assert validate_tables(blocks, blind_totals_findings=findings) == []
+
+    # A genuine 1-Fanam arithmetic error on Pagodas/Fanams/Anas must still raise table_total_mismatch
+    bad_blocks = [*blocks[:-1], _table_block("t1", "total", ["Total", "11372", "8", "1"], pnum=13, ro=4)]
+    bad_items = validate_tables(bad_blocks)
+    assert len(bad_items) == 1
+    assert bad_items[0].category == "table_total_mismatch"
+    assert "Pag. 11372-8-1" in bad_items[0].message
+    assert "Pag. 11372-9-1" in bad_items[0].message
