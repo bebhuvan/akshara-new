@@ -23,6 +23,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core.config import BookConfig, CollectionConfig
 from akshara.core.paths import RepoPaths
 from akshara.core.schema import validate_data
@@ -972,6 +973,7 @@ def build_book_ast(
             "publication_year": book.publication_year,
             "imprint": book.imprint,
             "language": book.language,
+            "declared_scripts": book.declared_scripts,
             "archive_id": book.archive_id,
             "collection_title": collection.title,
             "cover_palette": collection.publishing.get("cover_palette", "burgundy_ledger"),
@@ -990,6 +992,9 @@ def build_book_ast(
             "review_items": validation_report["items"],
         },
     }
+    taxonomy = build_edition_taxonomy(book=book, envelope=envelope, ast_doc=ast_doc)
+    ast_doc["metadata"]["taxonomy"] = taxonomy
+    ast_doc["quality_summary"]["taxonomy"] = taxonomy
     validate_data("book_ast", ast_doc)
     return ast_doc
 

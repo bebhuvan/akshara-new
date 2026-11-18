@@ -789,3 +789,18 @@ happen) or as human sign-offs.
 
 **Rejected:** Altering printed 17th-century compositor misprints (e.g., duplicate footnote markers or literal addend discrepancies) without recording diplomatic `scan_checks`, or guessing unverified `t`/`ṭ` diacritics against the page image.
 
+---
+
+## D35 — Volume 12 Re-Slug, Mughal Administration Hydrogen Promotion & 4-Axis Edition Taxonomy (2026-11-18)
+
+**Context:** Three open catalog/product items remained from `D18`/`D28`/`D34`: IA scan `b29352678_0002` (Wellcome's 1665–1667 Vol. 12) sat under the `english-factories-india-1622-1623-vol-02` slug; `mughal-administration`'s scan-faithful `g4-hydrogen-batch-v1` run waited in `workspace/experiments/`; and the site needed an explicit provenance taxonomy explaining what each edition's verification status means honestly (`D18`).
+
+**Decision:** Execute all three at `$0.00` offline and recompile the full 37-edition corpus:
+
+- **Re-slug `english-factories-india-1622-1623-vol-02` -> `english-factories-india-1665-1667-vol-12` (`books/`, `sources/`, `workspace/runs/`):** Moved the 1665–1667 `.originals.pdf`, `.originals.report.json`, canonical run `g38-batch-v1`, corrections, and scan checks to `english-factories-india-1665-1667-vol-12` (Foster 1925, Vol. 12, `100.0` `community`), recorded its `proof_ledger.json`, and reset `english-factories-india-1622-1623-vol-02` to IA item `englishfactories02fost` awaiting fetch/extraction (`80` total registered books).
+- **Promote `mughal-administration` (`g4-hydrogen-batch-v1`):** Swapped `g4-hydrogen-batch-v1` to `workspace/runs/mughal-administration/` and `g38-canonical-v1` to `workspace/experiments/`, verified scan crops (`arzi`, `karkhanahs`, plus `7` printed compositor variants recorded in `books/mughal-administration/scan_checks/2026-11-18.json` and `proof_ledger.json`), bringing the Hydrogen edition to `100.0` `machine_checked` (`0` open hotspots, `0` stale proof pages).
+- **4-Axis Edition Taxonomy (`src/akshara/compiler/taxonomy.py`, `book_ast.py`, `library_staging.py`, `render_web.py`, `collection_portal.py`):** Implemented `build_edition_taxonomy` (`taxonomy-v1`) publishing (A) Tier Contract (`Source-Certified`, `Machine-Checked`, `Community Edition`, `Working Draft`), (B) Provenance & Verification pills (`Read: ...`, `Source: ...`, `Scan-Triaged: ...`, honest `Human Proofed: 0% (Machine + Scan-Crop Only)` vs `X/N pp.`, `Tables: ... Arithmetic-Checked`), (C) Diplomatic & Script profile tags (`Diplomatic Orthography`, scripts, `IAST / Diacritics`, `17th-c. Record Type`, `Statistical Ledger`, `Critical Apparatus`), and (D) Archival metadata tags (`period_covered`, `regions`, formatted `subjects`, `artifacts`) inside `book_ast.json`, `edition_manifest.json`, book landing pages (`.taxonomy-ledger`), and collection/master portals (`.chip-provenance`, `.chip-diplomatic`, `data-search`).
+- **Verification & corpus sync (`tests/test_corpus_harness_invariants.py`, `CATALOG_STATUS.md`):** Recompiled all `37` editions (`14` `machine_checked` at `100.0`, `23` `community`, `0` `blocked`), added `test_h6_edition_taxonomy_and_provenance_tags`, and verified `./verify` (`301` offline tests), `akshara validate-edition --all --strict-shelf` (`37/37`), and `akshara doctor` (`ok: true`).
+
+**Rejected:** Reusing `"Source-Certified"` for solo machine-checked books without 100% human scan sign-off, or leaving Wellcome's 1665–1667 volume mislabeled under the 1622–1623 catalog slug.
+

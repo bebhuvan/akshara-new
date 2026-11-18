@@ -188,6 +188,7 @@ def compile_all_formats(
             "datapackage": _rel(edition_root / "datasets" / "datapackage.json") if datasets_info else None,
         },
         "post_compile_validation": post_val,
+        "taxonomy": (ast_doc.get("metadata") or {}).get("taxonomy"),
         "quality_summary": ast_doc["quality_summary"],
     }
     atomic_write_json(edition_root / "edition_manifest.json", disk_manifest)

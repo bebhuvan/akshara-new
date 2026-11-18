@@ -1,63 +1,30 @@
 {
   "version": "correction-v2",
   "book_id": "mughal-administration",
-  "run_id": "g38-canonical-v1",
-  "reviewer": "archival-audit+surgical-450dpi",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "ai-fidelity-lead:claude-opus-4-6",
   "corrections": [
     {
-      "correction_id": "mughal-p0004-registrar-slip",
-      "page_number": 4,
-      "block_id_hint": "p0004-b0001",
-      "anchor_text": "With the compliments of the Registrar, Patna University.",
-      "op": "set_type",
-      "replacement_type": "scanner_residue",
-      "reviewer": "archival-audit",
-      "note": "Sideways pasted Registrar presentation slip on front flyleaf.",
-      "created_at": "2026-11-12T06:22:00Z"
+      "correction_id": "mughal-p0040-b0003-arzi",
+      "page_number": 40,
+      "block_id_hint": "p0040-b0003",
+      "anchor_text": "Jafar Khan's office-procedure was the following :—First he drafted the farmans and urgent letters. Then he read the papers of the <i>tankha</i> office, applications (<i>aṛzi</i>) and orders (<i>parwánahs</i>.) Next he immediately took into consideration any paper of the <i>Khalsa</i> department, or any <i>naqdi</i> or abstract-memo, etc., that any one submitted to him, disposed of it, and applied himself to other business.",
+      "op": "set_text",
+      "replacement_tagged_text": "Jafar Khan's office-procedure was the following :—First he drafted the farmans and urgent letters. Then he read the papers of the <i>tankha</i> office, applications (<i>arzi</i>) and orders (<i>parwánahs</i>.) Next he immediately took into consideration any paper of the <i>Khalsa</i> department, or any <i>naqdi</i> or abstract-memo, etc., that any one submitted to him, disposed of it, and applied himself to other business.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "350-DPI scan crop confirmed plain italic '(arzi)' with minor ink fleck below baseline, not vocalic r-underdot.",
+      "created_at": "2026-11-18T11:30:00+00:00"
     },
     {
-      "correction_id": "mughal-p0018-section-symbol",
-      "page_number": 18,
-      "block_id_hint": "p0018-b0004",
-      "anchor_text": "x 6. Law and Justice.",
+      "correction_id": "mughal-p0047-b0007-karkhanahs",
+      "page_number": 47,
+      "block_id_hint": "p0047-b0007",
+      "anchor_text": "(18) Long sheets of letters from the <i>k<unclear>a</unclear>rkhanahs</i>.",
       "op": "set_text",
-      "replacement_tagged_text": "§ 6. <i>Law and Justice.</i>",
-      "reviewer": "archival-audit",
-      "note": "400-DPI crop confirmed printed section sign '§ 6. Law and Justice.' (misread as 'x 6.').",
-      "created_at": "2026-11-12T06:22:00Z"
-    },
-    {
-      "correction_id": "mughal-p0031-dastur-ul-aml",
-      "page_number": 31,
-      "block_id_hint": "p0031-b0006",
-      "anchor_text": "§ 9. Contents of Dastur-ul-ami.",
-      "op": "set_text",
-      "replacement_tagged_text": "§ 9. <i>Contents of Dastur-ul-aml.</i>",
-      "reviewer": "archival-audit",
-      "note": "400-DPI crop confirmed italic 'l' in 'Dastur-ul-aml.' (misread as 'ami').",
-      "created_at": "2026-11-12T06:22:00Z"
-    },
-    {
-      "correction_id": "mughal-p0041-khalsa-unaccented",
-      "page_number": 41,
-      "block_id_hint": "p0041-b0005",
-      "anchor_text": "So much for the High Diwan. The duties of the Diwan of Crownlands (khálsa) were the following [D. 87 b; Z. 30 b] :—",
-      "op": "set_text",
-      "replacement_tagged_text": "So much for the High Diwan. The duties of the Diwan of Crownlands (<i>khalsa</i>) were the following [D. 87 <i>b</i>; Z. 30 <i>b</i>] :—",
-      "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
-      "note": "450-DPI surgical crop confirmed unaccented '(khalsa)' on scan.",
-      "created_at": "2026-11-12T06:22:00Z"
-    },
-    {
-      "correction_id": "mughal-p0041-fotahdar",
-      "page_number": 41,
-      "block_id_hint": "p0041-b0011",
-      "anchor_text": "Fotahdır—a cash-keeper, a money changer, an officer in public establishments for weighing money and bullion, and examining and valuing coins. (Wilson, 160.)",
-      "op": "set_text",
-      "replacement_tagged_text": "<i>Fotahdar</i>—a cash-keeper, a money changer, an officer in public establishments for weighing money and bullion, and examining and valuing coins. (Wilson, 160.)",
-      "reviewer": "archival-audit",
-      "note": "450-DPI crop confirmed italic 'Fotahdar' with worn left bowl on italic 'a' (previously read as U+0131 dotless i).",
-      "created_at": "2026-11-12T06:22:00Z"
+      "replacement_tagged_text": "(18) Long sheets of letters from the <i>karkhanahs</i>.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "350-DPI scan crop confirmed italic 'karkhanahs' with slightly worn left bowl on first 'a'.",
+      "created_at": "2026-11-18T11:30:00+00:00"
     }
   ]
 }

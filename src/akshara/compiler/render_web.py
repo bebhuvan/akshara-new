@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from akshara.compiler.render_print_and_data import _md_notes, _table_to_markdown
+from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.tags import parse_tagged_text, render_tagged_to_html
 
@@ -329,6 +330,50 @@ def _resolve_note_links_html(
     return rendered
 
 
+def _render_taxonomy_ledger_html(ast_doc: dict[str, Any]) -> str:
+    meta = ast_doc.get("metadata") or {}
+    q_sum = ast_doc.get("quality_summary") or {}
+    tax = (
+        meta.get("taxonomy")
+        or q_sum.get("taxonomy")
+        or build_edition_taxonomy(book=None, envelope=None, ast_doc=ast_doc)
+    )
+
+    def _pill_group(label: str, items: list[dict[str, str]], css_cls: str) -> str:
+        if not items:
+            return ""
+        pills = "".join(
+            f'<span class="tax-pill {css_cls}" title="{html.escape(str(it.get("detail") or ""))}">'
+            f"{html.escape(str(it.get('label') or ''))}</span>"
+            for it in items
+            if it.get("label")
+        )
+        return (
+            f'<div class="tax-group">'
+            f'<span class="tax-group-label">{html.escape(label)}</span>'
+            f'<div class="tax-pills">{pills}</div>'
+            f"</div>"
+        )
+
+    prov_html = _pill_group("Provenance & Verification", tax.get("provenance_tags") or [], "tax-provenance")
+    dip_html = _pill_group("Editorial Method & Scripts", tax.get("diplomatic_and_script_tags") or [], "tax-diplomatic")
+
+    arch = tax.get("archival_tags") or {}
+    arch_labels: list[str] = []
+    if arch.get("period_covered"):
+        arch_labels.append(f"Scope: {arch['period_covered']}")
+    arch_labels.extend(str(r) for r in (arch.get("regions") or []) if r)
+    arch_labels.extend(str(s) for s in (arch.get("subjects") or []) if s)
+    arch_labels.extend(str(a) for a in (arch.get("artifacts") or []) if a)
+    arch_html = _pill_group(
+        "Historical Scope, Regions & Subjects",
+        [{"label": lbl, "detail": lbl} for lbl in arch_labels],
+        "tax-archival",
+    )
+
+    return f'<div class="taxonomy-ledger" aria-label="Edition Provenance &amp; Taxonomy">{prov_html}{dip_html}{arch_html}</div>'
+
+
 def _render_book_landing_html(
     ast_doc: dict[str, Any],
     *,
@@ -435,6 +480,7 @@ def _render_book_landing_html(
         {tables_stat}
       </div>
       <p class="provenance-statement">{html.escape(str(qs.get("provenance_statement") or ""))}</p>
+      {_render_taxonomy_ledger_html(ast_doc)}
       <div class="download-shelf" aria-labelledby="download-shelf-heading">
         <h2 id="download-shelf-heading" class="ledger-heading">Download &amp; Reuse This Edition (CC0 Public Domain)</h2>
         <div class="shelf-grid">
@@ -1024,6 +1070,51 @@ body.editorial-shell {
 .metric { display: flex; flex-direction: column; }
 .metric-val { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .metric-lbl { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+
+.provenance-statement {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  margin: 0.9rem 0 0;
+}
+.taxonomy-ledger {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.tax-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.tax-group-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.tax-pills { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+.tax-pill {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--rule-hairline);
+  color: var(--ink-secondary);
+  background: rgba(23, 21, 19, 0.025);
+}
+.tax-provenance {
+  color: #26486B;
+  border-color: rgba(38, 72, 107, 0.32);
+  background: rgba(38, 72, 107, 0.055);
+}
+.tax-diplomatic {
+  color: var(--accent-burgundy);
+  border-color: rgba(110, 36, 43, 0.28);
+  background: rgba(110, 36, 43, 0.04);
+}
+.tax-archival { color: var(--ink-secondary); }
 
 .download-shelf { margin-top: 2.4rem; }
 .shelf-grid {

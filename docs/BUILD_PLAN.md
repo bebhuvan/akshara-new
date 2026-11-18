@@ -88,7 +88,7 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
 
 ## 4. Current Status (2026-11-18) and how a new book is done
 
-**State.** **79** registered books (`37` compiled active editions: `14` `machine_checked` at `100.0`, `23` `community`, `0` `blocked`, `0` `blocked_draft`). All `37/37` compiled editions pass `akshara validate-edition --all --strict-shelf` with `0` split same-style tags and `0` stale proof pages; `./verify` passes (`300` offline tests); `akshara doctor` is clean (`ok: true`); nothing is published publicly yet. Measurements and caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` §5–7; decisions `D23–D34`.
+**State.** **80** registered books (`37` compiled active editions: `14` `machine_checked` at `100.0`, `23` `community`, `0` `blocked`, `0` `blocked_draft`). All `37/37` compiled editions pass `akshara validate-edition --all --strict-shelf` with `0` split same-style tags and `0` stale proof pages; `./verify` passes (`301` offline tests); `akshara doctor` is clean (`ok: true`); nothing is published publicly yet. Measurements and caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` §5–7; decisions `D23–D35`.
 
 **Readers** (`DECISIONS.md` D28; the profile is a default, not a law):
 - `english_prose` -> gemini-3.8-flash; `transliteration` / `indic_script` / `tables` -> gemini-4-hydrogen.
@@ -112,15 +112,14 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
    `books/<id>/scan_checks/<date>.json` and `akshara record-scan-checks` (D30). Recompile, `./verify`, commit.
    Expect a 55–75 first pass rising to the 80s (Smith 54.8 -> 83.8).
 
-**Open decisions for Bhuvanesh** (do not decide them for him):
-- The 3 previously sub-70 17th-century Record-Type books have now been hardened & scan-triaged cleanly above 90 (`eic-first-letter-book-1600-1619` `97.8` `community`, `english-factories-india-1618-1621-vol-01` `100.0` `machine_checked`, `english-factories-india-1622-1623-vol-02` `100.0` `community`, `0` `blocked_draft` across all 37 compiled books, D34); note IA item `b29352678_0002` extracted under `vol-02` is Wellcome's 1665–1667 volume — relabel/re-slug or keep under current ID before public release?
-- What "verified" means for a solo project (D18 Open).
-- Mughal Administration: promote its stored Hydrogen run (`workspace/experiments/mughal-administration/g4-hydrogen-batch-v1`) after a scan check? (Flash
-  "fixed" printed misprints there; the reader rule now says Hydrogen.)
+**Resolved decisions (`D35`, 2026-11-18):**
+- IA item `b29352678_0002` (Wellcome 1665–1667) re-slugged to `english-factories-india-1665-1667-vol-12` (`100.0` `community`), and `english-factories-india-1622-1623-vol-02` reset to `englishfactories02fost` awaiting fetch/extraction.
+- `mughal-administration` promoted to scan-checked Hydrogen canonical run `g4-hydrogen-batch-v1` (`100.0` `machine_checked`, `0` open hotspots, `7` scan-verified compositor variants).
+- Solo-project verification & provenance (`D18` answered): `src/akshara/compiler/taxonomy.py` (`taxonomy-v1`) exposes explicit 4-axis provenance metadata (Tier Contract, Reader/Source/Scan-Triage/Human-Proofing/Table-Arithmetic tags, Diplomatic & Script profile tags, and Historical Scope/Regions/Subjects tags) across `book_ast.json`, `edition_manifest.json`, book landing pages, and portals.
 
 **Next engineering, when a real need appears:** a `review-sheets` command that builds the numbered crop sheets
 of step 6 (shape it on the next book, not on Smith alone); split the nine source files over 1,000 lines (`akshara size-budget`: 30,625 lines in 59 Python files).
 
 **Candidate status for the Indian economic history collection** (`reviews/2026-11-18-master-canon-110-books-economic-and-general-heritage.md`, checked 2026-11-18).
 1. Already compiled in `akshara_new`: Shafaat Ahmad Khan (*The East India Trade in the 17th Century*, 97.0), Dutt's *Early British Rule* (100.0) & *Victorian Age* (95.5), Lajpat Rai's *England's Debt to India* (99.0), and Moreland's *India at the Death of Akbar* (100.0).
-2. Registered and awaiting next wave (`--kind experiment` canary -> `--kind canonical --batch`): `land-systems-british-india-vol-1` (Baden-Powell 1892), `early-revenue-history-bengal-fifth-report` (F. D. Ascoli 1917 — check Ascoli's death year before treating as PD in India), `english-factories-india-1624-1629-vol-03` through `vol-11`, and 29 additional registered volumes (`CATALOG_STATUS.md`).
+2. Registered and awaiting next wave (`--kind experiment` canary -> `--kind canonical --batch`): `land-systems-british-india-vol-1` (Baden-Powell 1892), `early-revenue-history-bengal-fifth-report` (F. D. Ascoli 1917 — check Ascoli's death year before treating as PD in India), `english-factories-india-1622-1623-vol-02` (`englishfactories02fost`) and `vol-03` through `vol-11`, and 29 additional registered volumes (`CATALOG_STATUS.md`).

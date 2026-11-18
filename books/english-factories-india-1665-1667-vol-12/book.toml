@@ -1,0 +1,24 @@
+[book]
+book_id = "english-factories-india-1665-1667-vol-12"
+title = "The English Factories in India, 1665\u20131667"
+subtitle = "Published under the Patronage of His Majesty's Secretary of State for India in Council"
+authors = ["Sir William Foster"]
+publication_year = 1925
+imprint = "Oxford: Clarendon Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "b29352678_0002"
+source_pdf = "sources/english-factories-india-1665-1667-vol-12.originals.pdf"
+source_pdf_sha256 = "b7343ca666d57347b84c2f89f81f6a44c94df1196a646ebd0daa686b9819a715"
+
+[taxonomy]
+period_covered = "1665-1667"
+regions = ["Surat", "Bombay", "Madras", "Bengal", "Malabar", "Persia"]
+subjects = ["factory_records", "bombay_transfer", "maratha_raids", "textile_trade", "mughal_customs"]
+
+[extraction]
+reader_profile = "english_prose"

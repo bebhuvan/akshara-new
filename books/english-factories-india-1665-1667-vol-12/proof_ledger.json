@@ -1,6 +1,6 @@
 {
   "version": "proof-ledger-v3",
-  "book_id": "english-factories-india-1622-1623-vol-02",
+  "book_id": "english-factories-india-1665-1667-vol-12",
   "pages": {
     "186": {
       "page_number": 186,
@@ -14,7 +14,7 @@
         "kind": "scan_check",
         "verify_id": "scan-check-2026-11-18",
         "base_run_id": "g38-batch-v1",
-        "verifications_sha256": "9e38dbaafea3e4c7248e2abcda6fc26e5bb9d7a2ed6ff2c7ce1c765e94b089f2",
+        "verifications_sha256": "09980d9e20a18f9ceac6bb7ca704117b3918fa9eb55f0185c89e0dd8d22cf43a",
         "reread_block_ids": [
           "p0186-b0005"
         ],
@@ -38,7 +38,7 @@
         "kind": "scan_check",
         "verify_id": "scan-check-2026-11-18",
         "base_run_id": "g38-batch-v1",
-        "verifications_sha256": "9e38dbaafea3e4c7248e2abcda6fc26e5bb9d7a2ed6ff2c7ce1c765e94b089f2",
+        "verifications_sha256": "09980d9e20a18f9ceac6bb7ca704117b3918fa9eb55f0185c89e0dd8d22cf43a",
         "reread_block_ids": [
           "p0274-b0005"
         ],
@@ -62,7 +62,7 @@
         "kind": "scan_check",
         "verify_id": "scan-check-2026-11-18",
         "base_run_id": "g38-batch-v1",
-        "verifications_sha256": "9e38dbaafea3e4c7248e2abcda6fc26e5bb9d7a2ed6ff2c7ce1c765e94b089f2",
+        "verifications_sha256": "09980d9e20a18f9ceac6bb7ca704117b3918fa9eb55f0185c89e0dd8d22cf43a",
         "reread_block_ids": [
           "p0316-b0003"
         ],
@@ -86,7 +86,7 @@
         "kind": "scan_check",
         "verify_id": "scan-check-2026-11-18",
         "base_run_id": "g38-batch-v1",
-        "verifications_sha256": "9e38dbaafea3e4c7248e2abcda6fc26e5bb9d7a2ed6ff2c7ce1c765e94b089f2",
+        "verifications_sha256": "09980d9e20a18f9ceac6bb7ca704117b3918fa9eb55f0185c89e0dd8d22cf43a",
         "reread_block_ids": [
           "p0320-b0005"
         ],
@@ -110,7 +110,7 @@
         "kind": "scan_check",
         "verify_id": "scan-check-2026-11-18",
         "base_run_id": "g38-batch-v1",
-        "verifications_sha256": "9e38dbaafea3e4c7248e2abcda6fc26e5bb9d7a2ed6ff2c7ce1c765e94b089f2",
+        "verifications_sha256": "09980d9e20a18f9ceac6bb7ca704117b3918fa9eb55f0185c89e0dd8d22cf43a",
         "reread_block_ids": [
           "p0321-b0007"
         ],
@@ -134,7 +134,7 @@
         "kind": "scan_check",
         "verify_id": "scan-check-2026-11-18",
         "base_run_id": "g38-batch-v1",
-        "verifications_sha256": "9e38dbaafea3e4c7248e2abcda6fc26e5bb9d7a2ed6ff2c7ce1c765e94b089f2",
+        "verifications_sha256": "09980d9e20a18f9ceac6bb7ca704117b3918fa9eb55f0185c89e0dd8d22cf43a",
         "reread_block_ids": [
           "p0361-b0034"
         ],

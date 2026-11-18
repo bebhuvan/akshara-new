@@ -25,6 +25,7 @@ try:
 except ImportError:  # pragma: no cover
     fcntl = None  # type: ignore[assignment]
 
+from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.config import BookConfig, CollectionConfig
 from akshara.core.paths import RepoPaths
@@ -192,6 +193,7 @@ def build_collection_portal(
         imprint = str(meta.get("imprint") or "")
         subtitle = str(meta.get("subtitle") or "")
         archive_id = str(meta.get("archive_id") or "")
+        bcfg: BookConfig | None = None
         try:
             bcfg = BookConfig.load(book_id, paths=repo)
             period_covered = bcfg.period_covered or period_covered
@@ -212,6 +214,12 @@ def build_collection_portal(
         machine_checked_pages = int(readiness.get("reread_page_count") or 0)
         open_hotspots = int(readiness.get("open_hotspots") or 0)
         page_count = int(meta.get("page_count") or extracted_pages)
+        taxonomy = (
+            ed_manifest.get("taxonomy")
+            or meta.get("taxonomy")
+            or q_sum.get("taxonomy")
+            or build_edition_taxonomy(book=bcfg, envelope=None, ast_doc=ast_doc)
+        )
 
         sec_slug_by_id: dict[str, tuple[str, str]] = {}
         for sec in ast_doc.get("sections") or []:
@@ -383,6 +391,7 @@ def build_collection_portal(
                 "section_count": len(ast_doc.get("sections") or []),
                 "table_count": book_table_count,
                 "tidy_observation_count": book_tidy_obs,
+                "taxonomy": taxonomy,
                 "urls": {
                     "cover": f"{book_id}/cover.svg" if (ed_dir / "cover.svg").is_file() else "",
                     "web": f"{book_id}/web/index.html",
@@ -601,6 +610,35 @@ def _tier_badge_info(tier: str, rubric_score: float) -> tuple[str, str]:
     return "tier-community", f"Community Edition · {rubric_score:.0f}/100"
 
 
+def _render_portal_tax_chips_html(book: dict[str, Any], *, include_archival: bool = True) -> str:
+    tax = book.get("taxonomy") or {}
+    chips: list[str] = []
+    prov_tags = [
+        t
+        for t in (tax.get("provenance_tags") or [])
+        if t.get("label") and not str(t.get("id") or "").startswith("source:")
+    ][:3]
+    for t in prov_tags:
+        chips.append(
+            f'<span class="facet-chip chip-provenance" title="{html.escape(str(t.get("detail") or ""))}">'
+            f"{html.escape(str(t['label']))}</span>"
+        )
+    dip_tags = [t for t in (tax.get("diplomatic_and_script_tags") or []) if t.get("label")][:3]
+    for t in dip_tags:
+        chips.append(
+            f'<span class="facet-chip chip-diplomatic" title="{html.escape(str(t.get("detail") or ""))}">'
+            f"{html.escape(str(t['label']))}</span>"
+        )
+    if include_archival:
+        arch = tax.get("archival_tags") or {}
+        arch_regs = list(arch.get("regions") or book.get("regions") or [])[:3]
+        arch_subjs = list(arch.get("subjects") or book.get("subjects") or [])[:4]
+        for txt in [*arch_regs, *arch_subjs]:
+            if txt:
+                chips.append(f'<span class="facet-chip">{html.escape(str(txt))}</span>')
+    return f'<div class="facet-chips">{"".join(chips)}</div>' if chips else ""
+
+
 def _render_master_library_html(master: dict[str, Any]) -> str:
     totals = master["totals"]
     coll_cards = []
@@ -677,6 +715,7 @@ def _render_master_library_html(master: dict[str, Any]) -> str:
     </div>
     <h3 class="book-row-title"><a href="{c_slug}/{html.escape(urls["web"])}">{html.escape(b["title"])}</a></h3>
     <p class="book-row-author">By <em>{html.escape(authors)}</em></p>
+    {_render_portal_tax_chips_html(b, include_archival=False)}
     <div class="book-actions">
       <a class="primary-action" href="{c_slug}/{html.escape(urls["web"])}">Read Web Edition →</a>
       <a class="action-link" href="{c_slug}/{html.escape(urls["epub"])}">EPUB 3</a>
@@ -777,7 +816,16 @@ def _render_collection_portal_html(
         tier_cls, tier_lbl = _tier_badge_info(b_tier, float(b.get("rubric_score") or 0.0))
         subj_str = "|".join(b.get("subjects") or [])
         reg_str = "|".join(b.get("regions") or [])
-        raw_search = f"{b['title']} {b.get('subtitle', '')} {authors} {b.get('publication_year', '')} {b.get('period_covered', '')} {' '.join(b.get('subjects') or [])} {' '.join(b.get('regions') or [])}".lower()
+        tax = b.get("taxonomy") or {}
+        tax_labels = " ".join(
+            str(t.get("label") or "")
+            for t in [*(tax.get("provenance_tags") or []), *(tax.get("diplomatic_and_script_tags") or [])]
+        )
+        raw_search = (
+            f"{b['title']} {b.get('subtitle', '')} {authors} {b.get('publication_year', '')} "
+            f"{b.get('period_covered', '')} {' '.join(b.get('subjects') or [])} "
+            f"{' '.join(b.get('regions') or [])} {tax_labels}"
+        ).lower()
         search_blob = f"{raw_search} {_fold_search_text(raw_search)}"
 
         cover_el = (
@@ -787,14 +835,7 @@ def _render_collection_portal_html(
             else ""
         )
         period_bit = f" · Scope: {html.escape(b['period_covered'])}" if b.get("period_covered") else ""
-        tags_list = [*(b.get("regions") or [])[:3], *(b.get("subjects") or [])[:4]]
-        tags_html = (
-            '<div class="facet-chips">'
-            + "".join(f'<span class="facet-chip">{html.escape(t)}</span>' for t in tags_list)
-            + "</div>"
-            if tags_list
-            else ""
-        )
+        tags_html = _render_portal_tax_chips_html(b, include_archival=True)
         ds_link = (
             f'<a class="action-link" href="{html.escape(urls["datasets"])}">CSV · Tidy ({b["table_count"]} tables)</a>'
             if urls.get("datasets")
@@ -1366,6 +1407,16 @@ body.portal-shell {
   color: var(--ink-secondary);
   border: 1px solid var(--rule-hairline);
   padding: 0.1rem 0.45rem;
+}
+.chip-provenance {
+  color: #26486B;
+  border-color: rgba(38, 72, 107, 0.32);
+  background: rgba(38, 72, 107, 0.05);
+}
+.chip-diplomatic {
+  color: var(--accent-burgundy);
+  border-color: rgba(110, 36, 43, 0.28);
+  background: rgba(110, 36, 43, 0.04);
 }
 
 .book-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; }

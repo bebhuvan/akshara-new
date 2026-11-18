@@ -1,0 +1,60 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "mughal-administration",
+  "check_id": "scan-check-2026-11-18",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "ai-fidelity-lead:claude-opus-4-6",
+  "checked_at": "2026-11-18T11:30:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 35,
+      "block_id": "p0035-b0007",
+      "token": "positionl",
+      "verdict": "printed_as_read",
+      "note": "1920 Patna Government Press literally sets stray final 'l' in 'positionl'"
+    },
+    {
+      "page_number": 46,
+      "block_id": "p0046-b0013",
+      "token": "kārkhanahs",
+      "verdict": "printed_as_read",
+      "note": "Scan confirms macron 'ā' in '[of kārkhanahs.]'"
+    },
+    {
+      "page_number": 48,
+      "block_id": "p0048-b0007",
+      "token": "sarânjám",
+      "verdict": "printed_as_read",
+      "note": "Scan confirms circumflex + acute in '(sarânjám)'"
+    },
+    {
+      "page_number": 64,
+      "block_id": "p0064-b0007",
+      "token": "169—197",
+      "verdict": "printed_as_read",
+      "note": "Scan confirms '169—197' with slightly worn left loop on '6'"
+    },
+    {
+      "page_number": 70,
+      "block_id": "p0070-b0006",
+      "token": "Tenncy",
+      "verdict": "printed_as_read",
+      "note": "1920 Patna print literally sets 'Bengal Tenncy Act' without 'a'"
+    },
+    {
+      "page_number": 74,
+      "block_id": "p0074-b0006",
+      "token": "hab-i-barát",
+      "verdict": "printed_as_read",
+      "note": "1920 Patna print literally drops initial 's' at line start in 'hab-i-barát'"
+    },
+    {
+      "page_number": 83,
+      "block_id": "p0083-b0006",
+      "token": "iCourt / ntellect",
+      "verdict": "printed_as_read",
+      "note": "1920 Patna compositor slipped leading 'i' of 'intellect' up one line before 'Court'"
+    }
+  ]
+}

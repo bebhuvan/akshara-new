@@ -478,3 +478,209 @@ def test_h5_record_type_and_17c_ledger_invariants() -> None:
         )
         assert any(it.category == "script_anomaly" for it in bad), leaked
         assert _wire_has_cjk_token_leak({"blocks": [{"text": leaked}]})
+
+
+def test_h6_edition_taxonomy_and_provenance_tags(tmp_path: Path) -> None:
+    import json
+
+    from akshara.compiler.collection_portal import build_library_portals
+    from akshara.compiler.render_web import render_web_edition
+    from akshara.compiler.taxonomy import build_edition_taxonomy
+    from akshara.core.atomic import atomic_write_json
+
+    repo = _setup_mini_repo(tmp_path)
+    book = BookConfig(
+        book_id="english-factories-india-1665-1667-vol-12",
+        title="The English Factories in India, 1665\u20131667",
+        authors=["Sir William Foster"],
+        publication_year=1925,
+        collection="indian-economic-history",
+        source_pdf="sources/english-factories-india-1665-1667-vol-12.originals.pdf",
+        declared_scripts=["Latin", "Arabic"],
+        active_run_id="g4-hydrogen-batch-v1",
+        period_covered="1665-1667",
+        regions=["Bombay", "Surat"],
+        subjects=["factory_records", "bombay_transfer"],
+        extraction_overrides={"reader_profile": "english_prose"},
+    )
+    envelope = {
+        "pages": [
+            {"page_number": 1, "status": "extracted", "provenance": {"model": "gemini-4-hydrogen"}},
+            {"page_number": 2, "status": "extracted", "provenance": {"model": "gemini-4-hydrogen"}},
+        ]
+    }
+    ast_stub = {
+        "book_id": book.book_id,
+        "run_id": book.active_run_id,
+        "edition_tier": "community",
+        "metadata": {
+            "page_count": 2,
+            "period_covered": book.period_covered,
+            "regions": book.regions,
+            "subjects": book.subjects,
+            "declared_scripts": book.declared_scripts,
+        },
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "slug": "01-text",
+                "kind": "chapter",
+                "title": "Bombay Letters",
+                "start_page": 1,
+                "end_page": 2,
+                "printed_start_folio": "1",
+                "nodes": [
+                    {
+                        "kind": "paragraph",
+                        "tagged_text": "Pāṇḍya " * 30,
+                        "plain_text": "Pāṇḍya " * 30,
+                        "margin_notes": [{"tagged_text": "Note"}],
+                    },
+                    {"kind": "index_entry", "tagged_text": "Bombay, 1", "plain_text": "Bombay, 1"},
+                ],
+                "footnotes": [{"note_id": f"fn-{i}", "label": str(i), "tagged_text": "x"} for i in range(1, 17)],
+            }
+        ],
+        "tables_index": [{"table_id": f"tbl-{i:03d}", "start_page": 1, "end_page": 1} for i in range(1, 11)],
+        "figures_index": [{"figure_id": "fig-001"}],
+        "quality_summary": {
+            "readiness": {
+                "extracted_page_count": 2,
+                "reread_page_count": 1,
+                "machine_reread_page_count": 1,
+                "human_verified_page_count": 0,
+                "p1_proofed_page_count": 0,
+            },
+            "corrections": {"applied": 3},
+            "review_items": [{"page_number": 1, "category": "table_total_mismatch", "severity": "review"}],
+        },
+    }
+
+    tax = build_edition_taxonomy(book=book, envelope=envelope, ast_doc=ast_stub)
+    assert tax["version"] == "taxonomy-v1"
+    assert tax["tier"]["code"] == "community"
+    assert tax["tier"]["label"] == "Community Edition"
+    prov_labels = [t["label"] for t in tax["provenance_tags"]]
+    assert "Read: Gemini 4 Hydrogen" in prov_labels
+    assert "Source: Camera JP2 Originals" in prov_labels
+    assert "Scan-Triaged: 3 fixes · 1 pp. checked" in prov_labels
+    assert "Human Proofed: 0% (Machine + Scan-Crop Only)" in prov_labels
+    assert "Tables: 0/10 Arithmetic-Checked" in prov_labels
+
+    dip_labels = [t["label"] for t in tax["diplomatic_and_script_tags"]]
+    assert "Diplomatic Orthography" in dip_labels
+    assert "Script: Latin" in dip_labels
+    assert "Script: Perso-Arabic" in dip_labels
+    assert "IAST / Diacritics" in dip_labels
+    assert "17th-c. Record Type" in dip_labels
+    assert "Statistical Ledger" in dip_labels
+    assert "Critical Apparatus" in dip_labels
+
+    arch = tax["archival_tags"]
+    assert arch["period_covered"] == "1665-1667"
+    assert arch["regions"] == ["Bombay", "Surat"]
+    assert arch["subjects"] == ["Factory Records", "Bombay Transfer"]
+    assert "Linked Index" in arch["artifacts"]
+
+    # Verified human pages flip the human-proofing tag honestly
+    ast_human = json.loads(json.dumps(ast_stub))
+    ast_human["edition_tier"] = "source_certified"
+    ast_human["quality_summary"]["readiness"]["human_verified_page_count"] = 2
+    tax_human = build_edition_taxonomy(book=book, envelope=envelope, ast_doc=ast_human)
+    assert any(t["label"] == "Human Proofed: 2/2 pp. (100%)" for t in tax_human["provenance_tags"])
+
+    # Web landing & portal HTML render taxonomy pills cleanly
+    book.save(paths=repo)
+    ed_root = repo.edition_dir(book.collection, book.book_id)
+    ed_root.mkdir(parents=True, exist_ok=True)
+    (ed_root / "EDITORIAL_NOTE.md").write_text("# Note\n", encoding="utf-8")
+    ast_full = json.loads(json.dumps(ast_stub))
+    ast_full.update(
+        {
+            "version": "book-ast-v2",
+            "collection": book.collection,
+            "metadata": {
+                **ast_stub["metadata"],
+                "title": book.title,
+                "subtitle": "",
+                "authors": book.authors,
+                "publication_year": book.publication_year,
+                "imprint": "Oxford",
+                "language": "en",
+                "archive_id": "b29352678_0002",
+                "collection_title": "Indian Economic History",
+                "taxonomy": tax,
+            },
+            "tables_index": [],
+            "figures_index": [],
+            "sections": [
+                {
+                    "section_id": "sec-01",
+                    "slug": "01-text",
+                    "kind": "chapter",
+                    "title": "Bombay Letters",
+                    "start_page": 1,
+                    "end_page": 1,
+                    "printed_start_folio": "1",
+                    "nodes": [{"kind": "paragraph", "tagged_text": "Factory letter.", "margin_notes": []}],
+                    "footnotes": [],
+                }
+            ],
+        }
+    )
+    atomic_write_json(ed_root / "book_ast.json", ast_full)
+    render_web_edition(ast_full, ed_root / "web", has_pdf=False, has_datasets=False, has_tei=False)
+    web_index_html = (ed_root / "web" / "index.html").read_text(encoding="utf-8")
+    assert 'class="taxonomy-ledger"' in web_index_html
+    assert "Read: Gemini 4 Hydrogen" in web_index_html
+    assert "Human Proofed: 0% (Machine + Scan-Crop Only)" in web_index_html
+    assert "17th-c. Record Type" in web_index_html
+
+    atomic_write_json(
+        ed_root / "edition_manifest.json",
+        {
+            "version": "edition-manifest-v2",
+            "book_id": book.book_id,
+            "edition_tier": "community",
+            "rubric_score": 100.0,
+            "taxonomy": tax,
+            "quality_summary": ast_full["quality_summary"],
+        },
+    )
+    build_library_portals(collection_slug=book.collection, paths=repo)
+    coll_html = (repo.library_dir / book.collection / "index.html").read_text(encoding="utf-8")
+    assert "chip-provenance" in coll_html
+    assert "chip-diplomatic" in coll_html
+
+    # Committed repo books config checks (vol-12 re-slug, vol-02 reset, Mughal Hydrogen promotion)
+    src_root = Path(__file__).resolve().parents[1]
+    real_repo = RepoPaths.from_root(src_root)
+    vol12_cfg = BookConfig.load("english-factories-india-1665-1667-vol-12", paths=real_repo)
+    assert vol12_cfg.active_run_id == "g38-batch-v1"
+    assert vol12_cfg.publication_year == 1925
+    assert vol12_cfg.archive_id == "b29352678_0002"
+
+    vol02_cfg = BookConfig.load("english-factories-india-1622-1623-vol-02", paths=real_repo)
+    assert vol02_cfg.active_run_id == ""
+    assert vol02_cfg.archive_id == "englishfactories02fost"
+
+    mughal_cfg = BookConfig.load("mughal-administration", paths=real_repo)
+    assert mughal_cfg.active_run_id == "g4-hydrogen-batch-v1"
+
+    vol12_manifest = (
+        real_repo.edition_dir("indian-economic-history", "english-factories-india-1665-1667-vol-12")
+        / "edition_manifest.json"
+    )
+    if vol12_manifest.is_file():
+        m12 = json.loads(vol12_manifest.read_text(encoding="utf-8"))
+        assert m12["edition_tier"] == "community"
+        assert float(m12["rubric_score"]) == 100.0
+        assert (m12.get("taxonomy") or {}).get("version") == "taxonomy-v1"
+
+    mughal_manifest = real_repo.edition_dir("general-heritage", "mughal-administration") / "edition_manifest.json"
+    if mughal_manifest.is_file():
+        mm = json.loads(mughal_manifest.read_text(encoding="utf-8"))
+        assert mm["edition_tier"] == "machine_checked"
+        assert float(mm["rubric_score"]) == 100.0
+        assert mm["run_id"] == "g4-hydrogen-batch-v1"
+        assert (mm.get("taxonomy") or {}).get("version") == "taxonomy-v1"
