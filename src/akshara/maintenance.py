@@ -101,6 +101,13 @@ def _inspect_run_folder(run_dir: Path, book_id: str, kind: str) -> dict[str, Any
     renders_bytes = _dir_bytes(run_dir / "evidence" / "renders") + _dir_bytes(
         run_dir / "evidence" / "sideways_previews"
     )
+    if blocks_path.is_file():
+        ev_dir = run_dir / "evidence"
+        if ev_dir.is_dir():
+            renders_bytes += sum(f.stat().st_size for f in ev_dir.glob("batch_requests*.jsonl") if f.is_file())
+            ca_dir = ev_dir / "continuation_arbiter"
+            if ca_dir.is_dir():
+                renders_bytes += sum(f.stat().st_size for f in ca_dir.glob("*batch_requests*.jsonl") if f.is_file())
     is_partial = bool(
         summary.get("is_partial_pages")
         if "is_partial_pages" in summary

@@ -1,0 +1,24 @@
+[book]
+book_id = "recent-economic-developments-punjab-wilson-1910"
+title = "Recent Economic Developments in the Punjab"
+subtitle = "A Paper Read by Sir James Wilson, K.C.S.I., to the Royal Economic Society, on the 9th February, 1910"
+authors = ["James Wilson"]
+publication_year = 1910
+imprint = "London: Campfield Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "recenteconomicde00wilsrich"
+source_pdf = "sources/recent-economic-developments-punjab-wilson-1910.originals.pdf"
+source_pdf_sha256 = "3eec402c338463fbe45fb36a7256bc172a2e3c7b00bb18267504f0dba67355ca"
+
+[taxonomy]
+period_covered = "1880-1910"
+regions = ["Punjab"]
+subjects = ["canal_colonies", "wheat_exports", "wages_and_prices", "land_alienation_act", "cooperative_credit"]
+
+[extraction]
+reader_profile = "tables"

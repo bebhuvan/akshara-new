@@ -1,0 +1,80 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "economic-history-india-victorian-age-dutt",
+  "pages": {
+    "119": {
+      "page_number": 119,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f350c96a82499d335b4365c259ab6387c1f5ce9b061af179c677ed0d0295c647",
+      "page_text_sha256": "8c1608afdc0dced21336c9ded9914ace6b3c7e75ba6c865da74c0bf6aceef708",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T12:00:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "336b837a6fd160a609beff08bcf04a2482aa1f5003f798eb322a83e81a4b15b1",
+        "reread_block_ids": [
+          "p0119-b0024"
+        ],
+        "confirmed_block_ids": [
+          "p0119-b0024"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "519": {
+      "page_number": 519,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "09df1185c63c5b4c26a596a98baf623a10825bf739bdab612c4a4b2881e90eef",
+      "page_text_sha256": "389ba612224bb1a2061bdfcb4ab4c45b5ea2113a8c359f000f1cd210492db965",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T12:00:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "336b837a6fd160a609beff08bcf04a2482aa1f5003f798eb322a83e81a4b15b1",
+        "reread_block_ids": [
+          "p0519-b0009",
+          "p0519-b0020"
+        ],
+        "confirmed_block_ids": [
+          "p0519-b0009",
+          "p0519-b0020"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "632": {
+      "page_number": 632,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "1b7ed6bf550689c2580fd62991d588843be52d9142a5c61088eddb64a2c0c43b",
+      "page_text_sha256": "2bea9c2e34b2b975a64ccbf83ca2090c00104037480c9db2fc73e2408b6d3f88",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T12:00:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "336b837a6fd160a609beff08bcf04a2482aa1f5003f798eb322a83e81a4b15b1",
+        "reread_block_ids": [
+          "p0632-b0013"
+        ],
+        "confirmed_block_ids": [
+          "p0632-b0013"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

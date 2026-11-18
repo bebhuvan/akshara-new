@@ -1,0 +1,39 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "recent-economic-developments-punjab-wilson-1910",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-17T17:00:00Z",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 8,
+      "block_id": "p0008-b0011",
+      "token": "Total population (millions) | 18·5 | 20",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0008.png: standalone indicator row ('Total population (millions)'), not a sum of cultivated/irrigated/sown acreage rows above."
+    },
+    {
+      "page_number": 54,
+      "block_id": "p0054-b0042",
+      "token": "19·4 | 20·0 | 41·9",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0054.png: printed raised decimal dots match 450-DPI blind strip."
+    },
+    {
+      "page_number": 54,
+      "block_id": "p0054-b0043",
+      "token": "15·5 | 21·9 | 29·0",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0054.png: printed raised decimal dots match 450-DPI blind strip."
+    },
+    {
+      "page_number": 56,
+      "block_id": "p0056-b0012",
+      "token": "2,409 | 7,580 | 4,356 | 11,658",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0056.png: sums only the 3 indented sub-rows under 'Without a right of occupancy' (257+735+1417=2409; 607+2281+4692=7580; 451+948+2957=4356; 849+2734+8075=11658); penciled '192'/'173' in 1889 columns are manuscript marginalia rightly excluded."
+    }
+  ]
+}

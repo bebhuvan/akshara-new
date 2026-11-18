@@ -1,0 +1,54 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "judicial-revenue-systems-india-rammohun-1832",
+  "pages": {
+    "10": {
+      "page_number": 10,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "fe94d38bf625dc65e046ec5b893f8b697ed476a542b5ff0250b84a8c82a7ccb5",
+      "page_text_sha256": "43bbd3f8bf221190293dc0746c4fb1989b378a8cb5b1867339f2ed481ec8ae1b",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-17T06:50:59.770749+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "72e3b13721de3cac119ed74f4c34134b0b4e70cf3b978a5e474d3aaef2dd04fb",
+        "reread_block_ids": [
+          "p0010-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0010-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "149": {
+      "page_number": 149,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "1292cf341355993efd4258397072b3637d4ec6ea4b86ef0eb3b9d39691c7ed21",
+      "page_text_sha256": "17c9d49c6cc6ce4a566227aa60bcc5f05916fd221d2b82f54bea381d85de3ae2",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-17T06:50:59.770749+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "72e3b13721de3cac119ed74f4c34134b0b4e70cf3b978a5e474d3aaef2dd04fb",
+        "reread_block_ids": [
+          "p0149-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0149-b0011"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

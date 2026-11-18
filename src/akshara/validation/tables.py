@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import re
+from pathlib import Path
 from typing import Any
 
 from akshara.core.tags import strip_footnote_callouts_plain
@@ -31,7 +32,7 @@ _MEAN_SUMMARY_LABEL_RE = re.compile(
 )
 _LEADER_TAIL_OR_HEAD_RE = re.compile(r"(?:^(?:[\s.…·]+)|(?:[\s.…·]+)$)")
 _EMPTY_CELL_RE = re.compile(r"^[\s.–—\-…*†‡§‖¶]*$")
-_STRIP_DECOR_RE = re.compile(r"[\s,£$₹*†‡§‖¶]|(?:^|\s)(?:Rs|rs|Re)\.?")
+_STRIP_DECOR_RE = re.compile(r"[\s,£$₹\u09f2\u09f3*†‡§‖¶]|(?:^|\s)(?:Rs|rs|Re)\.?")
 _SEPARATE_NUMBERS_RE = re.compile(r"\d\s+\d")
 _NUMBER_RE = re.compile(r"^-?\d+(?:\.\d+)?$")
 # Single-cell compound currency e.g. "Rs. 12-8-6", "12/8/6", or "£ 4 12 6" (matching separator style)
@@ -62,6 +63,15 @@ _VULGAR_FRACTIONS: dict[str, float] = {
     "⅝": 0.625,
     "⅞": 0.875,
 }
+_BENGALI_CURRENCY_FRACTIONS: dict[str, float] = {
+    "\u09f4": 1 / 16.0,  # ৴ (1 anna)
+    "\u09f5": 2 / 16.0,  # ৵ (2 annas)
+    "\u09f6": 3 / 16.0,  # ৶ (3 annas)
+    "\u09f7": 4 / 16.0,  # ৷ (4 annas / 1/4)
+    "\u09f8": 12 / 16.0,  # ৸ (12 annas / 3/4)
+}
+_CARRIED_OVER_LABEL_RE = re.compile(r"\b(?:carried\s+(?:over|forward)|carry\s+forward)\b", re.IGNORECASE)
+_BROUGHT_FORWARD_LABEL_RE = re.compile(r"\b(?:brought\s+(?:forward|over)|amt\.?\s+brought\s+over)\b", re.IGNORECASE)
 
 _OCR_DIGIT_LOOKALIKES = str.maketrans({"I": "1", "l": "1", "|": "1", "O": "0", "o": "0"})
 
@@ -443,7 +453,7 @@ def group_table_blocks(blocks: list[dict[str, Any]]) -> list[list[dict[str, Any]
 
     for blk in ordered:
         btype = blk.get("type")
-        if btype in {"running_header", "folio", "footnote", "scanner_residue", "noise"}:
+        if btype in {"running_header", "folio", "footnote", "margin_note", "scanner_residue", "noise"}:
             continue
         if btype == "table_row":
             if not current:
@@ -470,11 +480,16 @@ def group_table_blocks(blocks: list[dict[str, Any]]) -> list[list[dict[str, Any]
     return groups
 
 
+_CELL_FOLIO_PLACEHOLDER_RE = re.compile(r"\[\[(?:FN)?FOLIO:[^\]]+\]\]\s*")
+
+
 def _clean_cell_plain_text(cell: dict[str, Any]) -> str:
-    raw_tagged = str(cell.get("tagged_text") or cell.get("text") or "")
+    raw_tagged = _CELL_FOLIO_PLACEHOLDER_RE.sub("", str(cell.get("tagged_text") or cell.get("text") or ""))
     if "<sup" in raw_tagged.lower() or "<sub" in raw_tagged.lower():
         return strip_footnote_callouts_plain(raw_tagged).strip()
-    raw_plain = str(cell.get("plain_text") if "plain_text" in cell else cell.get("text") or "")
+    raw_plain = _CELL_FOLIO_PLACEHOLDER_RE.sub(
+        "", str(cell.get("plain_text") if "plain_text" in cell else cell.get("text") or "")
+    )
     return strip_footnote_callouts_plain(raw_plain).strip()
 
 
@@ -673,6 +688,13 @@ def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | No
         if ch in text:
             frac_bonus += val
             text = text.replace(ch, "")
+    if any("\u09f4" <= c <= "\u09f9" for c in text):
+        for ch, val in _BENGALI_CURRENCY_FRACTIONS.items():
+            if ch in text:
+                frac_bonus += val * text.count(ch)
+                text = text.replace(ch, "")
+        text = text.replace("\u09f9", "")
+        text = re.sub(r"/[-=]*$", "", text)
 
     # Never concatenate whitespace-separated distinct numbers (e.g. "1,234 5,678" or "1895 96")
     if _SEPARATE_NUMBERS_RE.search(text):
@@ -815,12 +837,14 @@ def _validate_table_group(group: list[dict[str, Any]]) -> list[ReviewItem]:
     if any(len(cells) != width for _, cells in data_pairs):
         return items
 
-    # 1. Detect adjacent 3-column pre-decimal currency triplets ([Rs., a., p.] or [£, s., d.])
+    # 1. Detect compound pre-decimal currency, weight, and land-area multi-column groups
     triplet_cols = _detect_currency_subcolumns(header_rows, width)
-    covered_subcols = {c for start_c, _ in triplet_cols for c in (start_c, start_c + 1, start_c + 2)}
-
+    covered_subcols: set[int] = set()
     for start_c, scheme in triplet_cols:
-        items.extend(_validate_compound_subcolumns(data_pairs, totals_block, totals_cells, start_c, scheme))
+        comp_items, comp_ok = _validate_compound_subcolumns(data_pairs, totals_block, totals_cells, start_c, scheme)
+        items.extend(comp_items)
+        if comp_ok:
+            covered_subcols.update(range(start_c, start_c + _COMPOUND_UNIT_SCHEMES[scheme][0]))
 
     # 2. Localize OCR digit lookalikes (`I,240`, `8o`) in numeric columns BEFORE judging column sums
     data_rows = [list(cells) for _, cells in data_pairs]
@@ -1019,36 +1043,98 @@ def _apply_2d_tomographic_pinpoints(
     return upgraded_items
 
 
+_COMPOUND_UNIT_SCHEMES: dict[str, tuple[int, tuple[int, ...], str]] = {
+    "Rs_a_g_c": (4, (16, 20, 4), "Rs."),
+    "Tons_cwt_qrs_lbs": (4, (20, 4, 28), "Tons"),
+    "Rs_a_p": (3, (16, 12), "Rs."),
+    "GBP_s_d": (3, (20, 12), "£"),
+    "Pag_Fan_An": (3, (10, 16), "Pag."),
+    "Rs_a_g": (3, (16, 20), "Rs."),
+    "Candies_Maunds_Seers": (3, (20, 40), "Candies"),
+    "Mds_Srs_Ch": (3, (40, 16), "Mds."),
+    "Bighas_Kathas_Ch": (3, (20, 16), "B."),
+    "Bighas_Kathas_Dhurs": (3, (20, 20), "B."),
+    "Acres_Gunthas_Annas": (3, (40, 16), "A."),
+    "Cwt_qrs_lbs": (3, (4, 28), "cwt."),
+    "Candies_Maunds": (2, (20,), "Candies"),
+    "Mudies_Hanies": (2, (40,), "Mudies"),
+    "Mds_Srs": (2, (40,), "Mds."),
+    "Acres_Gunthas": (2, (40,), "A."),
+    "Bighas_Kathas": (2, (20,), "B."),
+}
+
+_CANDY_HEAD = {"candies", "candy", "can", "bahars", "bahar", "bars"}
+_MUDY_HEAD = {"mudies", "mudy", "mudis", "mudi", "morays", "moray"}
+_HANY_HEAD = {"hanies", "hany", "hanis", "hani"}
+_MAUND_HEAD = {"mds", "md", "maunds", "maund"}
+_SEER_HEAD = {"srs", "sr", "seers", "seer"}
+_CHHATAK_HEAD = {"ch", "chs", "chh", "chhataks", "chhatak", "chataks", "chatak", "chittacks", "chittack"}
+_BIGHA_HEAD = {"bighas", "bigha", "big"}
+_KATHA_HEAD = {"kathas", "katha", "kat", "cottahs", "cottah"}
+_GUNTHA_HEAD = {"gunthas", "guntha", "guntas", "gunta", "ghuntas", "ghunta"}
+_RS_HEAD = {"rs", "r", "rupees", "rupee"}
+_ANNA_HEAD = {"a", "as", "annas", "anna", "anas", "ana"}
+
+
+def _match_compound_scheme(norm: list[str], col: int, width: int) -> str | None:
+    if col + 3 < width:
+        q0, q1, q2, q3 = norm[col], norm[col + 1], norm[col + 2], norm[col + 3]
+        if q0 in _RS_HEAD and q1 in _ANNA_HEAD and q2 in {"g", "gandas", "gundas"} and q3 in {"c", "cowries", "kauris"}:
+            return "Rs_a_g_c"
+        if q0 in {"tons", "ton"} and q1 in {"cwt", "cwts"} and q2 in {"qrs", "qr"} and q3 in {"lbs", "lb"}:
+            return "Tons_cwt_qrs_lbs"
+    if col + 2 < width:
+        t0, t1, t2 = norm[col], norm[col + 1], norm[col + 2]
+        if t0 in _RS_HEAD and t1 in _ANNA_HEAD and t2 in {"p", "ps", "pies", "pie"}:
+            return "Rs_a_p"
+        if (t0, t1, t2) in {("£", "s", "d"), ("l", "s", "d"), ("pounds", "shillings", "pence")}:
+            return "GBP_s_d"
+        if t0 in {"pagodas", "pag"} and t1 in {"fanams", "fan"} and t2 in {"anas", "annas"}:
+            return "Pag_Fan_An"
+        if t0 in _RS_HEAD and t1 in _ANNA_HEAD and t2 in {"g", "gandas", "gundas"}:
+            return "Rs_a_g"
+        if t0 in _CANDY_HEAD and t1 in _MAUND_HEAD and t2 in _SEER_HEAD:
+            return "Candies_Maunds_Seers"
+        if t0 in _MAUND_HEAD and t1 in _SEER_HEAD and t2 in _CHHATAK_HEAD:
+            return "Mds_Srs_Ch"
+        if (t0 in _BIGHA_HEAD or t0 == "b") and (t1 in _KATHA_HEAD or t1 == "k") and t2 in _CHHATAK_HEAD:
+            return "Bighas_Kathas_Ch"
+        if (t0 in _BIGHA_HEAD or t0 == "b") and (t1 in _KATHA_HEAD or t1 == "k") and t2 in {"dhurs", "dhur", "d"}:
+            return "Bighas_Kathas_Dhurs"
+        if (
+            t0 in {"acres", "ac"} and t1 in (_GUNTHA_HEAD | {"g"}) or t0 == "a" and t1 in _GUNTHA_HEAD
+        ) and t2 in _ANNA_HEAD:
+            return "Acres_Gunthas_Annas"
+        if t0 in {"cwt", "cwts"} and t1 in {"qrs", "qr", "quarters"} and t2 in {"lbs", "lb"}:
+            return "Cwt_qrs_lbs"
+    if col + 1 < width:
+        p0, p1 = norm[col], norm[col + 1]
+        if p0 in _CANDY_HEAD and p1 in _MAUND_HEAD:
+            return "Candies_Maunds"
+        if p0 in _MUDY_HEAD and p1 in _HANY_HEAD:
+            return "Mudies_Hanies"
+        if p0 in _MAUND_HEAD and p1 in _SEER_HEAD:
+            return "Mds_Srs"
+        if (p0 in {"acres", "ac"} and p1 in (_GUNTHA_HEAD | {"g"})) or (p0 == "a" and p1 in _GUNTHA_HEAD):
+            return "Acres_Gunthas"
+        if p0 in _BIGHA_HEAD and p1 in _KATHA_HEAD:
+            return "Bighas_Kathas"
+    return None
+
+
 def _detect_currency_subcolumns(header_rows: list[list[str]], width: int) -> list[tuple[int, str]]:
-    """Identify `[Rs., a., p.]`, `[£, s., d.]`, or South Indian `[Pagodas, Fanams, Anas]` 3-column groups."""
+    """Identify pre-decimal colonial currency, weight (`Mds/Srs/Ch`), and land (`Bighas/Kathas/Ch`, `A/G`) groups."""
     found: list[tuple[int, str]] = []
     for hrow in header_rows:
         if len(hrow) != width:
             continue
         norm = [c.strip().lower().rstrip(".") for c in hrow]
         col = 0
-        while col + 2 < width:
-            triplet = (norm[col], norm[col + 1], norm[col + 2])
-            if triplet in {
-                ("rs", "a", "p"),
-                ("rs", "as", "p"),
-                ("r", "a", "p"),
-                ("r", "as", "p"),
-                ("rupees", "annas", "pies"),
-            }:
-                found.append((col, "Rs_a_p"))
-                col += 3
-            elif triplet in {("£", "s", "d"), ("l", "s", "d"), ("pounds", "shillings", "pence")}:
-                found.append((col, "GBP_s_d"))
-                col += 3
-            elif triplet in {
-                ("pagodas", "fanams", "anas"),
-                ("pagodas", "fanams", "annas"),
-                ("pag", "fan", "anas"),
-                ("pag", "fan", "annas"),
-            }:
-                found.append((col, "Pag_Fan_An"))
-                col += 3
+        while col + 1 < width:
+            scheme = _match_compound_scheme(norm, col, width)
+            if scheme is not None:
+                found.append((col, scheme))
+                col += _COMPOUND_UNIT_SCHEMES[scheme][0]
             else:
                 col += 1
     return list(dict.fromkeys(found))
@@ -1060,68 +1146,72 @@ def _validate_compound_subcolumns(
     totals_cells: list[str],
     start_col: int,
     scheme: str,
-) -> list[ReviewItem]:
-    if scheme == "Pag_Fan_An":
-        mid_base = 10
-        minor_base = 16
-    elif scheme == "Rs_a_p":
-        mid_base = 16
-        minor_base = 12
-    else:
-        mid_base = 20
-        minor_base = 12
-    unit_total = mid_base * minor_base
+) -> tuple[list[ReviewItem], bool]:
+    span, bases, label = _COMPOUND_UNIT_SCHEMES[scheme]
+
+    if all(
+        not totals_cells[start_col + i].strip() or bool(_EMPTY_CELL_RE.match(totals_cells[start_col + i]))
+        for i in range(span)
+    ):
+        return [], True
 
     def _to_minor_units(cells: list[str]) -> float | None:
-        maj = parse_colonial_number(cells[start_col])
-        mid = parse_colonial_number(cells[start_col + 1])
-        mnr = parse_colonial_number(cells[start_col + 2])
-        if maj is None or mid is None or mnr is None:
+        vals = [parse_colonial_number(cells[start_col + i]) for i in range(span)]
+        if any(v is None for v in vals):
             return None
-        return float(maj) * unit_total + float(mid) * minor_base + float(mnr)
+        total = float(vals[0] or 0.0)
+        for v_i, base_i in zip(vals[1:], bases):
+            total = total * base_i + float(v_i or 0.0)
+        return total
 
     stated_minor = _to_minor_units(totals_cells)
     if stated_minor is None:
-        return []
+        return [], False
     row_minors: list[float] = []
+    row_labels: list[str] = []
     for _, cells in data_pairs:
         val = _to_minor_units(cells)
         if val is None:
-            return []
+            return [], False
         row_minors.append(val)
+        row_labels.append(next((c.strip() for c in cells if c.strip()), ""))
 
-    # Collapse subtotals in minor units
     judged = {start_col: list(row_minors)}
-    contributing = _collapse_subtotals(judged, len(row_minors))
+    contributing = _collapse_subtotals(judged, len(row_minors), row_labels=row_labels)
     actual_minor = sum(row_minors[i] for i in contributing)
     if abs(actual_minor - stated_minor) <= 1.0 + 1e-6:
-        return []
+        return [], True
 
     def _fmt_minor(total_m: float) -> str:
         sign = "-" if total_m < 0 else ""
         rem = abs(total_m)
-        maj = int(rem // unit_total)
-        rem -= maj * unit_total
-        mid = int(rem // minor_base)
-        mnr = rem - mid * minor_base
-        label = "Pag." if scheme == "Pag_Fan_An" else ("Rs." if scheme == "Rs_a_p" else "£")
-        return f"{sign}{label} {maj}-{mid}-{_fmt_num(mnr)}"
+        parts: list[str] = []
+        for base_i in reversed(bases):
+            unit_rem = rem % base_i
+            parts.append(_fmt_num(unit_rem))
+            rem = int((rem - unit_rem + 1e-9) // base_i)
+        parts.append(str(int(rem)))
+        parts.reverse()
+        return f"{sign}{label} {'-'.join(parts)}"
 
-    return [
-        ReviewItem(
-            page_number=int(totals_block["page_number"]),
-            severity="review",
-            category="table_total_mismatch",
-            message=(
-                f"Compound {scheme} columns {start_col + 1}..{start_col + 3} state a total of "
-                f"{_fmt_minor(stated_minor)}, but the {len(contributing)} contributing rows sum to "
-                f"{_fmt_minor(actual_minor)}."
-            ),
-            expected_action="Compare compound currency digits (Rs/a/p, £/s/d, or Pagodas/Fanams/Anas) against the source scan.",
-            validator="table_arithmetic",
-            block_id=str(totals_block["block_id"]),
-        )
-    ]
+    return (
+        [
+            ReviewItem(
+                page_number=int(totals_block["page_number"]),
+                severity="review",
+                category="table_total_mismatch",
+                message=(
+                    f"Compound {scheme} columns {start_col + 1}..{start_col + span} state a total of "
+                    f"{_fmt_minor(stated_minor)}, but the {len(contributing)} contributing rows sum to "
+                    f"{_fmt_minor(actual_minor)}."
+                ),
+                expected_action="Compare compound colonial unit digits against the source scan.",
+                validator="table_arithmetic",
+                block_id=str(totals_block["block_id"]),
+            )
+        ],
+        True,
+    )
 
 
 def _judge_columns(
@@ -1158,7 +1248,10 @@ def _judge_columns(
     if not judged:
         return [], float("inf")
 
-    contributing = _collapse_subtotals(judged, len(data_rows)) if collapse else list(range(len(data_rows)))
+    row_labels = [next((c.strip() for c in r if c.strip()), "") for r in data_rows]
+    contributing = (
+        _collapse_subtotals(judged, len(data_rows), row_labels=row_labels) if collapse else list(range(len(data_rows)))
+    )
     summary_label = next((c.strip() for c in totals_cells if c.strip()), "")
     is_mean_summary_row = bool(_MEAN_SUMMARY_LABEL_RE.match(summary_label))
     # Detect classic Base-100 economic index-number tables (e.g. Base Period = 100 across >=3 regions,
@@ -1244,11 +1337,26 @@ def _dedupe_column_items(items: list[ReviewItem]) -> list[ReviewItem]:
     return out
 
 
-def _collapse_subtotals(judged: dict[int, list[float]], row_count: int) -> list[int]:
+def _collapse_subtotals(
+    judged: dict[int, list[float]],
+    row_count: int,
+    *,
+    row_labels: list[str] | None = None,
+) -> list[int]:
     top: list[int] = []
     open_run: list[int] = []
     for idx in range(row_count):
-        closes = len(open_run) >= MIN_DATA_ROWS and all(
+        lbl = row_labels[idx] if (row_labels and idx < len(row_labels)) else ""
+        if _BROUGHT_FORWARD_LABEL_RE.search(lbl) and (top or open_run):
+            if not open_run and top and all(abs(vals[top[-1]] - vals[idx]) < 0.5 for vals in judged.values()):
+                continue
+            prior = [*top, *open_run]
+            if all(abs(sum(vals[m] for m in prior) - vals[idx]) < 0.5 for vals in judged.values()):
+                top = [idx]
+                open_run = []
+                continue
+        min_run = 1 if _CARRIED_OVER_LABEL_RE.search(lbl) else MIN_DATA_ROWS
+        closes = len(open_run) >= min_run and all(
             abs(sum(vals[m] for m in open_run) - vals[idx]) < 0.5 for vals in judged.values()
         )
         if closes:
@@ -1261,3 +1369,271 @@ def _collapse_subtotals(judged: dict[int, list[float]], row_count: int) -> list[
 
 def _fmt_num(val: float) -> str:
     return str(int(round(val))) if abs(val - round(val)) < 1e-6 else f"{val:.2f}"
+
+
+def detect_table_column_bounds_norm(image: Any, table_bbox: list[int], col_count: int) -> list[int]:
+    """Detect column X-boundaries (`0..1000` norm coords) inside `table_bbox` via vertical-rule ink projection.
+
+    Returns `col_count + 1` monotonic boundaries `[x0, x1, ..., x_col_count]`. Uses local-contrast
+    vertical ruling lines (plus interior whitespace valleys to split compound sub-columns) when >= 3
+    rules are found; otherwise falls back to proportional grid bounds.
+    """
+    from PIL import ImageFilter, ImageOps
+
+    tx0, ty0, tx1, ty1 = [max(0, min(1000, int(v))) for v in table_bbox]
+    k = max(2, int(col_count))
+    span_x = max(1, tx1 - tx0)
+
+    def _proportional_bounds() -> list[int]:
+        stub_frac = 0.18 if k >= 10 else 0.25
+        stub_w = max(40, min(span_x // 2, int(round(span_x * stub_frac))))
+        rem = max(k - 1, span_x - stub_w)
+        step = rem / float(k - 1)
+        out = [tx0, min(tx1 - (k - 1), tx0 + stub_w)]
+        for idx in range(1, k - 1):
+            out.append(min(tx1 - (k - 1 - idx), max(out[-1] + 1, int(round(out[1] + idx * step)))))
+        out.append(tx1)
+        return out
+
+    w_full, h_full = image.size
+    px0 = max(0, min(w_full - 1, int(w_full * tx0 / 1000.0)))
+    py0 = max(0, min(h_full - 1, int(h_full * ty0 / 1000.0)))
+    px1 = max(px0 + 4, min(w_full, int(w_full * tx1 / 1000.0)))
+    py1 = max(py0 + 8, min(h_full, int(h_full * ty1 / 1000.0)))
+    raw_crop = image.crop((px0, py0, px1, py1)).convert("L")
+    cw = min(raw_crop.width, max(600, k * 28))
+    ch = min(raw_crop.height, 260)
+    crop = ImageOps.autocontrast(raw_crop.resize((cw, ch)), cutoff=1)
+    bg = crop.filter(ImageFilter.MaxFilter(9))
+    cpx, bpx = crop.load(), bg.load()
+    min_rule_ink = max(6, int(ch * 0.42))
+
+    rule_scores: list[tuple[int, int]] = []
+    col_dark_counts: list[int] = [0] * cw
+    for x in range(cw):
+        xl, xr = max(0, x - 1), min(cw - 1, x + 1)
+        dark = sum(
+            1 for y in range(ch) if max(bpx[xl, y] - cpx[xl, y], bpx[x, y] - cpx[x, y], bpx[xr, y] - cpx[xr, y]) > 26
+        )
+        col_dark_counts[x] = dark
+        if dark >= min_rule_ink:
+            rule_scores.append((x, dark))
+
+    clusters: list[list[tuple[int, int]]] = []
+    max_gap = max(2, cw // 180)
+    for x, sc in rule_scores:
+        if clusters and x - clusters[-1][-1][0] <= max_gap:
+            clusters[-1].append((x, sc))
+        else:
+            clusters.append([(x, sc)])
+
+    min_margin = max(6, int(span_x / (k * 3.0)))
+    cand: list[tuple[int, int]] = []
+    for cl in clusters:
+        cx = tx0 + int(round((sum(x for x, _ in cl) / len(cl)) * span_x / max(1, cw)))
+        st = max(sc for _, sc in cl)
+        if (tx0 + min_margin) <= cx <= (tx1 - min_margin):
+            cand.append((cx, st))
+
+    merged: list[tuple[int, int]] = []
+    min_col_sep = max(6, int(span_x / (k * 2.5)))
+    for cx, st in cand:
+        if merged and cx - merged[-1][0] < min_col_sep:
+            if st > merged[-1][1]:
+                merged[-1] = (cx, st)
+        else:
+            merged.append((cx, st))
+
+    if len(merged) == k - 1:
+        return [tx0, *[c for c, _ in merged], tx1]
+
+    if len(merged) > k - 1 and len(merged) <= k + 10:
+        top = sorted(sorted(merged, key=lambda t: t[1], reverse=True)[: k - 1], key=lambda t: t[0])
+        return [tx0, *[c for c, _ in top], tx1]
+
+    # When major columns are ruled (e.g. compound Pag/Fan/An or Candies/Mds/Srs groups on pp. 11/13/17)
+    # and minor sub-columns lack vertical rules, subdivide widest data intervals at interior whitespace valleys.
+    if len(merged) >= 3 and len(merged) < k - 1 and (tx1 - tx0) >= k * 2:
+        bounds = [tx0, *[c for c, _ in merged], tx1]
+        while len(bounds) < k + 1:
+            # Prefer non-stub intervals (idx >= 1) while any can be split cleanly into width >= 2
+            cands = [
+                (bounds[i + 1] - bounds[i], i) for i in range(1, len(bounds) - 1) if bounds[i + 1] - bounds[i] >= 2
+            ]
+            if not cands:
+                cands = [
+                    (bounds[i + 1] - bounds[i], i) for i in range(len(bounds) - 1) if bounds[i + 1] - bounds[i] >= 2
+                ]
+            if not cands:
+                break
+            _, idx_w = max(cands)
+            a, b = bounds[idx_w], bounds[idx_w + 1]
+            # Look for weakest vertical ink valley in middle 25%..75% of this interval
+            px_lo = max(0, min(cw - 1, int((a - tx0 + (b - a) * 0.25) * cw / span_x)))
+            px_hi = max(px_lo + 1, min(cw, int((a - tx0 + (b - a) * 0.75) * cw / span_x)))
+            best_px = min(range(px_lo, px_hi), key=lambda xx: col_dark_counts[xx])
+            split_x = max(a + 1, min(b - 1, tx0 + int(round(best_px * span_x / max(1, cw)))))
+            bounds.insert(idx_w + 1, split_x)
+        if len(bounds) == k + 1:
+            return bounds
+
+    return _proportional_bounds()
+
+
+def _render_upright_page_image(src_path: Path, page_number: int, dpi: int, transpose_orientation: str) -> Any:
+    import pymupdf as fitz
+    from PIL import Image
+
+    if src_path.suffix.lower() == ".pdf":
+        with fitz.open(src_path) as doc:
+            page = doc[page_number - 1]
+            zoom = dpi / 72.0
+            max_pts = max(float(page.rect.width), float(page.rect.height), 1.0)
+            if max_pts * zoom > 6500:
+                zoom = 6500.0 / max_pts
+            pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+            img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    else:
+        with Image.open(src_path) as raw:
+            img = raw.convert("RGB")
+    if transpose_orientation in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}:
+        op = {
+            "rotated_cw_90": Image.Transpose.ROTATE_90,
+            "rotated_ccw_90": Image.Transpose.ROTATE_270,
+            "upside_down": Image.Transpose.ROTATE_180,
+        }[transpose_orientation]
+        img = img.transpose(op)
+    return img
+
+
+def draw_column_anchor_badges(
+    page_png: str | Path,
+    table_bbox: list[int],
+    col_bounds_norm: list[int],
+    out_png: str | Path,
+) -> Path:
+    """Overlay `C01..Cnn` Set-of-Mark column badges across `table_bbox` onto `out_png` for wide ruled tables."""
+    from PIL import Image, ImageDraw
+
+    out_path = Path(out_png)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(page_png) as raw:
+        canvas = raw.convert("RGB")
+    w, h = canvas.size
+    draw = ImageDraw.Draw(canvas)
+    y_norm = max(0, min(980, int(table_bbox[1]) - 18))
+    by0 = int(h * y_norm / 1000.0)
+    by1 = min(h, by0 + 24)
+    for idx in range(len(col_bounds_norm) - 1):
+        cx = int(w * ((col_bounds_norm[idx] + col_bounds_norm[idx + 1]) / 2.0) / 1000.0)
+        bx0 = max(0, cx - 18)
+        bx1 = min(w, cx + 18)
+        draw.rectangle((bx0, by0, bx1, by1), fill=(26, 24, 22))
+        draw.text((bx0 + 5, by0 + 6), f"C{idx + 1:02d}", fill=(255, 255, 255))
+    canvas.save(out_path, format="PNG")
+    return out_path
+
+
+def render_stitched_column_strip_crop(
+    pdf_or_png_path: str | Path,
+    *,
+    page_number: int,
+    table_bbox: list[int],
+    col_bounds_norm: list[int] | None = None,
+    col_count: int = 2,
+    target_col: int,
+    header_and_data_y_norm: tuple[int, int],
+    out_png: str | Path,
+    dpi: int = 450,
+    transpose_orientation: str = "upright",
+    stub_cols: int = 1,
+    mask_y_spans_norm: list[tuple[int, int]] | None = None,
+) -> dict[str, Any]:
+    """Render a 450-DPI `[Row Stub | Col k-1..k+1]` vertical strip with `C01..Cnn` Set-of-Mark badges,
+    excluding the `Total` row (`y <= header_and_data_y_norm[1]`) and masking any intermediate totals per Law `D22`.
+    """
+    from PIL import Image, ImageDraw
+
+    src = Path(pdf_or_png_path)
+    out_path = Path(out_png)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img = _render_upright_page_image(src, page_number, dpi, transpose_orientation)
+    w, h = img.size
+
+    k = (len(col_bounds_norm) - 1) if col_bounds_norm and len(col_bounds_norm) >= 3 else max(2, col_count)
+    bounds = (
+        col_bounds_norm
+        if (col_bounds_norm and len(col_bounds_norm) == k + 1)
+        else detect_table_column_bounds_norm(img, table_bbox, k)
+    )
+
+    stub_c = max(1, min(2, int(stub_cols))) if k >= 3 else 1
+    if stub_c == 1 and k >= 4 and (bounds[1] - bounds[0]) < 65:
+        stub_c = 2
+
+    y_top_n = max(0, int(header_and_data_y_norm[0]))
+    y_bot_n = max(y_top_n + 4, min(1000, int(header_and_data_y_norm[1])))
+    py0 = max(0, min(h - 4, int(h * y_top_n / 1000.0)))
+    py1 = max(py0 + 4, min(h, int(h * y_bot_n / 1000.0)))
+
+    if mask_y_spans_norm:
+        img = img.copy()
+        m_draw = ImageDraw.Draw(img)
+        mx0 = max(0, int(w * (table_bbox[0] - 8) / 1000.0))
+        mx1 = min(w, int(w * (table_bbox[2] + 8) / 1000.0))
+        for my0_n, my1_n in mask_y_spans_norm:
+            mpy0 = max(py0, int(h * int(my0_n) / 1000.0))
+            mpy1 = min(py1, int(h * int(my1_n) / 1000.0))
+            if mpy1 > mpy0 and mx1 > mx0:
+                m_draw.rectangle((mx0, mpy0, mx1, mpy1), fill=(242, 236, 226))
+
+    c_lo = stub_c if target_col <= stub_c else max(stub_c, target_col - 1)
+    if c_lo >= k:
+        c_lo = max(1, k - 1)
+    c_hi = min(k - 1, max(c_lo, target_col + 1))
+
+    sx0 = max(0, int(w * max(0, bounds[0] - 4) / 1000.0))
+    sx1 = min(w, max(sx0 + 8, int(w * min(1000, bounds[stub_c] + 4) / 1000.0)))
+    wx0 = max(0, int(w * max(0, bounds[c_lo] - 4) / 1000.0))
+    wx1 = min(w, max(wx0 + 8, int(w * min(1000, bounds[c_hi + 1] + 4) / 1000.0)))
+
+    stub_crop = img.crop((sx0, py0, sx1, py1))
+    win_crop = img.crop((wx0, py0, wx1, py1))
+
+    banner_h = 34
+    sep_w = 6
+    total_w = stub_crop.width + sep_w + win_crop.width
+    total_h = banner_h + max(stub_crop.height, win_crop.height)
+    canvas = Image.new("RGB", (total_w, total_h), (255, 255, 255))
+    canvas.paste(stub_crop, (0, banner_h))
+    canvas.paste(win_crop, (stub_crop.width + sep_w, banner_h))
+
+    draw = ImageDraw.Draw(canvas)
+    draw.rectangle((0, 0, total_w, banner_h), fill=(242, 236, 226))
+    draw.rectangle((stub_crop.width, 0, stub_crop.width + sep_w, total_h), fill=(110, 36, 43))
+
+    def _draw_badge(cx: int, label: str, active: bool = False) -> None:
+        fill = (110, 36, 43) if active else (26, 24, 22)
+        bx0 = max(2, min(total_w - 38, cx - 18))
+        draw.rectangle((bx0, 5, bx0 + 36, banner_h - 5), fill=fill)
+        draw.text((bx0 + 6, 11), label, fill=(255, 255, 255))
+
+    for sc_i in range(stub_c):
+        cx_orig = int(w * ((bounds[sc_i] + bounds[sc_i + 1]) / 2.0) / 1000.0)
+        cx_stub = max(18, min(stub_crop.width - 18, cx_orig - sx0))
+        _draw_badge(cx_stub, f"C{sc_i + 1:02d}", active=(target_col == sc_i))
+    for col_i in range(c_lo, c_hi + 1):
+        cx_orig = int(w * ((bounds[col_i] + bounds[col_i + 1]) / 2.0) / 1000.0)
+        cx_stitched = stub_crop.width + sep_w + max(0, min(win_crop.width - 1, cx_orig - wx0))
+        _draw_badge(cx_stitched, f"C{col_i + 1:02d}", active=(col_i == target_col))
+
+    canvas.save(out_path, format="PNG")
+    return {
+        "strip_png": str(out_path),
+        "stub_col": stub_c,
+        "stub_cols": [c + 1 for c in range(stub_c)],
+        "window_cols": [c + 1 for c in range(c_lo, c_hi + 1)],
+        "col_bounds_norm": bounds,
+        "total_row_excluded": True,
+        "masked_y_spans_norm": list(mask_y_spans_norm or []),
+    }

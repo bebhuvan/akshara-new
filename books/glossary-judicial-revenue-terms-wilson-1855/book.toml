@@ -1,0 +1,23 @@
+[book]
+book_id = "glossary-judicial-revenue-terms-wilson-1855"
+title = "A Glossary of Judicial and Revenue Terms"
+subtitle = "And of Useful Words Occurring in Official Documents Relating to the Administration of the Government of British India"
+authors = ["H. H. Wilson"]
+publication_year = 1855
+imprint = "London: W. H. Allen and Co. (Booksellers to the Honourable East-India Company)"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin", "Arabic", "Devanagari", "Bengali", "Oriya", "Telugu", "Tamil", "Kannada", "Malayalam", "Gurmukhi", "Gujarati", "Modi"]
+
+[source]
+archive_id = "cu31924023050762"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1600-1855"
+regions = ["All-India"]
+subjects = ["revenue_terminology", "land_tenures", "weights_and_measures", "customs_and_taxes", "multilingual_lexicon"]
+
+[extraction]
+reader_profile = "transliteration"

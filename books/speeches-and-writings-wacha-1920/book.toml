@@ -1,0 +1,23 @@
+[book]
+book_id = "speeches-and-writings-wacha-1920"
+title = "Speeches and Writings of Sir Dinshaw Edulji Wacha"
+subtitle = ""
+authors = ["Dinshaw Edulji Wacha"]
+publication_year = 1920
+imprint = "Madras: G. A. Natesan & Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "speecheswritings00wachuoft"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1885-1920"
+regions = ["All-India", "Bombay"]
+subjects = ["indian_finance", "currency_and_mint", "railway_finance", "military_expenditure", "industrial_evolution"]
+
+[extraction]
+reader_profile = "english_prose"

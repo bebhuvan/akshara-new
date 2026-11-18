@@ -1,0 +1,25 @@
+[book]
+book_id = "englands-debt-to-india-lajpat-rai-1917"
+title = "England's Debt to India"
+subtitle = "A Historical Narrative of Britain's Fiscal Policy in India"
+authors = ["Lala Lajpat Rai"]
+publication_year = 1917
+imprint = "New York: B. W. Huebsch"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "englandsdebttoin00lajpuoft"
+backup_archive_ids = ["englandsdebttoin00lajp"]
+source_pdf = "sources/englands-debt-to-india-lajpat-rai-1917.originals.pdf"
+source_pdf_sha256 = "a7b3b8360bafec5315414f92f644e1b25efd21325f7c0f2a9ecfbf173a27992d"
+
+[taxonomy]
+period_covered = "1757-1917"
+regions = ["All-India", "Bengal", "Madras", "Bombay", "Punjab", "United Provinces", "Central Provinces"]
+subjects = ["drain_of_wealth", "fiscal_policy", "public_debt", "cotton_industry", "shipping", "land_revenue", "famines", "railways_vs_irrigation", "military_expenditure"]
+
+[extraction]
+reader_profile = "english_prose"

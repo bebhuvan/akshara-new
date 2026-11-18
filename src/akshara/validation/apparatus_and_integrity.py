@@ -53,7 +53,9 @@ def is_unnumbered_bibliographic_note(plain_text: str, prev_block_type: str | Non
     return False
 
 
-_CLEAN_ALPHA_WORD_RE = re.compile(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0600-\u06FF\u0900-\u0DFF]{3,}")
+_CLEAN_ALPHA_WORD_RE = re.compile(
+    r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0600-\u06FF\u0900-\u0DFF\U00011600-\U0001165F]{3,}"
+)
 
 
 def _count_clean_alpha_chars(text: str) -> int:
@@ -119,7 +121,29 @@ def validate_apparatus_and_integrity(
                 for b in p_blks
             )
             is_pure_plate_or_map = has_illus and not has_prose_or_table
-            if witness_alpha >= 250 and "illegible_region" not in warnings and not is_pure_plate_or_map:
+            is_pure_scanner_boilerplate = (
+                bool(p_blks)
+                and not has_prose_or_table
+                and all(b.get("type") in {"scanner_residue", "noise"} for b in p_blks)
+                and any(
+                    m in " ".join(str(b.get("plain_text") or "") for b in p_blks).lower()
+                    for m in (
+                        "digital copy of a book",
+                        "google book search",
+                        "books.google.com",
+                        "usage guidelines",
+                        "digitized by",
+                        "internet archive",
+                        "library",
+                    )
+                )
+            )
+            if (
+                witness_alpha >= 250
+                and "illegible_region" not in warnings
+                and not is_pure_plate_or_map
+                and not is_pure_scanner_boilerplate
+            ):
                 ext_parts: list[str] = []
                 for b in p_blks:
                     if b.get("type") in {"scanner_residue", "noise"}:
@@ -249,13 +273,13 @@ def validate_apparatus_and_integrity(
                         labelled_footnotes.append(blk)
                         prev_was_footnote = True
                     else:
-                        if prev_was_footnote:
-                            # Same-page multi-paragraph footnote continuation
-                            prev_was_footnote = True
-                        elif is_unnumbered_bibliographic_note(plain, prev_non_trivial_type):
+                        if is_unnumbered_bibliographic_note(plain, prev_non_trivial_type):
                             if up == unit_pages[0]:
                                 verso_has_biblio_note = True
                             biblio_candidates.append(blk)
+                            prev_was_footnote = True
+                        elif prev_was_footnote:
+                            # Same-page multi-paragraph footnote continuation
                             prev_was_footnote = True
                         else:
                             orphan_footnotes.append(blk)
@@ -266,10 +290,39 @@ def validate_apparatus_and_integrity(
                         prev_was_footnote = False
 
         note_labels = [
-            m
+            m.strip("().")
             for n in labelled_footnotes
             for m in (split_note_label_markers(str(n.get("note_label"))) or (str(n.get("note_label")),))
+            if m.strip("().")
         ]
+        # Recognize inline baseline `(<i>a</i>)` / `<i>(a)</i>` in any carrier and plain `(a)` in tables/captions
+        alpha_note_set = {lbl.lower() for lbl in note_labels if len(lbl) == 1 and lbl.isalpha()}
+        if alpha_note_set:
+            alpha_callout_re = re.compile(
+                r"(?:\(\s*<i>\s*([a-z])\s*</i>\s*\)|<i>\s*\(\s*([a-z])\s*\)\s*</i>|\(\s*([a-z])\s*\))"
+            )
+            for up in unit_pages:
+                for blk in by_page.get(up, []):
+                    btype = blk.get("type")
+                    if btype not in FOOTNOTE_CALLOUT_CARRIERS:
+                        continue
+                    tt = str(blk.get("tagged_text") or "")
+                    if "(" not in tt:
+                        continue
+                    for cm in alpha_callout_re.finditer(tt):
+                        letter = (cm.group(1) or cm.group(2) or cm.group(3) or "").strip()
+                        if letter.lower() not in alpha_note_set:
+                            continue
+                        is_italic = bool(cm.group(1) or cm.group(2))
+                        if not is_italic and btype not in {"table_row", "table_caption", "caption"}:
+                            continue
+                        if not is_italic and letter in prose_callouts + table_callouts:
+                            continue
+                        callout_carrier_by_marker.setdefault(letter, str(blk["block_id"]))
+                        if btype == "table_row":
+                            table_callouts.append(letter)
+                        else:
+                            prose_callouts.append(letter)
         # A single raised letter is a callout only where the page labels notes with letters; otherwise it is an
         # abbreviation or ordinal printed raised (`Vāᵒ` for Vāsishṭhīputra, `2ᵈ`).
         if not any(lbl.isalpha() for lbl in note_labels):
@@ -415,7 +468,7 @@ def evaluate_edition_readiness(
             stale_proof_pages += 1
             continue
         if rec.get("signoff_method") == "machine_reread":
-            if not is_reread_record(rec, run_id=run_id):
+            if not is_reread_record(rec, run_id=run_id) or not _human_text_is_current(pnum, rec):
                 stale_proof_pages += 1
                 continue
             machine_reread_pages += 1

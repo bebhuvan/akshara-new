@@ -1,0 +1,305 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "poverty-and-un-british-rule",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-17T12:05:00+00:00",
+  "method": "direct_png_and_crop_inspection",
+  "checks": [
+    {
+      "page_number": 27,
+      "block_id": "p0027-b0021",
+      "token": "Total | 1,893,699 | — | — | — | 5,45,27,793",
+      "verdict": "printed_as_read",
+      "note": "Full-page total 5,45,27,793 verified exact on crop pov_tbl_p027.png (blind strip clipped final 3)."
+    },
+    {
+      "page_number": 32,
+      "block_id": "p0032-b0020",
+      "token": "Total | 24,177,161 | 43,45,35,991",
+      "verdict": "printed_as_read",
+      "note": "Grand total 24,177,161 acres and Rs. 43,45,35,991 verified exact on crop pov_tbl_p032.png."
+    },
+    {
+      "page_number": 40,
+      "block_id": "p0040-b0020",
+      "token": "Total | 2,715,715 | 5,98,35,748",
+      "verdict": "printed_as_read",
+      "note": "Northern (1,018,870 / 3,21,50,323) and Southern (2,715,715 / 5,98,35,748) stacked Bajri division totals verified exact on pov_tbl_p040.png."
+    },
+    {
+      "page_number": 40,
+      "block_id": "p0040-b0038",
+      "token": "Total | 4,906,070 | 7,37,54,269",
+      "verdict": "printed_as_read",
+      "note": "Northern (808,262 / 1,97,88,655) and Southern (4,906,070 / 7,37,54,269) stacked Jowari division totals verified exact on pov_tbl_p040.png."
+    },
+    {
+      "page_number": 41,
+      "block_id": "p0041-b0020",
+      "token": "Total. | 504,013 | 539,253,600 | 2,21,24,406",
+      "verdict": "printed_as_read",
+      "note": "Northern (672,273 / 605,045,700 / 3,60,16,783) and Southern (504,013 / 539,253,600 / 2,21,24,406) stacked Rice totals verified exact on pov_tbl_p041.png."
+    },
+    {
+      "page_number": 47,
+      "block_id": "p0047-b0012",
+      "token": "Per Month | Rs. 5 | 2 | 10",
+      "verdict": "printed_as_read",
+      "note": "Base-16/12 Rs-Annas-Pies monthly total Rs. 5-2-10 verified exact on crop pov_tbl_p047.png."
+    },
+    {
+      "page_number": 48,
+      "block_id": "p0048-b0011",
+      "token": "Rs. | 8 | 2",
+      "verdict": "printed_as_read",
+      "note": "Base-16 Rs-Annas male clothing total Rs. 8-2 verified exact on crop pov_tbl_p048.png."
+    },
+    {
+      "page_number": 48,
+      "block_id": "p0048-b0019",
+      "token": "Rs. | 7 | 10",
+      "verdict": "printed_as_read",
+      "note": "Base-16 Rs-Annas female clothing total Rs. 7-10 verified exact on crop pov_tbl_p048.png."
+    },
+    {
+      "page_number": 49,
+      "block_id": "p0049-b0027",
+      "token": "Grand Total. | Rs. | 8 | 6 per month.",
+      "verdict": "printed_as_read",
+      "note": "Combined base-16 Rs-Annas monthly total Rs. 6-11 + Rs. 1-11 = Rs. 8-6 verified exact on crop pov_tbl_p049.png."
+    },
+    {
+      "page_number": 85,
+      "block_id": "p0085-b0020",
+      "token": "Average. | 3 | 11 | 0 | Average. | 3 | 16 | 7 | Average. | 3 | 12 | 0",
+      "verdict": "printed_as_read",
+      "note": "All 3 Coffee £-s-d averages (£3-11-0, £3-16-7, £3-12-0) verified exact on crop pov_tbl_p085.png."
+    },
+    {
+      "page_number": 88,
+      "block_id": "p0088-b0012",
+      "token": "Average | 2 | 19 | 3 | Average | 2 | 19 | 6 | Average | 3 | 2 | 8",
+      "verdict": "printed_as_read",
+      "note": "All 3 Linseed £-s-d averages (£2-19-3, £2-19-6, £3-2-8) verified exact on crop pov_tbl_p088.png."
+    },
+    {
+      "page_number": 148,
+      "block_id": "p0148-b0012",
+      "token": "£667,085,481 | £756,111,238",
+      "verdict": "printed_as_read",
+      "note": "All rows and printed totals £667,085,481 and £756,111,238 verified exact on crop pov_tbl_p148.png (original 1901 £7,000 arithmetic discrepancy)."
+    },
+    {
+      "page_number": 150,
+      "block_id": "p0150-b0019",
+      "token": "387,617,694 | Excess of Exports.",
+      "verdict": "printed_as_read",
+      "note": "US Statesman's book subtraction summary verified exact on crop pov_tbl_p150.png."
+    },
+    {
+      "page_number": 151,
+      "block_id": "p0151-b0013",
+      "token": "Excess of Imports | 278,552,110",
+      "verdict": "printed_as_read",
+      "note": "US official subtraction summary (2,745,141,403 - 2,466,589,293 = 278,552,110) verified exact on crop pov_tbl_p151.png."
+    },
+    {
+      "page_number": 157,
+      "block_id": "p0157-b0016",
+      "token": "Transfer to England... | 372,200,263",
+      "verdict": "printed_as_read",
+      "note": "Running subtraction account (423,334,250 - 51,133,987 = 372,200,263) verified exact on crop pov_tbl_p157.png."
+    },
+    {
+      "page_number": 169,
+      "block_id": "p0169-b0038",
+      "token": "Total | 708,699 | Average 796 | 564,054,551 | Average 20·42 | 2,76,17,270",
+      "verdict": "printed_as_read",
+      "note": "Rice total row verified exact against crop pov_tbl_p169.png and exact column sums."
+    },
+    {
+      "page_number": 170,
+      "block_id": "p0170-b0038",
+      "token": "Total | 6,609,497 | Average 840.4 | 5,555,014,081 | Average 53.48 | 10,38,75,022",
+      "verdict": "printed_as_read",
+      "note": "Wheat total row verified exact against crop pov_tbl_p170.png and exact column sums."
+    },
+    {
+      "page_number": 171,
+      "block_id": "p0171-b0039",
+      "token": "Total | 1,084,339 | 1,626,400,260 | 2,37,76,801",
+      "verdict": "printed_as_read",
+      "note": "Makai subtotal breakdown (p0171-b0038) and Total row (p0171-b0039) verified exact on crop pov_tbl_p171.png."
+    },
+    {
+      "page_number": 172,
+      "block_id": "p0172-b0038",
+      "token": "Total | 1,874,217 | 942,700,207 | Average 82.76 | 1,13,90,053",
+      "verdict": "printed_as_read",
+      "note": "Jow (Barley) full-page Total 942,700,207 and 1,13,90,053 verified exact on crop pov_tbl_p172.png and exact column sums (blind strip misread 0 as 6/9)."
+    },
+    {
+      "page_number": 174,
+      "block_id": "p0174-b0038",
+      "token": "Total | 6,534,963 | Average 510·5 | 3,335,968,007 | Average 69·78 | 4,76,46,800",
+      "verdict": "printed_as_read",
+      "note": "Inferior Grain full-page Total 6,534,963 / 510·5 / 3,335,968,007 / 4,76,46,800 verified exact on crop pov_tbl_p174.png (blind strip misread 6/0 as 8)."
+    },
+    {
+      "page_number": 176,
+      "block_id": "p0176-b0031",
+      "token": "Total | 12,348 | Average 12·51 | 135,710...",
+      "verdict": "printed_as_read",
+      "note": "Poppy total row verified exact on crop pov_tbl_p176.png."
+    },
+    {
+      "page_number": 177,
+      "block_id": "p0177-b0038",
+      "token": "Total | 71,867 | Average 846 | 60,804,785 | Average 12·58 | 48,32,541",
+      "verdict": "printed_as_read",
+      "note": "Tobacco total row verified exact on crop pov_tbl_p177.png and exact column sums."
+    },
+    {
+      "page_number": 181,
+      "block_id": "p0181-b0030",
+      "token": "Total | 51,260 | Average. 366 | 18,770,866",
+      "verdict": "printed_as_read",
+      "note": "Hemp total row verified exact on crop pov_tbl_p181.png and exact column sums."
+    },
+    {
+      "page_number": 183,
+      "block_id": "p0183-b0038",
+      "token": "Total | 256,800 | Average 4,753 | 1,220,573,777 | Average 30·98 | 3,77,02,970 for 1,167.948.561 lbs.",
+      "verdict": "printed_as_read",
+      "note": "Vegetables total row verified exact on crop pov_tbl_p183.png and exact column sums."
+    },
+    {
+      "page_number": 184,
+      "block_id": "p0184-b0042",
+      "token": "Total | 391,630 | Average 646 | 253,012,132 | Average 6·34 | 3,97,74,378...",
+      "verdict": "printed_as_read",
+      "note": "Sugar total row verified exact on crop pov_tbl_p184.png."
+    },
+    {
+      "page_number": 186,
+      "block_id": "p0186-b0026",
+      "token": "Total | 21,616,420 | 27,72,56,263",
+      "verdict": "printed_as_read",
+      "note": "Sideways Punjab summary totals 21,616,420 acres and Rs. 27,72,56,263 verified exact on crop pov_tbl_p186.png."
+    },
+    {
+      "page_number": 189,
+      "block_id": "p0189-b0025",
+      "token": "Balance remaining for human use | 9,892,853,725",
+      "verdict": "printed_as_read",
+      "note": "Grain balance (12,938,302,999 - 3,045,449,274 = 9,892,853,725) verified exact on crop pov_tbl_p189.png."
+    },
+    {
+      "page_number": 191,
+      "block_id": "p0191-b0014",
+      "token": "Total . | 37 | 2",
+      "verdict": "printed_as_read",
+      "note": "Base-16 Rs-Annas total Rs. 37-2 verified exact on crop pov_tbl_p191.png."
+    },
+    {
+      "page_number": 192,
+      "block_id": "p0192-b0016",
+      "token": "Total | 10 | 4 | 6 | 11",
+      "verdict": "printed_as_read",
+      "note": "Base-16 Rs-Annas totals Rs. 10-4 (Man) and Rs. 6-11 (Woman) verified exact on crop pov_tbl_p192.png."
+    },
+    {
+      "page_number": 192,
+      "block_id": "p0192-b0025",
+      "token": "19 | 15",
+      "verdict": "printed_as_read",
+      "note": "Base-16 Rs-Annas Family Expenses total 19-15 verified exact on crop pov_tbl_p192.png."
+    },
+    {
+      "page_number": 192,
+      "block_id": "p0192-b0033",
+      "token": "95 | 22 | 15 | 19 | 15 | 137-14—say, Rs. 136",
+      "verdict": "printed_as_read",
+      "note": "Grand family summary row carrying 19-15 from above table verified exact on crop pov_tbl_p192.png."
+    },
+    {
+      "page_number": 210,
+      "block_id": "p0210-b0016",
+      "token": "Total | 7,351,286 | 7,159,931 | ═ | 191,355",
+      "verdict": "printed_as_read",
+      "note": "Cross-column net decrease equation (7,351,286 - 7,159,931 = 191,355) verified exact on crop pov_tbl_p210.png."
+    },
+    {
+      "page_number": 218,
+      "block_id": "p0218-b0015",
+      "token": "Abstraction from the very produce... | £142,875,950",
+      "verdict": "printed_as_read",
+      "note": "Two-section subtraction statement (485,186,749 - 342,312,799 = 142,875,950) verified exact on crop pov_tbl_p218.png."
+    },
+    {
+      "page_number": 273,
+      "block_id": "p0273-b0017",
+      "token": "The true trade exports... | £27,800,000",
+      "verdict": "printed_as_read",
+      "note": "Deduction statement (83,200,000 - 55,400,000 = 27,800,000) verified exact on crop pov_tbl_p273.png."
+    },
+    {
+      "page_number": 394,
+      "block_id": "p0394-b0020",
+      "token": "1,83,82,801",
+      "verdict": "printed_as_read",
+      "note": "Mysore Liabilities total 1,83,82,801 verified exact on crop pov_tbl_p394.png."
+    },
+    {
+      "page_number": 394,
+      "block_id": "p0394-b0021",
+      "token": "Net Assets | Rs. 1,76,38,505",
+      "verdict": "printed_as_read",
+      "note": "Mysore Net Assets (3,60,21,306 - 1,83,82,801 = 1,76,38,505) verified exact on crop pov_tbl_p394.png."
+    },
+    {
+      "page_number": 488,
+      "block_id": "p0488-b0022",
+      "token": "Total number of witnesses examined | — | — | 42",
+      "verdict": "printed_as_read",
+      "note": "Per-province summary section (42 witnesses in Central Provinces = 24+10+8) verified exact on crop pov_tbl_p488.png."
+    },
+    {
+      "page_number": 502,
+      "block_id": "p0502-b0014",
+      "token": "Totals | 312 | 73",
+      "verdict": "printed_as_read",
+      "note": "Europeans (49/90) and Indians (312/73) stacked summary totals verified exact on crop pov_tbl_p502.png."
+    },
+    {
+      "page_number": 642,
+      "block_id": "p0642-b0020",
+      "token": "Net assets | Rs.1,76,38,505",
+      "verdict": "printed_as_read",
+      "note": "Mysore Net Assets (3,60,21,306 - 1,83,82,801 = 1,76,38,505) verified exact on crop pov_tbl_p642.png."
+    },
+    {
+      "page_number": 687,
+      "block_id": "p0687-b0012",
+      "token": "Gurdaspur",
+      "verdict": "printed_as_read",
+      "note": "Index literally prints 'Gurdaspur' without acute accent on crop pov_drift_p0687-b0012.png."
+    },
+    {
+      "page_number": 687,
+      "block_id": "p0687-b0028",
+      "token": "Hazara",
+      "verdict": "printed_as_read",
+      "note": "Index literally prints 'Hazara' without acute accent on crop pov_drift_p0687-b0028.png."
+    },
+    {
+      "page_number": 545,
+      "block_id": "p0545-b0014",
+      "token": "Total Rupees | 714,580,480",
+      "verdict": "printed_as_read",
+      "note": "Grand Total Rupees 714,580,480 sums the multi-page North-West Frontier war expenditure statement across pp. 542-545 (items I-XXIII), verified exact on pov_fn_p545.png."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "version": "correction-v2",
+  "book_id": "guide-to-india-office-records-1919",
+  "run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+  "corrections": [
+    {
+      "correction_id": "scan-check-2026-11-17-p0063-b0003",
+      "page_number": 63,
+      "block_id_hint": "p0063-b0003",
+      "anchor_text": "On 30 Oct. 1776, Warren Hastings laid before his colleagues a plan by which much of the routine military business, hitherto dealt with in the Public Department,",
+      "op": "set_text",
+      "replacement_tagged_text": "On 30 Oct. 1776, Warren Hastings laid before his colleagues a plan by which much of the routine military business, hitherto dealt with in the Public Department, was henceforth to be transacted in a new Military Department. Its duties included the recording of any orders passed in other departments affecting the army, and the publication of General Orders. Apparently the new department was considered, for correspondence purposes, as a branch of the Public, and the letters to England on general military subjects still went through the latter department. This plan was carried into effect on 22 Jan. 1777, when the Board for the first time assembled \"in the Military Department.\" Towards the end of the same year, however, it became the practice to dispose of the business \"in circulation,\" instead of holding meetings; and this continued until the department was absorbed in the new Secret and Military Department formed in 1786.",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked high-res crop of page_0063.png: tiny square ink speck after 'purposes,' is paper/ink fleck, not a superscript footnote asterisk (no footnote exists on p.63 or p.64).",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    }
+  ]
+}

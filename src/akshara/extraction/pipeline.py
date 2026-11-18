@@ -42,11 +42,13 @@ from akshara.providers import (
     build_provider,
 )
 from akshara.providers.gemini import gemini_supports_explicit_cache
+from akshara.source.archive_originals import fetch_backup_witness_leaf_png
 from akshara.source.pdf_ingest import (
     compute_pdf_sha256,
     crop_normalized_bbox,
     inspect_and_render_page,
     inspect_page_optical_dpi,
+    measure_ink_density,
     pdf_page_count,
 )
 from akshara.source.sideways_table import detect_sideways_orientation, orient_sideways_page
@@ -94,6 +96,7 @@ def run_extraction_pipeline(
     primary_provider_override: Any = None,
     rescue_provider_override: Any = None,
     complex_rescue_override: Any = None,
+    backup_fetch_override: Callable[[str, int, Path], dict[str, Any]] | None = None,
     paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
     """Execute end-to-end extraction for `pages` (or full PDF) into `run_dir`."""
@@ -139,6 +142,7 @@ def run_extraction_pipeline(
             primary_provider_override=primary_provider_override,
             rescue_provider_override=rescue_provider_override,
             complex_rescue_override=complex_rescue_override,
+            backup_fetch_override=backup_fetch_override,
             ledger_out=ledger_holder,
         )
     finally:
@@ -187,6 +191,7 @@ def _run_extraction_pipeline_locked(
     primary_provider_override: Any,
     rescue_provider_override: Any,
     complex_rescue_override: Any,
+    backup_fetch_override: Callable[[str, int, Path], dict[str, Any]] | None = None,
     ledger_out: list[CostLedger],
 ) -> dict[str, Any]:
 
@@ -328,6 +333,15 @@ def _run_extraction_pipeline_locked(
                     source_page_sha256=pf.source_page_sha256,
                     provenance=saved.get("provenance"),
                 )
+                _fix_upside_down_prerotated_page(
+                    pnum,
+                    p_rec,
+                    p_blocks,
+                    rotated_pages,
+                    renders_dir,
+                    raw_dir=raw_dir,
+                    wire_json_path=cached_adjud,
+                )
                 page_records[pnum] = p_rec
                 blocks_by_page[pnum] = p_blocks
             elif cached_raw.is_file():
@@ -339,6 +353,7 @@ def _run_extraction_pipeline_locked(
                     source_page_sha256=pf.source_page_sha256,
                     provenance=saved.get("provenance"),
                 )
+                _fix_upside_down_prerotated_page(pnum, p_rec, p_blocks, rotated_pages, renders_dir, raw_dir=raw_dir)
                 page_records[pnum] = p_rec
                 blocks_by_page[pnum] = p_blocks
             elif pf.is_blank_or_tissue:
@@ -519,6 +534,29 @@ def _run_extraction_pipeline_locked(
                 logger=logger,
             )
 
+        # Stage 2.3: Automatic backup-witness leaf swap on damaged `<unclear>` clusters (>=3 spans/page)
+        backup_swaps: list[dict[str, Any]] = []
+        if book.backup_archive_ids and not ledger.cancelled_event.is_set():
+            backup_swaps = _run_backup_witness_unclear_swaps(
+                book=book,
+                primary_provider=primary_provider,
+                backup_dir=run_root / "evidence" / "backup_renders",
+                preflights=preflights,
+                total_pdf_pages=total_pdf_pages,
+                settings=settings,
+                system_prompt=system_prompt,
+                extract_prompt=extract_prompt,
+                raw_dir=raw_dir,
+                ledger=ledger,
+                page_records=page_records,
+                blocks_by_page=blocks_by_page,
+                threshold=int(settings.get("backup_witness_unclear_threshold") or 3),
+                backup_fetch_override=backup_fetch_override,
+                logger=logger,
+            )
+            if backup_swaps:
+                atomic_write_json(run_root / "evidence" / "backup_witness_swaps.json", {"swaps": backup_swaps})
+
         # Stage 2.5: table adjudicator, opt-in per book only (D22): it re-read whole pages and kept the re-read when
         # fewer totals mismatched, which chose digits by arithmetic and normalised printed glyphs.
         if (
@@ -570,6 +608,7 @@ def _run_extraction_pipeline_locked(
                 renders_dir=renders_dir,
                 rotated_pages=rotated_pages,
                 preflights=preflights,
+                page_records=page_records,
                 blocks_by_page=blocks_by_page,
                 totals_strip_dir=totals_strip_dir,
                 system_prompt=system_prompt,
@@ -667,6 +706,7 @@ def _run_extraction_pipeline_locked(
         "line_wrap_sites": wrap_report.get("site_count", 0),
         "witness_numeric_diffs": len(witness_diffs),
         "blind_totals_disagreements": len(blind_totals_findings),
+        "backup_witness_swaps": sum(1 for s in backup_swaps if s.get("swapped")),
         "pro_table_adjudications": adjudications,
         "total_spent_usd": round(ledger.total_spent_usd, 6),
         "spend_by_stage_usd": stage_spend,
@@ -682,6 +722,219 @@ def _run_extraction_pipeline_locked(
         total_spent_usd=run_summary["total_spent_usd"],
     )
     return envelope
+
+
+_UNCLEAR_SPAN_RE = re.compile(r"<unclear>", re.IGNORECASE)
+
+
+def _count_page_unclear_spans(blocks: list[dict[str, Any]]) -> int:
+    total = 0
+    for blk in blocks:
+        cells = blk.get("cells")
+        if cells:
+            for cell in cells:
+                total += len(_UNCLEAR_SPAN_RE.findall(str(cell.get("text") or cell.get("tagged_text") or "")))
+        else:
+            total += len(_UNCLEAR_SPAN_RE.findall(str(blk.get("tagged_text") or blk.get("text") or "")))
+    return total
+
+
+def _backup_page_matches_primary(
+    p_rec: dict[str, Any],
+    cur_blocks: list[dict[str, Any]],
+    new_rec: dict[str, Any],
+    new_blocks: list[dict[str, Any]],
+) -> bool:
+    """Verify backup witness page matches primary `printed_folio` (if known) and legible vocabulary."""
+    f1 = re.sub(r"\s+", "", str(p_rec.get("printed_folio") or "").casefold())
+    f2 = re.sub(r"\s+", "", str(new_rec.get("printed_folio") or "").casefold())
+    if f1 and f2 and f1 != f2:
+        return False
+
+    def _vocab(blks: list[dict[str, Any]]) -> set[str]:
+        parts: list[str] = []
+        for b in blks:
+            if b.get("type") in {"running_header", "folio", "scanner_residue", "noise"}:
+                continue
+            txt = str(b.get("plain_text") or b.get("tagged_text") or b.get("text") or "")
+            txt = re.sub(r"<unclear>.*?</unclear>", " ", txt, flags=re.IGNORECASE | re.DOTALL)
+            parts.append(txt)
+        return {w.casefold() for w in re.findall(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]{4,}", " ".join(parts))}
+
+    cur_v = _vocab(cur_blocks)
+    if len(cur_v) >= 8:
+        new_v = _vocab(new_blocks)
+        if not new_v or (len(cur_v & new_v) / float(len(cur_v))) < 0.20:
+            return False
+    elif not (f1 and f2):
+        # Numeric/tabular pages with sparse prose and missing printed folios: verify numeric token overlap
+        def _nums(blks: list[dict[str, Any]]) -> set[str]:
+            vals: set[str] = set()
+            for b in blks:
+                if b.get("type") in {"running_header", "folio", "scanner_residue", "noise"}:
+                    continue
+                txt = str(b.get("plain_text") or b.get("tagged_text") or "")
+                vals.update(re.findall(r"\b\d[\d,]{2,}\b", txt))
+            return vals
+
+        cur_n = _nums(cur_blocks)
+        if len(cur_n) >= 4:
+            new_n = _nums(new_blocks)
+            if not new_n or (len(cur_n & new_n) / float(len(cur_n))) < 0.20:
+                return False
+    return True
+
+
+def _run_backup_witness_unclear_swaps(
+    *,
+    book: BookConfig,
+    primary_provider: Any,
+    backup_dir: Path,
+    preflights: dict[int, Any],
+    total_pdf_pages: int,
+    settings: dict[str, Any],
+    system_prompt: str,
+    extract_prompt: str,
+    raw_dir: Path,
+    ledger: CostLedger,
+    page_records: dict[int, dict[str, Any]],
+    blocks_by_page: dict[int, list[dict[str, Any]]],
+    threshold: int = 3,
+    backup_fetch_override: Callable[[str, int, Path], dict[str, Any]] | None = None,
+    logger: RunLogger | None = None,
+) -> list[dict[str, Any]]:
+    """Swap in a backup Archive.org witness leaf via HTTP Range whenever a page hits `>= threshold` `<unclear>` spans."""
+    results: list[dict[str, Any]] = []
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    for pnum in sorted(page_records):
+        p_rec = page_records[pnum]
+        if p_rec.get("status") != "extracted":
+            continue
+        if (p_rec.get("provenance") or {}).get("backup_witness_archive_id"):
+            continue
+        cur_blocks = blocks_by_page.get(pnum, [])
+        cur_unclear = _count_page_unclear_spans(cur_blocks)
+        if cur_unclear < threshold:
+            continue
+        pf = preflights.get(pnum)
+        for backup_id in book.backup_archive_ids:
+            out_png = backup_dir / f"page_{pnum:04d}_{backup_id}.png"
+            try:
+                if backup_fetch_override is not None:
+                    fetch_info = backup_fetch_override(backup_id, pnum, out_png)
+                else:
+                    fetch_info = fetch_backup_witness_leaf_png(
+                        backup_id,
+                        pnum,
+                        out_png,
+                        expected_page_count=total_pdf_pages,
+                        printed_folio=p_rec.get("printed_folio"),
+                    )
+            except Exception as exc:
+                results.append(
+                    {"page_number": pnum, "backup_archive_id": backup_id, "swapped": False, "error": str(exc)}
+                )
+                continue
+            if not out_png.is_file():
+                continue
+            try:
+                reserved = ledger.acquire_slot()
+            except CostCeilingExceeded:
+                return results
+            req = _build_page_request(
+                png_path=out_png,
+                page_number=pnum,
+                total_pages=total_pdf_pages,
+                settings=settings,
+                system_prompt=system_prompt,
+                extract_prompt=extract_prompt,
+                cache_name=None,
+                book_glossary_hint=f"Alternate archival witness ({backup_id}) for damaged primary leaf {pnum}.",
+            )
+            res = primary_provider.generate(req)
+            if not isinstance(res, ProviderSuccess):
+                _release_error_or_record(
+                    ledger, reserved, "backup_witness_swap", primary_provider, res, page_number=pnum
+                )
+                results.append(
+                    {"page_number": pnum, "backup_archive_id": backup_id, "swapped": False, "error": res.message}
+                )
+                continue
+            prov = dict(res.provenance or {})
+            ledger.release_and_record(
+                reserved,
+                stage="backup_witness_swap",
+                provider=prov.get("provider", getattr(primary_provider, "name", "gemini")),
+                model=prov.get("model", getattr(primary_provider, "model", "unknown")),
+                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                page_number=pnum,
+                input_tokens=int(prov.get("input_tokens") or 0),
+                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                output_tokens=int(prov.get("output_tokens") or 0),
+                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+            )
+            if pf is not None and _veto_corrupted_wire_page(res.data, pf) is not None:
+                results.append(
+                    {"page_number": pnum, "backup_archive_id": backup_id, "swapped": False, "error": "vetoed"}
+                )
+                continue
+            new_rec, new_blocks = normalize_wire_page(
+                res.data,
+                page_number=pnum,
+                page_count=total_pdf_pages,
+                source_page_sha256=getattr(pf, "source_page_sha256", p_rec.get("source_page_sha256", "")),
+                provenance={
+                    **prov,
+                    "backup_witness_archive_id": backup_id,
+                    "backup_witness_leaf": fetch_info.get("leaf"),
+                    "unclear_spans_before_swap": cur_unclear,
+                },
+            )
+            if not _backup_page_matches_primary(p_rec, cur_blocks, new_rec, new_blocks):
+                results.append(
+                    {
+                        "page_number": pnum,
+                        "backup_archive_id": backup_id,
+                        "swapped": False,
+                        "error": "page_alignment_mismatch",
+                    }
+                )
+                continue
+            new_unclear = _count_page_unclear_spans(new_blocks)
+            if new_unclear < cur_unclear:
+                atomic_write_json(
+                    raw_dir / f"page_{pnum:04d}.json", {"wire": res.data, "provenance": new_rec["provenance"]}
+                )
+                page_records[pnum] = new_rec
+                blocks_by_page[pnum] = new_blocks
+                if logger is not None:
+                    logger.info(
+                        "Stage 2.3 BackupSwap",
+                        f"leaf {pnum} swapped to {backup_id} (<unclear> {cur_unclear} -> {new_unclear})",
+                        page_number=pnum,
+                        backup_archive_id=backup_id,
+                    )
+                results.append(
+                    {
+                        "page_number": pnum,
+                        "backup_archive_id": backup_id,
+                        "swapped": True,
+                        "unclear_before": cur_unclear,
+                        "unclear_after": new_unclear,
+                        "leaf": fetch_info.get("leaf"),
+                    }
+                )
+                break
+            results.append(
+                {
+                    "page_number": pnum,
+                    "backup_archive_id": backup_id,
+                    "swapped": False,
+                    "unclear_before": cur_unclear,
+                    "unclear_after": new_unclear,
+                }
+            )
+    return results
 
 
 def _run_or_load_book_map(
@@ -728,7 +981,7 @@ def _run_or_load_book_map(
         atomic_write_json(suggested_path, {"sections": res.data.get("sections", [])})
         return res.data
 
-    ledger.release_without_spend(reserved)
+    _release_error_or_record(ledger, reserved, "book_map", provider, res)
     return None
 
 
@@ -785,7 +1038,9 @@ def _build_page_request(
     )
 
 
-_CLEAN_ALPHA_WORD_RE = re.compile(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0600-\u06FF\u0900-\u0DFF]{3,}")
+_CLEAN_ALPHA_WORD_RE = re.compile(
+    r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF\u0370-\u03FF\u0600-\u06FF\u0900-\u0DFF\U00011600-\U0001165F]{3,}"
+)
 _REPETITION_LOOP_RE = re.compile(r"([^\s.…_─—\-][^.…_─—\n]{23,}?)\1{5,}")
 
 
@@ -842,21 +1097,67 @@ def _release_error_or_record(
         ledger.release_without_spend(reserved)
 
 
+_UNAMBIGUOUS_CSX_CHARS: frozenset[str] = frozenset("ģĢţŢťŤřŘḃḂŁłšŠĥĤ")
+_CJK_TOKEN_LEAK_RE = re.compile(
+    r"[\u3040-\u30FF\uAC00-\uD7AF]|"
+    r"[A-Za-z][\u3400-\u9FFF\uF900-\uFAFF]|"
+    r"[\u3400-\u9FFF\uF900-\uFAFF][A-Za-z]"
+)
+
+
 def _wire_has_csx_mojibake(wire_data: dict[str, Any]) -> bool:
     """Detect 1990s CSX/CSX+ Indological web-scrape mojibake leaked from VLM pretraining memory on dense
-    Sanskrit/Indological pages. Two code-page variants are seen: CP1250 (`ģ` for `ī`, `ţ`/`ť` for `ū`, `ř` for `ś`,
-    `ḃ` for `ḍ`) and a second one in Smith's Early History of India (`š` for `ū`, `Ł` for `ō`, `ĥ` for `ī`, `ő`/`ŕ`
-    for `ś`, `Ń` for `ō`, `ḇ` for `ḍ`).
+    Sanskrit/Indological pages. Unambiguous CP1250/CSX glyphs (`ģ`, `ţ`, `ť`, `ř`, `ḃ`, `Ł`, `š`, `ĥ`) trigger on
+    first occurrence; `ő`/`Ő` (shared with Hungarian) require >= 2 CSX hits on the page.
     """
     hits = 0
     for b in wire_data.get("blocks") or []:
         txt = str(b.get("text") or "")
         for cell in b.get("cells") or []:
             txt += " " + str(cell.get("text") or "")
+        if any(ch in _UNAMBIGUOUS_CSX_CHARS for ch in txt):
+            return True
         hits += sum(1 for ch in txt if ch in _CSX_MOJIBAKE_CHARS)
         if hits >= 2:
             return True
     return False
+
+
+def _wire_has_cjk_token_leak(wire_data: dict[str, Any]) -> bool:
+    """Detect VLM CJK/Kana tokenizer slips embedded inside Latin words or Kana/Hangul hallucinations."""
+    for b in wire_data.get("blocks") or []:
+        if _CJK_TOKEN_LEAK_RE.search(str(b.get("text") or "")):
+            return True
+        for cell in b.get("cells") or []:
+            if _CJK_TOKEN_LEAK_RE.search(str(cell.get("text") or "")):
+                return True
+    return False
+
+
+_SCANNER_FRONTISPIECE_MARKERS = (
+    "digital copy of a book",
+    "google book search",
+    "books.google.com",
+    "usage guidelines",
+    "digitized by google",
+    "digitized by the internet archive",
+    "generated at university of",
+    "public domain, google-digitized",
+)
+
+
+def _is_scanner_frontispiece_wire(blocks: list[dict[str, Any]], pf: Any, witness_alpha: int) -> bool:
+    """Return True when all wire blocks are non-authorial scanner boilerplate matching archive disclaimers."""
+    if not blocks or not all(b.get("type") in {"scanner_residue", "noise"} for b in blocks):
+        return False
+    if not any(b.get("type") == "scanner_residue" for b in blocks):
+        return False
+    residue_text = " ".join(str(b.get("text") or "") for b in blocks if b.get("type") == "scanner_residue")
+    combined_lower = f"{residue_text} {getattr(pf, 'witness_text', '') or ''}".lower()
+    marker_hits = sum(1 for m in _SCANNER_FRONTISPIECE_MARKERS if m in combined_lower)
+    return marker_hits >= 2 or (
+        marker_hits >= 1 and _clean_witness_alpha_chars(residue_text) >= max(40, int(witness_alpha * 0.25))
+    )
 
 
 def _veto_corrupted_wire_page(wire_data: dict[str, Any], pf: Any | None = None) -> str | None:
@@ -865,6 +1166,8 @@ def _veto_corrupted_wire_page(wire_data: dict[str, Any], pf: Any | None = None) 
     """
     if _wire_has_csx_mojibake(wire_data):
         return "csx_mojibake_veto"
+    if _wire_has_cjk_token_leak(wire_data):
+        return "cjk_token_leak_veto"
 
     blocks = wire_data.get("blocks") or []
     for b in blocks:
@@ -891,9 +1194,73 @@ def _veto_corrupted_wire_page(wire_data: dict[str, Any], pf: Any | None = None) 
                     ext_parts.append(str(cell.get("text") or ""))
             ext_alpha = _clean_witness_alpha_chars(" ".join(ext_parts))
             if ext_alpha < max(80, int(witness_alpha * 0.12)):
+                if _is_scanner_frontispiece_wire(blocks, pf, witness_alpha):
+                    return None
                 return "catastrophic_prose_omission"
 
     return None
+
+
+def _fix_upside_down_prerotated_page(
+    pnum: int,
+    p_rec: dict[str, Any],
+    p_blocks: list[dict[str, Any]],
+    rotated_pages: set[int] | None,
+    renders_dir: Path,
+    *,
+    raw_dir: Path | None = None,
+    wire_json_path: Path | None = None,
+) -> None:
+    """When a pre-rotated broadside `.oriented.png` is still upside down, flip the image, preview, raw JSON, and block bboxes 180°."""
+    if not rotated_pages or pnum not in rotated_pages:
+        return
+    raw_path = wire_json_path or (raw_dir / f"page_{pnum:04d}.json" if raw_dir is not None else None)
+    raw_obj: dict[str, Any] | None = None
+    wire_obj: dict[str, Any] | None = None
+    already_flipped = False
+    if raw_path is not None and raw_path.is_file():
+        raw_obj = json.loads(raw_path.read_text(encoding="utf-8"))
+        if isinstance(raw_obj.get("wire"), dict):
+            wire_obj = raw_obj["wire"]
+            already_flipped = bool(wire_obj.get("prerotated_180_applied"))
+    needs_flip = p_rec.get("page_orientation") == "upside_down"
+    if not needs_flip and not already_flipped:
+        return
+    oriented_png = renders_dir / f"page_{pnum:04d}.oriented.png"
+    if oriented_png.is_file():
+        from PIL import Image
+
+        with Image.open(oriented_png) as im:
+            im.transpose(Image.Transpose.ROTATE_180).save(oriented_png, format="PNG")
+    preview_webp = renders_dir.parent / "sideways_previews" / f"page_{pnum:04d}.oriented_oriented_preview.webp"
+    if preview_webp.is_file():
+        from PIL import Image
+
+        with Image.open(preview_webp) as pim:
+            pim.transpose(Image.Transpose.ROTATE_180).save(preview_webp, format="WEBP", quality=80)
+    if already_flipped and not needs_flip:
+        return
+    for blk in p_blocks:
+        bb = blk.get("bbox")
+        if isinstance(bb, list) and len(bb) == 4 and bb != [0, 0, 1000, 1000]:
+            x0, y0, x1, y1 = [int(v) for v in bb]
+            blk["bbox"] = [max(0, 1000 - x1), max(0, 1000 - y1), min(1000, 1000 - x0), min(1000, 1000 - y0)]
+    p_rec["page_orientation"] = "upright"
+    if raw_path is not None and raw_obj is not None and wire_obj is not None:
+        if wire_obj.get("page_orientation") == "upside_down":
+            wire_obj["page_orientation"] = "upright"
+            wire_obj["prerotated_180_applied"] = True
+            for wblk in wire_obj.get("blocks") or []:
+                wbb = wblk.get("bbox")
+                if isinstance(wbb, list) and len(wbb) == 4 and wbb != [0, 0, 1000, 1000]:
+                    x0, y0, x1, y1 = [int(v) for v in wbb]
+                    wblk["bbox"] = [
+                        max(0, 1000 - x1),
+                        max(0, 1000 - y1),
+                        min(1000, 1000 - x0),
+                        min(1000, 1000 - y0),
+                    ]
+            atomic_write_json(raw_path, raw_obj)
 
 
 def _run_concurrent_live_primary(
@@ -957,6 +1324,7 @@ def _run_concurrent_live_primary(
                 source_page_sha256=pf.source_page_sha256,
                 provenance=prov,
             )
+            _fix_upside_down_prerotated_page(pnum, p_rec, p_blocks, rotated_pages, renders_dir, raw_dir=raw_dir)
             return pnum, p_rec, p_blocks, time.monotonic() - t0
 
         # Record failed or vetoed primary attempt spend if any, then attempt bounded rescue
@@ -1001,6 +1369,7 @@ def _run_concurrent_live_primary(
             ledger=ledger,
             primary_baseline_text=primary_baseline,
         )
+        _fix_upside_down_prerotated_page(rp, p_rec, p_blocks, rotated_pages, renders_dir, raw_dir=raw_dir)
         return rp, p_rec, p_blocks, time.monotonic() - t0
 
     done_count = 0
@@ -1191,6 +1560,7 @@ def _run_gemini_batch_primary(
                 source_page_sha256=pf.source_page_sha256,
                 provenance=prov,
             )
+            _fix_upside_down_prerotated_page(pnum, p_rec, p_blocks, rotated_pages, renders_dir, raw_dir=raw_dir)
             page_records[pnum] = p_rec
             blocks_by_page[pnum] = p_blocks
         else:
@@ -1242,6 +1612,7 @@ def _run_gemini_batch_primary(
                 ledger=ledger,
                 primary_baseline_text=batch_baseline,
             )
+            _fix_upside_down_prerotated_page(pnum, p_rec, p_blocks, rotated_pages, renders_dir, raw_dir=raw_dir)
             page_records[pnum] = p_rec
             blocks_by_page[pnum] = p_blocks
 
@@ -1304,7 +1675,7 @@ def _run_pro_table_adjudicator(
         )
         res = complex_provider.generate(req)
         if not isinstance(res, ProviderSuccess):
-            ledger.release_without_spend(reserved)
+            _release_error_or_record(ledger, reserved, "pro_table_adjudicate", complex_provider, res, page_number=pnum)
             records.append({"page_number": pnum, "accepted": False, "reason": "provider_error"})
             continue
 
@@ -1448,6 +1819,10 @@ def _rescue_failed_page(
                 model=prov.get("model", primary_provider.model),
                 cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                 page_number=pnum,
+                input_tokens=int(prov.get("input_tokens") or 0),
+                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                output_tokens=int(prov.get("output_tokens") or 0),
+                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
             )
             if _veto_corrupted_wire_page(retry_res.data, pf) is None:
                 atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": retry_res.data, "provenance": prov})
@@ -1459,23 +1834,24 @@ def _rescue_failed_page(
                     provenance=prov,
                 )
                 return pnum, p_rec, p_blocks
+            err = ProviderError(ProviderErrorKind.SCHEMA_INVALID, "recitation retry vetoed")
         else:
             _release_error_or_record(
                 ledger, reserved, "recitation_retry", primary_provider, retry_res, page_number=pnum
             )
+            if retry_res.kind == ProviderErrorKind.MAX_TOKENS:
+                err = retry_res
 
-    # Step A1b: A page that ran out of output tokens is re-read once by the same reader with twice the room,
+    # Step A1b: A page that ran out of output tokens is re-read by the same reader at 32k -> 65k
     # before any lower model sees it (dense tables and long footnote pages hit the 16,384 cap).
     if err.kind == ProviderErrorKind.MAX_TOKENS:
+        did_64k_primary_retry = False
         already_failed_32k = any(
             e.get("page_number") == pnum and e.get("stage") == "max_tokens_retry" and e.get("status") == "max_tokens"
             for e in getattr(ledger, "_entries", [])
         )
-        if already_failed_32k:
-            long_res: ProviderSuccess | ProviderError = ProviderError(
-                ProviderErrorKind.MAX_TOKENS, "32k cap already exhausted"
-            )
-        else:
+        should_try_64k = already_failed_32k
+        if not already_failed_32k:
             reserved = ledger.acquire_slot()
             long_req = ProviderRequest(
                 prompt=load_prompt("page_extract"),
@@ -1490,81 +1866,89 @@ def _rescue_failed_page(
                 },
             )
             long_res = primary_provider.generate(long_req)
-        if isinstance(long_res, ProviderSuccess):
-            prov = long_res.provenance
-            ledger.release_and_record(
-                reserved,
-                stage="max_tokens_retry",
-                provider=prov.get("provider", primary_provider.name),
-                model=prov.get("model", primary_provider.model),
-                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                page_number=pnum,
-                input_tokens=int(prov.get("input_tokens") or 0),
-                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                output_tokens=int(prov.get("output_tokens") or 0),
-                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-            )
-            if _veto_corrupted_wire_page(long_res.data, pf) is None:
-                atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": long_res.data, "provenance": prov})
-                p_rec, p_blocks = normalize_wire_page(
-                    long_res.data,
+            if isinstance(long_res, ProviderSuccess):
+                prov = long_res.provenance
+                ledger.release_and_record(
+                    reserved,
+                    stage="max_tokens_retry",
+                    provider=prov.get("provider", primary_provider.name),
+                    model=prov.get("model", primary_provider.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                     page_number=pnum,
-                    page_count=total_pdf_pages,
-                    source_page_sha256=pf.source_page_sha256,
-                    provenance=prov,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
                 )
-                return pnum, p_rec, p_blocks
-        else:
-            if not already_failed_32k:
+                if _veto_corrupted_wire_page(long_res.data, pf) is None:
+                    atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": long_res.data, "provenance": prov})
+                    p_rec, p_blocks = normalize_wire_page(
+                        long_res.data,
+                        page_number=pnum,
+                        page_count=total_pdf_pages,
+                        source_page_sha256=pf.source_page_sha256,
+                        provenance=prov,
+                    )
+                    return pnum, p_rec, p_blocks
+                should_try_64k = True
+            else:
                 _release_error_or_record(
                     ledger, reserved, "max_tokens_retry", primary_provider, long_res, page_number=pnum
                 )
-            if isinstance(long_res, ProviderError) and long_res.kind == ProviderErrorKind.MAX_TOKENS:
-                reserved_64k = ledger.acquire_slot()
-                xl_req = ProviderRequest(
-                    prompt=load_prompt("page_extract"),
-                    schema_name="page_extract_wire",
-                    image_paths=[str(png_path)],
-                    dynamic_suffix=f"Physical PDF leaf {pnum} of {total_pdf_pages}.",
-                    settings={
-                        "system_instruction": system_prompt,
-                        "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-                        "thinking_level": "low",
-                        "max_output_tokens": 65536,
-                    },
-                )
-                xl_res = primary_provider.generate(xl_req)
-                if isinstance(xl_res, ProviderSuccess):
-                    prov = xl_res.provenance
-                    ledger.release_and_record(
-                        reserved_64k,
-                        stage="max_tokens_64k_retry",
-                        provider=prov.get("provider", primary_provider.name),
-                        model=prov.get("model", primary_provider.model),
-                        cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                        page_number=pnum,
-                        input_tokens=int(prov.get("input_tokens") or 0),
-                        cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                        output_tokens=int(prov.get("output_tokens") or 0),
-                        thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-                    )
-                    if _veto_corrupted_wire_page(xl_res.data, pf) is None:
-                        atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": xl_res.data, "provenance": prov})
-                        p_rec, p_blocks = normalize_wire_page(
-                            xl_res.data,
-                            page_number=pnum,
-                            page_count=total_pdf_pages,
-                            source_page_sha256=pf.source_page_sha256,
-                            provenance=prov,
-                        )
-                        return pnum, p_rec, p_blocks
-                else:
-                    _release_error_or_record(
-                        ledger, reserved_64k, "max_tokens_64k_retry", primary_provider, xl_res, page_number=pnum
-                    )
+                if long_res.kind == ProviderErrorKind.MAX_TOKENS:
+                    should_try_64k = True
 
-    # Step A1c: Retry primary reader once live on quality veto / SCHEMA_INVALID / batch glitch before downgrading
-    if err.kind in {ProviderErrorKind.SCHEMA_INVALID, ProviderErrorKind.UNKNOWN}:
+        if should_try_64k:
+            did_64k_primary_retry = True
+            reserved_64k = ledger.acquire_slot()
+            xl_req = ProviderRequest(
+                prompt=load_prompt("page_extract"),
+                schema_name="page_extract_wire",
+                image_paths=[str(png_path)],
+                dynamic_suffix=f"Physical PDF leaf {pnum} of {total_pdf_pages}.",
+                settings={
+                    "system_instruction": system_prompt,
+                    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                    "thinking_level": "low",
+                    "max_output_tokens": 65536,
+                },
+            )
+            xl_res = primary_provider.generate(xl_req)
+            if isinstance(xl_res, ProviderSuccess):
+                prov = xl_res.provenance
+                ledger.release_and_record(
+                    reserved_64k,
+                    stage="max_tokens_64k_retry",
+                    provider=prov.get("provider", primary_provider.name),
+                    model=prov.get("model", primary_provider.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                )
+                if _veto_corrupted_wire_page(xl_res.data, pf) is None:
+                    atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": xl_res.data, "provenance": prov})
+                    p_rec, p_blocks = normalize_wire_page(
+                        xl_res.data,
+                        page_number=pnum,
+                        page_count=total_pdf_pages,
+                        source_page_sha256=pf.source_page_sha256,
+                        provenance=prov,
+                    )
+                    return pnum, p_rec, p_blocks
+                err = ProviderError(ProviderErrorKind.SCHEMA_INVALID, "64k retry vetoed")
+            else:
+                _release_error_or_record(
+                    ledger, reserved_64k, "max_tokens_64k_retry", primary_provider, xl_res, page_number=pnum
+                )
+    else:
+        did_64k_primary_retry = False
+
+    # Step A1c: Retry primary reader once live at 65k tokens on any non-RECITATION / non-MAX_TOKENS error
+    # (e.g. batch glitch, SCHEMA_INVALID, timeout, rate limit) BEFORE falling back to any lower model.
+    if not did_64k_primary_retry and err.kind not in {ProviderErrorKind.RECITATION, ProviderErrorKind.MAX_TOKENS}:
         try:
             reserved = ledger.acquire_slot()
         except CostCeilingExceeded:
@@ -1579,7 +1963,7 @@ def _rescue_failed_page(
                     "system_instruction": system_prompt,
                     "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
                     "thinking_level": "low",
-                    "max_output_tokens": 32768,
+                    "max_output_tokens": 65536,
                 },
             )
             prim_retry_res = primary_provider.generate(prim_retry_req)
@@ -1609,12 +1993,43 @@ def _rescue_failed_page(
                         provenance=prov,
                     )
                     return pnum, p_rec, p_blocks
+                err = ProviderError(ProviderErrorKind.SCHEMA_INVALID, "primary quality retry vetoed")
             else:
                 _release_error_or_record(
                     ledger, reserved, "primary_quality_retry", primary_provider, prim_retry_res, page_number=pnum
                 )
+                if prim_retry_res.kind in {
+                    ProviderErrorKind.MAX_TOKENS,
+                    ProviderErrorKind.RECITATION,
+                    ProviderErrorKind.SCHEMA_INVALID,
+                }:
+                    err = prim_retry_res
 
-    # Step A2: Fast same-key secondary Gemini fallback (e.g. `gemini-3.6-flash` at $0.50/$3.00, `thinking_level=minimal`)
+    # Step A2: Same-tier 2-band inter-line horizontal split on primary reader BEFORE downgrading model (Buchanan III fix)
+    can_primary_split = isinstance(primary_provider, GeminiProvider) or (
+        "gemini" in str(getattr(primary_provider, "name", "")).lower() and hasattr(primary_provider, "generate")
+    )
+    if can_primary_split and err.kind in {
+        ProviderErrorKind.RECITATION,
+        ProviderErrorKind.MAX_TOKENS,
+        ProviderErrorKind.SCHEMA_INVALID,
+    }:
+        band_hit = _rescue_recitation_split_bands(
+            pnum=pnum,
+            png_path=png_path,
+            pf=pf,
+            total_pdf_pages=total_pdf_pages,
+            primary_provider=primary_provider,
+            system_prompt=system_prompt,
+            raw_dir=raw_dir,
+            ledger=ledger,
+            prompt_name="recitation_retry" if err.kind == ProviderErrorKind.RECITATION else "page_extract",
+            band_max_tokens=8192 if err.kind == ProviderErrorKind.RECITATION else 32768,
+        )
+        if band_hit is not None:
+            return band_hit
+
+    # Step A3: Fast same-key secondary Gemini fallback (e.g. `gemini-3.6-flash` at $0.50/$3.00, `thinking_level=minimal`)
     if secondary_fallback is not None and getattr(secondary_fallback, "model", None) != getattr(
         primary_provider, "model", None
     ):
@@ -1662,28 +2077,24 @@ def _rescue_failed_page(
                 ledger, reserved, "secondary_gemini_rescue", secondary_fallback, sec_res, page_number=pnum
             )
 
-    # Step A3: Native Gemini 2-band inter-line horizontal split if RECITATION or ultra-dense gatefold MAX_TOKENS persisted
-    if err.kind in {ProviderErrorKind.RECITATION, ProviderErrorKind.MAX_TOKENS}:
-        band_provider = (
-            primary_provider
-            if (err.kind == ProviderErrorKind.MAX_TOKENS and isinstance(primary_provider, GeminiProvider))
-            else (secondary_fallback if isinstance(secondary_fallback, GeminiProvider) else primary_provider)
+    # Step A4: Secondary provider 2-band split as last resort if primary lacked split capability or failed
+    if err.kind in {ProviderErrorKind.RECITATION, ProviderErrorKind.MAX_TOKENS} and isinstance(
+        secondary_fallback, GeminiProvider
+    ):
+        band_hit = _rescue_recitation_split_bands(
+            pnum=pnum,
+            png_path=png_path,
+            pf=pf,
+            total_pdf_pages=total_pdf_pages,
+            primary_provider=secondary_fallback,
+            system_prompt=system_prompt,
+            raw_dir=raw_dir,
+            ledger=ledger,
+            prompt_name="recitation_retry" if err.kind == ProviderErrorKind.RECITATION else "page_extract",
+            band_max_tokens=32768 if err.kind == ProviderErrorKind.MAX_TOKENS else 8192,
         )
-        if isinstance(band_provider, GeminiProvider):
-            band_hit = _rescue_recitation_split_bands(
-                pnum=pnum,
-                png_path=png_path,
-                pf=pf,
-                total_pdf_pages=total_pdf_pages,
-                primary_provider=band_provider,
-                system_prompt=system_prompt,
-                raw_dir=raw_dir,
-                ledger=ledger,
-                prompt_name="recitation_retry" if err.kind == ProviderErrorKind.RECITATION else "page_extract",
-                band_max_tokens=32768 if err.kind == ProviderErrorKind.MAX_TOKENS else 8192,
-            )
-            if band_hit is not None:
-                return band_hit
+        if band_hit is not None:
+            return band_hit
 
     return pnum, make_fail_closed_page_record(pnum, pf.source_page_sha256, f"{err.kind.value}: {err.message}"), []
 
@@ -1716,7 +2127,7 @@ def _rescue_recitation_split_bands(
     png_path: Path,
     pf: Any,
     total_pdf_pages: int,
-    primary_provider: GeminiProvider,
+    primary_provider: Any,
     system_prompt: str,
     raw_dir: Path,
     ledger: CostLedger,
@@ -1735,6 +2146,8 @@ def _rescue_recitation_split_bands(
     top_blocks: list[dict[str, Any]] = []
     bot_blocks: list[dict[str, Any]] = []
     printed_folio: str | None = None
+    band_orientations: list[str] = []
+    band_warnings: list[str] = []
     total_cost = 0.0
     total_in = 0
     total_out = 0
@@ -1758,7 +2171,9 @@ def _rescue_recitation_split_bands(
         )
         res = primary_provider.generate(req)
         if not isinstance(res, ProviderSuccess):
-            ledger.release_without_spend(reserved)
+            _release_error_or_record(
+                ledger, reserved, f"recitation_band_{label}", primary_provider, res, page_number=pnum
+            )
             return None
         prov = res.provenance
         cost = float(prov.get("cost_estimate_usd") or 0.0)
@@ -1773,10 +2188,20 @@ def _rescue_recitation_split_bands(
             cost_usd=cost,
             page_number=pnum,
             input_tokens=int(prov.get("input_tokens") or 0),
+            cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
             output_tokens=int(prov.get("output_tokens") or 0),
+            thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
         )
+        if _veto_corrupted_wire_page(res.data, None) is not None:
+            return None
         if not printed_folio and res.data.get("printed_folio"):
             printed_folio = str(res.data["printed_folio"])
+        b_orient = str(res.data.get("page_orientation") or "upright")
+        if b_orient != "upright":
+            band_orientations.append(b_orient)
+        for wc in res.data.get("warning_codes") or []:
+            if wc and wc not in band_warnings:
+                band_warnings.append(str(wc))
         _, norm_band_blocks = normalize_wire_page(
             res.data,
             page_number=pnum,
@@ -1784,6 +2209,13 @@ def _rescue_recitation_split_bands(
             source_page_sha256=pf.source_page_sha256,
             provenance=prov,
         )
+        if not norm_band_blocks:
+            from PIL import Image
+
+            with Image.open(band_png) as b_im:
+                band_ink, _ = measure_ink_density(b_im)
+            if band_ink >= 0.015:
+                return None
         for nb in norm_band_blocks:
             x0, y0, x1, y1 = nb["bbox"]
             remapped_bbox = [
@@ -1803,6 +2235,10 @@ def _rescue_recitation_split_bands(
                 raw_entry["note_label"] = nb["note_label"]
             if nb.get("table_role") is not None:
                 raw_entry["table_role"] = nb["table_role"]
+            if nb.get("continues_from_prev"):
+                raw_entry["continues_from_prev"] = True
+            if nb.get("continues_to_next"):
+                raw_entry["continues_to_next"] = True
             if nb.get("cells") is not None:
                 raw_entry["cells"] = [
                     {"text": c["text"], "colspan": c["colspan"], "rowspan": c["rowspan"]} for c in nb["cells"]
@@ -1829,14 +2265,19 @@ def _rescue_recitation_split_bands(
                 max(last_top["bbox"][2], first_bot["bbox"][2]),
                 first_bot["bbox"][3],
             ]
+            if first_bot.get("continues_to_next"):
+                last_top["continues_to_next"] = True
             bot_blocks = bot_blocks[1:]
 
+    merged_orientation = band_orientations[0] if len(set(band_orientations)) == 1 else "upright"
     merged_wire = {
         "printed_folio": printed_folio,
-        "page_orientation": "upright",
-        "warning_codes": [],
+        "page_orientation": merged_orientation,
+        "warning_codes": band_warnings,
         "blocks": top_blocks + bot_blocks,
     }
+    if _veto_corrupted_wire_page(merged_wire, pf) is not None:
+        return None
     merged_prov = {
         "provider": primary_provider.name,
         "model": primary_provider.model,
@@ -1863,6 +2304,7 @@ def _run_blind_totals_strip_checks(
     renders_dir: Path,
     rotated_pages: set[int],
     preflights: dict[int, Any] | None = None,
+    page_records: dict[int, dict[str, Any]] | None = None,
     blocks_by_page: dict[int, list[dict[str, Any]]],
     totals_strip_dir: Path,
     system_prompt: str,
@@ -1872,6 +2314,7 @@ def _run_blind_totals_strip_checks(
     findings: list[dict[str, Any]] = []
     crop_prompt = load_prompt("crop_recheck")
     for pnum, blocks in sorted(blocks_by_page.items()):
+        page_orient = str(((page_records or {}).get(pnum) or {}).get("page_orientation") or "upright")
         for blk in blocks:
             if blk.get("type") != "table_row" or blk.get("table_role") != "total":
                 continue
@@ -1887,6 +2330,7 @@ def _run_blind_totals_strip_checks(
                 # When a sideways broadside leaf was rotated upright (or preflight flagged likely_sideways and VLM
                 # emitted mentally-upright horizontal row coordinates), crop from an upright oriented render!
                 pf = (preflights or {}).get(pnum)
+                transpose_orient = "upright"
                 if pnum in rotated_pages:
                     crop_src = _effective_page_png(renders_dir, pnum, rotated_pages)
                 elif (
@@ -1902,7 +2346,17 @@ def _run_blind_totals_strip_checks(
                     crop_src = oriented_png if oriented_png.is_file() else pdf_path
                 else:
                     crop_src = pdf_path
-                crop_normalized_bbox(crop_src, bbox, strip_png, page_number=pnum, dpi=450, pad_norm=6)
+                    if page_orient in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}:
+                        transpose_orient = page_orient
+                crop_normalized_bbox(
+                    crop_src,
+                    bbox,
+                    strip_png,
+                    page_number=pnum,
+                    dpi=450,
+                    pad_norm=6,
+                    transpose_orientation=transpose_orient,
+                )
                 try:
                     reserved = ledger.acquire_slot(0.004)
                 except CostCeilingExceeded:

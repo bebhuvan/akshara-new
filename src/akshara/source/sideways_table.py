@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 
 def detect_sideways_orientation(page_png: str | Path, witness_text: str = "") -> str:
@@ -25,16 +25,27 @@ def detect_sideways_orientation(page_png: str | Path, witness_text: str = "") ->
 
 
 def _upright_broadside_score(candidate: Image.Image) -> float:
-    """Higher when caption/column-header ink sits in top half and row-label stub ink sits on the left."""
-    gray = ImageOps.autocontrast(candidate.convert("L").resize((240, 200), Image.Resampling.BOX), cutoff=1)
-    px = gray.load()
+    """Higher when header rules/caption ink sit in top half and row-label stub ink sits on the left."""
+    w0, h0 = candidate.size
+    mx, my = int(w0 * 0.12), int(h0 * 0.12)
+    cropped = candidate.crop((mx, my, max(mx + 1, w0 - mx), max(my + 1, h0 - my)))
+    gray = cropped.convert("L").resize((300, 220), Image.Resampling.BOX)
+    bg = gray.filter(ImageFilter.MaxFilter(9))
+    px, bpx = gray.load(), bg.load()
     w, h = gray.size
-    top_band = sum(1 for x in range(15, w - 15) for y in range(10, int(h * 0.45)) if px[x, y] < 170)
-    bot_band = sum(1 for x in range(15, w - 15) for y in range(int(h * 0.55), h - 10) if px[x, y] < 170)
-    left_stub = sum(1 for x in range(10, int(w * 0.25)) for y in range(15, h - 15) if px[x, y] < 170)
-    right_edge = sum(1 for x in range(int(w * 0.75), w - 10) for y in range(15, h - 15) if px[x, y] < 170)
-    stub_ratio = float(left_stub + 40) / float(right_edge + 40)
-    return (float(top_band + 40) / float(bot_band + 40)) * stub_ratio
+
+    def _is_ink(x: int, y: int) -> bool:
+        return px[x, y] < 110 or (bpx[x, y] - px[x, y]) > 35
+
+    top_band = sum(1 for x in range(w) for y in range(int(h * 0.45)) if _is_ink(x, y))
+    bot_band = sum(1 for x in range(w) for y in range(int(h * 0.55), h) if _is_ink(x, y))
+    left_stub = sum(1 for x in range(int(w * 0.28)) for y in range(h) if _is_ink(x, y))
+    right_edge = sum(1 for x in range(int(w * 0.72), w) for y in range(h) if _is_ink(x, y))
+    h_top = sum(1 for y in range(int(h * 0.50)) if sum(1 for x in range(w) if _is_ink(x, y)) > int(w * 0.45))
+    h_bot = sum(1 for y in range(int(h * 0.50), h) if sum(1 for x in range(w) if _is_ink(x, y)) > int(w * 0.45))
+    header_ratio = float(top_band + 60 + h_top * 1200) / float(bot_band + 60 + h_bot * 1200)
+    stub_ratio = float(left_stub + 80) / float(right_edge + 80)
+    return header_ratio * (stub_ratio**0.35)
 
 
 def orient_sideways_page(

@@ -1,0 +1,1117 @@
+{
+  "version": "correction-v2",
+  "book_id": "eic-first-letter-book-1600-1619",
+  "corrections": [
+    {
+      "correction_id": "eic-p0023-b0007-type",
+      "page_number": 23,
+      "block_id_hint": "p0023-b0007",
+      "anchor_text": "We have, in truth, by means of the leverage of our free-trade policy, raised the whole world in company with ourselves, our colonies, and dependencies, to the highest pitch of industrial and commercial greatness yet reached by mankind. The great evil that has grown up with free trade, as established in the United Kingdom, is the concentration of wealth, often of inordinate wealth, in the hands of a few, and the corresponding increase in the number of the unemployed poor; and the most pressing social need of our generation is the more equable distribution of wealth among all classes of the community: but this is not to be brought about by aggressive combinations of labour, with their direct corollary in universal commercial protection against foreign competition; a return to which would but hasten our emphatically trading empire to swift decay.",
+      "op": "set_type",
+      "reviewer": "visual-audit",
+      "note": "Main prose paragraph resuming after Spenser verse quotation in footnote 1.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "eic-p0468-b0009-type",
+      "page_number": 468,
+      "block_id_hint": "p0468-b0009",
+      "anchor_text": "\"Clap on more sails; pursue; up with your fights;\nGive fire! She is my prize, or ocean whelm them all!\"",
+      "op": "set_type",
+      "reviewer": "visual-audit",
+      "note": "Shakespeare quotation inside multi-block footnote 1; keep footnote chain intact for p0468-b0010.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_type": "footnote"
+    },
+    {
+      "correction_id": "eic-p0189-b0003-cells",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0003",
+      "anchor_text": "5 yellowes att | 11 | ... | 055 | 00 | 00",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0189 top table row to 5 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "5 yellowes att 11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "055",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0189-b0004-cells",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0004",
+      "anchor_text": "5 flame Coullors ats Gallaunte1\nat 15li | ... | ... | 075 | 00 | 00",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0189 top table row to 5 columns and normalize Coullors / als.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "5 flame Coullo<sup>rs</sup> al̄s Gallaunte<sup>1</sup>\nat 15<sup>li</sup> ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "075",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0189-b0005-cells",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0005",
+      "anchor_text": "2 blacke att | 20li | ... | 040 | 00 | 00",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0189 top table row to 5 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "2 blacke att 20<sup>li</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "040",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0189-b0008-cells",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0008",
+      "anchor_text": "5 blewes att 15li | ... | ... | 075 | 00 | 00",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0189 top table row to 5 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "5 blewes att 15<sup>li</sup> ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "075",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0189-b0012-cells",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0012",
+      "anchor_text": "5 Azars4 att 12li | ... | ... | 060 | 00 | 00",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0189 top table row to 5 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "5 Azars<sup>4</sup> att 12<sup>li</sup> ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "060",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0189-b0013-cells",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0013",
+      "anchor_text": "107 clothes | 1545 | 00 | 00",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0189 top table total row to 5 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "107 clothes",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1545",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0189-b0018-cells",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0018",
+      "anchor_text": "30 venice Redde\n10 popingey greenes ...\n10 flame Coullors ...\n10 grasse greenes ... | att 50s—150li",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0189 bottom brace row to 3 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "30 venice Redde\n10 popingey greenes ...\n10 flame Coullo<sup>rs</sup> ...\n10 grasse greenes ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "}",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "att 50<sup>s</sup>—150<sup>li</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0189-b0019-cells",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0019",
+      "anchor_text": "10 gallaunte ...\n10 yallowes ... ...\n4 blacke ... ...\n6 blewes ... ... | att 50s—75li",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0189 bottom brace row to 3 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "10 gallaunte ...\n10 yallowes ...\n4 blacke ...\n6 blewes ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "}",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "att 50<sup>s</sup> — 75<sup>li</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0189-b0020-cells",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0020",
+      "anchor_text": "120 kersies | 0345 | 00 | 00",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0189 bottom total row to 3 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "120 kersies",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "0345 00 00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0190-b0015-cells",
+      "page_number": 190,
+      "block_id_hint": "p0190-b0015",
+      "anchor_text": "STOCKE remayneing in the East Indies | ... | 3000li 00 00",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0190 summary table row to 5 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "STOCKE remayneing in the East Indies",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3000<sup>li</sup> 00 00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0190-b0019-cells",
+      "page_number": 190,
+      "block_id_hint": "p0190-b0019",
+      "anchor_text": "Soma totalis | ... | 22913 16 00",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0190 Soma totalis row to 5 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "Soma totalis",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22913 16 00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0190-b0020-cells",
+      "page_number": 190,
+      "block_id_hint": "p0190-b0020",
+      "anchor_text": "Marchandize outwardes will coste | ... | ... | 6001li 16 8",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0190 Marchandize row to 5 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "Marchandize outwardes will coste",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6001<sup>li</sup> 16 8",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0367-b0011-cells",
+      "page_number": 367,
+      "block_id_hint": "p0367-b0011",
+      "anchor_text": "To mr 2 | Raphe | Allen | . . . | 100",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Merge marginal 'To mr }^2' into first column to align p0367 table to 4 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "To m<sup>r</sup> }<sup>2</sup> Raphe",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Allen",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ". . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0367-b0016-cells",
+      "page_number": 367,
+      "block_id_hint": "p0367-b0016",
+      "anchor_text": "Paule | Banninge for | . . . | 525",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Drop empty leading cell on p0367-b0016 to align table to 4 columns.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "Paule",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Banninge for",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ". . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "525",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0386-b0004-cells",
+      "page_number": 386,
+      "block_id_hint": "p0386-b0004",
+      "anchor_text": "Sr Thomas | Smyth . | . | . | .",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad p0386-b0004 empty amount column to match 6-column table.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "S<sup>r</sup> Thomas",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Smyth .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0386-b0008-cells",
+      "page_number": 386,
+      "block_id_hint": "p0386-b0008",
+      "anchor_text": "To mr3 | William | Cockaine . | . | . | . | 700 . 0 . 0",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Merge marginal 'To mr^3' with split superscripts into col 1 (6-column table).",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "To m<sup>r</sup><sup>3</sup> William",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cockaine .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "700 . 0 . 0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0386-b0023-cells",
+      "page_number": 386,
+      "block_id_hint": "p0386-b0023",
+      "anchor_text": "To mr | Iohn | Busbridge . | . | . | . | 650 . 0 . 0",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Merge marginal 'To mr' into col 1 (6-column table).",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "To m<sup>r</sup> Iohn",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Busbridge .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "650 . 0 . 0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0188-b0010-cells",
+      "page_number": 188,
+      "block_id_hint": "p0188-b0010",
+      "anchor_text": "Pynnace. | A Pinnace of 120 Tunns & all her chardges of setting forth wth victualls & ymprestę ... | ... | 2600li | 00s | 00d",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Normalize record-type glyphs in table cells against 1893 print conventions.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "Pynnace.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "A Pinnace of 120 Tunns & all her chardges of setting forth w<sup>th</sup> victualls & ympreste ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2600<sup>li</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00<sup>s</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "00<sup>d</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0192-b0003-cells",
+      "page_number": 192,
+      "block_id_hint": "p0192-b0003",
+      "anchor_text": "Sider ... ... 0110½ Tunn\nProines french or damaske 010ᶜ\nRasonns of the sonne ... 7½ᶜ\nCurrantę ... ... ... 10ᶜ\nGinger ... ... ... 0¼ᶜ\nNutmeggę ... 000 12ˡⁱ\nPoulder sugar ... ... 002ᶜ\nPepp ... ... ... 0 12ˡ\nCake sope lepo ... ... 01ᶜ½\nLemon water1\nBeames scales & weightes\n&c: as appeth by the\nRegister2 the 3 of De-\ncember 1606. puided by mʳ Robert Iohnson",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Normalize record-type glyphs in table cells against 1893 print conventions.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "Sider ... ... 0110½ Tunn\nProines french or damaske 010ᶜ\nRasonns of the sonne ... 7½ᶜ\nCurrante ... ... ... 10ᶜ\nGinger ... ... ... 0¼ᶜ\nNutmegge ... 000 12ˡⁱ\nPoulder sugar ... ... 002ᶜ\nPepp ... ... ... 0 12ˡ\nCake sope lepo ... ... 01ᶜ½\nLemon water<sup>1</sup>\nBeames scales & weightes\n&c: as appeth by the\nRegister<sup>2</sup> the 3 of De-\ncember 1606. puided by mʳ Robert Iohnson",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0192-b0005-cells",
+      "page_number": 192,
+      "block_id_hint": "p0192-b0005",
+      "anchor_text": "Wyne ... 0090 pipes puided by mʳ Rich Humble\nWiłłm Harrison",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Normalize record-type glyphs in table cells against 1893 print conventions.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "Wyne ... 0090 pipes puided by mʳ Rich Humble\nWil̄l̄m Harrison",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0368-b0013-cells",
+      "page_number": 368,
+      "block_id_hint": "p0368-b0013",
+      "anchor_text": "Wiłłm | Berblocke | 320",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Normalize record-type glyphs in table cells against 1893 print conventions.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "Wil̄l̄m",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Berblocke",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "320",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0368-b0021-cells",
+      "page_number": 368,
+      "block_id_hint": "p0368-b0021",
+      "anchor_text": "Wiłłm | Bonham | 700",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Normalize record-type glyphs in table cells against 1893 print conventions.",
+      "created_at": "2026-11-18T02:30:00Z",
+      "replacement_cells": [
+        {
+          "text": "Wil̄l̄m",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bonham",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "700",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "eic-p0017-b0004-key",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0004",
+      "anchor_text": "In reproducing the volume every endeavour has been made to present a rigidly accurate and literal copy of it; and with this end in view the original has been fo",
+      "op": "set_text",
+      "replacement_tagged_text": "In reproducing the volume every endeavour has been made to present a rigidly accurate and literal copy of it; and with this end in view the original has been followed even in its blunders. Most of these are self-evident, but where they might possibly prove misleading an explanatory note has been appended. In the same scrupulous adherence to Mr. Henry Stevens' plan of reproduction the original punctuation has been preserved. In short, the only liberty taken with the text has been in, here and there, conjecturally supplying, within square brackets, an obviously missing word. Reproducing the volume in this way, <i>verbatim et</i> <i>literatim</i>, has of course involved the employment of a few types somewhat unfamiliar to modern eyes. They will, however, be readily understood. Thus: ꝑ means \"per\" or \"par,\" as in \"ꝑfect,\" or \"ꝑticular\"; ƀ means \"ber,\" as in \"Roƀt\"; ꝓ means \"pro,\" as in \"ꝓfit\" and \"ꝓvidence\"; ꝭ is equivalent to a final \"s\" or \"es,\" as in \"merchauntꝭ\" or \"damageꝭ\"; while a mark over or through a letter, or a letter raised above the line, signifies the omission of an adjacent letter. Similarly, wherever the copyists have changed their own style of writing, in order to emphasize a word, or have engrossed an initial or",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Scan-verified page_0017.png (p. xi): restore exact Record Type glyphs ꝑ, ƀ, ꝓ, ꝭ in editorial key.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0075-b0003-haite",
+      "page_number": 75,
+      "block_id_hint": "p0075-b0003",
+      "anchor_text": "Mr. Haite has been hampered in his treatment of the subject by my insisting on his turning this illustration into a rebus, for the special amusement of the brot",
+      "op": "set_text",
+      "replacement_tagged_text": "Mr. Haité has been hampered in his treatment of the subject by my insisting on his turning this illustration into a rebus, for the special amusement of the brotherhood of the Sette of Odd Volumes. If this has in any way detracted from its artistic merit, the default is wholly mine.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Restore printed acute accent in Mr. Haité.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0570-b0009-firmaunde",
+      "page_number": 570,
+      "block_id_hint": "p0570-b0009",
+      "anchor_text": "Your Lr̄e wch you sent me in the behalfe of your merchante, I haue receyved whereby I rest satisfied, in your Tender Loue towarde me, and desire you not to take",
+      "op": "set_text",
+      "replacement_tagged_text": "Your Lr̄e w<sup>ch</sup> yo<sup>u</sup> sent me in the behalfe of your merchante, I haue receyved whereby I rest satisfied, in your Tender Loue towarde me, and desire yo<sup>u</sup> not to take it ill, for not having writt vnto yo<sup>u</sup> heretofore, for this my present Lr̄e I send to renewe our Loues, and herew<sup>th</sup> doe certifie yo<sup>u</sup>, that I haue sent foorth my firmaundę, through all my Country to this effect, That if any English Shipps or Merchante, shall arive in any of my Porte my people shall pmitt and suffer them to doe what they will, freely in theire merchandizing causes ayding and assisting them, in all occac̃on of Iniuries, That shallbe offered them, and that the least cause of discourtesie be not done vnto them, as alsoe that",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Scan-verified page_0570.png: fix CJK misread f境maunde -> printed firmaundę.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0099-b0004-script",
+      "page_number": 99,
+      "block_id_hint": "p0099-b0004",
+      "anchor_text": "AND forasmuch as the daies of mans lyfe are lymitted and the Certentie thereof for their Continuance and end onelie knowne vnto god Wee the said Gournor and Com",
+      "op": "set_text",
+      "replacement_tagged_text": "AND forasmuch as the daies of mans lyfe are lymitted and the Certentie thereof for their Continuance and end onelie knowne vnto god Wee the said Gou<sup>r</sup>no<sup>r</sup> and Companie of marchauntę of London tradinge to theast Indies doe heereby ordeine and prouide that yf yt shall happen you the said Iames Lancaster to deꝑte this mortall lyfe before the retourne of the said shipps then from and after the decease of you the said Iames Lancaster we doe by this o<sup>r</sup> present Comission vnder o<sup>r</sup> Comon seale constitute and appointe yo<sup>u</sup> m<sup>r</sup> Iohn Middleton<sup>1</sup> to be the cheefe Gou<sup>r</sup>no<sup>r</sup> or generall of the said m<sup>r</sup>chauntę marino<sup>rs</sup> Officers and other her ma<sup>ties</sup> subjectę by vs ymployed or otherwyse shipped in the said voyadge willing and requiring you and geving you like power and aucthoritie to putt in execucõn the said ordenancę and decrees conc<sup>r</sup>ninge the orderinge and disposeinge of the traffique and m<sup>r</sup>chandizeinge of the said voyadge as we haue donne to the said Iames Lancaster and yf yt shall happen by Godes appointment that both you the said Iames Lancaster and Iohn Middleton shall decease in the said voyadge then we ordeine and appointe the Principall and gen<sup>r</sup>all gouernm<sup>te</sup> of the wholle Companie their in ymployed or shipped in this present voyadge unto you m<sup>r</sup> Wit̃tm Brund<sup>2</sup> being alsoe one of o<sup>r</sup> ffower principall merchauntę whome we haue chosen and interteined for the orderinge and disposeing of the marchandizes and traffique of the said voyadge requieringe you yf you shall fortune to surviue the said Iames Lancaster and Iohn Middleton to observe and keepe the same o<sup>r</sup> ordenancę and decrees before mencioned ordered and appointed by vs for the traffique and marchandizeing of the said viadge geueing you the like authoritie to execute the same as is formerlie",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0099-b0004 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0105-b0003-script",
+      "page_number": 105,
+      "block_id_hint": "p0105-b0003",
+      "anchor_text": "therefore the said Companie and every adventuror thereof shall wthout further deley not onelie pforme and satisfie their full contribucõns agreed vpon promysed ",
+      "op": "set_text",
+      "replacement_tagged_text": "therefore the said Companie and every adventuro<sup>r</sup> thereof shall w<sup>th</sup>out further deley not onelie pforme and satisfie their full contribucõns agreed vpon promysed and set downe under their handę But alsoe their proportionable supplies according to their agrementę at their generall Courtę or otherwyse yf any pson or psons shall refuse to conforme them selues therevnto that then the Gou<sup>r</sup>no<sup>r</sup> deputie and Comitties of the said Companie or any fower of them shall by vertue of this their Lo<sup>ps</sup> order streightlie inioyne and Comaund the said psons to make their imediate apparance before their Lo: to thend their Lo<sup>ps</sup> may pceede to the printinge of their contempt by refusinge to accomplish their owne agrem<sup>t</sup> & promyse soe much imparteing the publicke as their obstinacie & pversnes shall deserve. <i>And to that end</i> direccõn is geven to a messenger of her ma<sup>ties</sup> Chamber to attend the said Gouerno<sup>r</sup> and Companie to bringe the said pties before their łł: .",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0105-b0003 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0126-b0006-script",
+      "page_number": 126,
+      "block_id_hint": "p0126-b0006",
+      "anchor_text": "As sone as or shipps be dispatched from hence wth as much Convenient speede as may be made, I would haue you to dispatch the Pinnace for the Moloccos to the Ila",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>As</sc> sone as o<sup>r</sup> shipps be dispatched from hence w<sup>th</sup> as much Convenient speede as may be made, I would haue you to dispatch the Pinnace for the Moloccos to the Iland of Banda & lade in her of all sorte of Comodities as you can learne to be vented there, onelie keepe yo<sup>r</sup> narrowe & mallacoe ffarde: to furnish you here as yo<sup>r</sup> most staple Comodities to trust vnto, you may lade in her some 60 ffardells, the most of blewes & checkered stuffe, some fine Pinthadoes, & some store of Corse, some of yo<sup>r</sup> Sian rowles: but not many, & some white Cloth & some browne & some of yo<sup>r</sup> stuffe, that be Checkered, in all theis thinge vse yo<sup>r</sup> good Iudgm<sup>te</sup> onelie lett them be well furnished.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0126-b0006 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0127-b0004-script",
+      "page_number": 127,
+      "block_id_hint": "p0127-b0004",
+      "anchor_text": "FFOR the sales of yor视觉 Comodities, you must vse yor owne discrecõns alwaies holdinge this in mynde the tyme of the comeing of or shipps and [procure] 20,000 ba",
+      "op": "set_text",
+      "replacement_tagged_text": "FFOR the sales of yo<sup>r</sup>Comodities, you must vse yo<sup>r</sup> owne discrecõns alwaies holdinge this in mynde the tyme of the comeing of o<sup>r</sup> shipps and [procure] 20,000 bagge of pepp as neere as you cann to be in readynes agayst their comeing and asmuch money as will dispatch them here of chardge for this next accompte, I will not haue willinglie to be mingled w<sup>th</sup> any other, If yt please god to send me home I will wryte to you att lardge aboute this pointe for yt will ymport vs that are ymployed in this busines, myne opinion is to putt yo<sup>r</sup> selues out of Comodities as soone as you cann &amp; putt yo<sup>r</sup> selues into pepps for in soe doinge you may chaunce to benefitt the Company in the defraying yo<sup>r</sup> chardge for they shall be at aboue 850<sup>li</sup> the yeare chardge in theis parte.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0127-b0004 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0132-b0003-script",
+      "page_number": 132,
+      "block_id_hint": "p0132-b0003",
+      "anchor_text": "reladeing of or shipps homeward may be made redie that the shipps be not occasioned to staie for their ladeinge, and that you pvse dilligentlie his instrucc̃on ",
+      "op": "set_text",
+      "replacement_tagged_text": "reladeing of o<sup>r</sup> shipps homeward may be made redie that the shipps be not occasioned to staie for their ladeinge, and that you pvse dilligentlie his instrucc̃on sent herew<sup>th</sup>, and that you will be carefull that the pepꝑ Cloues & Nuttmegge be well clensed of dust before the be laden abourd for the dustines of them beside the pesteringe and chardginge of the shipp w<sup>th</sup> vnproffitable dust, the Comoditie is disgraced by the vncleannes of yt, and we are desirous that reguard be had as farr as possible may be, that the pepꝑ be lardge and smooth & that the Nutmegge be clensed from Rumps, & that noe Comoditie be brought from soe longe avoyadge, that shall not be cleane & Comend yt selfe. And thus much together w<sup>th</sup> yo<sup>r</sup> good care wherevpon we relie shall suffice for advise touching the p<sup>r</sup>paringe of the goode to be retourned. And as conc<sup>r</sup>ning yo<sup>r</sup> pticular moc̃on wherein you referr yo<sup>r</sup> selfe to o<sup>r</sup> Conference w<sup>th</sup> m<sup>r</sup> Will<sup>m</sup>s & Raph Allen, we purpose to take a tyme before the comeing away of o<sup>r</sup> shipps to Confer w<sup>th</sup> them therein before the comeinge away of o<sup>r</sup> shipps, who haue beene all this tyme of sicknes in the Countrie, & are not yett retourned to London. And thus for this time we forbeare any further to enlardge, onelie wishinge you both for yo<sup>r</sup> owne pticuler to haue a reguard to the climate wherein you liue & soe to haue a care of yo<sup>r</sup> health, & to remember & admonish others that are w<sup>th</sup> you, to doe the like, & soe comend o<sup>r</sup> selues & all you and yo<sup>r</sup> busynes to the prouidence of God whoe guide you and yo<sup>r</sup> acc̃ons in his feare Amen.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0132-b0003 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0149-b0004-script",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0004",
+      "anchor_text": "wch being done then to take informacon, from the Agent of the state of or busines left in his chardge what quantetie of ladeing he hath in aredines for the ship",
+      "op": "set_text",
+      "replacement_tagged_text": "w<sup>ch</sup> being done then to take informacon, from the Agent of the state of o<sup>r</sup> busines left in his chardge what quantetie of ladeing he hath in aredines for the shipps causing cawsing the dust to be sifte from the pepp, yf yt be not doene alredie vpod advise geuen [to] that end by o<sup>r</sup> former łres for w<sup>ch</sup> purpose we send w<sup>th</sup> you garblers w<sup>th</sup> siues and ffanns to thend that o<sup>r</sup> shipps should not be dischargded w<sup>th</sup> vnproffitable Comodities.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0149-b0004 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0149-b0005-script",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0005",
+      "anchor_text": "II What糸Comodities fitt & what prouided att the Molloccos.",
+      "op": "set_text",
+      "replacement_tagged_text": "II What Comodities fitt & what prouided att the Molloccos.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0149-b0005 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0149-b0006-script",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0006",
+      "anchor_text": "TO TAKE like informačon what디Comodities & how much ladinge is pvided att the Molloccos conferringe wth or said Agent what shipps of or ffleete ar ffittest to go",
+      "op": "set_text",
+      "replacement_tagged_text": "TO TAKE like informačon what Comodities & how much ladinge is pvided att the Molloccos conferringe w<sup>th</sup> o<sup>r</sup> said Agent what shipps of o<sup>r</sup> ffleete ar ffittest to goe for the Molloccos remembring that the Hector and Assenčon are victualled for 24 monnethes: the experience of o<sup>r</sup> said ffact[o<sup>rs</sup>] gayned by their longe aboade att Bantam will well informe you how to pceede in the sending of o<sup>r</sup> shippinge to the Molloccos and for the ordering of the m<sup>r</sup>chandize for that place.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0149-b0006 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0153-b0004-script",
+      "page_number": 153,
+      "block_id_hint": "p0153-b0004",
+      "anchor_text": "the same to be mixed in accompt wth the former adventure but doe requier you to keepe the accompt of the ymploymt hereof alone by yt selfe. And to the end that ",
+      "op": "set_text",
+      "replacement_tagged_text": "the same to be mixed in accompt w<sup>th</sup> the former adventure but doe requier you to keepe the accompt of the ymploym<sup>t</sup> hereof alone by y<sup>t</sup> selfe. And to the end that the same may be distinguished from the former accompte of the first Adventure we doe pray and requier you the said Gen<sup>r</sup>all and principall m<sup>r</sup>chaunte by Conference and assistaunce of the ffactor<sup>s</sup> resident both att Bantam & Banda to make a valuacõn as neare as you cann of all the remaynder of the first stocke, what it may be worth to be sold, for that many of the Adventurers who are vnwilling to hange & Contynue longe in accompte vnpfect & vndetermined ar desirous to sell their remaynders of their stocke to such as will Continue the trade, and therefore a valuacõn is to be conceiued & sent w<sup>th</sup> the retourne of theis shipps att any hand being a matter not onelie desiered by the gen<sup>r</sup>alitie but expreslie agreed vpon & Chardged vpon vs that haue the ordering of the busines to see y<sup>t</sup> pformeđ, w<sup>ch</sup> chardge being not in vs to pforme we laye vpon you in whose power the pformaunce thereof lieth as you will aunsweare the neglect thereof.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0153-b0004 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0205-b0003-script",
+      "page_number": 205,
+      "block_id_hint": "p0205-b0003",
+      "anchor_text": "in Execution or lawe called Marshall lawe in that behalfe. And in case of yor decease (wch god forbidd) we doe then likewyse hereby aucthorize you the said Will",
+      "op": "set_text",
+      "replacement_tagged_text": "in Execution o<sup>r</sup> lawe called Marshall lawe in that behalfe. And in case of yo<sup>r</sup> decease (w<sup>ch</sup> god forbidd) we doe then likewyse hereby aucthorize you the said Will̃m Hawkins to execute the power & aucthoritie by this o<sup>r</sup> Comission graunted to the said Will̃m Keeleing in as ample manner as is herein before expressed, & in such sorte as the said Will̃m Kealeing did or might doe by vertue hereof. And theis o<sup>r</sup> l̃res shall be vnto you, and either of you sufficient warrant & discharge, for the doing & executeing of all and singuler the p<sup>r</sup>misses. And for as much as att this present tyme we are in ametie w<sup>th</sup> all Christian Princes, & are vnwilling that any our subiectę should giue occasion of breach or hindraunce of that league or ametie w<sup>ch</sup> we hold w<sup>th</sup> any o<sup>r</sup> Confederatę ffreindę or Allyes. And because we are not ignorante of the emulac̃on & envie that doth accompany the discou<sup>r</sup>y of Countries & trade & of the quarrells & Contenc̃ons w<sup>ch</sup> doe many tymes fall out betweene the subiectę of diuers Princes that meete the one w<sup>th</sup> the other in forreine & farr remote Countries, in the Course & p̃secuteing of their discou<sup>r</sup>ies, and being desirous that o<sup>r</sup> subiectę should forbeare to moue or beginn any quarrell or contenc̃on vpon the subiectę of o<sup>r</sup> Confederatę ffreindę or Alleys",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0205-b0003 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0205-b0004-script",
+      "page_number": 205,
+      "block_id_hint": "p0205-b0004",
+      "anchor_text": "either in their p̃ceeding, or retourne vpon or from any of their voyagᆀ. Wee therefore doe hereby straightly chardge & Comaund you the said Will̃m Keeling & you",
+      "op": "set_text",
+      "replacement_tagged_text": "either in their p̃ceeding, or retourne vpon or from any of their voyagę. Wee therefore doe hereby straightly chardge & Comaund you the said Will̃m Keeling & you the said Will̃m Hawkins & all other vnder yo<sup>r</sup> Gou<sup>r</sup>nm<sup>te</sup>, that neither in yo<sup>r</sup> voyadge outward or homeward or in any Countrie, Iland, Porte or place where you shall abide, or come duringe the tyme of yo<sup>r</sup> being abroade out of o<sup>r</sup> kingdomes or dominions where you meete w<sup>th</sup> any the Subiectę of the kinge of Spaine, or of any other o<sup>r</sup> Confederatę ffreindę or Alleys, or any other Nac̃on or people, their shipps, vessells goodę or m<sup>r</sup>chandize, you doe not attempt or goe aboute to sett vpon, take or surprise their p̃sons shipps vessells goodę or m<sup>r</sup>chandizes, or offer any iniurie, or discourtesie vnto them vnlesse you shall first by them, therevnto iustlie be puoked, or driuen in the iust defence of yo<sup>r</sup> owne p̃sons, yo<sup>r</sup> shipps, vessells, goodę or m<sup>r</sup>chandizes, or for recompence or recou<sup>r</sup>y of any the p̃sons goodę or m<sup>r</sup>chandizes of any o<sup>r</sup> subiectę that are alredie in or neere the East Indies as you will",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0205-b0004 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0244-b0006-script",
+      "page_number": 244,
+      "block_id_hint": "p0244-b0006",
+      "anchor_text": "After2 or hartie Comenda︣ons &c: yor łre dated att Plymouth the 19th of this instant we haue recd whereby we are verie sorrie to vnderstand of yor want of men, ",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>After</sc><sup>2</sup> o<sup>r</sup> hartie Comendacõns &c: yo<sup>r</sup> łre dated att Plymouth the 19<sup>th</sup> of this instant we haue rec<sup>d</sup> whereby we are verie sorrie to vnderstand of yo<sup>r</sup> want of men, but espetiallie of the evill Condicõn of yo<sup>r</sup> shipp, w<sup>ch</sup> we hope, as she shall growe lesse laden by expence of her victuall soe she will become in a better trym. ffor yo<sup>r</sup> resolucõn yf you heare not of yo<sup>r</sup> Admirall & the Hector you will doe yo<sup>r</sup> best endevo<sup>r</sup> to gett sufficient men, & begon to Sea w<sup>th</sup> the first: we",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0244-b0006 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0307-b0008-script",
+      "page_number": 307,
+      "block_id_hint": "p0307-b0008",
+      "anchor_text": "But forasmuch as in the first voyadge to those pte we had much difficultie & losse in such moneys as were heare then coyned those People beinge vnacquainted wth",
+      "op": "set_text",
+      "replacement_tagged_text": "But forasmuch as in the first voyadge to those pte we had much <i>difficultie & losse</i> in such moneys as were heare then coyned those People beinge vnacquainted w<sup>th</sup> the stampe of this kingdome : <i>in reguard Thereof</i> we haue eu<sup>r</sup> since (vpon o<sup>r</sup> peticõn) beene lycenced to transporte <i>such</i> forreine Coines as <i>we haue sent thither</i> w<sup>th</sup>out new coyning any p<sup>te</sup> of the same. <i>In consideracon whereof &</i> for that in o<sup>r</sup> c<sup>r</sup>teine knowledge diu<sup>r</sup>s of o<sup>r</sup> Company haue latelie brought into this Realme greate somes of fforreine Coines farr exceeding that we shall now haue occasion to vse, <i>& we are desireous to manadge o<sup>r</sup> trade as nere as wee cann rather by transportacon of o<sup>r</sup> Native comodities then by vsing the benefitt granted vs for transportacon of fforreine Coines as</i> aforesaid we humblie beseech that yo<sup>r</sup> ma<sup>tie</sup> wilbe now pleased vpon this o<sup>r</sup> peticõn to vouchsaffe vs yo<sup>r</sup> highnes grante as heretofore for transportacõn of such forreine Coines or siluer as we shall send in the shipps now preparing for the said Indies w<sup>th</sup>out new coyning any pte thereof, & the rather for that all the moneys & siluer w<sup>ch</sup> we shall soe now send thither will be vnder the some of 20000<sup>li</sup> in the whole. And we &c :",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0307-b0008 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0337-b0005-script",
+      "page_number": 337,
+      "block_id_hint": "p0337-b0005",
+      "anchor_text": "It is further ordered that all the way alonge as you saile, or wheare you shall come you doe yor best endevor to vnderstand what good saffe Harbors are in each ",
+      "op": "set_text",
+      "replacement_tagged_text": "It is further ordered that all the way alonge as you saile, or wheare you shall come you doe yo<sup>r</sup> best endevo<sup>r</sup> to vnderstand what good saffe Harbo<sup>rs</sup> are in each place to be had for vs to trust vnto, for maintenance of a Trade in those pte in saffetie from danger of Portugalls or others: vnder whome in each place the People are in subiection: & of what nature they are: what havens they be, of what condicõn & vnder whose Comand, together w<sup>th</sup> the dangers & depthes of waters in each place for passadge what trade may be thear had, the sorte prices and goodnes of Comodities, as alsoe what sorte of o<sup>rs</sup> are there best requested as likewyse by what speedie meanes you may send or bringe vs tres ou<sup>r</sup>land of what shall be fitt for vs to haue knowledge of by way of Turkie or otherwise, and for yo<sup>r</sup> better saffetie in yo<sup>r</sup> passadge therein (if need be) we haue ꝑcured you his ma<sup>ties</sup>: saffe Conduct<sup>1</sup> the w<sup>ch</sup> we haue geven to you the Generall to be deliu<sup>r</sup>ed to such as shall be vsed in this respect, endevoring as Convenientlie you may w<sup>th</sup>out any ympedim<sup>t</sup> to yo<sup>r</sup> voyadge findinge thingę proffitable, to vse the best meanes to drawe the people vnto you in their Iunckę or Boatę w<sup>th</sup> some of their m<sup>r</sup>chandize for w<sup>ch</sup> you may assay to barter some of o<sup>r</sup> owne, or sell and buie as you shall see occasion: As alsoe endevoringe to doe & vnderstand what ells shall be for the Comon good of the Companie, & for future experience.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0337-b0005 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0347-b0003-script",
+      "page_number": 347,
+      "block_id_hint": "p0347-b0003",
+      "anchor_text": "otherwise possiblie) wth any of yor moneys vntill yor糸Comodities be first sold.",
+      "op": "set_text",
+      "replacement_tagged_text": "otherwise possiblie) w<sup>th</sup> any of yo<sup>r</sup> moneys vntill yo<sup>r</sup>Comodities be first sold.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0347-b0003 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0354-b0003-script",
+      "page_number": 354,
+      "block_id_hint": "p0354-b0003",
+      "anchor_text": "freinde or others of the prices of any指标 Commodities, either bought or sould But onelie in their genrall łres to the Gournor and Companie.",
+      "op": "set_text",
+      "replacement_tagged_text": "freinde or others of the prices of anyComodities, either bought or sould But onelie in their gen<sup>r</sup>all łres to the Gou<sup>r</sup>no<sup>r</sup> and Companie.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0354-b0003 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0354-b0009-script",
+      "page_number": 354,
+      "block_id_hint": "p0354-b0009",
+      "anchor_text": "And alsoe yf Convenientlie you may we wish that a ffactorie or at least some of or people be appointed to recide at Priamon both for their better health and saf",
+      "op": "set_text",
+      "replacement_tagged_text": "And alsoe yf Convenientlie you may we wish that a ffactorie or at least some of o<sup>r</sup> people be appointed to recide at Priamon both for their better health and saffetie, & for pcuring for vs pepp & other Comodities: yf there shall be men and stocke there to ymploie & you shall see iuste cause to doe the same",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0354-b0009 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0363-b0006-script",
+      "page_number": 363,
+      "block_id_hint": "p0363-b0006",
+      "anchor_text": "Wheareas Wiłłm Iennyngꬵ Citizen and             of London one of the Adventurers and one of the Brethren of the Company of Marchauntꬵ of London trading into the",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Wheareas</sc> Wiłłm Iennyngꬵ Citizen and             of London one of the Adventurers and one of the Brethren of the Company of Marchauntꬵ of London trading into the East Indies Hath not onelie Adventured the some of 100<sup>li</sup> vnder me Wiłłm Bonham Citizen and Vintener of London & alsoe one of the Adventurers & one of the said Company of m<sup>r</sup>chantꬵ tradinge into the East Indies in their fourth voyadge for those p̄tꬵ: But hath likewyse trulie paid the said some of 100<sup>li</sup> to me the said William Bonham as appeth by the register of the said Company the 4th of March 1607.<sup>1</sup> Now knowe yee that I the said Wiłłm Bonham doe by theis p̄ntꬵ p̄myse and agree to & w<sup>th</sup> the said Wiłłm Iennyngꬵ That I the said Wiłłm Bonham my Executor<sup>rs</sup> & Administrator<sup>rs</sup> shall & will vpon the retourne of the shipps or either of them sett out by the said Company in their said 4th voyadge or w<sup>th</sup>in Convenient tyme after their said retourne in the same deliu<sup>r</sup> vnto the said Wiłłm Iennyngꬵ his Executor<sup>rs</sup> Administrator<sup>rs</sup> or Assignes a true and iust accompt and paym<sup>t</sup> of the said some of 100<sup>li</sup> soe by him adventured vnder me & of the proffitt & benefitt w<sup>ch</sup> god shall send thereof ratablelie and accordinge to the gen<sup>r</sup>all distribucõn proporcõn and allotm<sup>t</sup> w<sup>ch</sup> shall be allotted disposed and geven to me the said Wiłłm Bonham & to all other the seu<sup>r</sup>all Adventurers of 550<sup>li</sup> in the said fourth voyadge proporcionallie to each mans seu<sup>r</sup>all Adventure. In witnes whereof I haue herevnto sett my hand and seale the 4th day of Iulie 1608. And in the Yeare of the Reign of &c:",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0363-b0006 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0380-b0003-script",
+      "page_number": 380,
+      "block_id_hint": "p0380-b0003",
+      "anchor_text": "will not requite the chardge and such other飛行 Commodities as they shall finde theare: Alsoe we would haue you procure the best favor you can wth the Gournor and",
+      "op": "set_text",
+      "replacement_tagged_text": "will not requite the chardge and such otherComodities as they shall finde theare: Alsoe we would haue yo<sup>u</sup> procure the best favor yo<sup>u</sup> can w<sup>th</sup> the Gou<sup>r</sup>no<sup>r</sup> and other principall men of each place, yo<sup>u</sup> come to, whereby yo<sup>u</sup> may be able to enforme vs what hope we may haue of trade heereafter to such place, and yo<sup>u</sup> learne whatComodities of o<sup>rs</sup>, kinde, sorte, &amp; Cullo<sup>rs</sup> will vent there, as namelie what Clothes, karsies ppetuanoes or other woollenComodities &amp; what Cullo<sup>rs</sup> are in best and worse request leade, Tynn, Iron, steele, muskette, Calliuers,<sup>1</sup> Dagge,<sup>2</sup> swordblade, headpeece, &amp;c: and alsoe what Commodities they finde there fitt to serue for the Molluccos or other easterne pte, or to bringe home for England w<sup>th</sup> such other informac̃ons as experience there shall enable yo<sup>u</sup> w<sup>th</sup>: Alsoe to send them to any other Citties or places of cheefest trade in those parte, &amp; there to learne the matters before mentioned, and not to lie still at Bantam as yf yo<sup>u</sup> were tyed and bound to that Towne onelie.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0380-b0003 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0380-b0005-script",
+      "page_number": 380,
+      "block_id_hint": "p0380-b0005",
+      "anchor_text": "we haue sent in this Ship a younge man one Thomas Emmesworth3 a man of good reputac̃on, and soe we wish you to accompt of him, whoe hath beene brought vp some t",
+      "op": "set_text",
+      "replacement_tagged_text": "we haue sent in this Ship a younge man one Thomas Emmesworth<sup>3</sup> a man of good reputac̃on, and soe we wish yo<sup>u</sup> to accompt of him, whoe hath beene brought vp some tyme in Turkey and hath verie good skill in <i>Indico</i>, of all sorte of silke, &amp; otherComodities vsuallie bought in Turkey, whose advise therein we wish yo<sup>u</sup> to followe Alsoe we haue sent in this Shipp three other servaunte, whoe albeit they haue place in the shipp: (Viz) Richard Wooddis<sup>4</sup> pursar, Sophony Cosuke<sup>5</sup> pursers mate, &amp; Edward Nettles<sup>6</sup> Steward, yett we haue inter-",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0380-b0005 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0399-b0004-script",
+      "page_number": 399,
+      "block_id_hint": "p0399-b0004",
+      "anchor_text": "AFTER my hartiest Comenda~ōns &c: Wheareas Anthonie Emerson and         shipwrighte latelie hired by the East India Company & by them ymployed about the builedi",
+      "op": "set_text",
+      "replacement_tagged_text": "AFTER my hartiest Comendacõns &c: Wheareas Anthonie Emerson and <unclear>       </unclear> shipwrighte latelie hired by the East India Company & by them ymployed about the builedinge of their Shipps at Deptford, doe notw<sup>th</sup>standinge their said agreem<sup>t</sup> now absent them selues from the said worke to the greate hindraunce thereof, and evill example vnto others. I ame in the name of the said Companie to intreate yo<sup>r</sup> favo<sup>rs</sup> herein, espetiallie beinge a Case of greate ymportaunce for the hono<sup>r</sup> and proffitt of this kingdome Whereby they may be soe ponished accordinge to the statute in that respect puided, as yt be a warninge vnto them and others to abstaine from the like. And thus not doubtinge of yo<sup>r</sup> kinde favo<sup>rs</sup> herein I Comitt yo<sup>u</sup> to the Tuicõn of Thalmightie. London the 25<sup>th</sup> of Septemƀ . 1609.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0399-b0004 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0401-b0004-script",
+      "page_number": 401,
+      "block_id_hint": "p0401-b0004",
+      "anchor_text": "Country巡Comodities, whereof we hope you haue by the Carivan of Aleppo, and by the way of Cairo written vnto vs as alsoe haue sent Iohn Iourden overland accordin",
+      "op": "set_text",
+      "replacement_tagged_text": "CountryComodities, whereof we hope yo<sup>u</sup> haue by the Carivan of Aleppo, and by the way of Cairo written vnto vs as alsoe haue sent Iohn Iourden overland accordinge to yo<sup>r</sup> Comission,<sup>1</sup> w<sup>ch</sup> yf yo<sup>u</sup> haue neglected yo<sup>u</sup> are worthy much blame, for yt may much preiudice the Company, and be the occasion of yo<sup>r</sup> owne wauntꝭ, for that we knowe not whither to direct either shippinge or lres vnto yo<sup>u</sup>: yett such is the care we haue of yo<sup>r</sup> good that haueinge now sent out three Ships to say the Tradesincrease of 1000 Tuns,<sup>2</sup> the Pepp Corne of 240 Tuns and the Little Darlynge of 100 Tuns whereof is Admirall S<sup>r</sup> Henrie Middleton<sup>3</sup> and m<sup>r</sup> Lawrence ffeemell<sup>4</sup> principall ffactor: we haue not onelie by them sent yo<sup>u</sup> theis lres but alsoe haue giuen them chardge in their Comission, that wheresoever they shall finde any of yo<sup>u</sup> they shewe you all loue and kindnes whereof we doubt not.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0401-b0004 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0412-b0004-script",
+      "page_number": 412,
+      "block_id_hint": "p0412-b0004",
+      "anchor_text": "4 Yf you should touche at Aden or Machowe2 in the red sea beinge in yor way before you come at Suratte we wish you to inquier whether those of the fourth voyadg",
+      "op": "set_text",
+      "replacement_tagged_text": "4 Yf yo<sup>u</sup> should touche at Aden or Machowe<sup>2</sup> in the red sea beinge in yo<sup>r</sup> way before yo<sup>u</sup> come at Suratte we wish yo<sup>u</sup> to inquier whether those of the fourth voyadge haue not setled a factory theare, yf they haue wee desier that they may receiue such comforte from yo<sup>u</sup> as yo<sup>u</sup> may Conveniently afford them and acquainte them of the intelligence we haue had by other mens łres of o<sup>r</sup> ships beinge at Machowe, and of the bartringe for Indico, But not haueinge any łres from them, w<sup>ch</sup> as they knowe wee gaue them in spetiall chardge & to that purpose sent one or twoe to be sent from Aden overland, wee are ignorant whether there be any incourradgm<sup>t</sup> to maintaine trade in those partę, But yf by their łres or by any other meanes we shall vnderstand any hope of good trade, Althoughe yt be but for vent of o<sup>r</sup> englishComodities onelie we shall not omitt to frequent those porte<sup>3</sup> w<sup>th</sup> o<sup>r</sup> next shippinge, In the meane tyme yf yo<sup>u</sup> may put of in any reasonable sorte either for syluer or gould, any of the Comodities we now send we wishe the same to be done as more att large in o<sup>r</sup> generall Comission is expressed.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0412-b0004 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0416-b0003-script",
+      "page_number": 416,
+      "block_id_hint": "p0416-b0003",
+      "anchor_text": "speciall糸Comodities at the best tyme of their cheepnes as you knowe are most vendible in England & the same to haue in a readines againste or next shippinge, wc",
+      "op": "set_text",
+      "replacement_tagged_text": "speciall Comodities at the best tyme of their cheepnes as yo<sup>u</sup> knowe are most vendible in England & the same to haue in a readines againste o<sup>r</sup> next shippinge, w<sup>ch</sup> God willinge yf we haue incourradgm<sup>t</sup> shall be yearelie.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0416-b0003 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0427-b0003-script",
+      "page_number": 427,
+      "block_id_hint": "p0427-b0003",
+      "anchor_text": "them alsoe what Cоmodities you haue brought and the quantities and takeinge knowledge of their worth there as alsoe what Cоmodities are there presentlie to be h",
+      "op": "set_text",
+      "replacement_tagged_text": "them alsoe what Comodities yo<sup>u</sup> haue brought and the quantities and takeinge knowledge of their worth there as alsoe what Comodities are there presentlie to be had and at what prices aswell fittinge for England as Priaman Bantam Banda & the Molloccos & whether the same may be had w<sup>th</sup> such speede as yo<sup>u1</sup> may take hould of the Monson to goe to those p<sup>te</sup>. What forces the Portugalls<sup>2</sup> haue howe ready the Guzaratte are to helpe o<sup>r</sup> nation & of all other needfull intelligences, by whome yf yo<sup>u</sup> be incourradged we wish yo<sup>u</sup> to send in the Darlynge and in her m<sup>r</sup> Lawrence ffemell o<sup>r</sup> principall Agent w<sup>th</sup> such Comodities as may be most vendible w<sup>th</sup>all speede geueing them warneing to be ready to w<sup>th</sup>stand any Enimies and keepe good watch to prevent any mischeefe of fyre or otherwyse w<sup>ch</sup> lett them be sure the Portugalls will practize against them.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0427-b0003 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0427-b0004-script",
+      "page_number": 427,
+      "block_id_hint": "p0427-b0004",
+      "anchor_text": "17   Item for that we haue prouided (as you knowe) and laden in theis shipps sundry Cоmodities of good valew principally for that place as Leade, Tynn, Elaphaun",
+      "op": "set_text",
+      "replacement_tagged_text": "17   Item for that we haue prouided (as yo<sup>u</sup> knowe) and laden in theis shipps sundry Comodities of good valew principally for that place as Leade, Tynn, Elaphaunte teeth, Quicksylver, sword blade vermillion red lead Cloth kersies lookinge glasses and some red caps accordinge to an Invoice<sup>3</sup> thereof herew<sup>th</sup> deliu<sup>r</sup>ed yo<sup>u</sup> wee hould yt convenient that the same be laden in such frigatte as may be prouided for that purpose and the same sent vp to Suratt w<sup>th</sup>all speede wafted w<sup>th</sup> the Pepp Corne yf yo<sup>u</sup> finde Incouradgm<sup>t</sup> as aforesaid. And for better pformance of what is to be done before o<sup>r</sup> Agent goe vp to Suratt, we pray yo<sup>u</sup> and him to Consult & take good aduise w<sup>th</sup> the rest for the deliu<sup>r</sup>y of his ma<sup>te</sup> lres now sent. what presente are to be deliu<sup>r</sup>ed, to whome, by whome, & in what manner the same to be done w<sup>th</sup> that speede & dilligence that shall be requisite Consideringe the shortnes of the tyme in keepinge the Monson for obtayneinge yo<sup>r</sup> other porte, ffor w<sup>ch</sup> presente we haue sent in the Trades Increase 13 peece of velvette of diu<sup>r</sup>s Colors<sup>4</sup> as appeth by the Invoice out of w<sup>ch</sup> yo<sup>u</sup> are to take for quantity & Colo<sup>r</sup> what shall be",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0427-b0004 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0432-b0003-script",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0003",
+      "anchor_text": "factors in good order & taken a pticular relacõn of or accompte and飛行 Commodities there lefte, the Coppies whereof to be signed by or ffactors & to be brought a",
+      "op": "set_text",
+      "replacement_tagged_text": "factors in good order & taken a pticular relacõn of o<sup>r</sup> accompte andComodities there lefte, the Coppies whereof to be signed by o<sup>r</sup> ffactors & to be brought alonge w<sup>th</sup> you, and order geven by you to keepe accompt of eu<sup>r</sup>y voyadge by yt selfe & soe of the retornes in lyke manner that the Adventurers vpon eu<sup>r</sup>y voyadge may haue their right as they Consist of diu<sup>r</sup>sity of Adventurers, then in Gode name w<sup>th</sup> all due speede to retorne for England.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0432-b0003 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0432-b0004-script",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0004",
+      "anchor_text": "And haueing thus farr pceeded in a direct course we hould yt fitt to looke backe to the Barr at Suratt and there to Consider yf thinge fall out contrary to expe",
+      "op": "set_text",
+      "replacement_tagged_text": "And haueing thus farr pceeded in a direct course we hould yt fitt to looke backe to the Barr at Suratt and there to Consider yf thinge fall out contrary to expectacõn that neither o<sup>r</sup> people should be there in saffetie nor the place fitt for o<sup>r</sup> trade ne yett incouradgm<sup>t</sup> to pursue the same any farther In reguard of the Comodities prouided fitt for the seruice of that place & Aden & not elswhere w<sup>th</sup>in o<sup>r</sup> knowledge o<sup>r</sup> expresse order is that vpon notice of the premisses you forthw<sup>th</sup> w<sup>th</sup> the Monson retourne for Aden or Mocha in the red Sea yf in yo<sup>r</sup> passadge to Suratt you haue not visited the same & done what might be done for the vent of o<sup>r</sup>Comodities & there to try for dispatch & vent of o<sup>r</sup> said Marchandize w<sup>ch</sup> beinge effected according to o<sup>r</sup> desires, yf possiblie you may be fitted by the Iuncke arriueing there from diu<sup>r</sup>s porte out of the Indies w<sup>th</sup> m<sup>r</sup>chandize fitting for England,<sup>1</sup> to lade either one twoe or all of o<sup>r</sup> Shipps w<sup>th</sup> the same goode brought thether as namelie smooth pepp, drugge of all sorte fitting for this place, Indico of the best sorte, Nutmegge, Maces, Synamond Callicoes Beniamyn, Olibanum, Mirr, Opyum, red Sanders lignum Alloes and such like & the Ship or shipps soe laden w<sup>th</sup> speede to direct their course for England, And yf any of the Shipps remaine vnladen, then w<sup>th</sup> such Callicoes as you can buy of the Iuncke fittinge for Pryaman Bantam or Banda or the Molloccos to saile directlie for Pryaman and there to pursue trade & from thence further as aforesaid as in yo<sup>r</sup> discrecõn shall seeme best.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0432-b0004 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0432-b0005-script",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0005",
+      "anchor_text": "22 Item we thinke yt not amisse further to aduise you that findinge faile of trade at Suratt you endevor whilest you are there to inuite the Guzaratte wth such飛",
+      "op": "set_text",
+      "replacement_tagged_text": "22 Item we thinke yt not amisse further to aduise you that findinge faile of trade at Suratt you endevo<sup>r</sup> whilest you are there to inuite the Guzaratte w<sup>th</sup> such Comodities as you looke for to repaier to the porte of Delisha or Tamarie at the Iland of Socotara where you may agree to deale w<sup>th</sup> them for the same,",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0432-b0005 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0457-b0006-script",
+      "page_number": 457,
+      "block_id_hint": "p0457-b0006",
+      "anchor_text": "what tyme soeur the said Marchandize, or any parte thereof shall be sould & ymployed in other wares & goode the same shall presentlie be brought abourd & putt i",
+      "op": "set_text",
+      "replacement_tagged_text": "what tyme soeu<sup>r</sup> the said Marchandize, or any parte thereof shall be sould & ymployed in other wares & goode the same shall presentlie be brought abourd & putt into the hould of the said shipp (marked w<sup>th</sup> the said Companies marke expressed in the margent). And this to be done as often as any chaunge, sale or ymploym<sup>t</sup> shall be made of the said wares goode or marchandize. And due accompte to be kept by the said englishe Marchaunte from tyme to tyme of the doinge thereof, soe as the Gou<sup>r</sup>nor & Company (for the tyme beinge) may receiue true informacõn of eu<sup>r</sup>y pticuler buyinge and sellinge w<sup>th</sup> the places where the same was done, & the tymes when.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0457-b0006 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0500-b0004-script",
+      "page_number": 500,
+      "block_id_hint": "p0500-b0004",
+      "anchor_text": "20 Item being arriued att Priaman to make there sale of soe much of yor Iron Callicoes & Pintadoes as you shall finde fittinge, soe much for gould as you may & ",
+      "op": "set_text",
+      "replacement_tagged_text": "20 Item being arriued att Priaman to make there sale of soe much of yo<sup>r</sup> Iron Callicoes & Pintadoes as yo<sup>u</sup> shall finde fittinge, soe much for gould as yo<sup>u</sup> may & the rest for large pepp, wherein haue espetiall care to buie none greene for breach in weight, but such as shall be drie and cleane from dust to the quantitie as yo<sup>u</sup> shall thinke fittinge and some Tenn Tonns of Beniamyn, theis Comodities to be weyghed by yo<sup>r</sup> owne waighte into yo<sup>r</sup> shipp, & the purser to keepe due notice of the same w<sup>th</sup> such of the ffactors as shall be appointed for that purpose, that they may be able to giue vs a good accompt thereof. In execution of this busines take this for aduise that yo<sup>u</sup> make showe to be gone from thence w<sup>th</sup> a purpose to buy noe pepp, for that when they pceaue you purpose to depte they will offer yo<sup>u</sup> pepp att much lower rate then otherwise. Therefore yt is fitt to seeme vnwillinge to buie, & sometymes to make refusall will not be amisse, beside make shewe that yo<sup>u</sup> haue but fewe Callicoes or other Comodities to sell the better to giue them edge to buie. In pformance of this busines remember still yo<sup>r</sup> purpose to goe for Bantam & Banda that yo<sup>u</sup> slipp not the oportunitie of the Monson. And soe w<sup>th</sup> whatt yo<sup>u</sup> haue there taken in, & restinge in the shipp for Bantam, there dischardge both Iron, leade, Callicoes, & Cloth &c: prepared for that place, for a stocke to puide Lamkin<sup>2</sup> silke of the finest and whitest, but noe Canton silke att any hand w<sup>th</sup> what other thinges yo<sup>u</sup> shall hould needfull against you retourne from Banda, whether wee wishe yo<sup>u</sup> to make all possible hast takeing w<sup>th</sup> yo<sup>u</sup> such ffactors to leaue there as in yo<sup>r</sup> Iudgm<sup>t</sup> shall be thought meete. And for stocke of the Rialls before mentioned",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0500-b0004 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0503-b0003-script",
+      "page_number": 503,
+      "block_id_hint": "p0503-b0003",
+      "anchor_text": "Competent to defray their chardge &amp; make p̱uision of视觉 wch that Countrie may yeald against the arriuall of a second supplie : Butt findinge noe such place, ",
+      "op": "set_text",
+      "replacement_tagged_text": "Competent to defray their chardge &amp; make p̱uision ofComodities w<sup>ch</sup> that Countrie may yeald against the arriuall of a second supplie : Butt findinge noe such place, &amp; p̱ceedinge to Bantam o<sup>r</sup> order is thatt the ymploym<sup>t</sup> of o<sup>r</sup> shipps for p̱formance of their ladeinge bee att yo<sup>r</sup> direcc̃on to procure sufficient ladeinge for the Hector &amp; Thomas of such Comodities as shall be most fitt for sale in England &amp; to speede them away thither vnder the conduct &amp; Comand of Capt Towerson as was said before for Suratt. In the search of w<sup>ch</sup> trade yo<sup>u</sup> are to vnderstand that att Makassa an island neare <i>Celebres</i> there is greete store of Rice w<sup>ch</sup> beinge carryed to Banda will yeald three for one, att w<sup>ch</sup> Island there may be had 100 Tonns of Nutmegge &amp; Mace as is informed.",
+      "reviewer": "scan-check:audit-restore",
+      "note": "Fix VLM non-Latin glyph slip in p0503-b0003 while preserving Record Type orthography.",
+      "created_at": "2026-11-18T10:32:00+00:00"
+    }
+  ]
+}

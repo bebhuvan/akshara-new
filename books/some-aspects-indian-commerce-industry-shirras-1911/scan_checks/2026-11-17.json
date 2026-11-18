@@ -1,0 +1,18 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "some-aspects-indian-commerce-industry-shirras-1911",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-17T17:00:00Z",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 21,
+      "block_id": "p0021-b0008",
+      "token": "Rs. | 9¾ | crores.",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0021.png: 26 + 127 + 32 + 127 + 666 = 978 lakhs, rounded by the 1911 author to 'Rs. 9¾ crores' (9.75 crores)."
+    }
+  ]
+}

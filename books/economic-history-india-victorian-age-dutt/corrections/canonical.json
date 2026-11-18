@@ -1,0 +1,245 @@
+{
+  "version": "correction-v2",
+  "book_id": "economic-history-india-victorian-age-dutt",
+  "run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "corrections": [
+    {
+      "correction_id": "vic-0001",
+      "page_number": 136,
+      "block_id_hint": "p0136-b0007",
+      "anchor_text": "1814 | . . . | 1,266,608 pieces.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Split '1,266,608 pieces.' into quantity and unit columns to match the 4-column table grid below.",
+      "created_at": "2026-11-17T12:00:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "1814",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ". . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,266,608",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "pieces.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "vic-0002",
+      "page_number": 136,
+      "block_id_hint": "p0136-b0012",
+      "anchor_text": "1814 | . . . | 818,208 yards.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Split '818,208 yards.' into quantity and unit columns to match the 4-column table grid below.",
+      "created_at": "2026-11-17T12:00:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "1814",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ". . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "818,208",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "yards.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "vic-0003",
+      "page_number": 173,
+      "block_id_hint": "p0173-b0008",
+      "anchor_text": "British Salt sent to India in Tons.",
+      "op": "set_type",
+      "reviewer": "visual-audit",
+      "note": "Separate the 5-column tons table from the 7-column maunds table above by marking 'British Salt sent to India in Tons.' as a table_caption.",
+      "created_at": "2026-11-17T12:00:00+00:00",
+      "replacement_type": "table_caption",
+      "replacement_tagged_text": "British Salt sent to India in Tons."
+    },
+    {
+      "correction_id": "vic-0004",
+      "page_number": 335,
+      "block_id_hint": "p0335-b0013",
+      "anchor_text": "Nimar . | 64 | Sambalpur (Ryotwari Settlement)",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Set colspan=2 on 'Sambalpur (Ryotwari Settlement)' which spans the rightmost two columns on the scan.",
+      "created_at": "2026-11-17T12:00:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Nimar .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "64",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Sambalpur (Ryotwari Settlement)",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "vic-0005",
+      "page_number": 650,
+      "block_id_hint": "p0650-b0040",
+      "anchor_text": "Hobart, Lord, 320",
+      "op": "split_block",
+      "reviewer": "visual-audit",
+      "note": "Restore the 4 left-column index entries below 'Hobart, Lord, 320' truncated by vertical coordinate drift on p. 650.",
+      "created_at": "2026-11-17T12:00:00+00:00",
+      "split_blocks": [
+        {
+          "type": "index_entry",
+          "bbox": [
+            135,
+            800,
+            330,
+            815
+          ],
+          "tagged_text": "Hobart, Lord, 320"
+        },
+        {
+          "type": "index_entry",
+          "bbox": [
+            135,
+            815,
+            450,
+            830
+          ],
+          "tagged_text": "Hobhouse, Lord, 261, 422, 432"
+        },
+        {
+          "type": "index_entry",
+          "bbox": [
+            135,
+            830,
+            295,
+            845
+          ],
+          "tagged_text": "Holkar, 42, 241"
+        },
+        {
+          "type": "index_entry",
+          "bbox": [
+            135,
+            845,
+            517,
+            892
+          ],
+          "tagged_text": "Home Charges, xiv., xv., xvi., 211,\n    212, 213, 214, 215, 220, 372,\n    536, 537, 538, 559, 578, 579,\n    585, 594, 604, 605, 612, 613"
+        },
+        {
+          "type": "index_entry",
+          "bbox": [
+            135,
+            892,
+            315,
+            908
+          ],
+          "tagged_text": "Hong Kong, 560"
+        }
+      ]
+    },
+    {
+      "correction_id": "vic-0006",
+      "page_number": 650,
+      "block_id_hint": "p0650-b0082",
+      "anchor_text": "Kangra Valley, 143, 144",
+      "op": "split_block",
+      "reviewer": "visual-audit",
+      "note": "Restore the 5 right-column index entries below 'Kangra Valley, 143, 144' truncated by vertical coordinate drift on p. 650.",
+      "created_at": "2026-11-17T12:00:00+00:00",
+      "split_blocks": [
+        {
+          "type": "index_entry",
+          "bbox": [
+            548,
+            804,
+            801,
+            820
+          ],
+          "tagged_text": "Kangra Valley, 143, 144"
+        },
+        {
+          "type": "index_entry",
+          "bbox": [
+            548,
+            820,
+            725,
+            836
+          ],
+          "tagged_text": "Karachi, 66, 367"
+        },
+        {
+          "type": "index_entry",
+          "bbox": [
+            548,
+            836,
+            805,
+            852
+          ],
+          "tagged_text": "Karauli State, 25, 26, 27"
+        },
+        {
+          "type": "index_entry",
+          "bbox": [
+            548,
+            852,
+            765,
+            868
+          ],
+          "tagged_text": "Karr, W. Seton, 270"
+        },
+        {
+          "type": "index_entry",
+          "bbox": [
+            548,
+            868,
+            680,
+            884
+          ],
+          "tagged_text": "Karwar, 367"
+        },
+        {
+          "type": "index_entry",
+          "bbox": [
+            548,
+            884,
+            922,
+            916
+          ],
+          "tagged_text": "Kashmir, 17, 143, 424, 428, 447, 448,\n    449, 519, 520"
+        }
+      ]
+    }
+  ]
+}

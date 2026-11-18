@@ -8,10 +8,11 @@ imprint = "London: Kegan Paul, Trench, Tr\u00fcbner & Co."
 collection = "indian-economic-history"
 language = "en"
 declared_scripts = ["Latin"]
-active_run_id = "legacy-full-qwen37-primary-v1"
+active_run_id = "g38-batch-v1"
 
 [source]
 archive_id = "cu31924022938264"
+backup_archive_ids = ["openletterstolor00duttrich"]
 source_pdf = "sources/famines-and-land-assessments.originals.pdf"
 source_pdf_sha256 = "8c8ab173be136668d36ac634a5a95132c0b751c25a9f36e95d187c12e9c29371"
 
@@ -21,6 +22,4 @@ regions = ["Central Provinces", "Madras", "Bombay", "Bengal", "N.-W. Provinces"]
 subjects = ["famine", "land_revenue", "ryotwari", "permanent_settlement", "civil_service_salaries"]
 
 [extraction]
-# Reader profile (DECISIONS.md D15): 0.03% marked words; tables on 8% of pages. Rule of thumb: >=0.5% marked words or non-Latin script ->
-# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Hydrogen, no note; D28); else english_prose.
 reader_profile = "english_prose"

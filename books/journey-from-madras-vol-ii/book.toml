@@ -12,6 +12,7 @@ active_run_id = "g4-hydrogen-batch-v1"
 
 [source]
 archive_id = "journeyfrommadra02hami_2"
+backup_archive_ids = ["b30455091_0002"]
 source_pdf = "sources/journey-from-madras-vol-ii.originals.pdf"
 source_pdf_sha256 = "9c5d230d6349d990c144233d735e6a5c7c0f44408b115c247ea7d778b524865f"
 

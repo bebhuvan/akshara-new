@@ -1,0 +1,24 @@
+[book]
+book_id = "economics-in-india-inaugural-lecture-jevons-1915"
+title = "Economics in India"
+subtitle = "Inaugural Lecture Delivered at the University of Allahabad"
+authors = ["H. Stanley Jevons"]
+publication_year = 1915
+imprint = "Allahabad: Pioneer Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "economicsinindia00jevorich"
+source_pdf = "sources/economics-in-india-inaugural-lecture-jevons-1915.originals.pdf"
+source_pdf_sha256 = "c8ffdd608d110d20f3d83825103f88567d11b0a1e2a372ffe4a58120318781e4"
+
+[taxonomy]
+period_covered = "1900-1915"
+regions = ["All-India", "United Provinces"]
+subjects = ["economic_methodology", "indian_economic_research", "pamphlet"]
+
+[extraction]
+reader_profile = "english_prose"

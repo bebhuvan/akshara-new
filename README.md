@@ -43,8 +43,8 @@ akshara_new/
                         PROOFING_BRIEFING.md, & zero-storage static Proofing Studio
   config/               Fail-closed model pricing table (with scheduled_rates)
   schemas/ prompts/     Lean VLM wire contracts & deterministic AST schemas (6 schemas, 7 prompts)
-  src/akshara/          Compiler package (52 Python files, 1 unified CLI with 21 subcommands; `akshara size-budget` reports sizes)
-  workers/pr_relay/     Stateless ~195-line Cloudflare Worker turning browser edits into GitHub PRs
+  src/akshara/          Compiler package (59 Python files, 1 unified CLI with 22 subcommands; `akshara size-budget` reports sizes)
+  workers/pr_relay/     Stateless ~205-line Cloudflare Worker turning browser edits into GitHub PRs
   benchmarks/exam/      The fixed hard-page exam (scans, answer key, stored outputs, baseline); see `akshara benchmark --exam`
   tests/                pytest verification suite
 ```

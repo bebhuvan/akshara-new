@@ -1,0 +1,480 @@
+{
+  "version": "correction-v2",
+  "book_id": "musalmans-and-money-lenders",
+  "corrections": [
+    {
+      "correction_id": "scan-check-2026-11-17-p0062-b0008",
+      "page_number": 62,
+      "block_id_hint": "p0062-b0008",
+      "anchor_text": "To the Bunniah class the change to fixed cash assessments, the creation of individual rights in lands, and the introduction of civil courts administering laws a",
+      "op": "set_text",
+      "replacement_tagged_text": "To the Bunniah class the change to fixed cash assessments, the creation of individual rights in lands, and the introduction of civil courts administering laws and procedure code framed on European models, were as welcome as would be the succession to a great estate of an impecunious Anglo-Indian, or the discovery of a gold mine on his land to an Australian settler. With their inherited business habits, their want of sympathy for Musalmans, their unscrupulous greed for gain, their established position as accountants and factors for the agricultural population, their monopoly of education, of general intelligence, and of",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0062.png: ink fleck over 'y' misread as acute; restored printed 'monopoly'.",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0198-b0004",
+      "page_number": 198,
+      "block_id_hint": "p0198-b0004",
+      "anchor_text": "rejected like misfits at a ready-made store ? What would be thought of an English Act passed for Great Britain and Ireland, and then limited to the crofters of ",
+      "op": "set_text",
+      "replacement_tagged_text": "rejected like misfits at a ready-made store ? What would be thought of an English Act passed for Great Britain and Ireland, and then limited to the crofters of Skye ? The analogy fails to show the anomaly of what has been done in India, because in no part of Great Britain can any community be found so low in the scale of civilization as in the Central Provinces of India. I know of whole villages where the current vernacular has no written character; where there is no currency, and all the resources of the village cannot raise change for a rupee; where men and women, on their rare appearance in court, are addressed even by natives through an interpreter, and are sworn by \"the black dog ;\" where, on the occasion of an epidemic, the collective wisdom of the community will seize on an old woman supposed to be connected with the visitation, and will pound her to death in a tank. Such are some of the Gonds who are counted by hundreds of thousands. They are mostly agriculturists of the roughest type ; and if one of them now finds closed the familiar pathway to his immemorial field, he must be told in English, which he cannot of course understand—and yet he can be told in no other tongue— that he must sue the dominant owner for a release of the servient heritage under Chapters IV and V of the Easements Act. The simple savage will reply that he is a poor man, and knows nothing of easements, and cannot afford a pleader. He must then be informed that such is the law, and that it is one of the merits of our system that the law is the same for rich and poor alike. Can it be maintained that the Easements Act, any more than the Specific Relief Act, finds any warrant in the constitutional scheme of Indian legislation, or that the passing of them is not clearly amenable to Sir H. S. Maine's censure ?",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0198.png: ink fleck over 'e' misread as acute; restored printed 'villages'.",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0120-b0008",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0008",
+      "anchor_text": "District. | Tract. | Average annual rain-\nfall in inches. | AREA IN SQUARE\nMILES DEPENDENT\nON RAINFALL. | Estimated land re-\nvenue of area in\ncolumn 4.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "District.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Tract.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average annual rain-\nfall in inches.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "AREA IN SQUARE\nMILES DEPENDENT\nON RAINFALL.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Estimated land re-\nvenue of area in\ncolumn 4.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0120.png: top header 'AREA IN SQUARE MILES...' spans cols 4-6 (7 columns total).",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0120-b0014",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0014",
+      "anchor_text": "Jhelum ... | Pind-Dadan-Khan\nChakwal ...\nTallaganj",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Jhelum ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Pind-Dadan-Khan\nChakwal ...\nTallaganj",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18\n15\n19",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "752",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,576",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,328",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,40,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0120.png: reunited Jhelum row split across b0014/b0015 into all 7 columns; all column totals match exactly.",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0120-b0015",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0015",
+      "anchor_text": "18\n15\n19 | 752 | 2,576 | 3,328 | 2,40,000",
+      "op": "drop_residue",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Right half of Jhelum row merged back into p0120-b0014.",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0125-b0004",
+      "page_number": 125,
+      "block_id_hint": "p0125-b0004",
+      "anchor_text": "Name of district. | Name of river or tract. | Annual culti-vated area in square miles in 1884-85. | Revenue in 1884-85. | REMARKS.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Name of\ndistrict.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Name of river\nor tract.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Annual culti-\nvated area in\nsquare miles\nin 1884-85.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Revenue\nin 1884-85.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Remarks</sc>.",
+          "colspan": 1,
+          "rowspan": 2
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0125.png: Remarks header occupies header rows 1-2 (rowspan=2), vertical Remarks text sits in data+total body below.",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0125-b0006",
+      "page_number": 125,
+      "block_id_hint": "p0125-b0006",
+      "anchor_text": "Bannu ... | Indus & Kur-ram. | 118 | 90,259",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Bannu ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Indus & Kur-\nram.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "118",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90,259",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>These figures are taken from the Revenue Administra-\ntion Report for 1884-85, Statement XB.</i>",
+          "colspan": 1,
+          "rowspan": 7
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0125.png: vertical Remarks note spans all 6 data rows and Total row cleanly across 5 columns.",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0125-b0012",
+      "page_number": 125,
+      "block_id_hint": "p0125-b0012",
+      "anchor_text": "Total ... | ... | 1,081 | 6,31,069 | These figures are taken from the Revenue Administra-\ntion Report for 1884-85, Statement XB.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Total ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,081",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,31,069",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0125.png: Total row occupies cols 0-3 (col 4 spanned by vertical Remarks from b0006).",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0147-b0009",
+      "page_number": 147,
+      "block_id_hint": "p0147-b0009",
+      "anchor_text": "52 | Sundays.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Sundays.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0147.png: align footnote deduction table to 3-column grid.",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0147-b0010",
+      "page_number": 147,
+      "block_id_hint": "p0147-b0010",
+      "anchor_text": "17 | Mahomedan holidays.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mahomedan holidays.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0147.png: align footnote deduction table to 3-column grid.",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0147-b0015",
+      "page_number": 147,
+      "block_id_hint": "p0147-b0015",
+      "anchor_text": "128",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "128",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0147.png: total '128' aligns under col 0 count column in 3-column grid.",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0191-b0007",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0007",
+      "anchor_text": "| | AREA IN SQUARE MILES. |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "AREA IN SQUARE MILES.",
+          "colspan": 9,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0191.png: top header band spans 13 columns cleanly.",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0191-b0008",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0008",
+      "anchor_text": "| | A.—RESERVED FOR AGRICULTURISTS. | B.—UNRESERVED. | |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "No.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "District.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "Average annual land revenue (fixed, fluctuating, and miscellaneous), 1877 to 1881.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "A.—RESERVED FOR AGRICULTURISTS.",
+          "colspan": 5,
+          "rowspan": 1
+        },
+        {
+          "text": "B.—UNRESERVED.",
+          "colspan": 4,
+          "rowspan": 1
+        },
+        {
+          "text": "REMARKS.",
+          "colspan": 1,
+          "rowspan": 3
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0191.png: placed No./District/Land-Revenue/REMARKS into cols 0,1,2,12 (rowspan=3) without overlapping cols 3-11.",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0191-b0009",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0009",
+      "anchor_text": "| | Cultivated. | Uncultivated. | Total. | Round towns and large villages. | Irrigated from wells and jhalars. | Total. | Grand Total. | REMARKS.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Cultivated.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Uncultivated.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Total.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Round towns and large villages.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Irrigated from wells and jhalars.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Total.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Grand Total.",
+          "colspan": 1,
+          "rowspan": 2
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0191.png: subheader covers cols 3-11 (13 cols total including rowspan=3 slots from b0008).",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0191-b0010",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0010",
+      "anchor_text": "No. | District. | Average annual land revenue (fixed, fluctuating, and miscellaneous), 1877 to 1881. | Báráni, or under direct rainfall. | Sailáb, or under rive",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Báráni, or under direct rainfall.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Sailáb, or under river inundation.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Canal.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0191.png: sub-labels under Cultivated occupy cols 3-5 cleanly (13 cols total).",
+      "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0017-b0003",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0003",
+      "anchor_text": "and river bed between the Indus south of Bannu (Edwardesabad) and the Suliman Range, which forms the western boundary of British India, this great south-western",
+      "op": "set_text",
+      "replacement_tagged_text": "and river bed between the Indus south of Bannu (Edwardesabad) and the Suliman Range, which forms the western boundary of British India, this great south-western plain is broken up, by the river system flowing through it, into four \"<i>doabs</i>\" or tongues of land between rivers. In good seasons each \"<i>doab</i>\" is throughout the autumn, and early months in the cold weather, covered with a flush of grass and scrub jungle, and thus affords ample pasturage to the numerous flocks and herds of the graziers who occupy it. But for the first six months of the year, whenever the hot weather rains fail, in place of such prairie-like verdure the land looks, as it is often called, \" a howling wilderness \"—a desert such as the shores of the Red Sea appear to the P. and O. passenger. As the banks or lips of the valleys within which the Punjab rivers flow form the line of demarcation between desert and green pasturage or rich corn land, the change from one to the other is always abrupt and sudden.",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0017.png: restored hyphenated compound 'prairie-like' from 'prairielike' at line break.",
+      "created_at": "2026-11-17T06:39:22.418096+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0019-b0008",
+      "page_number": 19,
+      "block_id_hint": "p0019-b0008",
+      "anchor_text": "Many centuries before Christ, successive Aryan colonists had crossed the Indus, and, everpressing eastward, had driven out or absorbed the aboriginal occupants,",
+      "op": "set_text",
+      "replacement_tagged_text": "Many centuries before Christ, successive Aryan colonists had crossed the Indus, and, ever-pressing eastward, had driven out or absorbed the aboriginal occupants, and increased and multiplied into a great and civilized people. Later came Scythian swarms. At the time of Alexander the Great's invasion (320 <i>B. C.</i>), the Punjab was ruled by Hindu Rajas, the country was studded with walled towns, and Buddhism was for the time obscuring Brahminism. The jungly beds of the Punjab rivers and the desert tracts between them were roamed over by bands of pastoral nomads, probably of Scythian origin, and certainly the ancestors of some of the Jat and nondescript Musalman tribes of to-day. There can be no doubt that from pre-historic up to recent times, bands of mountaineers from Afghanistan and Khorasan, either independently as peaceful colonists, or as a force in an army of invasion, were constantly settling down as graziers and cultivators in thinly occupied tracts in the Punjab. The continuous flow of immigrants from the west—each successive swarm displacing and pushing further east or absorbing a group of earlier squatters— was only finally stopped by the British annexation of the",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0019.png: restored hyphenated compound 'ever-pressing' from 'everpressing' at line break.",
+      "created_at": "2026-11-17T06:39:22.418096+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0028-b0005",
+      "page_number": 28,
+      "block_id_hint": "p0028-b0005",
+      "anchor_text": "30 years since the Khalsa was the ruling power in the land, yet outside a few fanatical bodies, there is, so far as we know, no secret repining, no hankering af",
+      "op": "set_text",
+      "replacement_tagged_text": "30 years since the Khalsa was the ruling power in the land, yet outside a few fanatical bodies, there is, so far as we know, no secret repining, no hankering after what has passed away. But the Sikh retains the energy and determination which made his name renowned, and, though still inclined to military service, carries them into the more peaceful pursuits of husbandry. In 1853 Sir Richard Temple wrote:—\"The staunch foot-soldier has become the sturdy cultivator, and the brave officer is now the village elder; and their children now grasp the plough with the same strong hand with which the father wielded the sword.\" The prohibition against the use of tobacco has driven them to spirits and drugs, which are not unseldom indulged in to excess. But the evil is largely confined to the wealthier classes, and is more than counterbalanced by the manly love of field sports and open-air exercise, which their freedom from restraint in the matter of taking animal life and their natural pride, exercising and displaying that freedom, have engendered in them. The Sikh is more independent, more brave, more manly, than the Hindu, and no whit less industrious and thrifty; while he is less conceited than the Musalman, and not devoured by that carking discontent which so often seems to suppress the latter.",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0028.png: restored hyphenated compound 'open-air' from 'openair' at line break.",
+      "created_at": "2026-11-17T06:39:22.418096+00:00"
+    },
+    {
+      "correction_id": "mus-p0003-drop-barcode",
+      "page_number": 3,
+      "block_id_hint": "p0003-b0003",
+      "anchor_text": "Library barcode",
+      "op": "drop_residue",
+      "reviewer": "codex-audit",
+      "note": "Exclude Cornell University Library barcode sticker from editorial figures.",
+      "created_at": "2026-11-18T05:45:00Z"
+    }
+  ]
+}

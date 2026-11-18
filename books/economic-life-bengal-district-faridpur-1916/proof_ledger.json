@@ -1,0 +1,174 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "economic-life-bengal-district-faridpur-1916",
+  "pages": {
+    "92": {
+      "page_number": 92,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "d439c62fe58a86e78b7a7b1c50d3a0fcc4ebde920e6ab8c224a86d6b87c84edd",
+      "page_text_sha256": "d95261762dc12f9ea30e12b0665f90495c22c2a14252d4afb45d867b26992536",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-17T06:53:43.236535+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "b6f4a6d1ee6f027a056c655eb59ccb07a90ea981d1927fc4c124607ae45c0cd5",
+        "reread_block_ids": [
+          "p0092-b0014"
+        ],
+        "confirmed_block_ids": [
+          "p0092-b0014"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "123": {
+      "page_number": 123,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f13f528cafed18048ae20fbffb4397c54be14910d337b68384d92a69482b8264",
+      "page_text_sha256": "eaee188ac5c096014d5bbca3be492af75eed8b3aaafd995d8efa1f9ebaf480f1",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-17T06:53:43.236535+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "b6f4a6d1ee6f027a056c655eb59ccb07a90ea981d1927fc4c124607ae45c0cd5",
+        "reread_block_ids": [
+          "p0123-b0012"
+        ],
+        "confirmed_block_ids": [
+          "p0123-b0012"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "155": {
+      "page_number": 155,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "c8234b890854e131c16c1a4c69e5dbb0fb08a288ecb5fdbe1f409db5ec552d39",
+      "page_text_sha256": "c07deb0dc37d161c0d18c9cec7bd94ebe92a212df374a6187d2e49506342214d",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-17T06:53:43.236535+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "b6f4a6d1ee6f027a056c655eb59ccb07a90ea981d1927fc4c124607ae45c0cd5",
+        "reread_block_ids": [
+          "p0155-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0155-b0011"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "156": {
+      "page_number": 156,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f9bca159b010fc03fd94ff18a1d3f02d28ba8bf57df3465014825d666fe682b5",
+      "page_text_sha256": "25a426ef3135487e3c2b1e98c7ca12eeee45c1071eec0ebeee65c23ea53477d6",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-17T06:53:43.236535+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "b6f4a6d1ee6f027a056c655eb59ccb07a90ea981d1927fc4c124607ae45c0cd5",
+        "reread_block_ids": [
+          "p0156-b0010"
+        ],
+        "confirmed_block_ids": [
+          "p0156-b0010"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "157": {
+      "page_number": 157,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "2311baa4b6b80aa51f005eeb5750c6f2d0e80afd73b258313a0ef3feedbe69e5",
+      "page_text_sha256": "39cfaaf96e23ccc43c9672d423ded7101ee4028de75fe47b3f8ffbb2cbbec193",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-17T06:53:43.236535+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "b6f4a6d1ee6f027a056c655eb59ccb07a90ea981d1927fc4c124607ae45c0cd5",
+        "reread_block_ids": [
+          "p0157-b0010"
+        ],
+        "confirmed_block_ids": [
+          "p0157-b0010"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "158": {
+      "page_number": 158,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "b3778db2c98338f902d38f090c72a6f502777d13c0714cfc0bd926c01e3a5252",
+      "page_text_sha256": "55a6666383f11327d1bd7fbb74230a56fed38dca9b0ae7289067ee657499c849",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-17T06:53:43.236535+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "b6f4a6d1ee6f027a056c655eb59ccb07a90ea981d1927fc4c124607ae45c0cd5",
+        "reread_block_ids": [
+          "p0158-b0012"
+        ],
+        "confirmed_block_ids": [
+          "p0158-b0012"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "121": {
+      "page_number": 121,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "a79f004141b91b6a2283b863abef726781e98bf3d45be827c3926f5ebd7b93b0",
+      "page_text_sha256": "a5015812d512a3078a7cae9136662942115baaa96cff28bc49a297c74d6afd7f",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-17T06:53:43.236535+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "b6f4a6d1ee6f027a056c655eb59ccb07a90ea981d1927fc4c124607ae45c0cd5",
+        "reread_block_ids": [
+          "p0121-b0017"
+        ],
+        "confirmed_block_ids": [
+          "p0121-b0017"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+[book]
+book_id = "early-travels-in-india-1583-1619"
+title = "Early Travels in India, 1583\u20131619"
+subtitle = "Narratives of Ralph Fitch, John Mildenhall, William Hawkins, William Finch, Nicholas Withington, Thomas Coryat, and Edward Terry"
+authors = ["William Foster"]
+publication_year = 1921
+imprint = "London: Humphrey Milford, Oxford University Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "earlytravelsinin00fostuoft"
+source_pdf = "sources/early-travels-in-india-1583-1619.originals.pdf"
+source_pdf_sha256 = "6763b03c9d2c5983f1f570f8bbda71b9903a49a898067fa7957a7732a1dbd18f"
+
+[taxonomy]
+period_covered = "1583-1619"
+regions = ["Mughal Empire", "Gujarat", "Agra", "Lahore", "Burhanpur", "Bengal"]
+subjects = ["trade_routes", "indigo", "textiles", "mughal_court", "weights_and_coins", "caravan_commerce"]
+
+[extraction]
+reader_profile = "english_prose"

@@ -1,0 +1,23 @@
+[book]
+book_id = "productive-resources-of-india-royle-1840"
+title = "Essay on the Productive Resources of India"
+subtitle = ""
+authors = ["J. Forbes Royle"]
+publication_year = 1840
+imprint = "London: W. H. Allen and Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "essayonproductiv00roylrich"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1780-1840"
+regions = ["All-India"]
+subjects = ["cotton", "silk", "indigo", "tea_cultivation", "botanical_gardens", "commercial_crops"]
+
+[extraction]
+reader_profile = "english_prose"

@@ -161,6 +161,19 @@ def test_native_pixel_adaptive_zoom_and_mrc_optical_triage(tmp_path: Path):
     blank_jp2 = Image.new("L", (200, 300), color=248)
     assert _pair_correlation(blank_pdf, blank_jp2) == 1.0
 
+    # Sparse flyleaf with <1% ink (e.g., corner call-number mark) + subtle JP2 shading gradient
+    sparse_pdf = Image.new("L", (192, 288), color=255)
+    sparse_jp2 = Image.new("L", (192, 288), color=155)
+    for y in range(288):
+        shade = 155 - int(6 * (y / 288))
+        for x in range(192):
+            sparse_jp2.putpixel((x, y), shade)
+    for y in range(252, 258):
+        for x in range(155, 170):
+            sparse_pdf.putpixel((x, y), 0)
+            sparse_jp2.putpixel((x, y), 20)
+    assert _pair_correlation(sparse_pdf, sparse_jp2) >= 0.90
+
 
 def test_indo_persian_romanization_and_vedic_indic_combining_marks():
     blocks = [

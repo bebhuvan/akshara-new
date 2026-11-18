@@ -8,12 +8,13 @@ imprint = "London: Swan Sonnenschein & Co."
 collection = "indian-economic-history"
 language = "en"
 declared_scripts = ["Latin"]
-active_run_id = "legacy-20260902T065418Z"
+active_run_id = "g4-hydrogen-batch-v1"
 
 [source]
-archive_id = "povertyandunbrit00naoruoft"
-source_pdf = "sources/naoroji_poverty_1901_uoft.originals.pdf"
-source_pdf_sha256 = "740fe2375e0ffcd1de866d75f050bb25985a9f9a6a53010b96385557a9a3604e"
+archive_id = "povertyunbritish00naoruoft"
+backup_archive_ids = ["cu31924022963916"]
+source_pdf = "sources/poverty-and-un-british-rule.originals.pdf"
+source_pdf_sha256 = "14cc414475c6d794d1c13d57ddd95f51cefce17335e9628841510d255765e9a1"
 
 [taxonomy]
 period_covered = "1835-1901"
@@ -21,6 +22,4 @@ regions = ["All-India", "Bengal", "Bombay", "Madras", "Punjab"]
 subjects = ["drain_of_wealth", "national_income", "taxation", "trade_balance", "public_expenditure"]
 
 [extraction]
-# Reader profile (DECISIONS.md D15): tables on 18% of pages. Rule of thumb: >=0.5% marked words or non-Latin script ->
-# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Hydrogen, no note; D28); else english_prose.
 reader_profile = "tables"

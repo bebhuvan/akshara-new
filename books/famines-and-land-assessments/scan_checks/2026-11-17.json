@@ -1,0 +1,67 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "famines-and-land-assessments",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+  "checked_at": "2026-11-17T06:33:14.815767+00:00",
+  "method": "Direct visual inspection of 300-DPI page renders and high-zoom crops from sources/famines-and-land-assessments.originals.pdf (cu31924022938264) plus backup witness crop (openletterstolor00duttrich) for p.312.",
+  "checks": [
+    {
+      "page_number": 59,
+      "block_id": "p0059-b0017",
+      "token": "Rs. 14 | 0 | 0",
+      "verdict": "printed_as_read",
+      "note": "Page 59 Rs./As./P. column sums 9 Rs. + 78 As. + 24 P. = Rs. 14 0 As. 0 P. (12 Pies = 1 Anna, 16 Annas = 1 Rupee); matches scan exactly."
+    },
+    {
+      "page_number": 310,
+      "block_id": "p0310-b0017",
+      "token": "15,591 .. 98,37,674",
+      "verdict": "printed_as_read",
+      "note": "Page 310 (book p.286) total row matches printed scan across all columns; p0310-b0016 ('TOTAL Europeans/Eurasians/Natives') is a breakdown subtotal already summed from the department rows above."
+    },
+    {
+      "page_number": 311,
+      "block_id": "p0311-b0028",
+      "token": "<unclear></unclear>1 | 64 .. 12,05,64,770",
+      "verdict": "printed_as_read",
+      "note": "Page 311 (book p.287) right-side total row matches printed scan; p0311-b0025..27 are European/Eurasian/Native breakdown subtotals matching grand total 28,041 / 12,05,64,770."
+    },
+    {
+      "page_number": 312,
+      "block_id": "p0312-b0028",
+      "token": "4,605 .. 14,<unclear>...</unclear>",
+      "verdict": "printed_as_read",
+      "note": "Page 312 (book p.288) cropped on right fore-edge at '14,' (vs '12,' + '1,' subtotals); facing page 313 (book p.289) R.30k-40k No. prints compositor transposition '25' for 49+1+2=52."
+    },
+    {
+      "page_number": 313,
+      "block_id": "p0313-b0023",
+      "token": "25 (vs 49+1+2=52)",
+      "verdict": "printed_as_read",
+      "note": "Page 313 (book p.289) R.30,000-40,000 No. column prints '25' in both Europeans subtotal and Grand Total although rows sum to 49+1+2=52; authentic 1900 print discrepancy preserved per D22."
+    },
+    {
+      "page_number": 314,
+      "block_id": "p0314-b0030",
+      "token": "2,102 .. 55 | 3<unclear></unclear>",
+      "verdict": "printed_as_read",
+      "note": "Page 314 (book p.290) total row matches printed scan through '55 | 3' (trailing digits clipped in binding); aligned with 450-DPI blind strip and paired facing p.315 ('76.380' printed with period)."
+    },
+    {
+      "page_number": 315,
+      "block_id": "p0315-b0023",
+      "token": "76.380",
+      "verdict": "printed_as_read",
+      "note": "Page 315 (book p.291) R.8,000-9,000 Amount total literally prints '76.380' with a period instead of a comma for 10,058 + 66,322 = 76,380; preserved as printed."
+    },
+    {
+      "page_number": 317,
+      "block_id": "p0317-b0016",
+      "token": "94 | 14,724 .. 180 | 54,522",
+      "verdict": "printed_as_read",
+      "note": "Sideways broadside page 317 visually verified upright against page_0317.png: all 10 numeric cells match 1900 print exactly (Stage 3 blind strip cropped column header band)."
+    }
+  ]
+}

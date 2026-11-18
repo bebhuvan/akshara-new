@@ -1,0 +1,3356 @@
+{
+  "version": "correction-v2",
+  "book_id": "essays-speeches-addresses-writings-naoroji-1887",
+  "run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "corrections": [
+    {
+      "correction_id": "c001",
+      "page_number": 24,
+      "block_id_hint": "p0024-b0002",
+      "anchor_text": "say that since 1866 Mr. Dadabhai is better known for his work in connection with the East India Association and the championship of the rights of the Indian peo",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Inline cross-ref asterisk points to centered heading p0024-b0003, not a bottom footnote.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "say that since 1866 Mr. Dadabhai is better known for his work in connection with the East India Association and the championship of the rights of the Indian people. On his return to Bombay in 1869 for a time, the native community of Bombay voted him an address,* a purse, and a portrait. Out of this purse, he has, according to general report, spent the greater portion in works of public"
+    },
+    {
+      "correction_id": "c002",
+      "page_number": 76,
+      "block_id_hint": "p0076-b0002",
+      "anchor_text": " | Real Value. | Real and Declared Value | Real Value. | below, table (a)*, it will be seen that in these \"official values,\" somehow or other, the imports are g",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Table (a)* is an inline subtable reference, not a bottom footnote.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Real Value.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Real and Declared Value",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Real Value.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "below, table (<i>a</i>)*, it will be seen that in these \"official values,\" somehow or other, the imports are greatly undervalued, and the exports overvalued. So it is evident that could those \"official values\" be converted into real values, the balance of imports over exports during the last fifty years will be far above £300,000,000, perhaps £400,000,000, say £350,000,000. These £350,000,000, with interest, will be above £1,000,000,000, while all before 1814, with interest, still remains to be added. My adoption of £500,000,000 may not be one-third of the actual benefit already derived by England.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c003",
+      "page_number": 76,
+      "block_id_hint": "p0076-b0029",
+      "anchor_text": "* Table (a) from Appendix (A) of Second Customs Report of 1857 :—",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Inline subtable heading marker *, not a bottom footnote.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "* Table (<i>a</i>) from Appendix (A) of Second Customs Report of 1857 :—"
+    },
+    {
+      "correction_id": "c004",
+      "page_number": 77,
+      "block_id_hint": "p0077-b0017",
+      "anchor_text": "+ This includes Governors, Judges, Bishops, and Chaplains.",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Scan clearly prints dagger footnote symbol † matching p0077-b0006, misread as +.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "<sup>†</sup> This includes Governors, Judges, Bishops, and Chaplains.",
+      "replacement_note_label": "†"
+    },
+    {
+      "correction_id": "c005",
+      "page_number": 135,
+      "block_id_hint": "p0135-b0007",
+      "anchor_text": "6. The Commissioners to make an annual report to Parliament, specifying the sums raised, applied and repaid under these rules, up to the 31st December in each y",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Item 6. is part of the continued * footnote from p. 134, not a separate footnote labelled 6.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "6. The Commissioners to make an annual report to Parliament, specifying the sums raised, applied and repaid under these rules, up to the 31st December in each year, with the following particulars—",
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "c006",
+      "page_number": 213,
+      "block_id_hint": "p0213-b0005",
+      "anchor_text": "(Parliamentary Return [c. 587] of 1872, page 16—Trade and Navigation Returns of the United Kingdom.)",
+      "op": "set_type",
+      "reviewer": "visual-audit",
+      "note": "Parenthetical Parliamentary Return citation is the source caption under the table.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_type": "table_caption",
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "c009",
+      "page_number": 270,
+      "block_id_hint": "p0270-b0013",
+      "anchor_text": "2. The Duke of Argyll in Council will send a copy of your letter to the Government of India, and again request the early attention of that authority to that sub",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Zoomed crop confirms broken type 'n' in 'India' is clearly legible.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "2. The Duke of Argyll in Council will send a copy of your letter to the Government of India, and again request the early attention of that authority to that subject."
+    },
+    {
+      "correction_id": "c011",
+      "page_number": 299,
+      "block_id_hint": "p0299-b0007",
+      "anchor_text": "† Total Imports | $2,745,141,403",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Remove duplicate inline <sup>†</sup> from table row inside † footnote calculation.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "† Total Imports",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "$2,745,141,403",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c012",
+      "page_number": 299,
+      "block_id_hint": "p0299-b0011",
+      "anchor_text": "Excess of Imports ...$717,774,734, at 50d., for five years = £149,536,403 Average per annum $143,554,947, at 50d. = £29,907,280.",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Restore † note_label on the bottom summary block of the † footnote calculation.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "<sup>†</sup> Excess of Imports ...$717,774,734, at 50d., for five years = £149,536,403 Average per annum $143,554,947, at 50d. = £29,907,280.",
+      "replacement_note_label": "†"
+    },
+    {
+      "correction_id": "c013",
+      "page_number": 321,
+      "block_id_hint": "p0321-b0004",
+      "anchor_text": "The question now before you is whether Ireland shall have its Home Rule or not. (“Yes, yes.”) The details are a different question altogether. I will therefore ",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Zoomed crop confirms 'says so.' is clearly printed.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "The question now before you is whether Ireland shall have its Home Rule or not. (“Yes, yes.”) The details are a different question altogether. I will therefore confine myself to those particular points which affect the principle of Home Rule. The first thing I will say is something about Mr. Gladstone himself. (Loud cheers.) Grand Old Man he is—(renewed cheers)—and not only all England, but all India says so. (Vociferous cheers.) He has been much twitted that he is inconsistent with himself—that he has said something some time ago and something different now. But those that can understand the man can understand how very often a great man may appear inconsistent when in reality he is consistent in the best and highest sense of the word. That is, he is consistent with truth, justice, right, and has the courage of his convictions. Mr. Gladstone thought something at one time, but as circumstances changed, and new light came, and new power was wielded by the Irish people, he saw that this change of circumstances required a reconsideration of the whole question. He came to the conclusion that the only remedy for this discord between two sisters was to let the younger sister have her own household. (Cheers.) When he saw that he had the courage of his conviction, the moral courage to come forward before the world and say, “I see that this is the remedy: let the English nation adopt it.” And I have no doubt that they will adopt it."
+    },
+    {
+      "correction_id": "c014",
+      "page_number": 423,
+      "block_id_hint": "p0423-b0002",
+      "anchor_text": "it, nor would I care to serve under such circumstances. I give below* translation of the monstrous “agreement” of 25",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Inline cross-ref * points to centered heading p0423-b0003, not a bottom footnote.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "it, nor would I care to serve under such circumstances. I give below* translation of the monstrous “agreement” of 25"
+    },
+    {
+      "correction_id": "c015",
+      "page_number": 423,
+      "block_id_hint": "p0423-b0003",
+      "anchor_text": "* To His Highness Shrimant Sirkar.",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Centered letter salutation heading *, not a bottom footnote.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "* <i>To His Highness Shrimant Sirkar.</i>"
+    },
+    {
+      "correction_id": "c016",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0005",
+      "anchor_text": "1 | 34,881 | *†1,500 | 52,321,500 | 5·49 | 95,30,328",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Separate combined *† superscript into distinct * and † footnote callouts matching footnotes p0451-b0037 and b0038.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34,881",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>*</sup><sup>†</sup>1,500",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52,321,500",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5·49",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "95,30,328",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c_483_b0004",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0004",
+      "anchor_text": "DADABHAI NAOROJI.",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Widen full-width horizontal bbox on single-column letter signature/address.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "DADABHAI NAOROJI.",
+      "replacement_bbox": [
+        133,
+        276,
+        955,
+        290
+      ]
+    },
+    {
+      "correction_id": "c_483_b0005",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0005",
+      "anchor_text": "32, Great St. Helens, London, 13th September 1880.",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Widen full-width horizontal bbox on single-column letter signature/address.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "32, Great St. Helens, London, 13th September 1880.",
+      "replacement_bbox": [
+        133,
+        292,
+        955,
+        329
+      ]
+    },
+    {
+      "correction_id": "c_483_b0006",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0006",
+      "anchor_text": "India Office, S. W., 15th October 1880.",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Widen full-width horizontal bbox on single-column letter signature/address.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "<sc>India Office</sc>, S. W., <i>15th October</i> 1880.",
+      "replacement_bbox": [
+        133,
+        347,
+        955,
+        383
+      ]
+    },
+    {
+      "correction_id": "c_483_b0009",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0009",
+      "anchor_text": "I am, Sir, Your obedient servant, LOUIS MALLET.",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Widen full-width horizontal bbox on single-column letter signature/address.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "I am, Sir, Your obedient servant, LOUIS MALLET.",
+      "replacement_bbox": [
+        133,
+        470,
+        955,
+        529
+      ]
+    },
+    {
+      "correction_id": "c_483_b0010",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0010",
+      "anchor_text": "Mr. Dadabhai Naoroji.",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Widen full-width horizontal bbox on single-column letter signature/address.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "<sc>Mr. Dadabhai Naoroji.</sc>",
+      "replacement_bbox": [
+        133,
+        532,
+        955,
+        545
+      ]
+    },
+    {
+      "correction_id": "c_483_b0012",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0012",
+      "anchor_text": "32, Great St. Helen's, London, 16th November 1880.",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Widen full-width horizontal bbox on single-column letter signature/address.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "32, Great St. Helen's, London, 16th November 1880.",
+      "replacement_bbox": [
+        133,
+        596,
+        955,
+        633
+      ]
+    },
+    {
+      "correction_id": "c_483_b0016",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0016",
+      "anchor_text": "I am, Sir, Your obedient servant, DADABHAI NAOROJI.",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Widen full-width horizontal bbox on single-column letter signature/address.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "I am, Sir, Your obedient servant, DADABHAI NAOROJI.",
+      "replacement_bbox": [
+        133,
+        887,
+        955,
+        940
+      ]
+    },
+    {
+      "correction_id": "c026",
+      "page_number": 514,
+      "block_id_hint": "p0514-b0006",
+      "anchor_text": "* The father of Baboo Dwarkanath Mittra, the present Judge of the Bengal High Court, was a clerk at Rs. 5 per month; Baboos K. M. Chatterjee and S. Sirkar, both",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Scan clearly prints 'Nana Morojee', misread with Katakana bytes.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "<sup>*</sup> The father of Baboo Dwarkanath Mittra, the present Judge of the Bengal High Court, was a clerk at Rs. 5 per month; Baboos K. M. Chatterjee and S. Sirkar, both occupying high positions in the service, began as cooks. Baboo Digumbur Mittra, lately a member of the Legislative Council of Bengal; Pundit Vydiasagur, late Principal of Sanscrit College; the present Principal of the same College; Molvi Abdool Lalif, lately a member of the Legislative Council of Bengal; Moonshi Ameer Ally, also a member of Council, and several other worthies of Calcutta, claim no high birth. The father of Mr. Maneckjee Cursetjee, the second Judge of the Small Cause Court of Bombay, was a \"self-made man.\" Messrs. Dosabhoy Framjee and Nana Morojee, Magistrates of Bombay, are highly respected."
+    },
+    {
+      "correction_id": "c027",
+      "page_number": 567,
+      "block_id_hint": "p0567-b0007",
+      "anchor_text": "I have never felt more disappointed and grieved with any writings by an Englishman than with the two articles by Sir Grant Duff—a gentleman who has occupied the",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Zoomed crop confirms 'sensational' with intact upright 'l', not superscript '1'.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_tagged_text": "I have never felt more disappointed and grieved with any writings by an Englishman than with the two articles by Sir Grant Duff—a gentleman who has occupied the high positions of Under-Secretary of State for India and Governor of Madras. Whether I look to the superficiality and levity of his treatment of questions of serious and melancholy importance to India, or to the literary smartness of offhand reply which he so often employs in the place of argument, or to the more sensational assertions which he puts forward as proofs, I cannot but feel that both the manner and matter of the two articles are, in many parts, unworthy of a gentleman of Sir Grant Duff's position and expected knowledge. But what is particularly more regrettable is his attitude towards the educated classes, and the sneers he has levelled against higher education itself. If there is one thing more than another for which the Indian people are peculiarly and deeply grateful to the British nation, and which is one of the chief reasons for their attachment and loyalty to British rule, it is the blessing of education which Britain has bestowed on India. Britain has every reason to be proud of, and to be satisfied with, the results, for it is the educated classes who realize and appreciate most the beneficence and good intentions of the British nation; and by"
+    },
+    {
+      "correction_id": "c_587_b0012",
+      "page_number": 587,
+      "block_id_hint": "p0587-b0012",
+      "anchor_text": "* Russian Empire | 12 | 0 | Austro-Hungarian Empire | 47 | 0",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Country prefixes * and † are inline table symbols explained in p0587-b0009, not bottom footnotes.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "* Russian Empire",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Austro-Hungarian Empire",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c_587_b0013",
+      "page_number": 587,
+      "block_id_hint": "p0587-b0013",
+      "anchor_text": "* Norway | 61 | 7 | †Roumania | 27 | 0",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Country prefixes * and † are inline table symbols explained in p0587-b0009, not bottom footnotes.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "* Norway",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "61",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "†Roumania",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "27",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c_587_b0015",
+      "page_number": 587,
+      "block_id_hint": "p0587-b0015",
+      "anchor_text": "* Denmark | 97 | 5 | Egypt | 38 | 9",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Country prefixes * and † are inline table symbols explained in p0587-b0009, not bottom footnotes.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "* Denmark",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "97",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Egypt",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c_587_b0016",
+      "page_number": 587,
+      "block_id_hint": "p0587-b0016",
+      "anchor_text": "German Empire | 107 | 2 | *United States | 55 | 6",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Country prefixes * and † are inline table symbols explained in p0587-b0009, not bottom footnotes.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "German Empire",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "107",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "*United States",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "55",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c_587_b0018",
+      "page_number": 587,
+      "block_id_hint": "p0587-b0018",
+      "anchor_text": "* Belgium | 375 | 2 | †Chili | 149 | 0",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Country prefixes * and † are inline table symbols explained in p0587-b0009, not bottom footnotes.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "* Belgium",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "375",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "†Chili",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "149",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c_587_b0019",
+      "page_number": 587,
+      "block_id_hint": "p0587-b0019",
+      "anchor_text": "* France | 68 | 7 | †Argentine Republic | 90 | 8",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Country prefixes * and † are inline table symbols explained in p0587-b0009, not bottom footnotes.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "* France",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "68",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "†Argentine Republic",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c_587_b0020",
+      "page_number": 587,
+      "block_id_hint": "p0587-b0020",
+      "anchor_text": "†Portugal | 33 | 9 | †Uruguay | 198 | 2",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Country prefixes * and † are inline table symbols explained in p0587-b0009, not bottom footnotes.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "†Portugal",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "33",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "†Uruguay",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "198",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c_587_b0022",
+      "page_number": 587,
+      "block_id_hint": "p0587-b0022",
+      "anchor_text": "* Italy | 17 | 9 | British India | 3 | 0",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Country prefixes * and † are inline table symbols explained in p0587-b0009, not bottom footnotes.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "* Italy",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "British India",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c036",
+      "page_number": 73,
+      "block_id_hint": "p0073-b0043",
+      "anchor_text": "Add ... ... ... | 102,284,000‡",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad trailing empty column 3 to match table width 3.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Add ... ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "102,284,000<sup>‡</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c037",
+      "page_number": 73,
+      "block_id_hint": "p0073-b0045",
+      "anchor_text": "Add Interest at 5 per cent., about ... | 270,000,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad trailing empty column 3 to match table width 3.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Add Interest at 5 per cent., about ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "270,000,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c038",
+      "page_number": 77,
+      "block_id_hint": "p0077-b0011",
+      "anchor_text": "Half of the salaries may represent transfer to\nEngland for support of families, relations, &c.,\nfor education of children, for savings, and\nfor purchase in Indi",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align summary subtable row to 5-col body width.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Half of the salaries may represent transfer to\nEngland for support of families, relations, &c.,\nfor education of children, for savings, and\nfor purchase in India and England of British\ngoods for consumption in India ... ...",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "£4,360,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c039",
+      "page_number": 77,
+      "block_id_hint": "p0077-b0012",
+      "anchor_text": "Add Home charges, about ... ... ... | 5,000,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align summary subtable row to 5-col body width.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Add Home charges, about ... ... ...",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "5,000,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c040",
+      "page_number": 77,
+      "block_id_hint": "p0077-b0013",
+      "anchor_text": "Total ... ... ... | £9,360,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align summary subtable total row to 5-col body width.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total ... ... ...",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "£9,360,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c041",
+      "page_number": 184,
+      "block_id_hint": "p0184-b0014",
+      "anchor_text": "Total......11,790,011 | 13,95,56,983",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Split merged label+total into column 0 and column 1 matching 3-col body.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total......",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,790,011",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13,95,56,983",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c042",
+      "page_number": 187,
+      "block_id_hint": "p0187-b0010",
+      "anchor_text": "Muttra ... ... | 24 | 0 | ... | 24 | 0 | 24 | 0 | 48 | 0 | I take this seer = 2 lbs.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "May subcolumns s./c. span 2 cols on ellipsis '...' in Muttra row.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Muttra ... ...",
+          "plain_text": "Muttra ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24",
+          "plain_text": "24",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "24",
+          "plain_text": "24",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24",
+          "plain_text": "24",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "48",
+          "plain_text": "48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "I take this seer = 2 lbs.",
+          "plain_text": "I take this seer = 2 lbs.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c043",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0004",
+      "anchor_text": "Districts. | Unirrigated\nLand. | Produce\nper Acre. | Total\nProduce. | For\n1 Re. | Total\nValue.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Header 'For 1 Re.' spans both lbs. and oz. subcolumns (width 7).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Districts.",
+          "plain_text": "Districts.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Unirrigated\nLand.",
+          "plain_text": "Unirrigated\nLand.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Produce\nper Acre.",
+          "plain_text": "Produce\nper Acre.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total\nProduce.",
+          "plain_text": "Total\nProduce.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "For\n1 Re.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Total\nValue.",
+          "plain_text": "Total\nValue.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c044",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0016",
+      "anchor_text": "Total... | 5,007,352 | ... | ...... | ... | 6,75,58,080",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Total row '...' under For 1 Re. spans lbs./oz. subcolumns (width 7).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total...",
+          "plain_text": "Total...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,007,352",
+          "plain_text": "5,007,352",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "......",
+          "plain_text": "......",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "6,75,58,080",
+          "plain_text": "6,75,58,080",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c045",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0019",
+      "anchor_text": "Irrigated | 10,045,050 acres | = | Rs. | 24,38,93,814",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Split merged '10,045,050 acres' into col 1 & col 2 matching Unirrigated/Total 6-col table.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Irrigated",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,045,050",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "acres",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "=",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24,38,93,814",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c046",
+      "page_number": 193,
+      "block_id_hint": "p0193-b0020",
+      "anchor_text": "14 | 15\n15 } | ",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Normalize braced rows 14-15 to 2 columns matching table body.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "14 }\n15 }",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c047",
+      "page_number": 195,
+      "block_id_hint": "p0195-b0015",
+      "anchor_text": "8,830,436",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align Southern Division total under Acres column (width 2).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,830,436",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c048",
+      "page_number": 196,
+      "block_id_hint": "p0196-b0003",
+      "anchor_text": "Selection. | Districts reported upon. | Bajri with Kuthole. | Jowari with Kuthole. | Sathi, or Coarse Rice. | Kupas, or uncleaned Cotton. | Remarks.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Selection header spans No. and Page. (width 8).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Selection.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Districts\nreported upon.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Bajri with\nKuthole.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Jowari with\nKuthole.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Sathi, or\nCoarse Rice.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Kupas, or\nuncleaned\nCotton.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Remarks.",
+          "colspan": 1,
+          "rowspan": 2
+        }
+      ]
+    },
+    {
+      "correction_id": "c049",
+      "page_number": 196,
+      "block_id_hint": "p0196-b0004",
+      "anchor_text": "No. | Page. | lbs. | lbs. | lbs. | lbs.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Header sub-row aligns to 8-col grid.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "No.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Page.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "lbs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "lbs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "lbs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "lbs.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c050",
+      "page_number": 196,
+      "block_id_hint": "p0196-b0005",
+      "anchor_text": "X. | 15 | Prant of Husore— | | 700 | 1,020 | | Cleaned Cotton as per experiments made under order of Mr. Saunders, Resident of Hyderabad, in Bassein district of",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Explicit 8-col row for Prant of Husore— (empty Bajri cell under shared brace).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "X.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Prant of Husore—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "700",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,020",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cleaned Cotton as per experiments made under order of Mr. Saunders, Resident of Hyderabad, in Bassein district of Berar—average of 8 acres giving 31¾ lbs. of clean Cotton and 83½ lbs. of Seed. (<i>Agricultural Gazette of India of 21st August</i> 1871, page 3.) This would give 82 lbs. for 305 lbs. of kupas.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c051",
+      "page_number": 196,
+      "block_id_hint": "p0196-b0006",
+      "anchor_text": "| | Morassa & Bayar Pergunnah in Ahmedabad Collectorate ... | 680 | 1,020 Jowari in fallowland. | | |",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Explicit 8-col row for Morassa & Bayar.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Morassa & Bayar Pergunnah in Ahmedabad Collectorate ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "680",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,020\nJowari in fal-low-land.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c052",
+      "page_number": 196,
+      "block_id_hint": "p0196-b0007",
+      "anchor_text": "| 106 | Dushkroee pergunnah, Greatest ...\nLeast ... | 1,700\n270 | 1,500\n210 | 1,360\n410 | 410\n200 |",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Explicit 8-col row for Dushkroee pergunnah.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "106",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Dushkroee pergunnah, Greatest ...\nLeast ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,700\n270",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,500\n210",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,360\n410",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "410\n200",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c053",
+      "page_number": 196,
+      "block_id_hint": "p0196-b0008",
+      "anchor_text": "XI. | 15 | Dholka— Greatest ...\nLeast... ... | 1,700\n270 | 1,500\n210 | 1,360\n410 | 410\n200 |",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Explicit 8-col row for Dholka.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "XI.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Dholka—\nGreatest ...\nLeast... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,700\n270",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,500\n210",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,360\n410",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "410\n200",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c054",
+      "page_number": 196,
+      "block_id_hint": "p0196-b0009",
+      "anchor_text": "| | Rough average. | 924 | 856 | 912 | 305 |",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Explicit 8-col row for Rough average.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Rough average.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "924",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "856",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "912",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "305",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c055",
+      "page_number": 199,
+      "block_id_hint": "p0199-b0003",
+      "anchor_text": "Collectorates. | Cultivated\nArea. | Total Produce\n(at 900 lbs.\nper Acre.) | 2nd Sort\nprice per\n1 Re. | Total Value.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Total Value header sits over 'Rs.' in b0004 (rowspan=1, width 5).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Collectorates.",
+          "plain_text": "Collectorates.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Cultivated\nArea.",
+          "plain_text": "Cultivated\nArea.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total Produce\n(at 900 lbs.\nper Acre.)",
+          "plain_text": "Total Produce\n(at 900 lbs.\nper Acre.)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2nd Sort\nprice per\n1 Re.",
+          "plain_text": "2nd Sort\nprice per\n1 Re.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total Value.",
+          "plain_text": "Total Value.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c056",
+      "page_number": 199,
+      "block_id_hint": "p0199-b0020",
+      "anchor_text": "Collectorates. | Cultivated\nArea. | Produce\nper Acre. | Total\nProduce. | Price\nper\nCandy. | Total Value",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Total Value header sits over 'Rs.' in b0021 (rowspan=1, width 6).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Collectorates.",
+          "plain_text": "Collectorates.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Cultivated\nArea.",
+          "plain_text": "Cultivated\nArea.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Produce\nper Acre.",
+          "plain_text": "Produce\nper Acre.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total\nProduce.",
+          "plain_text": "Total\nProduce.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Price\nper\nCandy.",
+          "plain_text": "Price\nper\nCandy.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total Value",
+          "plain_text": "Total Value",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c057",
+      "page_number": 200,
+      "block_id_hint": "p0200-b0016",
+      "anchor_text": "Rice ... 4.. | 504,013 | 2,21,24,406 |  | ",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Remove stray '4' in leader ellipses of Southern Division Rice row.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Rice ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "504,013",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,21,24,406",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c058",
+      "page_number": 201,
+      "block_id_hint": "p0201-b0013",
+      "anchor_text": "Total... | 277.000,000 | 170,500.000 | ",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Scan prints comma separators '277,000,000' and '170,500,000' matching 450-DPI strip and prose.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "277,000,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "170,500,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c059",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0012",
+      "anchor_text": "Vegetables ... | { 1 oz. pumpkins or yams | 5 | 0 | In lieu of fresh potatoes, a sufficient quantity of preserved potatoes to allow 2 ozs. twice a week to each ",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Keep 3 braced vegetable items inside Articles cell (col 1) matching 5-col body.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Vegetables ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "{ 1 oz. pumpkins or yams\n{ 2 oz. potatoes\n{ 2 oz. onions...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "In lieu of fresh potatoes, a sufficient quantity of preserved potatoes to allow 2 ozs. twice a week to each adult, or about five weeks’ supply at scale rate.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c060",
+      "page_number": 205,
+      "block_id_hint": "p0205-b0022",
+      "anchor_text": "Rs. | 48 | 8",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad empty label column 0 on Food total row matching 4-col body.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c061",
+      "page_number": 206,
+      "block_id_hint": "p0206-b0031",
+      "anchor_text": "Total | Rs. 45",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Normalize Food/Clothing/Lodging total row to 3 columns (label empty as printed).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs. 45",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c062",
+      "page_number": 207,
+      "block_id_hint": "p0207-b0008",
+      "anchor_text": "Ghee | 0½ | 0 | 10 | bited, and nothing is",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Zoomed crop clearly reads Ghee quantity '0¾', not '0½'.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Ghee",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0¾",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "bited, and nothing is",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c063",
+      "page_number": 207,
+      "block_id_hint": "p0207-b0017",
+      "anchor_text": "Rs... | 6 | 11",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align Rs. total under Seers/Rs/a columns (width 5).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c064",
+      "page_number": 207,
+      "block_id_hint": "p0207-b0026",
+      "anchor_text": "Total... Rs. | 1 | 11",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Total... Rs. spans first 2 cols to match 4-col Clothing table.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total... Rs.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c065",
+      "page_number": 207,
+      "block_id_hint": "p0207-b0027",
+      "anchor_text": "Grand Total...Rs. | 8 | 6 | per month.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Grand Total...Rs. spans first 2 cols with '6 per month.' in col 3 (width 4).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Grand Total...Rs.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6 per month.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c_237_b0013",
+      "page_number": 237,
+      "block_id_hint": "p0237-b0013",
+      "anchor_text": "1855 | ... | ... | ... | ... | ... | 3 | 3 | 0",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Trim trailing Average-group rowspan so next explicit average row aligns to width 12.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "1855",
+          "plain_text": "1855",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "plain_text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "plain_text": "",
+          "colspan": 3,
+          "rowspan": 4
+        }
+      ]
+    },
+    {
+      "correction_id": "c_237_b0018",
+      "page_number": 237,
+      "block_id_hint": "p0237-b0018",
+      "anchor_text": "1860 | ... | ... | ... | ... | ... | 3 | 18 | 2",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Trim trailing Average-group rowspan so next explicit average row aligns to width 12.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "1860",
+          "plain_text": "1860",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "plain_text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "plain_text": "",
+          "colspan": 3,
+          "rowspan": 4
+        }
+      ]
+    },
+    {
+      "correction_id": "c_237_b0023",
+      "page_number": 237,
+      "block_id_hint": "p0237-b0023",
+      "anchor_text": "1865 | ... | ... | ... | ... | ... | 3 | 16 | 2",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Trim trailing Average-group rowspan so next explicit average row aligns to width 12.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "1865",
+          "plain_text": "1865",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "plain_text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "plain_text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16",
+          "plain_text": "16",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "plain_text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "plain_text": "",
+          "colspan": 3,
+          "rowspan": 5
+        }
+      ]
+    },
+    {
+      "correction_id": "c069",
+      "page_number": 243,
+      "block_id_hint": "p0243-b0004",
+      "anchor_text": "Delhi | ... | ... | ... | ... | ... Wheat 26 seers or 52 lbs. per Re. 1.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Span last 3 cols on Delhi text to match 5-col Punjab price table.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Delhi",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Wheat 26 seers or 52 lbs. per Re. 1.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c070",
+      "page_number": 243,
+      "block_id_hint": "p0243-b0012",
+      "anchor_text": "Meerut | ... | ... | ... 27 seers, 8 chittacks or 55 lbs. per Re. 1.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Span last 8 cols on Meerut text to match 10-col NWP price table.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Meerut",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "27 seers, 8 chittacks or 55 lbs. per Re. 1.",
+          "colspan": 8,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c071",
+      "page_number": 282,
+      "block_id_hint": "p0282-b0008",
+      "anchor_text": "13. | 1862 | Isser Chandar Sircar | ... | ... | ... | \" | \" | \"",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Coalesce ditto marks into Appointments col 6 (width 7).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "13.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1862",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Isser Chandar Sircar",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "” ” ”",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c072",
+      "page_number": 282,
+      "block_id_hint": "p0282-b0009",
+      "anchor_text": "14. | „ | Beharilal | ... | ... | ... | ... | \" | \" | \"",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Coalesce ditto marks into Appointments col 6 (width 7).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "14.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Beharilal",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "” ” ”",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c073",
+      "page_number": 282,
+      "block_id_hint": "p0282-b0010",
+      "anchor_text": "15. | 1870 | Rhadhilal | ... | ... | ... | ... | ... | Engineer Apprentice.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Normalize ellipsis columns to width 7.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "15.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1870",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rhadhilal",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Engineer Apprentice.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c074",
+      "page_number": 282,
+      "block_id_hint": "p0282-b0011",
+      "anchor_text": "16. | „ | Bujputroy... | ... | ... | ... | ... | \" | \"",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Normalize ellipsis and coalesce ditto marks to width 7.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "16.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bujputroy...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "” ”",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c075",
+      "page_number": 287,
+      "block_id_hint": "p0287-b0011",
+      "anchor_text": "Pay | Allow-ance | Total",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad leading empty col 0 on subheader matching 4-col Sub-Assistant table.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Pay",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Allow-ance",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c076",
+      "page_number": 287,
+      "block_id_hint": "p0287-b0016",
+      "anchor_text": "Rs.",
+      "op": "set_type",
+      "reviewer": "visual-audit",
+      "note": "Separate left-col 4-col table from right-col 2-col table via unit label caption 'Rs.'.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_type": "table_caption",
+      "replacement_tagged_text": "Rs.",
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "c077",
+      "page_number": 289,
+      "block_id_hint": "p0289-b0003",
+      "anchor_text": "Monthly\nRs.",
+      "op": "set_type",
+      "reviewer": "visual-audit",
+      "note": "Unit header above left-col table; normalize as table_caption.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_type": "table_caption",
+      "replacement_tagged_text": "Monthly Rs.",
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "c078",
+      "page_number": 289,
+      "block_id_hint": "p0289-b0004",
+      "anchor_text": "8 Sub-Assistants | ... | ... | each | 350",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Split '8 Sub-Assistants' into count col and label col matching rows b0005..b0007 (width 6).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Sub-Assistants",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "each",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "350",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c079",
+      "page_number": 289,
+      "block_id_hint": "p0289-b0008",
+      "anchor_text": "Rs.",
+      "op": "set_type",
+      "reviewer": "visual-audit",
+      "note": "Separate left-col 6-col table from right-col 2-col table via unit label caption 'Rs.'.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_type": "table_caption",
+      "replacement_tagged_text": "Rs.",
+      "replacement_note_label": null
+    },
+    {
+      "correction_id": "c080",
+      "page_number": 435,
+      "block_id_hint": "p0435-b0025",
+      "anchor_text": "20 Jhelum ... | 233 | 943 | 219.719 | 11·65 | 18,860",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Scan prints comma '219,719' (233 * 943), resolving col 4 sum to exact 564,054,551.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "20 Jhelum ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "233",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "943",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "219,719",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11·65",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18,860",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c082",
+      "page_number": 442,
+      "block_id_hint": "p0442-b0004",
+      "anchor_text": "lbs. | lbs.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad first 2 cols on header unit row matching 4-col Poppy table.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "lbs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "lbs.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c083",
+      "page_number": 442,
+      "block_id_hint": "p0442-b0031",
+      "anchor_text": "Total... | 12,348 | 12.51 | add 18,840 ,, 1,506 ,, | for which no crop per",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Combine right-side annotation brace into col 3 matching 4-col Poppy table.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,348",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12·51",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "add 18,840 „ 1,506 „ { for which no crop per acre is given, at 12·51 average.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c084",
+      "page_number": 442,
+      "block_id_hint": "p0442-b0032",
+      "anchor_text": "| | | | acre is given, at 12.51\n154,550 ,, 12,348 | average.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align summary line under Total quantity column (width 4).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "154,550 „ 12,348",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c085",
+      "page_number": 445,
+      "block_id_hint": "p0445-b0036",
+      "anchor_text": "32 | 5,348 | 251 | 1,342,348",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad trailing empty col 4 matching 5-col Oil Seeds layout.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,348",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "251",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,342,348",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c086",
+      "page_number": 445,
+      "block_id_hint": "p0445-b0037",
+      "anchor_text": "Total | 846,689 | Average.\n392 | 331,652,436",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad trailing empty col 4 on Total row matching 5-col Oil Seeds layout.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "846,689",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average.\n392",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "331,652,436",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c087",
+      "page_number": 447,
+      "block_id_hint": "p0447-b0005",
+      "anchor_text": "1 | 2,100 | * 1,158 | 2,431,800 | The prices are not given in the Report.\nI take ordinarily prepared fibre as 20 lbs. per Rupee. The value of 18,770,866 lbs. at",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Right-hand remarks block spans cols 4..5 across all 23 rows (width 6).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>*</sup> 1,158",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,431,800",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "The prices are not given in the Report.\nI take ordinarily prepared fibre as 20 lbs. per Rupee. The value of 18,770,866 lbs. at 20 lbs. per Rupee will be Rs. 9,38,543.",
+          "colspan": 2,
+          "rowspan": 23
+        }
+      ]
+    },
+    {
+      "correction_id": "c088",
+      "page_number": 448,
+      "block_id_hint": "p0448-b0008",
+      "anchor_text": "2 | 56 | 100 | 5,600 | The price is not given\nin the Report. I take an-\nnas 12 per lb. which will\ngive the total value to be\nRs. 30,53,205.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Right-hand remarks block spans cols 4..5 across remaining 17 rows (width 6).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "56",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,600",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "The price is not given\nin the Report. I take an-\nnas 12 per lb. which will\ngive the total value to be\nRs. 30,53,205.",
+          "colspan": 2,
+          "rowspan": 17
+        }
+      ]
+    },
+    {
+      "correction_id": "c089",
+      "page_number": 448,
+      "block_id_hint": "p0448-b0022",
+      "anchor_text": "28 | 23,999 | 29",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Restore omitted Total quantity cell '695,971' clearly printed in District 28 row.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "28",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "23,999",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "29",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "695,971",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c090",
+      "page_number": 449,
+      "block_id_hint": "p0449-b0037",
+      "anchor_text": "Total. | 256,800 | Average\n4,753 | 1,220,573,777 | Average\n30·98 | 3,77,02,970 for | lbs.\n1,167,948,561",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Fold right-margin note 'for lbs. 1,167,948,561' into col 5 to preserve 6-col Vegetables table width.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "256,800",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average\n4,753",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,220,573,777",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average\n30·98",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,77,02,970\nfor lbs. 1,167,948,561",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c091",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0033",
+      "anchor_text": "30 | 9,914 | \" | 6.404,444 | 6·08 | 10,53,362",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Zoomed crop shows '6,404,444' with comma (9,914 * 646), resolving col 4 sum to exact 253,012,132.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,914",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,404,444",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6·08",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,53,362",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c092",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0036",
+      "anchor_text": "Total. | 391,630 | Average\n646 | 253,012,132 | Average\n6·34 | 3,97,74,378 | for lbs.\n252,142,616 ex.\ncluding the 2 quantities marked ‡",
+      "op": "split_block",
+      "reviewer": "visual-audit",
+      "note": "Split Total row (6 cols) and marginal ‡ note (matching ‡ markers on rows 4 and 22) into table_row total + footnote.",
+      "created_at": "2026-11-17T11:34:59.939803+00:00",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "total",
+          "tagged_text": "Total. | 391,630 | Average\n646 | 253,012,132 | Average\n6·34 | 3,97,74,378",
+          "cells": [
+            {
+              "text": "Total.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "391,630",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Average\n646",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "253,012,132",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Average\n6·34",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3,97,74,378",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "footnote",
+          "note_label": "‡",
+          "tagged_text": "<sup>‡</sup> for lbs. 252,142,616 ex.cluding the 2 quantities marked ‡"
+        }
+      ]
+    },
+    {
+      "correction_id": "c093",
+      "page_number": 454,
+      "block_id_hint": "p0454-b0002",
+      "anchor_text": "Goods. | Value given in the\nReport. | Deduct for raw Material already calculated and\nincluded in the produce, or imported and\npaid from produce. | Balance\nrepre",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Cols 1 and 4 sit over Rs. subheaders in b0003 (rowspan=1, width 5).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Goods.",
+          "plain_text": "Goods.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Value given in the\nReport.",
+          "plain_text": "Value given in the\nReport.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Deduct for raw Material already calculated and\nincluded in the produce, or imported and\npaid from produce.",
+          "plain_text": "Deduct for raw Material already calculated and\nincluded in the produce, or imported and\npaid from produce.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Balance\nrepresenting\nlabour.",
+          "plain_text": "Balance\nrepresenting\nlabour.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c094",
+      "page_number": 456,
+      "block_id_hint": "p0456-b0013",
+      "anchor_text": "| Total... 12,938,302,999",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Split 'Total...' into Grain stub col 0 matching blind strip.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,938,302,999",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c095",
+      "page_number": 458,
+      "block_id_hint": "p0458-b0005",
+      "anchor_text": "Items. | Quantity per\nday. | Quantity\nfor 1 year. | Price for\nRe. 1. | Cost for\n1 year. | Remarks.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Cost for 1 year spans Rs. and a. subcolumns (width 7).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Items.",
+          "plain_text": "Items.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Quantity per\nday.",
+          "plain_text": "Quantity per\nday.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Quantity\nfor 1 year.",
+          "plain_text": "Quantity\nfor 1 year.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Price for\nRe. 1.",
+          "plain_text": "Price for\nRe. 1.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cost for\n1 year.",
+          "plain_text": "Cost for\n1 year.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Remarks.",
+          "plain_text": "Remarks.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c096",
+      "page_number": 472,
+      "block_id_hint": "p0472-b0009",
+      "anchor_text": "Total ... ... ... | 7,351,286 — 7,159,931 | = | 191,355",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Difference expression spans 1868-9 and 1873-4 cols; pad empty Per cent col 5 (width 6).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total ... ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7,351,286 — 7,159,931",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "=",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "191,355",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c097",
+      "page_number": 473,
+      "block_id_hint": "p0473-b0005",
+      "anchor_text": "quantity of milk will then be 164,250 × 6 × 180 = 177,390,000 seers.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Normalize 3-col arithmetic expression block matching Total row p0473-b0007.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "quantity of milk will then be 164,250 × seers 6 × days 180 =",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "177,390,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "seers.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c098",
+      "page_number": 473,
+      "block_id_hint": "p0473-b0006",
+      "anchor_text": "492,750 × 3 × 180 = 266,085,000 „",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Normalize 3-col arithmetic expression block matching Total row p0473-b0007.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "492,750 × 3 × 180 =",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "266,085,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c099",
+      "page_number": 478,
+      "block_id_hint": "p0478-b0003",
+      "anchor_text": "· IMPORTS. | EXPORTS. | Foreign Trade Profits. | Per cent.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "IMPORTS and EXPORTS each span 4 subcols; Foreign Trade Profits rowspan=2 over £ (width 10).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "IMPORTS.",
+          "colspan": 4,
+          "rowspan": 1
+        },
+        {
+          "text": "EXPORTS.",
+          "colspan": 4,
+          "rowspan": 1
+        },
+        {
+          "text": "Foreign\nTrade\nProfits.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Per cent.",
+          "colspan": 1,
+          "rowspan": 3
+        }
+      ]
+    },
+    {
+      "correction_id": "c100",
+      "page_number": 478,
+      "block_id_hint": "p0478-b0004",
+      "anchor_text": "Years. | Merchandise. | Treasure.\n(Gold and\nSilver.) | Total. | Years. | Merchandise. | Treasure.\n(Gold and\nSilver.) | Total.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Only Years columns span down across £ row b0005 (width 10).",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Years.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Merchandise.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Treasure.\n(Gold and\nSilver.)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Years.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Merchandise.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Treasure.\n(Gold and\nSilver.)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c101",
+      "page_number": 601,
+      "block_id_hint": "p0601-b0022",
+      "anchor_text": "Russia in Europe | ... | 41 | ... | 9·9",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Include second leader cell matching 6-col density table.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "replacement_cells": [
+        {
+          "text": "Russia in Europe",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9·9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c102",
+      "page_number": 601,
+      "block_id_hint": "p0601-b0023",
+      "anchor_text": "Sweden ... | ... | ... | 27 } | ... | 16·2\nNorway ... | ... | ... | 15 }",
+      "op": "split_block",
+      "reviewer": "visual-audit",
+      "note": "Split merged Sweden/Norway row into 2 explicit 6-col rows sharing Income '16·2' via rowspan=2.",
+      "created_at": "2026-11-17T11:24:03.185744+00:00",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "tagged_text": "Sweden ... | ... | ... | 27 } | ... | 16·2",
+          "cells": [
+            {
+              "text": "Sweden ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "27 }",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "16·2",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "tagged_text": "Norway ... | ... | ... | 15 } | ...",
+          "cells": [
+            {
+              "text": "Norway ...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "...",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15 }",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "...",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "correction_id": "c_587_b0014",
+      "page_number": 587,
+      "block_id_hint": "p0587-b0014",
+      "anchor_text": "Sweden | 61 | 6 | †Greece | 39 | 9",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Country prefix † is an inline table symbol explained in p0587-b0009, not a bottom footnote.",
+      "created_at": "2026-11-17T11:34:59.939803+00:00",
+      "replacement_cells": [
+        {
+          "text": "Sweden",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "61",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "†Greece",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "c_587_b0017",
+      "page_number": 587,
+      "block_id_hint": "p0587-b0017",
+      "anchor_text": "Holland | 348 | 1 | †Mexico | 20 | 1",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Country prefix † is an inline table symbol explained in p0587-b0009, not a bottom footnote.",
+      "created_at": "2026-11-17T11:34:59.939803+00:00",
+      "replacement_cells": [
+        {
+          "text": "Holland",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "348",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "†Mexico",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    }
+  ]
+}

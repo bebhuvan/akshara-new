@@ -179,6 +179,44 @@ def test_wire_page_quality_vetoes_mojibake_repetition_and_omission():
     }
     assert _veto_corrupted_wire_page(plate_wire, pf_dense) is None
 
+    # Pure scanner-boilerplate disclaimer leaf (Google Book Search frontispiece) is exempt from omission veto
+    # and witness-coverage alarms when classified as scanner_residue!
+    google_text = (
+        "This is a digital copy of a book that was preserved for generations on library shelves before it was "
+        "carefully scanned by Google. Usage guidelines. About Google Book Search http://books.google.com/ " * 10
+    )
+    pf_google = SimpleNamespace(witness_text=google_text, source_page_sha256="b" * 64)
+    google_wire = {
+        "printed_folio": None,
+        "page_orientation": "upright",
+        "warning_codes": [],
+        "blocks": [{"type": "scanner_residue", "bbox": [50, 100, 950, 800], "text": google_text[:500]}],
+    }
+    assert _veto_corrupted_wire_page(google_wire, pf_google) is None
+    google_items = validate_apparatus_and_integrity(
+        [
+            {
+                "page_number": 1,
+                "status": "extracted",
+                "source_page_sha256": "b" * 64,
+                "warning_codes": [],
+                "provenance": {"witness_alpha_chars": len(google_text)},
+            }
+        ],
+        [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "scanner_residue",
+                "bbox": [50, 100, 950, 800],
+                "plain_text": google_text[:500],
+                "tagged_text": google_text[:500],
+            }
+        ],
+    )
+    assert all(it.category != "suspected_text_omission" for it in google_items)
+
 
 def test_batch_primary_veto_triggers_rescue_and_batch_arbiter_runs_at_four_pairs(tmp_path: Path):
     renders_dir = tmp_path / "renders"

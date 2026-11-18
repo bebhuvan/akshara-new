@@ -287,7 +287,9 @@ def test_end_to_end_compile_all_formats_epub_xml_csv_proofing_and_scrubber(tmp_p
     assert intake_res["verified_pages"] == 1
 
     # Stage public bundle & verify /home/testuser/ local path was scrubbed!
-    staged = stage_public_library_bundle("indian-economic-history", "econ-sample", tmp_path / "staged", paths=repo)
+    staged = stage_public_library_bundle(
+        "indian-economic-history", "econ-sample", tmp_path / "staged", allow_blocked=True, paths=repo
+    )
     staged_html = list((Path(staged["git_tree_dir"]) / "web" / "chapters").glob("*.html"))[0].read_text(
         encoding="utf-8"
     )

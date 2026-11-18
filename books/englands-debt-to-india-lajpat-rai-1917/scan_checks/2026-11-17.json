@@ -1,0 +1,53 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "englands-debt-to-india-lajpat-rai-1917",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-17T10:15:00Z",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 134,
+      "block_id": "p0134-b0012",
+      "token": "£6,080,172,021’",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0134.png: exact sum (£4,910,922,732 + £1,044,980,684 + £124,268,605 = £6,080,172,021); blind strip differed only by closing quote glyph."
+    },
+    {
+      "page_number": 223,
+      "block_id": "p0223-b0011",
+      "token": "162,966,000",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0223.png: 1917 print states 162,966,000 whereas constituent rows sum to 162,857,000 (-109,000 original print discrepancy preserved)."
+    },
+    {
+      "page_number": 315,
+      "block_id": "p0315-b0011",
+      "token": "Average: less than 8%",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0315.png: summary note row; blind strip cropped Circle IV data row above it."
+    },
+    {
+      "page_number": 346,
+      "block_id": "p0346-b0010",
+      "token": "490,504",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0346.png: sums row pupils (173+15,269+15,033+13,804 = 44,279) plus narrative Primary Schools line (446,225) = 490,504; blind strip cropped Institutions row above."
+    },
+    {
+      "page_number": 355,
+      "block_id": "p0355-b0009",
+      "token": "£85,207,175",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0354.png and page_0355.png: printed Gross/Total Revenue £85,207,175 differs by £298,640 from listed sub-heads (£84,908,535) in the original book."
+    },
+    {
+      "page_number": 355,
+      "block_id": "p0355-b0026",
+      "token": "£95,107,348",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0355.png: net expenditure chargeable to revenue (£82,894,752) + capital expenditure not charged to revenue (£12,212,596) = £95,107,348 exact."
+    }
+  ]
+}

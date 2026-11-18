@@ -1,0 +1,23 @@
+[book]
+book_id = "travels-in-india-tavernier-vol-2"
+title = "Travels in India by Jean-Baptiste Tavernier, Baron of Aubonne \u2014 Volume II"
+subtitle = "Diamond Mines, Gems, Commodities, and Appendices on Indian Coins and Weights"
+authors = ["Jean-Baptiste Tavernier", "Valentine Ball"]
+publication_year = 1889
+imprint = "London: Macmillan and Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "travelsinindia02tave"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1640-1667"
+regions = ["Golconda", "Kollur", "Deccan", "Bengal", "Surat"]
+subjects = ["diamond_mines", "cotton_and_silk_trade", "spices", "mineral_resources", "monetary_tables"]
+
+[extraction]
+reader_profile = "english_prose"

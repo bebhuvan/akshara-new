@@ -1,0 +1,385 @@
+{
+  "version": "correction-v2",
+  "book_id": "englands-debt-to-india-lajpat-rai-1917",
+  "run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "corrections": [
+    {
+      "correction_id": "ld-p0007-b0004-tear",
+      "page_number": 7,
+      "block_id_hint": "p0007-b0004",
+      "anchor_text": "\" The toad beneath the harrow k\"\nExactly where each tooth-point g\nThe butterfly upon the road\nPreaches contentment to the toad",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>\" The toad beneath the harrow k<unclear>n</unclear></i>\n<i>Exactly where each tooth-point <unclear>g</unclear></i>\n<i>The butterfly upon the road</i>\n<i>Preaches contentment to the toa<unclear>d</unclear></i>",
+      "reviewer": "visual-audit",
+      "note": "Replace hallucinated closing quote at torn paper edge with '<unclear>n</unclear>' (stem visible at tear in page_0007.png).",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0042-b0001-blockquote",
+      "page_number": 42,
+      "block_id_hint": "p0042-b0001",
+      "anchor_text": "“We are accustomed to think of the British Empire\nas consisting mainly of men of Anglo-Saxon blood, and\nas being on the whole, well-governed, highly civilised\na",
+      "op": "set_type",
+      "replacement_type": "blockquote",
+      "reviewer": "visual-audit",
+      "note": "Reclassify full-page quoted Gilbert Slater extract from epigraph to blockquote.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0042-b0002-blockquote",
+      "page_number": 42,
+      "block_id_hint": "p0042-b0002",
+      "anchor_text": "“Poverty and ignorance are the obvious causes of\nthis appalling death-rate. The fundamental duty of\nthe Government is to protect the people against devastating ",
+      "op": "set_type",
+      "replacement_type": "blockquote",
+      "reviewer": "visual-audit",
+      "note": "Reclassify second paragraph of Gilbert Slater extract (carrying footnote callout 1) from epigraph to blockquote.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0137-b0006-sup",
+      "page_number": 137,
+      "block_id_hint": "p0137-b0006",
+      "anchor_text": "a 1906-1907 | 13,713,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sup>a</sup> 1906-1907",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13,713,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Encode footnote reference marker 'a' as superscript callout matching footnote p0137-b0009.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0137-b0007-sup",
+      "page_number": 137,
+      "block_id_hint": "p0137-b0007",
+      "anchor_text": "a 1907-1908 | 2,665,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sup>a</sup> 1907-1908",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,665,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Encode footnote reference marker 'a' as superscript callout matching footnote p0137-b0009.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0137-b0008-sup",
+      "page_number": 137,
+      "block_id_hint": "p0137-b0008",
+      "anchor_text": "a 1908-1909 | 5,271,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sup>a</sup> 1908-1909",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,271,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Encode footnote reference marker 'a' as superscript callout matching footnote p0137-b0009.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0137-b0012-pad",
+      "page_number": 137,
+      "block_id_hint": "p0137-b0012",
+      "anchor_text": "£ | £ | £",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align currency unit subheader with 4-column table grid.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0137-b0025-pad",
+      "page_number": 137,
+      "block_id_hint": "p0137-b0025",
+      "anchor_text": "£112,272,174\nTotal for 5\nyears | £222,616,621\nTotal for 12\nyears",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£112,272,174\nTotal for 5\nyears",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£222,616,621\nTotal for 12\nyears",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Place 5-year and 12-year totals under cols 2-3 matching scan layout (width 4).",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0168-b0008-fractions",
+      "page_number": 168,
+      "block_id_hint": "p0168-b0008",
+      "anchor_text": "In a footnote, Baines remarks that “this reasonable request has not been complied with, the duty on Indian cottons being still 10 per cent. The extra duty of 3d",
+      "op": "set_text",
+      "replacement_tagged_text": "In a footnote, Baines remarks that “this reasonable request has not been complied with, the duty on Indian cottons being still 10 per cent. The extra duty of 3½d. per yard on printed cottons was removed when the excise duty on English prints was repealed, in 1831. English cottons imported into India pay duty of only 2½ per cent.” This document in his opinion furnished abundant proof how a manufacture which had existed without a rival for thousands of years withered away under the competition of a Power which had arisen but yesterday.",
+      "reviewer": "visual-audit",
+      "note": "Restore vulgar fractions '3½d.' and '2½ per cent.' lost to wire control-character corruption in page_0168.png.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0315-b0011-span",
+      "page_number": 315,
+      "block_id_hint": "p0315-b0011",
+      "anchor_text": "Average: less than 8%",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Average: less than 8%",
+          "colspan": 4,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span summary note across all 4 table columns.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0324-b0015-span",
+      "page_number": 324,
+      "block_id_hint": "p0324-b0015",
+      "anchor_text": " | Passengers\nCarried | Goods\nCarried |  | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Passengers\nCarried</i>",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Goods\nCarried</i>",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span Passengers Carried (cols 2-3) and Goods Carried (cols 4-6) to match 6-column body width.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0324-b0016-span",
+      "page_number": 324,
+      "block_id_hint": "p0324-b0016",
+      "anchor_text": "1910 United Kingdom | 1240 millions | 489 millions tons",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1910 United Kingdom",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1240 millions",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "489 millions tons",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span unit-bearing UK row across value+ditto columns (width 6).",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0346-b0008-span",
+      "page_number": 346,
+      "block_id_hint": "p0346-b0008",
+      "anchor_text": "Primary Schools\n12,866 with 446,225 pupils.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Primary Schools\n12,866 with 446,225 pupils.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span Primary Schools narrative subheader across all 5 table columns.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0346-b0009-span",
+      "page_number": 346,
+      "block_id_hint": "p0346-b0009",
+      "anchor_text": "Total number institutions ................................ | 13,394",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Total number institutions ................................",
+          "colspan": 4,
+          "rowspan": 1
+        },
+        {
+          "text": "13,394",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span label cols 1-4 to match 5-column table width.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0346-b0010-span",
+      "page_number": 346,
+      "block_id_hint": "p0346-b0010",
+      "anchor_text": "Total number pupils ..................................... | 490,504",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Total number pupils .....................................",
+          "colspan": 4,
+          "rowspan": 1
+        },
+        {
+          "text": "490,504",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span label cols 1-4 to match 5-column table width.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0388-b0022-span",
+      "page_number": 388,
+      "block_id_hint": "p0388-b0022",
+      "anchor_text": "Skilled labour: Blacksmiths and Machine men | $2.50",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Skilled labour: Blacksmiths and Machine men",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "$2.50",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align paper-mill row to 3-column layout of Bengal paper mill table.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0388-b0023-span",
+      "page_number": 388,
+      "block_id_hint": "p0388-b0023",
+      "anchor_text": "Skilled | Unskilled coolies | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Skilled",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Unskilled coolies",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 'Unskilled coolies' across Men/Women label + wage cols 2-3.",
+      "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "ld-p0388-b0024-span",
+      "page_number": 388,
+      "block_id_hint": "p0388-b0024",
+      "anchor_text": "Bricklayers, Carpenters, En- | | Men | $1.00",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Bricklayers, Carpenters, En-",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Men",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "$1.00",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Drop extra empty spacer cell so width matches 3 columns.",
+      "created_at": "2026-11-17T10:15:00Z"
+    }
+  ]
+}

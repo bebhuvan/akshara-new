@@ -1,0 +1,23 @@
+[book]
+book_id = "english-factories-india-1624-1629-vol-03"
+title = "The English Factories in India, 1624\u20131629"
+subtitle = "A Calendar of Documents in the India Office, Etc."
+authors = ["William Foster"]
+publication_year = 1909
+imprint = "Oxford: Clarendon Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "englishfactories03fost"
+source_pdf = "sources/english-factories-india-1624-1629-vol-03.originals.pdf"
+source_pdf_sha256 = "faf55bc25ea991d64ccf6a903a4c45ed411d104159be259afbeda8d377c8ea9d"
+
+[taxonomy]
+period_covered = "1624-1629"
+regions = ["Surat", "Agra", "Ahmadabad", "Masulipatam", "Armagon"]
+subjects = ["factory_records", "saltpetre", "indigo_prices", "shroff_credit", "dutch_competition"]
+
+[extraction]
+reader_profile = "english_prose"

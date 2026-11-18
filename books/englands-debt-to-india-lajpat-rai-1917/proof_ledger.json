@@ -1,0 +1,128 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "englands-debt-to-india-lajpat-rai-1917",
+  "pages": {
+    "134": {
+      "page_number": 134,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "347e5f56d974019167980f52a470a50466653c0fd293410a2c635d7cd59b37a7",
+      "page_text_sha256": "476ad303f1e80006a22eabbb937ade39ade762cda3ac1c7849f87dad7ae06862",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T10:15:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "c8006086ccdfcefb2c290395e1ce3b0a16dc2dec57dcc9ca259001ccdd5cf36a",
+        "reread_block_ids": [
+          "p0134-b0012"
+        ],
+        "confirmed_block_ids": [
+          "p0134-b0012"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "223": {
+      "page_number": 223,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "9d8898ec07143da777709e9cb64cef9b30b0e4c6de022cfbd0dd6db0f9b59483",
+      "page_text_sha256": "334f613b9e316bdfc5ce1116e4b7726bb5cea4bf96f4c3670312843b6dd91bdf",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T10:15:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "c8006086ccdfcefb2c290395e1ce3b0a16dc2dec57dcc9ca259001ccdd5cf36a",
+        "reread_block_ids": [
+          "p0223-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0223-b0011"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "315": {
+      "page_number": 315,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "b39cb93e85b79d1c872c329af7b163553509a3c9424e104fb765eef096712849",
+      "page_text_sha256": "033ab88e4a9e21dc5bd43c46107b0e19a63f8d866ad5161ba3398e29fe15d98e",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T10:15:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "c8006086ccdfcefb2c290395e1ce3b0a16dc2dec57dcc9ca259001ccdd5cf36a",
+        "reread_block_ids": [
+          "p0315-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0315-b0011"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "346": {
+      "page_number": 346,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "65a50f2b68d9f0ce71214767d0a2a68b564ec218d29f6d4991ee96bcc1170ff4",
+      "page_text_sha256": "6de40c5415752df7d086d5ce02e58777b9260a657ad47d5bda7e2b32dd9aa5b0",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T10:15:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "c8006086ccdfcefb2c290395e1ce3b0a16dc2dec57dcc9ca259001ccdd5cf36a",
+        "reread_block_ids": [
+          "p0346-b0010"
+        ],
+        "confirmed_block_ids": [
+          "p0346-b0010"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "355": {
+      "page_number": 355,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "6f6f1a20ac6faa7e8e8db44c8dd4030aa3226c19342199461d1239d32048c19c",
+      "page_text_sha256": "07a187005febd94cdec669adef8f302d75d4b372b6a25286fd4ce994eb3da126",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T10:15:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "c8006086ccdfcefb2c290395e1ce3b0a16dc2dec57dcc9ca259001ccdd5cf36a",
+        "reread_block_ids": [
+          "p0355-b0009",
+          "p0355-b0026"
+        ],
+        "confirmed_block_ids": [
+          "p0355-b0009",
+          "p0355-b0026"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

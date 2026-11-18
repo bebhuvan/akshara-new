@@ -1,0 +1,25 @@
+[book]
+book_id = "essays-speeches-addresses-writings-naoroji-1887"
+title = "Essays, Speeches, Addresses and Writings (on Indian Politics) of the Hon'ble Dadabhai Naoroji"
+subtitle = "Edited by Chunilal Lallubhai Parekh \u2014 Including The Wants and Means of India, On the Commerce of India, Financial Administration of India, Indian Exchanges, Bi-Metallism, and Baroda Administration"
+authors = ["Dadabhai Naoroji", "Chunilal Lallubhai Parekh"]
+publication_year = 1887
+imprint = "Bombay: Caxton Printing Works"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "essaysspeechesa00paregoog"
+backup_archive_ids = ["mdp.39015026616824-1593406665"]
+source_pdf = "sources/essays-speeches-addresses-writings-naoroji-1887.originals.pdf"
+source_pdf_sha256 = "e9f99d359f9f6aea61d5f0d7ddb6d0a0c30fb33a00c52648293cafaee0b596d0"
+
+[taxonomy]
+period_covered = "1865-1887"
+regions = ["All-India", "Bombay", "Baroda", "Punjab", "London"]
+subjects = ["wants_and_means_of_india", "commerce_of_india", "financial_administration", "bimetallism", "indian_exchanges", "baroda_administration", "famine_commission_1880"]
+
+[extraction]
+reader_profile = "english_prose"

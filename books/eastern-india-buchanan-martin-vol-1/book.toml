@@ -1,0 +1,23 @@
+[book]
+book_id = "eastern-india-buchanan-martin-vol-1"
+title = "The History, Antiquities, Topography, and Statistics of Eastern India \u2014 Volume I"
+subtitle = "Behar (Patna City) and Shahabad"
+authors = ["Francis Buchanan", "Robert Montgomery Martin"]
+publication_year = 1838
+imprint = "London: W. H. Allen and Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "b33488320_0001"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1807-1814"
+regions = ["Bihar", "Patna", "Shahabad"]
+subjects = ["statistical_survey", "agriculture", "artisans_and_looms", "wages_and_prices", "internal_trade", "land_tenures"]
+
+[extraction]
+reader_profile = "tables"

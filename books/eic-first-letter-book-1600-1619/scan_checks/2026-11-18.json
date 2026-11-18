@@ -1,0 +1,109 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "eic-first-letter-book-1600-1619",
+  "check_id": "scan-check-2026-11-18",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-18T02:30:00Z",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 184,
+      "block_id": "p0184-b0005",
+      "token": "they<sup>4</sup>",
+      "verdict": "printed_as_read",
+      "note": "Verified on footnotes_5.jpg (p. 184): body prints they^4 while foot carries notes 1-3 ending '(see slip for \"then.\"'."
+    },
+    {
+      "page_number": 187,
+      "block_id": "p0187-b0010",
+      "token": "37½ 02",
+      "verdict": "printed_as_read",
+      "note": "Verified on tables_1.jpg (p. 187): column total literally prints '37½ 02' (1893 print arithmetic discrepancy)."
+    },
+    {
+      "page_number": 188,
+      "block_id": "p0188-b0011",
+      "token": "Soma totalis 22913li 16s 00",
+      "verdict": "printed_as_read",
+      "note": "Verified on tables_1.jpg (p. 188): full-page Soma totalis 22913li 16s 00 matches 1893 print verbatim (blind strip misread 2680)."
+    },
+    {
+      "page_number": 206,
+      "block_id": "p0206-b0011",
+      "token": "2 \"Mr Gournor...",
+      "verdict": "printed_as_read",
+      "note": "Verified on footnotes_6.jpg (p. 206): footnote 2 is printed at foot of page while inline callout 2 was omitted by the 1893 compositor."
+    },
+    {
+      "page_number": 208,
+      "block_id": "p0208-b0006",
+      "token": "Comendacons",
+      "verdict": "printed_as_read",
+      "note": "Verified on drift_1.jpg (p. 208): printed as 'Comendacons' without tilde in the 1893 edition."
+    },
+    {
+      "page_number": 237,
+      "block_id": "p0237-b0005",
+      "token": "THE TENOR<sup>1</sup>",
+      "verdict": "printed_as_read",
+      "note": "Verified on footnotes_7.jpg (p. 237): callout 1 appears on p. 237 while its footnote body prints at the foot of facing p. 238."
+    },
+    {
+      "page_number": 290,
+      "block_id": "p0290-b0003",
+      "token": "Coyne an<unclear>d</unclear>",
+      "verdict": "printed_as_read",
+      "note": "Verified on unclear_all_8.jpg (p. 290): small brown paper chip genuinely obscures 'd' after 'an'."
+    },
+    {
+      "page_number": 345,
+      "block_id": "p0345-b0007",
+      "token": "2 Richard Reave",
+      "verdict": "printed_as_read",
+      "note": "Verified on footnotes_10.jpg (p. 345): body prints 'Reaue1' for footnote 2 ('2 Richard Reave...')—1893 compositor typo."
+    },
+    {
+      "page_number": 411,
+      "block_id": "p0411-b0005",
+      "token": "Condicons",
+      "verdict": "printed_as_read",
+      "note": "Verified on drift_2.jpg (p. 411): 'Condicons' printed without tilde on scan."
+    },
+    {
+      "page_number": 428,
+      "block_id": "p0428-b0003",
+      "token": "2..10 factor precedence superscripts",
+      "verdict": "printed_as_read",
+      "note": "Verified on footnotes_14.jpg (p. 428): superscripts 2..10 above factor names are manuscript precedence numbers explained by footnote 3."
+    },
+    {
+      "page_number": 439,
+      "block_id": "p0439-b0017",
+      "token": "good2 / Shipps2",
+      "verdict": "printed_as_read",
+      "note": "Verified on footnotes_15.jpg (p. 439): 1893 edition prints superscript 2 twice in body and two-column footnotes 1,3 / 2,4 / 5 / 6."
+    },
+    {
+      "page_number": 447,
+      "block_id": "p0447-b0006",
+      "token": "Condicons",
+      "verdict": "printed_as_read",
+      "note": "Verified on drift_2.jpg (p. 447): 'Condicons' printed without tilde on scan."
+    },
+    {
+      "page_number": 471,
+      "block_id": "p0471-b0009",
+      "token": "1 A mistake for \"sigilli.\"",
+      "verdict": "printed_as_read",
+      "note": "Verified on footnotes_17.jpg (p. 471): callout 1 ('locus sigillo.1') is inside the seal illustration block p0471-b0006."
+    },
+    {
+      "page_number": 569,
+      "block_id": "p0569-b0003",
+      "token": "Proclamacon",
+      "verdict": "printed_as_read",
+      "note": "Verified on drift_3.jpg (p. 569): 'Proclamacon' printed without tilde on scan (adjacent to 'provicõn')."
+    }
+  ]
+}

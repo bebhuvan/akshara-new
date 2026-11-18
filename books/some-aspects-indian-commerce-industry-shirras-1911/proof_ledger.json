@@ -1,0 +1,30 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "some-aspects-indian-commerce-industry-shirras-1911",
+  "pages": {
+    "21": {
+      "page_number": 21,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "4650d2cef6d1c908f51e120320f0de8e40e056d2a7cff3890d690efb2de8130c",
+      "page_text_sha256": "316d05d49712b8c780db5b6128aa67ee72c32e6fddb057f359cfebb648f589ee",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T17:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "a3b88349fea18ef848e266e31a81c5f6d35a9235d0ccc38898e55b64382ad495",
+        "reread_block_ids": [
+          "p0021-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0021-b0008"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

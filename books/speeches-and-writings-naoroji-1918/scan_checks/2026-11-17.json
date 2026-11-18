@@ -1,0 +1,53 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "speeches-and-writings-naoroji-1918",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-17T12:35:00+00:00",
+  "method": "direct_png_and_crop_inspection",
+  "checks": [
+    {
+      "page_number": 323,
+      "block_id": "p0323-b0008",
+      "token": "Total ... | 1,050,000 | | 1,150,000",
+      "verdict": "printed_as_read",
+      "note": "Maunds total (1,050,000) and weighted Rs. total (1,150,000) verified exact on n18_p323.png."
+    },
+    {
+      "page_number": 599,
+      "block_id": "p0599-b0013",
+      "token": "The true trade exports of the people of British India | | £27,800,000",
+      "verdict": "printed_as_read",
+      "note": "Deduction balance (£83,200,000 - £55,400,000 = £27,800,000) verified exact on n18_p599.png."
+    },
+    {
+      "page_number": 846,
+      "block_id": "p0846-b0018",
+      "token": "Total | £3,842,647",
+      "verdict": "printed_as_read",
+      "note": "Local Funds gross receipts total £3,842,647 verified exact on n18_p846.png."
+    },
+    {
+      "page_number": 853,
+      "block_id": "p0853-b0016",
+      "token": "Total | 5,875,879 | 144,500,000 | 0 | 9¾ average.",
+      "verdict": "printed_as_read",
+      "note": "Salt gross revenue totals (5,875,879 / 144,500,000 / 0s. 9¾d. average) verified exact on n18_p853.png."
+    },
+    {
+      "page_number": 863,
+      "block_id": "p0863-b0012",
+      "token": "Total... | 35–27 | Total... | 29 77",
+      "verdict": "printed_as_read",
+      "note": "Rice diet (35-27 ozs.) and Flour diet (29.77 ozs.) totals verified exact on n18_p863.png."
+    },
+    {
+      "page_number": 381,
+      "block_id": "p0381-b0021",
+      "token": "Net Assets ... ... ... | | Rs. 1,76,38,505",
+      "verdict": "printed_as_read",
+      "note": "Mysore Assets (3,60,21,306) minus Liabilities (1,83,82,801) = Net Assets Rs. 1,76,38,505 verified exact on n18_p381.png."
+    }
+  ]
+}

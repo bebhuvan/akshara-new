@@ -1,0 +1,23 @@
+[book]
+book_id = "travels-in-mogul-empire-bernier-1916"
+title = "Travels in the Mogul Empire, A.D. 1656\u20131668"
+subtitle = "Second Edition, Revised by Vincent A. Smith"
+authors = ["Fran\u00e7ois Bernier", "Archibald Constable", "Vincent A. Smith"]
+publication_year = 1916
+imprint = "London: Humphrey Milford, Oxford University Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "travelsinmogulem00bernuoft"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1656-1668"
+regions = ["Mughal Empire", "Delhi", "Agra", "Kashmir", "Bengal", "Golconda"]
+subjects = ["mughal_political_economy", "jagirdari_system", "karkhanas", "bullion_inflow", "peasant_taxation"]
+
+[extraction]
+reader_profile = "english_prose"

@@ -1,0 +1,23 @@
+[book]
+book_id = "progress-madras-presidency-raghavaiyangar-1893"
+title = "Memorandum on the Progress of the Madras Presidency During the Last Forty Years of British Administration"
+subtitle = ""
+authors = ["S. Srinivasa Raghavaiyangar"]
+publication_year = 1893
+imprint = "Madras: Superintendent, Government Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "memorandumonprog00srin"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1800-1893"
+regions = ["Madras Presidency", "South India", "Malabar", "Coromandel"]
+subjects = ["economic_statistics", "prices_and_wages", "ryotwari_revenue", "land_transfers", "rural_standard_of_living", "trade_and_industries"]
+
+[extraction]
+reader_profile = "tables"

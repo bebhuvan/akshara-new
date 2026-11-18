@@ -939,7 +939,9 @@ def _md_notes(tagged: str) -> str:
 
 
 def _md_pipe_cell(value: str) -> str:
-    return re.sub(r"\s*\n+\s*", " ", value).strip().replace("|", "\\|")
+    cleaned = FOLIO_PLACEHOLDER_MD_RE.sub("", value)
+    cleaned = NOTE_PLACEHOLDER_MD_RE.sub(r"[^\1]", cleaned)
+    return re.sub(r"\s*\n+\s*", " ", cleaned).strip().replace("|", "\\|")
 
 
 def _table_to_markdown(table_node: dict[str, Any]) -> str:

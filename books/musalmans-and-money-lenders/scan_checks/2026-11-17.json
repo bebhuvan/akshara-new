@@ -1,0 +1,25 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "musalmans-and-money-lenders",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+  "checked_at": "2026-11-17T06:36:41.993086+00:00",
+  "method": "Direct visual verification against 300-DPI renders (pages 62, 120, 125, 147, 162, 191, 198).",
+  "checks": [
+    {
+      "page_number": 125,
+      "block_id": "p0125-b0012",
+      "token": "Total ... | ... | 1,081 | 6,31,069",
+      "verdict": "printed_as_read",
+      "note": "Checked page_0125.png (book p.113): Total row reads 1,081 and 6,31,069; vertical Remarks note moved cleanly to b0006 rowspan=7."
+    },
+    {
+      "page_number": 191,
+      "block_id": "p0191-b0025",
+      "token": "68,55,161 | 5,064 .. 61,792",
+      "verdict": "printed_as_read",
+      "note": "Sideways broadside page 191 (book p.179) visually verified upright against page_0191.png: all 13 TOTAL cells match original print (Stage 3 strip sliced row 4 'Bannu')."
+    }
+  ]
+}

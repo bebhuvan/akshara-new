@@ -1,8 +1,8 @@
 {
   "version": "correction-v2",
   "book_id": "famines-and-land-assessments",
-  "run_id": "legacy-full-qwen37-primary-v1",
-  "reviewer": "scan-check:fidelity-lead",
+  "run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
   "corrections": [
     {
       "correction_id": "scan-check-2026-11-15-p0025-b0003",
@@ -13,6 +13,3528 @@
       "reviewer": "scan-check:fidelity-lead",
       "note": "Checked on the scan, 2026-11-15: no '3' is printed in the margin; the imported reading made a stray mark beside the first paragraph into a superscript 3.",
       "created_at": "2026-11-15T05:52:18.607222+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0016-b0004",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0004",
+      "anchor_text": "Nearly forty years ago, after the severe famine of 1860, Lord Canning, then Viceroy and Governor-General of India, recommended the extension of the Permanent Se",
+      "op": "set_text",
+      "replacement_tagged_text": "Nearly forty years ago, after the severe famine of 1860, Lord Canning, then Viceroy and Governor-General of India, recommended the extension of the Permanent Settlement to all parts of India; Sir John (afterwards Lord) Lawrence supported the recommendation, and two Secretaries of State for India, Sir Charles Wood and Sir Strafford Northcote, approved of the proposal. It was known then that the proposal involved some sacrifice of the prospective rise in the land revenue of India, but Sir Strafford Northcote was prepared to make the sacrifice with the object of improving the material condition of the people, and of confirming the loyalty of the landed classes in India to the British Rule.<sup>1</sup> Twenty years of uninterrupted peace within the natural frontiers of India, and of devoted loyalty on the part of the people, weakened instead of strengthening this very laudable desire on the part of their rulers, and the proposal of a Permanent Settlement was finally rejected in 1883. I have always considered this an unfortunate decision for the people of India. The extension of the Permanent Settlement would have led to some accumulation of capital which is now the crying need of India; it would have improved the condition of landlords and cultivators alike; and it would have made them more resourceful, and more able to help themselves in years of drought and failure of harvest. I had",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0016.png: ink speck above 'o' in 'to' misread as tilde 'tõ'; restored printed 'to'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0059-b0005",
+      "page_number": 59,
+      "block_id_hint": "p0059-b0005",
+      "anchor_text": "Rs. | As. | P.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "As.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "P.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0059.png: currency subheaders 'Rs. As. P.' sit over the 3 numeric columns (cols 1-3), aligned with 4-col body rows.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0081-b0003",
+      "page_number": 81,
+      "block_id_hint": "p0081-b0003",
+      "anchor_text": "5. Policy of Warren Hastings.—When the British became the virtual rulers of Bengal in the latter half of the eighteenth century, the Zemindars of Bengal necessa",
+      "op": "set_text",
+      "replacement_tagged_text": "5. <i>Policy of Warren Hastings.</i>—When the British became the virtual rulers of Bengal in the latter half of the eighteenth century, the Zemindars of Bengal necessarily lost some of their influence and power. Feudalism had died a natural death in Europe, and it was inevitable that such quasi-feudal powers as the Zemindars exercised before should also be withdrawn. Warren Hastings deprived them of their judicial and police powers, and bestowed those powers on newly-created district collectors and police officers. I will not enter into a discussion as to whether this was wisely or hastily done, but it is obvious that the step was inevitable, for under a modern system of rule the functions of the judge and the police can be exercised only by officers of the Crown. But when Warren Hastings imprisoned defaulting Zemindars, sold their estates to outsiders for arrears, or let them out on short leases, he scarcely acted with sufficient regard to the ancient traditions of the Province, or to the position which the hereditary landlords had held for centuries among their people.",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0081.png line 7: line-break compound prints 'newly- / created'; preserved hyphen as 'newly-created'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0005",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0005",
+      "anchor_text": "District. | Produce per\nAcre. | Rent per\nAcre. | Proportion of Rent\nto Produce.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "District.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Produce per\nAcre.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rent per\nAcre.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Proportion of Rent\nto Produce.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: spanned top table headers properly across 9 logical columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0006",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0006",
+      "anchor_text": "£ | s. | d. | £ | s. | d.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "s.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "d.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "s.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "d.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: aligned currency subheader row across 9 logical columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0007",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0007",
+      "anchor_text": "24 PERGANAS | . | (a) | 5 | 2 | 0 | 0 | 18 | 0 | } 18·7 per cent.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "24 PERGANAS .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "} 18·7 per cent.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0008",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0008",
+      "anchor_text": "| | (b) | 2 | 2 | 0 | 0 | 9 | 0 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(b)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0009",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0009",
+      "anchor_text": "NADIYA | . | . | (a) | 3 | 3 | 0 | 0 | 7 | 6 | } 13·8 „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "NADIYA . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "} 13·8 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0010",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0010",
+      "anchor_text": "| | | (b) | 0 | 13 | 6 | 0 | 3 | 0 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(b)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0011",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0011",
+      "anchor_text": "JESSOR | . | . | (a) | 3 | 13 | 6 | 0 | 9 | 0 | 12·3 „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "JESSOR . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12·3 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0012",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0012",
+      "anchor_text": "MIDNAPUR | . | . | (a) | 3 | 15 | 0 | 0 | 9 | 0 | 12·0 „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "MIDNAPUR . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12·0 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0013",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0013",
+      "anchor_text": "HUGLI . | . | . | (a) | 3 | 12 | 0 | 1 | 1 | 0 | } 29·4 „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "HUGLI . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "} 29·4 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0014",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0014",
+      "anchor_text": "| | | (b) | 1 | 10 | 0 | 0 | 9 | 0 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(b)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0015",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0015",
+      "anchor_text": "HOWRAH | . | . | (a) | 3 | 8 | 0 | 0 | 18 | 0 | } 25·0 „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "HOWRAH . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "} 25·0 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0016",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0016",
+      "anchor_text": "| | | (b) | 2 | 0 | 0 | 0 | 9 | 0 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(b)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0017",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0017",
+      "anchor_text": "BANKURA | . | . | (a) | 2 | 17 | 0 | 0 | 14 | 3 | } 25·5 „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "BANKURA . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "} 25·5 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0018",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0018",
+      "anchor_text": "| | | (b) | 1 | 14 | 6 | 0 | 9 | 0 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(b)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0019",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0019",
+      "anchor_text": "BIRBHUM | . | . | (a) | 4 | 3 | 0 | 0 | 18 | 0 | } 22·7 „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "BIRBHUM . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "} 22·7 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0020",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0020",
+      "anchor_text": "| | | (b) | 1 | 16 | 0 | 0 | 9 | 0 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(b)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0085-b0021",
+      "page_number": 85,
+      "block_id_hint": "p0085-b0021",
+      "anchor_text": "DACCA . | . | . | (a) | 4 | 13 | 0 | 0 | 10 | 6 | 11·2 „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "DACCA . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(a)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11·2 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0085.png: folded typographical leader dots into District stub column so table body consistently has 9 columns.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0097-b0017",
+      "page_number": 97,
+      "block_id_hint": "p0097-b0017",
+      "anchor_text": "Administration Report of N. W. P. &amp; Oudh, 1897-98, pp. 7 to 9.",
+      "op": "set_type",
+      "replacement_type": "table_caption",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0097.png: 'Administration Report of N. W. P. & Oudh...' is the italic source note beneath the left 2-col table, separating it from the right 3-col Punjab table.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0114-b0004",
+      "page_number": 114,
+      "block_id_hint": "p0114-b0004",
+      "anchor_text": "1 To His Excellency the Right Honourable the Governor General of India in Council. My Lord, India Office, 11th January 1870. Para 1. I have had under considerat",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0114.png: small-type despatch opens with superscript '1' answering inline callout 'quoted below.1'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00",
+      "replacement_note_label": "1"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0138-b0004",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0004",
+      "anchor_text": "Oudh . . . { Temporarily settled . . . | 1 | 15 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Oudh . . . {",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Temporarily settled . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0138.png: split merged Oudh/Temporarily-settled cell into 2 stub columns matching Appendix B header on p.137-138 (5 cols).",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0138-b0005",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0005",
+      "anchor_text": "{ Permanently settled . . . | 1 | 1 | 9",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "{ Permanently settled . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0138.png: inherits Oudh rowspan=2 in col 0 for 5-column Appendix B alignment.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0138-b0006",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0006",
+      "anchor_text": "[Administration Report, 1897-78.\nAppendices, pp. 18 to 21.]",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[<i>Administration Report</i>, 1897-78.\n<i>Appendices</i>, pp. 18 to 21.]",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0138.png: source citation row spans all 5 columns of Appendix B table.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0138-b0008",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0008",
+      "anchor_text": "[Administration Report, 1898-99.]",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[<i>Administration Report</i>, 1898-99.]",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0138.png: source citation row spans all 5 columns of Appendix B table.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0138-b0010",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0010",
+      "anchor_text": "[Administration Report, 1898-99.\nStatistical Returns, p. 75.]",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[<i>Administration Report</i>, 1898-99.\n<i>Statistical Returns</i>, p. 75.]",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0138.png: source citation row spans all 5 columns of Appendix B table.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0138-b0012",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0012",
+      "anchor_text": "[Administration Report, 1898-99.\nStatistical Returns, p. xxiv.]",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[<i>Administration Report</i>, 1898-99.\n<i>Statistical Returns</i>, p. xxiv.]",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0138.png: source citation row spans all 5 columns of Appendix B table.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0138-b0007",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0007",
+      "anchor_text": "Punjab . . . . . . . | 1 | 2 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Punjab . . . . . . .",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0138.png: place stub spans columns 0-1 to align Rs./A./P. with Appendix B header (5 cols).",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0138-b0009",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0009",
+      "anchor_text": "Bombay . . . . . . . | 3 | 13 | 5",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Bombay . . . . . . .",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0138.png: place stub spans columns 0-1 to align Rs./A./P. with Appendix B header (5 cols).",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0138-b0011",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0011",
+      "anchor_text": "Madras . . . . . . . | 2 | 4 | 10",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Madras . . . . . . .",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0138.png: place stub spans columns 0-1 to align Rs./A./P. with Appendix B header (5 cols).",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0310-b0014",
+      "page_number": 310,
+      "block_id_hint": "p0310-b0014",
+      "anchor_text": "European (Civil) .\n„ (Military)\nEurasians . .\nNatives . . | 871\n79\n988\n1,176 | 15,12,126\n1,44,633\n12,99,869\n17,25,221 | 461\n46\n213\n188 | 16,32,067\n1,41,365\n6,75",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "European (Civil) .\n„ (Military)\nEurasians . .\nNatives . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "871\n79\n988\n1,176",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15,12,126\n1,44,633\n12,99,869\n17,25,221",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "461\n46\n213\n188",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16,32,067\n1,41,365\n6,75,325\n5,95,461",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "516\n33\n39\n85",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "37,56,668\n2,06,089\n2,78,637\n5,37,800",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "164\n43\n4\n3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20,38,415\n6,11,524\n45,600\n33,600",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6\n19\n...\n...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "98,868\n4,42,202\n...\n...",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0310.png crop: PWD European (Civil) R.10,000-20,000 reads '20,38,415' (not '20,88,415'), reconciling col 9 total to 2,29,60,154.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0310-b0018",
+      "page_number": 310,
+      "block_id_hint": "p0310-b0018",
+      "anchor_text": "Note.—The term “Natives of India” include only persons of pure Asiatic blood, and not “Statutory Natives of India he sense that they are domiciled there, and th",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Note.</i>—The term “Natives of India” include only persons of pure Asiatic blood, and not “Statutory Natives o<unclear></unclear> he sense that they are domiciled there, and that India is their home.",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0310.png bottom edge: cropped after 'Natives o' and before 'he sense'; removed guessed word inside unclear.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0004",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0004",
+      "anchor_text": "the House of Commons, dated 24th April 1892",
+      "op": "set_text",
+      "replacement_tagged_text": "<unclear>t</unclear>he House of Commons, dated 24th April 1892",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0311.png: only leading 't' is clipped in gutter; 'he' is clearly legible.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0010",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0010",
+      "anchor_text": ". | Amount. | No. | Amount. | No. | Amount. | No. | Amount. | No. | Amount. | No. | Amount. | No. | Amount.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<unclear>N</unclear>o.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Amount.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "No.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Amount.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "No.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Amount.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "No.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Amount.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "No.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Amount.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "No.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Amount.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "No.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Amount.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0311.png gutter crop: col 0 header is 'No.' with 'N' clipped at gutter edge.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0011",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0011",
+      "anchor_text": "R. | R. | R. | R. | R. | R. | R.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "R.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "R.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "R.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "R.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "R.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "R.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "R.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0311.png: currency unit 'R.' sits under Amount columns only, matching 14-column grid.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0013",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0013",
+      "anchor_text": "… | … | … | … | … | … | … | … | … | … | 1,576 | 39,21,123",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,576",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "39,21,123",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0014",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0014",
+      "anchor_text": "… | 6 | 2,70,000 | … | … | … | … | … | … | … | … | 8,252 | 1,94,27,376",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,70,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,252",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,94,27,376",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0016",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0016",
+      "anchor_text": "… | … | … | … | … | … | … | … | … | … | 443 | 9,66,492",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "443",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,66,492",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0017",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0017",
+      "anchor_text": "… | … | … | … | … | … | … | … | … | … | 1,527 | 26,48,760",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,527",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "26,48,760",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0018",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0018",
+      "anchor_text": "60,000 | … | … | … | … | … | … | … | … | … | … | 2,020 | 90,98,144",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "60,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,020",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90,98,144",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0019",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0019",
+      "anchor_text": "1,64,944 | … | … | … | … | … | … | … | … | … | … | 225 | 17,10,757",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,64,944",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "225",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17,10,757",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0020",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0020",
+      "anchor_text": "… | … | … | … | … | … | … | … | … | … | … | 1,244 | 22,99,431",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,244",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22,99,431",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0021",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0021",
+      "anchor_text": "… | … | … | … | … | … | … | … | … | … | … | 1,452 | 28,92,082",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,452",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "28,92,082",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0022",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0022",
+      "anchor_text": "… | … | … | … | … | … | … | … | … | … | … | 70 | 3,77,866",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "70",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,77,866",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0023",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0023",
+      "anchor_text": "… | … | … | … | … | … | … | … | … | … | … | 46 | 1,08,980",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "46",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,08,980",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0024",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0024",
+      "anchor_text": "… | … | … | … | … | … | … | … | … | … | … | 323 | 5,86,095",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "323",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,86,095",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0025",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0025",
+      "anchor_text": "45,98,117 | 58 | 24,35,556 | 7 | 3,70,000 | 15 | 10,13,760 | 1 | 86,000 | 7 | 9,16,800 | 13,178 | 8,77,14,431",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<unclear></unclear>1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45,98,117",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "58",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24,35,556",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,70,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,13,760",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,16,800",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13,178",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,77,14,431",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0026",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0026",
+      "anchor_text": "… | … | … | … | … | … | … | … | … | … | … | 3,309 | 72,96,026",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,309",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "72,96,026",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0027",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0027",
+      "anchor_text": "… | 6 | 2,70,000 | … | … | … | … | … | … | … | … | 11,554 | 2,55,54,313",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,70,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "…",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,554",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,55,54,313",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0311-b0028",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0028",
+      "anchor_text": "45,98,117 | 64 | 27,05,556 | 7 | 3,70,000 | 15 | 10,13,760 | 1 | 86,000 | 7 | 9,16,800 | 28,041 | 12,05,64,770",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<unclear></unclear>1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45,98,117",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "64",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "27,05,556",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,70,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,13,760",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,16,800",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "28,041",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,05,64,770",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0314-b0007",
+      "page_number": 314,
+      "block_id_hint": "p0314-b0007",
+      "anchor_text": "Europeans | 261 | 2,28,200 | 112 | 2,44,571 | 51 | 1,63,405 | 38 | 1,42,127 | 24 | 1,15,415 | 8 | 49,692",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Europeans",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "261",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,28,200",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "112",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,44,571",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "51",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,63,405",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,42,127",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,15,415",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4<unclear></unclear>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0314.png right gutter crop (D22): trailing digits of R.6,000-7,000 Amount are sliced in binding; replaced VLM-extrapolated digits with visible prefix '4<unclear></unclear>'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0314-b0008",
+      "page_number": 314,
+      "block_id_hint": "p0314-b0008",
+      "anchor_text": "Natives . | 626 | 7,72,971 | 149 | 3,30,586 | 82 | 2,48,521 | 44 | 1,81,247 | 20 | 95,470 | 4 | 25,600",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Natives .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "626",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7,72,971",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "149",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,30,586",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "82",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,48,521",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "44",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,81,247",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "95,470",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2<unclear></unclear>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0314.png right gutter crop (D22): trailing digits of R.6,000-7,000 Amount are sliced in binding; replaced VLM-extrapolated digits with visible prefix '2<unclear></unclear>'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0314-b0014",
+      "page_number": 314,
+      "block_id_hint": "p0314-b0014",
+      "anchor_text": "Europeans | 196 | 2,51,416 | 91 | 3,11,975 | 11 | 38,144 | 4 | 17,436 | 6 | 28,956 | 1 | 6,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Europeans",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "196",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,51,416",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "91",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,11,975",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38,144",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17,436",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "28,956",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<unclear></unclear>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0314.png right gutter crop (D22): trailing digits of R.6,000-7,000 Amount are sliced in binding; replaced VLM-extrapolated digits with visible prefix '<unclear></unclear>'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0314-b0017",
+      "page_number": 314,
+      "block_id_hint": "p0314-b0017",
+      "anchor_text": "Europeans | 50 | 63,470 | 38 | 86,286 | 5 | 15,043 | 8 | 29,116 | 8 | 38,804 | 1 | 6,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Europeans",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "50",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "63,470",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86,286",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15,043",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "29,116",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38,804",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<unclear></unclear>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0314.png right gutter crop (D22): trailing digits of R.6,000-7,000 Amount are sliced in binding; replaced VLM-extrapolated digits with visible prefix '<unclear></unclear>'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0314-b0021",
+      "page_number": 314,
+      "block_id_hint": "p0314-b0021",
+      "anchor_text": "Natives . | 445 | 5,84,700 | 129 | 2,91,542 | 72 | 2,36,469 | 26 | 1,17,605 | 10 | 54,857 | 41 | 2,52,569",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Natives .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "445",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,84,700",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "129",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,91,542",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "72",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,36,469",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "26",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,17,605",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "54,857",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,<unclear></unclear>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0314.png right gutter crop (D22): trailing digits of R.6,000-7,000 Amount are sliced in binding; replaced VLM-extrapolated digits with visible prefix '2,<unclear></unclear>'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0314-b0028",
+      "page_number": 314,
+      "block_id_hint": "p0314-b0028",
+      "anchor_text": "Total Europeans\nEurasians | 550 | 5,99,736 | 250 | 6,61,039 | 72 | 2,33,692 | 52 | 1,96,679 | 38 | 1,83,175 | 10 | 61,692",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Total</sc> Europeans\nEurasians",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "550",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,99,736",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "250",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,61,039",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "72",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,33,692",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,96,679",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,83,175",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<unclear></unclear>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0314.png right gutter crop (D22): trailing digits of R.6,000-7,000 Amount are sliced in binding; replaced VLM-extrapolated digits with visible prefix '<unclear></unclear>'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0314-b0029",
+      "page_number": 314,
+      "block_id_hint": "p0314-b0029",
+      "anchor_text": "Natives . | 1,552 | 20,16,600 | 336 | 7,46,959 | 160 | 5,01,741 | 70 | 2,98,852 | 30 | 1,50,327 | 45 | 2,78,169",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Natives .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,552",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20,16,600",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "336",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7,46,959",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "160",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,01,741",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "70",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,98,852",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,50,327",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2<unclear></unclear>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0314.png right gutter crop (D22): trailing digits of R.6,000-7,000 Amount are sliced in binding; replaced VLM-extrapolated digits with visible prefix '2<unclear></unclear>'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0314-b0030",
+      "page_number": 314,
+      "block_id_hint": "p0314-b0030",
+      "anchor_text": "Total . | 2,102 | 26,16,336 | 586 | 14,07,998 | 232 | 7,35,433 | 122 | 4,95,531 | 68 | 3,33,502 | 55 | 3,39,861",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Total</sc> .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,102",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "26,16,336",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "586",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14,07,998",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "232",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7,35,433",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "122",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4,95,531",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "68",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,33,502",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "55",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3<unclear></unclear>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0314.png right gutter crop (D22): trailing digits of R.6,000-7,000 Amount are sliced in binding; replaced VLM-extrapolated digits with visible prefix '3<unclear></unclear>'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0315-b0016",
+      "page_number": 315,
+      "block_id_hint": "p0315-b0016",
+      "anchor_text": "17 | 1,18,984 | 8 | 66,322 | 23 | 2,04,902 | 21 | 1,96,841 | ... | ... | 45 | 14,31 217 | 837 | 35,24,154",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,18,984",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "66,322",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "23",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,04,902",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "21",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,96,841",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14,31,217",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "837",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35,24,154",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0315.png: ink comma between '31' and '217' is faint/broken; horizontal/vertical sums verify '14,31,217'.",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0316-b0017",
+      "page_number": 316,
+      "block_id_hint": "p0316-b0017",
+      "anchor_text": "European . . . { | 864 | 137.196\n*551 | 981 | †358,567\n*1,000 | 985 | †686,314\n*2,800 | 616 | †688,707\n*15,600 | 3 | 6,650 | ... | ... | †3,449 | 1,897,385",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "European . . . {",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "864",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "137,196\n<sup>*</sup>551",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "981",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "†358,567\n<sup>*</sup>1,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "985",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "†686,314\n<sup>*</sup>2,800",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "616",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "†688,707\n<sup>*</sup>15,600",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,650",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>†</sup>3,449",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,897,385",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked zoomed page_0316.png crop: comma misread as period in '137,196' (27,316 + 112,518 + 137,196 + 551 + 312,583 + 278 = 590,442).",
+      "created_at": "2026-11-17T06:33:14.815767+00:00"
     }
   ]
 }

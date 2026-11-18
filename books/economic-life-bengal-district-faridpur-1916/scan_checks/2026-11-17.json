@@ -1,0 +1,60 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "economic-life-bengal-district-faridpur-1916",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+  "checked_at": "2026-11-17T06:53:43.236535+00:00",
+  "method": "Direct visual verification against 400-DPI renders (pages 92, 121, 123, 154, 155, 156, 157, 158, 159, 160).",
+  "checks": [
+    {
+      "page_number": 92,
+      "block_id": "p0092-b0014",
+      "token": "Total in round figures | Rs. 60,000,000",
+      "verdict": "printed_as_read",
+      "note": "Checked page_0092.png (p.88): itemized net produce column sums to Rs. 60,037,000; 1916 print explicitly rounds to 'Total in round figures Rs. 60,000,000'."
+    },
+    {
+      "page_number": 123,
+      "block_id": "p0123-b0012",
+      "token": "Total | 15¼ per cent. | 8¾ per cent.",
+      "verdict": "printed_as_read",
+      "note": "Checked page_0123.png (p.119): Total row prints '15¼ ,, ,,' and '8¾ ,, ,,' (Stage 3 blind strip cropped row 5 'Local')."
+    },
+    {
+      "page_number": 155,
+      "block_id": "p0155-b0011",
+      "token": "342,108 .. 25,051,479 (£1,670,098)",
+      "verdict": "printed_as_read",
+      "note": "Sideways broadside page 155 (p.151) visually verified upright against page_0155.png: all 10 Total cells match 1916 print (Stage 3 strip mis-sliced unrotated coordinates)."
+    },
+    {
+      "page_number": 156,
+      "block_id": "p0156-b0010",
+      "token": "215,733 .. 4,726,242",
+      "verdict": "printed_as_read",
+      "note": "Sideways broadside page 156 (p.152) visually verified upright against page_0156.png: Muhammadans Total row matches 1916 print exactly."
+    },
+    {
+      "page_number": 157,
+      "block_id": "p0157-b0010",
+      "token": "699 | 4,391 .. 23,231",
+      "verdict": "printed_as_read",
+      "note": "Sideways broadside page 157 (p.153) visually verified upright against page_0157.png: Others Total row matches 1916 print exactly."
+    },
+    {
+      "page_number": 158,
+      "block_id": "p0158-b0012",
+      "token": "Average of all classes | 282 | 18 16 .. 45",
+      "verdict": "printed_as_read",
+      "note": "Sideways broadside page 158 (p.154) visually verified upright against page_0158.png: 'Average of all classes' bottom row matches 1916 print exactly."
+    },
+    {
+      "page_number": 121,
+      "block_id": "p0121-b0017",
+      "token": "Total | 3 | 8¼",
+      "verdict": "printed_as_read",
+      "note": "Checked page_0121.png (p.117): base-12 shillings/pence arithmetic exact: 1s. + (7+3+6½+1+6+½+4½+1½+2¼ = 32¼d. = 2s. 8¼d.) = 3s. 8¼d. exact."
+    }
+  ]
+}

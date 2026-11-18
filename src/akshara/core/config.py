@@ -53,6 +53,7 @@ class BookConfig:
     subtitle: str = ""
     imprint: str = ""
     archive_id: str = ""
+    backup_archive_ids: list[str] = field(default_factory=list)
     source_pdf: str = ""
     source_pdf_sha256: str = ""
     declared_scripts: list[str] = field(default_factory=list)
@@ -84,6 +85,11 @@ class BookConfig:
             declared_scripts=list(meta.get("declared_scripts") or []),
             active_run_id=str(meta.get("active_run_id") or ""),
             archive_id=str(source.get("archive_id") or ""),
+            backup_archive_ids=[
+                str(x).strip()
+                for x in (source.get("backup_archive_ids") or meta.get("backup_archive_ids") or [])
+                if str(x).strip()
+            ],
             source_pdf=str(source.get("source_pdf") or ""),
             source_pdf_sha256=str(source.get("source_pdf_sha256") or ""),
             period_covered=str(taxonomy.get("period_covered") or ""),
@@ -120,13 +126,27 @@ class BookConfig:
     ) -> Path | None:
         repo = paths or RepoPaths.from_root()
         raw = Path(explicit_pdf) if explicit_pdf else (Path(self.source_pdf) if self.source_pdf else None)
-        if raw is None:
-            return None
-        if raw.is_file():
-            return raw
-        cand = repo.root / raw
-        if cand.is_file():
-            return cand
+        if raw is not None:
+            if raw.is_file():
+                return raw
+            cand = repo.root / raw
+            if cand.is_file():
+                return cand
+        if not explicit_pdf:
+            candidates = [
+                repo.sources_dir / f"{self.book_id}.originals.pdf",
+                repo.sources_dir / f"{self.book_id}.pdf",
+            ]
+            if self.archive_id:
+                candidates.extend(
+                    [
+                        repo.sources_dir / f"{self.archive_id}.originals.pdf",
+                        repo.sources_dir / self.archive_id / f"{self.archive_id}.originals.pdf",
+                    ]
+                )
+            for fallback in candidates:
+                if fallback.is_file():
+                    return fallback
         return raw
 
     def save(self, paths: RepoPaths | None = None) -> Path:
@@ -147,6 +167,7 @@ class BookConfig:
             "",
             "[source]",
             f"archive_id = {json.dumps(self.archive_id)}",
+            *([f"backup_archive_ids = {json.dumps(self.backup_archive_ids)}"] if self.backup_archive_ids else []),
             f"source_pdf = {json.dumps(self.source_pdf)}",
             f"source_pdf_sha256 = {json.dumps(self.source_pdf_sha256)}",
             "",

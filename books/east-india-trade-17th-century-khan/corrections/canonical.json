@@ -1,0 +1,261 @@
+{
+  "version": "correction-v2",
+  "book_id": "east-india-trade-17th-century-khan",
+  "run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "corrections": [
+    {
+      "correction_id": "khan-p0047-b0003-text",
+      "page_number": 47,
+      "block_id_hint": "p0047-b0003",
+      "anchor_text": "has no difficulty in showing that nature has given to all peoples a right of access to all other peoples.1 Chapter ii is interesting, because in it Grotius analyses the Portuguese conception of Sovereignty. He has no difficulty in showing that ‘they lied, both in law and in fact’, if they said that those lands came under their jurisdiction as the reward of discovery. ‘For to discover a thing is not only to seize it with the eyes, but to take possession thereof.’ The force of Grotius’s argument depends mainly upon this vital difference between discovery and possession. It was to this argument that the Dutch appealed in the seventeenth century. Nor have the Portuguese any right of Sovereignty over the East Indies by virtue of title based on the Papal Donation; nor can they be said to have conquered India. The sea is res communis, or res nullius. He distinguishes between Sovereignty in its strictest term from ‘Common possession’. The distinction is not really scientific, and his book suffers from the lack of a clear demarcation between ‘Occupation’ and ‘Sovereignty’. The two are with him convertible terms, and though the early history of Sovereignty was, in his opinion, totally different from its later developments, his main argument rests upon the Roman law of possession. He thinks that ‘that which cannot be occupied, or which never has been occupied, cannot be the property of anyone, because all property has arisen from occupation’. Moreover, ‘all that which has been so constituted by nature that although serving some one person it still suffices for the common use of all other persons, is to-day and ought in perpetuity to remain in the same condition as when it was first created by nature’.3",
+      "op": "set_text",
+      "replacement_tagged_text": "has no difficulty in showing that nature has given to all peoples a right of access to all other peoples.<sup>1</sup> Chapter ii is interesting, because in it Grotius analyses the Portuguese conception of Sovereignty. He has no difficulty in showing that ‘they lied, both in law and in fact’, if they said that those lands came under their jurisdiction as the reward of discovery. ‘For to discover a thing is not only to seize it with the eyes, but to take possession thereof.’<sup>2</sup> The force of Grotius’s argument depends mainly upon this vital difference between discovery and possession. It was to this argument that the Dutch appealed in the seventeenth century. Nor have the Portuguese any right of Sovereignty over the East Indies by virtue of title based on the Papal Donation; nor can they be said to have conquered India. The sea is <i>res communis</i>, or <i>res nullius</i>. He distinguishes between Sovereignty in its strictest term from ‘Common possession’. The distinction is not really scientific, and his book suffers from the lack of a clear demarcation between ‘Occupation’ and ‘Sovereignty’. The two are with him convertible terms, and though the early history of Sovereignty was, in his opinion, totally different from its later developments, his main argument rests upon the Roman law of possession. He thinks that ‘that which cannot be occupied, or which never has been occupied, cannot be the property of anyone, because all property has arisen from occupation’. Moreover, ‘all that which has been so constituted by nature that although serving some one person it still suffices for the common use of all other persons, is to-day and ought in perpetuity to remain in the same condition as when it was first created by nature’.<sup>3</sup>",
+      "reviewer": "visual-audit",
+      "note": "Verified on sheet_khan_1.png (p. 35): superscript callout '2' present after \"thereof.’\".",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "khan-p0316-b0005-text",
+      "page_number": 316,
+      "block_id_hint": "p0316-b0005",
+      "anchor_text": "The criticisms of Childe and Barbon of the balance of trade theory were skilfully transformed into a cogent plea for freedom of trade. He showed that it was difficult to rely on the well-known statistics of Sir William Petty, ‘as the farmers, in their several contracts, had never been obliged to give in a real statement of the Accounts, and a true produce of their respective Counties’.1 But the calculation of a balance of trade was far more difficult than ‘political arithmetick’. ‘It is’, he said, ‘utterly impossible exactly to state the balance between one country and another.’ He then showed the dangers of prohibition and imposition. He agreed that ‘we might safely prohibit, or put a clog upon, the traffic of that country where we think ourselves the losers’, but this was to be done with the utmost caution, as high duties and impositions not only broke ‘some of the links in the chain of trade’, but generally ended in a war between those nations where they were made use of frequently.2 Hence, laws to compel the consumption of some commodities and prohibit the use of others may do well enough where trade is forced and artificial, às in France, but in England they are needless and artificial. It was admitted by Davenant that the",
+      "op": "set_text",
+      "replacement_tagged_text": "The criticisms of Childe and Barbon of the balance of trade theory were skilfully transformed into a cogent plea for freedom of trade. He showed that it was difficult to rely on the well-known statistics of Sir William Petty, ‘as the farmers, in their several contracts, had never been obliged to give in a real statement of the Accounts, and a true produce of their respective Counties’.<sup>1</sup> But the calculation of a balance of trade was far more difficult than ‘political arithmetick’. ‘It is’, he said, ‘utterly impossible exactly to state the balance between one country and another.’ He then showed the dangers of prohibition and imposition. He agreed that ‘we might safely prohibit, or put a clog upon, the traffic of that country where we think ourselves the losers’, but this was to be done with the utmost caution, as high duties and impositions not only broke ‘some of the links in the chain of trade’, but generally ended in a war between those nations where they were made use of frequently.<sup>2</sup> Hence, laws to compel the consumption of some commodities and prohibit the use of others may do well enough where trade is forced and artificial, as in France, but in England they are needless and artificial. It was admitted by Davenant that the",
+      "reviewer": "visual-audit",
+      "note": "Verified on sheet_khan_3.png (p. 304): plain roman 'as', grave was speck over 'a'.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "khan-p0319-b0003-text",
+      "page_number": 319,
+      "block_id_hint": "p0319-b0003",
+      "anchor_text": "East India Company in each year from 1689 to 1700, showing the number\n302, ff. 297v and 298r, Bodleian Library, Oxford.",
+      "op": "set_text",
+      "replacement_tagged_text": "East India Company in each year from 1689 to 1700, showing the number\n302, ff. 297<sup>v</sup> and 298<sup>r</sup>, Bodleian Library, Oxford.",
+      "reviewer": "visual-audit",
+      "note": "Verified on sheet_khan_3.png (p. 307): 'East India' is clearly printed.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "khan-p0149-b0016-span",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0016",
+      "anchor_text": "Total | 75,000 xeraphims",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Total",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "75,000 xeraphims",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Verified on sheet_khan_1.png (p. 137): '75,000 xeraphims' spans columns 2-4 of 4-column revenue table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "khan-p0318-b0007-cols",
+      "page_number": 318,
+      "block_id_hint": "p0318-b0007",
+      "anchor_text": "1690 1691 | 5 | 1,078 | 801 | 1 B 1 S & F | 348 165 | Blank",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1690\n1691",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,078",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "801",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1 B\n1 S & F",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "348",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "165",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Blank",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Verified on sheet_khan_3.png (p. 306): separate col 6 Tonnage (348) and col 7 Value (165), and span Blank across cols 8-10.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "khan-p0318-b0004-span",
+      "page_number": 318,
+      "block_id_hint": "p0318-b0004",
+      "anchor_text": "Year | TOTAL VALUE SENT EACH YEAR. | BOMBAY, SURAT, AND PERSIA. | FORT AND BAY.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Year",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "TOTAL VALUE SENT EACH YEAR.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "BOMBAY, SURAT, AND PERSIA.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "FORT AND BAY.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span grouped table headers across 3 sub-columns each (w=10).",
+      "created_at": "2026-11-17T22:15:00Z"
+    },
+    {
+      "correction_id": "khan-p0318-b0013-cols",
+      "page_number": 318,
+      "block_id_hint": "p0318-b0013",
+      "anchor_text": "1697 | 12 | 5,355 | 494,416 | 4 B 1 B & } 2,060 Mosoo | 177,717 | 2 F | 920 | 56,177",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1697",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,355",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "494,416",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 B 1 B &\nMosoo }",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,060",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "177,717",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2 F",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "920",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "56,177",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "sheet_khan_3.png (p. 306): separate Tonnage 2,060 into col 6 (w=10).",
+      "created_at": "2026-11-17T22:15:00Z"
+    },
+    {
+      "correction_id": "khan-p0318-b0014-cols",
+      "page_number": 318,
+      "block_id_hint": "p0318-b0014",
+      "anchor_text": "1698 | 14 | 5,465 | 624,414 | 1 B 2 B S 1 C & S 1 P } 1,720 450 | 200,619 40,653 | Blank",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1698",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,465",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "624,414",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1 B\n2 B S\n1 C & S\n1 P }",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,720\n450",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "200,619\n40,653",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Blank",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "sheet_khan_3.png (p. 306): separate Tonnage 1,720/450 into col 6 and span Blank across cols 8-10 (w=10).",
+      "created_at": "2026-11-17T22:15:00Z"
+    }
+  ]
+}

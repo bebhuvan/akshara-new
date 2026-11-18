@@ -51,6 +51,356 @@
       "note": "Shift top y0 from 604 -> 612 so pad_norm=8 crop starts cleanly below ':—' of preceding line.",
       "created_at": "2026-11-12T10:29:52.438556+00:00",
       "anchor_text": "Genealogical diagram: VĀMADEVA, married Vallabhadevī, | SIHADEVA, | VAPPADEVA, | BHĀṆḌADEVA."
+    },
+    {
+      "correction_id": "palas-p0074-fn2-merge1",
+      "page_number": 74,
+      "block_id_hint": "p0074-b0012",
+      "anchor_text": "2 A.S.R., Vol. III, p. 124, No. 16.",
+      "op": "merge_with_next",
+      "reviewer": "codex-audit",
+      "note": "Merge split line `Epi. Ind., Vol V.` back into fn 2.",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0074-fn2-merge2",
+      "page_number": 74,
+      "block_id_hint": "p0074-b0012",
+      "anchor_text": "2 A.S.R., Vol. III, p. 124, No. 16.",
+      "op": "merge_with_next",
+      "reviewer": "codex-audit",
+      "note": "Merge split line `App. p. 87, Note 4.` back into fn 2.",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0089-b0001-orient",
+      "page_number": 89,
+      "block_id_hint": "p0089-b0001",
+      "anchor_text": "Stone rubbing/estampage of the Viṣṇupad Inscription of Nārāyaṇapāla, dated to his 7th regnal year, inscribed in early ea",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 89 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0091-b0001-orient",
+      "page_number": 91,
+      "block_id_hint": "p0091-b0001",
+      "anchor_text": "Stone rubbing reproduction of the Sanskrit Krishna-Dwarika temple inscription of Nayapāla in proto-Bengali / Eastern Nag",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 91 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0093-b0001-orient",
+      "page_number": 93,
+      "block_id_hint": "p0093-b0001",
+      "anchor_text": "Plate showing an epigraphic rubbing of the Sanskrit stone inscription of Nayapāla from the Narasiṁha temple, dated to re",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 93 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0095-b0003-orient",
+      "page_number": 95,
+      "block_id_hint": "p0095-b0003",
+      "anchor_text": "Rubbing/facsimile of the stone inscription of Vigrahapāla III, dated regnal year 5, from the Akṣayavaṭa temple at Gayā, ",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 95 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0099-b0003-orient",
+      "page_number": 99,
+      "block_id_hint": "p0099-b0003",
+      "anchor_text": "Rubbing/facsimile of the Śītalā ghat inscription of Yakṣapāla in proto-Bengali / eastern Nagari script.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 99 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0101-b0004-orient",
+      "page_number": 101,
+      "block_id_hint": "p0101-b0004",
+      "anchor_text": "Rubbing of Chandimau image inscription of the 42nd year of Rāmapāla.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 101 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map.",
+      "created_at": "2026-11-18T05:45:00Z",
+      "replacement_bbox": [
+        98,
+        49,
+        199,
+        930
+      ]
+    },
+    {
+      "correction_id": "palas-p0101-b0006-orient",
+      "page_number": 101,
+      "block_id_hint": "p0101-b0006",
+      "anchor_text": "Rubbing of Indian Museum image inscription of the 13th year of Vigrahapāla III.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 101 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map.",
+      "created_at": "2026-11-18T05:45:00Z",
+      "replacement_bbox": [
+        232,
+        329,
+        335,
+        673
+      ]
+    },
+    {
+      "correction_id": "palas-p0101-b0008-orient",
+      "page_number": 101,
+      "block_id_hint": "p0101-b0008",
+      "anchor_text": "Rubbing of the Manda Inscription of Gopāla III.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 101 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map.",
+      "created_at": "2026-11-18T05:45:00Z",
+      "replacement_bbox": [
+        387,
+        280,
+        792,
+        726
+      ]
+    },
+    {
+      "correction_id": "palas-p0101-b0010-orient",
+      "page_number": 101,
+      "block_id_hint": "p0101-b0010",
+      "anchor_text": "Rubbing of Bodh-Gayā image inscription of the 11th year of Mahīpāla I.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 101 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map.",
+      "created_at": "2026-11-18T05:45:00Z",
+      "replacement_bbox": [
+        839,
+        97,
+        952,
+        656
+      ]
+    },
+    {
+      "correction_id": "palas-p0101-b0011-orient",
+      "page_number": 101,
+      "block_id_hint": "p0101-b0011",
+      "anchor_text": "Rubbing of another segment of Bodh-Gayā image inscription.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 101 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map.",
+      "created_at": "2026-11-18T05:45:00Z",
+      "replacement_bbox": [
+        846,
+        688,
+        956,
+        875
+      ]
+    },
+    {
+      "correction_id": "palas-p0103-b0004-orient",
+      "page_number": 103,
+      "block_id_hint": "p0103-b0004",
+      "anchor_text": "Rubbing/facsimile of the Rām-gayā image inscription of Mahendrapāla, dated regnal year 8.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 103 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map.",
+      "created_at": "2026-11-18T05:45:00Z",
+      "replacement_bbox": [
+        75,
+        263,
+        221,
+        763
+      ]
+    },
+    {
+      "correction_id": "palas-p0103-b0006-orient",
+      "page_number": 103,
+      "block_id_hint": "p0103-b0006",
+      "anchor_text": "Rubbing/facsimile of the British Museum image inscription of Mahendrapāla, dated regnal year 9.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 103 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map.",
+      "created_at": "2026-11-18T05:45:00Z",
+      "replacement_bbox": [
+        266,
+        284,
+        405,
+        713
+      ]
+    },
+    {
+      "correction_id": "palas-p0103-b0008-orient",
+      "page_number": 103,
+      "block_id_hint": "p0103-b0008",
+      "anchor_text": "Rubbing/facsimile of the Vāsudeva temple inscription.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 103 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map.",
+      "created_at": "2026-11-18T05:45:00Z",
+      "replacement_bbox": [
+        439,
+        64,
+        767,
+        936
+      ]
+    },
+    {
+      "correction_id": "palas-p0103-b0010-orient",
+      "page_number": 103,
+      "block_id_hint": "p0103-b0010",
+      "anchor_text": "Rubbing/facsimile of the Indian Museum image inscription of Nārāyaṇapāla, dated regnal year 9.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 103 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map.",
+      "created_at": "2026-11-18T05:45:00Z",
+      "replacement_bbox": [
+        794,
+        126,
+        942,
+        875
+      ]
+    },
+    {
+      "correction_id": "palas-p0107-b0002-orient",
+      "page_number": 107,
+      "block_id_hint": "p0107-b0002",
+      "anchor_text": "Rubbing of the Sanskrit Bodh-Gayā inscription of Jayaccandra in Nagari script, dated Samvat 124x.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 107 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0109-b0001-orient",
+      "page_number": 109,
+      "block_id_hint": "p0109-b0001",
+      "anchor_text": "Manuscript leaf showing the colophon of the Aṣṭasāhasrikā Prajñāpāramitā.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 109 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0111-b0003-orient",
+      "page_number": 111,
+      "block_id_hint": "p0111-b0003",
+      "anchor_text": "Colophon of Amarakoṣa palm-leaf manuscript with Sanskrit text in Eastern Nagari/Gaudi script.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 111 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0111-b0005-orient",
+      "page_number": 111,
+      "block_id_hint": "p0111-b0005",
+      "anchor_text": "Colophon of Aṣṭa-sāhasrikā Prajñāpāramitā palm-leaf manuscript folio with text panels and Buddhist miniature illustratio",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 111 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0111-b0007-orient",
+      "page_number": 111,
+      "block_id_hint": "p0111-b0007",
+      "anchor_text": "Colophon of Pañcarakṣā manuscript folio with text panels, string holes, circular motifs, and Buddhist iconography.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 111 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0111-b0009-orient",
+      "page_number": 111,
+      "block_id_hint": "p0111-b0009",
+      "anchor_text": "Colophon of Aṣṭasāhasrikā Prajñāpāramitā palm-leaf manuscript folio showing text columns and a central seated figure ill",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 111 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0113-b0003-orient",
+      "page_number": 113,
+      "block_id_hint": "p0113-b0003",
+      "anchor_text": "Manuscript palm-leaf folio with Sanskrit/Pala script: Colophon of Yogaratnamālā, Year 39 of Govindapāla.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 113 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0113-b0005-orient",
+      "page_number": 113,
+      "block_id_hint": "p0113-b0005",
+      "anchor_text": "Manuscript palm-leaf folio with Sanskrit/Pala script: Colophon of Pañcākāra, Year 38 of Govindapāla.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 113 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "palas-p0113-b0007-orient",
+      "page_number": 113,
+      "block_id_hint": "p0113-b0007",
+      "anchor_text": "Manuscript palm-leaf folio with Sanskrit/Pala script: Colophon of Guhyāvalīvivṛti, Year 37 of Govindapāla.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways PLATE strip on p. 113 90° CW (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
     }
   ]
 }

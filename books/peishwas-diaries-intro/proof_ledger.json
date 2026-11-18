@@ -112,7 +112,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "49a232e127f0c36abab734db858a4f76bdd674ab0b6c76e61fd7b8004cc5084b",
-      "page_text_sha256": "",
+      "page_text_sha256": "944f0c20fbea4f8de34d964953cbc145418716090606fd2a75be617ed7719153",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T01:57:22.258960+00:00",
       "evidence": {
@@ -524,7 +524,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "d8436045f33d3aa915e4494a561d48a11ec53573fa68e586d1a3ee4fb8ebb051",
-      "page_text_sha256": "",
+      "page_text_sha256": "61f44304c211f039eb841cfe52315954eef22231f31f4b8433345286b88b28a0",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T01:57:22.258960+00:00",
       "evidence": {
@@ -623,7 +623,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "ad38c53b9dfacbd2f1d9853ce8beb3b3abe53c9a2f4d4b334e9660445f559208",
-      "page_text_sha256": "",
+      "page_text_sha256": "bb688a3a57bba57650f15edc58810950302b70a8892bfe7ae3117270d5626784",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T01:57:22.258960+00:00",
       "evidence": {
@@ -680,7 +680,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "acae4bded2e336b2e5ed1d28b9b233d2987343f64301cb4a8505b9464cf5ec6a",
-      "page_text_sha256": "",
+      "page_text_sha256": "e45ed35316b2d0d56e5c41dd713083b35a48bb319fa3459cf37a2af9c2d07788",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T01:57:22.258960+00:00",
       "evidence": {
@@ -737,7 +737,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "7940391e1a788ebbaf0c69d1e6660a7ee72f57a4d29ac740f4ea0b2607ead1cf",
-      "page_text_sha256": "",
+      "page_text_sha256": "74a62cee7c557e6fe3f9075d7618ff282062ac3b516dac1c0a6da71f53eea23c",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T01:57:22.258960+00:00",
       "evidence": {
@@ -815,7 +815,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "55c4a2d47dfb00f56987bb66bb0f1171d11e03ca2cf2b58fef06f5e833d32661",
-      "page_text_sha256": "",
+      "page_text_sha256": "ea2dacc4be97440cc7cb898e45172de755fee5022c2f3f6d73e385036780eea4",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T01:57:22.258960+00:00",
       "evidence": {
@@ -849,7 +849,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "2fd40c6327ae178f1cfa2edc7d694da95d5c17346908477a268fae5b7349eb6e",
-      "page_text_sha256": "",
+      "page_text_sha256": "ace0b9020cf7f05f8a5fa12f7cc3ecb579bb8d38019f6c9a26e26358aa42868f",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T01:57:22.258960+00:00",
       "evidence": {
@@ -885,7 +885,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "97f7ea13426b3cd12dc91289282c8c770928a46942362cc065bdcbe292d01863",
-      "page_text_sha256": "",
+      "page_text_sha256": "d01f4e6a9928dda5b8c2e33d9c70e326049374213cb745324baa45ed57a8381d",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T01:57:22.258960+00:00",
       "evidence": {
@@ -963,7 +963,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "c64e888b06fa44ba67ad028f483997b3380fe2bbca4c94682ad950591f8cbe3f",
-      "page_text_sha256": "",
+      "page_text_sha256": "585bbf5dcfcd9534ddb5cf0dc483308806d59aec55d8e32d44fce2d29ad9ec1e",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T01:57:22.258960+00:00",
       "evidence": {

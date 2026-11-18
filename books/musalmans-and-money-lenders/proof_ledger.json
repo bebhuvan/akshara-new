@@ -1,0 +1,54 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "musalmans-and-money-lenders",
+  "pages": {
+    "125": {
+      "page_number": 125,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "5f8cd565154c92bbc33bdfa097f9a0c4da0b6e52e5310e126ca975814cea5f10",
+      "page_text_sha256": "c73e9b47e36d16c259d780d10da7e939e4d32637f67c5d1c1860d867748e217c",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-17T06:36:41.993086+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "68844733561443d6aa101ed58806891b4af30b13db865538812d68d010c48daf",
+        "reread_block_ids": [
+          "p0125-b0012"
+        ],
+        "confirmed_block_ids": [
+          "p0125-b0012"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "191": {
+      "page_number": 191,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "307909b30ca59cc764aae4d7254e2925db13c83c3ba280e699565436c0a0751e",
+      "page_text_sha256": "7ec81720102ba1dc5fdf1480a6fd01f0dbb0a98e440b94c8c320bcf817c5c7d5",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "verified_at": "2026-11-17T06:36:41.993086+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "68844733561443d6aa101ed58806891b4af30b13db865538812d68d010c48daf",
+        "reread_block_ids": [
+          "p0191-b0025"
+        ],
+        "confirmed_block_ids": [
+          "p0191-b0025"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

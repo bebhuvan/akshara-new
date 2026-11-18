@@ -532,6 +532,94 @@
       "replacement_type": "footnote",
       "replacement_note_label": null,
       "note": "Checked on the scan, 2026-11-15: a numbered item of the reading list inside note 1 (Bevan's list), not a separate footnote."
+    },
+    {
+      "correction_id": "eh-p0332-split-fn1-fn2",
+      "page_number": 332,
+      "block_id_hint": "p0332-b0008",
+      "anchor_text": "(1918), p. 36).",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": null,
+          "tagged_text": "(1918), p. 36)."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Cunningham, <i>Num. Chron.</i>, 1893, pp. 169–77, who seems to be right in identifying the Chionitai of Ammianus Marcellinus with the Kushāns; Drouin, ‘<i>Monnaies des</i> <i>Grands Kouchans</i>’, in <i>Rev. Num.</i>,"
+        }
+      ],
+      "reviewer": "codex-audit",
+      "note": "Split fn 1 continuation `(1918), p. 36).` from fn 2.",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "eh-p0398-split-fn1-fn2",
+      "page_number": 398,
+      "block_id_hint": "p0398-b0011",
+      "anchor_text": "a.d. 606–48; Louvain, 1906.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": null,
+          "tagged_text": "<sc>a.d.</sc> 606–48; Louvain, 1906."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Sylvain Lévi and Ettinghausen (pp. 47, 184) deny the conquest of Nepāl by Harsha and the use of his era in that country; but, I think, without adequate reason. See <i>Ind. Ant.</i>, xiii, 421; Kielhorn, <i>List of Northern Inscriptions</i>, <i>Ep. Ind.</i>, vol. v, App. p. 75."
+        }
+      ],
+      "reviewer": "codex-audit",
+      "note": "Split fn 1 continuation `a.d. 606–48; Louvain, 1906.` from fn 2.",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "eh-p0461-split-fn-cont-fn1",
+      "page_number": 461,
+      "block_id_hint": "p0461-b0009",
+      "anchor_text": "Lakhnauti (E. India, iii, 72).",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": null,
+          "tagged_text": "Lakhnauti (<i>E. India</i>, iii, 72)."
+        },
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Rāshtrakūta grants (<i>Ind. Ant.</i>, xi, 136, 160; xii, 164; <i>Ep. Ind.</i>, vi, 240). Mr. R. D. Banerji places the accession of Gopāla forty or fifty years later, but I am not satisfied that he is right."
+        }
+      ],
+      "reviewer": "codex-audit",
+      "note": "Split carried-over note tail `Lakhnauti (E. India, iii, 72).` from fn 1.",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "eh-p0535-split-bib-fn1",
+      "page_number": 535,
+      "block_id_hint": "p0535-b0011",
+      "anchor_text": "The author sometimes spells his name Aiyangar.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": null,
+          "tagged_text": "The author sometimes spells his name Aiyangar. V. Venkayya, ‘Irrigation in Southern India in Ancient Times’ (<i>Archaeol. Survey Annual Rep.</i>, 1903–4, pp. 203–11). R. D. Mukharji, <i>Local Government in Ancient India</i>, 1919; and R. C. Majumdar, <i>Corporate Life in Ancient India</i>, Calcutta, 1918."
+        },
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> <i>Ep. Ind.</i>, vol. xii, July, 1913, pp. 123, 124."
+        }
+      ],
+      "reviewer": "codex-audit",
+      "note": "Split unlabelled bibliographic note before fn 1 (`Ep. Ind., vol. xii`).",
+      "created_at": "2026-11-18T05:45:00Z"
     }
   ]
 }

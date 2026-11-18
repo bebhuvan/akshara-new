@@ -1,0 +1,23 @@
+[book]
+book_id = "land-systems-british-india-vol-1"
+title = "The Land-Systems of British India \u2014 Volume I"
+subtitle = "Book I: General; Book II: Bengal"
+authors = ["B. H. Baden-Powell"]
+publication_year = 1892
+imprint = "Oxford: Clarendon Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "landsystemsofbri01badeuoft"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1765-1892"
+regions = ["All-India", "Bengal", "Bihar", "Orissa"]
+subjects = ["land_tenures", "zamindari", "permanent_settlement", "tenancy_acts", "land_revenue_administration"]
+
+[extraction]
+reader_profile = "english_prose"

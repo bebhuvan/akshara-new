@@ -1,0 +1,113 @@
+{
+  "version": "correction-v2",
+  "book_id": "judicial-revenue-systems-india-rammohun-1832",
+  "run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+  "corrections": [
+    {
+      "correction_id": "scan-check-2026-11-17-p0139-b0005",
+      "page_number": 139,
+      "block_id_hint": "p0139-b0005",
+      "anchor_text": "By a comparative view of the Revenues of Bengal, Behar and Orissa, from the period of the Perpetual Settlement, it appears that, in the thirty-five years, from ",
+      "op": "set_text",
+      "replacement_tagged_text": "By a comparative view of the Revenues of Bengal, Behar and Orissa, from the period of the Perpetual Settlement, it appears that, in the thirty-five years, from 1792-3 to 1827-8, there was a total increase on the whole amount of the Revenue of above 100 per cent. (101·71), and that this increase has been steady and progressive up to the present time; in the first seventeen years (from 1792-3 to 1809-10), it was about 42½ per cent.; in the next eighteen years (from 1809-10 to 1827-8) 43 8/10 per cent., and in the last ten years of that period (from 1817-18 to 1827-8) it was nearly 30 per cent.",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0139.png (p.115): fixed VLM date typo '1839-10' -> '1809-10' and replaced unclosed fraction HTML 43<sub...>10<sup>8</sup> (false callout '8') with '43 8/10'.",
+      "created_at": "2026-11-17T06:50:59.770749+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0149-b0004",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0004",
+      "anchor_text": "1827. | BENGAL | MADRAS | BOMBAY | TOTAL",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1827.\nBRANCHES.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "BENGAL",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "MADRAS",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "BOMBAY",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "TOTAL",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0149.png (p.125): spanned presidency/total headers across 2 columns each (9 columns total).",
+      "created_at": "2026-11-17T06:50:59.770749+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-17-p0149-b0005",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0005",
+      "anchor_text": "NOS. | ALLOWANCES.\nRs. | NOS. | ALLOWANCES.\nRs. | NOS. | ALLOWANCES.\nRs. | NOS. | ALLOWANCES.\nRs.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "NOS.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ALLOWANCES.\nRs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "NOS.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ALLOWANCES.\nRs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "NOS.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ALLOWANCES.\nRs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "NOS.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ALLOWANCES.\nRs.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "Checked page_0149.png (p.125): inserted empty stub header slot so NOS./ALLOWANCES subheaders span 9 columns aligned with body.",
+      "created_at": "2026-11-17T06:50:59.770749+00:00"
+    }
+  ]
+}

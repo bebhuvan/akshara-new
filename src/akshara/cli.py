@@ -44,6 +44,8 @@ from akshara.size_budget import FILE_LINE_BUDGET, format_report, measure_source
 from akshara.proofing import (
     build_static_proofing_site,
     intake_community_proposal,
+    load_book_corrections,
+    prepare_post_correction_blocks,
     record_machine_rereads,
     record_scan_checks,
 )
@@ -539,18 +541,35 @@ def main(argv: list[str] | None = None) -> int:
             / "surgical_hotspot_verifications.json"
         )
         base_run_id = str(json.loads(verif_path.read_text(encoding="utf-8"))["base_run_id"])
-        base_ir = repo.find_run_dir(args.book_id, base_run_id) / "ir" / "blocks.json"
-        base_pages = json.loads(base_ir.read_text(encoding="utf-8")).get("pages") or []
-        res = record_machine_rereads(args.book_id, verif_path, pages=base_pages, paths=repo)
+        base_run_dir = repo.find_run_dir(args.book_id, base_run_id)
+        base_env = json.loads((base_run_dir / "ir" / "blocks.json").read_text(encoding="utf-8"))
+        base_pages = base_env.get("pages") or []
+        post_blocks, _ = prepare_post_correction_blocks(
+            list(base_env.get("blocks") or []),
+            load_book_corrections(args.book_id, paths=repo),
+            run_dir=base_run_dir,
+        )
+        res = record_machine_rereads(args.book_id, verif_path, pages=base_pages, blocks=post_blocks, paths=repo)
         print(json.dumps(res, indent=2))
         return 0
 
     if args.command == "record-scan-checks":
         check_path = Path(args.file)
         base_run_id = str(json.loads(check_path.read_text(encoding="utf-8"))["base_run_id"])
-        base_ir = repo.find_run_dir(args.book_id, base_run_id) / "ir" / "blocks.json"
-        base_pages = json.loads(base_ir.read_text(encoding="utf-8")).get("pages") or []
-        print(json.dumps(record_scan_checks(args.book_id, check_path, pages=base_pages, paths=repo), indent=2))
+        base_run_dir = repo.find_run_dir(args.book_id, base_run_id)
+        base_env = json.loads((base_run_dir / "ir" / "blocks.json").read_text(encoding="utf-8"))
+        base_pages = base_env.get("pages") or []
+        post_blocks, _ = prepare_post_correction_blocks(
+            list(base_env.get("blocks") or []),
+            load_book_corrections(args.book_id, paths=repo),
+            run_dir=base_run_dir,
+        )
+        print(
+            json.dumps(
+                record_scan_checks(args.book_id, check_path, pages=base_pages, blocks=post_blocks, paths=repo),
+                indent=2,
+            )
+        )
         return 0
 
     if args.command == "publish":

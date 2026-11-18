@@ -1,0 +1,23 @@
+[book]
+book_id = "english-factories-india-1637-1641-vol-06"
+title = "The English Factories in India, 1637\u20131641"
+subtitle = "A Calendar of Documents in the India Office, Etc."
+authors = ["William Foster"]
+publication_year = 1912
+imprint = "Oxford: Clarendon Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "englishfactories06fost"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1637-1641"
+regions = ["Surat", "Malabar", "Bhatkal", "Madras", "Fort St. George", "Bengal"]
+subjects = ["factory_records", "foundation_of_madras", "courteen_association", "pepper_trade", "virji_vora"]
+
+[extraction]
+reader_profile = "english_prose"

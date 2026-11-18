@@ -1,0 +1,60 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "east-india-trade-17th-century-khan",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-17T22:00:00Z",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 40,
+      "block_id": "p0040-b0004",
+      "token": "Königsberg,",
+      "verdict": "printed_as_read",
+      "note": "Verified on sheet_khan_1.png (p. 28): genuine printed 'Königsberg,'."
+    },
+    {
+      "page_number": 141,
+      "block_id": "p0141-b0007",
+      "token": "3 Ib. A Justification",
+      "verdict": "printed_as_read",
+      "note": "Verified on sheet_khan_1.png (p. 129): footnote 3 is printed while inline callout '3' was omitted by the 1923 printer."
+    },
+    {
+      "page_number": 149,
+      "block_id": "p0149-b0007",
+      "token": "Total estimate for the year will be | £11,498 | 16 | 0",
+      "verdict": "printed_as_read",
+      "note": "Verified on sheet_khan_1.png (p. 137): full-page total £11,498 16 0 matches print and exact column sum."
+    },
+    {
+      "page_number": 180,
+      "block_id": "p0180-b0013",
+      "token": "Total | £1,165,311 | 16 | 6",
+      "verdict": "printed_as_read",
+      "note": "Verified on sheet_khan_2.png (p. 168): every digit matches 1923 print verbatim; footnote 3 explicitly states 'Bruce's total is slightly incorrect.' (Rule 4 / D22)."
+    },
+    {
+      "page_number": 184,
+      "block_id": "p0184-b0006",
+      "token": "£1,728,1022",
+      "verdict": "printed_as_read",
+      "note": "Verified on sheet_khan_2.png (p. 172): full-page £1,728,102^2 matches print (exact sum of £216,483 + £1,511,619 with footnote callout 2)."
+    },
+    {
+      "page_number": 190,
+      "block_id": "p0190-b0005",
+      "token": "d’état,",
+      "verdict": "printed_as_read",
+      "note": "Verified on sheet_khan_2.png (p. 178): genuine printed 'coup d’état,'."
+    },
+    {
+      "page_number": 267,
+      "block_id": "p0267-b0007",
+      "token": "£48,314 9 10¼",
+      "verdict": "printed_as_read",
+      "note": "Verified on sheet_khan_3.png (p. 255): full-page total £48,314 9 10¼ matches print and exact column sum."
+    }
+  ]
+}

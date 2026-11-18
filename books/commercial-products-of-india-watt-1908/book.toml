@@ -1,0 +1,23 @@
+[book]
+book_id = "commercial-products-of-india-watt-1908"
+title = "The Commercial Products of India"
+subtitle = "Being an Abridgment of \"The Dictionary of the Economic Products of India\""
+authors = ["George Watt"]
+publication_year = 1908
+imprint = "London: John Murray (under authority of H.M. Secretary of State for India in Council)"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "commercialproduc00wattuoft"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1880-1908"
+regions = ["All-India"]
+subjects = ["commodities", "agricultural_statistics", "cotton_jute_indigo_tea", "minerals_and_metals", "export_import_prices"]
+
+[extraction]
+reader_profile = "tables"

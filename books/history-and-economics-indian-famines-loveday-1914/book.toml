@@ -1,0 +1,24 @@
+[book]
+book_id = "history-and-economics-indian-famines-loveday-1914"
+title = "The History & Economics of Indian Famines"
+subtitle = ""
+authors = ["Alexander Loveday"]
+publication_year = 1914
+imprint = "London: G. Bell and Sons"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "historyeconomics00loveuoft"
+source_pdf = "sources/history-and-economics-indian-famines-loveday-1914.originals.pdf"
+source_pdf_sha256 = "df3c33665f208da14b4dcefd3fe8c578fe07f8f4feaec02ebe78e6664cb96c6f"
+
+[taxonomy]
+period_covered = "1300-1914"
+regions = ["All-India"]
+subjects = ["famine_history", "famine_commissions", "relief_works", "railways_and_irrigation", "agrarian_transition"]
+
+[extraction]
+reader_profile = "english_prose"

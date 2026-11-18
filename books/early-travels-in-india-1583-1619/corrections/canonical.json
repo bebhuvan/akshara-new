@@ -1,0 +1,175 @@
+{
+  "version": "correction-v2",
+  "book_id": "early-travels-in-india-1583-1619",
+  "corrections": [
+    {
+      "correction_id": "et-p0062-b0005-text",
+      "page_number": 62,
+      "block_id_hint": "p0062-b0005",
+      "anchor_text": "1 The well-known Shwe9 or Golden Dagon, near Rangoon.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> The well-known Shwé or Golden Dagon, near Rangoon.",
+      "reviewer": "visual-audit",
+      "note": "Verified on et_full_62.jpg: 'Shwé'.",
+      "created_at": "2026-11-18T02:30:00Z"
+    },
+    {
+      "correction_id": "et-p0064-b0005-text",
+      "page_number": 64,
+      "block_id_hint": "p0064-b0005",
+      "anchor_text": "1 Kiang-mai or Zimme9, in the north-western part of Siam.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> Kiang-mai or Zimmé, in the north-western part of Siam.",
+      "reviewer": "visual-audit",
+      "note": "Verified on et_full_64.jpg: 'Zimmé'.",
+      "created_at": "2026-11-18T02:30:00Z"
+    },
+    {
+      "correction_id": "et-p0073-b0008-text",
+      "page_number": 73,
+      "block_id_hint": "p0073-b0008",
+      "anchor_text": "4 Finch seems to mean tabāshħr, a substance found in the stems of bamboos and much used by Indians as a medicine. Federici (in Hakluyt’s translation) calls it ‘the spodiom which congeleth in certaine canes’.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>4</sup> Finch seems to mean <i>tabāshīr</i>, a substance found in the stems of bamboos and much used by Indians as a medicine. Federici (in Hakluyt’s translation) calls it ‘the spodiom which congeleth in certaine canes’.",
+      "reviewer": "visual-audit",
+      "note": "Verified on et_crops_1.jpg: 'tabāshīr'.",
+      "created_at": "2026-11-18T02:30:00Z"
+    },
+    {
+      "correction_id": "et-p0121-b0005-text",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0005",
+      "anchor_text": "1 According to Jourdain, Khwāja Abšl Hasan told Hawkins that, ‘beeinge a marchannt, he might plye his marchandizinge and not looke for any thinge att the Kings hands’.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> According to Jourdain, Khwāja Abūl Hasan told Hawkins that, ‘beeinge a marchannt, he might plye his marchandizinge and not looke for any thinge att the Kings hands’.",
+      "reviewer": "visual-audit",
+      "note": "Verified on et_crops_1.jpg: 'Abūl'.",
+      "created_at": "2026-11-18T02:30:00Z"
+    },
+    {
+      "correction_id": "et-p0134-b0003-text",
+      "page_number": 134,
+      "block_id_hint": "p0134-b0003",
+      "anchor_text": "and of Kismire [Kashmģr] two thousand ; all are twelve thousand. Of elephants there be twelve thousand, whereof five thousand bee teeth elephants and seven thousand of shee ones and yong ones ; which are twelve thousand. Of camels there be two thousand. Of oxen for the cart and all other services there bee tenne thousand. Of moyles [mules] there be one thousand. Of deere like buckes, for game and sport, there be three thousand. Of ounces [see p. 17] for game there be foure hundred. Of dogges for hunting, as grey-hounds and other, there be foure hundred. Of lions tame there are an hundred. Of buffalaes there be five hundred. Of all sorts of hawkes there bee foure thousand. Of pidgeons for sport of flying there bee ten thousand. Of all sorts of singing birds there be foure thousand. Of armour of all sorts, at an houres warning, in a readinesse to arme five and twentie thousand men.",
+      "op": "set_text",
+      "replacement_tagged_text": "and of Kismire [Kashmīr] two thousand ; all are twelve thousand. Of elephants there be twelve thousand, whereof five thousand bee teeth elephants and seven thousand of shee ones and yong ones ; which are twelve thousand. Of camels there be two thousand. Of oxen for the cart and all other services there bee tenne thousand. Of moyles [mules] there be one thousand. Of deere like buckes, for game and sport, there be three thousand. Of ounces [see p. 17] for game there be foure hundred. Of dogges for hunting, as grey-hounds and other, there be foure hundred. Of lions tame there are an hundred. Of buffalaes there be five hundred. Of all sorts of hawkes there bee foure thousand. Of pidgeons for sport of flying there bee ten thousand. Of all sorts of singing birds there be foure thousand. Of armour of all sorts, at an houres warning, in a readinesse to arme five and twentie thousand men.",
+      "reviewer": "visual-audit",
+      "note": "Verified on et_crops_1.jpg: '[Kashmīr]'.",
+      "created_at": "2026-11-18T02:30:00Z"
+    },
+    {
+      "correction_id": "et-p0207-b0004-text",
+      "page_number": 207,
+      "block_id_hint": "p0207-b0004",
+      "anchor_text": "From hence the way lieth to Cairo [Garao] : Mearta [Merta], which hath a stone castle with many faire turrets, a faire tanke, and three faire pagodes richly wrought with inlayd workes, adorned richly with jewels, and maintayned with rich offerings : Pipera [Pģpar] ; Jouges gong [Jogikāgāon] ; Settrange [Sutulāna ?] ; Canderupe [Khandap] ; Jeloure [Jālor]. This last is a castle seated on the height of a steepe mountaine, 3 c. in ascent, by a faire stone cawsey, broad enough for two men to",
+      "op": "set_text",
+      "replacement_tagged_text": "From hence the way lieth to Cairo [Garao] : Mearta [Merta], which hath a stone castle with many faire turrets, a faire tanke, and three faire pagodes richly wrought with inlayd workes, adorned richly with jewels, and maintayned with rich offerings : Pipera [Pīpar] ; Jouges gong [Jogikāgāon] ; Settrange [Sutulāna ?] ; Canderupe [Khandap] ; Jeloure [Jālor]. This last is a castle seated on the height of a steepe mountaine, 3 c. in ascent, by a faire stone cawsey, broad enough for two men to",
+      "reviewer": "visual-audit",
+      "note": "Verified on et_crops_1.jpg: '[Pīpar]'.",
+      "created_at": "2026-11-18T02:30:00Z"
+    },
+    {
+      "correction_id": "et-p0215-b0008-text",
+      "page_number": 215,
+      "block_id_hint": "p0215-b0008",
+      "anchor_text": "3 Dhameri, the old name of Nťrpur, near Pathānkot, in Kāngra.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>3</sup> Dhameri, the old name of Nūrpur, near Pathānkot, in Kāngra.",
+      "reviewer": "visual-audit",
+      "note": "Verified on et_crops_2.jpg: 'Nūrpur'.",
+      "created_at": "2026-11-18T02:30:00Z"
+    },
+    {
+      "correction_id": "et-p0220-b0005-text",
+      "page_number": 220,
+      "block_id_hint": "p0220-b0005",
+      "anchor_text": "1 Explained in the margin as ‘a gesture of humiliation’. It is the taslĥm, or salute made by touching the ground with the back of the right hand and then rising and bringing the palm up to the crown of the head.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> Explained in the margin as ‘a gesture of humiliation’. It is the <i>taslīm</i>, or salute made by touching the ground with the back of the right hand and then rising and bringing the palm up to the crown of the head.",
+      "reviewer": "visual-audit",
+      "note": "Verified on et_crops_2.jpg: 'taslīm'.",
+      "created_at": "2026-11-18T02:30:00Z"
+    },
+    {
+      "correction_id": "et-p0277-b0005-type",
+      "page_number": 277,
+      "block_id_hint": "p0277-b0005",
+      "anchor_text": "Most deare and beloved Friend, Maister L. W.,1 animæ\ndimidium meæ.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "reviewer": "visual-audit",
+      "note": "Salutation 'Most deare and beloved Friend, Maister L. W.,1' carries inline footnote 1 callout; reclassify from epigraph to body.",
+      "created_at": "2026-11-18T02:30:00Z"
+    },
+    {
+      "correction_id": "et-p0361-b0004-text",
+      "page_number": 361,
+      "block_id_hint": "p0361-b0004",
+      "anchor_text": "Now more particularly of the Gentiles, which are there distracted in fourscore and foure severall sects, all differing mainly in opinion ; which had oftentimes fild me with wonder, but that I know Satan (the father of division) to be the seducer of them all. Their illiterate priests are called Bramins ; who, for ought I could ever gather, are so sottish and inconstant in their grounds that they scarce know what they hold. They have little churches which they call Pagodes, built round, in which are images for worship made in monstrous shapes. Some of them dreame of Elysian fields, to which their soules must passe over a Styx or Acharon, and there take new bodies. Others hold that ere long the world shall have a period ; after which they shall live here againe on a new earth. Some Bramins have told me how that they acknowledge one God, whom they describe with a thousand hands, with a thousand feete, and as many eyes, thereby expressing his power. They talke of foure books, which about six thousand yeeres since were sent them from God by their prophet Ram ; whereof two were sealed up and might not be opened ; the other to be read onely by themselves.1 They say that there are seven orbes, above which ıs the seate of God : that God knowes not petie things, or, if He doe, regards them not. They circumscribe God unto place, saying that He may be seene, but as in a mist",
+      "op": "set_text",
+      "replacement_tagged_text": "Now more particularly of the Gentiles, which are there distracted in fourscore and foure severall sects, all differing mainly in opinion ; which had oftentimes fild me with wonder, but that I know Satan (the father of division) to be the seducer of them all. Their illiterate priests are called Bramins ; who, for ought I could ever gather, are so sottish and inconstant in their grounds that they scarce know what they hold. They have little churches which they call Pagodes, built round, in which are images for worship made in monstrous shapes. Some of them dreame of Elysian fields, to which their soules must passe over a Styx or Acharon, and there take new bodies. Others hold that ere long the world shall have a period ; after which they shall live here againe on a new earth. Some Bramins have told me how that they acknowledge one God, whom they describe with a thousand hands, with a thousand feete, and as many eyes, thereby expressing his power. They talke of foure books, which about six thousand yeeres since were sent them from God by their prophet Ram ; whereof two were sealed up and might not be opened ; the other to be read onely by themselves.<sup>1</sup> They say that there are seven orbes, above which is the seate of God : that God knowes not petie things, or, if He doe, regards them not. They circumscribe God unto place, saying that He may be seene, but as in a mist",
+      "reviewer": "visual-audit",
+      "note": "Verified on et_crops_2.jpg: replace dotless 'ı' in 'is' with 'i'.",
+      "created_at": "2026-11-18T02:30:00Z"
+    },
+    {
+      "correction_id": "et-p0388-b0074-text",
+      "page_number": 388,
+      "block_id_hint": "p0388-b0074",
+      "anchor_text": "Semiamės, 227.",
+      "op": "set_text",
+      "replacement_tagged_text": "Semiamés, 227.",
+      "reviewer": "visual-audit",
+      "note": "Verified on et_crops_2.jpg: 'Semiamés, 227.'",
+      "created_at": "2026-11-18T02:30:00Z"
+    },
+    {
+      "correction_id": "et-p0010-fig001-orient",
+      "page_number": 10,
+      "block_id_hint": "p0010-b0003",
+      "anchor_text": "Historical map showing northern India and Ceylon under the Mughal Empire in 1605",
+      "op": "set_text",
+      "replacement_tagged_text": "INDIA IN 1605",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate portrait bottom-to-top map 90° CW (`rotated_ccw_90`) and restore concise map title.",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "et-p0165-fig006-orient",
+      "page_number": 165,
+      "block_id_hint": "p0165-b0002",
+      "anchor_text": "Surat Castle overlooking the water",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate sideways SURAT CASTLE plate upright (`rotated_ccw_90`).",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "et-p0205-fig008-orient",
+      "page_number": 205,
+      "block_id_hint": "p0205-b0002",
+      "anchor_text": "Photographic view looking down over the city of Ajmer",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate AJMER plate 90° CW (`rotated_ccw_90`) instead of `rotated_cw_90`.",
+      "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "et-p0285-fig009-orient",
+      "page_number": 285,
+      "block_id_hint": "p0285-b0001",
+      "anchor_text": "Woodcut illustration depicting Thomas Coryat riding on an elephant",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "codex-audit",
+      "note": "Rotate CORYAT ON AN ELEPHANT plate 90° CW (`rotated_ccw_90`) cleanly.",
+      "created_at": "2026-11-18T05:45:00Z"
+    }
+  ]
+}

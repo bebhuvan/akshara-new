@@ -1,0 +1,23 @@
+[book]
+book_id = "economic-revolution-india-public-works-connell-1883"
+title = "The Economic Revolution of India and the Public Works Policy"
+subtitle = ""
+authors = ["Arthur Knatchbull Connell"]
+publication_year = 1883
+imprint = "London: Kegan Paul, Trench & Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "economicrevoluti00connuoft"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1850-1883"
+regions = ["All-India"]
+subjects = ["railways_critique", "grain_storage", "public_debt", "home_charges", "deindustrialization", "famines"]
+
+[extraction]
+reader_profile = "english_prose"

@@ -21,6 +21,7 @@ INDIC_SCRIPT_RANGES: tuple[tuple[str, int, int], ...] = (
     ("kannada", 0x0C80, 0x0CFF),
     ("malayalam", 0x0D00, 0x0D7F),
     ("sinhala", 0x0D80, 0x0DFF),
+    ("modi", 0x11600, 0x1165F),
 )
 
 SCRIPT_RANGES: tuple[tuple[str, int, int], ...] = (
@@ -28,6 +29,8 @@ SCRIPT_RANGES: tuple[tuple[str, int, int], ...] = (
     ("latin", 0x02B0, 0x02FF),
     ("latin", 0x1D00, 0x1DBF),
     ("latin", 0x1E00, 0x1EFF),
+    ("latin", 0xA720, 0xA7FF),
+    ("latin", 0xAB30, 0xAB6F),
     ("greek", 0x0370, 0x03FF),
     ("greek", 0x1F00, 0x1FFF),
     ("cyrillic", 0x0400, 0x04FF),

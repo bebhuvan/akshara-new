@@ -1,0 +1,23 @@
+[book]
+book_id = "indian-industrial-and-economic-problems-kale-1921"
+title = "Indian Industrial and Economic Problems"
+subtitle = "Third Edition"
+authors = ["Vaman Govind Kale"]
+publication_year = 1921
+imprint = "Madras: G. A. Natesan & Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "indianindustrial00kaleuoft"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1900-1921"
+regions = ["All-India", "Bombay"]
+subjects = ["industrial_policy", "imperial_preference", "high_prices", "currency_reform", "labour_problem"]
+
+[extraction]
+reader_profile = "english_prose"

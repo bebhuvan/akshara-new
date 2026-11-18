@@ -9,15 +9,20 @@ Upgraded from `akshara_rebuild`:
 from __future__ import annotations
 
 import fcntl
+import gzip
 import io
 import os
 import re
 import shutil
+import struct
 import time
 import zipfile
+import zlib
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import requests
 from PIL import Image, ImageChops, ImageFilter, ImageOps
@@ -31,6 +36,7 @@ MATCH_MIN = 0.90
 SOLID_DARK, GAPPY_LIGHT = 150, 170
 BLOTTED_MIN, PICTURE_MIN = 30, 20_000
 Image.MAX_IMAGE_PIXELS = 250_000_000
+_IMAGE_LEAF_EXTS: tuple[str, ...] = (".jp2", ".j2k", ".jpx", ".tif", ".tiff")
 
 
 class SourcePreparationError(RuntimeError):
@@ -58,34 +64,53 @@ def _parse_scandata_pages(scandata_xml: str) -> list[tuple[int, bool]]:
     return entries
 
 
+def _leaves_excluding(numbered: list[tuple[int, str]], excluded: set[int]) -> list[str]:
+    return [name for num, name in numbered if num not in excluded]
+
+
 def access_leaves(
     jp2_names: list[str],
     scandata_xml: str,
     *,
     expected_page_count: int | None = None,
 ) -> list[str]:
-    """Return JP2 leaf filenames included in the access PDF in page order."""
+    """Return JP2/TIFF leaf filenames included in the access PDF in page order."""
     sorted_names = sorted(jp2_names)
     parsed = _parse_scandata_pages(scandata_xml)
     if not parsed:
         return sorted_names
 
-    excluded_zero = {num for num, inc in parsed if not inc}
-    direct = [name for name in sorted_names if _leaf_number(name) not in excluded_zero]
-    if expected_page_count is None or len(direct) == expected_page_count:
-        return direct
-
-    # Some Scribe archives index `leafNum` from 0 while JP2 files begin at `_0001.jp2`
-    leaf_nums = [_leaf_number(n) for n in sorted_names if _leaf_number(n) >= 0]
+    numbered = [(_leaf_number(n), n) for n in sorted_names]
+    leaf_nums = [num for num, _ in numbered if num >= 0]
     xml_nums = [num for num, _ in parsed]
-    if leaf_nums and xml_nums:
-        offset = min(leaf_nums) - min(xml_nums)
-        if offset != 0:
-            shifted_excluded = {num + offset for num in excluded_zero}
-            shifted = [name for name in sorted_names if _leaf_number(name) not in shifted_excluded]
-            if len(shifted) == expected_page_count:
-                return shifted
-    return direct
+    excluded_zero = {num for num, inc in parsed if not inc}
+
+    # Some Scribe archives index `leafNum` from 0 while JP2/TIFF files begin at `_0001`
+    offset = (min(leaf_nums) - min(xml_nums)) if (leaf_nums and xml_nums) else 0
+    aligned_preferred = bool(
+        offset != 0 and len(xml_nums) == len(leaf_nums) and max(leaf_nums) == max(xml_nums) + offset
+    )
+    direct = _leaves_excluding(numbered, excluded_zero)
+    aligned = _leaves_excluding(numbered, {n + offset for n in excluded_zero}) if offset != 0 else direct
+
+    if expected_page_count is None:
+        return aligned if aligned_preferred else direct
+
+    candidates = [aligned, direct] if aligned_preferred else [direct, aligned]
+    for cand in candidates:
+        if len(cand) == expected_page_count:
+            return cand
+    for shift in (1, -1):
+        shifted = _leaves_excluding(numbered, {n + shift for n in excluded_zero})
+        if len(shifted) == expected_page_count:
+            return shifted
+    return candidates[0]
+
+
+def _decode_scandata_bytes(raw: bytes) -> str:
+    if raw[:2] == b"\x1f\x8b":
+        raw = gzip.decompress(raw)
+    return raw.decode("utf-8", errors="replace")
 
 
 def fetch_archive_source(
@@ -128,9 +153,9 @@ def fetch_archive_source(
                 if not xml_members:
                     raise SourcePreparationError(f"No XML found inside {local_sd}")
                 chosen_xml = next((n for n in xml_members if "scandata" in n.lower()), xml_members[0])
-                scandata_xml = zf.read(chosen_xml).decode("utf-8", errors="replace")
+                scandata_xml = _decode_scandata_bytes(zf.read(chosen_xml))
         else:
-            scandata_xml = local_sd.read_text(encoding="utf-8", errors="replace")
+            scandata_xml = _decode_scandata_bytes(local_sd.read_bytes())
 
     out_pdf = src_root / f"{book_id}.originals.pdf"
     report = build_originals_pdf(local_pdf, local_jp2, scandata_xml, out_pdf, workers=workers)
@@ -204,9 +229,23 @@ def _select_jp2_zip(archive_id: str, files: list[dict[str, Any]]) -> dict[str, A
     if processed:
         return processed[0]
     any_jp2 = [f for f in files if str(f["name"]).lower().endswith(".zip") and "jp2" in str(f["name"]).lower()]
-    if not any_jp2:
-        raise SourcePreparationError(f"No `_jp2.zip` camera scan archive found in Archive.org item '{archive_id}'")
-    return any_jp2[0]
+    if any_jp2:
+        return any_jp2[0]
+    tif_exact = f"{archive_id}_tif.zip".lower()
+    for f in files:
+        if str(f["name"]).lower() == tif_exact:
+            return f
+    any_tif = [
+        f
+        for f in files
+        if str(f["name"]).lower().endswith("_tif.zip")
+        or (str(f["name"]).lower().endswith(".zip") and "tif" in str(f["name"]).lower())
+    ]
+    if not any_tif:
+        raise SourcePreparationError(
+            f"No `_jp2.zip` or `_tif.zip` camera scan archive found in Archive.org item '{archive_id}'"
+        )
+    return any_tif[0]
 
 
 def _select_scandata_entry(archive_id: str, files: list[dict[str, Any]]) -> dict[str, Any] | None:
@@ -289,7 +328,7 @@ def build_originals_pdf(
         rotations = [int(source[i].rotation or 0) for i in range(page_count)]
     with zipfile.ZipFile(jp2_zip) as archive:
         leaves = access_leaves(
-            [n for n in archive.namelist() if n.lower().endswith(".jp2")],
+            [n for n in archive.namelist() if n.lower().endswith(_IMAGE_LEAF_EXTS)],
             scandata_xml,
             expected_page_count=page_count,
         )
@@ -317,6 +356,14 @@ def build_originals_pdf(
             target = out[-1]
             rot = rotations[idx]
             stream_bytes = archive.read(leaf)
+            if leaf.lower().endswith((".tif", ".tiff")):
+                with Image.open(io.BytesIO(stream_bytes)) as t_img:
+                    buf = io.BytesIO()
+                    out_t = t_img if t_img.mode in {"1", "L", "RGB"} else t_img.convert("RGB")
+                    out_t.save(buf, format="PNG")
+                    stream_bytes = buf.getvalue()
+            if getattr(target, "rotation", 0):
+                target.set_rotation(0)
             target.insert_image(
                 target.rect,
                 stream=stream_bytes,
@@ -386,7 +433,7 @@ def _max9(image: Image.Image) -> Image.Image:
 
 
 def _leaf_number(name: str) -> int:
-    match = re.search(r"_(\d{4,5})\.jp2$", name, re.IGNORECASE)
+    match = re.search(r"_(\d{4,5})\.(?:jp2|j2k|jpx|tif|tiff|jpg|jpeg)$", name, re.IGNORECASE)
     return int(match.group(1)) if match else -1
 
 
@@ -411,11 +458,14 @@ def _pair_correlation(rendered: Image.Image, original: Image.Image) -> float:
     std_o = _raw_std(original)
     if std_r < 6.0 and std_o < 12.0:
         return 1.0
-    return _score(_thumb(rendered), _thumb(original))
+    score = _score(_thumb(rendered, cutoff=1), _thumb(original, cutoff=1))
+    if score < MATCH_MIN and std_r < 15.0 and std_o < 15.0:
+        score = max(score, _score(_thumb(rendered, cutoff=0), _thumb(original, cutoff=0)))
+    return score
 
 
-def _thumb(image: Image.Image) -> list[float]:
-    small = ImageOps.autocontrast(image.resize((96, 144), Image.Resampling.BOX), cutoff=1)
+def _thumb(image: Image.Image, cutoff: int = 1) -> list[float]:
+    small = ImageOps.autocontrast(image.resize((96, 144), Image.Resampling.BOX), cutoff=cutoff)
     values = list(small.tobytes())
     mean = sum(values) / len(values)
     centred = [value - mean for value in values]
@@ -425,3 +475,245 @@ def _thumb(image: Image.Image) -> list[float]:
 
 def _score(a: list[float], b: list[float]) -> float:
     return sum(x * y for x, y in zip(a, b))
+
+
+def _parse_eocd(tail: bytes, total_size: int, tail_start: int) -> tuple[int, int]:
+    """Locate standard or ZIP64 End-of-Central-Directory record and return `(cd_offset, cd_size)`."""
+    sig = b"PK\x05\x06"
+    pos = tail.rfind(sig)
+    if pos < 0 or pos + 22 > len(tail):
+        raise SourcePreparationError("ZIP End-of-Central-Directory record not found in HTTP Range tail")
+    _, _, _, _, _, cd_size, cd_offset, _ = struct.unpack_from("<IHHHHIIH", tail, pos)
+    if cd_offset == 0xFFFFFFFF or cd_size == 0xFFFFFFFF:
+        loc_sig = b"PK\x06\x07"
+        loc_pos = tail.rfind(loc_sig, 0, pos)
+        if loc_pos >= 0 and loc_pos + 20 <= len(tail):
+            _, _, eocd64_off, _ = struct.unpack_from("<IIQI", tail, loc_pos)
+            rel_off = int(eocd64_off) - tail_start
+            if 0 <= rel_off and rel_off + 56 <= len(tail) and tail[rel_off : rel_off + 4] == b"PK\x06\x06":
+                _, _, _, _, _, _, _, _, z64_cd_size, z64_cd_offset = struct.unpack_from("<IQHHIIQQQQ", tail, rel_off)
+                return int(z64_cd_offset), int(z64_cd_size)
+        eocd64_pos = tail.rfind(b"PK\x06\x06", 0, pos)
+        if eocd64_pos >= 0 and eocd64_pos + 56 <= len(tail):
+            _, _, _, _, _, _, _, _, z64_cd_size, z64_cd_offset = struct.unpack_from("<IQHHIIQQQQ", tail, eocd64_pos)
+            return int(z64_cd_offset), int(z64_cd_size)
+        raise SourcePreparationError("ZIP64 End-of-Central-Directory record not found in HTTP Range tail")
+    return int(cd_offset), int(cd_size)
+
+
+def _parse_central_directory_entries(cd_bytes: bytes) -> list[tuple[str, int, int, int, int]]:
+    """Return list of `(name, compress_type, comp_size, uncomp_size, local_header_offset)` from raw CD bytes."""
+    entries: list[tuple[str, int, int, int, int]] = []
+    pos = 0
+    end = len(cd_bytes)
+    while pos + 46 <= end:
+        if cd_bytes[pos : pos + 4] != b"PK\x01\x02":
+            break
+        (
+            _,
+            _,
+            _,
+            _,
+            compress_type,
+            _,
+            _,
+            _,
+            comp_size,
+            uncomp_size,
+            name_len,
+            extra_len,
+            comment_len,
+            _,
+            _,
+            _,
+            local_off,
+        ) = struct.unpack_from("<IHHHHHHIIIHHHHHII", cd_bytes, pos)
+        name_start = pos + 46
+        name_end = name_start + name_len
+        if name_end > end:
+            break
+        fname = cd_bytes[name_start:name_end].decode("utf-8", errors="replace")
+        if comp_size == 0xFFFFFFFF or uncomp_size == 0xFFFFFFFF or local_off == 0xFFFFFFFF:
+            extra_bytes = cd_bytes[name_end : min(end, name_end + extra_len)]
+            epos = 0
+            while epos + 4 <= len(extra_bytes):
+                eid, elen = struct.unpack_from("<HH", extra_bytes, epos)
+                epos += 4
+                if eid == 0x0001 and epos + elen <= len(extra_bytes):
+                    zoff = epos
+                    if uncomp_size == 0xFFFFFFFF and zoff + 8 <= epos + elen:
+                        uncomp_size = struct.unpack_from("<Q", extra_bytes, zoff)[0]
+                        zoff += 8
+                    if comp_size == 0xFFFFFFFF and zoff + 8 <= epos + elen:
+                        comp_size = struct.unpack_from("<Q", extra_bytes, zoff)[0]
+                        zoff += 8
+                    if local_off == 0xFFFFFFFF and zoff + 8 <= epos + elen:
+                        local_off = struct.unpack_from("<Q", extra_bytes, zoff)[0]
+                    break
+                epos += elen
+        entries.append((fname, int(compress_type), int(comp_size), int(uncomp_size), int(local_off)))
+        pos = name_end + extra_len + comment_len
+    return entries
+
+
+def _http_range_get(url: str, start: int, end: int, *, timeout: float = 30.0) -> bytes:
+    headers = {"Range": f"bytes={start}-{end}"}
+    resp = requests.get(url, headers=headers, timeout=timeout)
+    if resp.status_code not in {200, 206}:
+        raise SourcePreparationError(f"HTTP Range {start}-{end} failed with status {resp.status_code} for {url}")
+    data = resp.content
+    if resp.status_code == 200 and start > 0 and len(data) > end - start + 1:
+        return data[start : end + 1]
+    return data
+
+
+def _fetch_single_zip_member_via_http_range(
+    url: str,
+    zip_size: int,
+    leaf_selector: Callable[[list[str]], str],
+    *,
+    timeout: float = 30.0,
+) -> tuple[str, bytes]:
+    """Fetch a single leaf payload from a remote ZIP archive using HTTP `Range` requests only."""
+    if zip_size <= 22:
+        head_resp = requests.head(url, allow_redirects=True, timeout=timeout)
+        zip_size = int(head_resp.headers.get("Content-Length") or 0)
+    if zip_size <= 22:
+        raise SourcePreparationError(f"Cannot determine remote ZIP byte length for {url}")
+
+    tail_len = min(zip_size, 262_144)
+    tail_start = max(0, zip_size - tail_len)
+    tail_bytes = _http_range_get(url, tail_start, zip_size - 1, timeout=timeout)
+    cd_offset, cd_size = _parse_eocd(tail_bytes, zip_size, tail_start)
+    if cd_offset >= tail_start and (cd_offset - tail_start + cd_size) <= len(tail_bytes):
+        cd_bytes = tail_bytes[cd_offset - tail_start : cd_offset - tail_start + cd_size]
+    else:
+        cd_bytes = _http_range_get(url, cd_offset, cd_offset + cd_size - 1, timeout=timeout)
+
+    entries = _parse_central_directory_entries(cd_bytes)
+    entry_map = {name: item for item in entries for name in [item[0]]}
+    chosen_name = leaf_selector([e[0] for e in entries])
+    _, compress_type, comp_size, _, local_off = entry_map[chosen_name]
+
+    span = 30 + len(chosen_name.encode("utf-8", errors="replace")) + 512 + comp_size
+    chunk = _http_range_get(url, local_off, min(zip_size - 1, local_off + span - 1), timeout=timeout)
+    if len(chunk) < 30 or chunk[:4] != b"PK\x03\x04":
+        raise SourcePreparationError(f"Invalid local ZIP header for {chosen_name} at offset {local_off}")
+    name_len, extra_len = struct.unpack_from("<HH", chunk, 26)
+    data_start = 30 + name_len + extra_len
+    if data_start + comp_size > len(chunk):
+        abs_start = local_off + data_start
+        abs_end = min(zip_size - 1, abs_start + comp_size - 1)
+        payload = _http_range_get(url, abs_start, abs_end, timeout=timeout)
+    else:
+        payload = chunk[data_start : data_start + comp_size]
+    if len(payload) != comp_size:
+        raise SourcePreparationError(
+            f"Truncated ZIP member payload for {chosen_name}: got {len(payload)} bytes, expected {comp_size}"
+        )
+    if compress_type == 0:
+        return chosen_name, payload
+    if compress_type == 8:
+        return chosen_name, zlib.decompress(payload, -zlib.MAX_WBITS)
+    raise SourcePreparationError(f"Unsupported ZIP compression method {compress_type} for {chosen_name}")
+
+
+def _scandata_leaf_for_printed_folio(scandata_xml: str, printed_folio: str | None) -> int | None:
+    """Resolve `printed_folio` via `<pageNumber>` in `scandata.xml` to a `leafNum` when uniquely present."""
+    target = re.sub(r"\s+", "", str(printed_folio or "").casefold())
+    if not target or not scandata_xml.strip():
+        return None
+    matches: list[int] = []
+    for attr_num, body in re.findall(r'<page(?:\s+[^>]*leafNum="(\d+)"[^>]*)?>(.*?)</page>', scandata_xml, re.S):
+        m_pn = re.search(r"<pageNumber>\s*([^<\s][^<]*?)\s*</pageNumber>", body, re.I)
+        if not m_pn:
+            continue
+        pn_norm = re.sub(r"\s+", "", m_pn.group(1).casefold())
+        if pn_norm != target:
+            continue
+        leaf_num_str = attr_num
+        if not leaf_num_str:
+            m_ln = re.search(r"<leafNum>\s*(\d+)\s*</leafNum>", body)
+            leaf_num_str = m_ln.group(1) if m_ln else ""
+        if leaf_num_str:
+            matches.append(int(leaf_num_str))
+    if len(matches) == 1:
+        return matches[0]
+    return None
+
+
+def fetch_backup_witness_leaf_png(
+    backup_archive_id: str,
+    page_number: int,
+    out_png: str | Path,
+    *,
+    expected_page_count: int | None = None,
+    printed_folio: str | None = None,
+    timeout: float = 30.0,
+) -> dict[str, Any]:
+    """Fetch a single leaf scan from a backup Archive.org witness via HTTP Range and save it as PNG."""
+    clean_id = backup_archive_id.strip()
+    meta = _fetch_archive_metadata(clean_id)
+    files_list = [f for f in (meta.get("files") or []) if isinstance(f, dict) and f.get("name")]
+    jp2_entry = _select_jp2_zip(clean_id, files_list)
+    scandata_entry = _select_scandata_entry(clean_id, files_list)
+    scandata_xml = ""
+    if scandata_entry is not None:
+        sd_url = f"{ARCHIVE_DOWNLOAD_BASE}/{quote(clean_id, safe='')}/{quote(str(scandata_entry['name']).lstrip('/'), safe='/')}"
+        sd_resp = requests.get(sd_url, timeout=timeout)
+        if sd_resp.status_code == 200:
+            raw_sd = sd_resp.content
+            if str(scandata_entry["name"]).lower().endswith(".zip"):
+                with zipfile.ZipFile(io.BytesIO(raw_sd)) as zf:
+                    xmls = [n for n in zf.namelist() if n.lower().endswith(".xml")]
+                    if xmls:
+                        chosen = next((n for n in xmls if "scandata" in n.lower()), xmls[0])
+                        scandata_xml = _decode_scandata_bytes(zf.read(chosen))
+            else:
+                scandata_xml = _decode_scandata_bytes(raw_sd)
+
+    zip_url = (
+        f"{ARCHIVE_DOWNLOAD_BASE}/{quote(clean_id, safe='')}/{quote(str(jp2_entry['name']).lstrip('/'), safe='/')}"
+    )
+    zip_size = int(jp2_entry.get("size") or 0)
+
+    def _pick_leaf(all_names: list[str]) -> str:
+        img_names = [n for n in all_names if n.lower().endswith(_IMAGE_LEAF_EXTS)]
+        ordered = access_leaves(img_names, scandata_xml, expected_page_count=expected_page_count)
+        folio_leaf = _scandata_leaf_for_printed_folio(scandata_xml, printed_folio)
+        if folio_leaf is not None:
+            by_num = {_leaf_number(n): n for n in ordered}
+            img_nums = [_leaf_number(n) for n in img_names if _leaf_number(n) >= 0]
+            xml_nums = [num for num, _ in _parse_scandata_pages(scandata_xml)]
+            offset = (
+                (min(img_nums) - min(xml_nums))
+                if (
+                    img_nums
+                    and xml_nums
+                    and len(xml_nums) == len(img_nums)
+                    and max(img_nums) == max(xml_nums) + (min(img_nums) - min(xml_nums))
+                )
+                else 0
+            )
+            if (folio_leaf + offset) in by_num:
+                return by_num[folio_leaf + offset]
+            if folio_leaf in by_num:
+                return by_num[folio_leaf]
+        idx = page_number - 1
+        if idx < 0 or idx >= len(ordered):
+            raise SourcePreparationError(
+                f"Backup witness {clean_id!r} has {len(ordered)} access leaves; page {page_number} out of range"
+            )
+        return ordered[idx]
+
+    leaf_name, leaf_bytes = _fetch_single_zip_member_via_http_range(zip_url, zip_size, _pick_leaf, timeout=timeout)
+    out_path = Path(out_png)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(io.BytesIO(leaf_bytes)) as raw_img:
+        raw_img.convert("RGB").save(out_path, format="PNG")
+    return {
+        "backup_archive_id": clean_id,
+        "page_number": page_number,
+        "leaf": leaf_name,
+        "png_path": str(out_path),
+    }

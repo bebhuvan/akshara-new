@@ -1,0 +1,23 @@
+[book]
+book_id = "some-south-indian-villages-slater-1918"
+title = "Some South Indian Villages"
+subtitle = "University of Madras Economic Studies, Volume I"
+authors = ["Gilbert Slater"]
+publication_year = 1918
+imprint = "London: Humphrey Milford, Oxford University Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "somesouthindianv01slatuoft"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1915-1918"
+regions = ["Madras Presidency", "Tamil Nadu", "Kerala", "Mysore", "Andhra"]
+subjects = ["village_surveys", "agrarian_labour", "caste_and_occupation", "rural_debt", "crop_yields"]
+
+[extraction]
+reader_profile = "english_prose"

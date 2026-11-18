@@ -1,0 +1,1152 @@
+{
+  "version": "correction-v2",
+  "book_id": "poverty-and-un-british-rule",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "visual-audit",
+  "corrections": [
+    {
+      "correction_id": "pov-0001",
+      "page_number": 25,
+      "block_id_hint": "p0025-b0017",
+      "anchor_text": "Average, Rs. 11-13-5 per acre.",
+      "op": "set_type",
+      "reviewer": "visual-audit",
+      "note": "Reclassify summary line 'Average, Rs. 11-13-5 per acre.' below the Summary table from footnote to body.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_type": "body",
+      "replacement_tagged_text": "Average, Rs. 11-13-5 per acre."
+    },
+    {
+      "correction_id": "pov-0002",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0018",
+      "anchor_text": "Clothing— | Cost per Month.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align Clothing subheader to the 5-column table grid.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "<i>Clothing—</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cost per Month.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0003",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0019",
+      "anchor_text": "Turbans | Rs. | 0 | 8",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad Clothing subsection row with trailing Remarks column so all rows match 5-column body width.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Turbans",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0004",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0020",
+      "anchor_text": "Dhotee | „ | 0 | 10",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad Clothing subsection row with trailing Remarks column so all rows match 5-column body width.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Dhotee",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0005",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0021",
+      "anchor_text": "Puncha | „ | 0 | 2",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad Clothing subsection row with trailing Remarks column so all rows match 5-column body width.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Puncha",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0006",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0022",
+      "anchor_text": "Rumal | „ | 0 | 0½",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad Clothing subsection row with trailing Remarks column so all rows match 5-column body width.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Rumal",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0007",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0023",
+      "anchor_text": "Coats | „ | 0 | 3",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad Clothing subsection row with trailing Remarks column so all rows match 5-column body width.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Coats",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0008",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0024",
+      "anchor_text": "Waistcoat | „ | 0 | 2",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad Clothing subsection row with trailing Remarks column so all rows match 5-column body width.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Waistcoat",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0009",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0025",
+      "anchor_text": "Shoes | „ | 0 | 1½",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad Clothing subsection row with trailing Remarks column so all rows match 5-column body width.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Shoes",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0010",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0026",
+      "anchor_text": "Total | Rs. | 1 | 11",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad Clothing subsection row with trailing Remarks column so all rows match 5-column body width.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0011",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0027",
+      "anchor_text": "Grand Total. | Rs. | 8 | 6 per month.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad Clothing subsection row with trailing Remarks column so all rows match 5-column body width.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Grand Total.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6 per month.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0012",
+      "page_number": 98,
+      "block_id_hint": "p0098-b0008",
+      "anchor_text": "At the end of | Saharunpore. | Meerut. | Allyghur. | Cawnpore. | Allahabad. | Muttra. | Agra.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Set colspan=2 on 'At the end of' over Month+Year columns so all 9 columns align cleanly.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "At the end of",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Saharunpore.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Meerut.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Allyghur.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cawnpore.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Allahabad.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Muttra.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Agra.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0013",
+      "page_number": 98,
+      "block_id_hint": "p0098-b0013",
+      "anchor_text": "July, | 1860. | (missing) |  |  |  |  | ",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "'(missing)' spans Saharunpore+Meerut columns; restore empty Allyghur..Agra cells so row spans 9 columns.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "July,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1860.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "(missing)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0014",
+      "page_number": 101,
+      "block_id_hint": "p0101-b0018",
+      "anchor_text": "Delhi | 26 seers. | 11¼ seers. | 15 seers. | 9 seers. | Prices in seers of 2 lbs. per rupee.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Set rowspan=6 on braced unit column 'Prices in seers of 2 lbs. per rupee.' so all 6 rows expand to 6 columns.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Delhi",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "26 seers.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11¼ seers.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15 seers.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9 seers.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Prices in seers of 2 lbs. per rupee.",
+          "colspan": 1,
+          "rowspan": 6
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0015",
+      "page_number": 500,
+      "block_id_hint": "p0500-b0014",
+      "anchor_text": "Europeans: For | 49",
+      "op": "set_type",
+      "reviewer": "visual-audit",
+      "note": "Separate the unruled Europeans summary lines below the 29-column sideways table as body text (matching p. 501 p0501-b0013).",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_type": "body",
+      "replacement_tagged_text": "Europeans: For . . 49"
+    },
+    {
+      "correction_id": "pov-0016",
+      "page_number": 500,
+      "block_id_hint": "p0500-b0015",
+      "anchor_text": "„ Against. | 90",
+      "op": "set_type",
+      "reviewer": "visual-audit",
+      "note": "Separate the unruled Europeans summary lines below the 29-column sideways table as body text (matching p. 501 p0501-b0013).",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_type": "body",
+      "replacement_tagged_text": "„ Against. . 90"
+    },
+    {
+      "correction_id": "pov-0017",
+      "page_number": 500,
+      "block_id_hint": "p0500-b0016",
+      "anchor_text": "Total | 139",
+      "op": "set_type",
+      "reviewer": "visual-audit",
+      "note": "Separate the unruled Europeans summary lines below the 29-column sideways table as body text (matching p. 501 p0501-b0013).",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_type": "body",
+      "replacement_tagged_text": "Total . . 139"
+    },
+    {
+      "correction_id": "pov-0018",
+      "page_number": 501,
+      "block_id_hint": "p0501-b0004",
+      "anchor_text": "PRESIDENCY OR PROVINCE. | 1. COVENANTED CIVIL SERVICE. | 1a. SPECIAL OFFICERS. | 2. STATUTORY CIVIL SERVICE. | 3a. UNCOV. SERVICE. Judicial and Executive. | 3b.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Set rowspan=2 on 'PRESIDENCY OR PROVINCE.' and colspan=2 on all 14 category headers so the 29-column FOR/AG. header aligns 1:1 with p0501-b0005 and data rows.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "PRESIDENCY OR PROVINCE.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "1. COVENANTED CIVIL SERVICE.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "1a. SPECIAL OFFICERS.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "2. STATUTORY CIVIL SERVICE.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "3a. UNCOV. SERVICE. Judicial and Executive.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "3b. EDUCATIONAL DEPARTMENT.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "3c. UNCOV. SERVICE. Unclassified.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "4a. GENERAL PUBLIC. Barristers, Vakils, etc.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "4b. ZEMINDARS.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "4c. MERCHANTS.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "4d. GENERAL PUBLIC. Unclassified.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "5. ENGLISH NEWSPAPERS.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "6. VERNACULAR NEWSPAPERS.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "7. ASSOCIATIONS AND SOCIETIES.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "8. MEMBERS OF COUNCIL AND HIGH COURT JUDGES.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0019",
+      "page_number": 545,
+      "block_id_hint": "p0545-b0009",
+      "anchor_text": "A. Amir of Afghanistan since the War . . Rs. 21,000,000 | 22,857,400 | 13 years at 12 lakhs, 3 at 18 lakhs.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Set rowspan=5 on '22,857,400' braced across items XXIII.A–E so citations in B–E stay aligned in column 3.",
+      "created_at": "2026-11-17T12:05:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "A. Amir of Afghanistan since the War . . Rs. 21,000,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22,857,400",
+          "colspan": 1,
+          "rowspan": 5
+        },
+        {
+          "text": "13 years at 12 lakhs, 3 at 18 lakhs.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0020",
+      "page_number": 500,
+      "block_id_hint": "p0500-b0009",
+      "anchor_text": "3. BOMBAY. | 5 | 16 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 2 | 0 | 0 | 0",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Fix swapped For/Ag. columns in 5. English Newspapers on Bombay row (printed For=1, Ag.=0 on sideways preview).",
+      "created_at": "2026-11-17T12:15:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "3. BOMBAY.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0021",
+      "page_number": 500,
+      "block_id_hint": "p0500-b0010",
+      "anchor_text": "4. N.-W. PROVS. AND OUDH | 1 | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Fix swapped For/Ag. columns in 8. Members of Council on N.-W. Provs. and Oudh row (printed For=0, Ag.=1 on sideways preview).",
+      "created_at": "2026-11-17T12:15:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "4. N.-W. PROVS. AND OUDH",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "pov-0022",
+      "page_number": 500,
+      "block_id_hint": "p0500-b0011",
+      "anchor_text": "5. THE PUNJAB | 1 | 9 | 0 | 2 | 0 | 0 | 2 | 3 | 0 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Fix swapped For/Ag. columns in 3b. Educational (printed For=3, Ag.=0) and 4a. General Public Barristers (printed For=0, Ag.=1) on Punjab row.",
+      "created_at": "2026-11-17T12:15:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "5. THE PUNJAB",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    }
+  ]
+}

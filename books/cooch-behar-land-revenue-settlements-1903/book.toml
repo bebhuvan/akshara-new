@@ -1,0 +1,23 @@
+[book]
+book_id = "cooch-behar-land-revenue-settlements-1903"
+title = "The Cooch Behar State and Its Land Revenue Settlements"
+subtitle = ""
+authors = ["Harendra Narayan Chaudhuri"]
+publication_year = 1903
+imprint = "Cooch Behar: Cooch Behar State Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "coochbeharstatei00chaurich"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1772-1903"
+regions = ["Cooch Behar", "North Bengal", "Assam Frontier"]
+subjects = ["princely_state_revenue", "land_settlement", "jotedari_tenure", "agrarian_history"]
+
+[extraction]
+reader_profile = "tables"

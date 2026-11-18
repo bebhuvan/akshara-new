@@ -1,0 +1,1048 @@
+{
+  "version": "correction-v2",
+  "book_id": "speeches-and-writings-naoroji-1918",
+  "run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "corrections": [
+    {
+      "correction_id": "n18-0001",
+      "page_number": 190,
+      "block_id_hint": "p0190-b0003",
+      "anchor_text": "looked beyond the narrow circle of their own office, have sympathised with the natives, and tried to understand them and to find out their true wants and aspira",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Resolve unclear span to literal 1918 typo 'necesssities' verified sharp on n18_crop_p0190-b0003.png.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_tagged_text": "looked beyond the narrow circle of their own office, have sympathised with the natives, and tried to understand them and to find out their true wants and aspirations. Unfortunately the larger number of Anglo-Indians do not take such wide views, or such interest in the natives as would enable them to judge rightly of the actual condition of India. Now, when we consider of what extreme importance it is to us that the people of England should have correct information of our condition and wants; how almost entirely we have to depend upon the people and Parliament of England to make those great reforms which alone can remove the serious evils from which we are suffering, it is no ordinary necessity for us that we should take some steps, by which we may inform the great British public, on which sources of information they could rely with any confidence. As I have said, the number of those who have the necessary true experience and interest in the natives is very small. It is extremely necessary that such should be pointed out by us. We also find that several Englishmen visiting India, as impartial observers, without any bias or prejudices, have often formed a more correct estimate of the position and necesssities of India than many an Anglo-Indian of the so-called experience of twenty or thirty years. Even some, who have not been here at all, form fair and just estimates. It is not always that we can approach the British people in a way so as to secure the general attention of the whole nation at the same time. The present occasion of the new elections is one of those rare occasions in which we can appeal to the whole nation, and especially in a way most useful for our purpose. It is in Parliament that our chief battles have to be fought. The election of"
+    },
+    {
+      "correction_id": "n18-0002",
+      "page_number": 354,
+      "block_id_hint": "p0354-b0006",
+      "anchor_text": "\"But humbly desire to express our regret that in view of the declarations that have been made by your Majesty's ministers that the war in Afghanistan was undert",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Resolve unclear span on dropped-baseline 'e' clearly legible in 'defrayed' on n18_crop_p0354-b0006.png.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_tagged_text": "\"But humbly desire to express our regret that in view of the declarations that have been made by your Majesty's ministers that the war in Afghanistan was undertaken for Imperial purposes, no assurance has been given that the cost incurred in consequence of the renewal of hostilities in that country will not be wholly defrayed out of the revenues of India.\""
+    },
+    {
+      "correction_id": "n18-0003",
+      "page_number": 513,
+      "block_id_hint": "p0513-b0007",
+      "anchor_text": "This objection can only be the result of the ignorance of the feelings of the natives towards officials of real merit, be they Englishmen or natives. The gratif",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Fix spurious acute accent over dotted italic i in 'Hindu Reformer' on n18_crop_p0513-b0007.png.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_tagged_text": "This objection can only be the result of the ignorance of the feelings of the natives towards officials of real merit, be they Englishmen or natives. The gratification of seeing their own countrymen rise in dignity and honour is naturally as great among the natives as among any other people. That narrow minded or interested people will envy others is a trait which can be met with as much among any other people as among the natives of India. Only some weeks ago I read in the <i>Hindu Reformer</i> of Bombay, of 15th January last, “We hail with excessive joy the selection of Mr. Mhadeo Govind Ranade,"
+    },
+    {
+      "correction_id": "n18-0004",
+      "page_number": 574,
+      "block_id_hint": "p0574-b0005",
+      "anchor_text": "Of the few matters which I intend to discuss there is one—the most important—upon which all other questions hinge. The correct solution of this fundamental prob",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Resolve light pencil strike over legible 'one—the' and remove spurious bold tag on roman sentence (n18_crop_p0574-b0005.png).",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_tagged_text": "Of the few matters which I intend to discuss there is one—the most important—upon which all other questions hinge. The correct solution of this fundamental problem"
+    },
+    {
+      "correction_id": "n18-0005",
+      "page_number": 915,
+      "block_id_hint": "p0915-b0004",
+      "anchor_text": "All these Essays deal with questions which contínue to possess a living interest. The superstitions which they attempt to dispel still loom largely in popular i",
+      "op": "set_text",
+      "reviewer": "visual-audit",
+      "note": "Fix ink-speck acute over i in 'continue' verified clean on n18_crop_p0915-b0004.png.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_tagged_text": "All these Essays deal with questions which continue to possess a living interest. The superstitions which they attempt to dispel still loom largely in popular imagination, and the reforms they advocate still remain to be carried out."
+    },
+    {
+      "correction_id": "n18-0006",
+      "page_number": 323,
+      "block_id_hint": "p0323-b0005",
+      "anchor_text": "Maunds. | Rs. | Rs.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align header with leading Total label column (4 cols).",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Maunds.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0007",
+      "page_number": 323,
+      "block_id_hint": "p0323-b0006",
+      "anchor_text": "1,000,000 × 1 = 1,000,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Split weighted-average example row into 4 columns matching p0323-b0005/b0008.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,000,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "× 1 =",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,000,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0008",
+      "page_number": 323,
+      "block_id_hint": "p0323-b0007",
+      "anchor_text": "50,000 × 3 = 150,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Split weighted-average example row into 4 columns matching p0323-b0005/b0008.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "50,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "× 3 =",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "150,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0009",
+      "page_number": 323,
+      "block_id_hint": "p0323-b0008",
+      "anchor_text": "Total ... 1,050,000 | 1,150,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align Maunds total (1,050,000) under Maunds column and Rs. total (1,150,000) under product column.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,050,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,150,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0010",
+      "page_number": 381,
+      "block_id_hint": "p0381-b0010",
+      "anchor_text": "Assets—",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Span Assets subheader across 3 columns matching Liabilities.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "<sc>Assets</sc>—",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0011",
+      "page_number": 381,
+      "block_id_hint": "p0381-b0011",
+      "anchor_text": "(1) Balance of State Funds ... | 1,27,23,615",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0381-b0011 to 3-column [item, inner, outer] layout matching p0381-b0017..b0023.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "(1) Balance of State Funds ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,27,23,615",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0012",
+      "page_number": 381,
+      "block_id_hint": "p0381-b0012",
+      "anchor_text": "(2) Investment on account of Railway\nLoan Repayment Fund ... | 27,81,500",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0381-b0012 to 3-column [item, inner, outer] layout matching p0381-b0017..b0023.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "(2) Investment on account of Railway\nLoan Repayment Fund ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "27,81,500",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0013",
+      "page_number": 381,
+      "block_id_hint": "p0381-b0013",
+      "anchor_text": "(3) Capital outlay on Mysore-Harihar\nRailway ... | 1,48,03,306",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0381-b0013 to 3-column [item, inner, outer] layout matching p0381-b0017..b0023.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "(3) Capital outlay on Mysore-Harihar\nRailway ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,48,03,306",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0014",
+      "page_number": 381,
+      "block_id_hint": "p0381-b0014",
+      "anchor_text": "(4) Capital outlay on other Railways ... | 41,33,390",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0381-b0014 to 3-column [item, inner, outer] layout matching p0381-b0017..b0023.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "(4) Capital outlay on other Railways ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41,33,390",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0015",
+      "page_number": 381,
+      "block_id_hint": "p0381-b0015",
+      "anchor_text": "(5) Unexpended portion of Capital borrowed\nfor Mysore-Harihar Railway (with\nBritish Government) ... | 15,79,495",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0381-b0015 to 3-column [item, inner, outer] layout matching p0381-b0017..b0023.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "(5) Unexpended portion of Capital borrowed\nfor Mysore-Harihar Railway (with\nBritish Government) ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15,79,495",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0016",
+      "page_number": 381,
+      "block_id_hint": "p0381-b0016",
+      "anchor_text": "3,60,21,306",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0381-b0016 to 3-column [item, inner, outer] layout matching p0381-b0017..b0023.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,60,21,306",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0017",
+      "page_number": 381,
+      "block_id_hint": "p0381-b0021",
+      "anchor_text": "Net Assets ... ... ... | Rs. 1,76,38,505",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Align p0381-b0021 to 3-column [item, inner, outer] layout matching p0381-b0017..b0023.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Net Assets ... ... ...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs. 1,76,38,505",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0018",
+      "page_number": 599,
+      "block_id_hint": "p0599-b0006",
+      "anchor_text": "Total exports of all India and Frontier States | £83,200,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Place top exports total in right-hand Total column (3-col grid).",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Total exports of all India and Frontier States",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£83,200,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0019",
+      "page_number": 599,
+      "block_id_hint": "p0599-b0007",
+      "anchor_text": "Native States | £16,600,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Place p0599-b0007 deduction amount in inner Deductions column matching p0599-b0012.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Native States",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£16,600,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0020",
+      "page_number": 599,
+      "block_id_hint": "p0599-b0008",
+      "anchor_text": "Frontier Territory | 1,300,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Place p0599-b0008 deduction amount in inner Deductions column matching p0599-b0012.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Frontier Territory",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,300,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0021",
+      "page_number": 599,
+      "block_id_hint": "p0599-b0009",
+      "anchor_text": "European planters | 10,000,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Place p0599-b0009 deduction amount in inner Deductions column matching p0599-b0012.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "European planters",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,000,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0022",
+      "page_number": 599,
+      "block_id_hint": "p0599-b0010",
+      "anchor_text": "Home charges | 11,500,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Place p0599-b0010 deduction amount in inner Deductions column matching p0599-b0012.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Home charges",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,500,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0023",
+      "page_number": 599,
+      "block_id_hint": "p0599-b0011",
+      "anchor_text": "Interest on all railways and public works loans | 6,000,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Place p0599-b0011 deduction amount in inner Deductions column matching p0599-b0012.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Interest on all railways and public works loans",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,000,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0024",
+      "page_number": 599,
+      "block_id_hint": "p0599-b0013",
+      "anchor_text": "The true trade exports of the people of British India | £27,800,000",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Place final balance £27,800,000 in right-hand Total column.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "The true trade exports of the people of British India",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£27,800,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0025",
+      "page_number": 600,
+      "block_id_hint": "p0600-b0006",
+      "anchor_text": "The United Kingdom | 149 | 4 | Cape of Good Hope (exclu-\nsive of diamonds) | 35 | 5",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Set Cape of Good Hope rowspan=2 across b0006-b0007.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "The United Kingdom",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "149",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cape of Good Hope (exclu-\nsive of diamonds)",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0026",
+      "page_number": 600,
+      "block_id_hint": "p0600-b0007",
+      "anchor_text": "Australia (including bul-\nlion and specie which\nit produces) | 271 | 0 | [Cape of Good Hope cont.] | 35 | 5",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Span Australia label (rowspan=3) and value placeholders (rowspan=2) cleanly over b0007-b0009.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Australia (including bul-\nlion and specie which\nit produces)",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0027",
+      "page_number": 600,
+      "block_id_hint": "p0600-b0008",
+      "anchor_text": "[Australia cont.] | | | North American Colonies | 70 | 5",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Right-side entry only; cols 0..2 occupied by Australia rowspans above.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "North American Colonies",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "70",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0028",
+      "page_number": 600,
+      "block_id_hint": "p0600-b0009",
+      "anchor_text": "[Australia cont.] | 271 | 0 | West India Islands | 75 | 4",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Australia values aligned to bottom line alongside West India Islands; col 0 occupied by Australia rowspan=3.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "271",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "West India Islands",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "75",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0029",
+      "page_number": 604,
+      "block_id_hint": "p0604-b0011",
+      "anchor_text": "Holland (this may be supplying some portion of Central Europe) |  |  | Egypt | 10 | 2",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Add rowspan=2 to blank cols 1..2 under Holland alongside Egypt.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Holland (this may be\nsupplying some portion of Central\nEurope)",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Egypt",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0030",
+      "page_number": 604,
+      "block_id_hint": "p0604-b0013",
+      "anchor_text": " | 44 | 3 | *Central America | 4 | 7",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Drop redundant leading empty cell already covered by Holland col 0 rowspan=3.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "44",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>*</sup>Central America",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0031",
+      "page_number": 606,
+      "block_id_hint": "p0606-b0006",
+      "anchor_text": " | s. | d. | | | s. | d.",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Drop extra blank middle cell in header so row width matches 6-column body.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>s.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>d.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>s.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>d.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0032",
+      "page_number": 621,
+      "block_id_hint": "p0621-b0013",
+      "anchor_text": "Sweden | 27 } | 16·2\nNorway | 15 } | ",
+      "op": "split_block",
+      "reviewer": "visual-audit",
+      "note": "Split braced Sweden/Norway row into two clean 3-column table rows with rowspan=2 on 16·2.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "bbox": [
+            99,
+            325,
+            709,
+            340
+          ],
+          "tagged_text": "Sweden | 27 } | 16·2",
+          "cells": [
+            {
+              "text": "Sweden",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "27 }",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "16·2",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "bbox": [
+            99,
+            340,
+            709,
+            355
+          ],
+          "tagged_text": "Norway | 15 }",
+          "cells": [
+            {
+              "text": "Norway",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15 }",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0033",
+      "page_number": 764,
+      "block_id_hint": "p0764-b0010",
+      "anchor_text": "Assets: | ",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad p0764-b0010 to 3 columns [Item, inner/..., Rx.] matching continuation p. 765.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "Assets:",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0034",
+      "page_number": 764,
+      "block_id_hint": "p0764-b0011",
+      "anchor_text": "(1) Balance of State Funds | 1,272,361",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad p0764-b0011 to 3 columns [Item, inner/..., Rx.] matching continuation p. 765.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "(1) Balance of State Funds",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,272,361",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0035",
+      "page_number": 764,
+      "block_id_hint": "p0764-b0012",
+      "anchor_text": "(2) Investment on account of Railway Loan\nRepayment Fund | 278,150",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad p0764-b0012 to 3 columns [Item, inner/..., Rx.] matching continuation p. 765.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "(2) Investment on account of Railway Loan\nRepayment Fund",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "278,150",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0036",
+      "page_number": 764,
+      "block_id_hint": "p0764-b0013",
+      "anchor_text": "(3) Capital outlay on Mysore-Harihar Railways | 1,480,330",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad p0764-b0013 to 3 columns [Item, inner/..., Rx.] matching continuation p. 765.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "(3) Capital outlay on Mysore-Harihar Railways",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,480,330",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "n18-0037",
+      "page_number": 764,
+      "block_id_hint": "p0764-b0014",
+      "anchor_text": "(4) Capital outlay on other Railway | 413,339",
+      "op": "set_cells",
+      "reviewer": "visual-audit",
+      "note": "Pad p0764-b0014 to 3 columns [Item, inner/..., Rx.] matching continuation p. 765.",
+      "created_at": "2026-11-17T12:35:00+00:00",
+      "replacement_cells": [
+        {
+          "text": "(4) Capital outlay on other Railway",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "413,339",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    }
+  ]
+}

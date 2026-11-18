@@ -41,12 +41,15 @@ TRANSLITERATION_LATIN = frozenset(
     "ʿʾʻʼ"
 )
 
+# Medieval & early-modern Record Type Latin abbreviations (U+A750..U+A77F + barred/tailed abbreviation letters)
+PALEOGRAPHIC_RECORD_TYPE_LATIN = frozenset("".join(chr(cp) for cp in range(0xA750, 0xA780)) + "ƀđħłęĩũẽĨꬴꬵ")
+
 ALLOWED_COMBINING = frozenset(
     "\u0300\u0301\u0302\u0303"
     "\u0304\u0306\u0307\u0308\u030c\u0310"
     "\u0313\u0314\u0342\u0345"
     "\u0323\u0324\u0325\u0327\u0328\u032e\u0331\u0332"
-    "\u035e\u035f\u0360\u0361"
+    "\u035e\u035f\u0360\u0361\u0368"
 )
 
 LOOKALIKE_TARGETS: dict[str, str] = {
@@ -244,7 +247,7 @@ def _scan_codepoints(text: str, declared: frozenset[str]):
                 yield f"Unexpected combining mark U+{code:04X} {name} on Latin base."
             prev = ch
             continue
-        if name.startswith("LATIN") and ch not in TRANSLITERATION_LATIN:
+        if name.startswith("LATIN") and ch not in TRANSLITERATION_LATIN and ch not in PALEOGRAPHIC_RECORD_TYPE_LATIN:
             hint = f" (likely meant {LOOKALIKE_TARGETS[ch]!r})" if ch in LOOKALIKE_TARGETS else ""
             yield f"Out-of-alphabet Latin character U+{code:04X} {name}{hint}."
         prev = ch

@@ -1,0 +1,798 @@
+{
+  "version": "correction-v2",
+  "book_id": "economic-history-india-early-british-dutt",
+  "run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "corrections": [
+    {
+      "correction_id": "eb-p0026-b0004-bbox",
+      "page_number": 26,
+      "block_id_hint": "p0026-b0004",
+      "anchor_text": "ROMESH DUTT.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_bbox": [
+        167,
+        315,
+        861,
+        333
+      ],
+      "reviewer": "visual-audit",
+      "note": "Single-column preface signature right-aligned on scan; span line width so column-zigzag check does not misclassify it.",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0026-b0008-bbox",
+      "page_number": 26,
+      "block_id_hint": "p0026-b0008",
+      "anchor_text": "ROMESH DUTT.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_bbox": [
+        170,
+        620,
+        862,
+        638
+      ],
+      "reviewer": "visual-audit",
+      "note": "Single-column preface signature right-aligned on scan; span line width so column-zigzag check does not misclassify it.",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0076-b0003-investment",
+      "page_number": 76,
+      "block_id_hint": "p0076-b0003",
+      "anchor_text": "ever opulent, could long maintain itself, much less flourish, when it received no material supplies, and when a balance against it, of above one-third of its wh",
+      "op": "set_text",
+      "replacement_tagged_text": "ever opulent, could long maintain itself, much less flourish, when it received no material supplies, and when a balance against it, of above one-third of its whole yearly value, was yearly incurred. But besides this, there are other concomitant circumstances, which have contributed to diminish the riches of the country, and must, if not remedied, soon exhaust them. I have observed that one great advantage the country formerly reaped was the diffusion of its revenues by large grants to different families, and by the expensive luxury of its governors. But now the whole amount of the lands is swallowed up in one gulf—your treasury; nor does any part of it return into the circulation, except the sum issued from our Investment and necessary expenses.”<sup>1</sup>",
+      "reviewer": "visual-audit",
+      "note": "Broken 'm' stroke on p.48/leaf 76 reads 'Investment' in high-res scan crop (not U+0131 dotless i + n).",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0179-b0003-sheristadars",
+      "page_number": 179,
+      "block_id_hint": "p0179-b0003",
+      "anchor_text": "Board of Revenue was in the right. A wise Government tries to foster and improve, not to sweep aside, the ancient institutions of a country, when they are consi",
+      "op": "set_text",
+      "replacement_tagged_text": "Board of Revenue was in the right. A wise Government tries to foster and improve, not to sweep aside, the ancient institutions of a country, when they are consistent with modern progress. It is undeniable that the internal concerns of villages in India could be managed more successfully, and more satisfactorily to themselves, by the villagers than by Tehsildars, Sheristadars, and policemen; and that it is a gain to the cause of humanity to let large classes of people manage their own concerns where possible. Munro himself, if he had seen village communities in a workable condition in the early scenes of his settlement work, in Baramahal, Canara, and the Ceded Districts, would have been the strongest advocate of that system. But having made settlements direct with the cultivators in those places, having advocated that system to the Government of Madras and before the House of Commons, having got the Directors of the Company to sanction that system in all the unsettled parts of the province, he was unable, late in his life, to change his opinion, and appreciate the more desirable form of land administration through the agency of village communities which the Board of Revenue had fostered between 1812 and 1818. As Governor of Madras, Sir Thomas Munro did all he could to foster the village institutions; he organised Panchyets, and conferred on them judicial powers, and he endeavoured to continue the village communities of India as living and organic institutions, such as they had been in the past. But all these endeavours failed. When all real power is taken away from old institutions, forms of authority will not keep them alive. And the villagers, harassed by every petty revenue officer and corrupt policeman, could no longer continue to work together as corporate bodies, as they had done before. Among the many changes which India has witnessed with the advent of the",
+      "reviewer": "visual-audit",
+      "note": "Accidental printer ink speck under 's' in 'Sheristadars,' on p.151/leaf 179; book uses no Hunterian diacritics here.",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0298-b0003-eastern",
+      "page_number": 298,
+      "block_id_hint": "p0298-b0003",
+      "anchor_text": "It was thus that the monopoly of the East India Company in the Éastern trade was first abolished, when their Charter was renewed in 1813. Private trade, being o",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>It</sc> was thus that the monopoly of the East India Company in the Eastern trade was first abolished, when their Charter was renewed in 1813. Private trade, being once admitted, increased in volume, while the Company's trade declined. And when the time approached for renewing the Charter once more in 1833, the question arose whether the East India Company's trade should not be abolished altogether. Public opinion in England was strong in favour of the view that trade between England and India should be left altogether in the hands of private traders without the unfair competition of a Company with territorial possessions in India, and that the duties of traders were not consistent with the duties of the rulers of an empire. This last argument was urged with increasing vehemence by the traders of London and the other large commercial centres of England, who were jealous of the unfair advantages possessed by the Company in India, and who hoped to increase their own trade if the Company could be stopped from carrying on trade at all.",
+      "reviewer": "visual-audit",
+      "note": "Ink fleck above 'E' in 'Eastern' on p.270/leaf 298; not an acute accent.",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0291-b0015-pad",
+      "page_number": 291,
+      "block_id_hint": "p0291-b0015",
+      "anchor_text": "1802–3 | 1,133,526",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1802–3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,133,526",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Pad left-column row 1802-3 across empty right-half columns 3-4 of split table.",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0325-b0010-silk",
+      "page_number": 325,
+      "block_id_hint": "p0325-b0010",
+      "anchor_text": "1828 | 219 | 380 | 789 | 958 | 593 | 644 | 915 | 1115 | 481 | 1310",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1828",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "219",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "380",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "789",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "958",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "593",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "915",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1115",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "481",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1310",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Silk piece-goods column (col 7) is blank/covered by 'No figures.' for 1824-1828 on leaf 325; 644 belongs in 1829.",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0325-b0011-silk",
+      "page_number": 325,
+      "block_id_hint": "p0325-b0011",
+      "anchor_text": "1829 | 352 | 348 | 598 | 474 | 853 | 136 | 1417 | 409 | 581 | 844",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1829",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "352",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "348",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "598",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "474",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "853",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "644",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1417",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "409",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "581",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "844",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align Silk piece-goods col 7 to 644 for 1829 per rotated table image page_0325.png.",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0325-b0012-silk",
+      "page_number": 325,
+      "block_id_hint": "p0325-b0012",
+      "anchor_text": "1830 | 372 | ... | 224 | 1121 | 577 |  | 1158 | 476 | 365 | 457",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1830",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "372",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "224",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1121",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "577",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "136",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1158",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "476",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "365",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "457",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align Silk piece-goods col 7 to 136 for 1830 per rotated table image page_0325.png.",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0419-b0003-span",
+      "page_number": 419,
+      "block_id_hint": "p0419-b0003",
+      "anchor_text": "Name of Division and District. | Total Area in Acres. | Cultivated Area in Acres. | Rate of Government Revenue per Acre of the Land in Cultivation.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Name of Division and District.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total Area in Acres.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cultivated Area in Acres.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rate of Government Revenue per Acre of the Land in Cultivation.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Top-level rate header spans cols 4-6 (Rupees, Annas, Pies).",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0419-b0018-span",
+      "page_number": 419,
+      "block_id_hint": "p0419-b0018",
+      "anchor_text": "„ Moradabad . | Not stated | Not stated | Not stated.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "„ Moradabad .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Not stated",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Not stated",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Not stated.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "'Not stated.' spans cols 4-6 (Rupees, Annas, Pies).",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0419-b0024-span",
+      "page_number": 419,
+      "block_id_hint": "p0419-b0024",
+      "anchor_text": "District Muttra. . . | Not stated | Not stated | Not stated.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "District Muttra. . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Not stated",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Not stated",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Not stated.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "'Not stated.' spans cols 4-6 (Rupees, Annas, Pies).",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0429-b0032-restore-bottom",
+      "page_number": 429,
+      "block_id_hint": "p0429-b0032",
+      "anchor_text": "Madras . . . . | 1,039,671 | 4,927,519 | 5,717,228",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras . . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,039,671",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "4,927,519",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,717,228",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay . . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "417,186",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "770,691",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2,372,142",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "total",
+          "cells": [
+            {
+              "text": "Total . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,185,955",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,669,905",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,850,290",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "subheader",
+          "cells": [
+            {
+              "text": "1808-9.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal . . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3,851,128",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9,816,458",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7,898,924",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras . . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,057,628",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "4,968,321",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,431,151",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay . . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "427,033",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "740,276",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2,062,814",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "total",
+          "cells": [
+            {
+              "text": "Total . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,335,789",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,525,055",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,392,889",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "subheader",
+          "cells": [
+            {
+              "text": "1809-10.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal . . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3,706,200",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9,590,880",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7,815,675",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras . . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,184,253",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,373,191",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,637,365",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay . . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "396,482",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "691,914",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2,081,671",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "total",
+          "cells": [
+            {
+              "text": "Total . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,286,935",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,655,985",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,534,711",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Restore the bottom 12 omitted rows (1807-8 Bombay through 1809-10 Total) cut off at bbox y1=1000 on p.401/leaf 429.",
+      "created_at": "2026-11-17T10:10:00Z"
+    },
+    {
+      "correction_id": "eb-p0291-b0016-span",
+      "page_number": 291,
+      "block_id_hint": "p0291-b0016",
+      "anchor_text": "Total of nineteen years | 25,134,672",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Total of nineteen years",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "25,134,672",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span label across cols 1-3 to match 4-column split table width.",
+      "created_at": "2026-11-17T10:12:00Z"
+    },
+    {
+      "correction_id": "eb-p0291-b0017-span",
+      "page_number": 291,
+      "block_id_hint": "p0291-b0017",
+      "anchor_text": "Annual average | 1,322,877",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Annual average",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "1,322,877",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span label across cols 1-3 to match 4-column split table width.",
+      "created_at": "2026-11-17T10:12:00Z"
+    }
+  ]
+}

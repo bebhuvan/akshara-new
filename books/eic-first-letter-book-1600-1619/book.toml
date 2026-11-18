@@ -1,0 +1,24 @@
+[book]
+book_id = "eic-first-letter-book-1600-1619"
+title = "The Register of Letters &c. of the Governour and Company of Merchants of London Trading into the East Indies, 1600\u20131619"
+subtitle = "The First Letter Book of the East India Company"
+authors = ["George Birdwood", "William Foster"]
+publication_year = 1893
+imprint = "London: Bernard Quaritch"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "registerofletter00eastuoft"
+source_pdf = "sources/eic-first-letter-book-1600-1619.originals.pdf"
+source_pdf_sha256 = "755dab08313e73d20149012f42bf019dba9c1f643326a29f2b4a3c93f2c6b109"
+
+[taxonomy]
+period_covered = "1600-1619"
+regions = ["London", "Surat", "Bantam", "Masulipatam", "Agra", "Red Sea"]
+subjects = ["east_india_company", "bullion_exports", "voyage_commissions", "spice_and_cloth_trade", "royal_charters"]
+
+[extraction]
+reader_profile = "english_prose"

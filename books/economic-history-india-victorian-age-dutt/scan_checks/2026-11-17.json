@@ -1,0 +1,39 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "economic-history-india-victorian-age-dutt",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-17T12:00:00+00:00",
+  "method": "direct_png_and_crop_inspection",
+  "checks": [
+    {
+      "page_number": 119,
+      "block_id": "p0119-b0024",
+      "token": "£1,018,502 | £1,060,989",
+      "verdict": "printed_as_read",
+      "note": "Both printed totals (£1,018,502 and £1,060,989) and all 18 district rows verified against crop vic_p119_crop.png; each column literally sums 1 less than the printed 1904/1906 total."
+    },
+    {
+      "page_number": 519,
+      "block_id": "p0519-b0009",
+      "token": "84,13",
+      "verdict": "printed_as_read",
+      "note": "Thana column 4 literally prints '84, 13' with an un-inked/dropped hundreds digit on victorian_p519_crop.png (percentage increase 41.1% and total 1,886,854 correspond to 84,313, preserved without fabrication per D22)."
+    },
+    {
+      "page_number": 519,
+      "block_id": "p0519-b0020",
+      "token": "1,446,600 | 1,886,854",
+      "verdict": "printed_as_read",
+      "note": "Column 3 clearly prints all 15 numbers summing to 1,446,630 and printed Total 1,446,600 (+30 discrepancy in source); column 4 printed Total 1,886,854 verified against victorian_p519_crop.png."
+    },
+    {
+      "page_number": 632,
+      "block_id": "p0632-b0013",
+      "token": "17,368,655",
+      "verdict": "printed_as_read",
+      "note": "Both preceding prose (p0632-b0003) and Total row literally print 17,368,655 while the 8 printed rows sum to 17,359,705 (-8,950 discrepancy in source)."
+    }
+  ]
+}

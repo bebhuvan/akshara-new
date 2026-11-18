@@ -1,0 +1,25 @@
+[book]
+book_id = "economic-life-bengal-district-faridpur-1916"
+title = "The Economic Life of a Bengal District"
+subtitle = "A Study"
+authors = ["J. C. Jack"]
+publication_year = 1916
+imprint = "Oxford: Clarendon Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "economiclifeofbe00jackuoft"
+backup_archive_ids = ["economiclifeofbe00jack"]
+source_pdf = "sources/economic-life-bengal-district-faridpur-1916.originals.pdf"
+source_pdf_sha256 = "176664f384c808273dd923a1a7a4dada34573df2f27c7d0b18a23ebca7d7e215"
+
+[taxonomy]
+period_covered = "1906-1915"
+regions = ["Bengal", "Faridpur"]
+subjects = ["household_budgets", "rural_indebtedness", "peasant_standard_of_living", "agricultural_statistics", "taxation"]
+
+[extraction]
+reader_profile = "english_prose"

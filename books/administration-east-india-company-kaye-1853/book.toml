@@ -1,0 +1,23 @@
+[book]
+book_id = "administration-east-india-company-kaye-1853"
+title = "The Administration of the East India Company"
+subtitle = "A History of Indian Progress"
+authors = ["John William Kaye"]
+publication_year = 1853
+imprint = "London: Richard Bentley"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "administrationof00kayerich"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1757-1853"
+regions = ["All-India", "Bengal", "North-Western Provinces", "Madras", "Bombay"]
+subjects = ["land_revenue", "salt_and_opium_monopolies", "public_works", "irrigation", "east_india_company"]
+
+[extraction]
+reader_profile = "english_prose"

@@ -1,0 +1,417 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "essays-speeches-addresses-writings-naoroji-1887",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-17T11:24:03.185744+00:00",
+  "method": "direct_png_and_crop_inspection",
+  "checks": [
+    {
+      "page_number": 30,
+      "block_id": "p0030-b0003",
+      "token": "Shanameh",
+      "verdict": "printed_as_read",
+      "note": "Scan p. 30 genuinely prints 'Shanameh' without accent mark."
+    },
+    {
+      "page_number": 73,
+      "block_id": "p0073-b0042",
+      "token": "£818,276,000",
+      "verdict": "printed_as_read",
+      "note": "Subtable totals verified against Appendix A scan."
+    },
+    {
+      "page_number": 73,
+      "block_id": "p0073-b0046",
+      "token": "£488,331,000",
+      "verdict": "printed_as_read",
+      "note": "Subtable addition 116,047,000 + 102,284,000 = 218,331,000 + 270,000,000 = 488,331,000 verified on scan."
+    },
+    {
+      "page_number": 74,
+      "block_id": "p0074-b0005",
+      "token": "£596,528,000",
+      "verdict": "printed_as_read",
+      "note": "Total cell matches Appendix B scan."
+    },
+    {
+      "page_number": 74,
+      "block_id": "p0074-b0010",
+      "token": "1647,983,000",
+      "verdict": "printed_as_read",
+      "note": "Scan literally prints '1647,983,000' without comma (author omitted 596,528,000 when summing breakdown)."
+    },
+    {
+      "page_number": 76,
+      "block_id": "p0076-b0028",
+      "token": "£238,874,540(a)",
+      "verdict": "printed_as_read",
+      "note": "Final bottom balance matches Appendix C scan (strip clipped earlier row)."
+    },
+    {
+      "page_number": 173,
+      "block_id": "p0173-b0014",
+      "token": "0s. 9¾d. average",
+      "verdict": "printed_as_read",
+      "note": "Salt revenue per-head is shillings/pence average, not a column sum."
+    },
+    {
+      "page_number": 179,
+      "block_id": "p0179-b0016",
+      "token": "35 27 / 29 77",
+      "verdict": "printed_as_read",
+      "note": "Surgeon Partridge ozs. decimal notation without decimal dot (35.27 and 29.77) matches scan."
+    },
+    {
+      "page_number": 184,
+      "block_id": "p0184-b0014",
+      "token": "13,95,56,983",
+      "verdict": "printed_as_read",
+      "note": "Summary table totals 11,790,011 acres and Rs. 13,95,56,983 match scan."
+    },
+    {
+      "page_number": 188,
+      "block_id": "p0188-b0009",
+      "token": "787,623,000",
+      "verdict": "printed_as_read",
+      "note": "1887 compositor literally printed '787,623,000' instead of 887,623,000 on scan."
+    },
+    {
+      "page_number": 188,
+      "block_id": "p0188-b0017",
+      "token": "3,836,518",
+      "verdict": "printed_as_read",
+      "note": "1887 compositor literally printed '3,836,518' (rows sum to 3,836,458, diff -60) on scan."
+    },
+    {
+      "page_number": 189,
+      "block_id": "p0189-b0016",
+      "token": "5,007,352 / 6,75,58,080",
+      "verdict": "printed_as_read",
+      "note": "Unirrigated Wheat totals match scan (strip misread comma as period)."
+    },
+    {
+      "page_number": 189,
+      "block_id": "p0189-b0021",
+      "token": "43,45,35,991",
+      "verdict": "printed_as_read",
+      "note": "Irrigated + Unirrigated totals 24,177,161 acres and Rs. 43,45,35,991 match scan."
+    },
+    {
+      "page_number": 193,
+      "block_id": "p0193-b0032",
+      "token": "13 11/15",
+      "verdict": "printed_as_read",
+      "note": "Average 13 11/15 matches dry land cumbu scan."
+    },
+    {
+      "page_number": 193,
+      "block_id": "p0193-b0033",
+      "token": "say 14 H. C.",
+      "verdict": "printed_as_read",
+      "note": "Line 'say 14 H. C.' matches scan (strip merged two rows)."
+    },
+    {
+      "page_number": 196,
+      "block_id": "p0196-b0009",
+      "token": "Rough average",
+      "verdict": "printed_as_read",
+      "note": "924, 856, 912, 305 are printed rough averages, not sums."
+    },
+    {
+      "page_number": 198,
+      "block_id": "p0198-b0019",
+      "token": "2,715,715 / 5,98,35,748",
+      "verdict": "printed_as_read",
+      "note": "Bajri Southern Division totals match scan (subtable total above sums Northern Division)."
+    },
+    {
+      "page_number": 198,
+      "block_id": "p0198-b0037",
+      "token": "4,906,070 / 7,37,54,269",
+      "verdict": "printed_as_read",
+      "note": "Jowari Southern Division totals match scan (subtable total above sums Northern Division)."
+    },
+    {
+      "page_number": 199,
+      "block_id": "p0199-b0018",
+      "token": "504,013 / 539,253,600 / 2,21,24,406",
+      "verdict": "printed_as_read",
+      "note": "Southern Division Rice totals match scan (Northern Division subtotal is separate above)."
+    },
+    {
+      "page_number": 200,
+      "block_id": "p0200-b0010",
+      "token": "3,206,446 / Rs....9,14,25,182",
+      "verdict": "printed_as_read",
+      "note": "Northern Division Summary total matches scan."
+    },
+    {
+      "page_number": 200,
+      "block_id": "p0200-b0019",
+      "token": "8,830,427 / Rs....14,93,10,348",
+      "verdict": "printed_as_read",
+      "note": "Southern Division Summary total matches scan."
+    },
+    {
+      "page_number": 201,
+      "block_id": "p0201-b0013",
+      "token": "277,000,000 / 170,500,000",
+      "verdict": "printed_as_read",
+      "note": "Summary table totals match scan."
+    },
+    {
+      "page_number": 203,
+      "block_id": "p0203-b0012",
+      "token": "Average... 40 0",
+      "verdict": "printed_as_read",
+      "note": "40s. 0d. is an average per head, not a vertical sum."
+    },
+    {
+      "page_number": 205,
+      "block_id": "p0205-b0011",
+      "token": "Rs. 5 2 10",
+      "verdict": "printed_as_read",
+      "note": "Monthly Rupees-annas-pies sum (2-8-0 + 0-9-0 + 0-11-7 + 0-6-5 + 0-11-0 + 0-4-0 + 0-0-10 = Rs. 5-2-10) verified on scan."
+    },
+    {
+      "page_number": 205,
+      "block_id": "p0205-b0022",
+      "token": "Rs. 48 8",
+      "verdict": "printed_as_read",
+      "note": "Food annual Rupees-annas sum verified on scan."
+    },
+    {
+      "page_number": 206,
+      "block_id": "p0206-b0010",
+      "token": "Rs. 8 2",
+      "verdict": "printed_as_read",
+      "note": "Man's Clothing Rs.-a. sum (3-0 + 0-12 + 1-8 + 1-0 + 1-8 + 0-2 + 0-4 = 8-2) verified on scan."
+    },
+    {
+      "page_number": 206,
+      "block_id": "p0206-b0018",
+      "token": "Rs. 7 10",
+      "verdict": "printed_as_read",
+      "note": "Woman's Clothing Rs.-a. sum (3-12 + 0-12 + 1-8 + 0-6 + 0-4 + 1-0 = 7-10) verified on scan."
+    },
+    {
+      "page_number": 206,
+      "block_id": "p0206-b0031",
+      "token": "Rs. 45",
+      "verdict": "printed_as_read",
+      "note": "36 + 6 + 3 = Rs. 45 verified on scan."
+    },
+    {
+      "page_number": 207,
+      "block_id": "p0207-b0017",
+      "token": "Rs... 6 11",
+      "verdict": "printed_as_read",
+      "note": "Monthly Poona cost Rs.-a. sum = 6-11 verified on scan."
+    },
+    {
+      "page_number": 207,
+      "block_id": "p0207-b0027",
+      "token": "Grand Total...Rs. 8 6",
+      "verdict": "printed_as_read",
+      "note": "6-11 + 1-11 = Grand Total Rs. 8 6 verified on scan."
+    },
+    {
+      "page_number": 295,
+      "block_id": "p0295-b0012",
+      "token": "£667,085,481",
+      "verdict": "printed_as_read",
+      "note": "1887 compositor/Maclean literally printed £667,085,481 (rows sum to 667,101,471, diff +15,990) on scan."
+    },
+    {
+      "page_number": 298,
+      "block_id": "p0298-b0012",
+      "token": "$278,552,110 / $2,466,589,273",
+      "verdict": "printed_as_read",
+      "note": "Scan literally prints '$278,552,110' (2,745,141,403 - 2,466,589,293) and '$2,466,589,273' on right side."
+    },
+    {
+      "page_number": 303,
+      "block_id": "p0303-b0014",
+      "token": "372,200,263",
+      "verdict": "printed_as_read",
+      "note": "Accounting subtraction chain 423,334,250 - 51,133,987 = 372,200,263 verified on scan."
+    },
+    {
+      "page_number": 435,
+      "block_id": "p0435-b0038",
+      "token": "708,699 / 564,054,551 / 2,76,17,270",
+      "verdict": "printed_as_read",
+      "note": "Rice totals and averages (796, 20.42) match scan."
+    },
+    {
+      "page_number": 436,
+      "block_id": "p0436-b0038",
+      "token": "6,609,497 / 5,555,014,081 / 10,38,75,022",
+      "verdict": "printed_as_read",
+      "note": "Wheat totals match scan (strip also read identical totals)."
+    },
+    {
+      "page_number": 437,
+      "block_id": "p0437-b0039",
+      "token": "1,084,339 / 1,626,400,260 / 2,37,76,801",
+      "verdict": "printed_as_read",
+      "note": "Makai breakdown (130,818 + 953,521; 196,118,760 + 1,430,281,500; 2,37,64,323 + 12,478) and 32-district sums verified on scan."
+    },
+    {
+      "page_number": 438,
+      "block_id": "p0438-b0005",
+      "token": "30,828.870",
+      "verdict": "printed_as_read",
+      "note": "Zoomed crop confirms 1887 compositor literally printed round period '30,828.870' on scan."
+    },
+    {
+      "page_number": 438,
+      "block_id": "p0438-b0020",
+      "token": "3,46.697",
+      "verdict": "printed_as_read",
+      "note": "Zoomed crop confirms 1887 compositor literally printed round period '3,46.697' on scan."
+    },
+    {
+      "page_number": 438,
+      "block_id": "p0438-b0037",
+      "token": "942,700,207 / 1,13,90,053",
+      "verdict": "printed_as_read",
+      "note": "Jow totals match scan once compositor '.' printings in rows 1 and 16 are accounted for."
+    },
+    {
+      "page_number": 440,
+      "block_id": "p0440-b0037",
+      "token": "4,76,46,800",
+      "verdict": "printed_as_read",
+      "note": "Inferior Grains subtotal row matches scan."
+    },
+    {
+      "page_number": 440,
+      "block_id": "p0440-b0038",
+      "token": "4,78,04,330",
+      "verdict": "printed_as_read",
+      "note": "4,76,46,800 + 1,57,530 = 4,78,04,330 matches scan."
+    },
+    {
+      "page_number": 443,
+      "block_id": "p0443-b0037",
+      "token": "71,867 / 60,804,785 / 48,32,541",
+      "verdict": "printed_as_read",
+      "note": "Tobacco totals match scan (blind strip accidentally cropped Row 32 instead of Total row)."
+    },
+    {
+      "page_number": 446,
+      "block_id": "p0446-b0037",
+      "token": "668,876 / 70,013,890 / 1,23,54,344",
+      "verdict": "printed_as_read",
+      "note": "Cotton totals and averages match scan."
+    },
+    {
+      "page_number": 447,
+      "block_id": "p0447-b0027",
+      "token": "51,260 / 18,770,866",
+      "verdict": "printed_as_read",
+      "note": "Hemp totals and average 366 match scan."
+    },
+    {
+      "page_number": 448,
+      "block_id": "p0448-b0013",
+      "token": "87,351",
+      "verdict": "printed_as_read",
+      "note": "Scan literally prints '87,351' for District 8 Indigo total quantity."
+    },
+    {
+      "page_number": 448,
+      "block_id": "p0448-b0024",
+      "token": "4,070,941",
+      "verdict": "printed_as_read",
+      "note": "Indigo grand total 3,998,283 + 72,658 = 4,070,941 (after restoring row 28 '695,971') verified on scan."
+    },
+    {
+      "page_number": 449,
+      "block_id": "p0449-b0007",
+      "token": "4,021,030",
+      "verdict": "printed_as_read",
+      "note": "Zoomed crop confirms 1887 compositor literally printed '4,021,030' (accounting for -8 total difference) on scan."
+    },
+    {
+      "page_number": 449,
+      "block_id": "p0449-b0037",
+      "token": "256,800 / 1,220,573,777",
+      "verdict": "printed_as_read",
+      "note": "Vegetables totals and marginal 1,167,948,561 note match scan."
+    },
+    {
+      "page_number": 451,
+      "block_id": "p0451-b0036-s1",
+      "token": "391,630 / 253,012,132",
+      "verdict": "printed_as_read",
+      "note": "Sugar totals and marginal 252,142,616 note match scan."
+    },
+    {
+      "page_number": 456,
+      "block_id": "p0456-b0013",
+      "token": "12,938,302,999",
+      "verdict": "printed_as_read",
+      "note": "Food Produce sum verified on scan."
+    },
+    {
+      "page_number": 458,
+      "block_id": "p0458-b0015",
+      "token": "37 2",
+      "verdict": "printed_as_read",
+      "note": "Rotated landscape Rs.-annas food cost sum (Rs. 37 2a.) verified on scan."
+    },
+    {
+      "page_number": 459,
+      "block_id": "p0459-b0014",
+      "token": "10 4 / 6 11",
+      "verdict": "printed_as_read",
+      "note": "Man & Woman Clothing Rs.-annas totals match scan."
+    },
+    {
+      "page_number": 459,
+      "block_id": "p0459-b0023",
+      "token": "19 15",
+      "verdict": "printed_as_read",
+      "note": "Family Expenses Rs.-annas total matches scan."
+    },
+    {
+      "page_number": 472,
+      "block_id": "p0472-b0009",
+      "token": "7,351,286 — 7,159,931 = 191,355",
+      "verdict": "printed_as_read",
+      "note": "Cattle decrease summary equation verified on scan."
+    },
+    {
+      "page_number": 478,
+      "block_id": "p0478-b0014",
+      "token": "3,210,985,926 / 2,482,463,765 / 728,522,161 / 29·34",
+      "verdict": "printed_as_read",
+      "note": "Grand Totals and profit percentage match sideways scan (strip only caught £ column headers)."
+    },
+    {
+      "page_number": 479,
+      "block_id": "p0479-b0010",
+      "token": "£ 557,964,761",
+      "verdict": "printed_as_read",
+      "note": "485,186,749 + 72,778,012 = £557,964,761 matches scan."
+    },
+    {
+      "page_number": 586,
+      "block_id": "p0586-b0013",
+      "token": "£27,800,000",
+      "verdict": "printed_as_read",
+      "note": "Subtraction 83,200,000 - 55,400,000 = £27,800,000 verified on scan."
+    },
+    {
+      "page_number": 77,
+      "block_id": "p0077-b0013",
+      "token": "£9,360,000",
+      "verdict": "printed_as_read",
+      "note": "Subtable below Appendix D (4,360,000 + 5,000,000 = £9,360,000) shares col 3 below 8,720,000."
+    }
+  ]
+}

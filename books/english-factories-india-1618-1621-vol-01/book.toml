@@ -1,0 +1,24 @@
+[book]
+book_id = "english-factories-india-1618-1621-vol-01"
+title = "The English Factories in India, 1618\u20131621"
+subtitle = "A Calendar of Documents in the India Office, British Museum and Public Record Office"
+authors = ["William Foster"]
+publication_year = 1906
+imprint = "Oxford: Clarendon Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "englishfactories01fost"
+source_pdf = "sources/english-factories-india-1618-1621-vol-01.originals.pdf"
+source_pdf_sha256 = "861b4622484fffa1a810106ed91717c01cdbc65c1776b8b170bab6d1cde97919"
+
+[taxonomy]
+period_covered = "1618-1621"
+regions = ["Surat", "Agra", "Ahmadabad", "Broach", "Burhanpur", "Masulipatam", "Patna"]
+subjects = ["factory_records", "indigo_trade", "calicoes", "patna_silk", "red_sea_trade", "coinage_and_exchange"]
+
+[extraction]
+reader_profile = "english_prose"

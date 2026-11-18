@@ -1,0 +1,23 @@
+[book]
+book_id = "agricultural-indebtedness-in-india-ray-1915"
+title = "Agricultural Indebtedness in India and Its Remedies"
+subtitle = "Being Selections from Official Documents"
+authors = ["Satis Chandra Ray"]
+publication_year = 1915
+imprint = "Calcutta: Calcutta University"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "agriculturalinde00raysuoft"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1875-1915"
+regions = ["All-India", "Deccan", "Punjab", "Bengal"]
+subjects = ["deccan_riots_act", "land_alienation_acts", "takavi_loans", "agricultural_banks", "official_documents"]
+
+[extraction]
+reader_profile = "english_prose"

@@ -1,0 +1,24 @@
+[book]
+book_id = "judicial-revenue-systems-india-rammohun-1832"
+title = "Exposition of the Practical Operation of the Judicial and Revenue Systems of India"
+subtitle = "And of the General Character and Condition of Its Native Inhabitants, as Submitted in Evidence to the Authorities in England"
+authors = ["Rammohun Roy"]
+publication_year = 1832
+imprint = "London: Smith, Elder and Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "expositionofprac00ramm"
+source_pdf = "sources/judicial-revenue-systems-india-rammohun-1832.originals.pdf"
+source_pdf_sha256 = "dd4cd46e5f9163f0d0cf9d2add87a5529888a4034be456b95937fa4d837c66a1"
+
+[taxonomy]
+period_covered = "1793-1832"
+regions = ["Bengal", "All-India"]
+subjects = ["permanent_settlement", "ryot_tenures", "land_revenue", "parliamentary_evidence_1831", "judicial_administration"]
+
+[extraction]
+reader_profile = "english_prose"

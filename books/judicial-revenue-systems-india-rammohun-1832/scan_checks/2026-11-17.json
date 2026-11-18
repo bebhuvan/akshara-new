@@ -1,0 +1,25 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "judicial-revenue-systems-india-rammohun-1832",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+  "checked_at": "2026-11-17T06:50:59.770749+00:00",
+  "method": "Direct visual verification against 400-DPI renders (pages 10, 139, 149).",
+  "checks": [
+    {
+      "page_number": 10,
+      "block_id": "p0010-b0005",
+      "token": "Himalaya",
+      "verdict": "printed_as_read",
+      "note": "Checked page_0010.png (p.vi): prose prints unaccented 'Himalaya' followed immediately in the same paragraph by accented 'Himālāyā' inside the verse quotation; kept both as printed."
+    },
+    {
+      "page_number": 149,
+      "block_id": "p0149-b0011",
+      "token": "731 | 1,21,50,131 .. 1306 | 2,01,80,020",
+      "verdict": "printed_as_read",
+      "note": "Sideways broadside page 149 (p.125) verified upright against page_0149.png: all 9 Totals cells match 1832 print exactly (Stage 3 blind strip cropped sub-table header)."
+    }
+  ]
+}

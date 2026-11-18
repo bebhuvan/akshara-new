@@ -1,0 +1,504 @@
+{
+  "version": "correction-v2",
+  "book_id": "history-and-economics-indian-famines-loveday-1914",
+  "run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "corrections": [
+    {
+      "correction_id": "lov-p0027-b0004-rajatarangini",
+      "page_number": 27,
+      "block_id_hint": "p0027-b0004",
+      "anchor_text": "The fatalism of the Hindus and their fortitude and endurance in suffering afforded them little incentive to energetic action. There are, indeed, few pictures of famine which portray such abject lack of power to resist, or willingness to assist, as that given in Kalhana's Rājatarangiṇī of the drought in Kashmir in 917–8. “One could scarcely see the water in the Vitasta (Jehlam), entirely covered as the river was with corpses soaked and swollen by the water in which they had long been lying. The land became densely covered with bones in all directions, until it was like one great burial-ground, causing terror to all beings. The king's ministers and the Tantrins (guards) became wealthy, as they amassed riches by selling stores of rice at high prices. The king would take that person as minister who raised the sums due on the Tantrin's bills, by selling the subjects in such a condition.” (a)",
+      "op": "set_text",
+      "replacement_tagged_text": "The fatalism of the Hindus and their fortitude and endurance in suffering afforded them little incentive to energetic action. There are, indeed, few pictures of famine which portray such abject lack of power to resist, or willingness to assist, as that given in Kalhana's <i>Rajatarangini</i> of the drought in Kashmir in 917–8. “One could scarcely see the water in the Vitasta (Jehlam), entirely covered as the river was with corpses soaked and swollen by the water in which they had long been lying. The land became densely covered with bones in all directions, until it was like one great burial-ground, causing terror to all beings. The king's ministers and the Tantrins (guards) became wealthy, as they amassed riches by selling stores of rice at high prices. The king would take that person as minister who raised the sums due on the Tantrin's bills, by selling the subjects in such a condition.” (<i>a</i>)",
+      "reviewer": "visual-audit",
+      "note": "Verified on page_0027.png: prints plain italic 'Rajatarangini' without macrons or underdot.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0051-b0005-split-fn",
+      "page_number": 51,
+      "block_id_hint": "p0051-b0005",
+      "anchor_text": "(a) G., p. 422. (b) G., p. 423. (c) G., p. 424. (d) Campbell, Report, para. 42. (e) Girdlestone, Report, p. 9.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "(<i>a</i>) G., p. 422."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "(<i>b</i>) G., p. 423."
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "(<i>c</i>) G., p. 424."
+        },
+        {
+          "type": "footnote",
+          "note_label": "d",
+          "tagged_text": "(<i>d</i>) Campbell, <i>Report</i>, para. 42."
+        },
+        {
+          "type": "footnote",
+          "note_label": "e",
+          "tagged_text": "(<i>e</i>) Girdlestone, <i>Report</i>, p. 9."
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Verified on page_0051.png: split 3-column merged footnote block into individual (a)-(e) notes.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0052-b0006-split-fn",
+      "page_number": 52,
+      "block_id_hint": "p0052-b0006",
+      "anchor_text": "(a) G., p. 422. (b) G., p. 24. (c) Girdlestone, Report, p. 15. (d) Elliot, vol. viii. Hari Charan Das, p. 230. (e) Dalyell, Mem., p. 14. (f) G., p. 427.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "(<i>a</i>) G., p. 422."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "(<i>b</i>) G., p. 24."
+        },
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "(<i>c</i>) Girdlestone, <i>Report</i>, p. 15."
+        },
+        {
+          "type": "footnote",
+          "note_label": "d",
+          "tagged_text": "(<i>d</i>) Elliot, vol. viii. Hari Charan Das, p. 230."
+        },
+        {
+          "type": "footnote",
+          "note_label": "e",
+          "tagged_text": "(<i>e</i>) Dalyell, <i>Mem.</i>, p. 14."
+        },
+        {
+          "type": "footnote",
+          "note_label": "f",
+          "tagged_text": "(<i>f</i>) G., p. 427."
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Verified on page_0052.png: split multi-column merged footnote block into individual (a)-(f) notes.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0054-b0005-split-fn",
+      "page_number": 54,
+      "block_id_hint": "p0054-b0005",
+      "anchor_text": "(a) Campbell’s Report, para. 43. (b) Eth., Report, p. 116.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "a",
+          "tagged_text": "(<i>a</i>) Campbell’s <i>Report</i>, para. 43."
+        },
+        {
+          "type": "footnote",
+          "note_label": "b",
+          "tagged_text": "(<i>b</i>) Eth., <i>Report</i>, p. 116."
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Verified on sheet_02.png P54: split side-by-side (a) and (b) footnotes.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0054-b0006-split-fn",
+      "page_number": 54,
+      "block_id_hint": "p0054-b0006",
+      "anchor_text": "(c) Ibid., p. 99. (d) Dutt, Famine in India, p. 4.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "c",
+          "tagged_text": "(<i>c</i>) <i>Ibid.</i>, p. 99."
+        },
+        {
+          "type": "footnote",
+          "note_label": "d",
+          "tagged_text": "(<i>d</i>) Dutt, <i>Famine in India</i>, p. 4."
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Verified on sheet_02.png P54: split side-by-side (c) and (d) footnotes.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0159-b0008-6col",
+      "page_number": 159,
+      "block_id_hint": "p0159-b0008",
+      "anchor_text": "1805 | . | . | . | 3,225 deaths.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1805",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,225",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "deaths.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Verified on page_0159.png: separate '3,225' and 'deaths.' into columns 5 and 6 to match ditto rows below.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0160-b0005-6col",
+      "page_number": 160,
+      "block_id_hint": "p0160-b0005",
+      "anchor_text": "Acres.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 5,
+          "rowspan": 1
+        },
+        {
+          "text": "Acres.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Verified on page_0160.png: right-align 'Acres.' unit header over column 6 (colspan 5 blank prefix).",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0160-b0006-6col",
+      "page_number": 160,
+      "block_id_hint": "p0160-b0006",
+      "anchor_text": "East Jumna Canal, 1837, total area protected from droughts, | 289,251",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "East Jumna Canal, 1837, total area protected from droughts,",
+          "colspan": 5,
+          "rowspan": 1
+        },
+        {
+          "text": "289,251",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Verified on page_0160.png: label spans cols 1-5 (above ditto rows) with value 289,251 in col 6.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0156-b0006-appb-body",
+      "page_number": 156,
+      "block_id_hint": "p0156-b0006",
+      "anchor_text": "5 They were composed, roughly speaking, of that section of the central Deccan which lies between the Tapti, Tungabhadra, and Kistna Rivers.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0156-b0007-appb-body",
+      "page_number": 156,
+      "block_id_hint": "p0156-b0007",
+      "anchor_text": "6 In Colonel Etheridge's Report there is also evidence given of a similar legend in reference to the famine in the Poona district, circa 1200. How much reliance should be placed on such purely popular legends is a debatable point, and the evidence seems in this case scarcely convincing. A decade or more of years of comparative drought often terminating in a famine is by no means unknown. Thus in Khandesh the years 1769, 1772–73, 1775, 1779, 1782–83 were all exceptionally dry. A similar series of years of deficient rainfall is mentioned in various parts of the N.W.P., all within a comparatively small radius of Delhi in the first half of the nineteenth century—1824–25–26–27–28; 1832–33–34.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0158-b0006-appb-body",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0006",
+      "anchor_text": "1 Quoted by T. Morrison, The Industrial Organisation of an Indian Province, pp. 245–6.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0158-b0007-appb-body",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0007",
+      "anchor_text": "2 Vide Scott, vol. ii. p. 454. Shittabory was the Imperial Dewan at Patna.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0158-b0008-appb-body",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0008",
+      "anchor_text": "3 Hunter (Rural Bengal, p. 402) reckons it at 35 per cent.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0158-b0009-appb-body",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0009",
+      "anchor_text": "4 For extent of famine, vide Campbell’s Report on Famines of Last Century, paras. 26, 29, 30.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0158-b0010-appb-body",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0010",
+      "anchor_text": "5 The English had been carrying on a long struggle with Haidar, the usurper of Mysore.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0158-b0011-appb-body",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0011",
+      "anchor_text": "6 This famine (1791–92) spread over the whole of the Bombay district as far as Marwar, as well as over parts of Madras. This territory was, of course, at that date, with the exception of the land lying immediately round the English ports, under native rule.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0158-b0012-appb-body",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0012",
+      "anchor_text": "7 The Government’s efforts in Madras proved of little use, and 1200 are said to have died in the single month of April 1791. An attempt at direct gratuity in the form of doles of food was also made in Ganjam.—Dalyell, Mem., pp. 17, 18.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0158-b0013-appb-body",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0013",
+      "anchor_text": "8 The system adopted was peculiar. The Ameers pre-pared lists of those other than traders and cultivators for relief. They gave up the Land Revenue and divided it into three and a half portions. Two portions they gave to",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0161-b0003-appb-body",
+      "page_number": 161,
+      "block_id_hint": "p0161-b0003",
+      "anchor_text": "ing to Sir G. Watt it is perfectly edible and used in many South Indian jails. Moreover, although its nutrient value is lower (84·) than that of any other cereal, still the rice with which the natives mixed it could scarcely have helped much to compensate the lack of nitrogen. The nutrient ratio (i.e. ratio of albuminoids to starch) of Ragi is 1 : 13, while that of rice, which is the lowest after Ragi, is 1 : 10·8. Thus the only advantage which could be derived from the admixture of rice would be that the surplus of starch necessary in order to obtain sufficient albuminoids would be 14·9 in comparison with 23·2 in the case of Ragi.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0161-b0004-appb-body",
+      "page_number": 161,
+      "block_id_hint": "p0161-b0004",
+      "anchor_text": "9 This was generally the case throughout India; but the greatest difficulty was found in the case of the hill tribes, whose natural occupation was tree-felling and gathering the jungle products.—Cf. Report on the Famine in Madras Pres., 1896–97, p. 148.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0161-b0005-appb-body",
+      "page_number": 161,
+      "block_id_hint": "p0161-b0005",
+      "anchor_text": "10 The year 1893 is taken as being the last year of normal conditions. In view, however, of the irregularity of climatic conditions a certain deduction should be made from the percentage given.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0161-b0006-appb-body",
+      "page_number": 161,
+      "block_id_hint": "p0161-b0006",
+      "anchor_text": "11 The remark is true of almost the whole of India, but applies especially to the Bombay Presidency. Over 39 per cent. of the total expenditure was upon roads. The opinion was subsequently expressed that the need for roads in that Presidency was not urgent, that road metalling was “even less useful,” and “that, speaking generally, the utility of the work was not great.”—Report of Irrigation Comm., pt. i. para. 324.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0161-b0007-appb-body",
+      "page_number": 161,
+      "block_id_hint": "p0161-b0007",
+      "anchor_text": "12 Compare, for example, “Prosperous” India, W. Digby, 1901, p. 137. The calculation is made on the basis of comparison between the increase of population which was actually shown by the Census Reports of 1891 and 1901, and what on the basis of preceding increase he considers “normal.”",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0161-b0008-appb-body",
+      "page_number": 161,
+      "block_id_hint": "p0161-b0008",
+      "anchor_text": "13 Special emphasis was laid in the Report on the rise in wages (vide Report on Administration of Famine Relief, 1907–8, p. 152), and in the Memorandum on the Results of Indian Administration (p. 29, Cd. 4956) the opinion was expressed “that there has been a general rise in the standard of wages, and the rise is more than proportionate to the rise",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0162-b0009-appb-body",
+      "page_number": 162,
+      "block_id_hint": "p0162-b0009",
+      "anchor_text": "Vide Statistics, Prices and Wages, 1908.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0162-b0012-appb-body",
+      "page_number": 162,
+      "block_id_hint": "p0162-b0012",
+      "anchor_text": "1 The most noticeable examples of famines largely created by the depredations of locusts in the nineteenth century",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0166-b0006-appb-body",
+      "page_number": 166,
+      "block_id_hint": "p0166-b0006",
+      "anchor_text": "5 As, for instance, in 1873–74, 1877–78, 1898.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0168-b0003-appb-body",
+      "page_number": 168,
+      "block_id_hint": "p0168-b0003",
+      "anchor_text": "7 The figures of the Census Report of 1901 show, as compared with those of 1891, after systematising the two different plans on which they were drawn up, the following variations in the proportion of the population on the land :— 1891 . . . 645 per mille. 1901 . . . 675 „ But though these figures, the report says, need qualifying, \"the net result, however, for India as a whole shows a large shifting from the non-agricultural to the agricultural head.\" —Census Report, 1901, vol. i. p. 208.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0168-b0004-appb-body",
+      "page_number": 168,
+      "block_id_hint": "p0168-b0004",
+      "anchor_text": "8 Estimated yield of raw cotton— (400 lb. bale) 1901–2 3,566,296. 1910–11 4,303,000. Yarn produced in Indian mills— (000 lb.) 1901–2 572,938. 1910–11 576,996. Woven goods— (000 lb.) 1901–2 119,651. 1910–11 230,861. Statist. Abstract, 1913, pp. 127 and 263.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0168-b0005-appb-body",
+      "page_number": 168,
+      "block_id_hint": "p0168-b0005",
+      "anchor_text": "9 The most important of these Acts are—Bengal Tenancy Act, 1859; Rent Act, 1885; Madras Rent Recovery Act, 1865; Estates Land Act, 1900; Bombay Rent Act, 1879; Agra Province Rent Act, 1881; Tenancy Act, 1901; Central Provinces Tenancy Acts, 1883 and 1898; Oudh Rent Act, 1886; Punjab Tenancy Act, 1887; Land Alienation Act, 1900; N.W.P. Rent Act, 1901; Bundelkhand Land Alienation Act, 1908.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "lov-p0168-b0006-appb-body",
+      "page_number": 168,
+      "block_id_hint": "p0168-b0006",
+      "anchor_text": "10 There are certain material points of difference between the Land Co-operative Societies in India and those in Germany. The former are at once more democratic and more bureaucratic than the latter. Any society of ten members can be registered, whereas in Germany societies are not usually founded in districts with less than 400 inhabitants. They are in India under the patronage of the Central Government, stamp duties and income tax being usually remitted, and under the direct control of the local",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_note_label": null,
+      "reviewer": "visual-audit",
+      "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
+      "created_at": "2026-11-18T01:25:00Z"
+    }
+  ]
+}

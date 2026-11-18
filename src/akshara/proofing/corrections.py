@@ -14,6 +14,7 @@ from __future__ import annotations
 import difflib
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -140,10 +141,29 @@ def apply_book_corrections(
             parts = corr.get("split_blocks") or []
             replacement_list: list[dict[str, Any]] = []
             for s_idx, spec in enumerate(parts, start=1):
-                st, sp_plain, sp_spans = parse_tagged_text(str(spec.get("tagged_text") or spec.get("text") or ""))
                 sub = dict(target)
                 sub["block_id"] = f"{target['block_id']}-s{s_idx}"
                 sub["type"] = str(spec.get("type") or target["type"])
+                if "table_role" in spec:
+                    sub["table_role"] = spec["table_role"]
+                if isinstance(spec.get("cells"), list):
+                    norm_cells = []
+                    for cell in spec["cells"]:
+                        txt_str = cell.get("text", "") if isinstance(cell, dict) else str(cell)
+                        ct, cp, _ = parse_tagged_text(str(txt_str))
+                        norm_cells.append(
+                            {
+                                "text": ct,
+                                "plain_text": cp,
+                                "colspan": int(cell.get("colspan", 1)) if isinstance(cell, dict) else 1,
+                                "rowspan": int(cell.get("rowspan", 1)) if isinstance(cell, dict) else 1,
+                            }
+                        )
+                    sub["cells"] = norm_cells
+                    joined = " | ".join(c["text"] for c in norm_cells)
+                    st, sp_plain, sp_spans = parse_tagged_text(joined)
+                else:
+                    st, sp_plain, sp_spans = parse_tagged_text(str(spec.get("tagged_text") or spec.get("text") or ""))
                 sub["tagged_text"] = st
                 sub["plain_text"] = sp_plain
                 sub["style_spans"] = [s.to_dict() for s in sp_spans]
@@ -182,9 +202,13 @@ def apply_book_corrections(
     return flat, {"applied": applied, "unmatched": unmatched, "details": details}
 
 
+_ADJ_SAME_TAG_RE = re.compile(r"</(i|b|sc)>\s*<\1>", re.IGNORECASE)
+
+
 def _normalize_ir_block_orthography(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Ensure blocks loaded from older `ir/blocks.json` runs receive current `nfc_text`
-    normalization (presentation-ligature decomposition and VLM UTF-8 percent-escape repair).
+    normalization (presentation-ligature decomposition, VLM UTF-8 percent-escape repair,
+    and adjacent same-style inline tag coalescing).
     """
     from akshara.core.hashes import nfc_text
 
@@ -193,15 +217,21 @@ def _normalize_ir_block_orthography(blocks: list[dict[str, Any]]) -> list[dict[s
         tt = str(blk.get("tagged_text") or "")
         pt = str(blk.get("plain_text") or "")
         cells = blk.get("cells")
-        needs_block_refresh = nfc_text(tt) != tt or nfc_text(pt) != pt
-        needs_cell_refresh = bool(
-            cells
-            and any(
-                nfc_text(str(c.get("tagged_text") or "")) != str(c.get("tagged_text") or "")
-                or nfc_text(str(c.get("plain_text") or "")) != str(c.get("plain_text") or "")
-                for c in cells
-            )
+        needs_block_refresh = (
+            nfc_text(tt) != tt or nfc_text(pt) != pt or bool("</" in tt and _ADJ_SAME_TAG_RE.search(tt))
         )
+        needs_cell_refresh = False
+        if cells:
+            for c in cells:
+                raw_ct = str(c.get("tagged_text") if "tagged_text" in c else c.get("text") or "")
+                raw_cp = str(c.get("plain_text") or "")
+                if (
+                    nfc_text(raw_ct) != raw_ct
+                    or nfc_text(raw_cp) != raw_cp
+                    or bool("</" in raw_ct and _ADJ_SAME_TAG_RE.search(raw_ct))
+                ):
+                    needs_cell_refresh = True
+                    break
         if not needs_block_refresh and not needs_cell_refresh:
             out.append(blk)
             continue
@@ -214,12 +244,19 @@ def _normalize_ir_block_orthography(blocks: list[dict[str, Any]]) -> list[dict[s
         if needs_cell_refresh and cells:
             new_cells = []
             for c in cells:
-                ct = str(c.get("tagged_text") or "")
-                cp = str(c.get("plain_text") or "")
-                if nfc_text(ct) != ct or nfc_text(cp) != cp:
-                    cnt, cnp, _ = parse_tagged_text(ct)
+                raw_ct = str(c.get("tagged_text") if "tagged_text" in c else c.get("text") or "")
+                raw_cp = str(c.get("plain_text") or "")
+                if (
+                    nfc_text(raw_ct) != raw_ct
+                    or nfc_text(raw_cp) != raw_cp
+                    or bool("</" in raw_ct and _ADJ_SAME_TAG_RE.search(raw_ct))
+                ):
+                    cnt, cnp, _ = parse_tagged_text(raw_ct)
                     nc = dict(c)
-                    nc["tagged_text"] = cnt
+                    if "text" in nc or "tagged_text" not in nc:
+                        nc["text"] = cnt
+                    if "tagged_text" in nc:
+                        nc["tagged_text"] = cnt
                     nc["plain_text"] = cnp
                     new_cells.append(nc)
                 else:
@@ -574,11 +611,13 @@ def record_machine_rereads(
     verifications_path: str | Path,
     *,
     pages: list[dict[str, Any]],
+    blocks: list[dict[str, Any]] | None = None,
     paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
     """Record, per page, the evidence that `verify-hotspots` re-read flagged passages there.
 
     Never overwrites a person's sign-off. `pages` are the base run's page records (for scan hashes).
+    When `blocks` is given (post-correction blocks from the base run), records `page_text_sha256`.
     """
     repo = paths or RepoPaths.from_root()
     vpath = Path(verifications_path)
@@ -592,6 +631,13 @@ def record_machine_rereads(
         if v.get("verdict") in REREAD_VERDICTS:
             by_page.setdefault(int(v["page_number"]), []).append(v)
     scan_sha = {int(p["page_number"]): str(p.get("source_page_sha256") or "") for p in pages}
+    text_sha_by_page: dict[int, str] = {}
+    if blocks is not None:
+        blocks_by_p: dict[int, list[dict[str, Any]]] = {}
+        for blk in blocks:
+            blocks_by_p.setdefault(int(blk["page_number"]), []).append(blk)
+        for pnum_k in by_page:
+            text_sha_by_page[pnum_k] = compute_page_text_sha256(blocks_by_p.get(pnum_k, []))
 
     ledger = load_proof_ledger(book_id, paths=repo)
     pages_map = ledger.setdefault("pages", {})
@@ -604,12 +650,15 @@ def record_machine_rereads(
             continue
         if not scan_sha.get(pnum):
             raise ValueError(f"Page {pnum} of {book_id} has no source_page_sha256 in the base run")
+        preserved_text_sha = (
+            str(prev.get("page_text_sha256") or "") if prev.get("source_page_sha256") == scan_sha[pnum] else ""
+        )
         rec: dict[str, Any] = {
             "page_number": pnum,
             "status": "machine_reread",
             "signoff_method": SIGNOFF_MACHINE_REREAD,
             "source_page_sha256": scan_sha[pnum],
-            "page_text_sha256": "",
+            "page_text_sha256": text_sha_by_page.get(pnum, preserved_text_sha),
             "reviewer": str(doc.get("reviewer") or f"verify-hotspots:{doc.get('verify_id')}"),
             "verified_at": datetime.fromtimestamp(vpath.stat().st_mtime, tz=timezone.utc).isoformat(),
             "evidence": {
@@ -648,6 +697,7 @@ def record_scan_checks(
     check_path: str | Path,
     *,
     pages: list[dict[str, Any]],
+    blocks: list[dict[str, Any]] | None = None,
     paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
     """Record a committed scan-check file (D30) as machine re-read evidence, page by page.
@@ -667,6 +717,13 @@ def record_scan_checks(
     for c in doc.get("checks") or []:
         by_page.setdefault(int(c["page_number"]), []).append(c)
     scan_sha = {int(p["page_number"]): str(p.get("source_page_sha256") or "") for p in pages}
+    text_sha_by_page: dict[int, str] = {}
+    if blocks is not None:
+        blocks_by_p: dict[int, list[dict[str, Any]]] = {}
+        for blk in blocks:
+            blocks_by_p.setdefault(int(blk["page_number"]), []).append(blk)
+        for pnum_k in by_page:
+            text_sha_by_page[pnum_k] = compute_page_text_sha256(blocks_by_p.get(pnum_k, []))
 
     ledger = load_proof_ledger(book_id, paths=repo)
     pages_map = ledger.setdefault("pages", {})
@@ -690,20 +747,35 @@ def record_scan_checks(
             ),
             "verdicts": sorted({str(c.get("verdict")) for c in checks}),
         }
-        if (
-            prev.get("signoff_method") == SIGNOFF_MACHINE_REREAD
-            and (prev.get("evidence") or {}).get("kind") != "scan_check"
-        ):
-            others = [e for e in prev.get("additional_evidence") or [] if e.get("verify_id") != evidence["verify_id"]]
-            prev["additional_evidence"] = [*others, evidence]
-            pages_map[str(pnum)] = prev
+        if prev.get("signoff_method") == SIGNOFF_MACHINE_REREAD:
+            prev_ev = prev.get("evidence") or {}
+            kept_sha = (
+                str(prev.get("page_text_sha256") or "") if prev.get("source_page_sha256") == scan_sha[pnum] else ""
+            )
+            if prev_ev.get("kind") == "scan_check" and prev_ev.get("verify_id") == evidence["verify_id"]:
+                rec = dict(prev)
+                rec["evidence"] = evidence
+                rec["source_page_sha256"] = scan_sha[pnum]
+                rec["page_text_sha256"] = text_sha_by_page.get(pnum, kept_sha)
+                rec["reviewer"] = str(doc.get("reviewer") or rec.get("reviewer") or "scan-check")
+                rec["verified_at"] = str(doc.get("checked_at") or datetime.now(timezone.utc).isoformat())
+                pages_map[str(pnum)] = rec
+            else:
+                others = [
+                    e
+                    for e in prev.get("additional_evidence") or []
+                    if not (e.get("kind") == "scan_check" and e.get("verify_id") == evidence["verify_id"])
+                ]
+                prev["additional_evidence"] = [*others, evidence]
+                prev["page_text_sha256"] = text_sha_by_page.get(pnum, kept_sha)
+                pages_map[str(pnum)] = prev
         else:
             rec: dict[str, Any] = {
                 "page_number": pnum,
                 "status": "machine_reread",
                 "signoff_method": SIGNOFF_MACHINE_REREAD,
                 "source_page_sha256": scan_sha[pnum],
-                "page_text_sha256": "",
+                "page_text_sha256": text_sha_by_page.get(pnum, ""),
                 "reviewer": str(doc.get("reviewer") or "scan-check"),
                 "verified_at": str(doc.get("checked_at") or datetime.now(timezone.utc).isoformat()),
                 "evidence": evidence,

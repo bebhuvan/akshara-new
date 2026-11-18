@@ -1,0 +1,24 @@
+[book]
+book_id = "speeches-and-writings-naoroji-1918"
+title = "Speeches and Writings of Dadabhai Naoroji"
+subtitle = "Second Edition \u2014 Congress Presidential Addresses, House of Commons Speeches, Indian Finance (1871), Welby Commission, and Currency Statements"
+authors = ["Dadabhai Naoroji"]
+publication_year = 1918
+imprint = "Madras: G. A. Natesan & Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "speecheswritings00naor"
+source_pdf = "sources/speeches-and-writings-naoroji-1918.originals.pdf"
+source_pdf_sha256 = "36499c5059693cedf0419bb3301b9d3479e394d1695871669de550fd27e08cbb"
+
+[taxonomy]
+period_covered = "1866-1906"
+regions = ["All-India", "London", "Bombay", "Calcutta", "Lahore"]
+subjects = ["drain_of_wealth", "east_india_finance_committee_1871", "swaraj_1906", "curzon_regime", "welby_commission", "currency_committee_1898", "cotton_excise"]
+
+[extraction]
+reader_profile = "english_prose"

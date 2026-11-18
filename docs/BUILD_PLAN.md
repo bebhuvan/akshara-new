@@ -2,16 +2,16 @@
 
 ## 1. Focused Module Map (`src/akshara/`)
 
-Instead of 246 scattered modules and 127 standalone scripts, `akshara_new` organizes the entire compiler into **7 cohesive subpackages + top-level CLI, rubric & maintenance (41 modules)** behind one unified CLI (`akshara`):
+Instead of 246 scattered modules and 127 standalone scripts, `akshara_new` organizes the entire compiler into **7 cohesive subpackages + top-level CLI, rubric & maintenance (59 Python files)** behind one unified CLI (`akshara`):
 
 | Subpackage | Modules | Responsibility |
 | :--- | :--- | :--- |
-| `akshara` (top) | `cli`, `rubric`, `maintenance` | Unified 19-command `akshara` CLI (`fetch-archive`, `extract --model`, `verify-hotspots`, `validate-edition`, `shelf`, etc.), deterministic `C1`–`C4` optical-DPI/MRC PDF profiler & 100-Point Edition Quality Rubric scorer, `CATALOG_STATUS.md` portfolio/run ledger (`status`), safe workspace garbage collector (`gc`), and repository/sprawl health check (`doctor`). |
+| `akshara` (top) | `cli`, `rubric`, `maintenance` | Unified 22-command `akshara` CLI (`fetch-archive`, `extract --model`, `verify-hotspots`, `record-rereads`, `record-scan-checks`, `validate-edition`, `shelf`, `size-budget`, etc.), deterministic `C1`–`C4` optical-DPI/MRC PDF profiler & 100-Point Edition Quality Rubric scorer, `CATALOG_STATUS.md` portfolio/run ledger (`status`), safe workspace garbage collector (`gc`), and repository/sprawl health check (`doctor`). |
 | `akshara.core` | `paths`, `config`, `atomic`, `hashes`, `env`, `schema`, `scripts`, `tags`, `pricing`, `cost`, `run_log` | 5-plane + preview path resolution, TOML book/collection loading (`active_run_id`), NFC + presentation-ligature (`U+FB00..U+FB06`) + VLM UTF-8 percent-escape normalization (`hashes`), inline semantic tag parser + HTML/EPUB/TEI serializers (`<i>`/`<b>`/`<sc>`/`<sup>`/`<sub>`/`<unclear>` with vulgar-fraction & Georgian-ordinal guards), Latin/Orientalist/Indic/Perso-Arabic Unicode script tables, fail-closed pricing (`scheduled_rates`), crash-durable `CostLedger`, and live `stderr` + `run.log` + `events.jsonl` progress telemetry (`RunLogger`). |
 | `akshara.source` | `archive_originals`, `pdf_ingest`, `sideways_table` | One-command Archive.org `_jp2.zip` + `scandata` `.originals.pdf` builder (handling rotated leaves & blank flyleaves), Native-Pixel Adaptive DPI PyMuPDF page rendering (`1:1` camera px bounded to `2200–3600 px` portrait / `4000 px` landscape) + OCR witness extraction + figure cropping, blank/tissue-guard preflight, and `MinFilter(3)` rule-preserving sideways broadside detection & de-rotation. |
 | `akshara.providers` | `base`, `gemini`, `openai_compat` | Native `google-genai` engine (`gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`, `gemini-4-argon` / `gemini-4-carbon`, archival `BLOCK_NONE` safety settings, streaming sharded Batch API 50% discount + 48h Context Cache TTL, prefix-ordered parts, Files API cleanup, `_THINKING_LEVEL_FLOORS`, 429/503 exponential backoff) + OpenAI-compatible disjoint witness adapter (`qwen_cloud` with `vl_high_resolution_images=True` & `enable_thinking=False`, DeepSeek, OpenRouter). |
 | `akshara.extraction` | `normalize`, `line_wraps`, `pipeline`, `hotspot_verifier`, `legacy_import` | Lean Wire -> `BlockIR` normalization (`[L01]` scanline-marker stripping, `[ymin, xmin, ymax, xmax]` coordinate auto-transposition, binder/volume-signature filtering & monotonic folio interpolation, colonial table promotion), witness-excluded corpus-attested end-of-line dehyphenation across prose/lists/captions/indexes, concurrent/batch extraction + Blind Totals Strip Witness + Stage 2.5 450-DPI surgical hotspot verifier (`verify-hotspots`) + Selective 2-Page Continuation Arbiter, and one-way importer for `../akshara_rebuild/workspace/runs/`. |
-| `akshara.validation` | `tables`, `scripts_and_orthography`, `apparatus_and_integrity`, `compiled_edition`, `benchmarks` | 2D `colspan`/`rowspan` (`expand_table_grid_2d`) + `Rs. a. p.` / `£ s. d.` / lakh / subtotal-collapsing table arithmetic + `1`->`I` cell localizer, IAST + Hunterian script & intra-book orthographic drift validator, NFD diacritic-loss rescue veto, apparatus parity, 4-tier provenance gates (`blocked` < `community` < `scan_audited` < `source_certified`), post-compile output audit (`validate_compiled_edition`), and ground-truth benchmark/rerun scorers. |
+| `akshara.validation` | `tables`, `scripts_and_orthography`, `apparatus_and_integrity`, `compiled_edition`, `benchmarks` | 2D `colspan`/`rowspan` (`expand_table_grid_2d`) + `Rs. a. p.` / `£ s. d.` / lakh / subtotal-collapsing table arithmetic + `1`->`I` cell localizer, IAST + Hunterian script & intra-book orthographic drift validator, NFD diacritic-loss rescue veto, apparatus parity, 4-tier provenance gates (`blocked` < `community` < `machine_checked` < `source_certified`), post-compile output audit (`validate_compiled_edition`), and ground-truth benchmark/rerun scorers. |
 | `akshara.compiler` | `book_ast`, `collection_portal`, `covers`, `reports`, `render_web`, `render_epub`, `render_print_and_data`, `render_tei`, `library_staging` | Single canonical `BookAST` builder (semantic `epigraph`/`list_item`/`#page-N` `index_entry`, vertical-containment `locus`/`gloss` marginalia) -> High-End Editorial Web HTML + Hugo, semantic EPUB 3, Archival Print HTML/PDF, Scholarly Markdown, zero-dependency **TEI P5 XML** (`tei/<book_id>.tei.xml`), Dual-Layer Diplomatic + Two-Up Unpivoted Tidy CSV/JSON datasets (`datapackage.json`), Thematic Collection Portals + Cross-Book Statistical Atlas (`akshara shelf`), SVG/PNG series covers, 3-tier `$0` reports, preview isolation, and `<50 MB` `akshara-library` release staging. |
 | `akshara.proofing` | `corrections`, `proofing_site` | Book-scoped anchor-matched correction replay + shared post-correction block pipeline (`prepare_post_correction_blocks`), page-scoped `proof_ledger.json`, `akshara intake` CLI, and zero-storage Internet Archive scan-streaming static Proofing Studio (`pages/pNNNN.json` lazy shards, clickable `margin_notes`/`list_item`/`epigraph`/`index_entry`, + interactive **Field Guide & Missions** `<dialog>`) integrated with `workers/pr_relay/worker.js`. |
 
@@ -86,11 +86,9 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
 
 ---
 
-## 4. Current Status (2026-11-15) and how a new book is done
+## 4. Current Status (2026-11-18) and how a new book is done
 
-**State.** 14 registered books plus Smith's *Early History of India* (1924), the first book done end to end
-under the current rules. `./verify` passes; `main` is pushed; nothing is published. Measurements and their
-caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` §5–6; decisions D23–D30.
+**State.** **79** registered books (`37` compiled active editions: `13` `machine_checked` at `100.0`, `24` `community` including `3` un-triaged 17th-century Record-Type volumes currently gated `blocked_draft` on `publish`, `0` `blocked`). All `37/37` compiled editions pass `akshara validate-edition --all --strict-shelf` with `0` split same-style tags and `0` stale proof pages; `./verify` passes (`297` offline tests); `akshara doctor` is clean (`ok: true`); nothing is published publicly yet. Measurements and caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` §5–7; decisions `D23–D33`.
 
 **Readers** (`DECISIONS.md` D28; the profile is a default, not a law):
 - `english_prose` -> gemini-3.8-flash; `transliteration` / `indic_script` / `tables` -> gemini-4-hydrogen.
@@ -115,21 +113,14 @@ caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` �
    Expect a 55–75 first pass rising to the 80s (Smith 54.8 -> 83.8).
 
 **Open decisions for Bhuvanesh** (do not decide them for him):
-- The three legacy books below 70 (Naoroji 59, Journey 60, Musalmans 62): mark `blocked` or keep `community`?
+- Earlier sub-70 legacy books have now been re-extracted/repaired above 70 (`Naoroji 75.6`, `Journey I 79.9`, `Musalmans 99.4`), while 3 un-triaged 17th-century Record-Type books sit below 70 (`eic-first-letter-book-1600-1619` 62.0, `english-factories-india-1618-1621-vol-01` 54.0, `english-factories-india-1622-1623-vol-02` 55.5; `recommended_gate="blocked_draft"` blocked by default in `akshara publish` unless `allow_blocked=True`, D32; also note IA item `b29352678_0002` extracted under `vol-02` is Wellcome's 1665–1667 volume): scan-triage to promote / relabel or keep draft?
 - What "verified" means for a solo project (D18 Open).
-- Mughal Administration: promote its stored Hydrogen run (`g4-hydrogen-batch-v1`) after a scan check? (Flash
+- Mughal Administration: promote its stored Hydrogen run (`workspace/experiments/mughal-administration/g4-hydrogen-batch-v1`) after a scan check? (Flash
   "fixed" printed misprints there; the reader rule now says Hydrogen.)
 
 **Next engineering, when a real need appears:** a `review-sheets` command that builds the numbered crop sheets
-of step 6 (shape it on the next book, not on Smith alone); split the six source files over 1,000 lines.
+of step 6 (shape it on the next book, not on Smith alone); split the nine source files over 1,000 lines (`akshara size-budget`: 30,625 lines in 59 Python files).
 
-**Candidate books for the Indian economic history collection** (Radar, checked 2026-11-15). Before choosing,
-check the published Akshara site too (Hugo project, `~/Documents/Bhuvan/A main projects/Akshara/content/books/`):
-it already holds 22 books made by earlier pipelines, including Dutt's *Economic History of India under Early
-British Rule* (1906) and *India in the Victorian Age* (1904), Lajpat Rai's *England's Debt to India*,
-Mookerji's *Indian Shipping* and Moreland's *India at the Death of Akbar*. Radar does not know these yet.
-1. Shafaat Ahmad Khan, *The East India Trade in the 17th Century* (OUP, 1923; Khan 1893–1947),
-   `eastindiatradein00khanuoft`, 346 leaves, 500 ppi, JP2s, marked not in copyright. First pick.
-2. B. H. Baden-Powell, *The Land Systems of British India* (1892; three volumes, vol. 1 `landsystemsofbri01badeuoft`).
-3. F. D. Ascoli, *Early Revenue History of Bengal and the Fifth Report, 1812* (1917): check Ascoli's death year
-   before treating it as public domain in India.
+**Candidate status for the Indian economic history collection** (`reviews/2026-11-18-master-canon-110-books-economic-and-general-heritage.md`, checked 2026-11-18).
+1. Already compiled in `akshara_new`: Shafaat Ahmad Khan (*The East India Trade in the 17th Century*, 97.0), Dutt's *Early British Rule* (100.0) & *Victorian Age* (95.5), Lajpat Rai's *England's Debt to India* (99.0), and Moreland's *India at the Death of Akbar* (100.0).
+2. Registered and awaiting next wave (`--kind experiment` canary -> `--kind canonical --batch`): `land-systems-british-india-vol-1` (Baden-Powell 1892), `early-revenue-history-bengal-fifth-report` (F. D. Ascoli 1917 — check Ascoli's death year before treating as PD in India), `english-factories-india-1624-1629-vol-03` through `vol-11`, and 29 additional registered volumes (`CATALOG_STATUS.md`).

@@ -1,0 +1,2568 @@
+{
+  "version": "correction-v2",
+  "book_id": "report-past-famines-bombay-etheridge-1868",
+  "run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "corrections": [
+    {
+      "correction_id": "eth-p0034-b0008-001",
+      "page_number": 34,
+      "block_id_hint": "p0034-b0008",
+      "anchor_text": "“ In Samvat 1871, A. D. 1815, the fall of rain was copious, and the crops were in good condition, but this year, in the month of Shrawun, rats were produced in the jungles in almost all parts of the country. They destroy all the fields, and disappeared in about two months.",
+      "op": "set_text",
+      "replacement_tagged_text": "“ In Samvat 1871, A. D. 1815, the fall of rain was copious, and the crops were in good condition, but this year, in the month of Shrawun, rats were produced in the jungles in almost all parts of the country. They destroy all the fields, and disappeared in about two months.",
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_text1.png: 'destroy' clearly printed.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0052-b0004-002",
+      "page_number": 52,
+      "block_id_hint": "p0052-b0004",
+      "anchor_text": "“5. The next famine mentioned by the Padshahee Dewan is the ‘Tulotero,’ Hijree 1161, A. D. 1747. Few such famines, he says, can ever have occurred in which not a drop of rain fell, nor did a blade of grass grow. On this occasion the people of the city turned out for three days to pray for rain, but without effect. Prices rose daily. A Rupee would purchase only three or four seers of grain. The people died in numbers, as did also cattle. Many ate the flesh of cattle which had so died. Tanks and rivers were dried up. The people in the villages becoming restless like fish, for want of water, left their homes and wandered from jungle to jungle, numbers also going into Malwa and other places. No estimate can be formed of those that perished. The villages then depopulated were never again inhabited. The rain failed in the same way the next year. In this account the famine is ascribed to failure of rain; the Mamlutdar of Purantej, reporting of his own district for the same year, ascribes it to an excessive rain-fall, and draws a much milder picture of the calamity. Common grain was there sold 8 or 10 seers (Kutcha) for a Rupee, while ghee was even cheaper; cattle thriving unusually well owing to the abundance of grass. Prices remained high during seven years, common kinds of grain never falling lower than 20 seers for a Rupee. During these seven years the people were free from sickness, which, however, prevailed for two months afterwards, during which many people died. The people were in no way assisted by the Government of the time. Purantej is the only Talooka from which information has been received about this famine. It is merely alluded to in the Gogó report. This may be accounted for by its having occurred so long ago, for, from the Padshahee Dewan giving it so much prominence, it must have extended very widely. It does not appear that any measures of relief were adopted.",
+      "op": "set_text",
+      "replacement_tagged_text": "“5. The next famine mentioned by the Padshahee Dewan is the ‘Tulotero,’ Hijree 1161, <sc>A. D.</sc> 1747. Few such famines, he says, can ever have occurred in which not a drop of rain fell, nor did a blade of grass grow. On this occasion the people of the city turned out for three days to pray for rain, but without effect. Prices rose daily. A Rupee would purchase only three or four seers of grain. The people died in numbers, as did also cattle. Many ate the flesh of cattle which had so died. Tanks and rivers were dried up. The people in the villages becoming restless like fish, for want of water, left their homes and wandered from jungle to jungle, numbers also going into Malwa and other places. No estimate can be formed of those that perished. The villages then depopulated were never again inhabited. The rain failed in the same way the next year. In this account the famine is ascribed to failure of rain; the Mamlutdar of Purantej, reporting of his own district for the same year, ascribes it to an excessive rain-fall, and draws a much milder picture of the calamity. Common grain was there sold 8 or 10 seers (Kutcha) for a Rupee, while ghee was even cheaper; cattle thriving unusually well owing to the abundance of grass. Prices remained high during seven years, common kinds of grain never falling lower than 20 seers for a Rupee. During these seven years the people were free from sickness, which, however, prevailed for two months afterwards, during which many people died. The people were in no way assisted by the Government of the time. Purantej is the only Talooka from which information has been received about this famine. It is merely alluded to in the Gogo report. This may be accounted for by its having occurred so long ago, for, from the Padshahee Dewan giving it so much prominence, it must have extended very widely. It does not appear that any measures of relief were adopted.",
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_text1.png: plain 'Gogo', acute was speck.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0068-b0006-003",
+      "page_number": 68,
+      "block_id_hint": "p0068-b0006",
+      "anchor_text": "“2. In Sumvut 1847, a. d. 1791, the famine throughout the Broach Zillah was most severe and destructive, so much so that great numbers of people perished, and the year has since been remembered as ‘the famine year’ par excellence, and forms an era from which events take their date.",
+      "op": "set_text",
+      "replacement_tagged_text": "“2. In Sumvut 1847, <sc>a. d.</sc> 1791, the famine throughout the Broach Zillah was most severe and destructive, so much so that great numbers of people perished, and the year has since been remembered as ‘the famine year’ par excellence, and forms an era from which events take their date.",
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_text1.png: 'Sumvut' clearly readable.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0098-b0010-004",
+      "page_number": 98,
+      "block_id_hint": "p0098-b0010",
+      "anchor_text": "From Meer Nuzzur Ali, wulud Moonshee Meer Ghasṣi, Jagheerdar, resident of Ahmednuggur.",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>From Meer Nuzzur Ali, wulud Moonshee Meer Ghassi, Jagheerdar, reside<unclear>nt</unclear> of Ahmednuggur.</i>",
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_zoom2.png: plain 'Ghassi,', underdot was paper speck.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0102-b0004-005",
+      "page_number": 102,
+      "block_id_hint": "p0102-b0004",
+      "anchor_text": "“ II—In course of time the Peishwa's Government arranged for a supply of grain by importation from other countries, and abolished tolls that it might be imported free. The Peishwa also granted remissions, cowls and Tuccavees, to the Ryots. By such measures as these the people where induced to return and re-commence the cultivation of the land.",
+      "op": "set_text",
+      "replacement_tagged_text": "“ II—In course of time the Peishwa's Government arranged for a supply of grain by importation from other countries, and abolished tolls that it might be imported free. The Peishwa also granted remissions, cowls and Tuccavees, to the Ryots. By such measures as these the people where induced to return and re-commence the cultivation of the land.",
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_text1.png: 'for' readable despite ink smudge.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0130-b0004-006",
+      "page_number": 130,
+      "block_id_hint": "p0130-b0004",
+      "anchor_text": "“2. No English or Vernacular records of famines, either before or since the introduction of the British Government, are forthcoming, and the information I supply you with rests only on oral tradition; nor does it appear that any distress from failure of rain and crops, worthy of the name of famine, has occurred in this district under the present Government.",
+      "op": "set_text",
+      "replacement_tagged_text": "“2. No English or Vernacular records of famines, either before or since the introduction of the British Government, are forthcoming, and the information I supply you with rests only on oral tradition; nor does it appear that any distress from failure of rain and crops, worthy of the name of famine, has occurred in this district under the present Government.",
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_text1.png: 'tradition;' clearly readable.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0137-b0004-007",
+      "page_number": 137,
+      "block_id_hint": "p0137-b0004",
+      "anchor_text": "75. It appears from the Honorable Mr. Duncan's Minute àbove referred to that, under the arrangements which at the instance of the Government were adopted by Mr. Henshaw, in charge of the Grain Department, the worst effects of the distress which prevailed in Bombay, Poona and Surat, were averted. This was the happy result of the promptness with which supplies were obtained, and made available wherever most needed. There is, however, no mention made of any works of public utility having been started at this time under the authority of Government, or of any other enterprize having been undertaken, with a view of affording aid to the suffering population.",
+      "op": "set_text",
+      "replacement_tagged_text": "75. It appears from the Honorable Mr. Duncan's Minute above referred to that, under the arrangements which at the instance of the Government were adopted by Mr. Henshaw, in charge of the Grain Department, the worst effects of the distress which prevailed in Bombay, Poona and Surat, were averted. This was the happy result of the promptness with which supplies were obtained, and made available wherever most needed. There is, however, no mention made of any works of public utility having been started at this time under the authority of Government, or of any other enterprize having been undertaken, with a view of affording aid to the suffering population.",
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_text2.png: plain 'above', grave was dust speck.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0180-b0003-008",
+      "page_number": 180,
+      "block_id_hint": "p0180-b0003",
+      "anchor_text": "Showing the Prices of Grain &c., and Remissions of Revenúe, during the late Govern-\nwith the limits of the present",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Showing</sc> the <sc>Prices of Grain</sc> &c., and <sc>Remissions of Revenue</sc>, during the late Govern-\nwith the limits of the present",
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_text2.png: plain 'REVENUE', accent was scratch.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0196-b0003-009",
+      "page_number": 196,
+      "block_id_hint": "p0196-b0003",
+      "anchor_text": "SHOWING the PRICES OF GRAIN, &c., and REMISSIONS OF REVENUE, during the late Government,\nunder the direct management of the Peishwa, and which may, for present purposes, be termed\nBELGAUM, and DHARWAR, as now constituted.",
+      "op": "set_text",
+      "replacement_tagged_text": "SHOWING the PRICES OF GRAIN, &c., and REMISSIONS OF REVENUE, during the late Government,\nunder the direct management of the Peishwa, and which may, for present purposes, be termed\nBELGAUM, and DHARWAR, as now constituted.",
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_text2.png: 'Government,' and 'termed' clearly printed.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0253-b0005-010",
+      "page_number": 253,
+      "block_id_hint": "p0253-b0005",
+      "anchor_text": "16th Jüne 1804.",
+      "op": "set_text",
+      "replacement_tagged_text": "16<i>th June</i> 1804.",
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_text2.png: plain italic 'June', diaeresis was print speck.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0188-b0010-011",
+      "page_number": 188,
+      "block_id_hint": "p0188-b0010",
+      "anchor_text": "64,635 | 18,120 | 28 | 63,351 | 25,680 | 41 | 63,133 | 19,143 | 28",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "64,635",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18,120",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "28",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "63,351",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "25,680",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "63,133",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19,143",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "28",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_text2.png: '28' clearly printed.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0198-b0046-012",
+      "page_number": 198,
+      "block_id_hint": "p0198-b0046",
+      "anchor_text": "11,91,225 | 3,32,429 | 28 | 6,78,857 | 1,68,397 | 25 | 4,82,685 | 1,34,661 | 16",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "11,91,225",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,32,429",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "28",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,78,857",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,68,307",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "25",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4,82,685",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,34,661",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_zoom_totals.png: 1868 print is 1,68,307 (matching 450-DPI strip and exact sum).",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0260-b0005-013",
+      "page_number": 260,
+      "block_id_hint": "p0260-b0005",
+      "anchor_text": "Gunnies....9,500",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Gunnies....",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,500",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_zoom_totals.png: split 2-column total row.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0029-b0009-014",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0009",
+      "anchor_text": "\" 1. | General | A. D. 1521.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "\" 1.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "General",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1521.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "p0029 row 1 width 5.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0029-b0010-015",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0010",
+      "anchor_text": "\" 2. | Do. | do. | 1540 to 1543.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "\" 2.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Do.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "do.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1540 to 1543.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 5-col chronological table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0029-b0011-016",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0011",
+      "anchor_text": "\" 3. | Narra Districts | do. | 1745 to 1752.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "\" 3.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Narra Districts",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "do.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1745 to 1752.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 5-col chronological table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0029-b0012-017",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0012",
+      "anchor_text": "\" 4. | Oomerkote do. | do. | 1752 to 1755.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "\" 4.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Oomerkote do.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "do.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1752 to 1755.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 5-col chronological table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0029-b0013-018",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0013",
+      "anchor_text": "\" 5. | General | do. | 1759.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "\" 5.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "General",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "do.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1759.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 5-col chronological table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0029-b0014-019",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0014",
+      "anchor_text": "\" 6. | Do. | do. | 1782 to 1784.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "\" 6.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Do.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "do.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1782 to 1784.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 5-col chronological table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0029-b0015-020",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0015",
+      "anchor_text": "\" 7. | Oomerkote District | do. | 1790.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "\" 7.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Oomerkote District",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "do.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1790.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 5-col chronological table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0029-b0020-021",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0020",
+      "anchor_text": "\" 12. | Upper Scinde... | do. | 1820 to 1822.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "\" 12.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Upper Scinde...",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "do.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1820 to 1822.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 5-col chronological table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0029-b0021-022",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0021",
+      "anchor_text": "\" 13. | Nuggur District | do. | 1825.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "\" 13.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Nuggur District",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "do.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1825.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 5-col chronological table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0029-b0022-023",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0022",
+      "anchor_text": "\" 14. | Do. | do. | 1834.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "\" 14.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Do.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "do.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1834.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 5-col chronological table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0050-b0006-024",
+      "page_number": 50,
+      "block_id_hint": "p0050-b0006",
+      "anchor_text": "Jowaree, Bajree, &c. | Rs. | 5 per maund.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Jowaree, Bajree, &c.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5 per maund.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 4-col grain price mini-table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0050-b0008-025",
+      "page_number": 50,
+      "block_id_hint": "p0050-b0008",
+      "anchor_text": "Oil, Goor, &c. | \" | 1 per 4 seers.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Oil, Goor, &c.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1 per 4 seers.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 4-col grain price mini-table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0059-b0015-026",
+      "page_number": 59,
+      "block_id_hint": "p0059-b0015",
+      "anchor_text": "1824-25 | Common kinds of grain Rs. | 3 8 0 |  |  |  | 23 0 0 | 9 0 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1824-25",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Common kinds of grain Rs.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "3 8 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "23 0 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9 0 0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_zoom2.png: 'Common kinds of grain' spans 3 grain columns.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0067-b0004-027",
+      "page_number": 67,
+      "block_id_hint": "p0067-b0004",
+      "anchor_text": "Wheat | Rs. 60 per Kulsee of 16 maunds.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Wheat",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs. 60 per Kulsee of 16 maunds.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 3-col grain price mini-table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0067-b0007-028",
+      "page_number": 67,
+      "block_id_hint": "p0067-b0007",
+      "anchor_text": "Ghee | Rs. 14 per maund.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ghee",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs. 14 per maund.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 3-col grain price mini-table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0067-b0011-029",
+      "page_number": 67,
+      "block_id_hint": "p0067-b0011",
+      "anchor_text": "“ Wheat | Rs. 68 per Kulsee of 16 maunds.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "“ Wheat",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs. 68 per Kulsee of 16 maunds.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 3-col grain price mini-table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0067-b0014-030",
+      "page_number": 67,
+      "block_id_hint": "p0067-b0014",
+      "anchor_text": "“ Ghee | Rs. 22 per one maund.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "“ Ghee",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs. 22 per one maund.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 3-col grain price mini-table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0097-b0005-031",
+      "page_number": 97,
+      "block_id_hint": "p0097-b0005",
+      "anchor_text": "“ Wheat | 4 seers for the Rupee.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "“ Wheat",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 seers for the Rupee.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 3-col grain price mini-table.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0127-b0002-032",
+      "page_number": 127,
+      "block_id_hint": "p0127-b0002",
+      "anchor_text": "Towns or Vil- | Average number of | Period for which | Remarks.\nlages. | persons fed daily, or | fed. |\n| amount expended. | |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Towns or Villages.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average number of persons fed daily, or amount expended.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Period for which fed.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Remarks.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_zoom2.png: merge wrapped 4-column table header.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0174-b0005-033",
+      "page_number": 174,
+      "block_id_hint": "p0174-b0005",
+      "anchor_text": " | A. D. 1753. | A. D. 1759. | A. D. 1765. | A. D. 1769.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1753.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1759.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1765.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1769.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Avoid rowspan overlap on col 0 with p0174-b0007.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0174-b0006-034",
+      "page_number": 174,
+      "block_id_hint": "p0174-b0006",
+      "anchor_text": " |  |  |  | Prices of Grain, &c., per",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Prices of Grain, &c., per",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align col 0 spacer on Prices row.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0181-b0001-035",
+      "page_number": 181,
+      "block_id_hint": "p0181-b0001",
+      "anchor_text": "A. D. 1775. | A. D. 1790. | A. D. 1791. | A. D. 1792.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "A. D. 1775.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1790.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1791.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1792.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 3 sub-columns per year.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0181-b0003-036",
+      "page_number": 181,
+      "block_id_hint": "p0181-b0003",
+      "anchor_text": "Rice .... 10 Seers.\nWheat .. 24 „\nToor .. 19 „\nGram .. 20 „\nJowaree. 38 „\nBajree .. 32 „\nMoog .. 20 „\nGhee .. 2¼ „\nOil .... 8 „\nGool .. 7 „ | Rice .... 6 Seers.\nWheat .. 16 „\nToor .. 12 „\nGram .. 16 „\nJowaree. 18¼ „\nBajree .. 20 „\nOodeed. 16 „\nMoog .. 12 „\nGhee .. 2¼ „\nOil .... 4½ „\nGool .. 6 „ | Rice .... 6 Seers.\nWheat .. 16½ „\nToor .. 10 „\nGram .. 16 „\nJowaree. 22 „\nBajree .. 20 „\nMoog .. 16½ „\nGhee .. 2¼ „\nOil .... 4 „\nGool .. 8 „ | Rice .... 4 Seers.\nWheat .. 5 „\nToor .. 6 „\nGram .. 6 „\nJowaree. 9 „\nBajree .. 9¼ „\nOodeed . 8 „\nMoog .. 6 „\nGhee .. 1¾ „\nOil .... 3 „\nGool .. 6 „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Rice .... 10 Seers.\nWheat .. 24 „\nToor .. 19 „\nGram .. 20 „\nJowaree. 38 „\nBajree .. 32 „\nMoog .. 20 „\nGhee .. 2¼ „\nOil .... 8 „\nGool .. 7 „",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice .... 6 Seers.\nWheat .. 16 „\nToor .. 12 „\nGram .. 16 „\nJowaree. 18¼ „\nBajree .. 20 „\nOodeed. 16 „\nMoog .. 12 „\nGhee .. 2¼ „\nOil .... 4½ „\nGool .. 6 „",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice .... 6 Seers.\nWheat .. 16½ „\nToor .. 10 „\nGram .. 16 „\nJowaree. 22 „\nBajree .. 20 „\nMoog .. 16½ „\nGhee .. 2¼ „\nOil .... 4 „\nGool .. 8 „",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice .... 4 Seers.\nWheat .. 5 „\nToor .. 6 „\nGram .. 6 „\nJowaree. 9 „\nBajree .. 9¼ „\nOodeed . 8 „\nMoog .. 6 „\nGhee .. 1¾ „\nOil .... 3 „\nGool .. 6 „",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 3 sub-columns per price box.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0183-b0005-037",
+      "page_number": 183,
+      "block_id_hint": "p0183-b0005",
+      "anchor_text": "A. D. 1805. | A. D. 1806. | A. D. 1807. | A. D. 1808. | A. D. 1809.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "A. D. 1805.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1806.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1807.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1808.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1809.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 3 sub-columns per year.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0183-b0007-038",
+      "page_number": 183,
+      "block_id_hint": "p0183-b0007",
+      "anchor_text": "Rice...... 7⅜ Seers.\nWheat.... 9¼ \"\nToor..... 3½ \"\nGram .... 6½ ;,\nBajree.... 12¾ \"\nMoog .... 6 \"\nGhee .... 1¾ \"\nOil ...... 4½ \"\nGool .... 2¾ \" | Rice...... 6 Seers.\nWheat.... 14 \"\nToor .... 10 \"\nGram .... 9 \"\nJowaree .. 23 \"\nBajree.... 19 \"\nMoog .... 10 \"\nGhee .... 2 \"\nOil ...... 3½ \"\nGool .... 4½ \" | Rice .... 8½ Seers.\nWheat .. 24 \"\nToor .... 12 \"\nGram .... 24 \"\nBajree .. 24 \"\nOodleed .. 28 \"\nMoog.... 12¼ \"\nGhee .... 2½ \"\nOil...... 4½ \"\nGool .... 9 \" | Rice...... 20 Seers.\nBajree .... 24 \"\nOodeed .. 28 \"\nGhee .... 2½ \"\nOil ...... 5¼ \"\nGool .... 9 \" | Rice .... 20 Seers.\nWheat .. 24 \"\nBajree .. 25¼ \"\nOodeed .. 28½ \"\nGhee .... 2½ \"\nOil ...... 5 \"\nGool .... 9 \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Rice...... 7⅜ Seers.\nWheat.... 9¼ \"\nToor..... 3½ \"\nGram .... 6½ ;,\nBajree.... 12¾ \"\nMoog .... 6 \"\nGhee .... 1¾ \"\nOil ...... 4½ \"\nGool .... 2¾ \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice...... 6 Seers.\nWheat.... 14 \"\nToor .... 10 \"\nGram .... 9 \"\nJowaree .. 23 \"\nBajree.... 19 \"\nMoog .... 10 \"\nGhee .... 2 \"\nOil ...... 3½ \"\nGool .... 4½ \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice .... 8½ Seers.\nWheat .. 24 \"\nToor .... 12 \"\nGram .... 24 \"\nBajree .. 24 \"\nOodleed .. 28 \"\nMoog.... 12¼ \"\nGhee .... 2½ \"\nOil...... 4½ \"\nGool .... 9 \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice...... 20 Seers.\nBajree .... 24 \"\nOodeed .. 28 \"\nGhee .... 2½ \"\nOil ...... 5¼ \"\nGool .... 9 \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice .... 20 Seers.\nWheat .. 24 \"\nBajree .. 25¼ \"\nOodeed .. 28½ \"\nGhee .... 2½ \"\nOil ...... 5 \"\nGool .... 9 \"",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 3 sub-columns per price box.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0183-b0015-039",
+      "page_number": 183,
+      "block_id_hint": "p0183-b0015",
+      "anchor_text": "5,282 | 3,113 | 59 | 5,282 | 4,079 | 77 | 5,282 | 3,657 | 69",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "5,282",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,113",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "59",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,282",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4,079",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "77",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,282",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,657",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "69",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "....",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "....",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "..",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "....",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "....",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "..",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Fill missing trailing blank cols for A.D. 1808-1809 on p0183.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0184-b0006-040",
+      "page_number": 184,
+      "block_id_hint": "p0184-b0006",
+      "anchor_text": "Prices of Grain, &c., per rupee to",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Prices of Grain, &c., per rupee to",
+          "colspan": 6,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align col 0 spacer and span Prices header.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0184-b0007-041",
+      "page_number": 184,
+      "block_id_hint": "p0184-b0007",
+      "anchor_text": "NAMES OF DISTRICTS. | Rice 18 Seers.\nBajree 20 „\nWheat 10½ „\nToor 8 „\nOodeed 12 „\nMoog 22 „\nGram 10½ „\nGhee 1½ „\nOil 3¼ „\nGool 4 „ | Rice 10 Seers.\nBajree 14 „\nWheat 11½ „\nToor 15 „\nOodeed 13 „\nMoog 17 „\nGram 12 „\nJowaree 16 „\nGhee 2 „\nOil 4¼ „\nGool 3¾ „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "NAMES OF DISTRICTS.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice 18 Seers.\nBajree 20 „\nWheat 10½ „\nToor 8 „\nOodeed 12 „\nMoog 22 „\nGram 10½ „\nGhee 1½ „\nOil 3¼ „\nGool 4 „",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice 10 Seers.\nBajree 14 „\nWheat 11½ „\nToor 15 „\nOodeed 13 „\nMoog 17 „\nGram 12 „\nJowaree 16 „\nGhee 2 „\nOil 4¼ „\nGool 3¾ „",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Fix rowspan=2 overlap with b0008.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0184-b0008-042",
+      "page_number": 184,
+      "block_id_hint": "p0184-b0008",
+      "anchor_text": "Ordinary Revenue. | Remissions. | Percentage. | Ordinary Revenue. | Remissions. | Percentage.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Ordinary Revenue.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Remissions.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Percentage.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Ordinary Revenue.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Remissions.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Percentage.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align col 0 spacer on Ordinary Revenue header.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0187-b0001-043",
+      "page_number": 187,
+      "block_id_hint": "p0187-b0001",
+      "anchor_text": "A. D. 1779. | A. D. 1781. | A. D. 1786.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "A. D. 1779.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1781.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1786.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 3 sub-columns per year.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0187-b0003-044",
+      "page_number": 187,
+      "block_id_hint": "p0187-b0003",
+      "anchor_text": "Rice .... 15 Seers. | Rice .... 16 Seers. | Bajree .. 25 Seers.\nBajree .. 18 „ | Bajree .. 27 „ | Wheat .. 21 „\nWheat .. 18½ „ | Wheat .. 25 „ | Toor .. .. 26 „\nToor .... 20 „ | Toor .... 23 „ | Gram .. 22 „\nOodeed .. 18 „ | Oodeed .. 18 „ | Jowaree. . 29 „\n. Gram .. 21 „ | Gram .. 19 „ | Ghee .... 3¼ „\nJowaree . 22 „ | Jowaree. . 28 „ | Oil ...... 6¾ „\nGhee .... 2 „ | Ghee .... 2 „ | Gool .... 9¼ „\nGool .... 8 „ | Oil .... 5½ „ |\nOil .... 6½ „ | Gool .... 7½ „ |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Rice .... 15 Seers.\nBajree .. 18 \"\nWheat .. 18½ \"\nToor .... 20 \"\nOodeed.. 18 \"\nGram .. 21 \"\nJowaree . 22 \"\nGhee .... 2 \"\nGool .... 8 \"\nOil ...... 6½ \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice .... 16 Seers.\nBajree .. 27 \"\nWheat .. 25 \"\nToor .... 23 \"\nOodeed .. 18 \"\nGram .. 19 \"\nJowaree. . 28 \"\nGhee .... 2 \"\nOil .... 5½ \"\nGool .... 7½ \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Bajree .. 25 Seers.\nWheat .. 21 \"\nToor .. .. 26 \"\nGram .. 22 \"\nJowaree. . 29 \"\nGhee .... 3¼ \"\nOil .... 6½ \"\nGool .... 9¼ \"",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_zoom2.png: merge fragmented 21-cell price row into 3 column-spanning price boxes.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0189-b0001-045",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0001",
+      "anchor_text": "A. D. 1791. | A. D. 1792. | A. D. 1793.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "A. D. 1791.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1792.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1793.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 3 sub-columns per year.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0189-b0003-046",
+      "page_number": 189,
+      "block_id_hint": "p0189-b0003",
+      "anchor_text": "Rice.... 13 Seers.\nBajree .. 16 \"\nWheat .. 11 \"\nToor.... 12 \"\nMoog .. 16 \"\nJowaree . 24 \"\nGhee .. 3 \"\nOil .... 2¾ \"\nGool.... 6¾ \" | Rice.... 4 Seers.\nJowaree. 4 \"\nBajree .. 3½ \"\nToor.... 3 \"\nGhee .. 1½ \"\nOil .... 2¼ \"\nGool .. 4½ \" | Rice.... 4½ Seers.\nWheat .. 4 \"\nToor.... 4½ \"\nOodeed .. 12 \"\nGram .. 4 \"\nGhee .. 1¾ \"\nOil .... 2¼ \"\nGool.... 2½ \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Rice.... 13 Seers.\nBajree .. 16 \"\nWheat .. 11 \"\nToor.... 12 \"\nMoog .. 16 \"\nJowaree . 24 \"\nGhee .. 3 \"\nOil .... 2¾ \"\nGool.... 6¾ \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice.... 4 Seers.\nJowaree. 4 \"\nBajree .. 3½ \"\nToor.... 3 \"\nGhee .. 1½ \"\nOil .... 2¼ \"\nGool .. 4½ \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice.... 4½ Seers.\nWheat .. 4 \"\nToor.... 4½ \"\nOodeed .. 12 \"\nGram .. 4 \"\nGhee .. 1¾ \"\nOil .... 2¼ \"\nGool.... 2½ \"",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 3 sub-columns per price box.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0194-b0005-047",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0005",
+      "anchor_text": " | A. D. 1762. | A. D. 1763. | A. D. 1769. | A. D. 1779.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1762.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1763.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1769.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1779.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Avoid rowspan overlap on col 0.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0194-b0007-048",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0007",
+      "anchor_text": "NAMES OF DISTRICTS. | Rice.... 13½ Seers.\nJowaree. 24 „\nToor .. 16½ „\nGram .. 20 „\nGhee .. 2 „\nOil .... 3¼ „ | Jowaree . 23¼ Seers.\nBajree .. 16 „\nGhee .. 1¾ „\nOil .... 3 „ | Rice .... 15¾ Seers.\nBajree .. 24 „\nToor .... 14½ „\nGram .... 14½ „\nWheat.... 15¼ „\nGhee .... 2 „\nOil ...... 4 „\nGool .... 7½ „ | Rice.... 17 Seers.\nJowaree.. 20½ „\nToor.... 20 „\nGram .. 18 „\nWheat .. 17 „\nOil .... 5¼ „\nGool.... 6½ „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "NAMES OF DISTRICTS.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice.... 13½ Seers.\nJowaree. 24 „\nToor .. 16½ „\nGram .. 20 „\nGhee .. 2 „\nOil .... 3¼ „",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Jowaree . 23¼ Seers.\nBajree .. 16 „\nGhee .. 1¾ „\nOil .... 3 „",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice .... 15¾ Seers.\nBajree .. 24 „\nToor .... 14½ „\nGram .... 14½ „\nWheat.... 15¼ „\nGhee .... 2 „\nOil ...... 4 „\nGool .... 7½ „",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice.... 17 Seers.\nJowaree.. 20½ „\nToor.... 20 „\nGram .. 18 „\nWheat .. 17 „\nOil .... 5¼ „\nGool.... 6½ „",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Avoid rowspan overlap on col 0 with b0008.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0194-b0008-049",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0008",
+      "anchor_text": "Ordinary\nRevenue. | Remissions. | Percentage. | Ordinary\nRevenue. | Remissions. | Percentage. | Ordinary\nRevenue. | Remissions. | Percentage. | Ordinary\nRevenue. | Remissions. | Percentage.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Ordinary\nRevenue.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Remissions.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Percentage.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Ordinary\nRevenue.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Remissions.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Percentage.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Ordinary\nRevenue.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Remissions.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Percentage.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Ordinary\nRevenue.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Remissions.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Percentage.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Prepend col 0 spacer on b0008.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0195-b0005-050",
+      "page_number": 195,
+      "block_id_hint": "p0195-b0005",
+      "anchor_text": "A. D. 1785. | A. D. 1792. | A. D. 1803. | A. D. 1804. | A. D. 1809.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "A. D. 1785.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1792.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1803.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1804.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1809.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 3 sub-columns per year.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0195-b0007-051",
+      "page_number": 195,
+      "block_id_hint": "p0195-b0007",
+      "anchor_text": "Rice .... 19½ Seers.\nJowaree.. 30 \"\nToor .... 18¾ \"\nGram .. 22 \"\nWheat .. 22¼ \"\nGhee .... 2½ \"\nOil...... 5 \"\nGool .... 8¼ \" | Rice ...... 3¼ Seers.\nJowaree .... 8¾ \"\nToor ...... 4 \"\nGram ...... 5½ \"\nWheat .... 3¾ \"\nGhee ...... 1¾ \"\nOil ........ 2¼ \"\nGool ...... 5½ \" | Rice...... 3¼ Seers.\nJowaree .. 8¼ \"\nToor ...... 5 \"\nGram .... 8¼ \"\nWheat .... 4 \"\nGhee ...... 1 \"\nOil ...... 1½ \" | Rice .... 3 Seers.\nJowaree.. 4 \"\nBajree .. 4½ \"\nToor .... 3 \"\nGram .... 2¼ \"\nWheat .. 3 \"\nGhee .... 1¼ \"\nOil ...... 1½ \"\nGool .... 3 \" | Rice .... 13 Seers.\nJowaree . 18 \"\nBajree .. 18 \"\nGram .. 22 \"\nWheat .. 16 \"\nGhee .... 2 \"\nOil .... 3¼ \"\nGool .... 10 \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Rice .... 19½ Seers.\nJowaree.. 30 \"\nToor .... 18¾ \"\nGram .. 22 \"\nWheat .. 22¼ \"\nGhee .... 2½ \"\nOil...... 5 \"\nGool .... 8¼ \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice ...... 3¼ Seers.\nJowaree .... 8¾ \"\nToor ...... 4 \"\nGram ...... 5½ \"\nWheat .... 3¾ \"\nGhee ...... 1¾ \"\nOil ........ 2¼ \"\nGool ...... 5½ \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice...... 3¼ Seers.\nJowaree .. 8¼ \"\nToor ...... 5 \"\nGram .... 8¼ \"\nWheat .... 4 \"\nGhee ...... 1 \"\nOil ...... 1½ \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice .... 3 Seers.\nJowaree.. 4 \"\nBajree .. 4½ \"\nToor .... 3 \"\nGram .... 2¼ \"\nWheat .. 3 \"\nGhee .... 1¼ \"\nOil ...... 1½ \"\nGool .... 3 \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice .... 13 Seers.\nJowaree . 18 \"\nBajree .. 18 \"\nGram .. 22 \"\nWheat .. 16 \"\nGhee .... 2 \"\nOil .... 3¼ \"\nGool .... 10 \"",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 3 sub-columns per price box.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0195-b0011-052",
+      "page_number": 195,
+      "block_id_hint": "p0195-b0011",
+      "anchor_text": "73,880 | 8,906 | 12 | 87,050 | 5,142 | 6 | 70,403 | 14,992 | 21 | 80,501",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "73,880",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,906",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "87,050",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,142",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "70,403",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14,992",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "21",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "80,501",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,960",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "69,869",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,243",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_zoom2.png: merge wrapped 5-year row b0011+b0012 to w=15.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0195-b0012-053",
+      "page_number": 195,
+      "block_id_hint": "p0195-b0012",
+      "anchor_text": "9,960 | 12 | 69,869 | 10,243 | 15",
+      "op": "drop_residue",
+      "reviewer": "visual-audit",
+      "note": "Merged into p0195-b0011.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0195-b0013-054",
+      "page_number": 195,
+      "block_id_hint": "p0195-b0013",
+      "anchor_text": "73,880 | 8,906 | 12 | 2,99,693 | 7,013 | 2 | 3,69,683 | 1,7139 | 5 | 80,501",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "73,880",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,906",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,99,693",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7,013",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,69,683",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17,139",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "80,501",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,960",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "69,869",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,243",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_zoom2.png: merge wrapped total row b0013+b0014 to w=15 and fix comma '17,139'.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0195-b0014-055",
+      "page_number": 195,
+      "block_id_hint": "p0195-b0014",
+      "anchor_text": "9,960 | 12 | 69,869 | 10,243 | 15",
+      "op": "drop_residue",
+      "reviewer": "visual-audit",
+      "note": "Merged into p0195-b0013.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0198-b0001-056",
+      "page_number": 198,
+      "block_id_hint": "p0198-b0001",
+      "anchor_text": "A. D. 1791. | A. D. 1792. | A. D. 1793.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "A. D. 1791.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1792.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "A. D. 1793.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 3 sub-columns per year.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0198-b0002-057",
+      "page_number": 198,
+      "block_id_hint": "p0198-b0002",
+      "anchor_text": "Prices of Grain, &c., per rupee to",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Prices of Grain, &c., per rupee to",
+          "colspan": 9,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 9 columns for caption row.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0198-b0003-058",
+      "page_number": 198,
+      "block_id_hint": "p0198-b0003",
+      "anchor_text": "Rice...... 3<formula>\\frac 1  4 </formula> Seers. | Rice...... 8 Seers. | Rice...... 10<formula>\\frac{1}{2}</formula> Seers.\nToor...... 5 '' | Toor .... 9 '' | Toor...... 22 ''\nWheat.... 3<formula>\\frac{1}{4}</formula> '' | Wheat .... 8 '' | Wheat.... 7<formula>\\frac{1}{2}</formula> ''\nJowaree .. 7 '' | Bajree .... 14 '' | Bajree.... 42 ''\nGram .... 5 '' | Jowaree .. 13 '' | Jowaree .. 36 ''\nGhee .... 1<formula>\\frac{1}{4}</formula> '' | Ghee .... 2<formula>\\frac{1}{4}</formula> '' | Gram .... 15 ''\nOil ...... 2<formula>\\frac{1}{4}</formula> '' | Oil ...... 3 '' | Ghee .... 3<formula>\\frac{1}{2}</formula> ''\nGool...... 3<formula>\\frac{3}{4}</formula> '' | Gool...... 7<formula>\\frac{1}{2}</formula> '' | Oil ...... 6<formula>\\frac{1}{2}</formula> '' |  | Gool .... 10 ''",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Rice...... 3¼ Seers.\nToor...... 5 \"\nWheat.... 3¼ \"\nJowaree .. 7 \"\nGram .... 5 \"\nGhee .... 1¼ \"\nOil ...... 2¼ \"\nGool...... 3¾ \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice...... 8 Seers.\nToor .... 9 \"\nWheat .... 8 \"\nBajree .... 14 \"\nJowaree .. 13 \"\nGhee .... 2¼ \"\nOil ...... 3 \"\nGool...... 7½ \"",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice...... 10½ Seers.\nToor...... 22 \"\nWheat.... 7½ \"\nBajree.... 42 \"\nJowaree .. 36 \"\nGram .... 15 \"\nGhee .... 3½ \"\nOil ...... 6½ \"\nGool .... 10 \"",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "sheet_eth_zoom2.png: reconstruct 3 clean price boxes (colspan=3 each -> w=9).",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0203-b0003-059",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0003",
+      "anchor_text": "Rice in the husk | 27¾ | Seers.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Rice in the husk",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "27¾",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Seers.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0203 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0203-b0004-060",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0004",
+      "anchor_text": "Naglee | 22 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Naglee",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "22",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0203 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0203-b0005-061",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0005",
+      "anchor_text": "Teel | 15 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Teel",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0203 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0203-b0006-062",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0006",
+      "anchor_text": "Oodeed | 18 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Oodeed",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0203 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0203-b0007-063",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0007",
+      "anchor_text": "Toor | 19 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Toor",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0203 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0203-b0008-064",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0008",
+      "anchor_text": "Wuráec | 38 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Wuráec",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0203 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0203-b0009-065",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0009",
+      "anchor_text": "Oil | 3¼ | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Oil",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "3¼",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0203 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0203-b0010-066",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0010",
+      "anchor_text": "Ghee | 2 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ghee",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0203 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0203-b0011-067",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0011",
+      "anchor_text": "Gool | 4 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Gool",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0203 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0203-b0012-068",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0012",
+      "anchor_text": "Ordinary Revenue. | Remissions. | Percentage.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ordinary Revenue.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Remissions.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Percentage.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0203 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0204-b0003-069",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0003",
+      "anchor_text": "Rice in the husk | 18 | Seers.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Rice in the husk",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Seers.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0204 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0204-b0004-070",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0004",
+      "anchor_text": "Naglee | 13¾ | \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Naglee",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "13¾",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0204 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0204-b0005-071",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0005",
+      "anchor_text": "Teel | 12 | \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Teel",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "12",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0204 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0204-b0006-072",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0006",
+      "anchor_text": "Oodeed | 16 | \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Oodeed",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "16",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0204 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0204-b0007-073",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0007",
+      "anchor_text": "Toor | 16 | \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Toor",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "16",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0204 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0204-b0008-074",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0008",
+      "anchor_text": "Moog | 19 | \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Moog",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0204 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0204-b0009-075",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0009",
+      "anchor_text": "Wuráee | 19 | \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Wuráee",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0204 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0204-b0010-076",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0010",
+      "anchor_text": "Oil | 3¼ | \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Oil",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "3¼",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0204 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0204-b0011-077",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0011",
+      "anchor_text": "Ghee | 2 | \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ghee",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0204 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0204-b0012-078",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0012",
+      "anchor_text": "Gool | 4 | \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Gool",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "\"",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0204 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0204-b0013-079",
+      "page_number": 204,
+      "block_id_hint": "p0204-b0013",
+      "anchor_text": "Ordinary Revenue. | Remissions. | Percentage.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ordinary Revenue.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Remissions.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Percentage.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span 2 sub-columns on p0204 top rows.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0225-b0008-080",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0008",
+      "anchor_text": "3rd March 1804, so much had and received by defendant | .. | Rs. | 4,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "3rd March 1804, so much had and received by defendant",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "..",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align b0008 to 6-column schedule.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0225-b0016-081",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0016",
+      "anchor_text": "Rupees | 21,840",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Rupees",
+          "colspan": 5,
+          "rowspan": 1
+        },
+        {
+          "text": "21,840",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align b0016 total row to 6-column schedule.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0252-b0008-082",
+      "page_number": 252,
+      "block_id_hint": "p0252-b0008",
+      "anchor_text": "Received to this day, viz :— | 2,20,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Received to this day, viz :—",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "2,20,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 3-column summary table on p0252.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0252-b0009-083",
+      "page_number": 252,
+      "block_id_hint": "p0252-b0009",
+      "anchor_text": "Robins | 1,47,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Robins",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "1,47,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 3-column summary table on p0252.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0252-b0010-084",
+      "page_number": 252,
+      "block_id_hint": "p0252-b0010",
+      "anchor_text": "Cornwallis and Hercules | 36,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Cornwallis and Hercules</i>",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "36,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 3-column summary table on p0252.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0252-b0012-085",
+      "page_number": 252,
+      "block_id_hint": "p0252-b0012",
+      "anchor_text": "Robins . . . . | 37,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Robins . . . .",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "37,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 3-column summary table on p0252.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0252-b0011-086",
+      "page_number": 252,
+      "block_id_hint": "p0252-b0011",
+      "anchor_text": "183,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "183,000",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 3-column subtotal 183,000 on p0252.",
+      "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "eth-p0259-b0012-087",
+      "page_number": 259,
+      "block_id_hint": "p0259-b0012",
+      "anchor_text": "Owners of the Waldegrave for bags 2,000. | Failed to supply.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Owners of the <i>Waldegrave</i> for bags 2,000.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Failed to supply.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Align 4-column schedule on p0259.",
+      "created_at": "2026-11-17T22:00:00Z"
+    }
+  ]
+}

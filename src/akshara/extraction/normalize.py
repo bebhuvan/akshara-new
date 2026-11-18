@@ -50,6 +50,9 @@ _LEADER_PAIR_ROW_RE = re.compile(
     re.IGNORECASE,
 )
 _CELL_LEADING_STAR_NUM_RE = re.compile(r"^(\s*)([*†‡§‖¶]+)(\s*\d)", re.MULTILINE)
+_FOLDED_STUB_COLON_SPLIT_RE = re.compile(r"(:\s*(?:</(?:sc|i|b)>)*)\s*\n+")
+_STUB_NUMERIC_OR_LEADER_RE = re.compile(r"(?:\d|…|\.\.\.|—|-)")
+_STUB_UNIT_MARKER_RE = re.compile(r"^(?:|R\.|Rs\.|£|s\.|d\.|a\.|p\.)$")
 _INLINE_SCANLINE_MARKER_RE = re.compile(r"(?<!\n)[ \t]*\[L\d{1,3}\][ \t]*")
 _LEADING_SCANLINE_MARKER_RE = re.compile(r"(?m)^[ \t]*\[L\d{1,3}\][ \t]*")
 _TYPO_FN_SYMBOLS = frozenset({"*", "**", "†", "††", "‡", "§", "‖", "¶"})
@@ -164,10 +167,14 @@ def is_binder_signature(folio_text: str | None, page_number: int = 1) -> bool:
     cleaned = folio_text.strip().strip("[]().")
     if not cleaned:
         return True
-    if _BINDER_SIG_RE.match(cleaned):
+    if _BINDER_SIG_RE.match(cleaned) and cleaned.upper() not in {"C", "D", "L", "M"}:
         return True
     # Single uppercase Roman letters like "C", "D", "L", "M" in body leaves are gathering signatures when >=50 leaves don't match
-    if len(cleaned) == 1 and cleaned in {"C", "D", "L", "M"} and page_number < 85:
+    if (
+        len(cleaned) == 1
+        and (cleaned in {"D", "M"} or (cleaned in {"C", "L"} and page_number < 45))
+        and page_number < 85
+    ):
         return True
     if len(cleaned) == 1 and cleaned in {"c", "d", "l", "m"} and page_number < 45:
         return True
@@ -481,7 +488,185 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
                 }
         idx = end
 
-    return _upgrade_page_footnote_apparatus(out)
+    return _upgrade_page_footnote_apparatus(_split_folded_stub_subheaders(out))
+
+
+def _strip_stub_grouping_braces(text: str) -> str:
+    if "\\frac" in text or "<formula" in text.lower():
+        return text
+    cleaned = re.sub(r"[ \t]*[{}][ \t]*(?=\n|$)", " ", text)
+    return re.sub(r" *\n *", "\n", cleaned).strip()
+
+
+def _split_folded_stub_subheaders(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Split colon-terminated section headings folded into Cell 0 of multi-column `data` rows into `subheader` rows."""
+    out: list[dict[str, Any]] = []
+    split_pages: set[int] = set()
+    for b in blocks:
+        if b.get("type") != "table_row" or b.get("table_role") not in {"data", None}:
+            out.append(b)
+            continue
+        cells = b.get("cells") or []
+        if len(cells) < 3 or not any(
+            _STUB_NUMERIC_OR_LEADER_RE.search(str(c.get("plain_text") or "")) for c in cells[1:]
+        ):
+            out.append(b)
+            continue
+        c0_tagged = str(cells[0].get("text") or "").strip()
+        if ":" not in c0_tagged or "\n" not in c0_tagged:
+            out.append(b)
+            continue
+        parts = _FOLDED_STUB_COLON_SPLIT_RE.split(c0_tagged)
+        if len(parts) < 3:
+            out.append(b)
+            continue
+        segs = [(parts[i] + parts[i + 1]).strip() for i in range(0, len(parts) - 1, 2)]
+        rem = parts[-1].strip()
+        if (
+            not rem
+            or not all(any(ch.isalpha() for ch in parse_tagged_text(seg)[1]) for seg in segs)
+            or not any(ch.isalpha() for ch in parse_tagged_text(rem)[1])
+            or any(
+                seg.lstrip().startswith("[") or seg.count("[") != seg.count("]") or seg.count("(") != seg.count(")")
+                for seg in segs
+            )
+        ):
+            out.append(b)
+            continue
+
+        split_pages.add(int(b.get("page_number") or 0))
+        w = sum(max(1, int(c.get("colspan") or 1)) for c in cells)
+        bid = str(b.get("block_id") or "row")
+        for s_idx, seg in enumerate(segs, start=1):
+            ct, cp, csp = parse_tagged_text(seg)
+            if (
+                s_idx == 1
+                and out
+                and out[-1].get("type") == "table_row"
+                and out[-1].get("page_number") == b.get("page_number")
+                and len(out[-1].get("cells") or []) == w
+                and not str(out[-1]["cells"][0].get("plain_text") or "").strip()
+                and all(
+                    _STUB_UNIT_MARKER_RE.match(str(c.get("plain_text") or "").strip()) for c in out[-1]["cells"][1:]
+                )
+            ):
+                prev_cells = [{**out[-1]["cells"][0], "text": ct, "plain_text": cp}, *out[-1]["cells"][1:]]
+                joined_p = " | ".join(c["text"] for c in prev_cells)
+                ct_p, cp_p, csp_p = parse_tagged_text(joined_p)
+                out[-1] = {
+                    **out[-1],
+                    "table_role": "subheader",
+                    "tagged_text": ct_p,
+                    "plain_text": cp_p,
+                    "style_spans": [sp.to_dict() for sp in csp_p],
+                    "cells": prev_cells,
+                }
+                continue
+            sh_cells = [{"text": ct, "plain_text": cp, "colspan": 1, "rowspan": 1}] + [
+                {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1} for _ in range(w - 1)
+            ]
+            out.append(
+                {
+                    **b,
+                    "block_id": f"{bid}-sh{s_idx}",
+                    "table_role": "subheader",
+                    "tagged_text": ct,
+                    "plain_text": cp,
+                    "style_spans": [sp.to_dict() for sp in csp],
+                    "cells": sh_cells,
+                }
+            )
+        ct_r, cp_r, _ = parse_tagged_text(_strip_stub_grouping_braces(rem))
+        new_cells = [{**cells[0], "text": ct_r, "plain_text": cp_r}, *cells[1:]]
+        joined = " | ".join(c["text"] for c in new_cells)
+        ct_j, cp_j, csp_j = parse_tagged_text(joined)
+        out.append(
+            {
+                **b,
+                "tagged_text": ct_j,
+                "plain_text": cp_j,
+                "style_spans": [sp.to_dict() for sp in csp_j],
+                "cells": new_cells,
+            }
+        )
+
+    brace_pages = split_pages | {
+        int(b.get("page_number") or 0)
+        for b in out
+        if b.get("type") == "table_row"
+        and (b.get("cells") or [])
+        and "\\frac" not in str(b["cells"][0].get("text") or "")
+        and "<formula" not in str(b["cells"][0].get("text") or "").lower()
+        and bool(re.search(r"[{}][ \t]*(?:\n|$)", str(b["cells"][0].get("text") or "")))
+    }
+    idx = 0
+    while idx < len(out):
+        if out[idx].get("type") != "table_row":
+            idx += 1
+            continue
+        pnum = out[idx].get("page_number")
+        end = idx
+        while end < len(out) and out[end].get("type") == "table_row" and out[end].get("page_number") == pnum:
+            end += 1
+        run = out[idx:end]
+        widths = [
+            sum(max(1, int(c.get("colspan") or 1)) for c in (b.get("cells") or []))
+            for b in run
+            if b.get("table_role") not in {"header", "subheader"} and len(b.get("cells") or []) >= 2
+        ]
+        modal_w = max(set(widths), key=widths.count) if len(widths) >= 2 else 0
+        padded_header_in_run = False
+        for pos in range(idx, end):
+            b = out[pos]
+            cells = list(b.get("cells") or [])
+            if not cells:
+                continue
+            changed = False
+            c0_text = str(cells[0].get("text") or "")
+            if (
+                int(pnum or 0) in brace_pages
+                and "\\frac" not in c0_text
+                and "<formula" not in c0_text.lower()
+                and bool(re.search(r"[{}][ \t]*(?:\n|$)", c0_text))
+            ):
+                ct_c, cp_c, _ = parse_tagged_text(_strip_stub_grouping_braces(c0_text))
+                cells[0] = {**cells[0], "text": ct_c, "plain_text": cp_c}
+                changed = True
+            curr_w = sum(max(1, int(c.get("colspan") or 1)) for c in cells)
+            if (
+                modal_w >= 4
+                and b.get("table_role") == "header"
+                and curr_w == modal_w - 1
+                and str(cells[0].get("plain_text") or "").strip()
+            ):
+                has_colspan = any(int(c.get("colspan") or 1) >= 2 for c in cells)
+                follows_empty_stub = (
+                    pos > idx
+                    and out[pos - 1].get("table_role") == "header"
+                    and not str((out[pos - 1].get("cells") or [{}])[0].get("plain_text") or "").strip()
+                )
+                if has_colspan or (padded_header_in_run and follows_empty_stub):
+                    cells = [{"text": "", "plain_text": "", "colspan": 1, "rowspan": 1}, *cells]
+                    changed = True
+                    padded_header_in_run = True
+            elif modal_w >= 3 and b.get("table_role") == "subheader" and len(cells) == 1 and curr_w == 1:
+                cells = [
+                    cells[0],
+                    *({"text": "", "plain_text": "", "colspan": 1, "rowspan": 1} for _ in range(modal_w - 1)),
+                ]
+                changed = True
+            if changed:
+                joined_c = " | ".join(c["text"] for c in cells)
+                ct_jc, cp_jc, csp_jc = parse_tagged_text(joined_c)
+                out[pos] = {
+                    **b,
+                    "tagged_text": ct_jc,
+                    "plain_text": cp_jc,
+                    "style_spans": [sp.to_dict() for sp in csp_jc],
+                    "cells": cells,
+                }
+        idx = end
+    return out
 
 
 _SIDE_BY_SIDE_FN_SPLIT_RE = re.compile(r"(?:\n|\s{2,})(?=<sup>\s*\(?(\d+)\)?\s*</sup>\s+[A-Z“\"'(\[])")
@@ -797,7 +982,9 @@ def normalize_wire_page(
         printed_folio_str = None
 
     raw_blocks = wire_data.get("blocks") or []
-    yx_swapped = _detect_yx_swapped_wire_bboxes(raw_blocks)
+    page_orientation = str(wire_data.get("page_orientation") or "upright")
+    yx_swapped = _detect_yx_swapped_wire_bboxes(raw_blocks, page_orientation=page_orientation)
+    y0_x0_x1_y1_table = False if yx_swapped else _detect_y0_x0_x1_y1_table_bboxes(raw_blocks)
     normalized_blocks: list[dict[str, Any]] = []
 
     for idx, raw in enumerate(raw_blocks, start=1):
@@ -827,6 +1014,8 @@ def normalize_wire_page(
             raw_box_2d = raw_bbox
             raw_bbox = None
         bbox = _normalize_bbox(raw_bbox, raw_box_2d)
+        if y0_x0_x1_y1_table and btype == "table_row" and bbox != [0, 0, 1000, 1000]:
+            bbox = _fix_single_y0_x0_x1_y1_bbox(bbox)
         if btype in {"body", "imprint", "caption", "margin_note"} and is_bottom_volume_signature(plain_text, bbox):
             btype = "folio"
         cells = _normalize_cells(raw.get("cells"), canonical_tagged, btype)
@@ -917,13 +1106,21 @@ def make_fail_closed_page_record(page_number: int, source_page_sha256: str, reas
     }
 
 
-def _detect_yx_swapped_wire_bboxes(raw_blocks: list[dict[str, Any]]) -> bool:
+def _detect_yx_swapped_wire_bboxes(
+    raw_blocks: list[dict[str, Any]],
+    *,
+    page_orientation: str = "upright",
+) -> bool:
     """Detect when a model emitted native `[ymin, xmin, ymax, xmax]` coordinates inside `bbox`.
 
     Horizontal text blocks (`table_row`, `heading`, `toc_entry`, `running_header`) are wider than tall:
     in `[x0, y0, x1, y1]`, `(b[2]-b[0]) > (b[3]-b[1])*2.5`, whereas in `[ymin, xmin, ymax, xmax]`,
     `(b[3]-b[1]) > (b[2]-b[0])*2.5` and `b[0]` increases down the page.
+    On un-rotated scans of sideways broadside pages (`rotated_cw_90` / `rotated_ccw_90`), vertical
+    rows legitimately have `span_13 > span_02`, so skip the swap heuristic.
     """
+    if page_orientation in {"rotated_cw_90", "rotated_ccw_90"}:
+        return False
     yx_votes = 0
     xy_votes = 0
     horiz_types = {"table_row", "heading", "toc_entry", "running_header", "footnote"}
@@ -944,6 +1141,81 @@ def _detect_yx_swapped_wire_bboxes(raw_blocks: list[dict[str, Any]]) -> bool:
             elif span_02 > max(120, int(span_13 * 2.5)):
                 xy_votes += 1
     return yx_votes >= 2 and yx_votes > xy_votes * 2
+
+
+def _detect_y0_x0_x1_y1_table_bboxes(raw_blocks: list[dict[str, Any]]) -> bool:
+    """Detect when consecutive `table_row` blocks encode `[y0, x0, x1, y1]` (chaining `next.b[0] ~ prev.b[3]`)."""
+    t_bbs: list[list[int]] = []
+    for blk in raw_blocks:
+        if blk.get("type") != "table_row" or blk.get("box_2d") is not None:
+            continue
+        bb = blk.get("bbox")
+        if isinstance(bb, list) and len(bb) == 4 and bb != [0, 0, 1000, 1000]:
+            t_bbs.append([max(0, min(1000, int(v))) for v in bb])
+    if len(t_bbs) < 3:
+        return False
+    y0_chain_votes = 0
+    xy_chain_votes = 0
+    for prev_b, curr_b in zip(t_bbs, t_bbs[1:]):
+        if (
+            0 < prev_b[3] - prev_b[0] <= 120
+            and prev_b[2] - prev_b[1] >= 120
+            and 0 < curr_b[3] - curr_b[0] <= 120
+            and curr_b[2] - curr_b[1] >= 120
+            and curr_b[0] >= prev_b[0] + 4
+            and abs(curr_b[0] - prev_b[3]) <= 20
+        ):
+            y0_chain_votes += 1
+        if (
+            0 < prev_b[3] - prev_b[1] <= 120
+            and prev_b[2] - prev_b[0] >= 120
+            and 0 < curr_b[3] - curr_b[1] <= 120
+            and curr_b[2] - curr_b[0] >= 120
+            and curr_b[1] >= prev_b[1] + 4
+            and abs(curr_b[1] - prev_b[3]) <= 20
+        ):
+            xy_chain_votes += 1
+    return y0_chain_votes >= 3 and y0_chain_votes > xy_chain_votes * 2
+
+
+def _fix_single_y0_x0_x1_y1_bbox(bb: list[int]) -> list[int]:
+    if len(bb) == 4 and 0 < bb[3] - bb[0] <= 140 and bb[2] - bb[1] >= 120:
+        x0, y0, x1, y1 = bb[1], bb[0], bb[2], bb[3]
+        return [min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)]
+    return bb
+
+
+def upright_table_bboxes_for_page(
+    page_rows: list[dict[str, Any]],
+    page_orientation: str = "upright",
+    *,
+    totals_block_id: str | None = None,
+) -> list[list[int]]:
+    """Return `[x0, y0, x1, y1]` bboxes in upright display coordinates for `page_rows`."""
+    raw_bbs = [list(r.get("bbox") or [0, 0, 1000, 1000]) for r in page_rows]
+    if _detect_y0_x0_x1_y1_table_bboxes(page_rows):
+        raw_bbs = [_fix_single_y0_x0_x1_y1_bbox(b) for b in raw_bbs]
+
+    valid = [b for b in raw_bbs if len(b) == 4 and b != [0, 0, 1000, 1000]]
+    if not valid:
+        return raw_bbs
+
+    horiz_count = sum(1 for b in valid if (b[2] - b[0]) > (b[3] - b[1]) * 1.4)
+    vert_count = sum(1 for b in valid if (b[3] - b[1]) > (b[2] - b[0]) * 1.4)
+
+    if vert_count > horiz_count:
+        # Unrotated portrait coordinates of a sideways broadside table
+        orient = page_orientation if page_orientation in {"rotated_ccw_90", "rotated_cw_90"} else ""
+        if not orient and totals_block_id:
+            tot_bb = next((b for r, b in zip(page_rows, raw_bbs) if str(r.get("block_id")) == totals_block_id), None)
+            other_xs = [b[0] for r, b in zip(page_rows, raw_bbs) if str(r.get("block_id")) != totals_block_id]
+            if tot_bb and other_xs:
+                orient = "rotated_ccw_90" if tot_bb[0] >= (sum(other_xs) / len(other_xs)) else "rotated_cw_90"
+        if orient == "rotated_cw_90":
+            return [[b[1], max(0, 1000 - b[2]), b[3], min(1000, 1000 - b[0])] for b in raw_bbs]
+        return [[max(0, 1000 - b[3]), b[0], min(1000, 1000 - b[1]), b[2]] for b in raw_bbs]
+
+    return raw_bbs
 
 
 def _normalize_bbox(raw_bbox: Any, raw_box_2d: Any = None) -> list[int]:

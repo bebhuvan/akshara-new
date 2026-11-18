@@ -1,0 +1,24 @@
+[book]
+book_id = "indian-finance-moxon-1881"
+title = "Indian Finance"
+subtitle = "Read Before the Manchester Statistical Society, March 9th, 1881"
+authors = ["Thomas Bouchier Moxon"]
+publication_year = 1881
+imprint = "Manchester: John Heywood"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "indianfinance00moxorich"
+source_pdf = "sources/indian-finance-moxon-1881.originals.pdf"
+source_pdf_sha256 = "67886f0d682e169c494552c58e644c3331a4fb4f494644afd3a9aae682e3e690"
+
+[taxonomy]
+period_covered = "1858-1881"
+regions = ["All-India", "Manchester", "London"]
+subjects = ["public_finance", "silver_exchange", "public_works_debt", "taxation_incidence"]
+
+[extraction]
+reader_profile = "tables"

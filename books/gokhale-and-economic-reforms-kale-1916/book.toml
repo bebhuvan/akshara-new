@@ -1,0 +1,23 @@
+[book]
+book_id = "gokhale-and-economic-reforms-kale-1916"
+title = "Gokhale and Economic Reforms"
+subtitle = "A Brief Account of the Patient and Persistent Constitutional Agitation Carried On by the Late Hon. Mr. G. K. Gokhale, C.I.E., for Thirty Years"
+authors = ["Vaman Govind Kale"]
+publication_year = 1916
+imprint = "Poona: Aryabhushan Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "gokhaleeconomicr00kaleuoft"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1885-1915"
+regions = ["All-India", "Bombay", "Poona"]
+subjects = ["gopal_krishna_gokhale", "budget_speeches", "salt_tax", "currency_surpluses", "welby_commission"]
+
+[extraction]
+reader_profile = "english_prose"

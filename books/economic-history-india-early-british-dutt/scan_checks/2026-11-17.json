@@ -1,0 +1,130 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "economic-history-india-early-british-dutt",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-17T10:10:00Z",
+  "method": "direct_png_and_crop_inspection",
+  "checks": [
+    {
+      "page_number": 141,
+      "block_id": "p0141-b0018",
+      "token": "897,642",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0141.png/p141_table.png: printed 127,960 (1770-71) and printed Total 897,642 match scan faithfully despite -3,994 arithmetic discrepancy against printed rows summing to 901,636."
+    },
+    {
+      "page_number": 164,
+      "block_id": "p0164-b0007",
+      "token": "33¾",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0164.png: subtraction schedule (100 gross; 45 present minus 11¼ = 33¾ proposed permanent assessment)."
+    },
+    {
+      "page_number": 251,
+      "block_id": "p0251-b0013",
+      "token": "£2 3s 5½d",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0251.png: exact pre-decimal Sterling £/s/d column sum."
+    },
+    {
+      "page_number": 251,
+      "block_id": "p0251-b0022",
+      "token": "£3 10s 8¾d",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0251.png: exact pre-decimal Sterling £/s/d column sum."
+    },
+    {
+      "page_number": 291,
+      "block_id": "p0291-b0016",
+      "token": "25,134,672",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0291.png/p291_table.png: split two-column 19-year table summing both halves to 25,134,672 (1803-4 row literally prints blank quad '1,187, 07' for 1,187,107)."
+    },
+    {
+      "page_number": 389,
+      "block_id": "p0389-b0015",
+      "token": "£12 2s 0d",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0389.png: rows match scan faithfully; Dutt's own Footnote 2 documents the original 1822 Report addition error."
+    },
+    {
+      "page_number": 428,
+      "block_id": "p0428-b0009",
+      "token": "4,197,137 / 8,026,193 / 6,567,808",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0428.png: full-page row matches scan and exact 1794-95 column sums; blind strip cropped wrong region on rotated leaf."
+    },
+    {
+      "page_number": 428,
+      "block_id": "p0428-b0014",
+      "token": "4,123,982 / 7,866,094 / 6,888,997",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0428.png: full-page row matches scan and exact 1795-96 column sums; blind strip cropped wrong region on rotated leaf."
+    },
+    {
+      "page_number": 428,
+      "block_id": "p0428-b0019",
+      "token": "4,058,814 / 8,016,171 / 7,508,038",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0428.png: full-page row matches scan and exact 1796-97 column sums; blind strip cropped wrong region on rotated leaf."
+    },
+    {
+      "page_number": 428,
+      "block_id": "p0428-b0024",
+      "token": "3,869,298 / 8,059,880. / 8,015,327",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0428.png: full-page row matches scan and exact 1797-98 column sums; blind strip cropped wrong region on rotated leaf."
+    },
+    {
+      "page_number": 428,
+      "block_id": "p0428-b0034",
+      "token": "4,128,133 / 9,736,672 / 9,955,390",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0428.png: full-page row matches scan and exact 1799-1800 column sums; blind strip cropped wrong region on rotated leaf."
+    },
+    {
+      "page_number": 428,
+      "block_id": "p0428-b0039",
+      "token": "4,221,695 / 10,485,059 / 11,468,185",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0428.png: full-page row matches scan and exact 1800-1 column sums; blind strip cropped wrong region on rotated leaf."
+    },
+    {
+      "page_number": 429,
+      "block_id": "p0429-b0009",
+      "token": "4,296,884 / 13,464,537 / 12,326,880",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0429.png: full-page row matches scan and exact 1802-3 column sums; blind strip cropped wrong region on rotated leaf."
+    },
+    {
+      "page_number": 429,
+      "block_id": "p0429-b0014",
+      "token": "4,480,128 / 13,271,385 / 14,395,405",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0429.png: full-page row matches scan and exact 1803-4 column sums; blind strip cropped wrong region on rotated leaf."
+    },
+    {
+      "page_number": 429,
+      "block_id": "p0429-b0019",
+      "token": "4,604,025 / 14,949,395 / 16,115,183",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0429.png: full-page row matches scan and exact 1804-5 column sums; blind strip cropped wrong region on rotated leaf."
+    },
+    {
+      "page_number": 429,
+      "block_id": "p0429-b0024",
+      "token": "4,880,433 / 15,403,409 / 17,421,418",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0429.png: full-page row matches scan and exact 1805-6 column sums; blind strip cropped wrong region on rotated leaf."
+    },
+    {
+      "page_number": 433,
+      "block_id": "p0433-b0027",
+      "token": "12,671,743 / 20,858,820 / 17,553,525",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0433.png: exact 1837-38 subtotal (rows 23-26 sum exactly); multi-page continuation table validator over-aggregated preceding years (also note p.432 1826-27 literally prints 14,812,833 and Total 22,383,497)."
+    }
+  ]
+}

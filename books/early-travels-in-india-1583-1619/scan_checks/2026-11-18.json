@@ -1,0 +1,74 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "early-travels-in-india-1583-1619",
+  "check_id": "scan-check-2026-11-18",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-18T02:30:00Z",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 22,
+      "block_id": "p0022-b0016",
+      "token": "Allahabad, 1911.",
+      "verdict": "printed_as_read",
+      "note": "Verified on et_crops_1.jpg (p. 22): 'Allahabad, 1911.' printed without macrons."
+    },
+    {
+      "page_number": 71,
+      "block_id": "p0071-b0007",
+      "token": "2 'Zamorin'...",
+      "verdict": "printed_as_read",
+      "note": "Verified on et_full_71.jpg (p. 71): 1921 printer printed 'Samorin,1' in second paragraph for footnote 2 ('2 ‘Zamorin’ was the title...')."
+    },
+    {
+      "page_number": 120,
+      "block_id": "p0120-b0004",
+      "token": "Hogio Jahan,",
+      "verdict": "printed_as_read",
+      "note": "Verified on et_crops_1.jpg (p. 120): 'Hogio Jahan,' printed without macron in Hawkins's narrative."
+    },
+    {
+      "page_number": 129,
+      "block_id": "p0129-b0003",
+      "token": "Hogio Jahan,",
+      "verdict": "printed_as_read",
+      "note": "Verified on et_crops_1.jpg (p. 129): 'Hogio Jahan,' printed without macron in Hawkins's narrative."
+    },
+    {
+      "page_number": 131,
+      "block_id": "p0131-b0003",
+      "token": "Hakim Hamaun,",
+      "verdict": "printed_as_read",
+      "note": "Verified on et_crops_1.jpg (p. 131): 'Hakim Hamaun,' printed without macron in Hawkins's narrative."
+    },
+    {
+      "page_number": 161,
+      "block_id": "p0161-b0008",
+      "token": "2 See Finch's letter...",
+      "verdict": "printed_as_read",
+      "note": "Verified on et_full_161.jpg (p. 161): footnote 2 is printed at foot of p. 161 while inline callout 2 was omitted by the 1921 printer."
+    },
+    {
+      "page_number": 215,
+      "block_id": "p0215-b0003",
+      "token": "Cascat [Kashgar]",
+      "verdict": "printed_as_read",
+      "note": "Verified on et_crops_2.jpg (p. 215): 'Cascat [Kashgar]' printed without macron."
+    },
+    {
+      "page_number": 358,
+      "block_id": "p0358-b0004",
+      "token": "Ibrahim Calim-Alla",
+      "verdict": "printed_as_read",
+      "note": "Verified on et_crops_2.jpg (p. 358): 'Ibrahim Calim-Alla' printed without macrons in Terry's narrative."
+    },
+    {
+      "page_number": 381,
+      "block_id": "p0381-b0050",
+      "token": "Jalāl-uddīn Firoz, 172 n.",
+      "verdict": "printed_as_read",
+      "note": "Verified on et_crops_2.jpg (p. 381): 'Jalāl-uddīn Firoz, 172 n.' printed without macron on Firoz in index."
+    }
+  ]
+}

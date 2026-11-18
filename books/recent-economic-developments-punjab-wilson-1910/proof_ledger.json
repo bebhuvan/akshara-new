@@ -1,0 +1,80 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "recent-economic-developments-punjab-wilson-1910",
+  "pages": {
+    "8": {
+      "page_number": 8,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "17dc4668e8f23f8f231d35b552c4632b859291326a3238ed61688ea674c70b4d",
+      "page_text_sha256": "f207cca104c5f171103158027d1ec75bbb1522bda6315ebd1ee87c6df84f832e",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T17:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "22efa33349ffbfbd228086eebdc025f5c08131cab10f0e58a3c85ef1f14d094c",
+        "reread_block_ids": [
+          "p0008-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0008-b0011"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "54": {
+      "page_number": 54,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "053a56274d3701bc5c461dfb1b7e4678746d62a7034e8535b621cd47936b53f2",
+      "page_text_sha256": "fd0edc4c071229692a14fa637d830630b1bf1fca3c7f96c57c2defdc3c3aab25",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T17:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "22efa33349ffbfbd228086eebdc025f5c08131cab10f0e58a3c85ef1f14d094c",
+        "reread_block_ids": [
+          "p0054-b0042",
+          "p0054-b0043"
+        ],
+        "confirmed_block_ids": [
+          "p0054-b0042",
+          "p0054-b0043"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "56": {
+      "page_number": 56,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "37c820f93ea8a999512234753f30003f71f603c9e702016ecceece46bfbde3c7",
+      "page_text_sha256": "98ac4744bc1c437661d4ad821559a4082d0968f1770ccb9564507028b1e24a2b",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T17:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "22efa33349ffbfbd228086eebdc025f5c08131cab10f0e58a3c85ef1f14d094c",
+        "reread_block_ids": [
+          "p0056-b0012"
+        ],
+        "confirmed_block_ids": [
+          "p0056-b0012"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

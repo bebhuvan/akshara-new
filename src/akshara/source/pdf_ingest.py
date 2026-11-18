@@ -123,21 +123,24 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
 
 
 def _top_layer_uses_jbig2(page: Any, xref: int) -> bool:
-    """True when the visible (last-drawn) full-page image, or the soft mask that shapes its glyphs, is JBIG2.
+    """True when the visible (last-drawn) full-page image, or the soft/explicit mask that shapes its glyphs, is JBIG2.
 
-    Internet Archive MRC PDFs keep letter shapes in a 1-bit JBIG2 `/SMask` on an 8-bit JPEG 2000 foreground,
+    Internet Archive MRC PDFs keep letter shapes in a 1-bit JBIG2 `/SMask` or `/Mask` on an 8-bit JPEG 2000 foreground,
     and lossy JBIG2 swaps look-alike digits (Dutt p. 314 prints 15,043, the mask draws 15,048; DECISIONS D23).
     Our `.originals.pdf` files draw the raw camera JP2 over those layers, so only the top layer is checked.
     """
     if xref <= 0:
         return False
     doc = page.parent
-    if doc.xref_get_key(xref, "Filter")[1] == "/JBIG2Decode":
+    if "/JBIG2Decode" in str(doc.xref_get_key(xref, "Filter")[1] or ""):
         return True
-    kind, smask = doc.xref_get_key(xref, "SMask")
-    if kind != "xref":
-        return False
-    return doc.xref_get_key(int(smask.split()[0]), "Filter")[1] == "/JBIG2Decode"
+    for key in ("SMask", "Mask"):
+        kind, ref_val = doc.xref_get_key(xref, key)
+        if kind == "xref":
+            mask_xref = int(ref_val.split()[0])
+            if "/JBIG2Decode" in str(doc.xref_get_key(mask_xref, "Filter")[1] or ""):
+                return True
+    return False
 
 
 def compute_optimal_render_zoom(
@@ -338,21 +341,59 @@ def crop_normalized_bbox(
         with fitz.open(src_path) as doc:
             page = doc[page_number - 1]
             rect = page.rect
-            clip = fitz.Rect(
-                rect.x0 + rect.width * (x0 / 1000.0),
-                rect.y0 + rect.height * (y0 / 1000.0),
-                rect.x0 + rect.width * (x1 / 1000.0),
-                rect.y0 + rect.height * (y1 / 1000.0),
+            landscape_bbox_on_portrait = (
+                transpose_orientation in {"rotated_cw_90", "rotated_ccw_90"}
+                and rect.width < rect.height
+                and (x1 - x0) > (y1 - y0) * 2.0
             )
-            zoom = dpi / 72.0
-            if max_dim is not None and max_dim > 0:
-                max_pts = max(1.0, clip.width, clip.height)
-                if max_pts * zoom > max_dim:
+            if landscape_bbox_on_portrait:
+                zoom = dpi / 72.0
+                max_pts = max(1.0, rect.width, rect.height)
+                if max_dim is not None and max_dim > 0 and max_pts * zoom > max_dim:
                     zoom = max_dim / max_pts
-            pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=clip, alpha=False)
-            img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+                elif max_pts * zoom > 6500:
+                    zoom = 6500.0 / max_pts
+                pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+                full_img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+                transpose_op = (
+                    Image.Transpose.ROTATE_90
+                    if transpose_orientation == "rotated_cw_90"
+                    else Image.Transpose.ROTATE_270
+                )
+                upright_img = full_img.transpose(transpose_op)
+                uw, uh = upright_img.size
+                img = upright_img.crop(
+                    (int(uw * x0 / 1000.0), int(uh * y0 / 1000.0), int(uw * x1 / 1000.0), int(uh * y1 / 1000.0))
+                )
+                transpose_orientation = None
+            else:
+                clip = fitz.Rect(
+                    rect.x0 + rect.width * (x0 / 1000.0),
+                    rect.y0 + rect.height * (y0 / 1000.0),
+                    rect.x0 + rect.width * (x1 / 1000.0),
+                    rect.y0 + rect.height * (y1 / 1000.0),
+                )
+                zoom = dpi / 72.0
+                if max_dim is not None and max_dim > 0:
+                    max_pts = max(1.0, clip.width, clip.height)
+                    if max_pts * zoom > max_dim:
+                        zoom = max_dim / max_pts
+                pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=clip, alpha=False)
+                img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
     else:
         with Image.open(src_path) as raw:
+            if (
+                transpose_orientation in {"rotated_cw_90", "rotated_ccw_90"}
+                and raw.width < raw.height
+                and (x1 - x0) > (y1 - y0) * 2.0
+            ):
+                transpose_op = (
+                    Image.Transpose.ROTATE_90
+                    if transpose_orientation == "rotated_cw_90"
+                    else Image.Transpose.ROTATE_270
+                )
+                raw = raw.transpose(transpose_op)
+                transpose_orientation = None
             w, h = raw.size
             img = raw.convert("RGB").crop(
                 (int(w * x0 / 1000.0), int(h * y0 / 1000.0), int(w * x1 / 1000.0), int(h * y1 / 1000.0))
@@ -467,7 +508,10 @@ def _detect_sideways_hint(image: Image.Image, witness_text: str, *, global_ink: 
     if image.width >= image.height:
         return False
     clean_chars = len("".join(ch for ch in witness_text if not ch.isspace()))
-    if clean_chars > 180:
+    wit_lines = [ln.strip() for ln in witness_text.splitlines() if ln.strip()]
+    alpha4_words = sum(1 for w in witness_text.split() if sum(1 for ch in w if ch.isalpha()) >= 4)
+    vertical_soup = len(wit_lines) >= 15 and (clean_chars / max(1, len(wit_lines))) < 12.0 and alpha4_words <= 45
+    if clean_chars > 180 and not vertical_soup:
         return False
     if global_ink is None:
         global_ink, _ = measure_ink_density(image)

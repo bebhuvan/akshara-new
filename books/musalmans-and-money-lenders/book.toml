@@ -8,12 +8,12 @@ imprint = "Edinburgh & London: William Blackwood and Sons"
 collection = "indian-economic-history"
 language = "en"
 declared_scripts = ["Latin"]
-active_run_id = "legacy-full-g37-pro-qwen-v1"
+active_run_id = "g38-batch-v1"
 
 [source]
-archive_id = "musalmansmoneyle00thorrich"
-source_pdf = "sources/thorburn_musalmans_1886.originals.pdf"
-source_pdf_sha256 = ""
+archive_id = "cu31924013743848"
+source_pdf = "sources/musalmans-and-money-lenders.originals.pdf"
+source_pdf_sha256 = "791a2265304f982d994bd806308ede576db21c115b3b0273e61abb5a387ea7c0"
 
 [taxonomy]
 period_covered = "1849-1886"
@@ -21,6 +21,4 @@ regions = ["Punjab", "Frontier Districts"]
 subjects = ["rural_indebtedness", "agrarian_credit", "land_alienation", "civil_courts"]
 
 [extraction]
-# Reader profile (DECISIONS.md D15): 0.08% marked words; tables on 6% of pages. Rule of thumb: >=0.5% marked words or non-Latin script ->
-# transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Hydrogen, no note; D28); else english_prose.
 reader_profile = "english_prose"

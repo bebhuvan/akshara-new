@@ -1,0 +1,53 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "indian-finance-moxon-1881",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-17T17:00:00Z",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 13,
+      "block_id": "p0013-b0037",
+      "token": "45,369,356",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0013.png: Total Expenditure (£42,619,705) + Provincial and Local Balances net surplus (£715,405) + Surplus Revenue (£2,034,246) = £45,369,356 exact."
+    },
+    {
+      "page_number": 17,
+      "block_id": "p0017-b0045",
+      "token": "£42,365,027",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0017.png: Net Expenditure (£39,615,376) + Provincial Surplus Balances (£715,405) + Surplus Revenue (£2,034,246) = £42,365,027 exact."
+    },
+    {
+      "page_number": 22,
+      "block_id": "p0022-b0006",
+      "token": "résumé",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0022.png: printed in italics with both acute accents ('résumé')."
+    },
+    {
+      "page_number": 23,
+      "block_id": "p0023-b0004",
+      "token": "ratâ,",
+      "verdict": "printed_as_read",
+      "note": "Verified on 600-DPI crop moxon_p23_rata.png: printed in italics with circumflex ('pro ratâ,')."
+    },
+    {
+      "page_number": 25,
+      "block_id": "p0025-b0005",
+      "token": "ægis",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0025.png: printed with ae ligature ('ægis')."
+    },
+    {
+      "page_number": 45,
+      "block_id": "p0045-b0030",
+      "token": "£15,464,758 | £2,884,659",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0045.png: every cell matches 1881 print (£15,209,484 - £371,967 is printed £14,838,517 [£1,000 compositor discrepancy], then + £572,000 + £54,241 = £15,464,758; £2,855,700 - £80,000 = £2,775,700 + £108,959 = £2,884,659); blind strip misread dotted leader '......' as '....,..' cell."
+    }
+  ]
+}

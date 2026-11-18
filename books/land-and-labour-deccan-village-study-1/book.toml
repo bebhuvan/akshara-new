@@ -1,0 +1,23 @@
+[book]
+book_id = "land-and-labour-deccan-village-study-1"
+title = "Land and Labour in a Deccan Village"
+subtitle = "University of Bombay Economic Series, No. 1 (Pimpla Soudagar)"
+authors = ["Harold H. Mann", "D. L. Sahasrabuddhe", "N. V. Kanitkar", "V. A. Tamhane"]
+publication_year = 1917
+imprint = "London and Bombay: Humphrey Milford, Oxford University Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "landlabourindecc00mannrich"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1913-1917"
+regions = ["Deccan", "Poona", "Bombay Presidency"]
+subjects = ["village_survey", "land_fragmentation", "household_budgets", "rural_credit", "soils_and_crops"]
+
+[extraction]
+reader_profile = "tables"

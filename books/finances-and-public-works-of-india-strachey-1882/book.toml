@@ -1,0 +1,23 @@
+[book]
+book_id = "finances-and-public-works-of-india-strachey-1882"
+title = "The Finances and Public Works of India from 1869 to 1881"
+subtitle = ""
+authors = ["John Strachey", "Richard Strachey"]
+publication_year = 1882
+imprint = "London: Kegan Paul, Trench & Co."
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "financespublicwo00strauoft"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1869-1881"
+regions = ["All-India"]
+subjects = ["imperial_finance", "provincial_decentralization", "railways_and_irrigation", "salt_and_customs_duties", "famine_insurance", "exchange_loss"]
+
+[extraction]
+reader_profile = "tables"

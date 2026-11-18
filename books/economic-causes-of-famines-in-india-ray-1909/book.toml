@@ -1,0 +1,24 @@
+[book]
+book_id = "economic-causes-of-famines-in-india-ray-1909"
+title = "An Essay on the Economic Causes of Famines in India"
+subtitle = "And Suggestions to Prevent Their Frequent Recurrence (Griffith Memorial Prize Essay for 1905)"
+authors = ["Satis Chandra Ray"]
+publication_year = 1909
+imprint = "Calcutta: Calcutta University"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "essayoneconomicc00raysuoft"
+source_pdf = "sources/economic-causes-of-famines-in-india-ray-1909.originals.pdf"
+source_pdf_sha256 = "60da6e28cd14f66062cb58f4f4c75e515cbc6641b72e644eaea3def4be77ae73"
+
+[taxonomy]
+period_covered = "1860-1908"
+regions = ["All-India", "Bengal"]
+subjects = ["famine_economics", "grain_exports", "rural_credit", "land_revenue"]
+
+[extraction]
+reader_profile = "english_prose"

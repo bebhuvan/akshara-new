@@ -1,0 +1,52 @@
+{
+  "version": "correction-v2",
+  "book_id": "indian-finance-moxon-1881",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "visual-audit",
+  "corrections": [
+    {
+      "correction_id": "mx-p0045-b0031-span",
+      "page_number": 45,
+      "block_id_hint": "p0045-b0031",
+      "anchor_text": "Bills on and from India | £15,464,758.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Bills on and from India",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "£15,464,758.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span summary mini-table label across cols 1-2 below p0045-b0030 total rule to match 3-column table geometry.",
+      "created_at": "2026-11-17T17:00:00Z"
+    },
+    {
+      "correction_id": "mx-p0045-b0032-span",
+      "page_number": 45,
+      "block_id_hint": "p0045-b0032",
+      "anchor_text": "Net Loss by Exchange | 2,884,659.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Net Loss by Exchange",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "2,884,659.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Span summary mini-table label across cols 1-2 below p0045-b0030 total rule to match 3-column table geometry.",
+      "created_at": "2026-11-17T17:00:00Z"
+    }
+  ]
+}

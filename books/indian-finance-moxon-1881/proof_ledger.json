@@ -1,0 +1,150 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "indian-finance-moxon-1881",
+  "pages": {
+    "13": {
+      "page_number": 13,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "087de98ec12972f2c86c46434edc3c2d3f4eb3ca780bb56536c9ec34e4c41aeb",
+      "page_text_sha256": "5354e4b9d6a4113f5e2d92e193548eb5150365b313966165dab9544179dc0fbf",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T17:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "6690dc9714b207cf07de6801aa2ea96a39f85eb98d7e90719e334871b45c28e2",
+        "reread_block_ids": [
+          "p0013-b0037"
+        ],
+        "confirmed_block_ids": [
+          "p0013-b0037"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "17": {
+      "page_number": 17,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "7e8c84db43caaebdd335dd79323b01a159cdb0198e93f2556852475a8f540697",
+      "page_text_sha256": "5a850b57b54ac87ba54c10e8b7a6888260064bc9f1a0580b3afb986069935461",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T17:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "6690dc9714b207cf07de6801aa2ea96a39f85eb98d7e90719e334871b45c28e2",
+        "reread_block_ids": [
+          "p0017-b0045"
+        ],
+        "confirmed_block_ids": [
+          "p0017-b0045"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "22": {
+      "page_number": 22,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "62e0f6a6872a113de794daffa092825020aa8f251b2960aefea703d22602f67e",
+      "page_text_sha256": "5beb0540e8c10bba2f8f1d5c4f225e778c5f96fe9ccb307c715ae7b9203a0896",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T17:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "6690dc9714b207cf07de6801aa2ea96a39f85eb98d7e90719e334871b45c28e2",
+        "reread_block_ids": [
+          "p0022-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0022-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "23": {
+      "page_number": 23,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "16f74e6204c02972461246c339a06b6d2bfb1e2b95ce72d13373d8b6740d8ed8",
+      "page_text_sha256": "451909e88bcc523b6d51be42e3ec49783e0572d9be85c18dbfedc7ba08c2c56c",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T17:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "6690dc9714b207cf07de6801aa2ea96a39f85eb98d7e90719e334871b45c28e2",
+        "reread_block_ids": [
+          "p0023-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0023-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "25": {
+      "page_number": 25,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "84172cc6a275b66fe605c474ed59c9fb0f347e6025c192a8f666b113b488acd4",
+      "page_text_sha256": "141ffe7ef3969bfde56d50d072b487ed2bb8b3120bbdf105142ed2c97a648dfa",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T17:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "6690dc9714b207cf07de6801aa2ea96a39f85eb98d7e90719e334871b45c28e2",
+        "reread_block_ids": [
+          "p0025-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0025-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "45": {
+      "page_number": 45,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "82d2b7b8a9459108f320bc94ab2f3b9931271fbb387e72d4090f21ca94de01e8",
+      "page_text_sha256": "18212f3ab84c9c151a4f159bf7f49e4a6f4c7baf022aa4cdc953f76ec76ebac5",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T17:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "6690dc9714b207cf07de6801aa2ea96a39f85eb98d7e90719e334871b45c28e2",
+        "reread_block_ids": [
+          "p0045-b0030"
+        ],
+        "confirmed_block_ids": [
+          "p0045-b0030"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

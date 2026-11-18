@@ -1,0 +1,23 @@
+[book]
+book_id = "zumeendaree-accounts-carmichael-smyth-1839"
+title = "Original Bengalee- and English-Zumeendaree Accounts"
+subtitle = "Accompanied by a Translation and Explanatory Remarks"
+authors = ["David Carmichael-Smyth"]
+publication_year = 1839
+imprint = "Calcutta / London"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin", "Bengali"]
+
+[source]
+archive_id = "zumeendareeaccou00carmuoft"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1793-1839"
+regions = ["Bengal"]
+subjects = ["zamindari_accounting", "village_ledgers", "land_revenue", "bengali_manuscripts"]
+
+[extraction]
+reader_profile = "indic_script"

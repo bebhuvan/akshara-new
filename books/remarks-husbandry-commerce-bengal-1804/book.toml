@@ -1,0 +1,23 @@
+[book]
+book_id = "remarks-husbandry-commerce-bengal-1804"
+title = "Remarks on the Husbandry and Internal Commerce of Bengal"
+subtitle = ""
+authors = ["Henry Thomas Colebrooke"]
+publication_year = 1804
+imprint = "Calcutta (Reprinted London: Blacks and Parry, 1806)"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "remarksonhusband00cole"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1790-1804"
+regions = ["Bengal", "Bihar"]
+subjects = ["agrarian_economics", "crop_yields", "internal_commerce", "tenant_cultivators", "indigo_and_sugar", "cotton_piece_goods"]
+
+[extraction]
+reader_profile = "english_prose"

@@ -1,0 +1,23 @@
+[book]
+book_id = "english-factories-india-1630-1633-vol-04"
+title = "The English Factories in India, 1630\u20131633"
+subtitle = "A Calendar of Documents in the India Office, Etc."
+authors = ["William Foster"]
+publication_year = 1910
+imprint = "Oxford: Clarendon Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "englishfactories04fost"
+source_pdf = "sources/english-factories-india-1630-1633-vol-04.originals.pdf"
+source_pdf_sha256 = "897821154895c31d9ba3dbb47f34ab7b61145b4d1a337449f96c227e8a4ac530"
+
+[taxonomy]
+period_covered = "1630-1633"
+regions = ["Gujarat", "Surat", "Broach", "Coromandel", "Bengal", "Balasore"]
+subjects = ["gujarat_famine_1630", "weaver_mortality", "grain_prices", "bengal_trade_opening", "factory_records"]
+
+[extraction]
+reader_profile = "english_prose"

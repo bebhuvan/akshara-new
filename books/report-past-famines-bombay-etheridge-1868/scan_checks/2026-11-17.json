@@ -1,0 +1,333 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "report-past-famines-bombay-etheridge-1868",
+  "check_id": "scan-check-2026-11-17",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-17T22:00:00Z",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 15,
+      "block_id": "p0015-b0002",
+      "token": "<unclear>w</unclear> a<unclear>nti</unclear>pate",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_zoom2.png: 'w' and 'nti' faded/blotted on original 1868 leaf; printed 'antipate' typo."
+    },
+    {
+      "page_number": 98,
+      "block_id": "p0098-b0002",
+      "token": "<unclear>",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: genuine torn/cropped outer margin on p. 86 leaf."
+    },
+    {
+      "page_number": 98,
+      "block_id": "p0098-b0003",
+      "token": "<unclear>",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: genuine torn/cropped outer margin on p. 86 leaf."
+    },
+    {
+      "page_number": 98,
+      "block_id": "p0098-b0004",
+      "token": "<unclear>",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: genuine torn/cropped outer margin on p. 86 leaf."
+    },
+    {
+      "page_number": 98,
+      "block_id": "p0098-b0006",
+      "token": "<unclear>",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: genuine torn/cropped outer margin on p. 86 leaf."
+    },
+    {
+      "page_number": 98,
+      "block_id": "p0098-b0007",
+      "token": "<unclear>",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: genuine torn/cropped outer margin on p. 86 leaf."
+    },
+    {
+      "page_number": 98,
+      "block_id": "p0098-b0008",
+      "token": "<unclear>",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: genuine torn/cropped outer margin on p. 86 leaf."
+    },
+    {
+      "page_number": 98,
+      "block_id": "p0098-b0009",
+      "token": "<unclear>",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: genuine torn/cropped outer margin on p. 86 leaf."
+    },
+    {
+      "page_number": 98,
+      "block_id": "p0098-b0010",
+      "token": "<unclear>",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: genuine torn/cropped outer margin on p. 86 leaf."
+    },
+    {
+      "page_number": 98,
+      "block_id": "p0098-b0011",
+      "token": "<unclear>",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: genuine torn/cropped outer margin on p. 86 leaf."
+    },
+    {
+      "page_number": 101,
+      "block_id": "p0101-b0002",
+      "token": "<unclear>for</unclear>mer <unclear>186</unclear>6-67",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: physical ink blot covers prefix on p. 89."
+    },
+    {
+      "page_number": 263,
+      "block_id": "p0263-b0006",
+      "token": "<unclear>",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text2.png: genuine torn/blotted left margin on p. 253."
+    },
+    {
+      "page_number": 33,
+      "block_id": "p0033-b0005",
+      "token": "સંવત ૧૮૬૯",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: genuine printed Gujarati couplet."
+    },
+    {
+      "page_number": 35,
+      "block_id": "p0035-b0005",
+      "token": "પાત્રીસો પડતે",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text1.png: genuine printed Gujarati couplets."
+    },
+    {
+      "page_number": 142,
+      "block_id": "p0142-b0004",
+      "token": "Depot",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text2.png: page prints both capitalized 'Depot' and lowercase 'depôt'."
+    },
+    {
+      "page_number": 202,
+      "block_id": "p0202-b0012",
+      "token": "Nèral",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text2.png: genuine grave accent printed in 'Talooka Nèral'."
+    },
+    {
+      "page_number": 202,
+      "block_id": "p0202-b0014",
+      "token": "Bèllapoor",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_text2.png: genuine grave accent printed in 'Prant Bèllapoor'."
+    },
+    {
+      "page_number": 32,
+      "block_id": "p0032-b0007",
+      "token": "* *",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_fn.png: two marginal asterisk notes on p. 22."
+    },
+    {
+      "page_number": 40,
+      "block_id": "p0040-b0023",
+      "token": "* * * / †",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_fn.png: table callouts continue across pp. 30-33 statement."
+    },
+    {
+      "page_number": 41,
+      "block_id": "p0041-b0001",
+      "token": "1830* 1839* 1847*",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_fn.png: asterisks refer to footnote on first page (p. 30)."
+    },
+    {
+      "page_number": 42,
+      "block_id": "p0042-b0001",
+      "token": "* * * *",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_fn.png: asterisks refer to footnote on first page (p. 30)."
+    },
+    {
+      "page_number": 43,
+      "block_id": "p0043-b0004",
+      "token": "* †",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_fn.png: symbols refer to footnote on first page (p. 30)."
+    },
+    {
+      "page_number": 69,
+      "block_id": "p0069-b0016",
+      "token": "Compiled from Monier Williams' Memoir",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_fn.png: unlabelled bottom table source credit on p. 57."
+    },
+    {
+      "page_number": 111,
+      "block_id": "p0111-b0007",
+      "token": "* *",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_fn.png: marginal asterisk note inside block 3 on p. 99."
+    },
+    {
+      "page_number": 174,
+      "block_id": "p0174-b0033",
+      "token": "33 | 29",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_2.png: percentage cells in Total row match print."
+    },
+    {
+      "page_number": 176,
+      "block_id": "p0176-b0029",
+      "token": "2,77,472 | 78,834 | 28 | 1,84,586 | 52,766 | 29 | 4,161 | 1,344 | 32",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_2.png: full-page total row matches print verbatim."
+    },
+    {
+      "page_number": 178,
+      "block_id": "p0178-b0028",
+      "token": "55,001 | 29,169 | 53 | 55,824 | 35,333 | 63 | 3,26,028 | 2,57,582 | 79",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_2.png: full-page total row matches print verbatim."
+    },
+    {
+      "page_number": 179,
+      "block_id": "p0179-b0031",
+      "token": "1,34,030",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_zoom_totals.png: 1868 print literally states 1,34,030 (compositor sum discrepancy)."
+    },
+    {
+      "page_number": 181,
+      "block_id": "p0181-b0016",
+      "token": "14",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_zoom_totals.png: 14% matches print across split rule."
+    },
+    {
+      "page_number": 182,
+      "block_id": "p0182-b0021",
+      "token": "45,058",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_zoom_totals.png: 45,058 matches print and exact column sum."
+    },
+    {
+      "page_number": 183,
+      "block_id": "p0183-b0023",
+      "token": "4,54,220",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_zoom_totals.png: 1868 print literally states 4,54,220."
+    },
+    {
+      "page_number": 184,
+      "block_id": "p0184-b0015",
+      "token": "28 | 32 | 31",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_3.png: percentage cells in Total row match print."
+    },
+    {
+      "page_number": 192,
+      "block_id": "p0192-b0011",
+      "token": "3,03,935 | 1,54,395 | 1,30,098 | 60,672 | 2,90,078 | 1,22,657",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_4.png: continued multi-page table total row matches print."
+    },
+    {
+      "page_number": 196,
+      "block_id": "p0196-b0050",
+      "token": "27 | 12",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_4.png: percentage cells in Total row match print."
+    },
+    {
+      "page_number": 197,
+      "block_id": "p0197-b0045",
+      "token": "2,38,614 | 9 | 10 | 19",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_zoom_totals.png: 1868 print states 2,38,614 and percentages."
+    },
+    {
+      "page_number": 200,
+      "block_id": "p0200-b0026",
+      "token": "2,05,354 | 30,143 | 15",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_5.png: continued table total row matches print verbatim."
+    },
+    {
+      "page_number": 201,
+      "block_id": "p0201-b0051",
+      "token": "2,56,879",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_zoom_totals.png: 1868 print states 2,56,879 (compositor diff -20)."
+    },
+    {
+      "page_number": 202,
+      "block_id": "p0202-b0031",
+      "token": "32",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_5.png: percentage cell in Total row matches print."
+    },
+    {
+      "page_number": 203,
+      "block_id": "p0203-b0035",
+      "token": "28,683 | 27",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_5.png: 1868 print states 28,683 and percentage 27."
+    },
+    {
+      "page_number": 204,
+      "block_id": "p0204-b0036",
+      "token": "23,385 | 20",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_5.png: 1868 print states 23,385 and percentage 20."
+    },
+    {
+      "page_number": 205,
+      "block_id": "p0205-b0028",
+      "token": "80,743 ... 31",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_6.png: full-page total row matches print; blind strip differed only on '‥' vs '..'."
+    },
+    {
+      "page_number": 251,
+      "block_id": "p0251-b0009",
+      "token": "3,40,596 | 0 | 64",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_zoom_totals.png: 1868 print states '3,40,596  0  64' verbatim."
+    },
+    {
+      "page_number": 188,
+      "block_id": "p0188-b0011",
+      "token": "1,36,325 | 1,09,904 | 1,18,510",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_3.png: each column on p0188 sums exact on page; continued validator merged p0187."
+    },
+    {
+      "page_number": 195,
+      "block_id": "p0195-b0013",
+      "token": "2 | 5",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_tbl_4.png: Total row percentage columns (2%, 5%) match print."
+    },
+    {
+      "page_number": 198,
+      "block_id": "p0198-b0046",
+      "token": "11,91,225 | 3,32,429 | 28 | 6,78,857 | 1,68,307 | 25 | 4,82,685 | 1,34,661 | 16",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_zoom_totals.png: continued table Total row matches 1868 print verbatim (after 1,68,307 fix)."
+    },
+    {
+      "page_number": 260,
+      "block_id": "p0260-b0005",
+      "token": "Gunnies.... | 9,500",
+      "verdict": "printed_as_read",
+      "note": "sheet_eth_zoom_totals.png: net subtraction table (10,000 Deduct 500 = 9,500) matches print."
+    }
+  ]
+}

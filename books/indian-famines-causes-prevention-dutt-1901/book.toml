@@ -1,0 +1,24 @@
+[book]
+book_id = "indian-famines-causes-prevention-dutt-1901"
+title = "Indian Famines, Their Causes and Prevention"
+subtitle = ""
+authors = ["Romesh Chunder Dutt"]
+publication_year = 1901
+imprint = "London: P. S. King & Son"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-canonical-v1"
+
+[source]
+archive_id = "indianfaminesthe00duttrich"
+source_pdf = "sources/indian-famines-causes-prevention-dutt-1901.originals.pdf"
+source_pdf_sha256 = "dabf165f13058d46e885022f6142dd02d72b782c69950b0140355362f65bb48d"
+
+[taxonomy]
+period_covered = "1770-1901"
+regions = ["All-India"]
+subjects = ["famine", "land_revenue_assessments", "curzon_memorial", "pamphlet"]
+
+[extraction]
+reader_profile = "english_prose"

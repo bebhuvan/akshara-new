@@ -1,0 +1,23 @@
+[book]
+book_id = "memorials-indian-government-tucker-1853"
+title = "Memorials of Indian Government"
+subtitle = "Being a Selection from the Papers of Henry St. George Tucker, Late Director of the East India Company"
+authors = ["Henry St. George Tucker", "John William Kaye"]
+publication_year = 1853
+imprint = "London: Richard Bentley"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "memorialsofindia00tuckiala"
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1800-1851"
+regions = ["All-India", "Bengal", "London"]
+subjects = ["public_finance", "banking_in_india", "bullion_and_remittances", "land_revenue", "tariffs"]
+
+[extraction]
+reader_profile = "english_prose"

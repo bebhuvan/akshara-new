@@ -7,7 +7,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "e259b682a0a6352d6266aee5371372003ef5d351f381da59f8951d89d098920d",
-      "page_text_sha256": "",
+      "page_text_sha256": "469b0bc6af7e97979ef3dc178cd4cf6f383f32870faeef8b50a1ffcba9e0b443",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -31,7 +31,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "343138a9927a1e0b9b80bc49105dbdc5426149f70bb8261524fce3fa20093f7f",
-      "page_text_sha256": "",
+      "page_text_sha256": "f257704b53c5d45be0738e8b9eeec30f90b98a808fb046c533d52b4074b5fc0d",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -53,7 +53,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "94d03eaf10744fd5e1892f7cbde76be860dca23387a21d63d9c29be2493a06c3",
-      "page_text_sha256": "",
+      "page_text_sha256": "3f9b1ebea0be881bd828897b2f862c7c8292797ac53343a2b793b55240d6d211",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -77,7 +77,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "a927021002f9415987b7b3c5f0adc134403eee9ed5c413e5763f6ebc5bd9aaad",
-      "page_text_sha256": "",
+      "page_text_sha256": "86a080411a080a148a250089e95772f74f4411f73b8d5bac7399f10c71afbc01",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -101,7 +101,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "14c6c205cd885808af5051a6366810a06633b1973bc7977a8844eccc25d28506",
-      "page_text_sha256": "",
+      "page_text_sha256": "bd68dcb62180cc6c2ac78f4f7cd573517297b23b32d4608ceec75134d5f63783",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -125,7 +125,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "5dee666e9004610a310523d570d5a2ddacc9528ee0b3ac079ea753f3a67f228d",
-      "page_text_sha256": "",
+      "page_text_sha256": "4f32bfda0f1207adcf34bd235e6fbbc2a98477e23d3bdf22fcf0459f5ac801ab",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -149,7 +149,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "b15b6c33b952a202b2a84348d30936e9e21023e32b39bf55bd62db39f1c884f9",
-      "page_text_sha256": "",
+      "page_text_sha256": "909f2929de1660d7570c25d36af8248fd4601ce64af662646fd7569aac3e7e13",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -171,7 +171,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "7da7a1cf37c0fc1e74d34be32b2eea1525ff021bc1ae8fc9714de7719a8bc3a3",
-      "page_text_sha256": "",
+      "page_text_sha256": "008b55209590296b791e73e47c3d8a60a291ba842abf52dbe2579c2155e83d53",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -195,7 +195,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "754edb34c83d21449c3ad9b3af4beaad3eb2dae456ebbdc9c5602b19f4564295",
-      "page_text_sha256": "",
+      "page_text_sha256": "4566d50094303fa3651c1a964b9e3048ed3245d487ef18382560d177c59ee692",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -217,7 +217,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "03da2398c1317d24472b7b47fa3e90a85249a1cf616711cfbc4021344581cb6f",
-      "page_text_sha256": "",
+      "page_text_sha256": "b77e2da08da65e7fb929785bde9f1ac09cee7ffb29b69b542e130cf502bff357",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -241,7 +241,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "1e3864170c76f389cd7e9774bc8a12dde3b6d9ca4ff51163c8a39d1e872cf73c",
-      "page_text_sha256": "",
+      "page_text_sha256": "e2397ce36cda169d240f638c5d9808261e620d1d97fa2466ea796d966c93aa1e",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -263,7 +263,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "3728b6c0d1484116ea6a43ae3b763028fe35bea8c728be7aee224637bf6a0593",
-      "page_text_sha256": "",
+      "page_text_sha256": "dc7b85241b8c4dacd7fdf1a4cee50a8850eafbb838d65cf1fc00d0f620023a0c",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -287,7 +287,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "6b2af6c94b0c24ecee4785d26a7d08f2371b0ef10b61a79c292ed74befa66ec0",
-      "page_text_sha256": "",
+      "page_text_sha256": "9cfb329cb3d857d223108af2eba86944e21ad7136c728e647c1e1a4037d01928",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -311,7 +311,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "21dcc7e8551a75d43bd4732247739295201657de0ebbbf1003befd0ac1cc0321",
-      "page_text_sha256": "",
+      "page_text_sha256": "a3b9ed8c6cbf53cbe997c80f13404054f769020113dff431fc53ab33943d56a5",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -335,7 +335,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "59d6f8d93e53266b74d8cc5ee4128bf9724fcdbdc2e2d5aacb949bbfc10926f3",
-      "page_text_sha256": "",
+      "page_text_sha256": "92a7b9f045633955b3a12f21fd2beb750b9ed487c00fada5d34b4fea9b4be4c2",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -359,7 +359,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "68068aedd1344d62c7c2d4038968ad554185a71fb82449db9444f3cc5ff848a9",
-      "page_text_sha256": "",
+      "page_text_sha256": "82b018d4f01bfda35768e5319a62be3e93f69dc8503e91709aab65f168ecf0a7",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {
@@ -383,7 +383,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "3644ee493c6006c0459e814d4fb31e0ef9b0486b0a9e033e2fc686f4411e470d",
-      "page_text_sha256": "",
+      "page_text_sha256": "d40cf52153881e47430b593447ef7e40e43a74d2fce7043aca5bb9d2ac3b3618",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T16:05:05.315703+00:00",
       "evidence": {

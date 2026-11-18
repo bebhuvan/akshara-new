@@ -1,0 +1,174 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "east-india-trade-17th-century-khan",
+  "pages": {
+    "40": {
+      "page_number": 40,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "3f22ae92e5a23e15bfa607dcc1d1e15405e8c2609e6eb7cd0709f4189ee09844",
+      "page_text_sha256": "62737f1b6147081abc32a9af7ae430a9cd7130b8986817c5ccda8f5e9b3aafd6",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T22:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "30c75340ee4c66aa441bad61637137b3c7d4b7b4ebc4c69990ee4a072bf32854",
+        "reread_block_ids": [
+          "p0040-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0040-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "141": {
+      "page_number": 141,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "00f6d7df2192d1bb9804ede69c3f22aa0d257ecf48f955f1f7e19a88f8496ca8",
+      "page_text_sha256": "9e38d0ad7dfb1d568a4875d5fca842850e5ecfbd018e1856810ed8caaea48faa",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T22:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "30c75340ee4c66aa441bad61637137b3c7d4b7b4ebc4c69990ee4a072bf32854",
+        "reread_block_ids": [
+          "p0141-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0141-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "149": {
+      "page_number": 149,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "4d9c14ec0e758322767c366f0a4670eac9aef70efd5c047f72f12db1713a533e",
+      "page_text_sha256": "ad010d122b0c7292bac38e48f7f883bf72027a1b32a4b89ccb42f8a02ddeb1dd",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T22:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "30c75340ee4c66aa441bad61637137b3c7d4b7b4ebc4c69990ee4a072bf32854",
+        "reread_block_ids": [
+          "p0149-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0149-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "180": {
+      "page_number": 180,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "ce521c919c3955872974995355d3f2858a80c1ecbe02e7046ab6b019cc0ec012",
+      "page_text_sha256": "126c92fb3cc62a69e8a7c9bd1614bcb63b75eb1d3818955a28237db0e7a92f2f",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T22:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "30c75340ee4c66aa441bad61637137b3c7d4b7b4ebc4c69990ee4a072bf32854",
+        "reread_block_ids": [
+          "p0180-b0013"
+        ],
+        "confirmed_block_ids": [
+          "p0180-b0013"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "184": {
+      "page_number": 184,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "b7d775648e760bae262117549229f1c7d02ada91af72f4fa365a998e080c154e",
+      "page_text_sha256": "eb1d84910f1aea8ac5ac34b2dcf9fb910729a74c86e25af1affa03f0210b4648",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T22:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "30c75340ee4c66aa441bad61637137b3c7d4b7b4ebc4c69990ee4a072bf32854",
+        "reread_block_ids": [
+          "p0184-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0184-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "190": {
+      "page_number": 190,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "deeb7d20906e4a9851a059942d04692b0c2c39b4b67240e37c114f3a9a051525",
+      "page_text_sha256": "3c83dbafed89a9a807a492323031dd7841811a94d77574529b5bc64499b39251",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T22:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "30c75340ee4c66aa441bad61637137b3c7d4b7b4ebc4c69990ee4a072bf32854",
+        "reread_block_ids": [
+          "p0190-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0190-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "267": {
+      "page_number": 267,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "a409a75967e56f5193f7784b043e090960bcc2a8e10e45f21f487371562138bf",
+      "page_text_sha256": "fe6b063e2002e9316d9bef9f3a97f74b3701ecc8b8d2a1777c321ebe12d477c8",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-17T22:00:00Z",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-17",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "30c75340ee4c66aa441bad61637137b3c7d4b7b4ebc4c69990ee4a072bf32854",
+        "reread_block_ids": [
+          "p0267-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0267-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

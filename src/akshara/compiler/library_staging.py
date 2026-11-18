@@ -221,7 +221,7 @@ def stage_public_library_bundle(
     book_id: str,
     staging_root: str | Path,
     *,
-    allow_blocked: bool = True,
+    allow_blocked: bool = False,
     release_base_url: str | None = None,
     paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
@@ -234,16 +234,31 @@ def stage_public_library_bundle(
         raise FileNotFoundError(f"Compiled edition not found at {edition_root}")
 
     manifest_path = edition_root / "edition_manifest.json"
+    rubric_path = edition_root / "rubric_score.json"
+    rubric_doc = json.loads(rubric_path.read_text(encoding="utf-8")) if rubric_path.is_file() else {}
+    rec_gate = str(rubric_doc.get("recommended_gate") or "")
     if manifest_path.is_file():
         ed_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         if ed_manifest.get("is_preview") or ed_manifest.get("is_partial_pages"):
             raise ValueError(
                 f"Refusing to stage preview/partial edition `{book_id}` ({ed_manifest.get('run_id')}) for public release."
             )
-        if not allow_blocked and ed_manifest.get("edition_tier") == "blocked":
+        rubric_val = ed_manifest.get("rubric_score", rubric_doc.get("total_score"))
+        is_blocked_score = rubric_val is not None and float(rubric_val) < 70.0
+        if not allow_blocked and (
+            ed_manifest.get("edition_tier") in {"blocked", "blocked_draft"}
+            or rec_gate in {"blocked", "blocked_draft"}
+            or is_blocked_score
+        ):
             raise ValueError(
-                f"Refusing to stage `blocked` edition `{book_id}` for public release (pass allow_blocked=True to override)."
+                f"Refusing to stage blocked/draft edition `{book_id}` "
+                f"(tier={ed_manifest.get('edition_tier')}, gate={rec_gate or 'none'}, score={rubric_val}) "
+                "for public release (pass allow_blocked=True to override)."
             )
+    elif not allow_blocked and rec_gate in {"blocked", "blocked_draft"}:
+        raise ValueError(
+            f"Refusing to stage blocked/draft edition `{book_id}` (`{rec_gate}`) for public release (pass allow_blocked=True to override)."
+        )
 
     stage = Path(staging_root)
     git_tree = stage / "git_repo" / collection_slug / book_id

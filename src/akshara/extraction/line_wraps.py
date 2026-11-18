@@ -23,31 +23,17 @@ _PRODUCTIVE_COMPOUND_PREFIXES = frozenset(
     {
         "non",
         "self",
-        "sub",
-        "re",
-        "un",
-        "over",
-        "under",
         "well",
         "ill",
         "half",
         "all",
         "cross",
-        "counter",
         "anti",
-        "pro",
-        "pre",
-        "post",
-        "co",
-        "ex",
         "vice",
         "quasi",
-        "inter",
         "intra",
-        "trans",
         "pan",
         "mid",
-        "multi",
         "semi",
         "ultra",
         "neo",
@@ -84,7 +70,6 @@ _PRODUCTIVE_COMPOUND_PREFIXES = frozenset(
         "seventy",
         "eighty",
         "ninety",
-        "to",
     }
 )
 _ARABIC_PERSIAN_CLITICS = frozenset(
@@ -269,6 +254,193 @@ _COMPOUND_NOUN_HEADS = frozenset(
         "gosht",
         "navisi",
         "das",
+        "force",
+        "forces",
+        "junction",
+        "soldiers",
+        "soldier",
+        "guards",
+        "guard",
+        "paramour",
+        "servant",
+        "servants",
+        "merchants",
+        "merchant",
+        "weavers",
+        "weaver",
+        "cultivator",
+        "cultivators",
+        "lender",
+        "lenders",
+        "lending",
+        "stricken",
+        "keepers",
+        "keeper",
+    }
+)
+_CLOSED_SINGLE_WORD_COMPOUNDS = frozenset(
+    {
+        "vanguard",
+        "safeguard",
+        "bodyguard",
+        "blackguard",
+        "gelderland",
+        "newfoundland",
+        "bijayanagar",
+        "vijayanagar",
+        "earthenware",
+        "walnuts",
+        "walnut",
+        "network",
+        "networks",
+        "hardware",
+        "software",
+        "ironware",
+        "brassware",
+        "stoneware",
+        "glassware",
+        "tinware",
+        "silverware",
+        "tableware",
+        "hollowware",
+        "undertime",
+        "overtime",
+        "lifetime",
+        "meantime",
+        "sometime",
+        "sometimes",
+        "daytime",
+        "nighttime",
+        "springtime",
+        "summertime",
+        "wintertime",
+        "bedtime",
+        "pastime",
+        "outlaw",
+        "outlaws",
+        "inlaw",
+        "inlaws",
+        "bylaw",
+        "bylaws",
+        "landlord",
+        "landlords",
+        "landholder",
+        "landholders",
+        "landholding",
+        "landholdings",
+        "freehold",
+        "freeholder",
+        "freeholders",
+        "leasehold",
+        "leaseholder",
+        "householder",
+        "householders",
+        "shareholder",
+        "shareholders",
+        "bondholder",
+        "bondholders",
+        "officeholder",
+        "policyholder",
+        "peacemaker",
+        "peacemakers",
+        "lawmaker",
+        "lawmakers",
+        "shoemaker",
+        "shoemakers",
+        "watchmaker",
+        "watchmakers",
+        "bookmaker",
+        "cabinetmaker",
+        "dressmaker",
+        "sailmaker",
+        "ropemaker",
+        "brickmaker",
+        "papermaker",
+        "glassmaker",
+        "ironworker",
+        "woodworker",
+        "fieldwork",
+        "handiwork",
+        "needlework",
+        "patchwork",
+        "stonework",
+        "brickwork",
+        "earthwork",
+        "earthworks",
+        "waterworks",
+        "ironworks",
+        "gasworks",
+        "glassworks",
+        "saltworks",
+        "framework",
+        "teamwork",
+        "clockwork",
+        "firework",
+        "fireworks",
+        "masterwork",
+        "groundwork",
+        "headquarters",
+        "forefather",
+        "forefathers",
+        "godfather",
+        "grandfather",
+        "stepfather",
+        "countryman",
+        "countrymen",
+        "statesman",
+        "statesmen",
+        "workman",
+        "workmen",
+        "watchman",
+        "watchmen",
+        "horseman",
+        "horsemen",
+        "footman",
+        "footmen",
+        "boatman",
+        "boatmen",
+        "fisherman",
+        "fishermen",
+        "clergyman",
+        "clergymen",
+        "gentleman",
+        "gentlemen",
+        "nobleman",
+        "noblemen",
+        "kinsman",
+        "kinsmen",
+        "ploughman",
+        "ploughmen",
+        "seedsman",
+        "tradesman",
+        "tradesmen",
+        "craftsman",
+        "craftsmen",
+        "spokesman",
+        "spokesmen",
+        "chairman",
+        "chairmen",
+        "alderman",
+        "aldermen",
+        "yeoman",
+        "yeomen",
+        "brahman",
+        "brahmans",
+        "mussulman",
+        "mussulmans",
+        "musalman",
+        "musalmans",
+        "talisman",
+        "ottoman",
+        "ottomans",
+        "german",
+        "germans",
+        "roman",
+        "romans",
+        "human",
+        "humans",
+        "woman",
+        "women",
     }
 )
 _BOUND_SOFT_WRAP_TAILS = frozenset(
@@ -499,14 +671,22 @@ def resolve_book_line_wraps(
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Resolve line-end hyphens across `blocks` using intra-book corpus usage and OCR/IR wrap witnesses."""
     witness_counts = _load_witness_counts(Path(witness_dir)) if witness_dir else {}
+    prior_sites_by_block: dict[tuple[int, str], list[dict[str, Any]]] = {}
+    prior_joined_suppress: dict[tuple[int, str], Counter[str]] = {}
     if prior_wrap_sites:
         prior_by_page: dict[int, Counter[tuple[str, str]]] = {}
         for site in prior_wrap_sites:
             p_num = int(site.get("page_number") or 0)
-            s_left = str(site.get("left") or "").strip().casefold()
-            s_right = str(site.get("right") or "").strip().casefold()
+            b_id = str(site.get("block_id") or "")
+            s_left_raw = str(site.get("left") or "").strip()
+            s_right_raw = str(site.get("right") or "").strip()
+            s_left = s_left_raw.casefold()
+            s_right = s_right_raw.casefold()
             if p_num > 0 and s_left and s_right:
                 prior_by_page.setdefault(p_num, Counter())[(s_left, s_right)] += 1
+                prior_sites_by_block.setdefault((p_num, b_id), []).append(site)
+                if site.get("verdict") == "join":
+                    prior_joined_suppress.setdefault((p_num, b_id), Counter())[f"{s_left}{s_right}"] += 1
         for p_num, p_cnt in prior_by_page.items():
             dest = witness_counts.setdefault(p_num, Counter())
             for pair_k, cnt_v in p_cnt.items():
@@ -514,7 +694,11 @@ def resolve_book_line_wraps(
                     dest[pair_k] = cnt_v
 
     has_global_witness_context = bool(witness_counts)
-    joined_counts, hyphen_counts = _count_corpus_usage(blocks, witness_counts=witness_counts)
+    joined_counts, hyphen_counts = _count_corpus_usage(
+        blocks,
+        witness_counts=witness_counts,
+        prior_joined_suppress=prior_joined_suppress or None,
+    )
 
     # Pre-count explicit `-\n` wraps per page so VLM-collapsed inline wrap matching never strips
     # a genuine mid-line hyphenated compound (`pirate-king` in fn 1) on the same page.
@@ -646,6 +830,35 @@ def resolve_book_line_wraps(
 
             new_tagged = _INLINE_HYPHEN_RE.sub(_replace_witnessed_inline, new_tagged)
 
+        if prior_sites_by_block:
+            blk_id_str = str(block.get("block_id") or "")
+            blk_prior = [
+                *prior_sites_by_block.get((page_num, blk_id_str), []),
+                *(prior_sites_by_block.get((page_num, ""), []) if blk_id_str else []),
+            ]
+            for site in blk_prior:
+                if site.get("verdict") != "join":
+                    continue
+                s_left = str(site.get("left") or "").strip()
+                s_right = str(site.get("right") or "").strip()
+                if not (s_left and s_right and s_left.isalpha() and s_right.isalpha()):
+                    continue
+                v_site, b_site = _judge_pair(s_left, s_right, joined_counts, hyphen_counts)
+                if v_site == "keep":
+                    pat_joined = re.compile(rf"(?<!\w){re.escape(s_left)}{re.escape(s_right)}(?!\w)")
+                    if pat_joined.search(new_tagged):
+                        new_tagged = pat_joined.sub(f"{s_left}-{s_right}", new_tagged, count=1)
+                        decisions.append(
+                            {
+                                "block_id": block["block_id"],
+                                "page_number": page_num,
+                                "left": s_left,
+                                "right": s_right,
+                                "verdict": "keep",
+                                "basis": f"prior_reeval+{b_site}",
+                            }
+                        )
+
         # Collapse remaining mid-prose newlines to spaces; preserve intentional line breaks in epigraph/index/toc/caption
         if btype in PROSE_TYPES or btype in HEADING_TYPES:
             new_tagged = re.sub(r"[ \t]*\n[ \t]*", " ", new_tagged)
@@ -709,12 +922,49 @@ def _is_retained_compound_pair(left: str, right: str) -> tuple[bool, str]:
     # Attributive directional compounds (`right-hand`, `left-handed`, `left-wing`)
     if l_cf in {"right", "left"} and r_cf in {"hand", "handed", "wing"}:
         return True, "directional_compound_retain"
+    # Archaic `to-` temporal compounds (`to-day`, `to-morrow`, `to-night`)
+    if l_cf == "to" and r_cf in {"day", "days", "morrow", "morrows", "night", "nights"}:
+        return True, "archaic_to_compound_retain"
+    # Double-vowel / diaeresis-avoiding prefixations (`co-operate`, `re-elect`, `pre-eminent`)
+    if (
+        l_cf
+        in {
+            "re",
+            "pre",
+            "co",
+            "de",
+            "semi",
+            "anti",
+            "pro",
+            "ultra",
+            "intra",
+            "micro",
+            "macro",
+            "multi",
+            "over",
+            "under",
+            "sub",
+            "inter",
+            "counter",
+        }
+        and r_cf
+        and r_cf[0] == l_cf[-1]
+    ):
+        return True, "double_vowel_prefix_retain"
     # Productive compound prefixes (`Self-governed`, `Non-interference`, `Indo-Chinese`, `One-half`),
     # except teens/ordinals (`Four-teenth -> Fourteenth`, `Twen-tieth -> Twentieth`)
     if l_cf in _PRODUCTIVE_COMPOUND_PREFIXES and r_cf not in {"teenth", "tieth"}:
         return True, "prefix_compound_retain"
-    # Arabic/Persian/transliterated short clitics (`Mirat-i`, `Abd-er`, `Dastur-ul`, `Yueh-chi`, `Vitho-ba`)
-    if r_cf in _ARABIC_PERSIAN_CLITICS or l_cf in {"al", "el", "ul", "ud", "abdul", "abd", "mir", "shah", "shāh"}:
+    # Arabic/Persian/transliterated short clitics (`Mirat-i`, `Dastur-ul`, `Al-Idrīsī`, `Yueh-chi`)
+    if (
+        (
+            left[:1].isupper()
+            and len(left) >= 4
+            and r_cf in {"i", "ul", "al", "el", "ud", "ad", "us", "as", "ur", "ar", "un", "uz", "az"}
+        )
+        or (l_cf in {"al", "el", "ul", "ud", "abdul", "abd", "mir", "shah", "shāh"} and right[:1].isupper())
+        or (l_cf in {"yueh", "hsuan", "fa", "ta"} and r_cf in {"chi", "tsang", "hsien", "hsia"})
+    ):
         return True, "clitic_compound_retain"
     # Fiscal/institutional noun compounds (`shop-tax`, `maintenance-allowances`, `salt-duty`) retain their hyphen
     if len(left) >= 4 and left.isalpha() and l_cf != "over" and r_cf in _FISCAL_COMPOUND_HEADS:
@@ -725,6 +975,7 @@ def _is_retained_compound_pair(left: str, right: str) -> tuple[bool, str]:
         and left.isalpha()
         and l_cf not in _NON_COMPOUND_HEAD_PREFIXES
         and r_cf in _COMPOUND_NOUN_HEADS
+        and f"{l_cf}{r_cf}" not in _CLOSED_SINGLE_WORD_COMPOUNDS
     ):
         return True, "compound_head_retain"
     return False, ""
@@ -759,6 +1010,24 @@ def _judge_pair(
             return "keep", "corpus_family_hyphenated"
         if fam_j > 0 and fam_h == 0:
             return "join", "corpus_family_joined"
+
+    if (
+        len(left) >= 3
+        and len(right) >= 3
+        and left.isalpha()
+        and right.isalpha()
+        and r_cf not in _BOUND_SOFT_WRAP_TAILS
+        and l_cf not in _NON_COMPOUND_HEAD_PREFIXES
+        and f"{l_cf}{r_cf}" not in _CLOSED_SINGLE_WORD_COMPOUNDS
+        and joined_counts[joined_key] == 0
+    ):
+        left_attested = (
+            len(joined_counts) < 40
+            or joined_counts[l_cf] > 0
+            or any(k.startswith(f"{l_cf}-") for k, v in hyphen_counts.items() if v > 0)
+        )
+        if left_attested and sum(1 for k, v in hyphen_counts.items() if v > 0 and k.endswith(f"-{r_cf}")) >= 2:
+            return "keep", "corpus_compound_head_family"
 
     keep_compound, reason = _is_retained_compound_pair(left, right)
     if keep_compound:
@@ -816,6 +1085,7 @@ def _count_corpus_usage(
     blocks: list[dict[str, Any]],
     *,
     witness_counts: dict[int, Counter[tuple[str, str]]] | None = None,
+    prior_joined_suppress: dict[tuple[int, str], Counter[str]] | None = None,
 ) -> tuple[Counter[str], Counter[str]]:
     joined: Counter[str] = Counter()
     hyphenated: Counter[str] = Counter()
@@ -843,7 +1113,11 @@ def _count_corpus_usage(
 
     for block in blocks:
         plain = str(block.get("plain_text") or "")
-        p_suppress = remaining_suppress_by_page.get(int(block.get("page_number") or 0))
+        b_pnum = int(block.get("page_number") or 0)
+        b_id = str(block.get("block_id") or "")
+        p_suppress = remaining_suppress_by_page.get(b_pnum)
+        j_sup_blk = prior_joined_suppress.get((b_pnum, b_id)) if prior_joined_suppress else None
+        j_sup_page = prior_joined_suppress.get((b_pnum, "")) if (prior_joined_suppress and b_id) else None
         # Exclude explicit line-wrap sites when building baseline attestation counts
         cleaned = _HYPHEN_WRAP_RE.sub(" ", plain)
         for token in _TOKEN_RE.findall(cleaned):
@@ -857,6 +1131,12 @@ def _count_corpus_usage(
                     continue
                 hyphenated[key] += 1
             else:
+                if j_sup_blk and j_sup_blk[key] > 0:
+                    j_sup_blk[key] -= 1
+                    continue
+                if j_sup_page and j_sup_page[key] > 0:
+                    j_sup_page[key] -= 1
+                    continue
                 joined[key] += 1
     return joined, hyphenated
 

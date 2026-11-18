@@ -99,7 +99,8 @@ Historical Indian economic and administrative tables require exact 2D structural
 
 ## 6. Scanline-Indexed Prose (`[L01]`) & End-of-Line Hyphenation
 - **Physical Scanline Prefixing (`[L01]`, `[L02]`, ...)**:
-  - For every multi-line `body`, `blockquote`, `footnote`, and `verse` block, prefix each physical printed line on the scan with `[L01] `, `[L02] `, `[L03] `, ... separated by `\n` (for example: `"[L01] The principle accepted is that <i>one-half of the net produce</i>\n[L02] <i>of the soil</i> is due to the Government as revenue, and\n[L03] this net produce is ascertained by deducting..."`).
+  - For every multi-line `body`, `blockquote`, `footnote`, and `verse` block, prefix each physical printed line on the scan with `[L01] `, `[L02] `, `[L03] `, ... separated by `\n` (for example: `"[L01] The principle accepted is that <i>one-half of the net produce\n[L02] of the soil</i> is due to the Government as revenue, and\n[L03] this net produce is ascertained by deducting..."`).
+  - When an inline tag (`<i>`, `<b>`, `<sc>`) continues across a line break, keep a single tag open across `\n[LXX]` rather than closing and re-opening it on every line.
   - Do **not** put `[LNN]` prefixes inside `table_row` `cells[]`, `folio`, `running_header`, or `toc_entry`.
   - Prefixing physical scan lines preserves exact 1-to-1 scanline geometry for deterministic end-of-line dehyphenation and prevents false streaming recitation halts on public-domain classics.
 - **End-of-Line Hyphenation**:
@@ -257,7 +258,7 @@ Historical Indian economic and administrative tables require exact 2D structural
       "bbox": [210, 135, 902, 460],
       "continues_from_prev": false,
       "continues_to_next": true,
-      "text": "In the Baramahal and Carnatic districts, the ancient <i>mirásdárs</i> (मिरासदार) and village communities were set aside in favour of a direct <i>ryotwari</i> settlement<sup>1</sup> with each individual cultivator. As <sc>Sir Thomas Munro</sc> candidly observed in connexion with Rájputána and Canara, no assessment exceeding one-third of the gross produce could be levied without impoverishing the husband-\nman."
+      "text": "[L01] In the Baramahal and Carnatic districts, the ancient <i>mirásdárs</i> (मिरासदार)\n[L02] and village communities were set aside in favour of a direct <i>ryotwari</i>\n[L03] settlement<sup>1</sup> with each individual cultivator. As <sc>Sir Thomas Munro</sc> candidly\n[L04] observed in connexion with Rájputána and Canara, no assessment exceeding\n[L05] one-third of the gross produce could be levied without impoverishing the husband-\n[L06] man."
     },
     {
       "type": "footnote",

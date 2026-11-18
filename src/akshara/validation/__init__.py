@@ -76,46 +76,41 @@ def run_all_validators(
             ):
                 verified_set.add(pnum)
             elif rec.get("signoff_method") == "machine_reread" and is_reread_record(rec, run_id=run_id):
+                rec_text_sha = str(rec.get("page_text_sha256") or "")
+                if rec_text_sha and rec_text_sha != compute_page_text_sha256(by_p.get(pnum, [])):
+                    continue
                 for ev in [rec.get("evidence") or {}, *(rec.get("additional_evidence") or [])]:
                     confirmed_blocks.update(ev.get("confirmed_block_ids") or [])
+        _SCAN_CONFIRMED_UPGRADES: dict[str, tuple[str, str]] = {
+            "orthographic_diacritic_drift": (
+                "orthographic_compositor_variant",
+                "Confirmed against scan as original compositor orthography (preserved per Rule 4).",
+            ),
+            "table_total_mismatch": (
+                "table_compositor_arithmetic_variant",
+                "Confirmed against scan as original compositor arithmetic discrepancy (preserved per Rule 4).",
+            ),
+            "table_blind_total_disagreement": (
+                "table_blind_total_confirmed",
+                "Confirmed against scan that full-page total row matches original print.",
+            ),
+        }
         if verified_set or confirmed_blocks:
             upgraded_verified: list[ReviewItem] = []
             for it in items:
                 looked_at = it.page_number in verified_set or (
                     it.block_id is not None and it.block_id in confirmed_blocks
                 )
-                if looked_at and it.category == "orthographic_diacritic_drift":
+                upgrade = _SCAN_CONFIRMED_UPGRADES.get(it.category) if looked_at else None
+                if upgrade is not None:
+                    new_category, new_action = upgrade
                     upgraded_verified.append(
                         ReviewItem(
                             page_number=it.page_number,
                             severity="informational",
-                            category="orthographic_compositor_variant",
+                            category=new_category,
                             message=it.message,
-                            expected_action="Confirmed against scan as original compositor orthography (preserved per Rule 4).",
-                            validator=it.validator,
-                            block_id=it.block_id,
-                        )
-                    )
-                elif looked_at and it.category == "table_total_mismatch":
-                    upgraded_verified.append(
-                        ReviewItem(
-                            page_number=it.page_number,
-                            severity="informational",
-                            category="table_compositor_arithmetic_variant",
-                            message=it.message,
-                            expected_action="Confirmed against scan as original compositor arithmetic discrepancy (preserved per Rule 4).",
-                            validator=it.validator,
-                            block_id=it.block_id,
-                        )
-                    )
-                elif looked_at and it.category == "table_blind_total_disagreement":
-                    upgraded_verified.append(
-                        ReviewItem(
-                            page_number=it.page_number,
-                            severity="informational",
-                            category="table_blind_total_confirmed",
-                            message=it.message,
-                            expected_action="Confirmed against scan that full-page total row matches original print.",
+                            expected_action=new_action,
                             validator=it.validator,
                             block_id=it.block_id,
                         )

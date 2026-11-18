@@ -81,6 +81,62 @@ class StyleSpan:
         }
 
 
+def _coalesce_adjacent_style_spans(plain_text: str, ordered_spans: list[StyleSpan]) -> list[StyleSpan]:
+    """Coalesce adjacent or whitespace-separated spans of the same inline style (`i`, `b`, `sc`)
+    when merging does not cross any span of another style.
+    """
+    if len(ordered_spans) < 2:
+        return ordered_spans
+    coalesce_styles = ("bold", "italic", "small_caps")
+    by_style: dict[str, list[StyleSpan]] = {}
+    fixed: list[StyleSpan] = []
+    for sp in ordered_spans:
+        if sp.style in coalesce_styles:
+            by_style.setdefault(sp.style, []).append(sp)
+        else:
+            fixed.append(sp)
+
+    merged_by_style: dict[str, list[StyleSpan]] = {}
+    for style in coalesce_styles:
+        sps = sorted(by_style.get(style, []), key=lambda s: (s.start, s.end))
+        if len(sps) < 2:
+            if sps:
+                merged_by_style[style] = sps
+            continue
+        other_spans = [
+            *fixed,
+            *[s for st in coalesce_styles if st != style for s in merged_by_style.get(st, by_style.get(st, []))],
+        ]
+        out_style: list[StyleSpan] = []
+        cur = sps[0]
+        for nxt in sps[1:]:
+            can_merge = nxt.start <= cur.end or (
+                nxt.start > cur.end and plain_text[cur.end : nxt.start].strip(" \t\n") == ""
+            )
+            new_end = max(cur.end, nxt.end)
+            crosses = any(
+                (cur.start < o.start < new_end < o.end) or (o.start < cur.start < o.end < new_end) for o in other_spans
+            )
+            if can_merge and not crosses:
+                cur = StyleSpan(
+                    style=style,
+                    start=cur.start,
+                    end=new_end,
+                    text=plain_text[cur.start : new_end],
+                )
+            else:
+                out_style.append(cur)
+                cur = nxt
+        out_style.append(cur)
+        merged_by_style[style] = out_style
+
+    combined = [*fixed, *[s for st in coalesce_styles for s in merged_by_style.get(st, [])]]
+    return sorted(
+        combined,
+        key=lambda s: (s.start, -(s.end - s.start), _STYLE_RANK.get(s.style, 99)),
+    )
+
+
 def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
     """Return (canonical_tagged_text, plain_text, style_spans) in Unicode NFC."""
     source = nfc_text(raw_text or "")
@@ -137,12 +193,13 @@ def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
         if plain_len > start_pos:
             spans.append(StyleSpan(style=style, start=start_pos, end=plain_len, text=plain_text[start_pos:plain_len]))
 
-    # Deduplicate identical (style, start, end) intervals and sort outer-first
+    # Deduplicate identical (style, start, end) intervals, sort outer-first, and coalesce adjacent same-style spans
     unique_spans = {(s.style, s.start, s.end): s for s in spans}
     ordered_spans = sorted(
         unique_spans.values(),
         key=lambda s: (s.start, -(s.end - s.start), _STYLE_RANK.get(s.style, 99)),
     )
+    ordered_spans = _coalesce_adjacent_style_spans(plain_text, ordered_spans)
     canonical_tagged = serialize_tagged_text(plain_text, [s.to_dict() for s in ordered_spans])
     return canonical_tagged, plain_text, ordered_spans
 

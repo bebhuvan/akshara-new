@@ -1,0 +1,92 @@
+{
+  "version": "correction-v2",
+  "book_id": "recent-economic-developments-punjab-wilson-1910",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "visual-audit",
+  "corrections": [
+    {
+      "correction_id": "pw-p0054-b0042-raised-dot",
+      "page_number": 54,
+      "block_id_hint": "p0054-b0042",
+      "anchor_text": "Average of eighteen years ending 1890 | — | — | 19.4 | 20.0 | 41.9",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Average of eighteen years ending 1890",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41·9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Restore printed raised decimal dots (19·4, 20·0, 41·9) verified on page_0054.png and 450-DPI blind strip.",
+      "created_at": "2026-11-17T17:00:00Z"
+    },
+    {
+      "correction_id": "pw-p0054-b0043-raised-dot",
+      "page_number": 54,
+      "block_id_hint": "p0054-b0043",
+      "anchor_text": "Average of nineteen years ending 1909 | — | — | 15.5 | 21.9 | 29.0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Average of nineteen years ending 1909",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "21·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "29·0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "visual-audit",
+      "note": "Restore printed raised decimal dots (15·5, 21·9, 29·0) verified on page_0054.png and 450-DPI blind strip.",
+      "created_at": "2026-11-17T17:00:00Z"
+    }
+  ]
+}

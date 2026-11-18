@@ -150,6 +150,12 @@ def profile_pdf_and_select_canary(
             f"accents and dots may be lost.{jbig2_risk} "
             "Run `akshara fetch-archive <book_id> --archive-id <id>` (or `prepare-source`) to rebuild from grayscale/color `_jp2.zip` camera scans before extraction."
         )
+    elif not is_originals_pdf and jbig2_pages:
+        source_quality_warning = (
+            f"JBIG2 compression found on pages {jbig2_pages[:6]}: in lossy mode it can store one digit's shape "
+            "for another ('8' as '3'), so treat digits as suspect. Run `akshara fetch-archive <book_id> --archive-id <id>` "
+            "(or `prepare-source`) to overlay clean `_jp2.zip` camera scans before spending VLM credits."
+        )
     elif not is_originals_pdf and (mrc_split_pages or (median_optical_dpi is not None and median_optical_dpi < 210.0)):
         source_quality_warning = (
             "Derivative MRC/low-DPI scan PDF detected "
@@ -377,7 +383,7 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
         )
         tot_mismatch = by_code.get("table_total_mismatch", 0)
         ocr_digits = by_code.get("table_suspect_ocr_digit", 0)
-        ragged = by_code.get("table_ragged_columns", 0)
+        ragged = by_code.get("table_ragged_columns", 0) + by_code.get("table_header_ragged", 0)
         if blind_conflicts:
             ded = min(15.0, 5.0 * blind_conflicts)
             p3 -= ded
@@ -399,8 +405,14 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
     # Pillar 4: Orthographic, Script & Diacritic Fidelity (25 pts)
     p4 = 25.0
     p4_deductions: list[str] = []
-    script_leaks = by_code.get("script_anomaly", 0) + by_code.get("undeclared_script_leak", 0)
-    indic_garble = by_code.get("script_garble", 0) + by_code.get("garbled_indic_marks", 0)
+    script_leaks = (
+        by_code.get("script_anomaly", 0)
+        + by_code.get("undeclared_script_leak", 0)
+        + by_code.get("impossible_transliteration_letter", 0)
+    )
+    indic_garble = (
+        by_code.get("script_garble", 0) + by_code.get("garbled_indic_marks", 0) + by_code.get("fused_indic_scripts", 0)
+    )
     diac_drift = by_code.get("orthographic_diacritic_drift", 0)
     unclear_spans = by_code.get("unclear_ink_span", 0)
     if script_leaks:
