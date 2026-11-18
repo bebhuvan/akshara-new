@@ -12,6 +12,7 @@ from typing import Any
 from akshara.core.hashes import nfc_text
 from akshara.core.scripts import (
     INDIC_SCRIPT_RANGES,
+    NATIVE_ALLOWED_SCRIPTS,
     declarable_scripts_of,
     normalize_declared_scripts,
     script_of_codepoint,
@@ -42,7 +43,7 @@ TRANSLITERATION_LATIN = frozenset(
 )
 
 # Medieval & early-modern Record Type Latin abbreviations (U+A750..U+A77F + barred/tailed abbreviation letters)
-PALEOGRAPHIC_RECORD_TYPE_LATIN = frozenset("".join(chr(cp) for cp in range(0xA750, 0xA780)) + "ƀđħłęĩũẽĨꬴꬵ")
+PALEOGRAPHIC_RECORD_TYPE_LATIN = frozenset("".join(chr(cp) for cp in range(0xA750, 0xA780)) + "ƀđħłęĩũẽĨłꬴꬵ")
 
 ALLOWED_COMBINING = frozenset(
     "\u0300\u0301\u0302\u0303"
@@ -235,7 +236,13 @@ def _scan_codepoints(text: str, declared: frozenset[str]):
         if decl and not decl.isdisjoint(declared):
             prev = ch
             continue
-        if ch in SUSPICIOUS_LATIN_CODEPOINTS or decl or script_of_codepoint(code) == "cyrillic":
+        if (
+            ch in SUSPICIOUS_LATIN_CODEPOINTS
+            or decl
+            or script_of_codepoint(code) == "cyrillic"
+            or (ch.isalpha() and script_of_codepoint(code) not in NATIVE_ALLOWED_SCRIPTS)
+            or (0x1380 <= code <= 0x139F)
+        ):
             hint = f" (likely meant {LOOKALIKE_TARGETS[ch]!r})" if ch in LOOKALIKE_TARGETS else ""
             yield f"Suspicious codepoint U+{code:04X} {name}{hint}."
             prev = ch

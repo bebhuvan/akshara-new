@@ -1,0 +1,53 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1622-1623-vol-02",
+  "check_id": "scan-check-2026-11-18",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-18T10:35:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 186,
+      "block_id": "p0186-b0005",
+      "token": "Shiraz",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 186: printed 'Shiraz' without macron."
+    },
+    {
+      "page_number": 274,
+      "block_id": "p0274-b0005",
+      "token": "Nawab",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 274: printed 'Nawab' without macron."
+    },
+    {
+      "page_number": 316,
+      "block_id": "p0316-b0003",
+      "token": "Mahim",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 316: printed 'Mahim' without macrons inside 1667 letter."
+    },
+    {
+      "page_number": 320,
+      "block_id": "p0320-b0005",
+      "token": "Mahim",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 320: printed 'Mahim' without macrons inside letter."
+    },
+    {
+      "page_number": 321,
+      "block_id": "p0321-b0007",
+      "token": "Vadala",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 321: printed 'Vadala' without macron in revenue table."
+    },
+    {
+      "page_number": 361,
+      "block_id": "p0361-b0034",
+      "token": "Neknam",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 361: index entry printed 'Neknam Khān' without macron on Neknam."
+    }
+  ]
+}

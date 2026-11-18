@@ -620,6 +620,17 @@
       "reviewer": "codex-audit",
       "note": "Split unlabelled bibliographic note before fn 1 (`Ep. Ind., vol. xii`).",
       "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "ehi-p0368-b0003-ajanta",
+      "page_number": 368,
+      "block_id_hint": "p0368-b0003",
+      "anchor_text": "kinds. The personal patronage of the kings no doubt had much effect, but deeper causes must have been at work to produce such results. Experience proves that th",
+      "op": "set_text",
+      "replacement_tagged_text": "kinds. The personal patronage of the kings no doubt had much effect, but deeper causes must have been at work to produce such results. Experience proves that the contact or collision of diverse modes of civilization is the most potent stimulus to intellectual and artistic progress, and, in my opinion, the eminent achievements of the Gupta period are mainly due to such contact with foreign civilizations, both on the east and on the west. The evidence as to the constant interchange of communications with China is abundant, and although the external testimony to intercourse with the Roman empire is less copious, the fact of such intercourse is indisputable. The conquest of Mālwā and Surāshtra or Kāthiāwār by Chandra-gupta II Vikramāditya, towards the close of the fourth century, opened up ways of communication between Upper India and western lands which gave facilities for the reception of European ideas. The influence of the Alexandrian schools on the astronomy of Āryabhata is undoubted, and the imitation of Roman coins by Gupta kings is equally obvious. In art and literature the proof of the action of foreign influence is necessarily more difficult, but in my judgement the reality of that action is well established. It is difficult, for instance, to deny the relationship between the sculpture of the Sleeping Vishnu at Deogarh and the class of Graeco-Roman works represented by the Endymion at Stockholm. It is impossible to pursue the subject further in this place, but the references in the note will enable any inquirer interested to follow up the cumulative proofs that the remarkable intellectual and artistic output of the Gupta period was produced in large measure by reason of the contact between the civilization of India and that of the Roman empire. Some critics have thought that Chinese ideas may be traced in the Ajantā frescoes, and they may be right.<sup>1</sup>",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 368: Tai Le U+1955 slip in 'Ajantā' (printed without underdot on t).",
+      "created_at": "2026-11-18T10:35:00+00:00"
     }
   ]
 }

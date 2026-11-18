@@ -23,7 +23,7 @@ from akshara.core.atomic import atomic_write_json
 from akshara.core.hashes import sha256_text
 from akshara.core.paths import RepoPaths
 from akshara.core.schema import validate_data
-from akshara.core.tags import parse_tagged_text
+from akshara.core.tags import _FUSED_ABBREV_CALLOUT_SUP_RE, parse_tagged_text
 
 
 def load_book_corrections(book_id: str, *, paths: RepoPaths | None = None) -> list[dict[str, Any]]:
@@ -218,7 +218,10 @@ def _normalize_ir_block_orthography(blocks: list[dict[str, Any]]) -> list[dict[s
         pt = str(blk.get("plain_text") or "")
         cells = blk.get("cells")
         needs_block_refresh = (
-            nfc_text(tt) != tt or nfc_text(pt) != pt or bool("</" in tt and _ADJ_SAME_TAG_RE.search(tt))
+            nfc_text(tt) != tt
+            or nfc_text(pt) != pt
+            or bool("</" in tt and _ADJ_SAME_TAG_RE.search(tt))
+            or bool("<sup" in tt and _FUSED_ABBREV_CALLOUT_SUP_RE.search(tt))
         )
         needs_cell_refresh = False
         if cells:

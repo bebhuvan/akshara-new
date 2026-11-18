@@ -7,14 +7,18 @@ from pathlib import Path
 from akshara.compiler.book_ast import _resolve_toc_anchored_specs, build_book_ast
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
-from akshara.core.tags import parse_tagged_text
+from akshara.core.tags import extract_inline_markers, parse_tagged_text
 from akshara.extraction.line_wraps import _judge_pair, resolve_book_line_wraps
+from akshara.extraction.pipeline import _wire_has_cjk_token_leak
 from akshara.extraction.normalize import (
     _split_folded_stub_subheaders,
     _strip_stub_grouping_braces,
     is_binder_signature,
 )
 from akshara.proofing.corrections import _normalize_ir_block_orthography
+from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
+from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
+from akshara.validation.tables import totals_cells_materially_disagree, validate_tables
 
 
 def _setup_mini_repo(tmp_path: Path) -> RepoPaths:
@@ -349,3 +353,128 @@ def test_h4_toc_and_section_slicing_invariants() -> None:
     assert not any("CHAPTER IV: I.—" in t for t in titles_naoroji)
     sec_gd2 = next(s for s in specs_naoroji if "(2)" in s["title"])
     assert sec_gd2["start_page"] == 27
+
+
+def test_h5_record_type_and_17c_ledger_invariants() -> None:
+    # 1. Fused abbreviation+callout superscripts & inter-word precedence numerals
+    tagged_f, _, _ = parse_tagged_text("y<sup>e2</sup> ffacto<sup>rs 3</sup>")
+    assert tagged_f == "y<sup>e</sup><sup>2</sup> ffacto<sup>rs</sup><sup>3</sup>"
+    assert extract_inline_markers(tagged_f) == ["e", "2", "rs", "3"]
+
+    prec = (
+        "Richarde<sup>1</sup> Cocks, Iohn <sup>2</sup> ffowler, William <sup>3</sup> Eaton, "
+        "Edmund <sup>4</sup> Sayer, Robert <sup>5</sup> Wickham, Thomas <sup>6</sup> Barker, "
+        "George <sup>7</sup> Peacock."
+    )
+    assert extract_inline_markers(prec) == ["1"]
+
+    # 2. Marginal clause number suppression & two-column footnote set parity
+    pages_app = [{"page_number": 10, "status": "extracted"}]
+    blocks_app = [
+        {
+            "block_id": "p0010-b0001",
+            "page_number": 10,
+            "type": "margin_note",
+            "tagged_text": "<sup>3</sup> A third reason.",
+            "plain_text": "3 A third reason.",
+        },
+        {
+            "block_id": "p0010-b0002",
+            "page_number": 10,
+            "type": "body",
+            "tagged_text": "good<sup>2</sup> shipps<sup>2</sup> and<sup>1</sup> men<sup>3</sup>.",
+            "plain_text": "good2 shipps2 and1 men3.",
+        },
+        {
+            "block_id": "p0010-b0003",
+            "page_number": 10,
+            "type": "footnote",
+            "note_label": "1",
+            "tagged_text": "<sup>1</sup> Note one.",
+            "plain_text": "1 Note one.",
+        },
+        {
+            "block_id": "p0010-b0004",
+            "page_number": 10,
+            "type": "footnote",
+            "note_label": "3",
+            "tagged_text": "<sup>3</sup> Note three.",
+            "plain_text": "3 Note three.",
+        },
+        {
+            "block_id": "p0010-b0005",
+            "page_number": 10,
+            "type": "footnote",
+            "note_label": "2",
+            "tagged_text": "<sup>2</sup> Note two.",
+            "plain_text": "2 Note two.",
+        },
+    ]
+    assert not any(
+        it.category == "footnote_marker_mismatch" for it in validate_apparatus_and_integrity(pages_app, blocks_app)
+    )
+
+    # 3. 17th-c. compound currencies, Deduct negation, cumulative subtotals, and blind-strip tags
+    def _trow(bid: str, role: str, vals: list[str]) -> dict:
+        return {
+            "block_id": bid,
+            "page_number": int(bid[1:5]),
+            "type": "table_row",
+            "table_role": role,
+            "cells": [{"text": v, "plain_text": v, "colspan": 1, "rowspan": 1} for v in vals],
+        }
+
+    zer_rows = [
+        _trow("p0005-b0001", "header", ["", "Zer.", "lāris.", "reis."]),
+        _trow("p0005-b0002", "data", ["Item A", "1,953", "1", "40"]),
+        _trow("p0005-b0003", "data", ["Item B", "11,741", "0", "11"]),
+        _trow("p0005-b0004", "subtotal", ["", "13,694", "1", "51"]),
+        _trow("p0005-b0005", "data", ["<i>Deduct</i> allowance", "1,773", "2", "0"]),
+        _trow("p0005-b0006", "total", ["", "11,920", "2", "51<sup>5</sup>"]),
+    ]
+    assert validate_tables(zer_rows) == []
+
+    pag_rows = [
+        _trow("p0006-b0001", "header", ["", "Pag.", "fan.", "cash."]),
+        _trow("p0006-b0002", "data", ["Custom", "346.", "0.", "6<fraction><sup>1</sup>/<sub>4</sub></fraction>"]),
+        _trow("p0006-b0003", "data", ["Salaries", "1,359.", "11.", "3<fraction><sup>7</sup>/<sub>16</sub></fraction>"]),
+        _trow("p0006-b0004", "total", ["", "1705.", "12.", "0<fraction><sup>11</sup>/<sub>16</sub></fraction>"]),
+    ]
+    assert validate_tables(pag_rows) == []
+
+    xs_rows = [
+        _trow("p0007-b0001", "header", ["", "xs.", "laris.", "rees."]),
+        _trow("p0007-b0002", "data", ["A", "9,300", "0", "40"]),
+        _trow("p0007-b0003", "data", ["B", "16,620", "0", "58"]),
+        _trow("p0007-b0004", "subtotal", ["", "25,920", "1", "18"]),
+        _trow("p0007-b0005", "data", ["C", "9,550", "", ""]),
+        _trow("p0007-b0006", "data", ["D", "38,400", "", ""]),
+        _trow("p0007-b0007", "subtotal", ["", "xs. 47,950", "0", "00"]),
+        _trow("p0007-b0008", "data", ["The summe of which is", "73,870", "1", "18"]),
+        _trow("p0007-b0009", "data", ["More", "1,129", "1", "62"]),
+        _trow("p0007-b0010", "total", ["Summe total", "75,000", "0", "00"]),
+    ]
+    assert validate_tables(xs_rows) == []
+
+    assert not totals_cells_materially_disagree(
+        ["", "1705.", "12.", "0<fraction>11/16</fraction>"],
+        ["", "1705.", "12.", "0<sup>11</sup>/<sub>16</sub>"],
+    )
+    assert not totals_cells_materially_disagree(
+        ["", "11,920", "2", "51<sup>5</sup>"],
+        ["11,920", "2", "51 <sup>5</sup>"],
+    )
+
+    # 4. Paleographic Record-Type `ł` allowlist & non-Latin alphabetic leak detection
+    ok_rt = validate_scripts_and_orthography(
+        [{"page_number": 1, "block_id": "b1", "type": "body", "plain_text": "Wiłłm sent łres pticuł."}],
+        declared_scripts=["Latin"],
+    )
+    assert not any(it.category == "script_anomaly" for it in ok_rt)
+    for leaked in ("Ajan\u1955ā", "Iland\u1581", "advauncem\u1301"):
+        bad = validate_scripts_and_orthography(
+            [{"page_number": 1, "block_id": "b2", "type": "body", "plain_text": leaked}],
+            declared_scripts=["Latin"],
+        )
+        assert any(it.category == "script_anomaly" for it in bad), leaked
+        assert _wire_has_cjk_token_leak({"blocks": [{"text": leaked}]})

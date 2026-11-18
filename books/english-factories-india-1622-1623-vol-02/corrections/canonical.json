@@ -1,0 +1,331 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1622-1623-vol-02",
+  "corrections": [
+    {
+      "correction_id": "ef2-p0029-b0004",
+      "page_number": 29,
+      "block_id_hint": "p0029-b0004",
+      "anchor_text": "Some time in April apparently, an agreement was signed with ‘Peru Hingola [Pģru Hingola], of the Jooneja [Jhunjār ?] cast’, for the provision of piece-goods fro",
+      "op": "set_text",
+      "replacement_tagged_text": "Some time in April apparently, an agreement was signed with ‘Peru Hingola [Pīru Hingola], of the Jooneja [Jhunjār ?] cast’, for the provision of piece-goods from Agra, etc. It followed generally the lines of the previous contract (see the last volume, p. 189), except that the commission was to be 10 per cent. only.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 29: Pīru Hingola.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0078-b0003",
+      "page_number": 78,
+      "block_id_hint": "p0078-b0003",
+      "anchor_text": "will lay aside all selfe ends for the generall good; secondly, that you first see that there be egresse and regresse of merchants that frequent the port, which ",
+      "op": "set_text",
+      "replacement_tagged_text": "will lay aside all selfe ends for the generall good; secondly, that you first see that there be egresse and regresse of merchants that frequent the port, which will aske some yeares concourse of merchants before it be fitt you draw off from hence (which will be difficult); lastly, if you should suddainly remoove this Presidency, we opine you would be at a losse for goods to lade your ships home, in reguard, when such a thing shall happen, this King and people will certainly be your enemies, not suffring you to take off any goods from this place but stop all places of land convaighance throughout all his dominions, which extend to the southward of Bombaim as farr as Chowle, now that he hath worsted that grand rebell Sevagy, who, finding himselfe overpowred by his sending of numerous armies upon him, hath submitted himselfe, delivering up to this Kings Gennerall upward of 30 castles and strongholds, togeather with all the countries belonging to them, and accepted of this Kings pay of 5,000 horse; yet we cannot heare that he hath resign’d himselfe personally, but done all this by treaty, keeping to himselfe some few of his strongest castles for his retirement.<sup>1</sup> This victory thus obtain’d over him is very pleasing to the King, and hath made him way to assault Vizapore [Bījāpur], the greate metropolis of Deccan, who before was tributary but refus’d to pay his annuall tribute for some yeares, whilst Sevagy was powerfull and stood as a wall and partition between them; who, now that he is worsted, is willing to pay his arrears, if this King will withdraw his army from further assaulting him; and yet ’tis thought by some that Sevagy hath an after game to play still. This discourse hath carry’d us away from what we were upon, concerning your remooving this your factory to Bombaim; to which we have only this to add, an humble offer of our opinions that it would be best and safest for you to settle a small factory there first, continuing your head factory and cheife tytle to be in Surratt, whilst those there are subordinate; which will not soe much be taken notice of, and may endeavour to draw a trade downe out of Deccan, and soe be buying of what comes in, for the encouragement of merchants to frequent the port; which goods may be either brought up by your ships that goe to the southward for pepper (which may be done without any further charge), or, if not, one of the ships design’d home, being dispeeded 5 or 6 days earlier then the other, may call there and receive it in, and be in a readinesse to sayle with the other ships, they calling upon her as they goe, or otherwise meet at St. Hellena. Likewise, that you would (if to be accomplisht) procure an order from thence for a sufficient platt of ground to be allotted you in a convenient place, for warehouses, store houses, and a dwelling house for your factors, etc. conveniencies;",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 78: faint ink speck before 'charge', no footnote * in print.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0092-b0004-split",
+      "page_number": 92,
+      "block_id_hint": "p0092-b0004",
+      "anchor_text": "1 Mālvan (Mahalavana), a rocky inlet 70 miles south of Ratnāgiri and about 16 miles north-west of Vengurla. 2 Basrūr, about 25 miles south of Bhatkal.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Mālvan (Mahalavana), a rocky inlet 70 miles south of Ratnāgiri and about 16 miles north-west of Vengurla."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Basrūr, about 25 miles south of Bhatkal."
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 92: split side-by-side footnotes 1 and 2 into separate footnote blocks.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0099-b0008",
+      "page_number": 99,
+      "block_id_hint": "p0099-b0008",
+      "anchor_text": "2 Mulla Ahmad was sent from Bģjāpur to Jai Singh in September to negotiate a peace. He deserted to the Mogul side and started for Delhi, but died on the way (Sa",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>2</sup> Mulla Ahmad was sent from Bījāpur to Jai Singh in September to negotiate a peace. He deserted to the Mogul side and started for Delhi, but died on the way (Sarkar's <i>History of Aurangzib</i>, vol. iv. p. 104).",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix U+0123 -> ī (Bījāpur).",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0101-b0003",
+      "page_number": 101,
+      "block_id_hint": "p0101-b0003",
+      "anchor_text": "quality are runne away to the Mogull. The King hath sent away all his wives and women to other castles, dayly expecting the Mogulls approach. This King demands ",
+      "op": "set_text",
+      "replacement_tagged_text": "quality are runne away to the Mogull. The King hath sent away all his wives and women to other castles, dayly expecting the Mogulls approach. This King demands all his noblemens wives for security, imprisoning all them that refuses to condiscend thereto. There is one Dillar Ckaune,<sup>1</sup> a man of great force and repute, in Rajah Jessuns camp, that will not by any meanes listen to any overtures for peace, telling said Rajah (who is thought inclinable to an accomodation) that he hath made an inviolable oath to drink of Viziapore water before he depart, and he will goe and fetch it. Severall souldiers that lie in garrison hereabouts, belonging to Sevagy, doe leave their castles and goe and plunder up and down severall small townes. They are not above 200 in number; so wee not much feare them, not questioning but wee can resist them well enough till wee can have help, if they should venture hither. Mortasabeeg,<sup>2</sup> though he hath lost his castle, is out with 200 men likewise; so that wee are forced to keep about 40 peons, least by any sudden surprisall wee should hazzard all, rather then expend a small part. The reason of Mr. Masters his going to Goa wee desire you to be referr'd to his own letters for.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 101: Japanese token leak -> hereabouts.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0158-b0007",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0007",
+      "anchor_text": "An account of the naval action, contained in a letter from the Hūgli factors to Surat on 21 October, adds no fresh detail, except that no lives were lost. It me",
+      "op": "set_text",
+      "replacement_tagged_text": "An account of the naval action, contained in a letter from the Hūgli factors to Surat on 21 October, adds no fresh detail, except that no lives were lost. It mentions that Balasore was part of Shāista Khān’s <i>jāgīr</i>, and takes occasion to lament that the Company had vetoed the appointment of a resident at Delhi or any further effort to obtain an imperial <i>farmān</i> for English trade in Bengal; this, it says, would have saved much expense ‘in bribing the Nabob or his officers, which swarme in every government’.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 158: jāgġr -> jāgīr.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0206-b0004",
+      "page_number": 206,
+      "block_id_hint": "p0206-b0004",
+      "anchor_text": "Evidently considerable uneasiness was felt as to the possibility of Bombay and its scanty garrison falling into the hands of the enemy, should a serious attack ",
+      "op": "set_text",
+      "replacement_tagged_text": "Evidently considerable uneasiness was felt as to the possibility of Bombay and its scanty garrison falling into the hands of the enemy, should a serious attack be made ; and in the same volume (f. 39) we find a letter from Sir William Thomson, Governor of the East India Company, to Lord Arlington (27 March), replying to inquiries as to the chances of obtaining help from the neighbouring princes. On this point the writer could see no grounds for confidence. The Great Mogul was not likely to render assistance, for his subjects stood in much awe of the Dutch power at sea. The Portuguese would be slow to involve themselves in hostilities which would only inflict further losses upon them ; and even if they were willing, their resources were limited. A league with Sivāji would embroil the English with the Great Mogul and possibly with the ruler of Bījāpur as well. In fact, should the Dutch send a strong force, it was doubtful whether any external aid could save the settlement.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix U+0123 -> ī (Bījāpur).",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0215-b0005",
+      "page_number": 215,
+      "block_id_hint": "p0215-b0005",
+      "anchor_text": "Wee have sold neither cloth nor lead, merchants not daring to buy, the countrey being in such an uprore. All Viziapore [Bģjāpur] merchants are runne away, the M",
+      "op": "set_text",
+      "replacement_tagged_text": "Wee have sold neither cloth nor lead, merchants not daring to buy, the countrey being in such an uprore. All Viziapore [Bījāpur] merchants are runne away, the Mogull having brought his army within three course [<i>kos</i>] of said citty; which hath caused this King to shut up all the gates but one, filling them with stones and rubbish.<sup>1</sup> There hath been but one fight as yet, in which severall persons of note on this Kings side fell and 700 returned wounded. All townes within four or five gow of Viziapore were laid wast by the King before the Mogull approached so neare. Water in the citty is ¼ of a Sung[a]r pagoda<sup>2</sup> per pot allready. The King, its thought, is with Rustum Jeamah without in the camp, where [he] hath about 35,000 horse and 50,000 foot. The King would have sent away his wifes, but the Viziers of the countrey would not consent unto it. He prepaires much to fight them. . . . Its a very sickly yeare all hereabouts. Wee have 22 or 23 sick together belonging to our house. And besides, all things are so deare and scarce that wee can hardly get provisions. At Goa they are in the like or worse condition. Wee cannot by any meanes heare what is become of Sevagy. . . . His people here below the hill are very quiet as yet, the Kings governors being in Vingurla [and] Coodall, and his at Rajapore and Carapatan [Khārepātan]. At Vingurla the Dutch and these people are fallen out, the Governor demanding their broker and they denying delivering him. The",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix U+0123 -> ī (Bījāpur).",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0246-b0004",
+      "page_number": 246,
+      "block_id_hint": "p0246-b0004",
+      "anchor_text": "This letter was crossed by one from Blake and his colleagues, dated 19 January, enclosing a protest1 against Winter for his usurpation, holding him responsible ",
+      "op": "set_text",
+      "replacement_tagged_text": "This letter was crossed by one from Blake and his colleagues, dated 19 January, enclosing a protest<sup>1</sup> against Winter for his usurpation, holding him responsible for all consequences, and calling upon him, in the event of his not finding it 'convenient or safe' to release the impeached Agent, to surrender the Fort, &c., to Jearsey. The factors at Masulipatam were asked to add their signatures and then transmit the document to Madras.<sup>2</sup> The covering letter approved of steps being taken to seize any property of Winter's, including his venture to Siam. The three Bengal protests Jearsey, Niclaes, and Salisbury on 10 March forwarded to the Portuguese Padre at San Thomé9 for delivery, accompanied by two more declarations from themselves, addressed, the one to Winter, Proby, and Chuseman, and the other to all the Company's servants at Madras. In these they made clear their own view that Foxcroft was still the Agent and should be released and recognized as such.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 246: scan prints 'San Thomé' with acute accent.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0283-b0003",
+      "page_number": 283,
+      "block_id_hint": "p0283-b0003",
+      "anchor_text": "territoryes, doing dayly great mischeife upon Decan [i. e. the Bģjāpur kingdom] by robbing and burning severall townes, and is dayly much feared by all the inha",
+      "op": "set_text",
+      "replacement_tagged_text": "territoryes, doing dayly great mischeife upon Decan [i. e. the Bījāpur kingdom] by robbing and burning severall townes, and is dayly much feared by all the inhabitants here, for it is certainly knowne that hee is fully resolved to vissit Surat once more, that of all sides they are providing to fly up into the country; for tis said hee intends to come both by land and sea, and hath in a readines 50 or 60 small frigatts, which, it is said, are provided on purpose.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix U+0123 -> ī (Bījāpur).",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0289-b0008",
+      "page_number": 289,
+      "block_id_hint": "p0289-b0008",
+      "anchor_text": "2 E’en (even) kuchh nahģn (not anything).",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>2</sup> E’en (even) <i>kuchh nahīṇ</i> (not anything).",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 289: kuchh nahīṇ.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0292-b0003",
+      "page_number": 292,
+      "block_id_hint": "p0292-b0003",
+      "anchor_text": "officers of quallity. As wee have told you, the peace is now concluded; in which tis articled that both nations shall remayne by what they doe posesse, and each",
+      "op": "set_text",
+      "replacement_tagged_text": "officers of quallity. As wee have told you, the peace is now concluded; in which tis articled that both nations shall remayne by what they doe posesse, and each nation beare what they have lost to the day of [ <i>blank</i> ]. And though the losse of the Dutch bee farr greater then the losse of the English in the gennerall, yet wee are thereby disapointed of our hopes of sattisfaction for damages susteyned by us, or restitution of any place they posesse of ours, considering that France and Denmarke (by their subtilty) engaged with them; for had they bin alone and the rest stood newters, wee should have hoped, as to our perticuler concerne, to have had a better accompt. The French [King], demanding severall places of the Spanish Netherlands, in the right of his Queene, hath invaded them with a great army and taken many places of great concenrment; which makes the Dutch feare they shall have so great a neighbour to neare them, and some thoughts in others how inconvenient it would bee for him to posesse those countries.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 292: CJK slip -> how inconvenient.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0297-b0007",
+      "page_number": 297,
+      "block_id_hint": "p0297-b0007",
+      "anchor_text": "4 See the Report of the Historical MSS. Commission on the Finch MSS., vol. i (p. 506). Some further particulars of this raid upon Bārdez are given on p. 286, an",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>4</sup> See the <i>Report of the Historical MSS. Commission on the Finch MSS.</i>, vol. i (p. 506). Some further particulars of this raid upon Bārdez are given on p. 286, and also in a letter from Joseph Hinmers, dated at Bombay 2 April, 1668 (P.R.O.: <i>C.O.</i> 77, vol. xi. f. 75). This says that ‘Sabbugee, a rebel to Dealshaw [i. e. Ādil Shāh], King of Vigapor ... entring with 6,000 men into the island Bardees, some three leagues distant from Goa, and in three dayes time fyered sixteene aldeas, and did not depart before the Vice King sent an ambassador to him and desired him to forbeare shewing more hostilitie; which Sabbagee did assent unto, but not before he had obtayned his owne conditions’.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 297: CJK slip -> Sabbugee.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0321-b0012",
+      "page_number": 321,
+      "block_id_hint": "p0321-b0012",
+      "anchor_text": "| xs.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "xs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 321: pad 2-cell xs. block rows to 4-column table grid.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0321-b0013",
+      "page_number": 321,
+      "block_id_hint": "p0321-b0013",
+      "anchor_text": "The rent of tobacco . . . . | 9,550",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "The rent of tobacco . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,550",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 321: pad 2-cell xs. block rows to 4-column table grid.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0321-b0014",
+      "page_number": 321,
+      "block_id_hint": "p0321-b0014",
+      "anchor_text": "The rent of the taverns . . . | 2,400",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "The rent of the taverns . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,400",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 321: pad 2-cell xs. block rows to 4-column table grid.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0321-b0015",
+      "page_number": 321,
+      "block_id_hint": "p0321-b0015",
+      "anchor_text": "The customes . . . . . | 18,000",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "The customes . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 321: pad 2-cell xs. block rows to 4-column table grid.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0321-b0016",
+      "page_number": 321,
+      "block_id_hint": "p0321-b0016",
+      "anchor_text": "The coconutts received for rent of the | 18,000\ngardens . . . . . |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "The coconutts received for rent of the\ngardens . . . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 321: pad 2-cell xs. block rows to 4-column table grid.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef2-p0364-b0038",
+      "page_number": 364,
+      "block_id_hint": "p0364-b0038",
+      "anchor_text": "Rājāpur, 85, 163; retaken by Bģjāpur troops, 36; Marāthas at, 88, 201, 206; Dutch refused leave to settle there, 85; English invited, 84; question of re-settlin",
+      "op": "set_text",
+      "replacement_tagged_text": "Rājāpur, 85, 163; retaken by Bījāpur troops, 36; Marāthas at, 88, 201, 206; Dutch refused leave to settle there, 85; English invited, 84; question of re-settling there, 279.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix U+0123 -> ī (Bījāpur).",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    }
+  ]
+}

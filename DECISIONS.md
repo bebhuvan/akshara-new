@@ -773,3 +773,19 @@ happen) or as human sign-offs.
 
 **Rejected:** Keeping ambiguous Latinate prefixes in `_PRODUCTIVE_COMPOUND_PREFIXES`, adding loose English suffixes (`rate`, `station`, `charge`) to `_COMPOUND_NOUN_HEADS`, or writing single-book regex patches instead of corpus/structural invariants.
 
+---
+
+## D34 — 17th-Century Record-Type, Apparatus & Colonial Ledger Hardening (2026-11-18)
+
+**Context:** Three un-triaged 17th-century Record-Type editions remained `blocked_draft` below 70 (`eic-first-letter-book-1600-1619` 62.0, `english-factories-india-1618-1621-vol-01` 54.0, `english-factories-india-1622-1623-vol-02` 55.5), alongside a stray Tai Le `U+1955` OCR glyph in `early-history-of-india-1924` (p. 368).
+
+**Decision:** Fix structural validator, tag-parser, script-guard, and colonial ledger bugs in code while performing `$0.00` diplomatic scan-triage against `.originals.pdf`:
+
+- **Fused Record-Type abbreviations & inter-word precedence numerals (`core/tags.py`, `proofing/corrections.py`):** Split fused abbreviation+callout superscripts (`_FUSED_ABBREV_CALLOUT_SUP_RE`) and suppressed inter-word precedence numerals (` 1 John 2 Thomas...`) in `_is_non_callout_superscript`; applied `_normalize_ir_block_orthography` during correction normalization.
+- **Apparatus & compositor-variant parity (`validation/apparatus_and_integrity.py`, `validation/__init__.py`, `compiler/reports.py`):** Suppressed leading `<sup>n</sup> Capital` marginal clause numbers on `margin_note` blocks in `unit_note_labels`, checked two-column footnote column-order parity (`set(distinct_callouts) == set(distinct_note_labels)`), and added `footnote_marker_mismatch` -> `footnote_compositor_variant` to `_SCAN_CONFIRMED_UPGRADES` and `human_labels`.
+- **17th-century colonial ledgers (`validation/tables.py`):** Added `xs|Zer|Pag` to `_STRIP_DECOR_RE` and `_DEDUCT_ROW_LABEL_RE`, preserved `<sup>`/`<sub>` and `<fraction>` tags through `_normalize_blind_total_cell` / `validate_tables` and `parse_colonial_number`, added `Pag_Fan_Cash` (15, 9), `Zer_Laris_Reis` (3, 80), and `Mahm_Pice` (32,) to `_COMPOUND_UNIT_SCHEMES`, negated `Deduct`/`less` rows in `_validate_compound_subcolumns` and `_judge_columns`, and collapsed cumulative subtotals in `_collapse_subtotals`.
+- **Script & token-leak guards (`core/scripts.py`, `validation/scripts_and_orthography.py`, `extraction/pipeline.py`):** Registered IPA, Super/Sub, Letterlike, Latin Ext-C, and Math Alnum in `SCRIPT_RANGES`, added `"ł"` to `PALEOGRAPHIC_RECORD_TYPE_LATIN`, flagged non-native alphabetic codepoints (including Ethiopic/Syllabics/Tai Le) in `_scan_codepoints`, and broadened `_CJK_TOKEN_LEAK_RE` to catch mixed Latin+Ethiopic/Syllabics/Tai Le tokens.
+- **Scan-verified `$0.00` triage & verification (`tests/test_corpus_harness_invariants.py`, `CATALOG_STATUS.md`):** Recorded scan-verified corrections and `record_scan_checks` ledgers for `eic-first-letter-book-1600-1619` (`97.8`, `community`), `english-factories-india-1618-1621-vol-01` (`100.0`, `machine_checked`), `english-factories-india-1622-1623-vol-02` (`100.0`, `community`), and `early-history-of-india-1924` (p. 368 `Ajantā`), reducing `blocked_draft` editions to `0` (`37/37` passing `validate-edition --all --strict-shelf`, `akshara doctor` `ok: true`, `./verify` `300` offline tests passing).
+
+**Rejected:** Altering printed 17th-century compositor misprints (e.g., duplicate footnote markers or literal addend discrepancies) without recording diplomatic `scan_checks`, or guessing unverified `t`/`ṭ` diacritics against the page image.
+

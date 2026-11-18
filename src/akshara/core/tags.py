@@ -63,6 +63,10 @@ _MIXED_FRAC_TIGHT_RE = re.compile(
     r"(\d)<sup\b[^>]*>\s*(\d+)\s*</sup\s*>(?=\s*[/\u2044\u2215]\s*(?:<sub\b|[₀-₉0-9]))",
     re.IGNORECASE,
 )
+_FUSED_ABBREV_CALLOUT_SUP_RE = re.compile(
+    r"(?<=[A-Za-z])<sup\b[^>]*>\s*([A-Za-z]{1,4})\s*(\d{1,2})\s*</sup\s*>",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -147,6 +151,7 @@ def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
         source = _SPELLED_FRAC_TAG_RE.sub(r"<sup>\1</sup>\2<sub>\3</sub>", source)
         source = _STACKED_SUP_SUB_FRAC_RE.sub("<sup>\\1</sup>\u2044<sub>\\2</sub>", source)
         source = _MIXED_FRAC_TIGHT_RE.sub(r"\1 <sup>\2</sup>", source)
+        source = _FUSED_ABBREV_CALLOUT_SUP_RE.sub(r"<sup>\1</sup><sup>\2</sup>", source)
     plain_parts: list[str] = []
     open_stack: list[tuple[str, int]] = []
     spans: list[StyleSpan] = []
@@ -429,6 +434,16 @@ def _is_non_callout_superscript(plain_text: str, span_start: int, span_end: int,
     # French/Latin manuscript & honorific abbreviations (`f<sup>o</sup>`, `r<sup>o</sup>`, `v<sup>o</sup>`, `N<sup>o</sup>`, `M<sup>me</sup>`)
     m_stem = re.search(r"(?:^|[\s(\[«\"'“‘])([A-Za-z]{1,4})$", before)
     if m_stem and low in _ABBREV_SUP_PAIRS.get(m_stem.group(1).lower(), frozenset()):
+        return True
+    # Inter-word precedence numerals (`Iohn <sup>2</sup> ffowler ... Iohn <sup>10</sup> Stoughton`)
+    if (
+        cleaned.isdigit()
+        and span_start > 0
+        and span_end < len(plain_text)
+        and plain_text[span_start - 1] in " \t"
+        and plain_text[span_end : span_end + 1] in " \t"
+        and len(re.findall(r" \d{1,2} [A-Z]", plain_text)) >= 5
+    ):
         return True
     return False
 

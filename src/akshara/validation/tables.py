@@ -32,7 +32,7 @@ _MEAN_SUMMARY_LABEL_RE = re.compile(
 )
 _LEADER_TAIL_OR_HEAD_RE = re.compile(r"(?:^(?:[\s.…·]+)|(?:[\s.…·]+)$)")
 _EMPTY_CELL_RE = re.compile(r"^[\s.–—\-…*†‡§‖¶]*$")
-_STRIP_DECOR_RE = re.compile(r"[\s,£$₹\u09f2\u09f3*†‡§‖¶]|(?:^|\s)(?:Rs|rs|Re)\.?")
+_STRIP_DECOR_RE = re.compile(r"[\s,£$₹\u09f2\u09f3*†‡§‖¶]|(?:^|\s)(?:Rs|rs|Re|xs|Zer|Pag)\.?")
 _SEPARATE_NUMBERS_RE = re.compile(r"\d\s+\d")
 _NUMBER_RE = re.compile(r"^-?\d+(?:\.\d+)?$")
 # Single-cell compound currency e.g. "Rs. 12-8-6", "12/8/6", or "£ 4 12 6" (matching separator style)
@@ -72,6 +72,7 @@ _BENGALI_CURRENCY_FRACTIONS: dict[str, float] = {
 }
 _CARRIED_OVER_LABEL_RE = re.compile(r"\b(?:carried\s+(?:over|forward)|carry\s+forward)\b", re.IGNORECASE)
 _BROUGHT_FORWARD_LABEL_RE = re.compile(r"\b(?:brought\s+(?:forward|over)|amt\.?\s+brought\s+over)\b", re.IGNORECASE)
+_DEDUCT_ROW_LABEL_RE = re.compile(r"^\s*(?:deduct|less)\b", re.IGNORECASE)
 
 _OCR_DIGIT_LOOKALIKES = str.maketrans({"I": "1", "l": "1", "|": "1", "O": "0", "o": "0"})
 
@@ -85,7 +86,7 @@ _BLIND_SUP_SUB_FRAC_RE = re.compile(
     r"<sup>\s*(\d+)\s*</sup>\s*[/\u2044\u2215]?\s*<sub>\s*(\d+)\s*</sub>",
     re.IGNORECASE,
 )
-_BLIND_INLINE_TAG_RE = re.compile(r"</?(?:i|b|sc|sup|sub)>", re.IGNORECASE)
+_BLIND_INLINE_TAG_RE = re.compile(r"</?(?:i|b|sc)>", re.IGNORECASE)
 
 
 def _normalize_blind_total_cell(raw: str) -> str:
@@ -93,11 +94,14 @@ def _normalize_blind_total_cell(raw: str) -> str:
     if "<unclear>" in txt.lower():
         return txt
     txt = _BLIND_SUP_SUB_FRAC_RE.sub(r" \1/\2", txt)
+    txt = re.sub(r"(?<=\d)<fraction\b[^>]*>", " ", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"</?fraction\b[^>]*>", "", txt, flags=re.IGNORECASE)
     txt = _BLIND_INLINE_TAG_RE.sub("", txt)
     txt = html.unescape(txt)
     if "<unclear>" in txt.lower():
         return txt
     txt = strip_footnote_callouts_plain(txt).strip()
+    txt = re.sub(r"</?(?:sup|sub)>", "", txt, flags=re.IGNORECASE).strip()
     txt = txt.replace("\u2019", "'").replace("\u2018", "'").replace("\u2044", "/").replace("\u2215", "/")
     if _BLIND_LEADER_ONLY_RE.match(txt):
         return ""
@@ -187,7 +191,9 @@ def validate_tables(
         bid = str(finding.get("block_id") or "")
         live_blk = block_by_id.get(bid)
         if live_blk is not None and live_blk.get("cells"):
-            full_c = [str(c.get("plain_text") or c.get("text") or "") for c in live_blk["cells"]]
+            full_c = [
+                str(c.get("tagged_text") or c.get("text") or c.get("plain_text") or "") for c in live_blk["cells"]
+            ]
         else:
             full_c = [str(c) for c in (finding.get("full_page_total_cells") or [])]
         blind_c = [str(c) for c in (finding.get("blind_strip_total_cells") or [])]
@@ -640,6 +646,9 @@ def expand_table_grid_2d(
 def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | None:
     """Parse standard numerals, Indian lakh/crore commas, vulgar fractions, or Rs.a.p. / £.s.d. triplets."""
     text = cell.strip()
+    if "<fraction" in text.lower():
+        text = re.sub(r"(?<=\d)<fraction\b[^>]*>", " ", text, flags=re.IGNORECASE)
+        text = re.sub(r"</?fraction\b[^>]*>", "", text, flags=re.IGNORECASE).strip()
     if not text or _EMPTY_CELL_RE.match(text):
         return 0.0
 
@@ -1049,6 +1058,8 @@ _COMPOUND_UNIT_SCHEMES: dict[str, tuple[int, tuple[int, ...], str]] = {
     "Rs_a_p": (3, (16, 12), "Rs."),
     "GBP_s_d": (3, (20, 12), "£"),
     "Pag_Fan_An": (3, (10, 16), "Pag."),
+    "Pag_Fan_Cash": (3, (15, 9), "Pag."),
+    "Zer_Laris_Reis": (3, (3, 80), "Zer."),
     "Rs_a_g": (3, (16, 20), "Rs."),
     "Candies_Maunds_Seers": (3, (20, 40), "Candies"),
     "Mds_Srs_Ch": (3, (40, 16), "Mds."),
@@ -1059,6 +1070,7 @@ _COMPOUND_UNIT_SCHEMES: dict[str, tuple[int, tuple[int, ...], str]] = {
     "Candies_Maunds": (2, (20,), "Candies"),
     "Mudies_Hanies": (2, (40,), "Mudies"),
     "Mds_Srs": (2, (40,), "Mds."),
+    "Mahm_Pice": (2, (32,), "Mahm."),
     "Acres_Gunthas": (2, (40,), "A."),
     "Bighas_Kathas": (2, (20,), "B."),
 }
@@ -1091,6 +1103,14 @@ def _match_compound_scheme(norm: list[str], col: int, width: int) -> str | None:
             return "GBP_s_d"
         if t0 in {"pagodas", "pag"} and t1 in {"fanams", "fan"} and t2 in {"anas", "annas"}:
             return "Pag_Fan_An"
+        if t0 in {"pagodas", "pag"} and t1 in {"fanams", "fan"} and t2 in {"cash", "ca"}:
+            return "Pag_Fan_Cash"
+        if (
+            t0 in {"zer", "xerafins", "xer", "xs"}
+            and t1 in {"laris", "lāris", "lari", "lāri"}
+            and t2 in {"reis", "rees", "re"}
+        ):
+            return "Zer_Laris_Reis"
         if t0 in _RS_HEAD and t1 in _ANNA_HEAD and t2 in {"g", "gandas", "gundas"}:
             return "Rs_a_g"
         if t0 in _CANDY_HEAD and t1 in _MAUND_HEAD and t2 in _SEER_HEAD:
@@ -1115,6 +1135,8 @@ def _match_compound_scheme(norm: list[str], col: int, width: int) -> str | None:
             return "Mudies_Hanies"
         if p0 in _MAUND_HEAD and p1 in _SEER_HEAD:
             return "Mds_Srs"
+        if p0 in {"mahm", "mahmudis", "mahmūdīs"} and p1 in {"pice", "pices"}:
+            return "Mahm_Pice"
         if (p0 in {"acres", "ac"} and p1 in (_GUNTHA_HEAD | {"g"})) or (p0 == "a" and p1 in _GUNTHA_HEAD):
             return "Acres_Gunthas"
         if p0 in _BIGHA_HEAD and p1 in _KATHA_HEAD:
@@ -1173,8 +1195,11 @@ def _validate_compound_subcolumns(
         val = _to_minor_units(cells)
         if val is None:
             return [], False
+        row_lbl = next((c.strip() for c in cells if c.strip()), "")
+        if _DEDUCT_ROW_LABEL_RE.match(row_lbl):
+            val = -abs(val)
         row_minors.append(val)
-        row_labels.append(next((c.strip() for c in cells if c.strip()), ""))
+        row_labels.append(row_lbl)
 
     judged = {start_col: list(row_minors)}
     contributing = _collapse_subtotals(judged, len(row_minors), row_labels=row_labels)
@@ -1241,6 +1266,9 @@ def _judge_columns(
             if v is None:
                 ok = False
                 break
+            row_lbl = next((c.strip() for c in row if c.strip()), "")
+            if _DEDUCT_ROW_LABEL_RE.match(row_lbl):
+                v = -abs(v)
             col_vals.append(v)
         if ok and len(col_vals) >= MIN_DATA_ROWS:
             judged[col] = col_vals
@@ -1355,6 +1383,13 @@ def _collapse_subtotals(
                 top = [idx]
                 open_run = []
                 continue
+        if (
+            len(top) >= 2
+            and not open_run
+            and all(abs(sum(vals[m] for m in top) - vals[idx]) < 0.5 for vals in judged.values())
+        ):
+            top = [idx]
+            continue
         min_run = 1 if _CARRIED_OVER_LABEL_RE.search(lbl) else MIN_DATA_ROWS
         closes = len(open_run) >= min_run and all(
             abs(sum(vals[m] for m in open_run) - vals[idx]) < 0.5 for vals in judged.values()

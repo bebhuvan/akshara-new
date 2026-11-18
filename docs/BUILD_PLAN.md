@@ -88,7 +88,7 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
 
 ## 4. Current Status (2026-11-18) and how a new book is done
 
-**State.** **79** registered books (`37` compiled active editions: `13` `machine_checked` at `100.0`, `24` `community` including `3` un-triaged 17th-century Record-Type volumes currently gated `blocked_draft` on `publish`, `0` `blocked`). All `37/37` compiled editions pass `akshara validate-edition --all --strict-shelf` with `0` split same-style tags and `0` stale proof pages; `./verify` passes (`297` offline tests); `akshara doctor` is clean (`ok: true`); nothing is published publicly yet. Measurements and caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` §5–7; decisions `D23–D33`.
+**State.** **79** registered books (`37` compiled active editions: `14` `machine_checked` at `100.0`, `23` `community`, `0` `blocked`, `0` `blocked_draft`). All `37/37` compiled editions pass `akshara validate-edition --all --strict-shelf` with `0` split same-style tags and `0` stale proof pages; `./verify` passes (`300` offline tests); `akshara doctor` is clean (`ok: true`); nothing is published publicly yet. Measurements and caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` §5–7; decisions `D23–D34`.
 
 **Readers** (`DECISIONS.md` D28; the profile is a default, not a law):
 - `english_prose` -> gemini-3.8-flash; `transliteration` / `indic_script` / `tables` -> gemini-4-hydrogen.
@@ -113,7 +113,7 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
    Expect a 55–75 first pass rising to the 80s (Smith 54.8 -> 83.8).
 
 **Open decisions for Bhuvanesh** (do not decide them for him):
-- Earlier sub-70 legacy books have now been re-extracted/repaired above 70 (`Naoroji 75.6`, `Journey I 79.9`, `Musalmans 99.4`), while 3 un-triaged 17th-century Record-Type books sit below 70 (`eic-first-letter-book-1600-1619` 62.0, `english-factories-india-1618-1621-vol-01` 54.0, `english-factories-india-1622-1623-vol-02` 55.5; `recommended_gate="blocked_draft"` blocked by default in `akshara publish` unless `allow_blocked=True`, D32; also note IA item `b29352678_0002` extracted under `vol-02` is Wellcome's 1665–1667 volume): scan-triage to promote / relabel or keep draft?
+- The 3 previously sub-70 17th-century Record-Type books have now been hardened & scan-triaged cleanly above 90 (`eic-first-letter-book-1600-1619` `97.8` `community`, `english-factories-india-1618-1621-vol-01` `100.0` `machine_checked`, `english-factories-india-1622-1623-vol-02` `100.0` `community`, `0` `blocked_draft` across all 37 compiled books, D34); note IA item `b29352678_0002` extracted under `vol-02` is Wellcome's 1665–1667 volume — relabel/re-slug or keep under current ID before public release?
 - What "verified" means for a solo project (D18 Open).
 - Mughal Administration: promote its stored Hydrogen run (`workspace/experiments/mughal-administration/g4-hydrogen-batch-v1`) after a scan check? (Flash
   "fixed" printed misprints there; the reader rule now says Hydrogen.)

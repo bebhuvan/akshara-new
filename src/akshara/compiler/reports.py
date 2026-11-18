@@ -440,6 +440,7 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
         "table_suspect_ocr_digit": "table cells containing possible digit/letter lookalikes (`1`/`I`, `0`/`o`)",
         "table_ragged_columns": "tables where one or more rows have inconsistent column width relative to the header",
         "footnote_marker_mismatch": "pages where a footnote marker and note body could not be paired automatically",
+        "footnote_compositor_variant": "attested compositor footnote callout/note variants preserved diplomatically from the scan",
         "unlabelled_footnote": "footnote blocks without an explicit printed marker",
         "orthographic_diacritic_drift": "proper nouns or transliterated terms whose diacritics vary across pages",
         "orthographic_compositor_variant": "attested compositor spelling variants preserved diplomatically from the scan",

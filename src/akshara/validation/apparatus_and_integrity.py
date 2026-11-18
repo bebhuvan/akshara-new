@@ -239,6 +239,16 @@ def validate_apparatus_and_integrity(
         biblio_candidates: list[dict[str, Any]] = []
         verso_has_biblio_note = False
 
+        unit_note_labels: set[str] = set()
+        for up in unit_pages:
+            for blk in by_page.get(up, []):
+                if blk.get("type") == "footnote" and blk.get("note_label") is not None:
+                    raw_nl = str(blk.get("note_label"))
+                    for m in split_note_label_markers(raw_nl) or (raw_nl,):
+                        cleaned_nl = m.strip("().")
+                        if cleaned_nl:
+                            unit_note_labels.add(cleaned_nl)
+
         for up in unit_pages:
             up_blocks = by_page.get(up, [])
             prev_non_trivial_type: str | None = None
@@ -246,7 +256,16 @@ def validate_apparatus_and_integrity(
             for blk in up_blocks:
                 btype = blk.get("type")
                 if btype in FOOTNOTE_CALLOUT_CARRIERS:
-                    for marker in extract_inline_markers(str(blk.get("tagged_text") or "")):
+                    blk_tt = str(blk.get("tagged_text") or "")
+                    skip_leading_clause: str | None = None
+                    if btype == "margin_note":
+                        m_lead = re.match(r"^\s*<sup>\s*(\d{1,2})\s*</sup>\s+[A-Z]", blk_tt)
+                        if m_lead and m_lead.group(1) not in unit_note_labels:
+                            skip_leading_clause = m_lead.group(1)
+                    for marker in extract_inline_markers(blk_tt):
+                        if skip_leading_clause is not None and marker == skip_leading_clause:
+                            skip_leading_clause = None
+                            continue
                         if _looks_like_note_marker(marker):
                             callout_carrier_by_marker.setdefault(marker, str(blk["block_id"]))
                             if btype == "table_row":
@@ -365,7 +384,7 @@ def validate_apparatus_and_integrity(
         prose_count_mismatch = (
             not table_callouts
             and len(prose_callouts) != len(note_labels)
-            and not (len(prose_callouts) > len(note_labels) and distinct_callouts == distinct_note_labels)
+            and not (len(prose_callouts) > len(note_labels) and set(distinct_callouts) == set(distinct_note_labels))
             and (prose_callouts or note_labels)
         )
         if missing_notes or extra_notes or prose_count_mismatch:

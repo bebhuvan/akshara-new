@@ -1,0 +1,196 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1618-1621-vol-01",
+  "corrections": [
+    {
+      "correction_id": "ef1-p0056-b0005",
+      "page_number": 56,
+      "block_id_hint": "p0056-b0005",
+      "anchor_text": "‘Wheras the honourable lord Asaph-chan hath sett out from the Great Mogolls port of Goga [Goghā], in the Bay of Cambaya, the shipp called the Ghehangier [Jahāng",
+      "op": "set_text",
+      "replacement_tagged_text": "‘Wheras the honourable lord Asaph-chan hath sett out from the Great Mogolls port of Goga [Goghā], in the Bay of Cambaya, the shipp called the <i>Ghehangier</i> [<i>Jahāngīr</i>], under the command and conduct of Eclaus [Ikhlās], captain, and Bahaud [Bahādur?], pilat, to passe into the Redd Sea in course of merchandiz,’ and has applied to Roe for a safe-conduct, these are to desire all English commanders to refrain from molesting that vessel and its mariners. Notwithstanding, ‘yf any ship of India or either of Goga, Suratt or Cambaya happen to come or fall in company of the English fleete homward bound, as they come into Suratt . . . I wish them to keepe company, and to stay them at the Barr of Suratt untill they heare from shore how our trade continewes.’ If all be well, ‘then to suffer them quietly to goe at their pleasurs.’ (<i>Signed copy. 1¼ pp.</i>)",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix U+0123 -> ī (Jahāngīr).",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0069-b0003",
+      "page_number": 69,
+      "block_id_hint": "p0069-b0003",
+      "anchor_text": "rigorous, except in scearching for things to please, and what trouble wee have is for hope of them and by our owne disorders.... The Fleminge is planted at Sura",
+      "op": "set_text",
+      "replacement_tagged_text": "rigorous, except in scearching for things to please, and what trouble wee have is for hope of them and by our owne disorders.... The Fleminge is planted at Suratt, [and] hath obteyned a firmaen upon as good tearmes almost as wee.<sup>1</sup> I did my endeavour to crosse him, but they come in upon the same ground that wee began, and by which wee subsist, feare. And if I fynd not all performed with mee now promised, I shalbe so bould as to chasten them once agayne; els the Duch wilbe before hand and doe it first, and then hee wilbe the brave man.' His endeavours to obtain satisfaction for debts and injuries. 'Now I am upon best tearmes, and if the court were settled would soone finish these my teadious labors. You shalbe sure of as much priviledge as any stranger, and right when the subject dares not plead his.' The experiment of taking goods up the river to Surat has resulted in failure, owing to the many sandbanks. 'Wee must sticke to Swally Roade.' Roe has tried to compound for the customs for a fixed annual payment, but the terms demanded were too high. Has hopes of concluding a peace with the Portuguese, and the Jesuit at court<sup>2</sup> has written to Goa to further it. The Viceroy has sent a representative to greet the Mogul on his visiting Gujarāt, but Jahāngīr refuses to receive him unless he brings fit presents. Should he appear at court, Roe will make overtures to him for the conclusion of a three years' truce. 'If I can, upon safe and honorable tearms, effect it, I shall thinck it of good meritt toward you.' The best way to force the Portuguese to consent is 'by chastising their neighbowrs for their sakes', as by obliging the Indian traders who take Portuguese passes to pay as much to the English; 'for the Portugall hath noe other right but as lords of the sea, which it is evident now he is not, and therfore the tribute due to us.' It is partly for this that Roe has pressed the sending of a ship to the Red Sea. Another way is for the fleet to blockade Goa instead of remaining for months at Surat. Pring would have undertaken this but for the leakiness of the <i>Royal</i>",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix U+0123 -> ī (Jahāngīr).",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0162-b0003",
+      "page_number": 162,
+      "block_id_hint": "p0162-b0003",
+      "anchor_text": "It is to be feared that, ‘in regard of Swarez his neare aquayntance, beeinge factor, as wee are informed, for some of Chachanas cheife ministers,’ the matter is",
+      "op": "set_text",
+      "replacement_tagged_text": "It is to be feared that, ‘in regard of Swarez his neare aquayntance, beeinge factor, as wee are informed, for some of Chachanas cheife ministers,’ the matter is purposely protracted to give Soares time to apply to the Prince for the revocation of the order. Biddulph must put the case before ‘Afsull Chan<sup>1</sup> and Afsull Chan [<i>see</i> p. 36 <i>n.</i>], the Kinge and Princes cheife agentes’, pointing out the loss caused by the detention of the caravan, and soliciting its release, the English ‘havinge in so many partes of this kingdom sufficiente meanes to satisfie whatsoever justise, after hearinge the case, shall determine in his behalfe’. If necessary, he should appeal to the King or Prince to decide the case, ‘Chan Chana havinge already declared himselfe a parsiall judge in the cause.’ Commend their other grievances to his intercession; and would be glad to learn his opinion as to the advisability of stopping the Prince’s ship to force satisfaction. ‘What you did att Surainge<sup>2</sup> wee perceave, and the reason you disliked from providinge the quantety of chyntes injoyned by Sir Thomas Roe; those of Agra beeinge lesse fine and more stronge will not, wee knowe, bee misliked for hanginges in England, and therefore desire you will at least provide some few sortes for tryall.’ ‘Taylors in Suratt are not plentifull enough to worke what wee would sett them too,’ and time will not permit the making of any ‘chintes’ into quilts; so they must be sent to England unmade. Urge the early dispatch of goods. ‘If the two princes<sup>3</sup> difference might bee to our advantage and the remove of our lord, wee should not be sorry to heare itt; butt the Kinges progress to Cashmeare will bee many wayes prejudiciall unto our businesse, which some occacion beafore the time of his departure wee hope may alter.’ (<i>Copy. 2<frac>1/2</frac> pp.</i>)",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 162: Katakana slip -> injoyned.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0203-b0003",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0003",
+      "anchor_text": "The Captain of the Castle, who had ‘engaged his promise for our saphetie’, rebuked the Governor, and there was a dispute between them. The Dutch redeemed one of",
+      "op": "set_text",
+      "replacement_tagged_text": "The Captain of the Castle, who had ‘engaged his promise for our saphetie’, rebuked the Governor, and there was a dispute between them. The Dutch redeemed one of the imprisoned servants of the English for 120 [mahmūdīs?]. [The Governor] has now left the town. They fear the depredations of the Danes and others will be revenged on them; and they would be glad of the opinion of the Ahmadābād factors as to the desirability of dissolving the trade if better conditions cannot be obtained. Remittance of money to Ahmadābād. They have no ‘toyes’ to give his Governor, as by the Company’s orders all that came in the fleet were sent to Persia; in any case they would have assuredly been stopped by the Prince’s officers ‘for there master sight; which this yeare will [? har]dly (as hearetofore) procure them musserads’ [<i>see</i> p. 126]. (<i>Copy. Much damaged. 5¾ pp.</i>)",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 203: [mahmūdīs?].",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0241-b0006",
+      "page_number": 241,
+      "block_id_hint": "p0241-b0006",
+      "anchor_text": "Their coral is still detained in the custom-house, in spite of the Prince’s farmān for its release, and as they have repeatedly refused to sell it ‘for the Prin",
+      "op": "set_text",
+      "replacement_tagged_text": "Their coral is still detained in the custom-house, in spite of the Prince’s farmān for its release, and as they have repeatedly refused to sell it ‘for the Prince his sercare’ [<i>see</i> p. 160] ‘Jemsheir Beag,’ the Governor, has imprisoned the English shroffs and ‘lynen broker’, for buying and selling to them without his leave, and is now ‘daylie instigateinge by his ministers underhand that excepte wee soulde the same there could bee noe peaceable liveinge for us, but that our busines would receive a present stoppe, and persones molestation in sundrie kindes, and one the contrarye, effecting his will in the sale therof, wee were promised all freedome in our trade and performance of whatsoever elce wee woulde desire’. Further, it was reported that he intended (being superintendent of the custom-house) to rate it at one-half of its value, which would occasion a loss of more than 3,000<i>l.</i> They are determined not to sell him the coral, but have ‘att the motion of his owne ministers proffered a private guift’. It has been agreed ‘that for 1,000 royals of eyght bribe to the Governor, 100 ditto royals to the broker, and the saile of 2,000 maunds leade into the Prince his warehowse at a ma[hmūdī] per maund lesse then wee ordinary [sold?] att and paid custome for, wee should have our currall released, libertye to buy and sell with whome wee pleased, lycence to transporte our goods of any quallety, and bee restored to our former dwellinge house, and that the Prince his officers should for ever hereafter desist from all pretence of marchandizeing in our comodities’. This is now confirmed, and the money ordered to be taken to him by Rastell",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 241: ma[hmūdī].",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0255-b0003",
+      "page_number": 255,
+      "block_id_hint": "p0255-b0003",
+      "anchor_text": "return from Persia last year, and ‘if you performe not this yere you will give them small incouragement to contynue that trade, which hitherunto hath yelded no ",
+      "op": "set_text",
+      "replacement_tagged_text": "return from Persia last year, and ‘if you performe not this yere you will give them small incouragement to contynue that trade, which hitherunto hath yelded no proffit, but great charges’. No Indian goods sent this year; and the Bantam factors require further advice before dispatching any of their commodities to Persia. The fleet should be sent back to Surat as speedily as possible. The goods already provided at Surat for England include 1,200 churls of indigo, 12,000 pieces of broad baftas, 24,000 pieces of ‘duttes’, and 60,000 pieces of narrow baftas, besides semianoes, carpets, &c. Nothing provided for the southwards. Disposal of the quicksilver, tin, coral, cloth, &c., brought from home last year. ‘The King, Queene, and Prince have paid their debts.’ Surat factory is in debt 100,000 mahmūdīs. Rs. 2,000 of the old Agra debt recovered, and the rest declared by Biddulph to be safe. Rs. 3,162 charged on Surat by the Achin factory. ‘It is most needefull that our masters at home take good consideracion to send men of good faculty to match with Coen, for he wilbe too cunnyng for our people there.’ Overpayment to Richard Sanders, the surgeon, to be recovered at home. (<sup>3</sup>/<sub>4</sub> <i>p.</i>)",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 255: mahmūdīs.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0257-b0003",
+      "page_number": 257,
+      "block_id_hint": "p0257-b0003",
+      "anchor_text": "of islands1, but could find no ground for anchoring, though a few of the natives came aboard. October 11. Saw the coast of India. October 14. Guided by some fis",
+      "op": "set_text",
+      "replacement_tagged_text": "of islands<sup>1</sup>, but could find no ground for anchoring, though a few of the natives came aboard. October 11. Saw the coast of India. October 14. Guided by some fishermen, they anchored near ‘Baccanor<sup>2</sup>’, whence they obtained some refreshments. October 18. Set sail. October 26. Put into Dābhol. November 2. Set sail. November 6. The <i>Hart</i> and <i>Eagle</i> departed for Persia. November 9. The <i>London</i> and <i>Roebuck</i> anchored in Swally Road, where they found the <i>Wappen</i> [<i>see</i> p. 200], a Dutch ship of 1,000 tons. The President and Messrs. James and Hopkinson came on board the same evening. November 10. Consultation held, at which it was decided to follow the <i>Hart</i> and <i>Eagle</i> for their protection against the Portuguese. About noon the <i>Wappen</i> sailed for Bantam. November 11. Fourteen chests of rials sent up to Surat under a guard of twenty-four musketeers. November 12. Mīrzā Muhammad Yār, brother of the Governor of Broach, and his two nephews insisted on going on board the ships, in spite of Kerridge’s efforts to induce them to postpone their visit. They lodged aboard the <i>London</i> that night, and the next day went over the <i>Roebuck</i>, after which they departed ‘exceedinglie well contented’.<sup>3</sup> (25½ <i>pp.</i>)",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 257: Mīrzā.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0257-b0007",
+      "page_number": 257,
+      "block_id_hint": "p0257-b0007",
+      "anchor_text": "2 Barkšr, in South Kanara, forty-two miles north of Mangalore.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>2</sup> Barkūr, in South Kanara, forty-two miles north of Mangalore.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 257 fn 2: Barkūr.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0289-b0005",
+      "page_number": 289,
+      "block_id_hint": "p0289-b0005",
+      "anchor_text": "(ii) List of goods to be purchased at the various factories during the coming year. In Surat: narrow baftas, sealing-wax, turmeric and gum-lac 'of sort danna' [",
+      "op": "set_text",
+      "replacement_tagged_text": "(ii) List of goods to be purchased at the various factories during the coming year. In Surat: narrow baftas, sealing-wax, turmeric and gum-lac 'of sort danna' [<i>see</i> p. 84]. In Ahmadābād: indigo, narrow white baftas, 'dutties Dolka,' dyed baftas (crimsons, carnadines, watchets), 'seares whited' (including some 'stript with blew for napkininge'), green ginger, gum-lac ('of the sort choupra refined into small cakes', and some 'of the sort danna'), and 'dutties Dolka died into watchetts'. In Agra: indigo, 'semianas,' 'sehum cloth,' 'callicoes of all sorts' (including 20,000 pieces from Lahore and the parts adjacent), 'quilltes of Bengala,' Bengala silk (100 maunds), gum-lac ('chuppra,' 'danna,' and 'ruslake in clodds'), and samples of musk and civet from Lahore. In Broach: baftas, narrow and broad, 'nicanees,' stuffs ('popelee, chuckerians and hasseines, and capperees'), and 'erames.' In Baroda: baftas, narrow and broad. Total cost estimated at mahmūdīs 796,895. (<i>In all 5 pp.</i>)",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 289: CJK slip -> dutties Dolka.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0302-b0003",
+      "page_number": 302,
+      "block_id_hint": "p0302-b0003",
+      "anchor_text": "rejected, the shroffs saying it was ‘not by theire shaweⁱ, but by one Calyane [Kalyān] of Agra’, whose ‘gamoshtye²’ has now left Patna. They have, however, sinc",
+      "op": "set_text",
+      "replacement_tagged_text": "rejected, the shroffs saying it was ‘not by theire shawe<sup>1</sup>, but by one Calyane [Kalyān] of Agra’, whose ‘gamoshtye<sup>2</sup>’ has now left Patna. They have, however, since accepted the bill, whereupon Hughes, ‘to avoyde sutter jegres<sup>3</sup>,’ discounted it. The shroffs intend to ‘natcare<sup>4</sup>’ the bill if necessary, and ‘use our cusmonna [<i>see p. 253 n.</i>] for recoverye of the debte there from the said Calyane’. If future bills were made out ‘at twise sevene dayes berbust<sup>5</sup>,’ ‘theire would bee much save in the deheig<sup>6</sup>,’ especially if they employed as speedy a ‘cassad’ [<i>see p. 145 n.</i>] as the last, who came in eleven days. ‘The exchange hence to Agra is at present but 1¼ rup[ees] per cent. lose betwene the tasye sickaw<sup>7</sup> and the hondye [<i>see p. 85 n.</i>] rupeye’; so it would be more profitable to draw on Agra than to await bills from thence. (<i>Copy.</i> 1¾ <i>pp.</i>)",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 302: tag Unicode superscripts 1..7 as <sup> footnote callouts.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0302-b0006",
+      "page_number": 302,
+      "block_id_hint": "p0302-b0006",
+      "anchor_text": "THOMAS KERRIDGE, AT SEA⁸, TO PRESIDENT FURSLAND AT BATAVIA, APRIL 9, 1621 (O. C. 950).",
+      "op": "set_text",
+      "replacement_tagged_text": "THOMAS KERRIDGE, AT SEA<sup>8</sup>, TO PRESIDENT FURSLAND AT BATAVIA, APRIL 9, 1621 (<i>O. C.</i> 950).",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 302: tag Unicode superscript 8 as <sup> footnote callout.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0321-b0004",
+      "page_number": 321,
+      "block_id_hint": "p0321-b0004",
+      "anchor_text": "1 Mansťr Khān, described later as a ‘Portugall renegado’.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> Mansūr Khān, described later as a ‘Portugall renegado’.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 321 fn 1: Mansūr Khān.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0328-b0003-split",
+      "page_number": 328,
+      "block_id_hint": "p0328-b0003",
+      "anchor_text": "‘Banians books’; so the ‘Cassie’ does not know what to do. Advice as to the settlement of the dispute. By the ‘casaina1’ they received the amber and scales and ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "‘Banians books’; so the ‘Cassie’ does not know what to do. Advice as to the settlement of the dispute. By the ‘casaina<sup>1</sup>’ they received the amber and scales and have credited Surat accordingly. ‘Upon the arivall of Isack Beag (whome wee have vizited according to your orders), wee solicited anew Afzullchon for the Princes firmaen, promised at first in presence of many hombras<sup>2</sup>, both of King and Prince. With much earnestnes he tould us that [he ?] had receaved letters from the Mellik Amber that our shipps had taken a junck of his comeing from the Red Sea : that Cojah Abdala Hassan<sup>3</sup> had received advize from Surrat that [               ] taken out of the Pr[               ] pretences they knew not [            ] unreasonnable and trouble [               ] at first to have sought rest[itution      ] by way of peticion to the Mellick and [               ] before wee had taken such violent course [               ] weare soe troublesome and unprofitable that the P[rince had] resolved to give us leave to departe his kingdom [? and if not, to] commaund us forth by force, if [we] would not live as [               ] and discreet marchaunts. To which wee replyed [with the li]ke earnestnes that notwithstanding the tyme of w[inter] had made the wayes unsafe and unpassable for any of our nation to travell to the court of the Mellick with securitie, yet wee had indevored to make our recourse to his ambassador in sute (?) of satisfaction according to equitie, but could not be admitted to his presence, hee denieing conversation with us, and onely sent a scornefull and proud messuadges [<i>sic</i>] in liue of justice or restitucion ; affirmeing that the Mellicks and [<i>sic</i>] unhonnorable action by breatch of his word and cowle<sup>4</sup> induced us to soe a setled resolution as to requite him with force and violence in soe that [not ?] a shipp or boate should passe to and from any of his ports untill wee weare fully satisfied. Wee further said that noe man knew better then himselfe the insufferable injuries wee had suffered this many yeares together, as well from the Princes servants and officers in Surratt, as from others the King and Princes subjects elce where : that wee weare not onely abused in our persons, dispoyled of our goods, but debarred of our trade, which hath been"
+        },
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> Treasure-caravan (see note on p. 91)."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Grandees (Arabic <i>umarā</i>, really the pl. of <i>amīr</i>)."
+        },
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> Khwāja Abdala Hasan."
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> Safe conduct (Ar. <i>qaul</i>)."
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 328: restore bottom paragraph after CJK loop and recover omitted footnotes 1..4.",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0329-b0003",
+      "page_number": 329,
+      "block_id_hint": "p0329-b0003",
+      "anchor_text": "and now is graunted us by their sundry firmaens extant: that for these wee have often sought by petition for justice and reformacion at the hands of the King, P",
+      "op": "set_text",
+      "replacement_tagged_text": "and now is graunted us by their sundry firmaens extant: that for these wee have often sought by petition for justice and reformacion at the hands of the King, Prince, and himselfe, and as yet could receave none, but rather more wrong heaped upon our sufferings, which we could not longer indure, but must be playne and give them to understand that wee intend to right our wrongs by our owne force, seeing wee cannot finde justice by the Prince, to whome wee are dayly sutors: that as wee came into this country by virtue of the Kings firmaen authorizing us, soe should' [<i>part torn away</i>]. 'After many other disputes [          ] desired us to have patience but a few [more days until the?] Prince should confir with Isack Beage [          ] have our firmaen; and to the end hee [might the] better knowe our desires, hee willed us to drawe [the parti]culers wee required; which haveing ready wee [then] delivered; the coppy whereof wee send you.' They are confident of obtaining redress, at all events as soon as the ships' arrival is announced. 'Yt is our opinions the[y] greatly feare us, and the more by the [          ] adjoyneing. By your dealeing roundly with them you shall [find] them tractable, not dare to oppose us or take any violent co[urse] to wrong us. Isack Beage useth us courteously, and gives us many promises of favor and frendship in all your affaires. His coming up to court (as wee understand) is through his owne desires, not called for. Hee hopes to be your Governour and Divan [dīwān], to remoove Jamshead Beage, against whome hee hath made some complaints. What they are wee understand not, but wee feare hee wilbe soe powerfull as worke his owne ends.' They send accounts received from Agra; also bills for money remitted to Surat. They are prepared to accept bills for as much more. Messages to the Agra and Ahmadābād factories. (<i>Copy. Damaged. 4½ pp.</i>)",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix U+0123 -> ī ([dīwān]).",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "ef1-p0356-b0005",
+      "page_number": 356,
+      "block_id_hint": "p0356-b0005",
+      "anchor_text": "Letters received and dispatched to Agra. Have sold their ‘Bulgar hides’, but find no demand for their coral, amber, and ivory. They are thinking of sending the ",
+      "op": "set_text",
+      "replacement_tagged_text": "Letters received and dispatched to Agra. Have sold their ‘Bulgar hides’, but find no demand for their coral, amber, and ivory. They are thinking of sending the amber to Agra. It is rumoured that [Soares], hearing of Bangham’s arrival, has applied to ‘Hackum Cushall [Hakīm Khush-hāl] for the Princes firmaen to send [for him].’ They do not believe this report, and are confident he can do nothing. ‘Hee pretends the losse [of] 25,000 rupies, showes all men long scrowles of part[iculars ?], which causeth many to beleeve",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix U+0123 -> ī ([Hakīm Khush-hāl]).",
+      "created_at": "2026-11-18T10:35:00+00:00"
+    }
+  ]
+}

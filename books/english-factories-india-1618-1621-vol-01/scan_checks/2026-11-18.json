@@ -1,0 +1,74 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1618-1621-vol-01",
+  "check_id": "scan-check-2026-11-18",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-18T10:35:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 116,
+      "block_id": "p0116-b0017",
+      "token": "Mahmūdīs | 106,932 | 14",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 116: multi-page invoice total literally prints 106,932 m. 14 p. (sum of p. 115–116 rows is 106,950 m. 14 p.)."
+    },
+    {
+      "page_number": 118,
+      "block_id": "p0118-b0031",
+      "token": "66,747 / Deduct 284 / 66,463",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 118: printed subtotal 66,747 minus 284 literally prints 66,463 (column-1 addends above sum to 64,087 in 1906 print)."
+    },
+    {
+      "page_number": 187,
+      "block_id": "p0187-b0006",
+      "token": "The Mirza",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 187: printed 'The Mirza' without macrons inside verbatim quotation."
+    },
+    {
+      "page_number": 222,
+      "block_id": "p0222-b0003",
+      "token": "Samana men",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 222: printed 'Samana' without macron inside 1619 quotation."
+    },
+    {
+      "page_number": 235,
+      "block_id": "p0235-b0006",
+      "token": "at? Samana",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 235: printed 'Samana' without macron inside quotation."
+    },
+    {
+      "page_number": 253,
+      "block_id": "p0253-b0010",
+      "token": "Allahabad-Benares",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 253 fn 1: printed 'Allahabad-Benares' without macrons."
+    },
+    {
+      "page_number": 392,
+      "block_id": "p0392-b0005",
+      "token": "menn'.1 / fn 2, 2",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 392: 1906 Clarendon Press compositor printed footnote label '2' twice at foot of page while body callouts are '1' and '2'."
+    },
+    {
+      "page_number": 392,
+      "block_id": "p0392-b0012",
+      "token": "2 'This courte...",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 392: first footnote at foot of page literally begins with compositor typo '2'."
+    },
+    {
+      "page_number": 400,
+      "block_id": "p0400-b0003",
+      "token": "for Samana",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 400: printed 'Samana' without macron inside 1621 quotation."
+    }
+  ]
+}

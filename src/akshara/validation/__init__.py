@@ -94,6 +94,10 @@ def run_all_validators(
                 "table_blind_total_confirmed",
                 "Confirmed against scan that full-page total row matches original print.",
             ),
+            "footnote_marker_mismatch": (
+                "footnote_compositor_variant",
+                "Confirmed against scan as original compositor apparatus discrepancy (preserved per Rule 4).",
+            ),
         }
         if verified_set or confirmed_blocks:
             upgraded_verified: list[ReviewItem] = []

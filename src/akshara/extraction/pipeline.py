@@ -1100,8 +1100,8 @@ def _release_error_or_record(
 _UNAMBIGUOUS_CSX_CHARS: frozenset[str] = frozenset("ģĢţŢťŤřŘḃḂŁłšŠĥĤ")
 _CJK_TOKEN_LEAK_RE = re.compile(
     r"[\u3040-\u30FF\uAC00-\uD7AF]|"
-    r"[A-Za-z][\u3400-\u9FFF\uF900-\uFAFF]|"
-    r"[\u3400-\u9FFF\uF900-\uFAFF][A-Za-z]"
+    r"[A-Za-z][\u3400-\u9FFF\uF900-\uFAFF\u1200-\u139F\u1400-\u167F\u1950-\u197F]|"
+    r"[\u3400-\u9FFF\uF900-\uFAFF\u1200-\u139F\u1400-\u167F\u1950-\u197F][A-Za-z]"
 )
 
 

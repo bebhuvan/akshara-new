@@ -104,6 +104,13 @@
       "token": "Proclamacon",
       "verdict": "printed_as_read",
       "note": "Verified on drift_3.jpg (p. 569): 'Proclamacon' printed without tilde on scan (adjacent to 'provicõn')."
+    },
+    {
+      "page_number": 172,
+      "block_id": "p0172-b0010",
+      "token": "Sacke",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 172: printed 'Sacke' with plain e (no ogonek)."
     }
   ]
 }
