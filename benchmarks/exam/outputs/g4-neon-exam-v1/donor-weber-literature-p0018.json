@@ -1,0 +1,173 @@
+{
+  "wire": {
+    "printed_folio": "xvi",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          138,
+          65,
+          172,
+          79
+        ],
+        "text": "xvi"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          343,
+          64,
+          665,
+          80
+        ],
+        "text": "<i>TABLE OF CONTENTS.</i>"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          224,
+          93,
+          777,
+          276
+        ],
+        "text": "32 ; Várkali, the school of the Śunakas, 33 ; Śaunaka, Pañchála Bábhravya, 34 ; mythology of the primitive Indo-Germanic time, 35 ; Persian and Indian cycles of legend, 36, 37 ; mode of life of the Indians in their ancient home, 37, 38 ; reasons why they left their ancient homes, 38, 39 ; different constituents of Ṛigveda-Saṃhitá, 39 ; gods to whom the hymns are addressed, 40 ; exegetic literature connected with the Saṃhitá : Yáska, 41 ; Sáyaṇa, 41, 42 ; editions, translations, &c., 43, 44.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          159,
+          279,
+          383,
+          295
+        ],
+        "text": "(b) <i>Bráhmaṇas</i>, 44–52."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          203,
+          296,
+          775,
+          439
+        ],
+        "text": "Aitareya- and Śán̄kháyana-Bráhmaṇas, 44 ; data therein bearing on time of their composition, 45 ; they presuppose earlier compositions with similar contents, 45–47 ; fables and legends contained in these two Bráhmaṇas, 47 ; the Áraṇyakas of the Ṛik : Aitareya-Áraṇyaka, 48 ff. ; Kaushítakáraṇyaka, Kaushítakopanishad, 50, 51 ; Śaṃkara's commentaries on the Upanishads, 51 ; Váshkala-Upanishad, 52."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          156,
+          441,
+          331,
+          457
+        ],
+        "text": "(c) <i>Sútras</i>, 52, 62."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          202,
+          458,
+          773,
+          568
+        ],
+        "text": "The Śrauta-Sútras of Áśvaláyana and Śán̄kháyana, 52 ff. ; commentaries thereon, 54, 55 ; the Gṛihya-Sútras of Áśvaláyana and Śán̄kháyana, 55 ff. ; the literature presupposed in these, 56, 57 ; Ṛik-Prátiśákhya, Upalekha, 59, 60 ; Śikshá, Chhandas, Jyotisha, 60, 61 ; Anukramaṇís, 61 ; Bṛihaddevatá, Ṛigvidhána, Pariśishṭas, 62."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          134,
+          570,
+          865,
+          590
+        ],
+        "text": "<i>B.</i>—SÁMAVEDA, . . . . . . . . 63–85"
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          156,
+          594,
+          348,
+          610
+        ],
+        "text": "(a) <i>Saṃhitá</i>, 63–66."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          200,
+          613,
+          774,
+          665
+        ],
+        "text": "Its arrangement, 63 ; the Gánas, 64 ; antiquity of the readings of the Sáma-Saṃhitá, 64, 65 ; recensions, 65 ; editions, &c., 65, 66."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          156,
+          667,
+          381,
+          683
+        ],
+        "text": "(b) <i>Bráhmaṇas</i>, 66–75."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          200,
+          685,
+          774,
+          793
+        ],
+        "text": "The Táṇḍya-Pañchaviṅśa-Bráhmaṇa, 66 ff. ; geographical and other data contained therein, 67–68 ; Shaḍviṅśa-Bráhmaṇa, 69 ; Chhándogyopanishad, its relation to the Vṛihad-Áraṇyaka, 70, 71 ; literary and other data in the Chhándogyop., 71, 72 ; Kenopanishad, 73 ; the smaller Bráhmaṇas of the Sáman—Sámavidhána, &c., 74, 75."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          156,
+          795,
+          332,
+          811
+        ],
+        "text": "(c) <i>Sútras</i>, 75–85."
+      },
+      {
+        "type": "toc_entry",
+        "bbox": [
+          200,
+          812,
+          772,
+          903
+        ],
+        "text": "Śrauta-Sútras : the Kalpa-Sútra of Maśaka, 75–76 ; Láṭyáyana-Sútra, 76 ff. ; literature therein presupposed, 76, 77 ; position of non-Brahmaṇical tribes in this work, 77 ; existence of Buddhism presupposed, 78 ; Sútra of Dráhyáyaṇa, 79 ; its relation to the Sútras of the other",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11437,
+    "cached_input_tokens": 0,
+    "output_tokens": 1672,
+    "thoughts_tokens": 2314,
+    "cost_estimate_usd": 0.094101,
+    "latency_ms": 28474,
+    "timestamp": "2026-11-19T05:23:52.403598+00:00",
+    "response_hash": "17fe7b971cd61bef8def8d4e5b869a889fb7d5912c09098c996c42d37b443975",
+    "exam_copied_from": "exam-v1/exam-g4-neon-heldout/page_0038"
+  }
+}

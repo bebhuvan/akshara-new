@@ -1,0 +1,107 @@
+{
+  "wire": {
+    "printed_folio": "22",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          179,
+          98,
+          203,
+          108
+        ],
+        "text": "22"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          392,
+          87,
+          738,
+          104
+        ],
+        "text": "FERISHTA's HISTORY OF DEKKAN."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          248,
+          121,
+          878,
+          165
+        ],
+        "text": "[L01] would preſent him with a curioſity, worthy only to be laid at the\n[L02] feet of a great king.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          245,
+          185,
+          885,
+          459
+        ],
+        "text": "[L01] Bahadur Khan having communicated their offers to the ſultan,\n[L02] he was impatient to receive the promiſed gift ; and the ambaſſadors,\n[L03] being introduced, repeated their promiſe. Mahummud Shaw, find-\n[L04] ing them ſincere, drew up a paper in his own hand, fixing Golconda\n[L05] as the boundary between its kingdom and the roy's poſſeſſions, con-\n[L06] juring his ſucceſſors, as long as the roies of Telingana ſhould refrain\n[L07] from breaking their faith, not to moleſt them. The treaty, being\n[L08] ratified with his own ſeal and thoſe of the judges and principal nobi-\n[L09] lity, was given to the ambaſſadors. In performance of their pro-\n[L10] miſe, they preſented to the ſultan a throne ſet with valuable jewels,\n[L11] which had been prepared by the roy of Telingana ſome years before,\n[L12] and intended as a preſent to ſultan Mahummud Tughluk Shaw of\n[L13] Dhely.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          248,
+          480,
+          885,
+          628
+        ],
+        "text": "[L01] Mahummud Shaw was highly ſatisfied, and diſmiſſed the am-\n[L02] baſſadors with great marks of honour and approbation. On his\n[L03] return to Koolburga, he made a great feſtival, and mounted this\n[L04] throne with much pomp and magnificence, calling it, Firozeh, or\n[L05] Cerulean. He conferred preſents and honours on thoſe who had\n[L06] merited his notice during the war. The ſilver throne of his father\n[L07] was ordered to be laid up in the treaſury, as a valuable memorial.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          249,
+          649,
+          888,
+          819
+        ],
+        "text": "[L01] I have heard ſome old perſons, who ſaw the throne Firozeh in\n[L02] the reign of ſultan Mhamood Bhamenee, deſcribe it. They ſaid,\n[L03] that it was in length nine feet, and three in breadth ; made of ebony,\n[L04] covered with plates of pure gold, and ſet with precious ſtones of\n[L05] immenſe value. The jewels were ſo contrived, as to be taken off\n[L06] and put on with eaſe in a ſhort time. Every prince of the houſe of\n[L07] Bhamenee, who poſſeſſed this throne, made a point of adding to it\n[L08] ſome rich ſtones ; ſo that when, in the reign of ſultan Mhamood, it",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          848,
+          823,
+          885,
+          837
+        ],
+        "text": "was"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11427,
+    "cached_input_tokens": 0,
+    "output_tokens": 1134,
+    "thoughts_tokens": 1406,
+    "cost_estimate_usd": 0.072381,
+    "latency_ms": 26307,
+    "timestamp": "2026-11-19T05:23:40.163778+00:00",
+    "response_hash": "b9a3f8bfb0eff0c02daa079236e6a7cfe963860c5f35894642c7aeaabdc606d4",
+    "exam_copied_from": "exam-v1/exam-g4-neon-heldout/page_0036"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "book_id": "english-factories-india-1630-1633-vol-04",
+  "sections": [
+    {
+      "id": "frontmatter",
+      "title": "Frontmatter",
+      "kind": "frontmatter",
+      "start_page": 1,
+      "start_block_id": "p0001-b0002",
+      "end_page": 8,
+      "end_block_id": "p0008-b0002"
+    },
+    {
+      "id": "preface",
+      "title": "PREFACE",
+      "kind": "preface",
+      "start_page": 9,
+      "start_block_id": "p0009-b0001",
+      "end_page": 10,
+      "end_block_id": "p0010-b0005"
+    },
+    {
+      "id": "introduction",
+      "title": "INTRODUCTION",
+      "kind": "introduction",
+      "start_page": 11,
+      "start_block_id": "p0011-b0001",
+      "end_page": 46,
+      "end_block_id": "p0046-b0010"
+    },
+    {
+      "id": "year-1630",
+      "title": "THE ENGLISH FACTORIES IN INDIA, 1630",
+      "kind": "chapter",
+      "start_page": 47,
+      "start_block_id": "p0047-b0001",
+      "end_page": 179,
+      "end_block_id": "p0179-b0005"
+    },
+    {
+      "id": "year-1631",
+      "title": "THE ENGLISH FACTORIES IN INDIA, 1631",
+      "kind": "chapter",
+      "start_page": 180,
+      "start_block_id": "p0180-b0003",
+      "end_page": 233,
+      "end_block_id": "p0233-b0003"
+    },
+    {
+      "id": "year-1632",
+      "title": "THE ENGLISH FACTORIES IN INDIA, 1632",
+      "kind": "chapter",
+      "start_page": 233,
+      "start_block_id": "p0233-b0004",
+      "end_page": 301,
+      "end_block_id": "p0301-b0005"
+    },
+    {
+      "id": "year-1633",
+      "title": "THE ENGLISH FACTORIES IN INDIA, 1633",
+      "kind": "chapter",
+      "start_page": 301,
+      "start_block_id": "p0301-b0006",
+      "end_page": 377,
+      "end_block_id": "p0377-b0009"
+    },
+    {
+      "id": "index",
+      "title": "INDEX",
+      "kind": "index",
+      "start_page": 378,
+      "start_block_id": "p0378-b0001",
+      "end_page": 400,
+      "end_block_id": "p0400-b0013"
+    }
+  ]
+}

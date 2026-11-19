@@ -1,0 +1,68 @@
+{
+  "book_id": "english-factories-india-1634-1636-vol-05",
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 8,
+      "start_block_id": "p0001-b0002",
+      "end_block_id": "p0008-b0002"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "PREFACE",
+      "start_page": 9,
+      "end_page": 10,
+      "start_block_id": "p0009-b0001",
+      "end_block_id": "p0010-b0005"
+    },
+    {
+      "kind": "introduction",
+      "title": "INTRODUCTION",
+      "start_page": 11,
+      "end_page": 46,
+      "start_block_id": "p0011-b0001",
+      "end_block_id": "p0046-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1634",
+      "start_page": 47,
+      "end_page": 133,
+      "start_block_id": "p0047-b0001",
+      "end_block_id": "p0133-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1635",
+      "start_page": 133,
+      "end_page": 182,
+      "start_block_id": "p0133-b0004",
+      "end_block_id": "p0182-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1636",
+      "start_page": 182,
+      "end_page": 378,
+      "start_block_id": "p0182-b0004",
+      "end_block_id": "p0378-b0005"
+    },
+    {
+      "kind": "backmatter",
+      "title": "INDEX",
+      "start_page": 379,
+      "end_page": 401,
+      "start_block_id": "p0379-b0001",
+      "end_block_id": "p0401-b0029"
+    },
+    {
+      "kind": "backmatter",
+      "title": "ADDENDUM TO PREVIOUS VOLUME",
+      "start_page": 401,
+      "end_page": 406,
+      "start_block_id": "p0401-b0030"
+    }
+  ]
+}

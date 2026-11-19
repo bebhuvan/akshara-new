@@ -1,0 +1,115 @@
+{
+  "wire": {
+    "printed_folio": "26",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "handwritten_annotation"
+    ],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          525,
+          34,
+          567,
+          56
+        ],
+        "text": "26"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          82,
+          72,
+          985,
+          148
+        ],
+        "text": "[L01] The slaves, on the whole, appear to have been kindly treated, especially\n[L02] those women-slaves who were made to work in the Peishwa's Kothis, or\n[L03] in private houses.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          65,
+          171,
+          985,
+          882
+        ],
+        "text": "[L01] There was one kind of criminal offence not known to our modern\n[L02] code, which seems to have been severely punished\n[L03] under the Peishwas. It refers to the charge of casting\n[L04] evil spirits, and offences under this head seem to have\n[L05] been an important feature of criminal administration,\n[L06] especially in the Konkan. In fact, under the last two Peishwas, regular\n[L07] officers with establishments were employed for the discovery and\n[L08] punishments of witches and wizards who were accused of troubling\n[L09] their neighbours by the agency of evil spirits. It formed a part of the\n[L10] Police duty of the District officers to exterminate the evil spirits. For\n[L11] perjury and forgery, the usual punishment was fine, and\n[L12] imprisonment where fine could not be levied by reason\n[L13] of poverty. Cow-killing was punished severely. False\n[L14] coinage, and offences regarding weights and measures were\n[L15] punished with fines and imprisonment. Abduction\n[L16] and seduction, theft and cheating were punished with\n[L17] fines. This brief conspectus of the way, in which criminal justice\n[L18] was administered, will show that, except under Nana\n[L19] Fadnavis, the administration of the law was never vindictive\n[L20] or cruel, but was sympathetic and mild to a degree unknown\n[L21] before or since. The punishments were adequate to the offence and\n[L22] not too severe. Nana Fadnavis' administration was exceptional\n[L23] for the reasons stated above, and he appears to have been\n[L24] equally severe in the way in which he treated his\n[L25] political enemies. Sakharampant Bapu, who was\n[L26] at one time a pillar of the State, was imprisoned in the\n[L27] forts for the part he took in siding with Raghoba Dada,\n[L28] and the same fate over-took Raghoba's other friends, chiefly\n[L29] Parbhus, Raghunath Hari, Baburao Hari, and others. Nana Fadnavis'\n[L30] own near relative Moro Baburao was similarly sent to prison, and in",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          96,
+          217,
+          236,
+          260
+        ],
+        "text": "<i>Casting\nevil spirits.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          106,
+          412,
+          219,
+          434
+        ],
+        "text": "<i>Perjury.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          78,
+          456,
+          229,
+          478
+        ],
+        "text": "<i>Cow-killing.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          104,
+          505,
+          210,
+          548
+        ],
+        "text": "<i>Other\noffiences.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          88,
+          722,
+          215,
+          761
+        ],
+        "text": "<i>State pri-\nsoners.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11450,
+    "cached_input_tokens": 0,
+    "output_tokens": 1019,
+    "thoughts_tokens": 1378,
+    "cost_estimate_usd": 0.070305,
+    "latency_ms": 27036,
+    "timestamp": "2026-11-19T05:05:55.528279+00:00",
+    "response_hash": "839e6e69d7dafa1c61fb6b13117705bd464415c3eba48fddbf6723afdbc1807c",
+    "exam_copied_from": "exam-v1/exam-g4-neon-tuning/page_0021"
+  }
+}

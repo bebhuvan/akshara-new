@@ -139,6 +139,7 @@ uv run python benchmarks/exam/levers/reread.py LEVER --set tuning --cap-usd N
 | E7 | 11-13 | Hydrogen vs Flash on 20 accent-dense real pages | $1.15 | Hydrogen right 19, Flash 12 of 33 disagreements; tie on Palas, Hydrogen on Periplus | D20 |
 | E8 | 11-13 | Prompt rules: numbered inscription lines; section headings in tables | $0.93 | Inscription block types 28->0; table rule not proven beyond noise | D20 |
 | E9 | 11-14 | Do Claude models (Haiku/Sonnet/Opus 5.5) read the exam better? | $11.49 | No: all behind Hydrogen and Flash on letters and accents; they omit text rather than modernise; native strips hurt | D27 |
+| E10 | 11-19 | Do Gemini 4 Neon and Gemini Decision 1 help on Akshara vision tasks? | $5.26 | Neon halves char (0.58->0.38%) & markup (17.6->10.1%) errors at 2.2x Hydrogen cost, ties on diacritics/tables; Decision 1 aces tables (100%) but fails orientation (67.5%) & micro-glyphs (54.8%) | D36 |
 
 ---
 
@@ -224,6 +225,20 @@ Accented words (1,531 in the keys): missing / accents stripped / accents changed
 block types of any reader (block types 4.2% vs Hydrogen 14.5%). Caveat: the Gemini reads predate D23 (masked donor
 images), the Claude reads used the rebuilt exam, which if anything favours Claude.
 
+### 6.8 Gemini 4 Neon & Gemini Decision 1 (E10; all 54 pages, `thinking_level=low`, 2026-11-19)
+
+| Reader (54 pp) | Char | Special | Markup | Table cells | Numeric cells | Cost |
+|---|---|---|---|---|---|---|
+| gemini-4-neon (`g4-neon-exam-v1`) | 0.38% | 3.91% | 10.05% | 3.29% | 1.45% | $5.24 |
+| gemini-4-hydrogen (§6.6) | 0.58% | 3.96% | 17.64% | 2.76% | 1.06% | $2.42 |
+| gemini-3.8-flash (§6.6) | 0.64% | 6.41% | 20.10% | 13.68% | 6.27% | $0.88 |
+
+Held-out 27 pages confirmed Neon's lead on characters (0.32% vs 0.59%), markup (14.55% vs 15.83%), and numeric table
+cells (1.00% vs 1.67%), while Hydrogen edged diacritics (2.21% vs 2.56%). On the 31 identical-scan current-book pages,
+Neon cut character errors 0.49% -> 0.27% and markup 9.84% -> 5.18%. Adopted as default `complex_rescue_model` (D36);
+bulk defaults stay Flash/Hydrogen. `gemini-decision-1` ($0.015, 125 calls): 100% table detection (54/54), 96% diacritic
+recall, but failed orientation (67.5%), single-page continuations (72–74%), and micro-glyph choice (54.8%); not adopted.
+
 ---
 
 ## 7. Open questions and next experiments
@@ -262,3 +277,4 @@ images), the Claude reads used the rebuilt exam, which if anything favours Claud
 - 2026-11-13: E7 accent check and E8 prompt rules recorded; D20.
 - 2026-11-14: D26: Claude reader added as a bake-off candidate; bake-off prepared (§7.9), not run.
 - 2026-11-14: E9 Claude bake-off run ($11.49) and recorded (§6.7); D27.
+- 2026-11-19: E10 Gemini 4 Neon full 54-page exam ($5.24) and Gemini Decision 1 probe ($0.015) recorded (§6.8); D36.

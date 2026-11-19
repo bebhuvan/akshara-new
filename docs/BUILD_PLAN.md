@@ -86,9 +86,9 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
 
 ---
 
-## 4. Current Status (2026-11-18) and how a new book is done
+## 4. Current Status (2026-11-19) and how a new book is done
 
-**State.** **80** registered books (`37` compiled active editions: `14` `machine_checked` at `100.0`, `23` `community`, `0` `blocked`, `0` `blocked_draft`). All `37/37` compiled editions pass `akshara validate-edition --all --strict-shelf` with `0` split same-style tags and `0` stale proof pages; `./verify` passes (`301` offline tests); `akshara doctor` is clean (`ok: true`); nothing is published publicly yet. Measurements and caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` §5–7; decisions `D23–D35`.
+**State.** **80** registered books (`43` compiled active editions: `18` `machine_checked` at `100.0`, `25` `community`, `0` `blocked`, `0` `blocked_draft`), including `english-factories-india` `vol-01`, `vol-04`, `vol-05`, `vol-07`, `vol-11` (`100.0` `machine_checked`) and `vol-03`, `vol-06`, `vol-12` (`100.0` `community`), with `vol-02` and `vol-08..vol-10` `.originals.pdf` fetched and triaged at 400 DPI ready for Wave C. All `43/43` compiled editions pass `akshara validate-edition --all --strict-shelf` with `0` split same-style tags and `0` stale proof pages; `./verify` passes (`308` offline tests); `akshara doctor` is clean (`ok: true`); nothing is published publicly yet. Measurements and caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` §5–7; decisions `D23–D35`.
 
 **Readers** (`DECISIONS.md` D28; the profile is a default, not a law):
 - `english_prose` -> gemini-3.8-flash; `transliteration` / `indic_script` / `tables` -> gemini-4-hydrogen.

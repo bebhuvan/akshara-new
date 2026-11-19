@@ -1,0 +1,59 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          48,
+          28,
+          930,
+          930
+        ],
+        "text": "Map titled \"INDIA 1600–1660\" with scale bar in English Miles (0 to 500), showing historical provinces, rivers, cities, and coastal regions across the Indian subcontinent and Ceylon."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          926,
+          31,
+          936,
+          126
+        ],
+        "text": "Emery Walker Ltd. sc."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          940,
+          31,
+          955,
+          114
+        ],
+        "text": "<i>To face page 1.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11447,
+    "cached_input_tokens": 0,
+    "output_tokens": 255,
+    "thoughts_tokens": 626,
+    "cost_estimate_usd": 0.047556,
+    "latency_ms": 15652,
+    "timestamp": "2026-11-19T05:23:04.943831+00:00",
+    "response_hash": "657cd810d7823ea6bc22ecdfd053a6ca3afe40f4609772a7d4c8a93c45b2ff64",
+    "exam_copied_from": "exam-v1/exam-g4-neon-heldout/page_0022"
+  }
+}

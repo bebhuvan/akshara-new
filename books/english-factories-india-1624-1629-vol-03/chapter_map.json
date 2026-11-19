@@ -1,0 +1,84 @@
+{
+  "book_id": "english-factories-india-1624-1629-vol-03",
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 8,
+      "start_block_id": "p0001-b0001",
+      "end_block_id": "p0008-b0001"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "PREFACE",
+      "start_page": 9,
+      "end_page": 10,
+      "start_block_id": "p0009-b0001",
+      "end_block_id": "p0010-b0006"
+    },
+    {
+      "kind": "introduction",
+      "title": "INTRODUCTION",
+      "start_page": 11,
+      "end_page": 54,
+      "start_block_id": "p0011-b0001",
+      "end_block_id": "p0054-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1624",
+      "start_page": 55,
+      "end_page": 94,
+      "start_block_id": "p0055-b0001",
+      "end_block_id": "p0094-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1625",
+      "start_page": 95,
+      "end_page": 170,
+      "start_block_id": "p0095-b0003",
+      "end_block_id": "p0170-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1626",
+      "start_page": 170,
+      "end_page": 222,
+      "start_block_id": "p0170-b0005",
+      "end_block_id": "p0222-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1627",
+      "start_page": 222,
+      "end_page": 244,
+      "start_block_id": "p0222-b0006",
+      "end_block_id": "p0244-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1628",
+      "start_page": 244,
+      "end_page": 369,
+      "start_block_id": "p0244-b0004",
+      "end_block_id": "p0369-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1629",
+      "start_page": 369,
+      "end_page": 416,
+      "start_block_id": "p0369-b0004",
+      "end_block_id": "p0416-b0007"
+    },
+    {
+      "kind": "backmatter",
+      "title": "INDEX",
+      "start_page": 417,
+      "end_page": 446,
+      "start_block_id": "p0417-b0001"
+    }
+  ]
+}

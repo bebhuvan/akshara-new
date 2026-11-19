@@ -1,0 +1,376 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [
+      "clipped_margin"
+    ],
+    "blocks": [
+      {
+        "type": "heading",
+        "bbox": [
+          174,
+          3,
+          755,
+          22
+        ],
+        "text": "<b>Memoirs of the Asiatic Society of Bengal.</b>",
+        "heading_level": 1
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          429,
+          28,
+          511,
+          42
+        ],
+        "text": "<b>Vol. II.</b>",
+        "heading_level": 2
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          427,
+          60,
+          517,
+          67
+        ],
+        "text": "—"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          74,
+          85,
+          888,
+          115
+        ],
+        "text": "I. <i>Cirrhipèdes operculés de l'Indian Museum de Calcutta.—Par</i> M. A. <sc>Gruvel</sc>. (Price Rs. 2; or 2<i>s.</i> 10<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          68,
+          115,
+          776,
+          130
+        ],
+        "text": "II. <i>The Coinage of Tibet.—By</i> E. H. C. <sc>Walsh</sc>. (Price Re. 1; or 1<i>s.</i> 6<i>d.</i>)."
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          61,
+          131,
+          892,
+          175
+        ],
+        "text": "III. <i>The Exact Determination of the Fastness of the more Common Indigenous Dyes of Bengal, and comparison with typical synthetic Dye-stuffs. Part I. Dyeing on Cotton.—By</i> E. R. <sc>Watson</sc>. (Price Re. 1; or 1<i>s.</i> 6<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          62,
+          175,
+          888,
+          191
+        ],
+        "text": "IV. <i>The Saorias of the Rajmahal Hills.—By</i> R. B. <sc>Bainbridge</sc>. (Price Rs. 2; or 2<i>s.</i> 10<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          70,
+          191,
+          888,
+          220
+        ],
+        "text": "V. <i>Mundari Poetry, Music and Dances.—By</i> <sc>Rev. Fr.</sc> J. <sc>Hoffmann</sc>, S.J. (Price Re. 1; or 1<i>s.</i> 6<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          64,
+          221,
+          770,
+          236
+        ],
+        "text": "VI. <i>Tarīkh-i-Nuṣratjangi.—By</i> <sc>Harinath De</sc>. (Price Re. 1; or 1<i>s.</i> 6<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          58,
+          236,
+          890,
+          280
+        ],
+        "text": "VII. <i>The Exact Determination of the Fastness of the more Common Indigenous Dyes of Bengal, and comparison with typical Synthetic Dye-stuffs. Part II. Dyeing on Silk.—By</i> E. R. <sc>Watson</sc>. (Price Annas 12; or 1<i>s.</i> 2<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          58,
+          281,
+          846,
+          296
+        ],
+        "text": "VIII. <i>Monograph on Sea Snakes.—By</i> <sc>Major</sc> F. <sc>Wall</sc>, I.M.S. (Price Rs. 5; or 7<i>s.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          68,
+          295,
+          885,
+          325
+        ],
+        "text": "IX. <i>A Polyglot List of Birds in Turki, Manchu and Chinese.—By</i> E. <sc>Denison Ross</sc>, <sc>Ph.D.</sc> (Price Rs. 4; or 6<i>s.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          78,
+          325,
+          885,
+          355
+        ],
+        "text": "X. <i>Notes on some Monuments in Afghanistan.—By</i> H. H. <sc>Hayden</sc>. (Price Re. 1; or 1<i>s.</i> 6<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          69,
+          354,
+          886,
+          399
+        ],
+        "text": "XI. <i>On the Correlations of Areas of Matured Crops and the Rainfall, and certain allied problems in Agriculture and Meteorology.—By</i> S. M. <sc>Jacob</sc>, I.C.S. (Price Rs. 2-8; or 3<i>s.</i> 10<i>d.</i>)"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          432,
+          401,
+          518,
+          414
+        ],
+        "text": "<b>Vol. III.</b>",
+        "heading_level": 2
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          85,
+          420,
+          884,
+          449
+        ],
+        "text": "I. <i>Ramacarita by Sandhyakara Nandi.—Edited by</i> <sc>Mahamahopadhyaya Haraprasad Shastri</sc>, M.A. (Price Rs. 2; or 2<i>s.</i> 10<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          78,
+          449,
+          884,
+          479
+        ],
+        "text": "II. <i>An Alchemical Compilation of the 13th Century A.D.—By</i> H. E. <sc>Stapleton</sc>, B.A., B.Sc., <i>and</i> R. F. <sc>Azo</sc>, (Price Re. 1; or 1<i>s.</i> 6<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          66,
+          478,
+          884,
+          508
+        ],
+        "text": "III. <i>The Journals of Major James Rennell, F.R.S., First Surveyor-General of India.—Edited by</i> T. H. D. <sc>LaTouche</sc>. (Price Rs. 4; or 6<i>s.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          72,
+          508,
+          884,
+          537
+        ],
+        "text": "IV. <i>Lisu Tribes of Burma-China Frontier.—By</i> A. <sc>Rose</sc> <i>and</i> J. <sc>Coggin Brown</sc>. (Price Rs. 3; or 4<i>s.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          80,
+          536,
+          885,
+          581
+        ],
+        "text": "V. <i>The Vyavahâra-Mâtrikâ of Jimutavāhana.—By</i> <sc>The Hon. Justice Sir Asutosh Mookerjee, Saraswati, Kt.</sc>, C.S.I., M.A., D.L., D.Sc., F.R.A.S., F.R.S.E. (Price Re. 1-8; or 2<i>s.</i> 3<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          71,
+          580,
+          885,
+          610
+        ],
+        "text": "VI. <i>Some Current Pushtu Folk Stories.—By</i> F. H. <sc>Malyon</sc>, <i>21st Punjabis</i>. (Price Re. 1-8; or 2<i>s.</i> 3<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          64,
+          609,
+          821,
+          625
+        ],
+        "text": "VII. <i>The Chank Bangle Industry.—By</i> J. <sc>Hornell</sc>. (Price Rs. 2; or 2<i>s.</i> 8<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          64,
+          624,
+          885,
+          654
+        ],
+        "text": "VIII. <i>Catuḥśatikā by Arya Deva.—By</i> <sc>Mahamahopadhyaya Haraprasad Shastri</sc>, C.I.E. (Price Rs. 2; or 2<i>s.</i> 10<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          71,
+          653,
+          886,
+          683
+        ],
+        "text": "IX. <i>Father A. Monserrate's Mongolicae Legationis Commentarius.—By</i> <sc>Rev.</sc> H. <sc>Hosten</sc>, S.J. (Price Rs. 4; or 5<i>s.</i> 4<i>d.</i>)"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          434,
+          701,
+          521,
+          714
+        ],
+        "text": "<b>Vol. IV.</b>",
+        "heading_level": 2
+      },
+      {
+        "type": "body",
+        "bbox": [
+          248,
+          720,
+          707,
+          736
+        ],
+        "text": "(<i>In the course of publication concurrently with V.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          85,
+          739,
+          888,
+          801
+        ],
+        "text": "I. <i>Sanskrit-Tibetan-English Vocabulary : being an edition and translation of the Mahāvyutpatti by</i> <sc>Alexander Csoma de Körös</sc>.—<i>Edited by</i> E. <sc>Denison Ross</sc>, C.I.E., <sc>Ph.D.</sc>, F.A.S.B., <i>and</i> <sc>Mahamahopadhyaya Satis Chandra Vidyabhusana</sc>, M.A., <sc>Ph.D.</sc>, F.A.S.B. Part I. (Price Rs. 5; or 7<i>s.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          80,
+          799,
+          731,
+          816
+        ],
+        "text": "II. Ditto ditto Part II. (In press.)"
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          439,
+          832,
+          517,
+          845
+        ],
+        "text": "<b>Vol. V.</b>",
+        "heading_level": 2
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          89,
+          849,
+          888,
+          895
+        ],
+        "text": "I. <i>Srid-pa-ho—a Tibeto-Chinese Tortoise Chart of Divination.—By</i> <sc>Mahāmahopādhyāya Dr. Satis Chandra Vidyabhusana</sc>, M.A., <sc>Ph.D.</sc>, F.A.S.B. (Price As. 8; or 10<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          83,
+          893,
+          888,
+          924
+        ],
+        "text": "II. <i>Fragments of a Buddhist work in the ancient Aryan language of Chinese Turkistan.—Edited by</i> <sc>Sten Konow</sc>. (Price Re. 1-8; or 2<i>s.</i> 3<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          75,
+          922,
+          750,
+          938
+        ],
+        "text": "III. <i>The Pālas of Bengal.—By</i> R. D. <sc>Banerji</sc>. (Price Rs. 5; or 7<i>s.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          71,
+          936,
+          888,
+          954
+        ],
+        "text": "<i>Extra No. Abors and Galongs.—By</i> <sc>George D-S-Dunbar</sc>. (Price Rs. 6; or 8<i>s.</i> 6<i>d.</i>)"
+      },
+      {
+        "type": "list_item",
+        "bbox": [
+          78,
+          951,
+          888,
+          995
+        ],
+        "text": "IV. <i>Mirza Zu-l-Qarnain. A Christian Grandee of three Great Moghuls. With Notes on Akbar's Christian Wife and the Indian Bourbons.—By</i> <sc>Rev.</sc> H. <sc>Hosten</sc>, <unclear>S.J. (In press.)</unclear>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11420,
+    "cached_input_tokens": 0,
+    "output_tokens": 3370,
+    "thoughts_tokens": 2505,
+    "cost_estimate_usd": 0.122385,
+    "latency_ms": 42208,
+    "timestamp": "2026-11-19T05:05:57.987916+00:00",
+    "response_hash": "e71f245f537c4c1370ab3d068841c38582b5cace4c8eb9d4e8dcdfcf4b6337be",
+    "exam_copied_from": "exam-v1/exam-g4-neon-tuning/page_0017"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1642-1645-vol-07",
+  "check_id": "scan-check-2026-11-19",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-19T03:55:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 56,
+      "block_id": "p0056-b0003",
+      "token": "St. Thome",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 56 (printed 12): 'Portugalls of St. Thome ;' printed without acute accent."
+    },
+    {
+      "page_number": 188,
+      "block_id": "p0188-b0003",
+      "token": "Mahmud",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 188 (printed 144): 'Mirza Mahmud' printed without macron inside 1644 quotation."
+    },
+    {
+      "page_number": 213,
+      "block_id": "p0213-b0003",
+      "token": "Mahmud",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 213 (printed 169): ''Myr Mahmud Amy [Mīr Muhammad Amīn]'' printed without macron inside quotation."
+    },
+    {
+      "page_number": 214,
+      "block_id": "p0214-b0003",
+      "token": "Itimad",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 214 (printed 170): '[Itimad-uddaula]' printed without macron inside editorial gloss."
+    },
+    {
+      "page_number": 296,
+      "block_id": "p0296-b0003",
+      "token": "Raybag",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 296 (printed 252): 'employed att Raybag' printed without macrons inside 1645 quotation."
+    },
+    {
+      "page_number": 299,
+      "block_id": "p0299-b0003",
+      "token": "Raybag",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 299 (printed 255): 'indebted in Raybag' and 'investment in Raybag' printed twice without macrons."
+    },
+    {
+      "page_number": 319,
+      "block_id": "p0319-b0003",
+      "token": "King3 / fn omitted 3",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 319 (printed 275): 1913 Clarendon Press compositor indented and omitted footnote number '3' before 'See the Dagh-Register, 1644-45, p. 262' while body callouts are '1', '2', and '3'."
+    },
+    {
+      "page_number": 319,
+      "block_id": "p0319-b0005",
+      "token": "See the Dagh-Register...",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 319 (printed 275): footnote 3 text at foot of page literally omits label '3' after indent beneath footnote 2."
+    },
+    {
+      "page_number": 328,
+      "block_id": "p0328-b0003",
+      "token": "Mahmud",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 328 (printed 284): 'Mahmud Agga' printed without macron inside 1645 quotation."
+    },
+    {
+      "page_number": 360,
+      "block_id": "p0360-b0009",
+      "token": "Shahbandar",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 360 (printed 316): Index entry 'Shahbandar of (see also Mahmūd Āghā)' printed without macron."
+    }
+  ]
+}

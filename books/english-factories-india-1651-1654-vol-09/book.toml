@@ -11,8 +11,8 @@ declared_scripts = ["Latin"]
 
 [source]
 archive_id = "englishfactories09fost"
-source_pdf = ""
-source_pdf_sha256 = ""
+source_pdf = "sources/english-factories-india-1651-1654-vol-09.originals.pdf"
+source_pdf_sha256 = "0a357db85b4370ae633e342a36d74c522dc740389c6887f4633dc7b87623c37b"
 
 [taxonomy]
 period_covered = "1651-1654"

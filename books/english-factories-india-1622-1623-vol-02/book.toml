@@ -10,9 +10,9 @@ language = "en"
 declared_scripts = ["Latin"]
 
 [source]
-archive_id = "englishfactories02fost"
-source_pdf = ""
-source_pdf_sha256 = ""
+archive_id = "tdl.46404-the-english-factories-in-india-1622-1623-a-calendar-of-documents-in-th"
+source_pdf = "sources/english-factories-india-1622-1623-vol-02.originals.pdf"
+source_pdf_sha256 = "4abe331a932239c545fea4eb62b3ea9664bbdf37cd5387056a4857875bacdf26"
 
 [taxonomy]
 period_covered = "1622-1623"

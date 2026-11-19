@@ -1,0 +1,51 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "rotated_ccw_90",
+    "warning_codes": [
+      "clipped_margin"
+    ],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          85,
+          125,
+          892,
+          865
+        ],
+        "text": "Watercolour painting of the Gate of Chingiz Serai, depicting a crenellated brick archway framed by trees, with a rider in red on a white horse and a walking figure in the foreground."
+      },
+      {
+        "type": "caption",
+        "bbox": [
+          988,
+          82,
+          1000,
+          290
+        ],
+        "text": "GATE OF CHINGIZ SERAI"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11458,
+    "cached_input_tokens": 0,
+    "output_tokens": 201,
+    "thoughts_tokens": 671,
+    "cost_estimate_usd": 0.047454,
+    "latency_ms": 17556,
+    "timestamp": "2026-11-19T05:24:09.978837+00:00",
+    "response_hash": "99f9ef2eb8770c448680d823f4f5c382995f566f4cb495cb679ebf4820850a6e",
+    "exam_copied_from": "exam-v1/exam-g4-neon-heldout/page_0051"
+  }
+}

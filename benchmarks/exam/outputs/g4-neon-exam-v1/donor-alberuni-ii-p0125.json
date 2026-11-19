@@ -1,0 +1,129 @@
+{
+  "wire": {
+    "printed_folio": "117",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          355,
+          61,
+          550,
+          76
+        ],
+        "text": "<i>CHAPTER LX.</i>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          773,
+          66,
+          811,
+          79
+        ],
+        "text": "117"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          96,
+          92,
+          811,
+          195
+        ],
+        "text": "[L01] and there will be much hunger and killing.” If in\n[L02] this passage the translator has not made a blunder,\n[L03] we can only say that this description applies to each\n[L04] <i>parvan</i> preceding such a one in which there occurs an\n[L05] eclipse.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          95,
+          197,
+          811,
+          449
+        ],
+        "text": "[L01] Stranger still is the following remark of his (V. 24):\n[L02] “If an eclipse occurs earlier than has been calculated,\n[L03] there is little rain and the sword is drawn. If it\n[L04] occurs later than has been calculated, there will be\n[L05] pestilence, and death, and destruction in the corn, the\n[L06] fruit, and flowers. (V. 25.) This is part of what I have\n[L07] found in the books of the ancients and transferred to\n[L08] this place. If a man properly knows how to calculate,\n[L09] it will not happen to him in his calculations that an\n[L10] eclipse falls too early or too late. If the sun is eclipsed\n[L11] and darkened outside a <i>parvan</i>, you must know that an\n[L12] angel called Tvashṭṛi has eclipsed him.”",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          823,
+          392,
+          905,
+          415
+        ],
+        "text": "Chap. iii.\nv. 6."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          452,
+          811,
+          639
+        ],
+        "text": "[L01] Similar to this is what he says in another passage:\n[L02] “If the turning to the north takes place before the sun\n[L03] enters the sign Capricornus, the south and the west\n[L04] will be ruined. If the turning to the south takes place\n[L05] before the sun enters Cancer, the east and the north\n[L06] will be ruined. If the turning coincides with the sun’s\n[L07] entering the first degrees of these two signs, or takes\n[L08] place after it, happiness will be common to all four\n[L09] sides, and bliss in them will increase.”",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          823,
+          476,
+          932,
+          488
+        ],
+        "text": "Ibid. v. 4, 5."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          642,
+          811,
+          722
+        ],
+        "text": "[L01] Such sentences, understood as they seem intended\n[L02] to be understood, sound like the ravings of a madman,\n[L03] but perhaps there is an esoteric meaning concealed\n[L04] behind them which we do not know.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          94,
+          725,
+          811,
+          785
+        ],
+        "text": "[L01] After this we must continue to speak of the <i>domini\n[L02] temporum</i>, for these two are of a cyclical nature, adding\n[L03] such materials as are related to them.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11450,
+    "cached_input_tokens": 0,
+    "output_tokens": 1180,
+    "thoughts_tokens": 1104,
+    "cost_estimate_usd": 0.06861,
+    "latency_ms": 18377,
+    "timestamp": "2026-11-19T05:23:50.421012+00:00",
+    "response_hash": "593971025181b72cf63bc39dafa950f9b7f6ab91e38535a9a86d931156982579",
+    "exam_copied_from": "exam-v1/exam-g4-neon-heldout/page_0039"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1634-1636-vol-05",
+  "corrections": [
+    {
+      "correction_id": "ef5-p0182-b0004",
+      "page_number": 182,
+      "block_id_hint": "p0182-b0004",
+      "anchor_text": "(O.C. 1552 1).1",
+      "op": "set_text",
+      "replacement_tagged_text": "[<sc>President Methwold and Council at Surat to the Company, January</sc> 2, 1636] (<i>O.C.</i> 1552 I).<sup>1</sup>",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 182 (printed 136): printed '(O.C. 1552 I).¹' (Roman numeral I, not digit 1).",
+      "created_at": "2026-11-19T03:38:00+00:00"
+    },
+    {
+      "correction_id": "ef5-p0198-b0004",
+      "page_number": 198,
+      "block_id_hint": "p0198-b0004",
+      "anchor_text": "councell to the Kíng of Spaine",
+      "op": "set_text",
+      "replacement_tagged_text": "Received two days ago their letter of December 18, and were exceedingly comforted to hear of their safe arrival. Although the present investment is not likely to come up to expectations, they trust that a longer experience will yield profitable and happy results. Letters received by their broker report the arrival at the bar of another English ship, which must be the <i>Hopewell</i>; it is needless, therefore, to repeat what was said in the letters dispatched in her. Regret to learn that the <i>Discovery</i> was not to leave Lārībandar for Gombroon until December 25: urge that not a moment be lost, in lading her on her return. There is no reason to grieve that the native merchants have not put much freight on board; ‘it is a profitt wherin our honourable imployers were never much delighted.’ Suppose that the <i>Hopewell</i> will be speedily returned to Surat, as there will now be no need for her to go to Gombroon as well as the <i>Discovery</i>. Would be glad of the proposed supply of horses. Visit of the <i>William</i> to Goa. The new Viceroy is ‘an ancient and well approved souldiour, of councell to the King of Spaine, and brother unto him who, under the Marquesse of Mantua, governeth the kingdome of Portugall’. He arrived with two carracks on November 29, a small ‘pataxo’ [Port. <i>patacho</i>, a pinnace] belonging to his fleet having preceded him by about twenty days. The <i>William</i> will now proceed to Gombroon, leaving men and stores at Swally for the <i>Discovery</i>. Both the old and the new Viceroy have written friendly letters to the President. The promised pepper will probably be put on board the <i>London</i> when she reaches Goa. The <i>Francis</i> has been sent to Dābhol. Rejoice to hear that lead is in such demand. Without relinquishing the trade of ‘Sinda’, they expect that ‘the next discovery will bee made from Agra to Multan, and soe downe the river’. Have received from ‘Dangee’ [<i>see</i> p. 79] copies of two farmāns granted by the King for the ‘Sinda’ trade, ‘one of them unto the Governor, which commands your faire useadge; another unto you, which giveth delassa",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 198 (printed 152): normal 'King' without acute accent.",
+      "created_at": "2026-11-19T03:38:00+00:00"
+    },
+    {
+      "correction_id": "ef5-p0366-b0006",
+      "page_number": 366,
+      "block_id_hint": "p0366-b0006",
+      "anchor_text": "˙John Drake at Ajmer",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>John Drake at Ajmer to [the President and Council at Surat]</sc>, <sc>November</sc> 28, 1636 (<i>O. C.</i> 1579).",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 366 (printed 320): stray paper speck before 'JOHN' misread as U+02D9 dot above.",
+      "created_at": "2026-11-19T03:38:00+00:00"
+    },
+    {
+      "correction_id": "ef5-p0374-b0003",
+      "page_number": 374,
+      "block_id_hint": "p0374-b0003",
+      "anchor_text": "token to Mġr Kamāldġn were sent",
+      "op": "set_text",
+      "replacement_tagged_text": "returned, and Cartwright is expected in the <i>Crispiana</i>... The two ministers sent in the <i>Hart</i> from Surat are both dead, Mr. Collins during the homeward voyage, and Mr. Hall at Masulipatam on July 15 last. Humphrey Weston detained at the latter place... The <i>Jewel</i> arrived here from the Coast on March 24, 1636, and the <i>Speedwell</i> on June 21. The <i>Thomas</i> started with the latter, but was forced by a leak to return to Masulipatam... The <i>Swan</i> reached that place on August 14... The <i>Jewel</i> was delayed in the Bay of Bengal. ‘As yet wee are ignorrant of the benifitt that place yeildeth you our employers.’ Joyce’s expenditure at Golconda. The <i>Coaster</i> was sent to Masulipatam on June 20, with Gerald Pinson to succeed as Agent... Slaves expected to be furnished from Surat.... President Willoughby died on August 21, and Robert Coulson was elected his successor.... Rejoice that the Company approves the continuance of the fort and factory at Armagon, ‘it being soe needefull for the advanceing of that Coast trade as they cannot be without it.’ Think that the ships for England can be better supplied with provisions and stores at Bantam than at the Coast.... More piece-goods needed from India by the southern factories.... Macassar alone could take to the value of 100,000 or 120,000 rials yearly in such goods and return double the value in cloves.... Fear that they will not be able to spare cloves to Masulipatam for transport to Gombroon, as desired. ... Henry Greenhill is now at the Coast and is doing good service; will advise the Agent of the Company’s orders concerning him.... According to Willoughby’s accounts, the stock on the Coast at the end of last July was 94,848 rials 17<i>d.</i>... Enclose a list of the factors on the Coast.... The <i>Speedwell</i> and <i>Thomas</i> left Armagon on March 17 last, but were forced by adverse winds to put into Pulicat for water. There the goods of the <i>Thomas</i> were transferred to her consort and the former sent back to Masulipatam. The Coromandel and Bengal goods brought by the <i>Speedwell</i> were invoiced at 41,511 rials 24<i>d.</i>, but the goods are so bad that the loss must be reckoned at 20,000 rials. Of the piece-goods 78 bales were rotten, while the Bengal sugar was much damaged by water and deficient in weight, owing to the vessel being leaky. Christopher Morris, her master, died on August 18. The Company’s letter and token to Mīr Kamāldīn were sent to Masulipatam by the <i>Expedition</i>",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 374 (printed 328): printed Mīr Kamāldīn.",
+      "created_at": "2026-11-19T03:38:00+00:00"
+    }
+  ]
+}

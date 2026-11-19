@@ -1,0 +1,95 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1624-1629-vol-03",
+  "check_id": "scan-check-2026-11-18",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-18T15:45:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 76,
+      "block_id": "p0076-b0003",
+      "token": "Shiraz",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 76 (printed p. 22): 'Chan of Shiraz' printed twice without macrons."
+    },
+    {
+      "page_number": 147,
+      "block_id": "p0147-b0005",
+      "token": "Nadir Zaman",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 147 (printed p. 93): printed 'Nadir Zaman' without macrons inside 1625 letter quotation."
+    },
+    {
+      "page_number": 150,
+      "block_id": "p0150-b0006",
+      "token": "Kashmir",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 150 (printed p. 96): printed 'from Kashmir.' without macron."
+    },
+    {
+      "page_number": 210,
+      "block_id": "p0210-b0005",
+      "token": "1 'Observe that 32 valls is a tola'",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 210 (printed p. 156): 1909 Clarendon Press compositor omitted inline callout '1' in body text for footnote 1 ('Observe that 32 valls is a tola' (marginal note))."
+    },
+    {
+      "page_number": 230,
+      "block_id": "p0230-b0003",
+      "token": "Nizam Shaw",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 230 (printed p. 176): printed 'Nizam Shaw' without macron inside 1627 quotation."
+    },
+    {
+      "page_number": 286,
+      "block_id": "p0286-b0003",
+      "token": "Mirza Muckey",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 286 (printed p. 232): printed 'Mirza Muckey' without macrons."
+    },
+    {
+      "page_number": 296,
+      "block_id": "p0296-b0003",
+      "token": "Shaw Abbas",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 296 (printed p. 242): printed 'Shaw Abbas' without macron inside 1628 quotation."
+    },
+    {
+      "page_number": 327,
+      "block_id": "p0327-b0008",
+      "token": "Mirza Muckey",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 327 (printed p. 273): printed 'Mirza Muckey' without macrons."
+    },
+    {
+      "page_number": 329,
+      "block_id": "p0329-b0007",
+      "token": "Mirza Muckey",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 329 (printed p. 275): printed 'Mirza Muckey' without macrons."
+    },
+    {
+      "page_number": 382,
+      "block_id": "p0382-b0003",
+      "token": "Daman",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 382 (printed p. 328): printed 'Daman' without macron inside 1629 quotation."
+    },
+    {
+      "page_number": 397,
+      "block_id": "p0397-b0003",
+      "token": "St. Thome",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 397 (printed p. 343): printed 'St. Thome' without acute accent inside 1629 quotation."
+    },
+    {
+      "page_number": 431,
+      "block_id": "p0431-b0033",
+      "token": "Mīr Razzaq",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 431 (printed p. 377): index entry printed 'Mīr Razzaq' without macron on second a."
+    }
+  ]
+}

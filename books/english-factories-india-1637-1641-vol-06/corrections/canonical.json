@@ -1,0 +1,46 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1637-1641-vol-06",
+  "corrections": [
+    {
+      "correction_id": "ef6-p0006-b0001",
+      "page_number": 6,
+      "block_id_hint": "p0006-b0001",
+      "anchor_text": "Photograph of the tomb of John Drake at Agra",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        128,
+        131,
+        843,
+        846
+      ],
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Rotate sideways frontispiece plate ('THE TOMB OF JOHN DRAKE AT AGRA.') 90° CW (`rotated_ccw_90`) and align bbox to printed border on PDF leaf 6.",
+      "created_at": "2026-11-19T03:55:00+00:00"
+    },
+    {
+      "correction_id": "ef6-p0074-b0004",
+      "page_number": 74,
+      "block_id_hint": "p0074-b0004",
+      "anchor_text": "May 4/14, 1637",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Pero da Silva, Viceroy of Goa, to President Methwold at Surat, May</sc> <sup>4</sup>/<sub>14</sub>, 1637 (<i>O.C.</i> 1598).",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 74 (printed 20): numerator '4' in '4/14' is crisp and clear.",
+      "created_at": "2026-11-19T03:55:00+00:00"
+    },
+    {
+      "correction_id": "ef6-p0374-b0058",
+      "page_number": 374,
+      "block_id_hint": "p0374-b0058",
+      "anchor_text": "Capitão Môr.",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Capitão Mór. See</i> De Castro.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 374 (printed 320): acute accent printed on 'Mór', not circumflex 'Môr'.",
+      "created_at": "2026-11-19T03:55:00+00:00"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1630-1633-vol-04",
+  "corrections": [
+    {
+      "correction_id": "ef4-p0032-b0005",
+      "page_number": 32,
+      "block_id_hint": "p0032-b0005",
+      "anchor_text": "at Petapoli and Vīravāsaraṃ, though the time was short",
+      "op": "set_text",
+      "replacement_tagged_text": "The <i>Pearl</i> reached Armagon in August, 1632, bringing a cargo valued at 10,300<i>l.</i>, intended, it would seem, for investment in piece-goods, which were to be taken to Bantam and Macassar for the provision of a return lading of pepper and spices. In announcing to Surat the arrival of the vessel, Norris and Cartwright, the chief factors at Masulipatam, wrote that they hoped to secure the desired goods at Petapoli and Vīravāsaram, though the time was short. Apparently they had made some proposal to the King of Golconda regarding the payment of a lump sum in lieu of customs duties and tolls; but this had been opposed by Mīrzā Rōzbihān, the Governor of the district, who, with other officials, required bribes as the price",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 32 (printed xxvi): normal m printed (Vīravāsaram).",
+      "created_at": "2026-11-18T16:15:00+00:00"
+    },
+    {
+      "correction_id": "ef4-p0099-b0003",
+      "page_number": 99,
+      "block_id_hint": "p0099-b0003",
+      "anchor_text": "small veṣsell fraught with suger",
+      "op": "set_text",
+      "replacement_tagged_text": "country joncks; and since that have beene alltogeather taken up in a reciprocall vissitts, both wee to them and they to us.’ Having perused some late advices from Bantam, they will add somewhat to the reply made by the late President. They conceive that the proposed lading of the <i>James</i> with pepper belonging to the Old Stock will be equally advantageous to both Stocks. The want of factors at Bantam will probably be remedied by the arrival of the <i>Star</i>; but two will also be sent from this fleet. The <i>James</i> shall bring what ships’ stores can be spared from this place, for the purpose of repairing their decayed vessels, ‘the rather in respect of the greate desire we have to be furnished from thence with a small vessell fraught with suger, etc., as afore mentioned, not doubting but that the meanes now invested from the Coast, together with the 10,000<i>l.</i> sterling to be allso imployed from hence, will produce a sufficient advance over and above the <i>James</i> and <i>Starr</i> their ladeing for the compassing of the Percian cavidall<sup>1</sup> soe required from you. Howbeit, if Macasser should yeild you such aboundante quantety of cloves as the greate hopes you give doe incourrage, and that there should be noe overplus at all for the effecting of our foresaid designe for Persia, we doe then disanull that order and leave you to the prosecution of that only which is enordered by the Company, who though for a while (by reason of the greate clogg and base esteeme of pepper in Christendome, now sould 16<i>d.</i> and 17<i>d.</i> [i. e., per lb.] at three yeares day outright for payment) they doe restrain us to the proportion of only 1,000 or 1,200 tonns of pepper at the most by the yeare, yett doe they not confine you to any limmitt at all in cloves, to the purchasing whereof we shall not only supply you to the uttmost of such sommes as are appointed you by the Company, but even allso to the uttmost of our owne creditts, though much ingaged allready.’ They must, however, be furnished with precise information as to the goods required from Surat, and the places for which they are intended. Any of the vessels of the Old Stock may be used for the furtherance of the lading of the <i>James</i> and the <i>Star</i>, ‘as contrarywise in the behalfe of the Old Joynt Stock wee shall assist there occations by any shipping of these New Voyages.’ ‘The charge of your factories is to be borne",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 99 (printed 53): printed vessell (no underdot) and incourrage (u, not triple r).",
+      "created_at": "2026-11-18T16:15:00+00:00"
+    },
+    {
+      "correction_id": "ef4-p0274-b0003",
+      "page_number": 274,
+      "block_id_hint": "p0274-b0003",
+      "anchor_text": "hopeingchartlesse in them now arrived",
+      "op": "set_text",
+      "replacement_tagged_text": "hopeing neverthelesse in them now arrived to find good conformitye.’ The season is very late to accomplish their design this year for Macassar, and it would doubtless have been past hope but for the contract made last year in ‘Pettipolee’ and the investment lately commenced in ‘Verasheroone’. Will do their best to effect what remains with all celerity. ‘Our suite to this King (advised you in our last) mett with opposition by Mirza Rosvan [<i>see</i> p. 99], rendedare<sup>1</sup> of this place, and chancellour of this kingdome, who, it seemes, with some other great men expect a bribe, which in theise parts will open any passage, and without which nothing can be effected except per force, which the Dutch have and doe make use off, being therfore the better esteemed. Such is the miserable condicion of this cuntry, whence justice and truth are fleed long since, the poore exceedingly suffering the riches tyrannie without redresse.’ By the next conveyances will send their accounts for the Third General Voyage, with a valuation of the remains in Armagon, etc., which shall be transferred to the present stock in accordance with former orders. <i>PS.</i>—It will be seen from the Company’s instructions to the newcomers that they have an inclination towards the provision of a cargo here for England; whereto they will doubtless be the more induced when they shall understand the baftas of ‘your parts’ to fail them. Would be glad of such an occasion to have employment for the whole year, without which and means beforehand little can be expected, as the sorts required by the Company are not so suddenly to be procured as they imagine. ‘Off late their hath fallen such an abundance of raigne in theise parts as the like hath not beene knowne in divers yeares tofore; through which and the Almighties blessing wee are in greate expectacion of a plentifull harvest, to the exceeding joy of all poore people, by famine and mortallitie reduced now to a small number.’ (<i>Copy. 2 pp.</i>)",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 274 (printed 228): printed 'hopeing neverthelesse' and 'Verasheroone'.",
+      "created_at": "2026-11-18T16:15:00+00:00"
+    },
+    {
+      "correction_id": "ef4-p0281-b0006",
+      "page_number": 281,
+      "block_id_hint": "p0281-b0006",
+      "anchor_text": "a letter from Mġr Kamāldġn.",
+      "op": "set_text",
+      "replacement_tagged_text": "Have just received his letter of the 3rd, complaining of the troubles in those parts. Blame him for not engaging more ‘cuntry souldiers’ to secure the Company’s estate. Cannot spare him any English at present, as they have only four; so he must do his best, burying his money in the house if necessary. <i>PS.</i>—Have written herewith to the chief of the ‘rebellious crewe’ and will procure also a letter from Mīr Kamāldīn. (1 <i>p.</i>)",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 281 (printed 235): printed Mīr Kamāldīn.",
+      "created_at": "2026-11-18T16:15:00+00:00"
+    }
+  ]
+}

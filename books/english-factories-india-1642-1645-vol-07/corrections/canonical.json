@@ -1,0 +1,94 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1642-1645-vol-07",
+  "corrections": [
+    {
+      "correction_id": "ef7-p0110-b0004",
+      "page_number": 110,
+      "block_id_hint": "p0110-b0004",
+      "anchor_text": "NOVEMBER 4/14, 1642",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>The Conde de Aveiras, Viceroy at Goa, to</sc> [THE PRESIDENT AT SURAT], NOVEMBER 4/14, 1642 (<i>O.C.</i> 1798).",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 110 (printed 66): numerator '4' in '4/14' is crisp and clear.",
+      "created_at": "2026-11-19T03:55:00+00:00"
+    },
+    {
+      "correction_id": "ef7-p0192-b0003",
+      "page_number": 192,
+      "block_id_hint": "p0192-b0003",
+      "anchor_text": "122,672 shāhĩs",
+      "op": "set_text",
+      "replacement_tagged_text": "embarking eight horses ‘for accompt of this King’, left on October 5; got to Gombroon nine days later; sailed on the 20th, with Messrs. Adler, Hall, and Wheeler on board; and arrived at Swally on November 7. She brought from Basrā, in goods and money, 29,489 rials, and from Gombroon 122,672 shāhīs, besides a certain amount received for freight. She has now been sent to Bassein to fetch some great guns ‘made there for a new junck built in this river for the Princesses<sup>1</sup> accompt’; and later she will be speeded to ‘Scinda’ with tobacco. On her return she will go again to Basrā. Probably the <i>Prosperous</i> will then accompany her. Of Courteen’s ships sent to the East last year, two, they hear, went to Achin, whence one of them was dispatched to England little more than half full. The <i>Advice</i> brought news that the <i>Bonaventura</i> had been wrecked at Mauritius. The <i>Bona Speranza</i> went to the Malabar Coast and there bartered brimstone and Biscay iron for cinnamon. She was then freighted by the Portuguese for China, but was captured by the Dutch and taken to Malacca. This has frustrated ‘Captain Blackmans hope of like employment for shipp <i>William</i>’; ‘with which shipp the <i>Planter</i> is alsoe arrived and returned for England, laden in the greatest part (as reported) with saltpeeter; nor indeed can wee thinke that her carga[zoon] imported any considerable summ, since in Goa they are enforced to empawne such goods as they cannot vend, though proferred at most despicable rates to raise monies to stopp there clamorous creditors mouthes at Rawbaag. In Achyn they are alike necssiated, for they borrow monies to buy pepper and, the covenanted time for payment being before there supplies arrived, they [are?] againe forced to sell there pepper to pay there creditors. Nor doth Captaine Blackman well know what to doe with his shipp <i>William</i>; yett some say hee hath agreede to take a fraught at Rajapore for Persia.’ However, they will now ‘leave them wrangling with and menaceing the Dutch, for dareing to shoote at His Majesties shipp and coulors (for that is the usuall appellacion whereby they distinguish yours from there shipping), and addresse ourselves to treate of the Hollanders; whose Hogen Mogen<sup>2</sup> Generall haveing the passed yeare purposely",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 192 (printed 148): printed 'shāhīs' with macron, not tilde 'ĩ'.",
+      "created_at": "2026-11-19T03:55:00+00:00"
+    },
+    {
+      "correction_id": "ef7-p0230-b0004",
+      "page_number": 230,
+      "block_id_hint": "p0230-b0004",
+      "anchor_text": "at Basrä to the Company",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>Robert Cranmer and John Rymell at Basrā to the Company, July</sc> 16, 1644 (<i>O.C.</i> 1880).",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 230 (printed 186): macron printed on 'BASRĀ', not diaeresis 'ä'.",
+      "created_at": "2026-11-19T03:55:00+00:00"
+    },
+    {
+      "correction_id": "ef7-p0247-b0003",
+      "page_number": 247,
+      "block_id_hint": "p0247-b0003",
+      "anchor_text": "quantities of good 無料, they have neither",
+      "op": "set_text",
+      "replacement_tagged_text": "ing the complaints made of ‘ the Scinda or Nusserpore joories ’, they explain that ‘ the make of all sorts of cloth in that place doth much degenerate from former times, and yearly declines, by reason of the ready vend it findes at Bussora, which occations many buyers, in so much that narrow baftaes of all sorts are lately risen 5 and 6 rupees per corge, and yet made worse then ever, the Derbella and Ckandara cloth being now no better then the Nusserpore; wherof Mr. Spiller hath had this year some experience, he having by our order spent the passed raines, from May to September, in those upper countries of Sehwan or Seuestan and the adjacent places; whither he was sent chiefly to make a full discovery of what indico those parts may produce, as also to buy 200 f[ardle]s, if they had been procurable; but the people are so exceedingly opprest and kept so miserably poor that, notwithstanding the soil is fertile and propper and would produce large quantities of good indicoes, they have neither will nor means to manure and sow the ground; so that the small quantity the country produced, not exceeding 400 maunds double (which is scarcely sufficient for the expence of those parts), rendered the commodity very dear, far beyond 40 rupees, the price we had limited. Yet were there no other buyers then the Tuttha dyers, which paid 41½ rupees, besides 3 rupees per maund other charges.’ Spiller bought, therefore, but a trifling quantity; ‘ yet is he of opinion that the next year, if a man continue there, to encourage the people by impresting 800 or 1,000 rupees in small sumes, that upwards of 100 f[ardle]s may be procured at reasonable prizes: which we intend, God willing, to experiment; and the rather, because Derbella and Ckandara are not far distant from thence, where we intend a residence; and if they can procure the cloth to be well made, we have given directions for the buying of 10,000 peeces against the next year.’ Spiller also, when at ‘ Sehwan ’, gave the weavers instructions as to the dimensions of the cloth, and left a broker with 1,000 rupees to follow the investment. Intend in addition to buy there a quantity of goods for Persia or Basrā. The goods procured in Sind last season, viz. about 7,000 pieces of narrow ‘ joories ’, with a little saltpetre and indigo, will be embarked upon the <i>Crispiana</i>. No ‘ eckbaries ’ sent home this year; while the ‘ mercoles ’ forwarded cannot be commended. For the carelessness with which the latter have been bought, the Agra factors have been",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 247 (printed 203): printed 'good indicoes,' (replaces CJK hallucination '無料').",
+      "created_at": "2026-11-19T03:55:00+00:00"
+    },
+    {
+      "correction_id": "ef7-p0249-b0003",
+      "page_number": 249,
+      "block_id_hint": "p0249-b0003",
+      "anchor_text": "leave this place làter than is expected",
+      "op": "set_text",
+      "replacement_tagged_text": "cured from Ahmadābād, made in accordance with the Company’s wishes. A quantity of cotton yarn now sent; more will follow by the <i>Crispiana</i>. ‘Saltpeter was the passed year procured in Ahmuda[bad] with so much difficulty that, in hopes to be better and cheaper furnished, we were induced to send and buy it this year at Malpore [<i>see</i> p. 164], where it is digged, and cost raw no more then 4 and 4½ rupees for 5 double maunds. But before its arivall at Ahmuda[bad] the excessive charges more then doubled the prime cost; and then refining it to that height and purenes you desire, notwithstanding it was done in your house at Ahmuda[bad] and all frugality that might be therin used, yet it comes to cost you no less then [<i>blank</i>] rupees the small maund before it be embarqued on board; which far exceedeth our estimate.’ Desire to know whether the Company wish to have future consignments refined to the same degree, in view of the high cost. Will buy no more until that expected from Tatta has been received and examined. The ‘muttutta’ [<i>see</i> p. 86] was only sent home after they had tried in vain to sell it at Gombroon and Basrā. Of ‘tincall or borax’ they are sending 34 jars, and have yet on hand a large quantity which cannot be cleansed in time for dispatch this year. All concerned have been warned that this commodity is reserved for the Company. The missing jar of borax must have been purloined on board ship. Were unable to procure any suitable gum-lac; but they send some olibanum, myrrh, and aloes socotrina. Pepper and cardamoms obtained at Rāybāg, and to be brought from thence by the <i>John</i>. The ships are not to touch at Madagascar (unless they leave this place later than is expected), and therefore it will not be necessary to furnish them with many beads; nor will any be sent to England. Cinnamon purchased at Rājāpur from ‘Lewis Riberio’, who had brought it thither from Ceylon in order to export it unmolested. ‘Fifty-eight quint[als] are in Lewis Riberioes custody, since received of the Vice Roy in truck of damar; besides which we long since desired him to buy of particular merchants 200 quent[als], and entreated the Vice Royes license for its exportation; who could not consent therunto, by reason of the strickt inhibition received from Portugal not to alianate any of that specie,<sup>1</sup> yet is content, for",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 249 (printed 205): stray speck above 'later', no grave accent.",
+      "created_at": "2026-11-19T03:55:00+00:00"
+    },
+    {
+      "correction_id": "ef7-p0270-b0004",
+      "page_number": 270,
+      "block_id_hint": "p0270-b0004",
+      "anchor_text": "10, 1644 (O.C. 1904).",
+      "op": "set_text",
+      "replacement_tagged_text": "[         ] <sc>at Goa to</sc> [         ], <sc>December</sc> 10, 1644 (<i>O.C.</i> 1904).",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 270 (printed 226): replace Unicode small-caps glyphs ('ᴀᴛ Gᴏᴀ ᴛᴏ', 'Dᴇᴄᴇᴍʙᴇʀ') with <sc> inline tags.",
+      "created_at": "2026-11-19T03:55:00+00:00"
+    },
+    {
+      "correction_id": "ef7-p0343-b0005",
+      "page_number": 343,
+      "block_id_hint": "p0343-b0005",
+      "anchor_text": "But wheras you arè pleased to say",
+      "op": "set_text",
+      "replacement_tagged_text": "Rejoice to learn the arrival of three ships from England. Note the instructions given for the purchase of goods. Have bought a parcel of ‘guzzees’, ‘beeing a reasonable good sorte of cloth betwixt 10½ and 11½ gerraes broad. But wheras you are pleased to say that none must bee under 12 gerraes or 19 tusso, wee cannot tell whither you derive the gerraes from the tassooes or the tussaes",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 343 (printed 299): stray speck above 'are', no grave accent.",
+      "created_at": "2026-11-19T03:55:00+00:00"
+    },
+    {
+      "correction_id": "ef7-p0353-b0003",
+      "page_number": 353,
+      "block_id_hint": "p0353-b0003",
+      "anchor_text": "allejaes Ṣabone’, are likely",
+      "op": "set_text",
+      "replacement_tagged_text": "said to afford great quantities annually; whose current rates there is 11 larres per maund.’ Broadcloth has long been ‘a drugg in these parts’, especially at Ispahān. ‘This country affords more lead then can finde vend, brought from Cremon<sup>1</sup>; whose currentt price is 16 sha[hees] per maund of 33 lb.’ Enclose a list of goods and their prices. Note what has been done at Surat about Hogg, the commander of the <i>Hester</i>. Pitt did the like at Gombroon upon the arrival of Durson with the <i>Loyalty</i>; ‘who voyaged from hence to Bussora, and returned into this roade the 30th October, comeinge onley for freight. When at his arrivall hee vizited the Sultan, beinge kindly enterteined and promised curteous usage, not only for the present but likewise for the future, although the Sultan was suffitiently enformed from us how unwarantable it was for him to come into this porte and, if hee received any fraight, our Company was clere from all clamors that was like to ensue. However, Durson prevailed and gott some few passengers with their goods and monies, the greatest parts beinge merchants hee brought hither from Rajapore. The 4th currentt hee departed at [? mid]night, leaveinge behind him his broker, passengers, and one English boy. At news thereof the Sultan suposed his new enterteined friend was noe better then a piratt, beinge noe less suspected by his passengers, &c. But it pleased God three days after hee mett with a storme in the Gulph which brought him back to Larrack; when some good angell inspired him to send his boate ashore for his passengers (but supposed rather for his mates sonne, the boy). But after arrivall many revileinge words the Sultan gave, and profered the passengers, if they pleased, he would deteine the whole boats crew of English till their goods were brought ashore from the shipp; but, like a company of silly fools, they perswaded the Sultan to the contrary and desired boats to carry them abord, that they might take their passage to Rajapore; whereupon hee declared thei had licence, but hee was free from giveinge them any such councell; and soe they departed.’ Indigo now commands a good price, being very scarce here. The commodities of ‘Scind’, such as ‘meanaes, udpotaes, cuds Meirzaie, alejaes Bengale, allejaes Sabone’, are likely also to be in good demand. Send copies of their accounts, the originals of",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 353 (printed 309): plain 'Sabone' printed (speck below S, no underdot).",
+      "created_at": "2026-11-19T03:55:00+00:00"
+    }
+  ]
+}

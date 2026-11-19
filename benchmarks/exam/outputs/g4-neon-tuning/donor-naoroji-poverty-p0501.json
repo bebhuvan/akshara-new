@@ -1,0 +1,1547 @@
+{
+  "wire": {
+    "printed_folio": "481",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "sideways_table"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          922,
+          323,
+          938,
+          623
+        ],
+        "text": "THE POVERTY OF INDIA."
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          921,
+          816,
+          942,
+          860
+        ],
+        "text": "481"
+      },
+      {
+        "type": "table_caption",
+        "bbox": [
+          434,
+          61,
+          504,
+          88
+        ],
+        "text": "<sc>Indians.</sc>"
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          40,
+          102,
+          899,
+          408
+        ],
+        "text": "PRESIDENCY OR PROVINCE. | 1. <sc>Covenanted Civil Service.</sc> | 1<i>a</i>. <sc>Special Officers.</sc> | 2. <sc>Statutory Civil Service.</sc> | 3<i>a</i>. <sc>Uncov. Service.</sc> Judicial and Executive. | 3<i>b</i>. <sc>Educational Department.</sc> | 3<i>c</i>. <sc>Uncov. Service.</sc> Unclassified. | 4<i>a</i>. <sc>General Public.</sc> Barristers, Vakils, etc. | 4<i>b</i>. <sc>Zemindars.</sc> | 4<i>c</i>. <sc>Merchants.</sc> | 4<i>d</i>. <sc>General Public.</sc> Unclassified. | 5. <sc>English Newspapers.</sc> | 6. <sc>Vernacular Newspapers.</sc> | 7. <sc>Associations and Societies.</sc> | 8. <sc>Members of Council and High Court Judges.</sc>",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "PRESIDENCY\nOR\nPROVINCE.",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "text": "1. <sc>Covenanted Civil Service.</sc>",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "1<i>a</i>. <sc>Special Officers.</sc>",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "2. <sc>Statutory Civil Service.</sc>",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "3<i>a</i>. <sc>Uncov. Service.</sc>\nJudicial and Executive.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "3<i>b</i>. <sc>Educational Depart-\nment.</sc>",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "3<i>c</i>. <sc>Uncov. Service.</sc>\nUnclassified.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "4<i>a</i>. <sc>General Public.</sc>\nBarristers, Vakils, etc.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "4<i>b</i>. <sc>Zemindars.</sc>",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "4<i>c</i>. <sc>Merchants.</sc>",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "4<i>d</i>. <sc>General Public.</sc>\nUnclassified.",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "5. <sc>English Newspapers.</sc>",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "6. <sc>Vernacular News-\npapers.</sc>",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "7. <sc>Associations and Societies.</sc>",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "text": "8. <sc>Members of Council and High Court Judges.</sc>",
+            "colspan": 2,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          169,
+          412,
+          899,
+          444
+        ],
+        "text": "<sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc> | <sc>For</sc> | <sc>Ag.</sc>",
+        "table_role": "header",
+        "cells": [
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>For</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "<sc>Ag.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          40,
+          445,
+          899,
+          472
+        ],
+        "text": "1. <sc>Bengal</sc> | 4 | 0 | 0 | 0 | 3 | 0 | 22 | 5 | 9 | 0 | 1 | 1 | 39 | 1 | 20 | 1 | 2 | 0 | 8 | 1 | 4 | 0 | 10 | 0 | 6 | 0 | 1 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "1. <sc>Bengal</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "22",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "39",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "20",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          40,
+          472,
+          899,
+          496
+        ],
+        "text": "2. <sc>Madras</sc> | 0 | 0 | 0 | 0 | 1 | 1 | 13 | 0 | 3 | 0 | 4 | 5 | 10 | 0 | 0 | 0 | 1 | 0 | 8 | 5 | 2 | 0 | 2 | 0 | 7 | 2 | 3 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "2. <sc>Madras</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "13",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "8",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          40,
+          496,
+          899,
+          521
+        ],
+        "text": "3. <sc>Bombay.</sc> | 2 | 0 | 0 | 0 | 2 | 1 | 9 | 4 | 5 | 2 | 1 | 0 | 7 | 1 | 0 | 0 | 0 | 1 | 11 | 3 | 3 | 0 | 5 | 0 | 6 | 2 | 2 | 1",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "3. <sc>Bombay.</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          40,
+          521,
+          899,
+          570
+        ],
+        "text": "4. <sc>N.-W. Provs. and Oudh</sc> | 0 | 1 | 0 | 0 | 1 | 1 | 4 | 7 | 0 | 0 | 0 | 0 | 4 | 1 | 9 | 3 | 0 | 0 | 1 | 2 | 0 | 0 | 0 | 1 | 5 | 2 | 1 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "4. <sc>N.-W. Provs.\nand Oudh</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "9",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          40,
+          570,
+          899,
+          595
+        ],
+        "text": "5. <sc>The Punjab</sc> | 0 | 0 | 0 | 0 | 4 | 2 | 10 | 2 | 1 | 2 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 3 | 1 | 7 | 4 | 0 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "5. <sc>The Punjab</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          40,
+          595,
+          899,
+          646
+        ],
+        "text": "6. <sc>Central Pro- vinces</sc> | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 1 | 0 | 0 | 0 | 4 | 0 | 2 | 0 | 0 | 0 | 3 | 0 | 1 | 0 | 2 | 0 | 3 | 1 | 0 | 0",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "6. <sc>Central Pro-\nvinces</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          52,
+          675,
+          899,
+          712
+        ],
+        "text": "<sc>Totals</sc> | 6 | 1 | 0 | 0 | 11 | 5 | 63 | 23 | 19 | 4 | 6 | 6 | 67 | 3 | 31 | 4 | 3 | 1 | 33 | 12 | 10 | 0 | 22 | 2 | 34 | 11 | 7 | 1",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "<sc>Totals</sc>",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "5",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "63",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "23",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "19",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "6",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "67",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "31",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "4",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "3",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "33",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "12",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "10",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "0",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "22",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "2",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "34",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "11",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "7",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "1",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          136,
+          753,
+          801,
+          783
+        ],
+        "text": "European Witnesses: For | 49; | Against | 90; | Total | 139",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "European Witnesses: For",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "49;",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Against",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "90;",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "Total",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "139",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          137,
+          786,
+          801,
+          819
+        ],
+        "text": "Indian „ „ | 312; | „ | 73; | „ | 385",
+        "table_role": "data",
+        "cells": [
+          {
+            "text": "Indian „ „",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "312;",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "73;",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "„",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "385",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "table_row",
+        "bbox": [
+          378,
+          836,
+          801,
+          869
+        ],
+        "text": " | 361 |  | 163 |  | 524",
+        "table_role": "total",
+        "cells": [
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "361",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "163",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "text": "524",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      },
+      {
+        "type": "noise",
+        "bbox": [
+          22,
+          779,
+          36,
+          870
+        ],
+        "text": "I I"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11437,
+    "cached_input_tokens": 0,
+    "output_tokens": 8740,
+    "thoughts_tokens": 3054,
+    "cost_estimate_usd": 0.211221,
+    "latency_ms": 80064,
+    "timestamp": "2026-11-19T05:08:13.681649+00:00",
+    "response_hash": "fa0db6eb2c0b34842230330e9ec1a5769f468ae8703e6caa83dfae246777e911",
+    "exam_copied_from": "exam-v1/exam-g4-neon-tuning/page_0049"
+  }
+}

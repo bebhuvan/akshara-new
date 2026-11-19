@@ -27,6 +27,7 @@ from akshara.providers.gemini import GeminiProvider
 from akshara.providers.openai_compat import OpenAICompatProvider
 from akshara.rubric import profile_pdf_and_select_canary
 from akshara.source.archive_originals import (
+    _download_archive_file,
     _pair_correlation,
     _select_derivative_pdf,
     _select_jp2_zip,
@@ -1180,3 +1181,48 @@ def test_csx_mojibake_veto_candrabindu_side_by_side_footnotes_and_index_dedup(tm
     sec_titles = [s["title"] for s in ast_doc["sections"]]
     assert sec_titles == ["CHAPTER I: Introduction.", "PLATES TO ILLUSTRATE", "INDEX."]
     assert len(ast_doc["sections"][0]["footnotes"]) == 2
+
+
+def test_download_archive_file_d1_mirror_fallback_on_500(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    payload = b"%PDF-1.7\nhello world\n"
+    seen_urls: list[str] = []
+
+    class _FakeResp:
+        def __init__(self, status_code: int, body: bytes = b"") -> None:
+            self.status_code = status_code
+            self._body = body
+
+        def __enter__(self) -> _FakeResp:
+            return self
+
+        def __exit__(self, *args: object) -> bool:
+            return False
+
+        def raise_for_status(self) -> None:
+            if self.status_code >= 400:
+                raise RuntimeError(f"HTTP {self.status_code}")
+
+        def iter_content(self, chunk_size: int = 1024) -> list[bytes]:
+            return [self._body]
+
+    def _fake_get(url: str, **kwargs: object) -> _FakeResp:
+        seen_urls.append(url)
+        if url.startswith("https://archive.org/download/"):
+            return _FakeResp(500)
+        return _FakeResp(200, payload)
+
+    monkeypatch.setattr("akshara.source.archive_originals.requests.get", _fake_get)
+    monkeypatch.setattr("akshara.source.archive_originals.time.sleep", lambda *_a, **_kw: None)
+
+    out = _download_archive_file(
+        "testitem",
+        {"name": "testitem.pdf", "size": len(payload)},
+        tmp_path,
+        meta={"d1": "ia601809.us.archive.org", "dir": "/23/items/testitem"},
+    )
+    assert out == tmp_path / "testitem.pdf"
+    assert out.read_bytes() == payload
+    assert seen_urls == [
+        "https://archive.org/download/testitem/testitem.pdf",
+        "https://ia601809.us.archive.org/23/items/testitem/testitem.pdf",
+    ]

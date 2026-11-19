@@ -1,0 +1,59 @@
+{
+  "wire": {
+    "printed_folio": null,
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "illustration",
+        "bbox": [
+          16,
+          16,
+          982,
+          980
+        ],
+        "text": "Hand-coloured engraved map titled 'Map Explanatory of THE ROUTE.' showing Mysore, Canara, Malabar, Coimbatore, the Countries Granted to the Raja of Mysore, and the Country Ceded to the Nizam, with a legend indicating coloured territories ('Those belonging to the Mysore Raja ... Yellow', 'Those acquired by the H.C. by the Treaty of Seringapatam ... Red', 'The Province of Malabar ... Blue') and scale bars in British Miles and Cosses of the Carnatic."
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          438,
+          990,
+          539,
+          999
+        ],
+        "text": "<i>Pub.<sup>d</sup> June 12. 1806 by Cadell &amp; Davies, Strand.</i>"
+      },
+      {
+        "type": "imprint",
+        "bbox": [
+          930,
+          981,
+          964,
+          991
+        ],
+        "text": "<i>Neele, sculp. 352 Strand.</i>"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11438,
+    "cached_input_tokens": 0,
+    "output_tokens": 334,
+    "thoughts_tokens": 195,
+    "cost_estimate_usd": 0.042249,
+    "latency_ms": 11400,
+    "timestamp": "2026-11-19T05:07:10.902219+00:00",
+    "response_hash": "f825c94d8242d8183dd5962e59d437f62bc2738637a4f9b09d27dcaa1af98293",
+    "exam_copied_from": "exam-v1/exam-g4-neon-tuning/page_0052"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "wire": {
+    "printed_folio": "20",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          513,
+          61,
+          553,
+          83
+        ],
+        "text": "20"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          82,
+          199,
+          224,
+          255
+        ],
+        "text": "<i>Forced la-\nbour or\nwetha.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          63,
+          105,
+          984,
+          496
+        ],
+        "text": "[L01] required to pay off the previous holder. Owing to the neces.\n[L02] sities of the State, the Government frequently borrowed of the\n[L03] Kamavisdar the instalments in advance of the time fixed. On\n[L04] such advances, the State agreed to pay 12 per cent. interest to the\n[L05] Kamavisdar, till the debt was paid off. Under,\n[L06] the earlier Peishwas, the system of forced labour\n[L07] or ‘Wetha’ was extensively in use, and caused great\n[L08] annoyance to the poorer classes and artisans who were subjected\n[L09] to it. In the first Madhaorao’s time, these grievances were\n[L10] partially redressed, and money payments were allowed to be\n[L11] substituted, to the convenience of both the parties. The State in\n[L12] this respect was more liberal than private masters. The\n[L13] general impression, left on one’s mind by the study of the\n[L14] revenue portion of the record in these Diaries, is on the whole\n[L15] very favourable, and it will be difficult to show that there\n[L16] has been, during the last eighty years, any decided improve-\n[L17] ment in this respect.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          80,
+          533,
+          159,
+          571
+        ],
+        "text": "<i>Other\ntaxes.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          90,
+          610,
+          156,
+          628
+        ],
+        "text": "<i>Salt.</i>"
+      },
+      {
+        "type": "margin_note",
+        "bbox": [
+          70,
+          750,
+          174,
+          769
+        ],
+        "text": "<i>Abkari.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          48,
+          509,
+          974,
+          922
+        ],
+        "text": "[L01] Besides the land tax, a number of other cesses were levied,\n[L02] chief among them being the house-tax, and shop-\n[L03] tax, called the ‘Mohturfa.’ In the Konkan Dis-\n[L04] tricts, tobaco imports were taxed at the Revadanda and\n[L05] other ports. The manufacture of salt was made to\n[L06] yield a small income at Nagotna and at Bhyndar\n[L07] near Bassein, the duty being at Nagotna Rs. 2-10-0 per\n[L08] Khandy, and at Bhyndar Rs. 1-6-0 per Khandy on salt produced.\n[L09] These rates were 20 to 31 times lighter than what are now\n[L10] charged by Government. Toddy and Cocoanut trees were\n[L11] taxed when, tapped for drawing liquor, in Bassein\n[L12] and the territories held previously by the Portu-\n[L13] guese on the Konkan coast. This last tax had been introduced\n[L14] on the express representation of the Bhandaris and the\n[L15] rayats of those parts, who complained that they could not\n[L16] carry on their trade without the use of some kind of liquor.\n[L17] No revenue was derived from Abkari except in the Konkan,\n[L18] and a little receipt from liquor farms near Poona itself. There",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11450,
+    "cached_input_tokens": 0,
+    "output_tokens": 1138,
+    "thoughts_tokens": 2025,
+    "cost_estimate_usd": 0.081795,
+    "latency_ms": 31525,
+    "timestamp": "2026-11-19T05:23:13.840786+00:00",
+    "response_hash": "8f7a643847c012cbbef3d25e6af6c3d9e167d982be56625b565b7bba731da88f",
+    "exam_copied_from": "exam-v1/exam-g4-neon-heldout/page_0020"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "wire": {
+    "printed_folio": "100",
+    "page_orientation": "upright",
+    "warning_codes": [],
+    "blocks": [
+      {
+        "type": "folio",
+        "bbox": [
+          117,
+          68,
+          162,
+          83
+        ],
+        "text": "100"
+      },
+      {
+        "type": "running_header",
+        "bbox": [
+          382,
+          72,
+          610,
+          83
+        ],
+        "text": "BIHAR PROVERBS."
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          111,
+          884,
+          179
+        ],
+        "text": "[L01] the <i>bel</i> (wood-apple), with its hard shell, too tough for its\n[L02] beak ; therefore it is of very little concern, interest, or\n[L03] profit to the crow whether the <i>bel</i> is ripe or not.",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          118,
+          185,
+          884,
+          352
+        ],
+        "text": "[L01] बाप “<i>Bāp</i>” is the “intensive” form with the common\n[L02] people, as you are naturally supposed to look after the\n[L03] interest of your father, who is taken for granted to be\n[L04] greater than the son—the inference being that if anything\n[L05] does not concern the father, it ought not the more to con-\n[L06] cern the son. Said when one can afford to regard anything\n[L07] with perfect indifference.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          151,
+          381,
+          883,
+          401
+        ],
+        "text": "248. If she disappoints, the bed only will remain empty.",
+        "heading_level": 3
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          191,
+          408,
+          745,
+          461
+        ],
+        "text": "[L01] २४८ आइ तो आइ नहीँ तो खाली चार्पाइ\n[L02] <i>Āi to āi, nahīñ to khāli chārpāi.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          121,
+          468,
+          884,
+          513
+        ],
+        "text": "[L01] If she comes (well and good), otherwise the bed will\n[L02] remain unoccupied.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          121,
+          517,
+          884,
+          562
+        ],
+        "text": "[L01] Expressing indifference or unconcern at one’s coming\n[L02] or not coming. (Said usually in reference to a female.)",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "heading",
+        "bbox": [
+          153,
+          588,
+          463,
+          606
+        ],
+        "text": "249. Without restraint.",
+        "heading_level": 3
+      },
+      {
+        "type": "verse",
+        "bbox": [
+          283,
+          616,
+          703,
+          722
+        ],
+        "text": "[L01] २४९ आगा नाथ न पाछा पगहा\n[L02] जैसे धूर् मेँ लोटे गद्हा\n[L03] <i>Aga nāth na pāchha pagha\n[L04] Jaise dhūr meñ lote gadha.</i>"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          124,
+          732,
+          887,
+          801
+        ],
+        "text": "[L01] Neither has he the nose string nor the heel rope (tether-\n[L02] ing rope) : like an ass that rolls about in the dust (<i>i.e.</i>\n[L03] without any check or restraint, uncared for like an ass).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          124,
+          805,
+          888,
+          895
+        ],
+        "text": "[L01] पगहा “<i>Pagha</i>” is the rope generally used for tether-\n[L02] ing cattle. The नाथ <i>nāth</i> and <i>pagha</i> are used for the\n[L03] better class of cattle : never for the ass, who is usually\n[L04] hobbled.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11414,
+    "cached_input_tokens": 9237,
+    "output_tokens": 1287,
+    "thoughts_tokens": 1852,
+    "cost_estimate_usd": 0.05500155,
+    "latency_ms": 26326,
+    "timestamp": "2026-11-19T05:06:45.028243+00:00",
+    "response_hash": "3fb43717f8b3d7134b73ca7363c9344a8c780eb23bb01e7e22d79e0ab707f476",
+    "exam_copied_from": "exam-v1/exam-g4-neon-tuning/page_0042"
+  }
+}

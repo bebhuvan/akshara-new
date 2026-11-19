@@ -1,0 +1,95 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1637-1641-vol-06",
+  "check_id": "scan-check-2026-11-19",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-19T03:55:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 151,
+      "block_id": "p0151-b0003",
+      "token": "Mirza Darab",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 151 (printed 97): 'Mirza Darab' printed without macrons before editorial '[Mīrzā Dārāb]'."
+    },
+    {
+      "page_number": 156,
+      "block_id": "p0156-b0003",
+      "token": "Zoar2 / fn omitted 2",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 156 (printed 102): 1912 Clarendon Press compositor indented and omitted footnote number '2' before 'Either Sūr or Suhār, both ports on the coast of Omān.' while body callouts are '1' and '2'."
+    },
+    {
+      "page_number": 156,
+      "block_id": "p0156-b0005",
+      "token": "Either Sūr or Suhār...",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 156 (printed 102): second footnote at foot of page literally omits label '2' after indent."
+    },
+    {
+      "page_number": 158,
+      "block_id": "p0158-b0007",
+      "token": "Sharif",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 158 (printed 104): 'Grand Sharif of Mecca' and 'from the Sharif' printed twice without macron."
+    },
+    {
+      "page_number": 200,
+      "block_id": "p0200-b0004",
+      "token": "Mahmud",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 200 (printed 146): ''Meire Mahmud Side'' printed without macron inside 1639 quotation."
+    },
+    {
+      "page_number": 202,
+      "block_id": "p0202-b0003",
+      "token": "Mahmud",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 202 (printed 148): 'Meir Mahmud' printed without macron inside 1639 quotation."
+    },
+    {
+      "page_number": 214,
+      "block_id": "p0214-b0006",
+      "token": "(O.C. 1690).2 / fn omitted 2",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 214 (printed 160): 1912 Clarendon Press compositor indented and omitted footnote number '2' before 'A second copy forms O.C. 1703.' while body callouts are '1' and '2'."
+    },
+    {
+      "page_number": 214,
+      "block_id": "p0214-b0009",
+      "token": "A second copy forms O.C. 1703.",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 214 (printed 160): second footnote at foot of page literally omits label '2' after indent."
+    },
+    {
+      "page_number": 216,
+      "block_id": "p0216-b0003",
+      "token": "Mahmud",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 216 (printed 162): 'Meir Mahmud Side' printed without macron inside 1639 quotation."
+    },
+    {
+      "page_number": 251,
+      "block_id": "p0251-b0003",
+      "token": "Sehwan",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 251 (printed 197): 'Nussurpore and Sehwan' printed without macron inside 1639 quotation."
+    },
+    {
+      "page_number": 314,
+      "block_id": "p0314-b0003",
+      "token": "to San Thomé on a vessel",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 314 (printed 260): 'to San Thomé on a vessel' intact after stripping raw NUL control byte; no letters lost."
+    },
+    {
+      "page_number": 359,
+      "block_id": "p0359-b0003",
+      "token": "Mirza",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 359 (printed 305): 'Mirza Jam Cully Beague' printed without macrons inside 1641 quotation."
+    }
+  ]
+}

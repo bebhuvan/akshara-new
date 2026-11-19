@@ -1,0 +1,88 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1634-1636-vol-05",
+  "check_id": "scan-check-2026-11-19",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-19T03:38:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 63,
+      "block_id": "p0063-b0004",
+      "token": "Nizampatam",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 63 (printed 17): '[Nizampatam?]' printed without macron inside editorial bracket."
+    },
+    {
+      "page_number": 140,
+      "block_id": "p0140-b0004",
+      "token": "Gogha",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 140 (printed 94): fn. 1 literally prints 'Gogha, on the Kāthiāwār side' without macron."
+    },
+    {
+      "page_number": 229,
+      "block_id": "p0229-b0006",
+      "token": "Mirza",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 229 (printed 183): 'Mirza Isay’s' printed without macrons inside 1636 quotation."
+    },
+    {
+      "page_number": 250,
+      "block_id": "p0250-b0003",
+      "token": "Hakim",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 250 (printed 204): 'Hakim Messiah Ulzeman' printed without macron inside quotation."
+    },
+    {
+      "page_number": 263,
+      "block_id": "p0263-b0003",
+      "token": "Daman",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 263 (printed 217): 'built at Daman' printed without macron inside quotation."
+    },
+    {
+      "page_number": 268,
+      "block_id": "p0268-b0003",
+      "token": "Daman",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 268 (printed 222): 'to our knowledge Daman' printed without macron inside quotation."
+    },
+    {
+      "page_number": 288,
+      "block_id": "p0288-b0003",
+      "token": "Mirza",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 288 (printed 242): 'Mirza Mahmud' printed without macrons inside quotation."
+    },
+    {
+      "page_number": 308,
+      "block_id": "p0308-b0007",
+      "token": "Mirza",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 308 (printed 262): ''Mirza Zulkerne'' printed without macrons inside quotation before editorial '[Zulqarnain]'."
+    },
+    {
+      "page_number": 334,
+      "block_id": "p0334-b0003",
+      "token": "Jaffur Ckauns1 / fn 2",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 334 (printed 288): 1911 Clarendon Press compositor printed superscript '1' twice in body text ('Desyds¹' and 'Jaffur Ckauns¹') corresponding to footnotes '1' and '2'."
+    },
+    {
+      "page_number": 334,
+      "block_id": "p0334-b0005",
+      "token": "2 Jāfar Khān...",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 334 (printed 288): footnote 2 ('2 Jāfar Khān...') at foot of page matches compositor's duplicated '1' body callout at 'Jaffur Ckauns¹'."
+    },
+    {
+      "page_number": 350,
+      "block_id": "p0350-b0003",
+      "token": "Viara",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 350 (printed 304): 'from Viara' printed without macron inside quotation."
+    }
+  ]
+}

@@ -201,7 +201,7 @@ def _run_extraction_pipeline_locked(
     sec_prov_name = str(settings.get("secondary_fallback_provider") or "gemini")
     sec_model = str(settings.get("secondary_fallback_model") or "gemini-3.6-flash")
     complex_prov_name = str(settings.get("complex_rescue_provider") or "gemini")
-    complex_model = str(settings.get("complex_rescue_model") or "gemini-4-argon")
+    complex_model = str(settings.get("complex_rescue_model") or "gemini-4-neon")
     render_dpi = int(settings.get("render_dpi") or 300)
     workers = int(max_workers or settings.get("max_workers") or 6)
 

@@ -1,0 +1,81 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1661-1664-vol-11",
+  "check_id": "scan-check-2026-11-18",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-18T16:10:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 13,
+      "block_id": "p0013-b0015",
+      "token": "Sivaji's",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 13 (printed p. xi): TOC entry printed 'Sivaji’s attack upon Surat' without macron."
+    },
+    {
+      "page_number": 23,
+      "block_id": "p0023-b0008",
+      "token": "Rajapur; Bijapur",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 23 (printed p. 9 fn 1): 'Rajapur' and 'Bijapur' printed without macrons."
+    },
+    {
+      "page_number": 69,
+      "block_id": "p0069-b0003",
+      "token": "Diwan",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 69 (printed p. 55): 'paid to the Diwan,' printed without macrons."
+    },
+    {
+      "page_number": 79,
+      "block_id": "p0079-b0006",
+      "token": "Hugly",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 79 (printed p. 65): quotation prints 'downe to Hugly.' without macron."
+    },
+    {
+      "page_number": 101,
+      "block_id": "p0101-b0004",
+      "token": "Sivaji’s",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 101 (printed p. 87): quotation prints '[i. e. Sivaji’s action]' without macron."
+    },
+    {
+      "page_number": 244,
+      "block_id": "p0244-b0007",
+      "token": "Bijapur; Kalyan; Dabhol; Maratha",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 244 (printed p. 230 fn 1): quoted Kincaid & Parasnis passage prints all four without macrons."
+    },
+    {
+      "page_number": 354,
+      "block_id": "p0354-b0005",
+      "token": "Ahmadabad",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 354 (printed p. 340): quotation prints 'Ahmadabad,' without macrons."
+    },
+    {
+      "page_number": 411,
+      "block_id": "p0411-b0004",
+      "token": "Mirza",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 411 (printed p. 397): prints 'Mirza Sied Jelleldee' without macron."
+    },
+    {
+      "page_number": 424,
+      "block_id": "p0424-b0033",
+      "token": "Bahadur Khān",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 424 (printed p. 410): index entry printed 'Bahadur Khān, 68–70.' without macron on u."
+    },
+    {
+      "page_number": 442,
+      "block_id": "p0442-b0003",
+      "token": "Virji Vora",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 442 (printed p. 428): index entry printed 'Virji Vora,' without macrons."
+    }
+  ]
+}

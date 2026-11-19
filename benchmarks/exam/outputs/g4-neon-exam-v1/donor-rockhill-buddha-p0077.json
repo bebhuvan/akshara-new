@@ -1,0 +1,189 @@
+{
+  "wire": {
+    "printed_folio": "39",
+    "page_orientation": "upright",
+    "warning_codes": [
+      "multi_column"
+    ],
+    "blocks": [
+      {
+        "type": "running_header",
+        "bbox": [
+          308,
+          67,
+          672,
+          85
+        ],
+        "text": "<i>THE FIRST DISCIPLES.</i>"
+      },
+      {
+        "type": "folio",
+        "bbox": [
+          880,
+          69,
+          910,
+          86
+        ],
+        "text": "39"
+      },
+      {
+        "type": "body",
+        "bbox": [
+          72,
+          100,
+          912,
+          168
+        ],
+        "text": "[L01] was on this occasion that the Blessed One spoke the verse,\n[L02] “He who, though dressed in gorgeous apparel, walks in\n[L03] the way of truth,” &c.<sup>1</sup> (f. 74).",
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          72,
+          168,
+          914,
+          281
+        ],
+        "text": "[L01] Then Yaças and his father returned home, and when it\n[L02] was morning the Buddha went to his house, and, after\n[L03] having partaken of the food provided for him by the wife\n[L04] and mother of Yaças, he preached to them and converted\n[L05] them, and they became lay followers (<i>upasikas</i>), (f. 75<sup>b</sup>).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          72,
+          280,
+          914,
+          461
+        ],
+        "text": "[L01] Now Yaças had four friends,<sup>2</sup> Purṇa (<i>Gang-po</i>), Vimala\n[L02] (<i>Dri-med</i>), Gavampati (<i>Ba-lang bdag</i>), and Subahu (<i>Lag-\n[L03] bzangs</i>), and when they had heard that Yaças had become\n[L04] a bhikshu, they also came and asked the Blessed One to\n[L05] admit them into his order. When he had finished preach-\n[L06] ing to them they became arhats. At that time there\n[L07] were ten arhats in the world, exclusive of the Buddha\n[L08] (f. 77<sup>b</sup>).",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          72,
+          460,
+          914,
+          550
+        ],
+        "text": "[L01] Fifty young men of the leading families of Benares,<sup>3</sup>\n[L02] on hearing of these conversions, entered the order (f.\n[L03] 78–79), and they also became arhats shortly after, so that\n[L04] there were sixty arhats in the world.",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "body",
+        "bbox": [
+          72,
+          551,
+          916,
+          755
+        ],
+        "text": "[L01] While still at the deer-park of Rishivadana he sent\n[L02] the sixty out two by two (f. 79<sup>b</sup>) to spread the doctrine\n[L03] that would help all creation, and he went towards the\n[L04] Senani village at Uruvilva.<sup>4</sup> Before he left, however,\n[L05] Mâra took the appearance of a young brahman and came\n[L06] and mocked at him for saying that he had found deliver-\n[L07] ance, whereas he was yet in Mâra’s grasp. The Buddha\n[L08] recognised him, and with a few words put him to\n[L09] flight.<sup>5</sup> Then the Blessed One went towards the Senani",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          761,
+          483,
+          795
+        ],
+        "text": "[L01] <sup>1</sup> See Udânavarga, chap. xxxiii.\n[L02] 1, p. 185 ; also Feer, <i>op. cit.</i>, p. 24.",
+        "note_label": "1",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          792,
+          485,
+          869
+        ],
+        "text": "[L01] <sup>2</sup> Bigandet (p. 126) says that they\n[L02] belonged “to the most illustrious\n[L03] families of Baranathu (Benares), and\n[L04] formerly connected with Ratha by\n[L05] the ties of friendship.”",
+        "note_label": "2",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          866,
+          485,
+          913
+        ],
+        "text": "[L01] <sup>3</sup> “Who had been the companions\n[L02] of Ratha (Yaças) while in the world,”\n[L03] adds Bigandet (p. 129).",
+        "note_label": "3",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          76,
+          911,
+          485,
+          944
+        ],
+        "text": "[L01] <sup>4</sup> The text is “<i>Lteng-rgyas-kyi-\n[L02] grong-khyer-sde-chan</i>,” which can",
+        "note_label": "4",
+        "continues_from_prev": false,
+        "continues_to_next": true
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          507,
+          759,
+          916,
+          895
+        ],
+        "text": "[L01] only be translated by the Senani\n[L02] village of Uruvilva. See Feer,\n[L03] Etudes Bouddhiques, Le Sûtra de\n[L04] l’Enfant, p. 67, note. Bigandet (p.\n[L05] 132) says, “The village of Thena\n[L06] (Sena), situated in the vicinity of\n[L07] the solitude of Ooroowila (Uru-\n[L08] vilva).” Also Rhys Davids, Sacred\n[L09] Books of the East, xiii. p. 113.",
+        "note_label": null,
+        "continues_from_prev": true,
+        "continues_to_next": false
+      },
+      {
+        "type": "footnote",
+        "bbox": [
+          508,
+          894,
+          916,
+          941
+        ],
+        "text": "[L01] <sup>5</sup> Cf. Bigandet, p. 132 ; Feer,\n[L02] Annales de Musée Guimet, v. p.\n[L03] 31.",
+        "note_label": "5",
+        "continues_from_prev": false,
+        "continues_to_next": false
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "gemini",
+    "model": "gemini-4-neon",
+    "api_version": "v1alpha",
+    "is_batch": false,
+    "service_tier": "standard",
+    "cached_content": null,
+    "thinking_level": "low",
+    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+    "finish_reason": "STOP",
+    "input_tokens": 11424,
+    "cached_input_tokens": 0,
+    "output_tokens": 1619,
+    "thoughts_tokens": 2021,
+    "cost_estimate_usd": 0.088872,
+    "latency_ms": 34917,
+    "timestamp": "2026-11-19T05:24:37.544608+00:00",
+    "response_hash": "39dc0e9b4d5df5194e093a0c415f98fde593be7ef316707ec1f429121c13232d",
+    "exam_copied_from": "exam-v1/exam-g4-neon-heldout/page_0053"
+  }
+}

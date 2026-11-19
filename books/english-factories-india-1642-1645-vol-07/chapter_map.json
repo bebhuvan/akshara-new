@@ -1,0 +1,76 @@
+{
+  "book_id": "english-factories-india-1642-1645-vol-07",
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 8,
+      "start_block_id": "p0001-b0002",
+      "end_block_id": "p0008-b0002"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "PREFACE",
+      "start_page": 9,
+      "end_page": 10,
+      "start_block_id": "p0009-b0001",
+      "end_block_id": "p0010-b0005"
+    },
+    {
+      "kind": "introduction",
+      "title": "INTRODUCTION",
+      "start_page": 11,
+      "end_page": 43,
+      "start_block_id": "p0011-b0001",
+      "end_block_id": "p0043-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1642",
+      "start_page": 45,
+      "end_page": 121,
+      "start_block_id": "p0045-b0001",
+      "end_block_id": "p0121-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1643",
+      "start_page": 121,
+      "end_page": 176,
+      "start_block_id": "p0121-b0004",
+      "end_block_id": "p0176-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1644",
+      "start_page": 176,
+      "end_page": 271,
+      "start_block_id": "p0176-b0004",
+      "end_block_id": "p0271-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1645",
+      "start_page": 271,
+      "end_page": 357,
+      "start_block_id": "p0271-b0004",
+      "end_block_id": "p0357-b0003"
+    },
+    {
+      "kind": "backmatter",
+      "title": "INDEX",
+      "start_page": 358,
+      "end_page": 383,
+      "start_block_id": "p0358-b0001",
+      "end_block_id": "p0383-b0022"
+    },
+    {
+      "kind": "backmatter",
+      "title": "CORRIGENDA",
+      "start_page": 383,
+      "end_page": 388,
+      "start_block_id": "p0383-b0023"
+    }
+  ]
+}

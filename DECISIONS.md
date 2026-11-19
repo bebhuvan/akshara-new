@@ -804,3 +804,23 @@ happen) or as human sign-offs.
 
 **Rejected:** Reusing `"Source-Certified"` for solo machine-checked books without 100% human scan sign-off, or leaving Wellcome's 1665–1667 volume mislabeled under the 1622–1623 catalog slug.
 
+---
+
+## D36 — Gemini 4 Neon as Default Surgical Adjudicator; Gemini Decision 1 Rejected for Triage (2026-11-19)
+
+**Context:** Evaluated two newly available Gemini models on Akshara's vision tasks (`EXPERIMENTS.md` E10, `$5.26` total approved spend): `gemini-4-neon` (`$3.00/$15.00` per 1M tokens, `$0.15` cached, 2× Hydrogen; 25% cheaper than Argon/Carbon after their 2026-12-01 jump to `$4.00/$20.00`) and `gemini-decision-1` (`$0.10/1M` input, `$0` output, `v1beta/decisions`).
+
+**Measured (`g4-neon-exam-v1`, 54/54 pages, `thinking_level=low`, `$5.24`, `0` failed; vs `g4-hydrogen-exam-v1`, `$2.42`):**
+- **All 54 pages:** char `0.38%` (406) vs `0.58%` (629); special_char `3.91%` (105) vs `3.96%` (106); **markup `10.05%` (208) vs `17.64%` (375)**; table_cell `3.29%` (45) vs `2.76%` (37); table_numeric_cell `1.45%` (11) vs `1.06%` (8); spurious added-accent Latin words `23` vs `19`.
+- **Held-out 27 pages (confirmation):** char `0.32%` (167) vs `0.59%` (305); special_char `2.56%` (34) vs `2.21%` (29); markup `14.55%` (103) vs `15.83%` (111); table_cell `4.53%` (30) vs `4.78%` (31); table_numeric_cell `1.00%` (3/300) vs `1.67%` (5/300).
+- **31 identical-scan current-book pages:** char `0.27%` (197) vs `0.49%` (361); special_char `4.39%` (84) vs `4.61%` (88); markup `5.18%` (86) vs `9.84%` (169).
+- **`gemini-decision-1` (`$0.015`, 125 calls):** table detection `100%` (`54/54`), diacritics `96.2%` recall / `77.8%` acc, plates `90.7%` acc; **failed** orientation (`67.5%` on 40 rotated scans), single-page continuations (`72–74%` acc, `44–58%` rec), and micro-glyph diacritic choice (`54.8%`, `17/31` at `ultra_high` on `accent_check`).
+
+**Decided:**
+1. Add `gemini/gemini-4-neon` to `config/pricing.json` and switch the default `complex_rescue_model` in `extraction/pipeline.py` and `maintenance.py` from `gemini-4-argon` to `gemini-4-neon` (better char & typography fidelity and 25% cheaper than Argon/Carbon post-Dec 1).
+2. Keep `gemini-3.8-flash` (`english_prose`) and `gemini-4-hydrogen` (`transliteration`, `indic_script`, `tables`) unchanged as bulk primary defaults—Hydrogen matches Neon on diacritics and tables at less than half the cost. Neon remains available via explicit book override (`primary_model = "gemini-4-neon"`) for flagship typography/IAST editions.
+3. Do not integrate `gemini-decision-1`: it lacks micro-glyph, orientation, and continuation accuracy, and coarse page-level routing is unnecessary complexity against `D15`.
+
+**Rejected:** Replacing Hydrogen with Neon across bulk profiles (2.2× cost for no diacritic/table gain); adding a `v1beta/decisions` REST client for page-level routing.
+
+

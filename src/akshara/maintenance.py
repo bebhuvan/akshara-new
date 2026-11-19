@@ -580,7 +580,7 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
                 ),
                 (
                     str(ext.get("complex_rescue_provider") or "gemini"),
-                    str(ext.get("complex_rescue_model") or "gemini-4-argon"),
+                    str(ext.get("complex_rescue_model") or "gemini-4-neon"),
                 ),
             ]
             try:

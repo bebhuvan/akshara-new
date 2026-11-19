@@ -139,13 +139,13 @@ def fetch_archive_source(
     jp2_entry = _select_jp2_zip(clean_id, files_list)
     scandata_entry = _select_scandata_entry(clean_id, files_list)
 
-    local_pdf = _download_archive_file(clean_id, pdf_entry, cache_dir)
-    local_jp2 = _download_archive_file(clean_id, jp2_entry, cache_dir)
+    local_pdf = _download_archive_file(clean_id, pdf_entry, cache_dir, meta=meta)
+    local_jp2 = _download_archive_file(clean_id, jp2_entry, cache_dir, meta=meta)
 
     scandata_xml = ""
     scandata_source_name: str | None = None
     if scandata_entry is not None:
-        local_sd = _download_archive_file(clean_id, scandata_entry, cache_dir)
+        local_sd = _download_archive_file(clean_id, scandata_entry, cache_dir, meta=meta)
         scandata_source_name = str(scandata_entry["name"])
         if local_sd.suffix.lower() == ".zip":
             with zipfile.ZipFile(local_sd) as zf:
@@ -260,7 +260,33 @@ def _select_scandata_entry(archive_id: str, files: list[dict[str, Any]]) -> dict
     return None
 
 
-def _download_archive_file(archive_id: str, file_meta: dict[str, Any], cache_dir: Path) -> Path:
+def _candidate_download_urls(
+    archive_id: str,
+    rel_name: str,
+    meta: dict[str, Any] | None = None,
+) -> list[str]:
+    """Build primary Archive.org download URL plus direct `d1`/`d2`/`server` mirrors."""
+    urls = [f"{ARCHIVE_DOWNLOAD_BASE}/{archive_id}/{rel_name}"]
+    if isinstance(meta, dict):
+        raw_dir = str(meta.get("dir") or f"/0/items/{archive_id}").rstrip("/")
+        if not raw_dir.startswith("/"):
+            raw_dir = f"/{raw_dir}"
+        for key in ("d1", "d2", "server"):
+            host = str(meta.get(key) or "").strip()
+            if host:
+                cand = f"https://{host}{raw_dir}/{rel_name}"
+                if cand not in urls:
+                    urls.append(cand)
+    return urls
+
+
+def _download_archive_file(
+    archive_id: str,
+    file_meta: dict[str, Any],
+    cache_dir: Path,
+    *,
+    meta: dict[str, Any] | None = None,
+) -> Path:
     rel_name = str(file_meta["name"]).lstrip("/")
     expected_size = int(file_meta.get("size") or 0)
     dst = cache_dir / Path(rel_name).name
@@ -274,14 +300,16 @@ def _download_archive_file(archive_id: str, file_meta: dict[str, Any], cache_dir
             if dst.is_file() and (expected_size <= 0 or dst.stat().st_size == expected_size):
                 return dst
 
-            url = f"{ARCHIVE_DOWNLOAD_BASE}/{archive_id}/{rel_name}"
+            urls = _candidate_download_urls(archive_id, rel_name, meta)
+            total_attempts = max(3, len(urls))
             part = dst.with_suffix(f"{dst.suffix}.part.{os.getpid()}")
             last_err: Exception | None = None
             try:
-                for attempt in range(3):
+                for attempt in range(total_attempts):
+                    cur_url = urls[min(attempt, len(urls) - 1)]
                     try:
-                        with requests.get(url, stream=True, timeout=(20, 180)) as resp:
-                            if resp.status_code in {429, 500, 502, 503, 504} and attempt < 2:
+                        with requests.get(cur_url, stream=True, timeout=(20, 180)) as resp:
+                            if resp.status_code in {429, 500, 502, 503, 504} and attempt < total_attempts - 1:
                                 time.sleep(2.5 * (attempt + 1))
                                 continue
                             resp.raise_for_status()
@@ -297,9 +325,10 @@ def _download_archive_file(archive_id: str, file_meta: dict[str, Any], cache_dir
                         return dst
                     except Exception as exc:
                         last_err = exc
-                        if attempt < 2:
+                        part.unlink(missing_ok=True)
+                        if attempt < total_attempts - 1:
                             time.sleep(2.5 * (attempt + 1))
-                raise SourcePreparationError(f"Failed downloading {url}: {last_err}")
+                raise SourcePreparationError(f"Failed downloading {urls[0]}: {last_err}")
             finally:
                 part.unlink(missing_ok=True)
         finally:

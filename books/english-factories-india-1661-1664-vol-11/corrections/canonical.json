@@ -1,0 +1,148 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1661-1664-vol-11",
+  "corrections": [
+    {
+      "correction_id": "ef11-p0135-b0006",
+      "page_number": 135,
+      "block_id_hint": "p0135-b0006",
+      "anchor_text": "Bānda,4 and other places",
+      "op": "set_text",
+      "replacement_tagged_text": "The Governor continued to be extremely civil. The factories at Kārwār and Porakād must be retained, if possible. No information had been received from that at Kāyal. The factory at Ahmadābād would be withdrawn. Jesson was grateful for the Company’s offer of employment, but thought it well not to accept. The investments in piece-goods had been put in hand, but some of those required were not obtainable. Owing to the non-surrender of Bombay, the King’s ships were not yet available. Nothing had been done regarding the use of force against the Persians, and the matter was again referred to the consideration of the Company. The factory in that country was very expensive. After touching on various points, the letter reported the receipt of overtures for trade from Bhatkal, Cannanore, Vengurla, Bānda,<sup>2</sup> and other places on that coast; and it went on to refer to Robert Master’s report upon the state of affairs at Kārwār, where the Governor was building a house for the Company’s servants, ‘two storyes high, made of very good square stone of a great thikness’. It was urged that the retention of this factory, for the supply of pepper and cardamoms, was of the",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 135: printed superscript 2 (Bānda,²) matching fn 2 on same page.",
+      "created_at": "2026-11-18T16:10:00+00:00"
+    },
+    {
+      "correction_id": "ef11-p0156-b0003",
+      "page_number": 156,
+      "block_id_hint": "p0156-b0003",
+      "anchor_text": "Governor, whose name is Ignacio Sarminto Carvalho",
+      "op": "set_text",
+      "replacement_tagged_text": "Governor, whose name is Ignacio Sarminto Carvalho, my extraordinary greate freind. But I find by discourse held with the Vice King himself that hee is very much disaffected to our nation in generall and extreamly to Capt. Richard Minors in perticular, pretending not onely to have received ill usage from him whilest hee was on board His Majestys shipp <i>Leopard</i>, but that soe long as hee was in hir hee was afraid of his life, having bin told by somebody in the shipp that the Captain threatned to cutt of his head. That there happned severall differences in the terme of the voyadge between him and the shipps company I heard long before my departure from Surratt; but I am very confident that Capt. Minors is so civill a person and so discreet that hee would never utter any such speeches or use any menacyes as the Voice Roy saith hee did; though I beleive there hath not those bin wantinge on board to doe many badd offices between them, espetially one Anthony Archer, master of the shipp, a verie drunken and desulute man, who most part of the voyage from England did upon severall occasions insinuat many things unto the Vice Roy, telling him all that ever hee heard the Captain say, and many things else out of his own capricio and fancy; for which unworthiness, in my poore judgment, hee deserves to bee seveerely punished. I had not said much of these passages, were it not for that I heard the Vice Roy say that hee would write a letter of complaint against Capt. Minors unto His Majesty, concluding his discourse att that time thus in his own language: <i>Sabera o Capit. Minors que eu sou vassale del Roy de Portugall, e nao estow escravo:</i> Capt. Minors shall know that I am the King of Portugalls subject and not outlawed.<sup>1</sup> I understand that hee hath dispeeded an expresse overland with letters to the King of Portugall with his weake reasons for his not delivering upp of Bombay, complayning also against My Lord of Malberough; but I hope, Sir, that, you being preadvised of his evill intentions, you may use some meanes to prevent or att leastwise mitigat His Majesties displeasure (in case of any) against the aforesaid Capt. Minors.<sup>2</sup> It is most certain, and therefore not to bee questioned, that the Jesuits of Bandora<sup>3</sup> (a place neare adjacent unto Bombain) and the fidalgos of Bagain<sup>4</sup> (or Rassin) have carryed a greate stroake with Antonio de Mello de Castro in disswading him to deliver upp Bombay for His Majesties use, they being timorous",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 156: normal dotted i printed throughout (repair Turkish dotless ı).",
+      "created_at": "2026-11-18T16:10:00+00:00"
+    },
+    {
+      "correction_id": "ef11-p0231-b0003",
+      "page_number": 231,
+      "block_id_hint": "p0231-b0003",
+      "anchor_text": "to thank yourselſe.",
+      "op": "set_text",
+      "replacement_tagged_text": "Governor of Carwarre, but cannot obteine it upon any tearmes, unlesse I will admit 6 or 7 men of his to reside upon the island, to receive a custome upon all provisions that shall be brought into the island, and that I shall give him security to leave the island in two yeares time and not to fortifie it at all; none of which his proposalls can I consent to. I have presented him and his servants with about 50<i>l.</i>, all which he still keepes and will agree to nothing but upon these condicions, which I can never consent to. Sir, you see into what a labarynth you and your Counsell have throwne me into, being so confident that wee should have his assistance and freindshipp and all things necessary for our sustentation and fortification; and now wee find neither; the raines approaching, and wee have got as yet neither timber nor workeman, nor know when wee shall. Now, if any inconvenience happens, either to the factors or factory [at Kārwār], you are to thank yourselfe.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 231: normal f printed (yourselfe.), not long-s.",
+      "created_at": "2026-11-18T16:10:00+00:00"
+    },
+    {
+      "correction_id": "ef11-p0322-b0009",
+      "page_number": 322,
+      "block_id_hint": "p0322-b0009",
+      "anchor_text": "occupied by the Ethíopian ambassador",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> According to the Dutch account, this was called the ‘new <i>sarāi</i>’, the old one being occupied by the Ethiopian ambassador and his followers.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 322 fn 1: normal Ethiopian printed (dust speck above i).",
+      "created_at": "2026-11-18T16:10:00+00:00"
+    },
+    {
+      "correction_id": "ef11-p0418-b0003",
+      "page_number": 418,
+      "block_id_hint": "p0418-b0003",
+      "anchor_text": "A. The Company's Letter Books",
+      "op": "set_type",
+      "replacement_type": "list_item",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 418: 2-column alphabetical abbreviation key A..H is a reference list.",
+      "created_at": "2026-11-18T16:10:00+00:00"
+    },
+    {
+      "correction_id": "ef11-p0418-b0004",
+      "page_number": 418,
+      "block_id_hint": "p0418-b0004",
+      "anchor_text": "I. Factory Records, Surat",
+      "op": "set_type",
+      "replacement_type": "list_item",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 418: 2-column alphabetical abbreviation key I..P is a reference list.",
+      "created_at": "2026-11-18T16:10:00+00:00"
+    },
+    {
+      "correction_id": "ef11-p0422-b0003",
+      "page_number": 422,
+      "block_id_hint": "p0422-b0003",
+      "anchor_text": "20. Madras to Tuticorin",
+      "op": "set_type",
+      "replacement_type": "list_item",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 422: chronological document reference list (1664 left column).",
+      "created_at": "2026-11-18T16:10:00+00:00"
+    },
+    {
+      "correction_id": "ef11-p0422-b0004",
+      "page_number": 422,
+      "block_id_hint": "p0422-b0004",
+      "anchor_text": "1665",
+      "op": "set_text",
+      "replacement_tagged_text": "4. Winter to Masulipatam. L, 83 4. Hūgli to Surat. I, 184 7. Surat to Porakād. G, 120 8. Consultation at Swally. E, 204 8. Surat to Kārwār. G, 124 8. Instructions for Calicut. E, 214 8. Madapollam to Surat. L, 88; I, 136 8. Madapollam to Bengal. L, 89 16. Kārwār to Surat. I, 149 18. Madapollam to Masulipatam. L, 96 24. Goa to Surat. I, 146 26. Masulipatam to Bridges. D, 3033 29. Kārwār to Surat. I, 148 November 8. Bhatkal to Surat. I, 157 9. Porakād to Surat. I, 197 10. Madras to Masulipatam. L, 101 17. Calicut to Surat. I, 186 22. Madras to Masulipatam. L, 105 23. Consultation at Surat. E, 218 26. Surat to Gombroon. G, 132 26. Surat to Company. G, 137 30. Surat to Madras. G, 129 December 5. Goa to Surat (two). I, 159, 166 6. Goa to Surat. I, 162 8. Stiles to Blake. D, 3037 8. Madras to Ceylon. L, 109 9. Madras to Tuticorin. L, 112 9. Stiles to Company. D, 3038 14. Goa to Surat. I, 190 22. Consultation at Surat. E, 222 22. Surat to Goa. G, 152",
+      "replacement_type": "list_item",
+      "replacement_bbox": [
+        544,
+        88,
+        903,
+        524
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 422: reorder 1664 Oct-Dec right column before 1665 heading.",
+      "created_at": "2026-11-18T16:10:00+00:00"
+    },
+    {
+      "correction_id": "ef11-p0422-b0005",
+      "page_number": 422,
+      "block_id_hint": "p0422-b0005",
+      "anchor_text": "January 2. Surat to Company.",
+      "op": "set_text",
+      "replacement_tagged_text": "1665",
+      "replacement_type": "heading",
+      "replacement_bbox": [
+        555,
+        503,
+        571,
+        555
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 422: place 1665 year heading after 1664 right column.",
+      "created_at": "2026-11-18T16:10:00+00:00"
+    },
+    {
+      "correction_id": "ef11-p0422-b0006",
+      "page_number": 422,
+      "block_id_hint": "p0422-b0006",
+      "anchor_text": "4. Winter to Masulipatam.",
+      "op": "set_text",
+      "replacement_tagged_text": "January 2. Surat to Company. G, 155 2. Surat to Gombroon (two). G, 149, 151 7. Goa to Surat. I, 199 10. Madras to Chamber, etc. L, 124 [10]. Crandon to Thomson. D, 3044 10. Crandon to Edwin. D, 3045 10. Dawes to Buckeridge. O, 81",
+      "replacement_type": "list_item",
+      "replacement_bbox": [
+        139,
+        578,
+        512,
+        699
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 422: reorder 1665 Jan left column after 1665 heading.",
+      "created_at": "2026-11-18T16:10:00+00:00"
+    },
+    {
+      "correction_id": "ef11-p0422-b0007",
+      "page_number": 422,
+      "block_id_hint": "p0422-b0007",
+      "anchor_text": "12. Madras to Company.",
+      "op": "set_type",
+      "replacement_type": "list_item",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 422: chronological document reference list (1665 right column).",
+      "created_at": "2026-11-18T16:10:00+00:00"
+    }
+  ]
+}
