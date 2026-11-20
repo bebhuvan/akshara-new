@@ -1,0 +1,28 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1646-1650-vol-08",
+  "corrections": [
+    {
+      "correction_id": "ef8-p0077-b0003",
+      "page_number": 77,
+      "block_id_hint": "p0077-b0003",
+      "anchor_text": "exposed to the laughter of our",
+      "op": "set_text",
+      "replacement_tagged_text": "would have prooved the most advantagious way of benniffitt in these sadd times; besides, ever since my comeing into the country, comodities have beene at much lower rates then useall. All which induceinge reasons I have prest to the Esquire with large informacion, and humbly besought him to consider how himselfe, as wee his servants, in want of imployment were exposed to the laughter of our ennemies, whose gaine consists in our ruine; yet, contrarie to advise, hee waves these affaires and falls upon new projects, which in all mens judgments points to ineviteable loss. I presume yourselfe erre this too well knowing in such undertakeings; besides, designes of that nature were most proper to a Company rather then a particuler man.' Hears that Smart is discontented with his employment. 'It is noe less my case, here liveing with a broode of vippers (I meane such of our owne nation). A little patience and I hope to bee quitt of them.' Has given his best assistance towards securing freight for Persia for the <i>Sun</i>; but she departed so late that it is doubtful whether she can be back before the winter. In that case her master must endeavour to get a freight from Gombroon to Sind, and return hither at the beginning of the monsoon to lade for England (if she has any stock). Praises Spencer; 'but that swine Hogg is a most unsufferable monster', and there are others like him. 'The <i>Loyaltie</i>, a fraughted shipp, bringing nothing into the country or gaineing uppon fraught (whereby a hope of reladeing), wee, in want of mony or credit, [were?] constrain'd to returne hir as came out, soley emptie. Her comaunder, John Durson, a most pestiphorus spirrit.... In our desperate estate, both hee and others take freedome to abuse us without controule. I am verry sensible and truly sorrowfull to thincke the dammadge and disgrace will befall the Esquire; but God knowes, soe farr from meanes of helpe, that wee lye daylie at the mercy of our creditors here, whose patience hath beene most insufferabley abus'd. Had wee to doe with Christians, wee neyther should or could presume uppon the like favor.' The bearer, John Brookhaven, is 'a man of good temper and verie rationall'. Forwards a bale or two of decayed cloth 'to cloath your people'; also eight bags of beads. (1¾ <i>pp.</i>)",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 77 (printed 39): 'ennemies' is clearly legible on the scan.",
+      "created_at": "2026-11-19T12:52:00+00:00"
+    },
+    {
+      "correction_id": "ef8-p0210-b0005",
+      "page_number": 210,
+      "block_id_hint": "p0210-b0005",
+      "anchor_text": "give a bribe to the",
+      "op": "set_text",
+      "replacement_tagged_text": "Answers their letter of November 5, received by the Dutch <i>Juffrouw</i>. Heynes died three days ago. Encloses a list of prices and 'the just length of a covitt shaw<sup>1</sup>'. Explains why certain coins were recently sent. Agrees that the broker here is untrustworthy. Notes the orders for the punctual dispatch of ships and for hiring the factory house by the year only; a grant of it might have been obtained when the last present was given to the King, but now the matter must be put off till next year. Cannot at present answer about the freighting of one of the Company's vessels to Jiddah by a native merchant, as the latter is still at Lar. Will try to procure samples of silk from merchants, but it will be necessary to give a bribe to the Wazīr of Ispahān. Lewis wrote on November [   ] that he would be leaving that city in a few days, having stayed some time to collect a debt. Mahmūd Taqī, who has been appointed Shāhbandar here, is father-in-law of the son of the Sultān of Ispahān; so there is likely to be 'a great affinitie betweene a couple of knaves'. If the former is the man who was Shāhbandar four or five years ago, 'an archer theefe cannot be found in this Kings dominions. This shotter<sup>2</sup> departed Spahan the 19th ultimo; and six daies after the King was to goe a hunting with the Indian embassador. His unparralleld nett, carryed by 60 or 70 camells, was sent out, and 36,000 men appointed for the manageing that and surrounding the mountaines. From thence the Indian embassador sett forward for India, not retourning back for Spahan. The",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 210 (printed 172): repair three VLM glyph slips ('Wazġr' -> 'Wazīr', 'Mahmũd Taqġ' -> 'Mahmūd Taqī').",
+      "created_at": "2026-11-19T12:52:00+00:00"
+    }
+  ]
+}

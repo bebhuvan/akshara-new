@@ -1,0 +1,46 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1651-1654-vol-09",
+  "check_id": "scan-check-2026-11-19",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-19T12:35:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 130,
+      "block_id": "p0130-b0003",
+      "token": "Chhatarsal",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 130 (printed 84): 'Rājā Chhatarsal,' printed without macron on 'a'."
+    },
+    {
+      "page_number": 158,
+      "block_id": "p0158-b0004",
+      "token": "Mirza",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 158 (printed 112): '‘Mirza Mommon’ [Mīrzā Māmūn]' printed without macrons inside 1652 quotation."
+    },
+    {
+      "page_number": 227,
+      "block_id": "p0227-b0003",
+      "token": "Sultan",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 227 (printed 181): 'the late deceased Sultan’.' printed without macron inside 1653 quotation."
+    },
+    {
+      "page_number": 283,
+      "block_id": "p0283-b0003",
+      "token": "Thome",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 283 (printed 237): 'to St. Thome or Pullecatt' printed without acute accent inside 1654 quotation."
+    },
+    {
+      "page_number": 286,
+      "block_id": "p0286-b0003",
+      "token": "Kanappa",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 286 (printed 240): '24. Kanappa confiscated a quantity of rice' printed without macron."
+    }
+  ]
+}

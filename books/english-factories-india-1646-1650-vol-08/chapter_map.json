@@ -1,0 +1,84 @@
+{
+  "book_id": "english-factories-india-1646-1650-vol-08",
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 8,
+      "start_block_id": "p0001-b0002",
+      "end_block_id": "p0008-b0002"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "PREFACE",
+      "start_page": 9,
+      "end_page": 10,
+      "start_block_id": "p0009-b0001",
+      "end_block_id": "p0010-b0004"
+    },
+    {
+      "kind": "introduction",
+      "title": "INTRODUCTION",
+      "start_page": 11,
+      "end_page": 38,
+      "start_block_id": "p0011-b0001",
+      "end_block_id": "p0038-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1646",
+      "start_page": 39,
+      "end_page": 106,
+      "start_block_id": "p0039-b0001",
+      "end_block_id": "p0106-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1647",
+      "start_page": 106,
+      "end_page": 215,
+      "start_block_id": "p0106-b0006",
+      "end_block_id": "p0215-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1648",
+      "start_page": 215,
+      "end_page": 264,
+      "start_block_id": "p0215-b0004",
+      "end_block_id": "p0264-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1649",
+      "start_page": 264,
+      "end_page": 311,
+      "start_block_id": "p0264-b0006",
+      "end_block_id": "p0311-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "The English Factories in India, 1650",
+      "start_page": 311,
+      "end_page": 381,
+      "start_block_id": "p0311-b0004",
+      "end_block_id": "p0381-b0005"
+    },
+    {
+      "kind": "backmatter",
+      "title": "INDEX",
+      "start_page": 383,
+      "end_page": 400,
+      "start_block_id": "p0383-b0001",
+      "end_block_id": "p0400-b0043"
+    },
+    {
+      "kind": "backmatter",
+      "title": "CORRIGENDA",
+      "start_page": 400,
+      "end_page": 406,
+      "start_block_id": "p0400-b0044"
+    }
+  ]
+}

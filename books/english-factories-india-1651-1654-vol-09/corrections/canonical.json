@@ -1,0 +1,28 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1651-1654-vol-09",
+  "corrections": [
+    {
+      "correction_id": "ef9-p0056-b0003",
+      "page_number": 56,
+      "block_id_hint": "p0056-b0003",
+      "anchor_text": "dearth of corne,",
+      "op": "set_text",
+      "replacement_tagged_text": "(eight rupees higher than last year), ‘by reason of the dearth of corne,<sup>1</sup> dearenesse of cotten, and scarcity of pice’. In view of the recent orders from Surat not to exceed last year’s prices he has been directed to desist from further purchases, and to proceed to Lucknow to help Jesson. A letter just received from Rawdon at Biāna reports that his journey has not been attended with much success. At ‘Mogull Seroye’<sup>2</sup> he managed to recover part of what had been paid as ‘radarres’<sup>3</sup> and was promised that none should be demanded in future; ‘yett at Lavally, the Princes jagueere, he received but course entertaynement from the Governour of that place, whoe not onely peremptoryly refused to obey the Princes Duans perwanna, but put him and Donge, who accompanied him, in danger of their lives’. Intends to complain vigorously to the Prince’s <i>Dīwān</i> of this affront. ‘The 2d currant heere arrived the Prince Oran Zeab, beinge sent for by the Kinge for to contract and celeabrate a marriage betwixt his daughter and the eldest Prince his eldest sonne.<sup>4</sup> The said Oran Zeab (as it is reported) doth endeavour to make a sea port 40 course to the north east of Larrebunder and, to invite merchants thither, hath given out that he will remitt all customes.<sup>5</sup> Wheither the said port be accessable for our shippeinge, or wheather the report be true, I cannot yett be justly informed, but hope to be before my departure hence. Soe that if the eldest Prince takes noe",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 56 (printed 10): convert Unicode superscripts ⁱ/²/³/⁴ to semantic <sup>1</sup>..<sup>4</sup> callouts matching footnotes 1–4.",
+      "created_at": "2026-11-19T12:35:00+00:00"
+    },
+    {
+      "correction_id": "ef9-p0070-b0003",
+      "page_number": 70,
+      "block_id_hint": "p0070-b0003",
+      "anchor_text": "the advantage you have by",
+      "op": "set_text",
+      "replacement_tagged_text": "consequence of this example is to bee consider’d: what influence it may have on your presidencies or other factories by inviteing those princes to a like, though more prejuditiall, combination, or set up such or more generall monopolies, to the utter ruine of trade; appropriating to themselves a kind of power (as the intreaties of great men differ little from commands) to dispose of your principall servants, as in these proposalls touching Henry Greenhill, without respect of his long being already in India or earnest desire to returne for his countrey; the like whereof was not long since put in act at Surrat, with some disturbance to your affaires, if not conduceing towards the abbreviation of the late Presidents daies.<sup>1</sup> And lastly you are deprived of such proffitt as might bee expected upon your Europe comodities, yet hee will reape in all other trades an equall benifitt with the Company. Now, as these are very considerable oppositions to this designe, soe on the contrary the advantage you have by accordation in part or all will bee very great; for whether you have or have not monies, you are sure to have such cloth as these parts affoord, at the cheapest rates and of size and goodness according to your desire, paying only for the same at ships arrivall; soe that, being alwaies ready therewith beforehand, your shipping may bee timely dispeeded to their designed ports; you will bee secured from bad debts, and your servants here from much trouble; noe dead stock lye unemployed; and private trade abolished. Nor is your share in the great freights and proffitable voiages hee makes to Persia, Mocho, Pegu, etc. (soe you can furnish him with pylotts, gunners, and carpenters for better security of his shipps) least considerable.’",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 70 (printed 24): remove stray Cyrillic token leak ('объaccordation' -> 'accordation').",
+      "created_at": "2026-11-19T12:35:00+00:00"
+    }
+  ]
+}

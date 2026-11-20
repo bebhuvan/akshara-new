@@ -1,0 +1,126 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "english-factories-india-1651-1654-vol-09",
+  "pages": {
+    "130": {
+      "page_number": 130,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "30bb4b0f834d6a0020f5826ff2d2e79773832e9978785d028f38e10742a5f604",
+      "page_text_sha256": "842b6f4dc49b58e6905d295d429cfe042e14763484dafb35c8b81e0bc9b7a1ce",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-19T12:35:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-19",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "f79d82089cc95c87446552974661fc14599060e4cef4981166e0e5413f43a692",
+        "reread_block_ids": [
+          "p0130-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0130-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "158": {
+      "page_number": 158,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "c0ba3657d274c8d7c944f3ed7884fa2aece0af2f39deb86e85263748a54f77a0",
+      "page_text_sha256": "402f718ee46ecf5ed07d857cf59adafe5b25c71ad9032a88d9f9b10891f27be0",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-19T12:35:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-19",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "f79d82089cc95c87446552974661fc14599060e4cef4981166e0e5413f43a692",
+        "reread_block_ids": [
+          "p0158-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0158-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "227": {
+      "page_number": 227,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "30a3695ccfff0ea40acd1201e1bf0fe574aec5adb18bdc5a031b5ed8650664a1",
+      "page_text_sha256": "a2828332abb4473205ee8b8b51b0eefc9391e5df68cc8a5274d5064aeb0575b5",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-19T12:35:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-19",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "f79d82089cc95c87446552974661fc14599060e4cef4981166e0e5413f43a692",
+        "reread_block_ids": [
+          "p0227-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0227-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "283": {
+      "page_number": 283,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "e65c0c52d51c4cf2b51faeccf33adc7a7f05be2bde2f626d5da5af8b4f8bb424",
+      "page_text_sha256": "e1e3ac50b563b87583a6cbd1fd955483d78a9f5abcbdb6d71b0d125c78c2eefa",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-19T12:35:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-19",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "f79d82089cc95c87446552974661fc14599060e4cef4981166e0e5413f43a692",
+        "reread_block_ids": [
+          "p0283-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0283-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "286": {
+      "page_number": 286,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "1fa3594a9f14478f1a8d3cc796c4a1caab7f717fab195c397b37689b0225d974",
+      "page_text_sha256": "fbd7b304a0ea8e8eab706d6e2f000dcf397d9809b81cfb7787ceb72e6226917b",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-19T12:35:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-19",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "f79d82089cc95c87446552974661fc14599060e4cef4981166e0e5413f43a692",
+        "reread_block_ids": [
+          "p0286-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0286-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

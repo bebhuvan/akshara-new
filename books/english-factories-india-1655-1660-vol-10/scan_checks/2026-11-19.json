@@ -1,0 +1,102 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1655-1660-vol-10",
+  "check_id": "scan-check-2026-11-19",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-19T13:02:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 74,
+      "block_id": "p0074-b0004",
+      "token": "Mahmud",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 74 (printed 62): 'Sheak Mahmud Ummee' printed without macron inside 1656 quotation."
+    },
+    {
+      "page_number": 82,
+      "block_id": "p0082-b0008",
+      "token": "Diwan",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 82 (printed 70): fn. 5 literally prints 'called Diwan'' without macrons inside 1656 quotation."
+    },
+    {
+      "page_number": 84,
+      "block_id": "p0084-b0003",
+      "token": "Mahmud",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 84 (printed 72): 'one Mirza Mahmud Cossum' printed without macron inside 1656 quotation."
+    },
+    {
+      "page_number": 93,
+      "block_id": "p0093-b0003",
+      "token": "Multan",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 93 (printed 81): 'caused all Multan men' printed without macron inside 1656 quotation."
+    },
+    {
+      "page_number": 133,
+      "block_id": "p0133-b0004",
+      "token": "Ahmadabad",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 133 (printed 121): 'at Ahmad-abad' printed without macrons inside 1657 quotation."
+    },
+    {
+      "page_number": 248,
+      "block_id": "p0248-b0007",
+      "token": "Rajapur",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 248 (printed 236): fn. 2 prints 'Factory Records, Rajapur' without macrons in archival series title."
+    },
+    {
+      "page_number": 313,
+      "block_id": "p0313-b0004",
+      "token": "Raybag",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 313 (printed 301): '(as in that of Raybag)' printed without macrons inside 1660 quotation."
+    },
+    {
+      "page_number": 358,
+      "block_id": "p0358-b0008",
+      "token": "Mahmud",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 358 (printed 346): 'The behaviour of Mahmud Ameene Beague' printed without macron inside 1660 quotation."
+    },
+    {
+      "page_number": 366,
+      "block_id": "p0366-b0004",
+      "token": "neare us1",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 366 (printed 354): body prints callout '1', while 1921 Clarendon Press compositor omitted numeral '1' on the first footnote at foot of page."
+    },
+    {
+      "page_number": 366,
+      "block_id": "p0366-b0005",
+      "token": "A letter recently received...",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 366 (printed 354): compositor omitted leading superscript '1' before 'A letter recently received from Andrews had been dated from Bassein (see p. 300).'."
+    },
+    {
+      "page_number": 381,
+      "block_id": "p0381-b0005",
+      "token": "Daman",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 381 (printed 369): 'It is wrote from Daman etc.' printed without macron inside 1660 quotation."
+    },
+    {
+      "page_number": 437,
+      "block_id": "p0437-b0032",
+      "token": "Virji",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 437 (printed 425): index entry literally prints 'Virji Vora and, 16.' without macron."
+    },
+    {
+      "page_number": 443,
+      "block_id": "p0443-b0029",
+      "token": "Janjira",
+      "verdict": "printed_as_read",
+      "note": "Verified on scan p. 443 (printed 431): index entry literally prints 'Janjira, Sidi of, 376.' without macron."
+    }
+  ]
+}

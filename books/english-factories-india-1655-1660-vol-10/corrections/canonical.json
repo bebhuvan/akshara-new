@@ -1,0 +1,94 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1655-1660-vol-10",
+  "corrections": [
+    {
+      "correction_id": "ef10-p0243-b0003",
+      "page_number": 243,
+      "block_id_hint": "p0243-b0003",
+      "anchor_text": "but commaund all princes",
+      "op": "set_text",
+      "replacement_tagged_text": "castle upon any reasonable tearmes, wee are confident there is no place upon these northerne seas that can prove so profitable for you as that will; for it will not only be a means for to gaine your right of the customes due to you in Persia, but commaund all princes hereabouts to carry a faire correspondence with your people; otherwise you may right your selves upon their jounks, as they enter the Gulfe of Persia. Wee pray the Lord to give a blessing to our endeavours therin, and hope, if it should not prove so succesfull as wee desire, you will not thinke amiss of our good intents therin, being a place wee apprehend would proove in severall respects of very great concernment unto you. Wee have appointed the <i>Welcome</i> to touch ther in her passage to Bussora, and desired in our letters to Colonell Rainsford that hee would advise you of his proceedings therin; upon which wee hope you will find encouragement to supply the place with all things needfull for preserving it, or else our hopes are at an end, which wee should bee heartily sorry for.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 243 (printed 231): repair Cyrillic token leak ('совмеabouts' -> 'hereabouts').",
+      "created_at": "2026-11-19T13:02:00+00:00"
+    },
+    {
+      "correction_id": "ef10-p0262-b0003",
+      "page_number": 262,
+      "block_id_hint": "p0262-b0003",
+      "anchor_text": "when Sevagy with a dagger",
+      "op": "set_text",
+      "replacement_tagged_text": "but some of the Umbrawes of this country, knowing him to bee spuriously begotten, will not give him homadge and refuses to goe to court; and these are Rustum Jemah, Bull. Ckaune,<sup>1</sup> Shawgee [Shāhji Bhonsla], and Sevagy; which latter lyes with an army to the no[rth]ward and commands all alongst the cost from the upper Choul<sup>2</sup> unto Dabull; against whom the Queene this yeare sent Abdle Ckaune<sup>3</sup> with an army of 10,000 horss and foote; and because shee knew with that strength hee was not able to resist Sevagy, shee councelld him to pretend freindshipp with his enemy; which hee did. And the other (whether through intelligence or suspicion its not knowne) dissembled his love toward him, and sent his mother as a hostadge, assuring him of his reality; upon which Abdle Ckaune advances, and the two armies lay within little distance of each other, while with a party from each theis two went to meete and imbrace each other. And having had some discourss publiquely, they desired to bee private; when Sevagy with a dagger from out of his bosome stabd the other to the hart. After which, the signe being given, his army, consisting of Rashpootes, Hendooes, etc., fell upon the Moors, kild about 3,000, and put the rest to flight; which they pursuing, in there pursute tooke the great castle of Panella, some eight miles from Collopore, where wee livd; which was the onely place of refuge for the King and Queene to fly unto in tyme of perrill; and hath taken possession of all the port and inland townes; which hath made some of the port towne governours fly from there goverments unto this port of Rajapore, which is at peace, because it belongs to Rustum Jemah, who is a freind of Sevagies and is now upon his march toward him, and within feiw dayes wee shall heare of his joyning with him, and then wee shall (according to H[enry] R[evingtons] promise unto him at his coming downe) send him all the granadoes which last yeare hee desired, and advised us to spare Sevagy some, promising that, if wee would lye with our shipps before Danda Rajapore Castle, that Sevagyes men should assist us ashoare, hee having already taken the town of Danda Rajapore, but not the castle, wherein there is a great treasure, part of which wee may have and the castle to, give him but the rest. And this is the buisness that wee have to recommend unto you; which H. R. hinted unto Mr. Mathew Andrews in a particuler [i.e. private] letter, but hee presently putts it into his next generall, whereunto Mr. Forster sighnes, and",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 262 (printed 250): repair Cyrillic token leak ('b часть' -> 'bosome').",
+      "created_at": "2026-11-19T13:02:00+00:00"
+    },
+    {
+      "correction_id": "ef10-p0312-b0007",
+      "page_number": 312,
+      "block_id_hint": "p0312-b0007",
+      "anchor_text": "constant trouble with the Governor",
+      "op": "set_text",
+      "replacement_tagged_text": "The acquisition of a new settlement for the English head-quarters, to be made secure by adequate fortification, was only part of a scheme of which Andrews had already given the Company some inkling. On a survey of the general situation he saw no hope of an improvement in the position of the English save by the employment of force. In Persia there was no appearance of any compliance with their demands in the matter of the Gombroon customs ; at Surat there was constant trouble with the Governor, Mīrza",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 312 (printed 300): repair VLM glyph slip ('Mħrza' -> 'Mīrza').",
+      "created_at": "2026-11-19T13:02:00+00:00"
+    },
+    {
+      "correction_id": "ef10-p0431-b0004",
+      "page_number": 431,
+      "block_id_hint": "p0431-b0004",
+      "anchor_text": "January 16. Surat to Company.",
+      "op": "set_type",
+      "replacement_type": "list_item",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Page 431 (printed 419) is a 2-column chronological list under 'REFERENCES TO DOCUMENTS QUOTED' split across 1658 and 1659 sub-tables; classify columns as list_item.",
+      "created_at": "2026-11-19T13:02:00+00:00"
+    },
+    {
+      "correction_id": "ef10-p0431-b0005",
+      "page_number": 431,
+      "block_id_hint": "p0431-b0005",
+      "anchor_text": "13. Company to Madras.",
+      "op": "set_type",
+      "replacement_type": "list_item",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Page 431 (printed 419): right column of 1658 references list.",
+      "created_at": "2026-11-19T13:02:00+00:00"
+    },
+    {
+      "correction_id": "ef10-p0431-b0007",
+      "page_number": 431,
+      "block_id_hint": "p0431-b0007",
+      "anchor_text": "January 3. Company to Surat.",
+      "op": "set_type",
+      "replacement_type": "list_item",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Page 431 (printed 419): left column of 1659 references list.",
+      "created_at": "2026-11-19T13:02:00+00:00"
+    },
+    {
+      "correction_id": "ef10-p0431-b0008",
+      "page_number": 431,
+      "block_id_hint": "p0431-b0008",
+      "anchor_text": "12. Balasore to Madras.",
+      "op": "set_type",
+      "replacement_type": "list_item",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Page 431 (printed 419): right column of 1659 references list.",
+      "created_at": "2026-11-19T13:02:00+00:00"
+    },
+    {
+      "correction_id": "ef10-p0444-b0030",
+      "page_number": 444,
+      "block_id_hint": "p0444-b0030",
+      "anchor_text": "Lahribandar, 15, 52",
+      "op": "set_text",
+      "replacement_tagged_text": "Lahrībandar, 15, 52, 77, 152, 171, 173, 209-10, 326, 333, 348, 415.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on scan p. 444 (printed 432): macron printed on 'Lahrībandar'.",
+      "created_at": "2026-11-19T13:02:00+00:00"
+    }
+  ]
+}

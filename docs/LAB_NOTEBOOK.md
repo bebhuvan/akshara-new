@@ -8,6 +8,15 @@
 
 ---
 
+## 2026-11-19 — Wave B GC & Wave C completion (`vol-02`, `vol-08..vol-10`; 12/12 English Factories compiled) ($8.25)
+- **Wave B Cleanup**: `akshara gc --apply` reclaimed `20,691.70 MB` (`28` Wave B + Neon render/batch artifacts).
+- **Wave C Canonical Batch (`g38-batch-v1`, `$8.2477` total, `1,666` leaves, `0` failed after 1 live resume on `vol-02` `p. 318`) + `$0` Scan-Crop Audits**:
+  - `vol-08` (`$1.8144`, `400` extracted, `6` blank): `10` annual sections (`chapter_map.json`), `2` upright plates, `2` fixes (`p. 77` `ennemies`, `p. 210` `Wazīr`/`Mahmūd Taqī`), `4` scan-checked compositor variants -> **`100.0` `machine_checked`**.
+  - `vol-09` (`$1.8734`, `368` extracted, `6` blank): `8` annual sections (`chapter_map.json`), `2` upright plates, `2` fixes (`p. 56` `<sup>1..4</sup>`, `p. 70` Cyrillic `объaccordation`), `5` compositor variants, plus `øØ`/`åÅ` added to `TRANSLITERATION_LATIN` (`scripts_and_orthography.py`) for Danish `De Dansk-Østindiske Koloniers Historie` (`p. 264`) -> **`100.0` `machine_checked`**.
+  - `vol-10` (`$2.0849`, `450/450` Flash, `6` blank): `33` TOC-sliced sections, `2` upright plates, `8` fixes (`p. 243` `совмеabouts`, `p. 262` `часть`, `p. 312` `Mħrza`, `p. 431` 2-col refs `list_item`, `p. 444` `Lahrībandar`), `12` scan-checked pages (incl. `p. 366` compositor-omitted fn. `1`) -> **`100.0` `community`** (`1` harmless p. 269 control-char note).
+  - `vol-02` (`$2.4750`, `430/430` extracted): `7` annual sections (`chapter_map.json`), `1` upright Ormus map, `18` scan-verified fixes (`p. 279`, `p. 303`, `p. 316`, `p. 335`, `p. 346` 4-col total row, `p. 382` `негоes`, `p. 397` `Dabhoi`, `p. 403` 10 blocks), `7` compositor variants -> **`87.0` `community`** (`tdl.46404` bitonal scan has ~28 physically washed-out/occluded leaves preserved honestly per `D32`, documented in `dossier.md`).
+- **Portfolio Check**: `akshara shelf` & `status` (`47` compiled: `20` `machine_checked`, `27` `community`, `0` `blocked`, `$138.1898` total spend); `validate-edition --all --strict-shelf` (`47/47`), `doctor` (`ok: true`), and `./verify` (`314` offline tests) all pass.
+
 ## 2026-11-19 — Gemini 4 Neon full 54-page exam (tuning + held-out) & Gemini Decision 1 probe ($5.26, D36)
 - **Question**: Does `gemini-4-neon` (`$3/$15`, 2× Hydrogen) beat Hydrogen on `exam-v1`, and where does `gemini-decision-1` (`$0.10/1M in`, `$0 out`, `v1beta/decisions`) help?
 - **Neon Full Exam (`exam-g4-neon-tuning` `$2.6471` + `exam-g4-neon-heldout` `$2.5962` = `$5.2433`, `54/54` pp., `thinking_level=low`, `0` failed; `g4-neon-exam-v1`)**: All 54 vs Hydrogen (`$2.42`): char `0.38%` (406) vs `0.58%` (629), special_char `3.91%` (105) vs `3.96%` (106), **markup `10.05%` (208) vs `17.64%` (375)**, table_cell `3.29%` vs `2.76%`, numeric `1.45%` vs `1.06%`, spurious added accents `23` vs `19`. Held-out 27 confirmed char (`0.32%` vs `0.59%`), markup (`14.55%` vs `15.83%`), and numeric cells (`1.00%` vs `1.67%`); 31 identical-scan current-book pp.: char `0.27%` vs `0.49%`, markup `5.18%` vs `9.84%`.

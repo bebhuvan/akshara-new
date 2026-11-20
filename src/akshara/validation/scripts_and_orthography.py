@@ -23,10 +23,10 @@ SUSPICIOUS_LATIN_CODEPOINTS = frozenset("ŖŗṖṗŁșɂɔ")
 
 # Covers Geneva IAST, ISO 15919, 19th-century Jonesian/Hunterian, AND Indo-Persian/Arabic Orientalist Romanization
 TRANSLITERATION_LATIN = frozenset(
-    "āĀăĂâÂáÁàÀäÄãÃ"
+    "āĀăĂâÂáÁàÀäÄãÃåÅ"
     "ēĒĕĔêÊéÉèÈëË"
     "īĪĭĬîÎíÍìÌïÏ"
-    "ōŌŏŎôÔóÓòÒöÖõÕőŐ"
+    "ōŌŏŎôÔóÓòÒöÖõÕőŐøØ"
     "ūŪŭŬûÛúÚùÙüÜűŰ"
     "ýÝæÆœŒçÇčČñÑſ"
     "ḍḌḏḎ"
