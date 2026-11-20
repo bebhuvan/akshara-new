@@ -27,13 +27,17 @@ import posixpath
 import re
 import shutil
 import subprocess
+import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
+
+from akshara.core.paths import RepoPaths
 
 _RAW_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):")
 _AST_NOTE_ID_RE = re.compile(r"\[\[NOTE:([^:\]]+):")
@@ -44,10 +48,37 @@ _TEI_NS = "{http://www.tei-c.org/ns/1.0}"
 _XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
 
-def validate_tei_relaxng(tei_files: list[str | Path], rng_path: str | Path) -> dict[str, Any]:
+def count_ast_section_note_callouts(ast_doc: dict[str, Any]) -> Counter[str]:
+    """Count exact `[[NOTE:nid:...]]` callout occurrences across `ast_doc['sections']` (excluding `tables_index` copies)."""
+    counts: Counter[str] = Counter()
+    for sec in ast_doc.get("sections") or []:
+        for node in sec.get("nodes") or []:
+            for field in ("tagged_text", "caption_tagged"):
+                val = node.get(field)
+                if val:
+                    counts.update(_AST_NOTE_ID_RE.findall(str(val)))
+            for m in node.get("margin_notes") or []:
+                if m.get("tagged_text"):
+                    counts.update(_AST_NOTE_ID_RE.findall(str(m["tagged_text"])))
+            if node.get("kind") == "table":
+                for row in list(node.get("header_rows") or []) + list(node.get("body_rows") or []):
+                    for cell in row.get("cells") or []:
+                        c_txt = cell.get("tagged_text") or cell.get("text")
+                        if c_txt:
+                            counts.update(_AST_NOTE_ID_RE.findall(str(c_txt)))
+        for fn in sec.get("footnotes") or []:
+            if fn.get("tagged_text"):
+                counts.update(_AST_NOTE_ID_RE.findall(str(fn["tagged_text"])))
+    return counts
+
+
+def validate_tei_relaxng(
+    tei_files: list[str | Path],
+    rng_path: str | Path | None = None,
+) -> dict[str, Any]:
     """Validate one or more TEI P5 XML files in a single `/usr/bin/xmllint --relaxng` pass."""
     xmllint_bin = shutil.which("xmllint") or "/usr/bin/xmllint"
-    rng = Path(rng_path)
+    rng = Path(rng_path) if rng_path is not None else (RepoPaths.from_root().schemas_dir / "tei_all.rng")
     targets = [str(Path(p)) for p in tei_files]
     if not targets:
         return {"ok": True, "checked": 0, "failed_files": [], "error_lines": []}
@@ -69,6 +100,67 @@ def validate_tei_relaxng(tei_files: list[str | Path], rng_path: str | Path) -> d
         "failed_files": failed,
         "error_lines": err_lines,
     }
+
+
+def _find_java_and_epubcheck(repo: RepoPaths) -> tuple[str | None, Path | None]:
+    jars = sorted((repo.root / "workspace" / "tools").glob("epubcheck-*/epubcheck.jar"))
+    jar = jars[-1] if jars else None
+    if jar is None:
+        return None, None
+    java_candidates = [
+        *sorted(Path.home().glob(".local/share/mise/installs/java/*/bin/java")),
+        *([Path(p)] for p in [shutil.which("java")] if p and "mise/shims/java" not in p),
+    ]
+    for cand in java_candidates:
+        cpath = cand[0] if isinstance(cand, list) else cand
+        if cpath.is_file():
+            return str(cpath), jar
+    return None, None
+
+
+def validate_epubcheck_batch(epub_files: list[str | Path], *, paths: RepoPaths | None = None) -> dict[str, Any]:
+    """Run official W3C EPUBCheck when `epubcheck.jar` and Java are available locally."""
+    repo = paths or RepoPaths.from_root()
+    targets = [Path(p) for p in epub_files if Path(p).is_file()]
+    java_bin, jar = _find_java_and_epubcheck(repo)
+    if not targets or java_bin is None or jar is None:
+        return {"available": False, "ok": True, "checked": 0, "failed_files": [], "messages": []}
+
+    tmp_dir = Path(tempfile.mkdtemp())
+    try:
+
+        def _run_one(idx_ep: tuple[int, Path]) -> tuple[str, int, list[dict[str, Any]]]:
+            idx, ep = idx_ep
+            out_j = tmp_dir / f"ep_{idx}.json"
+            proc = subprocess.run(
+                [java_bin, "-jar", str(jar), "--json", str(out_j), str(ep)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            msgs = json.loads(out_j.read_text(encoding="utf-8")).get("messages", []) if out_j.is_file() else []
+            return str(ep), proc.returncode, msgs
+
+        failed_files: list[str] = []
+        bad_msgs: list[dict[str, Any]] = []
+        with ThreadPoolExecutor(max_workers=min(6, len(targets))) as pool:
+            for ep_str, rc, msgs in pool.map(_run_one, enumerate(targets)):
+                errs = [m for m in msgs if m.get("severity") in {"FATAL", "ERROR", "WARNING"}]
+                if rc != 0 or any(m.get("severity") in {"FATAL", "ERROR"} for m in msgs):
+                    failed_files.append(ep_str)
+                for m in errs[:10]:
+                    bad_msgs.append(
+                        {"file": ep_str, "severity": m.get("severity"), "id": m.get("ID"), "message": m.get("message")}
+                    )
+        return {
+            "available": True,
+            "ok": len(failed_files) == 0,
+            "checked": len(targets),
+            "failed_files": failed_files,
+            "messages": bad_msgs,
+        }
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
 class _HtmlLinkAndIdInspector(HTMLParser):
@@ -186,27 +278,66 @@ def validate_compiled_edition(
                             file=rel_hp,
                         )
 
-    # 2. Markdown, Print HTML & TEI P5 XML checks
-    ast_note_ids: set[str] = set()
+    # 2. Manifest, Markdown, Hugo Markdown, Print HTML & TEI P5 XML checks
+    em_path = root / "edition_manifest.json"
+    if em_path.is_file():
+        em_raw = em_path.read_text(encoding="utf-8")
+        if "/home/" in em_raw or "/Users/" in em_raw:
+            _err(
+                "manifest",
+                "leaked_local_path",
+                "Local home path leaked in edition_manifest.json",
+                file="edition_manifest.json",
+            )
+
+    ast_note_counts: Counter[str] = Counter()
+    ast_total_footnotes = 0
     ast_path = root / "book_ast.json"
     if ast_path.is_file():
-        ast_note_ids = set(_AST_NOTE_ID_RE.findall(ast_path.read_text(encoding="utf-8")))
+        ast_doc_loaded = json.loads(ast_path.read_text(encoding="utf-8"))
+        ast_note_counts = count_ast_section_note_callouts(ast_doc_loaded)
+        ast_total_footnotes = sum(len(s.get("footnotes") or []) for s in (ast_doc_loaded.get("sections") or []))
 
     for md_path in sorted((root / "markdown").glob("*.md")):
         rel_md = str(md_path.relative_to(root))
         md_txt = md_path.read_text(encoding="utf-8")
         if _RAW_PLACEHOLDER_RE.search(md_txt):
             _err("markdown", "leaked_placeholder", f"Raw compiler placeholder leaked in {rel_md}", file=rel_md)
-        if ast_note_ids:
-            body_lines = [ln for ln in md_txt.splitlines() if not re.match(r"^\[\^[^\]]+\]:", ln)]
-            md_refs = set(re.findall(r"\[\^([^\]]+)\]", "\n".join(body_lines)))
-            dropped_notes = sorted(ast_note_ids - md_refs)
-            if dropped_notes:
+        if ast_note_counts:
+            non_def_txt = re.sub(r"^\[\^[^\]]+\]:", "", md_txt, flags=re.M)
+            md_counts = Counter(re.findall(r"\[\^([^\]]+)\]", non_def_txt))
+            missing_occ = {
+                nid: cnt - md_counts.get(nid, 0) for nid, cnt in ast_note_counts.items() if md_counts.get(nid, 0) < cnt
+            }
+            if missing_occ:
                 _err(
                     "markdown",
                     "dropped_ast_footnote_callout",
-                    f"Dropped {len(dropped_notes)} BookAST footnote callout(s) in {rel_md}: {dropped_notes[:5]}",
+                    f"Dropped BookAST footnote callout occurrence(s) in {rel_md}: {list(missing_occ.items())[:5]}",
                     file=rel_md,
+                )
+
+    if check_web and (root / "web" / "hugo").is_dir():
+        hugo_files = sorted((root / "web" / "hugo").glob("*.md"))
+        hugo_counts: Counter[str] = Counter()
+        for h_path in hugo_files:
+            rel_h = str(h_path.relative_to(root))
+            h_txt = h_path.read_text(encoding="utf-8")
+            if _RAW_PLACEHOLDER_RE.search(h_txt):
+                _err("hugo", "leaked_placeholder", f"Raw compiler placeholder leaked in {rel_h}", file=rel_h)
+            hugo_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", h_txt, flags=re.M)))
+        if hugo_files and ast_note_counts:
+            missing_hugo = {
+                nid: cnt - hugo_counts.get(nid, 0)
+                for nid, cnt in ast_note_counts.items()
+                if hugo_counts.get(nid, 0) < cnt
+            }
+            if missing_hugo:
+                _err(
+                    "hugo",
+                    "dropped_ast_footnote_callout",
+                    f"Dropped BookAST footnote callout occurrence(s) in web/hugo/*.md: {list(missing_hugo.items())[:5]}",
+                    file="web/hugo",
                 )
 
     for pr_path in sorted((root / "print").glob("*.print.html")) if (root / "print").is_dir() else []:
@@ -228,6 +359,16 @@ def validate_compiled_edition(
                     )
         if "<p class='fn-item'>" in pr_txt or '<p class="fn-item">' in pr_txt:
             _err("print", "unanchored_print_endnote", f"Print endnotes missing id/#anchor in {rel_pr}", file=rel_pr)
+        if ast_note_counts:
+            fn_ref_cnt = pr_txt.count("class='fn-ref'") + pr_txt.count('class="fn-ref"')
+            expected_refs = sum(ast_note_counts.values())
+            if fn_ref_cnt < expected_refs:
+                _err(
+                    "print",
+                    "missing_print_fn_ref",
+                    f"Print HTML has {fn_ref_cnt} fn-ref callout links vs {expected_refs} in BookAST ({rel_pr})",
+                    file=rel_pr,
+                )
 
     for tei_path in sorted((root / "tei").glob("*.xml")):
         rel_tei = str(tei_path.relative_to(root))
@@ -313,6 +454,7 @@ def validate_compiled_edition(
 
                 xhtml_ids: dict[str, set[str]] = {}
                 xhtml_links: dict[str, list[tuple[str, str]]] = {}
+                epub_doc_footnote_cnt = 0
 
                 if "EPUB/styles/epub.css" in names_set:
                     css_txt = zf.read("EPUB/styles/epub.css").decode("utf-8")
@@ -342,11 +484,13 @@ def validate_compiled_edition(
 
                     if name == "EPUB/package.opf":
                         for req_prop in (
+                            "dcterms:conformsTo",
                             "schema:accessMode",
                             "schema:accessModeSufficient",
                             "schema:accessibilityFeature",
                             "schema:accessibilityHazard",
                             "schema:accessibilitySummary",
+                            "file-as",
                         ):
                             if f'property="{req_prop}"' not in raw_xml:
                                 _err(
@@ -355,8 +499,16 @@ def validate_compiled_edition(
                                     f"Missing {req_prop} in {rel_epub}:EPUB/package.opf",
                                     file=rel_epub,
                                 )
+                        if "<dc:rights>" not in raw_xml:
+                            _err(
+                                "epub",
+                                "missing_epub_dc_rights",
+                                f"Missing <dc:rights> in {rel_epub}:EPUB/package.opf",
+                                file=rel_epub,
+                            )
 
                     if name.endswith(".xhtml"):
+                        epub_doc_footnote_cnt += raw_xml.count('role="doc-footnote"')
                         ids_here: list[str] = []
                         links_here: list[tuple[str, str]] = []
                         for elem in tree.iter():
@@ -407,6 +559,14 @@ def validate_compiled_edition(
                                     f"Duplicate page-list anchor(s) {dup_pages[:5]} in {rel_epub}:EPUB/nav.xhtml",
                                     file=rel_epub,
                                 )
+
+                if ast_total_footnotes > 0 and epub_doc_footnote_cnt < ast_total_footnotes:
+                    _err(
+                        "epub",
+                        "missing_epub_dpub_aria_footnotes",
+                        f"EPUB has {epub_doc_footnote_cnt} role='doc-footnote' items vs {ast_total_footnotes} in BookAST",
+                        file=rel_epub,
+                    )
 
                 for name, links_here in xhtml_links.items():
                     base_dir = posixpath.dirname(name)

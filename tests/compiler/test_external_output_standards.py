@@ -19,7 +19,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from akshara.compiler.render_epub import render_epub3
+from akshara.compiler.render_epub import _invert_author_file_as, render_epub3
 from akshara.compiler.render_print_and_data import (
     render_print_html_and_optional_pdf,
     render_scholarly_markdown,
@@ -300,19 +300,35 @@ def test_markdown_flanking_spaces_and_table_caption_cell_footnotes(tmp_path: Pat
         "a  *padded italic*  and  **bold**  end"
     )
     assert render_tagged_to_markdown("<i>foo</i> and <i>bar</i>") == "*foo* and *bar*"
+    assert render_tagged_to_markdown("<i>foo\u00a0</i>") == "*foo*\u00a0"
+    assert render_tagged_to_markdown("<i>see <sc>Ibid </sc></i>") == '*see <span class="sc">Ibid</span>* '
+    assert render_tagged_to_markdown("<i>£</i>257,062") == "<em>£</em>257,062"
+    assert render_tagged_to_markdown("1887<i>,</i>") == "1887<em>,</em>"
 
     ast_doc = _build_standards_fixture_ast()
+    ast_doc["sections"][1]["nodes"].insert(
+        3,
+        {
+            "kind": "paragraph",
+            "tagged_text": "2. The first regular Settlement.",
+            "margin_notes": [{"role": "gloss", "tagged_text": "<i>c.</i> 1793<sup>[[NOTE:sec-02-fn-001:2:1]]</sup>"}],
+        },
+    )
     md_path = render_scholarly_markdown(ast_doc, tmp_path / "markdown" / "standards-fixture.md")
     md_txt = md_path.read_text(encoding="utf-8")
 
-    # Every single footnote callout (prose, table caption, spanned table header, bare cell note, figure caption) survives!
+    # Every single footnote callout (prose, margin note, table caption, spanned table header, bare cell note, figure caption) survives!
     for idx in range(1, 6):
         assert f"[^sec-02-fn-00{idx}]" in md_txt
-    # Colspan=2 header note emitted ONCE on col 2 (plus 1 definition in ### Notes), not duplicated on col 3!
+    assert md_txt.split("### Notes")[0].count("[^sec-02-fn-001]") == 2
     assert md_txt.split("### Notes")[0].count("[^sec-02-fn-003]") == 1
     assert "**Table I. Revenue Abstract[^sec-02-fn-002]**" in md_txt
     assert "1,20,000[^sec-02-fn-005]" in md_txt
     assert "*padded italic*" in md_txt and "* padded italic *" not in md_txt
+    # Italic epigraph stays single-italic (never **bold**!), margin note uses outer _[...]_ without colliding with *c.*
+    assert "> *Salus populi suprema lex.*" in md_txt and "**Salus" not in md_txt
+    assert "> _[Margin: *c.* 1793[^sec-02-fn-001]]_" in md_txt
+    assert "\n2\\. The first regular Settlement.\n" in md_txt
 
 
 def test_tei_p5_structure_reading_order_facsimile_and_xmllint_relaxng(tmp_path: Path) -> None:
@@ -376,10 +392,10 @@ def test_tei_p5_structure_reading_order_facsimile_and_xmllint_relaxng(tmp_path: 
     res_min = validate_tei_relaxng([tei_ia, tei_local], minimal_rng)
     assert res_min["ok"] is True, res_min
 
-    full_rng = repo.root / "workspace" / "tools" / "tei_all.rng"
-    if full_rng.is_file():
-        res_full = validate_tei_relaxng([tei_ia, tei_local], full_rng)
-        assert res_full["ok"] is True, res_full["error_lines"]
+    full_rng = repo.schemas_dir / "tei_all.rng"
+    assert full_rng.is_file(), "Vendored TEI P5 RelaxNG schema must exist at schemas/tei_all.rng"
+    res_full = validate_tei_relaxng([tei_ia, tei_local], full_rng)
+    assert res_full["ok"] is True, res_full["error_lines"]
 
 
 def test_epub3_a11y_landmarks_darkmode_plate_sizing_print_links_and_web_fallback(tmp_path: Path) -> None:
@@ -388,9 +404,9 @@ def test_epub3_a11y_landmarks_darkmode_plate_sizing_print_links_and_web_fallback
     figs_dir = ed_root / "figures"
     figs_dir.mkdir(parents=True)
 
-    # Create oversized 2000x1500 non-map woodcut & 2200x1800 map to verify transcode downscaling (1000 px vs 1600 px)
+    # Create oversized 2000x1500 non-map woodcut & 386x2189 vertical colophon strip to verify aspect/short-side protection
     Image.new("RGB", (2000, 1500), (210, 208, 205)).save(figs_dir / "plate_woodcut.png")
-    Image.new("RGB", (2200, 1800), (220, 200, 160)).save(figs_dir / "map_bengal.png")
+    Image.new("RGB", (386, 2189), (220, 200, 160)).save(figs_dir / "map_bengal.png")
     (ed_root / "EDITORIAL_NOTE.md").write_text("# Note\n", encoding="utf-8")
     (ed_root / "EDITION_REPORT.md").write_text("# Report\n", encoding="utf-8")
     (ed_root / "PROOFING_BRIEFING.md").write_text("# Briefing\n", encoding="utf-8")
@@ -415,8 +431,11 @@ def test_epub3_a11y_landmarks_darkmode_plate_sizing_print_links_and_web_fallback
         with Image.open(io.BytesIO(zf.read("EPUB/figures/plate_woodcut.jpg"))) as im_plate:
             assert max(im_plate.size) == 1000
         with Image.open(io.BytesIO(zf.read("EPUB/figures/map_bengal.jpg"))) as im_map:
-            assert max(im_map.size) == 1600
+            assert min(im_map.size) >= 320 and max(im_map.size) >= 1800
 
+    assert _invert_author_file_as("Great Britain. India Office") == "Great Britain. India Office"
+    assert _invert_author_file_as("Romesh Chunder Dutt") == "Dutt, Romesh Chunder"
+    assert 'property="dcterms:conformsTo"' in opf
     assert 'property="schema:accessMode"' in opf
     assert 'property="schema:accessibilitySummary"' in opf
     assert "Dutt, Romesh Chunder" in opf

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html
 import re
+import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
@@ -351,25 +352,57 @@ def render_tagged_to_tei(tagged_text: str) -> str:
     return "".join(out)
 
 
+def _is_cm_punct(ch: str) -> bool:
+    return unicodedata.category(ch).startswith(("P", "S"))
+
+
+def _can_use_cm_asterisks(plain: str, start: int, end: int) -> bool:
+    """Verify CommonMark §6.2 left-flanking & right-flanking delimiter rules for `*` / `**`."""
+    seg = plain[start:end]
+    if not seg or "*" in seg or "\n\n" in seg:
+        return False
+    first_c, last_c = seg[0], seg[-1]
+    if first_c.isspace() or last_c.isspace():
+        return False
+    prev_c = plain[start - 1] if start > 0 else " "
+    next_c = plain[end] if end < len(plain) else " "
+    left_ok = (not _is_cm_punct(first_c)) or prev_c.isspace() or _is_cm_punct(prev_c)
+    right_ok = (not _is_cm_punct(last_c)) or next_c.isspace() or _is_cm_punct(next_c)
+    return left_ok and right_ok
+
+
 def render_tagged_to_markdown(tagged_text: str) -> str:
-    """Render canonical tagged text to scholarly Markdown."""
+    """Render canonical tagged text to scholarly Markdown (falling back to `<em>`/`<strong>` on CommonMark flanking edge cases)."""
     _, plain, spans = parse_tagged_text(tagged_text)
     if not spans:
         return plain
-    opens: dict[int, list[tuple[int, int, str]]] = {}
-    closes: dict[int, list[tuple[int, int, str]]] = {}
+
+    trimmed: list[tuple[int, int, str]] = []
     for span in spans:
         s_start, s_end = span.start, span.end
-        if span.style in {"italic", "bold"}:
-            while s_start < s_end and plain[s_start] in " \t\r\n":
+        if span.style in {"italic", "bold", "small_caps", "superscript", "subscript"}:
+            while s_start < s_end and plain[s_start].isspace():
                 s_start += 1
-            while s_end > s_start and plain[s_end - 1] in " \t\r\n":
+            while s_end > s_start and plain[s_end - 1].isspace():
                 s_end -= 1
             if s_end <= s_start:
                 continue
-        rank = _STYLE_RANK.get(span.style, 99)
-        opens.setdefault(s_start, []).append((-(s_end - s_start), rank, span.style))
-        closes.setdefault(s_end, []).append(((s_end - s_start), -rank, span.style))
+        trimmed.append((s_start, s_end, span.style))
+
+    emph_opens = {s for s, _, st in trimmed if st in {"italic", "bold"}}
+    emph_closes = {e for _, e, st in trimmed if st in {"italic", "bold"}}
+
+    opens: dict[int, list[tuple[int, int, str]]] = {}
+    closes: dict[int, list[tuple[int, int, str]]] = {}
+    for s_start, s_end, style in trimmed:
+        rank = _STYLE_RANK.get(style, 99)
+        eff_style = style
+        if style in {"italic", "bold"}:
+            adjacent_emph = (s_start in emph_closes) or (s_end in emph_opens)
+            if adjacent_emph or not _can_use_cm_asterisks(plain, s_start, s_end):
+                eff_style = f"{style}_html"
+        opens.setdefault(s_start, []).append((-(s_end - s_start), rank, eff_style))
+        closes.setdefault(s_end, []).append(((s_end - s_start), -rank, eff_style))
 
     out: list[str] = []
     for pos in range(len(plain) + 1):
@@ -377,8 +410,12 @@ def render_tagged_to_markdown(tagged_text: str) -> str:
             for _, _, style in sorted(closes[pos]):
                 if style == "italic":
                     out.append("*")
+                elif style == "italic_html":
+                    out.append("</em>")
                 elif style == "bold":
                     out.append("**")
+                elif style == "bold_html":
+                    out.append("</strong>")
                 elif style == "small_caps":
                     out.append("</span>")
                 elif style == "superscript":
@@ -391,8 +428,12 @@ def render_tagged_to_markdown(tagged_text: str) -> str:
             for _, _, style in sorted(opens[pos]):
                 if style == "italic":
                     out.append("*")
+                elif style == "italic_html":
+                    out.append("<em>")
                 elif style == "bold":
                     out.append("**")
+                elif style == "bold_html":
+                    out.append("<strong>")
                 elif style == "small_caps":
                     out.append('<span class="sc">')
                 elif style == "superscript":

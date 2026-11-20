@@ -10,11 +10,13 @@ import ast
 import json
 import re
 import xml.etree.ElementTree as ET
+from collections import Counter
 from typing import Any
 
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.size_budget import measure_source
+from akshara.validation.compiled_edition import count_ast_section_note_callouts
 
 _ADJ_STYLE_TAG_RE = re.compile(r"</(i|b|sc)>\s*<\1>")
 _ADJ_SAME_LINE_TAG_RE = re.compile(r"</(i|b|sc)>[ \t]*<\1>")
@@ -261,18 +263,33 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
             if '"tables:arithmetic"' in em_raw and tables_by_id and not any(tables_by_id.values()):
                 counts["books_with_zero_total_tables_badged_arithmetic"] += 1
 
-        ast_raw = ast_path.read_text(encoding="utf-8")
-        ast_note_ids = set(_AST_NOTE_ID_RE.findall(ast_raw))
+        ast_note_counts = count_ast_section_note_callouts(ast_doc)
+        expected_note_occ = sum(ast_note_counts.values())
         md_dir = ed_dir / "markdown"
         if md_dir.is_dir():
-            md_refs: set[str] = set()
-            for md_file in md_dir.glob("*.md"):
+            md_counts: Counter[str] = Counter()
+            md_files = list(md_dir.glob("*.md"))
+            for md_file in md_files:
                 md_txt = md_file.read_text(encoding="utf-8")
                 counts["markdown_leaked_placeholder_tokens"] += len(_LEAKED_PLACEHOLDER_RE.findall(md_txt))
-                body_lines = [ln for ln in md_txt.splitlines() if not re.match(r"^\[\^[^\]]+\]:", ln)]
-                md_refs.update(re.findall(r"\[\^([^\]]+)\]", "\n".join(body_lines)))
-            if md_refs or list(md_dir.glob("*.md")):
-                counts["markdown_dropped_ast_note_callouts"] += len(ast_note_ids - md_refs)
+                md_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", md_txt, flags=re.M)))
+            if md_files and ast_note_counts:
+                counts["markdown_dropped_ast_note_callouts"] += sum(
+                    max(0, cnt - md_counts.get(nid, 0)) for nid, cnt in ast_note_counts.items()
+                )
+
+        hugo_dir = ed_dir / "web" / "hugo"
+        if hugo_dir.is_dir():
+            hugo_files = list(hugo_dir.glob("*.md"))
+            hugo_counts: Counter[str] = Counter()
+            for hf in hugo_files:
+                h_txt = hf.read_text(encoding="utf-8")
+                counts["markdown_leaked_placeholder_tokens"] += len(_LEAKED_PLACEHOLDER_RE.findall(h_txt))
+                hugo_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", h_txt, flags=re.M)))
+            if hugo_files and ast_note_counts:
+                counts["markdown_dropped_ast_note_callouts"] += sum(
+                    max(0, cnt - hugo_counts.get(nid, 0)) for nid, cnt in ast_note_counts.items()
+                )
 
         tei_dir = ed_dir / "tei"
         if tei_dir.is_dir():
@@ -313,8 +330,11 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         if pr_dir.is_dir():
             for pr_file in pr_dir.glob("*.print.html"):
                 pr_txt = pr_file.read_text(encoding="utf-8")
-                counts["print_unlinked_endnotes"] += pr_txt.count("<p class='fn-item'>") + pr_txt.count(
-                    '<p class="fn-item">'
+                fn_ref_cnt = pr_txt.count("class='fn-ref'") + pr_txt.count('class="fn-ref"')
+                fn_page_cnt = pr_txt.count("class='fn-page-link'") + pr_txt.count('class="fn-page-link"')
+                sec_fn_cnt = sum(len(s.get("footnotes") or []) for s in (ast_doc.get("sections") or []))
+                counts["print_unlinked_endnotes"] += max(0, expected_note_occ - fn_ref_cnt) + max(
+                    0, sec_fn_cnt - fn_page_cnt
                 )
 
     return counts

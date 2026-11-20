@@ -24,6 +24,18 @@ BARE_NOTE_PLACEHOLDER_MD_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+
 FOLIO_PLACEHOLDER_MD_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
 
 
+_LEADING_OL_MARKER_RE = re.compile(r"^(\d+)\.(\s)")
+
+
+def _format_md_epigraph_line(rendered_line: str) -> str:
+    s = rendered_line.strip()
+    if not s:
+        return ""
+    if s.startswith("*") and s.endswith("*") and not s.startswith("**") and "*" not in s[1:-1]:
+        return s
+    return f"_{s}_"
+
+
 def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) -> Path:
     meta = ast_doc["metadata"]
     authors = ", ".join(meta.get("authors") or ["Public Domain"])
@@ -48,22 +60,25 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
             elif k in {"paragraph", "imprint"}:
                 for m in node.get("margin_notes") or []:
                     lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                    lines.append(f"> *[{lbl_m}: {_md_notes(m['tagged_text'])}]*")
-                lines.append(f"{_md_notes(node['tagged_text'])}\n")
+                    lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
+                p_md = _md_notes(node["tagged_text"])
+                if k == "paragraph":
+                    p_md = _LEADING_OL_MARKER_RE.sub(r"\1\\.\2", p_md)
+                lines.append(f"{p_md}\n")
             elif k == "list_item":
                 for m in node.get("margin_notes") or []:
                     lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                    lines.append(f"  > *[{lbl_m}: {_md_notes(m['tagged_text'])}]*")
+                    lines.append(f"  > _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
                 lines.append(f"- {_md_notes(node['tagged_text'])}")
             elif k == "blockquote":
                 for m in node.get("margin_notes") or []:
                     lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                    lines.append(f"> *[{lbl_m}: {_md_notes(m['tagged_text'])}]*")
+                    lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
                 lines.append(f"> {_md_notes(node['tagged_text'])}\n")
             elif k == "verse":
                 for m in node.get("margin_notes") or []:
                     lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                    lines.append(f"> *[{lbl_m}: {_md_notes(m['tagged_text'])}]*")
+                    lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
                 v_lines = [vln for vln in split_tagged_lines(str(node["tagged_text"])) if vln.strip()]
                 for v_i, vln in enumerate(v_lines):
                     suffix = "  " if v_i + 1 < len(v_lines) else ""
@@ -73,7 +88,7 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 e_lines = [eln for eln in split_tagged_lines(str(node["tagged_text"])) if eln.strip()]
                 for e_i, eln in enumerate(e_lines):
                     suffix = "  " if e_i + 1 < len(e_lines) else ""
-                    lines.append(f"> *{_md_notes(eln).strip()}*{suffix}")
+                    lines.append(f"> {_format_md_epigraph_line(_md_notes(eln))}{suffix}")
                 lines.append("")
             elif k == "toc_entry":
                 lines.append(f"- {_md_notes(node['tagged_text'])}")

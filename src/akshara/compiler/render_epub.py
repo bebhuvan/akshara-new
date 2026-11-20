@@ -47,9 +47,17 @@ def _rasterize_cover_svg_to_png(svg_path: Path, *, target_width: int = 1000) -> 
         return None
 
 
+_DETAIL_PLATE_LABEL_RE = re.compile(
+    r"\b(?:maps?|charts?|plans?|atlas|diagrams?|inscriptions?|colophons?|facsimiles?|genealog\w*|tables?)\b",
+    re.I,
+)
+_CORPORATE_AUTHOR_RE = re.compile(
+    r"\b(?:office|commission|committee|department|government|ministry|board|society|company|council|parliament|bureau|press|university)\b",
+    re.I,
+)
+
+
 def _transcode_plate_to_epub_jpeg(disk_file: Path, *, is_map_or_wide: bool = False) -> bytes:
-    max_dim = 1600 if is_map_or_wide else 1000
-    jpeg_quality = 72 if is_map_or_wide else 68
     with Image.open(disk_file) as raw:
         if raw.mode in {"RGBA", "LA"} or (raw.mode == "P" and "transparency" in raw.info):
             bg = Image.new("RGB", raw.size, (255, 255, 255))
@@ -66,8 +74,22 @@ def _transcode_plate_to_epub_jpeg(disk_file: Path, *, is_map_or_wide: bool = Fal
             if hsv_s < 12.0:
                 img = img.convert("L")
 
-        if max(img.size) > max_dim:
-            scale = max_dim / float(max(img.size))
+        long_side = max(img.size)
+        short_side = max(1, min(img.size))
+        aspect = long_side / float(short_side)
+        is_detail = is_map_or_wide or aspect >= 1.8
+        max_dim = 1600 if is_detail else 1000
+        if is_detail and long_side > max_dim:
+            projected_short = short_side * (max_dim / float(long_side))
+            min_short_floor = min(short_side, 320)
+            if projected_short < min_short_floor:
+                max_dim = min(
+                    long_side, max(max_dim, min(2200, int(round(long_side * (min_short_floor / float(short_side))))))
+                )
+        jpeg_quality = 74 if is_detail else 68
+
+        if long_side > max_dim:
+            scale = max_dim / float(long_side)
             img = img.resize(
                 (max(1, int(round(img.width * scale))), max(1, int(round(img.height * scale)))),
                 Image.Resampling.LANCZOS,
@@ -131,10 +153,10 @@ def render_epub3(
                 continue
             seen_fig_files.add(fname)
             alt_or_cap = f"{fig.get('alt_text') or ''} {fig.get('caption_plain') or ''}"
-            is_map = bool(re.search(r"\b(?:map|chart|plan)\b", alt_or_cap, re.I))
+            is_detail = bool(_DETAIL_PLATE_LABEL_RE.search(alt_or_cap))
             jpg_name = f"{Path(fname).stem}.jpg"
             rel_href = f"figures/{jpg_name}"
-            binary_payloads[rel_href] = _transcode_plate_to_epub_jpeg(disk_file, is_map_or_wide=is_map)
+            binary_payloads[rel_href] = _transcode_plate_to_epub_jpeg(disk_file, is_map_or_wide=is_detail)
             manifest_items.append((f"fig-res-{idx:03d}", rel_href, "image/jpeg", ""))
             epub_fig_href_by_src[str(src)] = rel_href
 
@@ -512,7 +534,10 @@ def _build_nav_xhtml(
             landmark_items.append(
                 f'<li><a epub:type="toc" href="text/{html.escape(toc_sec["slug"])}.xhtml">{html.escape(toc_sec["title"])}</a></li>'
             )
-        body_sec = next((s for s in sections if s.get("kind") != "frontmatter"), sections[0])
+        body_sec = next(
+            (s for s in sections if s.get("kind") not in {"frontmatter", "preface", "introduction"}),
+            sections[0],
+        )
         landmark_items.append(
             f'<li><a epub:type="bodymatter" href="text/{html.escape(body_sec["slug"])}.xhtml">{html.escape(body_sec["title"])}</a></li>'
         )
@@ -551,7 +576,13 @@ def _build_nav_xhtml(
 
 def _invert_author_file_as(name: str) -> str:
     clean = name.strip()
-    if not clean or "," in clean or clean.lower() == "public domain":
+    if (
+        not clean
+        or "," in clean
+        or clean.lower() == "public domain"
+        or _CORPORATE_AUTHOR_RE.search(clean)
+        or bool(re.search(r"[A-Za-z]{4,}\.\s+[A-Z]", clean))
+    ):
         return clean
     tokens = clean.split()
     if len(tokens) >= 2:
@@ -603,12 +634,22 @@ def _build_package_opf(
             extra_dc.append(f"<dc:subject>{html.escape(s_clean)}</dc:subject>")
 
     a11y_lines: list[str] = [
+        '<meta property="dcterms:conformsTo">EPUB Accessibility 1.1 - WCAG 2.0 Level AA</meta>',
+        *(['<meta refines="#src-id" property="source-of">pagination</meta>'] if has_page_list else []),
         '<meta property="schema:accessMode">textual</meta>',
         *(['<meta property="schema:accessMode">visual</meta>'] if (has_figures or has_cover) else []),
         '<meta property="schema:accessModeSufficient">textual</meta>',
+        *(['<meta property="schema:accessModeSufficient">textual,visual</meta>'] if (has_figures or has_cover) else []),
         '<meta property="schema:accessibilityFeature">structuralNavigation</meta>',
         '<meta property="schema:accessibilityFeature">tableOfContents</meta>',
-        *(['<meta property="schema:accessibilityFeature">pageNavigation</meta>'] if has_page_list else []),
+        *(
+            [
+                '<meta property="schema:accessibilityFeature">pageNavigation</meta>',
+                '<meta property="schema:accessibilityFeature">pageBreakMarkers</meta>',
+            ]
+            if has_page_list
+            else []
+        ),
         *(
             ['<meta property="schema:accessibilityFeature">alternativeText</meta>']
             if (has_figures or has_cover)

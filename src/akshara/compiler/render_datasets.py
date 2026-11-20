@@ -513,10 +513,11 @@ def _infer_column_unit(col_header: str, caption: str) -> str:
         return "Rs"
     if re.search(r"\bacres?\b", low) or ("acres" in cap_low and not re.search(r"\brs\.?\b|£|%", leaf_low)):
         return "acres"
+    if re.search(r"\bbighas?\b", low):
+        return "bighas"
     if re.search(r"\bchests?\b", low) or ("chests" in cap_low and not re.search(r"\brs\.?\b|£|%", leaf_low)):
         return "chests"
     for pat_rx, u_code in (
-        (r"\bbighas?\b", "bighas"),
         (r"\btolas?\b", "tolas"),
         (r"\blbs?\.?\b", "lbs"),
         (r"\btons?\b", "tons"),
