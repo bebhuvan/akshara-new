@@ -48,6 +48,7 @@ from akshara.maintenance import (
 )
 from akshara.size_budget import FILE_LINE_BUDGET, format_report, measure_source
 from akshara.proofing import (
+    build_review_sheets,
     build_static_proofing_site,
     intake_community_proposal,
     load_book_corrections,
@@ -203,6 +204,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_proof.add_argument(
         "--promote-experiment", action="store_true", help="Allow writing experiment proofing bundle into library/"
     )
+
+    # review-sheets
+    p_rs = sub.add_parser(
+        "review-sheets",
+        help="Build $0 numbered 400-DPI visual contact sheets (hotspots, rare chars, flagged-table witness diffs)",
+    )
+    p_rs.add_argument("book_id")
+    p_rs.add_argument("--run-id", default=None, help="Run ID (defaults to active_run_id in book.toml)")
+    p_rs.add_argument("--source-pdf", default=None)
+    p_rs.add_argument("--out-dir", default=None, help="Override output directory")
+    p_rs.add_argument("--dpi", type=int, default=400, help="Scan crop DPI (default 400)")
+    p_rs.add_argument("--no-crops", action="store_true", help="Skip rendering WebP crops from source PDF")
+    p_rs.add_argument("--pdf", action="store_true", help="Also render review_sheet.pdf via headless Chromium")
 
     # intake
     p_int = sub.add_parser("intake", help="Ingest a community proofreading proposal JSON")
@@ -526,6 +540,20 @@ def main(argv: list[str] | None = None) -> int:
             pr_relay_url=args.pr_relay_url,
             export_webp_scans=scan_opt,
             promote_experiment=args.promote_experiment,
+            paths=repo,
+        )
+        print(json.dumps(info, indent=2))
+        return 0
+
+    if args.command == "review-sheets":
+        info = build_review_sheets(
+            args.book_id,
+            args.run_id,
+            source_pdf_path=args.source_pdf,
+            out_dir=args.out_dir,
+            dpi=args.dpi,
+            render_crops=not args.no_crops,
+            render_pdf=args.pdf,
             paths=repo,
         )
         print(json.dumps(info, indent=2))

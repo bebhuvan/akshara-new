@@ -60,6 +60,7 @@ from akshara.validation.apparatus_and_integrity import (
     FOOTNOTE_CALLOUT_CARRIERS,
     evaluate_edition_readiness,
     is_unnumbered_bibliographic_note,
+    order_two_column_page_footnotes,
 )
 from akshara.validation.tables import (
     detect_horizontal_spread_page_pairs,
@@ -2440,6 +2441,9 @@ def _assemble_global_footnotes(
     by_page: dict[int, list[dict[str, Any]]] = {}
     for b in clean_blocks:
         by_page.setdefault(int(b["page_number"]), []).append(b)
+    for pnum in list(by_page):
+        by_page[pnum] = order_two_column_page_footnotes(by_page[pnum])
+    ordered_fn_blocks = [b for p in sorted(by_page) for b in by_page[p]]
 
     inferred_single_labels: dict[str, str] = {}
     for pnum, p_blocks in by_page.items():
@@ -2485,7 +2489,7 @@ def _assemble_global_footnotes(
     prev_non_fn_type_by_page: dict[int, str | None] = {}
     last_fn_on_page: dict[int, dict[str, Any]] = {}
 
-    for blk in clean_blocks:
+    for blk in ordered_fn_blocks:
         pnum = int(blk["page_number"])
         if blk["type"] != "footnote":
             prev_non_fn_type_by_page[pnum] = blk["type"]
@@ -2502,6 +2506,19 @@ def _assemble_global_footnotes(
         parent_entry: dict[str, Any] | None = None
         hyphen_act = "none"
         same_page_para_join = False
+
+        eff_prev_type = "footnote" if pnum in last_fn_on_page else prev_non_fn_type_by_page.get(pnum)
+        cand_same_pre = last_fn_on_page.get(pnum)
+        cand_left_plain = (
+            re.sub(r"</(?:i|b|sc|sup|sub|unclear)>", "", cand_same_pre["tagged_text"]).rstrip() if cand_same_pre else ""
+        )
+        continues_open_same_sentence = bool(
+            cand_same_pre is not None
+            and cand_left_plain
+            and not re.search(r"[.?!][\"'”’)\]]*$", cand_left_plain)
+            and (plain[:1].islower() or re.search(r"[,;:—–\-‐(\[]$", cand_left_plain))
+            and not re.match(r"^\s*(?:notes?\b\s*[.:—–\-]|n\.?\s*b\.?\b)", plain, re.IGNORECASE)
+        )
 
         if unlinked_note:
             pass
@@ -2526,12 +2543,13 @@ def _assemble_global_footnotes(
         elif (
             eff_label is None
             and pnum in last_fn_on_page
-            and not is_unnumbered_bibliographic_note(plain, prev_non_fn_type_by_page.get(pnum))
+            and (continues_open_same_sentence or not is_unnumbered_bibliographic_note(plain, eff_prev_type))
         ):
             cand_same = last_fn_on_page[pnum]
-            cand_left = cand_same["tagged_text"].rstrip()
             # Do not fuse two distinct complete unnumbered bibliographic citations on the same page
-            if not (cand_same.get("is_bibliographic") and cand_left.endswith(".") and plain[:1].isupper()):
+            if continues_open_same_sentence or not (
+                cand_same.get("is_bibliographic") and cand_left_plain.endswith(".") and plain[:1].isupper()
+            ):
                 parent_entry = cand_same
                 same_page_para_join = True
         elif (
@@ -2550,7 +2568,15 @@ def _assemble_global_footnotes(
             if plain.startswith("*;") and parent_entry.get("is_bibliographic"):
                 cont_txt = re.sub(r"^\s*\*\s*", "", cont_txt)
             if same_page_para_join:
-                parent_entry["tagged_text"] = left_txt + " " + cont_txt
+                if re.search(r"[-‐](?:</(?:i|b|sc|sup|sub|unclear)>)*$", left_txt):
+                    parts_cont = cont_txt.split(None, 1)
+                    first_right = parts_cont[0] if parts_cont else cont_txt
+                    merged_w, did_m = merge_hyphenated_tagged_pair(left_txt, first_right)
+                    if not did_m:
+                        merged_w = left_txt + first_right
+                    parent_entry["tagged_text"] = f"{merged_w} {parts_cont[1]}" if len(parts_cont) == 2 else merged_w
+                else:
+                    parent_entry["tagged_text"] = left_txt + " " + cont_txt
             else:
                 turn_tag = f" [[FNFOLIO:{pnum}:{folio}]] " if pnum != parent_entry["end_page"] else " "
                 if hyphen_act == "drop_soft_hyphen" and re.search(r"[-‐](?:</(?:i|b|sc|sup|sub|unclear)>)*$", left_txt):

@@ -103,7 +103,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "3b4d2732ee42f28bef6616ccec18e685cbcde943243524c64836bf2fdd3f4f3f",
-      "page_text_sha256": "f500675d5ff908c051e8dc4fd09c3cfff7b131f2a9695b8fb24dcaf247adf724",
+      "page_text_sha256": "4894ec9a72e01a4275e1a33f0a32ba69f2e7f3b79d57a33652945f0b3ab2f039",
       "reviewer": "visual-audit",
       "verified_at": "2026-11-17T22:00:00Z",
       "evidence": {

@@ -723,7 +723,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "1c76a5c6c131371fab3172f7feffec2ccf372c29219d2ba59378bd70c3944ad9",
-      "page_text_sha256": "edea6b66476580f2959a652b56235186923894ad7ccb49311e8e066a40a09f29",
+      "page_text_sha256": "08c9c86693dd7bcfa318a8d7cf86e98771e4184c5abbfc2295f033a803fcbe59",
       "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
       "verified_at": "2026-11-15T02:03:25.306877+00:00",
       "evidence": {

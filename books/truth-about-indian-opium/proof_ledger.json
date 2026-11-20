@@ -346,7 +346,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "8ab40aadb04f6227f4b5a786dbb1ced426fd8639914040e2f34fe065d433f449",
-      "page_text_sha256": "374d4a0df84613fffb51bc468c00f815c81a09d548d991119cc92072da46e424",
+      "page_text_sha256": "04b0bc2eaf5827a7a933fae2f1acac8334dcc87f547e01cffc00be913cb55e0c",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T02:53:05.975297+00:00",
       "evidence": {

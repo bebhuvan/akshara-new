@@ -1,8 +1,6 @@
 {
   "version": "correction-v2",
   "book_id": "famines-and-land-assessments",
-  "run_id": "g38-batch-v1",
-  "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
   "corrections": [
     {
       "correction_id": "scan-check-2026-11-15-p0025-b0003",
@@ -1016,7 +1014,7 @@
       "correction_id": "scan-check-2026-11-17-p0097-b0017",
       "page_number": 97,
       "block_id_hint": "p0097-b0017",
-      "anchor_text": "Administration Report of N. W. P. &amp; Oudh, 1897-98, pp. 7 to 9.",
+      "anchor_text": "Administration Report of N. W. P. & Oudh, 1897-98, pp. 7 to 9.",
       "op": "set_type",
       "replacement_type": "table_caption",
       "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",

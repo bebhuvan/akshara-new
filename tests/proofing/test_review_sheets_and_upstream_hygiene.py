@@ -1,0 +1,467 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pymupdf as fitz
+
+from akshara.cli import main as cli_main
+from akshara.compiler.book_ast import build_book_ast
+from akshara.core.config import BookConfig
+from akshara.core.hashes import nfc_text
+from akshara.core.paths import RepoPaths
+from akshara.core.tags import parse_tagged_text
+from akshara.proofing.corrections import apply_book_corrections, prepare_post_correction_blocks
+from akshara.proofing.review_sheets import build_review_sheets
+from akshara.validation.apparatus_and_integrity import (
+    is_unnumbered_bibliographic_note,
+    order_two_column_page_footnotes,
+    validate_apparatus_and_integrity,
+)
+from akshara.validation.compiled_edition import count_ast_leaked_entities_and_pseudo_tags
+from akshara.validation.rare_characters import validate_rare_characters
+
+
+def test_html_entity_and_pseudo_tag_normalization_is_safe_and_idempotent() -> None:
+    # 1. Named & hex/dec entities decode cleanly while URLs and control/PUA bytes stay untouched
+    assert nfc_text("Iames Lancast[er] &amp; Iohn Middleton &#x26;c.") == "Iames Lancast[er] & Iohn Middleton &c."
+    assert nfc_text("Ahmad&#x0101;b&#x0101;d &amp; B&uuml;hler 1&frac12;") == "Ahmadābād & Bühler 1½"
+    assert nfc_text("https://example.org/scan?leaf=1&copy=2&amp;id=3") == (
+        "https://example.org/scan?leaf=1&copy=2&amp;id=3"
+    )
+    assert nfc_text("bad &#xFFFD; &#x0000; &#xE001;") == "bad &#xFFFD; &#x0000; &#xE001;"
+
+    # 2. Literal `&lt;i&gt;` never turns into an italic tag and round-trips idempotently
+    tagged_lit, plain_lit, spans_lit = parse_tagged_text("Literal &lt;i&gt;tag&lt;/i&gt; vs <i>real</i>")
+    assert plain_lit == "Literal <i>tag</i> vs real"
+    assert [s.text for s in spans_lit] == ["real"]
+    tagged_lit2, plain_lit2, spans_lit2 = parse_tagged_text(tagged_lit)
+    assert tagged_lit2 == tagged_lit
+    assert plain_lit2 == plain_lit
+    assert spans_lit2 == spans_lit
+
+    # 3. VLM fraction & style pseudo-tags canonicalize to Akshara's 6-tag grammar
+    for raw, expected_plain in [
+        ("170<math><mfrac><mn>3</mn><mn>4</mn></mfrac></math><i>d.</i>", "170 3\u20444d."),
+        ("Rs. 42<mfrac><num>5</num><den>8</den></mfrac>", "Rs. 42 5\u20448"),
+        ("29<formula>\\frac{1}{4}</formula> bushels", "29 1\u20444 bushels"),
+        ("3<formula>\\frac 1 4 </formula> Seers", "3 1\u20444 Seers"),
+        ("Copy. 2<frac>1/2</frac> pp.", "Copy. 2 1/2 pp."),
+        ("pagodas 6<fraction>1/16</fraction>", "pagodas 6 1/16"),
+        ("53<s-sup>1</s-sup>&#x2044;<s-sub>4</s-sub><sup>s</sup>", "53 1\u20444s"),
+        ('228<sub style="display:none"> <sup>8</sup>/<sub>20</sub>', "228 8/20"),
+        ("<font size=-2><i>τὸν</i></font> Co<overline>m</overline>aunder <u>H</u>azarat", "τὸν Com̄aunder H̱azarat"),
+        ("observa<del>\u0303</del>c\u0303ons and <del>soe</del> voyd", "observac\u0303ons and soe voyd"),
+    ]:
+        canon, plain, _ = parse_tagged_text(raw)
+        assert plain == expected_plain
+        assert (
+            count_ast_leaked_entities_and_pseudo_tags(
+                {
+                    "sections": [
+                        {"nodes": [{"kind": "paragraph", "tagged_text": canon, "plain_text": plain}], "footnotes": []}
+                    ]
+                }
+            )
+            == 0
+        )
+
+
+def test_prepare_post_correction_blocks_refreshes_legacy_ir_and_hardens_fuzzy_anchor() -> None:
+    raw_blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "table_row",
+            "bbox": [100, 100, 900, 200],
+            "tagged_text": "Mahm&#x016b;d | 3<math><mfrac><mn>1</mn><mn>4</mn></mfrac></math>",
+            "plain_text": "Mahm&#x016b;d | 3<math><mfrac><mn>1</mn><mn>4</mn></mfrac></math>",
+            "cells": [
+                {"text": "Mahm&#x016b;d", "plain_text": "Mahm&#x016b;d", "colspan": 1, "rowspan": 1},
+                {
+                    "text": "3<math><mfrac><mn>1</mn><mn>4</mn></mfrac></math>",
+                    "plain_text": "3<math><mfrac><mn>1</mn><mn>4</mn></mfrac></math>",
+                    "colspan": 1,
+                    "rowspan": 1,
+                },
+            ],
+        }
+    ]
+    resolved, _ = prepare_post_correction_blocks(raw_blocks, [])
+    assert resolved[0]["plain_text"] == "Mahmūd | 3 1\u20444"
+    assert resolved[0]["cells"][0]["plain_text"] == "Mahmūd"
+    assert resolved[0]["cells"][1]["plain_text"] == "3 1\u20444"
+
+    # C-10: short (<12 char) or ambiguous fuzzy anchors without block_id_hint must fail closed
+    two_blocks = [
+        {
+            "block_id": "p0002-b0001",
+            "page_number": 2,
+            "reading_order": 1,
+            "type": "body",
+            "tagged_text": "Total 124",
+            "plain_text": "Total 124",
+        },
+        {
+            "block_id": "p0002-b0002",
+            "page_number": 2,
+            "reading_order": 2,
+            "type": "body",
+            "tagged_text": "Total 128",
+            "plain_text": "Total 128",
+        },
+    ]
+    _, rep_short = apply_book_corrections(
+        two_blocks,
+        [
+            {
+                "correction_id": "c-short",
+                "page_number": 2,
+                "anchor_text": "Total 129",
+                "op": "set_text",
+                "replacement_tagged_text": "Total 120",
+            }
+        ],
+    )
+    assert rep_short["unmatched"] == 1
+
+    ambig_blocks = [
+        {
+            "block_id": "p0003-b0001",
+            "page_number": 3,
+            "reading_order": 1,
+            "type": "body",
+            "tagged_text": "District assessment of Puraniya 1790",
+            "plain_text": "District assessment of Puraniya 1790",
+        },
+        {
+            "block_id": "p0003-b0002",
+            "page_number": 3,
+            "reading_order": 2,
+            "type": "body",
+            "tagged_text": "District assessment of Puraniya 1791",
+            "plain_text": "District assessment of Puraniya 1791",
+        },
+    ]
+    _, rep_ambig = apply_book_corrections(
+        ambig_blocks,
+        [
+            {
+                "correction_id": "c-ambig",
+                "page_number": 3,
+                "anchor_text": "District assessment of Puraniya 1799",
+                "op": "set_text",
+                "replacement_tagged_text": "Fixed",
+            }
+        ],
+    )
+    assert rep_ambig["unmatched"] == 1
+
+
+def test_two_column_and_post_table_split_footnotes_join_without_scrambling_row_grids() -> None:
+    # 1. Bibliographic detector distinguishes genuine MS keys / Note.— from prose continuations
+    assert is_unnumbered_bibliographic_note("Z. means British Museum Persian MS. Or. 1641.")
+    assert is_unnumbered_bibliographic_note("See Vivien de Saint-Martin, Paris, 1863, p. 197.")
+    assert not is_unnumbered_bibliographic_note("See also Tod's Annals (ed. Crooke, vol. i, p. 131).")
+    assert not is_unnumbered_bibliographic_note(
+        "gives the date of birth as 1115, which means 'nanda-rahit' (ed. Bühler)."
+    )
+
+    # 2. Row-major horizontal short-note grid (`1  2` / `3  4`) stays untouched
+    row_grid = [
+        {
+            "block_id": "b1",
+            "page_number": 1,
+            "type": "footnote",
+            "note_label": "1",
+            "bbox": [100, 850, 350, 865],
+            "plain_text": "1 Ibid.",
+        },
+        {
+            "block_id": "b2",
+            "page_number": 1,
+            "type": "footnote",
+            "note_label": "2",
+            "bbox": [450, 850, 700, 865],
+            "plain_text": "2 Op. cit.",
+        },
+        {
+            "block_id": "b3",
+            "page_number": 1,
+            "type": "footnote",
+            "note_label": "3",
+            "bbox": [100, 870, 350, 885],
+            "plain_text": "3 Vol. ii.",
+        },
+        {
+            "block_id": "b4",
+            "page_number": 1,
+            "type": "footnote",
+            "note_label": "4",
+            "bbox": [450, 870, 700, 885],
+            "plain_text": "4 Vol. iii.",
+        },
+    ]
+    assert [b["block_id"] for b in order_two_column_page_footnotes(row_grid)] == ["b1", "b2", "b3", "b4"]
+
+    # 3. Column-major 2-column footnotes (with unlabelled right-column continuation emitted in Y-order) reorder & dehyphenate cleanly
+    book = BookConfig(book_id="sample-fn", title="Sample", authors=["Author"], collection="indian-economic-history")
+    envelope = {
+        "version": "block-ir-v2",
+        "book_id": "sample-fn",
+        "run_id": "r1",
+        "page_count": 2,
+        "pages": [
+            {"page_number": 1, "status": "extracted", "printed_folio": "1", "source_page_sha256": "a" * 64},
+            {"page_number": 2, "status": "extracted", "printed_folio": "2", "source_page_sha256": "b" * 64},
+        ],
+        "blocks": [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "body",
+                "bbox": [80, 100, 900, 400],
+                "tagged_text": "First claim<sup>1</sup> and second claim.<sup>2</sup>",
+                "plain_text": "First claim1 and second claim.2",
+            },
+            {
+                "block_id": "p0001-b0002",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "footnote",
+                "note_label": "1",
+                "bbox": [80, 790, 420, 830],
+                "tagged_text": "<sup>1</sup> Stein, Rājatar., Bk. v.",
+                "plain_text": "1 Stein, Rājatar., Bk. v.",
+            },
+            {
+                "block_id": "p0001-b0003",
+                "page_number": 1,
+                "reading_order": 3,
+                "type": "footnote",
+                "note_label": None,
+                "bbox": [460, 792, 820, 845],
+                "tagged_text": "tory will be found in the commentary, p. 42.",
+                "plain_text": "tory will be found in the commentary, p. 42.",
+            },
+            {
+                "block_id": "p0001-b0004",
+                "page_number": 1,
+                "reading_order": 4,
+                "type": "footnote",
+                "note_label": "2",
+                "bbox": [80, 832, 420, 855],
+                "tagged_text": "<sup>2</sup> Full details of Kashmīr his-",
+                "plain_text": "2 Full details of Kashmīr his-",
+            },
+            # Page 2: table followed by numbered 2-col footnotes where col 2 has `p. 363.`
+            {
+                "block_id": "p0002-b0001",
+                "page_number": 2,
+                "reading_order": 1,
+                "type": "table_row",
+                "table_role": "header",
+                "bbox": [100, 100, 900, 150],
+                "tagged_text": "King | Date",
+                "plain_text": "King | Date",
+                "cells": [{"text": "King", "plain_text": "King"}, {"text": "Date", "plain_text": "Date"}],
+            },
+            {
+                "block_id": "p0002-b0002",
+                "page_number": 2,
+                "reading_order": 2,
+                "type": "table_row",
+                "table_role": "data",
+                "bbox": [100, 155, 900, 200],
+                "tagged_text": "Plato<sup>1</sup> | 165 B.C.",
+                "plain_text": "Plato1 | 165 B.C.",
+                "cells": [
+                    {"text": "Plato<sup>1</sup>", "plain_text": "Plato1"},
+                    {"text": "165 B.C.", "plain_text": "165 B.C."},
+                ],
+            },
+            {
+                "block_id": "p0002-b0003",
+                "page_number": 2,
+                "reading_order": 3,
+                "type": "footnote",
+                "note_label": "1",
+                "bbox": [100, 700, 440, 730],
+                "tagged_text": "<sup>1</sup> The letters on Plato's coin are",
+                "plain_text": "1 The letters on Plato's coin are",
+            },
+            {
+                "block_id": "p0002-b0004",
+                "page_number": 2,
+                "reading_order": 4,
+                "type": "footnote",
+                "note_label": None,
+                "bbox": [480, 700, 880, 740],
+                "tagged_text": "interpreted as signifying 165 B.C., p. 363.",
+                "plain_text": "interpreted as signifying 165 B.C., p. 363.",
+            },
+        ],
+    }
+    assert validate_apparatus_and_integrity(envelope["pages"], envelope["blocks"]) == []
+    ast_doc = build_book_ast(book, envelope)
+    fns = [fn for sec in ast_doc["sections"] for fn in sec["footnotes"]]
+    assert len(fns) == 3
+    assert "Full details of Kashmīr history will be found" in fns[1]["tagged_text"]
+    assert "The letters on Plato's coin are interpreted as signifying 165 B.C., p. 363." in fns[2]["tagged_text"]
+    assert all(not fn["is_unlinked"] for fn in fns)
+
+
+def test_rare_characters_strips_superscript_callouts() -> None:
+    blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "type": "body",
+            "tagged_text": "Arrived at Taïz,<sup>1</sup> with callout<sup>á</sup>.",
+            "plain_text": "Arrived at Taïz,1 with calloutá.",
+        }
+    ]
+    items = validate_rare_characters(blocks)
+    assert len(items) == 1
+    assert "'Taïz,'" in items[0].message
+    assert "Taïz,1" not in items[0].message
+
+
+def test_review_sheets_cli_and_stream_filtering(tmp_path: Path) -> None:
+    (tmp_path / "collections").mkdir()
+    (tmp_path / "collections" / "indian-economic-history.toml").write_text(
+        'slug = "indian-economic-history"\ntitle = "IEH"\n', encoding="utf-8"
+    )
+    bdir = tmp_path / "books" / "demo-ledger"
+    bdir.mkdir(parents=True)
+    pdf_path = tmp_path / "sources" / "demo-ledger.originals.pdf"
+    pdf_path.parent.mkdir(parents=True)
+
+    # Create a real 2-page PDF with PyMuPDF so 400-DPI WebP cropping is exercised end-to-end
+    doc = fitz.open()
+    for txt in ("Page 1 prose Jahāngġr", "Page 2 table 100 200 350"):
+        pg = doc.new_page(width=595, height=842)
+        pg.insert_text((72, 120), txt, fontsize=14)
+    doc.save(pdf_path)
+    doc.close()
+
+    (bdir / "book.toml").write_text(
+        '[book]\nbook_id = "demo-ledger"\ntitle = "Demo Ledger"\nauthors = ["Author"]\n'
+        'collection = "indian-economic-history"\nactive_run_id = "r1"\n\n'
+        '[source]\nsource_pdf = "sources/demo-ledger.originals.pdf"\n'
+        'archive_id = "demo_ia_id"\n',
+        encoding="utf-8",
+    )
+
+    rdir = tmp_path / "workspace" / "runs" / "demo-ledger" / "r1"
+    (rdir / "ir").mkdir(parents=True)
+    (rdir / "evidence").mkdir(parents=True)
+    ir_payload = {
+        "version": "block-ir-v2",
+        "book_id": "demo-ledger",
+        "run_id": "r1",
+        "page_count": 2,
+        "pages": [
+            {"page_number": 1, "status": "extracted", "printed_folio": "1", "source_page_sha256": "1" * 64},
+            {"page_number": 2, "status": "extracted", "printed_folio": "2", "source_page_sha256": "2" * 64},
+        ],
+        "blocks": [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "body",
+                "bbox": [80, 100, 800, 220],
+                "tagged_text": "Encloses Jahāngġr’s <unclear>firman</unclear> of 1618.",
+                "plain_text": "Encloses Jahāngġr’s firman of 1618.",
+            },
+            {
+                "block_id": "p0002-b0001",
+                "page_number": 2,
+                "reading_order": 1,
+                "type": "table_row",
+                "table_role": "header",
+                "bbox": [80, 100, 800, 140],
+                "tagged_text": "Item | Rs.",
+                "plain_text": "Item | Rs.",
+                "cells": [{"text": "Item", "plain_text": "Item"}, {"text": "Rs.", "plain_text": "Rs."}],
+            },
+            {
+                "block_id": "p0002-b0002",
+                "page_number": 2,
+                "reading_order": 2,
+                "type": "table_row",
+                "table_role": "data",
+                "bbox": [80, 145, 800, 185],
+                "tagged_text": "Cloth | 180",
+                "plain_text": "Cloth | 180",
+                "cells": [{"text": "Cloth", "plain_text": "Cloth"}, {"text": "180", "plain_text": "180"}],
+            },
+            {
+                "block_id": "p0002-b0003",
+                "page_number": 2,
+                "reading_order": 3,
+                "type": "table_row",
+                "table_role": "data",
+                "bbox": [80, 190, 800, 230],
+                "tagged_text": "Indigo | 200",
+                "plain_text": "Indigo | 200",
+                "cells": [{"text": "Indigo", "plain_text": "Indigo"}, {"text": "200", "plain_text": "200"}],
+            },
+            {
+                "block_id": "p0002-b0004",
+                "page_number": 2,
+                "reading_order": 4,
+                "type": "table_row",
+                "table_role": "total",
+                "bbox": [80, 235, 800, 275],
+                "tagged_text": "Total | 300",
+                "plain_text": "Total | 300",
+                "cells": [{"text": "Total", "plain_text": "Total"}, {"text": "300", "plain_text": "300"}],
+            },
+        ],
+    }
+    (rdir / "ir" / "blocks.json").write_text(json.dumps(ir_payload), encoding="utf-8")
+    # 1 prose witness diff (must be filtered OUT) + 1 flagged-table witness diff (must be kept IN)
+    (rdir / "evidence" / "witness_numeric_diffs.json").write_text(
+        json.dumps(
+            {
+                "findings": [
+                    {
+                        "page_number": 1,
+                        "block_id": "p0001-b0001",
+                        "extracted_number": "1618",
+                        "witness_candidates": ["1619"],
+                    },
+                    {
+                        "page_number": 2,
+                        "block_id": "p0002-b0002",
+                        "extracted_number": "180",
+                        "witness_candidates": ["100"],
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert cli_main(["--root", str(tmp_path), "review-sheets", "demo-ledger"]) == 0
+    paths = RepoPaths.from_root(tmp_path)
+    out_dir = paths.workspace_dir / "builds" / "review_sheets" / "demo-ledger" / "r1"
+    manifest = json.loads((out_dir / "review_sheet.json").read_text(encoding="utf-8"))
+    assert manifest["counts"]["open_hotspots"] >= 2  # unclear_ink_span + table_total_mismatch (+ script_anomaly/rare)
+    assert manifest["counts"]["rare_characters"] >= 1
+    assert manifest["counts"]["flagged_table_witness_diffs"] == 1
+    assert manifest["counts"]["total_raw_witness_diffs_on_disk"] == 2
+    assert manifest["counts"]["crops_rendered"] >= 2
+    html_txt = (out_dir / "index.html").read_text(encoding="utf-8")
+    assert "Jahāngġr’s" in html_txt
+    assert "https://archive.org/details/demo_ia_id/page/n0/mode/1up" in html_txt
+
+    # Graceful no-crops mode
+    no_crop_info = build_review_sheets(
+        "demo-ledger", out_dir=tmp_path / "no_crops_sheet", render_crops=False, paths=paths
+    )
+    assert no_crop_info["counts"]["crops_rendered"] == 0

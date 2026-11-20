@@ -7,7 +7,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "a649143952177159056eb29450c67bed57edd77fee6975ab1de0987061da65c8",
-      "page_text_sha256": "cd9a62b48c9e289973c14bc36a734c144a53bb2fed3a54f2c580e096e26fbcb3",
+      "page_text_sha256": "0a867f4eb782142b86d299281932db4429ddb4cea0162183c764d3d6f8f9c63f",
       "reviewer": "visual-audit",
       "verified_at": "2026-11-18T10:35:00+00:00",
       "evidence": {

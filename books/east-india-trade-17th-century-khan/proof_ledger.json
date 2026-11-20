@@ -151,7 +151,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "a409a75967e56f5193f7784b043e090960bcc2a8e10e45f21f487371562138bf",
-      "page_text_sha256": "fe6b063e2002e9316d9bef9f3a97f74b3701ecc8b8d2a1777c321ebe12d477c8",
+      "page_text_sha256": "b6a67f3768dcac262b9fb6c2e1f0c34999ed05ce7baf5e2ed009cc6db9dbe62b",
       "reviewer": "visual-audit",
       "verified_at": "2026-11-17T22:00:00Z",
       "evidence": {

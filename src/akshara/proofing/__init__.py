@@ -18,9 +18,11 @@ from akshara.proofing.corrections import (
     save_book_corrections,
 )
 from akshara.proofing.proofing_site import build_static_proofing_site
+from akshara.proofing.review_sheets import build_review_sheets
 
 __all__ = [
     "apply_book_corrections",
+    "build_review_sheets",
     "build_static_proofing_site",
     "intake_community_proposal",
     "is_human_verified_record",
