@@ -22,7 +22,7 @@ from akshara.extraction.normalize import (
     upgrade_colonial_table_blocks,
 )
 from akshara.extraction.pipeline import run_extraction_pipeline
-from akshara.proofing import build_static_proofing_site
+from akshara.proofing import export_proofing_shards
 from akshara.providers.base import BatchItemRequest, MockProvider, ProviderRequest
 from akshara.providers.gemini import GeminiProvider, normalize_media_resolution
 from akshara.validation.tables import merge_horizontal_spread_groups, validate_tables
@@ -628,12 +628,11 @@ def test_toc_multisection_leaf_tidy_datapackage_zero_storage_proofing_and_pro_ad
     assert dp["profile"] == "tabular-data-package"
     assert len(dp["resources"]) >= 2
 
-    # Verify Zero-Storage Internet Archive Proofing Studio + Lazy Shards
-    proof = build_static_proofing_site("multi-sec", "exp-1", paths=repo)
-    assert proof["scans_bundled"] == 0
-    assert proof["scan_streaming_mode"] == "internet_archive"
-    p2_shard = json.loads((Path(proof["proofing_index"]).parent / "pages" / "p0002.json").read_text(encoding="utf-8"))
-    assert any(n["kind"] == "table" for n in p2_shard["assembled"])
+    # Verify Zero-Storage Internet Archive Proofing Shards
+    proof = export_proofing_shards("multi-sec", "exp-1", out_dir=tmp_path / "shards", paths=repo)
+    p2_shard = json.loads((Path(proof["out_dir"]) / "pages" / "p0002.json").read_text(encoding="utf-8"))
+    assert "table_row" in p2_shard["dp_text"]
+    assert any(b["type"] == "table_row" for b in p2_shard["blocks"])
 
 
 def test_live_canary_discoveries_yx_bbox_and_dashscope_env(monkeypatch):

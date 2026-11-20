@@ -121,7 +121,7 @@ Every compiled book receives an objective, reproducible **0–100 Edition Qualit
    - Inspect canary diagnostics; if clean, submit overnight `--kind canonical --batch` jobs (50% Gemini Batch API discount + Context Cache).
 3. **Wednesday–Thursday (Compile & Hotspot Triage — 90 mins)**:
    - Run `akshara compile <book_id> --run-id <run_id>` and `akshara rubric <book_id>`.
-   - Open the generated Static Proofing UI (`akshara proof-site`) and click **"Needs A Pair of Eyes"**.
+   - Open the `$0` Visual Contact Sheets (`akshara review-sheets`) or `akshara_proofing` queue (`#book/<book_id>`) to inspect flagged passages beside the scan.
    - Instead of reading 2,500 pages line-by-line, spend **10–15 minutes per book** resolving only the 5–20 flagged hotspots (`table_total_mismatch`, `table_suspect_ocr_digit`, `footnote_marker_mismatch`, `<unclear>`).
 4. **Friday (Publish & Community Intake — 30 mins)**:
    - Re-run `akshara compile` (all anchor-matched corrections replay in `<3` seconds for `$0` API spend) and `akshara validate-edition --all --strict-shelf`.

@@ -10,7 +10,7 @@ Replaces 24 fragmented legacy scripts with a single coherent subcommand tree:
 - `compile`        : Assemble `BookAST` once -> Web HTML, Hugo, EPUB 3, Markdown, Print HTML/PDF, Cover SVG, CSV Tables, & Rubric Score
 - `rubric`         : Print the 100-Point Quantitative Edition Quality Rubric & Tier Gate report
 - `diff-runs`      : Compare two extraction runs page-by-page (similarity & NFD diacritic retention)
-- `proof-site`     : Build the High-End Editorial static distributed proofreading bundle
+- `export-proofing-shards`: Export headless lossless per-page proofing shards for `akshara_proofing`
 - `intake`         : Ingest a community proofreading proposal JSON into `books/<book_id>/`
 - `record-rereads` : Record an earlier `verify-hotspots` run as per-page re-read evidence in the proof ledger
 - `record-scan-checks`: Record a committed scan-check file as per-page machine re-read evidence (D30)
@@ -49,7 +49,6 @@ from akshara.maintenance import (
 from akshara.size_budget import FILE_LINE_BUDGET, format_report, measure_source
 from akshara.proofing import (
     build_review_sheets,
-    build_static_proofing_site,
     export_proofing_shards,
     intake_community_proposal,
     intake_proofing_export,
@@ -193,20 +192,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_diff.add_argument("book_id")
     p_diff.add_argument("--old-run", required=True)
     p_diff.add_argument("--new-run", required=True)
-
-    # proof-site
-    p_proof = sub.add_parser("proof-site", help="Build static distributed proofreading studio")
-    p_proof.add_argument("book_id")
-    p_proof.add_argument("--run-id", default=None, help="Run ID (defaults to active_run_id in book.toml)")
-    p_proof.add_argument("--source-pdf", default=None)
-    p_proof.add_argument("--pr-relay-url", default="")
-    p_proof.add_argument("--no-scans", action="store_true", help="Do not bundle local WebP scans")
-    p_proof.add_argument(
-        "--bundle-scans", action="store_true", help="Force bundling local WebP scans even when archive_id is set"
-    )
-    p_proof.add_argument(
-        "--promote-experiment", action="store_true", help="Allow writing experiment proofing bundle into library/"
-    )
 
     # review-sheets
     p_rs = sub.add_parser(
@@ -563,20 +548,6 @@ def main(argv: list[str] | None = None) -> int:
         old_env = json.loads((old_dir / "ir" / "blocks.json").read_text(encoding="utf-8"))
         new_env = json.loads((new_dir / "ir" / "blocks.json").read_text(encoding="utf-8"))
         print(json.dumps(diff_runs(old_env, new_env), indent=2))
-        return 0
-
-    if args.command == "proof-site":
-        scan_opt = True if args.bundle_scans else (False if args.no_scans else None)
-        info = build_static_proofing_site(
-            args.book_id,
-            args.run_id,
-            source_pdf_path=args.source_pdf,
-            pr_relay_url=args.pr_relay_url,
-            export_webp_scans=scan_opt,
-            promote_experiment=args.promote_experiment,
-            paths=repo,
-        )
-        print(json.dumps(info, indent=2))
         return 0
 
     if args.command == "review-sheets":

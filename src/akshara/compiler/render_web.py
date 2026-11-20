@@ -10,6 +10,7 @@ Adheres strictly to:
 from __future__ import annotations
 
 import html
+import os
 import re
 import shutil
 from pathlib import Path
@@ -24,6 +25,8 @@ from akshara.compiler.render_print_and_data import (
 from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.tags import parse_tagged_text, render_tagged_to_html, split_tagged_lines
+
+DEFAULT_PROOFING_APP_URL = "https://akshara-proofing.r-bhuvanesh2007.workers.dev"
 
 NOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
 BARE_NOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
@@ -50,11 +53,30 @@ def _scan_urls_for_page(page_number: int, *, archive_id: str | None, scans_rel_p
     return local_url, ""
 
 
+def _format_proofing_href(
+    proof_base_url: str,
+    *,
+    book_id: str,
+    page_number: int | None = None,
+    from_chapters_subdir: bool = False,
+) -> str:
+    eff = (proof_base_url or "").strip() or os.environ.get("AKSHARA_PROOFING_URL", DEFAULT_PROOFING_APP_URL).strip()
+    if eff.startswith(("http://", "https://")):
+        base = eff.rstrip("/")
+        if page_number is not None:
+            return f"{base}/#desk/{book_id}/{page_number}"
+        return f"{base}/#book/{book_id}"
+    prefix = f"../{eff}" if from_chapters_subdir else eff
+    if page_number is not None:
+        return f"{prefix}#page-{page_number}"
+    return prefix
+
+
 def render_web_edition(
     ast_doc: dict[str, Any],
     out_dir: str | Path,
     *,
-    proof_base_url: str = "../proofing/index.html",
+    proof_base_url: str = DEFAULT_PROOFING_APP_URL,
     scans_rel_prefix: str = "../proofing/scans",
     has_pdf: bool | None = None,
     has_datasets: bool | None = None,
@@ -476,7 +498,7 @@ def _render_book_landing_html(
     <nav class="masthead-actions">
       <span class="edition-pill" title="{html.escape(str(qs.get("provenance_statement") or ""))}">{html.escape(tier_badge)}</span>
       <button type="button" class="ghost-action js-open-book-search" aria-label="Search inside this book">Search [Ctrl+K]</button>
-      <a class="ghost-action" href="{html.escape(proof_base_url)}">Inspect Scans &amp; Proofread</a>
+      <a class="ghost-action" href="{html.escape(_format_proofing_href(proof_base_url, book_id=str(ast_doc["book_id"])))}">Inspect Scans &amp; Proofread</a>
     </nav>
   </header>
 
@@ -802,7 +824,7 @@ def _render_section_html(
     <div class="masthead-brand"><a href="../index.html">← {html.escape(meta["title"])}</a></div>
     <nav class="masthead-actions">
       <button type="button" class="ghost-action js-open-book-search" aria-label="Search inside this book">Search [Ctrl+K]</button>
-      <a class="ghost-action" href="../{html.escape(proof_base_url)}#page-{sec["start_page"]}">Proofread This Chapter</a>
+      <a class="ghost-action" href="{html.escape(_format_proofing_href(proof_base_url, book_id=str(ast_doc["book_id"]), page_number=int(sec["start_page"]), from_chapters_subdir=True))}">Proofread This Chapter</a>
     </nav>
   </header>
 
@@ -830,7 +852,7 @@ def _render_section_html(
       <header class="ScanDrawer-bar">
         <span id="scan-drawer-title" class="ScanDrawer-label">Source Facsimile</span>
         <div class="ScanDrawer-controls">
-          <a id="scan-proof-link" class="ghost-action" href="../{html.escape(proof_base_url)}">Report / Edit Page</a>
+          <a id="scan-proof-link" class="ghost-action" data-book-id="{html.escape(str(ast_doc["book_id"]))}" href="{html.escape(_format_proofing_href(proof_base_url, book_id=str(ast_doc["book_id"]), from_chapters_subdir=True))}">Report / Edit Page</a>
           <button type="button" id="scan-drawer-close" class="ghost-action" autofocus>Close [Esc]</button>
         </div>
       </header>
@@ -1512,7 +1534,12 @@ READER_JS = """// Native Top-Layer <dialog> Facsimile Drawer + Diacritic-Normali
       img.src = scanSrc;
       if (proofLink) {
         const base = proofLink.getAttribute('href').split('#')[0];
-        proofLink.setAttribute('href', `${base}#page-${page}`);
+        const bookId = proofLink.dataset.bookId;
+        if (bookId && (base.startsWith('http://') || base.startsWith('https://'))) {
+          proofLink.setAttribute('href', `${base.replace(/\\/$/, '')}/#desk/${bookId}/${page}`);
+        } else {
+          proofLink.setAttribute('href', `${base}#page-${page}`);
+        }
       }
       drawer.showModal();
     });
