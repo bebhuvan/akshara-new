@@ -49,14 +49,16 @@ _STYLE_RANK: dict[str, int] = {
 _TAG_RANK: dict[str, int] = {STYLE_TO_TAG[k]: v for k, v in _STYLE_RANK.items()}
 
 _TAG_TOKEN_RE = re.compile(r"<(/?)(i|em|b|strong|sc|sup|sub|unclear)\s*>", re.IGNORECASE)
+_OPEN_ATTR_SUP_SUB_RE = re.compile(r"<(sup|sub)(?:\s[^>]*)>", re.IGNORECASE)
 _TAG_WITH_ATTRS_RE = re.compile(r"<(/?)(i|em|b|strong|sc|sup|sub|unclear)(?:\s[^>]*)?>", re.IGNORECASE)
 _HIDDEN_SUP_SUB_RE = re.compile(r"<(?:sup|sub)\b[^>]*display\s*:\s*none[^>]*>", re.IGNORECASE)
 _S_SUP_SUB_RE = re.compile(r"<(/?)s-(sup|sub)\s*>", re.IGNORECASE)
 _FONT_TAG_RE = re.compile(r"</?font(?:\s[^>]*)?>", re.IGNORECASE)
 _DEL_COMBINING_RE = re.compile(r"<del\b[^>]*>\s*[\u0300-\u036f]+\s*</del>", re.IGNORECASE)
 _DEL_TAG_RE = re.compile(r"</?del(?:\s[^>]*)?>", re.IGNORECASE)
-_OVERLINE_LETTER_RE = re.compile(r"<overline\b[^>]*>\s*([A-Za-z])\s*</overline>", re.IGNORECASE)
+_OVERLINE_SPAN_RE = re.compile(r"<overline\b[^>]*>([^<]+?)</overline>", re.IGNORECASE)
 _UNDERLINE_LETTER_RE = re.compile(r"<u\b[^>]*>\s*([A-Za-z])\s*</u>", re.IGNORECASE)
+_UNDERLINE_MULTI_RE = re.compile(r"<u\b[^>]*>([\s\S]*?)</u>", re.IGNORECASE)
 _HTML_BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 _SMALL_CAPS_SPAN_RE = re.compile(r"<span\b[^>]*(?:small[-_ ]?caps|\bsc\b)[^>]*>([\s\S]*?)</span>", re.IGNORECASE)
 _BARE_SPAN_TAG_RE = re.compile(r"</?span(?:\s[^>]*)?>", re.IGNORECASE)
@@ -75,11 +77,16 @@ _SPELLED_FRAC_TAG_RE = re.compile(
     re.IGNORECASE,
 )
 _ADJ_TFRAC_PAIR_RE = re.compile(
-    r"<(?:tfrac|mfrac)\b[^>]*>\s*(\d+)\s*</(?:tfrac|mfrac)>\s*(?:<(?:tfrac|mfrac|sub)\b[^>]*>\s*(\d+)\s*</(?:tfrac|mfrac|sub)>|(\d+))",
+    r"(?<!frac>)(?<!mfrac>)(?<!tfrac>)<(?:tfrac|mfrac)\b[^>]*>\s*(\d+)\s*</(?:tfrac|mfrac)>\s*"
+    r"<(?:tfrac|mfrac|sub)\b[^>]*>\s*(\d+)\s*</(?:tfrac|mfrac|sub)>(?!\s*<(?:tfrac|mfrac|sub)\b)",
+    re.IGNORECASE,
+)
+_AMBIGUOUS_FRAC_CHAIN_RE = re.compile(
+    r"(?:<(?:tfrac|mfrac)\b[^>]*>\s*\d+\s*</(?:tfrac|mfrac)>\s*){2,}",
     re.IGNORECASE,
 )
 _FRAC_WRAPPER_TIGHT_RE = re.compile(
-    r"(?<=\d)<(?:frac|fraction|tfrac|mfrac|math|formula|fr)\b[^>]*>(?=\s*(?:\d|<sup\b))",
+    r"(?<=\d)<(?:frac|fraction|tfrac|mfrac|math|formula|fr)\b[^>]*>(?=\s*(?:\d|<sup\b|<unclear>))",
     re.IGNORECASE,
 )
 _FRAC_WRAPPER_TAG_RE = re.compile(
@@ -99,7 +106,7 @@ _FUSED_ABBREV_CALLOUT_SUP_RE = re.compile(
     re.IGNORECASE,
 )
 _MARKUP_ANGLE_ENT_RE = re.compile(r"&(?:lt|gt|#0*60|#0*62|#x0*3c|#x0*3e);", re.IGNORECASE)
-_LITERAL_TAG_LOOKALIKE_RE = re.compile(r"<(/?(?:i|em|b|strong|sc|sup|sub|unclear)\b)", re.IGNORECASE)
+_LITERAL_TAG_LOOKALIKE_RE = re.compile(r"<(?=[a-zA-Z/!?])")
 
 
 @dataclass(frozen=True)
@@ -189,7 +196,28 @@ def _unescape_markup_angles(seg: str) -> str:
 def _escape_literal_tag_lookalikes(seg: str) -> str:
     if "<" not in seg:
         return seg
-    return _LITERAL_TAG_LOOKALIKE_RE.sub(r"&lt;\1", seg)
+    return _LITERAL_TAG_LOOKALIKE_RE.sub("&lt;", seg)
+
+
+def _sub_adj_tfrac_pair(match: re.Match[str]) -> str:
+    num_s, den_s = match.group(1), match.group(2)
+    if int(num_s) <= 0 or int(num_s) >= int(den_s):
+        return match.group(0)
+    return f"<sup>{num_s}</sup>\u2044<sub>{den_s}</sub>"
+
+
+def _sanitize_attributed_sup_sub(text: str) -> str:
+    """Keep `<sup ...>` / `<sub ...>` only when closed nearby; drop unclosed CSS-attributed tags so they never run to block end."""
+
+    def _repl(match: re.Match[str]) -> str:
+        tag = match.group(1).lower()
+        ahead = text[match.end() : match.end() + 40]
+        close_m = re.search(rf"</{tag}(?:\s[^>]*)?>", ahead, re.IGNORECASE)
+        if close_m and not re.search(r"<(?:sup|sub)\b", ahead[: close_m.start()], re.IGNORECASE):
+            return f"<{tag}>"
+        return ""
+
+    return _OPEN_ATTR_SUP_SUB_RE.sub(_repl, text)
 
 
 def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
@@ -204,24 +232,32 @@ def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
         source = _S_SUP_SUB_RE.sub(r"<\1\2>", source)
         source = _DEL_COMBINING_RE.sub("", source)
         source = _DEL_TAG_RE.sub("", source)
-        source = _OVERLINE_LETTER_RE.sub(lambda m: unicodedata.normalize("NFC", f"{m.group(1)}\u0304"), source)
+        source = _OVERLINE_SPAN_RE.sub(
+            lambda m: unicodedata.normalize(
+                "NFC", "".join(f"{ch}\u0304" if ch.isalpha() else ch for ch in m.group(1).strip())
+            ),
+            source,
+        )
         source = _UNDERLINE_LETTER_RE.sub(lambda m: unicodedata.normalize("NFC", f"{m.group(1)}\u0331"), source)
+        source = _UNDERLINE_MULTI_RE.sub(r"<i>\1</i>", source)
         source = _MATH_MFRAC_MN_RE.sub("<sup>\\1</sup>\u2044<sub>\\2</sub>", source)
         source = _FORMULA_FRAC_RE.sub(_sub_formula_frac, source)
         source = _SPELLED_FRAC_TAG_RE.sub(r"<sup>\1</sup>\2<sub>\3</sub>", source)
-        source = _ADJ_TFRAC_PAIR_RE.sub(
-            lambda m: f"<sup>{m.group(1)}</sup>\u2044<sub>{m.group(2) or m.group(3)}</sub>",
+        source = _ADJ_TFRAC_PAIR_RE.sub(_sub_adj_tfrac_pair, source)
+        source = _AMBIGUOUS_FRAC_CHAIN_RE.sub(
+            lambda m: "<unclear>" + " ".join(re.findall(r"\d+", m.group(0))) + "</unclear>",
             source,
         )
         source = _FRAC_WRAPPER_TIGHT_RE.sub(" ", source)
         source = _FRAC_WRAPPER_TAG_RE.sub("", source)
+        source = _sanitize_attributed_sup_sub(source)
         source = _TAG_WITH_ATTRS_RE.sub(r"<\1\2>", source)
         source = _STACKED_SUP_SUB_FRAC_RE.sub("<sup>\\1</sup>\u2044<sub>\\2</sub>", source)
         source = _MIXED_FRAC_TIGHT_RE.sub(r"\1 <sup>\2</sup>", source)
         source = _FUSED_ABBREV_CALLOUT_SUP_RE.sub(r"<sup>\1</sup><sup>\2</sup>", source)
     plain_parts: list[str] = []
     open_stack: list[tuple[str, int]] = []
-    spans: list[StyleSpan] = []
+    raw_spans: list[tuple[str, int, int]] = []
 
     cursor = 0
     plain_len = 0
@@ -241,15 +277,7 @@ def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
                 if open_stack[idx][0] == style:
                     _, start_pos = open_stack.pop(idx)
                     if plain_len > start_pos:
-                        full_plain = "".join(plain_parts)
-                        spans.append(
-                            StyleSpan(
-                                style=style,
-                                start=start_pos,
-                                end=plain_len,
-                                text=full_plain[start_pos:plain_len],
-                            )
-                        )
+                        raw_spans.append((style, start_pos, plain_len))
                     break
         cursor = match.end()
 
@@ -258,12 +286,22 @@ def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
         plain_parts.append(tail)
         plain_len += len(tail)
 
-    plain_text = unicodedata.normalize("NFC", "".join(plain_parts))
-    # Close any unclosed tags at end of block rather than crashing
     while open_stack:
         style, start_pos = open_stack.pop()
         if plain_len > start_pos:
-            spans.append(StyleSpan(style=style, start=start_pos, end=plain_len, text=plain_text[start_pos:plain_len]))
+            raw_spans.append((style, start_pos, plain_len))
+
+    raw_plain = "".join(plain_parts)
+    plain_text = unicodedata.normalize("NFC", raw_plain)
+    if plain_text == raw_plain:
+        spans = [StyleSpan(style=st, start=s, end=e, text=plain_text[s:e]) for st, s, e in raw_spans]
+    else:
+        pos_map = [len(unicodedata.normalize("NFC", raw_plain[:k])) for k in range(len(raw_plain) + 1)]
+        spans = [
+            StyleSpan(style=st, start=pos_map[s], end=pos_map[e], text=plain_text[pos_map[s] : pos_map[e]])
+            for st, s, e in raw_spans
+            if pos_map[e] > pos_map[s]
+        ]
 
     # Deduplicate identical (style, start, end) intervals, sort outer-first, and coalesce adjacent same-style spans
     unique_spans = {(s.style, s.start, s.end): s for s in spans}
@@ -444,7 +482,7 @@ def render_tagged_to_markdown(tagged_text: str) -> str:
     """Render canonical tagged text to scholarly Markdown (falling back to `<em>`/`<strong>` on CommonMark flanking edge cases)."""
     _, plain, spans = parse_tagged_text(tagged_text)
     if not spans:
-        return plain
+        return _escape_literal_tag_lookalikes(plain)
 
     trimmed: list[tuple[int, int, str]] = []
     for span in spans:
@@ -512,12 +550,42 @@ def render_tagged_to_markdown(tagged_text: str) -> str:
                 elif style == "unclear":
                     out.append("[?")
         if pos < len(plain):
-            out.append(plain[pos])
+            ch = plain[pos]
+            if ch == "<" and pos + 1 < len(plain) and (plain[pos + 1].isalpha() or plain[pos + 1] in "/!?"):
+                out.append("&lt;")
+            else:
+                out.append(ch)
     return "".join(out)
 
 
 _ORDINAL_SUP_SUFFIXES = frozenset(
-    {"st", "nd", "rd", "th", "d", "o", "er", "re", "e", "me", "eme", "ème", "to", "vo", "mo"}
+    {
+        "st",
+        "nd",
+        "rd",
+        "th",
+        "d",
+        "o",
+        "er",
+        "ers",
+        "re",
+        "res",
+        "ère",
+        "ères",
+        "ere",
+        "eres",
+        "e",
+        "es",
+        "me",
+        "mes",
+        "eme",
+        "emes",
+        "ème",
+        "èmes",
+        "to",
+        "vo",
+        "mo",
+    }
 )
 _ABBREV_SUP_PAIRS: dict[str, frozenset[str]] = {
     "f": frozenset({"o", "os"}),
@@ -582,7 +650,7 @@ def extract_inline_markers(tagged_text: str) -> list[str]:
     return markers
 
 
-def strip_footnote_callouts_plain(tagged_text: str) -> str:
+def strip_footnote_callouts_plain(tagged_text: str, *, keep_marked_letters: bool = False) -> str:
     """Return plain_text with inline `<sup>` footnote callouts stripped cleanly so numbers
     like `4,520<sup>1</sup>` become `4,520` instead of fusing into `4,5201`, while preserving
     vulgar fraction numerators (`<sup>1</sup>/<sub>16</sub>`), ordinals (`2<sup>nd</sup>`), and shelfmarks (`DD<sup>i</sup>`).
@@ -597,6 +665,12 @@ def strip_footnote_callouts_plain(tagged_text: str) -> str:
             continue
         cleaned = span.text.strip().strip("()[]")
         if not cleaned or _is_non_callout_superscript(plain_text, span.start, span.end, cleaned):
+            continue
+        if (
+            keep_marked_letters
+            and len(cleaned) >= 2
+            and any(ord(ch) > 127 and unicodedata.category(ch)[0] in {"L", "M"} for ch in cleaned)
+        ):
             continue
         drop_ranges.append((span.start, span.end))
 

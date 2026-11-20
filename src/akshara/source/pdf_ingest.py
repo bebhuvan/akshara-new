@@ -593,13 +593,23 @@ def compose_orientations(first: str | None, second: str | None) -> str:
     return _DEG_TO_ORIENT[(d1 + d2) % 360]
 
 
+_TRANSPOSE_BY_ORIENT: dict[str, Image.Transpose] = {
+    "rotated_cw_90": Image.Transpose.ROTATE_90,
+    "rotated_ccw_90": Image.Transpose.ROTATE_270,
+    "upside_down": Image.Transpose.ROTATE_180,
+}
+
+
 def resolve_page_prerotation(
     p_rec: dict[str, Any] | None,
     *,
     run_dir: Path | None = None,
     source_pdf_path: Path | None = None,
+    page_blocks: list[dict[str, Any]] | None = None,
 ) -> str | None:
     """Return the pre-extraction rotation applied to a sideways `.oriented.png` render, even post-`gc`."""
+    from akshara.source.sideways_table import infer_page_crop_plan
+
     if not isinstance(p_rec, dict):
         return None
     recorded = p_rec.get("pre_rotation_applied")
@@ -624,26 +634,36 @@ def resolve_page_prerotation(
     if pnum not in rot_pages:
         return None
 
-    import pymupdf as fitz
-    from akshara.source.sideways_table import detect_sideways_orientation
+    blks = page_blocks
+    if blks is None:
+        ir_p = Path(run_dir) / "ir" / "blocks.json"
+        if ir_p.is_file():
+            try:
+                env = json.loads(ir_p.read_text(encoding="utf-8"))
+                blks = [b for b in (env.get("blocks") or []) if int(b.get("page_number") or 0) == pnum]
+            except Exception:
+                blks = []
 
-    with fitz.open(src_pdf) as doc:
-        if pnum > doc.page_count:
-            return None
-        page = doc[pnum - 1]
-        zoom = min(150.0 / 72.0, 2200.0 / max(1.0, float(page.rect.width), float(page.rect.height)))
-        pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
-        im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-    orientation = detect_sideways_orientation(im)
+    pre_180 = False
     raw_p = Path(run_dir) / "evidence" / "raw_pages" / f"page_{pnum:04d}.json"
     if raw_p.is_file():
         try:
             raw_obj = json.loads(raw_p.read_text(encoding="utf-8"))
-            if isinstance(raw_obj.get("wire"), dict) and raw_obj["wire"].get("prerotated_180_applied"):
-                orientation = "rotated_ccw_90" if orientation == "rotated_cw_90" else "rotated_cw_90"
+            pre_180 = bool(isinstance(raw_obj.get("wire"), dict) and raw_obj["wire"].get("prerotated_180_applied"))
         except Exception:
-            pass
-    return orientation
+            pre_180 = False
+
+    import pymupdf as fitz
+
+    with fitz.open(src_pdf) as doc:
+        if pnum > doc.page_count:
+            return None
+        coord_frame, _, mirror_x = infer_page_crop_plan(
+            doc[pnum - 1], p_rec, blks, in_rotated_pages=True, prerotated_180=pre_180
+        )
+    if mirror_x and coord_frame == "upright":
+        return "upright_fx"
+    return coord_frame if coord_frame in {"rotated_cw_90", "rotated_ccw_90", "upside_down"} else None
 
 
 def crop_normalized_bbox(
@@ -680,6 +700,10 @@ def crop_normalized_bbox(
         with fitz.open(src_path) as doc:
             page = doc[page_number - 1]
             rect = page.rect
+            if prerotated_orientation == "upright_fx":
+                x0, x1 = max(0, 1000 - x1), min(1000, 1000 - x0)
+                prerotated_orientation = None
+                transpose_orientation = None
             has_prerot = prerotated_orientation in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}
             landscape_bbox_on_portrait = (
                 not has_prerot
@@ -697,17 +721,14 @@ def crop_normalized_bbox(
                     zoom = 6500.0 / max_pts
                 pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
                 full_img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-                transpose_op = {
-                    "rotated_cw_90": Image.Transpose.ROTATE_90,
-                    "rotated_ccw_90": Image.Transpose.ROTATE_270,
-                    "upside_down": Image.Transpose.ROTATE_180,
-                }[str(eff_pre)]
-                upright_img = full_img.transpose(transpose_op)
+                upright_img = full_img.transpose(_TRANSPOSE_BY_ORIENT[str(eff_pre)])
                 uw, uh = upright_img.size
                 img = upright_img.crop(
                     (int(uw * x0 / 1000.0), int(uh * y0 / 1000.0), int(uw * x1 / 1000.0), int(uh * y1 / 1000.0))
                 )
-                if not has_prerot or transpose_orientation == prerotated_orientation:
+                if has_prerot and (y1 - y0) > (x1 - x0) * 1.4:
+                    transpose_orientation = compose_orientations(str(prerotated_orientation), "upside_down")
+                else:
                     transpose_orientation = None
             else:
                 clip = fitz.Rect(

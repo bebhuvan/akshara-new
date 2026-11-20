@@ -1,8 +1,6 @@
 {
   "version": "correction-v2",
   "book_id": "essays-speeches-addresses-writings-naoroji-1887",
-  "run_id": "g38-batch-v1",
-  "reviewer": "visual-audit",
   "corrections": [
     {
       "correction_id": "c001",
@@ -3351,6 +3349,72 @@
           "rowspan": 1
         }
       ]
+    },
+    {
+      "correction_id": "d42-naoroji-p0252-p0252-b0006-frac",
+      "page_number": 252,
+      "block_id_hint": "p0252-b0006",
+      "anchor_text": "1852-53 | \" 1<tfrac>1</tfrac><tfrac>7</tfrac><tfrac>8</tfrac> \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1852-53",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "\" 1 <sup>3</sup>⁄<sub>16</sub> \"",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "chief-archivist",
+      "note": "Scan-verified 1200-DPI crop & parallel 1901 Naoroji witness: 1852-53 = 1 3/16 Rs. per maund.",
+      "created_at": "2026-11-20T09:35:00+00:00"
+    },
+    {
+      "correction_id": "d42-naoroji-p0252-p0252-b0007-frac",
+      "page_number": 252,
+      "block_id_hint": "p0252-b0007",
+      "anchor_text": "1853-54 | \" 1<tfrac>1</tfrac><tfrac>5</tfrac><tfrac>8</tfrac> \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1853-54",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "\" 1 <sup>3</sup>⁄<sub>16</sub> \"",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "chief-archivist",
+      "note": "Scan-verified 1200-DPI crop & parallel 1901 Naoroji witness: 1853-54 = 1 3/16 Rs. per maund.",
+      "created_at": "2026-11-20T09:35:00+00:00"
+    },
+    {
+      "correction_id": "d42-naoroji-p0252-p0252-b0009-frac",
+      "page_number": 252,
+      "block_id_hint": "p0252-b0009",
+      "anchor_text": "1855-56 | \" 1<tfrac>1</tfrac><tfrac>1</tfrac><tfrac>8</tfrac> \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1855-56",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "\" 1 <sup>1</sup>⁄<sub>16</sub> \"",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "chief-archivist",
+      "note": "Scan-verified 1200-DPI crop & parallel 1901 Naoroji witness: 1855-56 = 1 1/16 Rs. per maund.",
+      "created_at": "2026-11-20T09:35:00+00:00"
     }
   ]
 }

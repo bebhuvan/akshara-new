@@ -31,7 +31,7 @@ from akshara.proofing.corrections import (
     load_proof_ledger,
     prepare_post_correction_blocks,
 )
-from akshara.source.pdf_ingest import compose_orientations, resolve_page_prerotation
+from akshara.source.sideways_table import infer_page_crop_plan
 from akshara.validation import run_all_validators
 from akshara.validation.tables import group_table_blocks
 
@@ -142,6 +142,7 @@ def _batch_crop_pdf_regions(
     pdf_path: Path,
     jobs: list[dict[str, Any]],
     page_records_by_num: dict[int, dict[str, Any]],
+    blocks_by_page: dict[int, list[dict[str, Any]]],
     *,
     run_dir: Path,
     dpi: int,
@@ -152,6 +153,15 @@ def _batch_crop_pdf_regions(
     by_page: dict[int, list[dict[str, Any]]] = {}
     for j in jobs:
         by_page.setdefault(int(j["page_number"]), []).append(j)
+
+    rot_pages: set[int] = set()
+    summary_p = run_dir / "run_summary.json"
+    if summary_p.is_file():
+        try:
+            summary = json.loads(summary_p.read_text(encoding="utf-8"))
+            rot_pages = {int(p) for p in (summary.get("rotated_sideways_pages") or [])}
+        except Exception:
+            rot_pages = set()
 
     rendered: dict[str, str] = {}
     transpose_map = {
@@ -167,13 +177,29 @@ def _batch_crop_pdf_regions(
             page = doc[pnum - 1]
             rect = page.rect
             p_rec = page_records_by_num.get(pnum) or {"page_number": pnum}
-            prerot = resolve_page_prerotation(p_rec, run_dir=run_dir, source_pdf_path=pdf_path)
-            p_orient = str(p_rec.get("page_orientation") or "upright")
-            eff_orient = compose_orientations(prerot, p_orient if p_orient != prerot else "upright")
+            p_blocks = blocks_by_page.get(pnum) or []
+            raw_p = run_dir / "evidence" / "raw_pages" / f"page_{pnum:04d}.json"
+            pre_180 = False
+            if raw_p.is_file():
+                try:
+                    raw_obj = json.loads(raw_p.read_text(encoding="utf-8"))
+                    pre_180 = bool(
+                        isinstance(raw_obj.get("wire"), dict) and raw_obj["wire"].get("prerotated_180_applied")
+                    )
+                except Exception:
+                    pre_180 = False
+
+            coord_frame, post_crop_rot, mirror_x = infer_page_crop_plan(
+                page, p_rec, p_blocks, in_rotated_pages=(pnum in rot_pages), prerotated_180=pre_180
+            )
 
             upright_cache: Image.Image | None = None
             for job in p_jobs:
                 bx0, by0, bx1, by1 = [int(v) for v in job["bbox"]]
+                if mirror_x:
+                    bx0, bx1 = 1000 - bx1, 1000 - bx0
+                    if job.get("block_type") == "table_row":
+                        bx0, bx1 = min(bx0, 160), max(bx1, 950)
                 pad = int(job["pad_norm"])
                 max_dim = int(job["max_dim"])
                 x0 = max(0, bx0 - pad)
@@ -184,16 +210,17 @@ def _batch_crop_pdf_regions(
                     x0, y0, x1, y1 = 0, 0, 1000, 1000
 
                 landscape_on_portrait = (
-                    prerot is None
-                    and eff_orient in {"rotated_cw_90", "rotated_ccw_90"}
+                    coord_frame == "upright"
+                    and not mirror_x
+                    and post_crop_rot in {"rotated_cw_90", "rotated_ccw_90"}
                     and rect.width < rect.height
                     and (x1 - x0) > (y1 - y0) * 2.0
                 )
-                need_full_upright = prerot in transpose_map or landscape_on_portrait
+                need_full_upright = coord_frame in transpose_map or landscape_on_portrait
 
                 if need_full_upright:
                     if upright_cache is None:
-                        rot_key = prerot if prerot in transpose_map else eff_orient
+                        rot_key = coord_frame if coord_frame in transpose_map else post_crop_rot
                         zoom = min(dpi / 72.0, 6500.0 / max(1.0, float(rect.width), float(rect.height)))
                         pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
                         raw_im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
@@ -202,9 +229,8 @@ def _batch_crop_pdf_regions(
                     crop_im = upright_cache.crop(
                         (int(uw * x0 / 1000.0), int(uh * y0 / 1000.0), int(uw * x1 / 1000.0), int(uh * y1 / 1000.0))
                     )
-                    rem_orient = p_orient if (prerot and p_orient not in {"upright", "", prerot}) else None
-                    if rem_orient in transpose_map:
-                        crop_im = crop_im.transpose(transpose_map[rem_orient])
+                    if not landscape_on_portrait and post_crop_rot in transpose_map:
+                        crop_im = crop_im.transpose(transpose_map[post_crop_rot])
                 else:
                     clip = fitz.Rect(
                         rect.x0 + rect.width * (x0 / 1000.0),
@@ -218,8 +244,8 @@ def _batch_crop_pdf_regions(
                         zoom = max_dim / max_pts
                     pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=clip, alpha=False)
                     crop_im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-                    if eff_orient in transpose_map:
-                        crop_im = crop_im.transpose(transpose_map[eff_orient])
+                    if post_crop_rot in transpose_map:
+                        crop_im = crop_im.transpose(transpose_map[post_crop_rot])
 
                 if max_dim > 0 and max(crop_im.size) > max_dim:
                     scale = max_dim / float(max(crop_im.size))
@@ -235,23 +261,38 @@ def _batch_crop_pdf_regions(
     return rendered
 
 
+_UNCLEAR_SPAN_HTML_RE = re.compile(r'<span\s+class=["\']unclear["\'][^>]*>([\s\S]*?)</span>')
+_HTML_TAG_SPLIT_RE = re.compile(r"(<[^>]+>)")
+
+
 def _highlight_snippet_html(tagged_text: str, focus_tokens: list[str]) -> str:
     rendered = render_tagged_to_html(tagged_text)
-    rendered = rendered.replace('<span class="unclear">', '<mark class="hl-unclear">').replace(
-        "<span class='unclear'>", '<mark class="hl-unclear">'
-    )
-    for tok in focus_tokens:
-        clean = tok.strip()
-        if not clean or len(clean) > 48:
+    rendered = _UNCLEAR_SPAN_HTML_RE.sub(r'<mark class="hl-unclear">\1</mark>', rendered)
+    valid_tokens = [t.strip() for t in focus_tokens if t and 0 < len(t.strip()) <= 48]
+    if not valid_tokens:
+        return rendered
+    parts = _HTML_TAG_SPLIT_RE.split(rendered)
+    for idx in range(0, len(parts), 2):
+        if not parts[idx]:
             continue
-        esc = html.escape(clean, quote=False)
-        rendered = re.sub(
-            rf"(?<![\w>])({re.escape(esc)})(?![\w<])",
-            r'<mark class="hl-focus">\1</mark>',
-            rendered,
-            count=3,
-        )
-    return rendered
+        txt = html.unescape(parts[idx])
+        changed = False
+        for clean in valid_tokens:
+            left_b = r"(?<!\w)" if clean[0].isalnum() else ""
+            right_b = r"(?!\w)" if clean[-1].isalnum() else ""
+            nxt = re.sub(
+                rf"{left_b}({re.escape(clean)}){right_b}",
+                "\x00HL_S\x00\\1\x00HL_E\x00",
+                txt,
+                count=3,
+            )
+            if nxt != txt:
+                txt = nxt
+                changed = True
+        if changed:
+            esc_txt = html.escape(txt, quote=False)
+            parts[idx] = esc_txt.replace("\x00HL_S\x00", '<mark class="hl-focus">').replace("\x00HL_E\x00", "</mark>")
+    return "".join(parts)
 
 
 def build_review_sheets(
@@ -329,9 +370,11 @@ def build_review_sheets(
         int(it["page_number"]) for it in open_hotspots if str(it.get("category") or "").startswith("table_")
     }
     flagged_table_block_ids: set[str] = set()
+    flagged_table_group_pages: set[int] = set()
     for t_group in group_table_blocks(upgraded_blocks):
         grp_pages = {int(r["page_number"]) for r in t_group}
         if grp_pages & flagged_table_pages:
+            flagged_table_group_pages.update(grp_pages)
             for r in t_group:
                 flagged_table_block_ids.add(str(r["block_id"]))
 
@@ -340,7 +383,7 @@ def build_review_sheets(
     if wit_path.is_file():
         raw_wit_diffs = list((json.loads(wit_path.read_text(encoding="utf-8")).get("findings") or []))
     else:
-        raw_wit_diffs = _compute_pdf_witness_numeric_diffs(blocks_by_page, resolved_pdf, flagged_table_pages)
+        raw_wit_diffs = _compute_pdf_witness_numeric_diffs(blocks_by_page, resolved_pdf, flagged_table_group_pages)
 
     table_witness_diffs: list[dict[str, Any]] = []
     seen_wit_keys: set[tuple[int, str, str]] = set()
@@ -450,10 +493,21 @@ def build_review_sheets(
         p_blocks = blocks_by_page.get(pnum, [])
         bbox, pad_norm, max_dim = _resolve_crop_bbox(entry["category"], blk, p_blocks)
 
+        cells_meta: list[dict[str, Any]] | None = None
         if blk is not None:
             tagged_snippet = str(blk.get("tagged_text") or "")
             plain_snippet = str(blk.get("plain_text") or "")
             block_type = str(blk.get("type") or "body")
+            if block_type == "table_row" and isinstance(blk.get("cells"), list):
+                cells_meta = [
+                    {
+                        "text": str(c.get("tagged_text") if "tagged_text" in c else c.get("text") or ""),
+                        "colspan": int(c.get("colspan", 1)),
+                        "rowspan": int(c.get("rowspan", 1)),
+                    }
+                    for c in blk["cells"]
+                ]
+                tagged_snippet = " | ".join(c["text"] for c in cells_meta)
         elif entry["category"] in {"footnote_marker_mismatch", "unlabelled_footnote"}:
             fn_txts = [str(b.get("tagged_text") or "") for b in p_blocks if b.get("type") == "footnote"]
             tagged_snippet = "\n".join(fn_txts)
@@ -478,6 +532,7 @@ def build_review_sheets(
                     "item_id": item_id,
                     "page_number": pnum,
                     "bbox": bbox,
+                    "block_type": block_type,
                     "pad_norm": pad_norm,
                     "max_dim": max_dim,
                     "out_path": crops_dir / f"{item_id}.webp",
@@ -501,6 +556,7 @@ def build_review_sheets(
                 "printed_folio": folios.get(pnum, str(pnum)),
                 "block_id": bid,
                 "block_type": block_type,
+                "cells": cells_meta,
                 "bbox": bbox,
                 "crop_path": rel_crop,
                 "archive_leaf_url": ia_leaf_url,
@@ -514,7 +570,9 @@ def build_review_sheets(
 
     rendered_crops = 0
     if crop_jobs and resolved_pdf is not None and resolved_pdf.is_file():
-        done_map = _batch_crop_pdf_regions(resolved_pdf, crop_jobs, pages_by_num, run_dir=run_dir, dpi=dpi)
+        done_map = _batch_crop_pdf_regions(
+            resolved_pdf, crop_jobs, pages_by_num, blocks_by_page, run_dir=run_dir, dpi=dpi
+        )
         rendered_crops = len(done_map)
         valid_crops = set(done_map.values())
         for rec_item in items_out:
@@ -589,9 +647,15 @@ def _render_review_sheet_html(book: BookConfig, manifest: dict[str, Any]) -> str
         )
         hl_html = _highlight_snippet_html(it["tagged_text"], it["focus_tokens"])
         bid_attr = html.escape(str(it["block_id"] or ""))
+        btype_attr = html.escape(str(it["block_type"] or "body"))
+        cells_hidden = (
+            f'<input type="hidden" class="orig-cells" value="{html.escape(json.dumps(it["cells"]))}">'
+            if it.get("cells") is not None
+            else ""
+        )
         cards_html.append(
             f'<article class="sheet-card" id="{it["item_id"]}" data-stream="{stream}" '
-            f'data-page="{it["page_number"]}" data-block="{bid_attr}">'
+            f'data-page="{it["page_number"]}" data-block="{bid_attr}" data-btype="{btype_attr}">'
             f'<header class="card-head">'
             f'<span class="item-num">{num_str}</span>'
             f'<span class="pill pill-{stream}">{html.escape(stream_label)}</span>'
@@ -609,6 +673,7 @@ def _render_review_sheet_html(book: BookConfig, manifest: dict[str, Any]) -> str
             f'<textarea class="edit-box" rows="4">{html.escape(it["tagged_text"])}</textarea>'
             f'<input type="hidden" class="orig-plain" value="{html.escape(it["plain_text"][:240])}">'
             f'<input type="hidden" class="orig-tagged" value="{html.escape(it["tagged_text"])}">'
+            f"{cells_hidden}"
             f'<div class="triage-actions">'
             f'<button type="button" class="act-btn act-confirm" '
             f"{'disabled' if not bid_attr else ''}>Confirm Printer Ink (D30)</button>"
@@ -625,7 +690,7 @@ def _render_review_sheet_html(book: BookConfig, manifest: dict[str, Any]) -> str
         else ""
     )
 
-    meta_json = json.dumps({"book_id": manifest["book_id"], "run_id": manifest["run_id"]})
+    meta_json = json.dumps({"book_id": manifest["book_id"], "run_id": manifest["run_id"]}).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -762,32 +827,61 @@ dialog#zoom-modal img {{ max-width: 90vw; max-height: 82vh; display: block; back
   document.getElementById('zoom-close').addEventListener('click', () => modal.close());
   modal.addEventListener('click', e => {{ if (e.target === modal) modal.close(); }});
 
+  const syncBlockState = (bid, msg, editedVal) => {{
+    cards.forEach(c => {{
+      if (c.dataset.block === bid) {{
+        c.querySelector('.decision-badge').textContent = msg;
+        if (editedVal !== undefined) c.querySelector('.edit-box').value = editedVal;
+      }}
+    }});
+  }};
+
   cards.forEach(card => {{
     const bid = card.dataset.block;
+    const btype = card.dataset.btype;
     const pnum = Number(card.dataset.page);
-    const badge = card.querySelector('.decision-badge');
     const box = card.querySelector('.edit-box');
     const anchor = card.querySelector('.orig-plain').value;
+    const cellsInput = card.querySelector('.orig-cells');
+    const origCells = cellsInput ? JSON.parse(cellsInput.value) : null;
     card.querySelector('.act-confirm')?.addEventListener('click', () => {{
       if (!bid) return;
       corrections.delete(bid);
       scanChecks.set(bid, {{ page_number: pnum, block_id: bid, verdict: 'printed_as_read', note: 'Verified on 400-DPI review sheet crop.' }});
-      badge.textContent = '✓ Marked printed_as_read';
+      syncBlockState(bid, '✓ Marked printed_as_read');
       updateCounts();
     }});
     card.querySelector('.act-correct')?.addEventListener('click', () => {{
       if (!bid) return;
       scanChecks.delete(bid);
-      corrections.set(bid, {{
-        correction_id: `${{META.book_id}}-${{bid}}-review`,
-        page_number: pnum,
-        block_id_hint: bid,
-        anchor_text: anchor,
-        op: 'set_text',
-        replacement_tagged_text: box.value,
-        note: 'Corrected from 400-DPI review sheet crop.'
-      }});
-      badge.textContent = '✎ Queued set_text';
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\\.\\d+Z$/, 'Z');
+      if (btype === 'table_row') {{
+        const parts = box.value.split('|').map(s => s.trim());
+        const replCells = (origCells && origCells.length === parts.length)
+          ? origCells.map((oc, idx) => ({{ text: parts[idx], colspan: oc.colspan || 1, rowspan: oc.rowspan || 1 }}))
+          : parts.map(t => ({{ text: t, colspan: 1, rowspan: 1 }}));
+        corrections.set(bid, {{
+          correction_id: `${{META.book_id}}-${{bid}}-rev-${{stamp}}`,
+          page_number: pnum,
+          block_id_hint: bid,
+          anchor_text: anchor,
+          op: 'set_cells',
+          replacement_cells: replCells,
+          note: 'Corrected table cells from 400-DPI review sheet crop.'
+        }});
+        syncBlockState(bid, '✎ Queued set_cells', box.value);
+      }} else {{
+        corrections.set(bid, {{
+          correction_id: `${{META.book_id}}-${{bid}}-rev-${{stamp}}`,
+          page_number: pnum,
+          block_id_hint: bid,
+          anchor_text: anchor,
+          op: 'set_text',
+          replacement_tagged_text: box.value,
+          note: 'Corrected from 400-DPI review sheet crop.'
+        }});
+        syncBlockState(bid, '✎ Queued set_text', box.value);
+      }}
       updateCounts();
     }});
   }});
@@ -802,12 +896,12 @@ dialog#zoom-modal img {{ max-width: 90vw; max-height: 82vh; display: block; back
 
   document.getElementById('btn-export-checks').addEventListener('click', () => {{
     if (!scanChecks.size) return;
-    const today = new Date().toISOString().slice(0, 10);
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\\.\\d+Z$/, 'Z');
     const rev = document.getElementById('reviewer-handle').value.trim() || 'visual-audit';
-    downloadJson(`${{today}}.json`, {{
+    downloadJson(`review-sheet-${{stamp}}.json`, {{
       book_id: META.book_id,
       base_run_id: META.run_id,
-      check_id: `review-sheet-${{today}}`,
+      check_id: `review-sheet-${{stamp}}`,
       reviewer: rev,
       checked_at: new Date().toISOString(),
       checks: Array.from(scanChecks.values())

@@ -28,7 +28,7 @@ def validate_rare_characters(blocks: list[dict[str, Any]]) -> list[ReviewItem]:
             b,
             unicodedata.normalize(
                 "NFC",
-                strip_footnote_callouts_plain(str(b.get("tagged_text") or ""))
+                strip_footnote_callouts_plain(str(b.get("tagged_text") or ""), keep_marked_letters=True)
                 if b.get("tagged_text")
                 else str(b.get("plain_text") or ""),
             ),

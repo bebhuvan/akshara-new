@@ -10,9 +10,9 @@ from akshara.compiler.book_ast import build_book_ast
 from akshara.core.config import BookConfig
 from akshara.core.hashes import nfc_text
 from akshara.core.paths import RepoPaths
-from akshara.core.tags import parse_tagged_text
+from akshara.core.tags import parse_tagged_text, render_tagged_to_markdown
 from akshara.proofing.corrections import apply_book_corrections, prepare_post_correction_blocks
-from akshara.proofing.review_sheets import build_review_sheets
+from akshara.proofing.review_sheets import _highlight_snippet_html, build_review_sheets
 from akshara.validation.apparatus_and_integrity import (
     is_unnumbered_bibliographic_note,
     order_two_column_page_footnotes,
@@ -465,3 +465,170 @@ def test_review_sheets_cli_and_stream_filtering(tmp_path: Path) -> None:
         "demo-ledger", out_dir=tmp_path / "no_crops_sheet", render_crops=False, paths=paths
     )
     assert no_crop_info["counts"]["crops_rendered"] == 0
+    assert '<mark class="hl-unclear">firman</mark>' in html_txt
+    assert 'data-btype="table_row"' in html_txt
+    assert "op: 'set_cells'" in html_txt
+
+
+def test_adversarial_regressions_nfc_spans_entities_pseudo_tags_and_highlights() -> None:
+    # 1. Multi-pass `&amp;amp;amp;` converges and URL spans stay accurate after earlier entity contractions
+    assert nfc_text("&amp;amp;amp;") == "&"
+    assert nfc_text("A &amp; B &amp; C &amp; D &amp; E &amp; F https://x.io/?&amp;=1") == (
+        "A & B & C & D & E & F https://x.io/?&amp;=1"
+    )
+    assert nfc_text("&amp;&amp;&amp;&amp;&amp; https://x.io/?a=1&copy;=2") == "&&&&& https://x.io/?a=1&copy;=2"
+
+    # 2. Literal pseudo-tags / HTML tags decoded from `&lt;...&gt;` round-trip idempotently and never inject raw Markdown HTML
+    for lit_in in (
+        "&lt;font&gt;x&lt;/font&gt;",
+        "&lt;br&gt;",
+        "&lt;math&gt;y&lt;/math&gt;",
+        "&lt;u&gt;a&lt;/u&gt;",
+        "&lt;script&gt;alert(1)&lt;/script&gt;",
+    ):
+        t1, p1, s1 = parse_tagged_text(lit_in)
+        t2, p2, s2 = parse_tagged_text(t1)
+        assert (t2, p2, s2) == (t1, p1, s1)
+        md = render_tagged_to_markdown(t1)
+        assert "<script>" not in md and "<font>" not in md
+
+    # 3. Post-NFC StyleSpan offset alignment when combining marks compose across a tag boundary
+    t_comb1, p_comb1, _ = parse_tagged_text("e<i>\u0301</i>x")
+    assert p_comb1 == "éx"
+    assert t_comb1 == "éx"
+
+    t_comb2, p_comb2, _ = parse_tagged_text("<i>s</i>&#803;ankara and <b>bold</b>")
+    assert p_comb2 == "ṣankara and bold"
+    assert "<b>bold</b>" in t_comb2
+
+    t_comb3, p_comb3, _ = parse_tagged_text("a<i>\u0301b</i>c <b>X</b>")
+    assert p_comb3 == "ábc X"
+    assert t_comb3 == "á<i>b</i>c <b>X</b>"
+
+    # 4. Unclosed CSS-attributed `<sub style=...>` / `<sup align=...>` must not create runaway 600-char spans
+    t_unclosed, p_unclosed, sp_unclosed = parse_tagged_text(
+        '57<sub style="font-size:0.6em;">12<sup style="font-size:0.6em;">5. Of this they hope to receive 45,000 rials.'
+    )
+    assert sp_unclosed == []
+    assert "<sub>" not in t_unclosed and "<sup>" not in t_unclosed
+    assert "Of this they hope" in p_unclosed
+
+    # 5. Ambiguous 3-tag `<tfrac>` or `1/1` `<mfrac>` fails closed to `<unclear>` instead of fabricating numbers
+    t_ambig, _, sp_ambig = parse_tagged_text("1<tfrac>1</tfrac><tfrac>7</tfrac><tfrac>8</tfrac>")
+    assert any(s.style == "unclear" for s in sp_ambig)
+    assert "<unclear>" in t_ambig
+    t_dup, _, sp_dup = parse_tagged_text("2<mfrac>1</mfrac><mfrac>1</mfrac> pp.")
+    assert any(s.style == "unclear" for s in sp_dup)
+    assert "<unclear>" in t_dup
+
+    # 6. Multi-char `<u>` and `<overline>`
+    t_u, p_u, _ = parse_tagged_text("<u>emphasis</u> and <overline>ab</overline>")
+    assert t_u == "<i>emphasis</i> and āb̄"
+    assert p_u == "emphasis and āb̄"
+
+    # 7. `_highlight_snippet_html` highlights `<unclear>`, styled words (`<i>qabġl</i>`), and never corrupts HTML attributes/tags
+    hl = _highlight_snippet_html(
+        "A &amp; B <i>qabġl</i> <unclear>faded</unclear>",
+        ["em", "span", "class", "title", "unclear", "in", "scan", "amp", "qabġl"],
+    )
+    assert '<mark class="hl-unclear">faded</mark>' in hl
+    assert '<em><mark class="hl-focus">qabġl</mark></em>' in hl
+    assert "&<mark" not in hl and "<<mark" not in hl
+
+    # 8. `validate_rare_characters` preserves French ordinal superscripts like `1<sup>ère</sup>`
+    rare_fr = validate_rare_characters(
+        [{"block_id": "b1", "page_number": 1, "type": "body", "tagged_text": "La 1<sup>ère</sup> édition."}]
+    )
+    assert any("è" in it.message for it in rare_fr)
+
+
+def test_mid_page_continues_from_prev_footnote_is_not_hijacked_to_previous_page() -> None:
+    book = BookConfig(book_id="fn-hijack", title="Sample", authors=["Author"], collection="indian-economic-history")
+    envelope = {
+        "version": "block-ir-v2",
+        "book_id": "fn-hijack",
+        "run_id": "r1",
+        "page_count": 2,
+        "pages": [
+            {"page_number": 1, "status": "extracted", "printed_folio": "283", "source_page_sha256": "1" * 64},
+            {"page_number": 2, "status": "extracted", "printed_folio": "284", "source_page_sha256": "2" * 64},
+        ],
+        "blocks": [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "body",
+                "bbox": [80, 100, 900, 400],
+                "tagged_text": "Prior page prose.<sup>1</sup>",
+                "plain_text": "Prior page prose.1",
+            },
+            {
+                "block_id": "p0001-b0002",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "footnote",
+                "note_label": "1",
+                "bbox": [80, 820, 880, 860],
+                "tagged_text": "<sup>1</sup> Complete note on page 283.",
+                "plain_text": "1 Complete note on page 283.",
+            },
+            {
+                "block_id": "p0002-b0001",
+                "page_number": 2,
+                "reading_order": 1,
+                "type": "body",
+                "bbox": [80, 100, 900, 400],
+                "tagged_text": "Next page prose<sup>1</sup> and second claim.<sup>2</sup>",
+                "plain_text": "Next page prose1 and second claim.2",
+            },
+            {
+                "block_id": "p0002-b0002",
+                "page_number": 2,
+                "reading_order": 2,
+                "type": "footnote",
+                "note_label": "1",
+                "bbox": [80, 780, 440, 805],
+                "tagged_text": "<sup>1</sup> Syriac—Habbān; Greek—᾿Aβ-",
+                "plain_text": "1 Syriac—Habbān; Greek—᾿Aβ-",
+            },
+            {
+                "block_id": "p0002-b0003",
+                "page_number": 2,
+                "reading_order": 3,
+                "type": "footnote",
+                "note_label": None,
+                "continues_from_prev": True,
+                "bbox": [480, 780, 880, 815],
+                "tagged_text": "Gundaforus, or Gundoforus.",
+                "plain_text": "Gundaforus, or Gundoforus.",
+            },
+            {
+                "block_id": "p0002-b0004",
+                "page_number": 2,
+                "reading_order": 4,
+                "type": "footnote",
+                "note_label": None,
+                "continues_from_prev": True,
+                "bbox": [80, 806, 440, 830],
+                "tagged_text": "βάνης; Latin—Abban or Abbanes.",
+                "plain_text": "βάνης; Latin—Abban or Abbanes.",
+            },
+            {
+                "block_id": "p0002-b0005",
+                "page_number": 2,
+                "reading_order": 5,
+                "type": "footnote",
+                "note_label": "2",
+                "bbox": [80, 832, 440, 865],
+                "tagged_text": "<sup>2</sup> Known in Latin,",
+                "plain_text": "2 Known in Latin,",
+            },
+        ],
+    }
+    ast_doc = build_book_ast(book, envelope)
+    fns = [fn for sec in ast_doc["sections"] for fn in sec["footnotes"]]
+    assert len(fns) == 3
+    assert fns[0]["tagged_text"] == "Complete note on page 283."
+    assert "βάνης; Latin—Abban" in fns[1]["tagged_text"]
+    assert "Known in Latin, Gundaforus, or Gundoforus." in fns[2]["tagged_text"]

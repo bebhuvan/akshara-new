@@ -2531,7 +2531,7 @@ def _assemble_global_footnotes(
             cand_v = last_fn_on_page.get(verso_p)
             if cand_v is not None and cand_v.get("is_bibliographic"):
                 parent_entry = cand_v
-        elif blk.get("continues_from_prev") and assembled and eff_label is None:
+        elif blk.get("continues_from_prev") and assembled and eff_label is None and pnum not in last_fn_on_page:
             # Prefer continuing the earliest or matching open footnote from `pnum - 1`
             prev_page_notes = [fn for fn in assembled if fn["end_page"] == pnum - 1]
             if prev_page_notes:

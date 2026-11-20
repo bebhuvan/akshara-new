@@ -55,24 +55,28 @@ def _decode_vlm_html_entities(text: str) -> str:
     """
     if "&" not in text or ";" not in text:
         return text
-    url_spans = [m.span() for m in _URL_SPAN_RE.finditer(text)] if "://" in text else []
+    cur = text
+    for _ in range(6):
+        if "&" not in cur or ";" not in cur:
+            break
+        url_spans = [m.span() for m in _URL_SPAN_RE.finditer(cur)] if "://" in cur else []
 
-    def _replace(match: re.Match[str]) -> str:
-        if url_spans:
-            ms, me = match.span()
-            if any(us <= ms and me <= ue for us, ue in url_spans):
-                return match.group(0)
-        raw_ent = match.group(0)
-        decoded = html.unescape(raw_ent)
-        if decoded != raw_ent and _is_safe_decoded_entity(decoded):
-            return decoded
-        return raw_ent
+        def _replace(match: re.Match[str], spans: list[tuple[int, int]] = url_spans) -> str:
+            if spans:
+                ms, me = match.span()
+                if any(us <= ms and me <= ue for us, ue in spans):
+                    return match.group(0)
+            raw_ent = match.group(0)
+            decoded = html.unescape(raw_ent)
+            if decoded != raw_ent and _is_safe_decoded_entity(decoded):
+                return decoded
+            return raw_ent
 
-    # At most two passes so double-escaped `&amp;uuml;` resolves cleanly without unbounded loops
-    out = _HTML_CHAR_ENT_RE.sub(_replace, text)
-    if "&" in out and ";" in out and out != text:
-        out = _HTML_CHAR_ENT_RE.sub(_replace, out)
-    return out
+        nxt = _HTML_CHAR_ENT_RE.sub(_replace, cur)
+        if nxt == cur:
+            break
+        cur = nxt
+    return cur
 
 
 def _decode_vlm_utf8_percent_escapes(text: str) -> str:

@@ -117,3 +117,145 @@ def _has_vertical_split_corridor(upright_broadside: Image.Image) -> bool:
         if col_ink <= 2:
             gutter_cols += 1
     return gutter_cols >= 6
+
+
+_TRANSPOSE_BY_ORIENT: dict[str, Image.Transpose] = {
+    "rotated_cw_90": Image.Transpose.ROTATE_90,
+    "rotated_ccw_90": Image.Transpose.ROTATE_270,
+    "upside_down": Image.Transpose.ROTATE_180,
+}
+
+
+def infer_page_crop_plan(
+    pdf_page: Any,
+    p_rec: dict[str, Any] | None,
+    page_blocks: list[dict[str, Any]] | None,
+    *,
+    in_rotated_pages: bool,
+    prerotated_180: bool = False,
+) -> tuple[str, str, bool]:
+    """Return `(coord_frame, post_crop_rot, mirror_x)` for cropping `page_blocks` from `pdf_page`."""
+    p_orient = str((p_rec or {}).get("page_orientation") or "upright")
+    recorded_pre = (p_rec or {}).get("pre_rotation_applied")
+    blks = list(page_blocks or [])
+    valid_boxes = [
+        [int(v) for v in b["bbox"]]
+        for b in blks
+        if b.get("type") not in {"scanner_residue", "noise"}
+        and isinstance(b.get("bbox"), list)
+        and len(b["bbox"]) == 4
+        and b["bbox"] != [0, 0, 1000, 1000]
+    ]
+    non_illus = [
+        [int(v) for v in b["bbox"]]
+        for b in blks
+        if b.get("type") not in {"scanner_residue", "noise", "illustration"}
+        and isinstance(b.get("bbox"), list)
+        and len(b["bbox"]) == 4
+        and b["bbox"] != [0, 0, 1000, 1000]
+    ]
+    line_blks = [
+        b
+        for b in blks
+        if b.get("type") in {"table_row", "table_caption", "heading", "body", "footnote", "caption", "running_header"}
+        and isinstance(b.get("bbox"), list)
+        and len(b["bbox"]) == 4
+        and b["bbox"] != [0, 0, 1000, 1000]
+    ]
+    wide = sum(1 for b in line_blks if (b["bbox"][2] - b["bbox"][0]) > (b["bbox"][3] - b["bbox"][1]) * 1.4)
+    tall = sum(1 for b in line_blks if (b["bbox"][3] - b["bbox"][1]) > (b["bbox"][2] - b["bbox"][0]) * 1.4)
+
+    mirror_x = False
+    if recorded_pre in _TRANSPOSE_BY_ORIENT:
+        coord_frame = str(recorded_pre)
+    elif not in_rotated_pages:
+        coord_frame = "upright"
+    else:
+        import pymupdf as fitz
+
+        rect = pdf_page.rect
+        zoom = min(130.0 / 72.0, 1400.0 / max(1.0, float(rect.width), float(rect.height)))
+        pix = pdf_page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+        raw_rgb = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+        det_side = detect_sideways_orientation(raw_rgb)
+        if prerotated_180:
+            det_side = "rotated_ccw_90" if det_side == "rotated_cw_90" else "rotated_cw_90"
+        if not valid_boxes:
+            coord_frame = det_side
+        else:
+            raw_gray = raw_rgb.convert("L")
+            probe_boxes = non_illus if len(non_illus) >= 3 else valid_boxes
+
+            def _score_frame(frame_name: str, *, flip_x: bool = False) -> float:
+                im = (
+                    raw_gray.transpose(_TRANSPOSE_BY_ORIENT[frame_name])
+                    if frame_name in _TRANSPOSE_BY_ORIENT
+                    else raw_gray
+                )
+                bg = im.filter(ImageFilter.MaxFilter(7))
+                w, h = im.size
+                px, bpx = im.load(), bg.load()
+                xb_all = [[1000 - b[2], b[1], 1000 - b[0], b[3]] if flip_x else b for b in valid_boxes]
+                xb_probe = [[1000 - b[2], b[1], 1000 - b[0], b[3]] if flip_x else b for b in probe_boxes]
+                sc_all = [
+                    (
+                        max(0, int(w * b[0] / 1000.0) - 2),
+                        max(0, int(h * b[1] / 1000.0) - 2),
+                        min(w, int(w * b[2] / 1000.0) + 2),
+                        min(h, int(h * b[3] / 1000.0) + 2),
+                    )
+                    for b in xb_all
+                ]
+                sc_probe = [
+                    (
+                        max(0, int(w * b[0] / 1000.0) - 2),
+                        max(0, int(h * b[1] / 1000.0) - 2),
+                        min(w, int(w * b[2] / 1000.0) + 2),
+                        min(h, int(h * b[3] / 1000.0) + 2),
+                    )
+                    for b in xb_probe
+                ]
+                tight_hits, tight_cnt = 0.0, 0
+                for (x0, y0, x1, y1), orig in zip(sc_probe, xb_probe):
+                    if 0 < (orig[2] - orig[0]) * (orig[3] - orig[1]) < 80000 and x1 > x0 and y1 > y0:
+                        tight_cnt += 1
+                        b_ink = sum(
+                            1
+                            for yy in range(y0, y1)
+                            for xx in range(x0, x1)
+                            if px[xx, yy] < 150 or (bpx[xx, yy] - px[xx, yy]) > 28
+                        )
+                        tight_hits += min(1.0, b_ink / max(1.0, (x1 - x0) * (y1 - y0) * 0.04))
+                total_ink, inside_ink = 1, 0
+                for yy in range(0, h, 2):
+                    for xx in range(0, w, 2):
+                        if px[xx, yy] < 150 or (bpx[xx, yy] - px[xx, yy]) > 28:
+                            total_ink += 1
+                            if any(x0 <= xx < x1 and y0 <= yy < y1 for x0, y0, x1, y1 in sc_all):
+                                inside_ink += 1
+                recall = inside_ink / float(total_ink)
+                tight_rate = (tight_hits / tight_cnt) if tight_cnt else 0.5
+                side_tie = 0.02 if (not flip_x and frame_name == det_side) else 0.0
+                return recall * 0.65 + tight_rate * 0.35 + side_tie
+
+            cands: list[tuple[str, bool]] = [("rotated_cw_90", False), ("rotated_ccw_90", False), ("upright", False)]
+            if wide > tall * 2 and wide >= 2:
+                cands.append(("upright", True))
+            coord_frame, mirror_x = max(cands, key=lambda c: _score_frame(c[0], flip_x=c[1]))
+
+    if tall > wide and tall >= 2:
+        ordered = [b for b in line_blks if (b["bbox"][3] - b["bbox"][1]) > (b["bbox"][2] - b["bbox"][0]) * 1.4]
+        dx = ((ordered[-1]["bbox"][0] + ordered[-1]["bbox"][2]) - (ordered[0]["bbox"][0] + ordered[0]["bbox"][2])) * 0.5
+        if abs(dx) >= 40:
+            post_crop_rot = "rotated_ccw_90" if dx > 0 else "rotated_cw_90"
+        elif p_orient in {"rotated_cw_90", "rotated_ccw_90"}:
+            post_crop_rot = p_orient
+        else:
+            post_crop_rot = "rotated_cw_90"
+    elif wide > tall and wide >= 2:
+        post_crop_rot = "upside_down" if (not in_rotated_pages and p_orient == "upside_down") else "upright"
+    else:
+        post_crop_rot = (
+            p_orient if (coord_frame == "upright" and not mirror_x and p_orient in _TRANSPOSE_BY_ORIENT) else "upright"
+        )
+    return coord_frame, post_crop_rot, mirror_x

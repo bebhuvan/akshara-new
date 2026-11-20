@@ -431,7 +431,7 @@ def render_print_html_and_optional_pdf(
 </html>"""
     print_html_file = pdir / f"{ast_doc['book_id']}.print.html"
     unchanged_html = print_html_file.is_file() and print_html_file.read_text(encoding="utf-8") == print_html
-    html_path = atomic_write_text(print_html_file, print_html)
+    html_path = print_html_file if unchanged_html else atomic_write_text(print_html_file, print_html)
     target_pdf = pdir / f"{ast_doc['book_id']}.pdf"
     reused_pdf = bool(unchanged_html and target_pdf.is_file() and target_pdf.stat().st_size > 1000)
     pdf_path: str | None = str(target_pdf) if reused_pdf else None

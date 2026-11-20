@@ -282,10 +282,12 @@ _NON_TEXT_TYPES = frozenset({"illustration", "caption", "running_header", "folio
 
 def _footnotes_of_previous_text_page(by_page: dict[int, list[dict[str, Any]]], pnum: int) -> list[dict[str, Any]]:
     """Footnotes of the nearest earlier page that holds text, skipping blank leaves and plates (at most 4 back)."""
+    from akshara.validation.apparatus_and_integrity import order_two_column_page_footnotes
+
     for back in range(1, 5):
         blocks = by_page.get(pnum - back) or []
         if any(b.get("type") not in _NON_TEXT_TYPES for b in blocks):
-            return [b for b in blocks if b.get("type") == "footnote"]
+            return order_two_column_page_footnotes([b for b in blocks if b.get("type") == "footnote"])
     return []
 
 
@@ -297,7 +299,10 @@ def _propagate_footnote_continuations(
     from Stage 4 `continuation_decisions` and deterministic mid-sentence continuation syntax,
     ensuring validator parity matches `BookAST` global footnote stitching.
     """
-    from akshara.validation.apparatus_and_integrity import is_unnumbered_bibliographic_note
+    from akshara.validation.apparatus_and_integrity import (
+        is_unnumbered_bibliographic_note,
+        order_two_column_page_footnotes,
+    )
 
     parent_ids: set[str] = set()
     cont_ids: set[str] = set()
@@ -320,12 +325,14 @@ def _propagate_footnote_continuations(
             continue
 
         curr_blocks = by_page[pnum]
-        first_curr_fn: dict[str, Any] | None = None
+        ordered_curr_fns = order_two_column_page_footnotes([b for b in curr_blocks if b.get("type") == "footnote"])
+        first_curr_fn: dict[str, Any] | None = ordered_curr_fns[0] if ordered_curr_fns else None
         prev_non_trivial_type: str | None = None
         for b in curr_blocks:
             bt = b.get("type")
+            if first_curr_fn is not None and b is first_curr_fn:
+                break
             if bt == "footnote":
-                first_curr_fn = b
                 break
             if bt not in {"running_header", "folio", "scanner_residue", "noise"}:
                 prev_non_trivial_type = str(bt)

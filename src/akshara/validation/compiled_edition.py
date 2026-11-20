@@ -82,7 +82,11 @@ def count_ast_leaked_entities_and_pseudo_tags(ast_doc: dict[str, Any]) -> int:
                         total += _count_tagged(cell.get("tagged_text") or cell.get("text"))
         for fn in sec.get("footnotes") or []:
             fn_tag = str(fn.get("tagged_text") or "")
-            fn_plain = str(fn.get("plain_text") or re.sub(r"</?(?:i|b|sc|sup|sub|unclear)>", "", fn_tag))
+            if fn.get("plain_text"):
+                fn_plain = str(fn["plain_text"])
+            else:
+                fn_plain = re.sub(r"</?(?:i|b|sc|sup|sub|unclear)>", "", fn_tag)
+                fn_plain = fn_plain.replace("&lt;", "<").replace("&gt;", ">")
             total += _count_plain(fn_plain) + _count_tagged(fn_tag)
     return total
 
