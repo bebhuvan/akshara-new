@@ -306,7 +306,9 @@ def _collect_verification_context(
             mission_orthography.append(entry)
 
     # Section sign-off table
-    verified_pages_set = set(int(p) for p in (readiness.get("verified_pages") or []))
+    verified_pages_set = set(
+        int(p) for p in (readiness.get("human_verified_pages") or readiness.get("verified_pages") or [])
+    )
     extracted_pages_set = set(extracted_pages)
     section_rows: list[dict[str, Any]] = []
     for sec in sections:

@@ -497,3 +497,30 @@ def strip_footnote_callouts_plain(tagged_text: str) -> str:
     if cursor < len(plain_text):
         out.append(plain_text[cursor:])
     return re.sub(r"[ \t]{2,}", " ", "".join(out)).strip()
+
+
+def split_tagged_lines(tagged_text: str) -> list[str]:
+    """Split canonical tagged text on newlines while reopening overlapping inline styles on each line."""
+    canonical, plain, spans = parse_tagged_text(tagged_text)
+    if "\n" not in plain:
+        return [canonical]
+    lines_out: list[str] = []
+    cursor = 0
+    for raw_line in plain.split("\n"):
+        line_start = cursor
+        line_end = line_start + len(raw_line)
+        cursor = line_end + 1
+        if not raw_line:
+            lines_out.append("")
+            continue
+        clipped = [
+            {
+                "style": sp.style,
+                "start": max(0, sp.start - line_start),
+                "end": min(len(raw_line), sp.end - line_start),
+            }
+            for sp in spans
+            if sp.end > line_start and sp.start < line_end
+        ]
+        lines_out.append(serialize_tagged_text(raw_line, clipped))
+    return lines_out

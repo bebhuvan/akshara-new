@@ -187,7 +187,7 @@ def compile_all_formats(
             "datasets": _rel(edition_root / "datasets" / "tables_manifest.json") if datasets_info else None,
             "datapackage": _rel(edition_root / "datasets" / "datapackage.json") if datasets_info else None,
         },
-        "post_compile_validation": post_val,
+        "post_compile_validation": {**post_val, "edition_root": _rel(edition_root)},
         "taxonomy": (ast_doc.get("metadata") or {}).get("taxonomy"),
         "quality_summary": ast_doc["quality_summary"],
     }

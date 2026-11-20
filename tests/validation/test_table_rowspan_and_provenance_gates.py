@@ -108,11 +108,29 @@ def test_strip_footnote_callouts_preserves_vulgar_fractions_and_wraps_brahmanica
     assert "Brāhmaṇical ascetics" in resolved[0]["plain_text"]
 
 
-def test_four_tier_provenance_and_two_person_self_promotion_guard(tmp_path: Path):
+def test_four_tier_provenance_and_d37_single_and_two_person_verification(tmp_path: Path):
+    import pytest
+
+    from akshara.proofing.corrections import is_two_person_verified_record
+    from akshara.validation import run_all_validators
+
     repo = _setup_mini_repo(tmp_path)
     cfg = BookConfig(book_id="tier-test", title="Tier Governance", authors=["Test"], collection="general-heritage")
     cfg.save(paths=repo)
     att = {"channel": "community_proposal", "proposal_sha256": "c" * 64, "proposal_file": "p.json"}
+
+    # Generic handle (`community`, empty, `anonymous`) is always rejected
+    with pytest.raises(ValueError, match="non-generic"):
+        record_page_proof(
+            "tier-test",
+            page_number=1,
+            source_page_sha256="a" * 64,
+            page_blocks=[],
+            reviewer="community",
+            status="verified",
+            attestation=att,
+            paths=repo,
+        )
 
     blk = [_mk_block("p0001-b001", 1, 1, "body", "Clean archival text.")]
     # P1 signoff by human reviewer A
@@ -126,7 +144,7 @@ def test_four_tier_provenance_and_two_person_self_promotion_guard(tmp_path: Path
         attestation=att,
         paths=repo,
     )
-    # Same reviewer A tries to promote to verified -> stays p1_proofed!
+    # D37: Single named human can promote their own P1 signoff to `verified` without faking 2-person credit
     record_page_proof(
         "tier-test",
         page_number=1,
@@ -138,14 +156,51 @@ def test_four_tier_provenance_and_two_person_self_promotion_guard(tmp_path: Path
         paths=repo,
     )
     ledger = load_proof_ledger("tier-test", paths=repo)
-    assert ledger["pages"]["1"]["status"] == "p1_proofed"
+    rec1 = ledger["pages"]["1"]
+    assert rec1["status"] == "verified"
+    assert "p1_reviewer" not in rec1
+    assert is_human_verified_record(rec1) is True
+    assert is_two_person_verified_record(rec1) is False
 
-    # Second distinct human reviewer B promotes to verified -> succeeds and earns source_certified!
+    pages = [{"page_number": 1, "status": "extracted", "source_page_sha256": "a" * 64}]
+    # Hash-matched single-human verification clears page-level review lockouts (e.g. unlabelled footnote)
+    blk_unlabelled = [
+        *blk,
+        {
+            "block_id": "p0001-b002",
+            "page_number": 1,
+            "reading_order": 2,
+            "type": "footnote",
+            "bbox": [50, 800, 950, 900],
+            "note_label": None,
+            "tagged_text": "stray compositor unlabelled note",
+            "plain_text": "stray compositor unlabelled note",
+        },
+    ]
     record_page_proof(
         "tier-test",
         page_number=1,
         source_page_sha256="a" * 64,
-        page_blocks=blk,
+        page_blocks=blk_unlabelled,
+        reviewer="Ananya_Sharma",
+        status="verified",
+        attestation=att,
+        paths=repo,
+    )
+    ledger_single = load_proof_ledger("tier-test", paths=repo)
+    val_single = run_all_validators({"pages": pages, "blocks": blk_unlabelled}, proof_ledger=ledger_single)
+    assert val_single["summary"]["review"] == 0
+    assert val_single["readiness"]["eligible_tier"] == "source_certified"
+    assert val_single["readiness"]["human_verified_page_count"] == 1
+    assert val_single["readiness"]["two_person_verified_page_count"] == 0
+    assert "independently by two people" not in val_single["readiness"]["provenance_statement"]
+
+    # Optional second distinct human reviewer B verifies -> credits `p1_reviewer` and increments two-person count
+    record_page_proof(
+        "tier-test",
+        page_number=1,
+        source_page_sha256="a" * 64,
+        page_blocks=blk_unlabelled,
         reviewer="rahul_verma",
         status="verified",
         attestation=att,
@@ -155,10 +210,12 @@ def test_four_tier_provenance_and_two_person_self_promotion_guard(tmp_path: Path
     assert ledger2["pages"]["1"]["status"] == "verified"
     assert ledger2["pages"]["1"]["p1_reviewer"].casefold() == "ananya_sharma"
     assert is_human_verified_record(ledger2["pages"]["1"]) is True
+    assert is_two_person_verified_record(ledger2["pages"]["1"]) is True
 
-    pages = [{"page_number": 1, "status": "extracted", "source_page_sha256": "a" * 64}]
-    readiness_human = evaluate_edition_readiness(pages, [], blocks=blk, proof_ledger=ledger2)
+    readiness_human = evaluate_edition_readiness(pages, [], blocks=blk_unlabelled, proof_ledger=ledger2)
     assert readiness_human["eligible_tier"] == "source_certified"
+    assert readiness_human["two_person_verified_page_count"] == 1
+    assert "1 independently by two people" in readiness_human["provenance_statement"]
 
 
 def test_validator_blind_spots_homoglyphs_anusvara_omission_and_overlong_heading():

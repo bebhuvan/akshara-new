@@ -18,7 +18,7 @@ from typing import Any
 from akshara.compiler.render_print_and_data import _md_notes, _table_to_markdown
 from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core.atomic import atomic_write_json, atomic_write_text
-from akshara.core.tags import parse_tagged_text, render_tagged_to_html
+from akshara.core.tags import parse_tagged_text, render_tagged_to_html, split_tagged_lines
 
 NOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
 FOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FOLIO:(\d+):(.*?)\]\]")
@@ -649,7 +649,7 @@ def _render_section_html(
                     emitted_ref_ids=emitted_ref_ids,
                     seen_page_ids=seen_page_ids,
                 )
-                for ln in str(node["tagged_text"]).splitlines()
+                for ln in split_tagged_lines(str(node["tagged_text"]))
                 if ln.strip()
             )
             body_parts.append(
@@ -671,7 +671,7 @@ def _render_section_html(
                     emitted_ref_ids=emitted_ref_ids,
                     seen_page_ids=seen_page_ids,
                 )
-                for ln in str(node["tagged_text"]).splitlines()
+                for ln in split_tagged_lines(str(node["tagged_text"]))
                 if ln.strip()
             )
             body_parts.append(
@@ -683,7 +683,7 @@ def _render_section_html(
             )
         elif kind == "index_entry":
             idx_lines_html = []
-            for ln in str(node["tagged_text"]).splitlines():
+            for ln in split_tagged_lines(str(node["tagged_text"])):
                 if not ln.strip():
                     continue
                 ln_html = _resolve_note_links_html(
@@ -906,13 +906,13 @@ def _render_hugo_section(ast_doc: dict[str, Any], sec: dict[str, Any], *, weight
         elif k == "blockquote":
             lines.append(f"> {_md_notes(node['tagged_text'])}\n")
         elif k == "verse":
-            v_lines = [vln for vln in str(node["tagged_text"]).splitlines() if vln.strip()]
+            v_lines = [vln for vln in split_tagged_lines(str(node["tagged_text"])) if vln.strip()]
             for v_i, vln in enumerate(v_lines):
                 suffix = "  " if v_i + 1 < len(v_lines) else ""
                 lines.append(f"> {_md_notes(vln)}{suffix}")
             lines.append("")
         elif k == "epigraph":
-            e_lines = [eln for eln in str(node["tagged_text"]).splitlines() if eln.strip()]
+            e_lines = [eln for eln in split_tagged_lines(str(node["tagged_text"])) if eln.strip()]
             for e_i, eln in enumerate(e_lines):
                 suffix = "  " if e_i + 1 < len(e_lines) else ""
                 lines.append(f"> *{_md_notes(eln)}*{suffix}")
@@ -920,7 +920,7 @@ def _render_hugo_section(ast_doc: dict[str, Any], sec: dict[str, Any], *, weight
         elif k == "toc_entry":
             lines.append(f"- {_md_notes(node['tagged_text'])}")
         elif k == "index_entry":
-            for iln in str(node["tagged_text"]).splitlines():
+            for iln in split_tagged_lines(str(node["tagged_text"])):
                 if iln.strip():
                     lines.append(f"- {_md_notes(iln)}")
         elif k == "figure":

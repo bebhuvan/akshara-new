@@ -437,10 +437,16 @@ def evaluate_edition_readiness(
     `blocked` < `community` < `machine_checked` (no open validator hotspots) < `source_certified`.
 
     A page counts as re-read only with recorded evidence (`is_reread_record`): a person's sign-off
-    traced to a proposal file, or a `verify-hotspots` result for the same run. Reviewer names
-    never matter. `source_certified` needs every page verified by two different people.
+    traced to a proposal file, or a `verify-hotspots` result for the same run. Reviewer handles must
+    never be generic. Under `D37`, one named human verification achieves `verified` (`source_certified`
+    when all pages pass); an optional second distinct reviewer is tracked separately in `two_person_verified_page_count`.
     """
-    from akshara.proofing.corrections import compute_page_text_sha256, is_human_verified_record, is_reread_record
+    from akshara.proofing.corrections import (
+        compute_page_text_sha256,
+        is_human_verified_record,
+        is_reread_record,
+        is_two_person_verified_record,
+    )
 
     critical_count = sum(1 for it in items if it.severity == "critical")
     review_count = sum(1 for it in items if it.severity == "review")
@@ -465,6 +471,7 @@ def evaluate_edition_readiness(
         return rec_sha == compute_page_text_sha256(norm_p_blks)
 
     human_verified_pages = 0
+    two_person_verified_pages = 0
     reread_pages = 0
     machine_reread_pages = 0
     p1_proofed_pages = 0
@@ -498,6 +505,8 @@ def evaluate_edition_readiness(
         elif is_human_verified_record(rec):
             human_verified_pages += 1
             human_verified_page_nums.append(pnum)
+            if is_two_person_verified_record(rec):
+                two_person_verified_pages += 1
         else:
             p1_proofed_pages += 1
         reread_pages += 1
@@ -530,6 +539,7 @@ def evaluate_edition_readiness(
         "reread_page_count": reread_pages,
         "machine_reread_page_count": machine_reread_pages,
         "human_verified_page_count": human_verified_pages,
+        "two_person_verified_page_count": two_person_verified_pages,
         "unevidenced_stamp_count": unevidenced_stamps,
         "reread_pages": sorted(reread_page_nums),
         "human_verified_pages": sorted(human_verified_page_nums),
@@ -560,7 +570,13 @@ def describe_provenance(readiness: dict[str, Any]) -> str:
             if hotspots
             else "Automated reading"
         )
-    people = f"{human} of {total} pages verified by a person" if human else "no pages yet checked by a person"
+    two_person = int(readiness.get("two_person_verified_page_count") or 0)
+    if human:
+        people = f"{human} of {total} pages verified by a person"
+        if two_person > 0:
+            people += f" ({two_person} independently by two people)"
+    else:
+        people = "no pages yet checked by a person"
     if p1:
         people += f", {p1} awaiting a second person"
     return f"{lead}; {reread} of {total} pages had flagged passages re-read against the scan; {people}."

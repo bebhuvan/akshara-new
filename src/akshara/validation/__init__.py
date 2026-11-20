@@ -102,12 +102,16 @@ def run_all_validators(
         if verified_set or confirmed_blocks:
             upgraded_verified: list[ReviewItem] = []
             for it in items:
-                looked_at = it.page_number in verified_set or (
-                    it.block_id is not None and it.block_id in confirmed_blocks
-                )
-                upgrade = _SCAN_CONFIRMED_UPGRADES.get(it.category) if looked_at else None
-                if upgrade is not None:
-                    new_category, new_action = upgrade
+                if it.page_number in verified_set:
+                    upgrade = _SCAN_CONFIRMED_UPGRADES.get(it.category)
+                    if upgrade is not None:
+                        new_category, new_action = upgrade
+                    elif it.severity == "review":
+                        new_category = f"{it.category}_human_verified"
+                        new_action = "Verified against source scan by human reviewer (preserved per D37)."
+                    else:
+                        upgraded_verified.append(it)
+                        continue
                     upgraded_verified.append(
                         ReviewItem(
                             page_number=it.page_number,
@@ -119,6 +123,23 @@ def run_all_validators(
                             block_id=it.block_id,
                         )
                     )
+                elif it.block_id is not None and it.block_id in confirmed_blocks:
+                    upgrade = _SCAN_CONFIRMED_UPGRADES.get(it.category)
+                    if upgrade is not None:
+                        new_category, new_action = upgrade
+                        upgraded_verified.append(
+                            ReviewItem(
+                                page_number=it.page_number,
+                                severity="informational",
+                                category=new_category,
+                                message=it.message,
+                                expected_action=new_action,
+                                validator=it.validator,
+                                block_id=it.block_id,
+                            )
+                        )
+                    else:
+                        upgraded_verified.append(it)
                 else:
                     upgraded_verified.append(it)
             items = upgraded_verified
