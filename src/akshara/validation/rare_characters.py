@@ -11,6 +11,7 @@ import unicodedata
 from collections import Counter
 from typing import Any
 
+from akshara.core.tags import strip_footnote_callouts_plain
 from akshara.validation import ReviewItem
 
 MAX_OCCURRENCES = 2
@@ -23,7 +24,15 @@ def _is_marked_letter(ch: str) -> bool:
 
 def validate_rare_characters(blocks: list[dict[str, Any]]) -> list[ReviewItem]:
     texts = [
-        (b, unicodedata.normalize("NFC", str(b.get("plain_text") or "")))
+        (
+            b,
+            unicodedata.normalize(
+                "NFC",
+                strip_footnote_callouts_plain(str(b.get("tagged_text") or ""), keep_marked_letters=True)
+                if b.get("tagged_text")
+                else str(b.get("plain_text") or ""),
+            ),
+        )
         for b in blocks
         if b.get("type") not in _SKIP_TYPES
     ]

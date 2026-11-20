@@ -1,8 +1,6 @@
 {
   "version": "correction-v2",
   "book_id": "judicial-revenue-systems-india-rammohun-1832",
-  "run_id": "g38-batch-v1",
-  "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
   "corrections": [
     {
       "correction_id": "scan-check-2026-11-17-p0139-b0005",
@@ -108,6 +106,28 @@
       "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
       "note": "Checked page_0149.png (p.125): inserted empty stub header slot so NOS./ALLOWANCES subheaders span 9 columns aligned with body.",
       "created_at": "2026-11-17T06:50:59.770749+00:00"
+    },
+    {
+      "correction_id": "d42-rammohun-p0139-b0005-frac",
+      "page_number": 139,
+      "block_id_hint": "p0139-b0005",
+      "anchor_text": "By a comparative view of the Revenues of Bengal, Behar and Orissa, from the period of the Perpetual Settlement, it appears that, in the thirty-five years, from ",
+      "op": "set_text",
+      "replacement_tagged_text": "By a comparative view of the Revenues of Bengal, Behar and Orissa, from the period of the Perpetual Settlement, it appears that, in the thirty-five years, from 1792-3 to 1827-8, there was a total increase on the whole amount of the Revenue of above 100 per cent. (101·71), and that this increase has been steady and progressive up to the present time; in the first seventeen years (from 1792-3 to 1839-10), it was about 42½ per cent.; in the next eighteen years (from 1809-10 to 1827-8) 43 <sup>8</sup>⁄<sub>10</sub> per cent., and in the last ten years of that period (from 1817-18 to 1827-8) it was nearly 30 per cent.",
+      "reviewer": "chief-archivist",
+      "note": "Scan-verified '43 8/10 per cent.' on p. 139 (printed p. 115).",
+      "created_at": "2026-11-20T09:35:00+00:00"
+    },
+    {
+      "correction_id": "d42-rammohun-p0140-b0005-frac",
+      "page_number": 140,
+      "block_id_hint": "p0140-b0005",
+      "anchor_text": "By a comparative view of the revenue of the old British territory in Madras, it appears that during the same period of thirty-five years (i. e. from 1793 to 182",
+      "op": "set_text",
+      "replacement_tagged_text": "By a comparative view of the revenue of the old British territory in Madras, it appears that during the same period of thirty-five years (i. e. from 1793 to 1828, there was an increase of only about 40 per cent. (40·15.) on the total amount of the whole revenue. That the increase during the first seventeen years (from 1793 to 1810) was 43 <sup>23</sup>⁄<sub>100</sub> per cent.; that in the next eight years the increase was only about 3½ per cent.; and that in the last eighteen years, (i. e. from 1810 to 1828) there has been a decrease of 2 <sup>15</sup>⁄<sub>100</sub> per cent.",
+      "reviewer": "chief-archivist",
+      "note": "Scan-verified '43 23/100 per cent.' and '2 15/100 per cent.' on p. 140 (printed p. 116; 1.4323 * 0.9785 = 1.4015).",
+      "created_at": "2026-11-20T09:35:00+00:00"
     }
   ]
 }

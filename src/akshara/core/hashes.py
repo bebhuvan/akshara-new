@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import re
 import unicodedata
@@ -28,6 +29,54 @@ _VLM_UTF8_PERCENT_RE = re.compile(
     r"|%E[0-9A-Fa-f](?:%[89ABab][0-9A-Fa-f]){2}"
     r"|%F[0-4](?:%[89ABab][0-9A-Fa-f]){3})+"
 )
+_HTML_CHAR_ENT_RE = re.compile(r"&(?:#\d{1,7}|#x[0-9a-fA-F]{1,6}|[a-zA-Z][a-zA-Z0-9]{1,15});")
+
+
+def _is_safe_decoded_entity(decoded: str) -> bool:
+    if not decoded or decoded in {"<", ">"}:
+        return False
+    for ch in decoded:
+        code = ord(ch)
+        if (
+            (code < 32 and ch not in "\n\r\t")
+            or code == 127
+            or 0x0080 <= code <= 0x009F
+            or code == 0xFFFD
+            or 0xE000 <= code <= 0xF8FF
+            or 0xF0000 <= code <= 0x10FFFF
+        ):
+            return False
+    return True
+
+
+def _decode_vlm_html_entities(text: str) -> str:
+    """Decode literal HTML character references emitted by VLMs (`&amp;`, `&uuml;`, `&#x0101;`, `&frac12;`)
+    while keeping `<` / `>` markup delimiters (`&lt;` / `&gt;`) and URLs intact.
+    """
+    if "&" not in text or ";" not in text:
+        return text
+    cur = text
+    for _ in range(6):
+        if "&" not in cur or ";" not in cur:
+            break
+        url_spans = [m.span() for m in _URL_SPAN_RE.finditer(cur)] if "://" in cur else []
+
+        def _replace(match: re.Match[str], spans: list[tuple[int, int]] = url_spans) -> str:
+            if spans:
+                ms, me = match.span()
+                if any(us <= ms and me <= ue for us, ue in spans):
+                    return match.group(0)
+            raw_ent = match.group(0)
+            decoded = html.unescape(raw_ent)
+            if decoded != raw_ent and _is_safe_decoded_entity(decoded):
+                return decoded
+            return raw_ent
+
+        nxt = _HTML_CHAR_ENT_RE.sub(_replace, cur)
+        if nxt == cur:
+            break
+        cur = nxt
+    return cur
 
 
 def _decode_vlm_utf8_percent_escapes(text: str) -> str:
@@ -55,15 +104,15 @@ def _decode_vlm_utf8_percent_escapes(text: str) -> str:
 
 
 def nfc_text(text: str) -> str:
-    """Return canonical Unicode NFC text with presentation ligatures (`U+FB00..U+FB06`) decomposed
-    and VLM multi-byte UTF-8 percent-escapes decoded.
+    """Return canonical Unicode NFC text with presentation ligatures (`U+FB00..U+FB06`) decomposed,
+    VLM multi-byte UTF-8 percent-escapes decoded, and non-markup HTML character entities unescaped.
 
     Lexical/orthographic ligatures and archaic characters (`æ`, `œ`, `Æ`, `Œ`, `ſ`, `ß`) are
     deliberately preserved intact for 100% diplomatic fidelity.
     """
     if not text:
         return ""
-    cleaned = _decode_vlm_utf8_percent_escapes(text).translate(_TYPOGRAPHIC_LIGATURE_MAP)
+    cleaned = _decode_vlm_html_entities(_decode_vlm_utf8_percent_escapes(text)).translate(_TYPOGRAPHIC_LIGATURE_MAP)
     return unicodedata.normalize("NFC", cleaned)
 
 

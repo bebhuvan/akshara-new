@@ -16,7 +16,10 @@ from typing import Any
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.size_budget import measure_source
-from akshara.validation.compiled_edition import count_ast_section_note_callouts
+from akshara.validation.compiled_edition import (
+    count_ast_leaked_entities_and_pseudo_tags,
+    count_ast_section_note_callouts,
+)
 
 _ADJ_STYLE_TAG_RE = re.compile(r"</(i|b|sc)>\s*<\1>")
 _ADJ_SAME_LINE_TAG_RE = re.compile(r"</(i|b|sc)>[ \t]*<\1>")
@@ -38,6 +41,7 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "unjudged_tables_marked_verified",
     "books_with_zero_total_tables_badged_arithmetic",
     "unlinked_ast_footnotes",
+    "ast_leaked_html_entities_or_pseudo_tags",
     "multiline_style_spans_crossing_newline",
     "markdown_leaked_placeholder_tokens",
     "markdown_dropped_ast_note_callouts",
@@ -167,6 +171,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "books_with_zero_total_tables_badged_arithmetic": 0,
         "total_ast_footnotes": 0,
         "unlinked_ast_footnotes": 0,
+        "ast_leaked_html_entities_or_pseudo_tags": 0,
         "multiline_style_spans_crossing_newline": 0,
         "markdown_leaked_placeholder_tokens": 0,
         "markdown_dropped_ast_note_callouts": 0,
@@ -190,6 +195,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
 
         counts["compiled_books"] += 1
         ast_doc = json.loads(ast_path.read_text(encoding="utf-8"))
+        counts["ast_leaked_html_entities_or_pseudo_tags"] += count_ast_leaked_entities_and_pseudo_tags(ast_doc)
 
         if cfg.active_run_id:
             ir_path = repo.run_dir(cfg.book_id, cfg.active_run_id, kind="canonical") / "ir" / "blocks.json"
@@ -331,10 +337,13 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
             for pr_file in pr_dir.glob("*.print.html"):
                 pr_txt = pr_file.read_text(encoding="utf-8")
                 fn_ref_cnt = pr_txt.count("class='fn-ref'") + pr_txt.count('class="fn-ref"')
+                fn_backref_cnt = pr_txt.count("class='fn-backref'") + pr_txt.count('class="fn-backref"')
                 fn_page_cnt = pr_txt.count("class='fn-page-link'") + pr_txt.count('class="fn-page-link"')
                 sec_fn_cnt = sum(len(s.get("footnotes") or []) for s in (ast_doc.get("sections") or []))
-                counts["print_unlinked_endnotes"] += max(0, expected_note_occ - fn_ref_cnt) + max(
-                    0, sec_fn_cnt - fn_page_cnt
+                counts["print_unlinked_endnotes"] += (
+                    max(0, expected_note_occ - fn_ref_cnt)
+                    + max(0, len(ast_note_counts) - fn_backref_cnt)
+                    + max(0, sec_fn_cnt - fn_page_cnt)
                 )
 
     return counts

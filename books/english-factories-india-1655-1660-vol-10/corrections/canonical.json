@@ -89,6 +89,17 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Verified on scan p. 444 (printed 432): macron printed on 'Lahrībandar'.",
       "created_at": "2026-11-19T13:02:00+00:00"
+    },
+    {
+      "correction_id": "d42-vol10-p0081-b0005-frac",
+      "page_number": 81,
+      "block_id_hint": "p0081-b0005",
+      "anchor_text": "Untill now that severall Banian merchants of quallity, which came up to Matra and Gocall5 to worship, are retourning to Amahdabad, soe well attended with souldi",
+      "op": "set_text",
+      "replacement_tagged_text": "Untill now that severall Banian merchants of quallity, which came up to Matra and Gocall<sup>5</sup> to worship, are retourning to Amahdabad, soe well attended with souldiers that it is conceived he may with them travaile safely, and therefor is with his good will dismissed, receiveing what was judged necessary for his accomodation, vizt., two oxon and the howse coach; one clock, given the factory by Mr. Knipe;<sup>6</sup> one silver spoone, poiz 3 tol[as] 2½ vals; 12 parcell citching ware, poiz 15 seers copper; one paule;<sup>7</sup> cash in species, 171½ rupees.",
+      "reviewer": "chief-archivist",
+      "note": "Scan-verified 'poiz 3 tol[as] 2½ vals;' on p. 81.",
+      "created_at": "2026-11-20T09:35:00+00:00"
     }
   ]
 }

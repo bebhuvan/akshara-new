@@ -785,7 +785,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "63ed818cb1f17c10961d1ce35cf64f5862010465e2aaabeb2b8f921e538a3ebb",
-      "page_text_sha256": "8a09df64f31eeff00a2b16b58d4739eba8d0ad92cff9f4347e7373f71074b851",
+      "page_text_sha256": "2f2d5801d1026fa93fd0e2fb40ef48bfd43b4afc30dc281a0ef64431f72baab0",
       "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
       "verified_at": "2026-11-17T01:50:00+00:00",
       "evidence": {

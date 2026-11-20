@@ -203,57 +203,55 @@ def apply_book_corrections(
 
 
 _ADJ_SAME_TAG_RE = re.compile(r"</(i|b|sc)>\s*<\1>", re.IGNORECASE)
+_NEEDS_TAG_PARSE_RE = re.compile(
+    r"(?:<(?!/?(?:i|b|sc|sup|sub|unclear)>)[a-zA-Z/]|&(?:lt|gt|#0*60|#0*62|#x0*3c|#x0*3e);|"
+    r"<sup\b[^>]*>\s*\d+\s*</sup\s*>\s*<sub\b|\d<sup\b[^>]*>\s*\d+\s*</sup\s*>\s*[/\u2044\u2215])",
+    re.IGNORECASE,
+)
+
+
+def _needs_orthography_or_tag_refresh(tagged: str, plain: str) -> bool:
+    from akshara.core.hashes import nfc_text
+
+    return (
+        nfc_text(tagged) != tagged
+        or nfc_text(plain) != plain
+        or bool("</" in tagged and _ADJ_SAME_TAG_RE.search(tagged))
+        or bool("<sup" in tagged and _FUSED_ABBREV_CALLOUT_SUP_RE.search(tagged))
+        or bool(("<" in tagged or "&" in tagged) and _NEEDS_TAG_PARSE_RE.search(tagged))
+    )
 
 
 def _normalize_ir_block_orthography(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Ensure blocks loaded from older `ir/blocks.json` runs receive current `nfc_text`
-    normalization (presentation-ligature decomposition, VLM UTF-8 percent-escape repair,
+    and `parse_tagged_text` normalization (presentation-ligature decomposition, VLM UTF-8
+    percent-escape & HTML entity decoding, fraction/style pseudo-tag canonicalization,
     and adjacent same-style inline tag coalescing).
     """
-    from akshara.core.hashes import nfc_text
-
     out: list[dict[str, Any]] = []
     for blk in blocks:
         tt = str(blk.get("tagged_text") or "")
         pt = str(blk.get("plain_text") or "")
         cells = blk.get("cells")
-        needs_block_refresh = (
-            nfc_text(tt) != tt
-            or nfc_text(pt) != pt
-            or bool("</" in tt and _ADJ_SAME_TAG_RE.search(tt))
-            or bool("<sup" in tt and _FUSED_ABBREV_CALLOUT_SUP_RE.search(tt))
-        )
+        needs_block_refresh = _needs_orthography_or_tag_refresh(tt, pt) or ("<" in tt and not blk.get("style_spans"))
         needs_cell_refresh = False
         if cells:
             for c in cells:
                 raw_ct = str(c.get("tagged_text") if "tagged_text" in c else c.get("text") or "")
                 raw_cp = str(c.get("plain_text") or "")
-                if (
-                    nfc_text(raw_ct) != raw_ct
-                    or nfc_text(raw_cp) != raw_cp
-                    or bool("</" in raw_ct and _ADJ_SAME_TAG_RE.search(raw_ct))
-                ):
+                if _needs_orthography_or_tag_refresh(raw_ct, raw_cp):
                     needs_cell_refresh = True
                     break
         if not needs_block_refresh and not needs_cell_refresh:
             out.append(blk)
             continue
         updated = dict(blk)
-        if needs_block_refresh:
-            nt, np, nspans = parse_tagged_text(tt)
-            updated["tagged_text"] = nt
-            updated["plain_text"] = np
-            updated["style_spans"] = [s.to_dict() for s in nspans]
         if needs_cell_refresh and cells:
             new_cells = []
             for c in cells:
                 raw_ct = str(c.get("tagged_text") if "tagged_text" in c else c.get("text") or "")
                 raw_cp = str(c.get("plain_text") or "")
-                if (
-                    nfc_text(raw_ct) != raw_ct
-                    or nfc_text(raw_cp) != raw_cp
-                    or bool("</" in raw_ct and _ADJ_SAME_TAG_RE.search(raw_ct))
-                ):
+                if _needs_orthography_or_tag_refresh(raw_ct, raw_cp):
                     cnt, cnp, _ = parse_tagged_text(raw_ct)
                     nc = dict(c)
                     if "text" in nc or "tagged_text" not in nc:
@@ -265,6 +263,16 @@ def _normalize_ir_block_orthography(blocks: list[dict[str, Any]]) -> list[dict[s
                 else:
                     new_cells.append(c)
             updated["cells"] = new_cells
+            if not needs_block_refresh and blk.get("type") == "table_row":
+                tt = " | ".join(
+                    str(c.get("tagged_text") if "tagged_text" in c else c.get("text") or "") for c in new_cells
+                )
+                needs_block_refresh = True
+        if needs_block_refresh:
+            nt, np, nspans = parse_tagged_text(tt)
+            updated["tagged_text"] = nt
+            updated["plain_text"] = np
+            updated["style_spans"] = [s.to_dict() for s in nspans]
         out.append(updated)
     return out
 
@@ -274,10 +282,12 @@ _NON_TEXT_TYPES = frozenset({"illustration", "caption", "running_header", "folio
 
 def _footnotes_of_previous_text_page(by_page: dict[int, list[dict[str, Any]]], pnum: int) -> list[dict[str, Any]]:
     """Footnotes of the nearest earlier page that holds text, skipping blank leaves and plates (at most 4 back)."""
+    from akshara.validation.apparatus_and_integrity import order_two_column_page_footnotes
+
     for back in range(1, 5):
         blocks = by_page.get(pnum - back) or []
         if any(b.get("type") not in _NON_TEXT_TYPES for b in blocks):
-            return [b for b in blocks if b.get("type") == "footnote"]
+            return order_two_column_page_footnotes([b for b in blocks if b.get("type") == "footnote"])
     return []
 
 
@@ -289,7 +299,10 @@ def _propagate_footnote_continuations(
     from Stage 4 `continuation_decisions` and deterministic mid-sentence continuation syntax,
     ensuring validator parity matches `BookAST` global footnote stitching.
     """
-    from akshara.validation.apparatus_and_integrity import is_unnumbered_bibliographic_note
+    from akshara.validation.apparatus_and_integrity import (
+        is_unnumbered_bibliographic_note,
+        order_two_column_page_footnotes,
+    )
 
     parent_ids: set[str] = set()
     cont_ids: set[str] = set()
@@ -312,12 +325,14 @@ def _propagate_footnote_continuations(
             continue
 
         curr_blocks = by_page[pnum]
-        first_curr_fn: dict[str, Any] | None = None
+        ordered_curr_fns = order_two_column_page_footnotes([b for b in curr_blocks if b.get("type") == "footnote"])
+        first_curr_fn: dict[str, Any] | None = ordered_curr_fns[0] if ordered_curr_fns else None
         prev_non_trivial_type: str | None = None
         for b in curr_blocks:
             bt = b.get("type")
+            if first_curr_fn is not None and b is first_curr_fn:
+                break
             if bt == "footnote":
-                first_curr_fn = b
                 break
             if bt not in {"running_header", "folio", "scanner_residue", "noise"}:
                 prev_non_trivial_type = str(bt)
@@ -407,8 +422,10 @@ def prepare_post_correction_blocks(
 
 
 def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str, Any]) -> int | None:
+    from akshara.core.hashes import nfc_text
+
     hint_id = corr.get("block_id_hint")
-    anchor = (corr.get("anchor_text") or "").strip()
+    anchor = nfc_text((corr.get("anchor_text") or "").strip())
 
     # 1. If block_id_hint matches AND anchor_text is either absent or reasonably similar, use exact block_id
     if hint_id:
@@ -416,24 +433,30 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
             if blk["block_id"] == hint_id:
                 if not anchor:
                     return idx
-                sim = difflib.SequenceMatcher(None, anchor, blk.get("plain_text", "")).ratio()
-                if anchor in blk.get("plain_text", "") or sim >= 0.55:
+                blk_plain = nfc_text(str(blk.get("plain_text") or ""))
+                sim = difflib.SequenceMatcher(None, anchor, blk_plain).ratio()
+                if anchor in blk_plain or sim >= 0.55:
                     return idx
 
-    # 2. Fallback: fuzzy/substring anchor match across all blocks on the same physical page!
+    # 2. Fallback: unambiguous substring or (>= 12 char) fuzzy anchor match across blocks on the same page
     if anchor:
-        for idx, blk in enumerate(page_blocks):
-            if anchor in blk.get("plain_text", ""):
-                return idx
-        best_idx: int | None = None
-        best_ratio = 0.0
-        for idx, blk in enumerate(page_blocks):
-            ratio = difflib.SequenceMatcher(None, anchor, blk.get("plain_text", "")).ratio()
-            if ratio > best_ratio:
-                best_ratio = ratio
-                best_idx = idx
-        if best_idx is not None and best_ratio >= 0.65:
-            return best_idx
+        substr_hits = [
+            idx for idx, blk in enumerate(page_blocks) if anchor in nfc_text(str(blk.get("plain_text") or ""))
+        ]
+        if len(substr_hits) == 1:
+            return substr_hits[0]
+        if len(substr_hits) > 1 or len(anchor) < 12:
+            return None
+        scored = sorted(
+            (
+                (difflib.SequenceMatcher(None, anchor, nfc_text(str(blk.get("plain_text") or ""))).ratio(), idx)
+                for idx, blk in enumerate(page_blocks)
+            ),
+            reverse=True,
+        )
+        if scored and scored[0][0] >= 0.65:
+            if len(scored) == 1 or (scored[0][0] - scored[1][0]) >= 0.05:
+                return scored[0][1]
     return None
 
 

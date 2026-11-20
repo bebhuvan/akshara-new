@@ -191,6 +191,39 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Fix U+0123 -> ī ([Hakīm Khush-hāl]).",
       "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "efi-v1-p0076-b0003-d42-iast",
+      "page_number": 76,
+      "block_id_hint": "p0076-b0003",
+      "anchor_text": "presents to the Great Mogul, ‘which were received with as much honor as their barbarous pride and custtooms affoord to any the like from any",
+      "op": "set_text",
+      "replacement_tagged_text": "presents to the Great Mogul, ‘which were received with as much honor as their barbarous pride and custtooms affoord to any the like from any absolute prince, though far inferior to that respect due unto them. I have stroven, sometimes to displeasure, with their tricks of unmeasured greatenes rather then to endure any scorne. . . . I have sought to meyntayne upright Your Majesties greatenes and dignitie, and withall to effect the ends of the merchant; but these two sometymes cross one another, seeing ther is no way to treate with so monstrous overweening that acknowledgeth no equall. He hath written Your Majestie a lettre full of good woords, but barren of all true effect. His generall [commands?] are yet to publish; what hee will doe I know not. To article on eaven tearms he avoyds, and houlds mee to his owne customs of government by new firmans upon new occasions, in which hee is just and gracious.’ Encloses a translation of Jahāngīr’s letter, but retains the original until his return. He assures the King that he ‘will not live and suffer Your Majesties royall name to bee diminished for any consideration; and for the success of my employment, that I will establish Your Majesties subjects in as good tearms for theire trafique and residences as any strangers or the naturalls themselves enjoy, or at last by our force teach them to know Your Majestie is lord of all the seeas, and can compell that by your power which you have sought with curtesie; which this King cannot yett see for swelling’. The Portuguese ‘rather enviously hinder us then like noble enemies hurte us’; yet ‘want of a peace with them (which by your royall authoritie were easyly commanded) makes all these trades of Indya and hopes of Persia heavy and dangerous to the undertakers’. (<i>Copy in Roe’s hand.</i> 1 <i>p. Printed in ‘The Embassy of Sir Thomas Roe’, p.</i> 495; <i>also in the introduction (p.</i> xxvii) <i>of the ‘Calendar of State Papers, East Indies,</i> 1617–21’.)",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified ī macron against .originals.pdf crop (CSX ġ -> ī).",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "efi-v1-p0366-b0010-d42-iast",
+      "page_number": 366,
+      "block_id_hint": "p0366-b0010",
+      "anchor_text": "1 Apparently the ‘pledge’ referred to on p. 310 (Arabic qabġl, ‘a surety’).",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> Apparently the ‘pledge’ referred to on p. 310 (Arabic <i>qabīl</i>, ‘a surety’).",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified ī macron against .originals.pdf crop (CSX ġ -> ī).",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "d42-vol01-p0268-b0003-frac",
+      "page_number": 268,
+      "block_id_hint": "p0268-b0003",
+      "anchor_text": "kinge to inhabitt. Gollye is theire cheefest porte, where theye are in greate multitudes, and have yearlye shippinge both from Mallacka and Cochine. The commodi",
+      "op": "set_text",
+      "replacement_tagged_text": "kinge to inhabitt. Gollye is theire cheefest porte, where theye are in greate multitudes, and have yearlye shippinge both from Mallacka and Cochine. The commodites theye usiallye bringe up hether is for the most part tyne, spices, and China wares, in lewe wherof theye transporte ambertye callicoes, carpets, and all sortes of thine cloth, which theye die into redds purposlye for saile to the sothwards. This cittye stands upon the river Ganges, whose suifte currant transportes theire friggits with such dexteritye that in five or six dayes theye usiallye go hence to theire portes, but in re-pairinge up agayne spend thrice the tyme.' Their journal, accounts, &c., sent to Surat for conveyance to England. 'Your Worships in some of your former letters requiringe strange birds of this countrye, wee have this yeare sent you a cuppell called Mynoes<sup>1</sup>, bred in the bottom of Bengalla, and have intreded carre to bee taken for theire conveyence from Agra to Surrat, that theye maye come safe to your hands.' (<i>Copy. 2 <sup>1</sup>⁄<sub>2</sub> pp.</i>)",
+      "reviewer": "chief-archivist",
+      "note": "Scan-verified '(Copy. 2 1/2 pp.)' on p. 268.",
+      "created_at": "2026-11-20T09:35:00+00:00"
     }
   ]
 }

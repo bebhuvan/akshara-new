@@ -800,7 +800,7 @@
       "block_id_hint": "p0127-b0004",
       "anchor_text": "FFOR the sales of yor视觉 Comodities, you must vse yor owne discrecõns alwaies holdinge this in mynde the tyme of the comeing of or shipps and [procure] 20,000 ba",
       "op": "set_text",
-      "replacement_tagged_text": "FFOR the sales of yo<sup>r</sup>Comodities, you must vse yo<sup>r</sup> owne discrecõns alwaies holdinge this in mynde the tyme of the comeing of o<sup>r</sup> shipps and [procure] 20,000 bagge of pepp as neere as you cann to be in readynes agayst their comeing and asmuch money as will dispatch them here of chardge for this next accompte, I will not haue willinglie to be mingled w<sup>th</sup> any other, If yt please god to send me home I will wryte to you att lardge aboute this pointe for yt will ymport vs that are ymployed in this busines, myne opinion is to putt yo<sup>r</sup> selues out of Comodities as soone as you cann &amp; putt yo<sup>r</sup> selues into pepps for in soe doinge you may chaunce to benefitt the Company in the defraying yo<sup>r</sup> chardge for they shall be at aboue 850<sup>li</sup> the yeare chardge in theis parte.",
+      "replacement_tagged_text": "FFOR the sales of yo<sup>r</sup>Comodities, you must vse yo<sup>r</sup> owne discrecõns alwaies holdinge this in mynde the tyme of the comeing of o<sup>r</sup> shipps and [procure] 20,000 bagge of pepp as neere as you cann to be in readynes agayst their comeing and asmuch money as will dispatch them here of chardge for this next accompte, I will not haue willinglie to be mingled w<sup>th</sup> any other, If yt please god to send me home I will wryte to you att lardge aboute this pointe for yt will ymport vs that are ymployed in this busines, myne opinion is to putt yo<sup>r</sup> selues out of Comodities as soone as you cann & putt yo<sup>r</sup> selues into pepps for in soe doinge you may chaunce to benefitt the Company in the defraying yo<sup>r</sup> chardge for they shall be at aboue 850<sup>li</sup> the yeare chardge in theis parte.",
       "reviewer": "scan-check:audit-restore",
       "note": "Fix VLM non-Latin glyph slip in p0127-b0004 while preserving Record Type orthography.",
       "created_at": "2026-11-18T10:32:00+00:00"
@@ -965,7 +965,7 @@
       "block_id_hint": "p0380-b0003",
       "anchor_text": "will not requite the chardge and such other飛行 Commodities as they shall finde theare: Alsoe we would haue you procure the best favor you can wth the Gournor and",
       "op": "set_text",
-      "replacement_tagged_text": "will not requite the chardge and such otherComodities as they shall finde theare: Alsoe we would haue yo<sup>u</sup> procure the best favor yo<sup>u</sup> can w<sup>th</sup> the Gou<sup>r</sup>no<sup>r</sup> and other principall men of each place, yo<sup>u</sup> come to, whereby yo<sup>u</sup> may be able to enforme vs what hope we may haue of trade heereafter to such place, and yo<sup>u</sup> learne whatComodities of o<sup>rs</sup>, kinde, sorte, &amp; Cullo<sup>rs</sup> will vent there, as namelie what Clothes, karsies ppetuanoes or other woollenComodities &amp; what Cullo<sup>rs</sup> are in best and worse request leade, Tynn, Iron, steele, muskette, Calliuers,<sup>1</sup> Dagge,<sup>2</sup> swordblade, headpeece, &amp;c: and alsoe what Commodities they finde there fitt to serue for the Molluccos or other easterne pte, or to bringe home for England w<sup>th</sup> such other informac̃ons as experience there shall enable yo<sup>u</sup> w<sup>th</sup>: Alsoe to send them to any other Citties or places of cheefest trade in those parte, &amp; there to learne the matters before mentioned, and not to lie still at Bantam as yf yo<sup>u</sup> were tyed and bound to that Towne onelie.",
+      "replacement_tagged_text": "will not requite the chardge and such otherComodities as they shall finde theare: Alsoe we would haue yo<sup>u</sup> procure the best favor yo<sup>u</sup> can w<sup>th</sup> the Gou<sup>r</sup>no<sup>r</sup> and other principall men of each place, yo<sup>u</sup> come to, whereby yo<sup>u</sup> may be able to enforme vs what hope we may haue of trade heereafter to such place, and yo<sup>u</sup> learne whatComodities of o<sup>rs</sup>, kinde, sorte, & Cullo<sup>rs</sup> will vent there, as namelie what Clothes, karsies ppetuanoes or other woollenComodities & what Cullo<sup>rs</sup> are in best and worse request leade, Tynn, Iron, steele, muskette, Calliuers,<sup>1</sup> Dagge,<sup>2</sup> swordblade, headpeece, &c: and alsoe what Commodities they finde there fitt to serue for the Molluccos or other easterne pte, or to bringe home for England w<sup>th</sup> such other informac̃ons as experience there shall enable yo<sup>u</sup> w<sup>th</sup>: Alsoe to send them to any other Citties or places of cheefest trade in those parte, & there to learne the matters before mentioned, and not to lie still at Bantam as yf yo<sup>u</sup> were tyed and bound to that Towne onelie.",
       "reviewer": "scan-check:audit-restore",
       "note": "Fix VLM non-Latin glyph slip in p0380-b0003 while preserving Record Type orthography.",
       "created_at": "2026-11-18T10:32:00+00:00"
@@ -976,7 +976,7 @@
       "block_id_hint": "p0380-b0005",
       "anchor_text": "we haue sent in this Ship a younge man one Thomas Emmesworth3 a man of good reputac̃on, and soe we wish you to accompt of him, whoe hath beene brought vp some t",
       "op": "set_text",
-      "replacement_tagged_text": "we haue sent in this Ship a younge man one Thomas Emmesworth<sup>3</sup> a man of good reputac̃on, and soe we wish yo<sup>u</sup> to accompt of him, whoe hath beene brought vp some tyme in Turkey and hath verie good skill in <i>Indico</i>, of all sorte of silke, &amp; otherComodities vsuallie bought in Turkey, whose advise therein we wish yo<sup>u</sup> to followe Alsoe we haue sent in this Shipp three other servaunte, whoe albeit they haue place in the shipp: (Viz) Richard Wooddis<sup>4</sup> pursar, Sophony Cosuke<sup>5</sup> pursers mate, &amp; Edward Nettles<sup>6</sup> Steward, yett we haue inter-",
+      "replacement_tagged_text": "we haue sent in this Ship a younge man one Thomas Emmesworth<sup>3</sup> a man of good reputac̃on, and soe we wish yo<sup>u</sup> to accompt of him, whoe hath beene brought vp some tyme in Turkey and hath verie good skill in <i>Indico</i>, of all sorte of silke, & otherComodities vsuallie bought in Turkey, whose advise therein we wish yo<sup>u</sup> to followe Alsoe we haue sent in this Shipp three other servaunte, whoe albeit they haue place in the shipp: (Viz) Richard Wooddis<sup>4</sup> pursar, Sophony Cosuke<sup>5</sup> pursers mate, & Edward Nettles<sup>6</sup> Steward, yett we haue inter-",
       "reviewer": "scan-check:audit-restore",
       "note": "Fix VLM non-Latin glyph slip in p0380-b0005 while preserving Record Type orthography.",
       "created_at": "2026-11-18T10:32:00+00:00"
@@ -1106,9 +1106,9 @@
       "correction_id": "eic-p0503-b0003-script",
       "page_number": 503,
       "block_id_hint": "p0503-b0003",
-      "anchor_text": "Competent to defray their chardge &amp; make p̱uision of视觉 wch that Countrie may yeald against the arriuall of a second supplie : Butt findinge noe such place, ",
+      "anchor_text": "Competent to defray their chardge & make p̱uision of视觉 wch that Countrie may yeald against the arriuall of a second supplie : Butt findinge noe such place, ",
       "op": "set_text",
-      "replacement_tagged_text": "Competent to defray their chardge &amp; make p̱uision ofComodities w<sup>ch</sup> that Countrie may yeald against the arriuall of a second supplie : Butt findinge noe such place, &amp; p̱ceedinge to Bantam o<sup>r</sup> order is thatt the ymploym<sup>t</sup> of o<sup>r</sup> shipps for p̱formance of their ladeinge bee att yo<sup>r</sup> direcc̃on to procure sufficient ladeinge for the Hector &amp; Thomas of such Comodities as shall be most fitt for sale in England &amp; to speede them away thither vnder the conduct &amp; Comand of Capt Towerson as was said before for Suratt. In the search of w<sup>ch</sup> trade yo<sup>u</sup> are to vnderstand that att Makassa an island neare <i>Celebres</i> there is greete store of Rice w<sup>ch</sup> beinge carryed to Banda will yeald three for one, att w<sup>ch</sup> Island there may be had 100 Tonns of Nutmegge &amp; Mace as is informed.",
+      "replacement_tagged_text": "Competent to defray their chardge & make p̱uision ofComodities w<sup>ch</sup> that Countrie may yeald against the arriuall of a second supplie : Butt findinge noe such place, & p̱ceedinge to Bantam o<sup>r</sup> order is thatt the ymploym<sup>t</sup> of o<sup>r</sup> shipps for p̱formance of their ladeinge bee att yo<sup>r</sup> direcc̃on to procure sufficient ladeinge for the Hector & Thomas of such Comodities as shall be most fitt for sale in England & to speede them away thither vnder the conduct & Comand of Capt Towerson as was said before for Suratt. In the search of w<sup>ch</sup> trade yo<sup>u</sup> are to vnderstand that att Makassa an island neare <i>Celebres</i> there is greete store of Rice w<sup>ch</sup> beinge carryed to Banda will yeald three for one, att w<sup>ch</sup> Island there may be had 100 Tonns of Nutmegge & Mace as is informed.",
       "reviewer": "scan-check:audit-restore",
       "note": "Fix VLM non-Latin glyph slip in p0503-b0003 while preserving Record Type orthography.",
       "created_at": "2026-11-18T10:32:00+00:00"
@@ -1801,7 +1801,7 @@
       "block_id_hint": "p0473-b0005",
       "anchor_text": "5 Item such Marchandize wares and money as the Captaine shall deliur vnto the handẹ of the principall Marchauntẹ, he shall take a receipt from them there, And s",
       "op": "set_text",
-      "replacement_tagged_text": "5 Item such Marchandize wares and money as the Captaine shall deliu<sup>r</sup> vnto the handę of the principall Marchauntę, he shall take a receipt from them there, And such wares and Marchandize as shall be brought into the shipp by the foresaid principall Marchauntę <i>Peter Floris, Lucas Antheumes &amp; Robert</i> <i>Browne</i> or such as shall succeede in their places beinge Marked w<sup>th</sup> the Companies m<sup>r</sup>ke, they shall take a receipt of the Capt<sup>ne</sup>: for the same, and this shall be done soe often as any goodę shall be dischargded forth of the shipp or laden into the shipp. And the Captaine to be carefull that the goodę be well p<sup>r</sup>serued and kept drie, To w<sup>ch</sup> end he shall haue a spetiall care, to looke often tymes vnto the overlopps thatt yt be well kept.",
+      "replacement_tagged_text": "5 Item such Marchandize wares and money as the Captaine shall deliu<sup>r</sup> vnto the handę of the principall Marchauntę, he shall take a receipt from them there, And such wares and Marchandize as shall be brought into the shipp by the foresaid principall Marchauntę <i>Peter Floris, Lucas Antheumes & Robert</i> <i>Browne</i> or such as shall succeede in their places beinge Marked w<sup>th</sup> the Companies m<sup>r</sup>ke, they shall take a receipt of the Capt<sup>ne</sup>: for the same, and this shall be done soe often as any goodę shall be dischargded forth of the shipp or laden into the shipp. And the Captaine to be carefull that the goodę be well p<sup>r</sup>serued and kept drie, To w<sup>ch</sup> end he shall haue a spetiall care, to looke often tymes vnto the overlopps thatt yt be well kept.",
       "reviewer": "scan-check:visual-audit",
       "note": "Fix U+1EB9 -> ę.",
       "created_at": "2026-11-18T10:35:00+00:00"
@@ -1812,7 +1812,7 @@
       "block_id_hint": "p0473-b0006",
       "anchor_text": "6. Item The principall Marchauntẹ shall neither doe nor pretend to begynne to doe any thinge (wch is wthout the Compasse of their tradeinge) wthout the Counsell",
       "op": "set_text",
-      "replacement_tagged_text": "6. Item The principall Marchauntę shall neither doe nor pretend to begynne to doe any thinge (w<sup>ch</sup> is w<sup>th</sup>out the Compasse of their tradeinge) w<sup>th</sup>out the Counsell of the Captaine and other ffactors, whether ytt be in setling any ffactorie, or any contract or agreem<sup>t</sup> to be made w<sup>th</sup> any kinge or Potentate in the Indies, neither shall the Captaine haue any authoritie on the land, to haue any thinge to doe w<sup>th</sup> the trade of Marchandize. But therein whollie wee doe authorize and putt in trust o<sup>r</sup> principall Marchauntę Peter ffloris, Lucas Antheumes and <i>Robert Browne</i> to be cheefe Comanders on the Land to the end they may pforme their busines accordinge to their owne invention. And Thomas Essington, Symon Evans, Adam Denton, &amp; George Chauncey shall be w<sup>th</sup> them to assiste them both in keepinge bookes of accomptę, as alsoe the Cashe. Butt not meete to disburse any money (eyther in the chardges or otherwyse) w<sup>th</sup>out the knowledge and expresse Comandement of the principall Marchauntę.",
+      "replacement_tagged_text": "6. Item The principall Marchauntę shall neither doe nor pretend to begynne to doe any thinge (w<sup>ch</sup> is w<sup>th</sup>out the Compasse of their tradeinge) w<sup>th</sup>out the Counsell of the Captaine and other ffactors, whether ytt be in setling any ffactorie, or any contract or agreem<sup>t</sup> to be made w<sup>th</sup> any kinge or Potentate in the Indies, neither shall the Captaine haue any authoritie on the land, to haue any thinge to doe w<sup>th</sup> the trade of Marchandize. But therein whollie wee doe authorize and putt in trust o<sup>r</sup> principall Marchauntę Peter ffloris, Lucas Antheumes and <i>Robert Browne</i> to be cheefe Comanders on the Land to the end they may pforme their busines accordinge to their owne invention. And Thomas Essington, Symon Evans, Adam Denton, & George Chauncey shall be w<sup>th</sup> them to assiste them both in keepinge bookes of accomptę, as alsoe the Cashe. Butt not meete to disburse any money (eyther in the chardges or otherwyse) w<sup>th</sup>out the knowledge and expresse Comandement of the principall Marchauntę.",
       "reviewer": "scan-check:visual-audit",
       "note": "Fix U+1EB9 -> ę.",
       "created_at": "2026-11-18T10:35:00+00:00"
@@ -1821,9 +1821,9 @@
       "correction_id": "eic-p0473-b0007-rt",
       "page_number": 473,
       "block_id_hint": "p0473-b0007",
-      "anchor_text": "7 Item Itt is expreslie ordered, that by agenerall Consent of you the Captaine Marchauntẹ ffactors &amp; Marriners some good order be by you taken, and sett dow",
+      "anchor_text": "7 Item Itt is expreslie ordered, that by agenerall Consent of you the Captaine Marchauntẹ ffactors & Marriners some good order be by you taken, and sett dow",
       "op": "set_text",
-      "replacement_tagged_text": "7 Item Itt is expreslie ordered, that by agenerall Consent of you the Captaine Marchauntę ffactors &amp; Marriners some good order be by yo<sup>u</sup> taken, and sett downe in writeing, soe soone as",
+      "replacement_tagged_text": "7 Item Itt is expreslie ordered, that by agenerall Consent of you the Captaine Marchauntę ffactors & Marriners some good order be by yo<sup>u</sup> taken, and sett downe in writeing, soe soone as",
       "reviewer": "scan-check:visual-audit",
       "note": "Fix U+1EB9 -> ę.",
       "created_at": "2026-11-18T10:35:00+00:00"
@@ -2003,6 +2003,127 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Scan p. 590: restore Constitucõns.",
       "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "eic-p0106-b0003-d42-rt",
+      "page_number": 106,
+      "block_id_hint": "p0106-b0003",
+      "anchor_text": "we by the advyse of or Councell for crtaine causes and Consideracõns vs moueinge Haue fullie resolved and determined to cause to be now newl",
+      "op": "set_text",
+      "replacement_tagged_text": "we by the advyse of o<sup>r</sup> Councell for c<sup>r</sup>taine causes and Consideracõns vs moueinge Haue fullie resolved and determined to cause to be now newlie made stricken and Coyned w<sup>th</sup>in o<sup>r</sup> said Mynte c<sup>r</sup>teine money & Coyne out of Bullion plate and forreine sylver, to be made stricken and Coyned w<sup>th</sup> y<sup>e</sup> p̄cullies on thone syde, & o<sup>r</sup> Armes of England on thother syde at c<sup>r</sup>taine values and ratę by vs appointed therefore & heerafter in theis presentę expressed or mencioned w<sup>ch</sup> money and coyne is principallie by vs intended to be for thuse traffique and trade of c<sup>r</sup>teine o<sup>r</sup> marchauntę latelie by vs incorporated by the name of Gou<sup>r</sup>no<sup>r</sup> & Companie of m<sup>r</sup>chauntę of London trading into the East Indies & the same money to be made of the ffines of Eleaven ouncę twoe penny weight of fine sylver & eighteene penny weight of allay in the pound w<sup>t</sup> of Troy as is specified in certaine Indentures beareing date the 30<sup>th</sup> day of Ianuarie in the 25<sup>th</sup> yeare of o<sup>r</sup> reigne, conc<sup>r</sup>ning makeing and coyning of certeine other o<sup>r</sup> moneys of gold and siluer p̄ticulerlie mencioned in the",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "eic-p0147-b0003-d42-rt",
+      "page_number": 147,
+      "block_id_hint": "p0147-b0003",
+      "anchor_text": "securitie & the saffetie of yor p̣sons being p̅vided for then yor wholle Companie to be admonished to behaue them selues peaceably & Civilli",
+      "op": "set_text",
+      "replacement_tagged_text": "securitie & the saffetie of yo<sup>r</sup> ꝑsons being ꝑvided for then yo<sup>r</sup> wholle Companie to be admonished to behaue them selues peaceably & Civillie towardes the people of that place, where you refresh for the supplie of yo<sup>r</sup> wantę, & that they be alsoe exhorted to a moderac̃on in feeding of fruitę & fresh victualls of that soyle, the w<sup>ch</sup> by their intemperate & vnmoderate dyet, may breede inconveniences formerlie found by experience to be the losse of many mens liues. And in such place or places of refreshing you shall doe well to giue spetiall order to some men chosen & appointed to that end, to make the gen<sup>r</sup>all ꝑvision bot of ffresh victualls & fruite for the whole ffleete whereby an equall repartition thereof may be made for the Company of eu<sup>r</sup>y shipp and that eu<sup>r</sup>y one be not w<sup>th</sup>[out] lymitac̃on, to victuall hymselfe according to his intemperate appetite, and this order to be taken ꝑhibiting eu<sup>r</sup>y ꝑson vpon payne of seveare ponishm<sup>te</sup> that they doe not raunge and straggle after fresh victualls and fruitę but by such order as shall be p<sup>r</sup>scribed vnto them.",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "eic-p0147-b0005-d42-rt",
+      "page_number": 147,
+      "block_id_hint": "p0147-b0005",
+      "anchor_text": "VPPON such oportunities of necessarie landinge of yor people for refreshinge, wch by noe meanes we would haue otherwyse to be vsed vpon ligh",
+      "op": "set_text",
+      "replacement_tagged_text": "VPPON such oportunities of necessarie landinge of yo<sup>r</sup> people for refreshinge, w<sup>ch</sup> by noe meanes we would haue otherwyse to be vsed vpon light occasion for that yt will greatlie hinder the voyadge wee doe requier you to giue order vnto the preacher to prepare him selfe to preach to the people being Come together out of the seu<sup>r</sup>all shipps, makeing his choyse of such ffitt argum<sup>te</sup> & places of scripture as may be most agreable to the tyme and occasion whereby the whole Company may be exhorted and taught the better to carrie themselues in the gen<sup>r</sup>all busynes. And that the preacher may haue the more Comforte in his mynistry, we pray you be carefull that all due respectę be geven him, not onelie by yo<sup>r</sup> selfe but by the wholle Company that his doctrine & exhortac̃ons by Contempt or neglect of his mynistrye retourne not w<sup>th</sup>out proffitt. for the place of yo<sup>r</sup> refreshinge we wish yt to be the Iland of St Lawrence, but not at Saldania in any wyse for the inconveniences of that Iland noted vnto vs by men of good experience, & their causion geven vs to be ware of the daunger of that place wherefore we requier you to shun this place as o<sup>r</sup> expresse order & will herein.",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "eic-p0190-b0004-d42-rt",
+      "page_number": 190,
+      "block_id_hint": "p0190-b0004",
+      "anchor_text": "15 venice Redde 10 popingey greenes 15 flame Collors 10 grasse greenes } 70 peece at 53<s-sup>1</s-sup>⁄<s-sub>4</s-sub>s ₱ peece 0183li 06s",
+      "op": "set_text",
+      "replacement_tagged_text": "15 venice Reddę 10 popingey greenes 15 flame Collors 10 grasse greenes } 70 peecę at 53 <sup>1</sup>⁄<sub>4</sub><sup>s</sup> ꝑ peece 0183<sup>li</sup> 06<sup>s</sup> 08<sup>d</sup>.<sup>1</sup> 10 yellowes 10 Watchettę<sup>2</sup>",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "eic-p0190-b0006-d42-rt",
+      "page_number": 190,
+      "block_id_hint": "p0190-b0006",
+      "anchor_text": "[10] Northeren Doozons Reade att } 0042 10 00 4li 5s ₱ peece",
+      "op": "set_text",
+      "replacement_tagged_text": "[10] Northeren Doozons Readę att } 0042 10 00 4<sup>li</sup> 5<sup>s</sup> ꝑ peece",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "eic-p0190-b0024-d42-rt",
+      "page_number": 190,
+      "block_id_hint": "p0190-b0024",
+      "anchor_text": "FOR THE Dragon ouer and aboue 6500 sackes of pepp and 460 bahars of Cloues wch is esteemed the goode } 24000r in that Countrie will puide 40",
+      "op": "set_text",
+      "replacement_tagged_text": "FOR THE Dragon ouer and aboue 6500 sackes of pepꝑ and 460 bahars of Cloues w<sup>ch</sup> is esteemed the goodę } 24000<sup>r</sup> in that Countrie will ꝑuide 4000 sackę of pepꝑ at 6<sup>r</sup> ꝑ sack ...",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "eic-p0206-b0009-d42-rt",
+      "page_number": 206,
+      "block_id_hint": "p0206-b0009",
+      "anchor_text": "INPRIMIS wheareas we they mrchauntę aforesaid wth a greate chardge & trouble haue prepared twoe shipps & a Pynnace viz the Read Dragon of 70",
+      "op": "set_text",
+      "replacement_tagged_text": "INPRIMIS wheareas we they m<sup>r</sup>chauntę aforesaid w<sup>th</sup> a greate chardge & trouble haue prepared twoe shipps & a Pynnace viz the Read Dragon of 700 Tonns Anthonie Hippon<sup>3</sup> m<sup>r</sup>, the Hector of 500 Tonns Mathew Mollineux<sup>4</sup> m<sup>r</sup>, & the Consent of 115 Tonns Edmond Bonham m<sup>r</sup>, for a voyadge by Godę grace by them to be made to theast Indies, & haue furnished the same sufficientlie,",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "eic-p0223-b0007-d42-rt",
+      "page_number": 223,
+      "block_id_hint": "p0223-b0007",
+      "anchor_text": "44 ITEM we wish that yf att yor comeing to Bantam, it be not thought ffitt that the Pinnasse be theare left to traffique from place to place",
+      "op": "set_text",
+      "replacement_tagged_text": "44 ITEM we wish that yf att yo<sup>r</sup> comeing to Bantam, it be not thought ffitt that the Pinnasse be theare left to traffique from place to place as we doe desire. Then o<sup>r</sup> will is that some one or twoe of o<sup>r</sup> ffactors left theare shall by the best meanes they cann there finde, goe as passengers in some other shipps, to finde out trade in such places as shall be thought needfull as Mesapatania<sup>3</sup> in the partes of Bengalla Cheremandall S<sup>t</sup> Thome or any other places fitt for trade, & to take good observac̃on what English Comodities, as Iron, Tynn, Leade, steele Clothes kersies and Saies w<sup>th</sup> their seu<sup>r</sup>all kinde & Coullo<sup>rs</sup> are there best in request, & their value: As alsoe what Comodities are theare to be bought, as namely Pyntados, & such like, for the <i>Molloccos</i> And likewyse booke Callicutte & lanes called casa, & such other thinge as may serve for England where the finest sorte will serve best, w<sup>th</sup> Pearles, stones, Muske Bezar, & such like, w<sup>th</sup> their seu<sup>r</sup>all prices, wherein we wishe Pennell to be cheeflie ymployed, for Callicutte lanes &c : & other ffactors according to their skill in other Comodities, The Omission of seekeinge out whereof all this while hath",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "eic-p0404-b0005-d42-rt",
+      "page_number": 404,
+      "block_id_hint": "p0404-b0005",
+      "anchor_text": "BY the Dragon wch God be praysed arryved at Plymouth the middle of Septemb̅ last we receiued lres twoe from you Iohn Hearne one from Rob̄t B",
+      "op": "set_text",
+      "replacement_tagged_text": "BY the Dragon w<sup>ch</sup> God be praysed arryved at Plymouth the middle of Septembƀ last we receiued lres twoe from yo<sup>u</sup> Iohn Hearne one from Roƀt Browne one from Iohn Sarys & one from Henry Sydall: By Iohn Hearnes łre the third of Septembƀ we haue aduise what pepp, Alloes, white Benyamin and silke was sent for o<sup>r</sup> accompt all w<sup>ch</sup> we haue receiued by Godę favo<sup>r</sup> althoughe the Ship was very leakye and came weaklie home, in soe yll case as that we durst scarce adventure her (after she was lightened aboue 100 Tonns []) to come for London notw<sup>th</sup>standinge we finde avery greate want of the pepp yo<sup>u</sup> write was put abourd, to the full want as yt appeth to vs to be, Aboue twentie Tuns each Tun cont 2000 waight :<sup>1</sup> w<sup>ch</sup> seemeth the more strange vnto vs in that the pepp yo<sup>u</sup> laded at Bantam had lyen soe longe and dryed soe much, that of 7489 sackę, there was lost 238 there, all w<sup>ch</sup> Considered together maketh vs thinke that o<sup>r</sup> busines was not well husbanded neither w<sup>th</sup> yo<sup>u</sup> nor in the Shipp comeinge home: Therefore we pray yo<sup>u</sup> that hereafter nothinge be bought nor sould privatelie but that yo<sup>r</sup> Iournall or booke Couchant may contynually lay open for eu<sup>r</sup>y one that is o<sup>r</sup> ffacto<sup>r</sup> to looke vpon, for wee hould yt noe way fitt, that he that is o<sup>r</sup> cheefe ffacto<sup>r</sup>, should carrie all the accomptę close to him selfe in such sorte that those whoe are w<sup>th</sup> him can giue noe reason howe o<sup>r</sup> Comodities are lessened, guiftę given, nor howe the wantę doe happen as some of yo<sup>r</sup> selues haue written vnto vs in theis yo<sup>r</sup> łres, that yo<sup>u</sup> can yeald vs noe reason w<sup>ch</sup> way the foresaid 238 baggę of pepp should be lost :",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "eic-p0421-b0003-d42-rt",
+      "page_number": 421,
+      "block_id_hint": "p0421-b0003",
+      "anchor_text": "Lawes1 Mr & the little Darlinge William Pemerton Mr: for a voyadge by Godẝ grace in them to be made to the East Indies [and] haue furnished ",
+      "op": "set_text",
+      "replacement_tagged_text": "Lawes<sup>1</sup> M<sup>r</sup> & the little Darlinge William Pemerton M<sup>r</sup>: for a voyadge by Godę grace in them to be made to the East Indies [and] haue furnished the same sufficientlie & in plentifull manner w<sup>th</sup> men tackle victualls & all other needfull ꝑuisions, fitt for such a voyadge  Of an espetiall trust & confidence we haue of the Integrity, wisdome & resoluc̃on of o<sup>r</sup> loueinge freind S<sup>r</sup> Henry Middleton knight doe appointe & authorize him Generall to goe in the <i>Trades increase</i> & to Comand all o<sup>r</sup> said Ships and the men in them, haueinge ꝑcured him sufficient authority from o<sup>r</sup> Sou<sup>r</sup>eigne Lord the kingę ma<sup>tie</sup>: for that purpose<sup>2</sup> not doubtinge but that he will soe behaue himselfe in his chardge as he may bee both feared & loued,  And that he will w<sup>th</sup>all his diligence & endevo<sup>r</sup> prosequute o<sup>r</sup> designes & labo<sup>r</sup> to bringe this costly voyadge to a happie end.",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
+      "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "eic-p0421-b0004-d42-rt",
+      "page_number": 421,
+      "block_id_hint": "p0421-b0004",
+      "anchor_text": "2  Item wee doe appointe and ordeine or loueinge freind mr Nicholas Downton to be Leiuetenant of the said Shipps and men and to take his pas",
+      "op": "set_text",
+      "replacement_tagged_text": "2  Item wee doe appointe and ordeine o<sup>r</sup> loueinge freind m<sup>r</sup> Nicholas Downton to be Leiuetenant of the said Shipps and men and to take his passadge in the Pepꝑ Corne. & Beniamyn Greene to be cheefe Marchaunt in the Little Darlinge as alsoe o<sup>r</sup> good freind m<sup>r</sup> Lawrence ffemell o<sup>r</sup> cheefe Agent for o<sup>r</sup> busines at Suratt in the East Indies  And Mathewe Mollenoux to be Pilott maio<sup>r</sup> for this voyadge, whome we appointe to take passadge in the Trades Increase.  All w<sup>ch</sup> Comanders Marchauntę ffactor<sup>s</sup> M<sup>rs</sup>: & Mariners we trust will soe carry them selues w<sup>th</sup> due respect one to another & obedience to eu<sup>r</sup>y one of their Superior<sup>s</sup> as loue and kindnes may be Contynued on all sides & all wholie apply their wittę and endevo<sup>rs</sup> for the due ꝑformance of this voyadge in the best manner they may for the good of the Company.",
+      "reviewer": "visual-audit",
+      "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
+      "created_at": "2026-11-20T08:25:00Z"
     }
   ]
 }

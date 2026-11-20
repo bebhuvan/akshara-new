@@ -41,11 +41,54 @@ from akshara.core.paths import RepoPaths
 
 _RAW_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):")
 _AST_NOTE_ID_RE = re.compile(r"\[\[NOTE:([^:\]]+):")
+_URL_RE = re.compile(r"(?:https?|file)://\S+", re.I)
+_LEAKED_HTML_ENTITY_RE = re.compile(r"&(?:#\d{1,7}|#x[0-9a-fA-F]{1,6}|[a-zA-Z][a-zA-Z0-9]{1,15});")
+_NON_CANONICAL_TAG_RE = re.compile(r"</?(?!(?:i|b|sc|sup|sub|unclear)>)[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?>")
 _SELF_CLOSING_SPAN_RE = re.compile(r"<span\b[^>]*/>")
 _EPUB_BODY_HEX_COLOR_RE = re.compile(r"body\s*\{[^}]*\bcolor\s*:\s*#[0-9a-fA-F]{3,8}", re.I)
 _EXTERNAL_SCHEMES = ("http://", "https://", "mailto:", "tel:", "data:", "javascript:")
 _TEI_NS = "{http://www.tei-c.org/ns/1.0}"
 _XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+
+
+def count_ast_leaked_entities_and_pseudo_tags(ast_doc: dict[str, Any]) -> int:
+    """Count literal HTML character entities (`&amp;`, `&#x1e9b;`, `&cogon;`) in plain fields and
+    non-canonical HTML/MathML/LaTeX pseudo-tags (`<frac>`, `<math>`, `<font>`) in tagged fields.
+    """
+    total = 0
+
+    def _count_plain(val: Any) -> int:
+        if not val:
+            return 0
+        s = _URL_RE.sub("", str(val)) if "://" in str(val) else str(val)
+        return len(_LEAKED_HTML_ENTITY_RE.findall(s)) + len(_NON_CANONICAL_TAG_RE.findall(s))
+
+    def _count_tagged(val: Any) -> int:
+        if not val:
+            return 0
+        s = str(val)
+        return len(_NON_CANONICAL_TAG_RE.findall(s))
+
+    for sec in ast_doc.get("sections") or []:
+        for node in sec.get("nodes") or []:
+            total += _count_plain(node.get("plain_text")) + _count_plain(node.get("caption_plain"))
+            total += _count_tagged(node.get("tagged_text")) + _count_tagged(node.get("caption_tagged"))
+            for mn in node.get("margin_notes") or []:
+                total += _count_plain(mn.get("plain_text")) + _count_tagged(mn.get("tagged_text"))
+            if node.get("kind") == "table":
+                for row in list(node.get("header_rows") or []) + list(node.get("body_rows") or []):
+                    for cell in row.get("cells") or []:
+                        total += _count_plain(cell.get("plain_text"))
+                        total += _count_tagged(cell.get("tagged_text") or cell.get("text"))
+        for fn in sec.get("footnotes") or []:
+            fn_tag = str(fn.get("tagged_text") or "")
+            if fn.get("plain_text"):
+                fn_plain = str(fn["plain_text"])
+            else:
+                fn_plain = re.sub(r"</?(?:i|b|sc|sup|sub|unclear)>", "", fn_tag)
+                fn_plain = fn_plain.replace("&lt;", "<").replace("&gt;", ">")
+            total += _count_plain(fn_plain) + _count_tagged(fn_tag)
+    return total
 
 
 def count_ast_section_note_callouts(ast_doc: dict[str, Any]) -> Counter[str]:
@@ -297,6 +340,14 @@ def validate_compiled_edition(
         ast_doc_loaded = json.loads(ast_path.read_text(encoding="utf-8"))
         ast_note_counts = count_ast_section_note_callouts(ast_doc_loaded)
         ast_total_footnotes = sum(len(s.get("footnotes") or []) for s in (ast_doc_loaded.get("sections") or []))
+        leaked_ast_hygiene = count_ast_leaked_entities_and_pseudo_tags(ast_doc_loaded)
+        if leaked_ast_hygiene > 0:
+            _err(
+                "ast",
+                "leaked_html_entity_or_pseudo_tag",
+                f"BookAST contains {leaked_ast_hygiene} unescaped HTML character entities or non-canonical pseudo-tags",
+                file="book_ast.json",
+            )
 
     for md_path in sorted((root / "markdown").glob("*.md")):
         rel_md = str(md_path.relative_to(root))
