@@ -95,11 +95,11 @@ it; the reason is given because rules changed after seeing results deserve suspi
 | In the character metric a table row is its non-blank cells joined by spaces (D19) | the ` \| ` dividers and blank cells were charged again as character errors; layout is scored by the table metrics (Dutt p. 314: Hydrogen 363 -> 90) |
 | Tables aligned in 2D: `colspan`/`rowspan` expanded, rows matched by least cell error (D16) | a merged or split heading row shifted every later row and charged each cell again |
 | An answer key may list `alternative_blocks`, equally faithful table layouts; a reader is scored against the one it matches best. Each must hold exactly the same letters, digits and marks (checked when the exam loads) (D16) | a key written in one reader's layout rewarded that reader for layout, not reading (Opium p. 15, Naoroji p. 501, Dutt p. 314) |
-| Prompts may not quote the answer keys: `tests/test_prompts_carry_no_exam_answers.py` fails if a prompt holds a distinctive exam word, a 5-digit figure or an 8-word run from a key (D16) | an outside review had copied exam misprints into the system prompt |
+| Prompts may not quote the answer keys: `tests/governance/test_prompts_carry_no_exam_answers.py` fails if a prompt holds a distinctive exam word, a 5-digit figure or an 8-word run from a key (D16) | an outside review had copied exam misprints into the system prompt |
 
 **Split.** 27 tuning / 27 held-out pages, each class within one or two pages of even, the three cross-page
 pairs kept together (`DECISIONS.md` D10). **Guard.** `akshara benchmark --exam --check` fails if a class gets
-worse than its committed baseline; `tests/test_exam.py` checks every baseline; `./verify` runs on every push.
+worse than its committed baseline; `tests/validation/test_exam_scorer_and_baselines.py` checks every baseline; `./verify` runs on every push.
 
 **Commands.**
 ```bash
@@ -269,7 +269,7 @@ recall, but failed orientation (67.5%), single-page continuations (72–74%), an
 
 ## 8. Change log
 - 2026-11-13: created from the day's work (E1–E4); comparison rules and their reasons recorded.
-- 2026-11-13: E4 winners adopted (D15): reader profiles, spelling note for Flash prose pages, rare-character flag; held-out wins are guarded by `tests/test_exam.py`.
+- 2026-11-13: E4 winners adopted (D15): reader profiles, spelling note for Flash prose pages, rare-character flag; held-out wins are guarded by `tests/validation/test_exam_scorer_and_baselines.py`.
 - 2026-11-14: D23: donor exam pages rebuilt from camera JP2s; Dutt p. 314 key corrected; scorer fixes; re-scored (§6.6).
 - 2026-11-13: D16: outside review triaged; scorer rules added (§3) with reasons; layout-neutral keys; prompt leak guard; re-scored results (§6.5).
 - 2026-11-13: E5 (table check) and E6 (Mughal Hydrogen batch re-read) recorded; D17.

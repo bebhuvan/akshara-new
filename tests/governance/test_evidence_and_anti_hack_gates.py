@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
+from akshara.cli import main as cli_main
 from akshara.core.paths import RepoPaths
+from akshara.maintenance import build_catalog_status, query_books_catalog, run_repo_doctor
 from akshara.validation.corpus_replay import diff_corpus_snapshots, evaluate_corpus_evidence
 from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
 
@@ -142,3 +145,111 @@ def test_corpus_evidence_scorecard_and_diff_on_synthetic_repo(tmp_path: Path) ->
     regressed_diff = diff_corpus_snapshots(after, corrupted)
     assert regressed_diff["ok"] is False
     assert "hard_corruption_nodes" in regressed_diff["regressed"]
+
+
+def test_clean_repository_test_and_package_topology() -> None:
+    root = RepoPaths.from_root().root
+    assert list((root / "tests").glob("test_*.py")) == [], "Loose test_*.py files belong in tests/<domain>/"
+    test_domains = {d.name for d in (root / "tests").iterdir() if d.is_dir() and not d.name.startswith("__")}
+    assert test_domains == {"core", "source", "extraction", "validation", "compiler", "proofing", "governance"}
+
+    forbidden_dump_names = re.compile(r"(wave\d|stage\d|_audit_|_upgrades|pre_flight|preflight|temp|misc)", re.I)
+    bad_names = [
+        p.relative_to(root).as_posix() for p in (root / "tests").rglob("*.py") if forbidden_dump_names.search(p.name)
+    ]
+    assert bad_names == [], f"Chronological/grab-bag test filenames forbidden: {bad_names}"
+
+    top_src = {p.name for p in (root / "src" / "akshara").glob("*.py")}
+    assert top_src <= {"__init__.py", "cli.py", "maintenance.py", "rubric.py", "size_budget.py"}
+    src_pkgs = {d.name for d in (root / "src" / "akshara").iterdir() if d.is_dir() and not d.name.startswith("__")}
+    assert src_pkgs == {"core", "source", "providers", "extraction", "validation", "compiler", "proofing"}
+
+    assert {p.name for p in root.glob("*.md")} == {"README.md", "AGENTS.md", "DECISIONS.md", "CATALOG_STATUS.md"}
+    assert len(list((root / "docs").glob("*.md"))) == 7
+    assert [d for d in (root / "docs").iterdir() if d.is_dir()] == []
+    assert len(list((root / "reviews").glob("*.md"))) <= 5
+    assert list((root / "src").rglob("*.md")) == []
+    assert list((root / "tests").rglob("*.md")) == []
+
+    assert "## D39 —" in (root / "DECISIONS.md").read_text(encoding="utf-8")
+    assert "## 10. Philosophy of Documentation & Clean Repository Topology" in (
+        root / "docs" / "ARCHITECTURE.md"
+    ).read_text(encoding="utf-8")
+
+
+def test_books_discovery_query_cli_and_doctor_sprawl_guards(tmp_path: Path, capsys) -> None:
+    (tmp_path / "collections").mkdir()
+    (tmp_path / "collections" / "indian-economic-history.toml").write_text(
+        'slug = "indian-economic-history"\ntitle = "Indian Economic History"\n', encoding="utf-8"
+    )
+    akbar_dir = tmp_path / "books" / "india-akbar"
+    akbar_dir.mkdir(parents=True)
+    (akbar_dir / "book.toml").write_text(
+        '[book]\nbook_id = "india-akbar"\ntitle = "India at the Death of Akbar"\n'
+        'authors = ["W. H. Moreland"]\npublication_year = 1920\ncollection = "indian-economic-history"\n',
+        encoding="utf-8",
+    )
+    (akbar_dir / "dossier.md").write_text("# Akbar Dossier\n", encoding="utf-8")
+
+    watt_dir = tmp_path / "books" / "queued-watt"
+    watt_dir.mkdir(parents=True)
+    (watt_dir / "book.toml").write_text(
+        '[book]\nbook_id = "queued-watt"\ntitle = "The Commercial Products of India"\n'
+        'authors = ["George Watt"]\npublication_year = 1908\ncollection = "indian-economic-history"\n',
+        encoding="utf-8",
+    )
+
+    ed = tmp_path / "library" / "indian-economic-history" / "india-akbar"
+    for sub in ("web", "epub", "markdown", "tei"):
+        (ed / sub).mkdir(parents=True)
+    (ed / "book_ast.json").write_text('{"sections": []}', encoding="utf-8")
+    (ed / "web" / "index.html").write_text("<html></html>", encoding="utf-8")
+    (ed / "epub" / "india-akbar.epub").write_text("epub", encoding="utf-8")
+    (ed / "markdown" / "01.md").write_text("# Ch 1\n", encoding="utf-8")
+    (ed / "tei" / "india-akbar.tei.xml").write_text("<TEI/>", encoding="utf-8")
+
+    paths = RepoPaths.from_root(tmp_path)
+
+    compiled_only = query_books_catalog(paths)
+    assert compiled_only["match_count"] == 1
+    assert compiled_only["books"][0]["book_id"] == "india-akbar"
+    assert compiled_only["books"][0]["paths"]["web"] == "library/indian-economic-history/india-akbar/web/index.html"
+    assert (
+        compiled_only["books"][0]["paths"]["tei"]
+        == "library/indian-economic-history/india-akbar/tei/india-akbar.tei.xml"
+    )
+
+    assert [b["book_id"] for b in query_books_catalog(paths, mode="queued")["books"]] == ["queued-watt"]
+    assert query_books_catalog(paths, query="moreland 1920")["match_count"] == 1
+    assert query_books_catalog(paths, query="watt")["match_count"] == 0
+    assert query_books_catalog(paths, query="watt", mode="queued")["match_count"] == 1
+
+    assert cli_main(["--root", str(tmp_path), "books", "moreland"]) == 0
+    out = capsys.readouterr().out
+    assert "india-akbar" in out
+    assert "web: library/indian-economic-history/india-akbar/web/index.html" in out
+
+    status_doc = build_catalog_status(paths=paths, write_markdown=True)
+    assert status_doc["books"][0]["book_id"] == "india-akbar"
+    catalog_md = (tmp_path / "CATALOG_STATUS.md").read_text(encoding="utf-8")
+    assert "## 2. Digitized & Compiled Editions (1 Books)" in catalog_md
+    assert "## 3. Queued & Benchmark Registry (1 Uncompiled)" in catalog_md
+    assert "[Web](library/indian-economic-history/india-akbar/web/index.html)" in catalog_md
+    assert "[EPUB](library/indian-economic-history/india-akbar/epub/india-akbar.epub)" in catalog_md
+
+    # Tighten doctor sprawl guards: reviews cap (>5), docs subdir, and code .md files
+    (tmp_path / "reviews").mkdir()
+    for i in range(6):
+        (tmp_path / "reviews" / f"brief-{i}.md").write_text("# Brief\n", encoding="utf-8")
+    (tmp_path / "docs" / "notes").mkdir(parents=True)
+    (tmp_path / "src" / "pkg").mkdir(parents=True)
+    (tmp_path / "src" / "pkg" / "README.md").write_text("# Stray\n", encoding="utf-8")
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "NOTES.md").write_text("# Stray\n", encoding="utf-8")
+
+    doc_report = run_repo_doctor(paths=paths)
+    msgs = "\n".join(i["message"] for i in doc_report["issues"] if i["check"] == "doc_sprawl")
+    assert "Active `reviews/` brief cap exceeded" in msgs
+    assert "Unexpected subdirectories in `docs/`" in msgs
+    assert "`src/`" in msgs
+    assert "`tests/`" in msgs

@@ -39,7 +39,13 @@ from akshara.core.paths import RepoPaths
 from akshara.extraction.hotspot_verifier import verify_existing_run_hotspots
 from akshara.extraction.legacy_import import import_legacy_run
 from akshara.extraction.pipeline import run_extraction_pipeline
-from akshara.maintenance import build_catalog_status, garbage_collect_workspace, run_repo_doctor
+from akshara.maintenance import (
+    build_catalog_status,
+    format_books_table,
+    garbage_collect_workspace,
+    query_books_catalog,
+    run_repo_doctor,
+)
 from akshara.size_budget import FILE_LINE_BUDGET, format_report, measure_source
 from akshara.proofing import (
     build_static_proofing_site,
@@ -289,6 +295,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     # status
     sub.add_parser("status", help="Refresh CATALOG_STATUS.md master book matrix & chronological run ledger")
+
+    # books
+    p_books = sub.add_parser(
+        "books",
+        help="Find digitized books (default) or queued titles by title, author, year, or slug",
+    )
+    p_books.add_argument("query", nargs="?", default=None, help="Case-insensitive search query")
+    p_books.add_argument("--queued", action="store_true", help="List uncompiled queued books only")
+    p_books.add_argument("--all", action="store_true", help="Include both digitized and queued books")
+    p_books.add_argument("--json", action="store_true", help="Output JSON instead of human table")
 
     # gc
     p_gc = sub.add_parser(
@@ -668,6 +684,15 @@ def main(argv: list[str] | None = None) -> int:
                 indent=2,
             )
         )
+        return 0
+
+    if args.command == "books":
+        mode = "all" if args.all else ("queued" if args.queued else "compiled")
+        res = query_books_catalog(paths=repo, query=args.query, mode=mode)
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            print(format_books_table(res))
         return 0
 
     if args.command == "gc":

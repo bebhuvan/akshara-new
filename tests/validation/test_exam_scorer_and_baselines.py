@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from akshara.core.paths import RepoPaths
 from akshara.validation.exam import (
     HARD_CLASSES,
     find_regressions,
@@ -21,7 +22,7 @@ from akshara.validation.exam import (
     score_page,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = RepoPaths.from_root().root
 EXAM_DIR = REPO_ROOT / "benchmarks" / "exam"
 CANDIDATE = "gemini-3.8-flash"
 

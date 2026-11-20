@@ -332,7 +332,7 @@ def test_same_tier_live_retry_and_band_split_before_model_downgrade(tmp_path: Pa
 
 
 def test_grid_anchored_column_strip_target_and_hotspot_correction(tmp_path: Path) -> None:
-    repo_src = Path(__file__).resolve().parents[1]
+    repo_src = RepoPaths.from_root().root
     for sub in ("collections", "schemas", "config", "prompts"):
         shutil.copytree(repo_src / sub, tmp_path / sub)
     repo = RepoPaths.from_root(tmp_path)
@@ -489,7 +489,7 @@ def test_backup_witness_http_range_fetch_and_unclear_swap(tmp_path: Path, monkey
     assert "b30455091_0003" not in vol3.backup_archive_ids
 
     # 3. End-to-end backup swap in run_extraction_pipeline when >=3 <unclear> spans trigger
-    repo_src = Path(__file__).resolve().parents[1]
+    repo_src = RepoPaths.from_root().root
     for sub in ("collections", "schemas", "config", "prompts"):
         shutil.copytree(repo_src / sub, tmp_path / sub)
     repo = RepoPaths.from_root(tmp_path)
@@ -1038,7 +1038,7 @@ def test_audit_hardening_alpha_notes_toc_jbig2_prerotate_and_scan_hash(tmp_path:
     from akshara.source.pdf_ingest import _top_layer_uses_jbig2
     from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
 
-    src_root = Path(__file__).resolve().parents[1]
+    src_root = RepoPaths.from_root().root
     for sub in ("collections", "schemas", "config", "prompts"):
         shutil.copytree(src_root / sub, tmp_path / sub)
     repo = RepoPaths.from_root(tmp_path)

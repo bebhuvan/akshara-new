@@ -43,7 +43,7 @@ from akshara.validation.scripts_and_orthography import validate_scripts_and_orth
 
 
 def _setup_mini_repo(tmp_path: Path) -> RepoPaths:
-    src_root = Path(__file__).resolve().parents[1]
+    src_root = RepoPaths.from_root().root
     for sub in ("collections", "schemas", "config", "prompts"):
         shutil.copytree(src_root / sub, tmp_path / sub)
     return RepoPaths.from_root(tmp_path)

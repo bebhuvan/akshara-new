@@ -5,8 +5,8 @@ IAST + Hunterian orthography, Devanagari combining marks, Orthographic Drift, an
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
+from akshara.core.paths import RepoPaths
 from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
 from akshara.validation.benchmarks import score_table_ground_truth
 from akshara.validation.scripts_and_orthography import (
@@ -141,7 +141,7 @@ def test_split_footnote_continuation_not_flagged_as_orphan():
 
 
 def test_naoroji_p501_benchmark_scorer():
-    gt_path = Path(__file__).resolve().parents[1] / "benchmarks" / "naoroji_p501_table.ground_truth.json"
+    gt_path = RepoPaths.from_root().root / "benchmarks" / "naoroji_p501_table.ground_truth.json"
     gt = json.loads(gt_path.read_text(encoding="utf-8"))
     blocks = []
     for idx, r in enumerate(gt["table"]["rows"], start=1):

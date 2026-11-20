@@ -860,3 +860,22 @@ happen) or as human sign-offs.
 **Why:** Prevents Generation-5 heuristic sprawl (`382` files), prevents Goodharted internal scores (`Law 5.1`), and guarantees every pipeline evolution is justified by reproducible evidence across real scans and the full corpus.
 
 **Rejected:** Book-ID `if` branches in Python; unmeasured "cleanups" or prompt tweaks adopted on vibes or tuning-only gains; self-grading internal validators without full-corpus replay and external schema checks.
+
+---
+
+## D39 — Philosophy of Documentation, Domain-Mirrored Test Suite & Zero-Search Book Discovery (2026-11-20)
+
+To prevent multi-file document sprawl, stale duplicate explanations, chronological test-file dumping grounds (`wave1_to_wave3`, `pre_flight_audit`, `zero_trust_audit`), and manual searching for compiled editions across `library/`:
+
+1. **Single-Home Documentation Contract (`docs/ARCHITECTURE.md` §10):** Every piece of knowledge has **one canonical home** assigned by lifespan and role:
+   - `README.md` (project front door), `AGENTS.md` (non-negotiable operating invariants), `CATALOG_STATUS.md` (machine-generated ledger & shelf directory — never hand-edited).
+   - `DECISIONS.md` (append-only architectural decisions — old entries are never rewritten).
+   - Exactly **7 living files in `docs/`** (no subdirectories): `MANIFESTO_AND_EVOLUTION.md`, `DIGITIZATION_RUBRIC.md`, `ARCHITECTURE.md`, `HARD_WON_LESSONS.md`, `BUILD_PLAN.md`, `EXPERIMENTS.md`, plus reverse-chronological `LAB_NOTEBOOK.md`. Update living `docs/` in place rather than spawning new summary `.md` files.
+   - `books/<id>/dossier.md` holds per-book provenance & scan notes.
+   - `reviews/` is strictly capped at **`<= 5` active top-level briefs**; once a review is completed or codified in `DECISIONS.md`/`docs/`, `git mv` it to `reviews/archive/` (moved all `8` completed Nov 13–18 briefs in this decision).
+   - **Zero `.md` files inside `src/` or `tests/`** (docstrings explain code contracts).
+   - **Enforced mechanically** by `uv run akshara doctor` (`doc_sprawl` checks across root, `docs/` files & subdirs, active `reviews/*.md <= 5`, and `src/`/`tests/`) plus CI tests in `tests/governance/`.
+2. **Domain-Mirrored Test Suite & Locked Package Topology:** Reorganized all `24` test files from flat chronological dumps into **7 architectural domains** mirroring `src/akshara/` 1-for-1 (`tests/{core,source,extraction,validation,compiler,proofing,governance}/`) plus shared `tests/conftest.py`, updated all moved test root lookups to `RepoPaths.from_root().root`, locked `src/akshara/` top-level orchestrators and subpackages in CI, and banned flat root `tests/test_*.py` or wave/stage/audit/temp grab-bag test filenames.
+3. **Zero-Search Digitized-Book Discovery:** Split `CATALOG_STATUS.md` into dedicated **Digitized & Compiled Editions** (with Titles, Authors, Years, Collections, Tiers, Rubrics, and clickable `Web / EPUB / MD / TEI / Print / CSV / Dossier` links plus master/collection shelf links) vs. **Queued & Benchmark Registry**, and added `uv run akshara books [query]` (`--queued`, `--all`, `--json`) to locate any book and print its local output paths in one command.
+
+**Rejected:** Keeping 24 chronological test files at `tests/` root; leaving superseded historical review briefs piled in active `reviews/`; burying 47 compiled editions alongside 32 uncompiled books in an unlinked slug table.

@@ -22,7 +22,7 @@ from akshara.validation.tables import totals_cells_materially_disagree, validate
 
 
 def _setup_mini_repo(tmp_path: Path) -> RepoPaths:
-    src_root = Path(__file__).resolve().parents[1]
+    src_root = RepoPaths.from_root().root
     for sub in ("collections", "schemas", "config", "prompts"):
         shutil.copytree(src_root / sub, tmp_path / sub)
     return RepoPaths.from_root(tmp_path)
@@ -653,7 +653,7 @@ def test_h6_edition_taxonomy_and_provenance_tags(tmp_path: Path) -> None:
     assert "chip-diplomatic" in coll_html
 
     # Committed repo books config checks (vol-12 re-slug, vol-02 reset, Mughal Hydrogen promotion)
-    src_root = Path(__file__).resolve().parents[1]
+    src_root = RepoPaths.from_root().root
     real_repo = RepoPaths.from_root(src_root)
     vol12_cfg = BookConfig.load("english-factories-india-1665-1667-vol-12", paths=real_repo)
     assert vol12_cfg.active_run_id == "g38-batch-v1"

@@ -45,7 +45,7 @@ from akshara.source.pdf_ingest import PagePreflight, page_uses_jbig2, resolve_pa
 
 
 def _setup_repo(tmp_path: Path, book_kwargs: dict[str, Any] | None = None, extraction: dict[str, Any] | None = None):
-    src_root = Path(__file__).resolve().parents[1]
+    src_root = RepoPaths.from_root().root
     for sub in ("collections", "schemas", "config", "prompts"):
         shutil.copytree(src_root / sub, tmp_path / sub, dirs_exist_ok=True)
     repo = RepoPaths.from_root(tmp_path)
