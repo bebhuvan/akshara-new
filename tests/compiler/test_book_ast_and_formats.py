@@ -17,7 +17,7 @@ from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.proofing import (
     apply_book_corrections,
-    build_static_proofing_site,
+    export_proofing_shards,
     intake_community_proposal,
     load_proof_ledger,
     record_page_proof,
@@ -259,9 +259,9 @@ def test_end_to_end_compile_all_formats_epub_xml_csv_proofing_and_scrubber(tmp_p
             assert "[[FOLIO:" not in raw_xml and "[[FNFOLIO:" not in raw_xml
             ET.fromstring(raw_xml.encode("utf-8"))
 
-    # Build Static Proofing Studio + test community proposal intake
-    proof_info = build_static_proofing_site("econ-sample", "run-v1", export_webp_scans=False, paths=repo)
-    assert Path(proof_info["proofing_index"]).is_file()
+    # Export headless Proofing Shards + test community proposal intake
+    proof_info = export_proofing_shards("econ-sample", "run-v1", out_dir=tmp_path / "shards", paths=repo)
+    assert (Path(proof_info["out_dir"]) / "manifest.json").is_file()
 
     proposal_file = tmp_path / "proposal.json"
     atomic_write_json(

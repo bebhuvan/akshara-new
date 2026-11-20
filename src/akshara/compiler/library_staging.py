@@ -267,8 +267,8 @@ def stage_public_library_bundle(
     git_tree.mkdir(parents=True, exist_ok=True)
     release_assets.mkdir(parents=True, exist_ok=True)
 
-    # Copy lightweight text/web/markdown/tei/datasets + zero-storage proofing shell (excluding bulky per-page proofing scans)
-    for sub in ("web", "markdown", "tei", "datasets", "proofing"):
+    # Copy lightweight text/web/markdown/tei/datasets (proofing lives externally in akshara_proofing)
+    for sub in ("web", "markdown", "tei", "datasets"):
         src_sub = edition_root / sub
         if src_sub.is_dir():
             dst_sub = git_tree / sub

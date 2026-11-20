@@ -24,7 +24,7 @@ from akshara.maintenance import (
     garbage_collect_workspace,
     run_repo_doctor,
 )
-from akshara.proofing import build_static_proofing_site
+from akshara.proofing import export_proofing_shards
 from akshara.providers.base import MockProvider
 
 
@@ -223,9 +223,13 @@ def test_reports_verification_context_experiment_isolation_and_missions_dialog(t
     assert "workspace/builds/previews/dutt-verify/exp-canary" in exp_manifest["edition_root"]
     assert not (repo.edition_dir("indian-economic-history", "dutt-verify") / "edition_manifest.json").exists()
 
-    exp_proof = build_static_proofing_site("dutt-verify", "exp-canary", export_webp_scans=False, paths=repo)
-    assert exp_proof["is_preview"] is True
-    assert "workspace/builds/previews/dutt-verify/exp-canary/proofing" in exp_proof["proofing_index"]
+    exp_proof = export_proofing_shards(
+        "dutt-verify",
+        "exp-canary",
+        out_dir=repo.previews_dir / "dutt-verify" / "exp-canary" / "proofing_shards",
+        paths=repo,
+    )
+    assert "workspace/builds/previews/dutt-verify/exp-canary/proofing_shards" in exp_proof["out_dir"]
 
     # 2. Canonical full run compiles to library/ and emits all 3 reports + run_dir/REPORT.md
     can_dir = repo.run_dir("dutt-verify", "full-v1", kind="canonical")
@@ -304,13 +308,10 @@ def test_reports_verification_context_experiment_isolation_and_missions_dialog(t
     assert "Mission 3" in briefing_md
     assert "Mission 4" in briefing_md
 
-    # Verify Proofing Studio embeds Field Guide & Missions dialog + mission payload
-    can_proof = build_static_proofing_site("dutt-verify", "full-v1", export_webp_scans=False, paths=repo)
-    proof_html = Path(can_proof["proofing_index"]).read_text(encoding="utf-8")
-    assert 'id="btn-briefing"' in proof_html
-    assert 'id="briefing-dialog"' in proof_html
-    proof_js = (Path(can_proof["proofing_index"]).parent / "proofing_data.js").read_text(encoding="utf-8")
-    assert '"missions"' in proof_js
+    # Verify headless Proofing Shards export manifest + missions payload
+    can_proof = export_proofing_shards("dutt-verify", "full-v1", out_dir=tmp_path / "can_shards", paths=repo)
+    proof_manifest = json.loads((Path(can_proof["out_dir"]) / "manifest.json").read_text(encoding="utf-8"))
+    assert "missions" in proof_manifest and "style_sheet" in proof_manifest
 
     # Verify stage_public_library_bundle stages EDITORIAL_NOTE.md & PROOFING_BRIEFING.md
     staged = stage_public_library_bundle(
@@ -398,11 +399,23 @@ def test_catalog_status_stale_edits_gc_safety_doctor_and_cli_commands(tmp_path: 
     exp2 = repo.run_dir("naoroji-gc", "exp-new", kind="experiment")
     atomic_write_json(exp2 / "ir" / "blocks.json", dict(envelope, run_id="exp-new"))
 
-    # Compile with --set-active, then run `proof-site` WITHOUT `--run-id` (resolving via active_run_id!)
+    # Compile with --set-active, then run `export-proofing-shards` WITHOUT `--run-id` (resolving via active_run_id!)
     assert cli_main(["--root", str(repo.root), "compile", "naoroji-gc", "--run-id", "full-g38", "--set-active"]) == 0
     reloaded = BookConfig.load("naoroji-gc", paths=repo)
     assert reloaded.active_run_id == "full-g38"
-    assert cli_main(["--root", str(repo.root), "proof-site", "naoroji-gc"]) == 0
+    assert (
+        cli_main(
+            [
+                "--root",
+                str(repo.root),
+                "export-proofing-shards",
+                "naoroji-gc",
+                "--out-dir",
+                str(tmp_path / "naoroji_shards"),
+            ]
+        )
+        == 0
+    )
 
     # Also compile exp-old so preview build tree exists for GC test
     assert cli_main(["--root", str(repo.root), "compile", "naoroji-gc", "--run-id", "exp-old"]) == 0

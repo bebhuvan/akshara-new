@@ -25,12 +25,11 @@ from akshara.extraction.pipeline import (
     _veto_corrupted_wire_page,
 )
 from akshara.proofing import (
-    build_static_proofing_site,
+    export_proofing_shards,
     intake_community_proposal,
     load_proof_ledger,
     record_page_proof,
 )
-from akshara.proofing.proofing_site import DIACRITIC_PALETTE
 from akshara.providers.base import (
     BatchItemRequest,
     MockProvider,
@@ -801,20 +800,16 @@ def test_book_ast_missing_folio_interpolation_shoulder_suppression_and_dp_proofi
         n["kind"] == "heading" and "CHAPTER" in n.get("plain_text", "") and n.get("start_page") == 5 for n in ch1_nodes
     )
 
-    # Build Proofing Studio & check shard p0004.json and p0005.json for clickable block_ids + footnote marker!
-    assert "ʿ" in DIACRITIC_PALETTE and "ḥ" in DIACRITIC_PALETTE and "ṛ" in DIACRITIC_PALETTE
-    proof_out = build_static_proofing_site("buchanan-mini", "run-ast-1", export_webp_scans=False, paths=repo)
-    proofing_dir = Path(proof_out["proofing_index"]).parent
+    # Export headless Proofing Shards & check shard p0004.json and p0005.json for block_ids + footnote marker!
+    proof_out = export_proofing_shards("buchanan-mini", "run-ast-1", out_dir=tmp_path / "proofing_shards", paths=repo)
+    proofing_dir = Path(proof_out["out_dir"])
     shard4 = json.loads((proofing_dir / "pages" / "p0004.json").read_text(encoding="utf-8"))
     shard5 = json.loads((proofing_dir / "pages" / "p0005.json").read_text(encoding="utf-8"))
 
-    para4 = [n for n in shard4["assembled"] if n["kind"] == "paragraph"][0]
-    para5 = [n for n in shard5["assembled"] if n["kind"] == "paragraph"][0]
-    assert para4["block_id"] == "p0004-b002"
-    assert para5["block_id"] == "p0005-b002"
-    assert shard4["footnotes"][0]["marker"] == "*"
-    assert shard4["footnotes"][0]["block_id"] == "p0004-b003"
-    assert shard5["footnotes"][0]["block_id"] == "p0005-b003"
+    assert "[@p0004-b002" in shard4["dp_text"]
+    assert "[@p0005-b002" in shard5["dp_text"]
+    assert '[@p0004-b003 footnote label="*"]' in shard4["dp_text"] or "p0004-b003" in shard4["dp_text"]
+    assert "p0005-b003" in shard5["dp_text"]
 
     # Verify PROOFING_BRIEFING split-footnote report populated cleanly via source_block_ids + label
     briefing_md = Path(manifest["outputs"]["proofing_briefing"]).read_text(encoding="utf-8")

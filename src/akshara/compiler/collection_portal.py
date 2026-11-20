@@ -25,6 +25,7 @@ try:
 except ImportError:  # pragma: no cover
     fcntl = None  # type: ignore[assignment]
 
+from akshara.compiler.render_web import DEFAULT_PROOFING_APP_URL
 from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.config import BookConfig, CollectionConfig
@@ -368,7 +369,7 @@ def build_collection_portal(
                 )
 
         has_pdf = (ed_dir / "print" / f"{book_id}.pdf").is_file()
-        has_proofing = (ed_dir / "proofing" / "index.html").is_file()
+        proofing_href = f"{DEFAULT_PROOFING_APP_URL.rstrip('/')}/#book/{book_id}"
         books_payload.append(
             {
                 "book_id": book_id,
@@ -403,7 +404,7 @@ def build_collection_portal(
                     if (ed_dir / "tei" / f"{book_id}.tei.xml").is_file()
                     else "",
                     "datasets": f"{book_id}/datasets/datapackage.json" if book_table_count > 0 else "",
-                    "proofing": f"{book_id}/proofing/index.html" if has_proofing else "",
+                    "proofing": proofing_href,
                     "editorial_note": f"{book_id}/EDITORIAL_NOTE.md",
                 },
             }

@@ -42,12 +42,11 @@ akshara_new/
     builds/previews/    Isolated compiled previews for experiments/partial runs (never touches library/)
   library/              Canonical published editions: Web HTML, Hugo, EPUB 3, Print HTML/PDF, Markdown,
                         TEI P5 XML, Diplomatic + Tidy CSV/JSON datasets, EDITORIAL_NOTE.md, EDITION_REPORT.md,
-                        PROOFING_BRIEFING.md, & zero-storage static Proofing Studio
+                        PROOFING_BRIEFING.md, & lossless proofing shard link integration
   reviews/              Active audits & wave handovers (<= 5 files; superseded briefs archived in reviews/archive/)
   config/               Fail-closed model pricing table (with scheduled_rates)
-  schemas/ prompts/     Lean VLM wire contracts & deterministic AST schemas (6 schemas, 7 prompts)
-  src/akshara/          Compiler package (61 Python files across 7 subpackages, 23 CLI subcommands; `akshara size-budget`)
-  workers/pr_relay/     Stateless ~205-line Cloudflare Worker turning browser edits into GitHub PRs
+  schemas/ prompts/     Lean VLM wire contracts & deterministic AST schemas (7 schemas, 7 prompts)
+  src/akshara/          Compiler package (64 Python files across 7 subpackages, 25 CLI subcommands; `akshara size-budget`)
   benchmarks/exam/      The fixed hard-page exam (scans, answer key, stored outputs, baseline); see `akshara benchmark --exam`
   tests/                Domain-mirrored pytest suite (`core`, `source`, `extraction`, `validation`, `compiler`, `proofing`, `governance`)
 ```
@@ -85,9 +84,9 @@ uv run akshara extract early-history-tea-industry \
 uv run akshara extract early-history-tea-industry \
   --kind canonical --run-id g38-batch-v1 --batch --cost-ceiling-usd 0.50
 
-# 7. Compile unified BookAST (pinning active_run_id), Proofing Studio, & stage public bundle
+# 7. Compile unified BookAST (pinning active_run_id), build $0 review sheets, & stage public bundle
 uv run akshara compile famines-and-land-assessments --run-id g38-batch-v1 --set-active
-uv run akshara proof-site famines-and-land-assessments
+uv run akshara review-sheets famines-and-land-assessments
 uv run akshara publish famines-and-land-assessments --staging-dir workspace/builds/public_stage
 
 # 8. Refresh portfolio ledger (`CATALOG_STATUS.md`), run repo health checks, & reclaim transient PNG cache

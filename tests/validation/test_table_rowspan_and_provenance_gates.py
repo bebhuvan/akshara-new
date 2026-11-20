@@ -46,7 +46,7 @@ from akshara.extraction.line_wraps import resolve_book_line_wraps
 from akshara.extraction.pipeline import _effective_page_png
 from akshara.maintenance import garbage_collect_workspace
 from akshara.proofing import (
-    build_static_proofing_site,
+    export_proofing_shards,
     is_human_verified_record,
     load_proof_ledger,
     record_page_proof,
@@ -491,7 +491,7 @@ def test_full_compile_formats_two_up_datasets_epub_webp_search_and_public_stagin
     atomic_write_json(run_dir / "ir" / "blocks.json", envelope)
 
     manifest = compile_all_formats("audit-bench", "run-v1", source_pdf_path=pdf_path, paths=repo)
-    build_static_proofing_site("audit-bench", "run-v1", source_pdf_path=pdf_path, paths=repo)
+    export_proofing_shards("audit-bench", "run-v1", out_dir=tmp_path / "proofing_shards", paths=repo)
     ed_dir = repo.edition_dir("indian-economic-history", "audit-bench")
 
     assert manifest["edition_tier"] == "community"
