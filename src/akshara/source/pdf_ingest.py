@@ -593,6 +593,29 @@ def compose_orientations(first: str | None, second: str | None) -> str:
     return _DEG_TO_ORIENT[(d1 + d2) % 360]
 
 
+_IR_BLOCKS_BY_PAGE_CACHE: dict[tuple[str, int], dict[int, list[dict[str, Any]]]] = {}
+
+
+def _cached_ir_blocks_for_page(run_dir: Path, pnum: int) -> list[dict[str, Any]]:
+    ir_p = run_dir / "ir" / "blocks.json"
+    if not ir_p.is_file():
+        return []
+    try:
+        key = (str(ir_p.resolve()), ir_p.stat().st_mtime_ns)
+        by_p = _IR_BLOCKS_BY_PAGE_CACHE.get(key)
+        if by_p is None:
+            if len(_IR_BLOCKS_BY_PAGE_CACHE) >= 8:
+                _IR_BLOCKS_BY_PAGE_CACHE.clear()
+            env = json.loads(ir_p.read_text(encoding="utf-8"))
+            by_p = {}
+            for b in env.get("blocks") or []:
+                by_p.setdefault(int(b.get("page_number") or 0), []).append(b)
+            _IR_BLOCKS_BY_PAGE_CACHE[key] = by_p
+        return by_p.get(pnum, [])
+    except Exception:
+        return []
+
+
 _TRANSPOSE_BY_ORIENT: dict[str, Image.Transpose] = {
     "rotated_cw_90": Image.Transpose.ROTATE_90,
     "rotated_ccw_90": Image.Transpose.ROTATE_270,
@@ -634,15 +657,7 @@ def resolve_page_prerotation(
     if pnum not in rot_pages:
         return None
 
-    blks = page_blocks
-    if blks is None:
-        ir_p = Path(run_dir) / "ir" / "blocks.json"
-        if ir_p.is_file():
-            try:
-                env = json.loads(ir_p.read_text(encoding="utf-8"))
-                blks = [b for b in (env.get("blocks") or []) if int(b.get("page_number") or 0) == pnum]
-            except Exception:
-                blks = []
+    blks = page_blocks if page_blocks is not None else _cached_ir_blocks_for_page(Path(run_dir), pnum)
 
     pre_180 = False
     raw_p = Path(run_dir) / "evidence" / "raw_pages" / f"page_{pnum:04d}.json"

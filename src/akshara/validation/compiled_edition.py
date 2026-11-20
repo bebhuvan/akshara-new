@@ -61,7 +61,7 @@ def count_ast_leaked_entities_and_pseudo_tags(ast_doc: dict[str, Any]) -> int:
         if not val:
             return 0
         s = _URL_RE.sub("", str(val)) if "://" in str(val) else str(val)
-        return len(_LEAKED_HTML_ENTITY_RE.findall(s))
+        return len(_LEAKED_HTML_ENTITY_RE.findall(s)) + len(_NON_CANONICAL_TAG_RE.findall(s))
 
     def _count_tagged(val: Any) -> int:
         if not val:

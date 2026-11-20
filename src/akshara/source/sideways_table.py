@@ -174,7 +174,7 @@ def infer_page_crop_plan(
         import pymupdf as fitz
 
         rect = pdf_page.rect
-        zoom = min(130.0 / 72.0, 1400.0 / max(1.0, float(rect.width), float(rect.height)))
+        zoom = min(96.0 / 72.0, 900.0 / max(1.0, float(rect.width), float(rect.height)))
         pix = pdf_page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
         raw_rgb = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
         det_side = detect_sideways_orientation(raw_rgb)
@@ -184,6 +184,12 @@ def infer_page_crop_plan(
             coord_frame = det_side
         else:
             raw_gray = raw_rgb.convert("L")
+            if max(raw_gray.size) > 320:
+                sc = 320.0 / float(max(raw_gray.size))
+                raw_gray = raw_gray.resize(
+                    (max(32, int(raw_gray.width * sc)), max(32, int(raw_gray.height * sc))),
+                    Image.Resampling.BOX,
+                )
             probe_boxes = non_illus if len(non_illus) >= 3 else valid_boxes
 
             def _score_frame(frame_name: str, *, flip_x: bool = False) -> float:
@@ -192,7 +198,7 @@ def infer_page_crop_plan(
                     if frame_name in _TRANSPOSE_BY_ORIENT
                     else raw_gray
                 )
-                bg = im.filter(ImageFilter.MaxFilter(7))
+                bg = im.filter(ImageFilter.MaxFilter(5))
                 w, h = im.size
                 px, bpx = im.load(), bg.load()
                 xb_all = [[1000 - b[2], b[1], 1000 - b[0], b[3]] if flip_x else b for b in valid_boxes]

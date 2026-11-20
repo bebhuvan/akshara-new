@@ -78,7 +78,7 @@ _SPELLED_FRAC_TAG_RE = re.compile(
 )
 _ADJ_TFRAC_PAIR_RE = re.compile(
     r"(?<!frac>)(?<!mfrac>)(?<!tfrac>)<(?:tfrac|mfrac)\b[^>]*>\s*(\d+)\s*</(?:tfrac|mfrac)>\s*"
-    r"<(?:tfrac|mfrac|sub)\b[^>]*>\s*(\d+)\s*</(?:tfrac|mfrac|sub)>(?!\s*<(?:tfrac|mfrac|sub)\b)",
+    r"(?:<(?:tfrac|mfrac|sub)\b[^>]*>\s*(\d+)\s*</(?:tfrac|mfrac|sub)>|(\d+)(?!\s*<))(?!\s*<(?:tfrac|mfrac|sub)\b)",
     re.IGNORECASE,
 )
 _AMBIGUOUS_FRAC_CHAIN_RE = re.compile(
@@ -200,7 +200,8 @@ def _escape_literal_tag_lookalikes(seg: str) -> str:
 
 
 def _sub_adj_tfrac_pair(match: re.Match[str]) -> str:
-    num_s, den_s = match.group(1), match.group(2)
+    num_s = match.group(1)
+    den_s = match.group(2) or match.group(3) or "0"
     if int(num_s) <= 0 or int(num_s) >= int(den_s):
         return match.group(0)
     return f"<sup>{num_s}</sup>\u2044<sub>{den_s}</sub>"
@@ -215,7 +216,7 @@ def _sanitize_attributed_sup_sub(text: str) -> str:
         close_m = re.search(rf"</{tag}(?:\s[^>]*)?>", ahead, re.IGNORECASE)
         if close_m and not re.search(r"<(?:sup|sub)\b", ahead[: close_m.start()], re.IGNORECASE):
             return f"<{tag}>"
-        return ""
+        return " "
 
     return _OPEN_ATTR_SUP_SUB_RE.sub(_repl, text)
 
@@ -245,7 +246,7 @@ def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
         source = _SPELLED_FRAC_TAG_RE.sub(r"<sup>\1</sup>\2<sub>\3</sub>", source)
         source = _ADJ_TFRAC_PAIR_RE.sub(_sub_adj_tfrac_pair, source)
         source = _AMBIGUOUS_FRAC_CHAIN_RE.sub(
-            lambda m: "<unclear>" + " ".join(re.findall(r"\d+", m.group(0))) + "</unclear>",
+            lambda m: " <unclear>" + " ".join(re.findall(r"\d+", m.group(0))) + "</unclear> ",
             source,
         )
         source = _FRAC_WRAPPER_TIGHT_RE.sub(" ", source)

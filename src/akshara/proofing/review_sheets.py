@@ -507,7 +507,8 @@ def build_review_sheets(
                     }
                     for c in blk["cells"]
                 ]
-                tagged_snippet = " | ".join(c["text"] for c in cells_meta)
+                sep = " || " if any("|" in c["text"] for c in cells_meta) else " | "
+                tagged_snippet = sep.join(c["text"] for c in cells_meta)
         elif entry["category"] in {"footnote_marker_mismatch", "unlabelled_footnote"}:
             fn_txts = [str(b.get("tagged_text") or "") for b in p_blocks if b.get("type") == "footnote"]
             tagged_snippet = "\n".join(fn_txts)
@@ -856,7 +857,8 @@ dialog#zoom-modal img {{ max-width: 90vw; max-height: 82vh; display: block; back
       scanChecks.delete(bid);
       const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\\.\\d+Z$/, 'Z');
       if (btype === 'table_row') {{
-        const parts = box.value.split('|').map(s => s.trim());
+        const delim = box.value.includes('||') ? '||' : '|';
+        const parts = box.value.split(delim).map(s => s.trim());
         const replCells = (origCells && origCells.length === parts.length)
           ? origCells.map((oc, idx) => ({{ text: parts[idx], colspan: oc.colspan || 1, rowspan: oc.rowspan || 1 }}))
           : parts.map(t => ({{ text: t, colspan: 1, rowspan: 1 }}));
