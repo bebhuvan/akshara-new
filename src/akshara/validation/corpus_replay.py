@@ -1,0 +1,316 @@
+"""Zero-cost full-corpus archival evidence replay and anti-hack AST gate (DECISIONS.md D38).
+
+Measures objective corpus-wide invariants across compiled `library/` editions, active `ir/blocks.json`
+runs, and `src/akshara/` AST boundaries without touching Zone B extraction or provider modules.
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+import re
+from typing import Any
+
+from akshara.core.config import BookConfig
+from akshara.core.paths import RepoPaths
+from akshara.size_budget import measure_source
+
+_ADJ_STYLE_TAG_RE = re.compile(r"</(i|b|sc)>\s*<\1>")
+_INLINE_STYLE_TAG_RE = re.compile(r"<(/?)(i|b|sc)>")
+_LEAKED_PLACEHOLDER_RE = re.compile(r"\[\[(?:NOTE|FOLIO):[^\]]+\]\]")
+_BOOK_SPECIFIC_COMPILER_RE = re.compile(
+    r"asiatic society|peishwa|buchanan|naoroji|etheridge|banerji|foster|dutt|moreland|palas",
+    re.IGNORECASE,
+)
+
+_LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
+    "page_accounting_mismatches",
+    "fail_closed_pages",
+    "hard_corruption_nodes",
+    "adjacent_uncoalesced_style_tags",
+    "unjudged_tables_marked_verified",
+    "books_with_zero_total_tables_badged_arithmetic",
+    "unlinked_ast_footnotes",
+    "multiline_style_spans_crossing_newline",
+    "markdown_leaked_placeholder_tokens",
+    "manifests_leaking_local_home_path",
+    "hardcoded_book_id_count",
+    "zone_a_provider_import_count",
+    "book_specific_compiler_literal_count",
+    "files_over_budget_count",
+)
+_NON_DECREASING_METRICS: tuple[str, ...] = (
+    "compiled_books",
+    "extracted_pages",
+)
+
+
+def _docstring_constant_ids(tree: ast.AST) -> set[int]:
+    ids: set[int] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            body = getattr(node, "body", None) or []
+            if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
+                if isinstance(body[0].value.value, str):
+                    ids.add(id(body[0].value))
+    return ids
+
+
+def _scan_architecture_anti_hack(repo: RepoPaths) -> dict[str, Any]:
+    book_ids: list[str] = []
+    if repo.books_dir.is_dir():
+        book_ids = sorted(p.parent.name for p in repo.books_dir.glob("*/book.toml") if p.parent.name != "exam-v1")
+
+    hardcoded_book_ids: list[dict[str, Any]] = []
+    zone_a_provider_imports: list[dict[str, Any]] = []
+    book_specific_compiler_literals: list[dict[str, Any]] = []
+
+    src_pkg = repo.root / "src" / "akshara"
+    if src_pkg.is_dir():
+        for py in sorted(src_pkg.rglob("*.py")):
+            rel = py.relative_to(repo.root).as_posix()
+            try:
+                tree = ast.parse(py.read_text(encoding="utf-8"), filename=rel)
+            except SyntaxError:
+                continue
+            doc_ids = _docstring_constant_ids(tree)
+            in_compiler = rel.startswith("src/akshara/compiler/")
+            in_zone_a = rel.startswith(("src/akshara/compiler/", "src/akshara/validation/"))
+
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in doc_ids:
+                    for bid in book_ids:
+                        if bid in node.value:
+                            hardcoded_book_ids.append({"file": rel, "line": node.lineno, "book_id": bid})
+                    if in_compiler and len(node.value) <= 140 and _BOOK_SPECIFIC_COMPILER_RE.search(node.value):
+                        book_specific_compiler_literals.append(
+                            {"file": rel, "line": node.lineno, "literal": node.value}
+                        )
+                elif in_zone_a and isinstance(node, ast.ImportFrom) and node.module:
+                    if node.module.startswith("akshara.providers"):
+                        zone_a_provider_imports.append({"file": rel, "line": node.lineno, "module": node.module})
+                elif in_zone_a and isinstance(node, ast.Import):
+                    for alias in node.names:
+                        if alias.name.startswith("akshara.providers"):
+                            zone_a_provider_imports.append({"file": rel, "line": node.lineno, "module": alias.name})
+
+    src_dir = repo.root / "src"
+    size_report = (
+        measure_source(src_dir) if src_dir.is_dir() else {"python_files": 0, "total_lines": 0, "files_over_budget": {}}
+    )
+    return {
+        "hardcoded_book_ids_in_src": hardcoded_book_ids,
+        "zone_a_provider_imports": zone_a_provider_imports,
+        "book_specific_compiler_literals": book_specific_compiler_literals,
+        "size_budget": {
+            "python_files": int(size_report["python_files"]),
+            "total_lines": int(size_report["total_lines"]),
+            "files_over_budget_count": len(size_report["files_over_budget"]),
+        },
+    }
+
+
+def _has_hard_corruption(text: str) -> bool:
+    for ch in text:
+        code = ord(ch)
+        if (
+            (code < 32 and ch not in "\n\r\t")
+            or code == 127
+            or 0x0080 <= code <= 0x009F
+            or code == 0xFFFD
+            or 0xE000 <= code <= 0xF8FF
+            or 0xF0000 <= code <= 0x10FFFF
+        ):
+            return True
+    return False
+
+
+def _has_multiline_open_style(tagged_text: str) -> bool:
+    if "\n" not in tagged_text:
+        return False
+    depth = {"i": 0, "b": 0, "sc": 0}
+    for line in tagged_text.split("\n")[:-1]:
+        for match in _INLINE_STYLE_TAG_RE.finditer(line):
+            tag = match.group(2)
+            depth[tag] = max(0, depth[tag] + (-1 if match.group(1) else 1))
+        if any(val > 0 for val in depth.values()):
+            return True
+    return False
+
+
+def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
+    counts: dict[str, int] = {
+        "compiled_books": 0,
+        "extracted_pages": 0,
+        "blank_pages": 0,
+        "fail_closed_pages": 0,
+        "page_accounting_mismatches": 0,
+        "raw_ir_blocks": 0,
+        "hard_corruption_nodes": 0,
+        "adjacent_uncoalesced_style_tags": 0,
+        "ast_tables": 0,
+        "ast_tables_with_total_row": 0,
+        "manifest_tables": 0,
+        "tables_marked_arithmetic_verified": 0,
+        "unjudged_tables_marked_verified": 0,
+        "books_with_zero_total_tables_badged_arithmetic": 0,
+        "total_ast_footnotes": 0,
+        "unlinked_ast_footnotes": 0,
+        "multiline_style_spans_crossing_newline": 0,
+        "markdown_leaked_placeholder_tokens": 0,
+        "manifests_leaking_local_home_path": 0,
+    }
+    if not repo.books_dir.is_dir():
+        return counts
+
+    for toml_path in sorted(repo.books_dir.glob("*/book.toml")):
+        book_id = toml_path.parent.name
+        if book_id == "exam-v1":
+            continue
+        cfg = BookConfig.load(book_id, paths=repo)
+        ed_dir = repo.edition_dir(cfg.collection, cfg.book_id)
+        ast_path = ed_dir / "book_ast.json"
+        if not ast_path.is_file():
+            continue
+
+        counts["compiled_books"] += 1
+        ast_doc = json.loads(ast_path.read_text(encoding="utf-8"))
+
+        if cfg.active_run_id:
+            ir_path = repo.run_dir(cfg.book_id, cfg.active_run_id, kind="canonical") / "ir" / "blocks.json"
+            if ir_path.is_file():
+                ir_doc = json.loads(ir_path.read_text(encoding="utf-8"))
+                pages = ir_doc.get("pages") or []
+                for p_rec in pages:
+                    st = p_rec.get("status")
+                    if st == "extracted":
+                        counts["extracted_pages"] += 1
+                    elif st in {"blank", "blank_preflight"}:
+                        counts["blank_pages"] += 1
+                    elif st == "fail_closed":
+                        counts["fail_closed_pages"] += 1
+                expected_pc = ir_doc.get("page_count")
+                if not ir_doc.get("is_partial") and expected_pc and len(pages) != int(expected_pc):
+                    counts["page_accounting_mismatches"] += 1
+                counts["raw_ir_blocks"] += len(ir_doc.get("blocks") or [])
+
+        tables_by_id: dict[str, bool] = {}
+        for sec in ast_doc.get("sections") or []:
+            for node in sec.get("nodes") or []:
+                kind = node.get("kind")
+                if kind == "table":
+                    has_total = any(row.get("role") == "total" for row in (node.get("body_rows") or []))
+                    tid = str(node.get("table_id") or "")
+                    if tid:
+                        tables_by_id[tid] = has_total
+                    counts["ast_tables"] += 1
+                    if has_total:
+                        counts["ast_tables_with_total_row"] += 1
+                for field in ("tagged_text", "caption_tagged", "plain_text"):
+                    val = str(node.get(field) or "")
+                    if val and _has_hard_corruption(val):
+                        counts["hard_corruption_nodes"] += 1
+                        break
+                for field in ("tagged_text", "caption_tagged"):
+                    val = str(node.get(field) or "")
+                    if val:
+                        counts["adjacent_uncoalesced_style_tags"] += len(_ADJ_STYLE_TAG_RE.findall(val))
+                if kind in {"verse", "epigraph", "index_entry"}:
+                    if _has_multiline_open_style(str(node.get("tagged_text") or "")):
+                        counts["multiline_style_spans_crossing_newline"] += 1
+
+            for fn in sec.get("footnotes") or []:
+                counts["total_ast_footnotes"] += 1
+                if fn.get("is_unlinked"):
+                    counts["unlinked_ast_footnotes"] += 1
+                fn_txt = str(fn.get("tagged_text") or "")
+                if fn_txt:
+                    if _has_hard_corruption(fn_txt):
+                        counts["hard_corruption_nodes"] += 1
+                    counts["adjacent_uncoalesced_style_tags"] += len(_ADJ_STYLE_TAG_RE.findall(fn_txt))
+
+        tm_path = ed_dir / "datasets" / "tables_manifest.json"
+        if tm_path.is_file():
+            tm_doc = json.loads(tm_path.read_text(encoding="utf-8"))
+            for tbl in tm_doc.get("tables") or []:
+                counts["manifest_tables"] += 1
+                if tbl.get("arithmetic_verified"):
+                    counts["tables_marked_arithmetic_verified"] += 1
+                    if not tables_by_id.get(str(tbl.get("table_id") or ""), False):
+                        counts["unjudged_tables_marked_verified"] += 1
+
+        em_path = ed_dir / "edition_manifest.json"
+        if em_path.is_file():
+            em_raw = em_path.read_text(encoding="utf-8")
+            if "/home/" in em_raw or "/Users/" in em_raw:
+                counts["manifests_leaking_local_home_path"] += 1
+            if '"tables:arithmetic"' in em_raw and tables_by_id and not any(tables_by_id.values()):
+                counts["books_with_zero_total_tables_badged_arithmetic"] += 1
+
+        md_dir = ed_dir / "markdown"
+        if md_dir.is_dir():
+            for md_file in md_dir.glob("*.md"):
+                counts["markdown_leaked_placeholder_tokens"] += len(
+                    _LEAKED_PLACEHOLDER_RE.findall(md_file.read_text(encoding="utf-8"))
+                )
+
+    return counts
+
+
+def evaluate_corpus_evidence(paths: RepoPaths | None = None, *, code_only: bool = False) -> dict[str, Any]:
+    """Evaluate offline `$0.00` architectural anti-hack invariants and full-corpus `BookAST`/output quality."""
+    repo = paths or RepoPaths.from_root()
+    arch = _scan_architecture_anti_hack(repo)
+    corpus_counts = {} if code_only else _replay_compiled_corpus(repo)
+
+    metrics: dict[str, int] = {
+        **corpus_counts,
+        "hardcoded_book_id_count": len(arch["hardcoded_book_ids_in_src"]),
+        "zone_a_provider_import_count": len(arch["zone_a_provider_imports"]),
+        "book_specific_compiler_literal_count": len(arch["book_specific_compiler_literals"]),
+        "files_over_budget_count": int(arch["size_budget"]["files_over_budget_count"]),
+    }
+    return {
+        "version": "corpus-evidence-v1",
+        "code_only": code_only,
+        "metrics": metrics,
+        "architecture_anti_hack": arch,
+    }
+
+
+def diff_corpus_snapshots(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
+    """Compare two `evaluate_corpus_evidence` snapshots; fail if any tracked metric regresses."""
+    b_metrics = dict(before.get("metrics") or {})
+    a_metrics = dict(after.get("metrics") or {})
+    all_keys = sorted(set(b_metrics) | set(a_metrics))
+
+    improved: dict[str, dict[str, int]] = {}
+    regressed: dict[str, dict[str, int]] = {}
+    changed: dict[str, dict[str, int]] = {}
+
+    for key in all_keys:
+        if key not in b_metrics or key not in a_metrics:
+            continue
+        b_val = int(b_metrics[key])
+        a_val = int(a_metrics[key])
+        if a_val == b_val:
+            continue
+        entry = {"before": b_val, "after": a_val, "delta": a_val - b_val}
+        changed[key] = entry
+        if key in _LOWER_IS_BETTER_METRICS:
+            if a_val < b_val:
+                improved[key] = entry
+            else:
+                regressed[key] = entry
+        elif key in _NON_DECREASING_METRICS:
+            if a_val > b_val:
+                improved[key] = entry
+            else:
+                regressed[key] = entry
+
+    return {
+        "ok": len(regressed) == 0,
+        "improved": improved,
+        "regressed": regressed,
+        "changed": changed,
+    }

@@ -12,8 +12,8 @@ flowchart TD
 
     subgraph P2["Plane 2: Gemini-Optimized Extraction Pipeline"]
         PRE["Deterministic Preflight\n(Blank/Tissue-Guard, Skew, Sideways Rules, BookMap via Files API)"]
-        EXT["Primary Extraction (Gemini 3.8 Flash / 3.5 Flash-Lite)\nExplicit Context Cache + Batch API (50% Off)\nLean Observation Wire + [L01] Anti-Recitation"]
-        RES["Targeted Rescue & Table Totals Strip Witness\n(Gemini 3.6 Flash, Gemini 4 Argon Table Adjudicator,\nBlind 450-DPI Totals Strip)"]
+        EXT["Primary Extraction (Gemini 3.8 Flash / Gemini 4 Hydrogen)\nExplicit Context Cache + Batch API (50% Off)\nLean Observation Wire + [L01] Anti-Recitation"]
+        RES["Targeted Rescue & Table Totals Strip Witness\n(Gemini 3.6 Flash, Gemini 4 Neon Surgical Rescue,\nBlind 450-DPI Totals Strip; D22 Adjudicator Off by Default)"]
         ARB["Selective 2-Page Continuation & Apparatus Arbiter\n(Split Footnotes, Multi-Page Tables, Margin Sidenotes)"]
     end
 
@@ -87,7 +87,7 @@ VLMs are phenomenal visual observers and terrible character-offset accountants. 
    - Never sets `temperature=0.0` on Gemini 3.x / 4.x models.
    - Enforces `_THINKING_LEVEL_FLOORS` (`low` floor on `gemini-3.7*` and `gemini-3.8*` so `minimal` never triggers HTTP 400).
    - Eliminates public-domain `RECITATION` halts via a **3-layer defense**: (1) proactive `[L01]` physical scanline prefixing on multi-line prose/footnotes (deterministically stripped in `normalize_wire_page`), (2) fast same-key `gemini-3.6-flash` (`thinking_level=minimal`) retry, and (3) clean inter-line 2-band horizontal splitting. A page none of these can read fails closed with a visible banner; non-Gemini readers may not supply text (D9).
-   - Uses `MEDIA_RESOLUTION_ULTRA_HIGH` (`2,240` image tokens per page) across `C1–C4` historical volumes (`rubric.py`, `AGENTS.md` Rule 4), `MEDIA_RESOLUTION_MEDIUM` (`560` tokens/page) on whole-PDF `book_map` passes, and 450-DPI isolated crops + closed-loop surgical `gemini-4-argon` (`$2.00/$10.00` intro, `$0.10` cached per `config/pricing.json` `scheduled_rates`) re-inspection on flagged table pages.
+   - Uses `MEDIA_RESOLUTION_ULTRA_HIGH` (`2,240` image tokens per page) across `C1–C4` historical volumes (`rubric.py`, `AGENTS.md` Rule 4), `MEDIA_RESOLUTION_MEDIUM` (`560` tokens/page) on whole-PDF `book_map` passes, and 450-DPI isolated crops + surgical `gemini-4-neon` re-inspection (`D36`; opt-in whole-page table adjudication off by default since `D22`) on flagged table pages.
 4. **Crash-Durable O(1) Spend (`CostLedger`) & Multi-Process Locking**: `CostLedger` appends each transaction in O(1) time to `cost_ledger.jsonl` (recovering exact spend even after an abrupt kill) and writes periodic `cost_ledger.json` snapshots. Exclusive `fcntl.flock` locks guard active runs (`run.lock`, respected by `akshara gc`), `sources/archive_cache/<ia_id>/.lock` downloads, collection shelf builds (`.portal.lock`), and `CATALOG_STATUS.md` updates — while keeping `renders/page_NNNN.png` immutable (`page_NNNN.oriented.png` for sideways transpositions) so `--resume` never invalidates `source_page_sha256`.
 
 ---
@@ -96,7 +96,7 @@ VLMs are phenomenal visual observers and terrible character-offset accountants. 
 
 Collections live in `collections/<slug>.toml`. Assigning `collection = "indian-economic-history"` in `books/<book_id>/book.toml` automatically activates:
 - **Mandatory Archive.org JP2 source check** and **sideways broadside table detection**.
-- **Blind Totals Strip Verification** + **Dual-Witness Table Checks** on pages emitting `table_row` blocks.
+- **Blind Totals Strip Verification** on pages emitting `table_row` blocks (whole-page `dual_witness_on_tables` adjudicator remains opt-in `false` by default per `DECISIONS.md` D22).
 - **Colonial & Indian Financial Table Validators**: Pre-decimal **`Rs. a. p.`** (`1 Rupee = 16 Annas, 1 Anna = 12 Pies`), **`£ s. d.`** (`1 Pound = 20 Shillings, 1 Shilling = 12 Pence`), Indian **lakh/crore** digit grouping (`12,34,567`), subtotal-tier collapsing, and pinpoint **`1` -> `I` / `0` -> `o` OCR cell localization**.
 - **Dual-Layer Structured Dataset Export**: Every table in `BookAST` is exported to `library/indian-economic-history/<book_id>/datasets/` in two complementary representations alongside a Frictionless Data `datapackage.json` and `tables_manifest.json`:
   1. **Diplomatic (`tables/*.csv` & `tables/*.json`)**: Strictly rectangular 2D grid (`expand_table_grid_2d` tracking both `colspan` and `rowspan` occupancy), exact pre-decimal strings, and headers as typeset on the page.
@@ -111,11 +111,11 @@ Akshara blends Wikisource's low-ceremony single-page editing with Distributed Pr
 
 1. **Honest Four-Tier Provenance Hierarchy (`blocked` < `community` < `machine_checked` < `source_certified`)**:
    - Every `proof_ledger.json` page record carries a positive `signoff_method`: `human` (came from a community proposal file; `attestation` holds that file's sha256), `machine_reread` (a `verify-hotspots` run re-read flagged passages on that page, or the AI lead checked them against scan crops in a committed `books/<id>/scan_checks/*.json` file; `evidence` holds the kind, blocks and that file's sha256, and a second kind sits in `additional_evidence`; D30). The verifier calls a block confirmed only when its close-up agrees; otherwise `zoom_differs_unresolved`, with no re-read credit (D29), or `legacy_unevidenced` (old stamps with no evidence, kept verbatim under `legacy_stamp`, counting for nothing). Reviewer names are labels only and decide nothing. Automated proposals carry `generated_by` and may never carry page sign-offs.
-   - **`Machine-Checked Edition`** (`machine_checked`) means zero open validator hotspots; its label always states "N of M pages had flagged passages re-read; no pages yet checked by a person". **`Source-Certified Edition`** (`source_certified`) requires every page `verified` by **two distinct people (`P1 != P2`)**. See `DECISIONS.md` D4.
+   - **`Machine-Checked Edition`** (`machine_checked`) means zero open validator hotspots; its label always states "N of M pages had flagged passages re-read; no pages yet checked by a person". **`Source-Certified Edition`** (`source_certified`) requires 100% of extracted pages `verified` against the scan by at least one named human reviewer (`signoff_method = "human"`, backed by an attested proposal/export matching `source_page_sha256` and `page_text_sha256`), with optional independent second human review (`P2 != P1`) explicitly credited and labels reporting the actual reviewer count honestly (`DECISIONS.md` D4, D37).
 2. **Zero-Storage Static Editorial Proofing UI (`akshara.proofing.proofing_site`)**:
    - Hosted statically on Cloudflare Pages (`proof.akshara.ink`) with `#page-N` URL hash deep-linking from every Web Reader chapter and `[p. N]` scan drawer.
    - **Zero-Storage Scan Streaming**: When `archive_id` is configured in `book.toml`, page scans stream directly from the Internet Archive BookReader service (`https://archive.org/download/{archive_id}/page/n{page_number - 1}_w1400.jpg`, `scans_bundled: 0`), keeping full-book Git staging bundles under `~10 MB` (`--bundle-scans` available for non-IA PDFs).
-   - **Lazy Per-Page Shards & Scan BBox Sync**: Emits lightweight `pages/pNNNN.json` shards alongside `BookAST` **Assembled Reading View** (default, with clickable `block_id`s across multi-page paragraphs and footnotes) + **Block Diagnostics View**, **Scan Bounding-Box Highlight & Auto-Scroll** on hover/edit/hotspot jump, **"Needs A Pair of Eyes" hot-spot queue** (`Alt+H` cycling), an inline editor (2D `set_cells` table editing + IAST/Hunterian/Indo-Persian/Vedic diacritic palette), and **Two-Round Distributed Proofreaders (`P1 -> P2`) Sign-Off** (`Alt+V`, `p1_proofed -> verified` preserving `p1_reviewer` credit, exported as multi-page `page_signoffs[]`).
+   - **Lazy Per-Page Shards & Scan BBox Sync**: Emits lightweight `pages/pNNNN.json` shards alongside `BookAST` **Assembled Reading View** (default, with clickable `block_id`s across multi-page paragraphs and footnotes) + **Block Diagnostics View**, **Scan Bounding-Box Highlight & Auto-Scroll** on hover/edit/hotspot jump, **"Needs A Pair of Eyes" hot-spot queue** (`Alt+H` cycling), an inline editor (2D `set_cells` table editing + IAST/Hunterian/Indo-Persian/Vedic diacritic palette), and **Human Scan-Verified (`D37`) Sign-Off** (`Alt+V`, `p1_proofed` / `verified` with optional `P2 != P1` credit, exported as multi-page `page_signoffs[]`).
 2. **Stateless Cloudflare Worker PR Relay (`workers/pr_relay/worker.js`)**:
    - Zero-database Worker holding a single repo-scoped GitHub token (`GITHUB_APP_OR_PAT_TOKEN`).
    - Enforces `ALLOWED_ORIGIN` CORS checks, per-IP sliding-window rate limits, `128 KB` payload cap, strict slug/SHA-256/`correction-v2` op allowlists (`set_text`, `set_type`, `set_cells`, `split_block`, `merge_with_next`, `drop_residue`) and plural `page_signoffs` (`p1_proofed` / `verified`), creates branch `proof/<book_id>/p<NNNN>-<hash>`, commits `books/<book_id>/proposals/<id>.json`, and opens an atomic GitHub Pull Request — with automatic fallback to a prefilled GitHub Issue URL if offline.
@@ -139,3 +139,38 @@ No engine change, prompt change or model swap lands unless the exam holds or imp
 - **Per-class error rates** (lower is better): characters, special characters (diacritics, ligatures, non-Latin letters), markup (italics/bold/small caps, word by word), footnote callout-to-note links, continuation flags, block types (e.g. a side-head read as body), and table cells. Spaces before `; : ! ?`, the number of dots in a leader row, and small-caps letter case are ignored, as they are layout rather than reading.
 - New readers are run on the exam as the book `exam-v1` (all 54 pages in one PDF, primary read only, fallbacks off), then `akshara benchmark --exam --import-run <run_id> --candidate <name>` copies the run in; pages a reader fails on count as total misses, pages skipped by a cost ceiling are listed as not run. Every candidate with a committed baseline is guarded by the tests.
 - `akshara benchmark --exam [--candidate NAME]` writes `scorecards/<candidate>.json`; `--check` fails if any class is worse than `baselines/<candidate>.json`; `--write-baseline` deliberately moves the baseline (commit it with the reason).
+
+---
+
+## 9. Overarching Engineering Philosophy: Permanent Spine vs. Disposable Scaffolding (`D38`)
+
+Generation 5 collapsed at 382 files because VLM quirks and per-book print exceptions turned into permanent Python code. Generation 6 prevents this permanently by enforcing a **Two-Speed Architecture** across the `BlockIR` firewall:
+
+- **Zone A — Permanent Archival Spine** (`sources/`, `books/<id>/`, `core/`, `compiler/`, `validation/`, standards renderers, and external gates): Holds immutable camera scans, Git-tracked declarative book state, slim typed `BookAST`, standards-compliant HTML/EPUB 3/TEI P5/CSV renderers, and objective validators (`exam-v1`, `akshara benchmark --corpus`, `validate-edition`, `xmllint --relaxng`, `epubcheck`). **Invariant:** Zone A (`compiler/`, `validation/`) never imports `akshara.providers`, and `src/akshara/` never hardcodes `book_id` slugs.
+- **Zone B — Disposable Extraction Adapters** (`providers/`, `extraction/`, `prompts/`): Holds model-specific adapters and temporary workarounds compensating for today's VLM failure modes. Every Zone B scaffold has a documented failure proof and a concrete sunset condition so code shrinks over time as frontier models pass `exam-v1` without it.
+
+### Division of Labor ("Smart Model, Small Paranoid Compiler")
+
+| Responsibility | **VLMs Do the Heavy Lifting** | **Deterministic Python Enforces Invariants** |
+|---|---|---|
+| **Visual Glyph & Layout Reading** | Read `1:1` camera pixels (`MEDIA_RESOLUTION_ULTRA_HIGH`) via `page_extract_wire.schema.json`: blocks, inline tags, 2D `cells[]`, `note_label`, continuation flags. | Never ask VLMs for 0-based Unicode offsets or compiler bookkeeping; parse constrained tags in `core/tags.py`. |
+| **Book Structure & TOC Slicing** | Draft `chapter_map.json` / identify visual section boundaries where needed. | Validate strict monotonic leaf coverage, non-overlapping slices, and deterministic `BookAST` assembly. |
+| **Optical & Scan Physics** | Never let models guess digits through compressed masks. | Enforce optical truth (`D23`, `D25`): refuse JBIG2 `/SMask` pages, overlay `_jp2.zip`, preserve `0°/90°/180°/270°` rotation, upload lossless WebP. |
+| **Script & Orthography Integrity** | Transcribe exact diplomatic ink across declared scripts without normalizing spellings or accents. | Admit standard NFC letters + paleography; veto proven wire corruptions (raw C0/C1 control bytes, CSX mojibake, Cyrillic slips, undeclared CJK leaks, 6x loops) and flag drift without silently rewriting ink. |
+| **Tables & Mathematical Apparatus** | Re-read isolated `450-DPI` strips (`blind_totals_strip`, column strips) with totals physically masked. | Check page conservation (`extracted + blank + fail_closed == pdf_leaves`), 2D grid occupancy, callout parity, and colonial arithmetic strictly as review hotspots (`D22`). |
+| **Spend & Provenance Safety** | None — models never decide spend limits or certification tiers. | Thread-safe pre-call slot reservation (`CostLedger`), fail-closed `pricing.json`, and cryptographic `source_pdf_sha256` -> `source_page_sha256` -> `page_text_sha256` chains (`D4`, `D32`, `D37`). |
+
+### VLM Scaffolding Sunset Registry
+
+| Zone B Adapter (`extraction/`) | Failure Mode Proven In | Exact `exam-v1` / Batch Sunset Condition |
+|---|---|---|
+| `[L01]` scanline anti-recitation prefixing (`pipeline.py`, `normalize.py`) | `RECITATION` halts on memorized prose (`HARD_WON_LESSONS.md` §2.7) | Delete when primary Batch & Live extractors pass `exam-v1` `54/54` with `0` `RECITATION` halts without `[L01]` |
+| `[ymin, xmin, ymax, xmax]` coordinate auto-transposition (`normalize.py`) | Gemini native `y/x` bbox ordering (`HARD_WON_LESSONS.md` §2.7) | Delete once primary models adhere strictly to schema `[x0, y0, x1, y1]` across `54/54` exam pages |
+| Wire quality vetoes (`_veto_corrupted_wire_page`: CSX, Cyrillic, CJK leak, raw control chars, 6x loop) | Pretraining leaks & decoder loops (`D20`, `D29`, Stage 1) | Retire individual checks once `0` slips occur across a full multi-book Batch wave + `exam-v1` |
+| 2-band horizontal & 2-col vertical recitation split (`_rescue_recitation_split_bands`) | Dense page `RECITATION` / `65k` token overflow fallback | Delete once primary `65k` read finishes `exam-v1` + dense 2-col lexicons (`wilson-1855`, `watt-1908`) with `0` fallbacks |
+| Book `spelling_note` (`spelling_note.py`) | Flash accent normalization on English prose (`D12`, `D15`) | Delete once Flash matches Hydrogen's held-out `special_character` rate without added marks |
+| Selective 2-Page `continuation_arbiter` (`pipeline.py`) | Ambiguous cross-page footnote/table splits | Simplify or retire once single-turn spread/pair context eliminates cross-page join errors on `exam-v1` |
+
+### Anti-Sprawl & Anti-Hack Laws
+- **Declarative-First & Rule of Three:** Print quirks observed in 1–2 books live declaratively in `books/<id>/` (`book.toml`, `chapter_map.json`, `corrections/`, `scan_checks/`). Compiler/validator generalizations are admitted only on the **3rd independent book** showing the same structural pattern, backed by an invariant test in `tests/test_corpus_harness_invariants.py`.
+- **One-In, One-Out + Size Ratchet:** Retire superseded layers (`proofing_site.py`, duplicate export logic) once replacements pass validation, and enforce `akshara size-budget` + `tests/test_evidence_gate_harness.py` in CI (`0` hardcoded `book_id` slugs, `0` Zone A -> `providers` imports).
