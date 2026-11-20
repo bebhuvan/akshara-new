@@ -451,6 +451,7 @@ SIGNOFF_MACHINE_REREAD = "machine_reread"
 SIGNOFF_LEGACY = "legacy_unevidenced"
 HUMAN_STATUSES = frozenset({"p1_proofed", "verified", "needs_review"})
 HUMAN_ATTESTATION_CHANNELS = frozenset({"community_proposal"})
+GENERIC_HUMAN_HANDLES = frozenset({"", "community", "anonymous", "unknown"})
 # Machine evidence that a page was looked at again: a verify-hotspots close-up run, or a scan check (D30) where the
 # AI lead compared the text with crops of the scan and recorded each verdict in a committed file.
 MACHINE_EVIDENCE_KINDS = frozenset({"verify_hotspots", "scan_check"})
@@ -468,11 +469,19 @@ def ledger_record_problems(rec: dict[str, Any]) -> list[str]:
     if method == SIGNOFF_HUMAN:
         if status not in HUMAN_STATUSES:
             problems.append(f"human sign-off has non-human status {status!r}")
+        rev_clean = str(rec.get("reviewer") or "").strip().casefold()
+        if rev_clean in GENERIC_HUMAN_HANDLES:
+            problems.append("human sign-off requires a named non-generic reviewer handle")
         att = rec.get("attestation") or {}
         if att.get("channel") not in HUMAN_ATTESTATION_CHANNELS:
             problems.append("human sign-off lacks an attestation channel")
         if not att.get("proposal_sha256"):
             problems.append("human sign-off lacks the sha256 of the proposal it came from")
+        if status in {"p1_proofed", "verified"}:
+            if not rec.get("source_page_sha256"):
+                problems.append("human sign-off lacks source_page_sha256")
+            if not rec.get("page_text_sha256"):
+                problems.append("human sign-off lacks page_text_sha256")
     elif method == SIGNOFF_MACHINE_REREAD:
         if status != "machine_reread":
             problems.append(f"machine re-read has status {status!r}")
@@ -490,14 +499,19 @@ def ledger_record_problems(rec: dict[str, Any]) -> list[str]:
 
 
 def is_human_verified_record(rec: dict[str, Any]) -> bool:
-    """True only for a P2 `verified` page signed off by a person, after a different person's P1."""
+    """True for any `verified` page signed off against the scan by a named human reviewer (D37)."""
     if rec.get("signoff_method") != SIGNOFF_HUMAN or rec.get("status") != "verified":
         return False
-    if ledger_record_problems(rec):
+    return not ledger_record_problems(rec)
+
+
+def is_two_person_verified_record(rec: dict[str, Any]) -> bool:
+    """True when two distinct named human reviewers independently verified the page (P1 != P2)."""
+    if not is_human_verified_record(rec):
         return False
-    rev = str(rec.get("reviewer") or "").strip()
-    p1_rev = str(rec.get("p1_reviewer") or "").strip()
-    return bool(rev and p1_rev and p1_rev.casefold() != rev.casefold())
+    rev = str(rec.get("reviewer") or "").strip().casefold()
+    p1_rev = str(rec.get("p1_reviewer") or "").strip().casefold()
+    return bool(rev and p1_rev and p1_rev not in GENERIC_HUMAN_HANDLES and p1_rev != rev)
 
 
 def is_reread_record(rec: dict[str, Any], *, run_id: str | None = None) -> bool:
@@ -563,8 +577,8 @@ def record_page_proof(
     """
     if status not in HUMAN_STATUSES:
         raise ValueError(f"Human sign-off status must be one of {sorted(HUMAN_STATUSES)}, not {status!r}")
-    if not reviewer.strip():
-        raise ValueError("Human sign-off needs a reviewer handle")
+    if not reviewer.strip() or reviewer.strip().casefold() in GENERIC_HUMAN_HANDLES:
+        raise ValueError("Human sign-off needs a named non-generic reviewer handle")
     repo = paths or RepoPaths.from_root()
     ledger = load_proof_ledger(book_id, paths=repo)
     page_only_blocks = [b for b in page_blocks if int(b.get("page_number", page_number)) == int(page_number)]
@@ -575,15 +589,6 @@ def record_page_proof(
     prev_is_human = prev_rec.get("signoff_method") == SIGNOFF_HUMAN
     same_scan = prev_rec.get("source_page_sha256") == source_page_sha256
     eff_status = status
-    if (
-        eff_status == "verified"
-        and prev_is_human
-        and prev_rec.get("status") == "p1_proofed"
-        and same_scan
-        and str(prev_rec.get("reviewer") or "").strip().casefold() == reviewer.strip().casefold()
-    ):
-        # Two-person rule: a P1 reviewer cannot promote their own P1 sign-off to P2 verified
-        eff_status = "p1_proofed"
 
     rec_obj: dict[str, Any] = {
         "page_number": int(page_number),
@@ -591,15 +596,25 @@ def record_page_proof(
         "signoff_method": SIGNOFF_HUMAN,
         "source_page_sha256": source_page_sha256,
         "page_text_sha256": new_text_sha,
-        "reviewer": reviewer,
+        "reviewer": reviewer.strip(),
         "verified_at": now_iso,
         "attestation": dict(attestation),
     }
     if prev_is_human and same_scan:
-        if eff_status == "verified" and prev_rec.get("status") == "p1_proofed":
-            rec_obj["p1_reviewer"] = prev_rec.get("reviewer")
+        prev_rev = str(prev_rec.get("reviewer") or "").strip()
+        if (
+            eff_status == "verified"
+            and prev_rec.get("status") in {"p1_proofed", "verified"}
+            and prev_rev
+            and prev_rev.casefold() != reviewer.strip().casefold()
+            and prev_rev.casefold() not in GENERIC_HUMAN_HANDLES
+        ):
+            rec_obj["p1_reviewer"] = prev_rev
             rec_obj["p1_verified_at"] = prev_rec.get("verified_at")
-        elif prev_rec.get("p1_reviewer"):
+        elif (
+            prev_rec.get("p1_reviewer")
+            and str(prev_rec.get("p1_reviewer") or "").strip().casefold() != reviewer.strip().casefold()
+        ):
             rec_obj["p1_reviewer"] = prev_rec.get("p1_reviewer")
             rec_obj["p1_verified_at"] = prev_rec.get("p1_verified_at")
     if prev_rec.get("legacy_stamp"):
@@ -891,7 +906,7 @@ def intake_community_proposal(
                 page_number=pnum,
                 source_page_sha256=p_rec["source_page_sha256"],
                 page_blocks=blocks_by_p.get(pnum, []),
-                reviewer=str(signoff.get("reviewer") or proposal.get("reviewer") or "community"),
+                reviewer=str(signoff.get("reviewer") or proposal.get("reviewer") or ""),
                 status=status,
                 attestation=attestation,
                 paths=repo,

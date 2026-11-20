@@ -17,7 +17,7 @@ def test_architecture_anti_hack_invariants() -> None:
     metrics = report["metrics"]
     assert metrics["hardcoded_book_id_count"] == 0, report["architecture_anti_hack"]["hardcoded_book_ids_in_src"]
     assert metrics["zone_a_provider_import_count"] == 0, report["architecture_anti_hack"]["zone_a_provider_imports"]
-    assert metrics["book_specific_compiler_literal_count"] <= 2, report["architecture_anti_hack"][
+    assert metrics["book_specific_compiler_literal_count"] == 0, report["architecture_anti_hack"][
         "book_specific_compiler_literals"
     ]
 

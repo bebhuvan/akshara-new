@@ -16,6 +16,7 @@ from akshara.core.paths import RepoPaths
 from akshara.size_budget import measure_source
 
 _ADJ_STYLE_TAG_RE = re.compile(r"</(i|b|sc)>\s*<\1>")
+_ADJ_SAME_LINE_TAG_RE = re.compile(r"</(i|b|sc)>[ \t]*<\1>")
 _INLINE_STYLE_TAG_RE = re.compile(r"<(/?)(i|b|sc)>")
 _LEAKED_PLACEHOLDER_RE = re.compile(r"\[\[(?:NOTE|FOLIO):[^\]]+\]\]")
 _BOOK_SPECIFIC_COMPILER_RE = re.compile(
@@ -211,10 +212,11 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                     if val and _has_hard_corruption(val):
                         counts["hard_corruption_nodes"] += 1
                         break
+                adj_re = _ADJ_SAME_LINE_TAG_RE if kind in {"verse", "epigraph", "index_entry"} else _ADJ_STYLE_TAG_RE
                 for field in ("tagged_text", "caption_tagged"):
                     val = str(node.get(field) or "")
                     if val:
-                        counts["adjacent_uncoalesced_style_tags"] += len(_ADJ_STYLE_TAG_RE.findall(val))
+                        counts["adjacent_uncoalesced_style_tags"] += len(adj_re.findall(val))
                 if kind in {"verse", "epigraph", "index_entry"}:
                     if _has_multiline_open_style(str(node.get("tagged_text") or "")):
                         counts["multiline_style_spans_crossing_newline"] += 1

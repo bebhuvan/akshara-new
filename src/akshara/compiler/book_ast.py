@@ -27,7 +27,12 @@ from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core.config import BookConfig, CollectionConfig
 from akshara.core.paths import RepoPaths
 from akshara.core.schema import validate_data
-from akshara.core.tags import extract_inline_markers, parse_tagged_text, strip_footnote_callouts_plain
+from akshara.core.tags import (
+    extract_inline_markers,
+    parse_tagged_text,
+    split_tagged_lines,
+    strip_footnote_callouts_plain,
+)
 from akshara.extraction.line_wraps import (
     _TAGGED_HYPHEN_WRAP_RE,
     _has_adjacent_compound_hyphen,
@@ -91,10 +96,6 @@ _NUMBERED_CHAPTER_TOC_RE = re.compile(
     re.IGNORECASE,
 )
 _BRACKETED_ROMAN_HEADER_RE = re.compile(r"^\s*[IVXLCDM]+\s*\]\.?\s*$", re.IGNORECASE)
-_ASIATIC_SOCIETY_BACKMATTER_RE = re.compile(
-    r"^\s*(?:MEMOIRS\s+)?OF\s+THE\s+ASIATIC\s+SOCIETY\s+OF\b",
-    re.IGNORECASE,
-)
 _BARE_APPENDIX_LETTER_RE = re.compile(r"^\s*([A-Z])\.\s*$")
 
 NON_SECTION_SALUTATION_RE = re.compile(
@@ -301,6 +302,8 @@ def build_book_ast(
     table_counter = 0
     figure_counter = 0
     claimed_global_notes: set[str] = set()
+    all_fail_pages = sorted(p for p, rec in pages_by_num.items() if rec.get("status") == "fail_closed")
+    claimed_fail_pages: set[int] = set()
     emitted_fail_pages: set[int] = set()
     emitted_page_anchors: set[int] = set()
 
@@ -317,14 +320,34 @@ def build_book_ast(
                 start_p = present_pages[0]
                 end_p = max(end_p, present_pages[-1]) if sec_idx == len(section_specs) else present_pages[-1]
             present_set = set(present_pages)
+        else:
+            sec_blocks = [b for b in clean_blocks if start_p <= int(b["page_number"]) <= end_p]
+            present_set = set(range(start_p, end_p + 1))
+
+        if sec_idx < len(section_specs):
+            nxt_spec = section_specs[sec_idx]
+            if "start_block_idx" in nxt_spec and int(nxt_spec["start_block_idx"]) < len(clean_blocks):
+                next_sec_first_p = int(clean_blocks[int(nxt_spec["start_block_idx"])]["page_number"])
+            else:
+                next_sec_first_p = int(nxt_spec["start_page"])
+            sec_fail_pages = [fp for fp in all_fail_pages if fp not in claimed_fail_pages and fp < next_sec_first_p]
+        else:
+            sec_fail_pages = [fp for fp in all_fail_pages if fp not in claimed_fail_pages]
+        claimed_fail_pages.update(sec_fail_pages)
+        if sec_fail_pages:
+            start_p = min(start_p, min(sec_fail_pages))
+            end_p = max(end_p, max(sec_fail_pages))
+
+        if "start_block_idx" in spec and "end_block_idx" in spec:
+            fail_set = set(sec_fail_pages)
             sec_pages = [
                 p
                 for p in range(start_p, end_p + 1)
-                if p in pages_by_num and (p in present_set or pages_by_num[p].get("status") == "fail_closed")
+                if p in pages_by_num
+                and (p in present_set or p in fail_set or pages_by_num[p].get("status") == "fail_closed")
             ]
         else:
             sec_pages = [p for p in range(start_p, end_p + 1) if p in pages_by_num]
-            sec_blocks = [b for b in clean_blocks if start_p <= int(b["page_number"]) <= end_p]
 
         sec_footnote_block_ids = {b["block_id"] for b in sec_blocks if b["type"] == "footnote"}
 
@@ -790,7 +813,7 @@ def build_book_ast(
                             "kind": "verse",
                             "block_id": bid,
                             "page_number": pnum,
-                            "tagged_text": tagged_with_notes,
+                            "tagged_text": "\n".join(split_tagged_lines(tagged_with_notes)),
                             "margin_notes": attached_margins,
                         }
                     )
@@ -801,7 +824,7 @@ def build_book_ast(
                             "kind": "epigraph",
                             "block_id": bid,
                             "page_number": pnum,
-                            "tagged_text": tagged_with_notes,
+                            "tagged_text": "\n".join(split_tagged_lines(tagged_with_notes)),
                             "margin_notes": attached_margins,
                         }
                     )
@@ -824,7 +847,7 @@ def build_book_ast(
                             "block_id": bid,
                             "page_number": pnum,
                             "printed_folio": folio_label,
-                            "tagged_text": tagged_with_notes,
+                            "tagged_text": "\n".join(split_tagged_lines(tagged_with_notes)),
                             "plain_text": blk["plain_text"],
                         }
                     )
@@ -980,6 +1003,10 @@ def build_book_ast(
                 "footnotes": sec_footnotes,
             }
         )
+
+    assert emitted_fail_pages == set(all_fail_pages), (
+        f"fail_closed conservation mismatch: emitted={sorted(emitted_fail_pages)} expected={all_fail_pages}"
+    )
 
     ast_doc = {
         "version": "book-ast-v2",
@@ -1254,7 +1281,6 @@ def _resolve_section_specs(
         first_alpha = next((ch for ch in title if ch.isalpha()), "")
         starts_lowercase = bool(first_alpha and first_alpha.islower())
         is_plates_div = bool(re.match(r"^\s*PLATES\s+TO\s+ILLUSTRATE\b", title, re.IGNORECASE))
-        is_asiatic_backmatter = bool(_ASIATIC_SOCIETY_BACKMATTER_RE.match(title))
         m_bare_app = _BARE_APPENDIX_LETTER_RE.match(title)
         is_bare_app_continuation = bool(m_bare_app and starts and starts[-1][2] == "appendix")
         if is_bare_app_continuation and m_bare_app is not None:
@@ -1263,21 +1289,10 @@ def _resolve_section_specs(
                 idx += 1
                 continue
             title = f"APPENDIX {m_bare_app.group(1)}"
-        if is_asiatic_backmatter:
-            title = "Memoirs of the Asiatic Society of Bengal"
-            if (
-                starts
-                and starts[-1][2] == "backmatter"
-                and "ASIATIC SOCIETY" in starts[-1][3].upper()
-                and pnum - starts[-1][1] <= 2
-            ):
-                idx += 1
-                continue
         if (
             (lvl == 1 and len(title) <= 120 and not starts_lowercase and not _EPISTOLARY_DISPATCH_HEAD_RE.search(title))
             or CHAPTER_HEAD_RE.match(title)
             or is_plates_div
-            or is_asiatic_backmatter
             or is_bare_app_continuation
         ):
             consumed_next = False
@@ -1337,7 +1352,7 @@ def _resolve_section_specs(
                     idx += 1
                     continue
 
-            kind = "backmatter" if (is_plates_div or is_asiatic_backmatter) else _infer_section_kind(title, pnum)
+            kind = "backmatter" if is_plates_div else _infer_section_kind(title, pnum)
             if kind == "backmatter" and norm_upper.startswith("INDEX"):
                 seen_backmatter_index = True
             elif seen_backmatter_index and kind == "chapter":
@@ -1396,17 +1411,10 @@ def _resolve_toc_anchored_specs(
     starts deterministically to major structural landmarks without slicing analytic topic indexes into fragments.
     """
     max_front_toc_page = max(35, int(page_count * 0.25))
-    asiatic_cat_pages = {
-        int(b["page_number"])
-        for b in clean_blocks
-        if b.get("type") == "heading" and _ASIATIC_SOCIETY_BACKMATTER_RE.match(str(b.get("plain_text") or "").strip())
-    }
     toc_blocks = [
         (i, b)
         for i, b in enumerate(clean_blocks)
-        if b.get("type") == "toc_entry"
-        and int(b["page_number"]) <= max_front_toc_page
-        and int(b["page_number"]) not in asiatic_cat_pages
+        if b.get("type") == "toc_entry" and int(b["page_number"]) <= max_front_toc_page
     ]
     if len(toc_blocks) < 2:
         return None

@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from akshara.core.atomic import atomic_write_text
-from akshara.core.tags import render_tagged_to_tei
+from akshara.core.tags import render_tagged_to_tei, split_tagged_lines
 
 _NOTE_PLACEHOLDER_TEI_RE = re.compile(r'<hi rend="sup">\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</hi>')
 _BARE_NOTE_PLACEHOLDER_TEI_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
@@ -284,7 +284,7 @@ def _render_section_div(
                         global_seen_pages=global_seen_pages,
                         emitted_ref_ids=emitted_ref_ids,
                     )
-                    for ln in str(inode.get("tagged_text") or "").splitlines()
+                    for ln in split_tagged_lines(str(inode.get("tagged_text") or ""))
                     if ln.strip()
                 ]
                 idx_items_xml.append(f"    <item>{'<lb/>'.join(lines_tei)}</item>")
@@ -342,7 +342,7 @@ def _render_section_div(
             )
             v_lines = [
                 f"    <l>{_resolve_tei_inline(ln, global_seen_pages=global_seen_pages, emitted_ref_ids=emitted_ref_ids)}</l>"
-                for ln in str(node.get("tagged_text") or "").splitlines()
+                for ln in split_tagged_lines(str(node.get("tagged_text") or ""))
                 if ln.strip()
             ]
             if v_lines:
@@ -356,7 +356,7 @@ def _render_section_div(
             )
             e_lines = [
                 _resolve_tei_inline(ln, global_seen_pages=global_seen_pages, emitted_ref_ids=emitted_ref_ids)
-                for ln in str(node.get("tagged_text") or "").splitlines()
+                for ln in split_tagged_lines(str(node.get("tagged_text") or ""))
                 if ln.strip()
             ]
             joined_e = "<lb/>".join(e_lines)

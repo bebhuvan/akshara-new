@@ -24,7 +24,7 @@ from typing import Any
 from PIL import Image, ImageStat
 
 from akshara.core.paths import RepoPaths
-from akshara.core.tags import render_tagged_to_html
+from akshara.core.tags import render_tagged_to_html, split_tagged_lines
 
 NOTE_PLACEHOLDER_EPUB_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
 FOLIO_PLACEHOLDER_EPUB_RE = re.compile(r"\[\[FOLIO:(\d+):(.*?)\]\]")
@@ -334,14 +334,14 @@ def _build_section_xhtml(
                 )
             vlines = "<br/>\n".join(
                 _resolve_epub_notes(ln, sec_pages, seen_pages, emitted_ref_ids)
-                for ln in str(node["tagged_text"]).splitlines()
+                for ln in split_tagged_lines(str(node["tagged_text"]))
                 if ln.strip()
             )
             parts.append(f'<div class="verse"><p>{vlines}</p></div>')
         elif k == "epigraph":
             elines = "<br/>\n".join(
                 _resolve_epub_notes(ln, sec_pages, seen_pages, emitted_ref_ids)
-                for ln in str(node["tagged_text"]).splitlines()
+                for ln in split_tagged_lines(str(node["tagged_text"]))
                 if ln.strip()
             )
             parts.append(f'<blockquote class="epigraph"><p>{elines}</p></blockquote>')
@@ -352,7 +352,7 @@ def _build_section_xhtml(
         elif k == "index_entry":
             ilines = "<br/>\n".join(
                 _resolve_epub_notes(ln, sec_pages, seen_pages, emitted_ref_ids)
-                for ln in str(node["tagged_text"]).splitlines()
+                for ln in split_tagged_lines(str(node["tagged_text"]))
                 if ln.strip()
             )
             parts.append(f'<p class="index-entry">{ilines}</p>')

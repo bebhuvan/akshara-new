@@ -264,48 +264,72 @@ def build_edition_taxonomy(
         )
     else:
         pct = round((human_cnt * 100.0 / ext_cnt), 1) if ext_cnt > 0 else 0.0
+        two_person_cnt = int(readiness.get("two_person_verified_page_count") or 0)
+        if two_person_cnt > 0:
+            human_detail = (
+                f"{human_cnt} of {ext_cnt} pages verified against scan ({two_person_cnt} by two independent reviewers)"
+            )
+        else:
+            human_detail = f"{human_cnt} of {ext_cnt} pages verified against scan by a human reviewer"
+        if p1_cnt:
+            human_detail += f"; {p1_cnt} P1 proofed"
         provenance_tags.append(
             {
                 "id": "human:complete" if ext_cnt > 0 and human_cnt == ext_cnt else "human:partial",
                 "axis": "provenance",
                 "label": f"Human Proofed: {human_cnt}/{ext_cnt} pp. ({pct:.0f}%)",
-                "detail": f"{human_cnt} P2 verified and {p1_cnt} P1 proofed out of {ext_cnt} extracted pages",
+                "detail": human_detail,
             }
         )
 
     if tables_index:
-        flagged_pages = {
-            int(it["page_number"])
-            for it in review_items
-            if it.get("category") in _TABLE_OPEN_FLAG_CATEGORIES and it.get("page_number") is not None
-        }
-        confirmed_variants = sum(1 for it in review_items if it.get("category") in _TABLE_CONFIRMED_CATEGORIES)
-        clean_tables = sum(
-            1
+        total_tables_list = [
+            tbl
             for tbl in tables_index
-            if not any(
-                p in flagged_pages
-                for p in range(
-                    int(tbl.get("start_page") or 1),
-                    int(tbl.get("end_page") or tbl.get("start_page") or 1) + 1,
+            if ("body_rows" not in tbl) or any(r.get("role") == "total" for r in (tbl.get("body_rows") or []))
+        ]
+        if not total_tables_list:
+            provenance_tags.append(
+                {
+                    "id": "tables:structured",
+                    "axis": "provenance",
+                    "label": f"Tables: {len(tables_index)} Structured (No Printed Totals)",
+                    "detail": f"{len(tables_index)} structured table(s) extracted; none carry printed summation rows",
+                }
+            )
+        else:
+            flagged_pages = {
+                int(it["page_number"])
+                for it in review_items
+                if it.get("category") in _TABLE_OPEN_FLAG_CATEGORIES and it.get("page_number") is not None
+            }
+            confirmed_variants = sum(1 for it in review_items if it.get("category") in _TABLE_CONFIRMED_CATEGORIES)
+            clean_tables = sum(
+                1
+                for tbl in total_tables_list
+                if not any(
+                    p in flagged_pages
+                    for p in range(
+                        int(tbl.get("start_page") or 1),
+                        int(tbl.get("end_page") or tbl.get("start_page") or 1) + 1,
+                    )
                 )
             )
-        )
-        total_tables = len(tables_index)
-        open_tables = total_tables - clean_tables
-        t_details = [f"{clean_tables} of {total_tables} tables pass arithmetic & column checks"]
-        if confirmed_variants:
-            t_details.append(f"{confirmed_variants} printed compositor discrepancy(ies) confirmed on scan")
-        if open_tables:
-            t_details.append(f"{open_tables} flagged for scan review")
-        provenance_tags.append(
-            {
-                "id": "tables:arithmetic",
-                "axis": "provenance",
-                "label": f"Tables: {clean_tables}/{total_tables} Arithmetic-Checked",
-                "detail": "; ".join(t_details),
-            }
-        )
+            total_tables = len(total_tables_list)
+            open_tables = total_tables - clean_tables
+            t_details = [f"{clean_tables} of {total_tables} tables pass arithmetic & column checks"]
+            if confirmed_variants:
+                t_details.append(f"{confirmed_variants} printed compositor discrepancy(ies) confirmed on scan")
+            if open_tables:
+                t_details.append(f"{open_tables} flagged for scan review")
+            provenance_tags.append(
+                {
+                    "id": "tables:arithmetic",
+                    "axis": "provenance",
+                    "label": f"Tables: {clean_tables}/{total_tables} Arithmetic-Checked",
+                    "detail": "; ".join(t_details),
+                }
+            )
 
     # Axis C: Diplomatic & Script tags
     total_footnotes, margin_notes, has_linked_index, diacritic_dense = _scan_section_signals(sections)

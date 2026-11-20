@@ -684,3 +684,206 @@ def test_h6_edition_taxonomy_and_provenance_tags(tmp_path: Path) -> None:
         assert float(mm["rubric_score"]) == 100.0
         assert mm["run_id"] == "g4-hydrogen-batch-v1"
         assert (mm.get("taxonomy") or {}).get("version") == "taxonomy-v1"
+
+
+def test_split_tagged_lines_c01_fail_closed_and_honest_table_badges(tmp_path: Path) -> None:
+    import json
+    import zipfile
+
+    from akshara.compiler.render_epub import render_epub3
+    from akshara.compiler.render_print_and_data import export_table_datasets, render_scholarly_markdown
+    from akshara.compiler.render_tei import render_tei_xml
+    from akshara.compiler.render_web import render_web_edition
+    from akshara.compiler.reports import generate_edition_reports
+    from akshara.compiler.taxonomy import build_edition_taxonomy
+    from akshara.core.atomic import atomic_write_json
+    from akshara.core.tags import split_tagged_lines
+    from akshara.rubric import score_edition_rubric
+
+    # 1. split_tagged_lines reopens nested/outer styles across newlines and preserves blank stanza breaks
+    split_res = split_tagged_lines("<i>First <b>line\n\nSecond</b> line</i><sup>[[NOTE:fn1:1:1]]</sup>")
+    assert split_res == [
+        "<i>First <b>line</b></i>",
+        "",
+        "<i><b>Second</b> line</i><sup>[[NOTE:fn1:1:1]]</sup>",
+    ]
+
+    # 2. C-01 fail_closed conservation between block-indexed section boundaries + multiline node styles + 0-total tables
+    repo = _setup_mini_repo(tmp_path)
+    book = BookConfig(
+        book_id="conservation-test",
+        title="Conservation & Styles",
+        authors=["Tester"],
+        publication_year=1910,
+        collection="indian-economic-history",
+    )
+    book.save(paths=repo)
+    atomic_write_json(
+        repo.book_dir("conservation-test") / "chapter_map.json",
+        {
+            "book_id": "conservation-test",
+            "sections": [
+                {
+                    "kind": "chapter",
+                    "title": "Chapter I",
+                    "start_page": 1,
+                    "end_page": 1,
+                    "start_block_id": "p0001-b0001",
+                    "end_block_id": "p0001-b0006",
+                },
+                {
+                    "kind": "chapter",
+                    "title": "Chapter II",
+                    "start_page": 3,
+                    "end_page": 3,
+                    "start_block_id": "p0003-b0001",
+                    "end_block_id": "p0003-b0001",
+                },
+            ],
+        },
+    )
+
+    envelope = {
+        "version": "block-ir-v2",
+        "book_id": "conservation-test",
+        "run_id": "run-test",
+        "page_count": 3,
+        "pages": [
+            {"page_number": 1, "status": "extracted", "source_page_sha256": "1" * 64, "printed_folio": "1"},
+            {"page_number": 2, "status": "fail_closed", "source_page_sha256": "2" * 64, "printed_folio": "2"},
+            {"page_number": 3, "status": "extracted", "source_page_sha256": "3" * 64, "printed_folio": "3"},
+        ],
+        "blocks": [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "heading",
+                "bbox": [100, 100, 900, 160],
+                "heading_level": 1,
+                "tagged_text": "Chapter I",
+                "plain_text": "Chapter I",
+            },
+            {
+                "block_id": "p0001-b0002",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "verse",
+                "bbox": [100, 200, 900, 320],
+                "tagged_text": "<i>Verse Line One\nVerse Line Two</i>",
+                "plain_text": "Verse Line One\nVerse Line Two",
+            },
+            {
+                "block_id": "p0001-b0003",
+                "page_number": 1,
+                "reading_order": 3,
+                "type": "epigraph",
+                "bbox": [100, 340, 900, 420],
+                "tagged_text": "<sc>Epigraph One\nEpigraph Two</sc>",
+                "plain_text": "Epigraph One\nEpigraph Two",
+            },
+            {
+                "block_id": "p0001-b0004",
+                "page_number": 1,
+                "reading_order": 4,
+                "type": "index_entry",
+                "bbox": [100, 440, 900, 500],
+                "tagged_text": "<b>Bengal</b>, 1\n<i>Madras</i>, 2",
+                "plain_text": "Bengal, 1\nMadras, 2",
+            },
+            {
+                "block_id": "p0001-b0005",
+                "page_number": 1,
+                "reading_order": 5,
+                "type": "table_row",
+                "bbox": [100, 520, 900, 570],
+                "table_role": "header",
+                "tagged_text": "District | Yield",
+                "plain_text": "District | Yield",
+                "cells": [
+                    {"text": "District", "plain_text": "District"},
+                    {"text": "Yield", "plain_text": "Yield"},
+                ],
+            },
+            {
+                "block_id": "p0001-b0006",
+                "page_number": 1,
+                "reading_order": 6,
+                "type": "table_row",
+                "bbox": [100, 580, 900, 630],
+                "table_role": "data",
+                "tagged_text": "Total revenue from rice | 450",
+                "plain_text": "Total revenue from rice | 450",
+                "cells": [
+                    {"text": "Total revenue from rice", "plain_text": "Total revenue from rice"},
+                    {"text": "450", "plain_text": "450"},
+                ],
+            },
+            {
+                "block_id": "p0003-b0001",
+                "page_number": 3,
+                "reading_order": 1,
+                "type": "body",
+                "bbox": [100, 120, 900, 260],
+                "tagged_text": "Chapter II prose.",
+                "plain_text": "Chapter II prose.",
+            },
+        ],
+    }
+
+    ast_doc = build_book_ast(book, envelope, paths=repo)
+    fail_nodes = [
+        n["page_number"] for s in ast_doc["sections"] for n in s["nodes"] if n.get("kind") == "missing_page_banner"
+    ]
+    assert fail_nodes == [2], "C-01: fail_closed leaf 2 between section boundaries must emit banner"
+
+    verse_node = next(n for n in ast_doc["sections"][0]["nodes"] if n.get("kind") == "verse")
+    assert verse_node["tagged_text"] == "<i>Verse Line One</i>\n<i>Verse Line Two</i>"
+    epigraph_node = next(n for n in ast_doc["sections"][0]["nodes"] if n.get("kind") == "epigraph")
+    assert epigraph_node["tagged_text"] == "<sc>Epigraph One</sc>\n<sc>Epigraph Two</sc>"
+
+    # Honest badge: `Total revenue from rice` is role='data', so zero total tables -> structured only!
+    tax = build_edition_taxonomy(book=book, envelope=envelope, ast_doc=ast_doc)
+    prov_ids = {t["id"] for t in tax["provenance_tags"]}
+    assert "tables:structured" in prov_ids
+    assert "tables:arithmetic" not in prov_ids
+
+    ed_root = repo.edition_dir(book.collection, book.book_id)
+    ds = export_table_datasets(ast_doc, ed_root / "datasets")
+    tm = json.loads((ed_root / "datasets" / "tables_manifest.json").read_text(encoding="utf-8"))
+    assert ds["table_count"] == 1 and tm["tables"][0]["arithmetic_verified"] is False
+    assert tm["tables"][0]["arithmetic_status"] == "no_total_row"
+
+    # Multi-line styles preserved across Web, Markdown, TEI, and EPUB
+    web = render_web_edition(ast_doc, ed_root / "web", has_pdf=False, has_datasets=True, has_tei=True)
+    md = render_scholarly_markdown(ast_doc, ed_root / "markdown" / f"{book.book_id}.md")
+    tei = render_tei_xml(ast_doc, ed_root / "tei" / f"{book.book_id}.tei.xml")
+    epub = render_epub3(ast_doc, ed_root / "epub" / f"{book.book_id}.epub", paths=repo)
+
+    ch1_html = sorted((ed_root / "web" / "chapters").glob("*.html"))[0].read_text(encoding="utf-8")
+    assert Path(web["web_index"]).is_file()
+    assert "<em>Verse Line One</em>" in ch1_html and "<em>Verse Line Two</em>" in ch1_html
+    assert '<span class="sc">Epigraph One</span>' in ch1_html and '<span class="sc">Epigraph Two</span>' in ch1_html
+    md_text = md.read_text(encoding="utf-8")
+    assert "> *Verse Line One*  \n> *Verse Line Two*" in md_text
+    tei_text = tei.read_text(encoding="utf-8")
+    assert '<hi rend="italic">Verse Line Two</hi>' in tei_text
+    assert '<hi rend="smallcaps">Epigraph Two</hi>' in tei_text
+    with zipfile.ZipFile(epub["epub_path"]) as zf:
+        ch_xhtml_name = sorted(n for n in zf.namelist() if n.endswith(".xhtml") and "chapter-i" in n)[0]
+        sec_xhtml = zf.read(ch_xhtml_name).decode("utf-8")
+    assert "<em>Verse Line Two</em>" in sec_xhtml
+    assert '<span class="sc">Epigraph Two</span>' in sec_xhtml
+
+    # reports.py Proofing Briefing reads `human_verified_pages` cleanly
+    ast_doc["quality_summary"]["readiness"]["human_verified_pages"] = [1, 3]
+    rubric_rep = score_edition_rubric(ast_doc)
+    rdir = repo.run_dir(book.book_id, "run-test", kind="canonical")
+    rdir.mkdir(parents=True, exist_ok=True)
+    reps = generate_edition_reports(
+        book=book, envelope=envelope, ast_doc=ast_doc, rubric_report=rubric_rep, run_dir=rdir, out_dir=ed_root
+    )
+    brief = json.loads(Path(reps["proofing_briefing_json"]).read_text(encoding="utf-8"))
+    brief_secs = brief["missions"]["chapter_signoff"]["sections"]
+    assert brief_secs[0]["verified_leaves"] == 1
+    assert brief_secs[1]["verified_leaves"] == 1

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from akshara.core.atomic import atomic_write_json, atomic_write_text
-from akshara.core.tags import render_tagged_to_html, render_tagged_to_markdown
+from akshara.core.tags import render_tagged_to_html, render_tagged_to_markdown, split_tagged_lines
 from akshara.validation.tables import expand_table_grid_2d, parse_colonial_number
 
 NOTE_PLACEHOLDER_MD_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
@@ -91,13 +91,13 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 for m in node.get("margin_notes") or []:
                     lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
                     lines.append(f"> *[{lbl_m}: {_md_notes(m['tagged_text'])}]*")
-                v_lines = [vln for vln in str(node["tagged_text"]).splitlines() if vln.strip()]
+                v_lines = [vln for vln in split_tagged_lines(str(node["tagged_text"])) if vln.strip()]
                 for v_i, vln in enumerate(v_lines):
                     suffix = "  " if v_i + 1 < len(v_lines) else ""
                     lines.append(f"> {_md_notes(vln)}{suffix}")
                 lines.append("")
             elif k == "epigraph":
-                e_lines = [eln for eln in str(node["tagged_text"]).splitlines() if eln.strip()]
+                e_lines = [eln for eln in split_tagged_lines(str(node["tagged_text"])) if eln.strip()]
                 for e_i, eln in enumerate(e_lines):
                     suffix = "  " if e_i + 1 < len(e_lines) else ""
                     lines.append(f"> *{_md_notes(eln)}*{suffix}")
@@ -105,7 +105,7 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
             elif k == "toc_entry":
                 lines.append(f"- {_md_notes(node['tagged_text'])}")
             elif k == "index_entry":
-                for iln in str(node["tagged_text"]).splitlines():
+                for iln in split_tagged_lines(str(node["tagged_text"])):
                     if iln.strip():
                         lines.append(f"- {_md_notes(iln)}")
             elif k == "figure":
@@ -164,6 +164,11 @@ def export_table_datasets(ast_doc: dict[str, Any], out_datasets_dir: str | Path)
             "table_ragged_columns",
         }
     }
+    compositor_variant_pages = {
+        int(it["page_number"])
+        for it in review_items
+        if it.get("category") == "table_compositor_arithmetic_variant" and it.get("page_number") is not None
+    }
 
     manifest_entries: list[dict[str, Any]] = []
     datapackage_resources: list[dict[str, Any]] = []
@@ -221,11 +226,24 @@ def export_table_datasets(ast_doc: dict[str, Any], out_datasets_dir: str | Path)
         # Determine honest arithmetic verification status (True ONLY when an actual Total row was checked with 0 flags!)
         page_flagged = any(p in flagged_table_pages for p in range(start_p, end_p + 1))
         has_total_row = any(
-            str(br.get("role") or "") == "total" or bool(_GRAND_TOTAL_ROW_RE.match((bg[0] if bg else "").strip()))
-            for br, bg in zip(brows, body_grid)
+            str(br.get("role") or "") == "total"
+            and any(
+                any(ch.isdigit() for ch in str(c.get("plain_text") or c.get("text") or ""))
+                for c in (br.get("cells") or [])
+            )
+            for br in brows
         )
-        verified = bool(has_total_row and not page_flagged and len(brows) >= 2)
-        arith_status = "flagged_for_review" if page_flagged else ("verified_total" if verified else "no_total_row")
+        has_comp_variant = any(p in compositor_variant_pages for p in range(start_p, end_p + 1))
+        verified = bool(has_total_row and not page_flagged and not has_comp_variant and len(brows) >= 2)
+        arith_status = (
+            "flagged_for_review"
+            if page_flagged
+            else (
+                "compositor_variant"
+                if (has_total_row and has_comp_variant)
+                else ("verified_total" if verified else "no_total_row")
+            )
+        )
 
         # 2. Tidy Long-Form Observations
         tidy_rows = _build_tidy_observations(
@@ -731,15 +749,21 @@ def render_print_html_and_optional_pdf(
                 for m in node.get("margin_notes") or []:
                     m_cls = "margin-note margin-locus" if m.get("role") == "locus" else "margin-note"
                     nodes_html.append(f"<aside class='{m_cls}'>{_print_inline(m['tagged_text'])}</aside>")
-                vlines = "<br>\n".join(_print_inline(ln) for ln in str(node["tagged_text"]).splitlines() if ln.strip())
+                vlines = "<br>\n".join(
+                    _print_inline(ln) for ln in split_tagged_lines(str(node["tagged_text"])) if ln.strip()
+                )
                 nodes_html.append(f"<div class='verse'><p>{vlines}</p></div>")
             elif k == "epigraph":
-                elines = "<br>\n".join(_print_inline(ln) for ln in str(node["tagged_text"]).splitlines() if ln.strip())
+                elines = "<br>\n".join(
+                    _print_inline(ln) for ln in split_tagged_lines(str(node["tagged_text"])) if ln.strip()
+                )
                 nodes_html.append(f"<blockquote class='epigraph'><p>{elines}</p></blockquote>")
             elif k == "toc_entry":
                 nodes_html.append(f"<p class='toc-line'>{_print_inline(node['tagged_text'])}</p>")
             elif k == "index_entry":
-                ilines = "<br>\n".join(_print_inline(ln) for ln in str(node["tagged_text"]).splitlines() if ln.strip())
+                ilines = "<br>\n".join(
+                    _print_inline(ln) for ln in split_tagged_lines(str(node["tagged_text"])) if ln.strip()
+                )
                 nodes_html.append(f"<p class='index-entry'>{ilines}</p>")
             elif k == "heading":
                 lvl = max(1, min(3, int(node.get("level") or 2)))
@@ -878,17 +902,21 @@ def render_print_html_and_optional_pdf(
 </body>
 </html>
 """
-    html_path = atomic_write_text(pdir / f"{ast_doc['book_id']}.print.html", print_html)
-    pdf_path: str | None = None
+    print_html_file = pdir / f"{ast_doc['book_id']}.print.html"
+    unchanged_html = print_html_file.is_file() and print_html_file.read_text(encoding="utf-8") == print_html
+    html_path = atomic_write_text(print_html_file, print_html)
     target_pdf = pdir / f"{ast_doc['book_id']}.pdf"
-    try:
-        import weasyprint  # type: ignore[import-untyped]
+    reused_pdf = bool(unchanged_html and target_pdf.is_file() and target_pdf.stat().st_size > 1000)
+    pdf_path: str | None = str(target_pdf) if reused_pdf else None
+    if pdf_path is None:
+        try:
+            import weasyprint  # type: ignore[import-untyped]
 
-        weasyprint.HTML(string=print_html, base_url=str(pdir.resolve())).write_pdf(str(target_pdf))
-        if target_pdf.is_file() and target_pdf.stat().st_size > 1000:
-            pdf_path = str(target_pdf)
-    except Exception:
-        pdf_path = None
+            weasyprint.HTML(string=print_html, base_url=str(pdir.resolve())).write_pdf(str(target_pdf))
+            if target_pdf.is_file() and target_pdf.stat().st_size > 1000:
+                pdf_path = str(target_pdf)
+        except Exception:
+            pdf_path = None
 
     if pdf_path is None:
         browser_bin = shutil.which("chromium") or shutil.which("google-chrome") or shutil.which("chromium-browser")
@@ -914,7 +942,7 @@ def render_print_html_and_optional_pdf(
             except Exception:
                 pdf_path = None
 
-    if pdf_path is not None and target_pdf.is_file() and target_pdf.stat().st_size > 3 * 1024 * 1024:
+    if pdf_path is not None and not reused_pdf and target_pdf.is_file() and target_pdf.stat().st_size > 3 * 1024 * 1024:
         try:
             import pymupdf as fitz
 
