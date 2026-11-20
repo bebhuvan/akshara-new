@@ -1029,6 +1029,7 @@ def build_book_ast(
             "archive_id": book.archive_id,
             "collection_title": collection.title,
             "cover_palette": collection.publishing.get("cover_palette", "burgundy_ledger"),
+            "cover_archetype": book.cover_archetype,
             "period_covered": book.period_covered,
             "regions": book.regions,
             "subjects": book.subjects,

@@ -10,23 +10,21 @@ Adheres strictly to:
 from __future__ import annotations
 
 import html
-import os
 import re
 import shutil
 from pathlib import Path
 from typing import Any
 
-from akshara.compiler.render_print_and_data import (
-    _LEADING_OL_MARKER_RE,
-    _format_md_epigraph_line,
-    _md_notes,
-    _table_to_markdown,
+from akshara.compiler.render_hugo import (
+    DEFAULT_PROOFING_APP_URL,
+    format_proofing_href,
+    render_hugo_edition,
 )
 from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.tags import parse_tagged_text, render_tagged_to_html, split_tagged_lines
 
-DEFAULT_PROOFING_APP_URL = "https://akshara-proofing.r-bhuvanesh2007.workers.dev"
+_format_proofing_href = format_proofing_href
 
 NOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
 BARE_NOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
@@ -53,25 +51,6 @@ def _scan_urls_for_page(page_number: int, *, archive_id: str | None, scans_rel_p
     return local_url, ""
 
 
-def _format_proofing_href(
-    proof_base_url: str,
-    *,
-    book_id: str,
-    page_number: int | None = None,
-    from_chapters_subdir: bool = False,
-) -> str:
-    eff = (proof_base_url or "").strip() or os.environ.get("AKSHARA_PROOFING_URL", DEFAULT_PROOFING_APP_URL).strip()
-    if eff.startswith(("http://", "https://")):
-        base = eff.rstrip("/")
-        if page_number is not None:
-            return f"{base}/#desk/{book_id}/{page_number}"
-        return f"{base}/#book/{book_id}"
-    prefix = f"../{eff}" if from_chapters_subdir else eff
-    if page_number is not None:
-        return f"{prefix}#page-{page_number}"
-    return prefix
-
-
 def render_web_edition(
     ast_doc: dict[str, Any],
     out_dir: str | Path,
@@ -83,6 +62,7 @@ def render_web_edition(
     has_epub: bool | None = None,
     has_tei: bool | None = None,
     has_ast_json: bool | None = None,
+    render_hugo: bool = True,
 ) -> dict[str, Any]:
     out = Path(out_dir)
     chapters_dir = out / "chapters"
@@ -90,7 +70,6 @@ def render_web_edition(
     shutil.rmtree(chapters_dir, ignore_errors=True)
     shutil.rmtree(hugo_dir, ignore_errors=True)
     chapters_dir.mkdir(parents=True, exist_ok=True)
-    hugo_dir.mkdir(parents=True, exist_ok=True)
 
     atomic_write_text(out / "editorial.css", EDITORIAL_CSS)
     atomic_write_text(out / "reader.js", READER_JS)
@@ -107,7 +86,7 @@ def render_web_edition(
         else ""
     )
 
-    # Render standalone chapter HTML pages + Hugo Markdown content
+    # Render standalone chapter HTML pages
     for idx, sec in enumerate(sections):
         prev_sec = sections[idx - 1] if idx > 0 else None
         next_sec = sections[idx + 1] if idx + 1 < len(sections) else None
@@ -121,8 +100,9 @@ def render_web_edition(
             folio_targets=folio_targets,
         )
         atomic_write_text(chapters_dir / f"{sec['slug']}.html", chap_html)
-        hugo_md = _render_hugo_section(ast_doc, sec, weight=idx + 1)
-        atomic_write_text(hugo_dir / f"{sec['slug']}.md", hugo_md)
+
+    if render_hugo:
+        render_hugo_edition(ast_doc, hugo_dir, proof_base_url=proof_base_url)
 
     book_id = str(ast_doc["book_id"])
     resolved_has_pdf = has_pdf if has_pdf is not None else (out.parent / "print" / f"{book_id}.pdf").is_file()
@@ -641,10 +621,16 @@ def _render_section_html(
             if pnum not in seen_page_ids:
                 seen_page_ids.add(pnum)
                 id_attr = f' id="page-{pnum}"'
+            proof_href = _format_proofing_href(
+                proof_base_url,
+                book_id=str(ast_doc["book_id"]),
+                page_number=pnum,
+                from_chapters_subdir=True,
+            )
             body_parts.append(
                 f'<aside class="missing-page-alert" role="alert"{id_attr}>'
                 f"<strong>Archival Gap · Page {pnum}:</strong> {html.escape(node['message'])} "
-                f'<a href="../{html.escape(proof_base_url)}#page-{pnum}">Transcribe from Scan →</a>'
+                f'<a href="{html.escape(proof_href)}">Transcribe from Scan →</a>'
                 f"</aside>"
             )
         elif kind == "heading":
@@ -921,97 +907,6 @@ def _render_html_table(
         f'<table class="ledger-table" id="{html.escape(table_node["table_id"])}">'
         f"{cap}{thead_html}<tbody>{''.join(b_rows)}</tbody></table></div>"
     )
-
-
-def _render_hugo_section(ast_doc: dict[str, Any], sec: dict[str, Any], *, weight: int) -> str:
-    lines = [
-        "---",
-        f'title: "{sec["title"].replace(chr(34), chr(39))}"',
-        f"weight: {weight}",
-        f'book_id: "{ast_doc["book_id"]}"',
-        f'collection: "{ast_doc["collection"]}"',
-        f'edition_tier: "{ast_doc["edition_tier"]}"',
-        f"start_page: {sec['start_page']}",
-        f"end_page: {sec['end_page']}",
-        "---",
-        "",
-    ]
-    for node in sec["nodes"]:
-        k = node["kind"]
-        if k == "heading":
-            hashes = "#" * (int(node.get("level") or 2) + 1)
-            lines.append(f"{hashes} {_md_notes(node['tagged_text'])}\n")
-        elif k in {"paragraph", "imprint"}:
-            for m in node.get("margin_notes") or []:
-                lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
-            p_md = _md_notes(node["tagged_text"])
-            if k == "paragraph":
-                p_md = _LEADING_OL_MARKER_RE.sub(r"\1\\.\2", p_md)
-            lines.append(f"{p_md}\n")
-        elif k == "list_item":
-            for m in node.get("margin_notes") or []:
-                lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                lines.append(f"  > _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
-            lines.append(f"- {_md_notes(node['tagged_text'])}")
-        elif k == "blockquote":
-            for m in node.get("margin_notes") or []:
-                lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
-            lines.append(f"> {_md_notes(node['tagged_text'])}\n")
-        elif k == "verse":
-            for m in node.get("margin_notes") or []:
-                lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
-            v_lines = [vln for vln in split_tagged_lines(str(node["tagged_text"])) if vln.strip()]
-            for v_i, vln in enumerate(v_lines):
-                suffix = "  " if v_i + 1 < len(v_lines) else ""
-                lines.append(f"> {_md_notes(vln)}{suffix}")
-            lines.append("")
-        elif k == "epigraph":
-            for m in node.get("margin_notes") or []:
-                lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
-                lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
-            e_lines = [eln for eln in split_tagged_lines(str(node["tagged_text"])) if eln.strip()]
-            for e_i, eln in enumerate(e_lines):
-                suffix = "  " if e_i + 1 < len(e_lines) else ""
-                lines.append(f"> {_format_md_epigraph_line(_md_notes(eln))}{suffix}")
-            lines.append("")
-        elif k == "toc_entry":
-            lines.append(f"- {_md_notes(node['tagged_text'])}")
-        elif k == "index_entry":
-            for iln in split_tagged_lines(str(node["tagged_text"])):
-                if iln.strip():
-                    lines.append(f"- {_md_notes(iln)}")
-        elif k == "figure":
-            cap = node.get("caption_plain") or node["alt_text"]
-            raw_fig_cap = str(node.get("caption_tagged") or "")
-            fig_cap_md = re.sub(r"\s*\n+\s*", " ", _md_notes(raw_fig_cap)).strip() if "[[NOTE:" in raw_fig_cap else ""
-            placeholder_txt = node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {cap}]"
-            if node.get("image_src"):
-                lines.append(f"\n![{cap}](../../{node['image_src']})\n")
-                if fig_cap_md:
-                    lines.append(f"*{fig_cap_md}*\n")
-            else:
-                lines.append(f"\n*{fig_cap_md or placeholder_txt}*\n")
-        elif k == "table":
-            lines.append(_table_to_markdown(node))
-        elif k == "missing_page_banner":
-            lines.append(f"> **{node['message']}**\n")
-    if sec.get("footnotes"):
-        lines.append("\n### Notes\n")
-        for fn in sec["footnotes"]:
-            fol = fn.get("printed_folio") or fn.get("page_number") or ""
-            if fn.get("is_unlinked"):
-                lbl_prefix = f"({fn['label']}) " if fn["label"] not in {"Unmarked", "Note"} else ""
-                lines.append(
-                    f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}] {_md_notes(fn['tagged_text'])}"
-                )
-            else:
-                lbl_fmt = str(fn["label"]) if str(fn["label"]).startswith("[") else f"({fn['label']})"
-                lines.append(f"[^{fn['note_id']}]: {lbl_fmt} {_md_notes(fn['tagged_text'])}")
-        lines.append("")
-    return "\n".join(lines)
 
 
 EDITORIAL_CSS = """/* Akshara High-End Editorial & Architectural Grid Stylesheet */

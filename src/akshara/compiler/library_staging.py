@@ -10,8 +10,9 @@ from typing import Any
 
 from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.collection_portal import build_library_portals
-from akshara.compiler.covers import generate_series_cover_svg
+from akshara.compiler.covers import generate_series_cover_assets
 from akshara.compiler.render_epub import render_epub3
+from akshara.compiler.render_hugo import render_hugo_edition
 from akshara.compiler.render_print_and_data import (
     export_table_datasets,
     render_print_html_and_optional_pdf,
@@ -90,7 +91,13 @@ def compile_all_formats(
     )
     atomic_write_json(edition_root / "book_ast.json", ast_doc)
 
-    cover_svg = generate_series_cover_svg(ast_doc, edition_root / "cover.svg")
+    cover_info = generate_series_cover_assets(
+        ast_doc,
+        edition_root / "cover.svg",
+        out_webp=edition_root / "cover.webp",
+    )
+    cover_svg = Path(cover_info["svg"])
+    cover_webp = Path(cover_info["webp"])
     epub_info = render_epub3(
         ast_doc,
         edition_root / "epub" / f"{book.book_id}.epub",
@@ -114,6 +121,7 @@ def compile_all_formats(
         has_pdf=bool(print_info.get("pdf_path")),
         has_datasets=bool(datasets_info),
         has_tei=True,
+        render_hugo=False,
     )
 
     rubric_report = score_edition_rubric(ast_doc)
@@ -125,6 +133,20 @@ def compile_all_formats(
         rubric_report=rubric_report,
         run_dir=run_dir,
         out_dir=edition_root,
+    )
+
+    ed_note_txt = ""
+    ed_note_p = Path(reports_info["editorial_note"])
+    if ed_note_p.is_file():
+        ed_note_txt = ed_note_p.read_text(encoding="utf-8", errors="replace")
+    hugo_info = render_hugo_edition(
+        ast_doc,
+        edition_root / "web" / "hugo",
+        rubric_report=rubric_report,
+        editorial_note_md=ed_note_txt,
+        tables_manifest=datasets_info,
+        cover_info=cover_info,
+        figures_dir=figures_dir,
     )
 
     post_val = validate_compiled_edition(edition_root, require_shelf_and_proofing=False)
@@ -149,6 +171,15 @@ def compile_all_formats(
         atomic_write_json(edition_root / "book_ast.json", ast_doc)
         rubric_report = score_edition_rubric(ast_doc)
         atomic_write_json(edition_root / "rubric_score.json", rubric_report)
+        hugo_info = render_hugo_edition(
+            ast_doc,
+            edition_root / "web" / "hugo",
+            rubric_report=rubric_report,
+            editorial_note_md=ed_note_txt,
+            tables_manifest=datasets_info,
+            cover_info=cover_info,
+            figures_dir=figures_dir,
+        )
 
     def _rel(p: str | Path | None) -> str | None:
         if p is None:
@@ -169,6 +200,8 @@ def compile_all_formats(
         "collection": collection.slug,
         "edition_tier": ast_doc["edition_tier"],
         "rubric_score": rubric_report["total_score"],
+        "cover_archetype": cover_info["archetype"],
+        "cover_palette": cover_info["palette"],
         "edition_root": _rel(edition_root),
         "outputs": {
             "book_ast": _rel(edition_root / "book_ast.json"),
@@ -177,8 +210,10 @@ def compile_all_formats(
             "edition_report": _rel(reports_info["edition_report"]),
             "proofing_briefing": _rel(reports_info["proofing_briefing"]),
             "cover_svg": _rel(cover_svg),
+            "cover_webp": _rel(cover_webp),
             "web_index": _rel(web_info["web_index"]),
-            "hugo_dir": _rel(web_info["hugo_dir"]),
+            "hugo_dir": _rel(hugo_info["hugo_dir"]),
+            "hugo_manifest": _rel(hugo_info["hugo_manifest"]),
             "epub3": _rel(epub_info["epub_path"]),
             "markdown": _rel(md_path),
             "tei_xml": _rel(tei_path),
@@ -204,8 +239,10 @@ def compile_all_formats(
             "edition_report": reports_info["edition_report"],
             "proofing_briefing": reports_info["proofing_briefing"],
             "cover_svg": str(cover_svg),
+            "cover_webp": str(cover_webp),
             "web_index": web_info["web_index"],
-            "hugo_dir": web_info["hugo_dir"],
+            "hugo_dir": hugo_info["hugo_dir"],
+            "hugo_manifest": hugo_info["hugo_manifest"],
             "epub3": epub_info["epub_path"],
             "markdown": str(md_path),
             "tei_xml": str(tei_path),
@@ -292,6 +329,7 @@ def stage_public_library_bundle(
     # Copy top-level metadata & `book_ast.json` (when under cap) so `Living-Book AST` link never 404s
     for top_doc in (
         "cover.svg",
+        "cover.webp",
         "EDITORIAL_NOTE.md",
         "PROOFING_BRIEFING.md",
         "book_ast.json",

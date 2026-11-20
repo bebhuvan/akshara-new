@@ -7,6 +7,7 @@ runs, and `src/akshara/` AST boundaries without touching Zone B extraction or pr
 from __future__ import annotations
 
 import ast
+import html
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -26,6 +27,8 @@ _ADJ_SAME_LINE_TAG_RE = re.compile(r"</(i|b|sc)>[ \t]*<\1>")
 _INLINE_STYLE_TAG_RE = re.compile(r"<(/?)(i|b|sc)>")
 _LEAKED_PLACEHOLDER_RE = re.compile(r"\[\[(?:NOTE|FOLIO):[^\]]+\]\]")
 _AST_NOTE_ID_RE = re.compile(r"\[\[NOTE:([^:\]]+):")
+_HUGO_FN_TARGET_RE = re.compile(r'data-fn-target="([^"]+)"')
+_HUGO_FRONTMATTER_RE = re.compile(r"^---\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)")
 _TEI_NS = "{http://www.tei-c.org/ns/1.0}"
 _XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 _BOOK_SPECIFIC_COMPILER_RE = re.compile(
@@ -286,12 +289,22 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
 
         hugo_dir = ed_dir / "web" / "hugo"
         if hugo_dir.is_dir():
-            hugo_files = list(hugo_dir.glob("*.md"))
+            chap_dir = hugo_dir / "chapters"
+            hugo_files = (
+                list(chap_dir.glob("*.md"))
+                if chap_dir.is_dir()
+                else [p for p in hugo_dir.glob("*.md") if p.name != "_index.md"]
+            )
             hugo_counts: Counter[str] = Counter()
             for hf in hugo_files:
                 h_txt = hf.read_text(encoding="utf-8")
                 counts["markdown_leaked_placeholder_tokens"] += len(_LEAKED_PLACEHOLDER_RE.findall(h_txt))
-                hugo_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", h_txt, flags=re.M)))
+                fm_m = _HUGO_FRONTMATTER_RE.match(h_txt)
+                h_body = h_txt[fm_m.end() :] if fm_m else h_txt
+                if 'data-fn-target="' in h_body or 'class="prose-unit"' in h_body or 'class="apparatus-zone"' in h_body:
+                    hugo_counts.update(html.unescape(x) for x in _HUGO_FN_TARGET_RE.findall(h_body))
+                else:
+                    hugo_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", h_body, flags=re.M)))
             if hugo_files and ast_note_counts:
                 counts["markdown_dropped_ast_note_callouts"] += sum(
                     max(0, cnt - hugo_counts.get(nid, 0)) for nid, cnt in ast_note_counts.items()

@@ -950,3 +950,18 @@ Following our `D38` Corpus Evidence Gate audit across all 47 compiled editions (
 2. **Retire Superseded `proofing_site.py` & `workers/pr_relay/` (`-2,580` LOC, `files_over_budget_count`: `9 -> 8`):** Delete `src/akshara/proofing/proofing_site.py` (`2,385` LOC), `workers/pr_relay/`, and the `akshara proof-site` subcommand in accordance with `D38` One-In, One-Out hygiene (`export-proofing-shards` serves headless shard generation).
 
 **Rejected:** Keeping two parallel proofing frontends (`proofing_site.py` + `akshara_proofing`) or leaving a GitHub-write PAT relay (`workers/pr_relay/`) alongside the zero-GitHub-privilege D1 cursor-export architecture.
+
+
+---
+
+## D45 — Stage 4b.3 Publishing Unification & Stage 0 Site Cleanup (2026-11-20)
+
+**Context:** Prior to Slice 7, `akshara_site_v2/scripts/sync_from_pipeline.py` (`1,488` LOC) and `scripts/generate_covers.py` (`740` LOC) duplicated Hugo chapter rendering, margin-note/folio/footnote assembly, 8-archetype SVG/WebP/PNG cover generation, and EPUB cover injection outside `akshara_new`. Meanwhile, `akshara_new/src/akshara/compiler/render_web.py` emitted broken `../https://...` links on `missing_page_banner`, `akshara_site_v2` carried uncommitted Nov-19 redesign edits behind Stage 0 copyright fixes in `origin/main` (`c8292a0`), and `akshara_library/scripts/publish_github_releases.py` hardcoded local `/home/` paths.
+
+**Decided:**
+1. **Unify Covers & EPUB Rasterization (`core/config.py`, `compiler/book_ast.py`, `compiler/covers.py`, `compiler/render_epub.py`):** Add optional `cover_archetype` on `BookConfig` and `BookAST` metadata; move all 8 contextual cover archetypes and D38-compliant generic cue resolver into `compiler/covers.py` (`787` LOC) producing SVG + WebP (`800×1200`) + PNG (`1000×1500`); delegate `render_epub.py`'s SVG-to-PNG rasterization to `covers.rasterize_cover_svg_to_png`.
+2. **Unify Hugo Export & Validation (`compiler/render_hugo.py`, `compiler/render_web.py`, `compiler/library_staging.py`, `validation/compiled_edition.py`, `validation/corpus_replay.py`):** Consolidate Hugo `_index.md`, `chapters/*.md` (margin notes, `[p. N]` folio triggers, `data-fn-target` footnotes, `.table-toolbar` CSV links, cross-chapter index links, `https://akshara-proofing.r-bhuvanesh2007.workers.dev` desk links), `hugo_manifest.json`, and local path scrubbing into `compiler/render_hugo.py` (`937` LOC); fix `render_web.py`'s `missing_page_banner` href and delegate `render_hugo=True/False`; validate `web/hugo/` frontmatter, HTML IDs, paths, and footnote callout conservation in `validate_compiled_edition` & `corpus_replay`.
+3. **Shrink Publisher Sync & Clean Site/Library (`../akshara_site_v2/`, `../akshara_library/`):** Reconcile `akshara_site_v2` losslessly onto `origin/main` (`c8292a0`), apply Stage 0 copyright removals, wire live Proofing Studio links and Archive.org CSP `img-src`, delete `scripts/generate_covers.py`, shrink `scripts/sync_from_pipeline.py` to a thin asset/Hugo copier (`675` LOC, `-1,553` LOC net), scrub `/home/` paths in `akshara_library`, and sync all `47` compiled editions (`15,681` pages, `1,004` tables, `75,365` tidy observations; `47/47` strict `validate-edition` + RelaxNG + EPUBCheck + Hugo `--gc --minify` pass).
+
+**Rejected:** Keeping separate cover and Hugo chapter compilers inside the publishing repo or importing `akshara_new` HTML internals from ad-hoc sync scripts.
+

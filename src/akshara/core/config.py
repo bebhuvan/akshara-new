@@ -52,6 +52,7 @@ class BookConfig:
     language: str = "en"
     subtitle: str = ""
     imprint: str = ""
+    cover_archetype: str = ""
     archive_id: str = ""
     backup_archive_ids: list[str] = field(default_factory=list)
     source_pdf: str = ""
@@ -80,6 +81,7 @@ class BookConfig:
             authors=list(meta.get("authors") or []),
             publication_year=int(meta["publication_year"]) if meta.get("publication_year") else None,
             imprint=str(meta.get("imprint") or ""),
+            cover_archetype=str(meta.get("cover_archetype") or ""),
             collection=str(meta.get("collection") or "general-heritage"),
             language=str(meta.get("language") or "en"),
             declared_scripts=list(meta.get("declared_scripts") or []),
@@ -160,6 +162,7 @@ class BookConfig:
             f"authors = {json.dumps(self.authors)}",
             *([f"publication_year = {self.publication_year}"] if self.publication_year else []),
             f"imprint = {json.dumps(self.imprint)}",
+            *([f"cover_archetype = {json.dumps(self.cover_archetype)}"] if self.cover_archetype else []),
             f"collection = {json.dumps(self.collection)}",
             f"language = {json.dumps(self.language)}",
             f"declared_scripts = {json.dumps(self.declared_scripts)}",
