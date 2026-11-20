@@ -15,7 +15,7 @@ Replaces 24 fragmented legacy scripts with a single coherent subcommand tree:
 - `record-rereads` : Record an earlier `verify-hotspots` run as per-page re-read evidence in the proof ledger
 - `record-scan-checks`: Record a committed scan-check file as per-page machine re-read evidence (D30)
 - `publish`        : Stage `<50 MB` scrubbed Git bundle + GitHub Release binaries for `akshara.ink`
-- `benchmark`      : `--exam` scores the fixed hard-page exam per class (offline); or score one table vs ground truth
+- `benchmark`      : `--exam` scores the fixed hard-page exam per class (offline); `--corpus` runs $0 full-corpus & AST anti-hack replay; or score one table vs ground truth
 - `size-budget`    : Report source files over ~1,000 lines and total source lines (`--fail` to gate)
 - `status`         : Refresh `CATALOG_STATUS.md` portfolio matrix & chronological run ledger
 - `gc`             : Safely reclaim regenerable workspace PNG renders, previews, & staging trees (dry-run default)
@@ -32,7 +32,7 @@ from typing import Any
 
 from akshara.compiler.collection_portal import build_library_portals
 from akshara.compiler.library_staging import compile_all_formats, stage_public_library_bundle
-from akshara.core.atomic import atomic_write_text
+from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.config import BookConfig
 from akshara.core.env import load_env
 from akshara.core.paths import RepoPaths
@@ -52,6 +52,7 @@ from akshara.proofing import (
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
 from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
 from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
+from akshara.validation.corpus_replay import diff_corpus_snapshots, evaluate_corpus_evidence
 from akshara.validation.exam_runner import import_exam_run, run_exam_command
 from akshara.validation.compiled_edition import validate_compiled_edition
 
@@ -261,7 +262,7 @@ def build_parser() -> argparse.ArgumentParser:
     # benchmark
     p_bench = sub.add_parser(
         "benchmark",
-        help="Score the hard-page exam (--exam, free, offline) or one table against adjudicated ground truth",
+        help="Score the hard-page exam (--exam, free, offline), full-corpus scorecard (--corpus), or one table vs ground truth",
     )
     p_bench.add_argument("book_id", nargs="?", default=None, help="Table mode only")
     p_bench.add_argument("--run-id", default=None, help="Table mode only")
@@ -274,6 +275,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_bench.add_argument(
         "--write-baseline", action="store_true", help="Commit-worthy: make this scorecard the new baseline"
+    )
+    p_bench.add_argument("--corpus", action="store_true", help="Run $0 full-corpus archival & anti-hack scorecard")
+    p_bench.add_argument("--save-snapshot", default=None, help="Save --corpus scorecard JSON to path")
+    p_bench.add_argument(
+        "--diff-snapshot", default=None, help="Diff --corpus scorecard against saved JSON; exit 1 on regression"
     )
 
     # size-budget
@@ -617,6 +623,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "shelf":
         res = build_library_portals(collection_slug=args.collection, paths=repo)
         print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "benchmark" and args.corpus:
+        report = evaluate_corpus_evidence(paths=repo)
+        if args.save_snapshot:
+            atomic_write_json(Path(args.save_snapshot), report)
+        if args.diff_snapshot:
+            before = json.loads(Path(args.diff_snapshot).read_text(encoding="utf-8"))
+            comparison = diff_corpus_snapshots(before, report)
+            print(json.dumps({"scorecard": report, "comparison": comparison}, indent=2))
+            return 0 if comparison["ok"] else 1
+        print(json.dumps(report, indent=2))
         return 0
 
     if args.command == "benchmark" and args.exam:
