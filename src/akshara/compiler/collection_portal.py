@@ -362,8 +362,12 @@ def build_collection_portal(
                         "units": units_seen,
                         "column_headers_preview": col_headers_seen[:6],
                         "reader_url": reader_href,
-                        "diplomatic_csv_url": f"{book_id}/datasets/{t_entry['csv_file']}",
-                        "tidy_csv_url": f"{book_id}/datasets/{t_entry['tidy_csv_file']}",
+                        "diplomatic_csv_url": f"{book_id}/datasets/{t_entry['csv_file']}"
+                        if t_entry.get("csv_file")
+                        else "",
+                        "tidy_csv_url": f"{book_id}/datasets/{t_entry['tidy_csv_file']}"
+                        if t_entry.get("tidy_csv_file")
+                        else "",
                         "ia_scan_url": ia_url,
                     }
                 )
@@ -1646,8 +1650,8 @@ PORTAL_JS = """(() => {
         <td>
           <div class="atlas-links">
             <a href="${esc(t.reader_url)}">Read</a>
-            <a href="${esc(t.diplomatic_csv_url)}">CSV</a>
-            <a href="${esc(t.tidy_csv_url)}">Tidy</a>
+            ${t.diplomatic_csv_url ? `<a href="${esc(t.diplomatic_csv_url)}">CSV</a>` : ''}
+            ${t.tidy_csv_url ? `<a href="${esc(t.tidy_csv_url)}">Tidy</a>` : ''}
             ${scanLink}
           </div>
         </td>

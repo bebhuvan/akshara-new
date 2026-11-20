@@ -210,7 +210,7 @@ def _resolve_inline_markers_html(
 
 def _section_file_slug(sec: dict[str, Any], idx: int) -> str:
     slug = str(sec["slug"])
-    return slug if re.match(r"^\d{2}-", slug) else f"{idx + 1:02d}-{slug}"
+    return slug if re.match(r"^\d{2,}-", slug) else f"{idx + 1:02d}-{slug}"
 
 
 def _collect_folio_targets(sections: list[dict[str, Any]]) -> dict[str, tuple[str, int]]:
@@ -613,6 +613,11 @@ def _render_hugo_section_body_html(
 
         n_idx += 1
 
+    sec_start = int(sec.get("start_page") or 0)
+    if sec_start > 0 and sec_start not in seen_page_ids:
+        seen_page_ids.add(sec_start)
+        body_parts.insert(0, f'<span id="page-{sec_start}" class="sec-page-anchor" aria-hidden="true"></span>')
+
     footnotes = sec.get("footnotes") or []
     footnotes_html = ""
     if footnotes:
@@ -749,6 +754,11 @@ def render_hugo_edition(
         if idx + 1 < len(sections):
             chap_fm["next"] = f"/books/{book_id}/chapters/{file_slugs[idx + 1]}/"
         atomic_write_text(chap_dir / f"{fslug}.md", dump_hugo_frontmatter_md(chap_fm, scrub_local_paths(body_html)))
+
+    expected_chap_files = {f"{fs}.md" for fs in file_slugs}
+    for old_md in chap_dir.glob("*.md"):
+        if old_md.name not in expected_chap_files:
+            old_md.unlink()
 
     title = str(meta.get("title") or book_id)
     subtitle = str(meta.get("subtitle") or "")

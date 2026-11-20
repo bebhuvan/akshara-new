@@ -7,6 +7,7 @@ from typing import Any
 import yaml
 from PIL import Image
 
+from akshara.compiler.collection_portal import build_library_portals
 from akshara.compiler.covers import (
     COVER_ARCHETYPES,
     generate_cover_assets,
@@ -503,3 +504,114 @@ def test_validate_compiled_edition_hugo_pass_and_failure_cases(tmp_path: Path) -
     leak = validate_compiled_edition(ed_root, check_epub=False, check_datasets=False)
     assert not leak["ok"]
     assert any(e["surface"] == "hugo" and e["code"] == "leaked_local_path" for e in leak["errors"])
+
+
+def test_hugo_three_digit_slug_not_double_prefixed_and_prunes_orphans(tmp_path: Path) -> None:
+    ast_doc = _make_sample_ast()
+    ast_doc["sections"][0]["slug"] = "114-agreement-sample"
+    ast_doc["sections"][1]["slug"] = "115-index-sample"
+    hugo_dir = tmp_path / "hugo"
+    (hugo_dir / "chapters").mkdir(parents=True)
+    orphan = hugo_dir / "chapters" / "114-114-agreement-sample.md"
+    orphan.write_text("stale", encoding="utf-8")
+
+    render_hugo_edition(ast_doc, hugo_dir)
+    assert (hugo_dir / "chapters" / "114-agreement-sample.md").is_file()
+    assert (hugo_dir / "chapters" / "115-index-sample.md").is_file()
+    assert not orphan.exists()
+
+
+def test_midpage_section_emits_start_page_anchor_in_hugo_and_web(tmp_path: Path) -> None:
+    ast_doc = _make_sample_ast()
+    ast_doc["sections"].append(
+        {
+            "section_id": "sec-03",
+            "slug": "appendix-midpage",
+            "kind": "appendix",
+            "title": "Appendix A",
+            "start_page": 7,
+            "end_page": 7,
+            "printed_start_folio": "7",
+            "footnotes": [],
+            "nodes": [
+                {
+                    "kind": "table",
+                    "table_id": "tbl-009",
+                    "caption_tagged": "Table 9",
+                    "start_page": 7,
+                    "end_page": 7,
+                    "column_count": 1,
+                    "margin_notes": [],
+                    "header_rows": [],
+                    "body_rows": [
+                        {
+                            "role": "data",
+                            "cells": [{"tagged_text": "Row 1", "colspan": 1, "rowspan": 1, "align": "left"}],
+                        }
+                    ],
+                }
+            ],
+        }
+    )
+
+    hugo_dir = tmp_path / "hugo"
+    render_hugo_edition(ast_doc, hugo_dir)
+    hugo_app = (hugo_dir / "chapters" / "03-appendix-midpage.md").read_text(encoding="utf-8")
+    assert hugo_app.count('id="page-7"') == 1
+
+    web_dir = tmp_path / "web"
+    render_web_edition(ast_doc, web_dir, render_hugo=False)
+    web_app = (web_dir / "chapters" / "appendix-midpage.html").read_text(encoding="utf-8")
+    assert web_app.count('id="page-7"') == 1
+
+
+def test_collection_portal_atlas_omits_null_tidy_csv_url(tmp_path: Path) -> None:
+    repo = RepoPaths.from_root(tmp_path)
+    ast_doc = _make_sample_ast("sample-null-tidy")
+    ed_dir = repo.library_dir / "economic-history" / "sample-null-tidy"
+    (ed_dir / "datasets" / "tables").mkdir(parents=True, exist_ok=True)
+    (ed_dir / "datasets" / "tables" / "tbl-001.csv").write_text("Port,Receipts\nMadras,1200\n", encoding="utf-8")
+    (ed_dir / "book_ast.json").write_text(json.dumps(ast_doc), encoding="utf-8")
+    (ed_dir / "rubric_score.json").write_text(json.dumps({"total_score": 90.0}), encoding="utf-8")
+    (ed_dir / "edition_manifest.json").write_text(
+        json.dumps(
+            {
+                "book_id": "sample-null-tidy",
+                "collection": "economic-history",
+                "edition_tier": "community",
+                "rubric_score": 90.0,
+            }
+        ),
+        encoding="utf-8",
+    )
+    (ed_dir / "datasets" / "tables_manifest.json").write_text(
+        json.dumps(
+            {
+                "version": "tables-dataset-v2",
+                "tables": [
+                    {
+                        "table_id": "tbl-001",
+                        "caption": "Table 1",
+                        "section_id": "sec-01",
+                        "start_page": 3,
+                        "end_page": 3,
+                        "printed_folio": "3",
+                        "column_count": 2,
+                        "row_count": 1,
+                        "tidy_observation_count": 0,
+                        "csv_file": "tables/tbl-001.csv",
+                        "tidy_csv_file": None,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    build_library_portals(collection_slug="economic-history", paths=repo)
+    atlas = json.loads((repo.library_dir / "economic-history" / "tables_atlas.json").read_text(encoding="utf-8"))
+    assert len(atlas["tables"]) == 1
+    entry = atlas["tables"][0]
+    assert entry["diplomatic_csv_url"] == "sample-null-tidy/datasets/tables/tbl-001.csv"
+    assert entry["tidy_csv_url"] == ""
+    assert "datasets/None" not in json.dumps(atlas)

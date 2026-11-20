@@ -754,6 +754,11 @@ def _render_section_html(
             )
         n_idx += 1
 
+    sec_start = int(sec.get("start_page") or 0)
+    if sec_start > 0 and sec_start not in seen_page_ids:
+        seen_page_ids.add(sec_start)
+        body_parts.insert(0, f'<span id="page-{sec_start}" class="sec-page-anchor" aria-hidden="true"></span>')
+
     footnotes_html = ""
     if sec.get("footnotes"):
         fn_items = []
