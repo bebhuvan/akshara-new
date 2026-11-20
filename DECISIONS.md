@@ -824,3 +824,18 @@ happen) or as human sign-offs.
 **Rejected:** Replacing Hydrogen with Neon across bulk profiles (2.2× cost for no diacritic/table gain); adding a `v1beta/decisions` REST client for page-level routing.
 
 
+---
+
+## D37 — Single-Person Human Verification Is Sufficient; Labels Report Actual Reviewer Count (2026-11-20)
+
+**Context:** `D18` withdrew `D17`'s mandatory two-person (`P1 != P2`) rule and left the final definition of `"verified"` for a solo project open. Meanwhile, `is_human_verified_record()` in `src/akshara/proofing/corrections.py` still enforced `p1_rev != rev` while `record_page_proof()` wrote single-person `"verified"` without `p1_reviewer` (creating a state-machine deadlock), and `akshara_proofing/DECISIONS.md` #3/#5 required two distinct humans.
+
+**Decided (Bhuvanesh: "Let's keep one human. Also it is okay. Record it."):**
+1. **One human is sufficient for `verified`:** A single named human reviewer signing off on a page against the source scan (`signoff_method = "human"`, non-generic reviewer handle, backed by a reviewable proposal or proofing export file with verified `source_page_sha256` and post-correction `page_text_sha256`) counts as a human-verified page (`verified`) and qualifies toward `source_certified` once 100% of extracted pages are human-verified and rubric/critical gates pass.
+2. **Second independent human pass remains optional and explicitly credited:** If a second distinct human reviewer (`P2 != P1`) later verifies the same page, both reviewers are recorded (`p1_reviewer` + `reviewer`), and provenance labels distinguish honestly between single-person human verification ("verified against the scan by a person") and two-person verification ("verified independently by two people") — never claiming "two people" when one person checked.
+3. **Evidence & machine/human boundary unchanged (`D4`, `D30`):** Machine re-reads (`verify-hotspots`) and AI scan-crop checks (`scan_checks/*.json`) remain `signoff_method = "machine_reread"` and never count as human verification.
+4. **Aligned across repos:** Recorded identically in `../akshara_proofing/DECISIONS.md` (#20); implementation updates to `corrections.py`, `validation/`, `taxonomy.py`, docs, and `akshara_proofing` will follow in Phase 1 so code and labels match `D37` with zero deadlock.
+
+**Why:** Akshara is a solo, self-funded preservation effort; mandating two distinct humans per page blocks solo human certification indefinitely and creates a broken two-repo split. Allowing one human to verify — while keeping strict cryptographic scan/text hash binding and honest 1-person vs 2-person labeling — preserves full archival honesty without artificial bottlenecks.
+
+**Rejected:** Requiring mandatory two-person (`P1 != P2`) sign-off before any page can count as `verified` or reach `source_certified`; allowing generic handles or machine re-reads to count as human verification; displaying "verified by two people" on 1-person checked pages.
