@@ -23,6 +23,7 @@ from typing import Any
 
 from PIL import Image, ImageStat
 
+from akshara.compiler.covers import rasterize_cover_svg_to_png
 from akshara.core.paths import RepoPaths
 from akshara.core.tags import render_tagged_to_html, split_tagged_lines
 
@@ -35,16 +36,11 @@ _STORED_EXTENSIONS = frozenset({".jpg", ".jpeg", ".png", ".webp", ".gif", ".otf"
 
 
 def _rasterize_cover_svg_to_png(svg_path: Path, *, target_width: int = 1000) -> bytes | None:
-    try:
-        import pymupdf as fitz
-
-        with fitz.open(svg_path) as doc:
-            page = doc[0]
-            scale = target_width / max(1.0, page.rect.width)
-            pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
-            return pix.tobytes("png")
-    except Exception:
-        return None
+    return rasterize_cover_svg_to_png(
+        svg_path,
+        width=target_width,
+        height=int(round(target_width * 1.5)),
+    )
 
 
 _DETAIL_PLATE_LABEL_RE = re.compile(

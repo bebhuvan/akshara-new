@@ -22,6 +22,7 @@ so compiler bugs can never slip past an IR-only rubric check:
 from __future__ import annotations
 
 import csv
+import html
 import json
 import posixpath
 import re
@@ -41,6 +42,8 @@ from akshara.core.paths import RepoPaths
 
 _RAW_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):")
 _AST_NOTE_ID_RE = re.compile(r"\[\[NOTE:([^:\]]+):")
+_HUGO_FN_TARGET_RE = re.compile(r'data-fn-target="([^"]+)"')
+_HUGO_FRONTMATTER_RE = re.compile(r"^---\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)")
 _URL_RE = re.compile(r"(?:https?|file)://\S+", re.I)
 _LEAKED_HTML_ENTITY_RE = re.compile(r"&(?:#\d{1,7}|#x[0-9a-fA-F]{1,6}|[a-zA-Z][a-zA-Z0-9]{1,15});")
 _NON_CANONICAL_TAG_RE = re.compile(r"</?(?!(?:i|b|sc|sup|sub|unclear)>)[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?>")
@@ -368,15 +371,60 @@ def validate_compiled_edition(
                     file=rel_md,
                 )
 
-    if check_web and (root / "web" / "hugo").is_dir():
-        hugo_files = sorted((root / "web" / "hugo").glob("*.md"))
+    hugo_root = root / "web" / "hugo"
+    if check_web and hugo_root.is_dir():
+        hugo_index = hugo_root / "_index.md"
+        if hugo_index.is_file():
+            hi_txt = hugo_index.read_text(encoding="utf-8")
+            if _RAW_PLACEHOLDER_RE.search(hi_txt):
+                _err(
+                    "hugo",
+                    "leaked_placeholder",
+                    "Raw compiler placeholder leaked in web/hugo/_index.md",
+                    file="web/hugo/_index.md",
+                )
+            if "/home/" in hi_txt or "/Users/" in hi_txt:
+                _err(
+                    "hugo",
+                    "leaked_local_path",
+                    "Local home path leaked in web/hugo/_index.md",
+                    file="web/hugo/_index.md",
+                )
+        chap_subdir = hugo_root / "chapters"
+        hugo_files = (
+            sorted(chap_subdir.glob("*.md"))
+            if chap_subdir.is_dir()
+            else [p for p in sorted(hugo_root.glob("*.md")) if p.name != "_index.md"]
+        )
         hugo_counts: Counter[str] = Counter()
         for h_path in hugo_files:
             rel_h = str(h_path.relative_to(root))
             h_txt = h_path.read_text(encoding="utf-8")
             if _RAW_PLACEHOLDER_RE.search(h_txt):
                 _err("hugo", "leaked_placeholder", f"Raw compiler placeholder leaked in {rel_h}", file=rel_h)
-            hugo_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", h_txt, flags=re.M)))
+            if "/home/" in h_txt or "/Users/" in h_txt:
+                _err("hugo", "leaked_local_path", f"Local home path leaked in {rel_h}", file=rel_h)
+            fm_m = _HUGO_FRONTMATTER_RE.match(h_txt)
+            h_body = h_txt[fm_m.end() :] if fm_m else h_txt
+            if 'data-fn-target="' in h_body or 'class="prose-unit"' in h_body or 'class="apparatus-zone"' in h_body:
+                h_parser = _HtmlLinkAndIdInspector()
+                h_parser.feed(h_body)
+                for dup_id in sorted(k for k, v in Counter(h_parser.ids).items() if v > 1):
+                    _err("hugo", "duplicate_html_id", f"Duplicate HTML id={dup_id!r} in {rel_h}", file=rel_h)
+                h_id_set = set(h_parser.ids)
+                for tag, attr, raw_url in h_parser.links:
+                    if attr == "href" and raw_url.startswith("#") and len(raw_url) > 1:
+                        frag = unquote(raw_url[1:])
+                        if frag not in h_id_set:
+                            _err(
+                                "hugo",
+                                "broken_anchor_fragment",
+                                f"Broken anchor #{frag} in <{tag} {attr}={raw_url!r}> in {rel_h}",
+                                file=rel_h,
+                            )
+                hugo_counts.update(html.unescape(x) for x in _HUGO_FN_TARGET_RE.findall(h_body))
+            else:
+                hugo_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", h_body, flags=re.M)))
         if hugo_files and ast_note_counts:
             missing_hugo = {
                 nid: cnt - hugo_counts.get(nid, 0)
@@ -387,7 +435,7 @@ def validate_compiled_edition(
                 _err(
                     "hugo",
                     "dropped_ast_footnote_callout",
-                    f"Dropped BookAST footnote callout occurrence(s) in web/hugo/*.md: {list(missing_hugo.items())[:5]}",
+                    f"Dropped BookAST footnote callout occurrence(s) in web/hugo chapters: {list(missing_hugo.items())[:5]}",
                     file="web/hugo",
                 )
 
