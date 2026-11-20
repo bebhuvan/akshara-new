@@ -249,6 +249,8 @@ def build_catalog_status(
         if ast_file.is_file():
             ast_mtime = ast_file.stat().st_mtime
             watch_files = list((b_dir / "corrections").glob("*.json")) if (b_dir / "corrections").is_dir() else []
+            if (b_dir / "human_pages").is_dir():
+                watch_files.extend((b_dir / "human_pages").glob("p[0-9]*.json"))
             for extra in (b_dir / "chapter_map.json", b_dir / "proof_ledger.json"):
                 if extra.is_file():
                     watch_files.append(extra)
@@ -718,6 +720,20 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
                     "message": f"`books/{cfg.book_id}/` has edits newer than compiled `book_ast.json` — run `akshara compile {cfg.book_id}`.",
                 }
             )
+        hp_dir = repo.book_dir(cfg.book_id) / "human_pages"
+        if hp_dir.is_dir():
+            from akshara.proofing.human_pages import load_human_pages
+
+            try:
+                load_human_pages(cfg.book_id, paths=repo)
+            except Exception as exc:
+                issues.append(
+                    {
+                        "severity": "error",
+                        "check": f"human_pages:{cfg.book_id}",
+                        "message": str(exc),
+                    }
+                )
         ed_dir = repo.edition_dir(cfg.collection, cfg.book_id)
         if (ed_dir / "edition_manifest.json").is_file():
             ed_val = validate_compiled_edition(ed_dir, require_shelf_and_proofing=False)

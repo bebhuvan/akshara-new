@@ -285,15 +285,16 @@ def test_committed_ledgers_are_honest(ledger_path: Path):
     data = json.loads(ledger_path.read_text(encoding="utf-8"))
     validate_data("correction_and_proof", data)
     proposals_dir = ledger_path.parent / "proposals"
-    proposal_shas = (
-        {hashlib.sha256(p.read_bytes()).hexdigest() for p in proposals_dir.glob("*.json")}
-        if proposals_dir.is_dir()
-        else set()
-    )
+    human_pages_dir = ledger_path.parent / "human_pages"
+    attested_shas = set()
+    if proposals_dir.is_dir():
+        attested_shas |= {hashlib.sha256(p.read_bytes()).hexdigest() for p in proposals_dir.glob("*.json")}
+    if human_pages_dir.is_dir():
+        attested_shas |= {hashlib.sha256(p.read_bytes()).hexdigest() for p in human_pages_dir.glob("p[0-9]*.json")}
     for pn, rec in data["pages"].items():
         assert not ledger_record_problems(rec), (pn, ledger_record_problems(rec))
         if rec["signoff_method"] == "human":
-            assert rec["attestation"]["proposal_sha256"] in proposal_shas, f"page {pn}: no proposal on record"
+            assert rec["attestation"]["proposal_sha256"] in attested_shas, f"page {pn}: no attested file on record"
         if rec["signoff_method"] == "legacy_unevidenced":
             assert rec["status"] == "unreviewed"
 

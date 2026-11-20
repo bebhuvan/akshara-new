@@ -22,7 +22,7 @@ from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.core.tags import render_tagged_to_html
-from akshara.extraction.normalize import solve_monotonic_folios, upgrade_colonial_table_blocks
+from akshara.extraction.normalize import solve_monotonic_folios
 from akshara.proofing.corrections import (
     compute_page_text_sha256,
     is_human_verified_record,
@@ -322,8 +322,15 @@ def build_review_sheets(
     raw_blocks = list(envelope.get("blocks") or [])
 
     corrections = load_book_corrections(book_id, paths=repo)
-    post_blocks, _ = prepare_post_correction_blocks(raw_blocks, corrections, run_dir=run_dir)
-    upgraded_blocks = upgrade_colonial_table_blocks(post_blocks)
+    post_blocks, _ = prepare_post_correction_blocks(
+        raw_blocks,
+        corrections,
+        run_dir=run_dir,
+        book_id=book_id,
+        pages=pages,
+        paths=repo,
+    )
+    upgraded_blocks = post_blocks
 
     proof_ledger = load_proof_ledger(book_id, paths=repo)
     strips_path = run_dir / "evidence" / "blind_totals_strips.json"

@@ -242,6 +242,9 @@ def build_book_ast(
         corrections,
         run_dir=resolved_run_dir,
         continuation_decisions=continuation_decisions,
+        book_id=book.book_id,
+        pages=envelope.get("pages", []),
+        paths=repo,
     )
 
     # Run deterministic validators on post-correction IR

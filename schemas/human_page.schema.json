@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HumanProofedPage",
+  "description": "Lossless human-proofread page record stored in books/<book_id>/human_pages/pNNNN.json (DECISIONS.md D37 & akshara_proofing #9/#20).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "book_id",
+    "page_number",
+    "source_page_sha256",
+    "page_text_sha256",
+    "state",
+    "reviewer",
+    "updated_at",
+    "dp_text",
+    "blocks"
+  ],
+  "properties": {
+    "version": { "type": "string", "const": "human-page-v1" },
+    "book_id": { "type": "string", "minLength": 1 },
+    "page_number": { "type": "integer", "minimum": 1 },
+    "printed_folio": { "type": "string" },
+    "source_page_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "page_text_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "state": { "type": "string", "enum": ["p1_proofed", "verified"] },
+    "reviewer": { "type": "string", "minLength": 1 },
+    "p1_reviewer": { "type": ["string", "null"] },
+    "verification_level": { "type": "integer", "enum": [0, 1, 2] },
+    "updated_at": { "type": "string", "minLength": 1 },
+    "dp_text": { "type": "string" },
+    "editor_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["block_id", "page_number", "reading_order", "type", "tagged_text", "plain_text"],
+        "properties": {
+          "block_id": { "type": "string", "minLength": 1 },
+          "page_number": { "type": "integer", "minimum": 1 },
+          "reading_order": { "type": "integer", "minimum": 1 },
+          "type": { "type": "string", "minLength": 1 },
+          "bbox": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0, "maximum": 1000 },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "tagged_text": { "type": "string" },
+          "plain_text": { "type": "string" },
+          "style_spans": { "type": "array" },
+          "cells": { "type": ["array", "null"] },
+          "table_role": { "type": ["string", "null"] },
+          "note_label": { "type": ["string", "null"] },
+          "heading_level": { "type": ["integer", "null"] },
+          "continues_from_prev": { "type": "boolean" },
+          "continues_to_next": { "type": "boolean" },
+          "unlinked_note": { "type": "boolean" },
+          "figure_orientation": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}
