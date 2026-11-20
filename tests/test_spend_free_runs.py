@@ -97,7 +97,7 @@ def test_only_gemini_readers_are_built_as_fallbacks(tmp_path: Path, monkeypatch)
 def test_max_tokens_page_is_reread_by_the_same_reader_before_any_fallback(tmp_path: Path):
     from akshara.providers.base import ProviderError, ProviderErrorKind
 
-    repo, cfg, pdf = _repo_with_text_page(tmp_path, {})
+    repo, cfg, pdf = _repo_with_text_page(tmp_path, {"max_output_tokens": 16384})
     line = "The Rájput chiefs of Rájputána paid tribute every year to the court."
     page = {
         "printed_folio": "1",
@@ -130,6 +130,35 @@ def test_max_tokens_page_is_reread_by_the_same_reader_before_any_fallback(tmp_pa
     assert caps == [16384, 32768]
     assert rescued == []
     assert envelope["pages"][0]["status"] == "extracted"
+
+    # Default (32,768 primary cap) must skip a redundant 32k retry and jump straight to 65,536
+    repo2, cfg2, pdf2 = _repo_with_text_page(tmp_path / "default32k", {})
+    caps_default: list[int] = []
+
+    def primary_default(req):
+        caps_default.append(int(req.settings.get("max_output_tokens") or 0))
+        if caps_default[-1] <= 32768:
+            return ProviderError(ProviderErrorKind.MAX_TOKENS, "output cut at 32k cap")
+        return page
+
+    rescued_default: list[str] = []
+    reader2 = MockProvider(model="gemini-3.8-flash", responder=primary_default)
+    reader2.name = "fake-gemini"
+    fallback2 = MockProvider(model="gemini-3.6-flash", responder=lambda req: rescued_default.append("used") or page)
+    run_dir2 = repo2.run_dir("spend", "maxtokens64k", kind="experiment")
+    envelope2 = pipeline.run_extraction_pipeline(
+        cfg2,
+        pdf2,
+        run_dir2,
+        max_workers=1,
+        cost_ceiling_usd=1.0,
+        paths=repo2,
+        primary_provider_override=reader2,
+        rescue_provider_override=fallback2,
+    )
+    assert caps_default == [32768, 65536]
+    assert rescued_default == []
+    assert envelope2["pages"][0]["status"] == "extracted"
 
 
 def test_blind_totals_strip_reading_is_saved_and_never_paid_for_twice(tmp_path: Path):

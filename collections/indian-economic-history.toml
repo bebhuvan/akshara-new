@@ -20,9 +20,9 @@ witness_numeric_diff = true
 secondary_fallback_provider = "gemini"
 secondary_fallback_model = "gemini-3.6-flash"
 
-# Forensic & table-specific witnesses (gemini-4-argon: $2/$10 intro, $0.10 cached; gemini-4-carbon also supported)
+# Forensic & table-specific witnesses (gemini-4-neon per D36; gemini-4-argon/carbon supported)
 complex_rescue_provider = "gemini"
-complex_rescue_model = "gemini-4-argon"
+complex_rescue_model = "gemini-4-neon"
 # Off since D22: the table adjudicator chose digits by arithmetic and normalised printed glyphs. A book may opt in.
 dual_witness_on_tables = false
 blind_totals_strip_on_tables = true

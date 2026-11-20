@@ -8,19 +8,25 @@ from typing import Any
 from PIL import Image, ImageFilter, ImageOps
 
 
-def detect_sideways_orientation(page_png: str | Path, witness_text: str = "") -> str:
+def detect_sideways_orientation(page_png: str | Path | Image.Image, witness_text: str = "") -> str:
     """Determine whether a sideways broadside leaf needs `rotated_cw_90` or `rotated_ccw_90`.
 
     Compares upright candidate orientations by scoring top-band caption/header ink concentration
     plus wider foot margin (typical of printed broadside tables once rotated upright).
     """
     _ = witness_text
-    src = Path(page_png)
-    with Image.open(src) as img:
-        cand_cw = img.rotate(90, expand=True)
-        cand_ccw = img.rotate(-90, expand=True)
+    if isinstance(page_png, Image.Image):
+        cand_cw = page_png.rotate(90, expand=True)
+        cand_ccw = page_png.rotate(-90, expand=True)
         score_cw = _upright_broadside_score(cand_cw)
         score_ccw = _upright_broadside_score(cand_ccw)
+    else:
+        src = Path(page_png)
+        with Image.open(src) as img:
+            cand_cw = img.rotate(90, expand=True)
+            cand_ccw = img.rotate(-90, expand=True)
+            score_cw = _upright_broadside_score(cand_cw)
+            score_ccw = _upright_broadside_score(cand_ccw)
     return "rotated_ccw_90" if score_ccw >= score_cw * 0.96 else "rotated_cw_90"
 
 

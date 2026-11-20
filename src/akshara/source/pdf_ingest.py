@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -95,7 +97,7 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
             "optical_dpi": None,
             "is_mrc_derivative": False,
             "is_bitonal_1bit": False,
-            "uses_jbig2": False,
+            "uses_jbig2": page_uses_jbig2(page),
             "large_illustration_count": large_illustrations,
         }
 
@@ -106,7 +108,7 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
     best = max(high_bpc or spanning, key=lambda s: s["width_px"] * s["height_px"])
     has_1bit_mask = any(s["bpc"] == 1 for s in spanning)
     is_bitonal_1bit = all(s["bpc"] == 1 for s in spanning)
-    uses_jbig2 = _top_layer_uses_jbig2(page, spanning[-1]["xref"])
+    uses_jbig2 = page_uses_jbig2(page)
     low_res_bg = any(s["bpc"] > 1 and s["optical_dpi"] < 190 for s in spanning)
     top_layer_sharp = spanning[-1]["bpc"] > 1 and spanning[-1]["optical_dpi"] >= 240
     is_mrc = len(spanning) >= 2 and (has_1bit_mask or low_res_bg) and not top_layer_sharp
@@ -122,25 +124,286 @@ def inspect_page_optical_dpi(page: Any) -> dict[str, Any]:
     }
 
 
-def _top_layer_uses_jbig2(page: Any, xref: int) -> bool:
-    """True when the visible (last-drawn) full-page image, or the soft/explicit mask that shapes its glyphs, is JBIG2.
+_XREF_REF_RE = re.compile(r"(\d+)\s+0\s+R")
+_SMASK_GROUP_RE = re.compile(r"/G\s+(\d+)\s+0\s+R")
+_PDF_TOKEN_RE = re.compile(
+    rb"/(?:[^\s/<>()\[\]{}%]+)|(?<![^\s/<>()\[\]{}%])(?:-?(?:\d+\.\d*|\.\d+|\d+)|q|Q|cm|Do|BI)(?![^\s/<>()\[\]{}%])"
+)
 
-    Internet Archive MRC PDFs keep letter shapes in a 1-bit JBIG2 `/SMask` or `/Mask` on an 8-bit JPEG 2000 foreground,
-    and lossy JBIG2 swaps look-alike digits (Dutt p. 314 prints 15,043, the mask draws 15,048; DECISIONS D23).
-    Our `.originals.pdf` files draw the raw camera JP2 over those layers, so only the top layer is checked.
-    """
-    if xref <= 0:
+
+def _xobject_resources_have_jbig2(doc: Any, form_xref: int, seen: set[int]) -> bool:
+    if form_xref <= 0:
         return False
-    doc = page.parent
+    res_kind, res_val = doc.xref_get_key(form_xref, "Resources/XObject")
+    raw_dict = ""
+    if res_kind == "xref":
+        try:
+            ref_xref = int(str(res_val).split()[0])
+            if hasattr(doc, "xref_object"):
+                raw_dict = str(doc.xref_object(ref_xref) or "")
+        except Exception:
+            raw_dict = ""
+    elif res_kind == "dict":
+        raw_dict = str(res_val or "")
+    for ref_s in _XREF_REF_RE.findall(raw_dict):
+        if _xref_uses_jbig2(doc, int(ref_s), 0, seen):
+            return True
+    return False
+
+
+def _xref_uses_jbig2(
+    doc: Any,
+    xref: int,
+    smask_xref: int = 0,
+    seen: set[int] | None = None,
+) -> bool:
+    if seen is None:
+        seen = set()
+    if smask_xref > 0 and smask_xref not in seen:
+        seen.add(smask_xref)
+        if "/JBIG2Decode" in str(doc.xref_get_key(smask_xref, "Filter")[1] or ""):
+            return True
+        if _xobject_resources_have_jbig2(doc, smask_xref, seen):
+            return True
+    if xref <= 0 or xref in seen:
+        return False
+    seen.add(xref)
     if "/JBIG2Decode" in str(doc.xref_get_key(xref, "Filter")[1] or ""):
         return True
     for key in ("SMask", "Mask"):
         kind, ref_val = doc.xref_get_key(xref, key)
         if kind == "xref":
-            mask_xref = int(ref_val.split()[0])
-            if "/JBIG2Decode" in str(doc.xref_get_key(mask_xref, "Filter")[1] or ""):
+            mask_xref = int(str(ref_val).split()[0])
+            if _xref_uses_jbig2(doc, mask_xref, 0, seen):
                 return True
+        elif kind == "dict" and ref_val:
+            m_g = _SMASK_GROUP_RE.search(str(ref_val))
+            if m_g and _xref_uses_jbig2(doc, int(m_g.group(1)), 0, seen):
+                return True
+    subtype_kind, subtype_val = doc.xref_get_key(xref, "Subtype")
+    if subtype_kind == "name" and "/Form" in str(subtype_val or ""):
+        if _xobject_resources_have_jbig2(doc, xref, seen):
+            return True
     return False
+
+
+def _top_layer_uses_jbig2(page: Any, xref: int) -> bool:
+    """True when `xref`, its `/SMask`/`/Mask`, or its Form XObject group uses JBIG2."""
+    if xref <= 0:
+        return False
+    return _xref_uses_jbig2(page.parent, xref)
+
+
+def _mul_ctm(
+    m1: tuple[float, float, float, float, float, float],
+    m2: tuple[float, float, float, float, float, float],
+) -> tuple[float, float, float, float, float, float]:
+    a1, b1, c1, d1, e1, f1 = m1
+    a2, b2, c2, d2, e2, f2 = m2
+    return (
+        a2 * a1 + b2 * c1,
+        a2 * b1 + b2 * d1,
+        c2 * a1 + d2 * c1,
+        c2 * b1 + d2 * d1,
+        e2 * a1 + f2 * c1 + e1,
+        e2 * b1 + f2 * d1 + f1,
+    )
+
+
+def _strip_pdf_strings_and_comments(data: bytes) -> bytes:
+    """Replace PDF literal strings `(...)`, hex strings `<...>`, and `%...` comments with ASCII spaces."""
+    out = bytearray()
+    i = 0
+    n = len(data)
+    paren_depth = 0
+    in_hex = False
+    while i < n:
+        b = data[i]
+        if paren_depth > 0:
+            if b == 0x5C:  # backslash escape
+                i += 2
+                continue
+            if b == 0x28:
+                paren_depth += 1
+            elif b == 0x29:
+                paren_depth -= 1
+                if paren_depth == 0:
+                    out.append(0x20)
+            i += 1
+            continue
+        if in_hex:
+            if b == 0x3E:
+                in_hex = False
+                out.append(0x20)
+            i += 1
+            continue
+        if b == 0x25:  # % comment
+            while i < n and data[i] not in (0x0A, 0x0D):
+                i += 1
+            out.append(0x20)
+            continue
+        if b == 0x28:  # ( literal string
+            paren_depth = 1
+            out.append(0x20)
+            i += 1
+            continue
+        if b == 0x3C:  # < or <<
+            if i + 1 < n and data[i + 1] == 0x3C:
+                out.extend(b"  ")
+                i += 2
+            else:
+                in_hex = True
+                out.append(0x20)
+                i += 1
+            continue
+        if b == 0x3E and i + 1 < n and data[i + 1] == 0x3E:
+            out.extend(b"  ")
+            i += 2
+            continue
+        out.append(b)
+        i += 1
+    return bytes(out)
+
+
+def _stream_paint_order_has_exposed_jbig2(
+    page: Any,
+    imgs: list[tuple[Any, ...]],
+    doc: Any,
+    page_area_pt: float,
+) -> bool | None:
+    """Walk top-level content stream `/Do` operators in paint order; return None if Form XObjects require fallback."""
+    try:
+        contents = page.read_contents()
+    except Exception:
+        return None
+    if not contents:
+        return None
+    clean = _strip_pdf_strings_and_comments(contents)
+
+    img_meta_by_name: dict[str, tuple[bool, bool]] = {}
+    for img in imgs:
+        ixref = int(img[0] or 0)
+        ismask = int(img[1] or 0)
+        iw, ih = int(img[2] or 0), int(img[3] or 0)
+        bpc = int(img[4] or 0)
+        name = str(img[7] or "")
+        if not name:
+            continue
+        is_jb = "JBIG2" in str(img[8] or "") or _xref_uses_jbig2(doc, ixref, ismask)
+        has_mask = (
+            ismask > 0
+            or (ixref > 0 and doc.xref_get_key(ixref, "SMask")[0] != "null")
+            or (ixref > 0 and doc.xref_get_key(ixref, "Mask")[0] != "null")
+        )
+        can_opaque_cover = (not is_jb) and (not has_mask) and bpc > 1 and max(iw, ih) >= 400
+        if name in img_meta_by_name:
+            return None
+        img_meta_by_name[name] = (is_jb, can_opaque_cover)
+
+    ctm: tuple[float, float, float, float, float, float] = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+    stack: list[tuple[float, float, float, float, float, float]] = []
+    operands: list[bytes] = []
+    events: list[str] = []
+
+    for tok in _PDF_TOKEN_RE.findall(clean):
+        if tok == b"BI":
+            return None
+        if tok == b"q":
+            stack.append(ctm)
+            operands.clear()
+        elif tok == b"Q":
+            if stack:
+                ctm = stack.pop()
+            operands.clear()
+        elif tok == b"cm":
+            if len(operands) >= 6:
+                try:
+                    vals = [float(v) for v in operands[-6:]]
+                    ctm = _mul_ctm(ctm, (vals[0], vals[1], vals[2], vals[3], vals[4], vals[5]))
+                except ValueError:
+                    return None
+            operands.clear()
+        elif tok == b"Do":
+            if operands and operands[-1].startswith(b"/"):
+                xname = operands[-1][1:].decode("latin-1", errors="replace")
+                meta = img_meta_by_name.get(xname)
+                if meta is None:
+                    return None
+                is_jb, can_opaque = meta
+                area_pt = abs(ctm[0] * ctm[3] - ctm[1] * ctm[2])
+                if is_jb:
+                    events.append("jbig2")
+                elif can_opaque and area_pt >= 0.85 * page_area_pt:
+                    events.append("opaque_cover")
+            operands.clear()
+        else:
+            operands.append(tok)
+            if len(operands) > 16:
+                operands = operands[-8:]
+
+    jb_indices = [i for i, ev in enumerate(events) if ev == "jbig2"]
+    if not jb_indices:
+        return None
+    last_jb = jb_indices[-1]
+    return not any(ev == "opaque_cover" for ev in events[last_jb + 1 :])
+
+
+def page_uses_jbig2(page: Any) -> bool:
+    """Fast paint-order JBIG2 detection (~0.02 ms quick-exit on clean pages; supports `<45%` strips & Form `/G` masks)."""
+    doc = getattr(page, "parent", None)
+    if doc is None or not hasattr(page, "get_images"):
+        return False
+    try:
+        xobjs = page.get_xobjects() or []
+    except Exception:
+        xobjs = []
+    try:
+        imgs = (page.get_images(full=True) if xobjs else page.get_images(full=False)) or []
+    except Exception:
+        imgs = []
+
+    has_any_jbig2 = any(
+        "JBIG2" in str(img[8] or "") or _xref_uses_jbig2(doc, int(img[0] or 0), int(img[1] or 0)) for img in imgs
+    )
+    if not has_any_jbig2 and xobjs:
+        has_any_jbig2 = any(_xref_uses_jbig2(doc, int(xo[0] or 0)) for xo in xobjs)
+    if not has_any_jbig2:
+        return False
+
+    rect = page.rect
+    page_area_pt = max(1.0, float(rect.width) * float(rect.height))
+    if not xobjs and all(len(img) < 10 or int(img[9] or 0) == 0 for img in imgs):
+        fast = _stream_paint_order_has_exposed_jbig2(page, imgs, doc, page_area_pt)
+        if fast is not None:
+            return fast
+
+    try:
+        infos = page.get_image_info(xrefs=True) or []
+    except Exception:
+        return True
+    last_jb_idx = -1
+    last_opaque_cover_idx = -1
+    for idx, info in enumerate(infos):
+        ixref = int(info.get("xref") or 0)
+        bbox = info.get("bbox") or (0, 0, 0, 0)
+        bw = max(0.0, float(bbox[2]) - float(bbox[0]))
+        bh = max(0.0, float(bbox[3]) - float(bbox[1]))
+        cov = (bw * bh) / page_area_pt
+        if ixref > 0 and _xref_uses_jbig2(doc, ixref):
+            last_jb_idx = idx
+        else:
+            bpc = int(info.get("bpc") or 8)
+            iw, ih = int(info.get("width") or 0), int(info.get("height") or 0)
+            has_mask = ixref > 0 and (
+                doc.xref_get_key(ixref, "SMask")[0] != "null" or doc.xref_get_key(ixref, "Mask")[0] != "null"
+            )
+            if not has_mask and bpc > 1 and max(iw, ih) >= 400 and cov >= 0.85:
+                last_opaque_cover_idx = idx
+    if last_jb_idx >= 0:
+        return last_opaque_cover_idx <= last_jb_idx
+    if last_opaque_cover_idx < 0:
+        return True
+    return last_opaque_cover_idx < (len(infos) - 1)
 
 
 def compute_optimal_render_zoom(
@@ -202,12 +465,13 @@ def inspect_and_render_page(
             raise IndexError(f"Page {page_number} out of range 1..{active_doc.page_count}")
         page = active_doc[page_number - 1]
         witness_text = page.get_text("text") or ""
-        zoom, native_dpi = compute_optimal_render_zoom(page, dpi=dpi)
         width_pt, height_pt = float(page.rect.width), float(page.rect.height)
         if reuse_existing and out_png.is_file() and out_png.stat().st_size > 0:
             png_bytes = out_png.read_bytes()
             render_dims = (0, 0)
+            native_dpi = None
         else:
+            zoom, native_dpi = compute_optimal_render_zoom(page, dpi=dpi)
             pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
             render_dims = (int(pix.width), int(pix.height))
             png_bytes = pix.tobytes("png")
@@ -308,6 +572,80 @@ def _is_nearly_grayscale(img: Image.Image) -> bool:
     return True
 
 
+_ORIENT_CCW_DEG: dict[str, int] = {
+    "upright": 0,
+    "rotated_ccw_90": 90,
+    "upside_down": 180,
+    "rotated_cw_90": 270,
+}
+_DEG_TO_ORIENT: dict[int, str] = {
+    0: "upright",
+    90: "rotated_ccw_90",
+    180: "upside_down",
+    270: "rotated_cw_90",
+}
+
+
+def compose_orientations(first: str | None, second: str | None) -> str:
+    """Compose two rotation labels applied sequentially (`upright`, `rotated_cw_90`, `rotated_ccw_90`, `upside_down`)."""
+    d1 = _ORIENT_CCW_DEG.get(str(first or "upright"), 0)
+    d2 = _ORIENT_CCW_DEG.get(str(second or "upright"), 0)
+    return _DEG_TO_ORIENT[(d1 + d2) % 360]
+
+
+def resolve_page_prerotation(
+    p_rec: dict[str, Any] | None,
+    *,
+    run_dir: Path | None = None,
+    source_pdf_path: Path | None = None,
+) -> str | None:
+    """Return the pre-extraction rotation applied to a sideways `.oriented.png` render, even post-`gc`."""
+    if not isinstance(p_rec, dict):
+        return None
+    recorded = p_rec.get("pre_rotation_applied")
+    if recorded in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}:
+        return str(recorded)
+    if run_dir is None or source_pdf_path is None:
+        return None
+    src_pdf = Path(source_pdf_path)
+    if not src_pdf.is_file():
+        return None
+    pnum = int(p_rec.get("page_number") or 0)
+    if pnum <= 0:
+        return None
+    summary_p = Path(run_dir) / "run_summary.json"
+    if not summary_p.is_file():
+        return None
+    try:
+        summary = json.loads(summary_p.read_text(encoding="utf-8"))
+        rot_pages = {int(p) for p in (summary.get("rotated_sideways_pages") or [])}
+    except Exception:
+        return None
+    if pnum not in rot_pages:
+        return None
+
+    import pymupdf as fitz
+    from akshara.source.sideways_table import detect_sideways_orientation
+
+    with fitz.open(src_pdf) as doc:
+        if pnum > doc.page_count:
+            return None
+        page = doc[pnum - 1]
+        zoom = min(150.0 / 72.0, 2200.0 / max(1.0, float(page.rect.width), float(page.rect.height)))
+        pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+        im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    orientation = detect_sideways_orientation(im)
+    raw_p = Path(run_dir) / "evidence" / "raw_pages" / f"page_{pnum:04d}.json"
+    if raw_p.is_file():
+        try:
+            raw_obj = json.loads(raw_p.read_text(encoding="utf-8"))
+            if isinstance(raw_obj.get("wire"), dict) and raw_obj["wire"].get("prerotated_180_applied"):
+                orientation = "rotated_ccw_90" if orientation == "rotated_cw_90" else "rotated_cw_90"
+        except Exception:
+            pass
+    return orientation
+
+
 def crop_normalized_bbox(
     source_image_or_pdf: str | Path,
     bbox: list[int] | tuple[int, int, int, int],
@@ -320,6 +658,7 @@ def crop_normalized_bbox(
     max_dim: int | None = None,
     auto_grayscale: bool = False,
     transpose_orientation: str | None = None,
+    prerotated_orientation: str | None = None,
 ) -> Path:
     """Crop a [x0, y0, x1, y1] (0..1000) region from a rendered image or directly at high DPI from PDF."""
     out_path = Path(out_path)
@@ -341,12 +680,15 @@ def crop_normalized_bbox(
         with fitz.open(src_path) as doc:
             page = doc[page_number - 1]
             rect = page.rect
+            has_prerot = prerotated_orientation in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}
             landscape_bbox_on_portrait = (
-                transpose_orientation in {"rotated_cw_90", "rotated_ccw_90"}
+                not has_prerot
+                and transpose_orientation in {"rotated_cw_90", "rotated_ccw_90"}
                 and rect.width < rect.height
                 and (x1 - x0) > (y1 - y0) * 2.0
             )
-            if landscape_bbox_on_portrait:
+            if has_prerot or landscape_bbox_on_portrait:
+                eff_pre = prerotated_orientation if has_prerot else transpose_orientation
                 zoom = dpi / 72.0
                 max_pts = max(1.0, rect.width, rect.height)
                 if max_dim is not None and max_dim > 0 and max_pts * zoom > max_dim:
@@ -355,17 +697,18 @@ def crop_normalized_bbox(
                     zoom = 6500.0 / max_pts
                 pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
                 full_img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-                transpose_op = (
-                    Image.Transpose.ROTATE_90
-                    if transpose_orientation == "rotated_cw_90"
-                    else Image.Transpose.ROTATE_270
-                )
+                transpose_op = {
+                    "rotated_cw_90": Image.Transpose.ROTATE_90,
+                    "rotated_ccw_90": Image.Transpose.ROTATE_270,
+                    "upside_down": Image.Transpose.ROTATE_180,
+                }[str(eff_pre)]
                 upright_img = full_img.transpose(transpose_op)
                 uw, uh = upright_img.size
                 img = upright_img.crop(
                     (int(uw * x0 / 1000.0), int(uh * y0 / 1000.0), int(uw * x1 / 1000.0), int(uh * y1 / 1000.0))
                 )
-                transpose_orientation = None
+                if not has_prerot or transpose_orientation == prerotated_orientation:
+                    transpose_orientation = None
             else:
                 clip = fitz.Rect(
                     rect.x0 + rect.width * (x0 / 1000.0),

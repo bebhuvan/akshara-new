@@ -49,7 +49,7 @@ from akshara.proofing.corrections import (
     load_proof_ledger,
     prepare_post_correction_blocks,
 )
-from akshara.source.pdf_ingest import crop_normalized_bbox
+from akshara.source.pdf_ingest import crop_normalized_bbox, resolve_page_prerotation
 from akshara.validation import ReviewItem, run_all_validators
 from akshara.validation.apparatus_and_integrity import (
     FOOTNOTE_CALLOUT_CARRIERS,
@@ -726,8 +726,28 @@ def build_book_ast(
                                 re.search(r"\bmap\b", combined_title or "", re.I)
                                 or (abs(int(fb_box[2]) - int(fb_box[0])) > abs(int(fb_box[3]) - int(fb_box[1])) * 1.25)
                             )
+                            p_rec = pages_by_num.get(pnum) or {}
+                            oriented_png = (
+                                resolved_run_dir / "evidence" / "renders" / f"page_{pnum:04d}.oriented.png"
+                                if resolved_run_dir is not None
+                                else None
+                            )
+                            if (
+                                oriented_png is not None
+                                and oriented_png.is_file()
+                                and str(p_rec.get("page_orientation") or "upright") == "upright"
+                            ):
+                                fig_crop_src: str | Path = oriented_png
+                                prerot_orient: str | None = None
+                            else:
+                                fig_crop_src = source_pdf_path
+                                prerot_orient = resolve_page_prerotation(
+                                    p_rec,
+                                    run_dir=resolved_run_dir,
+                                    source_pdf_path=Path(source_pdf_path),
+                                )
                             crop_normalized_bbox(
-                                source_pdf_path,
+                                fig_crop_src,
                                 blk["bbox"],
                                 out_img,
                                 page_number=pnum,
@@ -736,6 +756,7 @@ def build_book_ast(
                                 max_dim=2600 if is_map_or_wide else 1800,
                                 auto_grayscale=True,
                                 transpose_orientation=eff_orient,
+                                prerotated_orientation=prerot_orient,
                             )
                             image_rel_path = f"figures/{out_img.name}"
                         except Exception:

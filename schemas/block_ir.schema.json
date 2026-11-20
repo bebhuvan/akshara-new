@@ -22,6 +22,7 @@
           "status": { "type": "string", "enum": ["extracted", "blank_preflight", "fail_closed"] },
           "printed_folio": { "type": ["string", "null"] },
           "page_orientation": { "type": "string" },
+          "pre_rotation_applied": { "type": ["string", "null"] },
           "warning_codes": { "type": "array", "items": { "type": "string" } },
           "source_page_sha256": { "type": "string" },
           "provenance": { "type": "object" }

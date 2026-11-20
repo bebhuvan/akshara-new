@@ -37,6 +37,7 @@ class CostLedger:
         self.ceiling_usd = float(ceiling_usd) if ceiling_usd is not None else None
         self.default_reservation_usd = float(default_reservation_usd)
         self._lock = threading.Lock()
+        self._cond = threading.Condition(self._lock)
         self.cancelled_event = threading.Event()
         self._reserved_usd = 0.0
         self._spent_usd = 0.0
@@ -70,19 +71,30 @@ class CostLedger:
     def acquire_slot(self, estimated_usd: float | None = None) -> float:
         """Atomically reserve budget before an API call; raise CostCeilingExceeded if over ceiling."""
         reserve = self.default_reservation_usd if estimated_usd is None else max(0.0, float(estimated_usd))
-        with self._lock:
-            if self.cancelled_event.is_set():
-                raise CostCeilingExceeded(f"Cost ceiling (${self.ceiling_usd:.4f}) already reached.")
-            if self.ceiling_usd is not None and (self._spent_usd + self._reserved_usd + reserve) > self.ceiling_usd:
+        with self._cond:
+            while True:
+                if self.cancelled_event.is_set():
+                    raise CostCeilingExceeded(f"Cost ceiling (${self.ceiling_usd:.4f}) already reached.")
+                if self.ceiling_usd is None:
+                    self._reserved_usd += reserve
+                    return reserve
+                if (self._spent_usd + self._reserved_usd + reserve) <= self.ceiling_usd:
+                    self._reserved_usd += reserve
+                    return reserve
                 # Allow a single call through only if nothing is spent/reserved yet and reserve <= ceiling
-                if (self._spent_usd + self._reserved_usd) > 0 or reserve > self.ceiling_usd:
-                    self.cancelled_event.set()
-                    raise CostCeilingExceeded(
-                        f"Projected spend ${self._spent_usd + self._reserved_usd + reserve:.4f} "
-                        f"would exceed ceiling ${self.ceiling_usd:.4f}"
-                    )
-            self._reserved_usd += reserve
-            return reserve
+                if (self._spent_usd + self._reserved_usd) == 0 and reserve <= self.ceiling_usd:
+                    self._reserved_usd += reserve
+                    return reserve
+                # Wait when only transient in-flight reservations block this call (`_spent_usd + reserve <= ceiling_usd`)
+                if self._reserved_usd > 0 and (self._spent_usd + reserve) <= self.ceiling_usd:
+                    self._cond.wait()
+                    continue
+                self.cancelled_event.set()
+                self._cond.notify_all()
+                raise CostCeilingExceeded(
+                    f"Projected spend ${self._spent_usd + self._reserved_usd + reserve:.4f} "
+                    f"would exceed ceiling ${self.ceiling_usd:.4f}"
+                )
 
     def release_and_record(
         self,
@@ -114,7 +126,7 @@ class CostLedger:
             "thoughts_tokens": int(thoughts_tokens),
             "cost_usd": round(float(cost_usd), 8),
         }
-        with self._lock:
+        with self._cond:
             self._reserved_usd = max(0.0, self._reserved_usd - float(reserved_usd))
             self._spent_usd = round(self._spent_usd + float(cost_usd), 8)
             self._entries.append(entry)
@@ -126,6 +138,7 @@ class CostLedger:
             # Avoid O(N^2) full-JSON rewrites on 800-page books while keeping small runs immediately synced
             if len(self._entries) <= 50 or len(self._entries) % 15 == 0 or self.cancelled_event.is_set():
                 self._write_snapshot_unlocked()
+            self._cond.notify_all()
         return entry
 
     def flush(self) -> None:
@@ -144,5 +157,6 @@ class CostLedger:
         atomic_write_json(self.ledger_path, snapshot)
 
     def release_without_spend(self, reserved_usd: float) -> None:
-        with self._lock:
+        with self._cond:
             self._reserved_usd = max(0.0, self._reserved_usd - float(reserved_usd))
+            self._cond.notify_all()

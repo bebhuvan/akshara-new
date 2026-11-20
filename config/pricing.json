@@ -220,13 +220,29 @@
     "input_per_million": 2.0,
     "output_per_million": 10.0,
     "thoughts_per_million": 10.0,
-    "batch_discount_multiplier": 0.5
+    "batch_discount_multiplier": 0.5,
+    "scheduled_rates": [
+      {
+        "effective_from": "2026-12-01",
+        "input_per_million": 4.0,
+        "output_per_million": 20.0,
+        "thoughts_per_million": 20.0
+      }
+    ]
   },
   "openrouter/google/gemini-4-carbon": {
     "input_per_million": 2.0,
     "output_per_million": 10.0,
     "thoughts_per_million": 10.0,
-    "batch_discount_multiplier": 0.5
+    "batch_discount_multiplier": 0.5,
+    "scheduled_rates": [
+      {
+        "effective_from": "2026-12-01",
+        "input_per_million": 4.0,
+        "output_per_million": 20.0,
+        "thoughts_per_million": 20.0
+      }
+    ]
   },
   "openrouter/google/gemini-4-hydrogen": {
     "input_per_million": 1.5,
