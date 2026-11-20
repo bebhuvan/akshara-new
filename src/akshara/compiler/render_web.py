@@ -15,12 +15,18 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from akshara.compiler.render_print_and_data import _md_notes, _table_to_markdown
+from akshara.compiler.render_print_and_data import (
+    _LEADING_OL_MARKER_RE,
+    _format_md_epigraph_line,
+    _md_notes,
+    _table_to_markdown,
+)
 from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.tags import parse_tagged_text, render_tagged_to_html, split_tagged_lines
 
 NOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
+BARE_NOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
 FOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FOLIO:(\d+):(.*?)\]\]")
 FNFOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FNFOLIO:(\d+):(.*?)\]\]")
 
@@ -36,12 +42,12 @@ def _tier_badge_label(tier: str) -> str:
 
 
 def _scan_urls_for_page(page_number: int, *, archive_id: str | None, scans_rel_prefix: str) -> tuple[str, str]:
-    local_url = f"../{scans_rel_prefix}/page_{page_number:04d}.webp"
+    local_url = f"../{scans_rel_prefix}/page_{page_number:04d}.webp" if scans_rel_prefix else ""
     aid = (archive_id or "").strip()
     if aid:
         ia_url = f"https://archive.org/download/{aid}/page/n{max(0, page_number - 1)}_w1400.jpg"
         return ia_url, local_url
-    return local_url, local_url
+    return local_url, ""
 
 
 def render_web_edition(
@@ -72,6 +78,13 @@ def render_web_edition(
     search_records = _build_book_search_records(sections)
     atomic_write_json(out / "search_index.json", {"book_id": ast_doc["book_id"], "entries": search_records})
 
+    local_scans_dir = (out / scans_rel_prefix).resolve() if scans_rel_prefix else None
+    effective_scans_prefix = (
+        scans_rel_prefix
+        if (local_scans_dir is not None and local_scans_dir.is_dir() and any(local_scans_dir.glob("page_*.webp")))
+        else ""
+    )
+
     # Render standalone chapter HTML pages + Hugo Markdown content
     for idx, sec in enumerate(sections):
         prev_sec = sections[idx - 1] if idx > 0 else None
@@ -82,7 +95,7 @@ def render_web_edition(
             prev_sec=prev_sec,
             next_sec=next_sec,
             proof_base_url=proof_base_url,
-            scans_rel_prefix=scans_rel_prefix,
+            scans_rel_prefix=effective_scans_prefix,
             folio_targets=folio_targets,
         )
         atomic_write_text(chapters_dir / f"{sec['slug']}.html", chap_html)
@@ -298,6 +311,7 @@ def _resolve_note_links_html(
         return f'<sup class="fn-ref"><a id="{ref_id}" href="#{nid_esc}" role="doc-noteref">{marker_esc}</a></sup>'
 
     rendered = NOTE_PLACEHOLDER_HTML_RE.sub(_sub_note, rendered)
+    rendered = BARE_NOTE_PLACEHOLDER_HTML_RE.sub(_sub_note, rendered)
 
     def _sub_folio(m: re.Match[str]) -> str:
         pnum = int(m.group(1))
@@ -310,9 +324,12 @@ def _resolve_note_links_html(
             if seen_page_ids is not None:
                 seen_page_ids.add(pnum)
             id_attr = f' id="page-{pnum}"'
+        if not primary_scan:
+            return f'<span class="folio-turn"{id_attr}>[p. {folio_txt}]</span>'
+        fallback_attr = f' data-fallback-scan="{html.escape(fallback_scan)}"' if fallback_scan else ""
         return (
             f'<button type="button" class="folio-trigger folio-turn"{id_attr} '
-            f'data-page="{pnum}" data-scan="{html.escape(primary_scan)}" data-fallback-scan="{html.escape(fallback_scan)}" '
+            f'data-page="{pnum}" data-scan="{html.escape(primary_scan)}"{fallback_attr} '
             f'aria-label="Open facsimile scan for page {folio_txt}">[p. {folio_txt}]</button>'
         )
 
@@ -586,13 +603,16 @@ def _render_section_html(
             if pnum not in seen_page_ids:
                 seen_page_ids.add(pnum)
                 id_attr = f' id="page-{pnum}"'
-            body_parts.append(
-                f'<div class="page-rail-marker"{id_attr}>'
-                f'<button type="button" class="folio-trigger" data-page="{pnum}" '
-                f'data-scan="{html.escape(primary_scan)}" data-fallback-scan="{html.escape(fallback_scan)}" '
-                f'aria-label="Open facsimile scan for page {folio}">[p. {folio}]</button>'
-                f"</div>"
-            )
+            if primary_scan:
+                fallback_attr = f' data-fallback-scan="{html.escape(fallback_scan)}"' if fallback_scan else ""
+                marker_inner = (
+                    f'<button type="button" class="folio-trigger" data-page="{pnum}" '
+                    f'data-scan="{html.escape(primary_scan)}"{fallback_attr} '
+                    f'aria-label="Open facsimile scan for page {folio}">[p. {folio}]</button>'
+                )
+            else:
+                marker_inner = f'<span class="folio-turn">[p. {folio}]</span>'
+            body_parts.append(f'<div class="page-rail-marker"{id_attr}>{marker_inner}</div>')
         elif kind == "missing_page_banner":
             pnum = int(node["page_number"])
             id_attr = ""
@@ -900,22 +920,40 @@ def _render_hugo_section(ast_doc: dict[str, Any], sec: dict[str, Any], *, weight
             hashes = "#" * (int(node.get("level") or 2) + 1)
             lines.append(f"{hashes} {_md_notes(node['tagged_text'])}\n")
         elif k in {"paragraph", "imprint"}:
-            lines.append(f"{_md_notes(node['tagged_text'])}\n")
+            for m in node.get("margin_notes") or []:
+                lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
+                lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
+            p_md = _md_notes(node["tagged_text"])
+            if k == "paragraph":
+                p_md = _LEADING_OL_MARKER_RE.sub(r"\1\\.\2", p_md)
+            lines.append(f"{p_md}\n")
         elif k == "list_item":
+            for m in node.get("margin_notes") or []:
+                lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
+                lines.append(f"  > _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
             lines.append(f"- {_md_notes(node['tagged_text'])}")
         elif k == "blockquote":
+            for m in node.get("margin_notes") or []:
+                lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
+                lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
             lines.append(f"> {_md_notes(node['tagged_text'])}\n")
         elif k == "verse":
+            for m in node.get("margin_notes") or []:
+                lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
+                lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
             v_lines = [vln for vln in split_tagged_lines(str(node["tagged_text"])) if vln.strip()]
             for v_i, vln in enumerate(v_lines):
                 suffix = "  " if v_i + 1 < len(v_lines) else ""
                 lines.append(f"> {_md_notes(vln)}{suffix}")
             lines.append("")
         elif k == "epigraph":
+            for m in node.get("margin_notes") or []:
+                lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
+                lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
             e_lines = [eln for eln in split_tagged_lines(str(node["tagged_text"])) if eln.strip()]
             for e_i, eln in enumerate(e_lines):
                 suffix = "  " if e_i + 1 < len(e_lines) else ""
-                lines.append(f"> *{_md_notes(eln)}*{suffix}")
+                lines.append(f"> {_format_md_epigraph_line(_md_notes(eln))}{suffix}")
             lines.append("")
         elif k == "toc_entry":
             lines.append(f"- {_md_notes(node['tagged_text'])}")
@@ -925,11 +963,15 @@ def _render_hugo_section(ast_doc: dict[str, Any], sec: dict[str, Any], *, weight
                     lines.append(f"- {_md_notes(iln)}")
         elif k == "figure":
             cap = node.get("caption_plain") or node["alt_text"]
+            raw_fig_cap = str(node.get("caption_tagged") or "")
+            fig_cap_md = re.sub(r"\s*\n+\s*", " ", _md_notes(raw_fig_cap)).strip() if "[[NOTE:" in raw_fig_cap else ""
             placeholder_txt = node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {cap}]"
             if node.get("image_src"):
                 lines.append(f"\n![{cap}](../../{node['image_src']})\n")
+                if fig_cap_md:
+                    lines.append(f"*{fig_cap_md}*\n")
             else:
-                lines.append(f"\n*{placeholder_txt}*\n")
+                lines.append(f"\n*{fig_cap_md or placeholder_txt}*\n")
         elif k == "table":
             lines.append(_table_to_markdown(node))
         elif k == "missing_page_banner":

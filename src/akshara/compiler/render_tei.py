@@ -38,8 +38,10 @@ def render_tei_xml(ast_doc: dict[str, Any], out_tei_path: str | Path) -> Path:
     tier = str(ast_doc.get("edition_tier") or "community")
     readiness = (ast_doc.get("quality_summary") or {}).get("readiness") or {}
     lang = str(meta.get("language") or "en")
+    archive_id = str(meta.get("archive_id") or "").strip()
 
     global_seen_pages: set[int] = set()
+    local_surfaces: dict[int, str] = {}
     emitted_ref_ids: dict[str, str] = {}
 
     header_xml = _build_tei_header(
@@ -51,24 +53,49 @@ def render_tei_xml(ast_doc: dict[str, Any], out_tei_path: str | Path) -> Path:
         lang=lang,
     )
 
-    div_blocks: list[str] = []
-    for sec in ast_doc.get("sections") or []:
-        div_blocks.append(
+    sections = list(ast_doc.get("sections") or [])
+    front_kinds = {"frontmatter", "preface", "introduction"}
+    back_kinds = {"appendix", "index", "backmatter"}
+
+    front_end = 0
+    while front_end + 1 < len(sections) and sections[front_end].get("kind") in front_kinds:
+        front_end += 1
+    back_start = len(sections)
+    while back_start - 1 > front_end and sections[back_start - 1].get("kind") in back_kinds:
+        back_start -= 1
+
+    def _render_group(sec_list: list[dict[str, Any]]) -> str:
+        return "\n      ".join(
             _render_section_div(
                 sec,
+                archive_id=archive_id,
                 global_seen_pages=global_seen_pages,
+                local_surfaces=local_surfaces,
                 emitted_ref_ids=emitted_ref_ids,
             )
+            for sec in sec_list
         )
 
-    body_inner = "\n      ".join(div_blocks)
+    front_xml = f"\n    <front>\n      {_render_group(sections[:front_end])}\n    </front>" if front_end > 0 else ""
+    body_inner = _render_group(sections[front_end:back_start]) if sections else '<div type="chapter"><p/></div>'
+    back_xml = (
+        f"\n    <back>\n      {_render_group(sections[back_start:])}\n    </back>" if back_start < len(sections) else ""
+    )
+
+    facsimile_xml = ""
+    if not archive_id and local_surfaces:
+        surf_lines = "\n    ".join(
+            f'<surface xml:id="scan-leaf-{p}" n="{fol}"/>' for p, fol in sorted(local_surfaces.items())
+        )
+        facsimile_xml = f"\n  <facsimile>\n    {surf_lines}\n  </facsimile>"
+
     tei_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="{html.escape(lang)}">
-{header_xml}
-  <text>
+{header_xml}{facsimile_xml}
+  <text>{front_xml}
     <body>
       {body_inner}
-    </body>
+    </body>{back_xml}
   </text>
 </TEI>
 """
@@ -158,6 +185,11 @@ def _build_tei_header(
         </bibl>
       </sourceDesc>
     </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Diplomatic transcription preserving original historical orthography, punctuation, diacritics, ligatures, and printed pagination without silent modernization or arithmetic self-reconciliation.</p>
+      </editorialDecl>
+    </encodingDesc>
     <profileDesc>
       <langUsage>
         <language ident="{html.escape(lang)}">{html.escape(lang)}</language>
@@ -166,10 +198,33 @@ def _build_tei_header(
   </teiHeader>"""
 
 
+def _pb_tei(
+    pnum: int,
+    folio_esc: str,
+    *,
+    archive_id: str,
+    global_seen_pages: set[int],
+    local_surfaces: dict[int, str],
+) -> str:
+    id_attr = ""
+    if pnum not in global_seen_pages:
+        global_seen_pages.add(pnum)
+        id_attr = f' xml:id="page-{pnum}"'
+    if archive_id:
+        facs_url = f"https://archive.org/download/{html.escape(archive_id)}/page/n{max(0, pnum - 1)}_w1400.jpg"
+        facs_attr = f' facs="{facs_url}"'
+    else:
+        local_surfaces.setdefault(pnum, folio_esc)
+        facs_attr = f' facs="#scan-leaf-{pnum}"'
+    return f'<pb{id_attr} n="{folio_esc}"{facs_attr}/>'
+
+
 def _resolve_tei_inline(
     tagged_text: str,
     *,
+    archive_id: str,
     global_seen_pages: set[int],
+    local_surfaces: dict[int, str],
     emitted_ref_ids: dict[str, str],
 ) -> str:
     rendered = render_tagged_to_tei(tagged_text)
@@ -205,11 +260,13 @@ def _resolve_tei_inline(
     def _sub_pb(m: re.Match[str]) -> str:
         pnum = int(m.group(1))
         folio_esc = html.escape(html.unescape(m.group(2)))
-        id_attr = ""
-        if pnum not in global_seen_pages:
-            global_seen_pages.add(pnum)
-            id_attr = f' xml:id="page-{pnum}"'
-        return f'<pb{id_attr} n="{folio_esc}" edRef="#scan-leaf-{pnum}"/>'
+        return _pb_tei(
+            pnum,
+            folio_esc,
+            archive_id=archive_id,
+            global_seen_pages=global_seen_pages,
+            local_surfaces=local_surfaces,
+        )
 
     return _FOLIO_PLACEHOLDER_TEI_RE.sub(_sub_pb, rendered)
 
@@ -217,7 +274,9 @@ def _resolve_tei_inline(
 def _render_margin_notes_tei(
     margin_notes: list[dict[str, Any]],
     *,
+    archive_id: str,
     global_seen_pages: set[int],
+    local_surfaces: dict[int, str],
     emitted_ref_ids: dict[str, str],
 ) -> str:
     if not margin_notes:
@@ -227,7 +286,9 @@ def _render_margin_notes_tei(
         role = html.escape(str(m.get("role") or "gloss"))
         inner = _resolve_tei_inline(
             str(m.get("tagged_text") or ""),
+            archive_id=archive_id,
             global_seen_pages=global_seen_pages,
+            local_surfaces=local_surfaces,
             emitted_ref_ids=emitted_ref_ids,
         )
         parts.append(f'<note place="margin" type="{role}">{inner}</note> ')
@@ -237,7 +298,9 @@ def _render_margin_notes_tei(
 def _render_section_div(
     sec: dict[str, Any],
     *,
+    archive_id: str,
     global_seen_pages: set[int],
+    local_surfaces: dict[int, str],
     emitted_ref_ids: dict[str, str],
 ) -> str:
     sec_id = html.escape(str(sec.get("section_id") or "sec"))
@@ -245,167 +308,163 @@ def _render_section_div(
     sec_slug = html.escape(str(sec.get("slug") or sec_id))
     sec_title = html.escape(str(sec.get("title") or ""))
 
+    def _tin(txt: str) -> str:
+        return _resolve_tei_inline(
+            txt,
+            archive_id=archive_id,
+            global_seen_pages=global_seen_pages,
+            local_surfaces=local_surfaces,
+            emitted_ref_ids=emitted_ref_ids,
+        )
+
+    def _mnotes(m_list: list[dict[str, Any]]) -> str:
+        return _render_margin_notes_tei(
+            m_list,
+            archive_id=archive_id,
+            global_seen_pages=global_seen_pages,
+            local_surfaces=local_surfaces,
+            emitted_ref_ids=emitted_ref_ids,
+        )
+
     out: list[str] = [f'<div xml:id="{sec_id}" type="{sec_kind}" n="{sec_slug}">', f"  <head>{sec_title}</head>"]
+    open_subdiv_levels: list[int] = []
+    seen_body_in_cur_div = False
 
     nodes = list(sec.get("nodes") or [])
     idx = 0
     while idx < len(nodes):
         node = nodes[idx]
         kind = node.get("kind")
+        pad = "  " * (len(open_subdiv_levels) + 1)
 
-        # Group contiguous `list_item` nodes into `<list><item>...</item></list>`
         if kind == "list_item":
             items_xml: list[str] = []
             while idx < len(nodes) and nodes[idx].get("kind") == "list_item":
                 lnode = nodes[idx]
-                m_xml = _render_margin_notes_tei(
-                    lnode.get("margin_notes") or [],
-                    global_seen_pages=global_seen_pages,
-                    emitted_ref_ids=emitted_ref_ids,
-                )
-                inner = _resolve_tei_inline(
-                    str(lnode.get("tagged_text") or ""),
-                    global_seen_pages=global_seen_pages,
-                    emitted_ref_ids=emitted_ref_ids,
-                )
-                items_xml.append(f"    <item>{m_xml}{inner}</item>")
+                m_xml = _mnotes(lnode.get("margin_notes") or [])
+                inner = _tin(str(lnode.get("tagged_text") or ""))
+                items_xml.append(f"{pad}  <item>{m_xml}{inner}</item>")
                 idx += 1
-            out.append("  <list>\n" + "\n".join(items_xml) + "\n  </list>")
+            out.append(f"{pad}<list>\n" + "\n".join(items_xml) + f"\n{pad}</list>")
+            seen_body_in_cur_div = True
             continue
 
-        # Group contiguous `index_entry` nodes into `<list type="index"><item>...</item></list>`
         if kind == "index_entry":
             idx_items_xml: list[str] = []
             while idx < len(nodes) and nodes[idx].get("kind") == "index_entry":
                 inode = nodes[idx]
-                lines_tei = [
-                    _resolve_tei_inline(
-                        ln,
-                        global_seen_pages=global_seen_pages,
-                        emitted_ref_ids=emitted_ref_ids,
-                    )
-                    for ln in split_tagged_lines(str(inode.get("tagged_text") or ""))
-                    if ln.strip()
-                ]
-                idx_items_xml.append(f"    <item>{'<lb/>'.join(lines_tei)}</item>")
+                lines_tei = [_tin(ln) for ln in split_tagged_lines(str(inode.get("tagged_text") or "")) if ln.strip()]
+                idx_items_xml.append(f"{pad}  <item>{'<lb/>'.join(lines_tei)}</item>")
                 idx += 1
-            out.append('  <list type="index">\n' + "\n".join(idx_items_xml) + "\n  </list>")
+            out.append(f'{pad}<list type="index">\n' + "\n".join(idx_items_xml) + f"\n{pad}</list>")
+            seen_body_in_cur_div = True
             continue
 
         if kind == "page_anchor":
             pnum = int(node["page_number"])
             folio_esc = html.escape(str(node.get("printed_folio") or pnum))
-            id_attr = ""
-            if pnum not in global_seen_pages:
-                global_seen_pages.add(pnum)
-                id_attr = f' xml:id="page-{pnum}"'
-            out.append(f'  <pb{id_attr} n="{folio_esc}" edRef="#scan-leaf-{pnum}"/>')
+            out.append(
+                f"{pad}{_pb_tei(pnum, folio_esc, archive_id=archive_id, global_seen_pages=global_seen_pages, local_surfaces=local_surfaces)}"
+            )
         elif kind == "missing_page_banner":
             pnum = int(node["page_number"])
             folio_esc = html.escape(str(node.get("printed_folio") or pnum))
             if pnum not in global_seen_pages:
-                global_seen_pages.add(pnum)
-                out.append(f'  <pb xml:id="page-{pnum}" n="{folio_esc}" edRef="#scan-leaf-{pnum}"/>')
+                out.append(
+                    f"{pad}{_pb_tei(pnum, folio_esc, archive_id=archive_id, global_seen_pages=global_seen_pages, local_surfaces=local_surfaces)}"
+                )
             out.append(
-                f'  <gap reason="illegible" unit="page" quantity="1"><desc>{html.escape(str(node.get("message") or ""))}</desc></gap>'
+                f'{pad}<gap reason="illegible" unit="page" quantity="1"><desc>{html.escape(str(node.get("message") or ""))}</desc></gap>'
             )
+            seen_body_in_cur_div = True
         elif kind == "heading":
             lvl = max(1, min(3, int(node.get("level") or 2)))
-            inner = _resolve_tei_inline(
-                str(node.get("tagged_text") or ""),
-                global_seen_pages=global_seen_pages,
-                emitted_ref_ids=emitted_ref_ids,
-            )
-            out.append(f'  <head type="sub-h{lvl}">{inner}</head>')
+            while open_subdiv_levels and open_subdiv_levels[-1] >= lvl:
+                open_subdiv_levels.pop()
+                out.append("  " * (len(open_subdiv_levels) + 1) + "</div>")
+            sub_pad = "  " * (len(open_subdiv_levels) + 1)
+            inner = _tin(str(node.get("tagged_text") or ""))
+            out.append(f'{sub_pad}<div type="subsection" n="h{lvl}">')
+            out.append(f"{sub_pad}  <head>{inner}</head>")
+            open_subdiv_levels.append(lvl)
+            seen_body_in_cur_div = False
         elif kind in {"paragraph", "blockquote", "imprint"}:
-            m_xml = _render_margin_notes_tei(
-                node.get("margin_notes") or [],
-                global_seen_pages=global_seen_pages,
-                emitted_ref_ids=emitted_ref_ids,
-            )
-            inner = _resolve_tei_inline(
-                str(node.get("tagged_text") or ""),
-                global_seen_pages=global_seen_pages,
-                emitted_ref_ids=emitted_ref_ids,
-            )
+            m_xml = _mnotes(node.get("margin_notes") or [])
+            inner = _tin(str(node.get("tagged_text") or ""))
             if kind == "blockquote":
-                out.append(f"  <quote><p>{m_xml}{inner}</p></quote>")
+                out.append(f"{pad}<quote><p>{m_xml}{inner}</p></quote>")
             elif kind == "imprint":
-                out.append(f'  <p rend="imprint">{m_xml}{inner}</p>')
+                out.append(f'{pad}<p rend="imprint">{m_xml}{inner}</p>')
             else:
-                out.append(f"  <p>{m_xml}{inner}</p>")
+                out.append(f"{pad}<p>{m_xml}{inner}</p>")
+            seen_body_in_cur_div = True
         elif kind == "verse":
-            m_xml = _render_margin_notes_tei(
-                node.get("margin_notes") or [],
-                global_seen_pages=global_seen_pages,
-                emitted_ref_ids=emitted_ref_ids,
-            )
+            m_xml = _mnotes(node.get("margin_notes") or [])
             v_lines = [
-                f"    <l>{_resolve_tei_inline(ln, global_seen_pages=global_seen_pages, emitted_ref_ids=emitted_ref_ids)}</l>"
+                f"{pad}  <l>{_tin(ln)}</l>"
                 for ln in split_tagged_lines(str(node.get("tagged_text") or ""))
                 if ln.strip()
             ]
             if v_lines:
-                lead_note = f"    {m_xml.strip()}\n" if m_xml.strip() else ""
-                out.append("  <lg>\n" + lead_note + "\n".join(v_lines) + "\n  </lg>")
+                lead_note = f"{pad}  {m_xml.strip()}\n" if m_xml.strip() else ""
+                out.append(f"{pad}<lg>\n" + lead_note + "\n".join(v_lines) + f"\n{pad}</lg>")
+                seen_body_in_cur_div = True
         elif kind == "epigraph":
-            m_xml = _render_margin_notes_tei(
-                node.get("margin_notes") or [],
-                global_seen_pages=global_seen_pages,
-                emitted_ref_ids=emitted_ref_ids,
-            )
-            e_lines = [
-                _resolve_tei_inline(ln, global_seen_pages=global_seen_pages, emitted_ref_ids=emitted_ref_ids)
-                for ln in split_tagged_lines(str(node.get("tagged_text") or ""))
-                if ln.strip()
-            ]
+            m_xml = _mnotes(node.get("margin_notes") or [])
+            e_lines = [_tin(ln) for ln in split_tagged_lines(str(node.get("tagged_text") or "")) if ln.strip()]
             joined_e = "<lb/>".join(e_lines)
-            out.append(f"  <epigraph><p>{m_xml}{joined_e}</p></epigraph>")
+            if not seen_body_in_cur_div:
+                out.append(f"{pad}<epigraph><p>{m_xml}{joined_e}</p></epigraph>")
+            else:
+                out.append(f'{pad}<cit type="epigraph"><quote><p>{m_xml}{joined_e}</p></quote></cit>')
         elif kind == "toc_entry":
-            inner = _resolve_tei_inline(
-                str(node.get("tagged_text") or ""),
-                global_seen_pages=global_seen_pages,
-                emitted_ref_ids=emitted_ref_ids,
-            )
-            out.append(f'  <p rend="toc-entry">{inner}</p>')
+            inner = _tin(str(node.get("tagged_text") or ""))
+            out.append(f'{pad}<p rend="toc-entry">{inner}</p>')
+            seen_body_in_cur_div = True
         elif kind == "figure":
             fig_id = html.escape(str(node.get("figure_id") or "fig"))
             graphic_xml = f'<graphic url="../{html.escape(str(node["image_src"]))}"/>' if node.get("image_src") else ""
-            head_xml = (
-                f"<head>{_resolve_tei_inline(str(node['caption_tagged']), global_seen_pages=global_seen_pages, emitted_ref_ids=emitted_ref_ids)}</head>"
-                if node.get("caption_tagged")
-                else ""
-            )
+            head_xml = f"<head>{_tin(str(node['caption_tagged']))}</head>" if node.get("caption_tagged") else ""
             desc_txt = html.escape(str(node.get("alt_text") or node.get("placeholder_label") or ""))
             fig_desc = f"<figDesc>{desc_txt}</figDesc>" if desc_txt else ""
-            out.append(f'  <figure xml:id="{fig_id}">{graphic_xml}{head_xml}{fig_desc}</figure>')
+            out.append(f'{pad}<figure xml:id="{fig_id}">{graphic_xml}{head_xml}{fig_desc}</figure>')
+            seen_body_in_cur_div = True
         elif kind == "table":
             out.append(
                 _render_tei_table(
                     node,
+                    archive_id=archive_id,
                     global_seen_pages=global_seen_pages,
+                    local_surfaces=local_surfaces,
                     emitted_ref_ids=emitted_ref_ids,
+                    indent=pad,
                 )
             )
+            seen_body_in_cur_div = True
         idx += 1
+
+    while open_subdiv_levels:
+        open_subdiv_levels.pop()
+        out.append("  " * (len(open_subdiv_levels) + 1) + "</div>")
 
     if sec.get("footnotes"):
         fn_xml_rows: list[str] = []
         for fn in sec["footnotes"]:
             nid = html.escape(str(fn["note_id"]))
             lbl = html.escape(str(fn.get("label") or ""))
+            unlinked_attr = ' type="unlinked"' if fn.get("is_unlinked") else ""
             corresp = (
                 f' target="#{html.escape(emitted_ref_ids[str(fn["note_id"])])}"'
                 if str(fn["note_id"]) in emitted_ref_ids
                 else ""
             )
-            inner = _resolve_tei_inline(
-                str(fn.get("tagged_text") or ""),
-                global_seen_pages=global_seen_pages,
-                emitted_ref_ids=emitted_ref_ids,
+            inner = _tin(str(fn.get("tagged_text") or ""))
+            fn_xml_rows.append(
+                f'      <item><note xml:id="{nid}" place="foot" n="{lbl}"{unlinked_attr}{corresp}>{inner}</note></item>'
             )
-            fn_xml_rows.append(f'    <note xml:id="{nid}" place="foot" n="{lbl}"{corresp}>{inner}</note>')
-        out.append('  <div type="apparatus">\n' + "\n".join(fn_xml_rows) + "\n  </div>")
+        out.append(
+            '  <div type="notes">\n    <list type="footnotes">\n' + "\n".join(fn_xml_rows) + "\n    </list>\n  </div>"
+        )
 
     out.append("</div>")
     return "\n      ".join(out)
@@ -414,8 +473,11 @@ def _render_section_div(
 def _render_tei_table(
     table_node: dict[str, Any],
     *,
+    archive_id: str,
     global_seen_pages: set[int],
+    local_surfaces: dict[int, str],
     emitted_ref_ids: dict[str, str],
+    indent: str = "  ",
 ) -> str:
     tid = html.escape(str(table_node.get("table_id") or "tbl"))
     hrows = list(table_node.get("header_rows") or [])
@@ -423,44 +485,40 @@ def _render_tei_table(
     total_rows = len(hrows) + len(brows)
     cols = max(1, int(table_node.get("column_count") or 1))
 
-    parts: list[str] = [f'  <table xml:id="{tid}" rows="{total_rows}" cols="{cols}">']
-    if table_node.get("caption_tagged"):
-        cap_inner = _resolve_tei_inline(
-            str(table_node["caption_tagged"]),
+    def _tin(txt: str) -> str:
+        return _resolve_tei_inline(
+            txt,
+            archive_id=archive_id,
             global_seen_pages=global_seen_pages,
+            local_surfaces=local_surfaces,
             emitted_ref_ids=emitted_ref_ids,
         )
-        parts.append(f"    <head>{cap_inner}</head>")
+
+    parts: list[str] = [f'{indent}<table xml:id="{tid}" rows="{total_rows}" cols="{cols}">']
+    if table_node.get("caption_tagged"):
+        parts.append(f"{indent}  <head>{_tin(str(table_node['caption_tagged']))}</head>")
     elif table_node.get("caption"):
-        parts.append(f"    <head>{html.escape(str(table_node['caption']))}</head>")
+        parts.append(f"{indent}  <head>{html.escape(str(table_node['caption']))}</head>")
 
     for r in hrows:
         cells_xml: list[str] = []
         for c in r.get("cells") or []:
             cs = f' cols="{int(c["colspan"])}"' if int(c.get("colspan") or 1) > 1 else ""
             rs = f' rows="{int(c["rowspan"])}"' if int(c.get("rowspan") or 1) > 1 else ""
-            c_in = _resolve_tei_inline(
-                str(c.get("tagged_text") or ""),
-                global_seen_pages=global_seen_pages,
-                emitted_ref_ids=emitted_ref_ids,
-            )
-            cells_xml.append(f'<cell role="label"{cs}{rs}>{c_in}</cell>')
-        parts.append(f'    <row role="label">{"".join(cells_xml)}</row>')
+            cells_xml.append(f'<cell role="label"{cs}{rs}>{_tin(str(c.get("tagged_text") or ""))}</cell>')
+        parts.append(f'{indent}  <row role="label">{"".join(cells_xml)}</row>')
 
     for r in brows:
         role_raw = str(r.get("role") or "data")
+        tei_role = "label" if role_raw == "subheader" else "data"
+        row_rend = f' rend="{html.escape(role_raw)}"' if role_raw not in {"data", "label"} else ""
         cells_xml = []
         for c in r.get("cells") or []:
             cs = f' cols="{int(c["colspan"])}"' if int(c.get("colspan") or 1) > 1 else ""
             rs = f' rows="{int(c["rowspan"])}"' if int(c.get("rowspan") or 1) > 1 else ""
             rend = ' rend="num"' if c.get("align") == "right" else ""
-            c_in = _resolve_tei_inline(
-                str(c.get("tagged_text") or ""),
-                global_seen_pages=global_seen_pages,
-                emitted_ref_ids=emitted_ref_ids,
-            )
-            cells_xml.append(f"<cell{rend}{cs}{rs}>{c_in}</cell>")
-        parts.append(f'    <row role="{html.escape(role_raw)}">{"".join(cells_xml)}</row>')
+            cells_xml.append(f"<cell{rend}{cs}{rs}>{_tin(str(c.get('tagged_text') or ''))}</cell>")
+        parts.append(f'{indent}  <row role="{tei_role}"{row_rend}>{"".join(cells_xml)}</row>')
 
-    parts.append("  </table>")
+    parts.append(f"{indent}</table>")
     return "\n".join(parts)

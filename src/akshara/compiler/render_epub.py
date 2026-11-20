@@ -27,6 +27,7 @@ from akshara.core.paths import RepoPaths
 from akshara.core.tags import render_tagged_to_html, split_tagged_lines
 
 NOTE_PLACEHOLDER_EPUB_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
+BARE_NOTE_PLACEHOLDER_EPUB_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
 FOLIO_PLACEHOLDER_EPUB_RE = re.compile(r"\[\[FOLIO:(\d+):(.*?)\]\]")
 FNFOLIO_PLACEHOLDER_EPUB_RE = re.compile(r"\[\[FNFOLIO:(\d+):(.*?)\]\]")
 
@@ -46,8 +47,17 @@ def _rasterize_cover_svg_to_png(svg_path: Path, *, target_width: int = 1000) -> 
         return None
 
 
+_DETAIL_PLATE_LABEL_RE = re.compile(
+    r"\b(?:maps?|charts?|plans?|atlas|diagrams?|inscriptions?|colophons?|facsimiles?|genealog\w*|tables?)\b",
+    re.I,
+)
+_CORPORATE_AUTHOR_RE = re.compile(
+    r"\b(?:office|commission|committee|department|government|ministry|board|society|company|council|parliament|bureau|press|university)\b",
+    re.I,
+)
+
+
 def _transcode_plate_to_epub_jpeg(disk_file: Path, *, is_map_or_wide: bool = False) -> bytes:
-    max_dim = 1800 if is_map_or_wide else 1280
     with Image.open(disk_file) as raw:
         if raw.mode in {"RGBA", "LA"} or (raw.mode == "P" and "transparency" in raw.info):
             bg = Image.new("RGB", raw.size, (255, 255, 255))
@@ -64,14 +74,28 @@ def _transcode_plate_to_epub_jpeg(disk_file: Path, *, is_map_or_wide: bool = Fal
             if hsv_s < 12.0:
                 img = img.convert("L")
 
-        if max(img.size) > max_dim:
-            scale = max_dim / float(max(img.size))
+        long_side = max(img.size)
+        short_side = max(1, min(img.size))
+        aspect = long_side / float(short_side)
+        is_detail = is_map_or_wide or aspect >= 1.8
+        max_dim = 1600 if is_detail else 1000
+        if is_detail and long_side > max_dim:
+            projected_short = short_side * (max_dim / float(long_side))
+            min_short_floor = min(short_side, 320)
+            if projected_short < min_short_floor:
+                max_dim = min(
+                    long_side, max(max_dim, min(2200, int(round(long_side * (min_short_floor / float(short_side))))))
+                )
+        jpeg_quality = 74 if is_detail else 68
+
+        if long_side > max_dim:
+            scale = max_dim / float(long_side)
             img = img.resize(
                 (max(1, int(round(img.width * scale))), max(1, int(round(img.height * scale)))),
                 Image.Resampling.LANCZOS,
             )
         buf = io.BytesIO()
-        img.save(buf, format="JPEG", quality=75, optimize=True, progressive=True)
+        img.save(buf, format="JPEG", quality=jpeg_quality, optimize=True, progressive=True)
         return buf.getvalue()
 
 
@@ -128,15 +152,11 @@ def render_epub3(
             if not disk_file.is_file() or fname in seen_fig_files:
                 continue
             seen_fig_files.add(fname)
-            bbox = fig.get("bbox") or [0, 0, 1000, 1000]
             alt_or_cap = f"{fig.get('alt_text') or ''} {fig.get('caption_plain') or ''}"
-            is_wide = bool(
-                re.search(r"\bmap\b", alt_or_cap, re.I)
-                or (abs(int(bbox[2]) - int(bbox[0])) > abs(int(bbox[3]) - int(bbox[1])) * 1.25)
-            )
+            is_detail = bool(_DETAIL_PLATE_LABEL_RE.search(alt_or_cap))
             jpg_name = f"{Path(fname).stem}.jpg"
             rel_href = f"figures/{jpg_name}"
-            binary_payloads[rel_href] = _transcode_plate_to_epub_jpeg(disk_file, is_map_or_wide=is_wide)
+            binary_payloads[rel_href] = _transcode_plate_to_epub_jpeg(disk_file, is_map_or_wide=is_detail)
             manifest_items.append((f"fig-res-{idx:03d}", rel_href, "image/jpeg", ""))
             epub_fig_href_by_src[str(src)] = rel_href
 
@@ -160,7 +180,14 @@ def render_epub3(
         for pnum, folio in sec_pages:
             page_anchors_global.append((href, f"page-{pnum}", folio))
 
-    nav_xhtml = _build_nav_xhtml(meta["title"], ast_doc["sections"], page_anchors_global, meta.get("language") or "en")
+    has_cover = "cover-page" in spine_ids
+    nav_xhtml = _build_nav_xhtml(
+        meta["title"],
+        ast_doc["sections"],
+        page_anchors_global,
+        meta.get("language") or "en",
+        has_cover=has_cover,
+    )
     ET.fromstring(nav_xhtml.encode("utf-8"))
     xhtml_payloads["nav.xhtml"] = nav_xhtml
 
@@ -171,6 +198,9 @@ def render_epub3(
         modified_iso=modified_iso,
         manifest_items=manifest_items,
         spine_ids=spine_ids,
+        has_figures=bool(epub_fig_href_by_src),
+        has_cover=has_cover,
+        has_page_list=bool(page_anchors_global),
     )
     ET.fromstring(opf_xml.encode("utf-8"))
 
@@ -204,7 +234,7 @@ def _resolve_epub_notes(
 ) -> str:
     rendered = render_tagged_to_html(tagged_text, xhtml=True)
 
-    def _sub_note_ref(m: re.Match[str]) -> str:
+    def _sub_note_ref(m: re.Match[str], *, wrap_sup: bool = True) -> str:
         raw_nid = html.unescape(m.group(1))
         nid_esc = html.escape(raw_nid)
         occ = m.group(2) or "1"
@@ -222,9 +252,11 @@ def _resolve_epub_notes(
                 raw_ref = f"ref-{raw_nid}-{nxt}"
         ref_id = html.escape(raw_ref)
         marker_esc = html.escape(html.unescape(m.group(3)))
-        return f'<sup><a id="{ref_id}" epub:type="noteref" href="#{nid_esc}">{marker_esc}</a></sup>'
+        link = f'<a id="{ref_id}" epub:type="noteref" role="doc-noteref" href="#{nid_esc}">{marker_esc}</a>'
+        return f"<sup>{link}</sup>" if wrap_sup else link
 
-    rendered = NOTE_PLACEHOLDER_EPUB_RE.sub(_sub_note_ref, rendered)
+    rendered = NOTE_PLACEHOLDER_EPUB_RE.sub(lambda m: _sub_note_ref(m, wrap_sup=True), rendered)
+    rendered = BARE_NOTE_PLACEHOLDER_EPUB_RE.sub(lambda m: _sub_note_ref(m, wrap_sup=False), rendered)
 
     def _sub_folio(m: re.Match[str]) -> str:
         pnum = int(m.group(1))
@@ -384,18 +416,29 @@ def _build_section_xhtml(
             fol_esc = html.escape(str(fn.get("printed_folio") or fn.get("page_number") or ""))
             lbl_disp = lbl if str(fn["label"]).startswith("[") else f"{lbl}."
             if raw_nid in emitted_ref_ids:
-                lead = f'<a href="#{html.escape(emitted_ref_ids[raw_nid])}">{lbl_disp}</a>'
+                lead = f'<a role="doc-backlink" href="#{html.escape(emitted_ref_ids[raw_nid])}">{lbl_disp}</a>'
             elif fn.get("is_unlinked"):
                 lbl_prefix = f"{lbl} · " if fn["label"] not in {"Unmarked", "Note"} else ""
                 lead = f"<strong>{lbl_prefix}[Unlinked note, p. {fol_esc}]</strong>"
             else:
                 lead = f"<strong>{lbl_disp}</strong>"
             parts.append(
-                f'<aside id="{nid}" epub:type="footnote">'
+                f'<aside id="{nid}" epub:type="footnote" role="doc-footnote">'
                 f"<p>{lead} {_resolve_epub_notes(fn['tagged_text'], sec_pages, seen_pages, emitted_ref_ids)}</p>"
                 f"</aside>"
             )
         parts.append("</section>")
+
+    sec_kind = str(sec.get("kind") or "chapter")
+    epub_sec_map = {
+        "frontmatter": ("frontmatter", ""),
+        "preface": ("preface", ' role="doc-preface"'),
+        "introduction": ("introduction", ' role="doc-introduction"'),
+        "appendix": ("appendix", ' role="doc-appendix"'),
+        "index": ("index", ' role="doc-index"'),
+        "backmatter": ("backmatter", ""),
+    }
+    sec_epub_type, sec_role_attr = epub_sec_map.get(sec_kind, ("chapter", ' role="doc-chapter"'))
 
     xhtml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{html.escape(lang)}" lang="{html.escape(lang)}">
@@ -405,7 +448,7 @@ def _build_section_xhtml(
   <link rel="stylesheet" type="text/css" href="../styles/epub.css"/>
 </head>
 <body>
-  <section epub:type="chapter">
+  <section epub:type="{sec_epub_type}"{sec_role_attr}>
     <h1>{html.escape(sec["title"])}</h1>
     {"".join(parts)}
   </section>
@@ -457,9 +500,9 @@ def _build_xhtml_table(
 
 def _build_cover_xhtml(title: str, *, cover_img_rel: str = "../images/cover.png") -> str:
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en">
 <head><meta charset="utf-8"/><title>{html.escape(title)}</title><link rel="stylesheet" type="text/css" href="../styles/epub.css"/></head>
-<body class="cover-body"><div class="cover-wrap"><img src="{html.escape(cover_img_rel)}" alt="Book Cover"/></div></body>
+<body class="cover-body"><section epub:type="cover" class="cover-wrap"><img role="doc-cover" src="{html.escape(cover_img_rel)}" alt="Cover: {html.escape(title)}"/></section></body>
 </html>
 """
 
@@ -469,24 +512,82 @@ def _build_nav_xhtml(
     sections: list[dict[str, Any]],
     page_anchors: list[tuple[str, str, str]],
     lang: str,
+    *,
+    has_cover: bool = False,
 ) -> str:
     toc_lis = "".join(
         f'<li><a href="text/{html.escape(s["slug"])}.xhtml">{html.escape(s["title"])}</a></li>' for s in sections
     )
+    landmark_items: list[str] = []
+    if has_cover:
+        landmark_items.append('<li><a epub:type="cover" href="text/cover.xhtml">Cover</a></li>')
+    if sections:
+        toc_sec = next(
+            (
+                s
+                for s in sections
+                if re.match(r"^(?:table\s+of\s+)?contents\b", str(s.get("title") or "").strip(), re.I)
+            ),
+            None,
+        )
+        if toc_sec is not None:
+            landmark_items.append(
+                f'<li><a epub:type="toc" href="text/{html.escape(toc_sec["slug"])}.xhtml">{html.escape(toc_sec["title"])}</a></li>'
+            )
+        body_sec = next(
+            (s for s in sections if s.get("kind") not in {"frontmatter", "preface", "introduction"}),
+            sections[0],
+        )
+        landmark_items.append(
+            f'<li><a epub:type="bodymatter" href="text/{html.escape(body_sec["slug"])}.xhtml">{html.escape(body_sec["title"])}</a></li>'
+        )
+        seen_lm_kinds: set[str] = set()
+        for s in sections:
+            sk = str(s.get("kind") or "")
+            if sk in {"preface", "introduction", "appendix", "index"} and sk not in seen_lm_kinds and s is not body_sec:
+                seen_lm_kinds.add(sk)
+                landmark_items.append(
+                    f'<li><a epub:type="{sk}" href="text/{html.escape(s["slug"])}.xhtml">{html.escape(s["title"])}</a></li>'
+                )
+    landmarks_nav = (
+        f'<nav epub:type="landmarks" hidden="hidden"><h2>Landmarks</h2><ol>{"".join(landmark_items)}</ol></nav>'
+    )
+
     page_lis = "".join(
         f'<li><a href="{html.escape(href)}#{html.escape(pid)}">{html.escape(folio)}</a></li>'
         for href, pid, folio in page_anchors
     )
-    page_nav = f'<nav epub:type="page-list" hidden="hidden"><h2>Pages</h2><ol>{page_lis}</ol></nav>' if page_lis else ""
+    page_nav = (
+        f'<nav epub:type="page-list" role="doc-pagelist" hidden="hidden"><h2>Pages</h2><ol>{page_lis}</ol></nav>'
+        if page_lis
+        else ""
+    )
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{html.escape(lang)}">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{html.escape(lang)}" lang="{html.escape(lang)}">
 <head><meta charset="utf-8"/><title>Contents — {html.escape(title)}</title><link rel="stylesheet" type="text/css" href="styles/epub.css"/></head>
 <body>
-  <nav epub:type="toc" id="toc"><h1>Contents</h1><ol>{toc_lis}</ol></nav>
+  <nav epub:type="toc" role="doc-toc" id="toc"><h1>Contents</h1><ol>{toc_lis}</ol></nav>
+  {landmarks_nav}
   {page_nav}
 </body>
 </html>
 """
+
+
+def _invert_author_file_as(name: str) -> str:
+    clean = name.strip()
+    if (
+        not clean
+        or "," in clean
+        or clean.lower() == "public domain"
+        or _CORPORATE_AUTHOR_RE.search(clean)
+        or bool(re.search(r"[A-Za-z]{4,}\.\s+[A-Z]", clean))
+    ):
+        return clean
+    tokens = clean.split()
+    if len(tokens) >= 2:
+        return f"{tokens[-1]}, {' '.join(tokens[:-1])}"
+    return clean
 
 
 def _build_package_opf(
@@ -497,10 +598,68 @@ def _build_package_opf(
     modified_iso: str,
     manifest_items: list[tuple[str, str, str, str]],
     spine_ids: list[str],
+    has_figures: bool = False,
+    has_cover: bool = False,
+    has_page_list: bool = False,
 ) -> str:
-    creators_xml = "\n    ".join(
-        f"<dc:creator>{html.escape(a)}</dc:creator>" for a in (meta.get("authors") or ["Public Domain"])
+    authors = list(meta.get("authors") or ["Public Domain"])
+    creator_lines: list[str] = []
+    for idx, author in enumerate(authors, start=1):
+        cid = f"creator-{idx}"
+        a_str = str(author)
+        creator_lines.append(f'<dc:creator id="{cid}">{html.escape(a_str)}</dc:creator>')
+        creator_lines.append(
+            f'<meta refines="#{cid}" property="file-as">{html.escape(_invert_author_file_as(a_str))}</meta>'
+        )
+    creators_xml = "\n    ".join(creator_lines)
+
+    extra_dc: list[str] = []
+    pub_year = str(meta.get("publication_year") or "").strip()
+    if pub_year.isdigit() and len(pub_year) == 4:
+        extra_dc.append(f"<dc:date>{pub_year}</dc:date>")
+    archive_id = str(meta.get("archive_id") or "").strip()
+    imprint = str(meta.get("imprint") or "").strip()
+    if archive_id:
+        extra_dc.append(f'<dc:source id="src-id">https://archive.org/details/{html.escape(archive_id)}</dc:source>')
+    elif imprint:
+        extra_dc.append(f'<dc:source id="src-id">{html.escape(imprint)}</dc:source>')
+    elif has_page_list:
+        extra_dc.append('<dc:source id="src-id">Public Domain Archival Source</dc:source>')
+    extra_dc.append(
+        "<dc:rights>Public domain transcription dedicated under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).</dc:rights>"
     )
+    for subj in list(meta.get("subjects") or []) + list(meta.get("regions") or []):
+        s_clean = str(subj).strip()
+        if s_clean:
+            extra_dc.append(f"<dc:subject>{html.escape(s_clean)}</dc:subject>")
+
+    a11y_lines: list[str] = [
+        '<meta property="dcterms:conformsTo">EPUB Accessibility 1.1 - WCAG 2.0 Level AA</meta>',
+        *(['<meta refines="#src-id" property="source-of">pagination</meta>'] if has_page_list else []),
+        '<meta property="schema:accessMode">textual</meta>',
+        *(['<meta property="schema:accessMode">visual</meta>'] if (has_figures or has_cover) else []),
+        '<meta property="schema:accessModeSufficient">textual</meta>',
+        *(['<meta property="schema:accessModeSufficient">textual,visual</meta>'] if (has_figures or has_cover) else []),
+        '<meta property="schema:accessibilityFeature">structuralNavigation</meta>',
+        '<meta property="schema:accessibilityFeature">tableOfContents</meta>',
+        *(
+            [
+                '<meta property="schema:accessibilityFeature">pageNavigation</meta>',
+                '<meta property="schema:accessibilityFeature">pageBreakMarkers</meta>',
+            ]
+            if has_page_list
+            else []
+        ),
+        *(
+            ['<meta property="schema:accessibilityFeature">alternativeText</meta>']
+            if (has_figures or has_cover)
+            else []
+        ),
+        '<meta property="schema:accessibilityHazard">none</meta>',
+        '<meta property="schema:accessibilitySummary">Diplomatic historical edition with full structural navigation, semantic tables, print page-break markers, and descriptive text for archival illustrations.</meta>',
+    ]
+    extra_meta_xml = "\n    ".join(extra_dc + a11y_lines)
+
     manifest_xml = "\n    ".join(
         f'<item id="{html.escape(iid)}" href="{html.escape(href)}" media-type="{html.escape(mtype)}"'
         + (f' properties="{html.escape(props)}"' if props else "")
@@ -516,6 +675,7 @@ def _build_package_opf(
     <dc:language>{html.escape(str(meta.get("language") or "en"))}</dc:language>
     {creators_xml}
     <dc:publisher>Akshara Digital Library ({html.escape(edition_tier)})</dc:publisher>
+    {extra_meta_xml}
     <meta property="dcterms:modified">{modified_iso}</meta>
   </metadata>
   <manifest>
@@ -536,27 +696,31 @@ CONTAINER_XML = """<?xml version="1.0" encoding="UTF-8"?>
 </container>
 """
 
-EPUB_CSS = """body { font-family: "EB Garamond", Georgia, serif; line-height: 1.62; color: #181614; margin: 1.2em; }
-h1, h2, h3 { font-weight: 500; line-height: 1.22; margin-top: 1.6em; }
+EPUB_CSS = """body { font-family: "EB Garamond", Georgia, serif; line-height: 1.62; margin: 1.2em; }
+h1, h2, h3, h4 { font-weight: 500; line-height: 1.22; margin-top: 1.6em; }
 p { margin: 0 0 0.85em; text-align: justify; }
+p.imprint { font-size: 0.9em; text-align: center; margin: 0.85em 0; font-style: italic; opacity: 0.88; }
+p.toc-line { margin: 0 0 0.35em; text-align: left; }
 figure { margin: 1.5em 0; text-align: center; page-break-inside: avoid; }
 figure img, .cover-wrap img { max-width: 100%; max-height: 92vh; height: auto; }
-figcaption { font-size: 0.88em; color: #575049; margin-top: 0.45em; text-align: left; }
+figcaption { font-size: 0.88em; opacity: 0.85; margin-top: 0.45em; text-align: left; }
 .sc { font-variant: small-caps; }
-.unclear { border-bottom: 1px dashed #6E242B; }
-.folio-turn { font-size: 0.78em; color: #756C63; white-space: nowrap; }
-.margin-note { font-size: 0.86em; color: #575049; border-left: 2px solid #6E242B; padding-left: 0.7em; margin: 0.5em 0; }
+.unclear { border-bottom: 1px dashed #8B3A42; }
+.folio-turn { font-size: 0.78em; opacity: 0.72; white-space: nowrap; }
+.margin-note { font-size: 0.86em; opacity: 0.88; border-left: 2px solid #8B3A42; padding-left: 0.7em; margin: 0.5em 0; }
 .margin-locus { font-size: 0.8em; letter-spacing: 0.03em; }
-.margin-inline { font-size: 0.84em; color: #575049; font-style: italic; }
+.margin-inline { font-size: 0.84em; opacity: 0.85; font-style: italic; }
 .editorial-list { margin: 0.5em 0 0.9em 1.4em; padding: 0; }
 .editorial-list li { margin-bottom: 0.35em; text-align: justify; }
-.epigraph { margin: 0.9em 1.5em 1.2em; font-style: italic; color: #4A433D; }
+.verse { margin: 0.9em 0 1.15em 1.4em; }
+.verse p { margin: 0; text-align: left; line-height: 1.55; }
+.epigraph { margin: 0.9em 1.5em 1.2em; font-style: italic; opacity: 0.9; }
 .index-entry { margin: 0 0 0.25em; padding-left: 1.4em; text-indent: -1.4em; text-align: left; font-size: 0.92em; }
 table { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: 0.84em; }
-th { border-bottom: 1.5px solid #181614; padding: 0.35em 0.45em; text-align: left; }
-td { border-bottom: 0.5px solid #CCC4B8; padding: 0.3em 0.45em; }
+th { border-bottom: 1.5px solid currentColor; padding: 0.35em 0.45em; text-align: left; }
+td { border-bottom: 0.5px solid rgba(128, 120, 112, 0.45); padding: 0.3em 0.45em; }
 td.num { text-align: right; white-space: nowrap; }
-tr.row-total td, tr.row-subtotal td { font-weight: bold; border-top: 1px solid #181614; }
-.footnotes { margin-top: 2.2em; border-top: 1px solid #CCC4B8; padding-top: 1em; font-size: 0.9em; }
-.missing-page { border-left: 3px solid #6E242B; padding: 0.6em 0.9em; background: #F6EFEF; }
+tr.row-total td, tr.row-subtotal td { font-weight: bold; border-top: 1px solid currentColor; }
+.footnotes { margin-top: 2.2em; border-top: 1px solid rgba(128, 120, 112, 0.5); padding-top: 1em; font-size: 0.9em; }
+.missing-page { border-left: 3px solid #8B3A42; padding: 0.6em 0.9em; background: rgba(139, 58, 66, 0.09); }
 """

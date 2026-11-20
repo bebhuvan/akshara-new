@@ -60,7 +60,11 @@ from akshara.source.archive_originals import build_originals_pdf, fetch_archive_
 from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
 from akshara.validation.corpus_replay import diff_corpus_snapshots, evaluate_corpus_evidence
 from akshara.validation.exam_runner import import_exam_run, run_exam_command
-from akshara.validation.compiled_edition import validate_compiled_edition
+from akshara.validation.compiled_edition import (
+    validate_compiled_edition,
+    validate_epubcheck_batch,
+    validate_tei_relaxng,
+)
 
 
 def parse_pages_spec(spec: str | None) -> list[int] | None:
@@ -623,16 +627,69 @@ def main(argv: list[str] | None = None) -> int:
 
         reports: dict[str, Any] = {}
         all_ok = True
+        tei_by_path: dict[str, str] = {}
+        epub_by_path: dict[str, str] = {}
         for bid in target_ids:
             bcfg = BookConfig.load(bid, paths=repo)
+            ed_dir = repo.edition_dir(bcfg.collection, bcfg.book_id)
             rep = validate_compiled_edition(
-                repo.edition_dir(bcfg.collection, bcfg.book_id),
+                ed_dir,
                 require_shelf_and_proofing=args.strict_shelf,
             )
             reports[bid] = rep
             if not rep["valid"]:
                 all_ok = False
-        out = {"valid": all_ok, "checked_count": len(reports), "reports": reports}
+            for tp in sorted((ed_dir / "tei").glob("*.xml")) if (ed_dir / "tei").is_dir() else []:
+                tei_by_path[str(tp)] = bid
+            for ep in sorted((ed_dir / "epub").glob("*.epub")) if (ed_dir / "epub").is_dir() else []:
+                epub_by_path[str(ep)] = bid
+
+        rng_file = repo.schemas_dir / "tei_all.rng"
+        tei_relaxng: dict[str, Any] = {"ok": True, "checked": 0}
+        if tei_by_path and rng_file.is_file():
+            tei_relaxng = validate_tei_relaxng(list(tei_by_path.keys()), rng_file)
+            if not tei_relaxng["ok"]:
+                all_ok = False
+                for failed_p in tei_relaxng.get("failed_files") or []:
+                    b_owner = tei_by_path.get(failed_p)
+                    if b_owner and b_owner in reports:
+                        reports[b_owner]["ok"] = False
+                        reports[b_owner]["valid"] = False
+                        reports[b_owner]["errors"].append(
+                            {
+                                "surface": "tei",
+                                "code": "tei_relaxng_invalid",
+                                "file": failed_p,
+                                "message": "Failed TEI P5 RelaxNG validation",
+                            }
+                        )
+                        reports[b_owner]["error_count"] = len(reports[b_owner]["errors"])
+
+        epubcheck_res = validate_epubcheck_batch(list(epub_by_path.keys()), paths=repo)
+        if epubcheck_res.get("available") and not epubcheck_res.get("ok"):
+            all_ok = False
+            for failed_ep in epubcheck_res.get("failed_files") or []:
+                b_owner = epub_by_path.get(failed_ep)
+                if b_owner and b_owner in reports:
+                    reports[b_owner]["ok"] = False
+                    reports[b_owner]["valid"] = False
+                    reports[b_owner]["errors"].append(
+                        {
+                            "surface": "epub",
+                            "code": "epubcheck_invalid",
+                            "file": failed_ep,
+                            "message": "Failed W3C EPUBCheck",
+                        }
+                    )
+                    reports[b_owner]["error_count"] = len(reports[b_owner]["errors"])
+
+        out = {
+            "valid": all_ok,
+            "checked_count": len(reports),
+            "tei_relaxng": tei_relaxng,
+            "epubcheck": epubcheck_res,
+            "reports": reports,
+        }
         print(json.dumps(out, indent=2))
         return 0 if all_ok else 1
 
