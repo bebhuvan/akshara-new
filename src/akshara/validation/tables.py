@@ -582,6 +582,7 @@ def expand_table_grid_2d(
     target_width: int | None = None,
     repeat_colspan_text: bool = False,
     repeat_rowspan_text: bool = False,
+    preserve_tagged: bool = False,
 ) -> tuple[list[list[str]], list[int], int]:
     """Expand a sequence of table row dicts into a rectangular 2D string grid,
     honoring both `colspan` and `rowspan` reservations across rows.
@@ -611,18 +612,28 @@ def expand_table_grid_2d(
         if isinstance(cells, list) and cells:
             for c in cells:
                 col = _consume_active(row_out, col)
-                txt = _clean_cell_plain_text(c)
+                txt = (
+                    str(c.get("tagged_text") or c.get("text") or _clean_cell_plain_text(c))
+                    if preserve_tagged
+                    else _clean_cell_plain_text(c)
+                )
+                rep_txt = re.sub(r"(?:<sup>)?\[\[NOTE:[^\]]+\]\](?:</sup>)?", "", txt) if preserve_tagged else txt
                 cspan = max(1, int(c.get("colspan") or 1))
                 rspan = max(1, int(c.get("rowspan") or 1))
                 for offset in range(cspan):
                     col = _consume_active(row_out, col)
-                    cell_val = txt if (offset == 0 or repeat_colspan_text) else ""
+                    cell_val = txt if offset == 0 else (rep_txt if repeat_colspan_text else "")
                     row_out.append(cell_val)
                     if rspan > 1:
-                        active_spans[col] = (rspan - 1, txt if (offset == 0 or repeat_colspan_text) else "")
+                        active_spans[col] = (rspan - 1, cell_val)
                     col += 1
         else:
-            for seg in expand_row_cells(row):
+            segs = (
+                [s.strip() for s in str(row.get("tagged_text") or "").split("|")]
+                if (preserve_tagged and row.get("tagged_text"))
+                else expand_row_cells(row)
+            )
+            for seg in segs:
                 col = _consume_active(row_out, col)
                 row_out.append(seg)
                 col += 1

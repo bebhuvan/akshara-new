@@ -9,6 +9,7 @@ from __future__ import annotations
 import ast
 import json
 import re
+import xml.etree.ElementTree as ET
 from typing import Any
 
 from akshara.core.config import BookConfig
@@ -19,6 +20,9 @@ _ADJ_STYLE_TAG_RE = re.compile(r"</(i|b|sc)>\s*<\1>")
 _ADJ_SAME_LINE_TAG_RE = re.compile(r"</(i|b|sc)>[ \t]*<\1>")
 _INLINE_STYLE_TAG_RE = re.compile(r"<(/?)(i|b|sc)>")
 _LEAKED_PLACEHOLDER_RE = re.compile(r"\[\[(?:NOTE|FOLIO):[^\]]+\]\]")
+_AST_NOTE_ID_RE = re.compile(r"\[\[NOTE:([^:\]]+):")
+_TEI_NS = "{http://www.tei-c.org/ns/1.0}"
+_XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 _BOOK_SPECIFIC_COMPILER_RE = re.compile(
     r"asiatic society|peishwa|buchanan|naoroji|etheridge|banerji|foster|dutt|moreland|palas",
     re.IGNORECASE,
@@ -34,6 +38,10 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "unlinked_ast_footnotes",
     "multiline_style_spans_crossing_newline",
     "markdown_leaked_placeholder_tokens",
+    "markdown_dropped_ast_note_callouts",
+    "tei_divtop_or_schema_violations",
+    "tei_dangling_internal_refs",
+    "print_unlinked_endnotes",
     "manifests_leaking_local_home_path",
     "hardcoded_book_id_count",
     "zone_a_provider_import_count",
@@ -159,6 +167,10 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "unlinked_ast_footnotes": 0,
         "multiline_style_spans_crossing_newline": 0,
         "markdown_leaked_placeholder_tokens": 0,
+        "markdown_dropped_ast_note_callouts": 0,
+        "tei_divtop_or_schema_violations": 0,
+        "tei_dangling_internal_refs": 0,
+        "print_unlinked_endnotes": 0,
         "manifests_leaking_local_home_path": 0,
     }
     if not repo.books_dir.is_dir():
@@ -249,11 +261,60 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
             if '"tables:arithmetic"' in em_raw and tables_by_id and not any(tables_by_id.values()):
                 counts["books_with_zero_total_tables_badged_arithmetic"] += 1
 
+        ast_raw = ast_path.read_text(encoding="utf-8")
+        ast_note_ids = set(_AST_NOTE_ID_RE.findall(ast_raw))
         md_dir = ed_dir / "markdown"
         if md_dir.is_dir():
+            md_refs: set[str] = set()
             for md_file in md_dir.glob("*.md"):
-                counts["markdown_leaked_placeholder_tokens"] += len(
-                    _LEAKED_PLACEHOLDER_RE.findall(md_file.read_text(encoding="utf-8"))
+                md_txt = md_file.read_text(encoding="utf-8")
+                counts["markdown_leaked_placeholder_tokens"] += len(_LEAKED_PLACEHOLDER_RE.findall(md_txt))
+                body_lines = [ln for ln in md_txt.splitlines() if not re.match(r"^\[\^[^\]]+\]:", ln)]
+                md_refs.update(re.findall(r"\[\^([^\]]+)\]", "\n".join(body_lines)))
+            if md_refs or list(md_dir.glob("*.md")):
+                counts["markdown_dropped_ast_note_callouts"] += len(ast_note_ids - md_refs)
+
+        tei_dir = ed_dir / "tei"
+        if tei_dir.is_dir():
+            for tei_file in tei_dir.glob("*.xml"):
+                try:
+                    t_root = ET.parse(tei_file).getroot()
+                except ET.ParseError:
+                    counts["tei_divtop_or_schema_violations"] += 1
+                    continue
+                t_ids = {el.attrib[_XML_ID] for el in t_root.iter() if _XML_ID in el.attrib}
+                for el in t_root.iter():
+                    for p_attr in ("target", "facs", "edRef"):
+                        for tok in el.attrib.get(p_attr, "").split():
+                            if tok.startswith("#") and tok[1:] not in t_ids:
+                                counts["tei_dangling_internal_refs"] += 1
+                    if el.tag == f"{_TEI_NS}div":
+                        if el.attrib.get("type") == "apparatus":
+                            counts["tei_divtop_or_schema_violations"] += 1
+                        seen_b = False
+                        seen_sd = False
+                        for ch in el:
+                            ct = ch.tag.replace(_TEI_NS, "")
+                            if ct == "pb":
+                                continue
+                            if ct in {"head", "epigraph"}:
+                                if seen_b or seen_sd:
+                                    counts["tei_divtop_or_schema_violations"] += 1
+                            elif ct == "div":
+                                seen_sd = True
+                            else:
+                                if seen_sd:
+                                    counts["tei_divtop_or_schema_violations"] += 1
+                                seen_b = True
+                    elif el.tag == f"{_TEI_NS}row" and el.attrib.get("role", "data") not in {"data", "label"}:
+                        counts["tei_divtop_or_schema_violations"] += 1
+
+        pr_dir = ed_dir / "print"
+        if pr_dir.is_dir():
+            for pr_file in pr_dir.glob("*.print.html"):
+                pr_txt = pr_file.read_text(encoding="utf-8")
+                counts["print_unlinked_endnotes"] += pr_txt.count("<p class='fn-item'>") + pr_txt.count(
+                    '<p class="fn-item">'
                 )
 
     return counts

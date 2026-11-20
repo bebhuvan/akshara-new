@@ -359,9 +359,17 @@ def render_tagged_to_markdown(tagged_text: str) -> str:
     opens: dict[int, list[tuple[int, int, str]]] = {}
     closes: dict[int, list[tuple[int, int, str]]] = {}
     for span in spans:
+        s_start, s_end = span.start, span.end
+        if span.style in {"italic", "bold"}:
+            while s_start < s_end and plain[s_start] in " \t\r\n":
+                s_start += 1
+            while s_end > s_start and plain[s_end - 1] in " \t\r\n":
+                s_end -= 1
+            if s_end <= s_start:
+                continue
         rank = _STYLE_RANK.get(span.style, 99)
-        opens.setdefault(span.start, []).append((-(span.end - span.start), rank, span.style))
-        closes.setdefault(span.end, []).append(((span.end - span.start), -rank, span.style))
+        opens.setdefault(s_start, []).append((-(s_end - s_start), rank, span.style))
+        closes.setdefault(s_end, []).append(((s_end - s_start), -rank, span.style))
 
     out: list[str] = []
     for pos in range(len(plain) + 1):

@@ -1,0 +1,475 @@
+"""Tests for External Output Standards (D41):
+- TEI P5 RelaxNG schema compliance (`/usr/bin/xmllint`), `<front>`/`<body>`/`<back>` reading-order conservation,
+  nested `<div type="subsection">` stack, mid-div `<cit type="epigraph">`, `<div type="notes"><list type="footnotes">`,
+  `<row role="data|label" rend="...">`, IA `facs` URIs vs `<facsimile><surface>`, and `<encodingDesc><editorialDecl>`
+- EPUB 3 W3C Accessibility 1.1 metadata, `<nav epub:type="landmarks">`, DPUB-ARIA roles, rich Dublin Core,
+  dark-mode-safe CSS (`0` hardcoded body hex colors, `.verse`/`.toc-line`/`.imprint`), and `1000 px / q68` vs `1600 px / q72` plates
+- Scholarly Markdown table cell/header/caption footnote preservation (`0` dropped AST note callouts) & CommonMark edge-space trimming
+- Print HTML bidirectional `#ref-...` <-> `#fn-...` + `[p. folio]` endnote links
+- Web Reader `data-fallback-scan` emitted strictly when local bundled scans exist on disk
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+
+from PIL import Image
+
+from akshara.compiler.render_epub import render_epub3
+from akshara.compiler.render_print_and_data import (
+    render_print_html_and_optional_pdf,
+    render_scholarly_markdown,
+)
+from akshara.compiler.render_tei import render_tei_xml
+from akshara.compiler.render_web import render_web_edition
+from akshara.core.paths import RepoPaths
+from akshara.core.tags import render_tagged_to_markdown
+from akshara.validation.compiled_edition import validate_compiled_edition, validate_tei_relaxng
+from akshara.validation.corpus_replay import evaluate_corpus_evidence
+
+
+def _build_standards_fixture_ast(*, archive_id: str = "sample_ia_1900") -> dict:
+    return {
+        "version": "book-ast-v2",
+        "book_id": "standards-fixture",
+        "collection": "indian-economic-history",
+        "edition_tier": "machine_checked",
+        "metadata": {
+            "title": "Famines and Revenue Ledgers",
+            "subtitle": "A Diplomatic Record",
+            "authors": ["Romesh Chunder Dutt"],
+            "publication_year": 1900,
+            "language": "en",
+            "imprint": "London: Kegan Paul, 1900",
+            "archive_id": archive_id,
+            "regions": ["Bengal", "Madras"],
+            "subjects": ["Land Revenue", "Famines"],
+        },
+        "quality_summary": {
+            "readiness": {
+                "extracted_page_count": 4,
+                "reread_page_count": 4,
+                "human_verified_page_count": 0,
+            },
+            "review_items": [],
+        },
+        "figures_index": [
+            {
+                "figure_id": "fig-001",
+                "page_number": 2,
+                "printed_folio": "2",
+                "image_src": "figures/plate_woodcut.png",
+                "alt_text": "Engraved vignette of plough",
+                "caption_plain": "Fig. 1. Village Plough.",
+                "bbox": [100, 200, 900, 500],
+            },
+            {
+                "figure_id": "fig-002",
+                "page_number": 3,
+                "printed_folio": "3",
+                "image_src": "figures/map_bengal.png",
+                "alt_text": "Folding Map of Bengal Presidency",
+                "caption_plain": "Map I. Bengal Presidency.",
+                "bbox": [80, 100, 920, 880],
+            },
+        ],
+        "tables_index": [],
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "slug": "01-preface",
+                "kind": "frontmatter",
+                "title": "PREFACE",
+                "start_page": 1,
+                "end_page": 1,
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 1, "printed_folio": "i"},
+                    {"kind": "imprint", "tagged_text": "Printed at the Oriental Press."},
+                    {"kind": "paragraph", "tagged_text": "Preliminary remarks on the settlement."},
+                ],
+                "footnotes": [],
+            },
+            {
+                "section_id": "sec-02",
+                "slug": "02-chapter-i",
+                "kind": "chapter",
+                "title": "CHAPTER I. BENGAL",
+                "start_page": 2,
+                "end_page": 2,
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 2, "printed_folio": "2"},
+                    {"kind": "epigraph", "tagged_text": "<i>Salus populi suprema lex.</i>"},
+                    {
+                        "kind": "paragraph",
+                        "tagged_text": "Opening prose with <i> padded italic </i> and <b> bold </b> text<sup>[[NOTE:sec-02-fn-001:1:1]]</sup>.",
+                    },
+                    {"kind": "epigraph", "tagged_text": "Mid-chapter epigraph quotation."},
+                    {"kind": "heading", "level": 2, "tagged_text": "Section A. Assessment"},
+                    {"kind": "heading", "level": 3, "tagged_text": "1. Permanent Settlement"},
+                    {"kind": "verse", "tagged_text": "<i>First verse line\nSecond verse line</i>"},
+                    {
+                        "kind": "figure",
+                        "figure_id": "fig-001",
+                        "page_number": 2,
+                        "printed_folio": "2",
+                        "image_src": "figures/plate_woodcut.png",
+                        "alt_text": "Engraved vignette of plough",
+                        "caption_plain": "Fig. 1. Village Plough.",
+                        "caption_tagged": "Fig. 1. Village Plough<sup>[[NOTE:sec-02-fn-004:1:‡]]</sup>.",
+                        "bbox": [100, 200, 900, 500],
+                    },
+                    {"kind": "heading", "level": 2, "tagged_text": "Section B. Statistical Returns"},
+                    {
+                        "kind": "table",
+                        "table_id": "tbl-001",
+                        "column_count": 3,
+                        "caption": "Table I. Revenue Abstract*",
+                        "caption_tagged": "Table I. Revenue Abstract<sup>[[NOTE:sec-02-fn-002:1:*]]</sup>",
+                        "header_rows": [
+                            {
+                                "role": "header",
+                                "cells": [
+                                    {"tagged_text": "District", "plain_text": "District", "colspan": 1, "rowspan": 1},
+                                    {
+                                        "tagged_text": "Collections (Rs.)<sup>[[NOTE:sec-02-fn-003:1:†]]</sup>",
+                                        "plain_text": "Collections (Rs.)",
+                                        "colspan": 2,
+                                        "rowspan": 1,
+                                    },
+                                ],
+                            }
+                        ],
+                        "body_rows": [
+                            {
+                                "role": "subheader",
+                                "cells": [
+                                    {
+                                        "tagged_text": "<i>Lower Bengal</i>",
+                                        "plain_text": "Lower Bengal",
+                                        "colspan": 3,
+                                        "rowspan": 1,
+                                    }
+                                ],
+                            },
+                            {
+                                "role": "data",
+                                "cells": [
+                                    {"tagged_text": "Burdwan", "plain_text": "Burdwan", "colspan": 1, "rowspan": 1},
+                                    {
+                                        "tagged_text": "1,20,000[[NOTE:sec-02-fn-005:1:(a)]]",
+                                        "plain_text": "1,20,000(a)",
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "align": "right",
+                                    },
+                                    {
+                                        "tagged_text": "1,25,000",
+                                        "plain_text": "1,25,000",
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "align": "right",
+                                    },
+                                ],
+                            },
+                            {
+                                "role": "total",
+                                "cells": [
+                                    {"tagged_text": "Total", "plain_text": "Total", "colspan": 1, "rowspan": 1},
+                                    {
+                                        "tagged_text": "1,20,000",
+                                        "plain_text": "1,20,000",
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "align": "right",
+                                    },
+                                    {
+                                        "tagged_text": "1,25,000",
+                                        "plain_text": "1,25,000",
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "align": "right",
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                ],
+                "footnotes": [
+                    {
+                        "note_id": "sec-02-fn-001",
+                        "label": "1",
+                        "page_number": 2,
+                        "printed_folio": "2",
+                        "tagged_text": "Fifth Report, 1812.",
+                    },
+                    {
+                        "note_id": "sec-02-fn-002",
+                        "label": "*",
+                        "page_number": 2,
+                        "printed_folio": "2",
+                        "tagged_text": "Compiled from Board of Revenue Proceedings.",
+                    },
+                    {
+                        "note_id": "sec-02-fn-003",
+                        "label": "†",
+                        "page_number": 2,
+                        "printed_folio": "2",
+                        "tagged_text": "Sicca Rupees.",
+                    },
+                    {
+                        "note_id": "sec-02-fn-004",
+                        "label": "‡",
+                        "page_number": 2,
+                        "printed_folio": "2",
+                        "tagged_text": "Drawn from Buchanan's plates.",
+                    },
+                    {
+                        "note_id": "sec-02-fn-005",
+                        "label": "(a)",
+                        "page_number": 2,
+                        "printed_folio": "2",
+                        "tagged_text": "Includes resumed lakheraj lands.",
+                    },
+                    {
+                        "note_id": "sec-02-fn-006",
+                        "label": "§",
+                        "page_number": 2,
+                        "printed_folio": "2",
+                        "is_unlinked": True,
+                        "tagged_text": "Torn margin note.",
+                    },
+                ],
+            },
+            # Mid-book chapter appendix followed by another chapter, then trailing backmatter
+            {
+                "section_id": "sec-03",
+                "slug": "03-chapter-i-appendix",
+                "kind": "appendix",
+                "title": "APPENDIX TO CHAPTER I",
+                "start_page": 3,
+                "end_page": 3,
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 3, "printed_folio": "3"},
+                    {
+                        "kind": "figure",
+                        "figure_id": "fig-002",
+                        "page_number": 3,
+                        "printed_folio": "3",
+                        "image_src": "figures/map_bengal.png",
+                        "alt_text": "Folding Map of Bengal Presidency",
+                        "caption_plain": "Map I. Bengal Presidency.",
+                        "caption_tagged": "Map I. Bengal Presidency.",
+                        "bbox": [80, 100, 920, 880],
+                    },
+                ],
+                "footnotes": [],
+            },
+            {
+                "section_id": "sec-04",
+                "slug": "04-chapter-ii",
+                "kind": "chapter",
+                "title": "CHAPTER II. MADRAS",
+                "start_page": 4,
+                "end_page": 4,
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 4, "printed_folio": "4"},
+                    {"kind": "paragraph", "tagged_text": "Ryotwari settlement under Munro."},
+                ],
+                "footnotes": [],
+            },
+            {
+                "section_id": "sec-05",
+                "slug": "05-index",
+                "kind": "index",
+                "title": "INDEX",
+                "start_page": 4,
+                "end_page": 4,
+                "nodes": [{"kind": "index_entry", "tagged_text": "Burdwan, 2\nMunro, Sir Thomas, 4"}],
+                "footnotes": [],
+            },
+        ],
+    }
+
+
+def test_markdown_flanking_spaces_and_table_caption_cell_footnotes(tmp_path: Path) -> None:
+    assert render_tagged_to_markdown("a <i> padded italic </i> and <b> bold </b> end") == (
+        "a  *padded italic*  and  **bold**  end"
+    )
+    assert render_tagged_to_markdown("<i>foo</i> and <i>bar</i>") == "*foo* and *bar*"
+
+    ast_doc = _build_standards_fixture_ast()
+    md_path = render_scholarly_markdown(ast_doc, tmp_path / "markdown" / "standards-fixture.md")
+    md_txt = md_path.read_text(encoding="utf-8")
+
+    # Every single footnote callout (prose, table caption, spanned table header, bare cell note, figure caption) survives!
+    for idx in range(1, 6):
+        assert f"[^sec-02-fn-00{idx}]" in md_txt
+    # Colspan=2 header note emitted ONCE on col 2 (plus 1 definition in ### Notes), not duplicated on col 3!
+    assert md_txt.split("### Notes")[0].count("[^sec-02-fn-003]") == 1
+    assert "**Table I. Revenue Abstract[^sec-02-fn-002]**" in md_txt
+    assert "1,20,000[^sec-02-fn-005]" in md_txt
+    assert "*padded italic*" in md_txt and "* padded italic *" not in md_txt
+
+
+def test_tei_p5_structure_reading_order_facsimile_and_xmllint_relaxng(tmp_path: Path) -> None:
+    repo = RepoPaths.from_root()
+    ast_ia = _build_standards_fixture_ast(archive_id="sample_ia_1900")
+    tei_ia = render_tei_xml(ast_ia, tmp_path / "ia.tei.xml")
+
+    ast_local = _build_standards_fixture_ast(archive_id="")
+    tei_local = render_tei_xml(ast_local, tmp_path / "local.tei.xml")
+
+    ns = {"tei": "http://www.tei-c.org/ns/1.0", "xml": "http://www.w3.org/XML/1998/namespace"}
+    tree_ia = ET.parse(tei_ia).getroot()
+    assert tree_ia.find(".//tei:encodingDesc/tei:editorialDecl", ns) is not None
+    # Reading order preserved: sec-01 in <front>, sec-02..sec-04 (including mid-book appendix!) in <body>, sec-05 in <back>
+    front_ids = [
+        d.attrib["{http://www.w3.org/XML/1998/namespace}id"] for d in tree_ia.findall("tei:text/tei:front/tei:div", ns)
+    ]
+    body_ids = [
+        d.attrib["{http://www.w3.org/XML/1998/namespace}id"] for d in tree_ia.findall("tei:text/tei:body/tei:div", ns)
+    ]
+    back_ids = [
+        d.attrib["{http://www.w3.org/XML/1998/namespace}id"] for d in tree_ia.findall("tei:text/tei:back/tei:div", ns)
+    ]
+    assert front_ids == ["sec-01"]
+    assert body_ids == ["sec-02", "sec-03", "sec-04"]
+    assert back_ids == ["sec-05"]
+
+    # Top epigraph uses <epigraph>, mid-div epigraph uses <cit type="epigraph"><quote>
+    assert tree_ia.find(".//tei:div[@xml:id='sec-02']/tei:epigraph", ns) is not None
+    assert tree_ia.find(".//tei:div[@xml:id='sec-02']/tei:cit[@type='epigraph']/tei:quote", ns) is not None
+    # Nested subsection stack & valid notes list (zero <div type="apparatus">)
+    assert tree_ia.find(".//tei:div[@type='apparatus']", ns) is None
+    assert tree_ia.find(".//tei:div[@type='subsection'][@n='h2']/tei:div[@type='subsection'][@n='h3']", ns) is not None
+    assert (
+        tree_ia.find(".//tei:div[@type='notes']/tei:list[@type='footnotes']/tei:item/tei:note[@type='unlinked']", ns)
+        is not None
+    )
+    # IA facs URL vs local <facsimile><surface>
+    pbs_ia = tree_ia.findall(".//tei:pb", ns)
+    assert all(pb.attrib.get("facs", "").startswith("https://archive.org/download/sample_ia_1900/") for pb in pbs_ia)
+    tree_local = ET.parse(tei_local).getroot()
+    assert len(tree_local.findall("tei:facsimile/tei:surface", ns)) == 4
+
+    # Validate with `/usr/bin/xmllint --relaxng` against `tei_all.rng` if cached, PLUS a self-contained minimal RNG so CI always exercises xmllint!
+    minimal_rng = tmp_path / "minimal_tei_check.rng"
+    minimal_rng.write_text(
+        """<?xml version="1.0" encoding="UTF-8"?>
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" ns="http://www.tei-c.org/ns/1.0">
+  <start><ref name="anyTei"/></start>
+  <define name="anyTei">
+    <element>
+      <anyName/>
+      <zeroOrMore><attribute><anyName/></attribute></zeroOrMore>
+      <zeroOrMore><choice><text/><ref name="anyTei"/></choice></zeroOrMore>
+    </element>
+  </define>
+</grammar>
+""",
+        encoding="utf-8",
+    )
+    res_min = validate_tei_relaxng([tei_ia, tei_local], minimal_rng)
+    assert res_min["ok"] is True, res_min
+
+    full_rng = repo.root / "workspace" / "tools" / "tei_all.rng"
+    if full_rng.is_file():
+        res_full = validate_tei_relaxng([tei_ia, tei_local], full_rng)
+        assert res_full["ok"] is True, res_full["error_lines"]
+
+
+def test_epub3_a11y_landmarks_darkmode_plate_sizing_print_links_and_web_fallback(tmp_path: Path) -> None:
+    repo = RepoPaths.from_root()
+    ed_root = tmp_path / "edition"
+    figs_dir = ed_root / "figures"
+    figs_dir.mkdir(parents=True)
+
+    # Create oversized 2000x1500 non-map woodcut & 2200x1800 map to verify transcode downscaling (1000 px vs 1600 px)
+    Image.new("RGB", (2000, 1500), (210, 208, 205)).save(figs_dir / "plate_woodcut.png")
+    Image.new("RGB", (2200, 1800), (220, 200, 160)).save(figs_dir / "map_bengal.png")
+    (ed_root / "EDITORIAL_NOTE.md").write_text("# Note\n", encoding="utf-8")
+    (ed_root / "EDITION_REPORT.md").write_text("# Report\n", encoding="utf-8")
+    (ed_root / "PROOFING_BRIEFING.md").write_text("# Briefing\n", encoding="utf-8")
+    (ed_root / "cover.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 150"/>', encoding="utf-8"
+    )
+
+    ast_doc = _build_standards_fixture_ast()
+    (ed_root / "book_ast.json").write_text(json.dumps(ast_doc), encoding="utf-8")
+    render_scholarly_markdown(ast_doc, ed_root / "markdown" / "standards-fixture.md")
+    render_tei_xml(ast_doc, ed_root / "tei" / "standards-fixture.tei.xml")
+    pr_info = render_print_html_and_optional_pdf(ast_doc, ed_root / "print")
+    ep_info = render_epub3(ast_doc, ed_root / "epub" / "standards-fixture.epub", figures_dir=figs_dir, paths=repo)
+    render_web_edition(ast_doc, ed_root / "web", has_pdf=bool(pr_info["pdf_path"]), has_datasets=False, has_tei=True)
+
+    # 1. EPUB 3 checks
+    with zipfile.ZipFile(ep_info["epub_path"]) as zf:
+        opf = zf.read("EPUB/package.opf").decode("utf-8")
+        nav = zf.read("EPUB/nav.xhtml").decode("utf-8")
+        css = zf.read("EPUB/styles/epub.css").decode("utf-8")
+        ch2 = zf.read("EPUB/text/02-chapter-i.xhtml").decode("utf-8")
+        with Image.open(io.BytesIO(zf.read("EPUB/figures/plate_woodcut.jpg"))) as im_plate:
+            assert max(im_plate.size) == 1000
+        with Image.open(io.BytesIO(zf.read("EPUB/figures/map_bengal.jpg"))) as im_map:
+            assert max(im_map.size) == 1600
+
+    assert 'property="schema:accessMode"' in opf
+    assert 'property="schema:accessibilitySummary"' in opf
+    assert "Dutt, Romesh Chunder" in opf
+    assert "<dc:source" in opf and "<dc:rights>" in opf and "<dc:subject>Famines</dc:subject>" in opf
+    assert 'epub:type="landmarks"' in nav and 'href="#toc"' not in nav.split('epub:type="landmarks"')[1]
+    assert "color: #181614" not in css and "#F6EFEF" not in css
+    assert ".verse" in css and "p.toc-line" in css and "p.imprint" in css
+    assert 'role="doc-noteref"' in ch2 and 'role="doc-footnote"' in ch2 and 'role="doc-backlink"' in ch2
+
+    # 2. Print HTML bidirectional endnote + [p. folio] links
+    pr_html = Path(pr_info["print_html"]).read_text(encoding="utf-8")
+    assert "href='#sec-02-fn-001'" in pr_html and "id='ref-sec-02-fn-001'" in pr_html
+    assert "id='sec-02-fn-001'" in pr_html and "href='#ref-sec-02-fn-001'" in pr_html
+    assert "href='#page-2'>[p. 2]</a>" in pr_html
+    assert "[Unlinked note, p. 2]" in pr_html
+
+    # 3. Web Reader omits dead data-fallback-scan when scans_bundled == 0, emits it when local scans exist
+    web_ch = (ed_root / "web" / "chapters" / "02-chapter-i.html").read_text(encoding="utf-8")
+    assert "data-fallback-scan=" not in web_ch
+
+    val = validate_compiled_edition(ed_root, require_shelf_and_proofing=False)
+    assert val["ok"] is True, val["errors"]
+
+    scans_dir = ed_root / "proofing" / "scans"
+    scans_dir.mkdir(parents=True)
+    (scans_dir / "page_0002.webp").write_bytes(b"RIFF")
+    render_web_edition(ast_doc, ed_root / "web", has_pdf=False, has_datasets=False, has_tei=True)
+    web_ch_bundled = (ed_root / "web" / "chapters" / "02-chapter-i.html").read_text(encoding="utf-8")
+    assert 'data-fallback-scan="../../proofing/scans/page_0002.webp"' in web_ch_bundled
+
+
+def test_corpus_evidence_has_zero_external_standards_defects_on_synthetic_edition(tmp_path: Path) -> None:
+    (tmp_path / "collections").mkdir()
+    (tmp_path / "collections" / "indian-economic-history.toml").write_text(
+        'slug = "indian-economic-history"\ntitle = "IEH"\n', encoding="utf-8"
+    )
+    bdir = tmp_path / "books" / "standards-fixture"
+    bdir.mkdir(parents=True)
+    (bdir / "book.toml").write_text(
+        '[book]\nbook_id = "standards-fixture"\ntitle = "Demo"\nauthors = ["Author"]\ncollection = "indian-economic-history"\n',
+        encoding="utf-8",
+    )
+    ed = tmp_path / "library" / "indian-economic-history" / "standards-fixture"
+    ed.mkdir(parents=True)
+    ast_doc = _build_standards_fixture_ast()
+    (ed / "book_ast.json").write_text(json.dumps(ast_doc), encoding="utf-8")
+    render_scholarly_markdown(ast_doc, ed / "markdown" / "standards-fixture.md")
+    render_tei_xml(ast_doc, ed / "tei" / "standards-fixture.tei.xml")
+    render_print_html_and_optional_pdf(ast_doc, ed / "print")
+
+    ev = evaluate_corpus_evidence(RepoPaths.from_root(tmp_path))
+    m = ev["metrics"]
+    assert m["markdown_dropped_ast_note_callouts"] == 0
+    assert m["tei_divtop_or_schema_violations"] == 0
+    assert m["tei_dangling_internal_refs"] == 0
+    assert m["print_unlinked_endnotes"] == 0

@@ -25,6 +25,8 @@ import csv
 import json
 import posixpath
 import re
+import shutil
+import subprocess
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter
@@ -34,8 +36,39 @@ from typing import Any
 from urllib.parse import unquote
 
 _RAW_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):")
+_AST_NOTE_ID_RE = re.compile(r"\[\[NOTE:([^:\]]+):")
 _SELF_CLOSING_SPAN_RE = re.compile(r"<span\b[^>]*/>")
+_EPUB_BODY_HEX_COLOR_RE = re.compile(r"body\s*\{[^}]*\bcolor\s*:\s*#[0-9a-fA-F]{3,8}", re.I)
 _EXTERNAL_SCHEMES = ("http://", "https://", "mailto:", "tel:", "data:", "javascript:")
+_TEI_NS = "{http://www.tei-c.org/ns/1.0}"
+_XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+
+
+def validate_tei_relaxng(tei_files: list[str | Path], rng_path: str | Path) -> dict[str, Any]:
+    """Validate one or more TEI P5 XML files in a single `/usr/bin/xmllint --relaxng` pass."""
+    xmllint_bin = shutil.which("xmllint") or "/usr/bin/xmllint"
+    rng = Path(rng_path)
+    targets = [str(Path(p)) for p in tei_files]
+    if not targets:
+        return {"ok": True, "checked": 0, "failed_files": [], "error_lines": []}
+    if not Path(xmllint_bin).is_file() or not rng.is_file():
+        return {"ok": False, "checked": 0, "failed_files": [], "error_lines": ["xmllint or tei_all.rng missing"]}
+    proc = subprocess.run(
+        [xmllint_bin, "--noout", "--relaxng", str(rng), *targets],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    failed = sorted(
+        {ln.split(" fails to validate")[0].strip() for ln in proc.stderr.splitlines() if " fails to validate" in ln}
+    )
+    err_lines = [ln.strip() for ln in proc.stderr.splitlines() if "Relax-NG validity error" in ln]
+    return {
+        "ok": proc.returncode == 0 and not failed and not err_lines,
+        "checked": len(targets),
+        "failed_files": failed,
+        "error_lines": err_lines,
+    }
 
 
 class _HtmlLinkAndIdInspector(HTMLParser):
@@ -153,12 +186,48 @@ def validate_compiled_edition(
                             file=rel_hp,
                         )
 
-    # 2. Markdown & TEI P5 XML checks
+    # 2. Markdown, Print HTML & TEI P5 XML checks
+    ast_note_ids: set[str] = set()
+    ast_path = root / "book_ast.json"
+    if ast_path.is_file():
+        ast_note_ids = set(_AST_NOTE_ID_RE.findall(ast_path.read_text(encoding="utf-8")))
+
     for md_path in sorted((root / "markdown").glob("*.md")):
         rel_md = str(md_path.relative_to(root))
         md_txt = md_path.read_text(encoding="utf-8")
         if _RAW_PLACEHOLDER_RE.search(md_txt):
             _err("markdown", "leaked_placeholder", f"Raw compiler placeholder leaked in {rel_md}", file=rel_md)
+        if ast_note_ids:
+            body_lines = [ln for ln in md_txt.splitlines() if not re.match(r"^\[\^[^\]]+\]:", ln)]
+            md_refs = set(re.findall(r"\[\^([^\]]+)\]", "\n".join(body_lines)))
+            dropped_notes = sorted(ast_note_ids - md_refs)
+            if dropped_notes:
+                _err(
+                    "markdown",
+                    "dropped_ast_footnote_callout",
+                    f"Dropped {len(dropped_notes)} BookAST footnote callout(s) in {rel_md}: {dropped_notes[:5]}",
+                    file=rel_md,
+                )
+
+    for pr_path in sorted((root / "print").glob("*.print.html")) if (root / "print").is_dir() else []:
+        rel_pr = str(pr_path.relative_to(root))
+        pr_ids, pr_dups, pr_links, pr_txt = _inspect_html_file(pr_path)
+        if _RAW_PLACEHOLDER_RE.search(pr_txt):
+            _err("print", "leaked_placeholder", f"Raw compiler placeholder leaked in {rel_pr}", file=rel_pr)
+        for dup_id in pr_dups:
+            _err("print", "duplicate_html_id", f"Duplicate HTML id={dup_id!r} in {rel_pr}", file=rel_pr)
+        for tag, attr, raw_url in pr_links:
+            if attr == "href" and raw_url.startswith("#") and len(raw_url) > 1:
+                frag = unquote(raw_url[1:])
+                if frag not in pr_ids:
+                    _err(
+                        "print",
+                        "broken_anchor_fragment",
+                        f"Broken print anchor #{frag} in <{tag} {attr}={raw_url!r}> in {rel_pr}",
+                        file=rel_pr,
+                    )
+        if "<p class='fn-item'>" in pr_txt or '<p class="fn-item">' in pr_txt:
+            _err("print", "unanchored_print_endnote", f"Print endnotes missing id/#anchor in {rel_pr}", file=rel_pr)
 
     for tei_path in sorted((root / "tei").glob("*.xml")):
         rel_tei = str(tei_path.relative_to(root))
@@ -170,14 +239,62 @@ def validate_compiled_edition(
         except ET.ParseError as exc:
             _err("tei", "malformed_xml", f"TEI XML parse error in {rel_tei}: {exc}", file=rel_tei)
             continue
-        tei_ids = [
-            elem.attrib["{http://www.w3.org/XML/1998/namespace}id"]
-            for elem in tei_tree.iter()
-            if "{http://www.w3.org/XML/1998/namespace}id" in elem.attrib
-        ]
+        tei_ids = [elem.attrib[_XML_ID] for elem in tei_tree.iter() if _XML_ID in elem.attrib]
+        tei_id_set = set(tei_ids)
         for dup_id, cnt in Counter(tei_ids).items():
             if cnt > 1:
                 _err("tei", "duplicate_xml_id", f"Duplicate xml:id={dup_id!r} ({cnt}x) in {rel_tei}", file=rel_tei)
+        if tei_tree.find(f".//{_TEI_NS}encodingDesc/{_TEI_NS}editorialDecl") is None:
+            _err(
+                "tei", "missing_tei_editorial_decl", f"Missing <encodingDesc><editorialDecl> in {rel_tei}", file=rel_tei
+            )
+        for elem in tei_tree.iter():
+            for ptr_attr in ("target", "facs", "edRef"):
+                ptr_val = elem.attrib.get(ptr_attr, "")
+                for token in ptr_val.split():
+                    if token.startswith("#") and token[1:] not in tei_id_set:
+                        _err(
+                            "tei",
+                            "dangling_tei_internal_ref",
+                            f"Dangling {ptr_attr}={token!r} in {rel_tei}",
+                            file=rel_tei,
+                        )
+            if elem.tag == f"{_TEI_NS}div":
+                if elem.attrib.get("type") == "apparatus":
+                    _err(
+                        "tei", "invalid_tei_apparatus_div", f"Invalid <div type='apparatus'> in {rel_tei}", file=rel_tei
+                    )
+                seen_body = False
+                seen_subdiv = False
+                for child in elem:
+                    ctag = child.tag.replace(_TEI_NS, "")
+                    if ctag == "pb":
+                        continue
+                    if ctag in {"head", "epigraph"}:
+                        if seen_body or seen_subdiv:
+                            _err(
+                                "tei",
+                                "tei_divtop_violation",
+                                f"<{ctag}> emitted after body/subdiv content in {rel_tei}",
+                                file=rel_tei,
+                            )
+                            break
+                    elif ctag == "div":
+                        seen_subdiv = True
+                    else:
+                        if seen_subdiv:
+                            _err(
+                                "tei",
+                                "tei_div_post_subdiv_content",
+                                f"<{ctag}> emitted after child <div> in {rel_tei}",
+                                file=rel_tei,
+                            )
+                            break
+                        seen_body = True
+            elif elem.tag == f"{_TEI_NS}row":
+                r_role = elem.attrib.get("role", "data")
+                if r_role not in {"data", "label"}:
+                    _err("tei", "invalid_tei_row_role", f"Invalid TEI <row role={r_role!r}> in {rel_tei}", file=rel_tei)
 
     # 3. EPUB 3 checks
     if check_epub:
@@ -197,6 +314,16 @@ def validate_compiled_edition(
                 xhtml_ids: dict[str, set[str]] = {}
                 xhtml_links: dict[str, list[tuple[str, str]]] = {}
 
+                if "EPUB/styles/epub.css" in names_set:
+                    css_txt = zf.read("EPUB/styles/epub.css").decode("utf-8")
+                    if _EPUB_BODY_HEX_COLOR_RE.search(css_txt):
+                        _err(
+                            "epub",
+                            "hardcoded_epub_body_color",
+                            f"Hardcoded body hex color breaks dark mode in {rel_epub}:EPUB/styles/epub.css",
+                            file=rel_epub,
+                        )
+
                 for name in names:
                     if not name.endswith((".xhtml", ".opf", ".ncx", ".xml")):
                         continue
@@ -212,6 +339,22 @@ def validate_compiled_edition(
                     except ET.ParseError as exc:
                         _err("epub", "malformed_xml", f"XML parse error in {rel_epub}:{name}: {exc}", file=rel_epub)
                         continue
+
+                    if name == "EPUB/package.opf":
+                        for req_prop in (
+                            "schema:accessMode",
+                            "schema:accessModeSufficient",
+                            "schema:accessibilityFeature",
+                            "schema:accessibilityHazard",
+                            "schema:accessibilitySummary",
+                        ):
+                            if f'property="{req_prop}"' not in raw_xml:
+                                _err(
+                                    "epub",
+                                    "missing_epub_a11y_metadata",
+                                    f"Missing {req_prop} in {rel_epub}:EPUB/package.opf",
+                                    file=rel_epub,
+                                )
 
                     if name.endswith(".xhtml"):
                         ids_here: list[str] = []
@@ -237,15 +380,25 @@ def validate_compiled_edition(
                         xhtml_links[name] = links_here
 
                         if name == "EPUB/nav.xhtml":
-                            # Check page-list for duplicate #page-N anchors
+                            # Check landmarks & page-list for duplicate #page-N anchors
                             page_targets: list[str] = []
+                            has_landmarks = False
                             for elem in tree.iter():
                                 epub_type = elem.attrib.get("{http://www.idpf.org/2007/ops}type", "")
+                                if "landmarks" in epub_type.split():
+                                    has_landmarks = True
                                 if "page-list" in epub_type:
                                     for a_el in elem.iter():
                                         href = a_el.attrib.get("href", "")
                                         if "#page-" in href:
                                             page_targets.append(href.split("#", 1)[1])
+                            if not has_landmarks:
+                                _err(
+                                    "epub",
+                                    "missing_epub_landmarks",
+                                    f"Missing <nav epub:type='landmarks'> in {rel_epub}:EPUB/nav.xhtml",
+                                    file=rel_epub,
+                                )
                             dup_pages = sorted(k for k, c in Counter(page_targets).items() if c > 1)
                             if dup_pages:
                                 _err(

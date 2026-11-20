@@ -21,6 +21,7 @@ from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.tags import parse_tagged_text, render_tagged_to_html, split_tagged_lines
 
 NOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
+BARE_NOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
 FOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FOLIO:(\d+):(.*?)\]\]")
 FNFOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FNFOLIO:(\d+):(.*?)\]\]")
 
@@ -36,12 +37,12 @@ def _tier_badge_label(tier: str) -> str:
 
 
 def _scan_urls_for_page(page_number: int, *, archive_id: str | None, scans_rel_prefix: str) -> tuple[str, str]:
-    local_url = f"../{scans_rel_prefix}/page_{page_number:04d}.webp"
+    local_url = f"../{scans_rel_prefix}/page_{page_number:04d}.webp" if scans_rel_prefix else ""
     aid = (archive_id or "").strip()
     if aid:
         ia_url = f"https://archive.org/download/{aid}/page/n{max(0, page_number - 1)}_w1400.jpg"
         return ia_url, local_url
-    return local_url, local_url
+    return (local_url or f"../../proofing/scans/page_{page_number:04d}.webp"), ""
 
 
 def render_web_edition(
@@ -72,6 +73,13 @@ def render_web_edition(
     search_records = _build_book_search_records(sections)
     atomic_write_json(out / "search_index.json", {"book_id": ast_doc["book_id"], "entries": search_records})
 
+    local_scans_dir = (out / scans_rel_prefix).resolve() if scans_rel_prefix else None
+    effective_scans_prefix = (
+        scans_rel_prefix
+        if (local_scans_dir is not None and local_scans_dir.is_dir() and any(local_scans_dir.glob("page_*.webp")))
+        else ""
+    )
+
     # Render standalone chapter HTML pages + Hugo Markdown content
     for idx, sec in enumerate(sections):
         prev_sec = sections[idx - 1] if idx > 0 else None
@@ -82,7 +90,7 @@ def render_web_edition(
             prev_sec=prev_sec,
             next_sec=next_sec,
             proof_base_url=proof_base_url,
-            scans_rel_prefix=scans_rel_prefix,
+            scans_rel_prefix=effective_scans_prefix,
             folio_targets=folio_targets,
         )
         atomic_write_text(chapters_dir / f"{sec['slug']}.html", chap_html)
@@ -298,6 +306,7 @@ def _resolve_note_links_html(
         return f'<sup class="fn-ref"><a id="{ref_id}" href="#{nid_esc}" role="doc-noteref">{marker_esc}</a></sup>'
 
     rendered = NOTE_PLACEHOLDER_HTML_RE.sub(_sub_note, rendered)
+    rendered = BARE_NOTE_PLACEHOLDER_HTML_RE.sub(_sub_note, rendered)
 
     def _sub_folio(m: re.Match[str]) -> str:
         pnum = int(m.group(1))
@@ -310,9 +319,10 @@ def _resolve_note_links_html(
             if seen_page_ids is not None:
                 seen_page_ids.add(pnum)
             id_attr = f' id="page-{pnum}"'
+        fallback_attr = f' data-fallback-scan="{html.escape(fallback_scan)}"' if fallback_scan else ""
         return (
             f'<button type="button" class="folio-trigger folio-turn"{id_attr} '
-            f'data-page="{pnum}" data-scan="{html.escape(primary_scan)}" data-fallback-scan="{html.escape(fallback_scan)}" '
+            f'data-page="{pnum}" data-scan="{html.escape(primary_scan)}"{fallback_attr} '
             f'aria-label="Open facsimile scan for page {folio_txt}">[p. {folio_txt}]</button>'
         )
 
@@ -586,10 +596,11 @@ def _render_section_html(
             if pnum not in seen_page_ids:
                 seen_page_ids.add(pnum)
                 id_attr = f' id="page-{pnum}"'
+            fallback_attr = f' data-fallback-scan="{html.escape(fallback_scan)}"' if fallback_scan else ""
             body_parts.append(
                 f'<div class="page-rail-marker"{id_attr}>'
                 f'<button type="button" class="folio-trigger" data-page="{pnum}" '
-                f'data-scan="{html.escape(primary_scan)}" data-fallback-scan="{html.escape(fallback_scan)}" '
+                f'data-scan="{html.escape(primary_scan)}"{fallback_attr} '
                 f'aria-label="Open facsimile scan for page {folio}">[p. {folio}]</button>'
                 f"</div>"
             )
