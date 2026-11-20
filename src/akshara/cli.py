@@ -50,11 +50,14 @@ from akshara.size_budget import FILE_LINE_BUDGET, format_report, measure_source
 from akshara.proofing import (
     build_review_sheets,
     build_static_proofing_site,
+    export_proofing_shards,
     intake_community_proposal,
+    intake_proofing_export,
     load_book_corrections,
     prepare_post_correction_blocks,
     record_machine_rereads,
     record_scan_checks,
+    signoff_page_local,
 )
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
 from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
@@ -223,6 +226,37 @@ def build_parser() -> argparse.ArgumentParser:
     p_int.add_argument("book_id")
     p_int.add_argument("--proposal", required=True)
     p_int.add_argument("--run-id", default=None)
+
+    # intake-proofs
+    p_ip = sub.add_parser(
+        "intake-proofs",
+        help="Ingest an akshara_proofing /api/export JSON or exported data repo directory into books/<id>/human_pages/",
+    )
+    p_ip.add_argument("--export", required=True, help="Path to /api/export JSON or exported repo root")
+    p_ip.add_argument("--book-id", default=None, help="Optional single book_id filter")
+    p_ip.add_argument("--run-id", default=None, help="Optional run_id override (when --book-id is set)")
+
+    # signoff-page
+    p_sp = sub.add_parser(
+        "signoff-page",
+        help="Record local D37 human scan sign-off into books/<id>/human_pages/ + proof_ledger.json",
+    )
+    p_sp.add_argument("book_id")
+    p_sp.add_argument("--pages", required=True, help="Page number or range spec (e.g. '74' or '1-5,12')")
+    p_sp.add_argument("--reviewer", required=True, help="Named non-generic human reviewer handle")
+    p_sp.add_argument("--status", choices=["verified", "p1_proofed"], default="verified")
+    p_sp.add_argument("--dp-file", default=None, help="Optional edited lossless DP page text file (single page)")
+    p_sp.add_argument("--run-id", default=None)
+
+    # export-proofing-shards
+    p_eps = sub.add_parser(
+        "export-proofing-shards",
+        help="Export headless lossless per-page proofing shards + book manifest from post-correction BlockIR",
+    )
+    p_eps.add_argument("book_id", nargs="?", default=None)
+    p_eps.add_argument("--all", action="store_true", help="Export shards for all compiled editions")
+    p_eps.add_argument("--run-id", default=None)
+    p_eps.add_argument("--out-dir", default=None)
 
     # verify-hotspots
     p_vh = sub.add_parser(
@@ -572,6 +606,58 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, indent=2))
         return 0
 
+    if args.command == "intake-proofs":
+        res = intake_proofing_export(
+            args.export,
+            book_id_filter=args.book_id,
+            run_id=args.run_id,
+            paths=repo,
+        )
+        build_catalog_status(paths=repo, write_markdown=True)
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "signoff-page":
+        page_nums = parse_pages_spec(args.pages) or []
+        if not page_nums:
+            raise ValueError("At least one page number is required in --pages")
+        res = signoff_page_local(
+            args.book_id,
+            page_numbers=page_nums,
+            reviewer=args.reviewer,
+            status=args.status,
+            dp_file=args.dp_file,
+            run_id=args.run_id,
+            paths=repo,
+        )
+        build_catalog_status(paths=repo, write_markdown=True)
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "export-proofing-shards":
+        if args.all:
+            cat = build_catalog_status(paths=repo, write_markdown=False)
+            exported = []
+            for b in cat["books"]:
+                if not b.get("is_compiled"):
+                    continue
+                bid = b["book_id"]
+                b_out = (Path(args.out_dir) / bid) if args.out_dir else None
+                info = export_proofing_shards(bid, out_dir=b_out, paths=repo)
+                exported.append({"book_id": bid, "total_pages": info["total_pages"], "out_dir": info["out_dir"]})
+            print(json.dumps({"book_count": len(exported), "books": exported}, indent=2))
+            return 0
+        if not args.book_id:
+            raise ValueError("Provide <book_id> or --all")
+        info = export_proofing_shards(args.book_id, args.run_id, out_dir=args.out_dir, paths=repo)
+        print(
+            json.dumps(
+                {k: v for k, v in info.items() if k not in ("manifest", "page_records")},
+                indent=2,
+            )
+        )
+        return 0
+
     if args.command == "verify-hotspots":
         res = verify_existing_run_hotspots(
             args.book_id,
@@ -602,6 +688,9 @@ def main(argv: list[str] | None = None) -> int:
             list(base_env.get("blocks") or []),
             load_book_corrections(args.book_id, paths=repo),
             run_dir=base_run_dir,
+            book_id=args.book_id,
+            pages=base_pages,
+            paths=repo,
         )
         res = record_machine_rereads(args.book_id, verif_path, pages=base_pages, blocks=post_blocks, paths=repo)
         print(json.dumps(res, indent=2))
@@ -617,6 +706,9 @@ def main(argv: list[str] | None = None) -> int:
             list(base_env.get("blocks") or []),
             load_book_corrections(args.book_id, paths=repo),
             run_dir=base_run_dir,
+            book_id=args.book_id,
+            pages=base_pages,
+            paths=repo,
         )
         print(
             json.dumps(

@@ -1566,6 +1566,9 @@ def verify_existing_run_hotspots(
         list(blocks),
         load_book_corrections(book_id, paths=repo),
         run_dir=base_run_dir,
+        book_id=book_id,
+        pages=pages,
+        paths=repo,
     )
     reread_result = record_machine_rereads(book_id, verif_path, pages=pages, blocks=post_blocks, paths=repo)
 

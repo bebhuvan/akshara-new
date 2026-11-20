@@ -205,6 +205,9 @@ def build_static_proofing_site(
         envelope.get("blocks", []),
         corrections,
         run_dir=run_dir,
+        book_id=book_id,
+        pages=envelope.get("pages", []),
+        paths=repo,
     )
     blocks_by_page: dict[int, list[dict[str, Any]]] = {}
     for blk in corrected_blocks:

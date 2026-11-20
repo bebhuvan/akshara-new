@@ -294,6 +294,8 @@ def _footnotes_of_previous_text_page(by_page: dict[int, list[dict[str, Any]]], p
 def _propagate_footnote_continuations(
     blocks: list[dict[str, Any]],
     continuation_decisions: dict[str, Any] | None = None,
+    *,
+    locked_pages: set[int] | None = None,
 ) -> list[dict[str, Any]]:
     """Propagate cross-page `continues_to_next` / `continues_from_prev` flags onto footnote blocks
     from Stage 4 `continuation_decisions` and deterministic mid-sentence continuation syntax,
@@ -356,6 +358,9 @@ def _propagate_footnote_continuations(
 
     out: list[dict[str, Any]] = []
     for blk in blocks:
+        if locked_pages and int(blk.get("page_number") or 0) in locked_pages:
+            out.append(blk)
+            continue
         bid = str(blk.get("block_id") or "")
         in_parent = bid in parent_ids and not blk.get("continues_to_next")
         # A note with its own printed number starts a new note; it never continues another (Smith p. 54).
@@ -378,14 +383,44 @@ def prepare_post_correction_blocks(
     *,
     run_dir: str | Path | None = None,
     continuation_decisions: dict[str, Any] | None = None,
+    book_id: str | None = None,
+    pages: list[dict[str, Any]] | None = None,
+    paths: RepoPaths | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Canonical post-correction block pipeline shared by `build_book_ast`, `build_static_proofing_site`,
-    and `intake_community_proposal` so `page_text_sha256` and dehyphenation never drift across tools.
+    """Canonical post-correction block pipeline shared by `build_book_ast`, `export_proofing_shards`,
+    `build_static_proofing_site`, and `intake_community_proposal` so `page_text_sha256` and dehyphenation
+    never drift across tools, and `human_pages/pNNNN.json` overrides model text when scan hashes match (#9).
     """
     from akshara.extraction.line_wraps import resolve_book_line_wraps
     from akshara.extraction.normalize import upgrade_colonial_table_blocks
+    from akshara.proofing.human_pages import load_human_pages
 
-    corrected, corr_report = apply_book_corrections(raw_blocks, corrections)
+    active_human: dict[int, dict[str, Any]] = {}
+    stale_human: list[int] = []
+    if book_id:
+        human_map = load_human_pages(book_id, paths=paths)
+        if human_map:
+            scan_by_p = (
+                {int(p["page_number"]): str(p.get("source_page_sha256") or "") for p in pages}
+                if pages is not None
+                else None
+            )
+            for pnum, hrec in human_map.items():
+                if scan_by_p is None or scan_by_p.get(pnum) == hrec["source_page_sha256"]:
+                    active_human[pnum] = hrec
+                else:
+                    stale_human.append(pnum)
+
+    eff_raw = [b for b in raw_blocks if int(b["page_number"]) not in active_human] if active_human else raw_blocks
+    eff_corrs = [c for c in corrections if int(c["page_number"]) not in active_human] if active_human else corrections
+
+    corrected, corr_report = apply_book_corrections(eff_raw, eff_corrs)
+    if active_human or stale_human:
+        corr_report = {
+            **corr_report,
+            "human_pages_applied": sorted(active_human),
+            "stale_human_pages": sorted(stale_human),
+        }
     normalized = _normalize_ir_block_orthography(corrected)
     upgraded = upgrade_colonial_table_blocks(normalized)
 
@@ -417,7 +452,14 @@ def prepare_post_correction_blocks(
         witness_dir=witness_dir,
         prior_wrap_sites=prior_wrap_sites,
     )
-    resolved = _propagate_footnote_continuations(resolved, eff_cont)
+    if active_human:
+        merged_by_p: dict[int, list[dict[str, Any]]] = {}
+        for b in resolved:
+            merged_by_p.setdefault(int(b["page_number"]), []).append(b)
+        for pnum, hrec in active_human.items():
+            merged_by_p[pnum] = [dict(b) for b in hrec["blocks"]]
+        resolved = [b for p in sorted(merged_by_p) for b in merged_by_p[p]]
+    resolved = _propagate_footnote_continuations(resolved, eff_cont, locked_pages=set(active_human) or None)
     return resolved, corr_report
 
 
@@ -460,25 +502,16 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
     return None
 
 
-# --- Page-Scoped Proof Ledger ---
-#
-# Every page record says, with a positive marker (`signoff_method`), how it came to exist:
-#   "human"              a person signed the page off in a community proposal (attestation required)
-#   "machine_reread"     a second machine pass re-read flagged passages on this page (evidence required)
-#   "legacy_unevidenced" an old stamp with no evidence behind it; kept for history, counts for nothing
-# Nothing is ever inferred from the reviewer's name: any name is just a label.
+# --- Page-Scoped Proof Ledger (`human` | `machine_reread` | `legacy_unevidenced`) ---
 
 LEDGER_VERSION = "proof-ledger-v3"
 SIGNOFF_HUMAN = "human"
 SIGNOFF_MACHINE_REREAD = "machine_reread"
 SIGNOFF_LEGACY = "legacy_unevidenced"
 HUMAN_STATUSES = frozenset({"p1_proofed", "verified", "needs_review"})
-HUMAN_ATTESTATION_CHANNELS = frozenset({"community_proposal"})
-GENERIC_HUMAN_HANDLES = frozenset({"", "community", "anonymous", "unknown"})
-# Machine evidence that a page was looked at again: a verify-hotspots close-up run, or a scan check (D30) where the
-# AI lead compared the text with crops of the scan and recorded each verdict in a committed file.
+HUMAN_ATTESTATION_CHANNELS = frozenset({"community_proposal", "proofing_export", "local_signoff"})
+GENERIC_HUMAN_HANDLES = frozenset({"", "community", "anonymous", "unknown", "bot", "ai", "auto", "machine", "system"})
 MACHINE_EVIDENCE_KINDS = frozenset({"verify_hotspots", "scan_check"})
-# Verdicts that mean the verifier actually got a zoomed reading back from the model.
 REREAD_VERDICTS = frozenset(
     {"confirmed_original_compositor_ink", "propose_correction", "propose_split_block", "inspected_apparatus"}
 )
@@ -591,11 +624,12 @@ def record_page_proof(
     reviewer: str,
     attestation: dict[str, Any],
     status: str = "verified",
+    p1_reviewer: str | None = None,
     paths: RepoPaths | None = None,
 ) -> Path:
-    """Record a person's page sign-off. Only `intake_community_proposal` should call this.
+    """Record a person's page sign-off (`intake_community_proposal`, `intake_proofing_export`, or `signoff_page_local`).
 
-    `attestation` must name the channel and the sha256 of the proposal file the sign-off came from,
+    `attestation` must name the channel and the sha256 of the file the sign-off came from,
     so every human claim can be traced to a reviewable file in git.
     """
     if status not in HUMAN_STATUSES:
@@ -623,11 +657,19 @@ def record_page_proof(
         "verified_at": now_iso,
         "attestation": dict(attestation),
     }
-    if prev_is_human and same_scan:
+    p1_explicit = (p1_reviewer or "").strip()
+    if (
+        eff_status == "verified"
+        and p1_explicit
+        and p1_explicit.casefold() != reviewer.strip().casefold()
+        and p1_explicit.casefold() not in GENERIC_HUMAN_HANDLES
+    ):
+        rec_obj["p1_reviewer"] = p1_explicit
+        rec_obj["p1_verified_at"] = prev_rec.get("verified_at") if (prev_is_human and same_scan) else now_iso
+    elif eff_status == "verified" and prev_is_human and same_scan and prev_rec.get("page_text_sha256") == new_text_sha:
         prev_rev = str(prev_rec.get("reviewer") or "").strip()
         if (
-            eff_status == "verified"
-            and prev_rec.get("status") in {"p1_proofed", "verified"}
+            prev_rec.get("status") in {"p1_proofed", "verified"}
             and prev_rev
             and prev_rev.casefold() != reviewer.strip().casefold()
             and prev_rev.casefold() not in GENERIC_HUMAN_HANDLES
@@ -910,6 +952,9 @@ def intake_community_proposal(
             envelope.get("blocks", []),
             existing,
             run_dir=resolved_run_dir,
+            book_id=book_id,
+            pages=envelope.get("pages", []),
+            paths=repo,
         )
         blocks_by_p: dict[int, list[dict[str, Any]]] = {}
         for b in updated_blocks:
