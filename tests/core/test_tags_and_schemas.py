@@ -129,9 +129,8 @@ def test_equal_bound_nested_tags_emit_strict_lifo_well_formed_xml(tmp_path):
     # Verify legacy run importer maps legacy block types + Unicode superscripts cleanly against block_ir schema
     import json
     import shutil
-    from pathlib import Path
 
-    pkg_root = Path(__file__).resolve().parents[1]
+    pkg_root = RepoPaths.from_root().root
     repo_dir = tmp_path / "repo"
     for sub in ("collections", "schemas", "config", "prompts"):
         shutil.copytree(pkg_root / sub, repo_dir / sub)

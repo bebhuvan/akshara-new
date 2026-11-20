@@ -379,7 +379,7 @@ def test_gemini_batch_jsonl_media_resolution_box2d_and_35_flash_lite_pricing(tmp
 
 
 def test_toc_multisection_leaf_tidy_datapackage_zero_storage_proofing_and_pro_adjudicator(tmp_path: Path):
-    src_root = Path(__file__).resolve().parents[1]
+    src_root = RepoPaths.from_root().root
     for sub in ("collections", "schemas", "config", "prompts"):
         shutil.copytree(src_root / sub, tmp_path / sub)
     repo = RepoPaths.from_root(tmp_path)

@@ -20,7 +20,7 @@ from akshara.extraction.spelling_note import derive_spelling_note
 from akshara.providers.base import MockProvider
 from akshara.validation.rare_characters import validate_rare_characters
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = RepoPaths.from_root().root
 PROSE = "The Rájput chiefs of the old country paid their tribute every year to the court at Delhi."
 TABLE = "Year 1905-06 Acreage 613,996 Chests 48,750 Year 1906-07 Acreage 564,585 Chests 38,126"
 

@@ -27,7 +27,7 @@ from akshara.proofing import (
 from akshara.validation import run_all_validators
 from akshara.validation.apparatus_and_integrity import evaluate_edition_readiness
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = RepoPaths.from_root().root
 
 
 def _mini_repo(tmp_path: Path) -> RepoPaths:

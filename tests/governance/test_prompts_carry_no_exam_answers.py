@@ -13,7 +13,9 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+from akshara.core.paths import RepoPaths
+
+ROOT = RepoPaths.from_root().root
 REFERENCES = ROOT / "benchmarks" / "exam" / "references"
 PROMPTS = ROOT / "prompts"
 

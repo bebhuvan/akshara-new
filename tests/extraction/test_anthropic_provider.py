@@ -398,7 +398,6 @@ def test_registry_builds_the_claude_reader():
 
 def test_pipeline_reads_a_page_with_the_claude_reader(tmp_path):
     import shutil
-    from pathlib import Path
 
     import pymupdf as fitz
 
@@ -406,7 +405,7 @@ def test_pipeline_reads_a_page_with_the_claude_reader(tmp_path):
     from akshara.core.paths import RepoPaths
     from akshara.extraction.pipeline import run_extraction_pipeline
 
-    src_root = Path(__file__).resolve().parents[1]
+    src_root = RepoPaths.from_root().root
     for sub in ("collections", "schemas", "config", "prompts"):
         shutil.copytree(src_root / sub, tmp_path / sub)
     repo = RepoPaths.from_root(tmp_path)

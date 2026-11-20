@@ -172,5 +172,40 @@ Generation 5 collapsed at 382 files because VLM quirks and per-book print except
 | Selective 2-Page `continuation_arbiter` (`pipeline.py`) | Ambiguous cross-page footnote/table splits | Simplify or retire once single-turn spread/pair context eliminates cross-page join errors on `exam-v1` |
 
 ### Anti-Sprawl & Anti-Hack Laws
-- **Declarative-First & Rule of Three:** Print quirks observed in 1–2 books live declaratively in `books/<id>/` (`book.toml`, `chapter_map.json`, `corrections/`, `scan_checks/`). Compiler/validator generalizations are admitted only on the **3rd independent book** showing the same structural pattern, backed by an invariant test in `tests/test_corpus_harness_invariants.py`.
-- **One-In, One-Out + Size Ratchet:** Retire superseded layers (`proofing_site.py`, duplicate export logic) once replacements pass validation, and enforce `akshara size-budget` + `tests/test_evidence_gate_harness.py` in CI (`0` hardcoded `book_id` slugs, `0` Zone A -> `providers` imports).
+- **Declarative-First & Rule of Three:** Print quirks observed in 1–2 books live declaratively in `books/<id>/` (`book.toml`, `chapter_map.json`, `corrections/`, `scan_checks/`). Compiler/validator generalizations are admitted only on the **3rd independent book** showing the same structural pattern, backed by an invariant test in [`tests/compiler/test_corpus_invariants.py`](../tests/compiler/test_corpus_invariants.py).
+- **One-In, One-Out + Size Ratchet:** Retire superseded layers (`proofing_site.py`, duplicate export logic) once replacements pass validation, and enforce `akshara size-budget` + [`tests/governance/test_evidence_and_anti_hack_gates.py`](../tests/governance/test_evidence_and_anti_hack_gates.py) in CI (`0` hardcoded `book_id` slugs, `0` Zone A -> `providers` imports).
+
+---
+
+## 10. Philosophy of Documentation & Clean Repository Topology (D39)
+
+Documentation in `akshara_new` follows a **Single-Home Lifecycle Contract**: each artifact has one strict job so maintainers never hunt across duplicate summaries or allow docs to drift out of sync with code.
+
+### Single-Home Documentation Matrix
+
+| Document / Location | Role & Lifespan | Update Discipline | Enforced By |
+| :--- | :--- | :--- | :--- |
+| `README.md` | Project front door & 5-plane quickstart | Update in place when top-level CLI or layout changes | `akshara doctor` + CI |
+| `AGENTS.md` | Non-negotiable architectural invariants & hygiene rules | Update in place alongside new `DECISIONS.md` rules | `akshara doctor` + CI |
+| `CATALOG_STATUS.md` | Master book index (Digitized vs. Queued, shelf links, spend) | **Auto-generated** via `uv run akshara status` (never hand-edited) | `maintenance.py` + CI |
+| `DECISIONS.md` | Immutable architectural decision ledger (`D1`..`D39+`) | **Append-only**; record rationale & rejected alternatives | Human + CI review |
+| `docs/*.md` (`7` files flat) | Living architecture, rubric, empirical laws, experiments, build map | **Edit in place** (except `LAB_NOTEBOOK.md` reverse-chronological entries); zero subdirs | `akshara doctor` (`== 7`, no subdirs) |
+| `books/<id>/dossier.md` | Per-book provenance, scan quality & editorial notes | Owned declaratively with each book's `book.toml` | `books/` layout |
+| `reviews/*.md` + `reviews/archive/` | External audits, wave handovers, and curatorial master plans | Cap active `reviews/*.md` at **`<= 5`**; `git mv` superseded briefs to `reviews/archive/` | `akshara doctor` + CI (`<= 5`) |
+| `src/**/*.py`, `tests/**/*.py` | Code & test behavior documentation | Docstrings only; **`0` `.md` files** allowed inside `src/` or `tests/` | `akshara doctor` + CI (`== 0`) |
+
+**Anti-Rot Law:** Never copy-paste findings or metrics across multiple Markdown files. Put architectural rules in `ARCHITECTURE.md` / `DIGITIZATION_RUBRIC.md`, empirical lessons in `HARD_WON_LESSONS.md`, exam/tuning numbers in `EXPERIMENTS.md`, dated run summaries in `LAB_NOTEBOOK.md`, and operational portfolio state exclusively in generated `CATALOG_STATUS.md`.
+
+### 1-to-1 `src/akshara/` <-> `tests/` Domain Map
+
+| Production Package (`src/akshara/`) | Test Domain (`tests/`) | Owns & Verifies |
+| :--- | :--- | :--- |
+| `core/` (`paths`, `config`, `atomic`, `hashes`, `scripts`, `tags`, `pricing`, `cost`, `schema`, `env`, `run_log`) | `tests/core/` | Schemas, inline tags, Unicode/script tables, pricing, cost ledger |
+| `source/` (`archive_originals`, `pdf_ingest`, `sideways_table`) | `tests/source/` | Archive.org JP2 ingest, JBIG2 paint-order guard, `0/90/180/270` rotation, DPI, broadsides |
+| `providers/` & `extraction/` (`gemini`, `openai_compat`, `pipeline`, `hotspot_verifier`, `line_wraps`, `normalize`, `reader_profiles`) | `tests/extraction/` | VLM adapters, prompt contracts, caching/batching, line wraps, blind totals, surgical hotspots |
+| `validation/` (`tables`, `scripts_and_orthography`, `apparatus_and_integrity`, `compiled_edition`, `benchmarks`, `corpus_replay`, `exam`) | `tests/validation/` | Table `colspan`/`rowspan` arithmetic, orthography drift, exam baselines, corpus evidence replay |
+| `compiler/` (`book_ast`, `collection_portal`, `covers`, `library_staging`, `reports`, `taxonomy`, `render_*`) | `tests/compiler/` | `BookAST` assembly, format renderers (Web/EPUB/TEI/Print/CSV), cross-corpus invariants |
+| `proofing/` (`corrections`, `proofing_site`) | `tests/proofing/` | Anchor-matched correction replay, cryptographic `proof_ledger.json`, static proofing UI |
+| Root orchestrators (`cli.py`, `maintenance.py`, `rubric.py`, `size_budget.py`) & repo governance | `tests/governance/` | CLI contracts, anti-hack AST gates, `CATALOG_STATUS.md` + `books` discovery, `doctor`, `gc`, `size-budget` |
+
+All test root resolutions use `RepoPaths.from_root().root` (via `tests/conftest.py` or direct import), never directory-depth `Path(__file__).parents[...]`. Test filenames must describe the subsystem or invariant under test; CI rejects flat root `tests/test_*.py` files and chronological wave/stage/audit grab-bag filenames.
