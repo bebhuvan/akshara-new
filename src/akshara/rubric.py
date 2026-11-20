@@ -175,7 +175,7 @@ def profile_pdf_and_select_canary(
         rec_dpi = 350
         rec_thinking = "low"
         rec_media_res = "MEDIA_RESOLUTION_ULTRA_HIGH"
-        per_page_batch_usd = 0.0054  # ~2.7x Flash per page, measured on the exam (D12)
+        per_page_batch_usd = 0.0190  # empirical Hydrogen Batch average (~4.8x Flash)
     elif len(diacritic_pages) >= max(5, total_pages // 15) and len(footnote_cue_pages) >= max(8, total_pages // 12):
         complexity_class = "C3"
         archetype = "Polyglot Indology & Heavy Apparatus"
@@ -183,7 +183,7 @@ def profile_pdf_and_select_canary(
         rec_dpi = 300
         rec_thinking = "low"
         rec_media_res = "MEDIA_RESOLUTION_ULTRA_HIGH"
-        per_page_batch_usd = 0.0054  # ~2.7x Flash per page, measured on the exam (D12)
+        per_page_batch_usd = 0.0190  # empirical Hydrogen Batch average
     elif estimated_table_pages >= 4 or landscape_pages:
         complexity_class = "C2"
         archetype = "Statistical & Colonial Ledger (Indian Economic History)"
@@ -192,7 +192,7 @@ def profile_pdf_and_select_canary(
         rec_dpi = 300
         rec_thinking = "low"
         rec_media_res = "MEDIA_RESOLUTION_ULTRA_HIGH"
-        per_page_batch_usd = 0.0054
+        per_page_batch_usd = 0.0190
     else:
         complexity_class = "C1"
         archetype = "Clean Historical Prose"
@@ -200,7 +200,7 @@ def profile_pdf_and_select_canary(
         rec_dpi = 300
         rec_thinking = "low"
         rec_media_res = "MEDIA_RESOLUTION_ULTRA_HIGH"
-        per_page_batch_usd = 0.0020
+        per_page_batch_usd = 0.0040
 
     canary = _select_stratified_canary(
         total_pages=total_pages,

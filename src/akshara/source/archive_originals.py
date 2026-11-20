@@ -39,6 +39,12 @@ Image.MAX_IMAGE_PIXELS = 250_000_000
 _IMAGE_LEAF_EXTS: tuple[str, ...] = (".jp2", ".j2k", ".jpx", ".tif", ".tiff")
 
 
+def _is_valid_archive_member(name: str, exts: tuple[str, ...]) -> bool:
+    low = name.lower()
+    base = low.rsplit("/", 1)[-1]
+    return low.endswith(exts) and "__macosx/" not in low and not base.startswith("._")
+
+
 class SourcePreparationError(RuntimeError):
     pass
 
@@ -149,7 +155,7 @@ def fetch_archive_source(
         scandata_source_name = str(scandata_entry["name"])
         if local_sd.suffix.lower() == ".zip":
             with zipfile.ZipFile(local_sd) as zf:
-                xml_members = [n for n in zf.namelist() if n.lower().endswith(".xml")]
+                xml_members = [n for n in zf.namelist() if _is_valid_archive_member(n, (".xml",))]
                 if not xml_members:
                     raise SourcePreparationError(f"No XML found inside {local_sd}")
                 chosen_xml = next((n for n in xml_members if "scandata" in n.lower()), xml_members[0])
@@ -250,12 +256,18 @@ def _select_jp2_zip(archive_id: str, files: list[dict[str, Any]]) -> dict[str, A
 
 def _select_scandata_entry(archive_id: str, files: list[dict[str, Any]]) -> dict[str, Any] | None:
     by_lower = {str(f["name"]).lower(): f for f in files}
-    for preferred in (f"{archive_id}_scandata.xml".lower(), "scandata.xml", "scandata.zip"):
+    for preferred in (
+        f"{archive_id}_scandata.xml".lower(),
+        f"{archive_id}_scandata.xml.gz".lower(),
+        "scandata.xml",
+        "scandata.xml.gz",
+        "scandata.zip",
+    ):
         if preferred in by_lower:
             return by_lower[preferred]
     for f in files:
         low = str(f["name"]).lower()
-        if low.endswith("_scandata.xml") or low.endswith("scandata.zip"):
+        if low.endswith(("_scandata.xml", "_scandata.xml.gz", "scandata.xml.gz", "scandata.zip")):
             return f
     return None
 
@@ -357,7 +369,7 @@ def build_originals_pdf(
         rotations = [int(source[i].rotation or 0) for i in range(page_count)]
     with zipfile.ZipFile(jp2_zip) as archive:
         leaves = access_leaves(
-            [n for n in archive.namelist() if n.lower().endswith(_IMAGE_LEAF_EXTS)],
+            [n for n in archive.namelist() if _is_valid_archive_member(n, _IMAGE_LEAF_EXTS)],
             scandata_xml,
             expected_page_count=page_count,
         )
@@ -391,20 +403,37 @@ def build_originals_pdf(
                     out_t = t_img if t_img.mode in {"1", "L", "RGB"} else t_img.convert("RGB")
                     out_t.save(buf, format="PNG")
                     stream_bytes = buf.getvalue()
-            if getattr(target, "rotation", 0):
+            if rot:
                 target.set_rotation(0)
             target.insert_image(
                 target.rect,
                 stream=stream_bytes,
                 keep_proportion=False,
                 overlay=True,
-                rotate=rot,
+                rotate=0,
             )
+            if rot:
+                target.set_rotation(rot)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         tmp = out_path.with_suffix(f".part.{os.getpid()}.pdf")
         try:
             out.save(tmp, garbage=3, deflate=True)
             out.close()
+            if any(rotations):
+                with fitz.open(tmp) as built, zipfile.ZipFile(jp2_zip) as check_arch:
+                    for idx, rot in enumerate(rotations):
+                        if not rot:
+                            continue
+                        leaf = leaves[idx]
+                        with Image.open(io.BytesIO(check_arch.read(leaf))) as raw_img:
+                            expected = raw_img.convert("L").rotate(-rot, expand=True)
+                        rendered = _render_gray(built[idx], expected.height)
+                        corr = _pair_correlation(rendered, expected)
+                        if corr < MATCH_MIN:
+                            raise SourcePreparationError(
+                                f"Post-build rotated leaf {idx + 1} ({leaf}, rot={rot}°) "
+                                f"failed correlation ({corr:.4f} < {MATCH_MIN})"
+                            )
             tmp.replace(out_path)
         finally:
             tmp.unlink(missing_ok=True)
@@ -694,7 +723,7 @@ def fetch_backup_witness_leaf_png(
             raw_sd = sd_resp.content
             if str(scandata_entry["name"]).lower().endswith(".zip"):
                 with zipfile.ZipFile(io.BytesIO(raw_sd)) as zf:
-                    xmls = [n for n in zf.namelist() if n.lower().endswith(".xml")]
+                    xmls = [n for n in zf.namelist() if _is_valid_archive_member(n, (".xml",))]
                     if xmls:
                         chosen = next((n for n in xmls if "scandata" in n.lower()), xmls[0])
                         scandata_xml = _decode_scandata_bytes(zf.read(chosen))
@@ -707,7 +736,7 @@ def fetch_backup_witness_leaf_png(
     zip_size = int(jp2_entry.get("size") or 0)
 
     def _pick_leaf(all_names: list[str]) -> str:
-        img_names = [n for n in all_names if n.lower().endswith(_IMAGE_LEAF_EXTS)]
+        img_names = [n for n in all_names if _is_valid_archive_member(n, _IMAGE_LEAF_EXTS)]
         ordered = access_leaves(img_names, scandata_xml, expected_page_count=expected_page_count)
         folio_leaf = _scandata_leaf_for_printed_folio(scandata_xml, printed_folio)
         if folio_leaf is not None:
