@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PostAssemblyStructuralAuditOutput",
+  "description": "Pass A whole-book BookAST structural skeleton audit output (character-conserving structural ops, optional chapter_map proposal, and Pass B crop escalations).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["structural_corrections", "chapter_map_proposal", "crop_escalations"],
+  "properties": {
+    "structural_corrections": {
+      "type": "array",
+      "description": "Strictly character-conserving structural ops (set_type, merge_with_next, split_block) that preserve 100% of non-whitespace Unicode characters and inline tags.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page_number", "block_id", "op", "rationale"],
+        "properties": {
+          "page_number": { "type": "integer", "minimum": 1 },
+          "block_id": { "type": "string" },
+          "op": {
+            "type": "string",
+            "enum": ["set_type", "merge_with_next", "split_block"]
+          },
+          "replacement_type": {
+            "type": ["string", "null"],
+            "enum": [
+              "heading",
+              "body",
+              "blockquote",
+              "verse",
+              "list_item",
+              "toc_entry",
+              "index_entry",
+              "table_caption",
+              "margin_note",
+              "caption",
+              "epigraph",
+              "imprint",
+              "footnote",
+              null
+            ]
+          },
+          "split_blocks": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "tagged_text"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "heading",
+                    "body",
+                    "blockquote",
+                    "verse",
+                    "list_item",
+                    "toc_entry",
+                    "index_entry",
+                    "table_caption",
+                    "margin_note",
+                    "caption",
+                    "epigraph",
+                    "imprint",
+                    "footnote"
+                  ]
+                },
+                "tagged_text": { "type": "string" },
+                "note_label": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "rationale": { "type": "string" }
+        }
+      }
+    },
+    "chapter_map_proposal": {
+      "type": "array",
+      "description": "Empty [] unless set_type alone cannot slice a monolithic or TOC-mismatched volume and no human-locked chapter_map.json exists.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "title", "start_page", "end_page", "start_block_id"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "frontmatter",
+              "preface",
+              "introduction",
+              "chapter",
+              "part",
+              "appendix",
+              "index",
+              "glossary",
+              "notes",
+              "backmatter"
+            ]
+          },
+          "title": { "type": "string" },
+          "start_page": { "type": "integer", "minimum": 1 },
+          "end_page": { "type": "integer", "minimum": 1 },
+          "start_block_id": { "type": "string" },
+          "end_block_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "crop_escalations": {
+      "type": "array",
+      "description": "Ambiguous blocks needing 450-DPI visual scan-crop inspection in Pass B.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page_number", "block_id", "mode", "rationale"],
+        "properties": {
+          "page_number": { "type": "integer", "minimum": 1 },
+          "block_id": { "type": "string" },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "table_reconstruct",
+              "table_arithmetic",
+              "apparatus_pair",
+              "token_glyph",
+              "layout_seam"
+            ]
+          },
+          "rationale": { "type": "string" }
+        }
+      }
+    }
+  }
+}

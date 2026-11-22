@@ -39,6 +39,7 @@ from akshara.core.paths import RepoPaths
 from akshara.extraction.hotspot_verifier import verify_existing_run_hotspots
 from akshara.extraction.legacy_import import import_legacy_run
 from akshara.extraction.pipeline import run_extraction_pipeline
+from akshara.extraction.post_assembly_audit import discover_community_audit_targets, run_post_assembly_audit
 from akshara.maintenance import (
     build_catalog_status,
     format_books_table,
@@ -261,6 +262,27 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional Gemini synchronous service tier",
     )
     p_vh.add_argument("--cost-ceiling-usd", type=float, default=0.05)
+
+    # audit-book
+    p_ab = sub.add_parser(
+        "audit-book",
+        help="D49 post-assembly structural + 450-DPI scan-crop audit writing through books/<id>/corrections/auto_qa.json",
+    )
+    p_ab.add_argument("book_id", nargs="?", default=None, help="Book ID to audit (omit with --all-community)")
+    p_ab.add_argument("--all-community", action="store_true", help="Audit all compiled community-tier editions")
+    p_ab.add_argument("--audit-id", default=None, help="Experiment ID (default audit-YYYYMMDD-HHMMSS)")
+    p_ab.add_argument("--run-id", default=None)
+    p_ab.add_argument("--source-pdf", default=None)
+    p_ab.add_argument("--pass", dest="audit_pass", choices=["all", "structural", "crops"], default="all")
+    p_ab.add_argument("--model", default="gemini/gemini-4-neon")
+    p_ab.add_argument("--thinking-level", default="low")
+    p_ab.add_argument("--service-tier", choices=["standard", "flex", "priority"], default=None)
+    p_ab.add_argument("--batch", action="store_true", help="Use Gemini Batch API (50%% token discount)")
+    p_ab.add_argument("--dry-run", action="store_true", help="Estimate Pass A tokens & Pass B crops with $0 spend")
+    p_ab.add_argument("--recheck-canonical", action="store_true", help="Include canonical.json blocks in audit")
+    p_ab.add_argument("--no-compile", action="store_true", help="Skip final library/ format rebuild")
+    p_ab.add_argument("--no-shelf", action="store_true", help="Skip library portal and CATALOG_STATUS.md rebuild")
+    p_ab.add_argument("--cost-ceiling-usd", type=float, default=1.0)
 
     # record-rereads
     p_rr = sub.add_parser(
@@ -643,6 +665,44 @@ def main(argv: list[str] | None = None) -> int:
         )
         build_catalog_status(paths=repo, write_markdown=True)
         print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "audit-book":
+        targets = (
+            discover_community_audit_targets(repo) if args.all_community else ([args.book_id] if args.book_id else [])
+        )
+        if not targets:
+            raise ValueError("Specify <book_id> or --all-community.")
+        results = [
+            run_post_assembly_audit(
+                bid,
+                audit_id=args.audit_id,
+                run_id=args.run_id,
+                source_pdf_path=args.source_pdf,
+                audit_pass=args.audit_pass,
+                model_spec=args.model,
+                thinking_level=args.thinking_level,
+                service_tier=args.service_tier,
+                use_batch=args.batch,
+                dry_run=args.dry_run,
+                recheck_canonical=args.recheck_canonical,
+                no_compile=args.no_compile,
+                build_portals=(not args.no_shelf and len(targets) == 1),
+                cost_ceiling_usd=args.cost_ceiling_usd,
+                paths=repo,
+            )
+            for bid in targets
+        ]
+        if not args.dry_run and not args.no_shelf:
+            if len(targets) > 1 and not args.no_compile:
+                build_library_portals(paths=repo)
+            build_catalog_status(paths=repo, write_markdown=True)
+        out: Any = (
+            results[0]
+            if (args.book_id and not args.all_community)
+            else {"audited_books": len(results), "results": results}
+        )
+        print(json.dumps(out, indent=2))
         return 0
 
     if args.command == "record-rereads":
