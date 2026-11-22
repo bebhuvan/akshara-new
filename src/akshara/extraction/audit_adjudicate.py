@@ -70,10 +70,14 @@ def verify_token_scoped_edit(
         return False, "no_change"
     if any(ord(ch) < 32 and ch not in "\n\r\t" for ch in cand_tagged) or "\ufffd" in cand_tagged:
         return False, "hard_corruption"
+    orig_unc_cnt = orig_tagged.lower().count("<unclear")
+    cand_unc_cnt = cand_tagged.lower().count("<unclear")
+    if cand_unc_cnt > orig_unc_cnt:
+        return False, "unclear_increased"
     if (
-        not allow_unclear_match
+        (not allow_unclear_match or not allowed_tokens)
         and "<unclear" in cand_tagged.lower()
-        and cand_tagged.count("<unclear") >= orig_tagged.count("<unclear")
+        and cand_unc_cnt >= orig_unc_cnt
     ):
         return False, "unclear_not_reduced"
 
@@ -83,14 +87,10 @@ def verify_token_scoped_edit(
         def _sent(_m: re.Match[str]) -> str:
             nonlocal idx
             alpha = "".join(chr(65 + int(d)) for d in str(idx))
-            tok = f" AKSHARAUNCLEAR{alpha} "
             idx += 1
-            return tok
+            return f"AKSHARAUNCLEAR{alpha}"
 
         marked = _UNCLEAR_SPAN_RE.sub(_sent, orig_tagged)
-        marked = re.sub(r"([^\W\d_])\s+(AKSHARAUNCLEAR[A-Z]+)\s+([^\W\d_])", r"\1\2\3", marked)
-        marked = re.sub(r"([^\W\d_])\s+(AKSHARAUNCLEAR[A-Z]+)", r"\1\2", marked)
-        marked = re.sub(r"(AKSHARAUNCLEAR[A-Z]+)\s+([^\W\d_])", r"\1\2", marked)
         orig_toks = words_in_text(marked)
     else:
         orig_toks = words_in_text(parse_tagged_text(orig_tagged)[1])
@@ -139,17 +139,19 @@ def _splice_token_glyph_candidate(
             cand = cand_imp
             notes.extend(imp_notes)
 
-    if "unclear_ink_span" in reasons and "<unclear" in cand.lower() and "<unclear" not in z_tagged.lower():
-        resolved, n_unc = _resolve_unclear_spans_from_zoom(cand, z_plain)
-        if n_unc > 0 and resolved != cand:
+    z_unc_cnt = z_tagged.lower().count("<unclear")
+    cand_unc_cnt = cand.lower().count("<unclear")
+    if "unclear_ink_span" in reasons and cand_unc_cnt > 0 and z_unc_cnt < cand_unc_cnt:
+        z_plain_safe = (
+            parse_tagged_text(_UNCLEAR_SPAN_RE.sub(" AKSHARASTILLUNCLEAR ", z_tagged))[1] if z_unc_cnt else z_plain
+        )
+        resolved, n_unc = _resolve_unclear_spans_from_zoom(cand, z_plain_safe)
+        if n_unc > 0 and resolved != cand and "AKSHARASTILLUNCLEAR" not in resolved:
             cand = resolved
             notes.append(f"resolved_{n_unc}_unclear")
         if "<unclear" in cand.lower():
-            zw = words_in_text(z_plain)
-            for _ in range(cand.lower().count("<unclear")):
-                m_u = _UNCLEAR_SPAN_RE.search(cand)
-                if m_u is None:
-                    break
+            zw = words_in_text(z_plain_safe)
+            for m_u in reversed(list(_UNCLEAR_SPAN_RE.finditer(cand))):
                 pre_all, post_all = words_in_text(cand[: m_u.start()]), words_in_text(cand[m_u.end() :])
                 hit: str | None = None
                 for ctx_w in (2, 1):
@@ -163,8 +165,10 @@ def _splice_token_glyph_candidate(
                         for span_len in range(1, 4):
                             e_at = s_at + span_len
                             if e_at <= len(zw) and (not post_w or zw[e_at : e_at + len(post_w)] == post_w):
-                                hit = " ".join(zw[s_at:e_at])
-                                break
+                                cand_hit = " ".join(zw[s_at:e_at])
+                                if "AKSHARASTILLUNCLEAR" not in cand_hit:
+                                    hit = cand_hit
+                                    break
                         if hit is not None:
                             break
                     if hit is not None:
@@ -173,23 +177,32 @@ def _splice_token_glyph_candidate(
                     cand = cand[: m_u.start()] + hit + cand[m_u.end() :]
                     notes.append(f"unclear -> {hit}")
 
-    outside_toks = set(words_in_text(parse_tagged_text(_UNCLEAR_SPAN_RE.sub(" ", cand))[1]))
-    orig_toks, z_toks = words_in_text(parse_tagged_text(cand)[1]), words_in_text(z_plain)
-    if orig_toks and z_toks:
-        for tag, i1, i2, j1, j2 in SequenceMatcher(None, orig_toks, z_toks, autojunk=False).get_opcodes():
-            if tag != "replace" or (i2 - i1) != 1 or (j2 - j1) != 1:
-                continue
-            ot, zt = orig_toks[i1], z_toks[j1]
-            if ot == zt or ot not in flagged_tokens or ot not in outside_toks or any(_impossible_char(c) for c in zt):
-                continue
-            if "orthographic_diacritic_drift" in reasons and (
-                _strip_latin_diacritics(ot).casefold() != _strip_latin_diacritics(zt).casefold() or zt.isascii()
-            ):
-                continue
-            updated, n_sub = re.subn(rf"(?<!\w){re.escape(ot)}(?!\w)", zt, cand, count=1)
-            if n_sub:
-                cand = updated
-                notes.append(f"{ot} -> {zt}")
+    has_non_unclear = any(
+        r in reasons for r in ("script_anomaly", "orthographic_diacritic_drift", "control_characters_removed")
+    )
+    if has_non_unclear:
+        outside_toks = set(words_in_text(parse_tagged_text(_UNCLEAR_SPAN_RE.sub(" ", cand))[1]))
+        orig_toks, z_toks = words_in_text(parse_tagged_text(cand)[1]), words_in_text(z_plain)
+        if orig_toks and z_toks:
+            for tag, i1, i2, j1, j2 in SequenceMatcher(None, orig_toks, z_toks, autojunk=False).get_opcodes():
+                if tag != "replace" or (i2 - i1) != 1 or (j2 - j1) != 1:
+                    continue
+                ot, zt = orig_toks[i1], z_toks[j1]
+                if (
+                    ot == zt
+                    or ot not in flagged_tokens
+                    or ot not in outside_toks
+                    or any(_impossible_char(c) for c in zt)
+                ):
+                    continue
+                if "orthographic_diacritic_drift" in reasons and (
+                    _strip_latin_diacritics(ot).casefold() != _strip_latin_diacritics(zt).casefold() or zt.isascii()
+                ):
+                    continue
+                updated, n_sub = re.subn(rf"(?<!\w){re.escape(ot)}(?!\w)", zt, cand, count=1)
+                if n_sub:
+                    cand = updated
+                    notes.append(f"{ot} -> {zt}")
 
     return cand, notes, _non_ws(z_plain) == _non_ws(orig_plain)
 
@@ -286,6 +299,10 @@ def _adj_token_glyph(
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, dict[str, Any]]:
     pnum, bid, reasons = int(job["page_number"]), str(job["block_id"]), list(job["reasons"])
     ftoks, allow_unc = set(meta.get("flagged_tokens") or []), ("unclear_ink_span" in reasons)
+    has_non_unclear = any(
+        r in reasons for r in ("script_anomaly", "orthographic_diacritic_drift", "control_characters_removed")
+    )
+    gate_toks = ftoks if has_non_unclear else set()
     if blk.get("type") == "table_row" and blk.get("cells"):
         z_cells = [c for zb in z_blocks for c in (zb.get("cells") or [])]
         new_cells = [dict(c) for c in blk["cells"]]
@@ -297,7 +314,7 @@ def _adj_token_glyph(
             o_ct = str(cell.get("tagged_text") if "tagged_text" in cell else cell.get("text") or "")
             z_ct = str(z_cells[ci].get("text") or "") if len(z_cells) == len(new_cells) else z_all
             cand_c, c_notes, _ = _splice_token_glyph_candidate(o_ct, z_ct, reasons, ftoks)
-            if verify_token_scoped_edit(o_ct, cand_c, ftoks, allow_unclear_match=allow_unc)[0]:
+            if verify_token_scoped_edit(o_ct, cand_c, gate_toks, allow_unclear_match=allow_unc)[0]:
                 new_cells[ci]["text"] = cand_c
                 new_cells[ci]["plain_text"] = parse_tagged_text(cand_c)[1]
                 cell_notes.extend(c_notes)
@@ -326,7 +343,7 @@ def _adj_token_glyph(
     orig_tt = str(blk.get("tagged_text") or "")
     z_tt = " ".join(str(zb.get("text") or "").strip() for zb in z_blocks if str(zb.get("text") or "").strip())
     cand_tt, t_notes, exact_match = _splice_token_glyph_candidate(orig_tt, z_tt, reasons, ftoks)
-    ok, why = verify_token_scoped_edit(orig_tt, cand_tt, ftoks, allow_unclear_match=allow_unc)
+    ok, why = verify_token_scoped_edit(orig_tt, cand_tt, gate_toks, allow_unclear_match=allow_unc)
     if ok and cand_tt != orig_tt:
         return (
             _make_corr(

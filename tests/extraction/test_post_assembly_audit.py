@@ -22,7 +22,7 @@ from akshara.extraction.audit_pass_a import (
     validate_chapter_map_proposal,
     verify_pass_a_char_conservation,
 )
-from akshara.extraction.audit_adjudicate import verify_token_scoped_edit
+from akshara.extraction.audit_adjudicate import _splice_token_glyph_candidate, verify_token_scoped_edit
 from akshara.extraction.audit_crops import build_pass_b_queue
 from akshara.extraction.post_assembly_audit import (
     _bisect_non_regressing,
@@ -464,6 +464,32 @@ def test_pass_a_hard_gate1_char_conservation_and_escalation(tmp_path: Path) -> N
         model_name="mock",
     ) == (None, None)
 
+    page_lbl = {
+        "block_id": "p0001-b0009",
+        "page_number": 1,
+        "reading_order": 0,
+        "type": "table_caption",
+        "bbox": [820, 140, 910, 175],
+        "tagged_text": "PAGE",
+        "plain_text": "PAGE",
+        "style_spans": [],
+    }
+    assert verify_pass_a_char_conservation(
+        {
+            "page_number": 1,
+            "block_id": "p0001-b0009",
+            "op": "set_type",
+            "replacement_type": "heading",
+            "rationale": "spurious TOC column header",
+        },
+        {1: [page_lbl]},
+        audit_id="t1",
+        seq_idx=6,
+        locked_pages=set(),
+        locked_blocks=set(),
+        model_name="mock",
+    ) == (None, None)
+
     # End-to-end: Pass A mutation escalates into Pass B layout_seam request
     repo, _, _ = _setup_demo_repo(tmp_path, blocks=blocks)
     seen_pass_b: list[str] = []
@@ -650,6 +676,22 @@ def test_pass_b_hard_gate2_token_scoped_veto_and_diplomatic_fidelity(tmp_path: P
         "The forces of Pōros marched.",
         {"PŁros"},
     )[0]
+
+    # Guard: pure unclear_ink_span must reduce <unclear> count and never mutate identical outside words (to -> t)
+    orig_unc = "Some famines is <unclear>to</unclear> be found to transcribe."
+    z_still_unc = "Some famines is <unclear>t</unclear> be found to transcribe."
+    cand_bad, notes_bad, _ = _splice_token_glyph_candidate(orig_unc, z_still_unc, ["unclear_ink_span"], {"to"})
+    assert cand_bad == orig_unc and not notes_bad
+    assert verify_token_scoped_edit(orig_unc, z_still_unc, set(), allow_unclear_match=True) == (
+        False,
+        "unclear_not_reduced",
+    )
+    # Partial 2->1 resolution: resolves legible span while preserving still-unclear span
+    orig_two = "Route via <unclear>Taxila</unclear> toward <unclear>name</unclear> here."
+    z_one = "Route via Lahore toward <unclear>n</unclear> here."
+    cand_one, notes_one, _ = _splice_token_glyph_candidate(orig_two, z_one, ["unclear_ink_span"], {"Taxila", "name"})
+    assert cand_one == "Route via Lahore toward <unclear>name</unclear> here."
+    assert notes_one and verify_token_scoped_edit(orig_two, cand_one, set(), allow_unclear_match=True)[0]
 
     pages = [
         {"page_number": p, "status": "extracted", "source_page_sha256": f"{p}" * 64, "printed_folio": str(p)}

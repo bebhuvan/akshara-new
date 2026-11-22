@@ -351,6 +351,13 @@ def verify_pass_a_char_conservation(
         bb = blk.get("bbox") or []
         if rep_type == "margin_note" and len(bb) == 4 and int(bb[1]) <= 95 and int(bb[3]) <= 120:
             return None, None
+        if rep_type == "heading" and str(blk.get("plain_text") or "").strip().casefold() in {
+            "page",
+            "pages",
+            "p.",
+            "pp.",
+        }:
+            return None, None
         corr["replacement_type"] = rep_type
     elif op == "merge_with_next":
         if idx + 1 >= len(page_blocks):
