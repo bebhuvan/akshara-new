@@ -1,0 +1,24 @@
+[book]
+book_id = "imperial-gazetteer-of-india-vol-24-travancore-to-zira"
+title = "The Imperial Gazetteer of India, Vol. XXIV \u2014 Travancore to Zira"
+subtitle = "New Edition, Published under the Authority of His Majesty's Secretary of State for India in Council"
+authors = ["Great Britain. India Office"]
+publication_year = 1908
+imprint = "Oxford: Clarendon Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+
+[source]
+archive_id = "imperialgazettee24grea"
+backup_archive_ids = ["imperialgazettee24greauoft"]
+source_pdf = ""
+source_pdf_sha256 = ""
+
+[taxonomy]
+period_covered = "1881-1908"
+regions = ["All-India"]
+subjects = ["gazetteer", "regional_surveys", "demography_census", "land_revenue", "agricultural_statistics"]
+
+[extraction]
+reader_profile = "english_prose"

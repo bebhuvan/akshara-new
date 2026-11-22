@@ -685,17 +685,21 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
         for toml_p in sorted(repo.collections_dir.glob("*.toml")):
             coll = CollectionConfig.load(toml_p.stem, paths=repo)
             ext = coll.extraction
+            raw_tert_model = ext.get("tertiary_fallback_model", "gemini-3.8-flash")
+            tert_model = str(raw_tert_model).strip() if raw_tert_model is not None else "gemini-3.8-flash"
             routes = [
                 (str(ext.get("primary_provider") or "gemini"), str(ext.get("primary_model") or "gemini-3.8-flash")),
                 (
                     str(ext.get("secondary_fallback_provider") or "gemini"),
-                    str(ext.get("secondary_fallback_model") or "gemini-3.6-flash"),
+                    str(ext.get("secondary_fallback_model") or "gemini-4-neon"),
                 ),
                 (
                     str(ext.get("complex_rescue_provider") or "gemini"),
                     str(ext.get("complex_rescue_model") or "gemini-4-neon"),
                 ),
             ]
+            if tert_model:
+                routes.append((str(ext.get("tertiary_fallback_provider") or "gemini"), tert_model))
             try:
                 ensure_priced_routes(routes, root=str(repo.root))
             except Exception as exc:

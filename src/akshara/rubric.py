@@ -461,7 +461,9 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
         or by_code.get("table_suspect_ocr_digit")
         or by_code.get("table_ragged_columns")
     ):
-        next_actions.append("Inspect flagged statistical table cells in Static Proofing UI ('Needs A Pair of Eyes').")
+        next_actions.append(
+            "Inspect flagged statistical table cells via akshara review-sheets or Akshara Proofing Studio."
+        )
     if fn_mismatch:
         next_actions.append(f"Resolve {fn_mismatch} unmatched footnote marker(s) via anchor-matched corrections.")
     if diac_drift:

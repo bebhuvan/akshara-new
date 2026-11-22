@@ -965,3 +965,16 @@ Following our `D38` Corpus Evidence Gate audit across all 47 compiled editions (
 
 **Rejected:** Keeping separate cover and Hugo chapter compilers inside the publishing repo or importing `akshara_new` HTML internals from ad-hoc sync scripts.
 
+---
+
+## D46 — Retire `gemini-3.6-flash` Rescues; Upgrade Rescue Chain to `gemini-4-neon` -> `gemini-3.8-flash` (2026-11-21)
+
+**Context:** Across all `19,409` extracted corpus pages in `51` compiled runs (`0` `fail_closed` pages), `72` pages (`0.37%`) had fallen back to legacy `gemini-3.6-flash` (`43` from `gemini-3.8-flash`, `29` from `gemini-4-hydrogen`), including `27` Index pages in *Imperial Gazetteer Vol. II* where Hydrogen hit Gemini's `RECITATION` filter, `2` pages in *Vol. IV*, and `2` pages in *Buchanan Vol. III* (`pp. 13, 121`) where the downgrade introduced fraction/cell slips repaired in `corrections/canonical.json`. `gemini-3.6-flash` remained configured in `collections/*.toml`, `extraction/pipeline.py`, and `maintenance.py` from pre-Neon days with a stale `$0.50/$3.00` comment — even though `config/pricing.json` bills `gemini-3.6-flash` and `gemini-3.8-flash` at the exact same `$0.75/$3.75` per 1M tokens.
+
+**Decided:**
+1. **Upgrade-first deduplicated fallback chain (`collections/*.toml`, `extraction/pipeline.py`, `maintenance.py`):** Replace `secondary_fallback_model = "gemini-3.6-flash"` with `secondary_fallback_model = "gemini-4-neon"` (#1 overall on 54-page `exam-v1` per `D36`: `0.38%` char, `3.91%` diacritics, `10.05%` markup, `3.29%` table cells) and add `tertiary_fallback_model = "gemini-3.8-flash"` (cross-generation escape hatch when Gemini 4 `RECITATION` blocks both Hydrogen and Neon, or when `primary_model = "gemini-4-neon"`). Both tiers use `thinking_level = "low"`, skip duplicate models (fixing the pre-existing Step A4 duplicate split bug when secondary matched primary), and skip 2-band splits on `AUTH`/`PROVIDER_UNAVAILABLE`/`RATE_LIMITED`/`TIMEOUT` errors so transient outages advance immediately.
+2. **Preserve historical provenance (`config/pricing.json`, `compiler/taxonomy.py`):** Keep `gemini-3.6-flash` in `config/pricing.json` and `_MODEL_DISPLAY_NAMES` (adding `gemini-4-neon`: `"Gemini 4 Neon"`) so historical editions report accurate extraction cost and model labels. Do not re-extract already-verified pages in published runs.
+
+**Rejected:** Enabling `claude-haiku-5-5` or `claude-sonnet-5-5` as default text rescuers (`D27`/`E9` measured `15.7%` and `8.22%` special-character error rates, `43.1%`/`26.8%` table-cell errors, and silent row omissions vs Gemini); keeping `gemini-3.6-flash` in active configs despite identical pricing to `gemini-3.8-flash`; spending API budget re-extracting already-verified canonical pages.
+
+

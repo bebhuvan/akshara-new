@@ -1,0 +1,24 @@
+{
+  "book_id": "imperial-gazetteer-of-india-vol-02-historical",
+  "sections": [
+    {"kind": "frontmatter", "title": "Frontmatter", "start_page": 6, "end_page": 8, "start_block_id": "p0006-b0001", "end_block_id": "p0008-b0002"},
+    {"kind": "frontmatter", "title": "PREFACE", "start_page": 9, "end_page": 10, "start_block_id": "p0009-b0001", "end_block_id": "p0010-b0006"},
+    {"kind": "frontmatter", "title": "INTRODUCTORY NOTES", "start_page": 11, "end_page": 14, "start_block_id": "p0011-b0001", "end_block_id": "p0014-b0004"},
+    {"kind": "frontmatter", "title": "TABLE OF CONTENTS", "start_page": 15, "end_page": 41, "start_block_id": "p0015-b0001", "end_block_id": "p0041-b0020"},
+    {"kind": "chapter", "title": "CHAPTER I — Epigraphy", "start_page": 43, "end_page": 130, "start_block_id": "p0043-b0001", "end_block_id": "p0130-b0019"},
+    {"kind": "chapter", "title": "CHAPTER II — Prehistoric Antiquities", "start_page": 131, "end_page": 142, "start_block_id": "p0131-b0001", "end_block_id": "p0142-b0009"},
+    {"kind": "chapter", "title": "CHAPTER III — Archaeology of Historical Period", "start_page": 143, "end_page": 176, "start_block_id": "p0143-b0001", "end_block_id": "p0176-b0009"},
+    {"kind": "chapter", "title": "CHAPTER IV — Numismatics", "start_page": 177, "end_page": 196, "start_block_id": "p0177-b0001", "end_block_id": "p0196-b0007"},
+    {"kind": "chapter", "title": "CHAPTER V — Architecture", "start_page": 197, "end_page": 247, "start_block_id": "p0197-b0001", "end_block_id": "p0247-b0024"},
+    {"kind": "chapter", "title": "CHAPTER VI — Sanskrit Literature", "start_page": 248, "end_page": 311, "start_block_id": "p0248-b0001", "end_block_id": "p0311-b0024"},
+    {"kind": "chapter", "title": "CHAPTER VII — Early History of Northern India, from 600 B.C. to A.D. 650", "start_page": 312, "end_page": 344, "start_block_id": "p0312-b0001", "end_block_id": "p0344-b0011"},
+    {"kind": "chapter", "title": "CHAPTER VIII — Mediaeval History of Northern India: The Hindu Period, A.D. 650–1200", "start_page": 345, "end_page": 362, "start_block_id": "p0345-b0001", "end_block_id": "p0362-b0003"},
+    {"kind": "chapter", "title": "CHAPTER IX — The Hindu Period of Southern India", "start_page": 363, "end_page": 391, "start_block_id": "p0363-b0001", "end_block_id": "p0391-b0014"},
+    {"kind": "chapter", "title": "CHAPTER X — Muhammadan India (A.D. 637–1803)", "start_page": 392, "end_page": 455, "start_block_id": "p0392-b0001", "end_block_id": "p0455-b0007"},
+    {"kind": "chapter", "title": "CHAPTER XI — Vernacular Literature", "start_page": 456, "end_page": 480, "start_block_id": "p0456-b0001", "end_block_id": "p0480-b0005"},
+    {"kind": "chapter", "title": "CHAPTER XII — The Marāthās", "start_page": 481, "end_page": 487, "start_block_id": "p0481-b0001", "end_block_id": "p0487-b0013"},
+    {"kind": "chapter", "title": "CHAPTER XIII — The Early European Settlements", "start_page": 488, "end_page": 511, "start_block_id": "p0488-b0001", "end_block_id": "p0511-b0033"},
+    {"kind": "chapter", "title": "CHAPTER XIV — History of British Rule", "start_page": 512, "end_page": 572, "start_block_id": "p0512-b0001", "end_block_id": "p0572-b0032"},
+    {"kind": "backmatter", "title": "INDEX", "start_page": 573, "end_page": 616, "start_block_id": "p0573-b0001", "end_block_id": "p0616-b0001"}
+  ]
+}

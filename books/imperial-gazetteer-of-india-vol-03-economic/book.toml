@@ -1,0 +1,25 @@
+[book]
+book_id = "imperial-gazetteer-of-india-vol-03-economic"
+title = "The Imperial Gazetteer of India: The Indian Empire, Vol. III \u2014 Economic"
+subtitle = "New Edition, Published under the Authority of His Majesty's Secretary of State for India in Council"
+authors = ["Great Britain. India Office"]
+publication_year = 1907
+imprint = "Oxford: Clarendon Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "imperialgazette03hunt"
+backup_archive_ids = ["imperialgazettee03grea"]
+source_pdf = "sources/imperial-gazetteer-of-india-vol-03-economic.originals.pdf"
+source_pdf_sha256 = "f918abc31fdcfd69b2d2d0e4d9ced1dc033648db6836baa5079dd486b32d045f"
+
+[taxonomy]
+period_covered = "1881-1908"
+regions = ["All-India"]
+subjects = ["agricultural_statistics", "forests_minerals", "arts_manufactures", "trade_railways", "rents_prices_wages", "famine"]
+
+[extraction]
+reader_profile = "english_prose"

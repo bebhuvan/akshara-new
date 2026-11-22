@@ -8,6 +8,29 @@
 
 ---
 
+## 2026-11-21 — Wave 5A Complete: *Imperial Gazetteer* Vols. I–IV (*The Indian Empire*) (`$23.73` canonical)
+- **Question**: Does sequential Wave 5A execution with the mixed profile (`english_prose` = `gemini-3.8-flash --batch` on Vols. I, III, IV; `transliteration` = `gemini-4-hydrogen --batch` on Vol. II) + `$0` scan-crop QA clear strict shelf/TEI/EPUB validation within budget?
+- **Canonical Runs (`2,368` extracted / `26` blank / `0` failed across `2,394` leaves; `$23.7285` total)**:
+  - `vol-01-descriptive` (`g38-batch-v1`): `607` Flash (`$3.2901`, `73.8%` cached), `15` sections, `52` fixes, `34` scan checks (`26` pp.) -> **`97.0 / 100`** (`community`).
+  - `vol-02-historical` (`g4-hydrogen-batch-v1`): `587` Hydrogen + `27` `3.6-flash` (`$12.9556`, `3.4%` cached), `18` upright plates, `19` sections, `2` fixes, `75` scan checks (`45` pp.) -> **`96.8 / 100`** (`community`).
+  - `vol-03-economic` (`g38-batch-v1`): `561` Flash (`$4.4444`, `72.0%` cached), `16` sections, `50` fixes (incl. `9` `ī -> ġ/ħ`/`Ṭ` & `p. 143`/`474` apparatus), `39` scan checks (`22` pp.) -> **`100.0 / 100`** (`machine_checked`).
+  - `vol-04-administrative` (`g38-batch-v1`): `584` Flash + `2` `3.6-flash` (`$3.0384`, `73.2%` cached), `21` sections, `55` fixes (incl. `13` `ī -> ġ/ħ`, `4` specks, `pp. 418–419` headers), `25` scan checks (`23` pp.) -> **`100.0 / 100`** (`machine_checked`).
+- **Verification & Decision**: `akshara shelf` (`51` compiled: `22` `machine_checked`, `29` `community`, `0` `blocked`), `validate-edition --all --strict-shelf` (`51/51` `valid=true`, `0` TEI/EPUBCheck errors), `doctor` (`ok=true`, `issues=[]`), `./verify` (`358 passed`), and GC (`35 GB` free) all pass. Watch for Flash `ī -> ġ/ħ` substitutions via a mandatory non-ASCII IR sweep before compiling.
+
+## 2026-11-21 — Wave 5A Vol. III (*Economic*) 13-Page 2-Reader Canary (`Flash` vs. `Hydrogen`) ($1.22)
+- **Question**: How do `gemini-3.8-flash` vs. `gemini-4-hydrogen` and the post-`D38–D45` pipeline perform on 1907 *Imperial Gazetteer* Vol. III (`imperialgazette03hunt`, `566` leaves, `500.0` median DPI, `0` JBIG2, `min_match=0.9946`, `C2`)?
+- **Setup (`13` pages: `6,139,140,240,241,242,350,351,356,457,494,495,514`)**: `canary-flash-v1` (`13/13`, `0` failed, `78.3%` explicit cache hit, `deleted=true`, `$0.2828` live: `$0.0090/p` prose, `$0.0277/p` table) vs. `canary-hydrogen-v1` (`13/13`, `0` failed, Flash-routed arbiter, `$0.9396` live: `$0.0424/p` prose, `$0.0879/p` table; `3.5×` primary cost).
+- **Preview Compile & External Gates (`--no-shelf`, `library/` untouched)**: Both `valid: true` (`0` errors, Rubric `80.5` Flash / `80.0` Hydrogen), `tei_all.rng` `0` errors, W3C `epubcheck` `0` FATAL/ERROR/WARNING, upright unclipped Bartholomew foldout `fig-001_p0006.webp` (`1.3 MB`), `$0` `review-sheets` clean (`7` / `6` items).
+- **Scan-Crop Adjudication**: **`504/504` (`100%`) numeric tokens digit-identical** across all 8 table leaves (both kept printed 1907 quirks `1,14,847,322` p. 351 & `834` p. 457; Flash kept raised `·` on p. 495 where Hydrogen normalized to `.`). Diacritics **`118/119` (`99.2%`) identical** (sole diff p. 241: print `ghāti`, Hydrogen right, Flash added `ghātī`). Hydrogen won cleanly on table/continuation structure: merged `TABLE II` (`350->351`) into 1 74-row CSV vs. Flash split; detected `p. 514` `rotated_ccw_90` + aligned 9 cols vs. Flash `rotated_cw_90` + shifted header; typed `TABLE` headers as `table_caption` vs. Flash `heading` (spurious chapters); stripped cell dot leaders; caught 3 prose continuation flags; linked `p. 495` `<sup>*</sup>` table callouts.
+- **Decision (Pending Owner Choice)**: Projected Vol. III `--batch`: Flash `~$2.60–$3.40` (Wave 5A `~$11–$14` pre-`2027-01-01`) vs. Hydrogen `~$10.75–$14.00` (Wave 5A `~$44–$56`). Pausing for Bhuvanesh's reader selection before full Vol. III `--batch`.
+
+## 2026-11-21 — Stage 0–1 Live Pre-Flight Canaries (Live Flash, Batch Flash, Live Hydrogen) ($0.52)
+- **Question**: Do Stage 0–1 + `D38–D45` changes (Explicit Context Caching, Batch+Cache, Flash-routed `continuation_arbiter`, `1200px` arbiter thumbs, preview compile, `$0` review sheets) pass end-to-end before new canonical books?
+- **Live Flash (`preflight-s1-flash-live`, `faridpur-1916` pp. `92,154,155,156`)**: `4/4` extracted (`71` blocks, `110.3s`), `$0.086624` (`page_extract` `$0.050992`), `7,999/10,209` (`78.4%`) explicit cache hit on all 4 pages, `context_cache.json` `deleted=true` (`ttl=14400`); `--no-shelf` preview compile `is_preview=true` (`rubric_score=75.0`, `library/` untouched).
+- **Batch Flash (`preflight-s1-flash-batch`, same 4 pages, `--batch`)**: `4/4` extracted (`71` blocks, `478.65s`), `$0.061530` (`page_extract_batch` `$0.029504`), `batch_job.json` `complete=true`, `7,999/10,209` (`78.4%`) explicit cache hit on all 4 pages, `context_cache.json` `deleted=true` (`ttl=172800`).
+- **Live Hydrogen (`preflight-s1-hydrogen-live`, `punjab-wilson-1910` pp. `53,54,57,58`)**: `4/4` extracted (`115` blocks, `111.72s`), `$0.370669` (`implicit_prefix_only`), `continuation_arbiter` routed to `gemini-3.8-flash` (`3` pairs, `$0.016384`), `4` arbiter thumbs `709×1200` (`1200px` max), `$0` `review-sheets` rendered `5` open hotspots.
+- **Disk, Deployment Guards & Verdict (`PASS`)**: `akshara gc --prune-archive-cache --apply` reclaimed `8,530.6 MB` (`akshara_new` `20G -> 12G`); `akshara_proofing` `.assetsignore` (`15,758 -> 76` deployed assets, 6/6 gates) + `--book` sync and `akshara_site_v2` `_should_skip_edition` verified; total live spend `$0.5188` — cleared for new canonical runs.
+
 ## 2026-11-19 — Wave B GC & Wave C completion (`vol-02`, `vol-08..vol-10`; 12/12 English Factories compiled) ($8.25)
 - **Wave B Cleanup**: `akshara gc --apply` reclaimed `20,691.70 MB` (`28` Wave B + Neon render/batch artifacts).
 - **Wave C Canonical Batch (`g38-batch-v1`, `$8.2477` total, `1,666` leaves, `0` failed after 1 live resume on `vol-02` `p. 318`) + `$0` Scan-Crop Audits**:

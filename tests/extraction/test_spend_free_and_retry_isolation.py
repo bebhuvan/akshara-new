@@ -73,11 +73,12 @@ def test_fallbacks_off_means_no_fallback_provider_is_built(tmp_path: Path, monke
     monkeypatch.setattr(pipeline, "build_provider", record)
     run_dir = repo.run_dir("spend", "nofallback", kind="experiment")
     pipeline.run_extraction_pipeline(cfg, pdf, run_dir, max_workers=1, cost_ceiling_usd=1.0, paths=repo)
-    assert "gemini-3.6-flash" not in built and "qwen3.7-flash" not in built
+    assert built == ["gemini-3.8-flash"]
+    assert "gemini-4-neon" not in built and "gemini-3.6-flash" not in built and "qwen3.7-flash" not in built
 
 
 def test_only_gemini_readers_are_built_as_fallbacks(tmp_path: Path, monkeypatch):
-    # D9: Qwen and DeepSeek may not supply text, so no non-Gemini rescue reader is ever built.
+    # D9 / D24 / D27 / D46: only Gemini readers may supply text; fallback upgrades via Neon -> 3.8-flash (never 3.6-flash).
     repo, cfg, pdf = _repo_with_text_page(tmp_path, {})
     built: list[str] = []
 
@@ -90,8 +91,28 @@ def test_only_gemini_readers_are_built_as_fallbacks(tmp_path: Path, monkeypatch)
     monkeypatch.setattr(pipeline, "build_provider", record)
     run_dir = repo.run_dir("spend", "geminionly", kind="experiment")
     pipeline.run_extraction_pipeline(cfg, pdf, run_dir, max_workers=1, cost_ceiling_usd=1.0, paths=repo)
-    assert "gemini/gemini-3.6-flash" in built
+    assert "gemini/gemini-4-neon" in built
+    assert "gemini/gemini-3.6-flash" not in built
     assert all(entry.startswith("gemini/") for entry in built), built
+
+    # Transliteration profile (gemini-4-hydrogen primary) builds both Neon (secondary) and 3.8-flash (tertiary)
+    repo_t, cfg_t, pdf_t = _repo_with_text_page(tmp_path / "translit", {"reader_profile": "transliteration"})
+    built_t: list[str] = []
+
+    def record_t(name: str, model: str):
+        built_t.append(f"{name}/{model}")
+        prov = MockProvider(model=model, responder=lambda _: {"blocks": []})
+        prov.name = "fake-gemini"
+        return prov
+
+    monkeypatch.setattr(pipeline, "build_provider", record_t)
+    run_dir_t = repo_t.run_dir("spend", "translit_fallbacks", kind="experiment")
+    pipeline.run_extraction_pipeline(cfg_t, pdf_t, run_dir_t, max_workers=1, cost_ceiling_usd=1.0, paths=repo_t)
+    assert "gemini/gemini-4-hydrogen" in built_t
+    assert "gemini/gemini-4-neon" in built_t
+    assert "gemini/gemini-3.8-flash" in built_t
+    assert "gemini/gemini-3.6-flash" not in built_t
+    assert all(entry.startswith("gemini/") for entry in built_t), built_t
 
 
 def test_max_tokens_page_is_reread_by_the_same_reader_before_any_fallback(tmp_path: Path):
@@ -115,7 +136,7 @@ def test_max_tokens_page_is_reread_by_the_same_reader_before_any_fallback(tmp_pa
     rescued: list[str] = []
     reader = MockProvider(model="gemini-3.8-flash", responder=primary)
     reader.name = "fake-gemini"
-    fallback = MockProvider(model="gemini-3.6-flash", responder=lambda req: rescued.append("used") or page)
+    fallback = MockProvider(model="gemini-4-neon", responder=lambda req: rescued.append("used") or page)
     run_dir = repo.run_dir("spend", "maxtokens", kind="experiment")
     envelope = pipeline.run_extraction_pipeline(
         cfg,
@@ -144,7 +165,7 @@ def test_max_tokens_page_is_reread_by_the_same_reader_before_any_fallback(tmp_pa
     rescued_default: list[str] = []
     reader2 = MockProvider(model="gemini-3.8-flash", responder=primary_default)
     reader2.name = "fake-gemini"
-    fallback2 = MockProvider(model="gemini-3.6-flash", responder=lambda req: rescued_default.append("used") or page)
+    fallback2 = MockProvider(model="gemini-4-neon", responder=lambda req: rescued_default.append("used") or page)
     run_dir2 = repo2.run_dir("spend", "maxtokens64k", kind="experiment")
     envelope2 = pipeline.run_extraction_pipeline(
         cfg2,
@@ -207,3 +228,171 @@ def test_blind_totals_strip_reading_is_saved_and_never_paid_for_twice(tmp_path: 
     assert pipeline._run_blind_totals_strip_checks(**kwargs) == []
     assert pipeline._run_blind_totals_strip_checks(**kwargs) == []
     assert calls == [1]
+
+
+def test_rescue_chain_escalates_neon_then_38_flash_and_skips_duplicates(tmp_path: Path):
+    from akshara.core.cost import CostLedger
+    from akshara.providers.base import ProviderError, ProviderErrorKind, ProviderSuccess
+    from akshara.source.pdf_ingest import PagePreflight
+
+    line = "The Rájput chiefs of Rájputána paid tribute every year to the court."
+    pdf = tmp_path / "page.pdf"
+    doc = pymupdf.open()
+    page_obj = doc.new_page(width=595, height=842)
+    for i in range(30):
+        page_obj.insert_text((72, 80 + i * 22), line)
+    doc.save(pdf)
+    png_path = tmp_path / "page_0001.png"
+    doc[0].get_pixmap(dpi=120).save(str(png_path))
+    doc.close()
+
+    pf = PagePreflight(
+        page_number=1,
+        width_pt=595,
+        height_pt=842,
+        witness_text="\n".join([line] * 30),
+        witness_char_count=len(line) * 30,
+        global_ink_ratio=0.1,
+        max_tile_ink_ratio=0.2,
+        is_blank_or_tissue=False,
+        likely_sideways=False,
+        source_page_sha256="c" * 64,
+    )
+    ok_payload = {
+        "printed_folio": "1",
+        "page_orientation": "upright",
+        "warning_codes": [],
+        "blocks": [{"type": "body", "bbox": [80, 80, 900, 900], "text": "\n".join([line] * 30)}],
+    }
+
+    def _make_fake_gemini(model: str, seq: list[tuple[str, str]], responder):
+        def _wrapped(req):
+            tag = "band" if "(" in (req.dynamic_suffix or "") else "full"
+            seq.append((model, tag))
+            return responder(req)
+
+        prov = MockProvider(model=model, responder=_wrapped)
+        prov.name = "fake-gemini"
+        return prov
+
+    # Case 1: Hydrogen RECITATION -> Neon full RECITATION + 2-band RECITATION -> 3.8-flash succeeds with thinking=low
+    seq1: list[tuple[str, str]] = []
+    seen_levels1: list[str | None] = []
+    prim1 = _make_fake_gemini(
+        "gemini-4-hydrogen", seq1, lambda _r: ProviderError(ProviderErrorKind.RECITATION, "prim blocked")
+    )
+
+    def _neon_recite(req):
+        seen_levels1.append(req.settings.get("thinking_level"))
+        return ProviderError(
+            ProviderErrorKind.RECITATION,
+            "neon blocked",
+            provenance={
+                "provider": "gemini",
+                "model": "gemini-4-neon",
+                "input_tokens": 1000,
+                "cost_estimate_usd": 0.003,
+            },
+        )
+
+    def _flash_ok(req):
+        seen_levels1.append(req.settings.get("thinking_level"))
+        return ProviderSuccess(
+            data=ok_payload,
+            raw_response={"ok": True},
+            provenance={"provider": "gemini", "model": "gemini-3.8-flash", "cost_estimate_usd": 0.002},
+        )
+
+    neon1 = _make_fake_gemini("gemini-4-neon", seq1, _neon_recite)
+    flash1 = _make_fake_gemini("gemini-3.8-flash", seq1, _flash_ok)
+    raw1 = tmp_path / "raw1"
+    raw1.mkdir()
+    ledger1 = CostLedger(tmp_path / "ledger1.json", ceiling_usd=2.0)
+    _, rec1, blks1 = pipeline._rescue_failed_page(
+        pnum=1,
+        err=ProviderError(ProviderErrorKind.RECITATION, "batch recite"),
+        png_path=png_path,
+        pf=pf,
+        total_pdf_pages=10,
+        primary_provider=prim1,
+        secondary_fallback=neon1,
+        tertiary_fallback=flash1,
+        system_prompt="SYS",
+        raw_dir=raw1,
+        ledger=ledger1,
+    )
+    assert rec1["status"] == "extracted"
+    assert rec1["provenance"]["model"] == "gemini-3.8-flash"
+    assert "Rájput chiefs" in blks1[0]["plain_text"]
+    assert seq1 == [
+        ("gemini-4-hydrogen", "full"),
+        ("gemini-4-hydrogen", "band"),
+        ("gemini-4-neon", "full"),
+        ("gemini-4-neon", "band"),
+        ("gemini-3.8-flash", "full"),
+    ]
+    assert all(lvl == "low" for lvl in seen_levels1), seen_levels1
+    assert any(e["stage"] == "secondary_gemini_rescue" for e in ledger1.entries)
+    assert any(e["stage"] == "tertiary_gemini_rescue" for e in ledger1.entries)
+
+    # Case 2: Neon returns PROVIDER_UNAVAILABLE -> skips Neon 2-band split (1 Neon call total) and advances to 3.8-flash
+    seq2: list[tuple[str, str]] = []
+    prim2 = _make_fake_gemini(
+        "gemini-4-hydrogen", seq2, lambda _r: ProviderError(ProviderErrorKind.RECITATION, "prim blocked")
+    )
+    neon2 = _make_fake_gemini(
+        "gemini-4-neon", seq2, lambda _r: ProviderError(ProviderErrorKind.PROVIDER_UNAVAILABLE, "neon down")
+    )
+    flash2 = _make_fake_gemini("gemini-3.8-flash", seq2, _flash_ok)
+    raw2 = tmp_path / "raw2"
+    raw2.mkdir()
+    ledger2 = CostLedger(tmp_path / "ledger2.json", ceiling_usd=2.0)
+    _, rec2, _ = pipeline._rescue_failed_page(
+        pnum=1,
+        err=ProviderError(ProviderErrorKind.RECITATION, "batch recite"),
+        png_path=png_path,
+        pf=pf,
+        total_pdf_pages=10,
+        primary_provider=prim2,
+        secondary_fallback=neon2,
+        tertiary_fallback=flash2,
+        system_prompt="SYS",
+        raw_dir=raw2,
+        ledger=ledger2,
+    )
+    assert rec2["status"] == "extracted"
+    assert seq2.count(("gemini-4-neon", "full")) == 1
+    assert ("gemini-4-neon", "band") not in seq2
+    assert seq2[-1] == ("gemini-3.8-flash", "full")
+
+    # Case 3: primary == secondary (gemini-4-neon) -> duplicate secondary receives 0 calls (no A3/A4 repeat); tertiary rescues
+    seq3: list[tuple[str, str]] = []
+    sec3_calls: list[str] = []
+    prim3 = _make_fake_gemini(
+        "gemini-4-neon", seq3, lambda _r: ProviderError(ProviderErrorKind.RECITATION, "neon prim blocked")
+    )
+    sec3 = _make_fake_gemini(
+        "gemini-4-neon",
+        seq3,
+        lambda _r: sec3_calls.append("called") or ProviderError(ProviderErrorKind.RECITATION, "should not run"),
+    )
+    flash3 = _make_fake_gemini("gemini-3.8-flash", seq3, _flash_ok)
+    raw3 = tmp_path / "raw3"
+    raw3.mkdir()
+    ledger3 = CostLedger(tmp_path / "ledger3.json", ceiling_usd=2.0)
+    _, rec3, _ = pipeline._rescue_failed_page(
+        pnum=1,
+        err=ProviderError(ProviderErrorKind.RECITATION, "batch recite"),
+        png_path=png_path,
+        pf=pf,
+        total_pdf_pages=10,
+        primary_provider=prim3,
+        secondary_fallback=sec3,
+        tertiary_fallback=flash3,
+        system_prompt="SYS",
+        raw_dir=raw3,
+        ledger=ledger3,
+    )
+    assert rec3["status"] == "extracted"
+    assert sec3_calls == []
+    assert seq3[-1] == ("gemini-3.8-flash", "full")

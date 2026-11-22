@@ -1,0 +1,582 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "imperial-gazetteer-of-india-vol-03-economic",
+  "pages": {
+    "143": {
+      "page_number": 143,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f744ef8bf3efaf1649dda01780f0fe059e62a53f1eeb3a18c5f2f01a9337ece4",
+      "page_text_sha256": "cf6c1257aefcf7c475af833b4c32ce61ca4a1f7bb7ea2e5d62b2503cb6a3642d",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0143-b0019",
+          "p0143-b0020-s6"
+        ],
+        "confirmed_block_ids": [
+          "p0143-b0019",
+          "p0143-b0020-s6"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "172": {
+      "page_number": 172,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "97b5e6b4e8ee5f8ee39e9d68a6e550987476d425283e49e098058efbf748e74a",
+      "page_text_sha256": "326438ca3779e8f7d5b1561000b75cf436a9897b4026d3633ef3100a357d7d27",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0172-b0022"
+        ],
+        "confirmed_block_ids": [
+          "p0172-b0022"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "232": {
+      "page_number": 232,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "52e8986288ad1afb47effea1999c6bb2aa88256861795636769b675af2b0b67c",
+      "page_text_sha256": "24aec19878737ff31f942923fb540f655e584c4558c64078b897aba102a108dc",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0232-b0009"
+        ],
+        "confirmed_block_ids": [
+          "p0232-b0009"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "296": {
+      "page_number": 296,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "ff4447b4676cf5afd8c088c6e239573f166804fef9927d2846a838541adfa5b3",
+      "page_text_sha256": "1efcb37a7d82339347e6885b8062c7d64385326184a5b60e786c3b49255c2062",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0296-b0012",
+          "p0296-b0037",
+          "p0296-b0039"
+        ],
+        "confirmed_block_ids": [
+          "p0296-b0012",
+          "p0296-b0037",
+          "p0296-b0039"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "297": {
+      "page_number": 297,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "da6ec63217d249360f577c456bedc7ac49114629f571795490d2b04665d3aa1b",
+      "page_text_sha256": "0b329c3cd4969b2652a30d8b8f3fb8f10427b518f06f627b6508d83aa1e9acfe",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0297-b0025"
+        ],
+        "confirmed_block_ids": [
+          "p0297-b0025"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "350": {
+      "page_number": 350,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "b70c5930fd150708904907438d2625a94c092bc4f0180f7e72cb71e58f5e59cd",
+      "page_text_sha256": "cbeed6462602d76bde5004985c17501e571a17ce11e260cd1f29cdfd2c1a27c6",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0350-b0057"
+        ],
+        "confirmed_block_ids": [
+          "p0350-b0057"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "351": {
+      "page_number": 351,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "8f6f8462ace6f8347ef947c43e0903a994ac9275f7d84c09b0e468fe7f4e2bcc",
+      "page_text_sha256": "bd7c2ddf67c1a9d2d5d932fea5bf005fca2b2d2fbcd41cc59d0f7bddfff5790b",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0351-b0028",
+          "p0351-b0045"
+        ],
+        "confirmed_block_ids": [
+          "p0351-b0028",
+          "p0351-b0045"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "352": {
+      "page_number": 352,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "52ac6f9d7c4fd0775f95fa01fb137619d3977c84c04fa27c9e3bc74f2025fabf",
+      "page_text_sha256": "279836cee865f25a93af84e4049a7d42b16a6295c65917afbb4574f59de2a95d",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0352-b0045",
+          "p0352-b0053"
+        ],
+        "confirmed_block_ids": [
+          "p0352-b0045",
+          "p0352-b0053"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "355": {
+      "page_number": 355,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "a0d93c8cf942205d4eb879be26def25b5d7b4804af153e7b54d95f36d5a39388",
+      "page_text_sha256": "1dfb36b2dcfca6da4a489404e29db0d8f366c010a7ade930270923ad0370c3ad",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0355-b0011",
+          "p0355-b0021"
+        ],
+        "confirmed_block_ids": [
+          "p0355-b0011",
+          "p0355-b0021"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "357": {
+      "page_number": 357,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f85f7513732a02ec4d17226198fc312dca30d81e3c5a89c34bde2a5d8f0852ad",
+      "page_text_sha256": "a926288429dd147f296b28614cd81dda85aacb99339d3a6148c4f54d5dc75497",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0357-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0357-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "374": {
+      "page_number": 374,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "23552696f55f61fdd0878ed82f3b777f82677dcae4638a0d011246616ae7ec39",
+      "page_text_sha256": "e354e434a8f79c8ffb2ec43eab52149134ae376f9bc638256715fb07dc119b2e",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0374-b0039"
+        ],
+        "confirmed_block_ids": [
+          "p0374-b0039"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "454": {
+      "page_number": 454,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "05fbef171d85fe60ed6354e4330ac225c65122378399e205585b4d62f8bdb8f0",
+      "page_text_sha256": "541b08d6ee2dbbb7174c69f90b0a98f94187137d8a591ac9c9b19a23685191df",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0454-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0454-b0011"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "456": {
+      "page_number": 456,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "6ca1fb4d925729c866b93b73681a2b7906cf5f99f200978e42e7302d25b9ba7a",
+      "page_text_sha256": "31ceb151976506b04c988e6af5a80ce0b747aba8b677bfddbdc847bab6ac8bd5",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0456-b0010"
+        ],
+        "confirmed_block_ids": [
+          "p0456-b0010"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "457": {
+      "page_number": 457,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "dc0cba81b956bb1a18fa1e044f46316a4ce10ba475f939de4809b543ff719edb",
+      "page_text_sha256": "0c03cd420fa155251fe4b5a9517b4122d739e384a4d825b6b59efe6214b8b501",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0457-b0015",
+          "p0457-b0034",
+          "p0457-b0039"
+        ],
+        "confirmed_block_ids": [
+          "p0457-b0015",
+          "p0457-b0034",
+          "p0457-b0039"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "458": {
+      "page_number": 458,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "18f08dab905d00fa6663c03a3b3face7b8ec583213578040904907909874171c",
+      "page_text_sha256": "498ea68594de39b9cbad8f597b91f2f9cabe2974dde47fe205c5a67b1f645bed",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0458-b0012",
+          "p0458-b0015",
+          "p0458-b0017",
+          "p0458-b0018"
+        ],
+        "confirmed_block_ids": [
+          "p0458-b0012",
+          "p0458-b0015",
+          "p0458-b0017",
+          "p0458-b0018"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "459": {
+      "page_number": 459,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "904666aab58b35a755005f629ff753f8500ddd0d34c9f38fce100b33ffcc91d7",
+      "page_text_sha256": "3cf7f0c4d35c5a7cb18a8b347644077e6409689ed6490a6686c159696e1528f9",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0459-b0006",
+          "p0459-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0459-b0006",
+          "p0459-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "470": {
+      "page_number": 470,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "53f97af37dd3e2145d5bab38a897f16230b9f8a727d4fe9ec6bdeb05ffed6fbc",
+      "page_text_sha256": "afb1212e36c7dc8eb98c345ce12f045574cfeafc131ce4720baec21eebafe62c",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0470-b0020"
+        ],
+        "confirmed_block_ids": [
+          "p0470-b0020"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "474": {
+      "page_number": 474,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f6442f7bc53e3906ac63e63530a73ed78bd465c879ae8572ed0b9c5b01276b2f",
+      "page_text_sha256": "dd1db9f39016e5a32547e355707e9ca27d54cb0b525ab95625f75276d44126a5",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "389de12c5405852973d85281ec85f3a90b6622f7d4d86a0fae85837d62a37c27",
+        "reread_block_ids": [
+          "p0474-b0019"
+        ],
+        "confirmed_block_ids": [
+          "p0474-b0019"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "477": {
+      "page_number": 477,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "52c7b48f0800dd4fbe1ecf0e954c4f04c0867620270409bf6bffaad6ca1b6fba",
+      "page_text_sha256": "23e2b01eae116b5eb42bfedc7babd65e917232d51a34b6fda8f1690412f291ee",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0477-b0023"
+        ],
+        "confirmed_block_ids": [
+          "p0477-b0023"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "514": {
+      "page_number": 514,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "8e6a1b36b8141519bdd653b13d8fb41688e0e876e9ed07b2c0f0485882b2510c",
+      "page_text_sha256": "9315cb4916d20ebe195614428828e59a0a1adcbd5691f09b24e2176f2abe53a2",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0514-b0019"
+        ],
+        "confirmed_block_ids": [
+          "p0514-b0019"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "515": {
+      "page_number": 515,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "2bf65fa0c163fc9e8c6cf98fbd676da0e3d2322e23778cfda1c1fd987eeace6b",
+      "page_text_sha256": "c4078497fc400593a4c802b062200ec3f4ff129d8afe7dd7350e5dae7be8ca0b",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0515-b0017"
+        ],
+        "confirmed_block_ids": [
+          "p0515-b0017"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "552": {
+      "page_number": 552,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "bf8b64470e678b6f7ab701b80d5038836d0596014a8e187593e8fc54f1084f24",
+      "page_text_sha256": "e03f4e8bb4fd82a5ae4b1d90732537586ef4d96da8dc2ee37feafcd25c4b1e9c",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0552-b0028"
+        ],
+        "confirmed_block_ids": [
+          "p0552-b0028"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "560": {
+      "page_number": 560,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "976a0cf69a428e47b99071bf5ae61a84201206c3201199f78eb950a49d4fc29f",
+      "page_text_sha256": "467f1c916ce09d8a1ef077b09d40647d2af78e0174ded279e45f9222a623e8e3",
+      "reviewer": "visual-audit",
+      "verified_at": "2026-11-21T19:22:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-21",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "ad95190e95cab5c247d2b976fedf96e29153685f2e553e60508f195f0f62e4bf",
+        "reread_block_ids": [
+          "p0560-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0560-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

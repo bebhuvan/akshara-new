@@ -205,7 +205,10 @@ def _run_extraction_pipeline_locked(
     primary_prov_name = str(settings.get("primary_provider") or "gemini")
     primary_model = str(settings.get("primary_model") or "gemini-3.8-flash")
     sec_prov_name = str(settings.get("secondary_fallback_provider") or "gemini")
-    sec_model = str(settings.get("secondary_fallback_model") or "gemini-3.6-flash")
+    sec_model = str(settings.get("secondary_fallback_model") or "gemini-4-neon")
+    tert_prov_name = str(settings.get("tertiary_fallback_provider") or "gemini")
+    raw_tert_model = settings.get("tertiary_fallback_model", "gemini-3.8-flash")
+    tert_model = str(raw_tert_model).strip() if raw_tert_model is not None else "gemini-3.8-flash"
     complex_prov_name = str(settings.get("complex_rescue_provider") or "gemini")
     complex_model = str(settings.get("complex_rescue_model") or "gemini-4-neon")
     arbiter_model = str(settings.get("continuation_arbiter_model") or "gemini-3.8-flash")
@@ -214,15 +217,15 @@ def _run_extraction_pipeline_locked(
     declared_scripts = normalize_declared_scripts(book.declared_scripts)
 
     if primary_provider_override is None:
-        ensure_priced_routes(
-            [
-                (primary_prov_name, primary_model),
-                (sec_prov_name, sec_model),
-                (complex_prov_name, complex_model),
-                ("gemini", arbiter_model),
-            ],
-            root=str(repo.root),
-        )
+        priced_routes = [
+            (primary_prov_name, primary_model),
+            (sec_prov_name, sec_model),
+            (complex_prov_name, complex_model),
+            ("gemini", arbiter_model),
+        ]
+        if tert_model:
+            priced_routes.append((tert_prov_name, tert_model))
+        ensure_priced_routes(priced_routes, root=str(repo.root))
 
     primary_provider = primary_provider_override or build_provider(primary_prov_name, primary_model)
     if isinstance(primary_provider, GeminiProvider) and getattr(primary_provider, "model", "") != arbiter_model:
@@ -234,13 +237,25 @@ def _run_extraction_pipeline_locked(
     fallbacks_allowed = (
         bool(settings.get("allow_fallback_models", True)) and getattr(primary_provider, "name", "") != "mock"
     )
-    # Only Gemini readers may supply text (D9); a page no Gemini reader can read fails closed.
+    # Only Gemini readers may supply text (D9, D24, D27, D46); a page no Gemini reader can read fails closed.
+    eff_primary_model = str(getattr(primary_provider, "model", "") or primary_model)
     if rescue_provider_override is not None:
         secondary_fallback = rescue_provider_override
+        tertiary_fallback = None
     elif fallbacks_allowed:
-        secondary_fallback = build_provider(sec_prov_name, sec_model)
+        secondary_fallback = (
+            build_provider(sec_prov_name, sec_model)
+            if sec_model and (sec_prov_name, sec_model) != (primary_prov_name, eff_primary_model)
+            else None
+        )
+        is_tert_distinct = bool(tert_model) and (tert_prov_name, tert_model) not in {
+            (primary_prov_name, eff_primary_model),
+            (sec_prov_name, sec_model),
+        }
+        tertiary_fallback = build_provider(tert_prov_name, tert_model) if is_tert_distinct else None
     else:
         secondary_fallback = None
+        tertiary_fallback = None
 
     actual_pdf_sha = compute_pdf_sha256(pdf_path)
     if book.source_pdf_sha256 and actual_pdf_sha != book.source_pdf_sha256:
@@ -539,6 +554,7 @@ def _run_extraction_pipeline_locked(
                 page_records=page_records,
                 blocks_by_page=blocks_by_page,
                 secondary_fallback=secondary_fallback,
+                tertiary_fallback=tertiary_fallback,
                 declared_scripts=declared_scripts,
                 run_root=run_root,
                 logger=logger,
@@ -548,6 +564,7 @@ def _run_extraction_pipeline_locked(
             _run_concurrent_live_primary(
                 primary_provider=primary_provider,
                 secondary_fallback=secondary_fallback,
+                tertiary_fallback=tertiary_fallback,
                 candidates=extract_candidates,
                 renders_dir=renders_dir,
                 rotated_pages=rotated_pages,
@@ -583,6 +600,7 @@ def _run_extraction_pipeline_locked(
             _run_concurrent_live_primary(
                 primary_provider=primary_provider,
                 secondary_fallback=secondary_fallback,
+                tertiary_fallback=tertiary_fallback,
                 candidates=table_retry,
                 renders_dir=renders_dir,
                 rotated_pages=rotated_pages,
@@ -1488,6 +1506,7 @@ def _run_concurrent_live_primary(
     ledger: CostLedger,
     page_records: dict[int, dict[str, Any]],
     blocks_by_page: dict[int, list[dict[str, Any]]],
+    tertiary_fallback: Any = None,
     declared_scripts: frozenset[str] = frozenset(),
     logger: RunLogger | None = None,
 ) -> None:
@@ -1604,6 +1623,7 @@ def _run_concurrent_live_primary(
             total_pdf_pages=total_pdf_pages,
             primary_provider=primary_provider,
             secondary_fallback=secondary_fallback,
+            tertiary_fallback=tertiary_fallback,
             system_prompt=system_prompt,
             raw_dir=raw_dir,
             ledger=ledger,
@@ -1682,6 +1702,7 @@ def _run_gemini_batch_primary(
     page_records: dict[int, dict[str, Any]],
     blocks_by_page: dict[int, list[dict[str, Any]]],
     secondary_fallback: Any,
+    tertiary_fallback: Any = None,
     declared_scripts: frozenset[str] = frozenset(),
     page_hint: Callable[[int], str] | None = None,
     run_root: Path,
@@ -1896,6 +1917,7 @@ def _run_gemini_batch_primary(
                 total_pdf_pages=total_pdf_pages,
                 primary_provider=primary_provider,
                 secondary_fallback=secondary_fallback,
+                tertiary_fallback=tertiary_fallback,
                 system_prompt=system_prompt,
                 raw_dir=raw_dir,
                 ledger=ledger,
@@ -2096,6 +2118,7 @@ def _rescue_failed_page(
     total_pdf_pages: int,
     primary_provider: Any,
     secondary_fallback: Any = None,
+    tertiary_fallback: Any = None,
     system_prompt: str,
     raw_dir: Path,
     ledger: CostLedger,
@@ -2345,10 +2368,30 @@ def _rescue_failed_page(
         if band_hit is not None:
             return band_hit
 
-    # Step A3: Fast same-key secondary Gemini fallback (e.g. `gemini-3.6-flash` at $0.50/$3.00, `thinking_level=minimal`)
-    if secondary_fallback is not None and getattr(secondary_fallback, "model", None) != getattr(
-        primary_provider, "model", None
+    # Steps A3–A4: Deduplicated Gemini fallback chain (upgrade-first `gemini-4-neon`, then `gemini-3.8-flash`),
+    # exhausting full-page + 2-band split per fallback tier before advancing (D46).
+    _transient_or_auth = {
+        ProviderErrorKind.AUTH,
+        ProviderErrorKind.PROVIDER_UNAVAILABLE,
+        ProviderErrorKind.RATE_LIMITED,
+        ProviderErrorKind.TIMEOUT,
+    }
+    seen_models: set[str] = {str(getattr(primary_provider, "model", "") or "")}
+    fallback_chain: list[tuple[str, Any]] = []
+    for stage_name, fb in (
+        ("secondary_gemini_rescue", secondary_fallback),
+        ("tertiary_gemini_rescue", tertiary_fallback),
     ):
+        if fb is None:
+            continue
+        fb_model = str(getattr(fb, "model", "") or "")
+        if fb_model and fb_model in seen_models:
+            continue
+        if fb_model:
+            seen_models.add(fb_model)
+        fallback_chain.append((stage_name, fb))
+
+    for stage_name, fb in fallback_chain:
         reserved = ledger.acquire_slot()
         sec_prompt = (
             load_prompt("recitation_retry") if err.kind == ProviderErrorKind.RECITATION else load_prompt("page_extract")
@@ -2356,7 +2399,7 @@ def _rescue_failed_page(
         sec_settings: dict[str, Any] = {
             "system_instruction": system_prompt,
             "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-            "thinking_level": "minimal",
+            "thinking_level": "low",
             "max_output_tokens": 65536 if err.kind == ProviderErrorKind.MAX_TOKENS else 32768,
         }
         if service_tier:
@@ -2368,14 +2411,15 @@ def _rescue_failed_page(
             dynamic_suffix=f"Archival scan leaf {pnum} of {total_pdf_pages}.",
             settings=sec_settings,
         )
-        sec_res = secondary_fallback.generate(sec_req)
+        sec_res = fb.generate(sec_req)
+        fb_transient_or_auth = isinstance(sec_res, ProviderError) and sec_res.kind in _transient_or_auth
         if isinstance(sec_res, ProviderSuccess):
             prov = sec_res.provenance
             ledger.release_and_record(
                 reserved,
-                stage="secondary_gemini_rescue",
-                provider=prov.get("provider", secondary_fallback.name),
-                model=prov.get("model", secondary_fallback.model),
+                stage=stage_name,
+                provider=prov.get("provider", fb.name),
+                model=prov.get("model", fb.model),
                 cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                 page_number=pnum,
                 input_tokens=int(prov.get("input_tokens") or 0),
@@ -2396,33 +2440,39 @@ def _rescue_failed_page(
                 )
                 return pnum, p_rec, p_blocks
         else:
-            _release_error_or_record(
-                ledger, reserved, "secondary_gemini_rescue", secondary_fallback, sec_res, page_number=pnum
-            )
+            _release_error_or_record(ledger, reserved, stage_name, fb, sec_res, page_number=pnum)
 
-    # Step A4: Secondary provider 2-band split as last resort if primary lacked split capability or failed
-    if err.kind in {ProviderErrorKind.RECITATION, ProviderErrorKind.MAX_TOKENS} and isinstance(
-        secondary_fallback, GeminiProvider
-    ):
-        is_recitation = err.kind == ProviderErrorKind.RECITATION
-        band_hit = _rescue_recitation_split_bands(
-            pnum=pnum,
-            png_path=png_path,
-            pf=pf,
-            total_pdf_pages=total_pdf_pages,
-            primary_provider=secondary_fallback,
-            system_prompt=system_prompt,
-            raw_dir=raw_dir,
-            ledger=ledger,
-            prompt_name="recitation_retry" if is_recitation else "page_extract",
-            band_max_tokens=8192 if is_recitation else 32768,
-            cache_name=None,
-            service_tier=service_tier,
-            extract_prompt=extract_prompt,
-            declared_scripts=declared_scripts,
+        split_kind: ProviderErrorKind | None = None
+        if isinstance(sec_res, ProviderError) and sec_res.kind in {
+            ProviderErrorKind.RECITATION,
+            ProviderErrorKind.MAX_TOKENS,
+        }:
+            split_kind = sec_res.kind
+        elif err.kind in {ProviderErrorKind.RECITATION, ProviderErrorKind.MAX_TOKENS}:
+            split_kind = err.kind
+        can_fb_split = isinstance(fb, GeminiProvider) or (
+            "gemini" in str(getattr(fb, "name", "")).lower() and hasattr(fb, "generate")
         )
-        if band_hit is not None:
-            return band_hit
+        if not fb_transient_or_auth and split_kind is not None and can_fb_split:
+            is_recitation = split_kind == ProviderErrorKind.RECITATION
+            band_hit = _rescue_recitation_split_bands(
+                pnum=pnum,
+                png_path=png_path,
+                pf=pf,
+                total_pdf_pages=total_pdf_pages,
+                primary_provider=fb,
+                system_prompt=system_prompt,
+                raw_dir=raw_dir,
+                ledger=ledger,
+                prompt_name="recitation_retry" if is_recitation else "page_extract",
+                band_max_tokens=8192 if is_recitation else 32768,
+                cache_name=None,
+                service_tier=service_tier,
+                extract_prompt=extract_prompt,
+                declared_scripts=declared_scripts,
+            )
+            if band_hit is not None:
+                return band_hit
 
     return pnum, make_fail_closed_page_record(pnum, pf.source_page_sha256, f"{err.kind.value}: {err.message}"), []
 

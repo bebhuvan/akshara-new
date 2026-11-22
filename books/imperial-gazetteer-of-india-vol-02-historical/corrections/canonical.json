@@ -1,0 +1,28 @@
+{
+  "version": "correction-v2",
+  "book_id": "imperial-gazetteer-of-india-vol-02-historical",
+  "corrections": [
+    {
+      "correction_id": "v2-p0592-jalal",
+      "page_number": 592,
+      "block_id_hint": "p0592-b0008",
+      "anchor_text": "Iyaltimish (Altamsh) (1214–36), son-in-law of Qu",
+      "op": "set_text",
+      "replacement_tagged_text": "Iyaltimish (Altamsh) (1214–36), son-in-law of Qutb-ud-dīn, and continued his\nbuildings, subsequently Slave king of\nDelhi, 358, 359; repelled Jālal-ud-dīn,\nShāh of Khīva, retreating before Chingīz\nKhān, 358; annexed Sind and recovered\nBengal from the independent Khaljī\nruler, 359; his coinage, 144; his tomb,\n182; built the Kutb Minār, 359.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0109.webp: 1908 print literally sets macron on first 'a' ('Jālal-ud-dīn').",
+      "created_at": "2026-11-21T17:30:00+00:00"
+    },
+    {
+      "correction_id": "v2-p0594-wandiwash",
+      "page_number": 594,
+      "block_id_hint": "p0594-b0035",
+      "anchor_text": "Lally-Tollendal, Comte de, Governor of Pondicher",
+      "op": "set_text",
+      "replacement_tagged_text": "Lally-Tollendal, Comte de, Governor of Pondicherry, took (1758) Fort St. David, 473; quarrelled with his subordinates, 473; invested (1760) Madras, relieved by English fleet, 473; defeated (1760) by Coote at Wandiwāsh, 473; surrendered Pondicherry (1761), 473.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0110.webp: 1908 print has macron 'Wandiwāsh'.",
+      "created_at": "2026-11-21T17:30:00+00:00"
+    }
+  ]
+}

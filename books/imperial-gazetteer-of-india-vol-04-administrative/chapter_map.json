@@ -1,0 +1,26 @@
+{
+  "book_id": "imperial-gazetteer-of-india-vol-04-administrative",
+  "sections": [
+    {"kind": "frontmatter", "title": "Frontmatter", "start_page": 8, "end_page": 10, "start_block_id": "p0008-b0001", "end_block_id": "p0010-b0002"},
+    {"kind": "frontmatter", "title": "PREFACE", "start_page": 11, "end_page": 11, "start_block_id": "p0011-b0001", "end_block_id": "p0011-b0002"},
+    {"kind": "frontmatter", "title": "INTRODUCTORY NOTES", "start_page": 13, "end_page": 16, "start_block_id": "p0013-b0001", "end_block_id": "p0016-b0004"},
+    {"kind": "frontmatter", "title": "TABLE OF CONTENTS", "start_page": 17, "end_page": 38, "start_block_id": "p0017-b0001", "end_block_id": "p0038-b0024"},
+    {"kind": "chapter", "title": "CHAPTER I — The Government of India", "start_page": 39, "end_page": 83, "start_block_id": "p0039-b0001", "end_block_id": "p0083-b0006"},
+    {"kind": "chapter", "title": "CHAPTER II — Administrative Divisions", "start_page": 84, "end_page": 95, "start_block_id": "p0084-b0001", "end_block_id": "p0095-b0007"},
+    {"kind": "chapter", "title": "CHAPTER III — The Native States", "start_page": 96, "end_page": 141, "start_block_id": "p0096-b0001", "end_block_id": "p0141-b0010"},
+    {"kind": "chapter", "title": "CHAPTER IV — Foreign Relations", "start_page": 142, "end_page": 163, "start_block_id": "p0142-b0001", "end_block_id": "p0163-b0016"},
+    {"kind": "chapter", "title": "CHAPTER V — Legislation and Justice", "start_page": 164, "end_page": 197, "start_block_id": "p0164-b0001", "end_block_id": "p0197-b0017"},
+    {"kind": "chapter", "title": "CHAPTER VI — Finance", "start_page": 198, "end_page": 241, "start_block_id": "p0198-b0001", "end_block_id": "p0241-b0031"},
+    {"kind": "chapter", "title": "CHAPTER VII — Land Revenue", "start_page": 242, "end_page": 279, "start_block_id": "p0242-b0001", "end_block_id": "p0279-b0019"},
+    {"kind": "chapter", "title": "CHAPTER VIII — Miscellaneous Revenue", "start_page": 280, "end_page": 315, "start_block_id": "p0280-b0001", "end_block_id": "p0315-b0016"},
+    {"kind": "chapter", "title": "CHAPTER IX — Local and Municipal Government", "start_page": 316, "end_page": 344, "start_block_id": "p0316-b0001", "end_block_id": "p0344-b0042"},
+    {"kind": "chapter", "title": "CHAPTER X — Public Works Organization", "start_page": 345, "end_page": 363, "start_block_id": "p0345-b0001", "end_block_id": "p0363-b0013"},
+    {"kind": "chapter", "title": "CHAPTER XI — Army", "start_page": 364, "end_page": 421, "start_block_id": "p0364-b0001", "end_block_id": "p0421-b0003"},
+    {"kind": "chapter", "title": "CHAPTER XII — Police and Jails", "start_page": 422, "end_page": 444, "start_block_id": "p0422-b0001", "end_block_id": "p0444-b0019"},
+    {"kind": "chapter", "title": "CHAPTER XIII — Education", "start_page": 445, "end_page": 494, "start_block_id": "p0445-b0001", "end_block_id": "p0494-b0027"},
+    {"kind": "chapter", "title": "CHAPTER XIV — Medical Administration, Hospitals, and Sanitation", "start_page": 495, "end_page": 518, "start_block_id": "p0495-b0001", "end_block_id": "p0518-b0030"},
+    {"kind": "chapter", "title": "CHAPTER XV — Surveys", "start_page": 519, "end_page": 550, "start_block_id": "p0519-b0001", "end_block_id": "p0550-b0003"},
+    {"kind": "chapter", "title": "CHAPTER XVI — Currency and Banking", "start_page": 551, "end_page": 564, "start_block_id": "p0551-b0001", "end_block_id": "p0564-b0005"},
+    {"kind": "backmatter", "title": "INDEX", "start_page": 565, "end_page": 590, "start_block_id": "p0565-b0001", "end_block_id": "p0590-b0014"}
+  ]
+}

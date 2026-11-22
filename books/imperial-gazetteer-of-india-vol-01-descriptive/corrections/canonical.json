@@ -1,0 +1,2797 @@
+{
+  "version": "correction-v2",
+  "book_id": "imperial-gazetteer-of-india-vol-01-descriptive",
+  "corrections": [
+    {
+      "correction_id": "v1-p0138-bikaner",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0006",
+      "anchor_text": "One of the most interesting among sub-recent",
+      "op": "set_text",
+      "replacement_tagged_text": "One of the most interesting among sub-recent and recent formations is the calcareous freestone, largely used for building purposes in the Bombay Presidency, which is quarried from deposits that occur near Porbandar and other places on the Kāthiāwār coast. The rock consists largely of the remains of minute foraminifera, with small quantities of sand grains which have been transported by the wind from the sea-shore. Deposits of this nature attain thicknesses of 200 feet, showing their characteristic false-bedding, near Junāgarh, which is 30 miles from the coast; but the foraminifera are carried much farther inland, being found as far as Bīkaner in the Rājputāna desert. The rounded and small shells of the foraminifera which make up such a large part of the Porbandar stone are often mistaken for oolitic grains, which also occur in the deposit (<b>23</b>).",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0005.webp: scan prints Bīkaner.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0221-brace",
+      "page_number": 221,
+      "block_id_hint": "p0221-b0014",
+      "anchor_text": "10. { Malvaceae. Rubiaceae. Acanthaceae. Urti",
+      "op": "set_text",
+      "replacement_tagged_text": "10. { <i>Malvaceae</i>. <i>Rubiaceae</i>. <i>Acanthaceae</i>. <i>Urticaceae</i>.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0013.webp: printed brace '{' is crisp.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0233-nilgiri",
+      "page_number": 233,
+      "block_id_hint": "p0233-b0005",
+      "anchor_text": "At elevations above 6,000 feet a few temperat",
+      "op": "set_text",
+      "replacement_tagged_text": "At elevations above 6,000 feet a few temperate northern genera appear, fewer than might have been expected in mountains that attain heights of upwards of 7,000 and 8,000 feet. Of these genera, <i>Agrimonia</i>, <i>Crawfurdia</i>, and <i>Poterium</i> are not Peninsular. The following are Peninsular: <i>Anemone</i>, <i>Thalictrum</i>, <i>Berberis</i>, <i>Cardamine</i>, <i>Viola</i>, <i>Cerastium</i>, <i>Geranium</i>, <i>Rubus</i>, <i>Potentilla</i>, <i>Alchemilla</i>, <i>Sanicula</i>, <i>Pimpinella</i>, <i>Peucedanum</i>, <i>Galium</i>, <i>Valeriana</i>, <i>Dipsacus</i>, <i>Artemisia</i>, <i>Vaccinium</i>, <i>Gualtheria</i>, <i>Rhododendron</i>, <i>Gentiana</i>, <i>Swertia</i>, <i>Calamintha</i>, <i>Teucrium</i>, <i>Allium</i>. Of Peninsular temperate genera that are absent in Ceylon, <i>Fragaria</i> and <i>Rosa</i> are two the occurrence of which might have been expected, both being Nīlgiri genera.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0015.webp: scan prints Nīlgiri.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0238-nilgiri",
+      "page_number": 238,
+      "block_id_hint": "p0238-b0005",
+      "anchor_text": "A conspicuous feature of the western district",
+      "op": "set_text",
+      "replacement_tagged_text": "A conspicuous feature of the western district of this Sub-region is the open unforested character of elevations above 4,000 feet, reminiscent of the Nīlgiri Hills and presenting genera of trees, shrubs, and herbs common to that far-distant region (see p. 188). It is in one spot of a few yards wide alone in all Burma<sup>1</sup> (in the Jaintiā Hills) that the Pitcher-plant (<i>Nepenthes khasiana</i>) is found growing prostrate among wet grass and stones, at an elevation of about 4,000 feet. It is the northernmost known member of this singular genus, its British Indian congeners being natives of Ceylon and the Malayan Peninsula, the latter 1,500 miles to the southward, and they are all climbers. It has not been found elsewhere.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0016.webp: scan prints Nīlgiri.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0311-nilgiris",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0006",
+      "anchor_text": "The majority of the species belonging to the",
+      "op": "set_text",
+      "replacement_tagged_text": "The majority of the species belonging to the various genera are small and rare; the number of kinds often met with is not great. Among the commonest is a small species of frog which is found all over the country about ponds and marshes, and which attracts attention by its peculiar habit, when alarmed, of jumping along the surface of the water. In books of natural history this habit is wrongly attributed to <i>Rana tigrina</i>, a large frog with rather short webs to the toes; but the jumper is really a much smaller species (<i>R. cyanophlyctis</i>), the body of which is from 2 to 2½ inches long and the toes fully webbed. Another common small species, with half-webbed toes, and less aquatic than <i>R. cyanophlyctis</i>, is <i>R. limnocharis</i>. <i>R. tigrina</i> is a fairly common frog, measuring 6 inches in length; it is often found at some distance from water, and is said occasionally to devour young ducks and chickens. Another frog that is not uncommon in Peninsular India and Ceylon is the ‘Chunam frog’ of Madras (<i>Rhacophorus maculatus</i>). This is one of the frogs distinguished by having the tips of the fingers and toes expanded, an arrangement which, by increasing the power of the animal to cling to inclined or vertical surfaces, enables it to climb trees or rocks. This expansion of the finger and toe-tips is also found in several Indian kinds of typical <i>Rana</i>, which is distinguished from <i>Rhacophorus</i> by wanting the intercalary ossification between the penultimate and distal phalanges of the digits characteristic of the latter. Another genus of tree-frogs well represented in the hills of Southern India and Ceylon, and distinguished from <i>Rhacophorus</i> by the want of vomerine teeth, is <i>Ixalus</i>, among the members of which some species, one of them occurring on the Nīlgiris, have become well known by their ‘peculiar loud clear metallic tinkling call,’ as Jerdon described it. The genus <i>Ixalus</i> is remarkable for its geographical distribution. No less than fourteen species out of about twenty-five recorded are",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0021.webp: scan prints Nīlgiris.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0576-bhojpuri",
+      "page_number": 576,
+      "block_id_hint": "p0576-b0010",
+      "anchor_text": "Bihārī, the language of Bihār, Patna,\nGayā, T",
+      "op": "set_text",
+      "replacement_tagged_text": "Bihārī, the language of Bihār, Patna,\nGayā, Tirhut, Bhojpur, Choṭā Nāgpur,\n375; its three dialects, Maithilī,\nMagahī, and Bhojpurī, 375, 376. <i>See\nalso</i> Magadha.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0111.webp: scan prints Bhojpurī.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0585-nilgiri",
+      "page_number": 585,
+      "block_id_hint": "p0585-b0010",
+      "anchor_text": "Goats (wild), chiefly Himālayan, 233;\nthe Asi",
+      "op": "set_text",
+      "replacement_tagged_text": "Goats (wild), chiefly Himālayan, 233;\nthe Asiatic ibex, 233; the Persian wild\ngoat or Sind ibex, 233; the Mārkhor,\nthe finest of wild goats, 233, 234; the\nNīlgiri wild goat or ibex of sportsmen, 234; goat antelopes, the Serow,\nthe Gural, 234.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0113.webp: scan prints Nīlgiri.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0588-aligarh",
+      "page_number": 588,
+      "block_id_hint": "p0588-b0014",
+      "anchor_text": "433; sufferings of Brāhmanism and\nBuddhism fr",
+      "op": "set_text",
+      "replacement_tagged_text": "433; sufferings of Brāhmanism and\nBuddhism from Muslim invaders and\nraiders from the tenth to the sixteenth\ncentury, 433; general tolerance of the\nMuhammadan rulers, 434; Aurangzeb\nand Tipū Sultān exceptions to rule,\n434; power and progress of Islām,\n434; due to its own vitality rather than\nto conversion, 435; the regions of its\nstrength, 434, 435; increase in Eastern\nBengal, 435; the Musalmān healthier,\nbetter fed, and more reproductive than\nthe Hindu, 435; its democracy an\nattraction to low-caste men, 435; its\ndebt to Animism and Hinduism, 435;\nits fusion with Animism in the Pachpiriyas, 435, 436; sects of Islām, 436–\n438; Sunnis and Shiahs, 436; minor\nsects: the Wahābis, puritanical and\naggressive, 436, 437; Sūfiism, a combination of Aryan pantheism with\nSemitic monotheism, 437; the Ahmadiyas, the claim of their leader to be at\nonce Mahdi and Messiah, 438; the Moplahs, the Bohras, and the Khojas, 438;\nthe revival of Islām in Northern India,\ncheap circulation of sacred books, and\ndesire for education, Anglo-Oriental\nCollege at Alīgarh, 438. <i>See also</i>\nMuhammadanism.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0116.webp: scan prints Alīgarh.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0594-nilgiris",
+      "page_number": 594,
+      "block_id_hint": "p0594-b0026",
+      "anchor_text": "Nilgiris, physical aspects of, 40; climate an",
+      "op": "set_text",
+      "replacement_tagged_text": "Nīlgiris, physical aspects of, 40; climate and vegetation, 40, 187; meteorology of, 114, 143; botany of, 187, 188; the Sholas, 188; resemblance to Flora of cool hill regions of N. Burma, 188; exotic plantations in, 189; dialects of, 381.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0119.webp: scan prints Nīlgiris.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0602-nilgiris",
+      "page_number": 602,
+      "block_id_hint": "p0602-b0007",
+      "anchor_text": "Sholas, indigenous forests of Nilgiris,\n40; b",
+      "op": "set_text",
+      "replacement_tagged_text": "Sholas, indigenous forests of Nīlgiris,\n40; botany of, 188; of Anaimalais and\nPalnis, 188.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0122.webp: scan prints Nīlgiris.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0093-grid1",
+      "page_number": 93,
+      "block_id_hint": "p0093-b0001",
+      "anchor_text": "FOSSILIFEROUS. | ARYAN GROUP. | Raised beache",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "header",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 2,
+              "rowspan": 1
+            },
+            {
+              "text": "Marine formations.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Fresh-water formations.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Approximate age in European and American equivalents.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "FOSSILIFEROUS.",
+              "colspan": 1,
+              "rowspan": 3
+            },
+            {
+              "text": "ARYAN GROUP.",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "Raised beaches; coral banks . . . . .\nCuddalore sandstones . . . . . .\nMakrān series . . . . . . .\nGāj, Yenangyaung, and Prome series .\nNāri . . . . . . . . .\nKīrthar, Rānikot, Sabāthu . . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Recent alluvium; Porbandar stone; Desert sand.\nOlder alluvium of Narbadā and Godāvari.\nUpper Siwāliks, Irrawaddy series . .\nLower Manchhar . . . . .\nKasauli . . . . . . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Recent\nPleistocene } Post\nTertiary.\nPliocene\nMiocene\nOligocene } Tertiary.\nEocene",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "CAINOZOIC.",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0093.png: restore column headers and align FOSSILIFEROUS (r3) + ARYAN GROUP (r2) to 6-col grid.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0093-grid5",
+      "page_number": 93,
+      "block_id_hint": "p0093-b0005",
+      "anchor_text": "ARCHAEAN GROUP. | Great Eparchaean interval.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "ARCHAEAN GROUP.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Great Eparchaean interval.</i>\nDhārwārian . . . . . . . . .\nEruptive gneisses and granites: charnockites and norites of Southern India; anorthosites of Bengal.\nSchistose gneisses, often with intruded pegmatites like those of the mica-mining areas . .\nOldest gneisses . . . . . . . .",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Huronian\nLaurentian\nKeewatin\nCoutchiching",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ARCHAEAN.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0093.png: Archaeaan formations span Marine+Fresh-water (c2, r1) in 6-col grid.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0129-pad",
+      "page_number": 129,
+      "block_id_hint": "p0129-b0008",
+      "anchor_text": "Siwālik series . . | { | Upper Siwālik.\nMiddl",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Siwālik series . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "{",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Upper Siwālik.\nMiddle Siwālik.\nLower Siwālik or Nāhan stage.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0004.webp: pad trailing empty col 4 to match Murree beds col in p0129-b0009.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0156-hdr1",
+      "page_number": 156,
+      "block_id_hint": "p0156-b0006",
+      "anchor_text": "| NORMAL RAINFALL (inches).",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Division.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Normal Rainfall</sc> (inches).",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0011.webp: Division spans 2 header rows.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0156-hdr2",
+      "page_number": 156,
+      "block_id_hint": "p0156-b0007",
+      "anchor_text": "Division. | March. | April. | May.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "March.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "April.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "May.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0011.webp: month subheaders under cols 2-4.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0232-pad",
+      "page_number": 232,
+      "block_id_hint": "p0232-b0014",
+      "anchor_text": "Melastomaceae | C. 52/P. 36,",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Melastomaceae</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>C. 52</sup>/<sub>P. 36</sub>,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0014.webp: pad 2-cell final row of 3-pair listing to 6 cols.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0244-pad",
+      "page_number": 244,
+      "block_id_hint": "p0244-b0010",
+      "anchor_text": "Palmeae | M. 10/B. 68.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Palmeae</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>M. 10</sup>/<sub>B. 68</sub>.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0017.webp: pad 2-cell final row of 3-pair listing to 6 cols.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0429-r5",
+      "page_number": 429,
+      "block_id_hint": "p0429-b0005",
+      "anchor_text": "TIBETO-CHINESE FAMILY (cont.).\nTIBETO-BURMAN",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<b>TIBETO-CHINESE FAMILY</b> (<i>cont.</i>).\n<b>TIBETO-BURMAN BRANCH</b> (<i>cont.</i>).\nTibeto-Himālayan Sub-branch (<i>cont.</i>).",
+          "colspan": 1,
+          "rowspan": 27
+        },
+        {
+          "text": "<b>Non-pronominalized Himālayan Group.</b>\n(Most of the languages of this group really belong to Nepāl. The presence of Padhī, Kāmī, and Mānjhī is accidental. Kāmī and Mānjhī are the names of Nepāl tribes, and it is doubtful if the names also denote languages.)",
+          "colspan": 1,
+          "rowspan": 10
+        },
+        {
+          "text": "Gūrung.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7,481",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bengal and Assam.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0429.png: col 1 spans all 27 data rows; col 2 Non-pronominalized Group spans 10 rows.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0429-r15",
+      "page_number": 429,
+      "block_id_hint": "p0429-b0015",
+      "anchor_text": "Pronominalized Himālayan Group.\nEastern Sub-g",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<b>Pronominalized Himālayan Group.</b>\n<i>Eastern Sub-group.</i>\n(All the languages of this sub-group really belong to Nepāl. The presence of many of them in British India is accidental.)",
+          "colspan": 1,
+          "rowspan": 17
+        },
+        {
+          "text": "Dhīmāl.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "611",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "„",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0429.png: Pronominalized Group spans remaining 17 rows.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0530-b9",
+      "page_number": 530,
+      "block_id_hint": "p0530-b0009",
+      "anchor_text": "Cossipore—Chitpur . |  |  | 38. Ambāla* . | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Cossipore—Chitpur .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "101,348",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "+ 18,143",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "38. Ambāla<sup>*</sup> .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "78,638",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "— 656",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0530.png: braced suburban group r3.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0530-b10",
+      "page_number": 530,
+      "block_id_hint": "p0530-b0010",
+      "anchor_text": "Māniktala . | 101,348 | + 18,143 | 39. Bhopāl",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Māniktala .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "39. Bhopāl .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "77,023",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "+ 6,685",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0530.png: col 2-3 inherited from r3 brace.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0530-b11",
+      "page_number": 530,
+      "block_id_hint": "p0530-b0011",
+      "anchor_text": "Garden Reach .",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Garden Reach .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "40. Calicut<sup>*</sup> .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "76,981",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "+ 10,903",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0530.png: align Garden Reach with Calicut.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0530-b12",
+      "page_number": 530,
+      "block_id_hint": "p0530-b0012",
+      "anchor_text": "40. Calicut* . | 76,981 | + 10,903",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0530.png: moved into p0530-b0011 cols 4-6.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0530-b13",
+      "page_number": 530,
+      "block_id_hint": "p0530-b0013",
+      "anchor_text": "41. Shāhjahānpur* . | 76,458 | — 2,064",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41. Shāhjahānpur<sup>*</sup> .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "76,458",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "— 2,064",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0530.png: pad cols 1-3 on 2-line Shāhjahānpur row.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0530-b46",
+      "page_number": 530,
+      "block_id_hint": "p0530-b0046",
+      "anchor_text": "74. Coimbatore | 53,080 | + 6,697",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "74. Coimbatore",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "53,080",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "+ 6,697",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0530.png: pad cols 1-3 opposite 2-line Lashkar gap.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0553-total",
+      "page_number": 553,
+      "block_id_hint": "p0553-b0018",
+      "anchor_text": "All ages . . | 40.6 | 38.6 | 20.2 | 18.0 | |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "All ages . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "40·6\n39·6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38·6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20·2\n19·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0553.png: align All ages row to 10-col table width matching blind strip.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0565-h1a",
+      "page_number": 565,
+      "block_id_hint": "p0565-b0005",
+      "anchor_text": "|  | DEATHS FROM |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Period.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Admissions to\nhospital\n(all\ncauses).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Deaths from</sc>",
+          "colspan": 5,
+          "rowspan": 1
+        },
+        {
+          "text": "All\ncauses.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "In-\nvalid-\ning.",
+          "colspan": 1,
+          "rowspan": 2
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0565.png: col 1,2,8,9 span r2.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0565-h1b",
+      "page_number": 565,
+      "block_id_hint": "p0565-b0006",
+      "anchor_text": "Period. | Admissions to\nhospital\n(all\ncauses)",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Cholera.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Enteric\nfever.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Other\nfevers<sup>*</sup>.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Hepa-\ntitis.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Dysentery\nand\ndiar-\nrhoea.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0565.png: 5 Deaths-from subheaders under c5.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0565-h2",
+      "page_number": 565,
+      "block_id_hint": "p0565-b0011",
+      "anchor_text": "Constantly sick. | Cholera. | Enteric fever.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Constantly sick.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Cholera.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Enteric fever.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Other fevers<sup>*</sup>.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Tubercle of lungs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Other respiratory\ndiseases.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Hepatic inflam-\nmation and\nabscess.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Dysentery and\ndiarrhoea.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Venereal diseases.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "All causes.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0565.png: Constantly sick spans numeric + A/D subcol (c2).",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0567-h1",
+      "page_number": 567,
+      "block_id_hint": "p0567-b0008",
+      "anchor_text": "| PERIOD 1833–53*.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Presidency Army</sc>.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "<sc>Period</sc> 1833–53<sup>*</sup>.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0567.png: align Presidency Army c1,r3 across 3 header rows.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0567-h2",
+      "page_number": 567,
+      "block_id_hint": "p0567-b0009",
+      "anchor_text": "Presidency Army. | Ratios per mille of streng",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Ratios per mille of strength of deaths from</sc>",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0567.png: subheader across cols 2-6.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0567-h3",
+      "page_number": 567,
+      "block_id_hint": "p0567-b0010",
+      "anchor_text": "| Cholera. | Dysentery and diarrhoea. | Phthi",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Cholera.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Dysentery and diarrhoea.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Phthisis.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Fevers.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "All causes.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0567.png: 5 cause subheaders.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0568-h1",
+      "page_number": 568,
+      "block_id_hint": "p0568-b0012",
+      "anchor_text": "Prisoners in the Jails of Presidencies. | Per",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Prisoners in the Jails of Presidencies.</sc>",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Period.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Admissions to hospital (all causes).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Deaths from</sc>",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0568.png: 8-col header with Deaths from c5.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0568-h2",
+      "page_number": 568,
+      "block_id_hint": "p0568-b0013",
+      "anchor_text": "||| Fevers. | Dysentery and diarrhoea. | Chol",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Fevers.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Dysentery and diarrhoea.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cholera.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Pulmonary phthisis.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "All causes.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0568.png: 5 subheaders under Deaths from.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0568-split14",
+      "page_number": 568,
+      "block_id_hint": "p0568-b0014",
+      "anchor_text": "Bengal . . | 1833–54 | 1,235 | 10.9 | 21.7 |",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1833–54",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,235",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10·9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "21·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "8·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "72·5",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1831–53",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,281",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "13·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15·0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10·9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "61·5",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras . .",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1844–53",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,050",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "4·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "17·0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2·6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "61·3",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0568.png: split 3 fused Presidency rows into clean 8-col rows with printed middots.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0568-tot15",
+      "page_number": 568,
+      "block_id_hint": "p0568-b0015",
+      "anchor_text": "India . . | | 1,230 | 10.8 | 20.7 | 9.3 | 1.3",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "India . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,230",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "70·7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0568.png: restore printed raised middots on India total row.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0569-h1",
+      "page_number": 569,
+      "block_id_hint": "p0569-b0005",
+      "anchor_text": "Province. | Sickness. | Deaths from",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Province</sc>.",
+          "colspan": 2,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Sickness</sc>.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Deaths from</sc>",
+          "colspan": 6,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0569.png: 10-col header spans.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0569-b0007",
+      "page_number": 569,
+      "block_id_hint": "p0569-b0007",
+      "anchor_text": "Bengal . | 1881–94 | 45 | 1,324 | 3·3 | 5·0 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Bengal .",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "1881–94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,324",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45·9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0569.png: Bengal . spans both period rows (r2).",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0569-b0009",
+      "page_number": 569,
+      "block_id_hint": "p0569-b0009",
+      "anchor_text": "Assam . | 1881–94 | 55 | 1,836 | 3·5 | 5·3 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Assam .",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "1881–94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "55",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,836",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5·6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "48·9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0569.png: Assam . spans both period rows (r2).",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0569-b0013",
+      "page_number": 569,
+      "block_id_hint": "p0569-b0013",
+      "anchor_text": "Punjab . | 1881–94 | 36 | 1,486 | 3·0 | 1·6 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Punjab .",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "1881–94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,486",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1·6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "33·2",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0569.png: Punjab . spans both period rows (r2).",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0569-b0017",
+      "page_number": 569,
+      "block_id_hint": "p0569-b0017",
+      "anchor_text": "Bombay . | 1881–94 | 27 | 766 | 2·9 | 1·7 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Bombay .",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "1881–94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "27",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "766",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32·2",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0569.png: Bombay . spans both period rows (r2).",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0569-b0019",
+      "page_number": 569,
+      "block_id_hint": "p0569-b0019",
+      "anchor_text": "Madras . | 1881–94 | 27 | 739 | 1·0 | 4·4 | 1",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Madras .",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "1881–94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "27",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "739",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30·9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0569.png: Madras . spans both period rows (r2).",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0569-b0021",
+      "page_number": 569,
+      "block_id_hint": "p0569-b0021",
+      "anchor_text": "Berār . | 1881–94 | 19 | 688 | 1·5 | 0·6 | 2·",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Berār .",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "1881–94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "688",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0·6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17·0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0569.png: Berār . spans both period rows (r2).",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0569-b0023",
+      "page_number": 569,
+      "block_id_hint": "p0569-b0023",
+      "anchor_text": "Burma . | 1881–94 | 41 | 955 | 2·1 | 6·9 | 10",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Burma .",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "1881–94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "955",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2·6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38·3",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0569.png: Burma . spans both period rows (r2).",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0569-b0025",
+      "page_number": 569,
+      "block_id_hint": "p0569-b0025",
+      "anchor_text": "Andamans . | 1881–94 | 62 | 1,745 | 3·9 | ..",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Andamans .",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "1881–94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "62",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,745",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "..",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31·7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0569.png: Andamans . spans both period rows (r2).",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0569-b0027",
+      "page_number": 569,
+      "block_id_hint": "p0569-b0027",
+      "anchor_text": "All India . | 1881–94 | 38 | 1,099 | 2·4 | 2·",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "All India .",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "1881–94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,099",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "33·8",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0569.png: All India . spans both period rows (r2).",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0572-b10",
+      "page_number": 572,
+      "block_id_hint": "p0572-b0010",
+      "anchor_text": "1861–70 | 5·0 | 2·5* | 1859–70 | 21·8 | 8·9",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1858–67 .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1861–70",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2·5<sup>*</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1859–70",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "21·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8·9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0572.png: merge 1858-67 European with aligned 1861-70 Native and 1859-70 Prisoners.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0572-b11",
+      "page_number": 572,
+      "block_id_hint": "p0572-b0011",
+      "anchor_text": "1858–67 . | 15·1 | 9·1",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0572.png: merged into p0572-b0010.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0549-drop-h",
+      "page_number": 549,
+      "block_id_hint": "p0549-b0006",
+      "anchor_text": "Province. | Ratio per 1,000 of\npopulation\n(Me",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Replaced by full Urban/Rural table via split_block on p0549-b0005.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0549-restore",
+      "page_number": 549,
+      "block_id_hint": "p0549-b0005",
+      "anchor_text": "The results of urban and rural conditions on",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The results of urban and rural conditions on the birth-rate will be gathered from the statement below :—"
+        },
+        {
+          "type": "table_row",
+          "table_role": "header",
+          "cells": [
+            {
+              "text": "<sc>Province</sc>.",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "Ratio per 1,000 of population (Mean of 1892–6)<sup>2</sup>.",
+              "colspan": 2,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "header",
+          "cells": [
+            {
+              "text": "Urban.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Rural.",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "24·9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "34·3",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Assam.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "24·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "31·5",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "United Provinces",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "40·2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "37·4",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Punjab",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "40·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "43·8",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Central Provinces",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "32·2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "35·7",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Berār",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "38·2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "37·5",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "32·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "27·4",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "28·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "36·4",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Burma",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "22·3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "28·6",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "body",
+          "tagged_text": "The rates are, as a rule, lower in the towns, and lowest in the large industrial centres, owing, chiefly, to the unequal sex distribution of their population which is affected by the demand for adult male labourers—e.g. in Calcutta (1901) the proportion of males to females was as two to one, in Bombay over three to two, and in Rangoon nearly two and a half to one. The tendency to a general rise in the price of food which has marked recent times, while benefiting the agriculturist, has doubtless pressed heavily on the poorer classes in towns, where also the general standard of vitality is lower. Lastly, the women are frequently sent to their rural homes for their confinement."
+        },
+        {
+          "type": "margin_note",
+          "tagged_text": "Proportion of still-births."
+        },
+        {
+          "type": "body",
+          "tagged_text": "The record of still-births has unfortunately not been maintained generally, but for Berār the returns give what is doubtless a fair indication of the proportion which occur in an agricultural community in India. Here, during the decade ending 1900, still-born males were at the rate of 5·2, and females of 4·1, per cent. of the live-births of the respective sexes. In the larger cities, however, the rates are far higher : in Calcutta the average for the three years ending 1900 was 8 per cent. of the live-births ; in Rangoon it was 11·6 per cent. ; and in Bombay the mean for 1895–9 was 12·9 per cent., rising to 18·7 in the last year. But here the rates have recently"
+        },
+        {
+          "type": "footnote",
+          "note_label": "1",
+          "tagged_text": "<sup>1</sup> See article ‘Sex,’ <i>Encyclopaedia Britannica</i>, 9th Edition."
+        },
+        {
+          "type": "footnote",
+          "note_label": "2",
+          "tagged_text": "<sup>2</sup> Statistics for later years furnished to the Government of India do not discriminate between urban and rural birth-rates."
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0549.png: restore Urban/Rural birth-rates table, two body paragraphs, margin note, and two footnotes dropped on early STOP.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0560-drop-h",
+      "page_number": 560,
+      "block_id_hint": "p0560-b0006",
+      "anchor_text": "Cause of death. | Bengal. | Assam. | United P",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Replaced by full tables & prose via split_block on p0560-b0005.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    },
+    {
+      "correction_id": "v1-p0560-restore",
+      "page_number": 560,
+      "block_id_hint": "p0560-b0005",
+      "anchor_text": "Composition of the Death-rate per 1,000, as r",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_caption",
+          "tagged_text": "<i>Composition of the Death-rate per</i> 1,000, <i>as registered, under\nNormal Conditions.</i>"
+        },
+        {
+          "type": "table_row",
+          "table_role": "header",
+          "cells": [
+            {
+              "text": "Cause of death.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Bengal.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Assam.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "United Provinces.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Punjab.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Central Provinces.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Berār.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Madras.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Bombay.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Lower Burma.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "All India.",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Cholera",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2·9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·8",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2·0",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Small-pox",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·8",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·3",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Fevers",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "23·3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "18·0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "24·9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "19·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "21·2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "20·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "8·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "21·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "20·3",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Dysentery and diarrhoea",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5·0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·8",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·8",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·8",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·1",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "All other causes",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5·9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "4·3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "8·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "12·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9·6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "8·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6·4",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "total",
+          "cells": [
+            {
+              "text": "All causes",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "32·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "31·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "32·6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "30·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "33·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "41·6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "20·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "30·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "22·2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "30·1",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "body",
+          "tagged_text": "These figures are the means of five years of a fairly normal period (1892–6), and are subject to the qualifications already indicated. The cholera rate of the United Provinces is a little higher than the normal, and for the rest it may be said that the Berār figures most nearly represent the truth. To show how the rates are modified by exceptional causes, the figures recorded in three areas recently affected by famine are subjoined."
+        },
+        {
+          "type": "table_caption",
+          "tagged_text": "<i>Mortality rates per</i> 1,000 <i>of Population in Famine Areas.</i>"
+        },
+        {
+          "type": "table_row",
+          "table_role": "header",
+          "cells": [
+            {
+              "text": "<sc>Province.</sc>",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Cholera.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Small-pox.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Fevers.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Dysentery and diarrhoea.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "All other causes.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "All causes.",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Berār (1900)",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "29·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "22·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "24·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "82·7",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Central Provinces (1897).",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6·0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "41·0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "8·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "13·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "69·3",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Central Provinces (1900).",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·8",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "28·8",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "57·8",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay (1900).",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "8·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "28·9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "11·6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "20·4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "70·1",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "body",
+          "tagged_text": "This exhibits the effects of a diminished power of resistance to all disease causes, which acquired epidemic force owing to deficient and improper food, impure water, and the wanderings of the people in search of work and relief."
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0560.png: restore both statistical tables and body paragraphs dropped on early STOP.",
+      "created_at": "2026-11-21T07:55:00+00:00"
+    }
+  ]
+}

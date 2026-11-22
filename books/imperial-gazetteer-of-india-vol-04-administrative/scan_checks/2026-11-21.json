@@ -1,0 +1,186 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "imperial-gazetteer-of-india-vol-04-administrative",
+  "check_id": "scan-check-2026-11-21",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-21T22:08:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 131,
+      "block_id": "p0131-b0018",
+      "token": "77,395",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0131.png: TOTAL 77,395 | 8,510,317 | 4,21 exact (blind strip clipped header word)."
+    },
+    {
+      "page_number": 133,
+      "block_id": "p0133-b0013",
+      "token": "128,918",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0133.png: TOTAL 128,918 | 9,841,765 | 3,20 exact (blind strip clipped '12')."
+    },
+    {
+      "page_number": 134,
+      "block_id": "p0134-b0007",
+      "token": "78,034",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0134.png: Baluchistan TOTAL 78,034 | 428,640 | 10 exact."
+    },
+    {
+      "page_number": 137,
+      "block_id": "p0137-b0008",
+      "token": "5,079",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0137.png: United Provinces TOTAL 5,079 | 802,097 | 36 exact."
+    },
+    {
+      "page_number": 139,
+      "block_id": "p0139-b0015",
+      "token": "67,011",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0139.png: Burma TOTAL (approximate) 67,011 | 1,177,987 | 13 1/2 exact."
+    },
+    {
+      "page_number": 140,
+      "block_id": "p0140-b0013",
+      "token": "29,435",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0140.png: Central Provinces TOTAL 29,435 | 1,996,383 | 21 exact."
+    },
+    {
+      "page_number": 141,
+      "block_id": "p0141-b0008",
+      "token": "824,283",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0141.png: Grand Total across Appendix Parts I-V(h) 824,283 | 68,210,660 | 25,29 exact."
+    },
+    {
+      "page_number": 196,
+      "block_id": "p0196-b0022",
+      "token": "716,241",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0196.png: Total offences committed 716,241 | 1,082,795 | 1,121,531 sums the 3 Offences rows directly below it."
+    },
+    {
+      "page_number": 238,
+      "block_id": "p0238-b0018",
+      "token": "1,54,93",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0238.png: Table I Debt Total 1,54,93..3,21,35 exact sum of Sterling + Rupee debt rows."
+    },
+    {
+      "page_number": 239,
+      "block_id": "p0239-b0021",
+      "token": "39,17",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0239.png: Table II Total Net Revenue 39,17..65,17 exact (italic Miscellaneous figures denote negative excess expenditure)."
+    },
+    {
+      "page_number": 240,
+      "block_id": "p0240-b0030",
+      "token": "39,57",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0240.png: Table III Total Net Expenditure 39,57..58,28 exact (italics denote excess of receipts)."
+    },
+    {
+      "page_number": 241,
+      "block_id": "p0241-b0030",
+      "token": "4,61",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0241.png: Table IV Grand total of charges 4,61..2,84 exact."
+    },
+    {
+      "page_number": 315,
+      "block_id": "p0315-b0014",
+      "token": "1,89",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0315.png: Table VI 1872-3/1876-7 totals 1,89 and 1,93 have 'Details not available.' above rule."
+    },
+    {
+      "page_number": 322,
+      "block_id": "p0322-b0007",
+      "token": "1",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0321.png & page_0322.png: 1907 compositor omitted inline callout 1 for footnote '1 Ain-i-Akbari, Jarrett's translation, vol. ii, pp. 41-3.'."
+    },
+    {
+      "page_number": 344,
+      "block_id": "p0344-b0041",
+      "token": "2,62,91",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0344.png: Table II Expenditure Total 2,62,91 | 3,14,96 exact sum of 4 Expenditure rows."
+    },
+    {
+      "page_number": 376,
+      "block_id": "p0376-b0015",
+      "token": "350,538",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0376.png: Grand Total 350,538 = British Total 39,500 + Native Total 311,038."
+    },
+    {
+      "page_number": 387,
+      "block_id": "p0387-b0013",
+      "token": "226,694",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0387.png: Grand Total 226,694 = British Total 73,602 + Native Total 153,092."
+    },
+    {
+      "page_number": 518,
+      "block_id": "p0518-b0015",
+      "token": "36,95,000",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0518.png: Income Total 36,95,000..81,69,000 exact sum of 3 Income rows."
+    },
+    {
+      "page_number": 133,
+      "block_id": "p0133-b0006",
+      "token": "Rajput",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0006.webp: 1907 print sets 'Rajput' without diacritics."
+    },
+    {
+      "page_number": 188,
+      "block_id": "p0188-b0008",
+      "token": "Baluchistan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0020.webp: 1907 print sets 'Baluchistan' without diacritics."
+    },
+    {
+      "page_number": 276,
+      "block_id": "p0276-b0020",
+      "token": "Akbari",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0129.webp: 1907 print sets 'Akbari' without diacritics."
+    },
+    {
+      "page_number": 387,
+      "block_id": "p0387-b0011",
+      "token": "Hyderabad",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0146.webp: 1907 print sets 'Hyderabad' without diacritics."
+    },
+    {
+      "page_number": 493,
+      "block_id": "p0493-b0005",
+      "token": "Aligarh",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0148.webp: 1907 print sets 'Aligarh' without diacritics."
+    },
+    {
+      "page_number": 564,
+      "block_id": "p0564-b0005",
+      "token": "Pathan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0154.webp: 1907 print sets 'Pathan' without diacritics."
+    },
+    {
+      "page_number": 580,
+      "block_id": "p0580-b0004",
+      "token": "Malwa",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0156.webp: 1907 print sets 'Malwa' without diacritics."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "book_id": "imperial-gazetteer-of-india-vol-03-economic",
+  "sections": [
+    {"kind": "frontmatter", "title": "Frontmatter", "start_page": 6, "end_page": 8, "start_block_id": "p0006-b0001", "end_block_id": "p0008-b0002"},
+    {"kind": "frontmatter", "title": "PREFACE", "start_page": 9, "end_page": 9, "start_block_id": "p0009-b0001", "end_block_id": "p0009-b0003"},
+    {"kind": "frontmatter", "title": "INTRODUCTORY NOTES", "start_page": 11, "end_page": 14, "start_block_id": "p0011-b0001", "end_block_id": "p0014-b0004"},
+    {"kind": "frontmatter", "title": "TABLE OF CONTENTS", "start_page": 15, "end_page": 42, "start_block_id": "p0015-b0001", "end_block_id": "p0042-b0038"},
+    {"kind": "chapter", "title": "CHAPTER I — Agriculture", "start_page": 43, "end_page": 143, "start_block_id": "p0043-b0001", "end_block_id": "p0143-b0021"},
+    {"kind": "chapter", "title": "CHAPTER II — Forests", "start_page": 144, "end_page": 169, "start_block_id": "p0144-b0001", "end_block_id": "p0169-b0007"},
+    {"kind": "chapter", "title": "CHAPTER III — Mines and Minerals", "start_page": 170, "end_page": 209, "start_block_id": "p0170-b0001", "end_block_id": "p0209-b0006"},
+    {"kind": "chapter", "title": "CHAPTER IV — Arts and Manufactures", "start_page": 210, "end_page": 298, "start_block_id": "p0210-b0001", "end_block_id": "p0298-b0023"},
+    {"kind": "chapter", "title": "CHAPTER V — Commerce and Trade", "start_page": 299, "end_page": 357, "start_block_id": "p0299-b0001", "end_block_id": "p0357-b0036"},
+    {"kind": "chapter", "title": "CHAPTER VI — Irrigation and Navigation", "start_page": 358, "end_page": 406, "start_block_id": "p0358-b0001", "end_block_id": "p0406-b0004"},
+    {"kind": "chapter", "title": "CHAPTER VII — Railways and Roads", "start_page": 407, "end_page": 459, "start_block_id": "p0407-b0001", "end_block_id": "p0459-b0040"},
+    {"kind": "chapter", "title": "CHAPTER VIII — Posts and Telegraphs", "start_page": 460, "end_page": 488, "start_block_id": "p0460-b0001", "end_block_id": "p0488-b0004"},
+    {"kind": "chapter", "title": "CHAPTER IX — Rents, Prices, and Wages", "start_page": 489, "end_page": 516, "start_block_id": "p0489-b0001", "end_block_id": "p0516-b0017"},
+    {"kind": "chapter", "title": "CHAPTER X — Famine", "start_page": 517, "end_page": 542, "start_block_id": "p0517-b0001", "end_block_id": "p0542-b0004"},
+    {"kind": "appendix", "title": "APPENDIX — Chronological List of Famines and Scarcities from 1769", "start_page": 543, "end_page": 544, "start_block_id": "p0543-b0001", "end_block_id": "p0544-b0019"},
+    {"kind": "backmatter", "title": "INDEX", "start_page": 545, "end_page": 562, "start_block_id": "p0545-b0001", "end_block_id": "p0562-b0015"}
+  ]
+}

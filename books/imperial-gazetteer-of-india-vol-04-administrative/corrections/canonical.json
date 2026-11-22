@@ -1,0 +1,1693 @@
+{
+  "version": "correction-v2",
+  "book_id": "imperial-gazetteer-of-india-vol-04-administrative",
+  "corrections": [
+    {
+      "correction_id": "v4-p0040-superintendent",
+      "page_number": 40,
+      "block_id_hint": "p0040-b0005",
+      "anchor_text": "The system of government described in the code i",
+      "op": "set_text",
+      "replacement_tagged_text": "The system of government described in the code is an absolute monarchy, and the boldest poetical figures are used to describe the power and glory of the king<sup>1</sup>. His main functions are declared to be to restrain violence and to punish evildoers. The manner in which he should pass the day is laid down with some minuteness. He is to rise in the last watch of the night, make the morning sacrifice, hold public audience, consult with his ministers in some lonely place from which women and talking birds are carefully excluded, take exercise, bathe, dine, transact personal and family business, give some time to relaxation, review his troops, perform his religious duties at sunset, receive the reports of his emissaries, withdraw to his private apartments for supper, and, after indulging for some time in music, retire to rest. The court was maintained with some magnificence, and the Greek writers describe gorgeous processions and raiment. The king is to appoint seven councillors to assist him in the administration, and one learned Brāhman distinguished above them all. He is also to employ suitable persons for the collection of the revenues, and an ‘ambassador,’ who appears to have fulfilled the functions of a minister of foreign affairs. The administration is to be conducted by a chain of civil officers, rising from heads of single townships or villages to heads of 1,000 villages. The villages enjoyed a large measure of local autonomy, according to the immemorial custom of the country. The code of Manu refers to the village community, but gives little indication of its great importance. Megasthenes found the system in full force, and each little rural unit seemed to the Greek an independent republic. Every considerable town had its superintendent of affairs, whose duty it was to check the abuses to which the local officers were (it is said) prone. Megasthenes mentions that India was divided into 118 kingdoms. The Hindu kings must have waged frequent war, for a considerable portion of the code of Manu is filled with maxims and instructions regarding military organization and foreign politics, and large armies were maintained. According to Megasthenes, Chandra Gupta had an army more than twice as large as that which now",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0040.png: ink speck above e in 'superintendent'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0048-wazir",
+      "page_number": 48,
+      "block_id_hint": "p0048-b0004",
+      "anchor_text": "sea; and when Hastings resigned the Governor-Gen",
+      "op": "set_text",
+      "replacement_tagged_text": "sea; and when Hastings resigned the Governor-Generalship in 1785, ten years' war had left the British with their position unshaken. The only new territories acquired during this period were the domain of the Rājā of Benares, adjoining the Company's possessions in Bihār, and Salsette island in the neighbourhood of Bombay. In the north the Rohilla War had strengthened the frontier against the Marāthās, by transferring Rohilkhand from its Afghān rulers to the Nawāb Wazīr of Oudh.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0048.png: 'Wazīr'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0056-speck-star",
+      "page_number": 56,
+      "block_id_hint": "p0056-b0005",
+      "anchor_text": "Warren Hastings' Council consisted of four membe",
+      "op": "set_text",
+      "replacement_tagged_text": "Warren Hastings' Council consisted of four members named in the Act of 1773. They were to hold office for five years<sup>1</sup>, and the patronage was then to vest in the Company. Pitt's Act of 1784, as already stated, reduced the number of members to three, including the Commander-in-Chief. In 1793 the number of ordinary members was fixed at three, and the addition of the Commander-in-Chief was made conditional on special appointment. The Charter Act of 1833 added a fourth member to assist in legislation; but he was not authorized to take part in executive business until 1853. The disordered condition into which the finances fell after the Mutiny made it necessary to secure the services of an expert from England, and in 1861 a fifth member was in consequence added to the Council. In 1874 power was given to appoint a sixth member for public works purposes only; but this power was not always exercised, and in 1904 the restriction limiting it to public works purposes was removed. The present Council (1906) consists, therefore, of six ordinary members, and the Commander-in-Chief may be, and in practice always is, appointed an extraordinary member. The ordinary members are appointed by Royal Warrant and usually hold office for five years. Three must have been for at least ten years in the service of the Crown in India, and one must be a barrister of England or Ireland, or a member of the Faculty of Advocates of Scotland, of not less than five years' standing. The salary of a member of Council is limited to Rs. 80,000 per annum, and that of the Commander-in-Chief to one lakh.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0056.png: ink speck above period after 'five years.'; no * footnote on page.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0093-tahsil",
+      "page_number": 93,
+      "block_id_hint": "p0093-b0003",
+      "anchor_text": "Central Provinces1. He governs with the aid of a",
+      "op": "set_text",
+      "replacement_tagged_text": "Central Provinces<sup>1</sup>. He governs with the aid of a Secretariat, departmental chiefs, and a gradation of local officers. The superior officers of the general branch of the service form the ‘Commission’ of the Province. In former times members of the Commission were drawn from a variety of sources, but recruitment is now in general confined to the Indian Civil Service and officers of the Indian Army<sup>2</sup>. It is thus an important point of difference from the regulation system that the higher posts are not wholly reserved to the Indian Civil Service. The executive head of the District is styled ‘Deputy Commissioner’ and not Collector: those of his subordinates who belong to the Commission are called ‘Assistant Commissioners,’ and members of the Provincial Service ‘Extra Assistant Commissioners.’ With the exception of Oudh, which is under the United Provinces Board, none of the non-regulation Provinces has a Board of Revenue. In the Punjab and Burma the functions of the Board are exercised by a single officer called the Financial Commissioner. In the Central Provinces the Commissioners of Divisions and the head-quarters revenue officers are immediately subordinate to the Local Government. The District administration—revenue, general, and magisterial—runs on the same lines as in the regulation Provinces; but the District Magistrates and some of their first-class subordinates exercise more extensive criminal jurisdiction. They may be invested with power to try all cases not punishable with death and to inflict sentences of imprisonment or transportation up to seven years. Moreover, in the less advanced Provinces administrative and judicial functions are frequently combined. Thus in Burma the Commissioner of the Division has hitherto been the Court of Sessions and the principal local Civil Judge, though in some Divisions he is assisted by an additional Sessions Judge. Below his court come in order the District court, the subdivisional court, and the court of the township which corresponds to the <i>tāluk</i> or <i>tahsīl</i> of India proper. These courts are usually presided over by the executive head of the area which they serve, though in some localities there are separate District Judges. In the Punjab, on the other hand, the system approximates to that in force in the regulation Provinces, save that the judicial functions",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0093.png: 'tahsīl'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0096-pamir",
+      "page_number": 96,
+      "block_id_hint": "p0096-b0006",
+      "anchor_text": "The diplomatic line which has been mentioned as ",
+      "op": "set_text",
+      "replacement_tagged_text": "The diplomatic line which has been mentioned as including all the States of which an account is here given, stretches from Gwetter Bay, in the Gulf of Oman, to the Mekong river, near latitude 22° N. and longitude 101° E. Its extreme point on the north is Povalo Schveikovski on the Taghdumbāsh Pāmīr, a little north of 37° N., while its southern limit is Victoria Point (below 10° N.) in the Mergui District of Burma. The principal conventions with foreign powers which have established this international cordon round India are those with Persia in 1871 and 1895; with Afghānistān in 1893 and 1895; with Russia in 1895; with China in 1890, 1894, and 1897;",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0096.png: 'Pāmīr,'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0097-amir",
+      "page_number": 97,
+      "block_id_hint": "p0097-b0004",
+      "anchor_text": "Within this frontier, which marches with Persia,",
+      "op": "set_text",
+      "replacement_tagged_text": "Within this frontier, which marches with Persia, Afghānistān, Russia, Tibet, China, and Siam, lies an area estimated at more than 1,800,000 square miles, inhabited by about 300,000,000 people. On the west the Persian Makrān border runs from Gwetter Bay, through Jalk, to the Koh-i-Malik Siāh, whence the Afghān line continues east along the desert sands of Nushki as far as the Sarlat range. Thence the line, usually called the Durand line, goes north through Chaman and Domandi till it reaches Mount Sikarām, in the Safed Koh range, above the Peiwar Pass. The British-Afghān border here turns east to Landi Khāna in the Khyber Pass; then, resuming its northerly direction and leaving Kāfiristān to the Amīr, it follows the Wākhān frontier to Povalo Schveikovski, in longitude 75° E., where three empires, the British, Russian, and Chinese, meet. Nature then interposes a scientific frontier along the Muztāgh (Karakoram) range and the Himālayas, until the Brahmaputra is crossed on the north of Assam. Unexplored and uncivilized tribal country guards the northern limits of Assam and Burma from the intrusion of peaceful surveyors or hostile visitors, until the upper basins of the Irrawaddy and Salween are reached, and then, at a fixed point north of Sabu Pum (25° 35′ N. ; 98° 14′ E.), scientific survey and diplomatic agreements resume their operations and trace the British-Chinese border along the side of Yünnan. Kokang falls to India; and from the point where the Chinese frontier is left, down to the mouth of the Nam Huok, the possessions and spheres of influence of France and Great Britain are divided by the Mekong river. The rest of the frontier, from the Mekong to the mouth of the Pakchan in the Malay Peninsula, has been clearly defined by various agreements with Siam.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0097.png: 'Amīr,'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0102-kashmir-margin",
+      "page_number": 102,
+      "block_id_hint": "p0102-b0004",
+      "anchor_text": "Kashmġr.",
+      "op": "set_text",
+      "replacement_tagged_text": "Kashmīr.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0102.png: 'Kashmīr.'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0102-kashmir-ranjit",
+      "page_number": 102,
+      "block_id_hint": "p0102-b0005",
+      "anchor_text": "Kashmġr was no doubt re-created by the British a",
+      "op": "set_text",
+      "replacement_tagged_text": "Kashmīr was no doubt re-created by the British after Ranjīt Singh had annexed it to the Punjab ; but Gulāb Singh, upon whom he had conferred Jammu, belonged to a family of Dogrā Rājputs which had long ruled over this mountainous tract. Jammu then, to which Kashmīr was attached by the British Government in 1846, may be reckoned",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0102.png: 'Kashmīr' and 'Ranjīt'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0103-bikaner",
+      "page_number": 103,
+      "block_id_hint": "p0103-b0006",
+      "anchor_text": "Rājputāna, the Abode of Chiefs, has, by virtue o",
+      "op": "set_text",
+      "replacement_tagged_text": "Rājputāna, the Abode of Chiefs, has, by virtue of its inhospitable deserts and the protection of the Arāvalli Hills, given secure shelter to the most ancient Hindu houses. The victory of Bābar at Sīkri in 1527, the attempts of Akbar to establish his supremacy by means of matrimonial alliances, and, later on, the intrusion of the Marāthās and Pindāris effected great changes in the territorial arrangement of the Rājput clans and dynasties; but through all these sufferings seventeen States have preserved their political existence. The chief of these are Udaipur (Mewār), Jaipur, Jodhpur (Mārwār), and Bīkaner. The two Jāt States of Bharatpur and Dholpur, and the Muhammadan principality of Tonk, which was seized by the celebrated Pindāri leader, Amīr Khān, alone represent the intrusion of aliens, drawn into Rājputāna by the shock of the explosion which shook to the ground the empire of Delhi. The case is far different with the territorial area known as the Central India Agency. Here the whole ancient political system was wrecked, and the country redistributed as the prize of violence and disorder. This large tract invited attack from north and south. The Marāthās, headed off on the east by the Muhammadan State of Hyderābād, and obliged by want of forage to avoid the desert tracts of Rājputāna, pushed up the valleys of the Tāpti and the Narbadā rivers and pursued their way across the Sātpurā and Vindhyan ranges in search of spoil. As they moved north they left behind them soldiers of fortune, favourites of the Peshwā, and adventurous spirits, who settled themselves in the country. Sindhia, who became ruler of Gwalior, Holkar of Indore, the Ponwārs of Dhār and Dewās, were the most successful commanders of such colonies, while many petty States and mediatized estates are also relics of these plundering and lawless immigrants. Into the same area descended other spoilers from the north, as, for instance, the Afghān who founded the State of Bhopāl, and the Pindāri who seized Jaorā. Almost all ruling chiefs in this part of India are of modern origin, sprung from the anarchy which the British tolerated after the battle of Buxar because they were anxious to avoid increasing their responsibilities. Nevertheless, even here may be found chiefs of a respectable antiquity. The Bundelās of Tehrī or Orchhā, in Bundelkhand, lost heavily at the hands of the Marāthās; but they preserved their independence, and their antiquity was recognized by the British when, in later years, the question of lapse was raised on the failure of male heirs. Datiā was an offshoot of Tehrī, and among the smaller estates are a few held by aboriginal chieftains whose ancestors",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0103.png / crops/item-0004.webp: flat macron over ī in 'Bīkaner.'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0145-perim",
+      "page_number": 145,
+      "block_id_hint": "p0145-b0006",
+      "anchor_text": "The settlements of Aden and Pērim.",
+      "op": "set_text",
+      "replacement_tagged_text": "The settlements of Aden and Perim.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on crops/item-0018.webp & page_0145.png: red speck above e in 'Perim.'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0156-kashmir",
+      "page_number": 156,
+      "block_id_hint": "p0156-b0005",
+      "anchor_text": "Pursuing the line of India's frontiers on the no",
+      "op": "set_text",
+      "replacement_tagged_text": "Pursuing the line of India's frontiers on the north, and bearing in mind that Kashmīr, including Ladākh and its outlying dependencies, is under the direct supervision of the Resident in Jammu and Kashmīr, we find that a corner of the Russian dominions, and parts of the Chinese empire and Tibet, lie beyond the mountain border of India from the Pāmirs eastwards until the boundaries of Burma march with those of Yünnan in China. An assistant to the Resident in Kashmīr is stationed at Kashgar, in Eastern Turkistān, where for a time (1862–78) an independent Muhammadan dynasty established itself, with whose ruler, the Atalik Ghāzī Yakūb Khān, a commercial treaty was made in 1874. Kashgar is situated at the meeting of routes from the valley of the Oxus, from Samarkand, and from China and India; and since Yakūb Khān's death it has been re-conquered by China. Its commerce and trade, of which India formerly monopolized a large part, have lost much of their value owing to the disturbances which ensued during the rule of Yakūb Khān. Such traffic and intercourse with India as still survive fall under the political superintendence of the Indian Government.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0156.png: 3x 'Kashmīr' misread with ħ.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0310-reference",
+      "page_number": 310,
+      "block_id_hint": "p0310-b0006",
+      "anchor_text": "At the present time a general cess on the annual",
+      "op": "set_text",
+      "replacement_tagged_text": "At the present time a general cess on the annual value of land is levied throughout British India for local purposes at a rate which is in general equal, or nearly equal, to one anna in the rupee<sup>1</sup>. The rate actually levied is usually fixed by the Local Government; but in Madras, and in Bengal in so far as the road cess is concerned, it is determined, subject to certain conditions, by the District boards. The arrangements for assessment are somewhat complicated, inasmuch as they vary with different land revenue systems. The main principles are roughly as follows. In ryotwāri areas the annual value of the land is taken to be the revenue payable by the cultivators to the Government. In the zamīndāri tracts of the United Provinces and the Punjab the annual value of the land is calculated at twice the land revenue, this proportion being fixed with reference to the share of the net ‘assets’ or rental paid to the state by the landholders. In permanently settled estates the land revenue bears little relation to the ‘assets,’ and the local rates are therefore assessed on a periodical valuation of the rental, or by a rate per acre. In some Provinces the landlord is entitled to recover a portion of the cess from his tenants. The cess is in general collected with the land revenue, and the cost of collection is deducted before the proceeds, or the assigned portion of them, are made over to the local boards. Nearly four-fifths of the total cost is incurred in Bengal, where it is necessary to employ a special revaluation establishment to deal with permanently settled estates.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on crops/item-0130.webp: paper speck below c in 'reference'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0413-kashmir",
+      "page_number": 413,
+      "block_id_hint": "p0413-b0013",
+      "anchor_text": "Besides the Imperial Service troops, the Native ",
+      "op": "set_text",
+      "replacement_tagged_text": "Besides the Imperial Service troops, the Native States maintain, according to their position, large or small bodies of soldiers as local military forces. These number collectively about 16,000 cavalry, 7,000 artillery, and 70,000 infantry, or 93,000 in all, with many guns; but, with some exceptions, they are of little military value, and are armed with smooth-bore muskets, while the guns are smooth-bore and few are movable. Gwalior, Hyderābād, and Kashmīr have fairly good troops, while the forces of the Sikh and Rājputāna States contain capital material.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0413.png: 'Kashmīr'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0501-mir",
+      "page_number": 501,
+      "block_id_hint": "p0501-b0004",
+      "anchor_text": "ment directly maintains very few hospitals ; in ",
+      "op": "set_text",
+      "replacement_tagged_text": "ment directly maintains very few hospitals ; in almost all Provinces the great majority of medical institutions are supported by municipal and District boards. In some cases the Government assists by supplying officers, making contributions, and in other ways, and generally the officer in charge is lent by the Government and paid from the local fund. Local fund hospitals are given the further privilege, if they desire it, of purchasing European drugs from the Government store dépôts at Calcutta, Madras, Bombay, Miān Mīr, and Rangoon. They make their own arrangements for the supply of indigenous drugs purchasable locally. The use of such drugs is encouraged, and there is a permanent committee for investigating and making known their properties. The total number of private institutions shown in the returns for 1902, including those independent of Government control, amounted to about 1,000. They are most numerous in Bombay, where they constitute the largest class of medical institutions, The funds for private hospitals are mainly derived from charitable donations, local subscriptions, and missionary societies. To found or endow a hospital appeals to the charitable instincts of a wealthy Hindu, though the only hospitals of purely native origin are those for animals, to be found in Western India under the name of <i>pinjrāpol</i>.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0501.png: 'Miān Mīr,'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0565-ain-i-akbari",
+      "page_number": 565,
+      "block_id_hint": "p0565-b0010",
+      "anchor_text": "Āīn-i-Akbarī, or Institutes of Akbar, 3,\n4; the ",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Ain-i-Akbarī</i>, or Institutes of Akbar, 3,\n4; the work of his minister and friend,",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on crops/item-0155.webp & page_0565.png: capital A carries no macron in 'Ain-i-Akbarī'.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0099-hdr",
+      "page_number": 99,
+      "block_id_hint": "p0099-b0001",
+      "anchor_text": "III]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Running header chapter numeral 'III]' misclassified as heading.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0125-hdr",
+      "page_number": 125,
+      "block_id_hint": "p0125-b0001",
+      "anchor_text": "iii]",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Running header chapter numeral 'iii]' misclassified as heading.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0172-hdr",
+      "page_number": 172,
+      "block_id_hint": "p0172-b0003",
+      "anchor_text": "[chap.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Running header prefix '[chap.' misclassified as heading.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0304-hdr",
+      "page_number": 304,
+      "block_id_hint": "p0304-b0003",
+      "anchor_text": "[chap.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Running header prefix '[chap.' misclassified as heading.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0382-hdr",
+      "page_number": 382,
+      "block_id_hint": "p0382-b0003",
+      "anchor_text": "[chap.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Running header prefix '[chap.' misclassified as heading.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0484-hdr",
+      "page_number": 484,
+      "block_id_hint": "p0484-b0003",
+      "anchor_text": "[chap.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Running header prefix '[chap.' misclassified as heading.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0137-cap",
+      "page_number": 137,
+      "block_id_hint": "p0137-b0004",
+      "anchor_text": "(d) United Provinces (2 States)",
+      "op": "set_type",
+      "replacement_type": "table_caption",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0137.png: table sub-heading '(d) United Provinces (2 States)' is a table_caption.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0138-cap",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0004",
+      "anchor_text": "(e) Punjab (34 States)",
+      "op": "set_type",
+      "replacement_type": "table_caption",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0138.png: table sub-heading '(e) Punjab (34 States)' is a table_caption.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0130-split-fn",
+      "page_number": 130,
+      "block_id_hint": "p0130-b0013",
+      "anchor_text": "* Nepāl differs from the other Native States dea",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "*",
+          "tagged_text": "<sup>*</sup> Nepāl differs from the other Native States dealt with in this chapter in that it is independent in respect to its internal administration. Its foreign relations are, however, controlled by the Government of India; it is bound to receive a British Resident; and it cannot take Europeans into its service without the sanction of the Government of India."
+        },
+        {
+          "type": "footnote",
+          "note_label": "†",
+          "tagged_text": "<sup>†</sup> Excluding Berār."
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0130.png: split concatenated * and † table footnotes.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0136-split-fn",
+      "page_number": 136,
+      "block_id_hint": "p0136-b0017",
+      "anchor_text": "* In 1905 Hill Tippera was transferred to the ne",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "*",
+          "tagged_text": "<sup>*</sup> In 1905 Hill Tippera was transferred to the new Province of Eastern Bengal and Assam."
+        },
+        {
+          "type": "footnote",
+          "note_label": "†",
+          "tagged_text": "<sup>†</sup> The figures for Bhutān are estimates only."
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0136.png: split concatenated * and † table footnotes.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0276-split-fn",
+      "page_number": 276,
+      "block_id_hint": "p0276-b0018",
+      "anchor_text": "* Total for whole empire: Provincial details not",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "*",
+          "tagged_text": "<sup>*</sup> Total for whole empire: Provincial details not available."
+        },
+        {
+          "type": "footnote",
+          "note_label": "†",
+          "tagged_text": "<sup>†</sup> Omitting Bengal."
+        },
+        {
+          "type": "footnote",
+          "note_label": "‡",
+          "tagged_text": "<sup>‡</sup> Omitting Oudh."
+        },
+        {
+          "type": "footnote",
+          "note_label": "‖",
+          "tagged_text": "<sup>‖</sup> Omitting Orissa."
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0276.png: split 4 concatenated Mughal revenue table footnotes.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0131-datia",
+      "page_number": 131,
+      "block_id_hint": "p0131-b0011",
+      "anchor_text": "Datīā . | 911 | 173,759 „ „ | 9 | Mahārājā, Bund",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Datiā .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "911",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "173,759 „ „",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Mahārājā</i>, Bundelā Rājput:\nHindu.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "„ „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0131.png: printed 'Datiā' without macron on i.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0136-bhutan-dag",
+      "page_number": 136,
+      "block_id_hint": "p0136-b0009",
+      "anchor_text": "Bhutān . | 20,000† | 250,000†, Buddhists. | 2 | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Bhutān .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20,000<sup>†</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "250,000<sup>†</sup>, Buddhists.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Deb Rājā</i>, Bhotia : Buddhist.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Nil",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Commissioner of Rājshāhi (<i>ex- officio</i> Political Officer).",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0136.png: wrap † footnote callouts.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0136-surguja-ddag",
+      "page_number": 136,
+      "block_id_hint": "p0136-b0011",
+      "anchor_text": "Surgujā ‡ (Chotā Nāgpur Tribu- tary Mahāls). | 6",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Surgujā<sup>‡</sup> (Chotā Nāgpur Tribu-\ntary Mahāls).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,055",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "351,011 \"",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Rājā</i>, Ruksel Rājput : Hindu.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Nil",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Commissioner of Chotā Nāg- pur (<i>ex-officio</i> Superintendent of the Chotā Nāgpur Tribu- tary Mahāls).",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0136.png: wrap ‡ footnote callout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0138-phulkian-brace",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0007",
+      "anchor_text": "The Phūlkiān\nStates. [brace] Patiāla . | 5,412 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "The Phūlkiān States: Patiāla .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,412",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,596,692, chiefly Hin-\ndus and Sikhs.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "57",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Mahārājā</i>, Sidhū Jāt : Sikh.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Political Agent for the Phūl-\nkiān States and Bahāwalpur.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0138.png: replace literal [brace] marker.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0140-patna-star",
+      "page_number": 140,
+      "block_id_hint": "p0140-b0008",
+      "anchor_text": "Patnā* . | 2,399 | 277,748, chiefly Hin-\ndus. | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Patnā<sup>*</sup> .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,399",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "277,748, chiefly Hin-\ndus.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Mahārājā</i>, Chauhān Rājput :\nHindu.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Nil</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "’’",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0140.png: wrap * footnote callout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0140-total-pad",
+      "page_number": 140,
+      "block_id_hint": "p0140-b0013",
+      "anchor_text": "TOTAL | 29,435 | 1,996,383 | 21",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "TOTAL",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "29,435",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,996,383",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "21",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0140.png: pad TOTAL row to 7 columns.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0218-b0008-ditto",
+      "page_number": 218,
+      "block_id_hint": "p0218-b0008",
+      "anchor_text": "On lines under construction | 5·4 | \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "On lines under construction",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5·4 \"",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0218.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0218-b0009-ditto",
+      "page_number": 218,
+      "block_id_hint": "p0218-b0009",
+      "anchor_text": "On new lines | 0·7 | \"",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "On new lines",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0·7 \"",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0218.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0218-b0013-ditto",
+      "page_number": 218,
+      "block_id_hint": "p0218-b0013",
+      "anchor_text": "2. From the capital accounts of the old guarante",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "2. From the capital accounts of the old guaranteed railway companies",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0·3 \"",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0218.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0218-b0014-ditto",
+      "page_number": 218,
+      "block_id_hint": "p0218-b0014",
+      "anchor_text": "3. From the capital accounts of other railway co",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "3. From the capital accounts of other railway companies, including branch-line companies in the receipt of a firm guarantee",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2·7 \"",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0218.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0225-b0006-ditto",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0006",
+      "anchor_text": "1881–2 to 1885–6 | 17·4 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1881–2 to 1885–6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17·4 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0225.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0225-b0007-ditto",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0007",
+      "anchor_text": "1886–7 to 1890–1 | 20·3 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1886–7 to 1890–1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20·3 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0225.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0225-b0008-ditto",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0008",
+      "anchor_text": "1891–2 to 1895–6 | 23·5 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1891–2 to 1895–6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "23·5 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0225.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0225-b0009-ditto",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0009",
+      "anchor_text": "1896–7 to 1900–1 | 23·2 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1896–7 to 1900–1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "23·2 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0225.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0225-b0010-ditto",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0010",
+      "anchor_text": "1902–3 to 1904–5 | 27·6 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1902–3 to 1904–5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "27·6 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0225.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0225-b0015-ditto",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0015",
+      "anchor_text": "Special defences | 4·5 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Special defences",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4·5 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0225.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0225-b0016-ditto",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0016",
+      "anchor_text": "Famine relief | 26·3 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Famine relief",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "26·3 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0225.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0225-b0017-ditto",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0017",
+      "anchor_text": "Construction of railways from revenue | 7·3 | „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Construction of railways from revenue",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7·3 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0225.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0225-b0018-ditto",
+      "page_number": 225,
+      "block_id_hint": "p0225-b0018",
+      "anchor_text": "Construction of railways and irrigation works fr",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Construction of railways and irrigation works from the famine insurance grant",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9·8 „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0225.png: keep value + ditto mark in 2-col layout.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0315-details",
+      "page_number": 315,
+      "block_id_hint": "p0315-b0010",
+      "anchor_text": "Land cess . . . | | | 2,33 | 2,62 | 2,97 | 3,14",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Land cess",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Details not available.",
+          "colspan": 2,
+          "rowspan": 4
+        },
+        {
+          "text": "2,33",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,62",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,97",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,14",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0315.png: restore omitted 'Details not available.' in 1872-3/1876-7 span.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0418-hdr-1",
+      "page_number": 418,
+      "block_id_hint": "p0418-b0007",
+      "anchor_text": "BRITISH ARMY. | NATIVE ARMY. | AUXILIARY FORCES.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Commands, &c.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>British Army.</sc>",
+          "colspan": 8,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Native Army.</sc>",
+          "colspan": 8,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Auxiliary Forces.</sc>",
+          "colspan": 4,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0418.png: align Commands (1x2), British Army (colspan=8), Native Army (8), Auxiliary Forces (4).",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0418-hdr-2",
+      "page_number": 418,
+      "block_id_hint": "p0418-b0008",
+      "anchor_text": "Commands, &c. | Cavalry regiments. | Horse artil",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Cavalry regiments.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Horse artillery batteries.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Field and howitzer batteries.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Heavy batteries.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mountain batteries.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Garrison companies.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mobile guns.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Infantry battalions.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cavalry regiments.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mountain batteries.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Frontier garrison artillery.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mobile guns.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Sapper and miner companies.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Submarine mining companies and sections.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Military railway companies.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Infantry battalions.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Volunteer corps.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Imperial Service corps.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Militia battalions.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Military police battalions.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0418.png: remove duplicate Commands cell from tier 2.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0418-aux-brace",
+      "page_number": 418,
+      "block_id_hint": "p0418-b0009",
+      "anchor_text": "Northern command . | 3 | 4 | 9 | 3 | 5 | 3 | 120",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Northern command .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "120",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "54",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "61",
+          "colspan": 1,
+          "rowspan": 5
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 5
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 5
+        },
+        {
+          "text": "21",
+          "colspan": 1,
+          "rowspan": 5
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0418.png: Auxiliary Forces 61/41/6/21 span all 5 rows (rowspan=5).",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0418-r2",
+      "page_number": 418,
+      "block_id_hint": "p0418-b0010",
+      "anchor_text": "Eastern „ . | 3 | 3 | 10 | 1 | ... | 7 | 82 | 15",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Eastern „ .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "82",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0418.png: drop spanned Auxiliary Forces cells on row 2.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0418-r3",
+      "page_number": 418,
+      "block_id_hint": "p0418-b0011",
+      "anchor_text": "Western „ . | 1 | 2 | 18 | 2 | 3 | 9 | 146 | 14 ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Western „ .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "146",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0418.png: drop spanned Auxiliary Forces cells on row 3.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0418-r4",
+      "page_number": 418,
+      "block_id_hint": "p0418-b0012",
+      "anchor_text": "Secunderābād division | 2 | 2 | 8 | ... | ... | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Secunderābād division",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "60",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0418.png: drop spanned Auxiliary Forces cells on row 4.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0418-r5",
+      "page_number": 418,
+      "block_id_hint": "p0418-b0013",
+      "anchor_text": "Burma „ . | ... | ... | ... | ... | ... | 2 | ..",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Burma „ .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "...",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0418.png: drop spanned Auxiliary Forces cells on row 5.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0419-hdr-1",
+      "page_number": 419,
+      "block_id_hint": "p0419-b0004",
+      "anchor_text": "Commands, &c. | BRITISH. | NATIVE. | Grand\nTotal",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Commands, &c.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>British.</sc>",
+          "colspan": 5,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Native.</sc>",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "Grand Total, British and Native troops.",
+          "colspan": 1,
+          "rowspan": 2
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0419.png: 2 header tiers, BRITISH colspan=5, NATIVE colspan=6 (13 cols total).",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "v4-p0419-hdr-2",
+      "page_number": 419,
+      "block_id_hint": "p0419-b0005",
+      "anchor_text": "Cavalry. | Artillery. | Royal\nEn-\ngineers. | Inf",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Cavalry.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Artillery.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Royal\nEn-\ngineers.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Infantry.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cavalry.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Artillery,\nincluding\nthose with\nBrit. units.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Sappers\nand miners\nand I.S.\nMule corps.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rail-\nway\ncom-\npanies.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Infantry.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0419.png: tier-2 subheaders have rowspan=1.",
+      "created_at": "2026-11-21T22:08:00+00:00"
+    }
+  ]
+}

@@ -43,6 +43,7 @@ _TIER_CONTRACTS: dict[str, tuple[str, str]] = {
 }
 
 _MODEL_DISPLAY_NAMES: dict[str, str] = {
+    "gemini-4-neon": "Gemini 4 Neon",
     "gemini-4-hydrogen": "Gemini 4 Hydrogen",
     "gemini-3.8-flash": "Gemini 3.8 Flash",
     "gemini-3.6-flash": "Gemini 3.6 Flash",

@@ -1,0 +1,1682 @@
+{
+  "version": "correction-v2",
+  "book_id": "imperial-gazetteer-of-india-vol-03-economic",
+  "corrections": [
+    {
+      "correction_id": "v3-p0017-kharif-1",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0019",
+      "anchor_text": "Kharġf and rabi jowār . . . . . 33",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Kharīf</i> and <i>rabi jowār</i> . . . . . 33",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0017.png: 'Kharīf'.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0017-kharif-2",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0020",
+      "anchor_text": "The kharġf crop . . . . . . 33",
+      "op": "set_text",
+      "replacement_tagged_text": "The <i>kharīf</i> crop . . . . . . 33",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0017.png: 'kharīf'.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0344-parsis",
+      "page_number": 344,
+      "block_id_hint": "p0344-b0004",
+      "anchor_text": "trade castes. The Mārwāris of Rājputāna are, how",
+      "op": "set_text",
+      "replacement_tagged_text": "trade castes. The Mārwāris of Rājputāna are, however, found almost everywhere, and in Assam they are of more importance than the natives of the Province. In Bombay the Pārsīs, by the boldness and extent of their operations, tread close upon the heels of the great English houses, while Lohānas, Vānis, Bohras, Memons, Khojas, and Lingāyats occupy different areas in the Presidency. Lingāyats are found also in Northern Madras and Mysore, but farther south Chettis and Komatis predominate. The traders of the Punjab are largely Khattrīs and members of the numerous castes included in the generic term of Baniā. In Bihār and the United Provinces Baniās take the lead, while in Bengal Brāhmans and a number of lower castes share different classes of trade.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0344.png: 'Pārsīs', 'Khattrīs'.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0344-ghi",
+      "page_number": 344,
+      "block_id_hint": "p0344-b0010",
+      "anchor_text": "Calcutta serves Bengal, the United Provinces, an",
+      "op": "set_text",
+      "replacement_tagged_text": "Calcutta serves Bengal, the United Provinces, and Assam, from which it receives jute, coal, rice, opium, oilseeds, tea, hides and skins, grain and pulse, and <i>ghī</i>; supplying European cotton goods, gunny-bags, salt, rice, kerosene oil, and metals.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0344.png: 'ghī;'.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0466-kashmir",
+      "page_number": 466,
+      "block_id_hint": "p0466-b0009",
+      "anchor_text": "The operations of the Imperial Post Office exten",
+      "op": "set_text",
+      "replacement_tagged_text": "The operations of the Imperial Post Office extend to all the Native States of India which never had postal systems of their own, and to a large number of States, including Kashmīr, Baroda, and Mysore, which have given up their separate systems. At the end of the year 1903–4 only twenty-two Native States still maintained independent postal arrangements; and with five of these (Patiāla, Nābha, Jīnd, Chamba, and Gwalior), special conventions have been made under which these States use the stamps of the Indian Post Office over-printed with their own arms or name, and each party to the conventions recognizes the stamps of the other parties for all purposes of the inland post. The postal arrangements in the remaining seventeen States, which have systems of their own, were in most cases made primarily for the purposes of State official correspondence and have been more or less extended so as to",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0076.webp: 'Kashmīr,'.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0486-teheran",
+      "page_number": 486,
+      "block_id_hint": "p0486-b0012",
+      "anchor_text": "The Indo-European Telegraph department has charg",
+      "op": "set_text",
+      "replacement_tagged_text": "The Indo-European Telegraph department has charge of that portion of the system of telegraphs between England and Karāchi which is owned by the Government of India. It includes: (i) The Persian Gulf section, which runs from Karāchi to the head of the Persian Gulf, and connects the Indian telegraph lines, which terminate at Karāchi, with the Persian section at Bushire and the Turkish telegraphs at Fao. The system consists of one cable and an overhead line from Karāchi to Jask, about 660 miles west of Karāchi, and of cables thence to the head of the Persian Gulf. There is also a cable from Maskat which connects with the system at Jask. (ii) The Persian section, which runs from Bushire, through Shīrāz and Ispahān, to Teherān, consists of an overhead line worked under a concession from the Persian Government. The duties of the Persian section include the maintenance of the Persian Government line from Teherān to Meshed, and of the line now being constructed from Kashān to the Baluchistān frontier, <i>via</i> Yezd and Kermān.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on item-0098.webp: ink speck below T in 'Teherān'.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0562-kashmir-1",
+      "page_number": 562,
+      "block_id_hint": "p0562-b0009",
+      "anchor_text": "Wines, white and red of Kashmġr, 225;\ncompete in",
+      "op": "set_text",
+      "replacement_tagged_text": "Wines, white and red of Kashmīr, 225;\ncompete in purity and excellence with\nFrench, 225; consumption, mainly of\nimported, 225.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0562.png: 'Kashmīr,'.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0562-kashmir-2",
+      "page_number": 562,
+      "block_id_hint": "p0562-b0012",
+      "anchor_text": "Wool, industry and trade, 212–218; inferior qual",
+      "op": "set_text",
+      "replacement_tagged_text": "Wool, industry and trade, 212–218; inferior quality of, from native sheep, 86,\n87, 212; centres of production, 213;\nmanufactures and mills and hand-loom\nfactories, 213, 214; capital and labour\nengaged, 213, 214; total production in\n1903, 214; Australian wool imported\nfor finer goods, 214; goods manufactured, 214–218; pile carpets, originally\nof good quality and design, 214,\ndeterioration by low prices for European\nmarket, 214, recent recovery, 214, 215;\ncarpet-weaving in N. India, 215, in\nSind and Baluchistān, 215, 216, in\nUnited Provinces and Bengal, in Rājputāna and Central India, in Bombay\nand Baroda, 216, in S. India, 216, 217;\nshawls and <i>chādars</i> of Kashmīr, 217,\n218; brocaded woollen piece-goods,\n<i>chogas, jāmawār</i>, 218; trade, raw\nwool, imports and exports, 218, 291;\nmanufactured wool, increase in imports;\ndecrease in exports, save of carpets and\nshawls, 218. <i>See also Pashm.</i>",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0562.png: 'Kashmīr,'.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0562-zamindari",
+      "page_number": 562,
+      "block_id_hint": "p0562-b0014",
+      "anchor_text": "Zamġndāri tracts or areas, assessment and\ncollec",
+      "op": "set_text",
+      "replacement_tagged_text": "Zamīndāri tracts or areas, assessment and\ncollection of land revenue in, 447;\nprotection of rights of ‘occupants’ and\n‘non-occupants,’ 449–451. <i>See</i> Rent.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0562.png: 'Zamīndāri'.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0045-hdr-1",
+      "page_number": 45,
+      "block_id_hint": "p0045-b0007",
+      "anchor_text": " | PERCENTAGE TO TOTAL AREA OF",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Provinces.</sc>",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Percentage to Total Area of</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0045.png: Provinces spans 2 header rows cleanly.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0045-hdr-2",
+      "page_number": 45,
+      "block_id_hint": "p0045-b0008",
+      "anchor_text": "PROVINCES. | Net cropped\narea. | Cultivable1\nwas",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Net cropped\narea.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cultivable<sup>1</sup>\nwaste other\nthan fallow.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Forests.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0045.png: remove duplicate Provinces cell from tier 2.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0143-hdr-1",
+      "page_number": 143,
+      "block_id_hint": "p0143-b0005",
+      "anchor_text": "Provinces.* | Bulls and\nbullocks. | Cows. | Buff",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Provinces.</sc><sup>*</sup>",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Bulls and\nbullocks.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Cows.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Buffaloes.</sc>",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Young\nstock\n(calves\nand\nbuffalo\ncalves).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Sheep.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Goats.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Horses\nand\nponies.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Mules and\ndonkeys.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Camels.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Ploughs.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Carts.",
+          "colspan": 1,
+          "rowspan": 2
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0143.png: Buffaloes spans 2 cols (Bulls, Cows) and Young stock spans 2 header rows independently.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0143-hdr-2",
+      "page_number": 143,
+      "block_id_hint": "p0143-b0006",
+      "anchor_text": "Bulls. | Cows. | Young\nstock\n(calves\nand\nbuffalo",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Bulls.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cows.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0143.png: tier 2 contains only Buffaloes subheaders (Bulls., Cows.).",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0143-assam",
+      "page_number": 143,
+      "block_id_hint": "p0143-b0013",
+      "anchor_text": "Assam § | 1,174,031 | 1,075,372 | 97,440 | 132,4",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Assam<sup>§</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,174,031",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,075,372",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "97,440",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "132,463",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,508,389",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,909",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "428,947",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,200",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8(<i>m</i>)\n31(<i>d</i>)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "..",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "881,413",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,198",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Wrap § superscript callout.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0143-coorg",
+      "page_number": 143,
+      "block_id_hint": "p0143-b0016",
+      "anchor_text": "Coorg ‖ | 34,629 | 26,674 | 11,931 | 7,690 | 19,",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Coorg<sup>‖</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34,629",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "26,674",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,931",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7,690",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19,096",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "629",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,755",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "401",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4(<i>m</i>)\n270(<i>d</i>)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "..",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "26,979",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "715",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Wrap ‖ superscript callout.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0143-native-states",
+      "page_number": 143,
+      "block_id_hint": "p0143-b0018",
+      "anchor_text": "Native States ¶ | 2,700,476 | 2,981,158 | 1,248,",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Native States<sup>¶</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,700,476",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,981,158",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,248,633",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "2,416,169",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,454,635",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "92,397",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "121,835",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43,061",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,327,187",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "321,941",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0143.png: braces span Buffaloes (2 cols) and Sheep/Goats (2 cols); remove blank cell.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0143-grand-total",
+      "page_number": 143,
+      "block_id_hint": "p0143-b0019",
+      "anchor_text": "Grand Total. | 32,272,339 | 24,519,202 | 13,795,",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Grand Total</sc>.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32,272,339",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24,519,202",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13,795,362",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "27,498,003",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "49,270,216",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "1,362,976",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,350,871",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "424,787",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15,312,735",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,525,423",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0143.png: 13,795,362 and 49,270,216 have colspan=2 braces (not rowspan=3).",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0143-split-footnotes",
+      "page_number": 143,
+      "block_id_hint": "p0143-b0020",
+      "anchor_text": "* Excluding Bengal, for which complete figures a",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "*",
+          "tagged_text": "<sup>*</sup> Excluding Bengal, for which complete figures are not available except for the four Districts, Darbhangā, Champāran, Muzaffarpur, and Sāran."
+        },
+        {
+          "type": "footnote",
+          "note_label": "†",
+          "tagged_text": "<sup>†</sup> Figures are for 1899–1900."
+        },
+        {
+          "type": "footnote",
+          "note_label": "‡",
+          "tagged_text": "<sup>‡</sup> Figures are for 1901–2."
+        },
+        {
+          "type": "footnote",
+          "note_label": "§",
+          "tagged_text": "<sup>§</sup> Figures are for 1902–3."
+        },
+        {
+          "type": "footnote",
+          "note_label": "‖",
+          "tagged_text": "<sup>‖</sup> Figures are for 1899–1900."
+        },
+        {
+          "type": "footnote",
+          "note_label": "¶",
+          "tagged_text": "<sup>¶</sup> Mysore, Gwalior, Jaipur, Bikaner, Jodhpur, Tonk, Alwar, Kishangarh, Bharatpur, Jhālawār, and Kotah."
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0143.png: split 6 concatenated table footnotes into separate labelled notes.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0289-hdr-1",
+      "page_number": 289,
+      "block_id_hint": "p0289-b0006",
+      "anchor_text": "| Number of factories working and liable to be i",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Province</sc>.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "Number of factories working and liable to be inspected.",
+          "colspan": 2,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Average Number of Hands Employed Daily</sc>.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0289.png: Province spans 3 header rows.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0289-hdr-2",
+      "page_number": 289,
+      "block_id_hint": "p0289-b0007",
+      "anchor_text": "Province. | Men. | Women. | Children. | Total.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Men.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Women.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Children.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Total</sc>.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0289.png: remove duplicate Province cell.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0296-grand-total",
+      "page_number": 296,
+      "block_id_hint": "p0296-b0037",
+      "anchor_text": "GRAND TOTAL | 1,00.15 | 9,37.40",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Grand Total</sc>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,00·15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,37·40",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0296.png: print uses middle-dot decimals 1,00·15 and 9,37·40.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0325-total-split",
+      "page_number": 325,
+      "block_id_hint": "p0325-b0011",
+      "anchor_text": "Total 11,48 | 8,23 | 8,44 | 8,94 | 9,90",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Total</sc>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,23",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,44",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,94",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,90",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0325.png: split fused 'Total 11,48' into label and value cells.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0349-hdr-1",
+      "page_number": 349,
+      "block_id_hint": "p0349-b0006",
+      "anchor_text": "| | Exports. | |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Imports</sc>.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Exports</sc>.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0349.png: Imports spans tier 1-2 cleanly.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0349-hdr-2",
+      "page_number": 349,
+      "block_id_hint": "p0349-b0007",
+      "anchor_text": "| Imports. | Indian. | Foreign (i. e.\nre-exports",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Indian.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Foreign (i. e.\nre-exports).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Total</sc>.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0349.png: remove duplicate Imports cell.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0465-hdr-1",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0007",
+      "anchor_text": " | Foreign money orders issued in India. | Forei",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Year.</sc>",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Foreign money\norders issued\nin India.</sc>",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Foreign money\norders paid\nin India.</sc>",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0465.png: Year spans 2 header rows.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0465-hdr-2",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0008",
+      "anchor_text": "Year. | Number. | Amount in Indian currency (in ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Number.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Amount\nin Indian\ncurrency\n(in lakhs).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Number.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Amount\nin Indian\ncurrency\n(in lakhs).",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0465.png: remove duplicate Year cell.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0469-hdr-1",
+      "page_number": 469,
+      "block_id_hint": "p0469-b0007",
+      "anchor_text": "| | | Number of Articles (excluding Money Orders",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Year.</sc>",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Number\nof post\noffices\nopen.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Number\nof letter-\nboxes\nopen.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Number of Articles (excluding Money Orders) carried.</sc>",
+          "colspan": 6,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0469.png: Year spans 2 rows and Articles spans 6 cols.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0469-hdr-2",
+      "page_number": 469,
+      "block_id_hint": "p0469-b0008",
+      "anchor_text": "Year. | | | Letters. | Postcards. | Packets. | N",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Letters.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Postcards.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Packets.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "News-\npapers.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Parcels.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0469.png: remove duplicate Year cell.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0470-hdr-1",
+      "page_number": 470,
+      "block_id_hint": "p0470-b0005",
+      "anchor_text": "POSTAL CIRCLE. | Number of post offices open. | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "POSTAL CIRCLE.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Number of post offices open.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Number of letter-boxes open.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "NUMBER OF ARTICLES (EXCLUDING MONEY ORDERS) CARRIED.",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "NUMBER OF POSTAL ARTICLES PER HEAD OF—",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0470.png: 2 header tiers, rowspan=2 on first 3 cols.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0470-hdr-2",
+      "page_number": 470,
+      "block_id_hint": "p0470-b0006",
+      "anchor_text": "Letters. | Postcards. | Packets. | News-papers. ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Letters.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Postcards.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Packets.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "News-papers.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Parcels.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "TOTAL.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total population.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Literate popu-lation.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0470.png: tier 2 has rowspan=1.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0470-drop-empty-hdr",
+      "page_number": 470,
+      "block_id_hint": "p0470-b0007",
+      "anchor_text": "",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0470.png: drop spurious blank 3rd header row.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0471-hdr-1",
+      "page_number": 471,
+      "block_id_hint": "p0471-b0006",
+      "anchor_text": " | LENGTH OF POSTAL LINES.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Year.</sc>",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Length of Postal Lines.</sc>",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0471.png: Year spans 2 header rows.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0471-hdr-2",
+      "page_number": 471,
+      "block_id_hint": "p0471-b0007",
+      "anchor_text": "Year. | Railway. | Steamer service (sea and rive",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Railway.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Steamer\nservice\n(sea and\nriver).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mail carts,\nhorses,\ncamels, &c.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Runners\nand boats.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0471.png: remove duplicate Year cell.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0474-hdr-1",
+      "page_number": 474,
+      "block_id_hint": "p0474-b0010",
+      "anchor_text": "| RECEIPTS. | | | | |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Year</sc>.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "<sc>Receipts</sc>.",
+          "colspan": 4,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Expendi-\nture</sc>.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "<sc>Surplus\nor\nDeficit</sc>\n(+ <sc>or</sc> —).",
+          "colspan": 1,
+          "rowspan": 3
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0474.png: align Year, Expenditure, Surplus/Deficit across 3 header tiers.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0474-hdr-3",
+      "page_number": 474,
+      "block_id_hint": "p0474-b0012",
+      "anchor_text": "Year. | On\naccount of\npostage. | On\nother\naccoun",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "On\naccount of\npostage.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "On\nother\naccounts.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0474.png: keep only the 2 postage/other subheaders under Receipts.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0477-hdr-1",
+      "page_number": 477,
+      "block_id_hint": "p0477-b0008",
+      "anchor_text": " | Postal Circles. | Deposits per 100 of\npopulat",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Postal Circles</sc>.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "Deposits per 100 of\npopulation.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Classification of Depositors</sc>.",
+          "colspan": 7,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0477.png: remove leading blank cell and widen Classification colspan to 7.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0487-hdr-1",
+      "page_number": 487,
+      "block_id_hint": "p0487-b0006",
+      "anchor_text": "| | NUMBER OF OFFICES. | | | Number of\ntelegrams",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Year.</sc>",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Mileage\nof\nlines.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Number of Offices.</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Number of\ntelegrams.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Value of Telegrams\n(in lakhs of rupees).</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Total\nreceipts\n(in lakhs of\nrupees).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Working ex-\npenses\n(in lakhs of\nrupees).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Total\ncapital expen-\nditure to the\nend of the\nyear\n(in lakhs of\nrupees).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Percentage\nof net re-\nvenue on\ncapital\noutlay.",
+          "colspan": 1,
+          "rowspan": 2
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0487.png: 2 header tiers cleanly spanning 13 cols.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0487-hdr-2",
+      "page_number": 487,
+      "block_id_hint": "p0487-b0007",
+      "anchor_text": "| | Depart-\nmental. | Postal\nand\nTele-\ngraph\ncom",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Depart-\nmental.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Postal\nand\nTele-\ngraph\ncom-\nbined.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "State.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Other.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Total.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0487.png: tier 2 has rowspan=1.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0487-drop-hdr-3",
+      "page_number": 487,
+      "block_id_hint": "p0487-b0008",
+      "anchor_text": "Year. | Mileage\nof\nlines. | | | | | | | | | | |",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0487.png: drop duplicate 3rd header row after moving Year/Mileage to tier 1.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0474-table-note-body",
+      "page_number": 474,
+      "block_id_hint": "p0474-b0019",
+      "anchor_text": "These figures include the cost of managing the P",
+      "op": "set_type",
+      "replacement_type": "body",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0474.png: full-width explanatory note directly beneath p. 432 table rule (no footnote rule or marker); keep attached below table as body.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0495-b0009-sup",
+      "page_number": 495,
+      "block_id_hint": "p0495-b0009",
+      "anchor_text": "Average area of tenant's hold-\ning (in acres) . ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Average area of tenant's hold-\ning (in acres) . . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>*</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>*</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>*</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2.8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11.8",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0495.png: link '*' cells to '* Information not available.' footnote.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0495-b0010-sup",
+      "page_number": 495,
+      "block_id_hint": "p0495-b0010",
+      "anchor_text": "Percentage of total cultivated\narea held by tena",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Percentage of total cultivated\narea held by tenants . .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>*</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "78.9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "87.8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "54.1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "77.1",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0495.png: link '*' cells to '* Information not available.' footnote.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0495-b0011-sup",
+      "page_number": 495,
+      "block_id_hint": "p0495-b0011",
+      "anchor_text": "Percentage of rented area held\nby tenants enjoyi",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Percentage of rented area held\nby tenants enjoying occu-\npancy or equivalent rights .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>*</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45.4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6.3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19.9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "59.5",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0495.png: link '*' cells to '* Information not available.' footnote.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0495-b0012-sup",
+      "page_number": 495,
+      "block_id_hint": "p0495-b0012",
+      "anchor_text": "Percentage of grain-rented\narea to total rented ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Percentage of grain-rented\narea to total rented area .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>*</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6.2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19.8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "56.6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>*</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0495.png: link '*' cells to '* Information not available.' footnote.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0504-hdr-1",
+      "page_number": 504,
+      "block_id_hint": "p0504-b0008",
+      "anchor_text": "| | Grey cotton shirtings. | Cotton yarn, grey. ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Grey\ncotton\nshirtings.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cotton\nyarn,\ngrey.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cotton\nyarn,\norange.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Copper\nbraziers.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Iron,\nflat.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average\nor index\nnumber.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0504.png: remove phantom col-0 rowspan=14 blank cell to align 7-col table.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0504-1903",
+      "page_number": 504,
+      "block_id_hint": "p0504-b0023",
+      "anchor_text": "| 1903 . | 79 | 73 | 80 | 92 | 70 | 79",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1903 .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "79",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "80",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "92",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "70",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "79",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0504.png: remove leading blank cell on 1903 row.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0506-hdr-1",
+      "page_number": 506,
+      "block_id_hint": "p0506-b0005",
+      "anchor_text": "| CALCUTTA. | BOMBAY. |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "<sc>Calcutta</sc>.",
+          "colspan": 7,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Bombay</sc>.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Average or index number.",
+          "colspan": 1,
+          "rowspan": 2
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0506.png: move Average/index header into tier-1 rowspan=2 cell.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0506-hdr-2",
+      "page_number": 506,
+      "block_id_hint": "p0506-b0006",
+      "anchor_text": "| Rice (Ballam). | Wheat (Doodiah). | Linseed. |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Rice (Ballam).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Wheat (Doodiah).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Linseed.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Jute, picked.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Jute, gunny-bags.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Tea, pekoe.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Indigo.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cotton, raw (Broach).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cotton yarn <sup>*</sup>.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Cotton cloth <sup>*</sup>.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0506.png: remove duplicated Average/index header from tier 2.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0514-hdr-1",
+      "page_number": 514,
+      "block_id_hint": "p0514-b0007",
+      "anchor_text": "| AVERAGES. | Percentage of rise between 1873 an",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Province</sc>.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "AVERAGES.",
+          "colspan": 7,
+          "rowspan": 1
+        },
+        {
+          "text": "Percentage of rise between 1873 and 1903<sup>*</sup>.",
+          "colspan": 1,
+          "rowspan": 2
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0514.png: add Province (rowspan=2) and restore dropped * on '1903*'.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "v3-p0514-hdr-2",
+      "page_number": 514,
+      "block_id_hint": "p0514-b0008",
+      "anchor_text": "PROVINCE. | 1873–5. | 1876–80. | 1881–5. | 1886–",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1873–5.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1876–80.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1881–5.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1886–90.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1891–5.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1896–1900.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1901–3.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on page_0514.png: remove duplicate Province cell from tier 2.",
+      "created_at": "2026-11-21T19:22:00+00:00"
+    }
+  ]
+}

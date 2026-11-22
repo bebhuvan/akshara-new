@@ -13,7 +13,7 @@ flowchart TD
     subgraph P2["Plane 2: Gemini-Optimized Extraction Pipeline"]
         PRE["Deterministic Preflight\n(Blank/Tissue-Guard, Skew, Sideways Rules, BookMap via Files API)"]
         EXT["Primary Extraction (Gemini 3.8 Flash / Gemini 4 Hydrogen)\nExplicit Context Cache + Batch API (50% Off)\nLean Observation Wire + [L01] Anti-Recitation"]
-        RES["Targeted Rescue & Table Totals Strip Witness\n(Gemini 3.6 Flash, Gemini 4 Neon Surgical Rescue,\nBlind 450-DPI Totals Strip; D22 Adjudicator Off by Default)"]
+        RES["Targeted Rescue & Table Totals Strip Witness\n(Gemini 4 Neon -> Gemini 3.8 Flash Rescue Chain,\nBlind 450-DPI Totals Strip; D22 Adjudicator Off by Default)"]
         ARB["Selective 2-Page Continuation & Apparatus Arbiter\n(Split Footnotes, Multi-Page Tables, Margin Sidenotes)"]
     end
 
@@ -86,7 +86,7 @@ VLMs are phenomenal visual observers and terrible character-offset accountants. 
 3. **Model, Anti-Recitation & Parameter Discipline**:
    - Never sets `temperature=0.0` on Gemini 3.x / 4.x models.
    - Enforces `_THINKING_LEVEL_FLOORS` (`low` floor on `gemini-3.7*` and `gemini-3.8*` so `minimal` never triggers HTTP 400).
-   - Eliminates public-domain `RECITATION` halts via a **3-layer defense**: (1) proactive `[L01]` physical scanline prefixing on multi-line prose/footnotes (deterministically stripped in `normalize_wire_page`), (2) fast same-key `gemini-3.6-flash` (`thinking_level=minimal`) retry, and (3) clean inter-line 2-band horizontal splitting. A page none of these can read fails closed with a visible banner; non-Gemini readers may not supply text (D9).
+   - Eliminates public-domain `RECITATION` halts via a **defense-in-depth rescue ladder**: (1) proactive `[L01]` physical scanline prefixing on multi-line prose/footnotes (deterministically stripped in `normalize_wire_page`), (2) primary `recitation_retry` + clean 2-band vertical/horizontal splitting, and (3) an upgrade-first same-key fallback chain (`gemini-4-neon` full + 2-band split, then `gemini-3.8-flash` cross-generation rescue at `thinking_level=low`, `D46`). A page none of these can read fails closed with a visible banner; non-Gemini readers may not supply text (`D9`, `D24`, `D27`).
    - Uses `MEDIA_RESOLUTION_ULTRA_HIGH` (`2,240` image tokens per page) across `C1–C4` historical volumes (`rubric.py`, `AGENTS.md` Rule 4), `MEDIA_RESOLUTION_MEDIUM` (`560` tokens/page) on whole-PDF `book_map` passes, and 450-DPI isolated crops + surgical `gemini-4-neon` re-inspection (`D36`; opt-in whole-page table adjudication off by default since `D22`) on flagged table pages.
 4. **Crash-Durable O(1) Spend (`CostLedger`) & Multi-Process Locking**: `CostLedger` appends each transaction in O(1) time to `cost_ledger.jsonl` (recovering exact spend even after an abrupt kill) and writes periodic `cost_ledger.json` snapshots. Exclusive `fcntl.flock` locks guard active runs (`run.lock`, respected by `akshara gc`), `sources/archive_cache/<ia_id>/.lock` downloads, collection shelf builds (`.portal.lock`), and `CATALOG_STATUS.md` updates — while keeping `renders/page_NNNN.png` immutable (`page_NNNN.oriented.png` for sideways transpositions) so `--resume` never invalidates `source_page_sha256`.
 

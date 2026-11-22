@@ -18,7 +18,9 @@ max_workers = 8
 witness_numeric_diff = true
 
 secondary_fallback_provider = "gemini"
-secondary_fallback_model = "gemini-3.6-flash"
+secondary_fallback_model = "gemini-4-neon"
+tertiary_fallback_provider = "gemini"
+tertiary_fallback_model = "gemini-3.8-flash"
 
 complex_rescue_provider = "gemini"
 complex_rescue_model = "gemini-4-neon"

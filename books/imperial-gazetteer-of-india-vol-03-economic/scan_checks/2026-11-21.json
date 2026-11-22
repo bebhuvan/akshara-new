@@ -1,0 +1,284 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "imperial-gazetteer-of-india-vol-03-economic",
+  "check_id": "scan-check-2026-11-21",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-21T19:22:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 172,
+      "block_id": "p0172-b0022",
+      "token": "3,455,565",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0172.png: 1898 column sums to 3,455,564 due to £-rounding but prints 3,455,565 (matching prose on same page)."
+    },
+    {
+      "page_number": 296,
+      "block_id": "p0296-b0012",
+      "token": "12.66",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0296.png: historical Grand Total for 1876-7 comparator row in Table III."
+    },
+    {
+      "page_number": 296,
+      "block_id": "p0296-b0037",
+      "token": "1,00·15",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0296.png: Table IV Grand Total 1,00·15 and 9,37·40 match print and blind strip."
+    },
+    {
+      "page_number": 296,
+      "block_id": "p0296-b0039",
+      "token": "47.95",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0296.png: historical Grand Total for 1876-7 comparator row in Table IV."
+    },
+    {
+      "page_number": 297,
+      "block_id": "p0297-b0025",
+      "token": "38,68·15",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0297.png: Table V Grand Total 38,68·15 and 59,62·64 match print (blind strip stripped middle-dots)."
+    },
+    {
+      "page_number": 350,
+      "block_id": "p0350-b0057",
+      "token": "2,85,22,623",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0350.png: Total Silk and Silk Goods 2,85,22,623 includes unenumerated items above; matches print."
+    },
+    {
+      "page_number": 351,
+      "block_id": "p0351-b0028",
+      "token": "143,92,07,204",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0351.png: Grand Total of Imports 143,92,07,204 and Government Treasure 6,48,06,452 match print (129,70,56,182+7,73,44,570+6,48,06,452)."
+    },
+    {
+      "page_number": 351,
+      "block_id": "p0351-b0045",
+      "token": "1,41,97,672",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0351.png: Total Dyes and Tans 1,371,993 cwt / Rs. 1,41,97,672 exact sum of Indigo + Other Dyeing Substances."
+    },
+    {
+      "page_number": 352,
+      "block_id": "p0352-b0045",
+      "token": "Total Merchandise*",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0352.png: '*' references in-table memorandum row p0352-b0054 (* Indian Produce 154,12,74,199)."
+    },
+    {
+      "page_number": 352,
+      "block_id": "p0352-b0053",
+      "token": "174,13,65,396",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0352.png: Grand Total of Exports 174,13,65,396 exact (165,47,65,800+20,77,085+8,45,22,511)."
+    },
+    {
+      "page_number": 355,
+      "block_id": "p0355-b0021",
+      "token": "6,41,48,898",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0355.png: Table VI TOTAL row exact across all 10 columns."
+    },
+    {
+      "page_number": 374,
+      "block_id": "p0374-b0039",
+      "token": "14,040,919",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0373.png & page_0374.png: multi-page Grand Total 42,79 lakhs / 14,040,919 acres matches print."
+    },
+    {
+      "page_number": 454,
+      "block_id": "p0454-b0011",
+      "token": "28,054",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0454.png: Table III Total row 5,658..28,054 matches print vertically & horizontally."
+    },
+    {
+      "page_number": 470,
+      "block_id": "p0470-b0020",
+      "token": "39.7",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0470.png: TOTAL row incl. per-capita averages 2.2 / 39.7 matches print (blind strip clipped wrong row)."
+    },
+    {
+      "page_number": 143,
+      "block_id": "p0143-b0019",
+      "token": "13,795,362",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0143.png: Buffaloes Grand Total 13,795,362 (= 3,343,938 + 9,202,791 + 1,248,633) and Sheep+Goats Grand Total 49,270,216 (= 17,904,748 + 24,910,833 + 6,454,635) are exact colspan=2 sums across paired columns."
+    },
+    {
+      "page_number": 477,
+      "block_id": "p0477-b0023",
+      "token": "44",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0477.png: Deposits per 100 of population TOTAL '44' is all-India average, not column sum."
+    },
+    {
+      "page_number": 514,
+      "block_id": "p0514-b0019",
+      "token": "20·6",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0514.png: Average for all India row matches print 100% (blind strip mis-cropped header)."
+    },
+    {
+      "page_number": 515,
+      "block_id": "p0515-b0017",
+      "token": "9·5",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0515.png: Average for all India row matches print 100% (blind strip mis-cropped body cell)."
+    },
+    {
+      "page_number": 143,
+      "block_id": "p0143-b0020-s6",
+      "token": "Bikaner",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0014.webp / page_0143.png: 1907 print sets 'Bikaner' without diacritics."
+    },
+    {
+      "page_number": 232,
+      "block_id": "p0232-b0009",
+      "token": "Kheri",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0021.webp / page_0232.png: 1907 print sets 'Kheri' without diacritics."
+    },
+    {
+      "page_number": 355,
+      "block_id": "p0355-b0011",
+      "token": "Kashmir",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0049.webp / page_0355.png: 1907 print sets 'Kashmir' without diacritics."
+    },
+    {
+      "page_number": 357,
+      "block_id": "p0357-b0006",
+      "token": "KARACHI",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0051.webp / page_0357.png: 1907 print sets 'KARACHI' without diacritics."
+    },
+    {
+      "page_number": 456,
+      "block_id": "p0456-b0010",
+      "token": "Nagpur",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0056.webp / page_0456.png: 1907 print sets 'Nagpur' without diacritics."
+    },
+    {
+      "page_number": 457,
+      "block_id": "p0457-b0015",
+      "token": "Nagpur",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0057.webp / page_0457.png: 1907 print sets 'Nagpur' without diacritics."
+    },
+    {
+      "page_number": 457,
+      "block_id": "p0457-b0034",
+      "token": "Rajputana",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0059.webp / page_0457.png: 1907 print sets 'Rajputana' without diacritics."
+    },
+    {
+      "page_number": 457,
+      "block_id": "p0457-b0034",
+      "token": "Malwa",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0059.webp / page_0457.png: 1907 print sets 'Malwa' without diacritics."
+    },
+    {
+      "page_number": 457,
+      "block_id": "p0457-b0039",
+      "token": "Himalayan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0061.webp / page_0457.png: 1907 print sets 'Himalayan' without diacritics."
+    },
+    {
+      "page_number": 458,
+      "block_id": "p0458-b0012",
+      "token": "Bikaner",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0063.webp / page_0458.png: 1907 print sets 'Bikaner' without diacritics."
+    },
+    {
+      "page_number": 458,
+      "block_id": "p0458-b0012",
+      "token": "Hyderabad",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0063.webp / page_0458.png: 1907 print sets 'Hyderabad' without diacritics."
+    },
+    {
+      "page_number": 458,
+      "block_id": "p0458-b0015",
+      "token": "Kolar",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0066.webp / page_0458.png: 1907 print sets 'Kolar' without diacritics."
+    },
+    {
+      "page_number": 458,
+      "block_id": "p0458-b0017",
+      "token": "Godavari",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0067.webp / page_0458.png: 1907 print sets 'Godavari' without diacritics."
+    },
+    {
+      "page_number": 458,
+      "block_id": "p0458-b0017",
+      "token": "Hyderabad",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0067.webp / page_0458.png: 1907 print sets 'Hyderabad' without diacritics."
+    },
+    {
+      "page_number": 458,
+      "block_id": "p0458-b0018",
+      "token": "Kohat",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0069.webp / page_0458.png: 1907 print sets 'Kohat' without diacritics."
+    },
+    {
+      "page_number": 458,
+      "block_id": "p0458-b0018",
+      "token": "Kashmir",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0069.webp / page_0458.png: 1907 print sets 'Kashmir' without diacritics."
+    },
+    {
+      "page_number": 458,
+      "block_id": "p0458-b0018",
+      "token": "Ludhiana",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0069.webp / page_0458.png: 1907 print sets 'Ludhiana' without diacritics."
+    },
+    {
+      "page_number": 459,
+      "block_id": "p0459-b0006",
+      "token": "Hardwar",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0072.webp / page_0459.png: 1907 print sets 'Hardwar' without diacritics."
+    },
+    {
+      "page_number": 459,
+      "block_id": "p0459-b0007",
+      "token": "Hardwar",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0073.webp / page_0459.png: 1907 print sets 'Hardwar' without diacritics."
+    },
+    {
+      "page_number": 552,
+      "block_id": "p0552-b0028",
+      "token": "Mahal",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0130.webp / page_0552.png: 1907 print sets 'Mahal' without diacritics."
+    },
+    {
+      "page_number": 560,
+      "block_id": "p0560-b0007",
+      "token": "Mahal",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0131.webp / page_0560.png: 1907 print sets 'Mahal' without diacritics."
+    }
+  ]
+}

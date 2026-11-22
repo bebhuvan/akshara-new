@@ -1,0 +1,25 @@
+[book]
+book_id = "imperial-gazetteer-of-india-vol-04-administrative"
+title = "The Imperial Gazetteer of India: The Indian Empire, Vol. IV \u2014 Administrative"
+subtitle = "New Edition, Published under the Authority of His Majesty's Secretary of State for India in Council"
+authors = ["Great Britain. India Office"]
+publication_year = 1907
+imprint = "Oxford: Clarendon Press"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "imperialgazette04hunt"
+backup_archive_ids = ["imperialgazettee04grea"]
+source_pdf = "sources/imperial-gazetteer-of-india-vol-04-administrative.originals.pdf"
+source_pdf_sha256 = "9a4a93d688638ef49dd81a94fd74728342a4e5e488ee00733bb267de0ee35956"
+
+[taxonomy]
+period_covered = "1881-1908"
+regions = ["All-India"]
+subjects = ["administration", "public_finance", "land_revenue", "taxation_opium_salt", "public_works", "education_medical"]
+
+[extraction]
+reader_profile = "english_prose"

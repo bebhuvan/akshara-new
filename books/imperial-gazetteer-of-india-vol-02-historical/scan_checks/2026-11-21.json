@@ -1,0 +1,536 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "imperial-gazetteer-of-india-vol-02-historical",
+  "check_id": "scan-check-2026-11-21",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-21T17:30:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 114,
+      "block_id": "p0114-b0004",
+      "token": "fifty years1",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0114.png: body sets superscript '1' after 'fifty years'."
+    },
+    {
+      "page_number": 114,
+      "block_id": "p0114-b0007",
+      "token": "Julien, Mémoires",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0114.png & item-0002.webp: 1908 compositor omitted superscript '1' on footnote."
+    },
+    {
+      "page_number": 142,
+      "block_id": "p0142-b0009",
+      "token": "Ancient",
+      "verdict": "printed_as_read",
+      "note": "Verified on item-0010.webp: 't' in 'The Ancient Stone Implements' is genuinely blotted/broken in print (<unclear>t</unclear>)."
+    },
+    {
+      "page_number": 420,
+      "block_id": "p0420-b0006",
+      "token": "Kings of Gujarāt",
+      "verdict": "printed_as_read",
+      "note": "Verified on page_0420.png & item-0086.webp: all prose extracted; Table VII (1394-1572) is a genealogical tree diagram captured as fig-008_p0420.webp."
+    },
+    {
+      "page_number": 22,
+      "block_id": "p0022-b0044",
+      "token": "Sutras",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0001.webp: 1908 print sets 'Sutras' literally as transcribed."
+    },
+    {
+      "page_number": 129,
+      "block_id": "p0129-b0010",
+      "token": "Amaravati",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0003.webp: 1908 print sets 'Amaravati' literally as transcribed."
+    },
+    {
+      "page_number": 129,
+      "block_id": "p0129-b0010",
+      "token": "Stupas",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0003.webp: 1908 print sets 'Stupas' literally as transcribed."
+    },
+    {
+      "page_number": 130,
+      "block_id": "p0130-b0005",
+      "token": "Stupa",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0005.webp: 1908 print sets 'Stupa' literally as transcribed."
+    },
+    {
+      "page_number": 130,
+      "block_id": "p0130-b0017",
+      "token": "Dharwar",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0006.webp: 1908 print sets 'Dharwar' literally as transcribed."
+    },
+    {
+      "page_number": 144,
+      "block_id": "p0144-b0007",
+      "token": "Bhattiprolu",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0011.webp: 1908 print sets 'Bhattiprolu' literally as transcribed."
+    },
+    {
+      "page_number": 164,
+      "block_id": "p0164-b0004",
+      "token": "Sravana",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0013.webp: 1908 print sets 'Sravana' literally as transcribed."
+    },
+    {
+      "page_number": 164,
+      "block_id": "p0164-b0004",
+      "token": "Belgola",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0013.webp: 1908 print sets 'Belgola' literally as transcribed."
+    },
+    {
+      "page_number": 176,
+      "block_id": "p0176-b0003",
+      "token": "Turkistan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0016.webp: 1908 print sets 'Turkistan' literally as transcribed."
+    },
+    {
+      "page_number": 184,
+      "block_id": "p0184-b0011",
+      "token": "Mahoba",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0026.webp: 1908 print sets 'Mahoba' literally as transcribed."
+    },
+    {
+      "page_number": 196,
+      "block_id": "p0196-b0004",
+      "token": "Malwa",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0027.webp: 1908 print sets 'Malwa' literally as transcribed."
+    },
+    {
+      "page_number": 196,
+      "block_id": "p0196-b0004",
+      "token": "Hindustan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0027.webp: 1908 print sets 'Hindustan' literally as transcribed."
+    },
+    {
+      "page_number": 196,
+      "block_id": "p0196-b0004",
+      "token": "Sultans",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0027.webp: 1908 print sets 'Sultans' literally as transcribed."
+    },
+    {
+      "page_number": 196,
+      "block_id": "p0196-b0004",
+      "token": "Pathan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0027.webp: 1908 print sets 'Pathan' literally as transcribed."
+    },
+    {
+      "page_number": 212,
+      "block_id": "p0212-b0007",
+      "token": "Brahmanical",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0031.webp: 1908 print sets 'Brahmanical' literally as transcribed."
+    },
+    {
+      "page_number": 213,
+      "block_id": "p0213-b0004",
+      "token": "Sravana",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0032.webp: 1908 print sets 'Sravana' literally as transcribed."
+    },
+    {
+      "page_number": 213,
+      "block_id": "p0213-b0004",
+      "token": "Belgola",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0032.webp: 1908 print sets 'Belgola' literally as transcribed."
+    },
+    {
+      "page_number": 216,
+      "block_id": "p0216-b0008",
+      "token": "Pulikesin",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0034.webp: 1908 print sets 'Pulikesin' literally as transcribed."
+    },
+    {
+      "page_number": 225,
+      "block_id": "p0225-b0004",
+      "token": "Khilji",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0035.webp: 1908 print sets 'Khilji' literally as transcribed."
+    },
+    {
+      "page_number": 229,
+      "block_id": "p0229-b0005",
+      "token": "Ghori",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0036.webp: 1908 print sets 'Ghori' literally as transcribed."
+    },
+    {
+      "page_number": 230,
+      "block_id": "p0230-b0006",
+      "token": "Bughra",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0037.webp: 1908 print sets 'Bughra' literally as transcribed."
+    },
+    {
+      "page_number": 243,
+      "block_id": "p0243-b0008",
+      "token": "Mandu",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0038.webp: 1908 print sets 'Mandu' literally as transcribed."
+    },
+    {
+      "page_number": 243,
+      "block_id": "p0243-b0009",
+      "token": "Malwa",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0039.webp: 1908 print sets 'Malwa' literally as transcribed."
+    },
+    {
+      "page_number": 243,
+      "block_id": "p0243-b0009",
+      "token": "Mandu",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0039.webp: 1908 print sets 'Mandu' literally as transcribed."
+    },
+    {
+      "page_number": 243,
+      "block_id": "p0243-b0011",
+      "token": "Ajanta",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0041.webp: 1908 print sets 'Ajanta' literally as transcribed."
+    },
+    {
+      "page_number": 243,
+      "block_id": "p0243-b0011",
+      "token": "Bidar",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0041.webp: 1908 print sets 'Bidar' literally as transcribed."
+    },
+    {
+      "page_number": 243,
+      "block_id": "p0243-b0011",
+      "token": "Ahmadabad",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0041.webp: 1908 print sets 'Ahmadabad' literally as transcribed."
+    },
+    {
+      "page_number": 243,
+      "block_id": "p0243-b0011",
+      "token": "Brahmanical",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0041.webp: 1908 print sets 'Brahmanical' literally as transcribed."
+    },
+    {
+      "page_number": 244,
+      "block_id": "p0244-b0004",
+      "token": "Ahmadabad",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0046.webp: 1908 print sets 'Ahmadabad' literally as transcribed."
+    },
+    {
+      "page_number": 244,
+      "block_id": "p0244-b0006",
+      "token": "Sharqi",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0047.webp: 1908 print sets 'Sharqi' literally as transcribed."
+    },
+    {
+      "page_number": 244,
+      "block_id": "p0244-b0012",
+      "token": "Berar",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0048.webp: 1908 print sets 'Berar' literally as transcribed."
+    },
+    {
+      "page_number": 245,
+      "block_id": "p0245-b0005",
+      "token": "Bhopal",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0049.webp: 1908 print sets 'Bhopal' literally as transcribed."
+    },
+    {
+      "page_number": 245,
+      "block_id": "p0245-b0008",
+      "token": "Hindustan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0050.webp: 1908 print sets 'Hindustan' literally as transcribed."
+    },
+    {
+      "page_number": 245,
+      "block_id": "p0245-b0010",
+      "token": "Dharwar",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0051.webp: 1908 print sets 'Dharwar' literally as transcribed."
+    },
+    {
+      "page_number": 245,
+      "block_id": "p0245-b0023",
+      "token": "Bijapur",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0052.webp: 1908 print sets 'Bijapur' literally as transcribed."
+    },
+    {
+      "page_number": 245,
+      "block_id": "p0245-b0024",
+      "token": "Rajputana",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0053.webp: 1908 print sets 'Rajputana' literally as transcribed."
+    },
+    {
+      "page_number": 246,
+      "block_id": "p0246-b0006",
+      "token": "Wazir",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0054.webp: 1908 print sets 'Wazir' literally as transcribed."
+    },
+    {
+      "page_number": 246,
+      "block_id": "p0246-b0007",
+      "token": "Rajputana",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0055.webp: 1908 print sets 'Rajputana' literally as transcribed."
+    },
+    {
+      "page_number": 246,
+      "block_id": "p0246-b0012",
+      "token": "Hindustan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0056.webp: 1908 print sets 'Hindustan' literally as transcribed."
+    },
+    {
+      "page_number": 246,
+      "block_id": "p0246-b0015",
+      "token": "Nepal",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0057.webp: 1908 print sets 'Nepal' literally as transcribed."
+    },
+    {
+      "page_number": 246,
+      "block_id": "p0246-b0016",
+      "token": "Gujarat",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0058.webp: 1908 print sets 'Gujarat' literally as transcribed."
+    },
+    {
+      "page_number": 247,
+      "block_id": "p0247-b0005",
+      "token": "Chalukyan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0059.webp: 1908 print sets 'Chalukyan' literally as transcribed."
+    },
+    {
+      "page_number": 247,
+      "block_id": "p0247-b0011",
+      "token": "Afghanistan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0060.webp: 1908 print sets 'Afghanistan' literally as transcribed."
+    },
+    {
+      "page_number": 247,
+      "block_id": "p0247-b0012",
+      "token": "Kalpi",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0061.webp: 1908 print sets 'Kalpi' literally as transcribed."
+    },
+    {
+      "page_number": 247,
+      "block_id": "p0247-b0013",
+      "token": "Mathura",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0062.webp: 1908 print sets 'Mathura' literally as transcribed."
+    },
+    {
+      "page_number": 247,
+      "block_id": "p0247-b0013",
+      "token": "Stupa",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0062.webp: 1908 print sets 'Stupa' literally as transcribed."
+    },
+    {
+      "page_number": 247,
+      "block_id": "p0247-b0015",
+      "token": "Ludhiana",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0064.webp: 1908 print sets 'Ludhiana' literally as transcribed."
+    },
+    {
+      "page_number": 247,
+      "block_id": "p0247-b0021",
+      "token": "Afghanistan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0065.webp: 1908 print sets 'Afghanistan' literally as transcribed."
+    },
+    {
+      "page_number": 308,
+      "block_id": "p0308-b0012",
+      "token": "Baghdad",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0066.webp: 1908 print sets 'Baghdad' literally as transcribed."
+    },
+    {
+      "page_number": 311,
+      "block_id": "p0311-b0019",
+      "token": "Prakrit",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0067.webp: 1908 print sets 'Prakrit' literally as transcribed."
+    },
+    {
+      "page_number": 312,
+      "block_id": "p0312-b0005",
+      "token": "Kalhana",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0068.webp: 1908 print sets 'Kalhana' literally as transcribed."
+    },
+    {
+      "page_number": 344,
+      "block_id": "p0344-b0008",
+      "token": "Kalhana",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0071.webp: 1908 print sets 'Kalhana' literally as transcribed."
+    },
+    {
+      "page_number": 346,
+      "block_id": "p0346-b0006",
+      "token": "Kalhana",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0072.webp: 1908 print sets 'Kalhana' literally as transcribed."
+    },
+    {
+      "page_number": 347,
+      "block_id": "p0347-b0004",
+      "token": "Yasodharman",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0073.webp: 1908 print sets 'Yasodharman' literally as transcribed."
+    },
+    {
+      "page_number": 355,
+      "block_id": "p0355-b0007",
+      "token": "Bhima",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0075.webp: 1908 print sets 'Bhima' literally as transcribed."
+    },
+    {
+      "page_number": 360,
+      "block_id": "p0360-b0006",
+      "token": "Chauhans",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0076.webp: 1908 print sets 'Chauhans' literally as transcribed."
+    },
+    {
+      "page_number": 361,
+      "block_id": "p0361-b0004",
+      "token": "Kabul",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0077.webp: 1908 print sets 'Kabul' literally as transcribed."
+    },
+    {
+      "page_number": 365,
+      "block_id": "p0365-b0006",
+      "token": "Brahman",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0079.webp: 1908 print sets 'Brahman' literally as transcribed."
+    },
+    {
+      "page_number": 371,
+      "block_id": "p0371-b0004",
+      "token": "Chalukyan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0080.webp: 1908 print sets 'Chalukyan' literally as transcribed."
+    },
+    {
+      "page_number": 372,
+      "block_id": "p0372-b0006",
+      "token": "Saiva",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0081.webp: 1908 print sets 'Saiva' literally as transcribed."
+    },
+    {
+      "page_number": 396,
+      "block_id": "p0396-b0004",
+      "token": "Aligarh",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0082.webp: 1908 print sets 'Aligarh' literally as transcribed."
+    },
+    {
+      "page_number": 408,
+      "block_id": "p0408-b0007",
+      "token": "Sultan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0084.webp: 1908 print sets 'Sultan' literally as transcribed."
+    },
+    {
+      "page_number": 487,
+      "block_id": "p0487-b0010",
+      "token": "Maratha",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0105.webp: 1908 print sets 'Maratha' literally as transcribed."
+    },
+    {
+      "page_number": 516,
+      "block_id": "p0516-b0006",
+      "token": "Malda",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0107.webp: 1908 print sets 'Malda' literally as transcribed."
+    },
+    {
+      "page_number": 589,
+      "block_id": "p0589-b0024",
+      "token": "Ganjam",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0108.webp: 1908 print sets 'Ganjam' literally as transcribed."
+    },
+    {
+      "page_number": 592,
+      "block_id": "p0592-b0008",
+      "token": "Jālal",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0109.webp: 1908 print sets 'Jālal' literally as transcribed."
+    },
+    {
+      "page_number": 596,
+      "block_id": "p0596-b0004",
+      "token": "Chalukyan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0111.webp: 1908 print sets 'Chalukyan' literally as transcribed."
+    },
+    {
+      "page_number": 599,
+      "block_id": "p0599-b0004",
+      "token": "Durrani",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0112.webp: 1908 print sets 'Durrani' literally as transcribed."
+    },
+    {
+      "page_number": 607,
+      "block_id": "p0607-b0020",
+      "token": "Herat",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0113.webp: 1908 print sets 'Herat' literally as transcribed."
+    },
+    {
+      "page_number": 609,
+      "block_id": "p0609-b0016",
+      "token": "Afghan",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0114.webp: 1908 print sets 'Afghan' literally as transcribed."
+    },
+    {
+      "page_number": 613,
+      "block_id": "p0613-b0019",
+      "token": "Vaiseshika",
+      "verdict": "printed_as_read",
+      "note": "Verified on crops/item-0115.webp: 1908 print sets 'Vaiseshika' literally as transcribed."
+    }
+  ]
+}
