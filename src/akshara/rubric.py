@@ -384,6 +384,7 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
         tot_mismatch = by_code.get("table_total_mismatch", 0)
         ocr_digits = by_code.get("table_suspect_ocr_digit", 0)
         ragged = by_code.get("table_ragged_columns", 0) + by_code.get("table_header_ragged", 0)
+        collapsed = by_code.get("table_collapsed_rows", 0)
         if blind_conflicts:
             ded = min(15.0, 5.0 * blind_conflicts)
             p3 -= ded
@@ -396,6 +397,10 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
             ded = min(5.0, 2.0 * ocr_digits)
             p3 -= ded
             p3_deductions.append(f"-{ded:.1f}: {ocr_digits} suspect OCR digit confusion(s)")
+        if collapsed:
+            ded = min(12.0, 4.0 * collapsed)
+            p3 -= ded
+            p3_deductions.append(f"-{ded:.1f}: {collapsed} collapsed/jammed table row warning(s)")
         if ragged:
             ded = min(5.0, 1.5 * ragged)
             p3 -= ded
@@ -459,6 +464,7 @@ def score_edition_rubric(ast_doc: dict[str, Any]) -> dict[str, Any]:
         by_code.get("table_blind_total_disagreement")
         or by_code.get("table_total_mismatch")
         or by_code.get("table_suspect_ocr_digit")
+        or by_code.get("table_collapsed_rows")
         or by_code.get("table_ragged_columns")
     ):
         next_actions.append(

@@ -972,3 +972,50 @@ def test_impossible_letters_are_fixed_only_from_an_unambiguous_close_up_reading(
     assert impossible_character_fixes("Śātakarṇi", "Satakarni") == ("Śātakarṇi", [])
     # An unresolved close-up does not earn a page "re-read against the scan" credit.
     assert "zoom_differs_unresolved" not in REREAD_VERDICTS
+
+
+def test_resolve_book_line_wraps_spaced_hyphen_attested_joins_and_guards() -> None:
+    from akshara.extraction.line_wraps import resolve_book_line_wraps
+
+    blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "body",
+            "tagged_text": "The older Chronicle and sawanih-nigar records agree carefully.",
+            "plain_text": "The older Chronicle and sawanih-nigar records agree carefully.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0002-b0001",
+            "page_number": 2,
+            "reading_order": 1,
+            "type": "body",
+            "tagged_text": (
+                "This Chron- icle mentions the sawanih- nigar office alongside a two- and three-storied house "
+                "near sug- datta lane."
+            ),
+            "plain_text": (
+                "This Chron- icle mentions the sawanih- nigar office alongside a two- and three-storied house "
+                "near sug- datta lane."
+            ),
+            "style_spans": [],
+        },
+    ]
+
+    resolved, report = resolve_book_line_wraps(blocks)
+    p2_text = resolved[1]["plain_text"]
+    assert "Chronicle" in p2_text
+    assert "Chron- icle" not in p2_text
+    assert "sawanih-nigar" in p2_text
+    assert "sawanih- nigar" not in p2_text
+    # Negative guards: suspended hyphen & unattested gutter collision stay untouched
+    assert "two- and three-storied" in p2_text
+    assert "sug- datta" in p2_text
+
+    bases = {(d["left"], d["right"]): d["basis"] for d in report["sites"]}
+    assert bases[("Chron", "icle")] == "spaced_hyphen_corpus_join"
+    assert bases[("sawanih", "nigar")] == "spaced_hyphen_compound_close"
+    assert ("two", "and") not in bases
+    assert ("sug", "datta") not in bases

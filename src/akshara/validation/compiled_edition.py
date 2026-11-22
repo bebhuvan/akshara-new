@@ -49,6 +49,7 @@ _LEAKED_HTML_ENTITY_RE = re.compile(r"&(?:#\d{1,7}|#x[0-9a-fA-F]{1,6}|[a-zA-Z][a
 _NON_CANONICAL_TAG_RE = re.compile(r"</?(?!(?:i|b|sc|sup|sub|unclear)>)[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?>")
 _SELF_CLOSING_SPAN_RE = re.compile(r"<span\b[^>]*/>")
 _EPUB_BODY_HEX_COLOR_RE = re.compile(r"body\s*\{[^}]*\bcolor\s*:\s*#[0-9a-fA-F]{3,8}", re.I)
+_MD_LAZY_MARGIN_BLOCKQUOTE_RE = re.compile(r"^> _\[(?:Margin|Locus):[^\n]*\n[^>\n#<!\s]", re.M)
 _EXTERNAL_SCHEMES = ("http://", "https://", "mailto:", "tel:", "data:", "javascript:")
 _TEI_NS = "{http://www.tei-c.org/ns/1.0}"
 _XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
@@ -357,6 +358,13 @@ def validate_compiled_edition(
         md_txt = md_path.read_text(encoding="utf-8")
         if _RAW_PLACEHOLDER_RE.search(md_txt):
             _err("markdown", "leaked_placeholder", f"Raw compiler placeholder leaked in {rel_md}", file=rel_md)
+        if _MD_LAZY_MARGIN_BLOCKQUOTE_RE.search(md_txt):
+            _err(
+                "markdown",
+                "lazy_margin_blockquote_continuation",
+                f"Margin/Locus blockquote lacks blank line before prose in {rel_md}",
+                file=rel_md,
+            )
         if ast_note_counts:
             non_def_txt = re.sub(r"^\[\^[^\]]+\]:", "", md_txt, flags=re.M)
             md_counts = Counter(re.findall(r"\[\^([^\]]+)\]", non_def_txt))

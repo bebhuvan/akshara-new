@@ -61,6 +61,8 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 for m in node.get("margin_notes") or []:
                     lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
                     lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
+                if node.get("margin_notes"):
+                    lines.append("")
                 p_md = _md_notes(node["tagged_text"])
                 if k == "paragraph":
                     p_md = _LEADING_OL_MARKER_RE.sub(r"\1\\.\2", p_md)
@@ -74,11 +76,15 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 for m in node.get("margin_notes") or []:
                     lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
                     lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
+                if node.get("margin_notes"):
+                    lines.append("")
                 lines.append(f"> {_md_notes(node['tagged_text'])}\n")
             elif k == "verse":
                 for m in node.get("margin_notes") or []:
                     lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
                     lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
+                if node.get("margin_notes"):
+                    lines.append("")
                 v_lines = [vln for vln in split_tagged_lines(str(node["tagged_text"])) if vln.strip()]
                 for v_i, vln in enumerate(v_lines):
                     suffix = "  " if v_i + 1 < len(v_lines) else ""
@@ -213,15 +219,16 @@ def _print_table_html(
         brows.append(f'<tr class="row-{html.escape(str(r.get("role") or "data"))}">{"".join(cells)}</tr>')
 
     col_cnt = int(table_node.get("column_count") or 1)
-    tbl_cls, wrap_cls = (
-        (" class='ultra-wide-table'", " class='wide-table-wrap'")
-        if col_cnt >= 13
-        else (
-            (" class='dense-wide-table'", " class='wide-table-wrap'")
-            if col_cnt >= 7
-            else ((" class='compact-table'", "") if col_cnt >= 5 else ("", ""))
-        )
-    )
+    if col_cnt >= 20:
+        tbl_cls, wrap_cls = (" class='broadside-table'", " class='broadside-table-wrap'")
+    elif col_cnt >= 13:
+        tbl_cls, wrap_cls = (" class='ultra-wide-table'", " class='wide-table-wrap'")
+    elif col_cnt >= 7:
+        tbl_cls, wrap_cls = (" class='dense-wide-table'", " class='wide-table-wrap'")
+    elif col_cnt >= 5:
+        tbl_cls, wrap_cls = (" class='compact-table'", "")
+    else:
+        tbl_cls, wrap_cls = ("", "")
     tid_attr = f" id='{html.escape(str(table_node['table_id']))}'" if table_node.get("table_id") else ""
     return f"<div{wrap_cls}><table{tid_attr}{tbl_cls}>{cap}{thead}<tbody>{''.join(brows)}</tbody></table></div>"
 
@@ -311,10 +318,7 @@ def render_print_html_and_optional_pdf(
                     node.get("placeholder_label") or f"[Illustration on p. {node['printed_folio']}: {node['alt_text']}]"
                 )
                 bbox = node.get("bbox") or [0, 0, 1000, 1000]
-                is_wide_fig = bool(
-                    re.search(r"\bmap\b", str(node.get("caption_plain") or node.get("alt_text") or ""), re.I)
-                    or (abs(int(bbox[2]) - int(bbox[0])) > abs(int(bbox[3]) - int(bbox[1])) * 1.28)
-                )
+                is_wide_fig = bool(abs(int(bbox[2]) - int(bbox[0])) > abs(int(bbox[3]) - int(bbox[1])) * 1.28)
                 fig_cls = " class='wide-plate'" if is_wide_fig else " class='portrait-plate'"
                 fig_id_attr = f" id='{html.escape(str(node['figure_id']))}'" if node.get("figure_id") else ""
                 img_el = (
@@ -380,6 +384,7 @@ def render_print_html_and_optional_pdf(
     @page {{ size: 6in 9in; margin: 0.8in 0.7in 0.85in 0.7in; @bottom-center {{ content: counter(page); font-size: 8.5pt; color: #555; }} }}
     @page :first {{ @bottom-center {{ content: none; }} }}
     @page wide-ledger {{ size: 9in 6in; margin: 0.5in 0.55in 0.6in 0.55in; @bottom-center {{ content: counter(page); font-size: 8pt; color: #555; }} }}
+    @page broadside-ledger {{ size: 14in 8.5in; margin: 0.35in 0.35in 0.45in 0.35in; @bottom-center {{ content: counter(page); font-size: 7.5pt; color: #555; }} }}
     body {{ font-family: "EB Garamond", "Liberation Serif", "Noto Serif", "Noto Serif Devanagari", "Noto Serif Bengali", "Noto Naskh Arabic", "Noto Serif Hebrew", "Noto Serif CJK SC", "DejaVu Serif", Georgia, serif; font-size: 10.8pt; line-height: 1.48; color: #111; }}
     .archival-title-page {{ min-height: 7.1in; display: flex; flex-direction: column; justify-content: space-between; text-align: center; padding: 0.8in 0.25in 0.3in; border: 0.6pt solid #444; box-sizing: border-box; }}
     .tp-kicker {{ font-size: 8.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: #555; }}
@@ -389,12 +394,14 @@ def render_print_html_and_optional_pdf(
     .tp-colophon {{ font-size: 8.5pt; color: #444; border-top: 0.5pt solid #aaa; padding-top: 0.18in; line-height: 1.4; }}
     .print-chapter {{ break-before: page; }}
     .wide-table-wrap {{ page: wide-ledger; }}
-    .wide-plate {{ page: wide-ledger; break-inside: avoid; text-align: center; margin: 0.2in 0; }}
-    .wide-plate img {{ max-width: 100%; max-height: 4.35in; width: auto; height: auto; object-fit: contain; }}
+    .broadside-table-wrap {{ page: broadside-ledger; }}
+    .wide-plate {{ page: wide-ledger; break-inside: avoid; text-align: center; margin: 0.05in 0; }}
+    .wide-plate img {{ max-width: 100%; max-height: 3.75in; width: auto; height: auto; object-fit: contain; }}
     .portrait-plate {{ break-inside: avoid; text-align: center; margin: 0.9em 0; }}
     .portrait-plate img {{ max-width: 100%; max-height: 6.2in; width: auto; height: auto; object-fit: contain; }}
     figcaption {{ font-size: 8.8pt; color: #333; margin-top: 4pt; text-align: left; }}
     p {{ margin: 0 0 0.6em; text-align: justify; orphans: 2; widows: 2; }}
+    .verse p, .epigraph p, .toc-line {{ text-align: left; }}
     h2, h3, h4 {{ break-after: avoid; }}
     .sc {{ font-variant: small-caps; }}
     .page-turn-rail {{ margin: 0.35em 0 0.15em; }}
@@ -410,10 +417,13 @@ def render_print_html_and_optional_pdf(
     table.compact-table {{ font-size: 7.8pt; }}
     table.dense-wide-table {{ font-size: 7.2pt; }}
     table.ultra-wide-table {{ font-size: 6.0pt; }}
+    table.broadside-table {{ font-size: 4.8pt; }}
     th {{ border-bottom: 1.1pt solid #111; padding: 2.5pt 3pt; text-align: left; vertical-align: bottom; }}
     td {{ border-bottom: 0.4pt solid #bbb; padding: 2pt 3pt; vertical-align: top; }}
     table.ultra-wide-table th, table.ultra-wide-table td {{ padding: 1.5pt 2pt; }}
+    table.broadside-table th, table.broadside-table td {{ padding: 1pt 1.5pt; }}
     td.num {{ text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+    td.num[colspan]:not([colspan="1"]) {{ text-align: center; }}
     tr.row-total td, tr.row-subtotal td {{ font-weight: bold; border-top: 0.8pt solid #111; }}
     .print-footnotes {{ margin-top: 1.4em; border-top: 0.6pt solid #aaa; padding-top: 0.55em; font-size: 8.9pt; }}
     a.fn-ref, a.fn-backref, a.fn-page-link {{ color: inherit; text-decoration: none; }}

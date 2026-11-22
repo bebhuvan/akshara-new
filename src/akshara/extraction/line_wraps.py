@@ -601,6 +601,58 @@ _INLINE_HYPHEN_RE = re.compile(
     rf"({_LETTERS})(</{_INLINE_TAG_NAME}>)?([-‐­])(<{_INLINE_TAG_NAME}>)?({_LETTERS})",
     re.IGNORECASE,
 )
+_SPACED_HYPHEN_WRAP_RE = re.compile(
+    r"\b([A-Za-z\u00C0-\u024F\u1E00-\u1EFF]{2,})(</(?:i|em|b|strong|sc|unclear)>)?([-‐])[ \t]+(<(?:i|em|b|strong|sc|unclear)>)?([a-z\u00E0-\u024F\u1E01-\u1EFF][A-Za-z\u00C0-\u024F\u1E00-\u1EFF]+)\b"
+)
+_SUSPENDED_HYPHEN_RIGHT_STOPS = frozenset(
+    {
+        "and",
+        "or",
+        "to",
+        "nor",
+        "of",
+        "in",
+        "on",
+        "at",
+        "by",
+        "for",
+        "from",
+        "with",
+        "the",
+        "a",
+        "an",
+        "as",
+        "is",
+        "was",
+        "are",
+        "were",
+        "be",
+        "not",
+        "no",
+        "so",
+        "if",
+        "it",
+        "he",
+        "she",
+        "we",
+        "they",
+        "but",
+        "that",
+        "this",
+        "which",
+        "who",
+        "all",
+        "its",
+        "his",
+        "her",
+        "their",
+        "our",
+        "than",
+        "then",
+        "versus",
+        "vs",
+    }
+)
 _LINE_END_RE = re.compile(rf"({_LETTERS})[-‐­][\W_]*$")
 _LINE_START_RE = re.compile(rf"^[\W_]*({_LETTERS})")
 _ADJACENT_LEFT_HYPHEN_RE = re.compile(
@@ -829,6 +881,59 @@ def resolve_book_line_wraps(
                 return f"{left}{close_t}-{open_t}{right}"
 
             new_tagged = _INLINE_HYPHEN_RE.sub(_replace_witnessed_inline, new_tagged)
+
+        if _SPACED_HYPHEN_WRAP_RE.search(new_tagged):
+
+            def _replace_spaced_hyphen_wrap(match: re.Match[str]) -> str:
+                left, close_t, _hyp, open_t, right = (
+                    match.group(1),
+                    match.group(2) or "",
+                    match.group(3),
+                    match.group(4) or "",
+                    match.group(5),
+                )
+                l_cf, r_cf = left.casefold(), right.casefold()
+                if (
+                    not left.isalpha()
+                    or not right.isalpha()
+                    or not right[0].islower()
+                    or r_cf in _SUSPENDED_HYPHEN_RIGHT_STOPS
+                    or l_cf in _PRODUCTIVE_COMPOUND_PREFIXES
+                    or _is_retained_compound_pair(left, right)[0]
+                    or _has_adjacent_compound_hyphen(new_tagged, match.start(), match.end())
+                ):
+                    return match.group(0)
+                j_cnt = joined_counts[f"{l_cf}{r_cf}"]
+                h_cnt = hyphen_counts[f"{l_cf}-{r_cf}"]
+                if j_cnt >= 1 and j_cnt > h_cnt and (len(left) >= 3 or j_cnt >= 2):
+                    decisions.append(
+                        {
+                            "block_id": block["block_id"],
+                            "page_number": page_num,
+                            "left": left,
+                            "right": right,
+                            "verdict": "join",
+                            "basis": "spaced_hyphen_corpus_join",
+                        }
+                    )
+                    if _same_style_boundary(close_t, open_t):
+                        return f"{left}{right}"
+                    return f"{left}{close_t}{open_t}{right}"
+                if h_cnt >= 1 and j_cnt == 0:
+                    decisions.append(
+                        {
+                            "block_id": block["block_id"],
+                            "page_number": page_num,
+                            "left": left,
+                            "right": right,
+                            "verdict": "keep",
+                            "basis": "spaced_hyphen_compound_close",
+                        }
+                    )
+                    return f"{left}{close_t}-{open_t}{right}"
+                return match.group(0)
+
+            new_tagged = _SPACED_HYPHEN_WRAP_RE.sub(_replace_spaced_hyphen_wrap, new_tagged)
 
         if prior_sites_by_block:
             blk_id_str = str(block.get("block_id") or "")

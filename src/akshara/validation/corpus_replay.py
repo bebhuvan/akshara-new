@@ -7,6 +7,7 @@ runs, and `src/akshara/` AST boundaries without touching Zone B extraction or pr
 from __future__ import annotations
 
 import ast
+import csv
 import html
 import json
 import re
@@ -14,10 +15,12 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from typing import Any
 
+from akshara.compiler.book_ast import _classify_margin_note_role
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.size_budget import measure_source
 from akshara.validation.compiled_edition import (
+    _MD_LAZY_MARGIN_BLOCKQUOTE_RE,
     count_ast_leaked_entities_and_pseudo_tags,
     count_ast_section_note_callouts,
 )
@@ -52,6 +55,11 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "tei_dangling_internal_refs",
     "print_unlinked_endnotes",
     "manifests_leaking_local_home_path",
+    "markdown_lazy_margin_blockquotes",
+    "web_leaf_labeled_as_folio_kickers",
+    "tidy_unparsed_raised_decimals",
+    "swallowed_table_subheaders",
+    "false_locus_margin_notes",
     "hardcoded_book_id_count",
     "zone_a_provider_import_count",
     "book_specific_compiler_literal_count",
@@ -182,6 +190,11 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "tei_dangling_internal_refs": 0,
         "print_unlinked_endnotes": 0,
         "manifests_leaking_local_home_path": 0,
+        "markdown_lazy_margin_blockquotes": 0,
+        "web_leaf_labeled_as_folio_kickers": 0,
+        "tidy_unparsed_raised_decimals": 0,
+        "swallowed_table_subheaders": 0,
+        "false_locus_margin_notes": 0,
     }
     if not repo.books_dir.is_dir():
         return counts
@@ -230,6 +243,25 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                     counts["ast_tables"] += 1
                     if has_total:
                         counts["ast_tables_with_total_row"] += 1
+                    for hr in (node.get("header_rows") or [])[1:]:
+                        if hr.get("role") != "subheader":
+                            continue
+                        rcells = hr.get("cells") or []
+                        ne_idxs = [ci for ci, c in enumerate(rcells) if str(c.get("plain_text") or "").strip()]
+                        if len(rcells) == 1 or (
+                            len(rcells) >= 3
+                            and all(int(c.get("colspan") or 1) == 1 for c in rcells)
+                            and ne_idxs
+                            and max(ne_idxs) <= 1
+                            and sum(1 for c in rcells[2:] if not str(c.get("plain_text") or "").strip()) >= 2
+                        ):
+                            counts["swallowed_table_subheaders"] += 1
+                for mn in node.get("margin_notes") or []:
+                    if (
+                        mn.get("role") == "locus"
+                        and _classify_margin_note_role(str(mn.get("plain_text") or "")) != "locus"
+                    ):
+                        counts["false_locus_margin_notes"] += 1
                 for field in ("tagged_text", "caption_tagged", "plain_text"):
                     val = str(node.get(field) or "")
                     if val and _has_hard_corruption(val):
@@ -281,11 +313,28 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
             for md_file in md_files:
                 md_txt = md_file.read_text(encoding="utf-8")
                 counts["markdown_leaked_placeholder_tokens"] += len(_LEAKED_PLACEHOLDER_RE.findall(md_txt))
+                counts["markdown_lazy_margin_blockquotes"] += len(_MD_LAZY_MARGIN_BLOCKQUOTE_RE.findall(md_txt))
                 md_counts.update(re.findall(r"\[\^([^\]]+)\]", re.sub(r"^\[\^[^\]]+\]:", "", md_txt, flags=re.M)))
             if md_files and ast_note_counts:
                 counts["markdown_dropped_ast_note_callouts"] += sum(
                     max(0, cnt - md_counts.get(nid, 0)) for nid, cnt in ast_note_counts.items()
                 )
+
+        web_ch_dir = ed_dir / "web" / "chapters"
+        if web_ch_dir.is_dir():
+            for wf in web_ch_dir.glob("*.html"):
+                if re.search(r'<p\s+class="imprint-kicker">[^<]*·\s*FOLIOS\s+', wf.read_text(encoding="utf-8")):
+                    counts["web_leaf_labeled_as_folio_kickers"] += 1
+
+        tidy_dir = ed_dir / "datasets" / "tidy"
+        if tidy_dir.is_dir():
+            for tf in tidy_dir.glob("*.tidy.csv"):
+                with tf.open("r", encoding="utf-8", newline="") as fh:
+                    for trow in csv.DictReader(fh):
+                        if not trow.get("value_numeric") and re.fullmatch(
+                            r"\s*[+\-–—−]?\s*\d[\d,]*\u00b7\d*\s*", trow.get("raw_text") or ""
+                        ):
+                            counts["tidy_unparsed_raised_decimals"] += 1
 
         hugo_dir = ed_dir / "web" / "hugo"
         if hugo_dir.is_dir():

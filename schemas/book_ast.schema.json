@@ -24,6 +24,8 @@
           "title": { "type": "string" },
           "start_page": { "type": "integer" },
           "end_page": { "type": "integer" },
+          "printed_start_folio": { "type": "string" },
+          "printed_end_folio": { "type": "string" },
           "nodes": { "type": "array" },
           "footnotes": { "type": "array" }
         }

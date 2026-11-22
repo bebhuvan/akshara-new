@@ -353,3 +353,11 @@
 - **Quantitative Result & Spend**:
   - **`168 / 168` cells exact (`100.0%` cell accuracy)**, **`24 / 24` rows exact**, **`0` numeric cell errors**, single pass, **`$0.0110`** total spend.
 - **Decision**: Confirmed structured `cells[]` in `schemas/page_extract_wire.schema.json` eliminates fragile pipe-splitting and column-shift bugs on colonial statistical tables.
+
+## 2026-11-22 — D47 Output-First 51-Book Audit Remediation (`$0.00` API Spend)
+- **Setup**: Audited compiled outputs across all `51` books (`17,724` pages, `1,241` tables, `11,622` footnotes) against camera scans; fixed Zone A compiler/validator bugs & post-correction `word- fragment` wraps (`src/` stays at `8` over-budget files, `0` hardcoded IDs).
+- **Results**:
+  - `akshara benchmark --corpus --diff-snapshot` (`pre_d46.json` baseline): `ok: true`, `0` regressions, all `5` new corpus metrics at `0`, `adjacent_uncoalesced_style_tags: 0`, `3,516` raised-middot Tidy values parsed (`0` standalone unparsed), `12/12` `table_collapsed_rows` detected (`tables_marked_arithmetic_verified: 315 -> 304`).
+  - `validate_scripts_and_orthography` + `resolve_book_line_wraps`: `52/52` true `ġ`/`Ġ`/`ħ`/`Ő` slips (`0` false positives), `137` attested `word- fragment` joins + `2` compound closes (`0` false positives, `0` stale human pages).
+  - Full `./verify`, `akshara validate-edition --all --strict-shelf` (`51/51` RelaxNG + EPUBCheck), `akshara doctor` (`ok=true`), & visual PDF checks (`madras3`, `faridpur`, `etheridge`, `smith`, `efi1`, `palas`) all passed.
+- **Decision**: Recorded architectural decisions and remediation invariants in `DECISIONS.md` (`D47`); committed offline improvements cleanly on `main`.

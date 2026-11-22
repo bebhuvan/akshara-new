@@ -70,6 +70,7 @@ def export_table_datasets(ast_doc: dict[str, Any], out_datasets_dir: str | Path)
             "table_total_mismatch",
             "table_blind_total_disagreement",
             "table_suspect_ocr_digit",
+            "table_collapsed_rows",
             "table_ragged_columns",
         }
     }

@@ -42,7 +42,7 @@ _COMPOUND_TRIPLET_RE = re.compile(
 )
 _ANNAS_PIES_PAIR_RE = re.compile(r"^\s*(\d{1,2})\s*(?:-|/|\s+)\s*(\d{1,2})\s*$")
 _ASCII_FRACTION_RE = re.compile(
-    r"^\s*(?:(?:Rs\.?|£)\s*)?(?:(-?\d[\d,]*)\s+)?(\d{1,2})\s*[/\u2044\u2215]\s*(\d{1,2})\s*$",
+    r"^\s*(?:(?:Rs\.?|£)\s*)?(?:(-?\d[\d,]*)\s+)?(\d{1,3})\s*[/\u2044\u2215]\s*(\d{1,4})\s*$",
     re.IGNORECASE,
 )
 
@@ -246,51 +246,143 @@ def _is_rectangular_data_group(group: list[dict[str, Any]]) -> bool:
     return w >= 2 and all(len(r) == w for r in non_hdr)
 
 
-def normalize_table_header_colspans(group: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Infer `colspan=2` on bracket headers sitting over alternating `No. | Amount.` subcolumns,
-    accounting for active `rowspan` occupancy carried down from preceding header rows.
+_YEAR_STUB_RE = re.compile(r"^\d{4}(?:\s*[–—\-/]\s*\d{1,4})?\.?$")
+_STUB_HEADER_NAME_RE = re.compile(
+    r"\b(?:years?|dates?|periods?|districts?|provinces?|items?|names?|class(?:es)?|"
+    r"kingdoms?|religions?|languages?|tribes?|castes?|countries?|ports?|circles?|gauges?)\b",
+    re.IGNORECASE,
+)
+
+
+def _cell_plain_val(cell: dict[str, Any]) -> str:
+    return str(cell.get("plain_text") or cell.get("text") or "").strip()
+
+
+def align_header_cells_sequence(
+    header_cell_lists: list[list[dict[str, Any]]],
+    body_cell_lists: list[list[dict[str, Any]]],
+    target_w: int,
+    *,
+    blank_cell_factory: Any,
+    next_row_follows_each_header: list[bool] | None = None,
+) -> tuple[list[list[dict[str, Any]]], bool]:
+    """Shared Zone A header normalizer for both IR table blocks and BookAST table nodes:
+    1. Aligns omitted leading empty stub header cell(s) (`pad in {1, 2}`, e.g. ` | Acres. | Rs.`).
+    2. Infers uniform multi-column header `colspan` (`k >= 2`, e.g. `No. | Amt.` or `£ | s. | d.`)
+       only when immediately followed by a wider header row.
+    3. Infers `rowspan=2` on `colspan=1` stub columns when `H0` omitted all explicit `rowspan` attributes.
     """
-    if len(group) < 2:
-        return group
-    col_widths = [len(expand_row_cells(b)) for b in group if b.get("table_role") not in {"header", "subheader"}]
-    if not col_widths:
-        return group
-    target_w = max(set(col_widths), key=col_widths.count)
+    if target_w < 3 or not header_cell_lists:
+        return header_cell_lists, False
+
+    working = [list(r) for r in header_cell_lists]
+    changed = False
+
+    # 1. Implicit blank left-stub alignment (`1 <= pad <= 2`)
+    hdr_spans = [sum(max(1, int(c.get("colspan") or 1)) for c in r) for r in working]
+    if len(set(hdr_spans)) == 1:
+        hdr_w = hdr_spans[0]
+        pad = target_w - hdr_w
+        if (
+            hdr_w >= 2
+            and 1 <= pad <= 2
+            and hdr_w * 2 >= target_w
+            and all(
+                r
+                and _cell_plain_val(r[0])
+                and not _STUB_HEADER_NAME_RE.search(_cell_plain_val(r[0]))
+                and not any(int(c.get("rowspan") or 1) > 1 for c in r)
+                for r in working
+            )
+        ):
+            full_body = [
+                b
+                for b in body_cell_lists
+                if len(b) == target_w
+                and all(int(c.get("colspan") or 1) == 1 and int(c.get("rowspan") or 1) == 1 for c in b)
+            ]
+            if len(full_body) >= 2:
+                stubs_ok = True
+                for sc in range(pad):
+                    vals = [_cell_plain_val(b[sc]) for b in full_body if _cell_plain_val(b[sc])]
+                    if not vals:
+                        continue
+                    stub_like = sum(
+                        1
+                        for v in vals
+                        if parse_colonial_number(v) is None
+                        or _YEAR_STUB_RE.match(v)
+                        or v in {'"', "„", "”", "do.", "do"}
+                    )
+                    if stub_like * 10 < len(vals) * 6:
+                        stubs_ok = False
+                        break
+                right_vals = [
+                    _cell_plain_val(b[rc]) for b in full_body for rc in range(pad, target_w) if _cell_plain_val(b[rc])
+                ]
+                right_digits = sum(1 for v in right_vals if any(ch.isdigit() for ch in v))
+                if stubs_ok and right_vals and right_digits * 2 >= len(right_vals):
+                    working = [[blank_cell_factory() for _ in range(pad)] + list(r) for r in working]
+                    changed = True
+
     if target_w < 4:
-        return group
+        return working, changed
 
-    out: list[dict[str, Any]] = []
+    # 2. Uniform k >= 2 colspans + unannotated H0 rowspan=2 inference
     active_rowspans: dict[int, int] = {}
-    for blk in group:
-        if blk.get("table_role") not in {"header", "subheader"}:
-            active_rowspans = {}
-            out.append(blk)
-            continue
-        cells = blk.get("cells")
-        if not isinstance(cells, list) or not cells:
+    for h_idx, cells in enumerate(working):
+        if not cells:
             active_rowspans = {col: rem - 1 for col, rem in active_rowspans.items() if rem > 1}
-            out.append(blk)
             continue
-
         occupied_cols = {col for col, rem in active_rowspans.items() if rem > 0}
         eff_target_w = target_w - len(occupied_cols)
         col0_occupied = 0 in occupied_cols
         curr_span = sum(max(1, int(c.get("colspan") or 1)) for c in cells)
         final_cells = cells
 
+        has_next_hdr = (
+            next_row_follows_each_header[h_idx]
+            if next_row_follows_each_header is not None
+            else (h_idx + 1 < len(working))
+        )
+        next_cells = working[h_idx + 1] if (has_next_hdr and h_idx + 1 < len(working)) else []
+
         if (
-            curr_span != eff_target_w
+            has_next_hdr
+            and len(next_cells) > len(cells)
+            and curr_span != eff_target_w
             and len(cells) >= 2
             and eff_target_w >= 4
             and all(int(c.get("colspan") or 1) == 1 for c in cells)
         ):
-            # Pattern 1: 1 stub column + (M - 1) double-column brackets -> 1 + 2*(M - 1) == eff_target_w
-            if not col0_occupied and (1 + 2 * (len(cells) - 1)) == eff_target_w:
-                final_cells = [{**cells[0], "colspan": 1}] + [{**c, "colspan": 2} for c in cells[1:]]
-            # Pattern 2: Recto spread half or subheader with M double-column brackets -> 2 * M == eff_target_w
-            elif (2 * len(cells)) == eff_target_w:
-                final_cells = [{**c, "colspan": 2} for c in cells]
+            if not col0_occupied and len(cells) >= 3 and (eff_target_w - 1) % (len(cells) - 1) == 0:
+                k_span = (eff_target_w - 1) // (len(cells) - 1)
+                if k_span >= 2:
+                    final_cells = [{**cells[0], "colspan": 1}] + [{**c, "colspan": k_span} for c in cells[1:]]
+                    changed = True
+            if final_cells is cells and eff_target_w % len(cells) == 0:
+                k_span = eff_target_w // len(cells)
+                if k_span >= 2:
+                    final_cells = [{**c, "colspan": k_span} for c in cells]
+                    changed = True
 
+        # Infer rowspan=2 on colspan=1 stubs ONLY when no explicit rowspan > 1 already exists in final_cells
+        if has_next_hdr and next_cells and not occupied_cols:
+            new_span = sum(max(1, int(c.get("colspan") or 1)) for c in final_cells)
+            already_has_rowspan = any(int(c.get("rowspan") or 1) > 1 for c in final_cells)
+            single_col_idxs = [ci for ci, c in enumerate(final_cells) if int(c.get("colspan") or 1) == 1]
+            if (
+                not already_has_rowspan
+                and new_span == eff_target_w
+                and single_col_idxs
+                and any(int(c.get("colspan") or 1) > 1 for c in final_cells)
+                and all(int(c.get("colspan") or 1) == 1 and int(c.get("rowspan") or 1) == 1 for c in next_cells)
+                and len(next_cells) == eff_target_w - len(single_col_idxs)
+            ):
+                final_cells = [{**c, "rowspan": 2} if ci in single_col_idxs else c for ci, c in enumerate(final_cells)]
+                changed = True
+
+        working[h_idx] = final_cells
         next_rowspans: dict[int, int] = {col: rem - 1 for col, rem in active_rowspans.items() if rem > 1}
         col_cursor = 0
         for c in final_cells:
@@ -304,7 +396,45 @@ def normalize_table_header_colspans(group: list[dict[str, Any]]) -> list[dict[st
             col_cursor += cs
         active_rowspans = next_rowspans
 
-        out.append({**blk, "cells": final_cells} if final_cells is not cells else blk)
+    return working, changed
+
+
+def normalize_table_header_colspans(group: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Infer blank left stubs, uniform multi-column header `colspan` (`k >= 2`), and unannotated `rowspan=2`."""
+    if len(group) < 2:
+        return group
+    col_widths = [len(expand_row_cells(b)) for b in group if b.get("table_role") not in {"header", "subheader"}]
+    if not col_widths:
+        return group
+    target_w = max(set(col_widths), key=col_widths.count)
+    if target_w < 3:
+        return group
+
+    hdr_indices = [i for i, b in enumerate(group) if b.get("table_role") in {"header", "subheader"} and b.get("cells")]
+    if not hdr_indices:
+        return group
+    body_cell_lists = [
+        list(b["cells"])
+        for b in group
+        if b.get("table_role") not in {"header", "subheader"} and isinstance(b.get("cells"), list)
+    ]
+    next_flags = [
+        (i + 1 < len(group) and group[i + 1].get("table_role") in {"header", "subheader"}) for i in hdr_indices
+    ]
+    hdr_cell_lists = [list(group[i]["cells"]) for i in hdr_indices]
+    aligned, changed = align_header_cells_sequence(
+        hdr_cell_lists,
+        body_cell_lists,
+        target_w,
+        blank_cell_factory=lambda: {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1},
+        next_row_follows_each_header=next_flags,
+    )
+    if not changed:
+        return group
+    out = list(group)
+    for g_idx, new_cells in zip(hdr_indices, aligned):
+        if new_cells is not group[g_idx]["cells"]:
+            out[g_idx] = {**group[g_idx], "cells": new_cells}
     return out
 
 
@@ -663,6 +793,13 @@ def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | No
     if not text or _EMPTY_CELL_RE.match(text):
         return 0.0
 
+    # Normalize British raised decimal middot (`25·6` -> `25.6`, trailing `25·` -> `25`) and Unicode signs
+    text = re.sub(r"(?<=\d)\u00b7(?=\d)", ".", text)
+    text = re.sub(r"(?<=\d)\u00b7(?=\s*[*†‡§‖¶]*$)", "", text)
+    text = re.sub(r"^[\u2212\u2013\u2014]\s*(?=\d)", "-", text)
+    text = re.sub(r"^-\s+(?=\d)", "-", text)
+    text = re.sub(r"^\+\s*(?=\d)", "", text)
+
     # Multi-line cells in colonial Parliamentary ledgers (e.g. "137,196\n*551" or "†688,707\n*15,600"):
     # never concatenate newline-separated digits into a 10-digit monster; instead, if every line is a valid
     # ledger figure (such as regular pay + `*` exchange/acting allowance), sum the stacked line entries.
@@ -674,12 +811,12 @@ def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | No
                 return float(sum(v for v in line_vals if v is not None))
             return None
 
-    # Check ASCII proper/mixed vulgar fractions e.g. "1/2", "2 1/2", "72 1/2", "123 3/7"
+    # Check ASCII proper/mixed vulgar fractions e.g. "1/2", "2 1/2", "72 1/2", "18 14/77"
     m_frac = _ASCII_FRACTION_RE.match(text)
     if m_frac:
         whole_s, num_s, den_s = m_frac.groups()
         num_i, den_i = int(num_s), int(den_s)
-        if 0 < num_i < den_i <= 64:
+        if 0 < num_i < den_i <= 1000:
             whole_v = float(whole_s.replace(",", "")) if whole_s else 0.0
             f_val = num_i / float(den_i)
             return whole_v - f_val if whole_v < 0 else whole_v + f_val
@@ -804,23 +941,120 @@ def _normalize_group_spacer_and_ditto_cells(group: list[dict[str, Any]]) -> list
     return out
 
 
+_JAM_NUM_TOKEN_RE = re.compile(r"^[+\-\u2212\u2013]?(?:\d{1,3}(?:,\d{2,3})+|\d+(?:[·.,]\d+)?)(?:%|·)?$")
+
+
+def _is_fractional_currency_pair_or_triplet(toks: list[str]) -> bool:
+    """Return True for valid integer or European-comma decimal `£ s. d. dec.` (`0 8 0,71`) and `s. d. dec.` (`1 11,05`) cells."""
+    if len(toks) == 2:
+        return (
+            re.fullmatch(r"\d{1,2}", toks[0]) is not None
+            and int(toks[0]) < 20
+            and re.fullmatch(r"\d{1,2}[.,]\d+", toks[1]) is not None
+            and float(toks[1].replace(",", ".")) < 12.0
+        )
+    if len(toks) != 3 or not (toks[0].isdigit() and toks[1].isdigit()):
+        return False
+    if int(toks[1]) >= 20 or not re.fullmatch(r"\d{1,2}(?:[.,]\d+)?", toks[2]):
+        return False
+    return float(toks[2].replace(",", ".")) < 12.0
+
+
+def _row_jammed_numeric_cell_count(blk: dict[str, Any]) -> int:
+    """Count non-stub cells containing multiple whitespace-separated adjacent numeric values from collapsed rows."""
+    cells = blk.get("cells") or []
+    jammed = 0
+    for c_idx, cell in enumerate(cells):
+        if c_idx == 0:
+            continue
+        plain = _clean_cell_plain_text(cell) if isinstance(cell, dict) else str(cell or "").strip()
+        if not plain:
+            continue
+        for raw_ln in plain.splitlines():
+            ln = re.sub(r"[*†‡§‖¶]+", "", raw_ln).strip()
+            if not ln or _COMPOUND_TRIPLET_RE.match(ln) or _ASCII_FRACTION_RE.match(ln):
+                continue
+            toks = ln.split()
+            if (
+                len(toks) < 2
+                or not all(_JAM_NUM_TOKEN_RE.match(t) for t in toks)
+                or _is_fractional_currency_pair_or_triplet(toks)
+            ):
+                continue
+            if len(toks) >= 3:
+                jammed += 1
+                break
+            if any("." in t or "\u00b7" in t or "," in t for t in toks):
+                jammed += 1
+                break
+    return jammed
+
+
+def _row_stacked_multirow_collapse(blk: dict[str, Any]) -> bool:
+    """Detect Flash vertical collapses stacking multiple distinct stub+data rows inside one `table_row` via `\\n`."""
+    cells = blk.get("cells") or []
+    stub_idx = next((i for i, c in enumerate(cells) if _clean_cell_plain_text(c)), None)
+    if stub_idx is None:
+        return False
+    stub_lines = [ln.strip() for ln in _clean_cell_plain_text(cells[stub_idx]).splitlines() if ln.strip()]
+    if len(stub_lines) < 2:
+        return False
+    matched_cols = 0
+    for c in cells[stub_idx + 1 :]:
+        c_lines = [ln.strip() for ln in _clean_cell_plain_text(c).splitlines() if ln.strip()]
+        if len(c_lines) != len(stub_lines):
+            continue
+        if any(ln[:1] in "*†‡§‖¶" for ln in c_lines):
+            continue
+        digit_lines = sum(1 for ln in c_lines if any(ch.isdigit() for ch in ln))
+        if digit_lines < 2:
+            continue
+        if all(parse_colonial_number(ln) is not None or bool(_EMPTY_CELL_RE.match(ln)) for ln in c_lines):
+            matched_cols += 1
+    return matched_cols >= 2 or (matched_cols >= 1 and len(stub_lines) >= 3)
+
+
 def _validate_table_group(group: list[dict[str, Any]]) -> list[ReviewItem]:
     items: list[ReviewItem] = []
     group = _normalize_group_spacer_and_ditto_cells(group)
     hdr_blocks = [b for b in group if b.get("table_role") in {"header", "subheader"}]
     body_blocks = [b for b in group if b.get("table_role") not in {"header", "subheader"}]
 
-    # Check logical 2D geometry (`rowspan` + `colspan`) even when a table has no `Total` row!
+    # Check logical 2D geometry (`rowspan` + `colspan`) and collapsed Flash multi-row/wide jams without Total rows!
+    collapsed_flagged = False
     if len(group) >= 2:
-        hdr_grid, hdr_widths, hdr_w = (
-            expand_table_grid_2d(hdr_blocks, repeat_colspan_text=False) if hdr_blocks else ([], [], 0)
-        )
         body_grid, body_widths, body_w = expand_table_grid_2d(body_blocks) if body_blocks else ([], [], 0)
         multi_col_body_widths = [w for w in body_widths if w >= 2]
         modal_body_w = max(set(multi_col_body_widths), key=multi_col_body_widths.count) if multi_col_body_widths else 0
+        if hdr_blocks and modal_body_w >= 2:
+            hdr_blocks = prune_redundant_rowspan_shadow_cells(hdr_blocks, ref_width=modal_body_w)
+        hdr_grid, hdr_widths, hdr_w = (
+            expand_table_grid_2d(hdr_blocks, repeat_colspan_text=False) if hdr_blocks else ([], [], 0)
+        )
         if modal_body_w >= 2:
+            if hdr_w >= 2 and modal_body_w >= hdr_w * 2 and (modal_body_w - hdr_w) >= 6 and len(body_blocks) <= 2:
+                collapsed_flagged = True
+                culprit_blk = body_blocks[0]
+                items.append(
+                    ReviewItem(
+                        page_number=int(culprit_blk["page_number"]),
+                        severity="review",
+                        category="table_collapsed_rows",
+                        message=(
+                            f"Table body collapsed into {len(body_blocks)} row(s) of {modal_body_w} columns "
+                            f"under a {hdr_w}-column header."
+                        ),
+                        expected_action="Re-align table rows and columns against the source scan.",
+                        validator="table_geometry",
+                        block_id=str(culprit_blk["block_id"]),
+                    )
+                )
             bad_body = [(body_blocks[i], w) for i, w in enumerate(body_widths) if w >= 2 and w != modal_body_w]
-            bad_hdr = [(hdr_blocks[i], w) for i, w in enumerate(hdr_widths) if w >= 2 and w > modal_body_w]
+            bad_hdr = [
+                (hdr_blocks[i], w)
+                for i, w in enumerate(hdr_widths)
+                if w >= 2 and (w > modal_body_w or (len(hdr_blocks) == 1 and w < modal_body_w))
+            ]
             if bad_hdr or bad_body:
                 culprit_blk, culprit_w = bad_hdr[0] if bad_hdr else bad_body[0]
                 items.append(
@@ -837,6 +1071,30 @@ def _validate_table_group(group: list[dict[str, Any]]) -> list[ReviewItem]:
                         block_id=str(culprit_blk["block_id"]),
                     )
                 )
+
+        if not collapsed_flagged and body_blocks:
+            for b_blk in body_blocks:
+                j_cnt = _row_jammed_numeric_cell_count(b_blk)
+                if (
+                    j_cnt >= 2
+                    or (j_cnt >= 1 and len(body_blocks) <= 2 and hdr_w >= 2)
+                    or _row_stacked_multirow_collapse(b_blk)
+                ):
+                    items.append(
+                        ReviewItem(
+                            page_number=int(b_blk["page_number"]),
+                            severity="review",
+                            category="table_collapsed_rows",
+                            message=(
+                                f"Table row {b_blk['block_id']} collapses/jams multiple rows or numeric values "
+                                f"inside cells (suspected collapsed table)."
+                            ),
+                            expected_action="Split collapsed multi-row/multi-column cells against the source scan.",
+                            validator="table_geometry",
+                            block_id=str(b_blk["block_id"]),
+                        )
+                    )
+                    break
 
     target_w = max(
         [len(expand_row_cells(b)) for b in body_blocks] + [len(expand_row_cells(b)) for b in hdr_blocks] + [0]

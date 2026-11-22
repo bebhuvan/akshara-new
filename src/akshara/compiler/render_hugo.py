@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -25,8 +26,14 @@ _FOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FOLIO:(\d+):(.*?)\]\]")
 _FNFOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FNFOLIO:(\d+):(.*?)\]\]")
 _ANY_FOLIO_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
 _INDEX_LOCATOR_NUM_RE = re.compile(
-    r"(?:(?<=,\s)|(?<=;\s)|(?<=\.\s)|(?<=[–—-]))(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))",
+    r"(?:(?<=,\s)|(?<=;\s)|(?<=:\s)|(?<=\.\s)|(?<=[–—-]))(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))",
     re.IGNORECASE,
+)
+_INDEX_LEADING_LOCATOR_RE = re.compile(
+    r"^(\s*)(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))"
+)
+_INDEX_ABBREV_DOT_END_RE = re.compile(
+    r"\b(?:n|no|nos|pp?|vol|vols|ff|seq|cf|q\.v|etc|ib|ibid|id|op|cit)\.$", re.IGNORECASE
 )
 _HONORIFIC_RE = re.compile(r"^(?:sir|dr\.?|prof\.?|rev\.?)\s+", re.IGNORECASE)
 
@@ -254,35 +261,70 @@ def _collect_folio_targets(sections: list[dict[str, Any]]) -> dict[str, tuple[st
     return targets
 
 
-def _linkify_index_folios_html(
+def index_line_continues_locators(prev_plain: str) -> bool:
+    s = prev_plain.rstrip()
+    return bool(s) and (not s.endswith((".", "?", "!")) or bool(_INDEX_ABBREV_DOT_END_RE.search(s)))
+
+
+def linkify_index_folios_html(
     rendered_html: str,
     *,
-    book_id: str,
-    cur_file_slug: str,
-    folio_targets: dict[str, tuple[str, int]],
+    folio_targets: dict[str, tuple[str, int]] | None,
+    build_href: Callable[[str, int], str],
+    allow_leading_locator: bool = False,
 ) -> str:
     if not folio_targets or not rendered_html:
         return rendered_html
-    parts = re.split(r"(<a\b[\s\S]*?</a>|<button\b[\s\S]*?</button>|<[^>]+>)", rendered_html)
+    parts = re.split(
+        r"(<a\b[\s\S]*?</a>|<button\b[\s\S]*?</button>"
+        r"|<span\b[^>]*\bclass=[\"'][^\"']*\bfolio-(?:turn|trigger)\b[^\"']*[\"'][^>]*>[\s\S]*?</span>"
+        r"|<[^>]+>)",
+        rendered_html,
+    )
     out: list[str] = []
     for idx, seg in enumerate(parts):
         if idx % 2 == 1 or not seg:
             out.append(seg)
             continue
 
-        def _repl(m: re.Match[str]) -> str:
-            tok = m.group(1)
+        def _repl_tok(tok: str) -> str:
             hit = folio_targets.get(tok) or folio_targets.get(tok.lower())
             if not hit:
                 return tok
             t_slug, t_pnum = hit
-            href = (
-                f"#page-{t_pnum}" if t_slug == cur_file_slug else f"/books/{book_id}/chapters/{t_slug}/#page-{t_pnum}"
+            return (
+                f'<a class="index-folio-link" href="{html.escape(build_href(t_slug, t_pnum))}">{html.escape(tok)}</a>'
             )
-            return f'<a class="index-folio-link" href="{html.escape(href)}">{html.escape(tok)}</a>'
 
-        out.append(_INDEX_LOCATOR_NUM_RE.sub(_repl, seg))
+        prev_tag = parts[idx - 1] if idx >= 1 else ""
+        can_lead = (idx == 0 and allow_leading_locator) or (
+            idx >= 2 and ("folio-turn" in prev_tag or "folio-trigger" in prev_tag)
+        )
+        cur_seg = (
+            _INDEX_LEADING_LOCATOR_RE.sub(lambda m: f"{m.group(1)}{_repl_tok(m.group(2))}", seg, count=1)
+            if can_lead
+            else seg
+        )
+        out.append(_INDEX_LOCATOR_NUM_RE.sub(lambda m: _repl_tok(m.group(1)), cur_seg))
     return "".join(out)
+
+
+def _linkify_index_folios_html(
+    rendered_html: str,
+    *,
+    book_id: str,
+    cur_file_slug: str,
+    folio_targets: dict[str, tuple[str, int]],
+    allow_leading_locator: bool = False,
+) -> str:
+    return linkify_index_folios_html(
+        rendered_html,
+        folio_targets=folio_targets,
+        build_href=lambda t_slug, t_pnum: (
+            f"#page-{t_pnum}" if t_slug == cur_file_slug else f"/books/{book_id}/chapters/{t_slug}/#page-{t_pnum}"
+        ),
+        allow_leading_locator=allow_leading_locator,
+    )
 
 
 def _format_section_badge(sec: dict[str, Any], idx: int) -> str:
@@ -496,6 +538,7 @@ def _render_hugo_section_body_html(
             body_parts.append(f'<p class="printed-toc-line">{inner}</p>')
         elif kind == "index_entry":
             idx_lines = []
+            prev_plain_line = ""
             for ln in split_tagged_lines(str(node.get("tagged_text") or "")):
                 if not ln.strip():
                     continue
@@ -504,9 +547,14 @@ def _render_hugo_section_body_html(
                 )
                 idx_lines.append(
                     _linkify_index_folios_html(
-                        ln_html, book_id=book_id, cur_file_slug=cur_file_slug, folio_targets=folio_targets
+                        ln_html,
+                        book_id=book_id,
+                        cur_file_slug=cur_file_slug,
+                        folio_targets=folio_targets,
+                        allow_leading_locator=index_line_continues_locators(prev_plain_line),
                     )
                 )
+                prev_plain_line = re.sub(r"<[^>]+>", "", ln).strip()
             body_parts.append(f'<p class="index-entry">{"<br>".join(idx_lines)}</p>')
         elif kind == "margin_note":
             body_parts.append(f'<div class="prose-unit">{_margins([node])}</div>')
@@ -739,6 +787,7 @@ def render_hugo_edition(
             "start_page": start_p,
             "end_page": int(sec.get("end_page") or start_p),
             "printed_start_folio": str(sec.get("printed_start_folio") or start_p),
+            "printed_end_folio": str(sec.get("printed_end_folio") or sec.get("end_page") or start_p),
             "reading_time": read_mins,
             "footnotes_count": fn_cnt,
             "tables_count": sec_tbl_cnt,

@@ -1203,7 +1203,8 @@ def _release_error_or_record(
         ledger.release_without_spend(reserved)
 
 
-_UNAMBIGUOUS_CSX_CHARS: frozenset[str] = frozenset("ģĢţŢťŤřŘḃḂŁšŠĥĤ")
+# Sunset candidate per D38: kept solely so legacy/new runs catch Flash CSX/Maltese substitution regressions
+_UNAMBIGUOUS_CSX_CHARS: frozenset[str] = frozenset("ģĢţŢťŤřŘḃḂŁšŠĥĤġħŐ")
 _CYRILLIC_LEAK_RE = re.compile(r"[\u0400-\u04FF]")
 _ETHIOPIC_SYLLABICS_ADJ_LEAK_RE = re.compile(
     r"[A-Za-z][\u1200-\u139F\u1400-\u167F\u1950-\u197F]|[\u1200-\u139F\u1400-\u167F\u1950-\u197F][A-Za-z]"
@@ -1231,7 +1232,7 @@ def _wire_has_cyrillic_leak(wire_data: dict[str, Any]) -> bool:
 def _wire_has_csx_mojibake(wire_data: dict[str, Any]) -> bool:
     """Detect 1990s CSX/CSX+ Indological web-scrape mojibake leaked from VLM pretraining memory on dense
     Sanskrit/Indological pages. Unambiguous CP1250/CSX glyphs (`ģ`, `ţ`, `ť`, `ř`, `ḃ`, `Ł`, `š`, `ĥ`) trigger on
-    first occurrence (lowercase `ł` is excluded per D34 Record-Type abbreviation allowance); `ő`/`Ő` require >= 2 hits.
+    first occurrence (lowercase `ł` is excluded per D34 Record-Type abbreviation allowance); `ő` requires >= 2 hits.
     """
     hits = 0
     for txt in _iter_wire_texts(wire_data):

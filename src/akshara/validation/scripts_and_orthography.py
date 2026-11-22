@@ -26,11 +26,11 @@ TRANSLITERATION_LATIN = frozenset(
     "āĀăĂâÂáÁàÀäÄãÃåÅ"
     "ēĒĕĔêÊéÉèÈëË"
     "īĪĭĬîÎíÍìÌïÏ"
-    "ōŌŏŎôÔóÓòÒöÖõÕőŐøØ"
+    "ōŌŏŎôÔóÓòÒöÖõÕőøØ"
     "ūŪŭŬûÛúÚùÙüÜűŰ"
     "ýÝæÆœŒçÇčČñÑſ"
     "ḍḌḏḎ"
-    "ġĠğĞǧǦ"
+    "ğĞǧǦĠ"
     "ḥḤḫḪẖ"
     "ḳḲḵḴ"
     "ḷḶḹḸḻḺ"
@@ -43,7 +43,7 @@ TRANSLITERATION_LATIN = frozenset(
 )
 
 # Medieval & early-modern Record Type Latin abbreviations (U+A750..U+A77F + barred/tailed abbreviation letters)
-PALEOGRAPHIC_RECORD_TYPE_LATIN = frozenset("".join(chr(cp) for cp in range(0xA750, 0xA780)) + "ƀđħłęĩũẽĨłꬴꬵ")
+PALEOGRAPHIC_RECORD_TYPE_LATIN = frozenset("".join(chr(cp) for cp in range(0xA750, 0xA780)) + "ƀđłęĩũẽĨłꬴꬵ")
 
 ALLOWED_COMBINING = frozenset(
     "\u0300\u0301\u0302\u0303"
@@ -69,7 +69,13 @@ LOOKALIKE_TARGETS: dict[str, str] = {
     "ǝ": "ə",
     "ḿ": "ṁ",
     "Ḿ": "Ṁ",
+    "ġ": "ī",
+    "Ġ": "Ī",
+    "ħ": "ī",
+    "Ő": "Ś",
 }
+
+_LATIN_VOWELS = frozenset("aeiouyAEIOUYāĀăĂâÂáÁàÀäÄãÃåÅēĒĕĔêÊéÉèÈëËīĪĭĬîÎíÍìÌïÏōŌŏŎôÔóÓòÒöÖõÕőøØūŪŭŬûÛúÚùÙüÜűŰýÝæÆœŒ")
 
 _WORD_RE = re.compile(r"[^\W\d_]{4,}")
 
@@ -211,7 +217,7 @@ def _strip_latin_diacritics(token: str) -> str:
 def _scan_codepoints(text: str, declared: frozenset[str]):
     norm = nfc_text(text)
     prev = " "
-    for ch in norm:
+    for idx, ch in enumerate(norm):
         if ch in {"\n", "\r", "\t"}:
             prev = " "
             continue
@@ -254,6 +260,17 @@ def _scan_codepoints(text: str, declared: frozenset[str]):
                 yield f"Unexpected combining mark U+{code:04X} {name} on Latin base."
             prev = ch
             continue
+        if ch == "Ġ":
+            nxt = norm[idx + 1] if idx + 1 < len(norm) else ""
+            if (
+                prev.isalpha()
+                and script_of_codepoint(ord(prev)) == "latin"
+                and prev not in _LATIN_VOWELS
+                and not (nxt.isalpha() and nxt in _LATIN_VOWELS)
+            ):
+                yield f"Out-of-alphabet Latin character U+{code:04X} {name} (likely meant 'Ī')."
+                prev = ch
+                continue
         if name.startswith("LATIN") and ch not in TRANSLITERATION_LATIN and ch not in PALEOGRAPHIC_RECORD_TYPE_LATIN:
             hint = f" (likely meant {LOOKALIKE_TARGETS[ch]!r})" if ch in LOOKALIKE_TARGETS else ""
             yield f"Out-of-alphabet Latin character U+{code:04X} {name}{hint}."

@@ -329,3 +329,185 @@ def test_pagodas_fanams_anas_compound_currency_and_live_blind_totals():
     assert bad_items[0].category == "table_total_mismatch"
     assert "Pag. 11372-8-1" in bad_items[0].message
     assert "Pag. 11372-9-1" in bad_items[0].message
+
+
+def _mk_trow(
+    bid: str,
+    role: str,
+    specs: list[str | dict[str, str | int]],
+    *,
+    pnum: int = 10,
+    ro: int = 1,
+) -> dict[str, object]:
+    cells: list[dict[str, str | int]] = []
+    for sp in specs:
+        if isinstance(sp, str):
+            cells.append({"text": sp, "plain_text": sp, "colspan": 1, "rowspan": 1})
+        else:
+            txt = str(sp["text"])
+            cells.append(
+                {
+                    "text": txt,
+                    "plain_text": txt,
+                    "colspan": int(sp.get("colspan", 1)),
+                    "rowspan": int(sp.get("rowspan", 1)),
+                }
+            )
+    return {
+        "block_id": bid,
+        "page_number": pnum,
+        "reading_order": ro,
+        "type": "table_row",
+        "table_role": role,
+        "cells": cells,
+        "plain_text": " | ".join(str(c["plain_text"]) for c in cells),
+        "tagged_text": " | ".join(str(c["text"]) for c in cells),
+        "style_spans": [],
+        "bbox": [50, 100, 900, 140],
+    }
+
+
+def test_parse_colonial_number_raised_decimals_and_high_denom_fractions() -> None:
+    import pytest
+    from akshara.validation.tables import parse_colonial_number
+
+    assert parse_colonial_number("25·6") == pytest.approx(25.6)
+    assert parse_colonial_number("25·") == pytest.approx(25.0)
+    assert parse_colonial_number("– 1·0") == pytest.approx(-1.0)
+    assert parse_colonial_number("+ 57.9") == pytest.approx(57.9)
+    assert parse_colonial_number("18 14/77") == pytest.approx(18 + 14 / 77)
+    assert parse_colonial_number("1,234 5,678") is None
+
+
+def test_normalize_table_header_colspans_implicit_stubs_uniform_and_guards() -> None:
+    from akshara.validation.tables import normalize_table_header_colspans
+
+    # 1-col implicit blank left stub (`hdr_w=3`, `target_w=4`, `pad=1`)
+    stub1 = normalize_table_header_colspans(
+        [
+            _mk_trow("h0", "header", ["£", "s.", "d."], ro=1),
+            _mk_trow("d1", "data", ["Food", "12", "4", "6"], ro=2),
+            _mk_trow("d2", "data", ["Rent", "3", "2", "0"], ro=3),
+        ]
+    )
+    assert [c["plain_text"] for c in stub1[0]["cells"]] == ["", "£", "s.", "d."]
+
+    # 2-col implicit blank left stub (`hdr_w=3`, `target_w=5`, `pad=2`)
+    stub2 = normalize_table_header_colspans(
+        [
+            _mk_trow("h0", "header", ["Acres.", "Rs.", "As."], ro=1),
+            _mk_trow("d1", "data", ["Bengal", "Food", "10", "12", "4"], ro=2),
+            _mk_trow("d2", "data", ["Bengal", "Rent", "5", "3", "2"], ro=3),
+        ]
+    )
+    assert [c["plain_text"] for c in stub2[0]["cells"]] == ["", "", "Acres.", "Rs.", "As."]
+
+    # Uniform 1 + 2*3 = 7 colspans (`len(cells) >= 3`)
+    pat_1_3 = normalize_table_header_colspans(
+        [
+            _mk_trow("h0", "header", ["Area", "Population", "Revenue"], ro=1),
+            _mk_trow("h1", "header", ["District", "1901", "1911", "1901", "1911", "1901", "1911"], ro=2),
+            _mk_trow("d1", "data", ["Dacca", "10", "11", "20", "21", "30", "31"], ro=3),
+        ]
+    )
+    assert [int(c["colspan"]) for c in pat_1_3[0]["cells"]] == [1, 3, 3]
+
+    # Uniform 5*3 = 15 colspans
+    pat_5_3 = normalize_table_header_colspans(
+        [
+            _mk_trow("h0", "header", ["District", "1901", "1902", "1903", "1904"], ro=1),
+            _mk_trow("h1", "header", ["Area", "Pop", "Rev"] * 5, ro=2),
+            _mk_trow("d1", "data", ["Agra"] + ["1"] * 14, ro=3),
+        ]
+    )
+    assert [int(c["colspan"]) for c in pat_5_3[0]["cells"]] == [3, 3, 3, 3, 3]
+
+    # Unannotated H0 rowspan=2 inference on stub column
+    rs2 = normalize_table_header_colspans(
+        [
+            _mk_trow("h0", "header", ["District.", "Imports.", "Exports."], ro=1),
+            _mk_trow("h1", "header", ["1901", "1902", "1901", "1902"], ro=2),
+            _mk_trow("d1", "data", ["Gaya", "1", "2", "3", "4"], ro=3),
+        ]
+    )
+    assert [(c["plain_text"], int(c["colspan"]), int(c["rowspan"])) for c in rs2[0]["cells"]] == [
+        ("District.", 1, 2),
+        ("Imports.", 2, 1),
+        ("Exports.", 2, 1),
+    ]
+
+    # Pre-existing rowspan > 1 in H0 must not double-span
+    pre_rs = normalize_table_header_colspans(
+        [
+            _mk_trow("h0", "header", [{"text": "Year.", "rowspan": 2}, "Gauge.", "Traffic."], ro=1),
+            _mk_trow("h1", "header", ["Broad", "Metre", "Pass", "Goods"], ro=2),
+            _mk_trow("d1", "data", ["1901", "10", "20", "30", "40"], ro=3),
+        ]
+    )
+    assert [(c["plain_text"], int(c["colspan"]), int(c["rowspan"])) for c in pre_rs[0]["cells"]] == [
+        ("Year.", 1, 2),
+        ("Gauge.", 2, 1),
+        ("Traffic.", 2, 1),
+    ]
+
+    # len(cells) == 2 must not falsely trigger 1 + k*(M - 1) stretching across 13 cols
+    len2 = normalize_table_header_colspans(
+        [
+            _mk_trow("h0", "header", ["Length.", "Width."], ro=1),
+            _mk_trow("h1", "header", ["Station", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], ro=2),
+            _mk_trow("d1", "data", ["S1"] + ["5"] * 12, ro=3),
+        ]
+    )
+    assert [int(c["colspan"]) for c in len2[0]["cells"]] == [1, 1]
+
+
+def test_validate_tables_collapsed_rows_positives_and_negatives() -> None:
+    from akshara.validation.tables import validate_tables
+
+    # Positive 1: horizontal collapse (3 header cols vs 13 body cols)
+    horiz = [
+        _mk_trow("h0", "header", ["Place", "Pop", "Tax"], ro=1),
+        _mk_trow("d1", "data", ["A"] + [str(i) for i in range(1, 13)], ro=2),
+    ]
+    assert any(it.category == "table_collapsed_rows" for it in validate_tables(horiz))
+
+    # Positive 2: inline multi-number jammed inside cell
+    jammed = [
+        _mk_trow("h0", "header", ["District", "Imports", "Exports"], ro=1),
+        _mk_trow("d1", "data", ["Poona", "1,363 940", "2,100"], ro=2),
+        _mk_trow("d2", "data", ["Satara", "800 420", "1,500"], ro=3),
+    ]
+    assert any(it.category == "table_collapsed_rows" for it in validate_tables(jammed))
+
+    # Positive 3: \n-stacked multi-row collapse
+    stacked = [
+        _mk_trow("h0", "header", ["District", "Rate", "Yield", "Area"], ro=1),
+        _mk_trow("d1", "data", ["Patna\nGaya\nSaran", "0.32\n0.26\n0.20", "1.10\n1.05\n0.98", "100\n200\n300"], ro=2),
+        _mk_trow("d2", "data", ["Shahabad\nDarbhanga", "0.40\n0.35", "1.20\n1.15", "400\n500"], ro=3),
+    ]
+    assert any(it.category == "table_collapsed_rows" for it in validate_tables(stacked))
+
+    # Negative guards: ranges, European decimal-comma currency, and Parliamentary footnote markers
+    neg = [
+        _mk_trow("h0", "header", ["District", "Rate", "Euro1", "Euro2", "Parl"], ro=1),
+        _mk_trow("d1", "data", ["Madras", "17·0 to 20·0", "0 8 0,71", "1 11,05", "137,196\n*551"], ro=2),
+    ]
+    assert not any(it.category == "table_collapsed_rows" for it in validate_tables(neg))
+
+
+def test_validate_scripts_and_orthography_d47_lookalikes_and_preserves() -> None:
+    from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
+
+    for bad in ("Kashmħr", "Nġlgiris", "JAHĀNGĠRPUR", "SIVĀJĠ'S", "Őaka"):
+        items = validate_scripts_and_orthography(
+            [{"block_id": "b1", "page_number": 5, "reading_order": 1, "type": "body", "plain_text": bad}],
+            declared_scripts=["Latin"],
+        )
+        assert any(it.category == "script_anomaly" for it in items), f"Expected script_anomaly for {bad!r}"
+
+    for good in ("Csoma de Kőrös", "ꝑticular agreement", "Ġāzī-ud-dīn", "BAĠDĀD", "AFĠĀN"):
+        items = validate_scripts_and_orthography(
+            [{"block_id": "b2", "page_number": 6, "reading_order": 1, "type": "body", "plain_text": good}],
+            declared_scripts=["Latin"],
+        )
+        assert items == []

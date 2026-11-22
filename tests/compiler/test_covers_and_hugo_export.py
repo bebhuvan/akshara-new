@@ -615,3 +615,203 @@ def test_collection_portal_atlas_omits_null_tidy_csv_url(tmp_path: Path) -> None
     assert entry["diplomatic_csv_url"] == "sample-null-tidy/datasets/tables/tbl-001.csv"
     assert entry["tidy_csv_url"] == ""
     assert "datasets/None" not in json.dumps(atlas)
+
+
+def test_index_folio_linkifier_colons_spans_continuations_and_printed_end_folio(tmp_path: Path) -> None:
+    from akshara.compiler.book_ast import build_book_ast
+    from akshara.compiler.render_hugo import (
+        index_line_continues_locators,
+        linkify_index_folios_html,
+    )
+    from akshara.core.config import BookConfig
+
+    assert index_line_continues_locators("Mutiny of 1857:") is True
+    assert index_line_continues_locators("Akbar, 12.") is False
+    assert index_line_continues_locators("See vol.") is True
+
+    targets = {"12": ("chap-1", 12), "14": ("chap-1", 14), "21": ("index", 3), "1857": ("chap-2", 99)}
+
+    def build_href(slug: str, p: int) -> str:
+        return f"../chapters/{slug}.html#page-{p}"
+
+    assert linkify_index_folios_html("Mutiny of 1857: 12, 14.", folio_targets=targets, build_href=build_href) == (
+        'Mutiny of 1857: <a class="index-folio-link" href="../chapters/chap-1.html#page-12">12</a>, '
+        '<a class="index-folio-link" href="../chapters/chap-1.html#page-14">14</a>.'
+    )
+    assert linkify_index_folios_html(
+        "12, 14.", folio_targets=targets, build_href=build_href, allow_leading_locator=True
+    ) == (
+        '<a class="index-folio-link" href="../chapters/chap-1.html#page-12">12</a>, '
+        '<a class="index-folio-link" href="../chapters/chap-1.html#page-14">14</a>.'
+    )
+
+    span_turn = linkify_index_folios_html(
+        'Akbar, <span class="folio-turn" id="page-3">[p. 21]</span> 12, 14.',
+        folio_targets=targets,
+        build_href=build_href,
+    )
+    assert (
+        '<span class="folio-turn" id="page-3">[p. 21]</span> <a class="index-folio-link" href="../chapters/chap-1.html#page-12">12</a>'
+        in span_turn
+    )
+    assert "[p. <a" not in span_turn
+
+    span_trig = linkify_index_folios_html(
+        'Akbar, <span class="folio-trigger">[p. 21]</span> 12.',
+        folio_targets=targets,
+        build_href=build_href,
+    )
+    assert (
+        '<span class="folio-trigger">[p. 21]</span> <a class="index-folio-link" href="../chapters/chap-1.html#page-12">12</a>.'
+        in span_trig
+    )
+
+    btn_trig = linkify_index_folios_html(
+        'Akbar, <button class="folio-trigger">[p. 21]</button> 12.',
+        folio_targets=targets,
+        build_href=build_href,
+    )
+    assert (
+        '<button class="folio-trigger">[p. 21]</button> <a class="index-folio-link" href="../chapters/chap-1.html#page-12">12</a>.'
+        in btn_trig
+    )
+
+    # Never falsely link capital Roman headwords or standalone year headwords
+    headwords = "Akbar I., IV. Emperor, 1857 campaign."
+    assert linkify_index_folios_html(headwords, folio_targets=targets, build_href=build_href) == headwords
+
+    # End-to-end Web & Hugo rendering with multi-page chapter, cross-page stitched index entry, and PP. kicker
+    cfg = BookConfig(
+        book_id="test-idx",
+        title="Test Index",
+        authors=["A. Author"],
+        publication_year=1900,
+        collection="indian-economic-history",
+    )
+    env = {
+        "version": "block-ir-v2",
+        "book_id": "test-idx",
+        "run_id": "r1",
+        "source_pdf_sha256": "a" * 64,
+        "page_count": 3,
+        "pages": [
+            {
+                "page_number": 1,
+                "status": "extracted",
+                "printed_folio": "12",
+                "page_orientation": "upright",
+                "source_page_sha256": "1" * 64,
+                "warning_codes": [],
+            },
+            {
+                "page_number": 2,
+                "status": "extracted",
+                "printed_folio": "20",
+                "page_orientation": "upright",
+                "source_page_sha256": "2" * 64,
+                "warning_codes": [],
+            },
+            {
+                "page_number": 3,
+                "status": "extracted",
+                "printed_folio": "21",
+                "page_orientation": "upright",
+                "source_page_sha256": "3" * 64,
+                "warning_codes": [],
+            },
+        ],
+        "blocks": [
+            {
+                "block_id": "p1b1",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "heading",
+                "plain_text": "Chapter I",
+                "tagged_text": "Chapter I",
+                "style_spans": [],
+                "bbox": [50, 50, 900, 100],
+            },
+            {
+                "block_id": "p1b2",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "body",
+                "plain_text": "Body prose.",
+                "tagged_text": "Body prose.",
+                "style_spans": [],
+                "bbox": [50, 120, 900, 200],
+            },
+            {
+                "block_id": "p2b1",
+                "page_number": 2,
+                "reading_order": 1,
+                "type": "heading",
+                "plain_text": "Index",
+                "tagged_text": "Index",
+                "style_spans": [],
+                "bbox": [50, 50, 900, 100],
+            },
+            {
+                "block_id": "p2b2",
+                "page_number": 2,
+                "reading_order": 2,
+                "type": "index_entry",
+                "plain_text": "Akbar, 12;",
+                "tagged_text": "Akbar, 12;",
+                "style_spans": [],
+                "bbox": [50, 120, 450, 160],
+            },
+            {
+                "block_id": "p3b1",
+                "page_number": 3,
+                "reading_order": 1,
+                "type": "index_entry",
+                "plain_text": "12.",
+                "tagged_text": "12.",
+                "style_spans": [],
+                "bbox": [50, 120, 450, 160],
+            },
+            {
+                "block_id": "p3b2",
+                "page_number": 3,
+                "reading_order": 2,
+                "type": "index_entry",
+                "plain_text": "Mutiny of 1857: 12,\n12.",
+                "tagged_text": "Mutiny of 1857: 12,\n12.",
+                "style_spans": [],
+                "bbox": [50, 210, 450, 250],
+            },
+        ],
+    }
+    ast_doc = build_book_ast(cfg, env)
+    web_dir = tmp_path / "web"
+    render_web_edition(ast_doc, web_dir, render_hugo=True)
+
+    web_chap = (web_dir / "chapters" / "01-chapter-i.html").read_text(encoding="utf-8")
+    web_idx = (web_dir / "chapters" / "02-index.html").read_text(encoding="utf-8")
+    assert '<p class="imprint-kicker">CHAPTER · P. 12</p>' in web_chap
+    assert '<p class="imprint-kicker">BACKMATTER · PP. 20–21</p>' in web_idx
+    assert "FOLIOS" not in web_chap and "FOLIOS" not in web_idx
+    assert (
+        'Akbar, <a class="index-folio-link" href="01-chapter-i.html#page-1">12</a>; '
+        '<span class="folio-turn" id="page-3">[p. 21]</span> '
+        '<a class="index-folio-link" href="01-chapter-i.html#page-1">12</a>.'
+    ) in web_idx
+    assert (
+        'Mutiny of 1857: <a class="index-folio-link" href="01-chapter-i.html#page-1">12</a>,<br>'
+        '<a class="index-folio-link" href="01-chapter-i.html#page-1">12</a>.'
+    ) in web_idx
+
+    hugo_chap = (web_dir / "hugo" / "chapters" / "01-chapter-i.md").read_text(encoding="utf-8")
+    hugo_idx = (web_dir / "hugo" / "chapters" / "02-index.md").read_text(encoding="utf-8")
+    assert 'printed_end_folio: "12"' in hugo_chap
+    assert 'printed_end_folio: "21"' in hugo_idx
+    assert (
+        'Akbar, <a class="index-folio-link" href="/books/test-idx/chapters/01-chapter-i/#page-1">12</a>; '
+        '<span class="folio-turn" id="page-3">[p. 21]</span> '
+        '<a class="index-folio-link" href="/books/test-idx/chapters/01-chapter-i/#page-1">12</a>.'
+    ) in hugo_idx
+    assert (
+        'Mutiny of 1857: <a class="index-folio-link" href="/books/test-idx/chapters/01-chapter-i/#page-1">12</a>,<br>'
+        '<a class="index-folio-link" href="/books/test-idx/chapters/01-chapter-i/#page-1">12</a>.'
+    ) in hugo_idx

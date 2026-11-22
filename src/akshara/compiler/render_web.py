@@ -18,6 +18,8 @@ from typing import Any
 from akshara.compiler.render_hugo import (
     DEFAULT_PROOFING_APP_URL,
     format_proofing_href,
+    index_line_continues_locators,
+    linkify_index_folios_html,
     render_hugo_edition,
 )
 from akshara.compiler.taxonomy import build_edition_taxonomy
@@ -174,40 +176,20 @@ def _collect_emitted_folio_targets(sections: list[dict[str, Any]]) -> dict[str, 
     return targets
 
 
-_INDEX_LOCATOR_NUM_RE = re.compile(
-    r"(?:(?<=,\s)|(?<=;\s)|(?<=\.\s)|(?<=[–—-]))(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))",
-    re.IGNORECASE,
-)
-
-
 def _linkify_index_folios_html(
     rendered_html: str,
     *,
     cur_slug: str,
     folio_targets: dict[str, tuple[str, int]] | None,
+    allow_leading_locator: bool = False,
 ) -> str:
     """Turn printed folio locators inside an index entry (`Akbar, 14, 28–30`) into verified chapter `#page-N` links."""
-    if not folio_targets or not rendered_html:
-        return rendered_html
-    # Split out HTML tags and existing `<a>...</a>` / `<button>...</button>` elements so we only touch bare text
-    parts = re.split(r"(<a\b[\s\S]*?</a>|<button\b[\s\S]*?</button>|<[^>]+>)", rendered_html)
-    out: list[str] = []
-    for idx, seg in enumerate(parts):
-        if idx % 2 == 1 or not seg:
-            out.append(seg)
-            continue
-
-        def _repl_num(m: re.Match[str]) -> str:
-            tok = m.group(1)
-            hit = folio_targets.get(tok) or folio_targets.get(tok.lower())
-            if not hit:
-                return tok
-            t_slug, t_pnum = hit
-            href = f"#page-{t_pnum}" if t_slug == cur_slug else f"{html.escape(t_slug)}.html#page-{t_pnum}"
-            return f'<a class="index-folio-link" href="{href}">{html.escape(tok)}</a>'
-
-        out.append(_INDEX_LOCATOR_NUM_RE.sub(_repl_num, seg))
-    return "".join(out)
+    return linkify_index_folios_html(
+        rendered_html,
+        folio_targets=folio_targets,
+        build_href=lambda t_slug, t_pnum: f"#page-{t_pnum}" if t_slug == cur_slug else f"{t_slug}.html#page-{t_pnum}",
+        allow_leading_locator=allow_leading_locator,
+    )
 
 
 def _build_book_search_records(sections: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -711,6 +693,7 @@ def _render_section_html(
             )
         elif kind == "index_entry":
             idx_lines_html = []
+            prev_plain_line = ""
             for ln in split_tagged_lines(str(node["tagged_text"])):
                 if not ln.strip():
                     continue
@@ -722,8 +705,14 @@ def _render_section_html(
                     seen_page_ids=seen_page_ids,
                 )
                 idx_lines_html.append(
-                    _linkify_index_folios_html(ln_html, cur_slug=cur_slug, folio_targets=folio_targets)
+                    _linkify_index_folios_html(
+                        ln_html,
+                        cur_slug=cur_slug,
+                        folio_targets=folio_targets,
+                        allow_leading_locator=index_line_continues_locators(prev_plain_line),
+                    )
                 )
+                prev_plain_line = re.sub(r"<[^>]+>", "", ln).strip()
             body_parts.append(f'<p class="index-entry">{"<br>".join(idx_lines_html)}</p>')
         elif kind == "figure":
             placeholder_txt = (
@@ -802,6 +791,10 @@ def _render_section_html(
         else "<span></span>"
     )
 
+    start_fol = str(sec.get("printed_start_folio") or sec["start_page"])
+    end_fol = str(sec.get("printed_end_folio") or sec["end_page"])
+    folio_span = f"P. {start_fol}" if start_fol == end_fol else f"PP. {start_fol}–{end_fol}"
+
     return f"""<!DOCTYPE html>
 <html lang="{html.escape(meta.get("language") or "en")}">
 <head>
@@ -821,7 +814,7 @@ def _render_section_html(
 
   <article class="reading-grid">
     <header class="chapter-monument">
-      <p class="imprint-kicker">{html.escape(sec["kind"].upper())} · FOLIOS {sec["start_page"]}–{sec["end_page"]}</p>
+      <p class="imprint-kicker">{html.escape(sec["kind"].upper())} · {html.escape(folio_span)}</p>
       <h1 class="chapter-display-title">{html.escape(sec["title"])}</h1>
     </header>
 

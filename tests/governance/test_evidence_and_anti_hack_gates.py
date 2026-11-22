@@ -50,7 +50,18 @@ def test_canonical_docs_reconciled_with_d36_d37_d38() -> None:
 
 
 def test_empirical_latin_orthography_guard_catches_real_corruptions_without_false_positives() -> None:
-    real_corruptions = ("Kashmģr", "taslĥm", "BŃdh-Gayā", "Rājyaŕrī", "Jayapālatạh", "Dᴇᴄᴇᴍʙᴇʀ")
+    real_corruptions = (
+        "Kashmģr",
+        "taslĥm",
+        "BŃdh-Gayā",
+        "Rājyaŕrī",
+        "Jayapālatạh",
+        "Dᴇᴄᴇᴍʙᴇʀ",
+        "Kashmħr",
+        "Nġlgiris",
+        "JAHĀNGĠRPUR",
+        "Őaka",
+    )
     for tok in real_corruptions:
         items = validate_scripts_and_orthography(
             [{"block_id": "p0001-b0001", "page_number": 1, "type": "body", "plain_text": tok}],
