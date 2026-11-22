@@ -1219,7 +1219,7 @@ def test_pass_b_apparatus_pair_callout_and_unlabelled_footnote(tmp_path: Path) -
 
 
 def test_gate3_bisect_rollback_proof_hash_parity_dry_run_and_cli(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     blocks = [
         {
@@ -1359,3 +1359,9 @@ def test_gate3_bisect_rollback_proof_hash_parity_dry_run_and_cli(
     assert load_proof_ledger("demo-audit-vol", paths=repo)["pages"]["1"][
         "page_text_sha256"
     ] != compute_page_text_sha256(blocks)
+
+    capsys.readouterr()
+    assert cli_main(["audit-book", "demo-audit-vol", "--skip-existing", "--dry-run"]) == 0
+    skip_out = json.loads(capsys.readouterr().out)
+    assert skip_out["audited_books"] == 0
+    assert skip_out["skipped_books"] == 1

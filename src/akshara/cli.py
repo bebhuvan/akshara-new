@@ -283,6 +283,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_ab.add_argument("--no-compile", action="store_true", help="Skip final library/ format rebuild")
     p_ab.add_argument("--no-shelf", action="store_true", help="Skip library portal and CATALOG_STATUS.md rebuild")
     p_ab.add_argument("--cost-ceiling-usd", type=float, default=1.0)
+    p_ab.add_argument(
+        "--skip-existing",
+        action="store_true",
+        help="Skip books that already have auto_qa.json or a completed audit_report.json for --audit-id",
+    )
 
     # record-rereads
     p_rr = sub.add_parser(
@@ -673,6 +678,23 @@ def main(argv: list[str] | None = None) -> int:
         )
         if not targets:
             raise ValueError("Specify <book_id> or --all-community.")
+        skipped = 0
+        if args.skip_existing:
+            filtered = []
+            for bid in targets:
+                has_qa = (repo.book_dir(bid) / "corrections" / "auto_qa.json").is_file()
+                has_rep = bool(
+                    args.audit_id
+                    and (repo.run_dir(bid, args.audit_id, kind="experiment") / "audit_report.json").is_file()
+                )
+                if has_qa or has_rep:
+                    skipped += 1
+                else:
+                    filtered.append(bid)
+            targets = filtered
+        if not targets:
+            print(json.dumps({"audited_books": 0, "skipped_books": skipped, "results": []}, indent=2))
+            return 0
         results = [
             run_post_assembly_audit(
                 bid,
