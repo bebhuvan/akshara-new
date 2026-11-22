@@ -249,7 +249,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "303ca6c09efe0574f067223c13756607ebff4b89d02d202e119b8864933b08ac",
-      "page_text_sha256": "4506088f566ddfa9a7af454a709a099a7c5e730c39928c09db8d4ec6212e816a",
+      "page_text_sha256": "7c4daf65a5e01d49ddc2166b565ee6bdcdd907099e461da3d77de3f30a0b7bc4",
       "reviewer": "visual-audit",
       "verified_at": "2026-11-17T18:10:00Z",
       "evidence": {

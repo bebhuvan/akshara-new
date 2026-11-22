@@ -1,0 +1,31 @@
+{
+  "version": "correction-v2",
+  "book_id": "imperial-gazetteer-of-india-vol-02-historical",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0173-b0003-2",
+      "page_number": 173,
+      "block_id_hint": "p0173-b0003",
+      "anchor_text": "obtained world-wide fame. The minuteness in detail, the general finish, the boldness of execution, &c., now observed in pictures are incomparable; even inanimat",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Direct mid-sentence continuation and closing of the Abul Fazl blockquote (p0172-b0011) ending with the closing quotation mark and Ain-i-Akbari citation; mistyped as body.",
+      "created_at": "2026-11-22T08:59:19.505222+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0243-b0011-3",
+      "page_number": 243,
+      "block_id_hint": "p0243-b0011",
+      "anchor_text": "J. Burgess.—The Rock-cut Temples of Ajanta. Pamphlet, 1868.—The Temples of Satruñjaya, photographed by Sykes and Dwyer, with historical and descriptive introduc",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Bibliography entry under the BIBLIOGRAPHY heading (p0243-b0007) mistyped as body; matches the bibliography list_item entries on subsequent pages (e.g., p0247-b0004).",
+      "created_at": "2026-11-22T08:59:19.506032+00:00",
+      "replacement_type": "list_item"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": "correction-v2",
+  "book_id": "economic-causes-of-famines-in-india-ray-1909",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0021-b0004-1",
+      "page_number": 21,
+      "block_id_hint": "p0021-b0004",
+      "anchor_text": "Rural indebtedness",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: 'Rural indebtedness' (x=121..381, y=846..863) is the opening phrase of the body paragraph continuing immediately to its right in p0021-b0006 ('arises from either of two causes:...', x=403..928, y=846..920), not a standalone heading.",
+      "created_at": "2026-11-22T07:58:07.408013+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0037-b0003-2",
+      "page_number": 37,
+      "block_id_hint": "p0037-b0003",
+      "anchor_text": "Agricultural Statistics.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: 'Agricultural Statistics.' (x=88..350, y=456..471) matches the left-margin inset shoulder-note geometry and trailing-period style of all other margin_note blocks in the essay.",
+      "created_at": "2026-11-22T07:58:07.408604+00:00",
+      "replacement_type": "margin_note"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0060-b0003-3",
+      "page_number": 60,
+      "block_id_hint": "p0060-b0003",
+      "anchor_text": "Financial remedies.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: 'Financial remedies.' (x=116..335, y=338..356) sits inside the vertical span of body block p0060-b0004 (y=313..925) in the left-margin inset shoulder-note column, matching all other margin_note blocks.",
+      "created_at": "2026-11-22T07:58:07.409100+00:00",
+      "replacement_type": "margin_note"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0083-b0003-tok",
+      "page_number": 83,
+      "block_id_hint": "p0083-b0003",
+      "anchor_text": "Writing as to the future of the Peninsula (Madras), he (Sir Richard Temple) says : \" . . . . The southern peninsula of India has been, or is being, denuded not ",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T08:01:26.259331+00:00",
+      "replacement_tagged_text": "Writing as to the future of the Peninsula (Madras), he (Sir Richard Temple) says : \" . . . . The southern peninsula of India has been, or is being, denuded not only of its forests, but also of its jungle, its groves, its brushwood, its trees. The denudation has been, I understand, going on near the sources and in the upper courses of the many rivers which water the country . . . . If it were to proceed unchecked there would be imminent danger of the rivers running dry by reason of the catchment basins and the drainage areas near their sources being rainless . . . . The progress of the country causes the price of timber and firewood to rise. The introduction of railways has, in the absence of any coal mines, greatly augmented the demand for fuel. Strong temptations are thus inevitably offered to the people at large to fell, cut, and lop recklessly, to bring every log, stump and stick to the market, to dig out the very roots of the jungle, so stopping any chance of reproduction, without thought for the future . . . . Any thoughtful spectator must perceive that, according to all meteorological experience, and to the almost certain teaching of proved facts, these fine distr cts were not destined by nature to be the prey and sport of famine and scarcity, but have been rendered subject to these calamities by the thoughtless action of man.\""
+    }
+  ]
+}

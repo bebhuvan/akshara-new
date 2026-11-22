@@ -1,0 +1,35 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "journey-from-madras-vol-ii",
+  "check_id": "audit-d49-shelf-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T10:15:12.269446+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 53,
+      "block_id": "p0053-b0014",
+      "token": "Total",
+      "verdict": "printed_as_read",
+      "note": "450-DPI Law-D22 masked column strip(s) and isolated Total crop independently confirmed original print.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 53,
+      "block_id": "p0053-b0025",
+      "token": "Total",
+      "verdict": "printed_as_read",
+      "note": "450-DPI Law-D22 masked column strip(s) and isolated Total crop independently confirmed original print.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 510,
+      "block_id": "p0510-b0013",
+      "token": "Total",
+      "verdict": "printed_as_read",
+      "note": "450-DPI Law-D22 masked column strip(s) and isolated Total crop independently confirmed original print.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

@@ -369,7 +369,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "dee1b67f53bcdb6f0def3adeb3574a28b3dfc312e37ce15fca8b4a5c33536e72",
-      "page_text_sha256": "6019d0521695f086d6db1f0b5a2d9cca9bcf0bccf87ee3ec20e422cea64320b3",
+      "page_text_sha256": "099de583b569ff3186d9707d91bb11f100fab4b480ce723a1b4ba51406416d13",
       "reviewer": "visual-audit",
       "verified_at": "2026-11-21T22:08:00+00:00",
       "evidence": {
@@ -393,7 +393,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "b6d84fd83112f7870c1ac004e4a793c515733f8695e6fd5ef58fc954676dd472",
-      "page_text_sha256": "2e3fde1ad9fa7d84f2046c6fa6c9d2343cf4f269f8529917eff2691770cc15c5",
+      "page_text_sha256": "41c1b7deb21f1945364175c15a22b090cd0d53a0e8eec3d85cb9922df5616f84",
       "reviewer": "visual-audit",
       "verified_at": "2026-11-21T22:08:00+00:00",
       "evidence": {

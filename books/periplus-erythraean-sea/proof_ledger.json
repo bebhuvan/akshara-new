@@ -568,7 +568,24 @@
         "p1_verified_at": "2026-11-12T08:23:26.179598+00:00",
         "reclassified_on": "2026-11-13",
         "reason": "Bulk-written by an AI agent on 2026-11-12 within about a second per book under invented reviewer names. No record shows these pages were re-read. Kept for history; counts for nothing."
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "audit-d49-shelf-v1",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "51a02d760d710014109ac9cbebcca8d116ceb0ed811f79aab8f7632159621e02",
+          "reread_block_ids": [
+            "p0162-b0007"
+          ],
+          "confirmed_block_ids": [
+            "p0162-b0007"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "165": {
       "page_number": 165,

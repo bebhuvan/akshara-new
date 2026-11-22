@@ -1,0 +1,64 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1651-1654-vol-09",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0350-b0006-1",
+      "page_number": 350,
+      "block_id_hint": "p0350-b0006",
+      "anchor_text": "2. He and Chamber cozened the Company of 500 pagodas ‘at every",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered calendar item at the bottom of p. 350 ('2. He and Chamber cozened the Company of 500 pagodas ‘at every') continues mid-sentence into body block p0351-b0003 ('shipinge’. 3. Yardley...'). Reclassifying from list_item to body matches the other numbered calendar summaries in the volume and preserves the cross-page paragraph seam.",
+      "created_at": "2026-11-22T08:30:42.412074+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0148-b0007-tok",
+      "page_number": 148,
+      "block_id_hint": "p0148-b0007",
+      "anchor_text": "2 From Hague Transcripts, series i. vol. xviii. nos. 539, 542, 543, it appears that the Dutch envoy succeeded in obtaining a confirmation of their existing priv",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Mħr -> Mīr).",
+      "created_at": "2026-11-22T08:32:48.518304+00:00",
+      "replacement_tagged_text": "<sup>2</sup> From <i>Hague Transcripts</i>, series i. vol. xviii. nos. 539, 542, 543, it appears that the Dutch envoy succeeded in obtaining a confirmation of their existing privileges, and brought away two friendly letters to the Governor-General from the King of Golconda and Mīr Jumla."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0168-b0003-tok",
+      "page_number": 168,
+      "block_id_hint": "p0168-b0003",
+      "anchor_text": "pistols ‘with two or three paire of barrells in a stock’, wanted for the Shāhbandar of Gombroon. Davidge carried to England particulars of swords desired by (it",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Khalġl -> Khalīl).",
+      "created_at": "2026-11-22T08:32:48.521099+00:00",
+      "replacement_tagged_text": "pistols ‘with two or three paire of barrells in a stock’, wanted for the Shāhbandar of Gombroon. Davidge carried to England particulars of swords desired by (it is believed) Sadullah Khān; when supplied, directions should be sent whether they are intended for him or for Khalīl Khān, they being both ‘our very good freinds’. Pearce desires permission to return by the next fleet, after serving for eighteen years. An able accountant should be sent to take his place, for no fit man here can be spared for that employment. Enclose a second bill of exchange for the balance of the account of the Second General Voyage; also a list of men deceased. (<i>Copy. 8½ pp. Received July 8, 1653.</i>)"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0168-b0005-tok",
+      "page_number": 168,
+      "block_id_hint": "p0168-b0005",
+      "anchor_text": "Wrote last on the 17th [missing]. Now send cash-account and invoice of the last caravan, and advise having drawn on Surat for 22,000 rupees, at 4⅛ per cent. los",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Khalġl -> Khalīl).",
+      "created_at": "2026-11-22T08:32:48.525868+00:00",
+      "replacement_tagged_text": "Wrote last on the 17th [<i>missing</i>]. Now send cash-account and invoice of the last caravan, and advise having drawn on Surat for 22,000 rupees, at 4⅛ per cent. loss. The debts of the Begam Sāhib and Khalīl Khān for broadcloth have been recovered. Enclose an account, taken from the waste-book of one of their brokers, of purchases made by Davidge, whereby it will appear that, ‘as he kept not all the batta to himselfe, soe he gave not the Company all theire due’. One overrating is thought to be a genuine mistake on the part of Davidge, but the rest they cannot explain, as he carried away all the rough accounts except this one, which was overlooked. The ‘Taidgundy’ [<i>see the previous volume</i>, p. 220] merchants cannot be induced to produce any accounts to be used as evidence against a customer. Send a copy of a letter from Lucknow, showing the progress made in the investment there. Desire instructions as to the dispatch of goods from that place. The badness of the ‘mercoolees’ made at ‘Nyegom’ [<i>see</i> p. 9], the usual source of supply, has induced the factors to order some to be made in ‘the Deraibaud townes’ [the district round Daryābād]. Sugar bought at Lucknow and ‘Pchannee’,<sup>1</sup> the latter being the place whence comes the best kind; the balance will be procured here. Enclose ‘a pattern of broad cloth, termed by theise people Agraick,<sup>2</sup> for the collor much esteemed in these parts’; if a supply could be procured from"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0168-b0006-tok",
+      "page_number": 168,
+      "block_id_hint": "p0168-b0006",
+      "anchor_text": "1 Pihānġ, in Hardoġ District.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Pihānġ -> Pihānī, Hardoġ -> Hardoī).",
+      "created_at": "2026-11-22T08:32:48.526520+00:00",
+      "replacement_tagged_text": "<sup>1</sup> Pihānī, in Hardoī District."
+    }
+  ]
+}

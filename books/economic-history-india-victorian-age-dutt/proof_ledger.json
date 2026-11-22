@@ -75,6 +75,30 @@
           "printed_as_read"
         ]
       }
+    },
+    "227": {
+      "page_number": 227,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "60c8368d216daa0dead44510a2fafbd2cf77be90d9a76b46454021d53c761c5f",
+      "page_text_sha256": "5c971f0d551a0eee37a5b7acdaa4630eb087cbe76ef7e36736d1107aa87a62b4",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T07:46:55.821882+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-shelf-v1",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "0fd2a8146c83022b04acaade1e0227f1691fa1204e9b99a0876d6cc74978522b",
+        "reread_block_ids": [
+          "p0227-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0227-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
     }
   }
 }

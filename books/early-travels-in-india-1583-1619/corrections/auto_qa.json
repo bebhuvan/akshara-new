@@ -1,0 +1,53 @@
+{
+  "version": "correction-v2",
+  "book_id": "early-travels-in-india-1583-1619",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0077-b0003-1",
+      "page_number": 77,
+      "block_id_hint": "p0077-b0003",
+      "anchor_text": "P. 50",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Plate facing-page indicator 'P. 50' on an illustration plate is typed as caption on other plates (e.g., p0045-b0001, p0165-b0003, p0171-b0001, p0285-b0003) rather than margin_note.",
+      "created_at": "2026-11-22T08:36:28.122532+00:00",
+      "replacement_type": "caption"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0109-b0003-2",
+      "page_number": 109,
+      "block_id_hint": "p0109-b0003",
+      "anchor_text": "P. 80",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Plate facing-page indicator 'P. 80' on an illustration plate is typed as caption on other plates rather than margin_note.",
+      "created_at": "2026-11-22T08:36:28.122791+00:00",
+      "replacement_type": "caption"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0197-b0003-tok",
+      "page_number": 197,
+      "block_id_hint": "p0197-b0003",
+      "anchor_text": "Asoph Caun [Āsaf Khān (Jafar Beg)], Sheck Fereed [Shaikh Farġd], Kelish Caun [Kilġj Khān], and Rajaw Juggonat [Rāja Jagannāth] (who at his death had seven of hi",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Farġd -> Farīd, Kilġj -> Kilīj).",
+      "created_at": "2026-11-22T08:39:09.345705+00:00",
+      "replacement_tagged_text": "Asoph Caun [Āsaf Khān (Jafar Beg)], Sheck Fereed [Shaikh Farīd], Kelish Caun [Kilīj Khān], and Rajaw Juggonat [Rāja Jagannāth] (who at his death had seven of his friends that burned themselves with him, besides one of his sisters, and a brothers childe). On the left hand of the King stands Rajaw Bowsing [Bhāo Singh], who beats away flyes, then Rajaw Ramdas [Rām Dās], who holds his sword, Cleriff Caun, Caun John, Jemana Lege or Mawbet Caun, Mocrow Bowcan, Rajaw Bossow, Rajaw Ransing, Majo Kesso, and Lala Bersing.<sup>1</sup> Note also that in this gallery, as you enter, on the right-hand of the King over the doore is the picture of our Saviour; opposite on this left-hand, of the Virgin Mary. This devoncan is very pleasantly seated, over-looking the Ravee. From hence passing thorow a small entrie to the west, you enter another small court, where is another open chounter of stone to sit in, covered with rich semianes [see p. 117]. From hence you enter into a small gallery, at the end of which, next the river, thorow a small window the King looks forth at his dersanee [see p. 151] to behold the fights of wilde beasts on the medow by the river. On the wall of this gallery is drawne the picture of the Acabar sitting in his state, and before him Sha Selim his sonne standing with a hawke on his fist, and by him Sultan Cusseroom, Sultan Pervis, Sultan Coroome, his three sonnes. At the end is a small devoncan where the King useth to sit; behind which is his lodging chamber, and before it all open into a paved court, alongst the right-hand whereof runneth a small moholl of two stories, each containing eight faire lodgings for severall women, with galleries and windowes looking to the river and to the court. All the doores of these chambers are to bee fastened on the out-side, and none within. In the gallery where the King useth to sit are drawne over-head many pictures of angels, with pictures of Banian dews [see p. 134], or rather divels, intermixt in most ugly shape with long hornes, staring eyes, shagge haire, great fangs, ugly pawes, long tailes, with such horrible difformity and deformity that I wonder the poore women are not frighted"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0197-b0004-tok",
+      "page_number": 197,
+      "block_id_hint": "p0197-b0004",
+      "anchor_text": "1 These are Sharġf Khān, Khān Jahān, Zamāna Beg or Mahābat Khān, Mukarrab Khān, Rāja Bāso, Rāja Rāi Singh, Rāja Keshu Dās (?). and Lāla Bġr Singh.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Sharġf -> Sharīf, Bġr -> Bīr).",
+      "created_at": "2026-11-22T08:39:09.346313+00:00",
+      "replacement_tagged_text": "<sup>1</sup> These are Sharīf Khān, Khān Jahān, Zamāna Beg or Mahābat Khān, Mukarrab Khān, Rāja Bāso, Rāja Rāi Singh, Rāja Keshu Dās (?). and Lāla Bīr Singh."
+    }
+  ]
+}

@@ -544,7 +544,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "4103350dedeeb357eeedc82d355f526833e3752c6dc0d639c98a026d3c43dfd2",
-      "page_text_sha256": "998794d39f4c20087c64922dff151cae075de101e20f9e80f4ee41c8f5dd57ac",
+      "page_text_sha256": "9b00362497ea48cd8eb982e42929b2d55e6e57fa4e561e5ff3c62d4aecce3c8d",
       "reviewer": "surgical-vlm-450dpi:gemini-4-hydrogen",
       "verified_at": "2026-11-16T10:58:48.166899+00:00",
       "evidence": {
@@ -586,6 +586,56 @@
         ],
         "verdicts": [
           "confirmed_original_compositor_ink"
+        ]
+      }
+    },
+    "53": {
+      "page_number": 53,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "ecf4e932dcf0c35ecedfd83360ccbc3647431c8b00561f1e4d8148478ea5bdf3",
+      "page_text_sha256": "504a6da1d4cdf4daa29c41f680c40fd44187f727fbdbdf440c9334bd54e83025",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T10:15:12.269446+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-shelf-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "0d11461c74eb487d647b39e81224ac00cb57f904e9217a043a396618489a9db6",
+        "reread_block_ids": [
+          "p0053-b0014",
+          "p0053-b0025"
+        ],
+        "confirmed_block_ids": [
+          "p0053-b0014",
+          "p0053-b0025"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "510": {
+      "page_number": 510,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "7d9b6bd5ff8cd6624a4635a577862dc68812ffb9f76031dfd8cc573186eb96ef",
+      "page_text_sha256": "a27ed00949f65217d79e12f1857c430ca8d2c8b6a621029c50378ff3b86ce488",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T10:15:12.269446+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-shelf-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "0d11461c74eb487d647b39e81224ac00cb57f904e9217a043a396618489a9db6",
+        "reread_block_ids": [
+          "p0510-b0013"
+        ],
+        "confirmed_block_ids": [
+          "p0510-b0013"
+        ],
+        "verdicts": [
+          "printed_as_read"
         ]
       }
     }

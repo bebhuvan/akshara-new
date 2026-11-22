@@ -1,0 +1,84 @@
+{
+  "version": "correction-v2",
+  "book_id": "journey-from-madras-vol-iii",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0522-b0013-1",
+      "page_number": 522,
+      "block_id_hint": "p0522-b0013",
+      "anchor_text": "“ Belalla Ráyar dynasty.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Centered quoted sub-table title within the Raja Paditti chronological table, parallel to table_caption blocks p0523-b0006 and p0524-b0009; reclassifying from heading to table_caption prevents a spurious section-level heading.",
+      "created_at": "2026-11-22T10:16:26.724428+00:00",
+      "replacement_type": "table_caption"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0537-b0026-tok",
+      "page_number": 537,
+      "block_id_hint": "p0537-b0026",
+      "anchor_text": "o ditto | 3 cases | 13 cases | ",
+      "op": "set_cells",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (unclear -> Do).",
+      "created_at": "2026-11-22T10:19:48.813051+00:00",
+      "replacement_cells": [
+        {
+          "text": "Do ditto",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3 cases",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13 cases",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0537-b0037-tok",
+      "page_number": 537,
+      "block_id_hint": "p0537-b0037",
+      "anchor_text": "o ditto Palgawt | 383 ditto 11 ditto | 843 ditto 15 ditto | 725 ditto 12 ditto",
+      "op": "set_cells",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (unclear -> Do).",
+      "created_at": "2026-11-22T10:19:48.816284+00:00",
+      "replacement_cells": [
+        {
+          "text": "Do ditto <i>Palgawt</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "383 ditto 11 ditto",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "843 ditto 15 ditto",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "725 ditto 12 ditto",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    }
+  ]
+}

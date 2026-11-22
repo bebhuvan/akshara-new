@@ -1,0 +1,86 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1661-1664-vol-11",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0419-b0014-1",
+      "page_number": 419,
+      "block_id_hint": "p0419-b0014",
+      "anchor_text": "October 2. Surat to Porakād. F, 369 3. Surat to Ahmadābād. F, 373",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Two-column document reference entry in 'References to Documents Quoted' mistakenly typed as body instead of index_entry like the surrounding entries on pp. 420-421.",
+      "created_at": "2026-11-22T08:29:30.036016+00:00",
+      "replacement_type": "index_entry"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0221-b0004-tok",
+      "page_number": 221,
+      "block_id_hint": "p0221-b0004",
+      "anchor_text": "At a consultation held on 10 December it was determined to provide a cargo for the Surat Frigate and send her back to Bantam, as desired. The President then cal",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Vġrji -> Vīrji).",
+      "created_at": "2026-11-22T08:32:46.396340+00:00",
+      "replacement_tagged_text": "At a consultation held on 10 December it was determined to provide a cargo for the <i>Surat Frigate</i> and send her back to Bantam, as desired. The President then called the attention of his colleagues to a plot he had discovered to take advantage of the permission given by the Company for the sale of their broadcloth at a very low price. The scheme was to buy the whole at a cheap rate, and, having thus cornered the market, to re-sell at a substantial profit. In this there was nothing reprehensible, if outside merchants had alone been concerned; but to Oxenden’s indignation he found that a leading member of the syndicate was Anthony Smith, by whose influence, it was hoped, the broadcloth would be secured on specially favourable terms. After offers of Rs. 4 and Rs. 4¼ per yard had been rejected, Smith proffered the President Rs. 4½ per yard, at the same time promising to give him a diamond worth about Rs. 1,000 if he would consent to the bargain. Oxenden indignantly refused the bribe and demanded the names of Smith’s partners in the venture. This information he could not obtain, though he afterwards found them to be Vīrji Vora and Chhota. The next best tender was from ‘Cojah Minaz, an able and well reputed Armenian merchant’. After some negotiation he offered Rs. 4⅝ per yard, and this the Council decided to accept."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0254-b0006-tok",
+      "page_number": 254,
+      "block_id_hint": "p0254-b0006",
+      "anchor_text": "They would therefore await instructions before buying pepper, confining their operations to cardamoms and dungarees. The prize had been surrendered to the repre",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Mġrjān -> Mīrjān).",
+      "created_at": "2026-11-22T08:32:46.397363+00:00",
+      "replacement_tagged_text": "They would therefore await instructions before buying pepper, confining their operations to cardamoms and dungarees. The prize had been surrendered to the representatives of her owners. As for the <i>Swally</i> pinnace, for want of sails and rigging, she had not got further than ‘Mergee’ [Mīrjān], ‘the which is in Rustome Jeamah’s dominions’. There she was being laid up for the period of the rains, after which she would be brought to Kārwār."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0311-b0003-tok",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0003",
+      "anchor_text": "is shown at A in the accompanying plan, which has been compiled from (1) a French map in the British Museum, based upon one drawn by Captain De Gloss in 1753; (",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Mġrza -> Mīrza).",
+      "created_at": "2026-11-22T08:32:46.399045+00:00",
+      "replacement_tagged_text": "is shown at A in the accompanying plan, which has been compiled from (1) a French map in the British Museum, based upon one drawn by Captain De Gloss in 1753; (2) a MS. survey of Surat in 1817 by Lieuts. Adams and Newport, now in the India Office Map Room; (3) a large scale map of that portion of Surat, kindly furnished by Mr. F. G. H. Anderson, I.C.S., who has also taken much trouble to identify as far as possible the ancient sites. B is the <i>sarāi</i> and mosque of Mīrza Zāhid (Zāhid Beg), still standing. This is presumably the mosque mentioned in the narrative. C is a building known as the <i>Dadhimār</i> or Racket Court. It was originally a <i>sarāi</i>, and may have been the one in which some"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0332-b0005-tok",
+      "page_number": 332,
+      "block_id_hint": "p0332-b0005",
+      "anchor_text": "In future ships would be dispatched as early as possible from England, and the commanders would be bound down to arrive at Surat some time in September. The Pre",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Vġrji -> Vīrji).",
+      "created_at": "2026-11-22T08:32:46.399791+00:00",
+      "replacement_tagged_text": "In future ships would be dispatched as early as possible from England, and the commanders would be bound down to arrive at Surat some time in September. The President and Council were desired to assist ‘Tulcidas Parrack’ to recover what was due to him from Vīrji Vora, and it was hoped that their success would enable the former to discharge his debt to the Company. The factory at Kāyal should be dissolved, as being altogether unnecessary; but those at Kārwār, &c., were left to the consideration of Oxenden and his colleagues. Any superfluous factors should be returned to England. Dissatisfaction was expressed at the Company’s claims"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0339-b0003-tok",
+      "page_number": 339,
+      "block_id_hint": "p0339-b0003",
+      "anchor_text": "The opinion of the Council was desired as to the possibility of saving money by sending the Agra goods down the ‘Gangees’ to Bengal for shipment. Authority was ",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Vġrji -> Vīrji).",
+      "created_at": "2026-11-22T08:32:46.402820+00:00",
+      "replacement_tagged_text": "The opinion of the Council was desired as to the possibility of saving money by sending the Agra goods down the ‘Gangees’ to Bengal for shipment. Authority was given to borrow up to 15,000<i>l.</i>, should this be absolutely necessary. More copper and lead had been sent this year. The quicksilver had been packed in bladders placed inside very thick glass bottles, the latter being then covered with skins and put into strong cases. Copper vessels had been found unsuitable for the purpose. No ivory had been sent, as it sold so badly. The Council were directed to do nothing in the way of ‘planting or fortifying’ at Anjidiv or any other place without the express sanction of the Company. Trade should be maintained at Kārwār and a ‘faire corespondency’ kept with the ‘King of Decan’ by all possible means. A hope was expressed that an agreement had been made with Sivāji, providing for compensation for past injuries and the continuance of a factory at Rājāpur. Andrews had submitted to the Company and had agreed to the business being referred to the decision of four of the Committees; so a suit at law against him would not be necessary. Action would be taken against Bladwell. Vīrji Vora should be told that the Company highly resented his countenancing such a wrongdoer, and demand should be made upon him for the Rs. 30,000 deposited by Bladwell. A fear was expressed that the pirate Hugo, or others of his kidney, encouraged by the failure of the attempts made in France to bring him to justice, might attempt a fresh enterprise. All traders to the Red Sea should be warned accordingly. To a request for guidance in such an event,"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0360-b0006-tok",
+      "page_number": 360,
+      "block_id_hint": "p0360-b0006",
+      "anchor_text": "1 Azġz Khān died on 18 June (Dagh-Register, 1664, p. 448).",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Azġz -> Azīz).",
+      "created_at": "2026-11-22T08:32:46.403347+00:00",
+      "replacement_tagged_text": "<sup>1</sup> Azīz Khān died on 18 June (<i>Dagh-Register</i>, 1664, p. 448)."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "history-and-economics-indian-famines-loveday-1914",
+  "check_id": "audit-d49-shelf-v1",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T09:45:03.882269+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 32,
+      "block_id": "p0032-b0003",
+      "token": "a,b,c,d",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 36,
+      "block_id": "p0036-b0004",
+      "token": "a,b",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 43,
+      "block_id": "p0043-b0003",
+      "token": "a",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 47,
+      "block_id": "p0047-b0004",
+      "token": "a",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 53,
+      "block_id": "p0053-b0003",
+      "token": "a,b,c,d,e,f",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 55,
+      "block_id": "p0055-b0004",
+      "token": "a,b,c",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 66,
+      "block_id": "p0066-b0003",
+      "token": "a,b,c,d,e",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 68,
+      "block_id": "p0068-b0003",
+      "token": "a,b",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 72,
+      "block_id": "p0072-b0003",
+      "token": "a,b,c",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 80,
+      "block_id": "p0080-b0003",
+      "token": "a,b,c",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 85,
+      "block_id": "p0085-b0003",
+      "token": "(a),(b)",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 88,
+      "block_id": "p0088-b0003",
+      "token": "a,b,c",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 89,
+      "block_id": "p0089-b0004",
+      "token": "a,b,c",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 99,
+      "block_id": "p0099-b0003",
+      "token": "a,b,c",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 100,
+      "block_id": "p0100-b0003",
+      "token": "(a)",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 103,
+      "block_id": "p0103-b0003",
+      "token": "a,b",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 119,
+      "block_id": "p0119-b0003",
+      "token": "a,b",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 124,
+      "block_id": "p0124-b0005",
+      "token": "a,b,c",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 125,
+      "block_id": "p0125-b0004",
+      "token": "a,b",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 136,
+      "block_id": "p0136-b0005",
+      "token": "(a),(b),(c)",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

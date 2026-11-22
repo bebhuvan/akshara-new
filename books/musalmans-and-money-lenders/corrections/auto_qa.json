@@ -1,0 +1,42 @@
+{
+  "version": "correction-v2",
+  "book_id": "musalmans-and-money-lenders",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0027-b0004-2",
+      "page_number": 27,
+      "block_id_hint": "p0027-b0004",
+      "anchor_text": "As to Hinduism, he says:—",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: 'As to Hinduism, he says:—' is an introductory body prose lead-in sentence before a quotation, not a structural heading.",
+      "created_at": "2026-11-22T08:35:29.765264+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0027-b0007-3",
+      "page_number": 27,
+      "block_id_hint": "p0027-b0007",
+      "anchor_text": "As to Sikhism, he writes:—",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: 'As to Sikhism, he writes:—' is an introductory body prose lead-in sentence before a quotation, not a structural heading.",
+      "created_at": "2026-11-22T08:35:29.765698+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0107-b0013-4",
+      "page_number": 107,
+      "block_id_hint": "p0107-b0013",
+      "anchor_text": "I.—The gift",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: 'I.—The gift' is the opening fragment of the first numbered proposition in body prose (continuing directly into p0107-b0014 'of full individual proprietary right...'), not a section heading.",
+      "created_at": "2026-11-22T08:35:29.766008+00:00",
+      "replacement_type": "body"
+    }
+  ]
+}

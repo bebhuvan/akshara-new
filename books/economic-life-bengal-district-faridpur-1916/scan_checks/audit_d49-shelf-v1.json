@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "economic-life-bengal-district-faridpur-1916",
+  "check_id": "audit-d49-shelf-v1",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T07:54:13.976367+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 162,
+      "block_id": "p0162-b0018",
+      "token": "Total",
+      "verdict": "printed_as_read",
+      "note": "450-DPI Law-D22 masked column strip(s) and isolated Total crop independently confirmed original print.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": "correction-v2",
+  "book_id": "from-akbar-to-aurangzeb",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0264-b0004-2",
+      "page_number": 264,
+      "block_id_hint": "p0264-b0004",
+      "anchor_text": "shall think fit; for in them, during their time, they reign as petty kings.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Continuation of the cross-page blockquote p0263-b0005 ('...using what violence within their governments they' -> 'shall think fit; for in them, during their time, they reign as petty kings.'), mistakenly typed as body.",
+      "created_at": "2026-11-22T07:50:28.488865+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0279-b0003-3",
+      "page_number": 279,
+      "block_id_hint": "p0279-b0003",
+      "anchor_text": "a dilapidated condition, there being few people who will either build new ones, or repair those that are tumbling down. The peasant cannot avoid asking himself ",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Continuation of the cross-page blockquote p0278-b0008 ('...The houses, too, are left in' -> 'a dilapidated condition... a dreary wilderness.”'), mistakenly typed as body.",
+      "created_at": "2026-11-22T07:50:28.489950+00:00",
+      "replacement_type": "blockquote"
+    }
+  ]
+}

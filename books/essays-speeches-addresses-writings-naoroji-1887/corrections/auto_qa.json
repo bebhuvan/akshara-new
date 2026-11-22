@@ -1,0 +1,20 @@
+{
+  "version": "correction-v2",
+  "book_id": "essays-speeches-addresses-writings-naoroji-1887",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0585-b0002-1",
+      "page_number": 585,
+      "block_id_hint": "p0585-b0002",
+      "anchor_text": "7. The remainder are the only true trade exports of the produce belonging to the people of British India.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Item 7 continues the numbered list directly from item 6 (p0584-b0008, typed as list_item) and is a list item rather than a section heading.",
+      "created_at": "2026-11-22T08:17:10.551189+00:00",
+      "replacement_type": "list_item"
+    }
+  ]
+}

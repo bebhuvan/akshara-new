@@ -1,0 +1,115 @@
+{
+  "version": "correction-v2",
+  "book_id": "eic-first-letter-book-1600-1619",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0174-b0016-1",
+      "page_number": 174,
+      "block_id_hint": "p0174-b0016",
+      "anchor_text": "ffrom Cambaya the sailed all alonge the Coaste wthin saker3 shott of the shoare vntill they came to Cananor they were besett wth ffriggettę & gallies of the Por",
+      "op": "merge_with_next",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: p0174-b0017 ('Comodities<sup>4</sup>') is the orphan final line of the body paragraph p0174-b0016 ('...bringing to them theis').",
+      "created_at": "2026-11-22T08:17:04.127656+00:00"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0177-b0010-2",
+      "page_number": 177,
+      "block_id_hint": "p0177-b0010",
+      "anchor_text": "Ryalls of 8 cheeflie, Iron small gadde2 of steele Tynn in small barrs, or little peeces & leade he knoweth not whether English Cloth will sell, all kinde of mun",
+      "op": "merge_with_next",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: p0177-b0011 ('mesopotania') is the orphan final line of the body paragraph p0177-b0010 ('...will sell exceedinge well in Bengalla &').",
+      "created_at": "2026-11-22T08:17:04.128693+00:00"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0177-b0013-3",
+      "page_number": 177,
+      "block_id_hint": "p0177-b0013",
+      "anchor_text": "Theis people are not subiect to the Portugalls, but the Portugalls dwell in Mesopotamia & soe haue the ffleminge a factorie theare, and all men may",
+      "op": "merge_with_next",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: p0177-b0014 ('traffique here freelie.') is the orphan final line of the body paragraph p0177-b0013 ('...and all men may').",
+      "created_at": "2026-11-22T08:17:04.129362+00:00"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0177-b0016-4",
+      "page_number": 177,
+      "block_id_hint": "p0177-b0016",
+      "anchor_text": "There are many kingdomes in Bengalla, but the Cittie of Mesopotamia is the Cheeffest Cittie English cloth or rather kersies doe sell viz: Stamells venice",
+      "op": "merge_with_next",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: p0177-b0017 ('redde, & blewes.') is the orphan final line of the body paragraph p0177-b0016 ('...Stamells venice').",
+      "created_at": "2026-11-22T08:17:04.130098+00:00"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0237-b0007-5",
+      "page_number": 237,
+      "block_id_hint": "p0237-b0007",
+      "anchor_text": "THE CONDICON of this obligacõn is such. That whereas",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: p0237-b0007 ('THE CONDICON of this obligacõn is such. That whereas') is the opening line of the bond body paragraph continuing in p0237-b0009, not a heading.",
+      "created_at": "2026-11-22T08:17:04.130875+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0325-b0003-6",
+      "page_number": 325,
+      "block_id_hint": "p0325-b0003",
+      "anchor_text": "all men, but alsoe aide and helpe asmuch as may be lawfullie & convenientlie yealded. In the wch kinde scarce any can be [        ]1 proffitable & worthy then o",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Full-width body prose continuing mid-sentence from p0324-b0010 ('prayse and favor of / all men, but alsoe...') and continuing onto p0326-b0003; misclassified as blockquote.",
+      "created_at": "2026-11-22T08:17:04.131277+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0420-b0007-7",
+      "page_number": 420,
+      "block_id_hint": "p0420-b0007",
+      "anchor_text": "I.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Left-margin article number 'I.' (bbox x0=137, x1=163) aligned beside the opening 'Inprimis' clause; misclassified as heading instead of margin_note (cf. p0461-b0004 and p0472-b0004).",
+      "created_at": "2026-11-22T08:17:04.132060+00:00",
+      "replacement_type": "margin_note"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0488-b0007-8",
+      "page_number": 488,
+      "block_id_hint": "p0488-b0007",
+      "anchor_text": "I",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Left-margin article number 'I' (bbox x0=178, x1=189) aligned beside the opening clause of the commission; misclassified as heading instead of margin_note.",
+      "created_at": "2026-11-22T08:17:04.132323+00:00",
+      "replacement_type": "margin_note"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0467-b0003-tok",
+      "page_number": 467,
+      "block_id_hint": "p0467-b0003",
+      "anchor_text": "then one of the principall Marchantę shall be president (either Peter Floris, Lucas Antheumes or Roħt Browne as they shall thinke fitt amongst themselues, to de",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Roħt -> Roƀt).",
+      "created_at": "2026-11-22T08:21:29.477668+00:00",
+      "replacement_tagged_text": "then one of the principall Marchantę shall be president (either <i>Peter Floris</i>, <i>Lucas Antheumes</i> or Roƀt Browne as they shall thinke fitt amongst themselues, to determyn for that purpose[]). And the foresaid Counsell shall allowe of the said pson for President, and shall hearken to his ppositions, and take Counsell and resolue vppon the same, as occasion shall be offerred. And all of them aforenamed (exceptinge such as shalbe lefte in the Country as ffactors) to be in like manner of the Counsell w<sup>th</sup> yo<sup>u</sup> homewardę."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0534-b0005-tok",
+      "page_number": 534,
+      "block_id_hint": "p0534-b0005",
+      "anchor_text": "Iames by the grace of God king of England Scotland ffrance and Irland Defendr of the faith &c To our trustie and welbeloued Subiectę Captaine Christopher Newpor",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Expedicon -> Expedicōn).",
+      "created_at": "2026-11-22T08:21:29.483729+00:00",
+      "replacement_tagged_text": "<sc>Iames</sc> by the grace of God king of <i>England Scotland ffrance and Irland</i> Defend<sup>r</sup> of the faith &c To our trustie and welbeloued Subiectę <i>Captaine Christopher Newport</i><sup>1</sup> and <i>Ioseph Saulbanke</i><sup>2</sup> Greeting, Whereas Diuerse of our loving subiectę, by the name of Gouern<sup>r</sup> and Company of Merchantę of London, trading into the East Indies, at theire owne aduentures costę and charges for the honour of this our Realme of England, and for the increase and aduancement of Trade and merchandize w<sup>th</sup>in the same, have sett forth sundry voyages to the East Indies, and allready discou<sup>r</sup>ed and begunn to settle a trade into those partę, and intending the contynewing thereof aswell by frequenting those places, allready setled, as by further discou<sup>r</sup>yes of other pte w<sup>ch</sup> maie be fitt for the interchangeing of the Comōdities of those places such as may be of spetiall vse and benefitt to vs and our Subiectę ; having to this purpose, nowe prepared and sett forth the good shipp called the <i>Expedicōn</i> of nigh Three hundred tuns. <i>And</i> whereas, our said subiectę the aduenturers of those voyages, have chosen, you our said subiect Captaine Christofer Newport, to be the principall Com̄aunder of Merchantę Marriners, and other our subiectę, w<sup>ch</sup> are or shalbe shipped in the said shipp <i>Wee</i> gratiously favouring theire intended voyage, and approving and allowing, of theire choise of you to the same Com̄aund, being willing to furnish you w<sup>th</sup> all fitt and convenyent power and aucthoritie to rule and governe all and eu<sup>r</sup>y our Subiectę employed in this voyage, aswell such as belong to the said shipp, as all others that are ffollowers of the <i>Persian Ambassador</i>,<sup>3</sup> whome wee haue directed to be transported by you"
+    }
+  ]
+}

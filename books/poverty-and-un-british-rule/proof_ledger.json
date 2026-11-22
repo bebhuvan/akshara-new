@@ -556,7 +556,24 @@
         "verdicts": [
           "printed_as_read"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "audit-d49-shelf-v1",
+          "base_run_id": "g4-hydrogen-batch-v1",
+          "verifications_sha256": "46214a44c5ea48b98ee49eb7c96583cf75a6814963f2cdb61b6ecd763541916b",
+          "reread_block_ids": [
+            "p0184-b0013"
+          ],
+          "confirmed_block_ids": [
+            "p0184-b0013"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "186": {
       "page_number": 186,
@@ -872,6 +889,54 @@
         ],
         "confirmed_block_ids": [
           "p0545-b0014"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "333": {
+      "page_number": 333,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "cc8cbb0413b508c42721bd0f356765c5fc10bbd8520704f9eddbcafb2d93a62e",
+      "page_text_sha256": "0cb4156a76dbe2441344d5ab8bb27e31719e1b24f38bf2deea1c015066e5e118",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T08:22:21.552078+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-shelf-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "46214a44c5ea48b98ee49eb7c96583cf75a6814963f2cdb61b6ecd763541916b",
+        "reread_block_ids": [
+          "p0333-b0010"
+        ],
+        "confirmed_block_ids": [
+          "p0333-b0010"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "543": {
+      "page_number": 543,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "a5eb1f90d6d44b5e81fdca0b750e3314862832ba527c9fd0361d67907f7d01b8",
+      "page_text_sha256": "a92a025a79a7d52fdf9c4e9a25dd0eb6981328a3fbb99354de76cd51bcb9db56",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T08:22:21.552078+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-shelf-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "46214a44c5ea48b98ee49eb7c96583cf75a6814963f2cdb61b6ecd763541916b",
+        "reread_block_ids": [
+          "p0543-b0009"
+        ],
+        "confirmed_block_ids": [
+          "p0543-b0009"
         ],
         "verdicts": [
           "printed_as_read"

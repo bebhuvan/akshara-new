@@ -1,0 +1,126 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "palas-of-bengal",
+  "pages": {
+    "28": {
+      "page_number": 28,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "8dab1b62eea65a715b61281fe2ae6f6e07a61f128f624939de6ca934d75f1387",
+      "page_text_sha256": "de7bf560a02a427cfa94c273ce5f0df16247d0d371369470b5f5d63dc127f8e7",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T09:44:28.147169+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-shelf-v1",
+        "base_run_id": "g38-canonical-v1",
+        "verifications_sha256": "2e14160db93f8e997682edc1b8e65f103ed55fdc6ff158b3760ba9f181b2424d",
+        "reread_block_ids": [
+          "p0028-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0028-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "34": {
+      "page_number": 34,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "c4104591fb2ec2fbe1b364e8ceb43568f15f7682a1ee17ba09a68e5f239b6cd9",
+      "page_text_sha256": "a7834986cbe541ff9b94866a05c3023821a1e76c53773352b72e495a0bf5976c",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T09:44:28.147169+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-shelf-v1",
+        "base_run_id": "g38-canonical-v1",
+        "verifications_sha256": "2e14160db93f8e997682edc1b8e65f103ed55fdc6ff158b3760ba9f181b2424d",
+        "reread_block_ids": [
+          "p0034-b0012"
+        ],
+        "confirmed_block_ids": [
+          "p0034-b0012"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "41": {
+      "page_number": 41,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "633bcaccca99d3b36c7ade27463e0e794f377d41860fe49690489809aa067d50",
+      "page_text_sha256": "f85abf1469bdddbf5213ec63e86f29a10cddc69a3e06c6dddeea11569b038ff7",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T09:44:28.147169+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-shelf-v1",
+        "base_run_id": "g38-canonical-v1",
+        "verifications_sha256": "2e14160db93f8e997682edc1b8e65f103ed55fdc6ff158b3760ba9f181b2424d",
+        "reread_block_ids": [
+          "p0041-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0041-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "82": {
+      "page_number": 82,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "62513de5d04a64d80bb645649ce0a34cbeb1d13e0ac752aec72bca2efd6e1c68",
+      "page_text_sha256": "410818373cded63425cd8879ab60debc37859a1678af08f0e4473e19de651014",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T09:44:28.147169+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-shelf-v1",
+        "base_run_id": "g38-canonical-v1",
+        "verifications_sha256": "2e14160db93f8e997682edc1b8e65f103ed55fdc6ff158b3760ba9f181b2424d",
+        "reread_block_ids": [
+          "p0082-b0012"
+        ],
+        "confirmed_block_ids": [
+          "p0082-b0012"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "122": {
+      "page_number": 122,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "27675aafcad66ed07fb1249c80f51727975e2bfc7a5bb71ce18f23f1731c0264",
+      "page_text_sha256": "4b792c69a2c49529b133c4f95004a26ab26dd5a23a789361eb649afeec52b411",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T09:44:28.147169+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-shelf-v1",
+        "base_run_id": "g38-canonical-v1",
+        "verifications_sha256": "2e14160db93f8e997682edc1b8e65f103ed55fdc6ff158b3760ba9f181b2424d",
+        "reread_block_ids": [
+          "p0122-b0016"
+        ],
+        "confirmed_block_ids": [
+          "p0122-b0016"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "version": "correction-v2",
+  "book_id": "indian-famines-causes-prevention-dutt-1901",
+  "run_id": "g38-canonical-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0011-b0002-1",
+      "page_number": 11,
+      "block_id_hint": "p0011-b0002",
+      "anchor_text": "the seventeen years has been only Rx. 540,000 per annum. The area irrigated in 1878-79 was 5,171,497 acres. The area irrigated in 1896-97 was 9,448,692 acres. T",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Continuation of the cross-page blockquote starting in p0010-b0011 on page 10; reclassify from body to blockquote for consistent cross-page merging.",
+      "created_at": "2026-11-22T08:24:27.077659+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0011-b0012-2",
+      "page_number": 11,
+      "block_id_hint": "p0011-b0012",
+      "anchor_text": "“The figures given above, which have been taken from the Report of the Famine Commission of 1898, show the area of land now under irrigation and the satisfactor",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Starts a quotation that continues into blockquote p0012-b0002 on page 12; reclassify from body to blockquote for consistent cross-page merging.",
+      "created_at": "2026-11-22T08:24:27.078899+00:00",
+      "replacement_type": "blockquote"
+    }
+  ]
+}

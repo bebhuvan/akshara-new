@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "economic-history-india-victorian-age-dutt",
+  "check_id": "audit-d49-shelf-v1",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T07:46:55.821882+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 227,
+      "block_id": "p0227-b0005",
+      "token": "1",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

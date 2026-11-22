@@ -1,0 +1,129 @@
+{
+  "version": "correction-v2",
+  "book_id": "palas-of-bengal",
+  "run_id": "g38-canonical-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0030-b0006-1",
+      "page_number": 30,
+      "block_id_hint": "p0030-b0006",
+      "anchor_text": "City. Its discovery was announced by the late Sir Alexander Cunningham in his reports, with a drawing.1 As this inscription has never before been properly edite",
+      "op": "merge_with_next",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: p0030-b0006 ends mid-sentence ('I edit it') and p0030-b0007 ('from the original :—') is its immediate continuation line directly below it.",
+      "created_at": "2026-11-22T09:39:04.038510+00:00"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0057-b0009-2",
+      "page_number": 57,
+      "block_id_hint": "p0057-b0009",
+      "anchor_text": "allies and feudatories.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: 'allies and feudatories.' is the lowercase prose continuation of p0057-b0007 ('accompanied by a large number of'), mistakenly typed as margin_note while p0057-b0011 ('Allies and feudatories.') is the actual shoulder gloss.",
+      "created_at": "2026-11-22T09:39:04.039431+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0069-b0003-3",
+      "page_number": 69,
+      "block_id_hint": "p0069-b0003",
+      "anchor_text": "Vālavalabhī-bhujanga.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: '<i>Vālavalabhī-bhujanga</i>.' is the centered inscription surname introduced by p0068-b0008 ('contained his surname—'), not a structural section heading.",
+      "created_at": "2026-11-22T09:39:04.039903+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0036-b0004-tok",
+      "page_number": 36,
+      "block_id_hint": "p0036-b0004",
+      "anchor_text": "Tasy=ottarjjiṭa-Gurjaro hṛta-haṭa-llāṭ-odbhaṭa-śrīmado\nGauḍānāṁ vinaya-vratārppaṇa-gurus=Sāmudrā=nidrāharaḥ,\nDvārasth=Āṁga-Kaliṁga-Gāṁga-Magadhair=abhyarccit=āj",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T09:43:17.396833+00:00",
+      "replacement_tagged_text": "<i>Tasy=ottarjjiṭa-Gurjaro hṛta-haṭa-llāṭ-odbhaṭa-śrīmado\nGauḍānāṁ vinaya-vratārppaṇa-gurus=Sāmudrā=nidrāharaḥ,\nDvārasth=Āṁga-Kaliṁga-Gāṁga-Magadhair=abhyarccit=ājñaś=ciraṁ sūnus=\nsūnṛtavāg=bhuvaḥ parivṛtaḥ Śrī Kṛṣṇarājo-bhavat.</i>\n-verse 13, Deoli plates of Kṛṣṇa III, and verse 15, Karhad plates of the\nsame.<sup>1</sup>"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0046-b0003-tok",
+      "page_number": 46,
+      "block_id_hint": "p0046-b0003",
+      "anchor_text": "The conquest of Northern Bengal must have taken place some years earlier. In his ninth year Mahīpāla granted the village of Kuraṭapallikā, with the exception of",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Tirabhukti -> Tīrabhukti).",
+      "created_at": "2026-11-22T09:43:17.406761+00:00",
+      "replacement_tagged_text": "The conquest of Northern Bengal must have taken place some years earlier. In his ninth year Mahīpāla granted the village of Kuraṭapallikā, with the exception of Cuṭapallikā, in the Gokalikā <i>maṇḍala</i>, Koṭivarṣa <i>viṣaya</i> of the Pauṇḍravarddhana <i>bhukti</i> to a Brāhmaṇa named Kṛṣṇādityaśarman. It has been proved by another inscription, the Maṇahali grant of Madanapāla, that the Koṭivarṣa <i>viṣaya</i> was situated in Northern Bengal, as both inscriptions have been discovered in the Dinājpur district.<sup>1</sup> An inscription incised on the pedestal of a colossal image of Buddha, still in situ, at Tetrawan, an ancient site six miles from Bihār in the Patna District of Bengal, contains the name of Mahīpāla, the rest having become illegible.<sup>2</sup> Most probably it was dedicated during the reign of Mahīpāladeva. The images discovered at Imādpur in the Muzaffarpur district of Bengal in 1881 were most probably dedicated in the 48th year of Mahīpāla I,<sup>3</sup> as Mahīpāla II had a very short reign. The 48th year of Mahīpāla I must have fallen before 1020 <sc>A.D.</sc>, as in that year the Cedi Emperor Gāṅgeyadeva was in possession of Tīrabhukti or Tirhut. The last inscription of Mahīpāla is the Sarnath inscription of the Vikrama year 1083. This inscription was either posthumous, or incised when the city of Benares had passed from the hands of the Pālas to those of the Cedis. The repair of the Wheel of Law and the building of the temple seem to have begun some time before and the work was completed either after Mahīpāla's death or in his last year, when he had lost Benares and Tirhut. Mahīpāla was succeeded by his son Nayapāla, called Nyāyapāla by Mahāmahopādhyāya Hara Prasāda Śāstri, on some unknown authority. His minister's name was Vāmaṇabhaṭṭa, who is the Dūtaka of the Bangarh grant of this king called the Dinājpur grant by Dr. Kielhorn."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0046-b0004-tok",
+      "page_number": 46,
+      "block_id_hint": "p0046-b0004",
+      "anchor_text": "Nayapāla succeeded the throne of the Pālas some time between 1025—30 A.D. At that time the extent of the Pāla Empire had been considerably diminished by the los",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Tirabhukti -> Tīrabhukti).",
+      "created_at": "2026-11-22T09:43:17.407328+00:00",
+      "replacement_tagged_text": "Nayapāla succeeded the throne of the Pālas some time between 1025—30 <sc>A.D.</sc> At that time the extent of the Pāla Empire had been considerably diminished by the loss of Benares and Tīrabhukti. Gāṅgeyadeva was succeeded by his son Karṇa,"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0051-b0007-tok",
+      "page_number": 51,
+      "block_id_hint": "p0051-b0007",
+      "anchor_text": "(4) -ma premnā parama-paritoṣasya jananād = abhūd = dhanyaḥ Śrīmān sı khalu\nParitoṣ-āhvaya iti || Tasmād = abhūj = jalanidher = iva śītaraśmiḥ Śrī Śūdrako vimal",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (sı -> sa).",
+      "created_at": "2026-11-22T09:43:17.408087+00:00",
+      "replacement_tagged_text": "(4) -<i>ma premnā parama-paritoṣasya jananād = abhūd = dhanyaḥ Śrīmān sa khalu\nParitoṣ-āhvaya iti</i> || <i>Tasmād = abhūj = jalanidher = iva śītaraśmiḥ Śrī Śūdrako vimalakāntir = ananta-lakṣmī</i> [<i>ḥ</i>] <i>. . . . . .</i>"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0071-b0004-tok",
+      "page_number": 71,
+      "block_id_hint": "p0071-b0004",
+      "anchor_text": "Rāmapāladeva was succeeded by his second son Kumārapāla about the year 1097 A.D. Immediately after Kumārapāla's accession, rebellions broke out throughout the k",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Tingyadeva -> Tiṅgyadeva).",
+      "created_at": "2026-11-22T09:43:17.412283+00:00",
+      "replacement_tagged_text": "Rāmapāladeva was succeeded by his second son Kumārapāla about the year 1097 A.D. Immediately after Kumārapāla's accession, rebellions broke out throughout the kingdom. In Assam, which had been conquered for Rāmapāla by the feudatory chief Māyana, Tiṅgyadeva raised the standard of rebellion. Southern Bengal and Western Bengal were overrun by the King of Orissa, Anantavarmman Coḍagaṅga. Sandhyākaranandi dismisses Kumārapāla with a single verse:—"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0117-b0012-tok",
+      "page_number": 117,
+      "block_id_hint": "p0117-b0012",
+      "anchor_text": "Bhuvanesvara .. .. 97, 98",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Bhuvanesvara -> Bhuvaneśvara).",
+      "created_at": "2026-11-22T09:43:17.421048+00:00",
+      "replacement_tagged_text": "Bhuvaneśvara .. .. 97, 98"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0117-b0039-tok",
+      "page_number": 117,
+      "block_id_hint": "p0117-b0039",
+      "anchor_text": "Narasimha .. .. 95",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Narasimha -> Narasiṁha).",
+      "created_at": "2026-11-22T09:43:17.421179+00:00",
+      "replacement_tagged_text": "Narasiṁha .. .. 95"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0121-b0009-tok",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0009",
+      "anchor_text": "VI. Ashrafpur Copper-plate Grants of Devakhadga.—By Ganga Mohan Laskar, M.A. (Price Annas 8; or 10d.)",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Devakhadga -> Devakhaḍga).",
+      "created_at": "2026-11-22T09:43:17.421944+00:00",
+      "replacement_tagged_text": "VI. <i>Ashrafpur Copper-plate Grants of Devakhaḍga.</i>—By <sc>Ganga Mohan Laskar</sc>, M.A. (Price Annas 8; or <i>10d.</i>)"
+    }
+  ]
+}

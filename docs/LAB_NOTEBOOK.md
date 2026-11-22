@@ -8,6 +8,12 @@
 
 ---
 
+## 2026-11-22 — D49 Phase 3 Shelf-Wide Audit Across 35 Community Books (`$16.01` batch)
+- **Question**: Does bounded-wave `akshara audit-book --batch` (`gemini/gemini-4-neon`, `d49-shelf-v1`) safely scale across all `35` remaining `community`-tier books within the `~$16.45` budget without introducing regressions or diplomatic drift?
+- **Setup**: 3 concurrency-bounded waves with checkpoint crop audits: Wave 1 (`15` smallest, `$1.8117`), Wave 2 (`14` medium, `$4.2077`), Wave 3 (`6` heaviest, `$9.9939`), plus `$0.00` cached replays after hardening edge gates.
+- **Quantitative Result (`$16.0132` Phase 3; `$17.9128` Phases 2+3 across `38` books)**: `35/35` completed (`0` failed); open hotspots `939 -> 833` (`-106`; `986 -> 857` combined); `180` kept (`114` Pass A, `66` Pass B), `0` dropped, `37` `printed_as_read` `scan_checks` (`227` kept / `38` checks combined); `15` rubric gains (`english-factories-vol-02` `77.0->85.0`, `palas-of-bengal` `80.2->86.4`, `eic-first-letter-book` `91.8->96.8`); **`5` books promoted to `machine_checked`** (`faridpur-1916`, `factories-vol-07/08/09`, `periplus`), raising shelf totals to `18` `machine_checked` / `33` `community` (`verified_tidy_observations`: `1,934 -> 3,148`).
+- **Checkpoint Catches & Verification**: Wave 2 caught & `$0`-replayed unreduced `<unclear>` `outside_toks` substitution (`etheridge-1868` p. 98) and `"PAGE" -> heading` (`vol-02`/`vol-04`); Wave 3 caught & `$0`-replayed over-wide strip column shifts and clipped-edge `''` blanking (`madras-vol-i/ii/iii`). Final `./verify`, `validate-edition --all --strict-shelf`, `benchmark --corpus --diff-snapshot`, `size-budget` (`8`), and `doctor` all pass.
+
 ## 2026-11-22 — Post-Assembly Multimodal Self-Audit & 3-Book Canary (`D49`, `$1.90` batch)
 - **Question**: Can Pass A (`BookAST` skeleton audit) + Pass B (450-DPI scan-crop adjudication) + Gate 3 (`ddmin` transactional compile/RelaxNG/EPUBCheck) resolve post-assembly hotspots safely without diplomatic drift or regressions?
 - **Setup**: Implemented `akshara audit-book` ([`post_assembly_audit.py`](../src/akshara/extraction/post_assembly_audit.py), `840` LOC; `files_over_budget_count = 8`) with `gemini/gemini-4-neon` `--batch` (`thinking_level="low"`), 4-layer lock precedence, Hard Gates 1 & 2, and `7` offline `MockProvider` tests.

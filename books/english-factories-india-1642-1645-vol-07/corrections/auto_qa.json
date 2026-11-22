@@ -1,0 +1,31 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1642-1645-vol-07",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0370-b0031-tok",
+      "page_number": 370,
+      "block_id_hint": "p0370-b0031",
+      "anchor_text": "Ibrāhġm, 163.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Ibrāhġm -> Ibrāhīm).",
+      "created_at": "2026-11-22T07:51:34.155202+00:00",
+      "replacement_tagged_text": "Ibrāhīm, 163."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0370-b0039-tok",
+      "page_number": 370,
+      "block_id_hint": "p0370-b0039",
+      "anchor_text": "Islām Khān Mashadġ, the Wazġr, 160.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Mashadġ -> Mashadī, Wazġr -> Wazīr).",
+      "created_at": "2026-11-22T07:51:34.156169+00:00",
+      "replacement_tagged_text": "Islām Khān Mashadī, the Wazīr, 160."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "version": "correction-v2",
+  "book_id": "journey-from-madras-vol-i",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0033-b0016-1",
+      "page_number": 33,
+      "block_id_hint": "p0033-b0016",
+      "anchor_text": "Maram, a tree, Arbor.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Indented botanical term definition following 'for instance :' in p0033-b0015; should be classified as list_item rather than body.",
+      "created_at": "2026-11-22T10:08:47.071901+00:00",
+      "replacement_type": "list_item"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0033-b0017-2",
+      "page_number": 33,
+      "block_id_hint": "p0033-b0017",
+      "anchor_text": "Chery, a shrub, Frutex.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Indented botanical term definition following 'for instance :' in p0033-b0015; should be classified as list_item rather than body.",
+      "created_at": "2026-11-22T10:08:47.072558+00:00",
+      "replacement_type": "list_item"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0269-b0005-3",
+      "page_number": 269,
+      "block_id_hint": "p0269-b0005",
+      "anchor_text": "Warner sc.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Engraver credit '<i>Warner sc.</i>' on Plate IX is an imprint, matching the other plate imprints (p183, p196, p306, p388).",
+      "created_at": "2026-11-22T10:08:47.073095+00:00",
+      "replacement_type": "imprint"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0328-b0014-4",
+      "page_number": 328,
+      "block_id_hint": "p0328-b0014",
+      "anchor_text": "Warner sc.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Engraver credit '<i>Warner sc.</i>' on Plate XI is an imprint, matching the other plate imprints (p183, p196, p306, p388).",
+      "created_at": "2026-11-22T10:08:47.073238+00:00",
+      "replacement_type": "imprint"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0126-b0006-tok",
+      "page_number": 126,
+      "block_id_hint": "p0126-b0006",
+      "anchor_text": "When the ground is to be cultivated for sugar-cane, it is watered three days, and then for the same length of time it is allowed to dry. During the next eight d",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T10:09:31.333325+00:00",
+      "replacement_tagged_text": "When the ground is to be cultivated for sugar-cane, it is watered three days, and then for the same length of time it is allowed to dry. During the next eight days it must be ploughed five times, and the clods must be beaten small with a kind of pick-ax, called <i>Col Kudali</i> (see <sc>Plate</sc> II. Fig. 3.). The field must then be manured, and ploughed a sixth time. The ground now rests fifteen days; after which, in the course of one or two days, it must be ploughed twice, and then be allowed eight days more rest. It is afterwards ploughed a ninth time. These operations occupy forty-four days; six more are employed in planting the cane, which is done by the instrument called <i>Yella Kudali</i> (see <sc>Plate</sc> II. Fig. 4.). With this the field is divided into beds of about six cubits wide, see (a) Fig. 7. These beds are separated by small trenches ( ), which are about fourteen inches wide, and eight deep. In every alternate trench are dug small wells (c) about two feet deep. The water from the canal flows through all the trenches, and, a quantity of it lodging in these wells, is taken out with pots for watering the plants by the hand. Across every bed, at the distance of a cubit, are dug five holes (d) about six inches in diameter, and three in depth. In each of these are placed horizontally two cuttings of the cane, each containing three joints. These are covered slightly with earth, over which is laid some dung. When the cane is planted in <i>Chaitra</i>, the trenches must be filled with water from the tank, and every hole must be watered by pots. At the other seasons the trenches are full, it being the rainy weather; but even then, for one month, the holes containing the canes must daily be watered by the hand. The earth in the holes is then stirred up with a stick, and a little dung is added. Next month the daily watering must be continued, and at the end of it the whole field must be dug up with the <i>Yella</i>"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0290-b0006-tok",
+      "page_number": 290,
+      "block_id_hint": "p0290-b0006",
+      "anchor_text": "The people of this cast, with whom I conversed, were either so ignorant, or so unwilling to speak, on the subject of their religion, that I cannot depend much o",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T10:09:31.355863+00:00",
+      "replacement_tagged_text": "The people of this cast, with whom I conversed, were either so ignorant, or so unwilling to speak, on the subject of their religion, that I cannot depend much on what they said. The <i>Jangamas</i> of the <i>Pancham Banijigaru</i> allege, that the <i>Swámalus</i> of the <i>Shaynagas</i>"
+    }
+  ]
+}

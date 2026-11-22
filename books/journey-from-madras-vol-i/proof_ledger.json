@@ -225,7 +225,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "d16e133255a7944611c32d83ff753b72cc28f4d6ef600dae9eae69c6db3f5c0a",
-      "page_text_sha256": "4386d25e54968e8f64d1558542bb9ae46430bad0317b46bee60e5df74d34b1cc",
+      "page_text_sha256": "421af5e9322fcfdd26b18769075373260ed0304357267ad5d21c997ddadd6a9a",
       "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
       "verified_at": "2026-11-16T12:36:00+00:00",
       "evidence": {

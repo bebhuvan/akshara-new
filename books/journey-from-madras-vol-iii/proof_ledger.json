@@ -511,7 +511,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "b824490e16d958b0cb1ba05f2a12b3f43f7b26ec4f115cdba376375f211d1d0c",
-      "page_text_sha256": "b07a5ee1e7410e9f2f9e24d8ddee60906d54d27577cfed0b23a98cab86a5a80b",
+      "page_text_sha256": "0864403f7a1578fd4f8828d4a6775a91273737125bacabac26eb363eea83070a",
       "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
       "verified_at": "2026-11-17T01:50:00+00:00",
       "evidence": {
@@ -870,6 +870,30 @@
         ],
         "confirmed_block_ids": [
           "p0591-b0036"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "493": {
+      "page_number": 493,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "d69921df28e9f912ea58c6eb3dd66fec2d95d80c056c6da59a2aa6dd5f04e7b1",
+      "page_text_sha256": "2aa6c1390452caf5d6cf13acf8dd7a2a401ca9508edeb453e767b90ce380ce7e",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T10:21:56.988086+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-shelf-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "06fe82805e56430e79ec169b201b189c260932c9e625372c6c15e9d1c2e3f7dd",
+        "reread_block_ids": [
+          "p0493-b0015"
+        ],
+        "confirmed_block_ids": [
+          "p0493-b0015"
         ],
         "verdicts": [
           "printed_as_read"

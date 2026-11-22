@@ -1,0 +1,108 @@
+{
+  "version": "correction-v2",
+  "book_id": "english-factories-india-1646-1650-vol-08",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0088-b0003-tok",
+      "page_number": 88,
+      "block_id_hint": "p0088-b0003",
+      "anchor_text": "doubt reply and continue ‘theire wonted favours’. Deficiencies in previous consignments. Dispatch of letters overland to the Company. Reasons for not having put",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Mġrzā -> Mīrzā, Askarġ -> Askarī).",
+      "created_at": "2026-11-22T08:26:57.895653+00:00",
+      "replacement_tagged_text": "doubt reply and continue ‘theire wonted favours’. Deficiencies in previous consignments. Dispatch of letters overland to the Company. Reasons for not having put any money aboard the <i>Schelvisch</i> or <i>Delftshaven</i>. Have still nearly 12,000 rials owing to them by merchants here. Will protest, as ordered, against the <i>Sun</i>, should she come here. Advice as to next year’s consignment. Arrival of two Dutch ships; also of John Lewis. Disposal of goods belonging to certain merchants of Surat and to ‘Merza Askaree [Mīrzā Askarī], your Customer’. Cranmer desires leave to return to England, his father having recently died. Enclose list of goods sold, prices, &c. (<i>Copy. 5¾ pp.</i>)"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0088-b0007-tok",
+      "page_number": 88,
+      "block_id_hint": "p0088-b0007",
+      "anchor_text": "Nothing of importance has happened since his last of August 9. Obtained leave from Asālat Khān to go with his brother, ‘Keyling’ [Qulin] Khān, to the King, to ‘",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Mġrzā -> Mīrzā, Amġn -> Amīn).",
+      "created_at": "2026-11-22T08:26:57.897466+00:00",
+      "replacement_tagged_text": "Nothing of importance has happened since his last of August 9. Obtained leave from Asālat Khān to go with his brother, ‘Keyling’ [Qulin] Khān, to the King, to ‘make an end of [the trouble]some bussines<sup>3</sup> formerly by your W[orships] as in letter specified’; but Asālat Khān has since changed his mind and will not let him go. Sadullah Khān has departed for Kābul, after writing to Mīrzā Amīn (?) to treat the English with all possible courtesy. The King has ordered Asālat Khān to remain here as Governor during the winter, promising to relieve him in the spring; but this"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0089-b0003-tok",
+      "page_number": 89,
+      "block_id_hint": "p0089-b0003",
+      "anchor_text": "is uncertain, ‘by [rea]son of the Kings wavering mind, which, like a weat[her] cocke, turnes with the wind.’ Boughton finds this ‘one of the unwholsomest countr",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Azġz -> Azīz).",
+      "created_at": "2026-11-22T08:26:57.899838+00:00",
+      "replacement_tagged_text": "is uncertain, ‘by [rea]son of the Kings wavering mind, which, like a weat[her] cocke, turnes with the wind.’ Boughton finds this ‘one of the unwholsomest countryes that e[ver I] was in in my life, for never since my en[tranc]e into this citty can I bee in perfect health’. Mr. Barnes<sup>1</sup> begs that some salary may be allotted to him. ‘[The King is] now jorniing towards Pissore [i. e. Peshāwar], where re[port says] hee stayes this winter; after which he [means to retu]rne againe to Cabull, if not to Balluck [i. e. Balkh]; [in the] which place hee intends his residence unt[ill the taki]ng of Buckarrath [i. e. Bokhara], the which is 250 or 300 [miles] from this place.’ Preparations made for the spring campaign. The rebel prince [Abdul Azīz] is at Bokhara with a strong force. Many robbers executed by Asālat Khān. Will be happy to comply with any wishes of ‘the Honorable Company my masters’. (<i>Copy. Original received at Surat December</i> 22.)"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0097-b0003-tok",
+      "page_number": 97,
+      "block_id_hint": "p0097-b0003",
+      "anchor_text": "forwarded by the caravan. The ‘adowiahs’ [carriers: Guj. adhovāyo] have been given a bill on Surat for 200 rupees. A further supply of saltpetre will be forward",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Karġm -> Karīm).",
+      "created_at": "2026-11-22T08:26:57.901899+00:00",
+      "replacement_tagged_text": "forwarded by the caravan. The ‘adowiahs’ [carriers: Guj. <i>adhovāyo</i>] have been given a bill on Surat for 200 rupees. A further supply of saltpetre will be forwarded with the indigo caravan. ‘How wee have proceeded in our dying busines, and what wee have and may gaine therby, will appeare unto you in the incloased accompt, which shewes that the erecting a workhowse in Ahmuda[bad] (which may bee performed with 1,000 rupees charge) would bee exceedinglie beneficiall to the Honnourable Company, even to the clearing of the charge by one yeares worke. Wee shall therfore most contentedly (haveing gained your consent therto) put it in practise; and this wee the rather desire since, as it would be proffitable unto our masters, soe may it allso prove contentfull unto us, since therby wee shall shunn all future blame for cloth ill cured.’ Have paid ‘Jugram’ [Jag Rām] 400 rupees in settlement of a bill drawn on Surat by the Agra factors; and have delivered 200 rupees to Abdul Karīm for way charges. (<i>Copy. 2¼ pp.</i>)"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0106-b0003-tok",
+      "page_number": 106,
+      "block_id_hint": "p0106-b0003",
+      "anchor_text": "Have just received the Surat letter, enclosing a bill of exchange for 60[000 rupees] and the King's farmān. [Part illegible.] Would be glad to proceed in the sa",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Mġrzā -> Mīrzā, Alġ -> Alī).",
+      "created_at": "2026-11-22T08:26:57.903067+00:00",
+      "replacement_tagged_text": "Have just received the Surat letter, enclosing a bill of exchange for 60[000 rupees] and the King's farmān. [<i>Part illegible.</i>] Would be glad to proceed in the saltpetre business. Are sensible of the drawbacks attendant on the grant of the passes desired by Mīrzā Alī Akbar, but could not avoid passing on his request. Trust that he will, as promised, grant some favours in return. Desire instructions for the disposal of certain 'guzzees' and 'ecbarries'. (<i>Copy. Original received January 4.</i>)"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0137-b0003-tok",
+      "page_number": 137,
+      "block_id_hint": "p0137-b0003",
+      "anchor_text": "to procure further freight here; but on the factors warning the Governor that the vessel was none of the Company's and that they could not be in any way respons",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Mġr -> Mīr).",
+      "created_at": "2026-11-22T08:26:57.904859+00:00",
+      "replacement_tagged_text": "to procure further freight here; but on the factors warning the Governor that the vessel was none of the Company's and that they could not be in any way responsible for goods put into her, he discouraged the merchants from embarking anything. Fearing, however, that she might surprise some of Mīr Jumla's vessels at sea, he spoke Clark fairly, lent him a hundred pagodas for expenses, and promised to provide a house for a factory on his return next May or June. Hardly believe the vessel will come back, for 'Clarke hath not forgott his lyinge straine', and her crew are deserting so fast at every opportunity that she has but eighteen on board. <i>PS.</i> —Forbear to send a transcript of their letter of October 14 last, as they understand that the original has reached Surat. <i>PPS.</i>—The <i>Falcon's</i> ledger goes herewith. (<i>Copy. Original received March</i> 12.)"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0210-b0006-tok",
+      "page_number": 210,
+      "block_id_hint": "p0210-b0006",
+      "anchor_text": "1 Shāhġ, royal. Fryer says that 'the King's cobit consists of inches 36'.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Shāhġ -> Shāhī).",
+      "created_at": "2026-11-22T08:26:57.905324+00:00",
+      "replacement_tagged_text": "<sup>1</sup> <i>Shāhī</i>, royal. Fryer says that 'the King's cobit consists of inches 36'."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0311-b0003-tok",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0003",
+      "anchor_text": "Lioness came over from Assada Bay. July 2. It was decided to leave a colony at the south end of Assada. July 4. The planters landed accordingly. July 9. The Bon",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Mġr -> Mīr).",
+      "created_at": "2026-11-22T08:26:57.910035+00:00",
+      "replacement_tagged_text": "<i>Lioness</i> came over from Assada Bay. <i>July</i> 2. It was decided to leave a colony at the south end of Assada. <i>July</i> 4. The planters landed accordingly. <i>July</i> 9. The <i>Bonito</i> sailed for Johanna, to leave letters advising the establishment of the colony. <i>July</i> 21. Anchored there. <i>July</i> 24. Sailed again. <i>August</i> 14. Sighted the small island [Minicoy] in the channel ‘betweene the Maldives and the Malabar Islands<sup>1</sup>’. <i>August</i> 18. Saw the southern coast of Ceylon. <i>August</i> 25. Passed Tranquebar, where two Danish ships were lying in the road. <i>August</i> 26. Anchored off Fort St. George, and found the <i>Lioness</i> there, she having arrived five days earlier. <i>August</i> 28. The <i>Lioness</i> sailed for Masulipatam and the Bay. <i>September</i> 14. The <i>Bonito</i> departed for Masulipatam. At Pulicat Edward Winter came on board. <i>September</i> 23. Found themselves off the mouth of the ‘Semalde’ river. Winter hired a boat to carry him to ‘Mathapore, which is up this river of Samaldee<sup>2</sup> about 22 myles and is within three myles of Verasheron’. <i>September</i> 26. Christopher Yardley (the Agent) and Thomas Chambers came to ‘Simalde’ and ordered the master to take the ship to ‘Emalde’ to trim. <i>September</i> 29. Reached that place. <i>October</i> 12. The <i>Dove</i> arrived from Masulipatam under Thomas Seaward. <i>October</i> 30. She sailed for Bantam. <i>November</i> 26. The <i>Bonito</i> moved to Masulipatam. <i>December</i> 19–21. Took in passengers and their goods. Paul Waldegrave, second at Petapoli, came on board as merchant for this voyage; also ‘one Mr. Wright, a freeman’, who came as a passenger and paid only half freight for his goods. The ship sailed. <i>December</i> 24. Anchored in Madras Road. The ‘Annabobs [i. e. Mīr Jumla’s] jounck, bound for Persia, Thomas Bostock being pylott’, passed by and saluted with one gun. (45½ <i>pp.</i>)"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0311-b0007-tok",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0007",
+      "anchor_text": "2 The Samulda River, in the Godāvari delta, enters the sea about 12 miles west of the Narsapur mouth. The whole district has been much changed by the silting-up",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Vġravāsaram -> Vīravāsaram).",
+      "created_at": "2026-11-22T08:26:57.910744+00:00",
+      "replacement_tagged_text": "<sup>2</sup> The Samulda River, in the Godāvari delta, enters the sea about 12 miles west of the Narsapur mouth. The whole district has been much changed by the silting-up of the various channels; but there is a village of ‘Muteapooree’ about three miles south of Vīravāsaram."
+    }
+  ]
+}

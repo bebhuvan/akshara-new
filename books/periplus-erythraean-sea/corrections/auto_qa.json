@@ -1,0 +1,262 @@
+{
+  "version": "correction-v2",
+  "book_id": "periplus-erythraean-sea",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0030-b0002-1",
+      "page_number": 30,
+      "block_id_hint": "p0030-b0002",
+      "anchor_text": "Geographi Græci Minores. E codicibus recognovit, prolegomenis, annotatione, indicibusque instruxit, tabulis æri incisis illustravit Carolus Müllerus. Parisiis, ",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Bibliographic entry in Bibliography of the Periplus mistakenly classified as heading.",
+      "created_at": "2026-11-22T07:47:50.906012+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0030-b0005-2",
+      "page_number": 30,
+      "block_id_hint": "p0030-b0005",
+      "anchor_text": "The Commerce and Navigation of the Erythræan Sea. By J. W. McCrindle, M.A., LL.D., Calcutta, 1879. This volume contains a translation (with commentary) of the P",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Bibliographic entry in Bibliography of the Periplus mistakenly classified as heading.",
+      "created_at": "2026-11-22T07:47:50.908312+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0030-b0009-3",
+      "page_number": 30,
+      "block_id_hint": "p0030-b0009",
+      "anchor_text": "Der Periplus des Erythraeischen Meeres von Einem Unbekannten. Griechisch und deutsch mit kritischen und erklärenden Anmerkungen nebst vollständigem Wörterverzei",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Bibliographic entry in Bibliography of the Periplus mistakenly classified as heading.",
+      "created_at": "2026-11-22T07:47:50.909421+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0099-b0004-4",
+      "page_number": 99,
+      "block_id_hint": "p0099-b0004",
+      "anchor_text": "14. Clarified butter.—",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered note lead-in in Notes section mistakenly classified as heading.",
+      "created_at": "2026-11-22T07:47:50.910390+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0102-b0002-5",
+      "page_number": 102,
+      "block_id_hint": "p0102-b0002",
+      "anchor_text": "camels and sheep, and the framework of a few huts, which is carefully piled on the beach in readiness for the ensuing year.\"",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Cross-page continuation of blockquote p0101-b0006 mistakenly classified as body.",
+      "created_at": "2026-11-22T07:47:50.911239+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0115-b0002-6",
+      "page_number": 115,
+      "block_id_hint": "p0115-b0002",
+      "anchor_text": "should smell the pot. The hungry gnawing of the Arab's stomach is lessened by the coffee-cup and the ceaseless 'tobacco-drinking' from the nomad's precious pipe",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Cross-page continuation of blockquote p0114-b0010 mistakenly classified as body.",
+      "created_at": "2026-11-22T07:47:50.912626+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0145-b0002-7",
+      "page_number": 145,
+      "block_id_hint": "p0145-b0002",
+      "anchor_text": "early Hebrew annals.) For 12 miles the hero had to make his way through dense darkness; at length he came to an enclosed space by the sea-shore where dwelt the ",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Cross-page continuation of blockquote p0144-b0005 mistakenly classified as body.",
+      "created_at": "2026-11-22T07:47:50.913676+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0157-b0002-8",
+      "page_number": 157,
+      "block_id_hint": "p0157-b0002",
+      "anchor_text": "34. A barbarous region which now belongs to Persia.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered note entry in Notes section mistakenly classified as heading.",
+      "created_at": "2026-11-22T07:47:50.914850+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0160-b0003-9",
+      "page_number": 160,
+      "block_id_hint": "p0160-b0003",
+      "anchor_text": "36. A market-town of Persia called Ommana.—The",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered note entry in Notes section mistakenly classified as heading.",
+      "created_at": "2026-11-22T07:47:50.916422+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0166-b0005-10",
+      "page_number": 166,
+      "block_id_hint": "p0166-b0005",
+      "anchor_text": "36. Pearls inferior to those of India.—This is said still to be the case, the Bahrein pearls being of a yellower tint than those of the Manaar fisheries, but ho",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Full numbered note paragraph in Notes section mistakenly classified as heading.",
+      "created_at": "2026-11-22T07:47:50.918208+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0166-b0006-11",
+      "page_number": 166,
+      "block_id_hint": "p0166-b0006",
+      "anchor_text": "36. Purple.—A dye derived from various species of Murex, family Muricidæ, and Purpura, family Buccinidæ. Pliny (IX, 60-63) tells of its use at the time of our a",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Full numbered note paragraph in Notes section mistakenly classified as heading.",
+      "created_at": "2026-11-22T07:47:50.920354+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0193-b0003-12",
+      "page_number": 193,
+      "block_id_hint": "p0193-b0003",
+      "anchor_text": "46. The sea rushing in with a hoarse roar.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered note entry in Notes section mistakenly classified as heading.",
+      "created_at": "2026-11-22T07:47:50.922968+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0236-b0002-13",
+      "page_number": 236,
+      "block_id_hint": "p0236-b0002",
+      "anchor_text": "abundance of diamonds down there in the depth of the valley is astonishing, but nobody can get them; and if one could it would be only to be incontinently devou",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Cross-page continuation of blockquote p0235-b0009 mistakenly classified as body.",
+      "created_at": "2026-11-22T07:47:50.924657+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0243-b0002-14",
+      "page_number": 243,
+      "block_id_hint": "p0243-b0002",
+      "anchor_text": "eight miles; the voyage is performed, when the Etesian winds are blowing, in twelve days. From Coptos the journey is made with the aid of camels, stations being",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Cross-page continuation of blockquote p0242-b0007 mistakenly classified as body.",
+      "created_at": "2026-11-22T07:47:50.926639+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0243-b0003-15",
+      "page_number": 243,
+      "block_id_hint": "p0243-b0003",
+      "anchor_text": "“Passengers generally set sail at midsummer, before the rising of the Dog-star, or else immediately after, and in about thirty days arrive at Ocelis in Arabia, ",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Second paragraph of multi-page blockquote starting at p0242-b0007 mistakenly classified as body.",
+      "created_at": "2026-11-22T07:47:50.929664+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0244-b0002-16",
+      "page_number": 244,
+      "block_id_hint": "p0244-b0002",
+      "anchor_text": "the mart in the interior, at a city known as Modiera. The district from which pepper is carried down to Barace in boats hollowed out of a single tree (see illus",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Cross-page continuation of blockquote p0243-b0003 mistakenly classified as body.",
+      "created_at": "2026-11-22T07:47:50.932733+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0249-b0003-17",
+      "page_number": 249,
+      "block_id_hint": "p0249-b0003",
+      "anchor_text": "59. Pearl-fisheries.—These were, as at present, in the shallow waters of the Gulf of Manār. (See under §§ 35, 36, and 56.)",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Full numbered note paragraph in Notes section mistakenly classified as heading.",
+      "created_at": "2026-11-22T07:47:50.935075+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0250-b0002-18",
+      "page_number": 250,
+      "block_id_hint": "p0250-b0002",
+      "anchor_text": "dogs. And yet, for all this, the women will not banish these gems from their ears!",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Cross-page continuation of blockquote p0249-b0007 mistakenly classified as body.",
+      "created_at": "2026-11-22T07:47:50.939296+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0261-b0002-19",
+      "page_number": 261,
+      "block_id_hint": "p0261-b0002",
+      "anchor_text": "forwards them to those of the outside, that is, to Malē, in which pepper grows; to Calliana, where brass is found, and sesamin wood, and various kinds of cloth ",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Cross-page continuation of blockquote p0260-b0006 mistakenly classified as body.",
+      "created_at": "2026-11-22T07:47:50.941421+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0261-b0003-20",
+      "page_number": 261,
+      "block_id_hint": "p0261-b0003",
+      "anchor_text": "“And so this island Sielediba, placed in the midst of India, which produces the hyacinthus, receives goods from all markets and ships to all, being itself a ver",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Second paragraph of multi-page blockquote starting at p0260-b0006 mistakenly classified as body.",
+      "created_at": "2026-11-22T07:47:50.944479+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0262-b0002-21",
+      "page_number": 262,
+      "block_id_hint": "p0262-b0002",
+      "anchor_text": "have the money of both; you have the gold coin of the one king, and the drachma of the other, that is, the milliarense; compare the images of both, and you will",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Cross-page continuation of blockquote p0261-b0003 mistakenly classified as body.",
+      "created_at": "2026-11-22T07:47:50.947940+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0259-b0005-tok",
+      "page_number": 259,
+      "block_id_hint": "p0259-b0005",
+      "anchor_text": "61. Palæsimundu.—This is the modern Ceylon. According to Lassen (I, 201) this word is the Sanscrit Pālisġmanta, ‘‘abode of the law of piety;’’ that is, the Dhar",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Pālisġmanta -> Pālisīmanta).",
+      "created_at": "2026-11-22T07:50:19.503952+00:00",
+      "replacement_tagged_text": "61. <b>Palæsimundu.</b>—This is the modern Ceylon. According to Lassen (I, 201) this word is the Sanscrit <i>Pālisīmanta</i>, ‘‘abode of the law of piety;’’ that is, the <i>Dharma</i> of Gautama Buddha. The distinction is of interest; ‘‘by the ancients’’ it was called <i>Taprobanē</i>, which is the Sanscrit <i>Tāmraparnī</i>, the name given to it in the <i>Rāmāyana</i>. The knowledge concerning Ceylon which reached the west through Onesicritus, Eratosthenes and Strabo, was of the island before its conversion to Buddhism under the missionary zeal of Asoka. Our author speaks of it in the time of its greatest devotion to the new religion, which its neighbors the Dravidian kingdoms of Southern India never fully accepted."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0259-b0006-tok",
+      "page_number": 259,
+      "block_id_hint": "p0259-b0006",
+      "anchor_text": "According to McCrindle (Ancient India, 20, 160), the name Taprobanē, or Tāmraparnī, was given by Vijaya, who led the first Indian colony into the island, and ap",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Sġtā -> Sītā).",
+      "created_at": "2026-11-22T07:50:19.505788+00:00",
+      "replacement_tagged_text": "According to McCrindle (<i>Ancient India</i>, 20, 160), the name <i>Taprobanē</i>, or <i>Tāmraparnī</i>, was given by Vijaya, who led the first Indian colony into the island, and applied to the place where he first landed. The name means ‘‘copper-colored;’’ compare <i>Tāmra-lipti</i>, the sea-port town at the mouth of the Ganges. The Pāli form, <i>Tambapanni</i>, appears in the inscription of Asoka at Girnār. Another Brahmanical name, <i>Dvīpa Rāvana</i>, ‘‘island of Rāvana,’’ (the demon-king, kidnapper of Sītā in the <i>Rāmāyana</i>), is thought by some to be the origin of <i>Taprobanē</i>."
+    }
+  ]
+}

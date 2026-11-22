@@ -1,0 +1,35 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "poverty-and-un-british-rule",
+  "check_id": "audit-d49-shelf-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T08:22:21.552078+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 184,
+      "block_id": "p0184-b0013",
+      "token": "1,2",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 333,
+      "block_id": "p0333-b0010",
+      "token": "1,2",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 543,
+      "block_id": "p0543-b0009",
+      "token": "1,2,3,4",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "periplus-erythraean-sea",
+  "check_id": "audit-d49-shelf-v1",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T07:54:41.990059+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 162,
+      "block_id": "p0162-b0007",
+      "token": "Mahanadi, Mahānadī",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

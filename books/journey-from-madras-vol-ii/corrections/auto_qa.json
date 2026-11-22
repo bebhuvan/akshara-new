@@ -1,0 +1,190 @@
+{
+  "version": "correction-v2",
+  "book_id": "journey-from-madras-vol-ii",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0021-b0009-1",
+      "page_number": 21,
+      "block_id_hint": "p0021-b0009",
+      "anchor_text": "Warner sc.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Engraver credit 'Warner sc.' at bottom right of plate matches imprint blocks p0017-b0009 and p0019-b0009 on preceding plates.",
+      "created_at": "2026-11-22T10:12:26.029518+00:00",
+      "replacement_type": "imprint"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0140-b0004-2",
+      "page_number": 140,
+      "block_id_hint": "p0140-b0004",
+      "anchor_text": "5. Biriday. Pterocarpus.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered botanical list entry ('5. Biriday. Pterocarpus.') continuing the numbered tree list from p0139-b0010.",
+      "created_at": "2026-11-22T10:12:26.029742+00:00",
+      "replacement_type": "list_item"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0142-b0004-3",
+      "page_number": 142,
+      "block_id_hint": "p0142-b0004",
+      "anchor_text": "30. Budigayray. The fruit is said to poison fish.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered botanical list entry ('30. Budigayray.') in the Hejuru forest tree list.",
+      "created_at": "2026-11-22T10:12:26.030207+00:00",
+      "replacement_type": "list_item"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0142-b0014-4",
+      "page_number": 142,
+      "block_id_hint": "p0142-b0014",
+      "anchor_text": "40. Shilla. A large excellent timber-tree, of which I could get no specimen. It is quite different from the Shalay of Magadi.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered botanical list entry ('40. Shilla.') concluding the Hejuru forest tree list.",
+      "created_at": "2026-11-22T10:12:26.030625+00:00",
+      "replacement_type": "list_item"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0262-b0024-5",
+      "page_number": 262,
+      "block_id_hint": "p0262-b0024",
+      "anchor_text": "Wild Jack-tree, Artocarpus.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Indented tree-list item ('Wild Jack-tree, Artocarpus.') in the forest tree list introduced by p0262-b0005.",
+      "created_at": "2026-11-22T10:12:26.031362+00:00",
+      "replacement_type": "list_item"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0296-b0008-6",
+      "page_number": 296,
+      "block_id_hint": "p0296-b0008",
+      "anchor_text": "Warner sc.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Engraver signature '<i>Warner sc.</i>' at bottom-right of plate is an imprint, matching p0294-b0008, p0395-b0003, and p0399-b0011.",
+      "created_at": "2026-11-22T10:12:26.031709+00:00",
+      "replacement_type": "imprint"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0361-b0012-7",
+      "page_number": 361,
+      "block_id_hint": "p0361-b0012",
+      "anchor_text": "13. Wodagu. Bad timber.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered entry '13. <i>Wodagu</i>. Bad timber.' is part of the numbered list of forest trees spanning pages 361-363, matching list_item entries on p. 362.",
+      "created_at": "2026-11-22T10:12:26.031824+00:00",
+      "replacement_type": "list_item"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0361-b0004-8",
+      "page_number": 361,
+      "block_id_hint": "p0361-b0004",
+      "anchor_text": "5. Carungali, Mimosa Sundra Roxb: MSS. A small tree, producing black wood, that is used by the natives for making the large pestles with which they beat rice to",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered entry '5. <i>Carungali</i>...' is part of the numbered list of forest trees spanning pages 361-363.",
+      "created_at": "2026-11-22T10:12:26.032116+00:00",
+      "replacement_type": "list_item"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0363-b0004-9",
+      "page_number": 363,
+      "block_id_hint": "p0363-b0004",
+      "anchor_text": "30. Mava Linga, Crateva Tapia ? Useless.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered entry '30. <i>Mava Linga, Crateva Tapia ?</i> Useless.' is part of the numbered list of forest trees continuing from p. 362.",
+      "created_at": "2026-11-22T10:12:26.033000+00:00",
+      "replacement_type": "list_item"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-shelf-v1-p0363-b0013-10",
+      "page_number": 363,
+      "block_id_hint": "p0363-b0013",
+      "anchor_text": "39. Corunga Munji Maram, Rottleria tinctoria Roxb. The name signifies Monkey's-face-tree, or Mimusops; for these animals paint their faces red, by rubbing them ",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Numbered entry '39. <i>Corunga Munji Maram...</i>' is the final item of the numbered list of forest trees spanning pages 361-363.",
+      "created_at": "2026-11-22T10:12:26.033409+00:00",
+      "replacement_type": "list_item"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0393-b0003-tok",
+      "page_number": 393,
+      "block_id_hint": "p0393-b0003",
+      "anchor_text": "CHAPTER XI. Dec. 1—4.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T10:13:42.081584+00:00",
+      "replacement_tagged_text": "CHAPTER XI. Dec. 1—4."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0588-b0008-tok",
+      "page_number": 588,
+      "block_id_hint": "p0588-b0008",
+      "anchor_text": "From the extraordinary manner in which this circle is intersected by rivers, and the neglected state of the banks and water-courses, owing to the incessant wars",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_2_unclear).",
+      "created_at": "2026-11-22T10:13:42.086163+00:00",
+      "replacement_tagged_text": "From the extraordinary manner in which this circle is intersected by rivers, and the neglected state of the banks and water-courses, owing to the incessant wars and feuds, considerable tracts of rice-land have been inundated, and overgrown with mangroves, and other plants which thrive in salt water. The expense requisite to bring these lands to a productive state is more than the proprietors"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0156-b0015-strip",
+      "page_number": 156,
+      "block_id_hint": "p0156-b0015",
+      "anchor_text": "Deduct expenses | 1748 1/3",
+      "op": "set_cells",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B Law-D22 masked strip (C02: '1748 1/3' -> '1748⅓').",
+      "created_at": "2026-11-22T10:13:42.086982+00:00",
+      "replacement_cells": [
+        {
+          "text": "Deduct expenses",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1748⅓",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "autoqa-crop-d49-shelf-v1-p0428-b0006-strip",
+      "page_number": 428,
+      "block_id_hint": "p0428-b0006",
+      "anchor_text": "Deduct revenue | 13 | 13 1/3",
+      "op": "set_cells",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B Law-D22 masked strip (C03: '13 1/3' -> '13⅓').",
+      "created_at": "2026-11-22T10:13:42.086991+00:00",
+      "replacement_cells": [
+        {
+          "text": "Deduct revenue",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13⅓",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    }
+  ]
+}
