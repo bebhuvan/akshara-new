@@ -1,0 +1,143 @@
+{
+  "version": "correction-v2",
+  "book_id": "early-history-of-india-1924",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0244-b0004-1",
+      "page_number": 244,
+      "block_id_hint": "p0244-b0004",
+      "anchor_text": "c. 185 b.c. Usurpation of Pushyamitra.",
+      "op": "merge_with_next",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Merges split outer-margin shoulder note ('c. 185 B.C. Usurpation of Pushyamitra.' + 'Sunga.') into a single margin_note block.",
+      "created_at": "2026-11-22T06:03:21.786514+00:00"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0399-b0002-2",
+      "page_number": 399,
+      "block_id_hint": "p0399-b0002",
+      "anchor_text": "INDIA IN A.D. 640",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Map title label on full-page map plate ('INDIA IN A.D. 640') was misclassified as a section heading.",
+      "created_at": "2026-11-22T06:03:21.787148+00:00",
+      "replacement_type": "caption"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0399-b0003-3",
+      "page_number": 399,
+      "block_id_hint": "p0399-b0003",
+      "anchor_text": "EMPIRE OF HARSHA.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Map subtitle label on full-page map plate ('EMPIRE OF HARSHA.') was misclassified as a section heading.",
+      "created_at": "2026-11-22T06:03:21.787284+00:00",
+      "replacement_type": "caption"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0461-b0003-4",
+      "page_number": 461,
+      "block_id_hint": "p0461-b0003",
+      "anchor_text": "c. A. D. 730–40.",
+      "op": "merge_with_next",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Merges split outer-margin shoulder note ('c. A. D. 730–40.' + 'Rise of the ‘Pāla dynasty’.') into a single margin_note block.",
+      "created_at": "2026-11-22T06:03:21.787393+00:00"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0100-b0016-tbl",
+      "page_number": 100,
+      "block_id_hint": "p0100-b0016",
+      "anchor_text": "14 | Bhoja or Mihira, Gurjara-Pratihāra, king of Kanauj. | Boar incarnation of Vishṇu, and solar symbol. | Traces of Sassanian type. Legend, imperfect, Srīmad Ā",
+      "op": "set_cells",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B 450-DPI table_reconstruct aligned table cells.",
+      "created_at": "2026-11-22T06:07:56.865202+00:00",
+      "replacement_cells": [
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bhoja or Mihira, Gurjara-Pratihāra, king of Kanauj.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Boar incarnation of Vishṇu, and solar symbol.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Traces of Sassanian type. Legend, imperfect, <i>Srímad Ādi-varāha</i>, ‘the fortunate primaeval boar’, a title of both Vishṇu and the king.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "As <i>I. M. Catal.</i>, vol. i, Pl. xxv, 18.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0206-b0003-tok",
+      "page_number": 206,
+      "block_id_hint": "p0206-b0003",
+      "anchor_text": "empire comprised therefore, in modern terminology, Afghānistān south of the Hindū Kush, Balūchistān, Sind, the valley of Kashmġr, Nepāl, the lower Himalaya, and",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Kashmġr -> Kashmīr).",
+      "created_at": "2026-11-22T06:07:56.882514+00:00",
+      "replacement_tagged_text": "empire comprised therefore, in modern terminology, Afghānistān south of the Hindū Kush, Balūchistān, Sind, the valley of Kashmīr, Nepāl, the lower Himalaya, and the whole of India Proper, except the southern extremity."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0206-b0005-tok",
+      "page_number": 206,
+      "block_id_hint": "p0206-b0005",
+      "anchor_text": "The central regions seem to have been governed directly from Pātaliputra under the king's personal supervision. The outlying provinces were administered by vice",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Kashmġr -> Kashmīr).",
+      "created_at": "2026-11-22T06:07:56.884279+00:00",
+      "replacement_tagged_text": "The central regions seem to have been governed directly from Pātaliputra under the king's personal supervision. The outlying provinces were administered by viceroys, of whom, apparently, there were at least four. The ruler of the north-west was stationed at Taxila, and his jurisdiction may be assumed to have included the Panjāb, Sind, the countries beyond the Indus, and Kashmīr. The eastern territories, including the conquered kingdom of Kalinga, were governed by a viceroy stationed at Tosali, the exact position of which has not been ascertained. The western provinces of Mālwa, Gujarāt, and Kāthiāwār were under the government of a prince, whose head-quarters were at the ancient city of Ujjain; and the southern provinces, beyond the Narbadā, were ruled by the fourth viceroy.<sup>1</sup>"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0351-b0005-tok",
+      "page_number": 351,
+      "block_id_hint": "p0351-b0005",
+      "anchor_text": "The greatest military achievement of Chandra-gupta Vikramāditya was his advance to the Arabian Sea through Mālwā and Gujarāt, and his subjugation of the peninsu",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Őaka -> Śaka).",
+      "created_at": "2026-11-22T06:07:56.886691+00:00",
+      "replacement_tagged_text": "The greatest military achievement of Chandra-gupta Vikramāditya was his advance to the Arabian Sea through Mālwā and Gujarāt, and his subjugation of the peninsula of Surāshtra or Kāthiāwār, which had been ruled for centuries by the Śaka dynasty, of foreign origin, known to European scholars as the Western Satraps.<sup>2</sup> The campaigns which added those remote provinces to the empire must have occupied several years, and are known to have taken place between <sc>a. d.</sc> 388 and 401. The year 395 may be assumed as a mean date for the completion of the conquest, which involved the incorporation in the empire of the territory held by the Mālavas and other tribes, who had remained outside the limits of Samudragupta's dominion. The annexation of Surāshtra and Mālwā not only added to the empire provinces of exceptional wealth and fertility, but opened up to the paramount power free access to the ports of the western coast; and thus placed Chandra-gupta II in direct touch with the seaborne commerce with Europe"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0507-b0003-tok",
+      "page_number": 507,
+      "block_id_hint": "p0507-b0003",
+      "anchor_text": "which he called Damirikē, a good transliteration of Tamilakam, r and l being interchangeable, but unfortunately corrupted in the manuscripts into the unmeaning ",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Bhġls -> Bhīls, Mġnavar -> Mīnavar, Mġnas -> Mīnas).",
+      "created_at": "2026-11-22T06:07:56.888580+00:00",
+      "replacement_tagged_text": "which he called Damirikē, a good transliteration of Tamilakam, <i>r</i> and <i>l</i> being interchangeable, but unfortunately corrupted in the manuscripts into the unmeaning form Limyrikē, owing to the frequent confusion between Γ and Δ.<sup>1</sup> In his time one language only, the Tamil, was spoken over the whole area ; Malayālam, now the speech of Malabar, not having been developed as a separate tongue until some centuries later. The population comprised various elements, of which the Villavar, or bowmen (Bhīls), and Mīnavar, or fishermen (Mīnas), are supposed to have been the most ancient. The Tamils seem to be later immigrants."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0507-b0009-tok",
+      "page_number": 507,
+      "block_id_hint": "p0507-b0009",
+      "anchor_text": "2 See M. Srġnivāsa Aiyangar, Tamil Studies, Madras, Guardian Press, 1914, which professes to give ‘a complete bird's-eye view of Tamil culture and civilization’",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Srġnivāsa -> Srīnivāsa).",
+      "created_at": "2026-11-22T06:07:56.889382+00:00",
+      "replacement_tagged_text": "<sup>2</sup> See M. Srīnivāsa Aiyangar, <i>Tamil Studies</i>, Madras, Guardian Press, 1914, which professes to give ‘a complete bird's-eye view of Tamil culture and civilization’."
+    }
+  ]
+}

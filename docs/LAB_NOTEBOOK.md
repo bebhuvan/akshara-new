@@ -8,6 +8,15 @@
 
 ---
 
+## 2026-11-22 — Post-Assembly Multimodal Self-Audit & 3-Book Canary (`D49`, `$1.90` batch)
+- **Question**: Can Pass A (`BookAST` skeleton audit) + Pass B (450-DPI scan-crop adjudication) + Gate 3 (`ddmin` transactional compile/RelaxNG/EPUBCheck) resolve post-assembly hotspots safely without diplomatic drift or regressions?
+- **Setup**: Implemented `akshara audit-book` ([`post_assembly_audit.py`](../src/akshara/extraction/post_assembly_audit.py), `840` LOC; `files_over_budget_count = 8`) with `gemini/gemini-4-neon` `--batch` (`thinking_level="low"`), 4-layer lock precedence, Hard Gates 1 & 2, and `7` offline `MockProvider` tests.
+- **Quantitative Result (`$1.8996` batch across `d49-canary-v1`)**:
+  - `vol-01-descriptive` (`$0.7027`): rubric `73.0 -> 80.0`, open hotspots `20 -> 7`, `13` kept (`2` Pass A, `11` Pass B: 2 collapsed tables + 9 `ī` mojibake fixes `Nīlgiris`/`Kashmīr`/`Bhīls`/etc.).
+  - `early-history-of-india-1924` (`$0.5704`): rubric `78.8 -> 86.3`, open hotspots `14 -> 8`, `10` kept (`4` Pass A merges/captions, `6` Pass B: `p0100` table `1->0`, `Őaka -> Śaka`, `Kashmīr`, `Srīnivāsa`).
+  - `vol-03-economic` (`$0.6265`): rubric `84.0 -> 84.0`, open hotspots `13 -> 9`, `24` Pass A fixes, `1` `printed_as_read` check (`p0059-b0013`), `0` dropped across all 3 books.
+- **Visual Audit & Next**: 100% crop inspection caught & fixed consecutive `table_caption` overwrites (`TABLE I`..`XIII` kept in `BookAST`), Clarendon `·` decimal preservation (`27·64`..`51·59`), and `RECITATION` replay caching (`$0.00` replay verified). Remaining `35` `community` books estimate `~$16.45` `--batch` (`41` Pass A chunks, `559` Pass B crops); pausing at Phase 2 gate before `--all-community`.
+
 ## 2026-11-22 — Output-First 51-Book Corpus Audit & Re-Audit Remediation (`D47` + `D48`, `$0.00` spend)
 - **Question**: Can deterministic, zero-hack Zone A compiler/validator upgrades eliminate cross-format assembly defects and post-`D47` edge-case regressions across all `51` compiled editions (`17,724` extracted pages, `177,672` blocks) at `$0.00` API spend?
 - **Setup**: Full scan-vs-output audit + adversarial re-audit across Web, Hugo, EPUB 3, TEI P5 XML, Print PDF, Markdown, CSVs, and `ir/blocks.json`, followed by offline 51-book recompile (`0` provider imports, `0` book-specific literals, `files_over_budget_count = 8`).

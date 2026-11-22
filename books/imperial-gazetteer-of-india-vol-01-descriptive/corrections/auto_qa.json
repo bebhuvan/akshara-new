@@ -1,0 +1,488 @@
+{
+  "version": "correction-v2",
+  "book_id": "imperial-gazetteer-of-india-vol-01-descriptive",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0418-b0003-22",
+      "page_number": 418,
+      "block_id_hint": "p0418-b0003",
+      "anchor_text": "verb. In all other cases the distinction of gender is marked by separate words signifying \"male\" and \"female.\" Dravidian nouns are inflected, not by means of ca",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Direct continuation of the blockquote p0417-b0026 across the page break (begins mid-sentence with 'verb.' and closes the quotation with \"'\").",
+      "created_at": "2026-11-22T06:43:06.104826+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0528-b0003-28",
+      "page_number": 528,
+      "block_id_hint": "p0528-b0003",
+      "anchor_text": "TABLE III. POPULATION DISTRIBUTED BY PROVINCES AND STATES",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Table title 'TABLE III. POPULATION DISTRIBUTED BY PROVINCES AND STATES' should be typed as table_caption for consistency with the other census tables in Chapter IX.",
+      "created_at": "2026-11-22T06:43:06.106021+00:00",
+      "replacement_type": "table_caption"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0183-b0006-tblsplit",
+      "page_number": 183,
+      "block_id_hint": "p0183-b0006",
+      "anchor_text": "Gujarāt . . . . . | 161 | 27·64\nNorth-western Dry Area . | 150 | 10·24\nBaluchistān . . . . | 133 | 8·66\nIndo-Gangetic Plain, West | 100 | 30·89\nDeccan . . . . |",
+      "op": "split_block",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B 450-DPI table_reconstruct split collapsed rows.",
+      "created_at": "2026-11-22T06:43:49.277226+00:00",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Gujarāt",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "161",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "27·64",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "North-western Dry Area",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "150",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10·24",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Baluchistān",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "133",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "8·66",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Indo-Gangetic Plain, West",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "100",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "30·89",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Deccan",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "93",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "29·68",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "East Coast, south",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "90",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "51·59",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0183-b0009-tblsplit",
+      "page_number": 183,
+      "block_id_hint": "p0183-b0009",
+      "anchor_text": "Sind and Cutch . . . | ± 37\nUnited Provinces . . . | ± 23\nKhāndesh and Berār . . | ± 20\nBihār . . . . . | ± 18\nHyderābād . . . . | ± 17\nCentral India . . . | ± ",
+      "op": "split_block",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B 450-DPI table_reconstruct split collapsed rows.",
+      "created_at": "2026-11-22T06:43:49.279663+00:00",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Sind and Cutch",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 37",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "United Provinces",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 23",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Khāndesh and Berār",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 20",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bihār",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 18",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Hyderābād",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 17",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Central India",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 15",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Gujarāt",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 15",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "North Deccan",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 15",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Mysore",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 15",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Carnatic",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 13",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Rājputāna",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 13",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Punjab",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Orissa and Northern Circārs",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "± 12",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0042-b0004-tok",
+      "page_number": 42,
+      "block_id_hint": "p0042-b0004",
+      "anchor_text": "once have found its way to the Indian Ocean across the continent, through what is known as the Pālghāt Gap to the south of the Nġlgiris. The inference drawn by ",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Nġlgiris -> Nīlgiris).",
+      "created_at": "2026-11-22T06:43:49.296996+00:00",
+      "replacement_tagged_text": "once have found its way to the Indian Ocean across the continent, through what is known as the Pālghāt Gap to the south of the Nīlgiris. The inference drawn by geologists from the general distribution of the hydrographical features of India seems to be that the continent, as we now know it, is but the eastern half of a far wider land area, of which the main water-parting was nearly, if not absolutely, coincident with that of the Western Ghāts; and that the rivers flowing westward therefrom have disappeared with the land which they intersected."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0053-b0004-tok",
+      "page_number": 53,
+      "block_id_hint": "p0053-b0004",
+      "anchor_text": "be even yet only partially explored. To the west of this part of its course lies the Gilgit extension of Kashmħr territory, and the passes therefrom to the Pāmi",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Kashmħr -> Kashmīr).",
+      "created_at": "2026-11-22T06:43:49.298924+00:00",
+      "replacement_tagged_text": "be even yet only partially explored. To the west of this part of its course lies the Gilgit extension of Kashmīr territory, and the passes therefrom to the Pāmirs and to Chitrāl. Farther south are the upper valleys of Buner, Swāt, Bājaur, and all the wild borderland of hills which lies north of Peshāwar and east of Kāfiristān. No part of the Himālayas lies beyond the Indus, either west or north. To the west we are immediately confronted with the long offshoots of the Hindu Kush. To the north we meet another system, the Muztāgh and its Karakoram extension. The great bend of the Indus encloses the Himālayas on the north-west, as the bend of the Brahmaputra enfolds them on the south-east; the two rivers starting from nearly the same central point, and forming deep troughs at the back of the Himālayan system during their earlier and glacier-fed stages of existence. They may be considered as the natural drains of a gigantic ice-bound wall, pouring their glacial floods in opposite directions to either side of India. Their deeply eroded valleys are, however, but scratches on the vast surface of the elevated region of which the Himālayas with their multiplied bands of ridge and range form the abutment. The Himālayas are the wrinkled and corrugated southern edge of the great Tibetan plateau, corresponding in many of their most important geographical features with the Kuen-lun abutment on its northern edge, and not separated from the plateau by the accident of the Indus and Brahmaputra drains."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0053-b0006-tok",
+      "page_number": 53,
+      "block_id_hint": "p0053-b0006",
+      "anchor_text": "The Vale of Kashmħr.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Kashmħr -> Kashmīr).",
+      "created_at": "2026-11-22T06:43:49.299026+00:00",
+      "replacement_tagged_text": "The Vale of Kashmīr."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0053-b0007-tok",
+      "page_number": 53,
+      "block_id_hint": "p0053-b0007",
+      "anchor_text": "The Kashmħr of the British holiday-maker is, however, not the Kashmħr of the Indus basin, but of the basin of the",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Kashmħr -> Kashmīr).",
+      "created_at": "2026-11-22T06:43:49.299234+00:00",
+      "replacement_tagged_text": "The Kashmīr of the British holiday-maker is, however, not the Kashmīr of the Indus basin, but of the basin of the"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0273-b0004-tok",
+      "page_number": 273,
+      "block_id_hint": "p0273-b0004",
+      "anchor_text": "antelopes are found elsewhere in the Indo-Malay region. These three Indian antelopes are the Nīlgai (Boselaphus tragocamelus), the Four-horned Antelope (Tetrace",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Nġlgai -> Nīlgai, Pishġn -> Pishīn, Hindġ -> Hindī).",
+      "created_at": "2026-11-22T06:43:49.305305+00:00",
+      "replacement_tagged_text": "antelopes are found elsewhere in the Indo-Malay region. These three Indian antelopes are the Nīlgai (<i>Boselaphus tragocamelus</i>), the Four-horned Antelope (<i>Tetracerus quadricornis</i>), and the Indian Antelope or ‘black buck’ (<i>Antelope cervicapra</i>). All these inhabit a large part of India, and the Hindus themselves sometimes define their country (Hindustān) as corresponding with the range of the Indian antelope. This antelope is found in suitable localities, chiefly open plains with grass of moderate height, from the Indus to Assam, and from the base of the Himālayas to the neighbourhood of Trichinopoly. Formerly it was far more abundant, and in the first half of the nineteenth century it was seen occasionally in vast herds 8,000 to 10,000 in number; but its numbers have been greatly reduced since rifles have become common. The Nīlgai is an inhabitant of open forest more often than of grassy plains, though in places it haunts cultivated tracts, and when numerous it is met with in herds; while the Four-horned Antelope is chiefly found in hilly countries covered with brushwood or forest, and is usually solitary or in pairs. A variety with only two horns, the anterior pair not being developed, is said to be common locally in the Madras Presidency, and certainly adult two-horned individuals are occasionally found, but all young males possess only the posterior pair. In the Nīlgai, Four-horned, and Indian Antelopes the females are hornless. The Tibetan Antelope (<i>Pantholops hodgsoni</i>), with fine sub-lyrate horns, is found only on the higher Tibetan plateaus, and is said never to descend much below about 15,000 feet. It occurs in the higher portions of Ladākh. Three true gazelles are met with within Indian limits, but two of these only just come within the boundary. These are the Tibetan Gazelle (<i>Gazella picticaudata</i>), peculiar to the Tibetan plateau; and the Persian Gazelle (<i>G. subgutturosa</i>), which has a wide range in Persia and Turkistān, but is known within Indian limits only about Pishīn, north of Quetta. It probably inhabits the higher parts of Baluchistān. Both these species, like <i>Pantholops</i> and <i>Antelope</i>, have hornless females, but in the Indian Gazelle (<i>G. bennetti</i>) the females have small horns. The Indian Gazelle is found in North-western, Western, and Central India, as far east as Palāmau and as far south as western Mysore. It usually occurs singly or in small parties, and is called <i>chinkāra</i> in Hindī, while the antelope is <i>hiran</i>, a name often applied loosely, like the English ‘deer,’ to various ruminants."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0334-b0003-tok",
+      "page_number": 334,
+      "block_id_hint": "p0334-b0003",
+      "anchor_text": "invaded the pleasant places of the hills, and conquered for themselves the little kingdoms which once extended from the Kashmġr valley to the eastern border of ",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Kashmġr -> Kashmīr).",
+      "created_at": "2026-11-22T06:43:49.306388+00:00",
+      "replacement_tagged_text": "invaded the pleasant places of the hills, and conquered for themselves the little kingdoms which once extended from the Kashmīr valley to the eastern border of Nepāl. The hill Rājputs of Kāngra and the Khas of Nepāl form the living records of these forgotten enterprises. Farther east the conditions were reversed. Neither Bengalis nor Assamese have any stomach for fighting; they submitted tamely to the periodical raids of the hill people; and the only check upon the incursions of the latter was their inability to stand the heat of the plains. They occupied, however, the whole of the lower ranges, and held the Duārs, or gates, of Bhutān until dispossessed by us. Thus, in the Eastern Himālayas none of the plains people made good a footing within the hills, which remain to this day in the exclusive possession of races of the Mongoloid type."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0376-b0007-tok",
+      "page_number": 376,
+      "block_id_hint": "p0376-b0007",
+      "anchor_text": "The classification, it will be observed, is based solely upon occupation, and it expresses Mr. Nesfield’s conviction that ‘function, and function only, as I thi",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Dhġmars -> Dhīmars, Ahġrs -> Ahīrs).",
+      "created_at": "2026-11-22T06:43:49.308243+00:00",
+      "replacement_tagged_text": "The classification, it will be observed, is based solely upon occupation, and it expresses Mr. Nesfield’s conviction that ‘function, and function only, as I think, was the foundation upon which the whole caste system of India was built up.’ The order of the groups is determined by the principle that ‘each caste or group of castes represents one or other of those progressive stages of culture which have marked the industrial development of mankind, not only in India, but in every other country in the world wherein some advance has been made from primeval savagery to the arts and industries of civilized life. The rank of any caste as high or low depends upon whether the industry represented by the caste belongs to an advanced or backward stage of culture; and thus the natural history of human industries affords the chief clue to the gradations as well as to the formation of Indian castes.’ At the bottom of the scale are the more or less primitive tribes— Thārus, Kanjars, Doms, and Nats—‘the last remains and sole surviving representatives of the aboriginal Indian savage, who was once the only inhabitant of the Indian continent, and from whose stock the entire caste system, from the sweeper to the priest, was fashioned by the slow growth of centuries.’ Then come the hunting Baheliyas, the Mallāhs and Dhīmars (boatmen and fishermen), the pastoral Ahīrs and Gadariās, and the great mass of agriculturists, while above these he finds in the"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0505-b0004-tok",
+      "page_number": 505,
+      "block_id_hint": "p0505-b0004",
+      "anchor_text": "Central India, where the decrease represented about one-sixth of the former population. Hyderābād was less seriously afflicted, and the falling off there was on",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Kashmħr -> Kashmīr).",
+      "created_at": "2026-11-22T06:43:49.308937+00:00",
+      "replacement_tagged_text": "Central India, where the decrease represented about one-sixth of the former population. Hyderābād was less seriously afflicted, and the falling off there was only 3·4 per cent. Mysore, which enjoyed a practical immunity from famine, and benefited by the rapid development of the Kolār gold-fields and the consequent general expansion of trade and industrial activity, has added 12 per cent. to its population. Kashmīr, which shows an increase of 14·2 per cent., also lay for the most part outside the famine zone, and its inhabitants have profited by settlement operations and the concomitant improvements in the general administration."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-canary-v1-p0520-b0004-tok",
+      "page_number": 520,
+      "block_id_hint": "p0520-b0004",
+      "anchor_text": "Animists, Muhammadans, and Buddhists usually keep their girls single till several years after puberty, but in Baroda and Central India infant marriage appears t",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Bhġls -> Bhīls).",
+      "created_at": "2026-11-22T06:43:49.309268+00:00",
+      "replacement_tagged_text": "Animists, Muhammadans, and Buddhists usually keep their girls single till several years after puberty, but in Baroda and Central India infant marriage appears to be in vogue among the Bhīls and cognate Animistic tribes."
+    }
+  ]
+}

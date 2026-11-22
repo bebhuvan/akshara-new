@@ -883,7 +883,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "cc8c573b0460fcabcc45ecead60d7a161e31a12d9d640ed94f744c287a0cd8bb",
-      "page_text_sha256": "c9013a42756ccff2a41135bf841f2bd217dbeb27f186769cb9d3db19c530bbb5",
+      "page_text_sha256": "05534203b1dc69098d7e99b4a008fd185cea04c3a5178e093c554695ba83e6f1",
       "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
       "verified_at": "2026-11-15T02:03:25.306877+00:00",
       "evidence": {
@@ -1570,7 +1570,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "ca94e38ab47f5027fafcc284ea209309b8fb01a4bf595fff673fcc126ca68990",
-      "page_text_sha256": "8f9fab89e5e5a33b49bdaace72bc3d1d51b43b8991fdec1b7f40d215ac0aa161",
+      "page_text_sha256": "73dd6c99847363240476cf805f4058ac211fb6b42e06cefaca826ccf00353cf4",
       "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
       "verified_at": "2026-11-15T02:03:25.306877+00:00",
       "evidence": {
@@ -3091,7 +3091,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "42c0d3141ea513856698b29ed351a1e4809bc48a712b24e1199db91c5cba9134",
-      "page_text_sha256": "379fc76ee546cf3168a39a9bad7c1a66d99595aedbd3e48b0dbce7602c80d7ec",
+      "page_text_sha256": "f1ce45c743ab024f9ed385bf686af79287e9d30a657fa7f2205cabe4c5d028a3",
       "reviewer": "scan-check:fidelity-lead (Claude, AI)",
       "verified_at": "2026-11-15T12:00:00+00:00",
       "evidence": {

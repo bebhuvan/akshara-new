@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "imperial-gazetteer-of-india-vol-03-economic",
+  "check_id": "audit-d49-canary-v1",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T06:48:09.088683+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 59,
+      "block_id": "p0059-b0013",
+      "token": "Total",
+      "verdict": "printed_as_read",
+      "note": "450-DPI Law-D22 masked column strip(s) and isolated Total crop independently confirmed original print.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

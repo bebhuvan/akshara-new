@@ -1,0 +1,273 @@
+{
+  "version": "correction-v2",
+  "book_id": "imperial-gazetteer-of-india-vol-03-economic",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0017-b0003-1",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0003",
+      "anchor_text": "page",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.026675+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0018-b0003-2",
+      "page_number": 18,
+      "block_id_hint": "p0018-b0003",
+      "anchor_text": "Page",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'Page' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.027015+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0019-b0003-3",
+      "page_number": 19,
+      "block_id_hint": "p0019-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.027255+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0020-b0003-4",
+      "page_number": 20,
+      "block_id_hint": "p0020-b0003",
+      "anchor_text": "page",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'page' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.027483+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0021-b0003-5",
+      "page_number": 21,
+      "block_id_hint": "p0021-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a table_caption; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.027747+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0022-b0003-6",
+      "page_number": 22,
+      "block_id_hint": "p0022-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.027984+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0023-b0003-7",
+      "page_number": 23,
+      "block_id_hint": "p0023-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.028260+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0024-b0003-8",
+      "page_number": 24,
+      "block_id_hint": "p0024-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.028496+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0025-b0003-9",
+      "page_number": 25,
+      "block_id_hint": "p0025-b0003",
+      "anchor_text": "page",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'page' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.028743+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0027-b0003-10",
+      "page_number": 27,
+      "block_id_hint": "p0027-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.028956+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0028-b0003-11",
+      "page_number": 28,
+      "block_id_hint": "p0028-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.029216+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0031-b0003-12",
+      "page_number": 31,
+      "block_id_hint": "p0031-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.029459+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0032-b0003-13",
+      "page_number": 32,
+      "block_id_hint": "p0032-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.029716+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0033-b0003-14",
+      "page_number": 33,
+      "block_id_hint": "p0033-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.030087+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0034-b0003-15",
+      "page_number": 34,
+      "block_id_hint": "p0034-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.030379+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0035-b0003-16",
+      "page_number": 35,
+      "block_id_hint": "p0035-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.030630+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0037-b0003-17",
+      "page_number": 37,
+      "block_id_hint": "p0037-b0003",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.030960+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0039-b0003-18",
+      "page_number": 39,
+      "block_id_hint": "p0039-b0003",
+      "anchor_text": "page",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'page' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.031537+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0040-b0006-19",
+      "page_number": 40,
+      "block_id_hint": "p0040-b0006",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.031839+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0041-b0004-20",
+      "page_number": 41,
+      "block_id_hint": "p0041-b0004",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.032060+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0042-b0004-21",
+      "page_number": 42,
+      "block_id_hint": "p0042-b0004",
+      "anchor_text": "PAGE",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column label 'PAGE' is misclassified as a heading; reclassify as toc_entry.",
+      "created_at": "2026-11-22T06:46:29.032300+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0291-b0004-27",
+      "page_number": 291,
+      "block_id_hint": "p0291-b0004",
+      "anchor_text": "livelihood to two in five. In Delhi, Ahmadābād, and Amritsar more than half the inhabitants are thus engaged; the proportion is above the general average in Bom",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Direct mid-sentence continuation of blockquote p0290-b0009 ('in cities afford a' -> 'livelihood to two in five.'); reclassify as blockquote.",
+      "created_at": "2026-11-22T06:46:29.032598+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0555-b0003-28",
+      "page_number": 555,
+      "block_id_hint": "p0555-b0003",
+      "anchor_text": "food, 155–160; saltpetre, its export, 155; potash salts, gypsum, alum, 156; sulphur, sulphates of iron and copper, 157; borax, no longer exported but imported, ",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Continuation of the 'Mines and Minerals' index entry from page 554 (p0554-b0024), mistakenly classified as body.",
+      "created_at": "2026-11-22T06:46:29.033273+00:00",
+      "replacement_type": "index_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-canary-v1-p0555-b0032-29",
+      "page_number": 555,
+      "block_id_hint": "p0555-b0032",
+      "anchor_text": "Posts and Telegraphs, ch. viii, pp. 418– 446. I. Post office, 418–436; public",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Index entry for 'Posts and Telegraphs' (continued on page 556 as p0556-b0003), mistakenly classified as body.",
+      "created_at": "2026-11-22T06:46:29.034026+00:00",
+      "replacement_type": "index_entry"
+    }
+  ]
+}
