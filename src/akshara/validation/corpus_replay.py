@@ -23,6 +23,7 @@ from akshara.validation.compiled_edition import (
     _MD_LAZY_MARGIN_BLOCKQUOTE_RE,
     count_ast_leaked_entities_and_pseudo_tags,
     count_ast_section_note_callouts,
+    count_ast_thead_rowspan_overflows,
 )
 
 _ADJ_STYLE_TAG_RE = re.compile(r"</(i|b|sc)>\s*<\1>")
@@ -59,6 +60,7 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "web_leaf_labeled_as_folio_kickers",
     "tidy_unparsed_raised_decimals",
     "swallowed_table_subheaders",
+    "ast_thead_rowspan_overflows",
     "false_locus_margin_notes",
     "hardcoded_book_id_count",
     "zone_a_provider_import_count",
@@ -194,6 +196,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "web_leaf_labeled_as_folio_kickers": 0,
         "tidy_unparsed_raised_decimals": 0,
         "swallowed_table_subheaders": 0,
+        "ast_thead_rowspan_overflows": 0,
         "false_locus_margin_notes": 0,
     }
     if not repo.books_dir.is_dir():
@@ -212,6 +215,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         counts["compiled_books"] += 1
         ast_doc = json.loads(ast_path.read_text(encoding="utf-8"))
         counts["ast_leaked_html_entities_or_pseudo_tags"] += count_ast_leaked_entities_and_pseudo_tags(ast_doc)
+        counts["ast_thead_rowspan_overflows"] += count_ast_thead_rowspan_overflows(ast_doc)
 
         if cfg.active_run_id:
             ir_path = repo.run_dir(cfg.book_id, cfg.active_run_id, kind="canonical") / "ir" / "blocks.json"

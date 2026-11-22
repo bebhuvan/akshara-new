@@ -400,6 +400,11 @@ def _build_section_xhtml(
             )
             parts.append(f'<figure id="{html.escape(node["figure_id"])}">{img_el}{cap_el}</figure>')
         elif k == "table":
+            for m in node.get("margin_notes") or []:
+                m_cls = "margin-note margin-locus" if m.get("role") == "locus" else "margin-note"
+                parts.append(
+                    f'<aside class="{m_cls}"><p>{_resolve_epub_notes(m["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</p></aside>'
+                )
             parts.append(_build_xhtml_table(node, sec_pages, seen_pages, emitted_ref_ids))
         n_idx += 1
 

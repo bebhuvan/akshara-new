@@ -631,6 +631,33 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Verified on scan p. 368: Tai Le U+1955 slip in 'Ajantā' (printed without underdot on t).",
       "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "d48-p0473-b0004-yuechi-scan",
+      "page_number": 473,
+      "block_id_hint": "p0473-b0004",
+      "anchor_text": "The Sakas and Y0e-chi.",
+      "op": "set_text",
+      "replacement_tagged_text": "The Sakas and Yüe-chi.",
+      "note": "300-DPI scan verification of leaf 473 (folio 429) margin note confirms 'The Sakas and Yüe-chi.'"
+    },
+    {
+      "correction_id": "d48-p0473-b0005-yuechi-scan",
+      "page_number": 473,
+      "block_id_hint": "p0473-b0005",
+      "anchor_text": "Y0e-chi or Kushāns",
+      "op": "set_text",
+      "replacement_tagged_text": "The earliest foreign immigration within the limits of the historical period which can be verified is that of the Sakas in the second century <sc>b. c.</sc> (<i>ante</i>, pp. 240, 265); and the next is that of the Yüe-chi or Kushāns in the first century after Christ (<i>ante</i>, p. 267). Probably none of the existing Rājpšt clans can carry back their genuine pedigrees nearly so far. I have no doubt that the ruling families of both the Sakas and the Kushāns when they became Hinduized were admitted to rank as Kshatriyas in the Hindu caste system, but the fact can be inferred only from the analogy of what is ascertained to have happened in later ages—it cannot be proved.",
+      "note": "300-DPI scan verification of leaf 473 (folio 429) confirms 'Yüe-chi or Kushāns'."
+    },
+    {
+      "correction_id": "d48-p0473-b0007-yuechi-huna-scan",
+      "page_number": 473,
+      "block_id_hint": "p0473-b0007",
+      "anchor_text": "Sakas and Y0e-chi respectively",
+      "op": "set_text",
+      "replacement_tagged_text": "The third recorded great irruption of foreign barbarians occurred during the fifth century and the early part of the sixth. There are indications that the immigration from Central Asia had continued during the third century (<i>ante</i>, p. 289), but, if it did, no distinct record of the event has been preserved, and, so far as positive knowledge goes, only three certain irruptions of foreigners on a large scale through the northern and north-western passes can be proved to have taken place within the historical period anterior to the Muhammadan invasions of the tenth and eleventh centuries. The first and second, as above observed, were those of the Sakas and Yüe-chi respectively, and the third was that of the Hūnas, or White Huns. These names, Saka, Yüe-chi, and Hūna, merely indicate the predominant elements in the invading swarms, which included many various races. The tradition of descent from the first and second swarms has been lost for ages. The Turkī Shāhiya kings of Kabul, who were displaced by the Hindu Shāhiyas in the ninth century, boasted their descent from the great Kushān king, Kanishka, but I do not know of any later claim on the part of an Indian ruling family to relationship with the Yüe-chi.",
+      "note": "300-DPI scan verification of leaf 473 (folio 429) confirms 'Yüe-chi' (x3) and 'Hūna'."
     }
   ]
 }

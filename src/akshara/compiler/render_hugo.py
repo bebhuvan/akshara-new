@@ -35,6 +35,15 @@ _INDEX_LEADING_LOCATOR_RE = re.compile(
 _INDEX_ABBREV_DOT_END_RE = re.compile(
     r"\b(?:n|no|nos|pp?|vol|vols|ff|seq|cf|q\.v|etc|ib|ibid|id|op|cit)\.$", re.IGNORECASE
 )
+_INDEX_ERA_BEFORE_RE = re.compile(
+    r"\b(?:b\.\s*c\.?|a\.\s*d\.?|a\.\s*h\.?|b\.c\.?|a\.d\.?|a\.h\.?|samvat|śaka|saka)\s*(?:[–—-]\s*\d{1,4}\s*)?$",
+    re.IGNORECASE,
+)
+_INDEX_ERA_AFTER_RE = re.compile(
+    r"^\s*(?:[–—-]\s*\d{1,4}\s*)?(?:b\.\s*c\.?|a\.\s*d\.?|a\.\s*h\.?|b\.c\.?|a\.d\.?|a\.h\.?)(?!\w)",
+    re.IGNORECASE,
+)
+_STRIP_HTML_TAGS_RE = re.compile(r"<[^>]+>")
 _HONORIFIC_RE = re.compile(r"^(?:sir|dr\.?|prof\.?|rev\.?)\s+", re.IGNORECASE)
 
 
@@ -281,15 +290,22 @@ def linkify_index_folios_html(
         r"|<[^>]+>)",
         rendered_html,
     )
+    plain_parts = [(_STRIP_HTML_TAGS_RE.sub("", p) if i % 2 == 1 else p) for i, p in enumerate(parts)]
     out: list[str] = []
     for idx, seg in enumerate(parts):
         if idx % 2 == 1 or not seg:
             out.append(seg)
             continue
+        prefix_plain = "".join(plain_parts[:idx])
+        suffix_plain = "".join(plain_parts[idx + 1 :])
 
-        def _repl_tok(tok: str) -> str:
+        def _repl_tok(tok: str, start: int, end: int) -> str:
             hit = folio_targets.get(tok) or folio_targets.get(tok.lower())
             if not hit:
+                return tok
+            if _INDEX_ERA_BEFORE_RE.search(prefix_plain + seg[:start]) or _INDEX_ERA_AFTER_RE.search(
+                seg[end:] + suffix_plain
+            ):
                 return tok
             t_slug, t_pnum = hit
             return (
@@ -300,12 +316,21 @@ def linkify_index_folios_html(
         can_lead = (idx == 0 and allow_leading_locator) or (
             idx >= 2 and ("folio-turn" in prev_tag or "folio-trigger" in prev_tag)
         )
-        cur_seg = (
-            _INDEX_LEADING_LOCATOR_RE.sub(lambda m: f"{m.group(1)}{_repl_tok(m.group(2))}", seg, count=1)
-            if can_lead
-            else seg
+        lead_done = 0
+        if can_lead:
+            m_lead = _INDEX_LEADING_LOCATOR_RE.match(seg)
+            if m_lead:
+                lead_done = m_lead.end(2)
+                lead_out = f"{m_lead.group(1)}{_repl_tok(m_lead.group(2), m_lead.start(2), m_lead.end(2))}"
+            else:
+                lead_out = ""
+        else:
+            lead_out = ""
+        tail_seg = seg[lead_done:]
+        tail_out = _INDEX_LOCATOR_NUM_RE.sub(
+            lambda m: _repl_tok(m.group(1), lead_done + m.start(1), lead_done + m.end(1)), tail_seg
         )
-        out.append(_INDEX_LOCATOR_NUM_RE.sub(lambda m: _repl_tok(m.group(1)), cur_seg))
+        out.append(lead_out + tail_out)
     return "".join(out)
 
 
@@ -330,21 +355,14 @@ def _linkify_index_folios_html(
 def _format_section_badge(sec: dict[str, Any], idx: int) -> str:
     kind = str(sec.get("kind") or "chapter").lower()
     title = str(sec.get("title") or "").strip()
-    if kind == "frontmatter":
-        return "FRONTMATTER"
-    if kind == "preface":
-        return "PREFACE"
-    if kind == "contents":
-        return "CONTENTS"
-    if kind == "index":
-        return "INDEX"
+    fixed = {"frontmatter": "FRONTMATTER", "preface": "PREFACE", "contents": "CONTENTS", "index": "INDEX"}
+    if kind in fixed:
+        return fixed[kind]
     if kind == "appendix":
         m = re.search(r"appendix\s+([ivx0-9a-z]+)", title, re.I)
         return f"APP. {m.group(1).upper()}" if m else "APPENDIX"
     m = re.search(r"(?:chapter|chap\.?)\s+([ivxlcdm0-9]+)", title, re.I)
-    if m:
-        return m.group(1).upper()
-    return f"{idx + 1:02d}"
+    return m.group(1).upper() if m else f"{idx + 1:02d}"
 
 
 def _build_book_description(ast_doc: dict[str, Any]) -> str:
@@ -353,8 +371,7 @@ def _build_book_description(ast_doc: dict[str, Any]) -> str:
     authors = ", ".join(meta.get("authors") or ["Public Domain"])
     yr = meta.get("publication_year") or ""
     imprint = str(meta.get("imprint") or "").strip()
-    tax = meta.get("taxonomy") or {}
-    arch = tax.get("archival_tags") or {}
+    arch = (meta.get("taxonomy") or {}).get("archival_tags") or {}
     period = str(arch.get("period_covered") or meta.get("period_covered") or "").strip()
     regions = ", ".join(str(r) for r in (arch.get("regions") or meta.get("regions") or []) if r)
     subjects = ", ".join(
@@ -363,13 +380,15 @@ def _build_book_description(ast_doc: dict[str, Any]) -> str:
     parts = (
         [sub.rstrip(".") + "."] if sub else [f"A primary historical edition by {authors} ({yr or 'Public Domain'})."]
     )
-    details = []
-    if period:
-        details.append(f"spanning {period}")
-    if regions:
-        details.append(f"covering {regions}")
-    if subjects:
-        details.append(f"focusing on {subjects.lower()}")
+    details = [
+        d
+        for d in (
+            f"spanning {period}" if period else "",
+            f"covering {regions}" if regions else "",
+            f"focusing on {subjects.lower()}" if subjects else "",
+        )
+        if d
+    ]
     if details:
         parts.append("Archival scope: " + "; ".join(details) + ".")
     if imprint:
@@ -818,22 +837,21 @@ def render_hugo_edition(
     ed_note_clean = scrub_local_paths(editorial_note_md) if editorial_note_md else ""
     rubric_score = round(float((rubric_report or {}).get("total_score") or 0.0), 1)
 
-    pillars = []
-    for p_key, p_label in (
-        ("structural_completeness", "Structural Completeness"),
-        ("apparatus_fidelity", "Apparatus & Footnotes"),
-        ("tabular_accuracy", "Tabular & Numeric Accuracy"),
-        ("orthographic_fidelity", "Orthography & Diacritics"),
-    ):
-        p_obj = ((rubric_report or {}).get("pillars") or {}).get(p_key) or {}
-        pillars.append(
-            {
-                "name": p_label,
-                "score": float(p_obj.get("score") or 0.0),
-                "max": float(p_obj.get("max") or 25.0),
-                "notes": "; ".join(p_obj.get("deductions") or []) or "Clean (0 deductions)",
-            }
+    pillars = [
+        {
+            "name": p_label,
+            "score": float((((rubric_report or {}).get("pillars") or {}).get(p_key) or {}).get("score") or 0.0),
+            "max": float((((rubric_report or {}).get("pillars") or {}).get(p_key) or {}).get("max") or 25.0),
+            "notes": "; ".join((((rubric_report or {}).get("pillars") or {}).get(p_key) or {}).get("deductions") or [])
+            or "Clean (0 deductions)",
+        }
+        for p_key, p_label in (
+            ("structural_completeness", "Structural Completeness"),
+            ("apparatus_fidelity", "Apparatus & Footnotes"),
+            ("tabular_accuracy", "Tabular & Numeric Accuracy"),
+            ("orthographic_fidelity", "Orthography & Diacritics"),
         )
+    ]
 
     archetype = (cover_info or {}).get("archetype") or resolve_cover_archetype(book_id, meta)
     pal_list = COVER_ARCHETYPES[archetype]["palettes"]
@@ -845,26 +863,22 @@ def render_hugo_edition(
     ]
     reader_label = str(reader_tags[0]).replace("Read: ", "") if reader_tags else "Gemini VLM"
 
-    source_sha = ""
     m_sha = re.search(r"\*\*Source SHA-256\*\*:\s*`([a-f0-9]+)`", ed_note_clean)
-    if m_sha:
-        source_sha = m_sha.group(1)
-
+    source_sha = m_sha.group(1) if m_sha else ""
     figs_idx = list(ast_doc.get("figures_index") or [])
-    if figures_dir and Path(figures_dir).is_dir():
-        fig_count = sum(1 for p in Path(figures_dir).iterdir() if p.is_file())
-    else:
-        fig_count = sum(1 for f in figs_idx if f.get("image_src"))
-
+    fig_count = (
+        sum(1 for p in Path(figures_dir).iterdir() if p.is_file())
+        if figures_dir and Path(figures_dir).is_dir()
+        else sum(1 for f in figs_idx if f.get("image_src"))
+    )
     tables_idx = list(ast_doc.get("tables_index") or [])
     tables_list = []
     for t in tables_idx[:30]:
-        tid = str(t.get("table_id") or "")
-        s_slug = str(t.get("section_slug") or "")
+        tid, s_slug = str(t.get("table_id") or ""), str(t.get("section_slug") or "")
         matched_fs = next(
             (fs for fs in file_slugs if fs == s_slug or fs.endswith(s_slug)), file_slugs[0] if file_slugs else ""
         )
-        sec_url = f"/books/{book_id}/chapters/{matched_fs}/#{tid}" if matched_fs else f"/books/{book_id}/"
+        dip_c, tidy_c = table_csv_map.get(tid, ("", ""))
         tables_list.append(
             {
                 "table_id": tid,
@@ -872,9 +886,9 @@ def render_hugo_edition(
                 "printed_folio": str(t.get("printed_folio") or t.get("start_page") or ""),
                 "rows": int(t.get("row_count") or 0),
                 "cols": int(t.get("column_count") or 0),
-                "diplomatic_csv": table_csv_map.get(tid, ("", ""))[0],
-                "tidy_csv": table_csv_map.get(tid, ("", ""))[1],
-                "section_url": sec_url,
+                "diplomatic_csv": dip_c,
+                "tidy_csv": tidy_c,
+                "section_url": f"/books/{book_id}/chapters/{matched_fs}/#{tid}" if matched_fs else f"/books/{book_id}/",
             }
         )
 
@@ -957,6 +971,11 @@ def render_hugo_edition(
     )
     index_path = atomic_write_text(hugo_root / "_index.md", dump_hugo_frontmatter_md(book_fm, about_body))
 
+    shared_keys = (
+        "collection_title edition_tier rubric_score pages extracted_pages reread_pages "
+        "human_verified_pages chapters footnotes_count tables_count figures_count "
+        "has_datasets archive_id archive_url archetype palette proofing_url"
+    ).split()
     hugo_manifest = {
         "version": "hugo-manifest-v1",
         "book_id": book_id,
@@ -967,23 +986,7 @@ def render_hugo_edition(
         "author_slug": author_slug,
         "publication_year": yr,
         "collection": col,
-        "collection_title": book_fm["collection_title"],
-        "edition_tier": tier,
-        "rubric_score": rubric_score,
-        "pages": pages_total,
-        "extracted_pages": book_fm["extracted_pages"],
-        "reread_pages": book_fm["reread_pages"],
-        "human_verified_pages": book_fm["human_verified_pages"],
-        "chapters": len(sections),
-        "footnotes_count": total_footnotes,
-        "tables_count": len(tables_idx),
-        "figures_count": fig_count,
-        "has_datasets": has_datasets,
-        "archive_id": archive_id,
-        "archive_url": archive_url,
-        "archetype": archetype,
-        "palette": palette,
-        "proofing_url": book_fm["proofing_url"],
+        **{k: book_fm[k] for k in shared_keys},
     }
     manifest_path = atomic_write_json(hugo_root / "hugo_manifest.json", hugo_manifest)
     return {

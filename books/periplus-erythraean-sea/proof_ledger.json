@@ -433,7 +433,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "1bc4cf94034360e743907c5617ebd590dced6795533168ac340c2f2e09516419",
-      "page_text_sha256": "634ed8ed9dfe3ea179c7e1e737cf8ca270dc20cbf20229c26f3033a86cf23e63",
+      "page_text_sha256": "6d5552d0111b4046e14e2ea2bf75ab544f290148a33e8c395ce1edc62ae09769",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T08:10:14.615004+00:00",
       "evidence": {
@@ -776,7 +776,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "2387aae29f096628d61dfdd2da209e71c50db70818d33866a0f82347beecd275",
-      "page_text_sha256": "93ec01371d0c366654ba08210edc2bfc4b378bf43b867e6506edfcd68cda8b8a",
+      "page_text_sha256": "22a64f86929ef6eb754538ac5d6b12704ec4ae57879359471cd2aeda87ec76aa",
       "reviewer": "verify-hotspots:surgical-verify-v1",
       "verified_at": "2026-11-12T08:10:14.615004+00:00",
       "evidence": {

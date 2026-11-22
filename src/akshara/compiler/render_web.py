@@ -732,14 +732,22 @@ def _render_section_html(
                 f'<figure class="archival-plate" id="{html.escape(node["figure_id"])}">{img_html}{cap_html}</figure>'
             )
         elif kind == "table":
+            sidenotes_html = _render_sidenote_stack_html(
+                node.get("margin_notes") or [],
+                scans_rel_prefix=scans_rel_prefix,
+                archive_id=archive_id,
+                emitted_ref_ids=emitted_ref_ids,
+                seen_page_ids=seen_page_ids,
+            )
+            tbl_html = _render_html_table(
+                node,
+                scans_rel_prefix=scans_rel_prefix,
+                archive_id=archive_id,
+                emitted_ref_ids=emitted_ref_ids,
+                seen_page_ids=seen_page_ids,
+            )
             body_parts.append(
-                _render_html_table(
-                    node,
-                    scans_rel_prefix=scans_rel_prefix,
-                    archive_id=archive_id,
-                    emitted_ref_ids=emitted_ref_ids,
-                    seen_page_ids=seen_page_ids,
-                )
+                f'<div class="prose-unit">{sidenotes_html}{tbl_html}</div>' if sidenotes_html else tbl_html
             )
         n_idx += 1
 

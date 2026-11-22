@@ -511,3 +511,38 @@ def test_validate_scripts_and_orthography_d47_lookalikes_and_preserves() -> None
             declared_scripts=["Latin"],
         )
         assert items == []
+
+
+def test_d48_stacked_equal_width_superheaders_midword_glitches_and_compiled_from_biblio() -> None:
+    from akshara.validation.apparatus_and_integrity import is_unnumbered_bibliographic_note
+    from akshara.validation.scripts_and_orthography import validate_scripts_and_orthography
+    from akshara.validation.tables import normalize_table_header_colspans
+
+    # 5 -> 5 -> 15 stacked equal-width super-headers (e.g. A.D. years above Sumvut years above Rs. a. p. triplets)
+    stacked_5_5_15 = normalize_table_header_colspans(
+        [
+            _mk_trow("h0", "header", ["A.D. 1787", "A.D. 1788", "A.D. 1789", "A.D. 1790", "A.D. 1791"], ro=1),
+            _mk_trow("h1", "header", ["Sumvut 1843", "Sumvut 1844", "Sumvut 1845", "Sumvut 1846", "Sumvut 1847"], ro=2),
+            _mk_trow("h2", "header", ["Rs.", "a.", "p."] * 5, ro=3),
+            _mk_trow("d1", "data", [str(i) for i in range(15)], ro=4),
+        ]
+    )
+    assert [int(c["colspan"]) for c in stacked_5_5_15[0]["cells"]] == [3, 3, 3, 3, 3]
+    assert [int(c["colspan"]) for c in stacked_5_5_15[1]["cells"]] == [3, 3, 3, 3, 3]
+
+    # Mid-word digit/symbol OCR glitches flagged; chemical formulas & shelfmarks preserved
+    for glitch in ("cooler str%1ta of air", "Boullaye le Go4t", "king R1ja"):
+        res = validate_scripts_and_orthography(
+            [{"block_id": "g1", "page_number": 3, "reading_order": 1, "type": "body", "plain_text": glitch}],
+            declared_scripts=["Latin"],
+        )
+        assert any(it.category == "script_anomaly" for it in res), f"Expected glitch flag for {glitch!r}"
+
+    for clean in ("dissolved H2O and Fe2O3", "folio DD1a and B2b", "dated c1600"):
+        res_clean = validate_scripts_and_orthography(
+            [{"block_id": "g2", "page_number": 4, "reading_order": 1, "type": "body", "plain_text": clean}],
+            declared_scripts=["Latin"],
+        )
+        assert res_clean == [], f"Unexpected glitch flag for {clean!r}: {res_clean}"
+
+    assert is_unnumbered_bibliographic_note("Compiled from Monier Williams' Memoir of Broach Zillah.", "table_row")

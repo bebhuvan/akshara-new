@@ -300,7 +300,7 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
     into multi-column 2D `cells` and promote leading numeric footnote stars (`*8,875` -> `<sup>*</sup>8,875`).
     """
     expanded_blocks: list[dict[str, Any]] = []
-    for blk in blocks:
+    for b_i, blk in enumerate(blocks):
         raw_tt = str(blk.get("tagged_text") or "")
         if "<" in raw_tt and re.search(
             r"<(?:one|two|three|four|five|six|seven|eight|nine|ten)[a-z-]*>", raw_tt, re.IGNORECASE
@@ -324,6 +324,42 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
             continue
         tagged = str(blk.get("tagged_text") or "")
         cells = blk.get("cells") or []
+        # Expand VLM-packed multi-row pipe tables where `cells` captured only the first row (`len >= 2`)
+        if (
+            len(cells) >= 2
+            and "\n" in tagged
+            and "|" in tagged
+            and all(int(c.get("colspan") or 1) == 1 and int(c.get("rowspan") or 1) == 1 for c in cells)
+        ):
+            raw_lines = [ln.strip() for ln in tagged.splitlines() if ln.strip()]
+            w_row = len(cells)
+            if len(raw_lines) >= 2 and all(ln.count("|") == w_row - 1 for ln in raw_lines):
+                row0_parts = [parse_tagged_text(part.strip())[1] for part in raw_lines[0].split("|")]
+                cell0_parts = [str(c.get("plain_text") or c.get("text") or "").strip() for c in cells]
+                nxt_blk = blocks[b_i + 1] if b_i + 1 < len(blocks) else None
+                nxt_dup = (
+                    nxt_blk is not None
+                    and nxt_blk.get("type") == "table_row"
+                    and nxt_blk.get("page_number") == blk.get("page_number")
+                    and parse_tagged_text(raw_lines[1])[1] == str(nxt_blk.get("plain_text") or "").strip()
+                )
+                if row0_parts == cell0_parts and not nxt_dup:
+                    for r_idx, r_line in enumerate(raw_lines, start=1):
+                        r_cells = [_mk_cell(part.strip()) for part in r_line.split("|")]
+                        joined_r = " | ".join(c["text"] for c in r_cells)
+                        rt, rp, rsp = parse_tagged_text(joined_r)
+                        expanded_blocks.append(
+                            {
+                                **blk,
+                                "block_id": blk["block_id"] if r_idx == 1 else f"{blk['block_id']}-r{r_idx}",
+                                "tagged_text": rt,
+                                "plain_text": rp,
+                                "style_spans": [s.to_dict() for s in rsp],
+                                "table_role": blk.get("table_role") if r_idx == 1 else "data",
+                                "cells": r_cells,
+                            }
+                        )
+                    continue
         # Split combined "Rs. As. P.\n2 Value of bullocks . . . 1 5 6" single-cell blocks
         if len(cells) <= 1 and "|" not in tagged:
             m_hdr = _TRIPLET_HEADER_PREFIX_RE.match(tagged)

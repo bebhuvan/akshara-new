@@ -20,6 +20,7 @@ FOOTNOTE_CALLOUT_CARRIERS = frozenset(
         "verse",
         "table_row",
         "caption",
+        "illustration",
         "list_item",
         "toc_entry",
         "table_caption",
@@ -30,6 +31,7 @@ VALID_SYMBOL_MARKERS = frozenset({"*", "**", "†", "††", "‡", "§", "‖"
 
 _BIBLIO_OR_TABLE_NOTE_RE = re.compile(
     r"^\s*(?:notes?\b\s*[.:—–\-]|n\.?\s*b\.?\b|vide\b|"
+    r"(?:compiled|extracted|taken|adapted|abridged|derived)\s+from\b|"
     r"see\s+(?!(?:also|ante|post|above|below|infra|supra)\b)(?-i:[A-Z])|cf\.\b|"
     r"(?:report|return|resolution|minutes?|proceedings|despatch)\b[^.]{0,90}\bp{1,2}\.\s*\d+)",
     re.IGNORECASE,

@@ -95,6 +95,21 @@ def count_ast_leaked_entities_and_pseudo_tags(ast_doc: dict[str, Any]) -> int:
     return total
 
 
+def count_ast_thead_rowspan_overflows(ast_doc: dict[str, Any]) -> int:
+    """Count table `header_rows` cells whose `rowspan` spills past `len(header_rows)` into `<tbody>`."""
+    overflows = 0
+    for sec in ast_doc.get("sections") or []:
+        for node in sec.get("nodes") or []:
+            if node.get("kind") != "table":
+                continue
+            hrows = node.get("header_rows") or []
+            for h_idx, hr in enumerate(hrows):
+                for c in hr.get("cells") or []:
+                    if h_idx + max(1, int(c.get("rowspan") or 1)) > len(hrows):
+                        overflows += 1
+    return overflows
+
+
 def count_ast_section_note_callouts(ast_doc: dict[str, Any]) -> Counter[str]:
     """Count exact `[[NOTE:nid:...]]` callout occurrences across `ast_doc['sections']` (excluding `tables_index` copies)."""
     counts: Counter[str] = Counter()
@@ -350,6 +365,14 @@ def validate_compiled_edition(
                 "ast",
                 "leaked_html_entity_or_pseudo_tag",
                 f"BookAST contains {leaked_ast_hygiene} unescaped HTML character entities or non-canonical pseudo-tags",
+                file="book_ast.json",
+            )
+        thead_overflows = count_ast_thead_rowspan_overflows(ast_doc_loaded)
+        if thead_overflows > 0:
+            _err(
+                "ast",
+                "thead_rowspan_overflow",
+                f"BookAST contains {thead_overflows} header cell rowspan(s) overflowing <thead> into <tbody>",
                 file="book_ast.json",
             )
 

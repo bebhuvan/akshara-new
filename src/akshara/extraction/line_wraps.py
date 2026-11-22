@@ -15,7 +15,7 @@ from typing import Any
 from akshara.core.tags import parse_tagged_text
 
 PROSE_TYPES = frozenset({"body", "blockquote", "footnote", "margin_note", "list_item"})
-LINE_PRESERVING_WRAP_TYPES = frozenset({"caption", "epigraph", "index_entry", "toc_entry"})
+LINE_PRESERVING_WRAP_TYPES = frozenset({"caption", "epigraph", "verse", "index_entry", "toc_entry"})
 HEADING_TYPES = frozenset({"heading"})
 _CARDINAL_TENS = frozenset({"twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"})
 _CARDINAL_ONES = frozenset({"one", "two", "three", "four", "five", "six", "seven", "eight", "nine"})
@@ -588,7 +588,7 @@ _HYPHEN_WRAP_RE = re.compile(rf"({_LETTERS})([-‐­])[ \t]*\n[ \t]*({_LETTERS})
 # Readers often close a style after the line-end hyphen (`<i>Nandi-</i>\n<i>durga</i>`); moving the
 # hyphen outside the tag lets the wrap rules above judge it instead of leaving `Nandi-</i> <i>durga`.
 _HYPHEN_INSIDE_CLOSE_TAG_RE = re.compile(
-    rf"({_LETTERS})([-‐­])(</{_INLINE_TAG_NAME}>)(?=[ \t]*\n)",
+    rf"({_LETTERS})([-‐­])(</{_INLINE_TAG_NAME}>)(?=[ \t]*[\n \t])",
     re.IGNORECASE,
 )
 
@@ -899,12 +899,17 @@ def resolve_book_line_wraps(
                     or not right[0].islower()
                     or r_cf in _SUSPENDED_HYPHEN_RIGHT_STOPS
                     or l_cf in _PRODUCTIVE_COMPOUND_PREFIXES
-                    or _is_retained_compound_pair(left, right)[0]
-                    or _has_adjacent_compound_hyphen(new_tagged, match.start(), match.end())
+                    or _ADJACENT_RIGHT_HYPHEN_RE.match(new_tagged[match.end() :])
                 ):
                     return match.group(0)
-                j_cnt = joined_counts[f"{l_cf}{r_cf}"]
+                has_left_hyp = bool(_ADJACENT_LEFT_HYPHEN_RE.search(new_tagged[: match.start()]))
+                j_cnt = joined_counts[f"{l_cf}{r_cf}"] + sum(
+                    n for key, n in hyphen_counts.items() if key.endswith(f"-{l_cf}{r_cf}")
+                )
                 h_cnt = hyphen_counts[f"{l_cf}-{r_cf}"]
+                retained_compound = _is_retained_compound_pair(left, right)[0]
+                if retained_compound and not (j_cnt >= max(5, h_cnt * 10) and h_cnt == 0):
+                    return match.group(0)
                 if j_cnt >= 1 and j_cnt > h_cnt and (len(left) >= 3 or j_cnt >= 2):
                     decisions.append(
                         {
@@ -919,7 +924,7 @@ def resolve_book_line_wraps(
                     if _same_style_boundary(close_t, open_t):
                         return f"{left}{right}"
                     return f"{left}{close_t}{open_t}{right}"
-                if h_cnt >= 1 and j_cnt == 0:
+                if not has_left_hyp and not retained_compound and h_cnt >= 1 and h_cnt > j_cnt:
                     decisions.append(
                         {
                             "block_id": block["block_id"],

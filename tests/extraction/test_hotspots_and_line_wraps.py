@@ -1019,3 +1019,72 @@ def test_resolve_book_line_wraps_spaced_hyphen_attested_joins_and_guards() -> No
     assert bases[("sawanih", "nigar")] == "spaced_hyphen_compound_close"
     assert ("two", "and") not in bases
     assert ("sug", "datta") not in bases
+
+
+def test_d48_multi_hyphen_suffix_wraps_verse_wraps_and_packed_pipe_tables() -> None:
+    from akshara.extraction.line_wraps import resolve_book_line_wraps
+    from akshara.extraction.normalize import upgrade_colonial_table_blocks
+
+    blocks = [
+        {
+            "block_id": "p1b1",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "body",
+            "tagged_text": "The western frontier and sawanih-nigar and sawanih-nigar records show understanding.",
+            "plain_text": "The western frontier and sawanih-nigar and sawanih-nigar records show understanding.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p1b2",
+            "page_number": 1,
+            "reading_order": 2,
+            "type": "body",
+            "tagged_text": "One sawanihnigar copy survived.",
+            "plain_text": "One sawanihnigar copy survived.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p2b1",
+            "page_number": 2,
+            "reading_order": 1,
+            "type": "margin_note",
+            "tagged_text": "North-wes- tern frontier and sawanih- nigar.",
+            "plain_text": "North-wes- tern frontier and sawanih- nigar.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p2b2",
+            "page_number": 2,
+            "reading_order": 2,
+            "type": "verse",
+            "tagged_text": "Clear under-\nstanding shines,\nAcross the plain.",
+            "plain_text": "Clear under-\nstanding shines,\nAcross the plain.",
+            "style_spans": [],
+        },
+    ]
+    resolved, _ = resolve_book_line_wraps(blocks)
+    assert resolved[2]["plain_text"] == "North-western frontier and sawanih-nigar."
+    assert resolved[3]["plain_text"] == "Clear understanding shines,\nAcross the plain."
+
+    packed = [
+        {
+            "block_id": "p22-b7",
+            "page_number": 22,
+            "reading_order": 1,
+            "type": "table_row",
+            "table_role": "data",
+            "tagged_text": "1. | 22 Sept. 1599.\n1<sc>a</sc>. | 1600–19. Court Book.<sup>*</sup>",
+            "plain_text": "1. | 22 Sept. 1599.\n1a. | 1600–19. Court Book.*",
+            "cells": [
+                {"text": "1.", "plain_text": "1.", "colspan": 1, "rowspan": 1},
+                {"text": "22 Sept. 1599.", "plain_text": "22 Sept. 1599.", "colspan": 1, "rowspan": 1},
+            ],
+            "style_spans": [],
+            "bbox": [80, 200, 900, 500],
+        }
+    ]
+    expanded = upgrade_colonial_table_blocks(packed)
+    assert len(expanded) == 2
+    assert expanded[1]["block_id"] == "p22-b7-r2"
+    assert expanded[1]["cells"][1]["text"] == "1600–19. Court Book.<sup>*</sup>"

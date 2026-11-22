@@ -326,6 +326,15 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Fix U+0123 -> ī (Bījāpur).",
       "created_at": "2026-11-18T10:35:00+00:00"
+    },
+    {
+      "correction_id": "d48-p0163-gout-scan",
+      "page_number": 163,
+      "block_id_hint": "p0163-b0008",
+      "anchor_text": "Sieur de la Boullaye le Go4t",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> The French envoys to Persia and India were the Sieur de Lalain and the Sieur de la Boullaye le Goût, on the part of the King, with Messieurs Béber, Du Pont, and Mariage, on behalf of the new Company. Of these the first and the last were designated for the negotiations in Persia, while the other three were to proceed to India. The party arrived at Ispahān early in July, 1665. Du Pont died near Shirāz later in the year. The two here mentioned as coming on to Surat were De La Boullaye and Béber. They started for Agra about a fortnight later.",
+      "note": "300-DPI scan verification of p. 163 fn. 1 confirms Clarendon Press printed 'Boullaye le Goût' (circumflex û misread as 4)."
     }
   ]
 }

@@ -635,6 +635,9 @@ def _is_non_callout_superscript(plain_text: str, span_start: int, span_end: int,
     return False
 
 
+_COMPOUND_CALLOUT_SUP_RE = re.compile(r"^(?:\d{1,3}|[*†‡§‖¶]+|[a-zA-Z])(?:\s*,\s*(?:\d{1,3}|[*†‡§‖¶]+|[a-zA-Z]))+$")
+
+
 def extract_inline_markers(tagged_text: str) -> list[str]:
     """Extract footnote callout markers wrapped in <sup>...</sup> inside a block,
     excluding mathematical vulgar fraction numerators (`43<sup>4</sup>⁄₁₀`), numeric ordinals (`2<sup>d</sup>`),
@@ -647,7 +650,10 @@ def extract_inline_markers(tagged_text: str) -> list[str]:
             cleaned = span.text.strip().strip("()[]")
             if not cleaned or _is_non_callout_superscript(plain_text, span.start, span.end, cleaned):
                 continue
-            markers.append(cleaned)
+            if _COMPOUND_CALLOUT_SUP_RE.match(cleaned):
+                markers.extend(part.strip() for part in cleaned.split(",") if part.strip())
+            else:
+                markers.append(cleaned)
     return markers
 
 

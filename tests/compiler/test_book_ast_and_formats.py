@@ -947,3 +947,378 @@ def test_same_page_continuation_tag_coalescing_and_equation_guard() -> None:
     assert "<sc>unto him for righteousness, i, ever gazing.</sc>" in paras
     assert "17 = 100<i>x</i>" in paras
     assert "<i>x</i> = 75" in paras
+
+
+def test_d48_plate_apparatus_deferral_margin_seam_guards_and_apparatus_integrity(tmp_path: Path):
+    from akshara.compiler.book_ast import build_book_ast
+    from akshara.validation.compiled_edition import validate_compiled_edition
+
+    repo = _setup_mini_repo(tmp_path)
+    cfg = BookConfig(
+        book_id="d48-check",
+        title="Archival Assembly Verification",
+        authors=["Test Editor"],
+        publication_year=1908,
+        collection="indian-economic-history",
+    )
+    cfg.save(paths=repo)
+    run_dir = repo.run_dir("d48-check", "run-d48", kind="canonical")
+
+    env = {
+        "version": "block-ir-v2",
+        "book_id": "d48-check",
+        "run_id": "run-d48",
+        "source_pdf_sha256": "b" * 64,
+        "page_count": 7,
+        "pages": [
+            {"page_number": i, "printed_folio": str(i), "status": "extracted", "source_page_sha256": str(i) * 64}
+            for i in range(1, 8)
+        ],
+        "blocks": [
+            # Page 1: incomplete pre-plate sentence + footnote 1 ending with period
+            {
+                "block_id": "p1b1",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "heading",
+                "plain_text": "Chapter I",
+                "tagged_text": "Chapter I",
+                "style_spans": [],
+                "bbox": [50, 50, 900, 90],
+            },
+            {
+                "block_id": "p1b2",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "body",
+                "plain_text": "He was murdered by his mercenary troops.1 Although",
+                "tagged_text": "He was murdered by his mercenary troops.<sup>1</sup> Although",
+                "continues_to_next": True,
+                "style_spans": [],
+                "bbox": [50, 120, 900, 300],
+            },
+            {
+                "block_id": "p1b3",
+                "page_number": 1,
+                "reading_order": 3,
+                "type": "footnote",
+                "note_label": "1",
+                "continues_to_next": True,
+                "plain_text": "1 Julien, op. cit., 2. 242.",
+                "tagged_text": "<sup>1</sup> Julien, op. cit., 2. 242.",
+                "style_spans": [],
+                "bbox": [50, 820, 900, 880],
+            },
+            # Page 2: plate leaf with body-typed cross-reference "(See page xi)" + engraver signature "Warner sc."
+            {
+                "block_id": "p2b1",
+                "page_number": 2,
+                "reading_order": 1,
+                "type": "illustration",
+                "plain_text": "Bhabra Edict Plate",
+                "tagged_text": "Bhabra Edict Plate",
+                "style_spans": [],
+                "bbox": [80, 100, 920, 750],
+            },
+            {
+                "block_id": "p2b2",
+                "page_number": 2,
+                "reading_order": 2,
+                "type": "caption",
+                "plain_text": "Asoka's Bhabra Edict.",
+                "tagged_text": "Asoka's Bhabra Edict.",
+                "style_spans": [],
+                "bbox": [120, 770, 880, 810],
+            },
+            {
+                "block_id": "p2b3",
+                "page_number": 2,
+                "reading_order": 3,
+                "type": "body",
+                "plain_text": "(See page xi)",
+                "tagged_text": "(See page xi)",
+                "style_spans": [],
+                "bbox": [400, 820, 600, 850],
+            },
+            {
+                "block_id": "p2b4",
+                "page_number": 2,
+                "reading_order": 4,
+                "type": "body",
+                "plain_text": "Warner sc.",
+                "tagged_text": "<i>Warner sc.</i>",
+                "style_spans": [],
+                "bbox": [720, 855, 880, 880],
+            },
+            # Page 3: blank plate verso (0 blocks)
+            # Page 4: prose continuation + refuted single-page footnote cont + margin-seam colon-dash & .) guards
+            {
+                "block_id": "p4b1",
+                "page_number": 4,
+                "reading_order": 1,
+                "type": "body",
+                "continues_from_prev": True,
+                "plain_text": "this disquieting communication arrived1, it was answered as follows:—",
+                "tagged_text": "this disquieting communication arrived<sup>1</sup>, it was answered as follows:—",
+                "style_spans": [],
+                "bbox": [50, 100, 900, 220],
+            },
+            {
+                "block_id": "p4b2",
+                "page_number": 4,
+                "reading_order": 2,
+                "type": "margin_note",
+                "plain_text": "Royal reply.",
+                "tagged_text": "Royal reply.",
+                "style_spans": [],
+                "bbox": [10, 250, 90, 300],
+            },
+            {
+                "block_id": "p4b3",
+                "page_number": 4,
+                "reading_order": 3,
+                "type": "body",
+                "plain_text": "In 1882 the treaty was ratified (Manual, II, 122.)",
+                "tagged_text": "In 1882 the treaty was ratified (Manual, II, 122.)",
+                "style_spans": [],
+                "bbox": [100, 240, 900, 320],
+            },
+            {
+                "block_id": "p4b4",
+                "page_number": 4,
+                "reading_order": 4,
+                "type": "margin_note",
+                "plain_text": "Later clause.",
+                "tagged_text": "Later clause.",
+                "style_spans": [],
+                "bbox": [10, 350, 90, 400],
+            },
+            {
+                "block_id": "p4b5",
+                "page_number": 4,
+                "reading_order": 5,
+                "type": "body",
+                "plain_text": "Subsequently the garrison withdrew.2",
+                "tagged_text": "Subsequently the garrison withdrew.<sup>2</sup>",
+                "style_spans": [],
+                "bbox": [100, 340, 900, 410],
+            },
+            {
+                "block_id": "p4b6",
+                "page_number": 4,
+                "reading_order": 6,
+                "type": "footnote",
+                "note_label": None,
+                "continues_from_prev": True,
+                "plain_text": "Beal, Records, 2. 261.",
+                "tagged_text": "Beal, <i>Records</i>, 2. 261.",
+                "style_spans": [],
+                "bbox": [50, 800, 900, 840],
+            },
+            {
+                "block_id": "p4b7",
+                "page_number": 4,
+                "reading_order": 7,
+                "type": "footnote",
+                "note_label": "2",
+                "plain_text": "2 Watters, On Yuan Chwang, 1. 211.",
+                "tagged_text": "<sup>2</sup> Watters, <i>On Yuan Chwang</i>, 1. 211.",
+                "style_spans": [],
+                "bbox": [50, 845, 900, 885],
+            },
+            # Page 5: table with compound <sup>1,2</sup> callout, overflowing thead rowspan=3,
+            # 1-cell numeric total, table-side margin note, and seal illustration callout
+            {
+                "block_id": "p5b1",
+                "page_number": 5,
+                "reading_order": 1,
+                "type": "margin_note",
+                "plain_text": "Civil suits.",
+                "tagged_text": "Civil suits.",
+                "style_spans": [],
+                "bbox": [10, 150, 80, 200],
+            },
+            {
+                "block_id": "p5b2",
+                "page_number": 5,
+                "reading_order": 2,
+                "type": "table_row",
+                "table_role": "header",
+                "plain_text": "District. | Assessment1.",
+                "tagged_text": "District. | Assessment<sup>1</sup>.",
+                "cells": [
+                    {"text": "District.", "plain_text": "District.", "colspan": 1, "rowspan": 3},
+                    {"text": "Assessment<sup>1</sup>.", "plain_text": "Assessment1.", "colspan": 1, "rowspan": 1},
+                ],
+                "style_spans": [],
+                "bbox": [90, 120, 900, 160],
+            },
+            {
+                "block_id": "p5b3",
+                "page_number": 5,
+                "reading_order": 3,
+                "type": "table_row",
+                "table_role": "header",
+                "plain_text": "Rs.",
+                "tagged_text": "Rs.",
+                "cells": [{"text": "Rs.", "plain_text": "Rs.", "colspan": 1, "rowspan": 1}],
+                "style_spans": [],
+                "bbox": [90, 165, 900, 195],
+            },
+            {
+                "block_id": "p5b4",
+                "page_number": 5,
+                "reading_order": 4,
+                "type": "table_row",
+                "table_role": "data",
+                "plain_text": "Delhi | 1,21,500",
+                "tagged_text": "Delhi | <sup>1,2</sup>1,500",
+                "cells": [
+                    {"text": "Delhi", "plain_text": "Delhi", "colspan": 1, "rowspan": 1},
+                    {"text": "<sup>1,2</sup>1,500", "plain_text": "1,21,500", "colspan": 1, "rowspan": 1},
+                ],
+                "style_spans": [],
+                "bbox": [90, 200, 900, 240],
+            },
+            {
+                "block_id": "p5b5",
+                "page_number": 5,
+                "reading_order": 5,
+                "type": "footnote",
+                "note_label": "1",
+                "plain_text": "1 Approximate correspondence only.",
+                "tagged_text": "<sup>1</sup> Approximate correspondence only.",
+                "style_spans": [],
+                "bbox": [50, 800, 900, 835],
+            },
+            {
+                "block_id": "p5b6",
+                "page_number": 5,
+                "reading_order": 6,
+                "type": "footnote",
+                "note_label": "2",
+                "plain_text": "2 Revised in 1895.",
+                "tagged_text": "<sup>2</sup> Revised in 1895.",
+                "style_spans": [],
+                "bbox": [50, 840, 900, 875],
+            },
+            # Page 6: repeated continuation table header + reprinted duplicate footnote 1 + 1-cell numeric total
+            {
+                "block_id": "p6b1",
+                "page_number": 6,
+                "reading_order": 1,
+                "type": "table_row",
+                "table_role": "header",
+                "plain_text": "District. | Assessment1.",
+                "tagged_text": "District. | Assessment<sup>1</sup>.",
+                "cells": [
+                    {"text": "District.", "plain_text": "District.", "colspan": 1, "rowspan": 1},
+                    {"text": "Assessment<sup>1</sup>.", "plain_text": "Assessment1.", "colspan": 1, "rowspan": 1},
+                ],
+                "style_spans": [],
+                "bbox": [90, 100, 900, 140],
+            },
+            {
+                "block_id": "p6b2",
+                "page_number": 6,
+                "reading_order": 2,
+                "type": "table_row",
+                "table_role": "data",
+                "plain_text": "Ambala | 500",
+                "tagged_text": "Ambala | 500",
+                "cells": [
+                    {"text": "Ambala", "plain_text": "Ambala", "colspan": 1, "rowspan": 1},
+                    {"text": "500", "plain_text": "500", "colspan": 1, "rowspan": 1},
+                ],
+                "style_spans": [],
+                "bbox": [90, 145, 900, 185],
+            },
+            {
+                "block_id": "p6b3",
+                "page_number": 6,
+                "reading_order": 3,
+                "type": "table_row",
+                "table_role": "total",
+                "plain_text": "2,000",
+                "tagged_text": "2,000",
+                "cells": [{"text": "2,000", "plain_text": "2,000", "colspan": 1, "rowspan": 1}],
+                "style_spans": [],
+                "bbox": [450, 190, 900, 230],
+            },
+            {
+                "block_id": "p6b4",
+                "page_number": 6,
+                "reading_order": 4,
+                "type": "footnote",
+                "note_label": "1",
+                "plain_text": "1 Approximate correspondence only.",
+                "tagged_text": "<sup>1</sup> Approximate correspondence only.",
+                "style_spans": [],
+                "bbox": [50, 820, 900, 860],
+            },
+            # Page 7: seal illustration with inline <sup>1</sup> callout
+            {
+                "block_id": "p7b1",
+                "page_number": 7,
+                "reading_order": 1,
+                "type": "illustration",
+                "plain_text": "Round seal containing text: locus sigillo.1",
+                "tagged_text": "Round seal containing text: locus sigillo.<sup>1</sup>",
+                "style_spans": [],
+                "bbox": [200, 200, 600, 500],
+            },
+            {
+                "block_id": "p7b2",
+                "page_number": 7,
+                "reading_order": 2,
+                "type": "footnote",
+                "note_label": "1",
+                "plain_text": "1 A mistake for sigilli.",
+                "tagged_text": "<sup>1</sup> A mistake for sigilli.",
+                "style_spans": [],
+                "bbox": [50, 820, 900, 860],
+            },
+        ],
+    }
+    cont_decisions = {
+        "0003_0004": {
+            "footnote_continuations": [],
+            # Deliberately off-by-one stale note_link (marker '2' -> p4b6 instead of p4b7) to test label guard!
+            "note_links": [{"source_block_id": "p4b5", "marker": "2", "footnote_block_id": "p4b6"}],
+        },
+        "0005_0006": {
+            "table_continuation": {"continues_table": True, "drop_repeated_header_ids": ["p6b1"]},
+        },
+    }
+    atomic_write_json(run_dir / "ir" / "blocks.json", env)
+    atomic_write_json(run_dir / "ir" / "continuation_decisions.json", cont_decisions)
+    doc = fitz.open()
+    for _ in range(7):
+        doc.new_page(width=400, height=600)
+    pdf_path = tmp_path / "d48.pdf"
+    doc.save(str(pdf_path))
+    doc.close()
+    cfg.source_pdf = str(pdf_path)
+    cfg.save(paths=repo)
+
+    compile_all_formats("d48-check", "run-d48", paths=repo)
+    ed_dir = repo.edition_dir(cfg.collection, cfg.book_id)
+    val = validate_compiled_edition(ed_dir, require_shelf_and_proofing=False)
+    assert val["ok"] is True, val["errors"]
+
+    ast_doc = build_book_ast(cfg, env, continuation_decisions=cont_decisions, paths=repo)
+    sec = ast_doc["sections"][0]
+    paras = [n["tagged_text"] for n in sec["nodes"] if n["kind"] == "paragraph"]
+    # 1. Cross-plate bridge joined p.1 "Although" -> p.4 "this disquieting...", never hijacked by "(See page xi)" / "Warner sc."
+    assert any("Although [[FOLIO:4:4]] this disquieting communication arrived" in p for p in paras)
+    assert not any(p.startswith("(See page xi)") or "Warner sc." in p for p in paras)
+    # 2. Same-page margin seam guards kept `:—` and `.)` separate from following uppercase paragraphs
+    assert any(p.startswith("In 1882 the treaty was ratified (Manual, II, 122.)") for p in paras)
+    assert any(p.startswith("Subsequently the garrison withdrew.") for p in paras)
+    # 3. Zero unlinked footnotes (p4b6 inferred as '1', p4b7 linked despite stale cont_map, p5 compound 1,2 linked, p6 duplicate suppressed, p7 seal linked!)
+    assert [fn for fn in sec["footnotes"] if fn["is_unlinked"]] == []
+    # 4. Table has clamped thead rowspan=2 (not 3), 2-cell padded numeric total ['','2,000'], and 'Civil suits.' margin note
+    tbl = next(n for n in sec["nodes"] if n["kind"] == "table")
+    assert tbl["header_rows"][0]["cells"][0]["rowspan"] == 2
+    assert [c["plain_text"] for c in tbl["body_rows"][-1]["cells"]] == ["", "2,000"]
+    assert [m["plain_text"] for m in tbl["margin_notes"]] == ["Civil suits."]

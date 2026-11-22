@@ -8,6 +8,12 @@
 
 ---
 
+## 2026-11-22 — Output-First 51-Book Corpus Audit & Re-Audit Remediation (`D47` + `D48`, `$0.00` spend)
+- **Question**: Can deterministic, zero-hack Zone A compiler/validator upgrades eliminate cross-format assembly defects and post-`D47` edge-case regressions across all `51` compiled editions (`17,724` extracted pages, `177,672` blocks) at `$0.00` API spend?
+- **Setup**: Full scan-vs-output audit + adversarial re-audit across Web, Hugo, EPUB 3, TEI P5 XML, Print PDF, Markdown, CSVs, and `ir/blocks.json`, followed by offline 51-book recompile (`0` provider imports, `0` book-specific literals, `files_over_budget_count = 8`).
+- **Quantitative Result (`$0.00` spend)**: `ast_thead_rowspan_overflows` `5 -> 0`; `unlinked_ast_footnotes` `30 -> 21` (`43` stale `cont_map` mislinks blocked, `<sup>1,2</sup>` & seal callouts linked, `Gazetteer Vol. IV` p. 405 repeated header note deduplicated, `Vol. II` p. 114 Note 1 inferred); `ast_tables` `1,241 -> 1,242` (`guide-to-india-office-records-1919` 20-row *Court Minutes* table recovered -> `machine_checked`); `17 -> 0` plate-credit hijacks (`13` severed pre-plate sentences recovered); `23 -> 0` `:—`/`.)` margin-seam false merges; `30 -> 0` `B.C.`/`A.D.` Index links (`140,079` valid links kept); `8/8` mid-word OCR glitches caught & scan-fixed (`Go4t -> Goût`, `R1ja -> Rāja`, `str%1ta -> strata`, `Y0e-chi -> Yüe-chi`/`Hūna`); `52/52` `ġ`/`ħ`/`Ő`/`Ġ` slips flagged (`0` false positives); `0` stale proof pages.
+- **Verification & Decision (`D47`–`D48`)**: `./verify`, `benchmark --corpus --diff-snapshot` (`ok=true`, `regressed={}`), `benchmark --exam --check`, `validate-edition --all --strict-shelf` (`51/51` RelaxNG + EPUBCheck `0` errors), and `doctor` (`ok=true`, `issues=[]`) all pass.
+
 ## 2026-11-21 — Wave 5A Complete: *Imperial Gazetteer* Vols. I–IV (*The Indian Empire*) (`$23.73` canonical)
 - **Question**: Does sequential Wave 5A execution with the mixed profile (`english_prose` = `gemini-3.8-flash --batch` on Vols. I, III, IV; `transliteration` = `gemini-4-hydrogen --batch` on Vol. II) + `$0` scan-crop QA clear strict shelf/TEI/EPUB validation within budget?
 - **Canonical Runs (`2,368` extracted / `26` blank / `0` failed across `2,394` leaves; `$23.7285` total)**:

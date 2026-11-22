@@ -78,6 +78,21 @@ LOOKALIKE_TARGETS: dict[str, str] = {
 _LATIN_VOWELS = frozenset("aeiouyAEIOUYāĀăĂâÂáÁàÀäÄãÃåÅēĒĕĔêÊéÉèÈëËīĪĭĬîÎíÍìÌïÏōŌŏŎôÔóÓòÒöÖõÕőøØūŪŭŬûÛúÚùÙüÜűŰýÝæÆœŒ")
 
 _WORD_RE = re.compile(r"[^\W\d_]{4,}")
+_MIDWORD_OCR_GLITCH_RE = re.compile(
+    r"(?<![A-Za-z0-9_/@.#\u00C0-\u024F\u1E00-\u1EFF-])"
+    r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]{1,20}[%0-9]+[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]{1,20}"
+    r"(?![A-Za-z0-9_\u00C0-\u024F\u1E00-\u1EFF])"
+)
+
+
+def _is_midword_ocr_glitch_token(tok: str) -> bool:
+    if re.fullmatch(r"(?:[A-Z][a-z]?\d*){2,}", tok):
+        return False
+    if re.fullmatch(r"(?:[A-Z]{2,4}\d+[a-zA-Z]?|[A-Z]\d+[abrvABRV])", tok):
+        return False
+    if re.fullmatch(r"[caCAvVpPfFsSlL]\d{2,4}[a-z]?", tok):
+        return False
+    return True
 
 
 def validate_scripts_and_orthography(
@@ -126,6 +141,26 @@ def validate_scripts_and_orthography(
                     block_id=bid,
                 )
             )
+
+        norm_plain = nfc_text(text)
+        for m_gl in _MIDWORD_OCR_GLITCH_RE.finditer(norm_plain):
+            tok_gl = m_gl.group(0)
+            if not _is_midword_ocr_glitch_token(tok_gl):
+                continue
+            gl_msg = f"Mid-word digit/symbol OCR glitch suspected in token {tok_gl!r}."
+            if gl_msg not in seen_msgs:
+                seen_msgs.add(gl_msg)
+                items.append(
+                    ReviewItem(
+                        page_number=pnum,
+                        severity="review",
+                        category="script_anomaly",
+                        message=gl_msg,
+                        expected_action="Compare corrupted token against source scan.",
+                        validator="script_validator",
+                        block_id=bid,
+                    )
+                )
 
     items.extend(_validate_indic_script_consistency(blocks))
     items.extend(_validate_latin_homoglyphs(blocks))

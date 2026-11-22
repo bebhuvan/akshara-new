@@ -71,6 +71,8 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 for m in node.get("margin_notes") or []:
                     lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
                     lines.append(f"  > _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
+                if node.get("margin_notes"):
+                    lines.append("")
                 lines.append(f"- {_md_notes(node['tagged_text'])}")
             elif k == "blockquote":
                 for m in node.get("margin_notes") or []:
@@ -118,6 +120,11 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 else:
                     lines.append(f"\n*{fig_cap_md or placeholder_txt}*\n")
             elif k == "table":
+                for m in node.get("margin_notes") or []:
+                    lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
+                    lines.append(f"> _[{lbl_m}: {_md_notes(m['tagged_text'])}]_")
+                if node.get("margin_notes"):
+                    lines.append("")
                 lines.append(_table_to_markdown(node))
 
         if sec.get("footnotes"):
@@ -331,6 +338,9 @@ def render_print_html_and_optional_pdf(
                 )
                 nodes_html.append(f"<figure{fig_id_attr}{fig_cls}>{img_el}{cap_el}</figure>")
             elif k == "table":
+                for m in node.get("margin_notes") or []:
+                    m_cls = "margin-note margin-locus" if m.get("role") == "locus" else "margin-note"
+                    nodes_html.append(f"<aside class='{m_cls}'>{_pin(m['tagged_text'])}</aside>")
                 nodes_html.append(
                     _print_table_html(node, seen_pages=global_seen_pages, emitted_ref_ids=emitted_ref_ids)
                 )

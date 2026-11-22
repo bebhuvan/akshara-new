@@ -346,10 +346,16 @@ def align_header_cells_sequence(
             else (h_idx + 1 < len(working))
         )
         next_cells = working[h_idx + 1] if (has_next_hdr and h_idx + 1 < len(working)) else []
+        later_consecutive: list[list[dict[str, Any]]] = []
+        if has_next_hdr:
+            for j in range(h_idx + 1, len(working)):
+                later_consecutive.append(working[j])
+                if next_row_follows_each_header is not None and not next_row_follows_each_header[j]:
+                    break
+        has_wider_descendant = any(len(later) > len(cells) for later in later_consecutive)
 
         if (
-            has_next_hdr
-            and len(next_cells) > len(cells)
+            has_wider_descendant
             and curr_span != eff_target_w
             and len(cells) >= 2
             and eff_target_w >= 4

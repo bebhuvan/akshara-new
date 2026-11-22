@@ -114,7 +114,7 @@ LEADING_MARKER_STRIP_RE = re.compile(
 )
 
 INLINE_CALLOUT_SUP_RE = re.compile(
-    r"<sup>\s*[\(\[]?\s*([*†‡§‖¶]+|\d+|[a-zA-Z])\s*[\)\]]?\s*</sup>(?!\s*[/\u2044\u2215])"
+    r"<sup>\s*[\(\[]?\s*((?:[*†‡§‖¶]+|\d+|[a-zA-Z])(?:\s*,\s*(?:[*†‡§‖¶]+|\d+|[a-zA-Z]))*)\s*[\)\]]?\s*</sup>(?!\s*[/\u2044\u2215])"
 )
 INLINE_ALPHA_CALLOUT_RE = re.compile(
     r"(?:\(\s*<i>\s*([a-z])\s*</i>\s*\)|<i>\s*\(\s*([a-z])\s*\)\s*</i>|\(\s*([a-z])\s*\))"
@@ -494,6 +494,7 @@ def build_book_ast(
                 for b in p_blocks
                 if b["block_id"] not in consumed_caption_ids and b["block_id"] not in dropped_repeated_headers
             ]
+            is_plate_leaf = _is_plate_only_leaf(active_p_blocks)
             plate_only_open_leaf = False
             if active_p_blocks:
                 open_end = int(open_paragraph["end_page"]) if open_paragraph is not None else pnum - 1
@@ -503,7 +504,7 @@ def build_book_ast(
                 intervening_clean = open_paragraph is not None and _intervening_leaves_prose_free(
                     open_end, pnum, blocks_by_page, pages_by_num
                 )
-                joins_prev = _can_join_open_paragraph(
+                joins_prev = (not is_plate_leaf) and _can_join_open_paragraph(
                     open_paragraph, first_blk, pjoin_top, pnum, intervening_clean=intervening_clean
                 )
                 continues_open_table = open_table is not None and first_blk.get("type") == "table_row"
@@ -518,8 +519,7 @@ def build_book_ast(
                 plate_only_open_leaf = (
                     open_paragraph is not None
                     and open_paragraph.get("kind") in {"paragraph", "blockquote", "list_item"}
-                    and any(b.get("type") == "illustration" for b in active_p_blocks)
-                    and all(b.get("type") in {"illustration", "caption"} for b in active_p_blocks)
+                    and is_plate_leaf
                     and _ends_incomplete_prose(open_paragraph["tagged_text"])
                 )
                 if continues_open_table or joins_prev_index:
@@ -549,7 +549,20 @@ def build_book_ast(
 
             for b_idx, blk in enumerate(p_blocks):
                 bid = blk["block_id"]
-                if bid in consumed_caption_ids or bid in dropped_repeated_headers:
+                if bid in consumed_caption_ids:
+                    continue
+                if bid in dropped_repeated_headers:
+                    if open_table is not None and blk.get("type") == "table_row":
+                        _reconcile_dropped_repeated_table_header(
+                            blk,
+                            open_table=open_table,
+                            footnotes_list=global_footnotes,
+                            note_id_by_block_id=global_note_id_by_block_id,
+                            cont_map=cont_map,
+                            spread_pairs=spread_pairs,
+                            occ_by_nid=occ_by_temp_nid,
+                            claimed_order=section_claimed_temp_nids,
+                        )
                     continue
 
                 btype = blk["type"]
@@ -622,7 +635,19 @@ def build_book_ast(
                         }
                     )
                     if is_repeated_cont_header:
+                        _reconcile_dropped_repeated_table_header(
+                            blk,
+                            open_table=open_table,
+                            footnotes_list=global_footnotes,
+                            note_id_by_block_id=global_note_id_by_block_id,
+                            cont_map=cont_map,
+                            spread_pairs=spread_pairs,
+                            occ_by_nid=occ_by_temp_nid,
+                            claimed_order=section_claimed_temp_nids,
+                        )
                         open_table["end_page"] = max(int(open_table["end_page"]), row_end_page)
+                        if attached_margins:
+                            open_table.setdefault("margin_notes", []).extend(attached_margins)
                         continue
                     if open_table is None:
                         open_table = {
@@ -634,10 +659,13 @@ def build_book_ast(
                             "column_count": sum(int(c.get("colspan") or 1) for c in row_cells),
                             "header_rows": [],
                             "body_rows": [],
+                            "margin_notes": list(attached_margins),
                         }
                         pending_table_caption = None
                         pending_table_caption_tagged = None
                     else:
+                        if attached_margins:
+                            open_table.setdefault("margin_notes", []).extend(attached_margins)
                         if pnum > int(open_table["start_page"]) and pnum not in emitted_page_anchors and row_cells:
                             emitted_page_anchors.add(pnum)
                             lead_tt = str(row_cells[0].get("tagged_text") or "").lstrip()
@@ -678,6 +706,11 @@ def build_book_ast(
                 else:
                     _flush_table()
 
+                if is_plate_leaf and btype != "illustration" and _is_plate_apparatus_block(blk):
+                    # Defer above-plate apparatus on a plate-only leaf so the following `illustration` consumes it
+                    if any(nb.get("type") == "illustration" for nb in p_blocks[b_idx + 1 :]):
+                        continue
+
                 if btype == "heading":
                     _flush_paragraph()
                     raw_h = str(blk.get("plain_text") or "").strip()
@@ -709,22 +742,41 @@ def build_book_ast(
                 elif btype == "illustration":
                     if not plate_only_open_leaf:
                         _flush_paragraph()
-                    top_cap_blk = (
-                        p_blocks[b_idx - 1]
-                        if (
-                            b_idx > 0
-                            and p_blocks[b_idx - 1]["type"] == "caption"
-                            and p_blocks[b_idx - 1]["block_id"] not in consumed_caption_ids
+                    if is_plate_leaf:
+                        next_illus_idx = next(
+                            (j for j in range(b_idx + 1, len(p_blocks)) if p_blocks[j].get("type") == "illustration"),
+                            len(p_blocks),
                         )
-                        else None
-                    )
-                    bot_cap_blk = (
-                        p_blocks[b_idx + 1]
-                        if (b_idx + 1 < len(p_blocks) and p_blocks[b_idx + 1]["type"] == "caption")
-                        else None
-                    )
-                    adj_cap_blks = [cb for cb in (top_cap_blk, bot_cap_blk) if cb is not None]
-                    adj_cap_blk = bot_cap_blk or top_cap_blk
+                        adj_cap_blks = [
+                            cb
+                            for cb in p_blocks[:next_illus_idx]
+                            if cb["block_id"] != bid
+                            and cb["block_id"] not in consumed_caption_ids
+                            and cb["block_id"] not in dropped_repeated_headers
+                            and cb.get("type") != "illustration"
+                            and _is_plate_apparatus_block(cb)
+                        ]
+                        adj_cap_blk = next(
+                            (cb for cb in adj_cap_blks if cb.get("type") == "caption"),
+                            adj_cap_blks[-1] if adj_cap_blks else None,
+                        )
+                    else:
+                        top_cap_blk = (
+                            p_blocks[b_idx - 1]
+                            if (
+                                b_idx > 0
+                                and p_blocks[b_idx - 1]["type"] == "caption"
+                                and p_blocks[b_idx - 1]["block_id"] not in consumed_caption_ids
+                            )
+                            else None
+                        )
+                        bot_cap_blk = (
+                            p_blocks[b_idx + 1]
+                            if (b_idx + 1 < len(p_blocks) and p_blocks[b_idx + 1]["type"] == "caption")
+                            else None
+                        )
+                        adj_cap_blks = [cb for cb in (top_cap_blk, bot_cap_blk) if cb is not None]
+                        adj_cap_blk = bot_cap_blk or top_cap_blk
 
                     if _is_decorative_printer_ornament(
                         blk,
@@ -738,9 +790,28 @@ def build_book_ast(
                     fig_id = f"fig-{figure_counter:03d}"
                     caption_tagged: str | None = None
                     caption_plain: str | None = None
+                    cap_tagged_parts: list[str] = []
+                    cap_plain_parts: list[str] = []
+                    if "<sup>" in str(blk.get("tagged_text") or "") or "(" in str(blk.get("tagged_text") or ""):
+                        illus_linked = _attach_inline_note_refs(
+                            blk,
+                            footnotes_list=global_footnotes,
+                            note_id_by_block_id=global_note_id_by_block_id,
+                            cont_map=cont_map,
+                            spread_pairs=spread_pairs,
+                            occ_by_nid=occ_by_temp_nid,
+                            claimed_order=section_claimed_temp_nids,
+                        )
+                        if "[[NOTE:" in illus_linked:
+                            cap_tagged_parts.append(re.sub(r"\s*\n+\s*", " ", illus_linked).strip())
+                            cap_plain_parts.append(
+                                _clean_illustration_title(
+                                    strip_footnote_callouts_plain(blk["tagged_text"]) or blk["plain_text"],
+                                    joined_counts=cell_joined_counts,
+                                    hyphen_counts=cell_hyphen_counts,
+                                )
+                            )
                     if adj_cap_blks:
-                        cap_tagged_parts: list[str] = []
-                        cap_plain_parts: list[str] = []
                         for cb in adj_cap_blks:
                             consumed_caption_ids.add(cb["block_id"])
                             raw_cap_tagged = _attach_inline_note_refs(
@@ -767,11 +838,13 @@ def build_book_ast(
                                 cap_tagged_parts.append(ct_seg)
                             if cp_seg and cp_seg.lower() not in " ".join(cap_plain_parts).lower():
                                 cap_plain_parts.append(cp_seg)
-                        caption_tagged = " — ".join(cap_tagged_parts) if cap_tagged_parts else None
-                        caption_plain = " — ".join(cap_plain_parts) if cap_plain_parts else None
+                    if cap_tagged_parts:
+                        caption_tagged = " — ".join(cap_tagged_parts)
+                    if cap_plain_parts:
+                        caption_plain = " — ".join(cap_plain_parts)
 
                     cleaned_illus_title = _clean_illustration_title(
-                        blk["plain_text"],
+                        strip_footnote_callouts_plain(str(blk.get("tagged_text") or "")) or blk["plain_text"],
                         joined_counts=cell_joined_counts,
                         hyphen_counts=cell_hyphen_counts,
                     )
@@ -985,7 +1058,12 @@ def build_book_ast(
                         and btype == "body"
                         and bool(prev_plain_stripped)
                         and (
-                            (bool(attached_margins) and prev_plain_stripped[-1] not in ".!?\"'”’")
+                            (
+                                bool(attached_margins)
+                                and _allows_uppercase_margin_seam_join(
+                                    prev_plain_check, str(blk.get("plain_text") or "")
+                                )
+                            )
                             or _is_syntactic_prose_continuation(
                                 open_paragraph["tagged_text"], str(blk.get("plain_text") or "")
                             )
@@ -1180,10 +1258,64 @@ def build_book_ast(
     return ast_doc
 
 
+_TRAILING_CLOSERS_RE = re.compile(r"[\)\]\"'”’\}]+$")
+_PLATE_CREDIT_OR_LOCATOR_RE = re.compile(
+    r"^\s*(?:[\(\[].*[\)\]]\.?$|(?:plate|fig\.?|figure|map|plan|vol\.|p\.|page)\b)|"
+    r"\b(?:(?:sc|sculp|del|pinx|lith|imp)\.|sculp\b|engraved\b|photograph\b)",
+    re.IGNORECASE,
+)
+
+
+def _ends_sentence_stop(plain_text: str) -> bool:
+    s = (plain_text or "").rstrip()
+    if not s:
+        return True
+    if s[-1] in ".!?\"'”’":
+        return True
+    core = _TRAILING_CLOSERS_RE.sub("", s).rstrip()
+    return not core or core[-1] in ".!?"
+
+
+def _allows_uppercase_margin_seam_join(prev_plain: str, next_plain: str) -> bool:
+    s = (prev_plain or "").rstrip()
+    if not s or _ends_sentence_stop(s):
+        return False
+    last_line = (prev_plain or "").rsplit("\n", 1)[-1]
+    if "\t" in last_line or re.search(r"&c\.?[:;—–\-]?\s*$", s, re.IGNORECASE):
+        return False
+    core = _TRAILING_CLOSERS_RE.sub("", s).rstrip()
+    if not core or core[-1] in ":;—–":
+        return False
+    nxt = (next_plain or "").lstrip()
+    if not nxt or re.match(r"^(?:\(\d+\)|\([a-zA-Z]\)|\d+\.\s)", nxt):
+        return False
+    return True
+
+
+def _is_plate_apparatus_block(blk: dict[str, Any]) -> bool:
+    btype = blk.get("type")
+    if btype == "caption":
+        return True
+    if btype not in {"body", "heading", "imprint"}:
+        return False
+    if blk.get("continues_from_prev") or blk.get("continues_to_next"):
+        return False
+    plain = re.sub(r"\s+", " ", str(blk.get("plain_text") or "")).strip()
+    if not plain or len(plain) > 120:
+        return False
+    return bool(_PLATE_CREDIT_OR_LOCATOR_RE.search(plain))
+
+
+def _is_plate_only_leaf(p_blocks: list[dict[str, Any]]) -> bool:
+    if not p_blocks or not any(b.get("type") == "illustration" for b in p_blocks):
+        return False
+    return all(b.get("type") == "illustration" or _is_plate_apparatus_block(b) for b in p_blocks)
+
+
 def _ends_incomplete_prose(prev_tagged: str) -> bool:
     _, prev_plain, _ = parse_tagged_text(re.sub(r"\[\[(?:NOTE|FOLIO|FNFOLIO):[^\]]+\]\]", "", prev_tagged or ""))
     prev_clean = prev_plain.rstrip()
-    return bool(prev_clean) and prev_clean[-1] not in ".!?\"'”’"
+    return bool(prev_clean) and not _ends_sentence_stop(prev_clean)
 
 
 def _intervening_leaves_prose_free(
@@ -1199,10 +1331,12 @@ def _intervening_leaves_prose_free(
     for q in range(open_end + 1, pnum):
         if pages_by_num.get(q, {}).get("status") == "fail_closed":
             return False
-        if any(
-            b.get("type") not in {"illustration", "caption", "header", "footer", "page_number"}
-            for b in blocks_by_page.get(q, [])
-        ):
+        q_blocks = [b for b in blocks_by_page.get(q, []) if b.get("type") not in {"header", "footer", "page_number"}]
+        if not q_blocks:
+            continue
+        if _is_plate_only_leaf(q_blocks):
+            continue
+        if any(b.get("type") not in {"illustration", "caption"} for b in q_blocks):
             return False
     return True
 
@@ -1262,6 +1396,8 @@ def _can_join_open_paragraph(
     )
     if not kind_compatible:
         return False
+    if open_end < pnum - 1 and not _ends_incomplete_prose(open_paragraph["tagged_text"]):
+        return False
     if explicit_join:
         return True
     return bool(
@@ -1278,7 +1414,9 @@ def _is_syntactic_prose_continuation(prev_tagged: str, next_plain: str) -> bool:
     if not prev_clean or not next_clean:
         return False
     return (
-        prev_clean[-1] not in ".!?\"'”’" and next_clean[0].islower() and not re.match(r"^[a-z]\s*[=+\-×÷]", next_clean)
+        not _ends_sentence_stop(prev_clean)
+        and next_clean[0].islower()
+        and not re.match(r"^[a-z]\s*[=+\-×÷]", next_clean)
     )
 
 
@@ -2558,15 +2696,45 @@ def _normalize_ast_table_columns(table_node: dict[str, Any]) -> None:
 
 def _apply_ast_header_colspans(table_node: dict[str, Any]) -> None:
     """Ensure `BookAST` table `header_rows` carry blank-stub alignment, inferred `colspan` (`k >= 2`),
-    and `rowspan=2` over shared subcolumns, accounting for active `rowspan` occupancy.
+    and `rowspan=2` over shared subcolumns, clamp `<thead>` `rowspan` overflows, and align 1-cell
+    body subheaders and unlabelled numeric totals cleanly.
     """
     target_w = int(table_node.get("column_count") or 1)
     hrows = table_node.get("header_rows") or []
     brows = table_node.get("body_rows") or []
-    if target_w < 3 or not hrows:
+    blank_stub = {"tagged_text": "", "plain_text": "", "colspan": 1, "rowspan": 1, "align": "left"}
+
+    if target_w >= 2 and brows:
+        data_rows = [r.get("cells") or [] for r in brows if r.get("role") not in {"subheader", "total", "subtotal"}]
+        stub_col0_non_num = bool(
+            data_rows and sum(1 for r in data_rows if r and r[0].get("align") != "right") * 2 >= len(data_rows)
+        )
+        for r in brows:
+            rcells = r.get("cells") or []
+            role = r.get("role")
+            if role == "subheader" and len(rcells) == 1 and int(rcells[0].get("colspan") or 1) == 1:
+                r["cells"] = [{**rcells[0], "colspan": target_w}]
+            elif (
+                role in {"total", "subtotal"}
+                and len(rcells) == 1
+                and int(rcells[0].get("colspan") or 1) == 1
+                and rcells[0].get("align") == "right"
+                and stub_col0_non_num
+            ):
+                r["cells"] = [dict(blank_stub) for _ in range(target_w - 1)] + list(rcells)
+
+    if not hrows:
+        return
+    # Clamp any `<thead>` cell rowspan so it never spills across `</thead>` into `<tbody>`
+    for h_i, hr in enumerate(hrows):
+        max_rs = max(1, len(hrows) - h_i)
+        for c in hr.get("cells") or []:
+            if int(c.get("rowspan") or 1) > max_rs:
+                c["rowspan"] = max_rs
+
+    if target_w < 3:
         return
 
-    blank_stub = {"tagged_text": "", "plain_text": "", "colspan": 1, "rowspan": 1, "align": "left"}
     aligned_lists, changed = align_header_cells_sequence(
         [list(r.get("cells") or []) for r in hrows],
         [list(r.get("cells") or []) for r in brows],
@@ -2645,6 +2813,23 @@ def _assemble_global_footnotes(
         by_page[pnum] = order_two_column_page_footnotes(by_page[pnum])
     ordered_fn_blocks = [b for p in sorted(by_page) for b in by_page[p]]
 
+    def _is_refuted_single_page_fn_cont(pnum: int, b: dict[str, Any]) -> bool:
+        if not b.get("continues_from_prev") or b.get("note_label") is not None:
+            return False
+        if b["block_id"] in explicit_parent_by_cont:
+            return False
+        pair_key = f"{pnum - 1:04d}_{pnum:04d}"
+        if pair_key not in cont_map:
+            return False
+        if (cont_map.get(pair_key) or {}).get("footnote_continuations"):
+            return False
+        prev_fns = [x for x in by_page.get(pnum - 1, []) if x.get("type") == "footnote"]
+        if not prev_fns:
+            return False
+        prev_last_plain = str(prev_fns[-1].get("plain_text") or "").rstrip()
+        cur_plain = str(b.get("plain_text") or "").lstrip()
+        return bool(prev_last_plain and _ends_sentence_stop(prev_last_plain) and cur_plain[:1].isupper())
+
     inferred_single_labels: dict[str, str] = {}
     for pnum, p_blocks in by_page.items():
         callouts: list[str] = []
@@ -2658,7 +2843,7 @@ def _assemble_global_footnotes(
                 for m in extract_inline_markers(str(b.get("tagged_text") or "")):
                     callouts.append(m)
             if bt == "footnote":
-                if b.get("continues_from_prev"):
+                if b.get("continues_from_prev") and not _is_refuted_single_page_fn_cont(pnum, b):
                     prev_fn = True
                     continue
                 if b.get("note_label") is not None:
@@ -2878,22 +3063,27 @@ def _attach_inline_note_refs(
                 explicit[str(nl["marker"])] = note_id_by_block_id[nl["footnote_block_id"]]
 
     def _resolve_target(marker: str, *, allow_claimed: bool = True) -> dict[str, Any] | None:
-        target_note_id = explicit.get(marker)
+        norm_m = marker.strip("().\"'")
+        target_note_id = explicit.get(marker) or explicit.get(norm_m)
         if target_note_id:
-            return next((f for f in footnotes_list if f["note_id"] == target_note_id), None)
+            cand_fn = next((f for f in footnotes_list if f["note_id"] == target_note_id), None)
+            if cand_fn is not None:
+                cand_labels = [str(x).strip("().\"'") for x in (cand_fn.get("match_labels") or [cand_fn["label"]])]
+                if cand_fn["label"] in {"Unmarked", "Note"} or norm_m in cand_labels:
+                    return cand_fn
         for fn in same_unit_notes:
-            m_set = [str(x).strip("().") for x in (fn.get("match_labels") or [fn["label"]])]
-            if fn["linked_from_block_id"] is None and marker in m_set:
+            m_set = [str(x).strip("().\"'") for x in (fn.get("match_labels") or [fn["label"]])]
+            if fn["linked_from_block_id"] is None and norm_m in m_set:
                 return fn
         if allow_claimed:
             for fn in same_unit_notes:
-                m_set = [str(x).strip("().") for x in (fn.get("match_labels") or [fn["label"]])]
-                if marker in m_set:
+                m_set = [str(x).strip("().\"'") for x in (fn.get("match_labels") or [fn["label"]])]
+                if norm_m in m_set:
                     return fn
         # Pushed footnote fallback: callout near bottom of page N whose note landed at top of page N + 1
         for fn in next_page_notes:
-            m_set = [str(x).strip("().") for x in (fn.get("match_labels") or [fn["label"]])]
-            if fn["linked_from_block_id"] is None and marker in m_set:
+            m_set = [str(x).strip("().\"'") for x in (fn.get("match_labels") or [fn["label"]])]
+            if fn["linked_from_block_id"] is None and norm_m in m_set:
                 return fn
         return None
 
@@ -2908,7 +3098,14 @@ def _attach_inline_note_refs(
         return f"<sup>[[NOTE:{nid}:{occ}:{marker}]]</sup>"
 
     def _sub_sup(match: re.Match[str]) -> str:
-        marker = match.group(1).strip()
+        raw_marker = match.group(1).strip()
+        if "," in raw_marker:
+            parts_m = [p.strip() for p in raw_marker.split(",") if p.strip()]
+            resolved_parts = [(pm, _resolve_target(pm, allow_claimed=True)) for pm in parts_m]
+            if not resolved_parts or any(te is None for _, te in resolved_parts):
+                return match.group(0)
+            return "<sup>, </sup>".join(_emit_note_tag(te, pm) for pm, te in resolved_parts if te is not None)
+        marker = raw_marker
         if (
             marker.lower() in {"d", "st", "nd", "rd", "th"}
             and match.start() > 0
@@ -2939,6 +3136,78 @@ def _attach_inline_note_refs(
     return out
 
 
+def _reconcile_dropped_repeated_table_header(
+    blk: dict[str, Any],
+    *,
+    open_table: dict[str, Any],
+    footnotes_list: list[dict[str, Any]],
+    note_id_by_block_id: dict[str, str],
+    cont_map: dict[str, Any],
+    spread_pairs: set[tuple[int, int]],
+    occ_by_nid: dict[str, int],
+    claimed_order: list[str],
+) -> None:
+    """Reconcile footnote callouts printed on a dropped repeated table continuation header:
+    suppress exact duplicate reprints of an already-linked header footnote, or attach distinct notes
+    onto the corresponding header cell in `open_table['header_rows']`.
+    """
+    raw_cells = blk.get("cells") or []
+    if not raw_cells or not any(
+        "<sup>" in str(c.get("text") or "") or "(" in str(c.get("text") or "") for c in raw_cells
+    ):
+        return
+    fn_by_id = {fn["note_id"]: fn for fn in footnotes_list}
+    existing_hdr_note_texts: set[str] = set()
+    for hr in open_table.get("header_rows") or []:
+        for hc in hr.get("cells") or []:
+            for nid in re.findall(r"\[\[NOTE:(tmpfn-\d{4}):", str(hc.get("tagged_text") or "")):
+                if nid in fn_by_id:
+                    existing_hdr_note_texts.add(
+                        re.sub(r"\s+", " ", parse_tagged_text(fn_by_id[nid]["tagged_text"])[1]).strip().casefold()
+                    )
+
+    pnum = int(blk["page_number"])
+    same_p_notes = [fn for fn in footnotes_list if fn["page_number"] == pnum and fn["linked_from_block_id"] is None]
+    if not same_p_notes:
+        return
+
+    for c_idx, cell in enumerate(raw_cells):
+        c_raw = str(cell.get("text") or "")
+        if "<sup>" not in c_raw and "(" not in c_raw:
+            continue
+        for marker in extract_inline_markers(c_raw):
+            norm_m = marker.strip("().\"'")
+            target = next(
+                (
+                    fn
+                    for fn in same_p_notes
+                    if fn["linked_from_block_id"] is None
+                    and norm_m in [str(x).strip("().\"'") for x in (fn.get("match_labels") or [fn["label"]])]
+                ),
+                None,
+            )
+            if target is None:
+                continue
+            cand_norm = re.sub(r"\s+", " ", parse_tagged_text(target["tagged_text"])[1]).strip().casefold()
+            if cand_norm and cand_norm in existing_hdr_note_texts:
+                target["suppressed_duplicate"] = True
+                continue
+            # Distinct note on continuation header: attach callout to matching header cell of `open_table`
+            target["linked_from_block_id"] = blk["block_id"]
+            nid = target["note_id"]
+            if nid not in claimed_order:
+                claimed_order.append(nid)
+            occ = occ_by_nid.get(nid, 0) + 1
+            occ_by_nid[nid] = occ
+            hrows = open_table.get("header_rows") or []
+            if hrows and hrows[-1].get("cells"):
+                hcells = hrows[-1]["cells"]
+                dest_i = min(c_idx, len(hcells) - 1)
+                hcells[dest_i]["tagged_text"] = (
+                    f"{str(hcells[dest_i].get('tagged_text') or '').rstrip()}<sup>[[NOTE:{nid}:{occ}:{marker}]]</sup>"
+                )
+
+
 def _finalize_section_footnotes(
     *,
     sec_id: str,
@@ -2954,13 +3223,13 @@ def _finalize_section_footnotes(
     fn_by_id = {fn["note_id"]: fn for fn in global_footnotes}
 
     for t_nid in section_claimed_temp_nids:
-        if t_nid in fn_by_id and t_nid not in claimed_global_notes:
+        if t_nid in fn_by_id and t_nid not in claimed_global_notes and not fn_by_id[t_nid].get("suppressed_duplicate"):
             chosen.append(fn_by_id[t_nid])
             claimed_global_notes.add(t_nid)
 
     for fn in global_footnotes:
         t_nid = fn["note_id"]
-        if t_nid in claimed_global_notes:
+        if t_nid in claimed_global_notes or fn.get("suppressed_duplicate"):
             continue
         if fn["linked_from_block_id"] is None and any(b in sec_footnote_block_ids for b in fn["source_block_ids"]):
             chosen.append(fn)
@@ -2973,7 +3242,9 @@ def _finalize_section_footnotes(
         final_id = f"{sec_id}-fn-{idx:03d}"
         id_remap[fn["note_id"]] = final_id
         is_unlinked = bool(fn.get("linked_from_block_id") is None and not fn.get("is_bibliographic"))
-        clean_copy = {k: v for k, v in fn.items() if k not in {"is_bibliographic", "match_labels"}}
+        clean_copy = {
+            k: v for k, v in fn.items() if k not in {"is_bibliographic", "match_labels", "suppressed_duplicate"}
+        }
         clean_copy["note_id"] = final_id
         clean_copy["is_unlinked"] = is_unlinked
         out_notes.append(clean_copy)
@@ -3121,7 +3392,7 @@ def _map_margin_notes(
         for ma in pdata.get("margin_anchors") or []:
             explicit_target[ma["margin_block_id"]] = ma["target_block_id"]
 
-    carrier_types = {"body", "blockquote", "verse", "epigraph", "list_item"}
+    carrier_types = {"body", "blockquote", "verse", "epigraph", "list_item", "table_row"}
     by_page_body: dict[int, list[dict[str, Any]]] = {}
     by_id: dict[str, dict[str, Any]] = {}
     for b in sec_blocks:

@@ -815,3 +815,26 @@ def test_index_folio_linkifier_colons_spans_continuations_and_printed_end_folio(
         'Mutiny of 1857: <a class="index-folio-link" href="/books/test-idx/chapters/01-chapter-i/#page-1">12</a>,<br>'
         '<a class="index-folio-link" href="/books/test-idx/chapters/01-chapter-i/#page-1">12</a>.'
     ) in hugo_idx
+
+
+def test_d48_linkify_index_folios_skips_historical_era_dates() -> None:
+    from akshara.compiler.render_hugo import linkify_index_folios_html
+
+    targets = {"12": ("01-ch", 1), "21": ("02-ch", 2), "232": ("03-ch", 3), "326": ("04-ch", 4)}
+    sample_1 = 'Asoka (269–232 <span class="sc">b. c.</span>), 12; Alexander (B.C. 326-325), 21.'
+    out_1 = linkify_index_folios_html(sample_1, folio_targets=targets, build_href=lambda s, p: f"{s}.html#page-{p}")
+    assert ">232<" not in out_1
+    assert ">326<" not in out_1
+    assert '<a class="index-folio-link" href="01-ch.html#page-1">12</a>' in out_1
+    assert '<a class="index-folio-link" href="02-ch.html#page-2">21</a>' in out_1
+
+    sample_2 = "232 B.C., 12; reign (A.D. 12–21), 21."
+    out_2 = linkify_index_folios_html(
+        sample_2,
+        folio_targets=targets,
+        build_href=lambda s, p: f"{s}.html#page-{p}",
+        allow_leading_locator=True,
+    )
+    assert out_2.startswith("232 B.C., ")
+    assert "(A.D. 12–21)" in out_2
+    assert out_2.count('class="index-folio-link"') == 2

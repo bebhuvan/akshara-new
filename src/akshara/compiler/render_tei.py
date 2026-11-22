@@ -430,6 +430,9 @@ def _render_section_div(
             out.append(f'{pad}<figure xml:id="{fig_id}">{graphic_xml}{head_xml}{fig_desc}</figure>')
             seen_body_in_cur_div = True
         elif kind == "table":
+            m_xml = _mnotes(node.get("margin_notes") or []).strip()
+            if m_xml:
+                out.append(f"{pad}{m_xml}")
             out.append(
                 _render_tei_table(
                     node,
