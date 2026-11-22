@@ -559,6 +559,24 @@ def _adj_layout_seam(
     return None, None
 
 
+def _is_safe_strip_cell_edit(o_raw: str, z_raw: str) -> bool:
+    o_plain = parse_tagged_text(o_raw)[1].strip()
+    z_plain = parse_tagged_text(z_raw)[1].strip()
+    if "<unclear" in z_raw.lower():
+        return False
+    if re.search(r"\w", o_plain) and (not z_plain or re.fullmatch(r"[\s.\-–—…]+", z_plain)):
+        return False
+    if re.sub(r"[\s.\-–—…]+$", "", z_plain) == re.sub(r"[\s.\-–—…]+$", "", o_plain):
+        return False
+    if (
+        len(re.findall(r"\d+", z_plain)) >= 2
+        and len(re.findall(r"\d+", o_plain)) <= 1
+        and not re.search(r"\d+\s+\d+/\d+", o_plain)
+    ):
+        return False
+    return True
+
+
 def adjudicate_pass_b_responses(
     prepared: list[dict[str, Any]],
     responses: dict[str, ProviderSuccess],
@@ -574,6 +592,7 @@ def adjudicate_pass_b_responses(
     used_bids: set[str] = set()
     strip_status_by_tot: dict[str, dict[str, int]] = {}
     merged_row_cells: dict[str, dict[str, Any]] = {}
+    cell_proposals: dict[tuple[str, int], set[str]] = {}
     total_jobs: dict[str, tuple[dict[str, Any], ProviderSuccess]] = {}
 
     for item in prepared:
@@ -590,15 +609,23 @@ def adjudicate_pass_b_responses(
             st = strip_status_by_tot.setdefault(tbid, {"strips": 0, "matched": 0, "diffs": 0})
             st["strips"] += 1
             stub_cnt = len(meta["strip_meta"].get("stub_cols") or [1])
-            win_len = len(meta["strip_meta"]["window_cols"])
+            win_cols = meta["strip_meta"]["window_cols"]
+            win_len = len(win_cols)
             ct_full = {**ct, "stub_cols": stub_cnt}
-            matches = _match_column_strip_corrections(ct_full, z_blocks, meta["strip_meta"]["window_cols"])
-            z_data_rows = [
+            exact_z_blocks = [
                 zb
                 for zb in z_blocks
+                if zb.get("type") != "table_row"
+                or zb.get("table_role") in {"header", "subheader", "total", "subtotal"}
+                or len(zb.get("cells") or []) == stub_cnt + win_len
+            ]
+            matches = _match_column_strip_corrections(ct_full, exact_z_blocks, win_cols)
+            z_data_rows = [
+                zb
+                for zb in exact_z_blocks
                 if zb.get("type") == "table_row"
                 and zb.get("table_role") not in {"header", "subheader", "total", "subtotal"}
-                and len(zb.get("cells") or []) >= stub_cnt + win_len
+                and len(zb.get("cells") or []) == stub_cnt + win_len
             ]
             orig_stubs = {
                 re.sub(
@@ -619,21 +646,48 @@ def adjudicate_pass_b_responses(
                 if re.sub(r"[^a-z0-9]+", " ", str((zb["cells"][0].get("text") or ""))).strip().casefold() in orig_stubs
             )
             if matches:
-                st["diffs"] += len(matches)
-                for orig_row, updated_cells, notes in matches:
+                for orig_row, updated_cells, _ in matches:
                     rbid = str(orig_row["block_id"])
+                    orig_cells = orig_row["cells"]
+                    safe_cis = [
+                        ci
+                        for ci, uc in enumerate(updated_cells)
+                        if str(uc.get("text") or "") != str(orig_cells[ci].get("text") or "")
+                        and _is_safe_strip_cell_edit(
+                            str(orig_cells[ci].get("tagged_text") or orig_cells[ci].get("text") or ""),
+                            str(uc.get("text") or ""),
+                        )
+                    ]
+                    if not safe_cis:
+                        continue
+                    if win_len >= 2 and len(safe_cis) >= win_len:
+                        shifted = any(
+                            parse_tagged_text(str(updated_cells[ci].get("text") or ""))[1].strip()
+                            in {
+                                parse_tagged_text(str(oc.get("text") or ""))[1].strip()
+                                for k, oc in enumerate(orig_cells)
+                                if k != ci
+                            }
+                            for ci in safe_cis
+                        )
+                        if shifted:
+                            continue
+                    st["diffs"] += 1
                     if rbid not in merged_row_cells:
                         merged_row_cells[rbid] = {
                             "row": orig_row,
-                            "cells": _norm_cells_list(orig_row["cells"]),
-                            "notes": [],
+                            "cells": _norm_cells_list(orig_cells),
+                            "edits": {},
                             "page": pnum,
                         }
                     cur = merged_row_cells[rbid]
-                    for ci, uc in enumerate(updated_cells):
-                        if str(uc.get("text") or "") != str(orig_row["cells"][ci].get("text") or ""):
-                            cur["cells"][ci]["text"] = str(uc.get("text") or "")
-                    cur["notes"].extend(notes)
+                    for ci in safe_cis:
+                        o_plain = parse_tagged_text(str(orig_cells[ci].get("text") or ""))[1].strip()
+                        new_raw = str(updated_cells[ci].get("text") or "")
+                        z_plain = parse_tagged_text(new_raw)[1].strip()
+                        cur["cells"][ci]["text"] = new_raw
+                        cur["edits"][ci] = f"C{ci + 1:02d}: {o_plain!r} -> {z_plain!r}"
+                        cell_proposals.setdefault((rbid, ci), set()).add(z_plain)
             elif matched_stubs >= max(1, len(ct.get("data_rows") or []) // 2):
                 st["matched"] += 1
         elif mode == "table_arithmetic_total":
@@ -678,15 +732,25 @@ def adjudicate_pass_b_responses(
                 log.append(lg)
 
     for rbid, info in sorted(merged_row_cells.items()):
+        row_orig = info["row"]
+        orig_cells = row_orig.get("cells") or []
+        final_notes: list[str] = []
+        for ci in sorted(info["edits"]):
+            if len(cell_proposals.get((rbid, ci), set())) != 1:
+                info["cells"][ci]["text"] = str(orig_cells[ci].get("text") or "")
+                continue
+            final_notes.append(info["edits"][ci])
+        if not final_notes:
+            continue
         used_bids.add(rbid)
         corrs.append(
             _make_corr(
                 f"autoqa-crop-{audit_id}-{rbid}-strip",
                 info["page"],
-                info["row"],
+                row_orig,
                 "set_cells",
                 reviewer,
-                f"Pass B Law-D22 masked strip ({'; '.join(info['notes'])}).",
+                f"Pass B Law-D22 masked strip ({'; '.join(final_notes)}).",
                 replacement_cells=info["cells"],
             )
         )
@@ -696,7 +760,7 @@ def adjudicate_pass_b_responses(
                 "page_number": info["page"],
                 "block_id": rbid,
                 "verdict": "set_cells",
-                "notes": info["notes"],
+                "notes": final_notes,
             }
         )
 

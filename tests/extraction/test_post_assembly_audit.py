@@ -1062,6 +1062,56 @@ def test_pass_b_law_d22_table_arithmetic_and_table_reconstruct(tmp_path: Path) -
     )
     assert rep_c["scan_checks_emitted"] == 0
 
+    # Guard: over-wide 4-cell strip row on a 3-col window, edge-clipped blanking, leader dashes, and jammed numbers must not emit set_cells
+    from akshara.extraction.audit_adjudicate import _is_safe_strip_cell_edit
+
+    assert not _is_safe_strip_cell_edit("883", "")
+    assert not _is_safe_strip_cell_edit("0", "- - -")
+    assert not _is_safe_strip_cell_edit("4½", "0 9 4½")
+    assert _is_safe_strip_cell_edit("1748 1/3", "1748⅓")
+
+    repo_c2, _, _ = _setup_demo_repo(tmp_path / "case_c2", blocks=_tbl_blocks())
+
+    def _resp_c2(req: ProviderRequest) -> dict[str, Any]:
+        if "table_arithmetic_strip" in (req.dynamic_suffix or ""):
+            return {
+                "printed_folio": "1",
+                "page_orientation": "upright",
+                "warning_codes": [],
+                "blocks": [
+                    {
+                        "type": "table_row",
+                        "table_role": "data",
+                        "bbox": [0, 160, 1000, 300],
+                        "text": "Assam | 10 | 99 | 100",
+                        "cells": [{"text": "Assam"}, {"text": "10"}, {"text": "99"}, {"text": "100"}],
+                    },
+                    {
+                        "type": "table_row",
+                        "table_role": "data",
+                        "bbox": [0, 310, 1000, 450],
+                        "text": "Bengal | - - - | ",
+                        "cells": [{"text": "Bengal"}, {"text": "- - -"}, {"text": ""}],
+                    },
+                ],
+            }
+        return _resp_a(req)
+
+    rep_c2 = run_post_assembly_audit(
+        "demo-audit-vol",
+        audit_id="t-tbl-c2",
+        audit_pass="crops",
+        build_portals=False,
+        provider_override=MockProvider(responder=_resp_c2),
+        paths=repo_c2,
+    )
+    qa_p_c2 = repo_c2.book_dir("demo-audit-vol") / "corrections" / "auto_qa.json"
+    if qa_p_c2.is_file():
+        qa_c2 = json.loads(qa_p_c2.read_text(encoding="utf-8"))
+        assert all(not str(c["correction_id"]).endswith("-strip") for c in qa_c2["corrections"])
+    assert not any(lg.get("mode") == "table_arithmetic_strip" for lg in rep_c2["pass_b_log"])
+    assert rep_c2["scan_checks_emitted"] == 0
+
     # Case D: Source tables with Clarendon raised middle-dot decimals (`27·64`) must preserve `·` even if VLM emits `.`
     blocks_d = [
         {
