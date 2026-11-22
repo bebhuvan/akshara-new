@@ -1,0 +1,83 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "indian-shipping",
+  "check_id": "audit-d49-wave1-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T16:28:33.817345+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 70,
+      "block_id": "p0070-b0002",
+      "token": "Jataka, Jātaka",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 126,
+      "block_id": "p0126-b0003",
+      "token": "Jataka, Jātaka",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 126,
+      "block_id": "p0126-b0004",
+      "token": "Jataka, Jātaka",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 127,
+      "block_id": "p0127-b0004",
+      "token": "Valahassa, Vālahassa",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 142,
+      "block_id": "p0142-b0002",
+      "token": "Jatakas, Jātakas",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 205,
+      "block_id": "p0205-b0004",
+      "token": "Gandhara, Gāndhāra",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 274,
+      "block_id": "p0274-b0002",
+      "token": "Sinhala, Sińhala",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 335,
+      "block_id": "p0335-b0015",
+      "token": "Dirgha, Dīrghā",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 352,
+      "block_id": "p0352-b0024",
+      "token": "Sagara, Sāgara",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

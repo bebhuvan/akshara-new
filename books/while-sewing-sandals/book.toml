@@ -1,0 +1,25 @@
+[book]
+book_id = "while-sewing-sandals"
+title = "While Sewing Sandals"
+subtitle = "Or, Tales of a Telugu Pariah Tribe"
+authors = ["Emma Rauschenbusch-Clough"]
+publication_year = 1899
+imprint = "London: Hodder and Stoughton"
+cover_archetype = "village_and_society"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "whilesewingsanda00rausrich"
+source_pdf = "sources/while-sewing-sandals.originals.pdf"
+source_pdf_sha256 = "60525be4d5c9091dd257c8bb70067e39cd650b5ddc938ea5aa0ab1a8f907a55e"
+
+[taxonomy]
+period_covered = "19th Century Andhra"
+regions = ["Madras Presidency", "Andhra", "Ongole", "South India"]
+subjects = ["madiga_community", "oral_tradition", "rural_society", "ethnography"]
+
+[extraction]
+reader_profile = "english_prose"

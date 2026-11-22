@@ -17,7 +17,7 @@ from akshara.compiler.covers import COVER_ARCHETYPES, resolve_cover_archetype
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.tags import render_tagged_to_html, split_tagged_lines
 
-DEFAULT_PROOFING_APP_URL = "https://akshara-proofing.r-bhuvanesh2007.workers.dev"
+DEFAULT_PROOFING_APP_URL = "https://proof.akshara.ink"
 
 _SECRET_OR_LOCAL_PATH_RE = re.compile(r"(?:AIza[0-9A-Za-z\-_]{30,}|sk-[0-9A-Za-z\-_]{20,}|/home/[A-Za-z0-9._\-]+/)")
 _NOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")

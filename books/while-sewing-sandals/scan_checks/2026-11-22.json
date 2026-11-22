@@ -1,0 +1,25 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "while-sewing-sandals",
+  "check_id": "scan-check-2026-11-22",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-11-22T14:03:00+00:00",
+  "method": "400-DPI review-sheet crops verified against printed ink.",
+  "checks": [
+    {
+      "page_number": 90,
+      "block_id": "p0090-b0004",
+      "token": "rôle",
+      "verdict": "printed_as_read",
+      "note": "Printed italic 'rôle' confirmed on 400-DPI scan crop."
+    },
+    {
+      "page_number": 345,
+      "block_id": "p0345-b0007",
+      "token": "Götter.",
+      "verdict": "printed_as_read",
+      "note": "Printed German title 'Götter.' confirmed on 400-DPI scan crop."
+    }
+  ]
+}

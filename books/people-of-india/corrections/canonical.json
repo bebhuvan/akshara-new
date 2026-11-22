@@ -1,0 +1,5495 @@
+{
+  "version": "correction-v2",
+  "book_id": "people-of-india",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "fidelity-lead",
+  "corrections": [
+    {
+      "correction_id": "canon-p0627-b0002-orient",
+      "page_number": 627,
+      "block_id_hint": "p0627-b0002",
+      "anchor_text": "Photographic plate of a group of seven indigenous people standing outdoors, one holding a bow and another carrying a large woven basket.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead",
+      "note": "Rotate sideways ethnographic plate on upright page 627 90 degrees CW to upright.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0643-b0002-orient",
+      "page_number": 643,
+      "block_id_hint": "p0643-b0002",
+      "anchor_text": "Photographic plate (rotated 90 degrees counter-clockwise) showing two shirtless South Asian men seated on the ground outside a doorway, one ",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead",
+      "note": "Rotate sideways ethnographic plate on upright page 643 90 degrees CW to upright.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0647-b0002-orient",
+      "page_number": 647,
+      "block_id_hint": "p0647-b0002",
+      "anchor_text": "Photographic plate showing a man seated on a low stool working at a hearth or forge, with another figure crouching nearby and two standing f",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead",
+      "note": "Rotate sideways ethnographic plate on upright page 647 90 degrees CW to upright.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0663-b0002-orient",
+      "page_number": 663,
+      "block_id_hint": "p0663-b0002",
+      "anchor_text": "Photographic plate of a group of costumed performers or dignitaries.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead",
+      "note": "Rotate sideways ethnographic plate on upright page 663 90 degrees CW to upright.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0675-b0002-orient",
+      "page_number": 675,
+      "block_id_hint": "p0675-b0002",
+      "anchor_text": "Photographic plate (rotated 90 degrees counter-clockwise) showing a group of men and boys weaving large wicker baskets.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead",
+      "note": "Rotate sideways ethnographic plate on upright page 675 90 degrees CW to upright.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0244-b0007-fnlbl",
+      "page_number": 244,
+      "block_id_hint": "p0244-b0007",
+      "anchor_text": "[* The results of this Act during the last decade in Baroda have proved unsatisfactory. The slight decrease in the number of infant marriage",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": "*",
+      "reviewer": "fidelity-lead",
+      "note": "Restore '*' footnote note_label on bracketed editorial note.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0270-b0008-fnlbl",
+      "page_number": 270,
+      "block_id_hint": "p0270-b0008",
+      "anchor_text": "[* The Evolution of the Idea of God, 1897, p. 71.]",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": "*",
+      "reviewer": "fidelity-lead",
+      "note": "Restore '*' footnote note_label on bracketed editorial note.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0388-b0007-tbl",
+      "page_number": 388,
+      "block_id_hint": "p0388-b0007",
+      "anchor_text": "PROPORTIONS OF HEAD. (Cephalic Index.) | PROPORTIONS OF NOSE. (Nasal Index.) | RELATIVE PROMINENCE OF ROOT OF NOSE. (Orbito-Nasal Index.) | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPORTIONS OF HEAD. (Cephalic Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF NOSE. (Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "RELATIVE PROMINENCE OF ROOT OF NOSE. (Orbito-Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE. C.M.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Set colspan=2 on top anthropometric summary headers to match 2-column sub-blocks.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0390-b0006-tbl",
+      "page_number": 390,
+      "block_id_hint": "p0390-b0006",
+      "anchor_text": "PROPORTIONS OF HEAD.\n(Cephalic Index.) | PROPORTIONS OF NOSE.\n(Nasal Index.) | RELATIVE PROMINENCE OF ROOT OF NOSE.\n(Orbito-Nasal Index.)",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPORTIONS OF HEAD.\n(Cephalic Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF NOSE.\n(Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "RELATIVE PROMINENCE OF ROOT OF NOSE.\n(Orbito-Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Set colspan=2 on top anthropometric summary headers to match 2-column sub-blocks.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0394-b0006-tbl",
+      "page_number": 394,
+      "block_id_hint": "p0394-b0006",
+      "anchor_text": "PROPORTIONS OF HEAD.\n(Cephalic Index.) | PROPORTIONS OF NOSE.\n(Nasal Index.) | RELATIVE PROMINENCE OF ROOT OF NOSE.\n(Orbito-Nasal Index.) | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPORTIONS OF HEAD.\n(Cephalic Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF NOSE.\n(Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "RELATIVE PROMINENCE OF ROOT OF NOSE.\n(Orbito-Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.\nC.M.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Set colspan=2 on top anthropometric summary headers to match 2-column sub-blocks.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0396-b0006-tbl",
+      "page_number": 396,
+      "block_id_hint": "p0396-b0006",
+      "anchor_text": "PROPORTIONS OF HEAD.\n(Cephalic Index.) | PROPORTIONS OF NOSE.\n(Nasal Index.) | RELATIVE PROMINENCE OF ROOT OF NOSE.\n(Orbito-Nasal Index.)",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPORTIONS OF HEAD.\n(Cephalic Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF NOSE.\n(Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "RELATIVE PROMINENCE OF ROOT OF NOSE.\n(Orbito-Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Set colspan=2 on top anthropometric summary headers to match 2-column sub-blocks.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0400-b0006-tbl",
+      "page_number": 400,
+      "block_id_hint": "p0400-b0006",
+      "anchor_text": "PROPORTIONS OF HEAD. (Cephalic Index.) | PROPORTIONS OF NOSE. (Nasal Index.) | RELATIVE PROMINENCE OF ROOT OF NOSE. (Orbito-Nasal Index.) | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPORTIONS OF HEAD. (Cephalic Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF NOSE. (Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "RELATIVE PROMINENCE OF ROOT OF NOSE. (Orbito-Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE. C.M.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Set colspan=2 on top anthropometric summary headers to match 2-column sub-blocks.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0410-b0006-tbl",
+      "page_number": 410,
+      "block_id_hint": "p0410-b0006",
+      "anchor_text": "PROPORTIONS OF HEAD.\n(Cephalic Index.) | PROPORTIONS OF NOSE.\n(Nasal Index.) | STATURE. | C.M.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPORTIONS OF HEAD.\n(Cephalic Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF NOSE.\n(Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.\nC.M.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Set colspan=2 on top anthropometric summary headers to match 2-column sub-blocks.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0412-b0006-tbl",
+      "page_number": 412,
+      "block_id_hint": "p0412-b0006",
+      "anchor_text": "PROPORTIONS OF HEAD. (Cephalic Index.) | PROPORTIONS OF NOSE. (Nasal Index.) | STATURE. C.M.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPORTIONS OF HEAD. (Cephalic Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF NOSE. (Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE. C.M.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Set colspan=2 on top anthropometric summary headers to match 2-column sub-blocks.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0414-b0006-tbl",
+      "page_number": 414,
+      "block_id_hint": "p0414-b0006",
+      "anchor_text": "PROPORTIONS OF HEAD.\n(Cephalic Index.) | PROPORTIONS OF NOSE.\n(Nasal Index.) | STATURE. | C.M.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPORTIONS OF HEAD.\n(Cephalic Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF NOSE.\n(Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.\nC.M.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Set colspan=2 on top anthropometric summary headers to match 2-column sub-blocks.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0420-b0006-tbl",
+      "page_number": 420,
+      "block_id_hint": "p0420-b0006",
+      "anchor_text": "PROPORTIONS OF HEAD.\n(Cephalic Index.) | PROPORTIONS OF NOSE.\n(Nasal Index.) | STATURE.\nC.M.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPORTIONS OF HEAD.\n(Cephalic Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF NOSE.\n(Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.\nC.M.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Set colspan=2 on top anthropometric summary headers to match 2-column sub-blocks.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0426-b0006-tbl",
+      "page_number": 426,
+      "block_id_hint": "p0426-b0006",
+      "anchor_text": "PROPORTIONS OF HEAD.\n(Cephalic Index.) | PROPORTIONS OF NOSE.\n(Nasal Index.) | RELATIVE PROMINENCE OF ROOT OF NOSE.\n(Orbito-Nasal Index.) | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPORTIONS OF HEAD.\n(Cephalic Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF NOSE.\n(Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "RELATIVE PROMINENCE OF ROOT OF NOSE.\n(Orbito-Nasal Index.)",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.\nC.M.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Set colspan=2 on top anthropometric summary headers to match 2-column sub-blocks.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0390-b0011-fig",
+      "page_number": 390,
+      "block_id_hint": "p0390-b0011",
+      "anchor_text": "Indices. | Number of subjects. | Percentage on number of subjects. (5, 10, 15, 20, 25, 30, 35)",
+      "op": "set_text",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        580,
+        105,
+        935,
+        935
+      ],
+      "replacement_tagged_text": "Seriation chart of Cephalic Index (HEAD: Long Heads, Medium Heads) for Turko-Iranian Type (Mir Jats).",
+      "reviewer": "fidelity-lead",
+      "note": "Convert lower seriation diamond-bar chart rows on p. 390 into illustration matching sibling seriation leaves.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0390-b0012-drop",
+      "page_number": 390,
+      "block_id_hint": "p0390-b0012",
+      "anchor_text": "HEAD.",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0390-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0390-b0013-drop",
+      "page_number": 390,
+      "block_id_hint": "p0390-b0013",
+      "anchor_text": "LONG HEADS (Dolicho-cephalic). | 72·5 and under 75 | 5 | 10",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0390-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0390-b0014-drop",
+      "page_number": 390,
+      "block_id_hint": "p0390-b0014",
+      "anchor_text": "MEDIUM HEADS (Meso-cephalic). | 75 and under 77·5 | 6 | 12",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0390-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0390-b0015-drop",
+      "page_number": 390,
+      "block_id_hint": "p0390-b0015",
+      "anchor_text": "77·5 and under 80 | 8 | 17",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0390-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0406-b0011-fig",
+      "page_number": 406,
+      "block_id_hint": "p0406-b0011",
+      "anchor_text": "Indices. | Number of subjects. | Percentage on number of subjects.\n35  30  25  20  15  10  5",
+      "op": "set_text",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        55,
+        495,
+        925,
+        930
+      ],
+      "replacement_tagged_text": "Seriation chart of Cephalic Index and Nasal Index (HEAD and NOSE) for Scytho-Dravidian Type (Coorg).",
+      "reviewer": "fidelity-lead",
+      "note": "Convert lower seriation diamond-bar chart rows on p. 406 into illustration matching sibling seriation leaves.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0406-b0012-drop",
+      "page_number": 406,
+      "block_id_hint": "p0406-b0012",
+      "anchor_text": "HEAD.",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0406-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0406-b0013-drop",
+      "page_number": 406,
+      "block_id_hint": "p0406-b0013",
+      "anchor_text": "Long Heads\n(Dolicho-cephalic). | 72·5 and under 75 | 3 | 9",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0406-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0406-b0014-drop",
+      "page_number": 406,
+      "block_id_hint": "p0406-b0014",
+      "anchor_text": "Medium Heads\n(Meso-cephalic). | 75 and under 77·5 | 6 | 19",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0406-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0406-b0015-drop",
+      "page_number": 406,
+      "block_id_hint": "p0406-b0015",
+      "anchor_text": "77·5 and under 80 | 9 | 28",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0406-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0406-b0016-drop",
+      "page_number": 406,
+      "block_id_hint": "p0406-b0016",
+      "anchor_text": "Broad Heads\n(Brachy-cephalic). | 80 and under 82·5 | 6 | 19",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0406-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0406-b0017-drop",
+      "page_number": 406,
+      "block_id_hint": "p0406-b0017",
+      "anchor_text": "82·5 and under 85 | 5 | 16",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0406-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0406-b0018-drop",
+      "page_number": 406,
+      "block_id_hint": "p0406-b0018",
+      "anchor_text": "85 and over | 3 | 9",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0406-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0406-b0019-drop",
+      "page_number": 406,
+      "block_id_hint": "p0406-b0019",
+      "anchor_text": "NOSE.",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0406-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0406-b0020-drop",
+      "page_number": 406,
+      "block_id_hint": "p0406-b0020",
+      "anchor_text": "Fine Noses\n(Leptorrhine). | 60 and under 65 | 2 | 6",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0406-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0406-b0021-drop",
+      "page_number": 406,
+      "block_id_hint": "p0406-b0021",
+      "anchor_text": "65 and under 70 | 10 | 31",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by full seriation figure p0406-b0011.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0424-b0020-bbox",
+      "page_number": 424,
+      "block_id_hint": "p0424-b0020",
+      "anchor_text": "Horizontal diamond-bar chart showing Percentage on number of subjects (scale 5 to 35) for Cephalic Index categories: 1, 12, 21, 31, 18, 13, ",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        520,
+        115,
+        912,
+        935
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Widen seriation chart bbox on p. 424 to include left Index labels column.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0424-b0011-drop",
+      "page_number": 424,
+      "block_id_hint": "p0424-b0011",
+      "anchor_text": "Indices. | Number of subjects.",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by widened figure p0424-b0020.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0424-b0012-drop",
+      "page_number": 424,
+      "block_id_hint": "p0424-b0012",
+      "anchor_text": "HEAD. |  | ",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by widened figure p0424-b0020.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0424-b0013-drop",
+      "page_number": 424,
+      "block_id_hint": "p0424-b0013",
+      "anchor_text": "LONG HEADS (Dolicho-cephalic). | 70 and under 72·5 | 1",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by widened figure p0424-b0020.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0424-b0014-drop",
+      "page_number": 424,
+      "block_id_hint": "p0424-b0014",
+      "anchor_text": "72·5 and under 75 | 8",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by widened figure p0424-b0020.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0424-b0015-drop",
+      "page_number": 424,
+      "block_id_hint": "p0424-b0015",
+      "anchor_text": "MEDIUM HEADS (Meso-cephalic). | 75 and under 77·5 | 14",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by widened figure p0424-b0020.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0424-b0016-drop",
+      "page_number": 424,
+      "block_id_hint": "p0424-b0016",
+      "anchor_text": "77·5 and under 80 | 21",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by widened figure p0424-b0020.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0424-b0017-drop",
+      "page_number": 424,
+      "block_id_hint": "p0424-b0017",
+      "anchor_text": "BROAD HEADS (Brachy-cephalic). | 80 and under 82·5 | 12",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by widened figure p0424-b0020.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0424-b0018-drop",
+      "page_number": 424,
+      "block_id_hint": "p0424-b0018",
+      "anchor_text": "82·5 and under 85 | 9",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by widened figure p0424-b0020.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0424-b0019-drop",
+      "page_number": 424,
+      "block_id_hint": "p0424-b0019",
+      "anchor_text": "85 and over | 3",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Partial seriation chart labels subsumed by widened figure p0424-b0020.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0171-b0006-unc",
+      "page_number": 171,
+      "block_id_hint": "p0171-b0006",
+      "anchor_text": "There are, however, proverbs and proverbs. Some contain a truth of general application which holds good for all time and stands its ground i",
+      "op": "set_text",
+      "replacement_tagged_text": "There are, however, proverbs and proverbs. Some contain a truth of general application which holds good for all time and stands its ground in the face of social change and political or eco-nomic revolution. Such proverbs are based on universal experi-ence and embody the common-sense of mankind. Their form, indeed, may differ widely, but the underlying idea is everywhere the same and everywhere has given rise spontaneously to some telling phrase. Our own proverb “Coals to Newcastle” figures in the delicate irony of the Greeks as “Owls to Athens.” Other proverbs again have a more limited range. They express a truth rooted in experience, but the experience is that of a particular people or of a particular country, and the sayings in which it is summed up are coloured by the spirit",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0171-b0006 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0171-b0007-unc",
+      "page_number": 171,
+      "block_id_hint": "p0171-b0007",
+      "anchor_text": "* Die Sprichwörtlichen Redensarten im Deutschen Volksmuna nach Sinn und Ursprung erlaütert; Leipzig, 1888.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>*</sup> <i>Die Sprichwörtlichen Redensarten im Deutschen Volksmuna nach Sinn und Ursprung erlaütert</i>; Leipzig, 1888.",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0171-b0007 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0442-b0003-unc",
+      "page_number": 442,
+      "block_id_hint": "p0442-b0003",
+      "anchor_text": "SUMMARY OF M",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>SUMMARY OF M</i>",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0442-b0003 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0443-b0003-unc",
+      "page_number": 443,
+      "block_id_hint": "p0443-b0003",
+      "anchor_text": "YAN TYPE.",
+      "op": "set_text",
+      "replacement_tagged_text": "YAN TYPE.",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0443-b0003 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0443-b0005-unc",
+      "page_number": 443,
+      "block_id_hint": "p0443-b0005",
+      "anchor_text": "OPOR-\nNS OF\nEAD. | DIMENSIONS OF NOSE. | PROPOR-\nTIONS OF\nNOSE. | STATURE. | RELATIVE PROMINENCE\nOF ROOT OF NOSE.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "OPOR-\nNS OF\nEAD.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "DIMENSIONS OF NOSE.",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPOR-\nTIONS OF\nNOSE.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "RELATIVE PROMINENCE\nOF ROOT OF NOSE.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0443-b0005 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0443-b0006-unc",
+      "page_number": 443,
+      "block_id_hint": "p0443-b0006",
+      "anchor_text": "PHALIC\nDEX. | HEIGHT. | BREADTH. | NASAL INDEX. |  |  |  |  |  | ORBITO-NASAL\nINDEX.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PHALIC\nDEX.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "HEIGHT.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "BREADTH.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "NASAL INDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ORBITO-NASAL\nINDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0443-b0006 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0008-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0008",
+      "anchor_text": "100 | Deshasth Brāhman | Marathi | Poona, Satara,\nAhmednagar | 185·4 | 198 | 170 | 142·7 | 157 | 131 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Deshasth Brāhman",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Marathi",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Poona, Satara,\nAhmednagar",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "185·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "198",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "170",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "142·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "157",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "131",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0008 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0009-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0009",
+      "anchor_text": "100 | Mahār | Marathi | Poona | 181·6 | 195 | 165 | 140·0 | 152 | 129 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mahār",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Marathi",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Poona",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "181·6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "195",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "165",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "140·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "152",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "129",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0009 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0010-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0010",
+      "anchor_text": "100 | Kokanasth Brāh-\nman (Chitpāvan) | Marathi | Bombay and\nPoona | 186·4 | 202 | 170 | 144·2 | 155 | 122 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Kokanasth Brāh-\nman (Chitpāvan)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Marathi",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bombay and\nPoona",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "186·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "202",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "170",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "144·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "155",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "122",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0010 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0011-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0011",
+      "anchor_text": "100 | Kunbi | Marathi | Poona | 180·1 | 197 | 165 | 139·4 | 156 | 130 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Kunbi",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Marathi",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Poona",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "180·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "197",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "165",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "139·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "156",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "130",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0011 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0012-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0012",
+      "anchor_text": "100 | Koli (Sōn) | Koli Dialect | Thana | 185·0 | 201 | 171 | 143·5 | 159 | 134 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Koli (Sōn)",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Koli Dialect",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Thana",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "185·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "201",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "171",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "143·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "159",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "134",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0012 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0013-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0013",
+      "anchor_text": "100 | Marātha | Marathi | Poona | 181·3 | 195 | 166 | 142·1 | 158 | 127 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Marātha",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Marathi",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Poona",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "181·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "195",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "166",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "142·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "158",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "127",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0013 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0014-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0014",
+      "anchor_text": "100 | Shenvi Brāhman | Marathi | Bombay city | 186·2 | 201 | 170 | 147·1 | 160 | 132 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Shenvi Brāhman",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Marathi",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bombay city",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "186·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "201",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "170",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "147·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "160",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "132",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0014 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0015-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0015",
+      "anchor_text": "127 | Vania | Gujerati | Ahmedabad | 183·0 | 202 | 170 | 145·2 | 156 | 135 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "127",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Vania",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Gujerati",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Ahmedabad",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "183·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "202",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "170",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "145·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "156",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "135",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0015 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0016-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0016",
+      "anchor_text": "100 | Nāgar Brāhman | Gujerati | Ahmedabad | 184·4 | 202 | 151 | 147·1 | 166 | 132 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Nāgar Brāhman",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Gujerati",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Ahmedabad",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "184·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "202",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "151",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "147·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "166",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "132",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0016 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0017-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0017",
+      "anchor_text": "100 | Prabhu | Marathi | Satara, Poona,\nBombay (city),\nThana | 184·2 | 198 | 170 | 147·2 | 158 | 131 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Prabhu",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Marathi",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Satara, Poona,\nBombay (city),\nThana",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "184·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "198",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "170",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "147·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "158",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "131",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0017 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0018-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0018",
+      "anchor_text": "32 | Coorg* | Kodagu | Coorg | 184·0 | 195 | 168 | 147·0 | 154 | 138 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Coorg<sup>*</sup>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Kodagu",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Coorg",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "184·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "195",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "168",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "147·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "154",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "138",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0018 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0446-b0020-unc",
+      "page_number": 446,
+      "block_id_hint": "p0446-b0020",
+      "anchor_text": " | Kātkari | Kātkari | Thana | 178·8 | 199 | 160 | 133·0 | 143 | 126 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Kātkari",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Kātkari",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Thana",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "178·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "199",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "160",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "133·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "143",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "126",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0446-b0020 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0447-b0001-unc",
+      "page_number": 447,
+      "block_id_hint": "p0447-b0001",
+      "anchor_text": "NDIX III",
+      "op": "set_text",
+      "replacement_tagged_text": "NDIX III",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0447-b0001 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0447-b0004-unc",
+      "page_number": 447,
+      "block_id_hint": "p0447-b0004",
+      "anchor_text": "AVIDIAN TYPE.",
+      "op": "set_text",
+      "replacement_tagged_text": "AVIDIAN TYPE.",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0447-b0004 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0447-b0006-unc",
+      "page_number": 447,
+      "block_id_hint": "p0447-b0006",
+      "anchor_text": "ROPOR-\nONS OF\nHEAD. | DIMENSIONS OF NOSE. | PROPOR-\nTIONS OF\nNOSE. | STATURE. | RELATIVE PROMINENCE\nOF ROOT OF NOSE.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "ROPOR-\nONS OF\nHEAD.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "DIMENSIONS OF NOSE.",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPOR-\nTIONS OF\nNOSE.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.",
+          "colspan": 3,
+          "rowspan": 2
+        },
+        {
+          "text": "RELATIVE PROMINENCE\nOF ROOT OF NOSE.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0447-b0006 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0447-b0007-unc",
+      "page_number": 447,
+      "block_id_hint": "p0447-b0007",
+      "anchor_text": "EPHALIC\nINDEX. | HEIGHT. | BREADTH. | NASAL INDEX. | External bi-orbital\nBreadth (average). | Bi-orbito nasal arc\n(average). | ORBITO-NASAL\n",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "EPHALIC\nINDEX.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "HEIGHT.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "BREADTH.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "NASAL INDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "External bi-orbital\nBreadth (average).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Bi-orbito nasal arc\n(average).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "ORBITO-NASAL\nINDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0447-b0007 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0450-b0002-unc",
+      "page_number": 450,
+      "block_id_hint": "p0450-b0002",
+      "anchor_text": "APP",
+      "op": "set_text",
+      "replacement_tagged_text": "APP",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0450-b0002 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0003-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0003",
+      "anchor_text": "IDIAN TYPE.",
+      "op": "set_text",
+      "replacement_tagged_text": "IDIAN TYPE.",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0003 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0006-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0006",
+      "anchor_text": "AD. | PROPORTIONS OF\nHEAD. | DIMENSIONS OF NOSE. | PROPORTIONS OF\nNOSE. | STATURE.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "AD.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF\nHEAD.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "DIMENSIONS OF NOSE.",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF\nNOSE.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0006 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0007-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0007",
+      "anchor_text": "EADTH\nREME). | Cephalic Index. | Height. | Breadth. | Nasal Index. | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>EADTH\nREME).</sc>",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Cephalic Index.</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Height.</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Breadth.</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Nasal Index.</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0007 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0008-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0008",
+      "anchor_text": "Maximum. | Minimum. | Average. | Maximum. | Minimum. | Average. | Maximum. | Minimum. | Average. | Maximum. | Minimum. | Average. | Maximum.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0008 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0009-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0009",
+      "anchor_text": "54 | 130 | 76·5 | 83·3 | 68·0 | 46 | 51 | 40 | 35 | 39 | 32 | 77·5 | 91·1 | 66·7 | 1629 | 1734 | 1522",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "54",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "130",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "76·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "83·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "68·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "46",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "51",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "77·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "91·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "66·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1629",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1734",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1522",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0009 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0010-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0010",
+      "anchor_text": "52 | 132 | 77·0 | 83·4 | 71·0 | 48 | 54 | 44 | 36 | 42 | 32 | 75·8 | 87·2 | 66·0 | 1634 | 1750 | 1514",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "132",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "77·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "83·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "71·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "54",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "44",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "75·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "87·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "66·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1634",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1750",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1514",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0010 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0011-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0011",
+      "anchor_text": "48 | 134 | 77·1 | 85·9 | 70·3 | 48 | 52 | 44 | 36 | 41 | 34 | 76·2 | 93·2 | 66·7 | 1639 | 1750 | 1538",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "134",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "77·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "85·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "70·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "44",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "76·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "93·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "66·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1639",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1750",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1538",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0011 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0012-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0012",
+      "anchor_text": "52 | 134 | 77·7 | 87·0 | 65·0 | 48 | 53 | 42 | 35 | 40 | 32 | 73·4 | 88·9 | 60·4 | 1658 | 1745 | 1522",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "134",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "77·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "87·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "65·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "53",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "60·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1658",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1745",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1522",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0012 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0013-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0013",
+      "anchor_text": "52 | 133 | 77·9 | 88·2 | 72·2 | 47 | 53 | 43 | 36 | 43 | 32 | 77·8 | 100·0 | 65·3 | 1610 | 1683 | 1532",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "133",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "77·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "72·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "53",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "77·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "100·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "65·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1610",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1683",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1532",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0013 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0014-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0014",
+      "anchor_text": "52 | 132 | 78·1 | 85·3 | 70·8 | 46 | 48 | 43 | 36 | 40 | 34 | 79·4 | 91·0 | 65·2 | 1654 | 1766 | 1560",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "132",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "78·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "85·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "70·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "46",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "79·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "91·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "65·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1654",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1766",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1560",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0014 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0015-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0015",
+      "anchor_text": "50 | 134 | 78·3 | 87·9 | 73·7 | 47 | 52 | 43 | 35 | 38 | 31 | 74·6 | 86·4 | 61·5 | 1656 | 1730 | 1578",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "50",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "134",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "78·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "87·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "74·6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "61·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1656",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1730",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1578",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0015 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0016-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0016",
+      "anchor_text": "51 | 132 | 78·7 | 86·2 | 72·8 | 47 | 53 | 41 | 35 | 38 | 32 | 73·2 | 83·7 | 61·5 | 1599 | 1714 | 1538",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "51",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "132",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "78·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "72·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "53",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "83·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "61·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1599",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1714",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1538",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0016 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0017-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0017",
+      "anchor_text": "54 | 134 | 78·9 | 88·4 | 72·9 | 47 | 52 | 41 | 35 | 42 | 30 | 74·9 | 92·2 | 63·3 | 1627 | 1754 | 1474",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "54",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "134",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "78·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "72·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "74·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "92·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "63·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1627",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1754",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1474",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0017 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0018-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0018",
+      "anchor_text": "52 | 132 | 79·1 | 86·8 | 70·4 | 47 | 52 | 42 | 35 | 38 | 31 | 74·5 | 88·1 | 64·7 | 1651 | 1736 | 1576",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "132",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "79·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "70·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "74·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "64·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1651",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1736",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1576",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0018 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0019-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0019",
+      "anchor_text": "54 | 138 | 79·8 | 92·2 | 70·7 | 49 | 52 | 46 | 36 | 41 | 33 | 73·6 | 84·1 | 63·5 | 1613 | 1684 | 1544",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "54",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "138",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "79·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "92·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "70·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "49",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "46",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "33",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73·6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "84·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "63·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1613",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1684",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1544",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0019 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0020-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0020",
+      "anchor_text": "48 | 136 | 80·0 | 88·1 | 73·7 | 47 | 50 | 42 | 36 | 46 | 33 | 77·5 | 93·9 | 68·8 | 1605 | 1689 | 1514",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "136",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "80·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "50",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "46",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "33",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "77·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "93·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "68·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1605",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1689",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1514",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0020 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0021-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0021",
+      "anchor_text": "52 | 140 | 80·5 | 86·7 | 74·5 | 48 | 53 | 44 | 35 | 38 | 32 | 73·7 | 84·4 | 62·7 | 1643 | 1724 | 1550",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "140",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "80·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "74·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "53",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "44",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "84·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "62·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1643",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1724",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1550",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0021 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0022-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0022",
+      "anchor_text": "55 | 136 | 80·8 | 87·1 | 74·7 | 47 | 52 | 43 | 35 | 38 | 32 | 74·6 | 80·9 | 65·3 | 1618 | 1686 | 1546",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "55",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "136",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "80·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "87·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "74·7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "74·6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "80·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "65·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1618",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1686",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1546",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0022 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0023-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0023",
+      "anchor_text": "50 | 134 | 81·8 | 88·2 | 76·1 | 47 | 51 | 43 | 35 | 40 | 32 | 74·8 | 86·1 | 62·3 | 1611 | 1700 | 1478",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "50",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "134",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "81·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "76·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "51",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "74·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86·1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "62·3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1611",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1700",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1478",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0023 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0451-b0024-unc",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0024",
+      "anchor_text": "54 | 136 | 82·2 | 90·0 | 73·9 | 47 | 52 | 41 | 35 | 38 | 31 | 74·8 | 84·4 | 61·5 | 1603 | 1676 | 1525",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "54",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "136",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "82·2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90·0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73·9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "74·8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "84·4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "61·5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1603",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1676",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1525",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0451-b0024 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0457-b0001-unc",
+      "page_number": 457,
+      "block_id_hint": "p0457-b0001",
+      "anchor_text": "DIX III",
+      "op": "set_text",
+      "replacement_tagged_text": "DIX III",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0457-b0001 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0457-b0004-unc",
+      "page_number": 457,
+      "block_id_hint": "p0457-b0004",
+      "anchor_text": "CEYLON. (In order of Nasal Index.)",
+      "op": "set_text",
+      "replacement_tagged_text": "CEYLON. (In order of Nasal Index.)",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0457-b0004 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0460-b0001-unc",
+      "page_number": 460,
+      "block_id_hint": "p0460-b0001",
+      "anchor_text": "APPE",
+      "op": "set_text",
+      "replacement_tagged_text": "APPE",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0460-b0001 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0460-b0005-unc",
+      "page_number": 460,
+      "block_id_hint": "p0460-b0005",
+      "anchor_text": "Number of subjects. | NAME OF TRIBE OR CASTE. | Language or Dialect. | Locality. | DIMENSIONS OF HEAD. | PR...",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Number of subjects.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "NAME OF TRIBE OR CASTE.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Language or Dialect.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Locality.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "DIMENSIONS OF HEAD.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "PR",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0460-b0005 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0460-b0006-unc",
+      "page_number": 460,
+      "block_id_hint": "p0460-b0006",
+      "anchor_text": "LENGTH (GLABELLO-OCCIPITAL). | BREADTH (EXTREME). | CE...",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "LENGTH (GLABELLO-OCCIPITAL).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "BREADTH (EXTREME).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "CE",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0460-b0006 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0461-b0006-unc",
+      "page_number": 461,
+      "block_id_hint": "p0461-b0006",
+      "anchor_text": "OR-\nOF\nD. | DIMENSIONS OF NOSE. | PROPOR-\nTIONS OF\nNOSE. | STATURE. | RELATIVE PROMINENCE OF\nROOT OF NOSE.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "OR-\nOF\nD.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "DIMENSIONS OF NOSE.",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPOR-\nTIONS OF\nNOSE.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "RELATIVE PROMINENCE OF\nROOT OF NOSE.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0461-b0006 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0461-b0007-unc",
+      "page_number": 461,
+      "block_id_hint": "p0461-b0007",
+      "anchor_text": "ALIC\nEX. | HEIGHT. | BREADTH. | NASAL INDEX. | Average. | Maximum. | Minimum. | External orbital\nbreadth (average). | Bi-orbito nasal arc\n(a",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "ALIC\nEX.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "HEIGHT.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "BREADTH.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "NASAL INDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Average.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "External orbital\nbreadth (average).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Bi-orbito nasal arc\n(average).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "ORBITO-NASAL\nINDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0461-b0007 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0461-b0008-unc",
+      "page_number": 461,
+      "block_id_hint": "p0461-b0008",
+      "anchor_text": "Maximum. | Minimum. | Average. | Maximum. | Minimum. | Average. | Maximum. | Minimum. | Average. | Maximum. | Minimum. | Average. | Maximum.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Average.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Maximum.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Minimum.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0461-b0008 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0461-b0040-unc",
+      "page_number": 461,
+      "block_id_hint": "p0461-b0040",
+      "anchor_text": "l. Waddell.",
+      "op": "set_text",
+      "replacement_tagged_text": "ol. Waddell.",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0461-b0040 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0464-b0002-unc",
+      "page_number": 464,
+      "block_id_hint": "p0464-b0002",
+      "anchor_text": "APPE",
+      "op": "set_text",
+      "replacement_tagged_text": "APPE",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0464-b0002 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0001-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0001",
+      "anchor_text": "APPENDIX III",
+      "op": "set_text",
+      "replacement_tagged_text": "NDIX III",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0001 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0003-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0003",
+      "anchor_text": "MONGOLOID TYPE.",
+      "op": "set_text",
+      "replacement_tagged_text": "OID TYPE.",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0003 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0004-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0004",
+      "anchor_text": ", AND ASSAM. (In order of Orbito-Nasal Index—Risley.)",
+      "op": "set_text",
+      "replacement_tagged_text": ", AND ASSAM. (In order of Orbito-Nasal Index—Risley.)",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0004 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0005-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0005",
+      "anchor_text": "PROPOR- TIONS OF HEAD. | DIMENSIONS OF NOSE. | PROPOR- TIONS OF NOSE. | STATURE. | RELATIVE PROMINENCE OF ROOT OF NOSE.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPOR- TIONS OF HEAD.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "DIMENSIONS OF NOSE.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPOR- TIONS OF NOSE.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "RELATIVE PROMINENCE OF ROOT OF NOSE.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0005 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0006-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0006",
+      "anchor_text": "CEPHALIC INDEX. | HEIGHT. | BREADTH. | NASAL INDEX. | External orbital breadth (average). | Bi-orbital nasal arc (average). | ORBITO-NASAL I",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "CEPHALIC INDEX.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "HEIGHT.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "BREADTH.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "NASAL INDEX.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "External orbital breadth (average).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bi-orbital nasal arc (average).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ORBITO-NASAL INDEX.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0006 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0027-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0027",
+      "anchor_text": "87 | 75 | 48 | 54 | 41 | 37 | 41 | 36 | 77.0 | 88 | 73 | 1672 | 1747 | 1611 | 110.0 | 120.0 | 109.0 | 115 | 105",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "87",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "75",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "54",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "37",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "77.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1672",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1747",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1611",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "110.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "120.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "109.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "115",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "105",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0027 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0028-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0028",
+      "anchor_text": "83 | 73 | 51.8 | 59 | 38 | 38.3 | 47 | 31 | 73.9 | 103 | 58 | 1633 | 1760 | 1520 | 119.8 | 130.8 | 109.1 | 120 | 103",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "83",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "51.8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "59",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38.3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73.9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "103",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "58",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1633",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1760",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1520",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "119.8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "130.8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "109.1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "120",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "103",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0028 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0029-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0029",
+      "anchor_text": "86 | 78 | 45 | 49 | 42 | 37 | 41 | 36 | 82.2 | 91 | 76 | 1634 | 1748 | 1570 | 106.0 | 112.0 | 105.6 | 109 | 102",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "86",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "78",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "49",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "37",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "82.2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "91",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "76",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1634",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1748",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1570",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "106.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "112.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "105.6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "109",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "102",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0029 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0030-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0030",
+      "anchor_text": "84 | 71 | 43 | 45 | 42 | 39 | 43 | 38 | 90.6 | 100 | 84 | 1643 | 1722 | 1852 | 104.0 | 114.0 | 109.6 | 114 | 104",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "84",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "71",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90.6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "84",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1643",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1722",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1852",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "104.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "114.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "109.6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "114",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "104",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0030 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0031-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0031",
+      "anchor_text": "84 | 73 | 42 | 50 | 35 | 37 | 49 | 33 | 88.0 | 118 | 72 | 1608 | 1734 | 1483 | 103.0 | 113.0 | 109.7 | 116 | 103",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "84",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "50",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "37",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "49",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "33",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "118",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "72",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1608",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1734",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1483",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "103.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "113.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "109.7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "116",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "103",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0031 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0032-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0032",
+      "anchor_text": "91 | 73 | 48.9 | 58 | 38 | 38.4 | 43 | 34 | 78.5 | 102 | 65 | 1698 | 1746 | 1476 | 117.0 | 128.6 | 109.9 | 114 | 105",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "91",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "48.9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "58",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38.4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "78.5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "102",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "65",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1698",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1746",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1476",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "117.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "128.6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "109.9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "114",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "105",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0032 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0033-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0033",
+      "anchor_text": "90 | 75 | 43 | 49 | 41 | 39 | 41 | 36 | 81.6 | 100 | 80 | 1579 | 1628 | 1490 | 108.0 | 119.0 | 110.1 | 115 | 107",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "90",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "75",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "49",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "81.6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "80",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1579",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1628",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1490",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "108.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "119.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "110.1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "115",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "107",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0033 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0034-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0034",
+      "anchor_text": "89 | 76 | 50.7 | 57 | 44 | 37.2 | 42 | 34 | 73.3 | 81 | 64 | 1614 | 1706 | 1470 | 108.6 | 119.7 | 110.2 | 116 | 104",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "89",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "76",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "50.7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "57",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "44",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "37.2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73.3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "81",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "64",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1614",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1706",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1470",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "108.6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "119.7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "110.2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "116",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "104",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0034 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0035-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0035",
+      "anchor_text": "87 | 73 | 44 | 51 | 40 | 37 | 41 | 34 | 84.0 | 100 | 75 | 1564 | 1700 | 1518 | 105.0 | 116.0 | 110.4 | 119 | 103",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "87",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "44",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "51",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "37",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "84.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "75",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1564",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1700",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1518",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "105.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "116.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "110.4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "119",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "103",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0035 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0036-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0036",
+      "anchor_text": "89 | 69 | 45 | 52 | 39 | 37 | 42 | 32 | 82.2 | 100 | 68 | 1612 | 1713 | 1505 | 107.0 | 119.0 | 111.2 | 119 | 102",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "89",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "69",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "45",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "37",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "82.2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "100",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "68",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1612",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1713",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1505",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "107.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "119.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "111.2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "119",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "102",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0036 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0037-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0037",
+      "anchor_text": "91 | 74 | 47 | 56 | 40 | 38 | 42 | 29 | 80.8 | 95 | 60 | 1605 | 1695 | 1528 | 104.0 | 116.0 | 111.5 | 128 | 104",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "91",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "74",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "56",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "29",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "80.8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "95",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "60",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1605",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1695",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1528",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "104.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "116.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "111.5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "128",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "104",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0037 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0038-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0038",
+      "anchor_text": "91 | 75 | 44 | 49 | 38 | 36 | 41 | 33 | 81.8 | 90 | 73 | 1589 | 1720 | 1490 | 103.0 | 115.0 | 111.6 | 124 | 104",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "91",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "75",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "44",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "49",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "33",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "81.8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1589",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1720",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1490",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "103.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "115.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "111.6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "124",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "104",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0038 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0039-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0039",
+      "anchor_text": "82 | 74 | 43 | 49 | 37 | 39 | 44 | 36 | 90.6 | 105 | 73 | 1605 | 1695 | 1528 | 102.0 | 114.0 | 111.7 | 128 | 104",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "82",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "74",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "49",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "37",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "44",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "90.6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "105",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1605",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1695",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1528",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "102.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "114.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "111.7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "128",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "104",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0039 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0040-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0040",
+      "anchor_text": "80 | 71 | 41 | 47 | 36 | 39 | 43 | 35 | 95.1 | 117 | 83 | 1588 | 1679 | 1512 | 102.0 | 114.0 | 111.7 | 119 | 102",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "80",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "71",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "39",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "95.1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "117",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "83",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1588",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1679",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1512",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "102.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "114.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "111.7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "119",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "102",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0040 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0465-b0041-unc",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0041",
+      "anchor_text": "81 | 78 | 44 | 48 | 38 | 36 | 38 | 35 | 81.8 | 95 | 76 | 1591 | 1607 | 1582 | 110.0 | 124.0 | 112.7 | 119 | 106",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "81",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "78",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "44",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "48",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "38",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "81.8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "95",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "76",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1591",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1607",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1582",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "110.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "124.0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "112.7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "119",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "106",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead",
+      "note": "Resolve verified gutter <unclear> span(s) in p0465-b0041 against 400-DPI crop / 3x PDF gutter strip.",
+      "created_at": "2026-11-22T19:20:00+00:00"
+    }
+  ]
+}

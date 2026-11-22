@@ -1,0 +1,299 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "modern-religious-movements-india",
+  "check_id": "audit-d49-wave1-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T18:31:35.818204+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 54,
+      "block_id": "p0054-b0004",
+      "token": "Brahma, Brāhma",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 76,
+      "block_id": "p0076-b0003",
+      "token": "Vaishnavas, Vaishṇavas",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 89,
+      "block_id": "p0089-b0004",
+      "token": "Brahma, Brāhma",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 90,
+      "block_id": "p0090-b0005",
+      "token": "Vaishnava, Vaishṇava",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 105,
+      "block_id": "p0105-b0003",
+      "token": "Mahila, Mahilā",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 107,
+      "block_id": "p0107-b0004",
+      "token": "Samajes, Samājes",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 107,
+      "block_id": "p0107-b0006",
+      "token": "Prarthana, Prārthanā",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 109,
+      "block_id": "p0109-b0006",
+      "token": "Prarthana, Prārthanā",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 117,
+      "block_id": "p0117-b0006",
+      "token": "Gujarat, Gujarāt",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 164,
+      "block_id": "p0164-b0005",
+      "token": "Brahmas, Brāhmas",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 177,
+      "block_id": "p0177-b0005",
+      "token": "Muhammad, Muḥammad",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 187,
+      "block_id": "p0187-b0005",
+      "token": "Muhammad, Muḥammad",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 196,
+      "block_id": "p0196-b0004",
+      "token": "Maharaj, Mahārāj",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 207,
+      "block_id": "p0207-b0003",
+      "token": "Radha, Radhasoami, Rādhā, Rādhāsoāmi, Satsang, Satsaṅg",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 223,
+      "block_id": "p0223-b0005",
+      "token": "Brahma, Brāhma",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 247,
+      "block_id": "p0247-b0004",
+      "token": "Nivedita, Niveditā",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 298,
+      "block_id": "p0298-b0004",
+      "token": "Mahatmas, Mahātmas",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 303,
+      "block_id": "p0303-b0003",
+      "token": "Vishnu, Vishṇu",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 303,
+      "block_id": "p0303-b0004",
+      "token": "Vishnu, Vishṇu",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 346,
+      "block_id": "p0346-b0004",
+      "token": "Vedanta, Vedānta",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 346,
+      "block_id": "p0346-b0005",
+      "token": "Sabha, Sabhā",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 346,
+      "block_id": "p0346-b0006",
+      "token": "Vedanta, Vedānta",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 346,
+      "block_id": "p0346-b0009",
+      "token": "Sabha, Sabhā",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 347,
+      "block_id": "p0347-b0003",
+      "token": "Vedanta, Vedānta",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 355,
+      "block_id": "p0355-b0007",
+      "token": "Patrika, Patrikā",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 356,
+      "block_id": "p0356-b0008",
+      "token": "Sarasvati, Sarasvatī",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 357,
+      "block_id": "p0357-b0009",
+      "token": "Sabhas, Sabhās",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 358,
+      "block_id": "p0358-b0009",
+      "token": "Darbhanga, Darbhaṅga",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 360,
+      "block_id": "p0360-b0004",
+      "token": "Mahamandal, Mahāmaṇḍal",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 363,
+      "block_id": "p0363-b0004",
+      "token": "Sanatana, Sanātana",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 383,
+      "block_id": "p0383-b0006",
+      "token": "Amritsar, Amṛitsār, Khalsa, Khālsā, Nanak, Nānak",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 388,
+      "block_id": "p0388-b0004",
+      "token": "Muhammadans, Muḥammadans",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 400,
+      "block_id": "p0400-b0006",
+      "token": "Muhammadans, Muḥammadans",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 487,
+      "block_id": "p0487-b0004",
+      "token": "Narayana, Nārāyaṇa",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 505,
+      "block_id": "p0505-b0044",
+      "token": "Sarasvati, Sarasvatī",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 152,
+      "block_id": "p0152-b0004",
+      "token": "1,2,3,4,6,7",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": "correction-v2",
+  "book_id": "modern-religious-movements-india",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-wave1-v1-p0017-b0002-1",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0002",
+      "anchor_text": "CHAPTER",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC column header 'CHAPTER' on page 17 is misclassified as body; reclassify as heading to match page 18 (p0018-b0003).",
+      "created_at": "2026-11-22T18:26:56.886838+00:00",
+      "replacement_type": "heading"
+    }
+  ]
+}

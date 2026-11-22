@@ -1,0 +1,175 @@
+{
+  "version": "correction-v2",
+  "book_id": "people-of-india",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0428-b0006-tbl",
+      "page_number": 428,
+      "block_id_hint": "p0428-b0006",
+      "anchor_text": "PROPORTIONS OF HEAD.\n(Cephalic Index.) | PROPORTIONS OF NOSE.\n(Nasal Index.) | RELATIVE PROMINENCE OF ROOT OF NOSE.\n(Orbito-Nasal Index.) | STATURE.\nC.M.",
+      "op": "set_cells",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B 450-DPI table_reconstruct aligned table cells.",
+      "created_at": "2026-11-22T19:01:14.281487+00:00",
+      "replacement_cells": [
+        {
+          "text": "PROPORTIONS OF HEAD.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF NOSE.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "RELATIVE PROMINENCE OF ROOT OF NOSE.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ]
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0013-b0002-tok",
+      "page_number": 13,
+      "block_id_hint": "p0013-b0002",
+      "anchor_text": "In an article on “Magic and Religion” published in the Quarterly Review of last July, Mr. Edward Clodd complains that certain observations of mine on the subjec",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T19:01:14.326286+00:00",
+      "replacement_tagged_text": "<sc>In</sc> an article on “Magic and Religion” published in the <i>Quarterly Review</i> of last July, Mr. Edward Clodd complains that certain observations of mine on the subject of “the impersonal stage of religion” are hidden away under the “prosaic title” of the Report on the Census of India, 1901. The charge is just, and the offence is aggravated by the fact that the Report in question weighs seven pounds and is cumbered with many statistics. Mr. Clodd’s grievance may, however, perhaps be thought to justify me in venturing to reprint, in a more handy form, the less dreary portions of my own contributions to the Report, with such revision and expansion as seemed to be called for. Two new chapters have been added. One of these, Caste in Proverbs and Popular Sayings, is an attempt to give a much-described people the chance of describing themselves in their own direct and homely fashion. It is, in fact, a mosaic of proverbs, selected from the ample material which will be found in Appendix I, and fitted together into a connected whole with the minimum of comment and explanation. In the chapter on Caste and Nationality I have endeavoured to analyse the causes and to forecast the prospects of the Indian nationalist movement of recent years. Being anxious above all things to avoid giving offence, I submitted the proofs to Mr. Nagendra Nath Ghose, Fellow of the Calcutta University, and Editor of the <i>Indian Nation</i>, a sober thinker, who holds that the people of India “should conceive national unity as their chief aim, and the realisation of it as their chief duty.”<sup>*</sup> Mr. Ghose gives me the comforting assurance—“I have discovered no sentiment with which I am not in agreement.”"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0438-b0034-tok",
+      "page_number": 438,
+      "block_id_hint": "p0438-b0034",
+      "anchor_text": "* Mr. B. A",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T19:01:14.341018+00:00",
+      "replacement_tagged_text": "<sup>*</sup> Mr. B. A"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0443-b0001-tok",
+      "page_number": 443,
+      "block_id_hint": "p0443-b0001",
+      "anchor_text": "DIX III",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (unclear -> DIX).",
+      "created_at": "2026-11-22T19:01:14.341222+00:00",
+      "replacement_tagged_text": "DIX III"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0450-b0006-tok",
+      "page_number": 450,
+      "block_id_hint": "p0450-b0006",
+      "anchor_text": "[E. THU",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (unclear -> Thu).",
+      "created_at": "2026-11-22T19:01:14.346202+00:00",
+      "replacement_tagged_text": "[E. Thu"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0451-b0001-tok",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0001",
+      "anchor_text": "DIX III",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (unclear -> DIX).",
+      "created_at": "2026-11-22T19:01:14.346309+00:00",
+      "replacement_tagged_text": "DIX III"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0451-b0002-tok",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0002",
+      "anchor_text": "EASUREMENTS.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T19:01:14.346507+00:00",
+      "replacement_tagged_text": "<i>EASUREMENTS.</i>"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0451-b0004-tok",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0004",
+      "anchor_text": "order of Cephalic Index.)",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T19:01:14.346729+00:00",
+      "replacement_tagged_text": "order of Cephalic Index.)"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0451-b0005-tok",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0005",
+      "anchor_text": "N, Esquire.]",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T19:01:14.346923+00:00",
+      "replacement_tagged_text": "<sc>N, Esquire.</sc>]"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0457-b0002-tok",
+      "page_number": 457,
+      "block_id_hint": "p0457-b0002",
+      "anchor_text": "EASUREMENTS.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T19:01:14.359887+00:00",
+      "replacement_tagged_text": "<i>EASUREMENTS.</i>"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0457-b0003-tok",
+      "page_number": 457,
+      "block_id_hint": "p0457-b0003",
+      "anchor_text": "IAN TYPE.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T19:01:14.360018+00:00",
+      "replacement_tagged_text": "IAN TYPE."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0096-b0005-applbl",
+      "page_number": 96,
+      "block_id_hint": "p0096-b0005",
+      "anchor_text": "[* See his “The Pulse of Asia,” 1907, chap. xvi., p. 315, et seq. In a lecture delivered by Professor J. W. Gregory to the Royal Geographical Society on Decembe",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B apparatus_pair recovered printed footnote label '*'.",
+      "created_at": "2026-11-22T19:01:14.382491+00:00",
+      "replacement_tagged_text": "[<sup>*</sup> See his “The Pulse of Asia,” 1907, chap. xvi., p. 315, <i>et seq.</i> In a lecture delivered by Professor J. W. Gregory to the Royal Geographical Society on December 8, 1913 (<i>The Times</i>, December 9, 1913), after a survey of the conditions in Africa, Asia, and America, he observed that, owing to the varied nature of the evidence to be considered, the extensive and scattered literature whence much of that evidence had to be gleaned, and the contradictory opinions expressed by high authorities, the problem whether the earth was drying up was hedged about with difficulties. Archæological and historical evidence showed that Central Asia and even the coasts of Persia and Baluchistan had a very arid climate in the earliest times of which we had human record. Though it must be admitted that, while there was a strong balance of opinion in favour of the view that aridity was being still increased, there were weighty authorities on the other side.]",
+      "replacement_note_label": "*"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0251-b0008-applbl",
+      "page_number": 251,
+      "block_id_hint": "p0251-b0008",
+      "anchor_text": "[* Ed. 1744, vol. i., p. 310.]",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B apparatus_pair recovered printed footnote label '*'.",
+      "created_at": "2026-11-22T19:01:14.383364+00:00",
+      "replacement_tagged_text": "[<sup>*</sup> Ed. 1744, vol. i., p. 310.]",
+      "replacement_note_label": "*"
+    }
+  ]
+}

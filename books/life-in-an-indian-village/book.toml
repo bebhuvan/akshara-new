@@ -1,0 +1,25 @@
+[book]
+book_id = "life-in-an-indian-village"
+title = "Life in an Indian Village"
+subtitle = "With an Introduction by the Right Honourable Sir M. E. Grant Duff, G.C.S.I., C.I.E."
+authors = ["T. Ramakrishna"]
+publication_year = 1891
+imprint = "London: T. Fisher Unwin"
+cover_archetype = "village_and_society"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "lifeinindianvill00ramarich"
+source_pdf = "sources/life-in-an-indian-village.originals.pdf"
+source_pdf_sha256 = "edc2931072175cffb4bb34602cfdf004f51bef2b114493aec7a0cd13f1cb83d5"
+
+[taxonomy]
+period_covered = "19th Century South India"
+regions = ["Madras Presidency", "Tamil Nadu", "South India"]
+subjects = ["village_economy", "rural_society", "caste_and_occupations", "agrarian_customs"]
+
+[extraction]
+reader_profile = "english_prose"

@@ -89,6 +89,11 @@ LEGIT = [
     (["लँगटा नाचे फाटे का Langta nāche"], ["Latin", "Devanagari"], "Devanagari with transliteration"),
     (["अगनवाँ aganwāñ, 394.", "अदरा adra, 447, 448, 449, 450."], ["Latin", "Devanagari"], "Behar verbal index"),
     (["Sárangpúr and گجرانی", "Śiva and Ἀλέξανδρος"], ["Latin", "Arabic", "Greek"], "publication fidelity"),
+    (
+        ["শুধাই সুবর্ণে তার বসিবার ঘর।", "সূর্য্যের সমানরূপ করে ঝিকিমিকি॥"],
+        ["Latin", "Bengali"],
+        "Bengali verse with shared Indic danda/double-danda",
+    ),
 ]
 
 

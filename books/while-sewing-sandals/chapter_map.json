@@ -1,0 +1,228 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 11,
+      "start_block_id": "p0001-b0001",
+      "end_block_id": "p0011-b0005"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface",
+      "start_page": 13,
+      "end_page": 14,
+      "start_block_id": "p0013-b0001",
+      "end_block_id": "p0014-b0007"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "CONTENTS",
+      "start_page": 15,
+      "end_page": 19,
+      "start_block_id": "p0015-b0001",
+      "end_block_id": "p0019-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "AN ANCIENT TRIBE",
+      "start_page": 21,
+      "end_page": 30,
+      "start_block_id": "p0021-b0001",
+      "end_block_id": "p0030-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "TRADITIONS OF A TRIBAL HEAD",
+      "start_page": 31,
+      "end_page": 38,
+      "start_block_id": "p0031-b0001",
+      "end_block_id": "p0038-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "THE KING OF THE MATANGAS",
+      "start_page": 39,
+      "end_page": 48,
+      "start_block_id": "p0039-b0001",
+      "end_block_id": "p0048-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "SCATTERED AND IN SERVITUDE",
+      "start_page": 49,
+      "end_page": 62,
+      "start_block_id": "p0049-b0001",
+      "end_block_id": "p0062-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "TRANSFORMED INTO A BUFFALO",
+      "start_page": 63,
+      "end_page": 71,
+      "start_block_id": "p0063-b0001",
+      "end_block_id": "p0071-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "1 The Curse of Arundhati",
+      "start_page": 73,
+      "end_page": 81,
+      "start_block_id": "p0073-b0001",
+      "end_block_id": "p0081-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "2 The Initiation of a Matangi",
+      "start_page": 82,
+      "end_page": 98,
+      "start_block_id": "p0082-b0001",
+      "end_block_id": "p0098-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "3 The Matangi in Legends and Stories",
+      "start_page": 99,
+      "end_page": 111,
+      "start_block_id": "p0099-b0001",
+      "end_block_id": "p0111-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "4 The Fiend Mahalakshmi",
+      "start_page": 112,
+      "end_page": 126,
+      "start_block_id": "p0112-b0001",
+      "end_block_id": "p0126-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "5 Secret Meetings and Midnight Orgies",
+      "start_page": 127,
+      "end_page": 135,
+      "start_block_id": "p0127-b0001",
+      "end_block_id": "p0135-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "1 A Search for Truth",
+      "start_page": 137,
+      "end_page": 153,
+      "start_block_id": "p0137-b0001",
+      "end_block_id": "p0153-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "2 Six Gurus in Succession",
+      "start_page": 154,
+      "end_page": 164,
+      "start_block_id": "p0154-b0001",
+      "end_block_id": "p0164-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "3 The Silence of Ramaswami",
+      "start_page": 165,
+      "end_page": 181,
+      "start_block_id": "p0165-b0001",
+      "end_block_id": "p0181-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "1 Nasriah the Reformer",
+      "start_page": 183,
+      "end_page": 194,
+      "start_block_id": "p0183-b0001",
+      "end_block_id": "p0194-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "2 Longing to See God",
+      "start_page": 195,
+      "end_page": 210,
+      "start_block_id": "p0195-b0001",
+      "end_block_id": "p0210-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "3 His Mother's Curse",
+      "start_page": 211,
+      "end_page": 227,
+      "start_block_id": "p0211-b0001",
+      "end_block_id": "p0227-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "1 Through much Tribulation",
+      "start_page": 229,
+      "end_page": 247,
+      "start_block_id": "p0229-b0001",
+      "end_block_id": "p0247-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "2 Not Peace, but a Sword",
+      "start_page": 248,
+      "end_page": 276,
+      "start_block_id": "p0248-b0001",
+      "end_block_id": "p0276-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "3 The Persecutor and His End",
+      "start_page": 277,
+      "end_page": 301,
+      "start_block_id": "p0277-b0001",
+      "end_block_id": "p0301-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "1 A Great Calamity",
+      "start_page": 303,
+      "end_page": 318,
+      "start_block_id": "p0303-b0001",
+      "end_block_id": "p0318-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "2 A Modern Pentecost",
+      "start_page": 319,
+      "end_page": 335,
+      "start_block_id": "p0319-b0001",
+      "end_block_id": "p0335-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "3 Conclusion",
+      "start_page": 336,
+      "end_page": 344,
+      "start_block_id": "p0336-b0001",
+      "end_block_id": "p0344-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "REFERENCES",
+      "start_page": 345,
+      "end_page": 348,
+      "start_block_id": "p0345-b0001",
+      "end_block_id": "p0348-b0016"
+    },
+    {
+      "kind": "backmatter",
+      "title": "INDEX",
+      "start_page": 349,
+      "end_page": 355,
+      "start_block_id": "p0349-b0001",
+      "end_block_id": "p0355-b0053"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Publisher's Advertisements",
+      "start_page": 357,
+      "end_page": 357,
+      "start_block_id": "p0357-b0001",
+      "end_block_id": "p0357-b0016"
+    }
+  ]
+}

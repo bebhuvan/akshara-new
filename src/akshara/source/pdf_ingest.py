@@ -694,6 +694,7 @@ def crop_normalized_bbox(
     auto_grayscale: bool = False,
     transpose_orientation: str | None = None,
     prerotated_orientation: str | None = None,
+    allow_landscape_bbox_heuristic: bool = True,
 ) -> Path:
     """Crop a [x0, y0, x1, y1] (0..1000) region from a rendered image or directly at high DPI from PDF."""
     out_path = Path(out_path)
@@ -721,7 +722,8 @@ def crop_normalized_bbox(
                 transpose_orientation = None
             has_prerot = prerotated_orientation in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}
             landscape_bbox_on_portrait = (
-                not has_prerot
+                allow_landscape_bbox_heuristic
+                and not has_prerot
                 and transpose_orientation in {"rotated_cw_90", "rotated_ccw_90"}
                 and rect.width < rect.height
                 and (x1 - x0) > (y1 - y0) * 2.0
@@ -741,7 +743,13 @@ def crop_normalized_bbox(
                 img = upright_img.crop(
                     (int(uw * x0 / 1000.0), int(uh * y0 / 1000.0), int(uw * x1 / 1000.0), int(uh * y1 / 1000.0))
                 )
-                if has_prerot and (y1 - y0) > (x1 - x0) * 1.4:
+                if (
+                    has_prerot
+                    and transpose_orientation in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}
+                    and transpose_orientation != prerotated_orientation
+                ):
+                    pass
+                elif has_prerot and (y1 - y0) > (x1 - x0) * 1.4:
                     transpose_orientation = compose_orientations(str(prerotated_orientation), "upside_down")
                 else:
                     transpose_orientation = None
@@ -762,7 +770,8 @@ def crop_normalized_bbox(
     else:
         with Image.open(src_path) as raw:
             if (
-                transpose_orientation in {"rotated_cw_90", "rotated_ccw_90"}
+                allow_landscape_bbox_heuristic
+                and transpose_orientation in {"rotated_cw_90", "rotated_ccw_90"}
                 and raw.width < raw.height
                 and (x1 - x0) > (y1 - y0) * 2.0
             ):

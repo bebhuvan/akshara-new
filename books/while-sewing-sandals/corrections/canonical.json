@@ -1,0 +1,62 @@
+{
+  "version": "correction-v2",
+  "book_id": "while-sewing-sandals",
+  "corrections": [
+    {
+      "correction_id": "plate-orient-p0068-b0001",
+      "page_number": 68,
+      "block_id_hint": "p0068-b0001",
+      "anchor_text": "Buffaloes bathing in a pond or tank with herders standing nearby.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "upside_down",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Visual inspection of extracted fig-002_p0068.webp showed the plate compiled 180 deg inverted; apply upside_down orientation.",
+      "created_at": "2026-11-22T14:03:00+00:00"
+    },
+    {
+      "correction_id": "plate-orient-p0191-b0001",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0001",
+      "anchor_text": "A man performing rituals before snake deity stones (nāgakkal / naga stones) and a small shrine or platform under trees.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "upside_down",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Visual inspection of extracted fig-006_p0191.webp showed the plate compiled 180 deg inverted; apply upside_down orientation.",
+      "created_at": "2026-11-22T14:03:00+00:00"
+    },
+    {
+      "correction_id": "review-p0086-b0003-spacequad",
+      "page_number": 86,
+      "block_id_hint": "p0086-b0003",
+      "anchor_text": "metals, and then he, and a number of villagers as witnesses, had gone to Sulvesanama Kona, where the Gundlacumma River flows through a cave, and where there is a ",
+      "op": "set_text",
+      "replacement_tagged_text": "metals, and then he, and a number of villagers as witnesses, had gone to Sulvesanama Kona, where the Gundlacumma River flows through a cave, and where there is a famous place of worship. Here the Reddi fulfilled certain conditions, and went through initiatory rites, for which he received a certificate from the officiating priests. His wife had gone with him, and had also met all conditions, so that she, too, could take a prominent part in the worship of the snake, when, after their return home, they were asked here and there with the serpent.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI scan crop confirmed '<unclear>‹</unclear>' before 'His wife' is a raised printer space-quad smudge, not printed punctuation.",
+      "created_at": "2026-11-22T14:03:00+00:00"
+    },
+    {
+      "correction_id": "review-p0198-b0003-spacequad",
+      "page_number": 198,
+      "block_id_hint": "p0198-b0003",
+      "anchor_text": "around him. He sang hymns and invocations of the Nasriah sect, and then proceeded to draw mystic circles, saying mantras as ",
+      "op": "set_text",
+      "replacement_tagged_text": "around him. He sang hymns and invocations of the Nasriah sect, and then proceeded to draw mystic circles, saying mantras as he drew them. His demeanour inspired awe, and his followers held their breath and feared to move.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI scan crop confirmed '<unclear>[</unclear>' before 'he drew them' is a raised printer space-quad smudge, not a printed bracket.",
+      "created_at": "2026-11-22T14:03:00+00:00"
+    },
+    {
+      "correction_id": "backcover-drop-p0362-b0001",
+      "page_number": 362,
+      "block_id_hint": "p0362-b0001",
+      "anchor_text": "Red cloth back cover of the book with fine woven texture and minor surface marks/stains.",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Physical back cloth cover scan (not an illustration plate); suppress from figures index.",
+      "created_at": "2026-11-22T14:03:00+00:00"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 10,
+      "end_page": 12,
+      "start_block_id": "p0010-b0001",
+      "end_block_id": "p0012-b0005"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface",
+      "start_page": 13,
+      "end_page": 14,
+      "start_block_id": "p0013-b0001",
+      "end_block_id": "p0014-b0006"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Announcement",
+      "start_page": 15,
+      "end_page": 21,
+      "start_block_id": "p0015-b0001",
+      "end_block_id": "p0021-b0006"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 23,
+      "end_page": 27,
+      "start_block_id": "p0023-b0001",
+      "end_block_id": "p0027-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture I.—India the Land of Religions.—The Veda",
+      "start_page": 29,
+      "end_page": 87,
+      "start_block_id": "p0029-b0001",
+      "end_block_id": "p0087-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture II.—The Hieratic Religion.—The Pantheon of the Veda",
+      "start_page": 88,
+      "end_page": 126,
+      "start_block_id": "p0088-b0001",
+      "end_block_id": "p0126-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture III.—The Prehistoric Gods",
+      "start_page": 127,
+      "end_page": 177,
+      "start_block_id": "p0127-b0001",
+      "end_block_id": "p0177-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture IV.—The Transparent, Translucent, and Opaque Gods",
+      "start_page": 178,
+      "end_page": 235,
+      "start_block_id": "p0178-b0001",
+      "end_block_id": "p0235-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture V.—The Beginnings of Hindu Theosophy",
+      "start_page": 236,
+      "end_page": 276,
+      "start_block_id": "p0236-b0001",
+      "end_block_id": "p0276-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture VI.—The Final Philosophy of the Veda",
+      "start_page": 277,
+      "end_page": 317,
+      "start_block_id": "p0277-b0001",
+      "end_block_id": "p0317-b0004"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Index",
+      "start_page": 319,
+      "end_page": 328,
+      "start_block_id": "p0319-b0001",
+      "end_block_id": "p0328-b0014"
+    }
+  ]
+}

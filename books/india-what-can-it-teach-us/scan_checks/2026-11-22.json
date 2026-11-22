@@ -1,0 +1,179 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "india-what-can-it-teach-us",
+  "check_id": "scan-check-2026-11-22",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-11-22T14:25:00+00:00",
+  "method": "400-DPI review-sheet crops and page renders verified against printed 1892 Oxford Clarendon Press ink.",
+  "checks": [
+    {
+      "page_number": 114,
+      "block_id": "p0114-b0007",
+      "token": "*, †",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop confirmed nested symbol sub-footnotes (*, †) inside Footnote 1."
+    },
+    {
+      "page_number": 115,
+      "block_id": "p0115-b0007",
+      "token": "*, †",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop confirmed nested symbol sub-footnotes (*, †) inside Footnote 1."
+    },
+    {
+      "page_number": 153,
+      "block_id": "p0153-b0005",
+      "token": "*, †, ‡, §",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop confirmed nested symbol sub-footnotes (*, †, ‡, §) inside Footnote 1."
+    },
+    {
+      "page_number": 123,
+      "block_id": "p0123-b0003",
+      "token": "Aryas",
+      "verdict": "printed_as_read",
+      "note": "250-DPI scan verified printed unaccented Aryas (compositor variant)."
+    },
+    {
+      "page_number": 124,
+      "block_id": "p0124-b0004",
+      "token": "Aryas",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified printed unaccented Aryas (compositor variant)."
+    },
+    {
+      "page_number": 168,
+      "block_id": "p0168-b0004",
+      "token": "Tŷr",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified printed Tŷr (U+0177)."
+    },
+    {
+      "page_number": 186,
+      "block_id": "p0186-b0008",
+      "token": "vấgân",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified printed Vedic accented â+acute (U+1EA5)."
+    },
+    {
+      "page_number": 188,
+      "block_id": "p0188-b0011",
+      "token": "vấgaih",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified printed Vedic accented â+acute (U+1EA5)."
+    },
+    {
+      "page_number": 193,
+      "block_id": "p0193-b0003",
+      "token": "yấdamânâh",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified printed Vedic accented â+acute (U+1EA5)."
+    },
+    {
+      "page_number": 214,
+      "block_id": "p0214-b0003",
+      "token": "Perkunas",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified printed unaccented Perkunas (compositor variant)."
+    },
+    {
+      "page_number": 217,
+      "block_id": "p0217-b0003",
+      "token": "Tŷr",
+      "verdict": "printed_as_read",
+      "note": "Printed Old Norse Tŷr (U+0177)."
+    },
+    {
+      "page_number": 245,
+      "block_id": "p0245-b0005",
+      "token": "devấnâm",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified printed Vedic accented â+acute (U+1EA5)."
+    },
+    {
+      "page_number": 286,
+      "block_id": "p0286-b0011",
+      "token": "koška",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan verified printed Russian koška (U+0161)."
+    },
+    {
+      "page_number": 289,
+      "block_id": "p0289-b0005",
+      "token": "Prakrit",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified printed unaccented Prakrit (compositor variant)."
+    },
+    {
+      "page_number": 309,
+      "block_id": "p0309-b0004",
+      "token": "Ấ, ấ, ỳ",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified Vedic accented Ấ/ấ and prithivỳ (U+1EF3)."
+    },
+    {
+      "page_number": 309,
+      "block_id": "p0309-b0005",
+      "token": "ấ, ỳ",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified Vedic accented ấ and prithivỳ (U+1EF3)."
+    },
+    {
+      "page_number": 309,
+      "block_id": "p0309-b0006",
+      "token": "ấ",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified Vedic accented ấ (U+1EA5)."
+    },
+    {
+      "page_number": 309,
+      "block_id": "p0309-b0007",
+      "token": "ấ",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified Vedic accented ấ (U+1EA5)."
+    },
+    {
+      "page_number": 309,
+      "block_id": "p0309-b0008",
+      "token": "Ấ, ấ",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified Vedic accented Ấ/ấ."
+    },
+    {
+      "page_number": 312,
+      "block_id": "p0312-b0003",
+      "token": "Oðin",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified printed Old Norse Oðin (U+00F0)."
+    },
+    {
+      "page_number": 312,
+      "block_id": "p0312-b0004",
+      "token": "Ôðinn, Iörð, Iarðar, Tŷr",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified printed Old Norse eth ð (U+00F0) and Tŷr (U+0177)."
+    },
+    {
+      "page_number": 324,
+      "block_id": "p0324-b0026",
+      "token": "Oðin",
+      "verdict": "printed_as_read",
+      "note": "Printed Old Norse Oðin (U+00F0) verified on p.312 reference."
+    },
+    {
+      "page_number": 327,
+      "block_id": "p0327-b0064",
+      "token": "koška",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan verified printed Russian koška (U+0161) in Index."
+    },
+    {
+      "page_number": 335,
+      "block_id": "p0335-b0042",
+      "token": "Tŷr",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop verified printed Tŷr (U+0177) in Index."
+    }
+  ]
+}

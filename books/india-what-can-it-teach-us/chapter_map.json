@@ -1,0 +1,180 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 12,
+      "start_block_id": "p0005-b0001",
+      "end_block_id": "p0012-b0006"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "CONTENTS",
+      "start_page": 13,
+      "end_page": 14,
+      "start_block_id": "p0013-b0001",
+      "end_block_id": "p0013-b0024"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface to Second Edition",
+      "start_page": 15,
+      "end_page": 22,
+      "start_block_id": "p0015-b0001",
+      "end_block_id": "p0022-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture I. What can India teach us?",
+      "start_page": 23,
+      "end_page": 55,
+      "start_block_id": "p0023-b0001",
+      "end_block_id": "p0055-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture II. On the truthful character of the Hindus",
+      "start_page": 56,
+      "end_page": 97,
+      "start_block_id": "p0056-b0001",
+      "end_block_id": "p0097-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture III. The human interest of Sanskrit Literature",
+      "start_page": 98,
+      "end_page": 135,
+      "start_block_id": "p0098-b0001",
+      "end_block_id": "p0135-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture IV. Objections",
+      "start_page": 136,
+      "end_page": 162,
+      "start_block_id": "p0136-b0001",
+      "end_block_id": "p0162-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture V. The Lessons of the Veda",
+      "start_page": 163,
+      "end_page": 197,
+      "start_block_id": "p0163-b0001",
+      "end_block_id": "p0197-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture VI. Vedic Deities",
+      "start_page": 198,
+      "end_page": 223,
+      "start_block_id": "p0198-b0001",
+      "end_block_id": "p0223-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Lecture VII. Veda and Vedânta",
+      "start_page": 224,
+      "end_page": 277,
+      "start_block_id": "p0224-b0001",
+      "end_block_id": "p0277-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Note A (p. 9). On the Treasures found on the Oxus and at Mykenae",
+      "start_page": 279,
+      "end_page": 282,
+      "start_block_id": "p0279-b0001",
+      "end_block_id": "p0282-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Note B (p. 25). On the name of the Cat and the Cat’s eye",
+      "start_page": 283,
+      "end_page": 292,
+      "start_block_id": "p0283-b0001",
+      "end_block_id": "p0292-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Note C (p. 49). On Village Estates",
+      "start_page": 293,
+      "end_page": 297,
+      "start_block_id": "p0293-b0001",
+      "end_block_id": "p0297-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Note D (p. 70). Texts on Venial Untruths",
+      "start_page": 298,
+      "end_page": 299,
+      "start_block_id": "p0298-b0001",
+      "end_block_id": "p0299-b0010"
+    },
+    {
+      "kind": "chapter",
+      "title": "Note E (p. 86). The Yueh-chi",
+      "start_page": 300,
+      "end_page": 304,
+      "start_block_id": "p0300-b0001",
+      "end_block_id": "p0304-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Note F (p. 90). Letters on Buddhism",
+      "start_page": 305,
+      "end_page": 308,
+      "start_block_id": "p0305-b0001",
+      "end_block_id": "p0308-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Note G (p. 137). Texts on the Deluge",
+      "start_page": 309,
+      "end_page": 310,
+      "start_block_id": "p0309-b0001",
+      "end_block_id": "p0310-b0010"
+    },
+    {
+      "kind": "chapter",
+      "title": "Note H (p. 194). On Parganya in German",
+      "start_page": 311,
+      "end_page": 312,
+      "start_block_id": "p0311-b0001",
+      "end_block_id": "p0312-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Note I (p. 227). On the Pitris or Fathers",
+      "start_page": 313,
+      "end_page": 315,
+      "start_block_id": "p0313-b0001",
+      "end_block_id": "p0315-b0019"
+    },
+    {
+      "kind": "chapter",
+      "title": "Note K (p. 242). On Srâddhas",
+      "start_page": 316,
+      "end_page": 318,
+      "start_block_id": "p0316-b0001",
+      "end_block_id": "p0318-b0005"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Index",
+      "start_page": 319,
+      "end_page": 337,
+      "start_block_id": "p0319-b0001",
+      "end_block_id": "p0337-b0043"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Publisher’s Advertisements",
+      "start_page": 339,
+      "end_page": 350,
+      "start_block_id": "p0339-b0001",
+      "end_block_id": "p0346-b0010"
+    }
+  ]
+}

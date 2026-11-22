@@ -1,0 +1,31 @@
+{
+  "version": "correction-v2",
+  "book_id": "modern-religious-movements-india",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "fidelity-lead",
+  "corrections": [
+    {
+      "correction_id": "canon-p0275-b0005-orient",
+      "page_number": 275,
+      "block_id_hint": "p0275-b0005",
+      "anchor_text": "Architectural floor plan (rotated 90° counter-clockwise) showing the Occult Room, Shrine, Recess, Mdme. Blavatsky's Bed-room and Sitting-roo",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "reviewer": "fidelity-lead",
+      "note": "Rotate sideways Occult Room floorplan 90° CW (printed rotated 90° CCW on upright text page 235).",
+      "created_at": "2026-11-22T18:40:00+00:00",
+      "replacement_orientation": "rotated_ccw_90"
+    },
+    {
+      "correction_id": "canon-p0278-b0005-research",
+      "page_number": 278,
+      "block_id_hint": "p0278-b0005",
+      "anchor_text": "c. We now turn to Europe for a moment. The Theosophical Society had by this time attained so much notoriety that the London Society for Psyc",
+      "op": "set_text",
+      "reviewer": "fidelity-lead",
+      "note": "Resolve ink-skip <unclear>sear</unclear> to 'Research' ('Psychical Research ... Research Society', verified on item-0017).",
+      "created_at": "2026-11-22T18:40:00+00:00",
+      "replacement_tagged_text": "<i>c.</i> We now turn to Europe for a moment. The Theosophical Society had by this time attained so much notoriety that the London Society for Psychical Research appointed, in May, 1884,<sup>3</sup> a Committee for the taking of such evidence as to the alleged phenomena as might be offered by members of that body at the time in England, or as could be collected elsewhere. The journey of the founders to Europe thus came at a very fortunate time, and the Research Society took full advantage of it.<sup>4</sup>"
+    }
+  ]
+}

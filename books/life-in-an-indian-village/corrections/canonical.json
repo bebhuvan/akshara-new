@@ -1,0 +1,17 @@
+{
+  "version": "correction-v2",
+  "book_id": "life-in-an-indian-village",
+  "corrections": [
+    {
+      "correction_id": "review-p0051-b0003-coconuts",
+      "page_number": 51,
+      "block_id_hint": "p0051-b0003",
+      "anchor_text": "There are, besides the house of the Purohita, two other houses near the temple belonging to Brahmins who do work in the temple. In one lives Varadayyangar and in ",
+      "op": "set_text",
+      "replacement_tagged_text": "There are, besides the house of the Purohita, two other houses near the temple belonging to Brahmins who do work in the temple. In one lives Varadayyangar and in the other his brother Appalacharri. They perform the Pujah of the temple by turns, and lead a very easy life. Persons who go to the temple to worship the idol take with them offerings in the shape of money, fruit, coconuts, betel and nut, &c. These are appropriated by the brothers. There are about seven acres of land in the village set apart for the temple, and the income derived therefrom goes towards the expenses incurred for the lighting of the temple, the daily rice offerings, and the salaries of the servants ; and, as the brothers are the principal servants of the temple, they come in for a good share of the income. Besides these, they get extra income on festival occasions, when the idol is decked with jewels and flowers and carried in procession. Appalacharri is of a quarrelsome disposition, and numerous have been the disputes between the brothers with regard to the temple income. Kothundarama Mudelly, the Dhurmakurta, has often a good deal of difficulty in settling their differences ; and he it",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI scan crop confirmed dust/ink fleck above u in printed 'coconuts,' (not 'coconúts,').",
+      "created_at": "2026-11-22T13:48:00+00:00"
+    }
+  ]
+}

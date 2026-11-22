@@ -1,0 +1,158 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "people-of-india",
+  "check_id": "scan-check-2026-11-22",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-11-22T19:20:00+00:00",
+  "method": "400-DPI review-sheet crops and 3x PDF spread strips inspected against 1915 Thacker Spink printing.",
+  "checks": [
+    {
+      "page_number": 32,
+      "block_id": "p0032-b0029",
+      "token": "Sabha",
+      "verdict": "printed_as_read",
+      "note": "item-0001 visually verified on 400-DPI crop as authentic 1915 print: Token 'Sabha' appears without diacritics here, whereas this volume consistently prints 'Sabhā' (6 occurrences)"
+    },
+    {
+      "page_number": 62,
+      "block_id": "p0062-b0003",
+      "token": "Jagannath",
+      "verdict": "printed_as_read",
+      "note": "item-0013 visually verified on 400-DPI crop as authentic 1915 print: Token 'Jagannath' appears without diacritics here, whereas this volume consistently prints 'Jagannāth' (7 occu"
+    },
+    {
+      "page_number": 100,
+      "block_id": "p0100-b0004",
+      "token": "Kachhi",
+      "verdict": "printed_as_read",
+      "note": "item-0014 visually verified on 400-DPI crop as authentic 1915 print: Token 'Kachhi' appears without diacritics here, whereas this volume consistently prints 'Kāchhi' (7 occurrence"
+    },
+    {
+      "page_number": 101,
+      "block_id": "p0101-b0003",
+      "token": "Kushan",
+      "verdict": "printed_as_read",
+      "note": "item-0015 visually verified on 400-DPI crop as authentic 1915 print: Token 'Kushan' appears without diacritics here, whereas this volume consistently prints 'Kushān' (4 occurrence"
+    },
+    {
+      "page_number": 119,
+      "block_id": "p0119-b0003",
+      "token": "Musalman",
+      "verdict": "printed_as_read",
+      "note": "item-0027 visually verified on 400-DPI crop as authentic 1915 print: Token 'Musalman' appears without diacritics here, whereas this volume consistently prints 'Musalmān' (32 occur"
+    },
+    {
+      "page_number": 182,
+      "block_id": "p0182-b0006",
+      "token": "Mulla",
+      "verdict": "printed_as_read",
+      "note": "item-0037 visually verified on 400-DPI crop as authentic 1915 print: Token 'Mulla' appears without diacritics here, whereas this volume consistently prints 'Mullā' (23 occurrences"
+    },
+    {
+      "page_number": 194,
+      "block_id": "p0194-b0021",
+      "token": "Gujarati",
+      "verdict": "printed_as_read",
+      "note": "item-0039 visually verified on 400-DPI crop as authentic 1915 print: Token 'Gujarati' appears without diacritics here, whereas this volume consistently prints 'Gujarāti' (6 occurr"
+    },
+    {
+      "page_number": 238,
+      "block_id": "p0238-b0004",
+      "token": "Sabha",
+      "verdict": "printed_as_read",
+      "note": "item-0041 visually verified on 400-DPI crop as authentic 1915 print: Token 'Sabha' appears without diacritics here, whereas this volume consistently prints 'Sabhā' (6 occurrences)"
+    },
+    {
+      "page_number": 257,
+      "block_id": "p0257-b0004",
+      "token": "Nagar",
+      "verdict": "printed_as_read",
+      "note": "item-0044 visually verified on 400-DPI crop as authentic 1915 print: Token 'Nagar' appears without diacritics here, whereas this volume consistently prints 'Nāgar' (14 occurrences"
+    },
+    {
+      "page_number": 429,
+      "block_id": "p0429-b0004",
+      "token": "*/†",
+      "verdict": "printed_as_read",
+      "note": "item-0069 visually verified on 400-DPI crop as authentic 1915 print: Page 429 has inline note callout(s) [] vs. labelled footnote(s) ['*']."
+    },
+    {
+      "page_number": 431,
+      "block_id": "p0431-b0004",
+      "token": "*/†",
+      "verdict": "printed_as_read",
+      "note": "item-0070 visually verified on 400-DPI crop as authentic 1915 print: Page 431 has inline note callout(s) [] vs. labelled footnote(s) ['*', '†']."
+    },
+    {
+      "page_number": 453,
+      "block_id": "p0453-b0042",
+      "token": "Anaimalai",
+      "verdict": "printed_as_read",
+      "note": "item-0120 visually verified on 400-DPI crop as authentic 1915 print: Token 'Anaimalai' appears without diacritics here, whereas this volume consistently prints 'Ānaimalai' (3 occu"
+    },
+    {
+      "page_number": 453,
+      "block_id": "p0453-b0056",
+      "token": "Bhumij",
+      "verdict": "printed_as_read",
+      "note": "item-0121 visually verified on 400-DPI crop as authentic 1915 print: Token 'Bhumij' appears without diacritics here, whereas this volume consistently prints 'Bhūmij' (19 occurrenc"
+    },
+    {
+      "page_number": 464,
+      "block_id": "p0464-b0035",
+      "token": "Newar",
+      "verdict": "printed_as_read",
+      "note": "item-0132 visually verified on 400-DPI crop as authentic 1915 print: Token 'Newar' appears without diacritics here, whereas this volume consistently prints 'Newār' (4 occurrences)"
+    },
+    {
+      "page_number": 464,
+      "block_id": "p0464-b0043",
+      "token": "*/†",
+      "verdict": "printed_as_read",
+      "note": "item-0133 visually verified on 400-DPI crop as authentic 1915 print: Page 464 has inline note callout(s) ['*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*', '*'"
+    },
+    {
+      "page_number": 465,
+      "block_id": "p0465-b0047",
+      "token": "*/†",
+      "verdict": "printed_as_read",
+      "note": "item-0154 visually verified on 400-DPI crop as authentic 1915 print: Page 465 has inline note callout(s) [] vs. labelled footnote(s) ['†']."
+    },
+    {
+      "page_number": 480,
+      "block_id": "p0480-b0005",
+      "token": "Chamar",
+      "verdict": "printed_as_read",
+      "note": "item-0155 visually verified on 400-DPI crop as authentic 1915 print: Token 'Chamar' appears without diacritics here, whereas this volume consistently prints 'Chamār' (38 occurrenc"
+    },
+    {
+      "page_number": 513,
+      "block_id": "p0513-b0012",
+      "token": "Oraon",
+      "verdict": "printed_as_read",
+      "note": "item-0162 visually verified on 400-DPI crop as authentic 1915 print: Token 'Oraon' appears without diacritics here, whereas this volume consistently prints 'Orāon' (7 occurrences)"
+    },
+    {
+      "page_number": 520,
+      "block_id": "p0520-b0041",
+      "token": "BARAHSENI",
+      "verdict": "printed_as_read",
+      "note": "item-0164 visually verified on 400-DPI crop as authentic 1915 print: Token 'BARAHSENI' appears without diacritics here, whereas this volume consistently prints 'Bārahseni' (4 occu"
+    },
+    {
+      "page_number": 520,
+      "block_id": "p0520-b0048",
+      "token": "RAJBANSI",
+      "verdict": "printed_as_read",
+      "note": "item-0165 visually verified on 400-DPI crop as authentic 1915 print: Token 'RAJBANSI' appears without diacritics here, whereas this volume consistently prints 'Rājbansi' (14 occur"
+    },
+    {
+      "page_number": 528,
+      "block_id": "p0528-b0006",
+      "token": "KULANCHI",
+      "verdict": "printed_as_read",
+      "note": "item-0167 visually verified on 400-DPI crop as authentic 1915 print: Token 'KULANCHI' appears without diacritics here, whereas this volume consistently prints 'Kulānchi' (3 occurr"
+    }
+  ]
+}

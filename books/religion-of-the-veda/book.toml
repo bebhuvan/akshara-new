@@ -1,0 +1,25 @@
+[book]
+book_id = "religion-of-the-veda"
+title = "The Religion of the Veda"
+subtitle = "The Ancient Religion of India (From Rig-Veda to Upanishads)"
+authors = ["Maurice Bloomfield"]
+publication_year = 1908
+imprint = "New York and London: G. P. Putnam's Sons"
+cover_archetype = "classical_and_philological"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin", "Greek"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "religionveda00bloouoft"
+source_pdf = "sources/religion-of-the-veda.originals.pdf"
+source_pdf_sha256 = "d1e7acce8d35c52bf0bc81f932c8fe38cbb21f266f79bf8eb98ff778f16de3ab"
+
+[taxonomy]
+period_covered = "Vedic Period (c. 1500-500 BCE)"
+regions = ["North India", "Indo-Gangetic Plain"]
+subjects = ["vedic_religion", "rig_veda", "upanishads", "sanskrit_philology"]
+
+[extraction]
+reader_profile = "english_prose"

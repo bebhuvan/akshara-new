@@ -1442,3 +1442,187 @@ def test_audit_hardening_alpha_notes_toc_jbig2_prerotate_and_scan_hash(tmp_path:
         "Appendix A: Rent",
         "Appendix B: Land",
     ]
+
+
+def test_sideways_portrait_figure_crop_disables_landscape_bbox_heuristic(tmp_path: Path):
+    from akshara.source.pdf_ingest import crop_normalized_bbox
+
+    # Build a portrait page (336 x 557 pt) with distinct top (blue) and bottom (green) panels,
+    # matching un-prerotated sideways plates (e.g. stacked portraits whose portrait-space bbox has (x1-x0) > 2*(y1-y0)).
+    src_img = tmp_path / "sideways_portraits.png"
+    im = Image.new("RGB", (672, 1114), "white")
+    draw = ImageDraw.Draw(im)
+    draw.rectangle((60, 100, 590, 495), fill=(30, 80, 200))
+    draw.rectangle((60, 620, 590, 1015), fill=(30, 160, 70))
+    im.save(src_img)
+
+    out_webp = tmp_path / "lower_portrait.webp"
+    crop_normalized_bbox(
+        src_img,
+        [89, 558, 879, 913],
+        out_webp,
+        transpose_orientation="rotated_ccw_90",
+        allow_landscape_bbox_heuristic=False,
+    )
+    with Image.open(out_webp) as cropped:
+        # Must crop portrait lower band first, then rotate 90° CW -> tall portrait crop, predominantly green (not sliced across blue+green).
+        assert cropped.height > cropped.width
+        center_rgb = cropped.convert("RGB").getpixel((cropped.width // 2, cropped.height // 2))
+        assert center_rgb[1] > center_rgb[2] + 40
+
+
+def test_non_upright_page_orientation_preserved_with_left_vertical_caption(tmp_path: Path):
+    # Create minimal single-page portrait PDF and ensure left vertical caption ('PLATE X') does not flip rotated_ccw_90 upside down.
+    pdf = tmp_path / "plate.pdf"
+    doc = fitz.open()
+    page = doc.new_page(width=336, height=557)
+    page.draw_rect(fitz.Rect(34, 65, 168, 509), color=(0.1, 0.2, 0.8), fill=(0.1, 0.2, 0.8))  # Left half = blue sky
+    page.draw_rect(
+        fitz.Rect(168, 65, 307, 509), color=(0.1, 0.5, 0.1), fill=(0.1, 0.5, 0.1)
+    )  # Right half = green ground
+    doc.save(pdf)
+    doc.close()
+
+    fig_dir = tmp_path / "figs"
+    cfg = BookConfig(
+        book_id="sideways-fig-test",
+        title="Sideways Figure Test",
+        authors=["Author"],
+        publication_year=1915,
+        collection="general-heritage",
+        declared_scripts=["Latin"],
+    )
+    envelope = {
+        "book_id": "sideways-fig-test",
+        "run_id": "r1",
+        "pages": [
+            {"page_number": 1, "status": "extracted", "page_orientation": "rotated_ccw_90", "source_page_sha256": "s1"}
+        ],
+        "blocks": [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "caption",
+                "bbox": [73, 464, 93, 535],
+                "tagged_text": "PLATE X",
+                "plain_text": "PLATE X",
+            },
+            {
+                "block_id": "p0001-b0002",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "illustration",
+                "bbox": [100, 118, 902, 914],
+                "tagged_text": "Landscape scene",
+                "plain_text": "Landscape scene",
+            },
+        ],
+    }
+    build_book_ast(cfg, envelope, source_pdf_path=pdf, figures_out_dir=fig_dir)
+    figs = sorted(fig_dir.glob("*.webp"))
+    assert len(figs) == 1
+    with Image.open(figs[0]) as cropped:
+        rgb = cropped.convert("RGB")
+        # Rotated 90° CW -> blue sky is on TOP (y=25%), green ground on BOTTOM (y=75%).
+        top_rgb = rgb.getpixel((rgb.width // 2, rgb.height // 4))
+        bot_rgb = rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))
+        assert top_rgb[2] > top_rgb[1] + 40
+        assert bot_rgb[1] > bot_rgb[2] + 40
+
+
+def test_crop_normalized_bbox_preserves_inverse_orientation_on_falsely_prerotated_page(tmp_path: Path) -> None:
+    """Falsely pre-rotated portrait pages report inverse page_orientation; cropping must not drop it."""
+    import pymupdf as fitz
+    from PIL import Image
+    from akshara.source.pdf_ingest import crop_normalized_bbox
+
+    # Portrait leaf drawn upright: blue sky in top half, green ground in bottom half.
+    pdf = tmp_path / "upright_portrait.pdf"
+    doc = fitz.open()
+    page = doc.new_page(width=400, height=600)
+    page.draw_rect(fitz.Rect(60, 80, 340, 300), color=(0.1, 0.2, 0.8), fill=(0.1, 0.2, 0.8))
+    page.draw_rect(fitz.Rect(60, 300, 340, 520), color=(0.1, 0.5, 0.1), fill=(0.1, 0.5, 0.1))
+    doc.save(pdf)
+    doc.close()
+
+    # Case 1: Stage 1 pre-rotated cw_90 (90 CCW) and Gemini returned rotated_ccw_90 (rotate 90 CW to restore).
+    out_cw = tmp_path / "out_cw.webp"
+    crop_normalized_bbox(
+        pdf,
+        [150, 120, 850, 880],
+        out_cw,
+        page_number=1,
+        dpi=150,
+        transpose_orientation="rotated_ccw_90",
+        prerotated_orientation="rotated_cw_90",
+        allow_landscape_bbox_heuristic=False,
+    )
+    with Image.open(out_cw) as im:
+        rgb = im.convert("RGB")
+        assert rgb.height > rgb.width
+        assert (
+            rgb.getpixel((rgb.width // 2, rgb.height // 4))[2] > rgb.getpixel((rgb.width // 2, rgb.height // 4))[1] + 40
+        )
+        assert (
+            rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[1]
+            > rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[2] + 40
+        )
+
+    # Case 2: Stage 1 pre-rotated ccw_90 (90 CW) and Gemini returned rotated_cw_90 (rotate 90 CCW to restore).
+    out_ccw = tmp_path / "out_ccw.webp"
+    crop_normalized_bbox(
+        pdf,
+        [120, 150, 880, 850],
+        out_ccw,
+        page_number=1,
+        dpi=150,
+        transpose_orientation="rotated_cw_90",
+        prerotated_orientation="rotated_ccw_90",
+        allow_landscape_bbox_heuristic=False,
+    )
+    with Image.open(out_ccw) as im:
+        rgb = im.convert("RGB")
+        assert rgb.height > rgb.width
+        assert (
+            rgb.getpixel((rgb.width // 2, rgb.height // 4))[2] > rgb.getpixel((rgb.width // 2, rgb.height // 4))[1] + 40
+        )
+        assert (
+            rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[1]
+            > rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[2] + 40
+        )
+
+    # Case 3: Truly sideways leaf (sky drawn on left side of portrait leaf -> ccw_90 pre-rot [ROTATE_270 = 90 CW] puts left on top) + upright stays upright.
+    side_pdf = tmp_path / "sideways_leaf.pdf"
+    sdoc = fitz.open()
+    spage = sdoc.new_page(width=400, height=600)
+    spage.draw_rect(
+        fitz.Rect(40, 60, 200, 540), color=(0.1, 0.2, 0.8), fill=(0.1, 0.2, 0.8)
+    )  # Left = blue sky -> ccw_90 (ROTATE_270) puts on top
+    spage.draw_rect(
+        fitz.Rect(200, 60, 360, 540), color=(0.1, 0.5, 0.1), fill=(0.1, 0.5, 0.1)
+    )  # Right = green ground -> puts on bottom
+    sdoc.save(side_pdf)
+    sdoc.close()
+
+    out_up = tmp_path / "out_up.webp"
+    crop_normalized_bbox(
+        side_pdf,
+        [100, 100, 900, 900],
+        out_up,
+        page_number=1,
+        dpi=150,
+        transpose_orientation="upright",
+        prerotated_orientation="rotated_ccw_90",
+        allow_landscape_bbox_heuristic=False,
+    )
+    with Image.open(out_up) as im:
+        rgb = im.convert("RGB")
+        assert rgb.width > rgb.height
+        assert (
+            rgb.getpixel((rgb.width // 2, rgb.height // 4))[2] > rgb.getpixel((rgb.width // 2, rgb.height // 4))[1] + 40
+        )
+        assert (
+            rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[1]
+            > rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[2] + 40
+        )

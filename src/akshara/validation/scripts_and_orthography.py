@@ -360,6 +360,9 @@ def _token_has_foreign_combining(token: str) -> bool:
     return False
 
 
+_SHARED_INDIC_PUNCTUATION = frozenset({0x0964, 0x0965})
+
+
 def _validate_indic_script_consistency(blocks: list[dict[str, Any]]) -> list[ReviewItem]:
     """Flag single tokens fusing two different Indic scripts (classic OCR script-slip)."""
     items: list[ReviewItem] = []
@@ -367,7 +370,13 @@ def _validate_indic_script_consistency(blocks: list[dict[str, Any]]) -> list[Rev
         pnum = int(blk["page_number"])
         bid = str(blk["block_id"])
         for token in str(blk.get("plain_text") or "").split():
-            indic_scripts = {name for ch in token for name, low, high in INDIC_SCRIPT_RANGES if low <= ord(ch) <= high}
+            indic_scripts = {
+                name
+                for ch in token
+                if ord(ch) not in _SHARED_INDIC_PUNCTUATION
+                for name, low, high in INDIC_SCRIPT_RANGES
+                if low <= ord(ch) <= high
+            }
             if len(indic_scripts) > 1:
                 items.append(
                     ReviewItem(

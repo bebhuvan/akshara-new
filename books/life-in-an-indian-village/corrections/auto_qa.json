@@ -1,0 +1,53 @@
+{
+  "version": "correction-v2",
+  "book_id": "life-in-an-indian-village",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-wave1-v1-p0124-b0004-1",
+      "page_number": 124,
+      "block_id_hint": "p0124-b0004",
+      "anchor_text": "The king's son then takes leave of the huntress, and returns home.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Full-width prose narrative transition between verse stanzas in Chapter VIII mistakenly classified as a level-3 heading.",
+      "created_at": "2026-11-22T13:40:59.003367+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave1-v1-p0124-b0006-2",
+      "page_number": 124,
+      "block_id_hint": "p0124-b0006",
+      "anchor_text": "The father resents this request, and banishes the prince from the country.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Full-width prose narrative transition between verse stanzas in Chapter VIII mistakenly classified as a level-3 heading.",
+      "created_at": "2026-11-22T13:40:59.003955+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave1-v1-p0125-b0004-3",
+      "page_number": 125,
+      "block_id_hint": "p0125-b0004",
+      "anchor_text": "The neighbouring king, taking advantage of the prince's absence from the country, invades Panchala.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Full-width prose narrative transition between verse stanzas in Chapter VIII mistakenly classified as a level-3 heading.",
+      "created_at": "2026-11-22T13:40:59.004454+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave1-v1-p0203-b0006-4",
+      "page_number": 203,
+      "block_id_hint": "p0203-b0006",
+      "anchor_text": "Here is another :—",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Short prose transition introducing the next lyric ('Here is another :—') in Chapter XIV mistakenly classified as a level-3 heading.",
+      "created_at": "2026-11-22T13:40:59.005043+00:00",
+      "replacement_type": "body"
+    }
+  ]
+}

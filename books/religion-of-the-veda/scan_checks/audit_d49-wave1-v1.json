@@ -1,0 +1,51 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "religion-of-the-veda",
+  "check_id": "audit-d49-wave1-v1",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T17:45:21.181879+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 115,
+      "block_id": "p0115-b0006",
+      "token": "4,5",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 158,
+      "block_id": "p0158-b0007",
+      "token": "1,2",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 189,
+      "block_id": "p0189-b0004",
+      "token": "1",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 202,
+      "block_id": "p0202-b0004",
+      "token": "1,2",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 281,
+      "block_id": "p0281-b0004",
+      "token": "1,2,3",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 11,
+      "start_block_id": "p0001-b0001",
+      "end_block_id": "p0011-b0001"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface to the First Edition",
+      "start_page": 13,
+      "end_page": 14,
+      "start_block_id": "p0013-b0001",
+      "end_block_id": "p0014-b0008"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface to the New Edition",
+      "start_page": 15,
+      "end_page": 16,
+      "start_block_id": "p0015-b0001",
+      "end_block_id": "p0016-b0005"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Introduction",
+      "start_page": 17,
+      "end_page": 27,
+      "start_block_id": "p0017-b0001",
+      "end_block_id": "p0027-b0005"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 29,
+      "end_page": 34,
+      "start_block_id": "p0029-b0001",
+      "end_block_id": "p0034-b0041"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "List of Illustrations",
+      "start_page": 35,
+      "end_page": 36,
+      "start_block_id": "p0035-b0001",
+      "end_block_id": "p0036-b0016"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Bibliography of the Anthropological Writings of Sir H. H. Risley",
+      "start_page": 37,
+      "end_page": 40,
+      "start_block_id": "p0037-b0001",
+      "end_block_id": "p0040-b0001"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter I: The Physical Types",
+      "start_page": 43,
+      "end_page": 103,
+      "start_block_id": "p0043-b0001",
+      "end_block_id": "p0103-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter II: Social Types",
+      "start_page": 104,
+      "end_page": 169,
+      "start_block_id": "p0104-b0001",
+      "end_block_id": "p0169-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter III: Caste in Proverbs and Popular Sayings",
+      "start_page": 170,
+      "end_page": 195,
+      "start_block_id": "p0170-b0001",
+      "end_block_id": "p0195-b0016"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter IV: Caste and Marriage",
+      "start_page": 196,
+      "end_page": 257,
+      "start_block_id": "p0196-b0001",
+      "end_block_id": "p0257-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter V: Caste and Religion",
+      "start_page": 258,
+      "end_page": 298,
+      "start_block_id": "p0258-b0001",
+      "end_block_id": "p0298-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VI: The Origin of Caste",
+      "start_page": 299,
+      "end_page": 319,
+      "start_block_id": "p0299-b0001",
+      "end_block_id": "p0319-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VII: Caste and Nationality",
+      "start_page": 320,
+      "end_page": 343,
+      "start_block_id": "p0320-b0001",
+      "end_block_id": "p0343-b0003"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix I: Proverbs Relating to Caste",
+      "start_page": 345,
+      "end_page": 375,
+      "start_block_id": "p0345-b0001",
+      "end_block_id": "p0375-b0003"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix II: Maps of Castes",
+      "start_page": 376,
+      "end_page": 385,
+      "start_block_id": "p0376-b0001",
+      "end_block_id": "p0385-b0007"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix III: Anthropometric Data",
+      "start_page": 386,
+      "end_page": 465,
+      "start_block_id": "p0386-b0001",
+      "end_block_id": "p0465-b0047"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix IV: Infant Marriage Laws",
+      "start_page": 467,
+      "end_page": 470,
+      "start_block_id": "p0467-b0001",
+      "end_block_id": "p0470-b0023"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix V: Modern Theories of Caste",
+      "start_page": 471,
+      "end_page": 486,
+      "start_block_id": "p0471-b0001",
+      "end_block_id": "p0486-b0006"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix VI: Kulin Polygamy",
+      "start_page": 487,
+      "end_page": 504,
+      "start_block_id": "p0487-b0001",
+      "end_block_id": "p0504-b0006"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix VII: The Santal and Munda Tribes",
+      "start_page": 505,
+      "end_page": 518,
+      "start_block_id": "p0505-b0001",
+      "end_block_id": "p0518-b0009"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Index",
+      "start_page": 519,
+      "end_page": 536,
+      "start_block_id": "p0519-b0001",
+      "end_block_id": "p0536-b0029"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Plates I–XXXV: Ethnographic Illustrations",
+      "start_page": 538,
+      "end_page": 675,
+      "start_block_id": "p0538-b0001",
+      "end_block_id": "p0675-b0002"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Ethnological Map of India",
+      "start_page": 677,
+      "end_page": 678,
+      "start_block_id": "p0677-b0001",
+      "end_block_id": "p0678-b0002"
+    }
+  ]
+}

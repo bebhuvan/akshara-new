@@ -98,13 +98,21 @@ def run_all_validators(
                 "footnote_compositor_variant",
                 "Confirmed against scan as original compositor apparatus discrepancy (preserved per Rule 4).",
             ),
+            "script_anomaly": (
+                "script_character_confirmed",
+                "Confirmed against scan as authentic printed glyph (preserved per Rule 4).",
+            ),
+            "suspected_text_omission": (
+                "text_omission_confirmed",
+                "Confirmed against scan (e.g. duplicate scan leaf or intentional boilerplate suppression).",
+            ),
         }
         if verified_set or confirmed_blocks:
             upgraded_verified: list[ReviewItem] = []
             for it in items:
                 if it.page_number in verified_set:
                     upgrade = _SCAN_CONFIRMED_UPGRADES.get(it.category)
-                    if upgrade is not None:
+                    if upgrade is not None and it.severity != "critical":
                         new_category, new_action = upgrade
                     elif it.severity == "review":
                         new_category = f"{it.category}_human_verified"
@@ -125,7 +133,7 @@ def run_all_validators(
                     )
                 elif it.block_id is not None and it.block_id in confirmed_blocks:
                     upgrade = _SCAN_CONFIRMED_UPGRADES.get(it.category)
-                    if upgrade is not None:
+                    if upgrade is not None and it.severity != "critical":
                         new_category, new_action = upgrade
                         upgraded_verified.append(
                             ReviewItem(

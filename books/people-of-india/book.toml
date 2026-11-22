@@ -1,0 +1,25 @@
+[book]
+book_id = "people-of-india"
+title = "The People of India"
+subtitle = "Second Edition, Edited by W. Crooke, B.A."
+authors = ["Sir Herbert Hope Risley"]
+publication_year = 1915
+imprint = "Calcutta & Simla: Thacker, Spink & Co.; London: W. Thacker & Co."
+cover_archetype = "survey_and_gazetteer"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin", "Greek"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "cu31924024114773"
+source_pdf = "sources/people-of-india.originals.pdf"
+source_pdf_sha256 = "f4706223e59959ba47eeb86dd7b7c8d470346656a7000745cc51fae0c882d51b"
+
+[taxonomy]
+period_covered = "1901-1915"
+regions = ["All-India", "Bengal", "Punjab", "Rajputana", "South India"]
+subjects = ["ethnology", "caste_and_tribes", "census_anthropometry", "proverbs", "social_history"]
+
+[extraction]
+reader_profile = "transliteration"

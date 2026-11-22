@@ -1,0 +1,212 @@
+{
+  "version": "correction-v2",
+  "book_id": "religion-of-the-veda",
+  "run_id": "g38-batch-v1",
+  "reviewer": "fidelity-lead",
+  "corrections": [
+    {
+      "correction_id": "canon-p0002-b0002-drop",
+      "page_number": 2,
+      "block_id_hint": "p0002-b0002",
+      "anchor_text": "Decorative woodcut or engraved illustration featuring a heart-shaped world map, an open book, foliage, and grape clusters within an ornament",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop endpaper bookseller/ownership Ex Libris sticker.",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0002-b0004-drop",
+      "page_number": 2,
+      "block_id_hint": "p0002-b0004",
+      "anchor_text": "1930",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop endpaper bookseller/ownership Ex Libris sticker.",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0003-b0001-drop",
+      "page_number": 3,
+      "block_id_hint": "p0003-b0001",
+      "anchor_text": "C. J. L. Bates\nKwansei Gakuin\nKobe, Nov. 21. 191",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop endpaper bookseller/ownership Ex Libris sticker.",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0016-b0001-drop",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0001",
+      "anchor_text": "iv",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0016-b0002-drop",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0002",
+      "anchor_text": "Preface",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0016-b0003-drop",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0003",
+      "anchor_text": "——————",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0016-b0004-drop",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0004",
+      "anchor_text": "myth and ceremony. The reader of these pages will, I hope, learn to his satisfaction how the religion of the Veda rests upon a prehistoric f",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0016-b0005-drop",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0005",
+      "anchor_text": "Maurice Bloomfield.",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0016-b0006-drop",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0006",
+      "anchor_text": "Johns Hopkins University, Baltimore, April, 1907.",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0017-b0001-drop",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0001",
+      "anchor_text": "ANNOUNCEMENT.",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0017-b0002-drop",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0002",
+      "anchor_text": "THE American Lectures on the History of Religions are delivered under the auspices of the American Committee for Lectures on the History of ",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0017-b0003-drop",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0003",
+      "anchor_text": "The terms of association under which the Committee exist are as follows :",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0017-b0004-drop",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0004",
+      "anchor_text": "1. The object of this Association shall be to provide courses of lectures on the history of religions, to be delivered in various cities.",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0017-b0005-drop",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0005",
+      "anchor_text": "2. The Association shall be composed of delegates from Institutions agreeing to co-operate, or from Local Boards organised where such co-ope",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0017-b0006-drop",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0006",
+      "anchor_text": "3. These delegates—one from each Institution or",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0017-b0007-drop",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0007",
+      "anchor_text": "v",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead",
+      "note": "Drop duplicate Robarts rescan leaf (repeats pp. 14-15).",
+      "created_at": "2026-11-22T17:40:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0040-b0003-space",
+      "page_number": 40,
+      "block_id_hint": "p0040-b0003",
+      "anchor_text": "Assyria, Mitani, Phœnicia, and Canaan, addressed to certain Egyptian Pharaohs, their liege lords. These tablets have thrown much new light u",
+      "op": "set_text",
+      "reviewer": "fidelity-lead",
+      "note": "Restore word space lost across line break (`arta / of`).",
+      "created_at": "2026-11-22T17:40:00+00:00",
+      "replacement_tagged_text": "Assyria, Mitani, Phœnicia, and Canaan, addressed to certain Egyptian Pharaohs, their liege lords. These tablets have thrown much new light upon the history of Western Asia. There is among them a letter written by a king of Mitani in Syria, Dushratta by name. In this letter figure among others the names of his brother Artashuvara and his grandfather Artatama. These names are obviously Iranian (Persian), or “ Iranoid ”; with the tablets themselves they date back to at least 1600 <sc>b. c.</sc><sup>1</sup> The names Artashuvara and Artatama open out with the syllables <i>arta-</i>, familiar to Western students of history as part of the numberless Persian names like Artaxerxes, Artaphernes, etc. This stem <i>arta</i> is identical with <i>arta</i> of the Western Iranian, Achemenidan inscriptions, with <i>asha</i> of the Avesta, and with <i>ṛta</i> of the Veda. The word means “ cosmic order,” or “ order of the universe.” We shall find it later on, figuring as one of the most important religious conceptions of the Rig-Veda. We have here at any rate a definite lower date for the idea; it is likely to have existed a long time before 1600 <sc>b.c.</sc> From the point of view of the history of religious ideas we may, in fact we must, begin the history of Hindu religion at"
+    },
+    {
+      "correction_id": "canon-p0105-b0003-sup",
+      "page_number": 105,
+      "block_id_hint": "p0105-b0003",
+      "anchor_text": "hieratic religion of the Yajur-Veda and the Brāhmanas, is the religion of the upper classes. Even to this day only rich Brahmanical Hindus a",
+      "op": "set_text",
+      "reviewer": "fidelity-lead",
+      "note": "Convert Unicode superscript callouts ¹/² to <sup>1</sup>/<sup>2</sup> matching p.105 footnotes.",
+      "created_at": "2026-11-22T17:40:00+00:00",
+      "replacement_tagged_text": "hieratic religion of the Yajur-Veda and the Brāhmanas, is the religion of the upper classes. Even to this day only rich Brahmanical Hindus are in the position to perform Vedic sacrifices. So it was in olden times. The popular religion, the religion of the poor, or of the modest householder, with its humble rites, and its even more childish reliance upon sorcery and the medicine-man, runs from the start side by side with the hieratic religion. It is the religion of the Atharva-Veda and the so-called “ House-books.”<sup>1</sup> It happens to lie outside of the scope of these lectures, though I have for my part been drawn on by its simple yet tense humanity to the publication of several volumes.<sup>2</sup> The religion of the Rig-Veda presupposes an established household of considerable extent; a wealthy and liberal householder; elaborate and expensive materials; and many priests not at all shamefaced about their fees."
+    },
+    {
+      "correction_id": "canon-p0151-b0005-hangul",
+      "page_number": 151,
+      "block_id_hint": "p0151-b0005",
+      "anchor_text": "“Both this earth here belongs to King Varuna and also yonder broad sky, whose bounds arᆅ far away. The two oceans are Varuna’s loins ; yea, ",
+      "op": "set_text",
+      "reviewer": "fidelity-lead",
+      "note": "Fix dust-speck Hangul U+1185 misread on 'are' (verified on review crop).",
+      "created_at": "2026-11-22T17:40:00+00:00",
+      "replacement_tagged_text": "“Both this earth here belongs to King Varuna and also yonder broad sky, whose bounds are far away. The two oceans are Varuna’s loins ; yea, in this petty drop of water is he hidden."
+    },
+    {
+      "correction_id": "canon-p0158-b0004-anca",
+      "page_number": 158,
+      "block_id_hint": "p0158-b0004",
+      "anchor_text": "both as to number and the individuals which it is supposed to harbor. As regards number, the god Indra sometimes swells the three to four. T",
+      "op": "set_text",
+      "reviewer": "fidelity-lead",
+      "note": "Fix Flash %c OCR glitch on printed 'Ança' (verified on review crop).",
+      "created_at": "2026-11-22T17:40:00+00:00",
+      "replacement_tagged_text": "both as to number and the individuals which it is supposed to harbor. As regards number, the god Indra sometimes swells the three to four. Then there is seven, a favourite and vague number; to this the legendary Mārtānda<sup>1</sup> (Indra) is at times added as eighth. In later times the number rises to twelve. Not more than six are ever mentioned by name outright in the Veda: Bhaga, Daksha, and Ança in addition to the three mentioned above. Bhaga, “ Fortune,” is not only Indo-Iranian, but even Indo-European, as we have seen.<sup>1</sup> Ança, “ Portion,” “ Apportioner,” is a very faint abstraction. And so is Daksha, “ Dexterity,” “ Cleverness.”"
+    }
+  ]
+}

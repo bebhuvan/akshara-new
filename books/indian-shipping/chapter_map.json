@@ -1,0 +1,228 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 11,
+      "start_block_id": "p0001-b0001",
+      "end_block_id": "p0011-b0003"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface",
+      "start_page": 13,
+      "end_page": 18,
+      "start_block_id": "p0013-b0001",
+      "end_block_id": "p0017-b0006"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "An Introductory Note",
+      "start_page": 19,
+      "end_page": 22,
+      "start_block_id": "p0019-b0001",
+      "end_block_id": "p0022-b0005"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 23,
+      "end_page": 26,
+      "start_block_id": "p0023-b0001",
+      "end_block_id": "p0025-b0027"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "List of Authorities Consulted",
+      "start_page": 27,
+      "end_page": 33,
+      "start_block_id": "p0027-b0001",
+      "end_block_id": "p0033-b0020"
+    },
+    {
+      "kind": "chapter",
+      "title": "I. Isolation and Intercourse",
+      "start_page": 35,
+      "end_page": 40,
+      "start_block_id": "p0035-b0001",
+      "end_block_id": "p0040-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "II. Evidences",
+      "start_page": 40,
+      "end_page": 42,
+      "start_block_id": "p0040-b0003",
+      "end_block_id": "p0042-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "III. Epochs",
+      "start_page": 43,
+      "end_page": 50,
+      "start_block_id": "p0043-b0001",
+      "end_block_id": "p0049-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part I, Chapter I.—Direct Evidences from Sanskrit and Pali Literature",
+      "start_page": 51,
+      "end_page": 65,
+      "start_block_id": "p0051-b0001",
+      "end_block_id": "p0065-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part I, Chapter II.—Direct Evidences from Indian Sculpture, Painting, and Coins",
+      "start_page": 66,
+      "end_page": 104,
+      "start_block_id": "p0066-b0001",
+      "end_block_id": "p0104-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part I, Chapter III.—Indirect Evidences: Sanskrit and Pali Literature",
+      "start_page": 105,
+      "end_page": 130,
+      "start_block_id": "p0105-b0001",
+      "end_block_id": "p0130-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part II, Chapter I.—The Pre-Mauryan Period",
+      "start_page": 131,
+      "end_page": 151,
+      "start_block_id": "p0131-b0001",
+      "end_block_id": "p0151-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part II, Chapter II.—The Maurya Period",
+      "start_page": 152,
+      "end_page": 167,
+      "start_block_id": "p0152-b0001",
+      "end_block_id": "p0167-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part II, Chapter III.—The Andhra-Kushan Period: Intercourse with Rome",
+      "start_page": 168,
+      "end_page": 193,
+      "start_block_id": "p0168-b0001",
+      "end_block_id": "p0193-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part II, Chapter IV.—The Period of Hindu Imperialism in Northern India under the Guptas and Harshavardhana",
+      "start_page": 194,
+      "end_page": 199,
+      "start_block_id": "p0194-b0001",
+      "end_block_id": "p0199-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part II, Chapter V.—The Colonization of Java",
+      "start_page": 200,
+      "end_page": 206,
+      "start_block_id": "p0200-b0001",
+      "end_block_id": "p0206-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part II, Chapter VI.—The Maritime Activity of the Bengalis",
+      "start_page": 207,
+      "end_page": 214,
+      "start_block_id": "p0207-b0001",
+      "end_block_id": "p0214-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part II, Chapter VII.—The Intercourse with China",
+      "start_page": 215,
+      "end_page": 219,
+      "start_block_id": "p0215-b0001",
+      "end_block_id": "p0219-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part II, Chapter VIII.—Maritime Activity on the West Coast",
+      "start_page": 220,
+      "end_page": 221,
+      "start_block_id": "p0220-b0001",
+      "end_block_id": "p0221-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part II, Chapter IX.—Maritime Activity in Southern India: Chalukyas and Cholas",
+      "start_page": 222,
+      "end_page": 229,
+      "start_block_id": "p0222-b0001",
+      "end_block_id": "p0229-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Part II, Chapter X.—Retrospect",
+      "start_page": 230,
+      "end_page": 234,
+      "start_block_id": "p0230-b0001",
+      "end_block_id": "p0234-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter I.—The Pre-Mogul Period",
+      "start_page": 235,
+      "end_page": 256,
+      "start_block_id": "p0235-b0001",
+      "end_block_id": "p0256-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter II.—The Mogul Period: The Reign of Akbar",
+      "start_page": 257,
+      "end_page": 275,
+      "start_block_id": "p0257-b0001",
+      "end_block_id": "p0275-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter III.—The Mogul Period (continued): Akbar to Aurangzeb",
+      "start_page": 276,
+      "end_page": 300,
+      "start_block_id": "p0276-b0001",
+      "end_block_id": "p0299-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter IV.—Later Times",
+      "start_page": 301,
+      "end_page": 324,
+      "start_block_id": "p0301-b0001",
+      "end_block_id": "p0323-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Conclusion",
+      "start_page": 325,
+      "end_page": 328,
+      "start_block_id": "p0325-b0001",
+      "end_block_id": "p0328-b0004"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Index I.—Subjects",
+      "start_page": 329,
+      "end_page": 340,
+      "start_block_id": "p0329-b0001",
+      "end_block_id": "p0340-b0039"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Index II.—Proper Names",
+      "start_page": 341,
+      "end_page": 356,
+      "start_block_id": "p0341-b0001",
+      "end_block_id": "p0356-b0001"
+    }
+  ]
+}

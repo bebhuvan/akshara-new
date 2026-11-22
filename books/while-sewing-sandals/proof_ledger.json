@@ -1,0 +1,54 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "while-sewing-sandals",
+  "pages": {
+    "90": {
+      "page_number": 90,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "18ba95790caa1eb3735a26fe47534282cf0e37479014a2408b8634cacceddf49",
+      "page_text_sha256": "fa06955c50c11da1926142cfc3c8d49d02ba10ee368c1722e65474df57a25979",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-22T14:03:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-22",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "76618e289956ad8eaddd4079b608d0df0bc146ff710f68267b97ca9eed63d806",
+        "reread_block_ids": [
+          "p0090-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0090-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "345": {
+      "page_number": 345,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "ac178735b542fe9879ec95f85f543b57eab01e9bda3eb5bfb292439722612c63",
+      "page_text_sha256": "b40c4a6e2bbf4fd0e5ee42b90103eb6d61afaa49e76263eb31dc3d160a24d009",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-22T14:03:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-22",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "76618e289956ad8eaddd4079b608d0df0bc146ff710f68267b97ca9eed63d806",
+        "reread_block_ids": [
+          "p0345-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0345-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

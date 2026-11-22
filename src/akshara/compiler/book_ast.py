@@ -872,7 +872,7 @@ def build_book_ast(
                                 eff_orient = str(explicit_orient)
                             else:
                                 eff_orient = str((pages_by_num.get(pnum) or {}).get("page_orientation") or "upright")
-                                if adj_cap_blk is not None:
+                                if eff_orient == "upright" and adj_cap_blk is not None:
                                     fb = blk.get("bbox") or [0, 0, 1000, 1000]
                                     cb = adj_cap_blk.get("bbox") or [0, 0, 1000, 1000]
                                     cw = abs(int(cb[2]) - int(cb[0]))
@@ -921,6 +921,7 @@ def build_book_ast(
                                 auto_grayscale=True,
                                 transpose_orientation=eff_orient,
                                 prerotated_orientation=prerot_orient,
+                                allow_landscape_bbox_heuristic=False,
                             )
                             image_rel_path = f"figures/{out_img.name}"
                         except Exception:

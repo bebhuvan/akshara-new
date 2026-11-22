@@ -1,0 +1,102 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "life-in-an-indian-village",
+  "pages": {
+    "13": {
+      "page_number": 13,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "775c4d804166ed62173a5edaee147e00e4c75dca99159506ab8e8cd7c1c3f09c",
+      "page_text_sha256": "61b31e6af21d80293e347a5df92bdeb0056ba7edc05808335c4e1e2f9e791012",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-22T13:49:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-22",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "0cdfab77473446cc1437aede624290662c8b34e200b982f6efb493837b400de5",
+        "reread_block_ids": [
+          "p0013-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0013-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "15": {
+      "page_number": 15,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "c19687837098e96ed6bd9257d685a63213687302cf8268bd6945d6f54ff60968",
+      "page_text_sha256": "a128e45b10ce7da2270c01b7a845952ccb6ec00404d868eecf3da069bedec41c",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-22T13:49:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-22",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "0cdfab77473446cc1437aede624290662c8b34e200b982f6efb493837b400de5",
+        "reread_block_ids": [
+          "p0015-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0015-b0008"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "45": {
+      "page_number": 45,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "6b8e7e61f7667f091b07d338630e245c7a64b97d999bec8be9c7435badda0a57",
+      "page_text_sha256": "20b254657e869e697f7c3bdd71c7479ef2f705f095420c5b207b3c87cde5231a",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-22T13:49:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-22",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "0cdfab77473446cc1437aede624290662c8b34e200b982f6efb493837b400de5",
+        "reread_block_ids": [
+          "p0045-b0002"
+        ],
+        "confirmed_block_ids": [
+          "p0045-b0002"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "61": {
+      "page_number": 61,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "70d1145c13cceae3936c6123b1b6baceee8b7fa95791d880dfadb47c40766179",
+      "page_text_sha256": "c8b5df80b3b0357cefea998261b6431b5f5a3c3ab82a347f682882084fcbb852",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-22T13:49:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-22",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "0cdfab77473446cc1437aede624290662c8b34e200b982f6efb493837b400de5",
+        "reread_block_ids": [
+          "p0061-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0061-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

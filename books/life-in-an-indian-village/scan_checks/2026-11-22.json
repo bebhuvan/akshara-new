@@ -1,0 +1,39 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "life-in-an-indian-village",
+  "check_id": "scan-check-2026-11-22",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-11-22T13:49:00+00:00",
+  "method": "400-DPI review-sheet crops and 200-DPI leaf render checked against edition text.",
+  "checks": [
+    {
+      "page_number": 13,
+      "block_id": "p0013-b0007",
+      "token": "Puróhitā",
+      "verdict": "printed_as_read",
+      "note": "Printed with acute o and macron a in Contents p. 5; kept as printed."
+    },
+    {
+      "page_number": 15,
+      "block_id": "p0015-b0008",
+      "token": "200",
+      "verdict": "printed_as_read",
+      "note": "Leaf 15 (Contents p. 7) clearly prints '200' for Chapter XV Concluding Remarks; PDF OCR witness misread '100'."
+    },
+    {
+      "page_number": 45,
+      "block_id": "p0045-b0002",
+      "token": "Puróhitā",
+      "verdict": "printed_as_read",
+      "note": "Printed with acute o and macron a in Chapter II synopsis heading; kept as printed."
+    },
+    {
+      "page_number": 61,
+      "block_id": "p0061-b0004",
+      "token": "Kèlambakam",
+      "verdict": "printed_as_read",
+      "note": "Printed with grave e in line 2 ('Kèlambakam') alongside acute e in line 11 ('Kélambakam'); compositor variant kept as printed."
+    }
+  ]
+}

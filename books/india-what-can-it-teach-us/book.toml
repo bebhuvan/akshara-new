@@ -1,0 +1,25 @@
+[book]
+book_id = "india-what-can-it-teach-us"
+title = "India: What Can It Teach Us?"
+subtitle = "A Course of Lectures Delivered Before the University of Cambridge. New Edition"
+authors = ["F. Max M\u00fcller"]
+publication_year = 1892
+imprint = "London: Longmans, Green, and Co."
+cover_archetype = "classical_and_philological"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin", "Greek", "Devanagari", "Hebrew", "Han"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "indiawhatcanitte00mluoft"
+source_pdf = "sources/india-what-can-it-teach-us.originals.pdf"
+source_pdf_sha256 = "7a3d193b37b44af46f0ecfc3a37e792ede01dd82cbbbb15aa2ce12c35d6dbe53"
+
+[taxonomy]
+period_covered = "Vedic to Classical India"
+regions = ["All-India", "Northern India", "Bengal"]
+subjects = ["sanskrit_literature", "vedic_studies", "indology", "comparative_philology", "indian_civilization"]
+
+[extraction]
+reader_profile = "transliteration"

@@ -1,0 +1,11 @@
+# The People of India
+
+- **Authors**: Sir Herbert Hope Risley (Second Edition, Edited by W. Crooke)
+- **Publication Year**: 1915
+- **Imprint**: Calcutta & Simla: Thacker, Spink & Co.; London: W. Thacker & Co.
+- **Collection**: `general-heritage`
+
+## Rights & Source Provenance
+
+- **Gate 0 Rights Clearance (`PD-India+US+UK`)**: Sir Herbert Hope Risley (1851–1911); 2nd-edition editor William Crooke (1848–1923, died October 25, 1923). Public domain in India (life + 60 expired 1984), the US (published 1915 <= 1930), and life + 70 jurisdictions. Edition text and data: CC BY 4.0.
+- **Scan**: Internet Archive `cu31924024114773` (Cornell University Library, `Kirtas APT 2400`, 300 ppi, 682 leaves, `_jp2.zip` + `scandata.xml`). Preserves Lafayette portrait frontispiece (`x-risley`), full ethnographic plates, folding map, anthropometric tables, and appendices.

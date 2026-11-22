@@ -1,0 +1,116 @@
+{
+  "version": "correction-v2",
+  "book_id": "india-what-can-it-teach-us",
+  "corrections": [
+    {
+      "correction_id": "manual-restore-p0123-b0003",
+      "page_number": 123,
+      "block_id_hint": "p0123-b0003",
+      "anchor_text": "where the simplest hut or cave in a forest was all the shelter required, and where social life never assumed the gigantic, aye monstrous pro",
+      "op": "set_text",
+      "replacement_tagged_text": "where the simplest hut or cave in a forest was all the shelter required, and where social life never assumed the gigantic, aye monstrous proportions of a London or Paris, but fulfilled itself within the narrow boundaries of village communities,—was it not, I say, natural there, or, if you like, was it not <i>intended</i> there, that another side of human nature should be developed—not the active, the combative and acquisitive, but the passive, the meditative and reflective? Can we wonder that the Aryas who stepped as strangers into some of the happy fields and valleys along the Indus or the Ganges should have looked upon life as a perpetual Sunday or Holyday, or a kind of Long Vacation, delightful so long as it lasts, but which must come to an end sooner or later? Why should they have accumulated wealth? why should they have built palaces? why should they have toiled day and night? After having provided from day to day for the small necessities of the body, they thought they had the right, it may be the duty, to look round upon this strange exile, to look inward upon themselves, upward to something not themselves, and to see whether they could not understand a little of the true purport of that mystery which we call life on earth.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "250-DPI scan verified printed Aryas (without circumflex); overrides Pass B false Âryas edit.",
+      "created_at": "2026-11-22T14:25:00+00:00"
+    },
+    {
+      "correction_id": "manual-restore-p0286-b0011",
+      "page_number": 286,
+      "block_id_hint": "p0286-b0011",
+      "anchor_text": "3 O.H.G. chazza ; M.H.G. katze ; A.S. cat ; O.N. köttr ; Fr. chat, chatte ; Prov. cat, cata ; Span. gato, gata ; Ital. gatto, gatta ; Mod. G",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>3</sup> O.H.G. chazza ; M.H.G. katze ; A.S. cat ; O.N. köttr ; Fr. chat, chatte ; Prov. cat, cata ; Span. gato, gata ; Ital. gatto, gatta ; Mod. Gr. γάτα, κατζί ; Ir. cat ; Gael. cat ; Welsh câth ; Russ. kot”, koška ; Pol. kot, kotka ; Boh. kot, kotè ; Lith. katé ; Finn. katti ; Lapp. katto ; Turk. kedy ; Arm. citto.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Scan verified printed Russ. koška; overrides Pass B false kotka edit.",
+      "created_at": "2026-11-22T14:25:00+00:00"
+    },
+    {
+      "correction_id": "manual-restore-p0312-b0004",
+      "page_number": 312,
+      "block_id_hint": "p0312-b0004",
+      "anchor_text": "A young and talented scholar, Professor Zimmer, has lately supported the same view by some very ingenious arguments, in the Zeitschrift für ",
+      "op": "set_text",
+      "replacement_tagged_text": "A young and talented scholar, Professor Zimmer, has lately supported the same view by some very ingenious arguments, in the Zeitschrift für Deutsches Alterthum, Neue Folge, vol. ii. p. 163 seq.  According to him, the Northern nations formed a feminine deity <i>Fiörgyn</i> by the side of the masculine <i>Fiörgynn</i>.  This <i>Fiörgyn</i>, as a feminine, was meant for the Earth, just as Par<i>g</i>anya's wife was P<i>ri</i>thivî, the Earth. <i>Ôðinn</i>, who took the place of <i>Tŷr</i> (Dyaus), and of the male <i>Fiörgynn</i> (Par<i>g</i>anya), was the husband of <i>Iörð</i>, the Earth, and became naturally the husband also of <i>Fiörgyn</i>, the Earth, while <i>Fiörgynn</i> himself became absorbed in <i>Thôrr</i>.  If therefore <i>Thôrr</i> is called the first son of <i>Ôðinn</i>, this is the same as Par<i>g</i>anya being called the son of <i>Dyaus</i>, and if <i>Thôrr</i> is called <i>Iarðar burr</i> and <i>Fiörgynjar burr</i>, this is the same as Par<i>g</i>anya being called the son of P<i>ri</i>thivî, though being her husband also.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI scan crop verified printed Old Norse Ôðinn, Iörð, Iarðar, Tŷr; overrides Pass B false Iörd edit.",
+      "created_at": "2026-11-22T14:25:00+00:00"
+    },
+    {
+      "correction_id": "manual-restore-p0324-b0026",
+      "page_number": 324,
+      "block_id_hint": "p0324-b0026",
+      "anchor_text": "Frigg, wife of Oðin, 290.",
+      "op": "set_text",
+      "replacement_tagged_text": "Frigg, wife of Oðin, 290.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Scan verified printed Oðin (Old Norse eth); overrides Pass B false Ođin edit.",
+      "created_at": "2026-11-22T14:25:00+00:00"
+    },
+    {
+      "correction_id": "review-p0245-b0006-tornpatch",
+      "page_number": 245,
+      "block_id_hint": "p0245-b0006",
+      "anchor_text": "We sometimes read of the great-grandfathers being in heaven, the grandfathers in the sky, the fathers on the earth, the first in company wit",
+      "op": "set_text",
+      "replacement_tagged_text": "We sometimes read of the great-grandfathers being in heaven, the grandfathers in the sky, the fathers on the earth, the first in company with the Âdityas, the second with the Rudras, the last with the Vasus. All these are individual poetical conceptions<sup>1</sup>.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI scan crop shows small paper repair patch partially obscuring g and e s of grandfathers / the sky; clear in context and partial ink.",
+      "created_at": "2026-11-22T14:25:00+00:00"
+    },
+    {
+      "correction_id": "review-p0309-b0004-vedic-udatta",
+      "page_number": 309,
+      "block_id_hint": "p0309-b0004",
+      "anchor_text": "Taittirîya-Samhitâ VII. 1, 5, 11:— Ấpo vẫ idám ágre salilám âsît, tásmin pragẫpatir vâyúr bhutvẫkarat, sá imẫm apasyat, tẫm varâhó bhûtvẫhar",
+      "op": "set_text",
+      "replacement_tagged_text": "Taittirîya-Sa<i>m</i>hitâ VII. 1, 5, 1<sup>1</sup>:— Ấpo vấ idám ágre salilám âsît, tásmin pragấpatir vâyúr bhutvấkarat, sá imấ<i>m</i> apasyat, tấ<i>m</i> varâhó bhûtvấharat, tấ<i>m</i> visvákarmâ bhûtvấ vỳamâr<i>t</i>.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI scan crop confirmed Clarendon Press Vedic accented long a is circumflex+acute (ấ/Ấ, U+1EA5/U+1EA4), not circumflex+tilde (ẫ).",
+      "created_at": "2026-11-22T14:25:00+00:00"
+    },
+    {
+      "correction_id": "review-p0309-b0005-vedic-udatta",
+      "page_number": 309,
+      "block_id_hint": "p0309-b0005",
+      "anchor_text": "Sẫprathata, sẫ prithivỳ abhavat, tát prithivyaí prithivítvám. Tásyâm asrâmyat pragẫpatih, sá devẫn asrigata, vásûn rudrẫn âdityẫn.",
+      "op": "set_text",
+      "replacement_tagged_text": "Sấprathata, sấ <i>pr</i>ithivỳ abhavat, tát <i>pr</i>ithivyaí <i>pr</i>ithivítvám. Tásyâm asrâmyat pragấpati<i>h</i>, sá devấ<i>n</i> as<i>ri</i>gata, vásûn rudrấ<i>n</i> âdityấ<i>n</i>.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI scan crop confirmed Clarendon Press Vedic accented long a is circumflex+acute (ấ/Ấ, U+1EA5/U+1EA4), not circumflex+tilde (ẫ).",
+      "created_at": "2026-11-22T14:25:00+00:00"
+    },
+    {
+      "correction_id": "review-p0309-b0006-vedic-udatta",
+      "page_number": 309,
+      "block_id_hint": "p0309-b0006",
+      "anchor_text": "Té devẫh pragẫpatim abruvan, prá gâyâmahâ íti. Sò 'bravît ॥ 1 ॥ yáthâhám yushmẫm̐s tápasẫsrikshy evám tápasi pragánanam ikkhadhvam íti.",
+      "op": "set_text",
+      "replacement_tagged_text": "Té devấ<i>h</i> pragấpatim abruvan, prá <i>g</i>âyâmahâ íti. Sò 'bravît ॥ 1 ॥ yáthâhám yushmấm̐s tápasấs<i>ri</i>kshy evám tápasi pragánanam i<i>kkh</i>adhvam íti.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI scan crop confirmed Clarendon Press Vedic accented long a is circumflex+acute (ấ/Ấ, U+1EA5/U+1EA4), not circumflex+tilde (ẫ).",
+      "created_at": "2026-11-22T14:25:00+00:00"
+    },
+    {
+      "correction_id": "review-p0309-b0007-vedic-udatta",
+      "page_number": 309,
+      "block_id_hint": "p0309-b0007",
+      "anchor_text": "Tébhyo 'gním âyátanam prâyakkhad, eténâyátanena srâmyatéti. Tè 'gnínâyátanenâsrâmyan, té samvatsará ékâm gẫm asriganta, tẫm vásubhyo rudrébh",
+      "op": "set_text",
+      "replacement_tagged_text": "Tébhyo 'gním âyátanam prâya<i>kkh</i>ad, eténâyátanena srâmyatéti. Tè 'gnínâyátanenâsrâmyan, té sa<i>m</i>vatsará ékâm gấ<i>m</i> as<i>ri</i>ganta, tấ<i>m</i> vásubhyo rudrébhya âdityébhya<i>h</i> prấya<i>kkh</i>an, etấm̐ rakshadhvam íti, tấ<i>m</i> vásavo rudrấ âdityấ arakshanta.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI scan crop confirmed Clarendon Press Vedic accented long a is circumflex+acute (ấ/Ấ, U+1EA5/U+1EA4), not circumflex+tilde (ẫ).",
+      "created_at": "2026-11-22T14:25:00+00:00"
+    },
+    {
+      "correction_id": "review-p0309-b0008-vedic-udatta",
+      "page_number": 309,
+      "block_id_hint": "p0309-b0008",
+      "anchor_text": "Taittirîya-Brâhmana I. 1, 3, 5 seq.:— Ấpo vẫ idám ágre salilám âsît. Téna pragẫpatir asrâmyat ॥ 5 ॥ Kathám idám syâd íti. Sò 'pasyat pushkar",
+      "op": "set_text",
+      "replacement_tagged_text": "Taittirîya-Brâhma<i>n</i>a I. 1, 3, 5 seq.:— Ấpo vấ idám ágre salilám âsît. Téna pragấpatir asrâmyat ॥ 5 ॥ Kathám idám syâd íti. Sò 'pasyat pushkarapar<i>n</i>ám tísh<i>th</i>at. Sò 'manyata ásti vaí tát, yásminn idám ádhitish<i>th</i>a-tîti. Sá varâhó rûpám krítvópanyàma<i>gg</i>at. Sá <i>pr</i>ithivím adhá âr<i>kkh</i>at, tásyâ upahátyódama<i>gg</i>at. Tát pushkarapar<i>n</i>é 'prathayat. Yád áprathayat ॥ 6 ॥ tát <i>pr</i>ithivyaí <i>pr</i>ithivitvám. Ábhûd vấ idám íti, tád bhû́myai bhûmitvám.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI scan crop confirmed Clarendon Press Vedic accented long a is circumflex+acute (ấ/Ấ, U+1EA5/U+1EA4), not circumflex+tilde (ẫ).",
+      "created_at": "2026-11-22T14:25:00+00:00"
+    }
+  ]
+}

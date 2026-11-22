@@ -407,7 +407,7 @@ def test_render_hugo_edition_full_feature_surface(tmp_path: Path) -> None:
     assert res["chapter_count"] == 2
 
     index_fm, index_body = _parse_hugo_frontmatter((hugo_dir / "_index.md").read_text(encoding="utf-8"))
-    assert index_fm["proofing_url"] == "https://akshara-proofing.r-bhuvanesh2007.workers.dev/#book/sample-ledger-work"
+    assert index_fm["proofing_url"] == "https://proof.akshara.ink/#book/sample-ledger-work"
     assert index_fm["cascade"] == {"type": "chapters"}
     assert index_fm["figures_count"] == 1
     assert "/home/" not in (hugo_dir / "_index.md").read_text(encoding="utf-8")
@@ -434,7 +434,7 @@ def test_render_hugo_edition_full_feature_surface(tmp_path: Path) -> None:
     assert "Line one of chronicle,<br>" in ch1_body
     assert 'data-fn-target="sec-01-fn-001"' in ch1_body
     assert 'data-fn-target="sec-01-fn-002"' in ch1_body
-    assert "https://akshara-proofing.r-bhuvanesh2007.workers.dev/#desk/sample-ledger-work/2" in ch1_body
+    assert "https://proof.akshara.ink/#desk/sample-ledger-work/2" in ch1_body
     assert "../https://" not in ch1_body
     assert 'class="table-toolbar"' in ch1_body
     assert "/downloads/sample-ledger-work/datasets/tables/tbl-001.csv" in ch1_body
@@ -457,7 +457,7 @@ def test_render_web_edition_missing_page_banner_and_render_hugo_flag(tmp_path: P
     render_web_edition(ast_doc, web_dir, render_hugo=False)
     assert not (web_dir / "hugo").exists()
     ch1_html = (web_dir / "chapters" / "chapter-01-ports.html").read_text(encoding="utf-8")
-    assert "https://akshara-proofing.r-bhuvanesh2007.workers.dev/#desk/sample-ledger-work/2" in ch1_html
+    assert "https://proof.akshara.ink/#desk/sample-ledger-work/2" in ch1_html
     assert "../https://" not in ch1_html
 
 

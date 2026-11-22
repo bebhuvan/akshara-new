@@ -1,0 +1,31 @@
+{
+  "version": "correction-v2",
+  "book_id": "indian-shipping",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0125-b0002-tok",
+      "page_number": 125,
+      "block_id_hint": "p0125-b0002",
+      "anchor_text": "Among the Pitakas, the Vinaya mentions a Hindu merchant named Poorna who made six sea voyages, and in the seventh voyage he was in the company of some Buddhist ",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Ańguttara -> Aṅguttara).",
+      "created_at": "2026-11-22T16:27:05.808780+00:00",
+      "replacement_tagged_text": "Among the <i>Pitakas</i>, the <i>Vinaya</i> mentions a Hindu merchant named Poorna who made six sea voyages, and in the seventh voyage he was in the company of some Buddhist citizens of Sravasti and was converted by them to Buddhism. The <i>Sutta Pitaka</i> contains also several allusions to voyages in distant seas far remote from land. In the <i>Sańyutta Nikaya</i> (3, p. 115, 5. 51) and in the <i>Aṅguttara</i> (4. 127) there are interesting passages which mention voyages, lasting for six months, made in ships (<i>nāva</i>, which means boats) which could be drawn up on shore in the winter. Very interesting and conclusive evidence is supplied by a passage in the <i>Digha Nikaya</i> (1. 222) which distinctly mentions sea voyages out of sight of land. It describes how merchants carrying on sea-borne trade would take with them in their sea-going vessels certain birds of strong wing which, when the vessels were out of sight of land, would be let loose and used to indicate in which direction the land lay. If the shore were not near or within easy reach, the birds would return to the ships after flying in all directions to get to land, but if there were land within a few miles the birds would not return."
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave1-v1-p0347-b0049-tok",
+      "page_number": 347,
+      "block_id_hint": "p0347-b0049",
+      "anchor_text": "Kavikańkaṇa, 159, 222",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (Kavikańkaṇa -> Kavikaṅkaṇa).",
+      "created_at": "2026-11-22T16:27:05.824248+00:00",
+      "replacement_tagged_text": "Kavikaṅkaṇa, 159, 222"
+    }
+  ]
+}

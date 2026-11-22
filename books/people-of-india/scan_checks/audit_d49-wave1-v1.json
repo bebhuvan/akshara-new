@@ -1,0 +1,267 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "people-of-india",
+  "check_id": "audit-d49-wave1-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T19:03:40.011743+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 14,
+      "block_id": "p0014-b0005",
+      "token": "Charan, Chāran",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 26,
+      "block_id": "p0026-b0008",
+      "token": "Bhandarkar, Bhandārkar",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 48,
+      "block_id": "p0048-b0003",
+      "token": "Punjabi, Punjābī",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 52,
+      "block_id": "p0052-b0006",
+      "token": "Bhumij, Bhūmij",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 52,
+      "block_id": "p0052-b0008",
+      "token": "Santals, Santāls",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 53,
+      "block_id": "p0053-b0008",
+      "token": "Bhumij, Bhūmij",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 106,
+      "block_id": "p0106-b0008",
+      "token": "Brahui, Brāhūi",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 118,
+      "block_id": "p0118-b0003",
+      "token": "Bagdi, Bāgdi",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 136,
+      "block_id": "p0136-b0003",
+      "token": "Musalman, Musalmān",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 153,
+      "block_id": "p0153-b0003",
+      "token": "Musalman, Musalmans, Musalmān, Musalmāns",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 160,
+      "block_id": "p0160-b0006",
+      "token": "Chandals, Chandāls",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 184,
+      "block_id": "p0184-b0005",
+      "token": "Parsi, Pārsi",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 195,
+      "block_id": "p0195-b0016",
+      "token": "Panjabi, Panjābi",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 264,
+      "block_id": "p0264-b0003",
+      "token": "Mulla, Mullā",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 296,
+      "block_id": "p0296-b0005",
+      "token": "Aryas, Musalmans, Musalmāns, Āryas",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 316,
+      "block_id": "p0316-b0003",
+      "token": "Chitral, Chitrāl",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 392,
+      "block_id": "p0392-b0005",
+      "token": "Dehwar, Dehwār",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 394,
+      "block_id": "p0394-b0005",
+      "token": "Kakar, Kākar",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 402,
+      "block_id": "p0402-b0005",
+      "token": "Nagar, Nāgar",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 408,
+      "block_id": "p0408-b0005",
+      "token": "Vellala, Vellāla",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 479,
+      "block_id": "p0479-b0008",
+      "token": "Pathans, Pathāns",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 480,
+      "block_id": "p0480-b0004",
+      "token": "Ahirs, Ahīrs, Lohars, Lohārs, Machhi, Māchhi",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 496,
+      "block_id": "p0496-b0010",
+      "token": "Rarhi, Rārhi",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 496,
+      "block_id": "p0496-b0026",
+      "token": "Rarhi, Rārhi",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 503,
+      "block_id": "p0503-b0004",
+      "token": "Rarhi, Rārhi",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 513,
+      "block_id": "p0513-b0004",
+      "token": "Manjhi, Mānjhi, Paramanik, Paramānik",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 523,
+      "block_id": "p0523-b0051",
+      "token": "Dubla, Dublā",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 524,
+      "block_id": "p0524-b0063",
+      "token": "Gujar, Gūjar",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 526,
+      "block_id": "p0526-b0036",
+      "token": "Kachhi, Kāchhi",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 527,
+      "block_id": "p0527-b0051",
+      "token": "Kirar, Kirār",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 530,
+      "block_id": "p0530-b0038",
+      "token": "Nagar, Nāgar",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 602,
+      "block_id": "p0602-b0004",
+      "token": "Oraon, Orāon",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

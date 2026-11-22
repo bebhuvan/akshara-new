@@ -1,0 +1,108 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 4,
+      "end_page": 9,
+      "start_block_id": "p0004-b0001",
+      "end_block_id": "p0009-b0002"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface",
+      "start_page": 11,
+      "end_page": 16,
+      "start_block_id": "p0011-b0001",
+      "end_block_id": "p0016-b0013"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 17,
+      "end_page": 20,
+      "start_block_id": "p0017-b0001",
+      "end_block_id": "p0020-b0019"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter I: Historical Outline of the Period",
+      "start_page": 21,
+      "end_page": 48,
+      "start_block_id": "p0021-b0001",
+      "end_block_id": "p0048-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter II: Movements Favouring Serious Reform, 1828–1913",
+      "start_page": 49,
+      "end_page": 128,
+      "start_block_id": "p0049-b0001",
+      "end_block_id": "p0128-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter III: Reform Checked by Defence of the Old Faiths, 1870–1913",
+      "start_page": 129,
+      "end_page": 221,
+      "start_block_id": "p0129-b0001",
+      "end_block_id": "p0221-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter IV: Full Defence of the Old Religions, 1870–1913",
+      "start_page": 222,
+      "end_page": 393,
+      "start_block_id": "p0222-b0001",
+      "end_block_id": "p0393-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter V: Religious Nationalism, 1895–1913",
+      "start_page": 394,
+      "end_page": 428,
+      "start_block_id": "p0394-b0001",
+      "end_block_id": "p0428-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VI: Social Reform and Service, 1828–1913",
+      "start_page": 429,
+      "end_page": 471,
+      "start_block_id": "p0429-b0001",
+      "end_block_id": "p0471-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VII: Significance of the Movements",
+      "start_page": 472,
+      "end_page": 487,
+      "start_block_id": "p0472-b0001",
+      "end_block_id": "p0487-b0006"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix",
+      "start_page": 489,
+      "end_page": 499,
+      "start_block_id": "p0489-b0001",
+      "end_block_id": "p0499-b0008"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Glossary of Indian Terms",
+      "start_page": 501,
+      "end_page": 501,
+      "start_block_id": "p0501-b0001",
+      "end_block_id": "p0501-b0027"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Index",
+      "start_page": 503,
+      "end_page": 513,
+      "start_block_id": "p0503-b0001",
+      "end_block_id": "p0513-b0013"
+    }
+  ]
+}

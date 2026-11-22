@@ -1,0 +1,51 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "india-what-can-it-teach-us",
+  "check_id": "audit-d49-wave1-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T14:17:31.633183+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 319,
+      "block_id": "p0319-b0066",
+      "token": "Apastamba, Âpastamba",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 83,
+      "block_id": "p0083-b0004",
+      "token": "1,2,4",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 188,
+      "block_id": "p0188-b0006",
+      "token": "1,2,3,4",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 189,
+      "block_id": "p0189-b0006",
+      "token": "5,6,7",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 315,
+      "block_id": "p0315-b0017",
+      "token": "Total",
+      "verdict": "printed_as_read",
+      "note": "450-DPI Law-D22 masked column strip(s) and isolated Total crop independently confirmed original print.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

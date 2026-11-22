@@ -1,0 +1,64 @@
+{
+  "version": "correction-v2",
+  "book_id": "religion-of-the-veda",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-wave1-v1-p0021-b0006-1",
+      "page_number": 21,
+      "block_id_hint": "p0021-b0006",
+      "anchor_text": "January, 1908.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Dateline 'January, 1908.' closing the Announcement section matches the imprint dateline style on p. 14 rather than body prose.",
+      "created_at": "2026-11-22T17:42:14.760069+00:00",
+      "replacement_type": "imprint"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave1-v1-p0023-b0004-2",
+      "page_number": 23,
+      "block_id_hint": "p0023-b0004",
+      "anchor_text": "Multiplicity of Hindu religions—Brahmanism—Buddhism—Profound hold of religion upon the Hindu mind—Hindu life dominated by religious institutions—The four stages",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Synopsis entry for Lecture the First inside the Contents section is typed as body instead of toc_entry.",
+      "created_at": "2026-11-22T17:42:14.760357+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave1-v1-p0024-b0003-3",
+      "page_number": 24,
+      "block_id_hint": "p0024-b0003",
+      "anchor_text": "pages",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Right-aligned 'pages' column header in the Contents section is typed as heading instead of toc_entry (inconsistent with p0026-b0003).",
+      "created_at": "2026-11-22T17:42:14.760912+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave1-v1-p0025-b0003-4",
+      "page_number": 25,
+      "block_id_hint": "p0025-b0003",
+      "anchor_text": "pages",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Right-aligned 'pages' column header in the Contents section is typed as heading instead of toc_entry (inconsistent with p0026-b0003).",
+      "created_at": "2026-11-22T17:42:14.761126+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave1-v1-p0027-b0003-5",
+      "page_number": 27,
+      "block_id_hint": "p0027-b0003",
+      "anchor_text": "pages",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Right-aligned 'pages' column header in the Contents section is typed as heading instead of toc_entry (inconsistent with p0026-b0003).",
+      "created_at": "2026-11-22T17:42:14.761354+00:00",
+      "replacement_type": "toc_entry"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[book]
+book_id = "indian-shipping"
+title = "Indian Shipping"
+subtitle = "A History of the Sea-Borne Trade and Maritime Activity of the Indians from the Earliest Times. With an Introductory Note by Brajendranath Seal"
+authors = ["Radhakumud Mookerji"]
+publication_year = 1912
+imprint = "Bombay, London, and New York: Longmans, Green and Co."
+cover_archetype = "maritime_company_records"
+collection = "indian-economic-history"
+language = "en"
+declared_scripts = ["Latin", "Devanagari", "Bengali"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "indianshippinghi00mookrich"
+source_pdf = "sources/indian-shipping.originals.pdf"
+source_pdf_sha256 = "be307790a7a4c7c2a64ff3c56f75504b64acee592a61464f4c593716ef6a1d2b"
+
+[taxonomy]
+period_covered = "Ancient to Mughal India"
+regions = ["Indian Ocean", "Bengal", "Coromandel Coast", "Malabar Coast", "Gujarat"]
+subjects = ["maritime_trade", "shipbuilding", "sea_borne_commerce", "economic_history"]
+
+[extraction]
+reader_profile = "indic_script"

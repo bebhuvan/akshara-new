@@ -1,0 +1,347 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "indian-shipping",
+  "check_id": "scan-check-2026-11-22",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-11-22T16:40:00+00:00",
+  "method": "400-DPI review-sheet crops inspected against 1912 Longmans edition scans.",
+  "checks": [
+    {
+      "page_number": 31,
+      "block_id": "p0031-b0002",
+      "token": "Mahāwańso.—Turnour.",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 31,
+      "block_id": "p0031-b0029",
+      "token": "Sańyutta",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 32,
+      "block_id": "p0032-b0025",
+      "token": "Sańhitā.",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 62,
+      "block_id": "p0062-b0002",
+      "token": "Raghuvańsa,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 62,
+      "block_id": "p0062-b0003",
+      "token": "Sińhaba, (Sińhavāhu)",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 63,
+      "block_id": "p0063-b0002",
+      "token": "Sińhala,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 63,
+      "block_id": "p0063-b0003",
+      "token": "Mahāwańso,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 63,
+      "block_id": "p0063-b0004",
+      "token": "Mahāwańso,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 63,
+      "block_id": "p0063-b0006",
+      "token": "Mahāwańso,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 65,
+      "block_id": "p0065-b0002",
+      "token": "Sińhala,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 75,
+      "block_id": "p0075-b0002",
+      "token": "Kańsa.",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 82,
+      "block_id": "p0082-b0003",
+      "token": "Mahāwańso,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 86,
+      "block_id": "p0086-b0003",
+      "token": "Sińha,, Sińhala.1",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 86,
+      "block_id": "p0086-b0004",
+      "token": "Mahāwańso,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 114,
+      "block_id": "p0114-b0002",
+      "token": "Sańhitā1",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 114,
+      "block_id": "p0114-b0003",
+      "token": "Sańhitā",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 116,
+      "block_id": "p0116-b0003",
+      "token": "Raghuvańsa",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 121,
+      "block_id": "p0121-b0004",
+      "token": "Mahāwańso, Sińhaba, (Sińhavāhu), Sińhapura,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 122,
+      "block_id": "p0122-b0002",
+      "token": "Mahāwańso,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 122,
+      "block_id": "p0122-b0003",
+      "token": "Mahāwańso,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 123,
+      "block_id": "p0123-b0002",
+      "token": "Mahāwańso,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 124,
+      "block_id": "p0124-b0002",
+      "token": "Dāthādhātuwańso,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 124,
+      "block_id": "p0124-b0003",
+      "token": "Sińhala,1, Dīpavańsa",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 125,
+      "block_id": "p0125-b0002",
+      "token": "Sravasti",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed unaccented spelling matches 1912 printed ink."
+    },
+    {
+      "page_number": 125,
+      "block_id": "p0125-b0002",
+      "token": "Sańyutta, Ańguttara",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 171,
+      "block_id": "p0171-b0005",
+      "token": "Yajna",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed unaccented spelling matches 1912 printed ink."
+    },
+    {
+      "page_number": 182,
+      "block_id": "p0182-b0002",
+      "token": "Vrihat-Sańhitā., Vrihat-Sańhitā",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 208,
+      "block_id": "p0208-b0002",
+      "token": "Mahāwańsa",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 209,
+      "block_id": "p0209-b0002",
+      "token": "Sińhala",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 211,
+      "block_id": "p0211-b0002",
+      "token": "Bańśī",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 211,
+      "block_id": "p0211-b0003",
+      "token": "Hańsarava",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 213,
+      "block_id": "p0213-b0002",
+      "token": "Mahāwańso",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 219,
+      "block_id": "p0219-b0002",
+      "token": "Mahāwańso",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 232,
+      "block_id": "p0232-b0003",
+      "token": "Varahamihira",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed unaccented spelling matches 1912 printed ink."
+    },
+    {
+      "page_number": 269,
+      "block_id": "p0269-b0005",
+      "token": "Protapaditya",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed unaccented spelling matches 1912 printed ink."
+    },
+    {
+      "page_number": 282,
+      "block_id": "p0282-b0002",
+      "token": "Sańgrāmgara,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 336,
+      "block_id": "p0336-b0027",
+      "token": "Sińhamukhi,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 344,
+      "block_id": "p0344-b0061",
+      "token": "Dīpavańsa,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 347,
+      "block_id": "p0347-b0040",
+      "token": "Kańsa,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 348,
+      "block_id": "p0348-b0066",
+      "token": "Mahāwańso,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 349,
+      "block_id": "p0349-b0019",
+      "token": "Manusańhitā,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 351,
+      "block_id": "p0351-b0059",
+      "token": "Raghuvańsa,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 353,
+      "block_id": "p0353-b0003",
+      "token": "Sińhavāhu, Sińhaba,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 353,
+      "block_id": "p0353-b0010",
+      "token": "Sińhala,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 353,
+      "block_id": "p0353-b0011",
+      "token": "Sińhamukhī,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 353,
+      "block_id": "p0353-b0012",
+      "token": "Sińhapura,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    },
+    {
+      "page_number": 354,
+      "block_id": "p0354-b0056",
+      "token": "Unnata",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed unaccented spelling matches 1912 printed ink."
+    },
+    {
+      "page_number": 355,
+      "block_id": "p0355-b0022",
+      "token": "Sańhitā,",
+      "verdict": "printed_as_read",
+      "note": "400-DPI review-sheet crop confirmed 1912 Longmans compositor n-acute (ń) matches printed ink."
+    }
+  ]
+}

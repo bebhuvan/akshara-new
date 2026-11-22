@@ -1204,7 +1204,10 @@ def _release_error_or_record(
 
 
 # Sunset candidate per D38: kept solely so legacy/new runs catch Flash CSX/Maltese substitution regressions
-_UNAMBIGUOUS_CSX_CHARS: frozenset[str] = frozenset("ģĢţŢťŤřŘḃḂŁšŠĥĤġħŐ")
+_UNAMBIGUOUS_CSX_CHARS: frozenset[str] = frozenset("ģĢţŢťŤřŘḃḂŁĥĤġħŐ")
+_CSX_LATIN_VOWELS: frozenset[str] = frozenset(
+    "aeiouyAEIOUYāĀăĂâÂáÁàÀäÄãÃåÅēĒĕĔêÊéÉèÈëËīĪĭĬîÎíÍìÌïÏōŌŏŎôÔóÓòÒöÖõÕőøØūŪŭŬûÛúÚùÙüÜűŰýÝæÆœŒ"
+)
 _CYRILLIC_LEAK_RE = re.compile(r"[\u0400-\u04FF]")
 _ETHIOPIC_SYLLABICS_ADJ_LEAK_RE = re.compile(
     r"[A-Za-z][\u1200-\u139F\u1400-\u167F\u1950-\u197F]|[\u1200-\u139F\u1400-\u167F\u1950-\u197F][A-Za-z]"
@@ -1229,16 +1232,31 @@ def _wire_has_cyrillic_leak(wire_data: dict[str, Any]) -> bool:
     return any(_CYRILLIC_LEAK_RE.search(txt) for txt in _iter_wire_texts(wire_data))
 
 
+def _has_csx_s_caron_vowel_slip(text: str) -> bool:
+    """Detect CSX `ū -> š` slips (`Mahmšd`, `Rājpšt`) while sparing Slavic/Avestan consonant `š` (`koška`)."""
+    for idx, ch in enumerate(text):
+        if ch not in {"š", "Š"}:
+            continue
+        prev = text[idx - 1] if idx > 0 else ""
+        nxt = text[idx + 1] if idx + 1 < len(text) else ""
+        if prev in _CSX_LATIN_VOWELS or nxt in _CSX_LATIN_VOWELS:
+            continue
+        if prev.isalpha() or nxt.isalpha():
+            return True
+    return False
+
+
 def _wire_has_csx_mojibake(wire_data: dict[str, Any]) -> bool:
     """Detect 1990s CSX/CSX+ Indological web-scrape mojibake leaked from VLM pretraining memory on dense
-    Sanskrit/Indological pages. Unambiguous CP1250/CSX glyphs (`ģ`, `ţ`, `ť`, `ř`, `ḃ`, `Ł`, `š`, `ĥ`) trigger on
-    first occurrence (lowercase `ł` is excluded per D34 Record-Type abbreviation allowance); `ő` requires >= 2 hits.
+    Sanskrit/Indological pages. Unambiguous CP1250/CSX glyphs (`ģ`, `ţ`, `ť`, `ř`, `ḃ`, `Ł`, `ĥ`, `ġ`, `ħ`, `Ő`)
+    trigger on first occurrence (lowercase `ł` excluded per D34; consonant `š`/`Š` like `koška` spared unless in
+    vowel-slip position like `Mahmšd`/`Rājpšt`); other `_CSX_MOJIBAKE_CHARS` require >= 2 hits.
     """
     hits = 0
     for txt in _iter_wire_texts(wire_data):
-        if any(ch in _UNAMBIGUOUS_CSX_CHARS for ch in txt):
+        if any(ch in _UNAMBIGUOUS_CSX_CHARS for ch in txt) or _has_csx_s_caron_vowel_slip(txt):
             return True
-        hits += sum(1 for ch in txt if ch in _CSX_MOJIBAKE_CHARS)
+        hits += sum(1 for ch in txt if ch in _CSX_MOJIBAKE_CHARS and ch not in {"š", "Š"})
         if hits >= 2:
             return True
     return False
