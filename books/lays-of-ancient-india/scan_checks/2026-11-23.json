@@ -1,0 +1,18 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "lays-of-ancient-india",
+  "check_id": "scan-check-2026-11-23",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-11-23T03:25:00+00:00",
+  "method": "400-DPI review-sheet crop verification against laysofancientind00dutt camera-original JP2 PDF.",
+  "checks": [
+    {
+      "page_number": 119,
+      "block_id": "p0119-b0004",
+      "token": "Pushan",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0006.webp confirmed unaccented 'Pushan' (compositor variant without circumflex on u)."
+    }
+  ]
+}

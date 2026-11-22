@@ -1,0 +1,208 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontispiece Map & Title Page",
+      "start_page": 1,
+      "end_page": 6,
+      "start_block_id": "p0002-b0001",
+      "end_block_id": "p0006-b0001"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface",
+      "start_page": 7,
+      "end_page": 8,
+      "start_block_id": "p0007-b0001",
+      "end_block_id": "p0008-b0005"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Prefaces to Revised Editions",
+      "start_page": 9,
+      "end_page": 10,
+      "start_block_id": "p0009-b0001",
+      "end_block_id": "p0010-b0009"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Table of Contents & Orthography Note",
+      "start_page": 11,
+      "end_page": 18,
+      "start_block_id": "p0011-b0001",
+      "end_block_id": "p0018-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter I. The Country",
+      "start_page": 19,
+      "end_page": 33,
+      "start_block_id": "p0019-b0002",
+      "end_block_id": "p0033-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter II. The People",
+      "start_page": 34,
+      "end_page": 41,
+      "start_block_id": "p0034-b0002",
+      "end_block_id": "p0041-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter III. The Non-Aryans",
+      "start_page": 42,
+      "end_page": 53,
+      "start_block_id": "p0042-b0002",
+      "end_block_id": "p0053-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter IV. The Aryans in India",
+      "start_page": 54,
+      "end_page": 75,
+      "start_block_id": "p0054-b0002",
+      "end_block_id": "p0075-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter V. Buddhism (543 B.C. to 1000 A.D.)",
+      "start_page": 76,
+      "end_page": 86,
+      "start_block_id": "p0076-b0002",
+      "end_block_id": "p0086-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VI. The Greeks in India (327 to 161 B.C.)",
+      "start_page": 87,
+      "end_page": 91,
+      "start_block_id": "p0087-b0002",
+      "end_block_id": "p0091-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VII. The Scythic Inroads (100 B.C. to 500 A.D.)",
+      "start_page": 92,
+      "end_page": 95,
+      "start_block_id": "p0092-b0002",
+      "end_block_id": "p0095-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VIII. Growth of Hinduism (700 to 1500 A.D.)",
+      "start_page": 96,
+      "end_page": 110,
+      "start_block_id": "p0096-b0002",
+      "end_block_id": "p0110-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter IX. Early Muhammadan Conquerors (714–1526 A.D.)",
+      "start_page": 111,
+      "end_page": 133,
+      "start_block_id": "p0111-b0002",
+      "end_block_id": "p0133-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter X. The Mughal Dynasty (1526–1761)",
+      "start_page": 134,
+      "end_page": 157,
+      "start_block_id": "p0134-b0002",
+      "end_block_id": "p0157-b0012"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter XI. The Maráthás (1650–1818)",
+      "start_page": 158,
+      "end_page": 165,
+      "start_block_id": "p0158-b0002",
+      "end_block_id": "p0165-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter XII. Early European Settlements (1500–1700)",
+      "start_page": 166,
+      "end_page": 177,
+      "start_block_id": "p0166-b0002",
+      "end_block_id": "p0177-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter XIII. The Foundation of British Rule in India (1746–1805)",
+      "start_page": 178,
+      "end_page": 201,
+      "start_block_id": "p0178-b0002",
+      "end_block_id": "p0201-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter XIV. The Consolidation of British India",
+      "start_page": 202,
+      "end_page": 239,
+      "segments": [
+        {
+          "start_page": 202,
+          "end_page": 210,
+          "start_block_id": "p0202-b0002",
+          "end_block_id": "p0210-b0007"
+        },
+        {
+          "start_page": 227,
+          "end_page": 239,
+          "start_block_id": "p0227-b0003",
+          "end_block_id": "p0239-b0004"
+        }
+      ]
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter XV. The Sepoy Mutiny of 1857",
+      "start_page": 240,
+      "end_page": 215,
+      "segments": [
+        {
+          "start_page": 240,
+          "end_page": 242,
+          "start_block_id": "p0240-b0002",
+          "end_block_id": "p0242-b0005"
+        },
+        {
+          "start_page": 211,
+          "end_page": 215,
+          "start_block_id": "p0211-b0003",
+          "end_block_id": "p0215-b0005"
+        }
+      ]
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter XVI. India under the British Crown",
+      "start_page": 216,
+      "end_page": 246,
+      "segments": [
+        {
+          "start_page": 216,
+          "end_page": 226,
+          "start_block_id": "p0216-b0002",
+          "end_block_id": "p0226-b0006"
+        },
+        {
+          "start_page": 243,
+          "end_page": 246,
+          "start_block_id": "p0243-b0003",
+          "end_block_id": "p0246-b0005"
+        }
+      ]
+    },
+    {
+      "kind": "backmatter",
+      "title": "Index",
+      "start_page": 247,
+      "end_page": 266,
+      "start_block_id": "p0247-b0001",
+      "end_block_id": "p0262-b0033"
+    }
+  ]
+}

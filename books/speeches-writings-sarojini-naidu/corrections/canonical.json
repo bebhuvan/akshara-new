@@ -1,0 +1,149 @@
+{
+  "version": "correction-v2",
+  "book_id": "speeches-writings-sarojini-naidu",
+  "corrections": [
+    {
+      "correction_id": "manual-p0038-b0004-asterisks",
+      "page_number": 38,
+      "block_id_hint": "p0038-b0004",
+      "anchor_text": "Kenya, South Africa and Mauritius or the Fiji and the Malaya States, the question remains the same, that colour prejudice is always there, that economic problem",
+      "op": "set_text",
+      "replacement_tagged_text": "Kenya, South Africa and Mauritius or the Fiji and the Malaya States, the question remains the same, that colour prejudice is always there, that economic problem is always there, the disintegration of the people without a leader in the Colonies, is always there. Since Mahatma Gandhi left Africa he left fatherless children and leaderless people. * * * * *",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI crop item-0001.webp confirmed '* * * * *' is a spaced five-asterisk omission marker with the first asterisk slightly high in lead type, not a footnote callout.",
+      "created_at": "2026-11-23T04:10:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0056-b0005-quads",
+      "page_number": 56,
+      "block_id_hint": "p0056-b0005",
+      "anchor_text": "But it was not till the beginning of 1912 when I spent a few weeks in Calcutta with my father, that any real intimacy was established between us. “Hitherto I ha",
+      "op": "set_text",
+      "replacement_tagged_text": "But it was not till the beginning of 1912 when I spent a few weeks in Calcutta with my father, that any real intimacy was established between us. “Hitherto I have always caught you on the wing,” he said, “now I will cage you long enough to grasp your true spirits.” It was in the course of the long and delightful conversations of this period that I began to comprehend the intrinsic and versatile greatness of the man, and to marvel by what austere and fruitful process he was able to reconcile and assimilate the complex and often conflicting qualities of his essentially dual personality into so supreme an achievement of single-hearted patriotism. It was to me a valuable lesson in human psychology to study the secret of this rich and paradoxical nature. There was the outer man as the world knew and esteemed him, with his precise and brilliant and subtle intellect, his unrivalled",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI crop item-0002.webp confirmed ']', '}', and ':' around 'intellect, his unrivalled' are inked rising letterpress spacing quads, not punctuation.",
+      "created_at": "2026-11-23T04:10:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0187-b0001-roman-ii",
+      "page_number": 187,
+      "block_id_hint": "p0187-b0001",
+      "anchor_text": "11. SPEECH AT THE LUCKNOW CONGRESS",
+      "op": "set_text",
+      "replacement_tagged_text": "II. SPEECH AT THE LUCKNOW CONGRESS",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "200-DPI page crop confirmed heading is printed as serif Roman numeral 'II.' (matching TOC), misread as '11.'.",
+      "created_at": "2026-11-23T04:10:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0243-b0003-gutter",
+      "page_number": 243,
+      "block_id_hint": "p0243-b0003",
+      "anchor_text": "d Bill of Mr. Patel and the Swadeshi Movement inaugurated by my friend and leader, Mahatma Gandhi, and all efforts to ameliorate the condition of the depressed ",
+      "op": "set_text",
+      "replacement_tagged_text": "Bill of Mr. Patel and the Swadeshi Movement inaugurated by my friend and leader, Mahatma Gandhi, and all efforts to ameliorate the condition of the depressed and afflicted members of our Society.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "300-DPI p242/p243 gutter crop confirmed leading 'd' was facing-leaf edge bleed; page 243 line 1 begins 'Bill of Mr. Patel' continuing from p. 242 'Inter-Caste Marriage'.",
+      "created_at": "2026-11-23T04:10:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0416-b0003-broken-type",
+      "page_number": 416,
+      "block_id_hint": "p0416-b0003",
+      "anchor_text": "in repatriating the neutrality of the people. Look at your mountains and your forests. They provide all the materials to feed every hungry woman and child in yo",
+      "op": "set_text",
+      "replacement_tagged_text": "in repatriating the neutrality of the people. Look at your mountains and your forests. They provide all the materials to feed every hungry woman and child in your Province. Yesterday at Ernakulam I saw in the museum of a friend a wonderful thing, the basis of a hundred and fifty industries made out of the luxuriant forests, fields and mountain sides. From your plantain tree and your cocoanut palm, and from the herbs of your fields, from the creepers of your forests, I saw foodstuffs and clothing materials made. Because one Malabar man had the imagination to see whether Malabar could be self-contained and self-supporting, you will hardly believe me when I tell you that out of the ordinary plantain fibre, I saw sewing material like Chinese silk. And made out of that waste product that you throw out when you eat that ordinary thing called “ Vendaikai ” I saw cloth almost as fine as linen suitable for shirts and coats. Use your imagination : use your mind : use your observation in fulfilling the Khaddar programme : and, believe me, that it is not confined merely to the spinning-wheel but includes the revival of all your arts and crafts, your literatures and music, your philosophies and every type of national self-expression. You will find out ways and means for this economic regeneration ; you will lay the foundation of that unity between all communities which I hold so dear and so necessary.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "250-DPI scan crop confirmed broken-type words 'cocoanut palm', 'clothing', and 'plantain fibre'.",
+      "created_at": "2026-11-23T04:10:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0483-b0002-index-colhdr",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0002",
+      "anchor_text": "PAGE.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Reclassify 2-column Index column label 'PAGE.' as running_header so it does not emit a bogus 1-column table.",
+      "created_at": "2026-11-23T04:14:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0483-b0003-index-colhdr",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0003",
+      "anchor_text": "PAGE.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Reclassify 2-column Index column label 'PAGE.' as running_header so it does not emit a bogus 1-column table.",
+      "created_at": "2026-11-23T04:14:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0484-b0003-index-colhdr",
+      "page_number": 484,
+      "block_id_hint": "p0484-b0003",
+      "anchor_text": "PAGE.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Reclassify 2-column Index column label 'PAGE.' as running_header so it does not emit a bogus 1-column table.",
+      "created_at": "2026-11-23T04:14:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0484-b0042-index-colhdr",
+      "page_number": 484,
+      "block_id_hint": "p0484-b0042",
+      "anchor_text": "PAGE.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Reclassify 2-column Index column label 'PAGE.' as running_header so it does not emit a bogus 1-column table.",
+      "created_at": "2026-11-23T04:14:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0485-b0003-index-colhdr",
+      "page_number": 485,
+      "block_id_hint": "p0485-b0003",
+      "anchor_text": "PAGE.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Reclassify 2-column Index column label 'PAGE.' as running_header so it does not emit a bogus 1-column table.",
+      "created_at": "2026-11-23T04:14:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0485-b0045-index-colhdr",
+      "page_number": 485,
+      "block_id_hint": "p0485-b0045",
+      "anchor_text": "PAGE.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Reclassify 2-column Index column label 'PAGE.' as running_header so it does not emit a bogus 1-column table.",
+      "created_at": "2026-11-23T04:14:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0486-b0003-index-colhdr",
+      "page_number": 486,
+      "block_id_hint": "p0486-b0003",
+      "anchor_text": "PAGE.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Reclassify 2-column Index column label 'PAGE.' as running_header so it does not emit a bogus 1-column table.",
+      "created_at": "2026-11-23T04:14:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0486-b0042-index-colhdr",
+      "page_number": 486,
+      "block_id_hint": "p0486-b0042",
+      "anchor_text": "PAGE.",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Reclassify 2-column Index column label 'PAGE.' as running_header so it does not emit a bogus 1-column table.",
+      "created_at": "2026-11-23T04:14:00+00:00"
+    }
+  ]
+}

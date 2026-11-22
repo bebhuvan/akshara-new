@@ -546,3 +546,21 @@ def test_d48_stacked_equal_width_superheaders_midword_glitches_and_compiled_from
         assert res_clean == [], f"Unexpected glitch flag for {clean!r}: {res_clean}"
 
     assert is_unnumbered_bibliographic_note("Compiled from Monier Williams' Memoir of Broach Zillah.", "table_row")
+
+
+def test_density_column_and_grouping_brace_in_blind_total():
+    from akshara.validation.tables import totals_cells_materially_disagree
+
+    blocks = [
+        _table_block(
+            "h1", "header", ["State", "Area in sq. miles", "Population", "Number of Persons per square mile."], ro=1
+        ),
+        _table_block("d1", "data", ["Baroda", "8,099", "1,952,692", "241"], ro=2),
+        _table_block("d2", "data", ["Mysore", "29,444", "5,539,399", "188"], ro=3),
+        _table_block("t1", "total", ["Total", "37,543", "7,492,091", "200"], ro=4),
+    ]
+    assert validate_tables(blocks) == []
+    assert not totals_cells_materially_disagree(
+        ["Total for all India, including Burma . . . }", "1,768,061", "294,962,764", "166"],
+        ["Total for all India, including Burma", "1,768,061", "294,962,764", "166"],
+    )

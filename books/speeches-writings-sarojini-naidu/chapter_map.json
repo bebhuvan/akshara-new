@@ -1,0 +1,564 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Portrait & Title Page",
+      "start_page": 5,
+      "end_page": 7,
+      "start_block_id": "p0005-b0001",
+      "end_block_id": "p0007-b0004"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Publishers’ Note & Contents",
+      "start_page": 9,
+      "end_page": 12,
+      "start_block_id": "p0009-b0001",
+      "end_block_id": "p0012-b0039"
+    },
+    {
+      "kind": "chapter",
+      "title": "Mrs. Sarojini Naidu: A Sketch",
+      "start_page": 13,
+      "end_page": 38,
+      "start_block_id": "p0013-b0002",
+      "end_block_id": "p0038-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Nilambuja: The Fantasy of a Poet’s Mood",
+      "start_page": 39,
+      "end_page": 42,
+      "start_block_id": "p0039-b0001",
+      "end_block_id": "p0042-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "True Brotherhood",
+      "start_page": 43,
+      "end_page": 45,
+      "start_block_id": "p0043-b0001",
+      "end_block_id": "p0045-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Personal Element in Spiritual Life",
+      "start_page": 46,
+      "end_page": 48,
+      "start_block_id": "p0046-b0001",
+      "end_block_id": "p0048-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Education of Indian Women",
+      "start_page": 49,
+      "end_page": 51,
+      "start_block_id": "p0049-b0001",
+      "end_block_id": "p0051-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Mrs. Gandhi",
+      "start_page": 52,
+      "end_page": 54,
+      "start_block_id": "p0052-b0001",
+      "end_block_id": "p0054-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Reminiscences of Mr. Gokhale",
+      "start_page": 55,
+      "end_page": 67,
+      "start_block_id": "p0055-b0001",
+      "end_block_id": "p0067-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "In Memoriam: Gokhale",
+      "start_page": 67,
+      "end_page": 67,
+      "start_block_id": "p0067-b0005",
+      "end_block_id": "p0067-b0016"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Children’s Tribute to Gokhale",
+      "start_page": 68,
+      "end_page": 71,
+      "start_block_id": "p0068-b0001",
+      "end_block_id": "p0071-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Ideal of Civic Life",
+      "start_page": 72,
+      "end_page": 78,
+      "start_block_id": "p0072-b0001",
+      "end_block_id": "p0078-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Sunlit Lamps of India",
+      "start_page": 79,
+      "end_page": 81,
+      "start_block_id": "p0079-b0001",
+      "end_block_id": "p0081-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Sir P. M. Mehta",
+      "start_page": 82,
+      "end_page": 82,
+      "start_block_id": "p0082-b0001",
+      "end_block_id": "p0082-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "India’s Gifts",
+      "start_page": 83,
+      "end_page": 83,
+      "start_block_id": "p0083-b0001",
+      "end_block_id": "p0083-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Privilege of the Younger Generation",
+      "start_page": 84,
+      "end_page": 89,
+      "start_block_id": "p0084-b0001",
+      "end_block_id": "p0089-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Awake!",
+      "start_page": 90,
+      "end_page": 90,
+      "start_block_id": "p0090-b0001",
+      "end_block_id": "p0090-b0011"
+    },
+    {
+      "kind": "chapter",
+      "title": "Women in National Life",
+      "start_page": 91,
+      "end_page": 95,
+      "start_block_id": "p0091-b0001",
+      "end_block_id": "p0095-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Address to Hindu Ladies",
+      "start_page": 96,
+      "end_page": 98,
+      "start_block_id": "p0096-b0001",
+      "end_block_id": "p0098-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Arms Act",
+      "start_page": 99,
+      "end_page": 100,
+      "start_block_id": "p0099-b0001",
+      "end_block_id": "p0100-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Speech at the Moslem League",
+      "start_page": 101,
+      "end_page": 102,
+      "start_block_id": "p0101-b0001",
+      "end_block_id": "p0102-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Vision of Patriotism",
+      "start_page": 103,
+      "end_page": 111,
+      "start_block_id": "p0103-b0001",
+      "end_block_id": "p0111-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Indentured Labour",
+      "start_page": 112,
+      "end_page": 117,
+      "start_block_id": "p0112-b0001",
+      "end_block_id": "p0117-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Hindu-Muslim Unity",
+      "start_page": 118,
+      "end_page": 131,
+      "start_block_id": "p0118-b0001",
+      "end_block_id": "p0131-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Voice of Life",
+      "start_page": 132,
+      "end_page": 139,
+      "start_block_id": "p0132-b0001",
+      "end_block_id": "p0139-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Ideals of Islam",
+      "start_page": 140,
+      "end_page": 148,
+      "start_block_id": "p0140-b0001",
+      "end_block_id": "p0148-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Ideals of a Teacher’s Life",
+      "start_page": 149,
+      "end_page": 162,
+      "start_block_id": "p0149-b0001",
+      "end_block_id": "p0162-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Hope of To-Morrow",
+      "start_page": 163,
+      "end_page": 170,
+      "start_block_id": "p0163-b0001",
+      "end_block_id": "p0170-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Congress-League Scheme",
+      "start_page": 171,
+      "end_page": 176,
+      "start_block_id": "p0171-b0001",
+      "end_block_id": "p0176-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Co-operation among Communities",
+      "start_page": 177,
+      "end_page": 182,
+      "start_block_id": "p0177-b0001",
+      "end_block_id": "p0182-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Self-Government for India: I. Speech at the Bombay Congress",
+      "start_page": 183,
+      "end_page": 186,
+      "start_block_id": "p0183-b0001",
+      "end_block_id": "p0186-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Self-Government for India: II. Speech at the Lucknow Congress",
+      "start_page": 187,
+      "end_page": 189,
+      "start_block_id": "p0187-b0001",
+      "end_block_id": "p0189-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Self-Government for India: III. Speech at the Calcutta Congress",
+      "start_page": 190,
+      "end_page": 193,
+      "start_block_id": "p0190-b0001",
+      "end_block_id": "p0193-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Address to Madras Law Students",
+      "start_page": 194,
+      "end_page": 205,
+      "start_block_id": "p0194-b0001",
+      "end_block_id": "p0205-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Emancipation of Indian Women",
+      "start_page": 206,
+      "end_page": 209,
+      "start_block_id": "p0206-b0001",
+      "end_block_id": "p0209-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "A Vision of India’s Future Women",
+      "start_page": 210,
+      "end_page": 214,
+      "start_block_id": "p0210-b0001",
+      "end_block_id": "p0214-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Address to the Madras Provincial Conference",
+      "start_page": 215,
+      "end_page": 228,
+      "start_block_id": "p0215-b0001",
+      "end_block_id": "p0228-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Opening of the National School for Girls",
+      "start_page": 229,
+      "end_page": 231,
+      "start_block_id": "p0229-b0001",
+      "end_block_id": "p0231-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Indian Women and the Franchise",
+      "start_page": 232,
+      "end_page": 245,
+      "start_block_id": "p0232-b0001",
+      "end_block_id": "p0245-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Rowlatt Bills and Satyagraha",
+      "start_page": 246,
+      "end_page": 259,
+      "start_block_id": "p0246-b0001",
+      "end_block_id": "p0259-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Reforms and the Rowlatt Bills",
+      "start_page": 260,
+      "end_page": 264,
+      "start_block_id": "p0260-b0001",
+      "end_block_id": "p0264-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Ethics of Satyagraha",
+      "start_page": 265,
+      "end_page": 267,
+      "start_block_id": "p0265-b0001",
+      "end_block_id": "p0267-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Satyagraha",
+      "start_page": 268,
+      "end_page": 270,
+      "start_block_id": "p0268-b0001",
+      "end_block_id": "p0270-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Address to Social Service Conference",
+      "start_page": 271,
+      "end_page": 279,
+      "start_block_id": "p0271-b0001",
+      "end_block_id": "p0279-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Khilafat Question",
+      "start_page": 280,
+      "end_page": 284,
+      "start_block_id": "p0280-b0001",
+      "end_block_id": "p0284-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Punjab Tragedy",
+      "start_page": 285,
+      "end_page": 287,
+      "start_block_id": "p0285-b0001",
+      "end_block_id": "p0287-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Mr. Montagu and Mrs. Naidu",
+      "start_page": 288,
+      "end_page": 293,
+      "start_block_id": "p0288-b0001",
+      "end_block_id": "p0293-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Speech at the Ahmedabad Congress",
+      "start_page": 294,
+      "end_page": 296,
+      "start_block_id": "p0294-b0001",
+      "end_block_id": "p0296-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Ahmedabad Students’ Conference",
+      "start_page": 297,
+      "end_page": 305,
+      "start_block_id": "p0297-b0001",
+      "end_block_id": "p0305-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Bardoli Programme",
+      "start_page": 306,
+      "end_page": 318,
+      "start_block_id": "p0306-b0001",
+      "end_block_id": "p0318-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Trial of Mahatma Gandhi",
+      "start_page": 319,
+      "end_page": 320,
+      "start_block_id": "p0319-b0001",
+      "end_block_id": "p0320-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Speech at Colombo",
+      "start_page": 321,
+      "end_page": 337,
+      "start_block_id": "p0321-b0001",
+      "end_block_id": "p0337-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Address to Colombo Tamil Union",
+      "start_page": 338,
+      "end_page": 340,
+      "start_block_id": "p0338-b0001",
+      "end_block_id": "p0340-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Speech at Colombo Law College",
+      "start_page": 341,
+      "end_page": 349,
+      "start_block_id": "p0341-b0001",
+      "end_block_id": "p0349-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Address to Ceylon Muslims",
+      "start_page": 350,
+      "end_page": 358,
+      "start_block_id": "p0350-b0001",
+      "end_block_id": "p0358-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Trivandrum Speech",
+      "start_page": 359,
+      "end_page": 369,
+      "start_block_id": "p0359-b0001",
+      "end_block_id": "p0369-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Trichinopoly Speech",
+      "start_page": 370,
+      "end_page": 372,
+      "start_block_id": "p0370-b0001",
+      "end_block_id": "p0372-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Speech in Madras",
+      "start_page": 373,
+      "end_page": 386,
+      "start_block_id": "p0373-b0001",
+      "end_block_id": "p0386-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Gaya Students’ Conference",
+      "start_page": 387,
+      "end_page": 389,
+      "start_block_id": "p0387-b0001",
+      "end_block_id": "p0389-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Address to Kerala Conference",
+      "start_page": 390,
+      "end_page": 409,
+      "start_block_id": "p0390-b0001",
+      "end_block_id": "p0409-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Speech at Trichur",
+      "start_page": 410,
+      "end_page": 419,
+      "start_block_id": "p0410-b0001",
+      "end_block_id": "p0419-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "The Congress Programme",
+      "start_page": 420,
+      "end_page": 429,
+      "start_block_id": "p0420-b0001",
+      "end_block_id": "p0429-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Address to East African Congress",
+      "start_page": 430,
+      "end_page": 440,
+      "start_block_id": "p0430-b0001",
+      "end_block_id": "p0440-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Address to the Children of Durban",
+      "start_page": 441,
+      "end_page": 444,
+      "start_block_id": "p0441-b0001",
+      "end_block_id": "p0444-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Address to Durban Indian Women",
+      "start_page": 445,
+      "end_page": 449,
+      "start_block_id": "p0445-b0001",
+      "end_block_id": "p0449-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Speech at Durban Town Hall",
+      "start_page": 450,
+      "end_page": 462,
+      "start_block_id": "p0450-b0001",
+      "end_block_id": "p0462-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Natal Indians’ Farewell",
+      "start_page": 463,
+      "end_page": 471,
+      "start_block_id": "p0463-b0001",
+      "end_block_id": "p0471-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Address to Surma Valley Conference",
+      "start_page": 472,
+      "end_page": 476,
+      "start_block_id": "p0472-b0001",
+      "end_block_id": "p0476-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Speech at Belgaum Congress",
+      "start_page": 477,
+      "end_page": 482,
+      "start_block_id": "p0477-b0001",
+      "end_block_id": "p0482-b0004"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Index",
+      "start_page": 483,
+      "end_page": 486,
+      "start_block_id": "p0483-b0001",
+      "end_block_id": "p0486-b0083"
+    }
+  ]
+}

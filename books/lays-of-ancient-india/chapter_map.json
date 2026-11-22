@@ -1,0 +1,428 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Cover Seal & Trübner’s Oriental Series Catalogue",
+      "start_page": 1,
+      "end_page": 22,
+      "start_block_id": "p0001-b0001",
+      "end_block_id": "p0022-b0018"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Title Page & Dedication",
+      "start_page": 23,
+      "end_page": 28,
+      "start_block_id": "p0023-b0001",
+      "end_block_id": "p0027-b0002"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface",
+      "start_page": 29,
+      "end_page": 34,
+      "start_block_id": "p0029-b0001",
+      "end_block_id": "p0034-b0005"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 35,
+      "end_page": 38,
+      "start_block_id": "p0035-b0001",
+      "end_block_id": "p0037-b0016"
+    },
+    {
+      "kind": "chapter",
+      "title": "Part I. Vedic Hymns — Introduction",
+      "start_page": 39,
+      "end_page": 40,
+      "start_block_id": "p0039-b0001",
+      "end_block_id": "p0039-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.1. Indra, the Rain-Giver",
+      "start_page": 41,
+      "end_page": 45,
+      "start_block_id": "p0041-b0001",
+      "end_block_id": "p0045-b0010"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.2. Indra, the Supreme Deity",
+      "start_page": 46,
+      "end_page": 50,
+      "start_block_id": "p0046-b0001",
+      "end_block_id": "p0050-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.3. Varuna, the God of Sky",
+      "start_page": 51,
+      "end_page": 54,
+      "start_block_id": "p0051-b0001",
+      "end_block_id": "p0054-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.4. Varuna, the God of Righteousness",
+      "start_page": 55,
+      "end_page": 57,
+      "start_block_id": "p0055-b0001",
+      "end_block_id": "p0057-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.5. Agni, or the Fire",
+      "start_page": 58,
+      "end_page": 60,
+      "start_block_id": "p0058-b0001",
+      "end_block_id": "p0060-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.6. Ushas, or the Dawn",
+      "start_page": 61,
+      "end_page": 66,
+      "start_block_id": "p0061-b0001",
+      "end_block_id": "p0066-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.7. Savitri, or the Sun",
+      "start_page": 67,
+      "end_page": 68,
+      "start_block_id": "p0067-b0001",
+      "end_block_id": "p0068-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.8. The Gods of Agriculture",
+      "start_page": 69,
+      "end_page": 71,
+      "start_block_id": "p0069-b0001",
+      "end_block_id": "p0071-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.9. The God of Pasture",
+      "start_page": 72,
+      "end_page": 74,
+      "start_block_id": "p0072-b0001",
+      "end_block_id": "p0074-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.10. A Battle Hymn",
+      "start_page": 75,
+      "end_page": 78,
+      "start_block_id": "p0075-b0001",
+      "end_block_id": "p0078-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.11. A Bridal Hymn",
+      "start_page": 79,
+      "end_page": 81,
+      "start_block_id": "p0079-b0001",
+      "end_block_id": "p0081-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.12. A Funeral Hymn",
+      "start_page": 82,
+      "end_page": 84,
+      "start_block_id": "p0082-b0001",
+      "end_block_id": "p0084-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.13. The Golden Child",
+      "start_page": 85,
+      "end_page": 88,
+      "start_block_id": "p0085-b0001",
+      "end_block_id": "p0088-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.14. The Creator",
+      "start_page": 89,
+      "end_page": 90,
+      "start_block_id": "p0089-b0001",
+      "end_block_id": "p0090-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Part II. Passages from the Upanishads — Introduction",
+      "start_page": 91,
+      "end_page": 92,
+      "start_block_id": "p0091-b0001",
+      "end_block_id": "p0091-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.1. Brahman, or the Universal Soul",
+      "start_page": 93,
+      "end_page": 94,
+      "start_block_id": "p0093-b0001",
+      "end_block_id": "p0094-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.2. The Legend of Satyakâma",
+      "start_page": 95,
+      "end_page": 98,
+      "start_block_id": "p0095-b0001",
+      "end_block_id": "p0098-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.3. The Legend of Gârgî",
+      "start_page": 99,
+      "end_page": 103,
+      "start_block_id": "p0099-b0001",
+      "end_block_id": "p0103-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.4. The Legend of Maitreyî",
+      "start_page": 104,
+      "end_page": 107,
+      "start_block_id": "p0104-b0001",
+      "end_block_id": "p0107-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.5. The Legend of Umâ",
+      "start_page": 108,
+      "end_page": 110,
+      "start_block_id": "p0108-b0001",
+      "end_block_id": "p0110-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.6. The Legend of Nachiketas",
+      "start_page": 111,
+      "end_page": 113,
+      "start_block_id": "p0111-b0001",
+      "end_block_id": "p0113-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.7. The Legend of Bâlâki",
+      "start_page": 114,
+      "end_page": 118,
+      "start_block_id": "p0114-b0001",
+      "end_block_id": "p0118-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.8. Hymn of the Dying Man",
+      "start_page": 119,
+      "end_page": 120,
+      "start_block_id": "p0119-b0001",
+      "end_block_id": "p0120-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Part III. Passages from Buddhist Scriptures — Introduction",
+      "start_page": 121,
+      "end_page": 122,
+      "start_block_id": "p0121-b0001",
+      "end_block_id": "p0121-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "III.1. Buddha’s Birth",
+      "start_page": 123,
+      "end_page": 124,
+      "start_block_id": "p0123-b0001",
+      "end_block_id": "p0124-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "III.2. Buddha’s Death",
+      "start_page": 125,
+      "end_page": 126,
+      "start_block_id": "p0125-b0001",
+      "end_block_id": "p0126-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "III.3. Ten Precepts from Dhammapada",
+      "start_page": 127,
+      "end_page": 130,
+      "start_block_id": "p0127-b0001",
+      "end_block_id": "p0129-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Part IV. Edicts of Asoka — Introduction",
+      "start_page": 131,
+      "end_page": 132,
+      "start_block_id": "p0131-b0001",
+      "end_block_id": "p0131-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "IV.1. Message to His People",
+      "start_page": 133,
+      "end_page": 135,
+      "start_block_id": "p0133-b0001",
+      "end_block_id": "p0135-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "IV.2. Message to Foreign Nations",
+      "start_page": 136,
+      "end_page": 140,
+      "start_block_id": "p0136-b0001",
+      "end_block_id": "p0139-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Part V. Kâvya Poetry — Introduction",
+      "start_page": 141,
+      "end_page": 142,
+      "start_block_id": "p0141-b0001",
+      "end_block_id": "p0141-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "V.1. The Penance of Umâ",
+      "start_page": 143,
+      "end_page": 149,
+      "start_block_id": "p0143-b0001",
+      "end_block_id": "p0149-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "V.2. The Conquests of Raghu",
+      "start_page": 150,
+      "end_page": 155,
+      "start_block_id": "p0150-b0001",
+      "end_block_id": "p0155-b0013"
+    },
+    {
+      "kind": "chapter",
+      "title": "V.3. Muktâlatâ, Princess of Ceylon",
+      "start_page": 156,
+      "end_page": 166,
+      "start_block_id": "p0156-b0001",
+      "end_block_id": "p0165-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Part VI. The Hunter and the Hero — Introduction",
+      "start_page": 167,
+      "end_page": 168,
+      "start_block_id": "p0167-b0001",
+      "end_block_id": "p0168-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book I. Draupadî’s Remonstrance",
+      "start_page": 169,
+      "end_page": 175,
+      "start_block_id": "p0169-b0001",
+      "end_block_id": "p0175-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book II. Yudhishthira’s Reply",
+      "start_page": 176,
+      "end_page": 184,
+      "start_block_id": "p0176-b0001",
+      "end_block_id": "p0184-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book III. Vyâsa’s Instructions",
+      "start_page": 185,
+      "end_page": 193,
+      "start_block_id": "p0185-b0001",
+      "end_block_id": "p0193-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book IV. Autumn Fields",
+      "start_page": 194,
+      "end_page": 199,
+      "start_block_id": "p0194-b0001",
+      "end_block_id": "p0199-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book V. The Himalayas",
+      "start_page": 200,
+      "end_page": 207,
+      "start_block_id": "p0200-b0001",
+      "end_block_id": "p0207-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book VI. Arjuna’s Penance",
+      "start_page": 208,
+      "end_page": 214,
+      "start_block_id": "p0208-b0001",
+      "end_block_id": "p0214-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book VII. The Nymphs",
+      "start_page": 215,
+      "end_page": 222,
+      "start_block_id": "p0215-b0001",
+      "end_block_id": "p0222-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book VIII. The Advent of Indra",
+      "start_page": 223,
+      "end_page": 234,
+      "start_block_id": "p0223-b0001",
+      "end_block_id": "p0234-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book IX. The Advent of Siva",
+      "start_page": 235,
+      "end_page": 242,
+      "start_block_id": "p0235-b0001",
+      "end_block_id": "p0242-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book X. The Boar Hunt",
+      "start_page": 243,
+      "end_page": 248,
+      "start_block_id": "p0243-b0001",
+      "end_block_id": "p0248-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book XI. The Combat",
+      "start_page": 249,
+      "end_page": 255,
+      "start_block_id": "p0249-b0001",
+      "end_block_id": "p0255-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI. Book XII. Prayer and Blessing",
+      "start_page": 256,
+      "end_page": 260,
+      "start_block_id": "p0256-b0001",
+      "end_block_id": "p0259-b0004"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Appendix to The Hunter and the Hero",
+      "start_page": 261,
+      "end_page": 262,
+      "start_block_id": "p0261-b0001",
+      "end_block_id": "p0262-b0079"
+    }
+  ]
+}

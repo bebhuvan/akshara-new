@@ -1,0 +1,25 @@
+[book]
+book_id = "speeches-writings-sarojini-naidu"
+title = "Speeches and Writings of Sarojini Naidu"
+subtitle = "Third Edition"
+authors = ["Sarojini Naidu"]
+publication_year = 1925
+imprint = "Madras: G. A. Natesan & Co."
+cover_archetype = "epistolary_and_speeches"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "speecheswritings00naiduoft"
+source_pdf = "sources/speeches-writings-sarojini-naidu.originals.pdf"
+source_pdf_sha256 = "f050f1114d41fc3d51f07da449559373381f6f6211e246c227b73a2f4697025e"
+
+[taxonomy]
+period_covered = "Early 20th Century India (1905\u20131925)"
+regions = ["All-India", "Hyderabad", "Madras", "Bombay", "South Africa", "East Africa"]
+subjects = ["indian_national_movement", "womens_education", "hindu_muslim_unity", "swaraj", "speeches"]
+
+[extraction]
+reader_profile = "english_prose"

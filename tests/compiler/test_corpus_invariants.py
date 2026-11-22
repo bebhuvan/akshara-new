@@ -887,3 +887,263 @@ def test_split_tagged_lines_c01_fail_closed_and_honest_table_badges(tmp_path: Pa
     brief_secs = brief["missions"]["chapter_signoff"]["sections"]
     assert brief_secs[0]["verified_leaves"] == 1
     assert brief_secs[1]["verified_leaves"] == 1
+
+
+def test_multi_segment_chapter_map_reorders_swapped_signatures(tmp_path: Path) -> None:
+    import json
+
+    from akshara.compiler.reports import generate_edition_reports
+    from akshara.core.atomic import atomic_write_json
+    from akshara.rubric import score_edition_rubric
+
+    repo = _setup_mini_repo(tmp_path)
+    book = BookConfig(
+        book_id="swapped-sig-test",
+        title="Swapped Bindery Signatures",
+        authors=["Tester"],
+        publication_year=1907,
+        collection="indian-economic-history",
+    )
+    book.save(paths=repo)
+    # Physical leaves: p1=208, p2=225 (Ch XV end), p3=209 (Ch XIV end), p4=222 (Ch XV start)
+    atomic_write_json(
+        repo.book_dir("swapped-sig-test") / "chapter_map.json",
+        {
+            "book_id": "swapped-sig-test",
+            "sections": [
+                {
+                    "kind": "chapter",
+                    "title": "Chapter XIV",
+                    "start_page": 1,
+                    "end_page": 3,
+                    "segments": [
+                        {
+                            "start_page": 1,
+                            "end_page": 1,
+                            "start_block_id": "p0001-b0001",
+                            "end_block_id": "p0001-b0002",
+                        },
+                        {
+                            "start_page": 3,
+                            "end_page": 3,
+                            "start_block_id": "p0003-b0001",
+                            "end_block_id": "p0003-b0001",
+                        },
+                    ],
+                },
+                {
+                    "kind": "chapter",
+                    "title": "Chapter XV",
+                    "start_page": 4,
+                    "end_page": 2,
+                    "segments": [
+                        {
+                            "start_page": 4,
+                            "end_page": 4,
+                            "start_block_id": "p0004-b0001",
+                            "end_block_id": "p0004-b0002",
+                        },
+                        {
+                            "start_page": 2,
+                            "end_page": 2,
+                            "start_block_id": "p0002-b0001",
+                            "end_block_id": "p0002-b0001",
+                        },
+                    ],
+                },
+            ],
+        },
+    )
+    envelope = {
+        "version": "block-ir-v2",
+        "book_id": "swapped-sig-test",
+        "run_id": "run-test",
+        "page_count": 4,
+        "pages": [
+            {"page_number": 1, "status": "extracted", "source_page_sha256": "1" * 64, "printed_folio": "208"},
+            {"page_number": 2, "status": "extracted", "source_page_sha256": "2" * 64, "printed_folio": "225"},
+            {"page_number": 3, "status": "extracted", "source_page_sha256": "3" * 64, "printed_folio": "209"},
+            {"page_number": 4, "status": "extracted", "source_page_sha256": "4" * 64, "printed_folio": "[ 222 ]"},
+        ],
+        "blocks": [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "heading",
+                "bbox": [100, 100, 900, 150],
+                "heading_level": 1,
+                "tagged_text": "Chapter XIV",
+                "plain_text": "Chapter XIV",
+            },
+            {
+                "block_id": "p0001-b0002",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "body",
+                "bbox": [100, 200, 900, 300],
+                "tagged_text": "All looked peaceful, until Lord",
+                "plain_text": "All looked peaceful, until Lord",
+            },
+            {
+                "block_id": "p0002-b0001",
+                "page_number": 2,
+                "reading_order": 1,
+                "type": "body",
+                "bbox": [100, 200, 900, 300],
+                "tagged_text": "usually without warning.",
+                "plain_text": "usually without warning.",
+            },
+            {
+                "block_id": "p0003-b0001",
+                "page_number": 3,
+                "reading_order": 1,
+                "type": "body",
+                "bbox": [100, 200, 900, 300],
+                "tagged_text": "Auckland stepped in.",
+                "plain_text": "Auckland stepped in.",
+            },
+            {
+                "block_id": "p0004-b0001",
+                "page_number": 4,
+                "reading_order": 1,
+                "type": "heading",
+                "bbox": [100, 100, 900, 150],
+                "heading_level": 1,
+                "tagged_text": "Chapter XV",
+                "plain_text": "Chapter XV",
+            },
+            {
+                "block_id": "p0004-b0002",
+                "page_number": 4,
+                "reading_order": 2,
+                "type": "body",
+                "bbox": [100, 200, 900, 300],
+                "tagged_text": "The sepoys rose,",
+                "plain_text": "The sepoys rose,",
+            },
+        ],
+    }
+    ast_doc = build_book_ast(book, envelope, paths=repo)
+    s14, s15 = ast_doc["sections"]
+    assert s14["page_numbers"] == [1, 3] and s14["printed_end_folio"] == "209"
+    assert s15["page_numbers"] == [4, 2] and s15["printed_start_folio"] == "222" and s15["printed_end_folio"] == "225"
+    p14 = next(n for n in s14["nodes"] if n["kind"] == "paragraph")
+    p15 = next(n for n in s15["nodes"] if n["kind"] == "paragraph")
+    assert "until Lord [[FOLIO:3:209]] Auckland stepped in." in p14["tagged_text"]
+    assert "rose, [[FOLIO:2:225]] usually without warning." in p15["tagged_text"]
+
+    rubric_rep = score_edition_rubric(ast_doc)
+    ed_root = repo.edition_dir(book.collection, book.book_id)
+    rdir = repo.run_dir(book.book_id, "run-test", kind="canonical")
+    rdir.mkdir(parents=True, exist_ok=True)
+    reps = generate_edition_reports(
+        book=book, envelope=envelope, ast_doc=ast_doc, rubric_report=rubric_rep, run_dir=rdir, out_dir=ed_root
+    )
+    brief = json.loads(Path(reps["proofing_briefing_json"]).read_text(encoding="utf-8"))
+    bsecs = brief["missions"]["chapter_signoff"]["sections"]
+    assert bsecs[0]["leaf_count"] == 2 and bsecs[1]["leaf_count"] == 2
+
+
+def test_prose_stitches_across_multi_leaf_plate_insert(tmp_path: Path) -> None:
+    repo = _setup_mini_repo(tmp_path)
+    book = BookConfig(
+        book_id="multi-plate-insert-test",
+        title="Multi-Leaf Plate Insert",
+        authors=["Tester"],
+        publication_year=1921,
+        collection="indian-economic-history",
+    )
+    book.save(paths=repo)
+    envelope = {
+        "version": "block-ir-v2",
+        "book_id": "multi-plate-insert-test",
+        "run_id": "run-test",
+        "page_count": 6,
+        "pages": [
+            {"page_number": 1, "status": "extracted", "source_page_sha256": "1" * 64, "printed_folio": "292"},
+            {"page_number": 2, "status": "blank_preflight", "source_page_sha256": "2" * 64},
+            {"page_number": 3, "status": "extracted", "source_page_sha256": "3" * 64, "printed_folio": "294"},
+            {"page_number": 4, "status": "extracted", "source_page_sha256": "4" * 64, "printed_folio": "295"},
+            {"page_number": 5, "status": "blank_preflight", "source_page_sha256": "5" * 64},
+            {"page_number": 6, "status": "extracted", "source_page_sha256": "6" * 64, "printed_folio": "297"},
+        ],
+        "blocks": [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "heading",
+                "bbox": [100, 100, 900, 150],
+                "heading_level": 1,
+                "tagged_text": "Chapter VIII",
+                "plain_text": "Chapter VIII",
+            },
+            {
+                "block_id": "p0001-b0002",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "body",
+                "bbox": [100, 200, 900, 300],
+                "tagged_text": "The Romantic School has as its chief",
+                "plain_text": "The Romantic School has as its chief",
+            },
+            {
+                "block_id": "p0003-b0001",
+                "page_number": 3,
+                "reading_order": 1,
+                "type": "illustration",
+                "bbox": [120, 100, 880, 850],
+                "tagged_text": "Facsimile MS page 1",
+                "plain_text": "Facsimile MS page 1",
+            },
+            {
+                "block_id": "p0003-b0002",
+                "page_number": 3,
+                "reading_order": 2,
+                "type": "caption",
+                "bbox": [300, 870, 700, 900],
+                "tagged_text": "From an original MS.",
+                "plain_text": "From an original MS.",
+            },
+            {
+                "block_id": "p0004-b0001",
+                "page_number": 4,
+                "reading_order": 1,
+                "type": "illustration",
+                "bbox": [120, 100, 880, 850],
+                "tagged_text": "Facsimile MS page 2",
+                "plain_text": "Facsimile MS page 2",
+            },
+            {
+                "block_id": "p0004-b0002",
+                "page_number": 4,
+                "reading_order": 2,
+                "type": "scanner_residue",
+                "bbox": [120, 860, 400, 900],
+                "tagged_text": "dropped signature",
+                "plain_text": "dropped signature",
+            },
+            {
+                "block_id": "p0006-b0001",
+                "page_number": 6,
+                "reading_order": 1,
+                "type": "body",
+                "bbox": [100, 200, 900, 300],
+                "tagged_text": "poet Victor Hugo.",
+                "plain_text": "poet Victor Hugo.",
+            },
+        ],
+    }
+    ast_doc = build_book_ast(book, envelope, paths=repo)
+    assert len(ast_doc["sections"]) == 1
+    nodes = ast_doc["sections"][0]["nodes"]
+    paras = [n for n in nodes if n["kind"] == "paragraph"]
+    figs = [n for n in nodes if n["kind"] == "figure"]
+    assert len(paras) == 1
+    assert paras[0]["block_ids"] == ["p0001-b0002", "p0006-b0001"]
+    assert "as its chief [[FOLIO:6:297]] poet Victor Hugo." in paras[0]["tagged_text"]
+    assert len(figs) == 2
+    assert figs[0]["caption_plain"] == "From an original MS."
+    # Paragraph finishes before deferred plate figures appear
+    assert nodes.index(paras[0]) < nodes.index(figs[0]) < nodes.index(figs[1])

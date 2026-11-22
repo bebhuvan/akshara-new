@@ -8,6 +8,12 @@
 
 ---
 
+## 2026-11-23 — Wave 2 Stage-One Supersession (`6` Books -> `100.0` `machine_checked`, `$25.91` total)
+- **Question**: Do the `6` Wave 2 Stage-One books clear India/US PD verification and reach `100.0` `machine_checked` after upgrading poor DLI/Google scans to clean Archive.org camera-original JP2s and fixing compiler/table edge cases?
+- **Rights & Scans**: Cleared `A. C. Clayton` (d. `1956`; India life+60 `2017`) and `Harihar Das` (d. `1950`; India `<=2013`, UK `<=2023`, Foreword H. A. L. Fisher d. `1940`). Replaced poor scans on `lays-of-ancient-india` (`laysofancientind00dutt`), `brief-history-indian-peoples` (`briefhistoryofin00hunt`, 1907), `rig-veda-vedic-religion` (`rigvedavedicreli00clayiala`), `speeches-writings-sarojini-naidu` (`speecheswritings00naiduoft`, 1925 portrait frontispiece), and `life-and-letters-of-toru-dutt` (`lifelettersoftor00duttuoft`, 16 plates incl. upright `p.45` & `Cedars of Lebanon` MS `p.332–333`); kept grayscale `bub_gb_HMFw5dFAEK8C` for `letters-from-malabar`.
+- **Quantitative Result & Spend (`$25.9055`: canaries `$1.6785`, canonical `$22.2630`, D49 `$1.9640`)**: `6/6` compiled to `100.0` `machine_checked` (`0` errors, `0` hotspots; shelf `64` books: `31` `machine_checked`, `33` `community`; `22,853` pages, `1,320` tables). Reclaimed `11.1 GB` via `akshara gc --apply` (`23 GB` free).
+- **Pipeline Enhancements (`$0`)**: `apparatus_and_integrity.py` (`epigraph` in `FOOTNOTE_CALLOUT_CARRIERS`), `tables.py` (`per sq. mile` / `density` intensive header & grouping-brace blind-total normalization), and `book_ast.py` + `reports.py` (`chapter_map.json` multi-segment bindery signature reordering for Hunter 1907 signatures `P`/`Q`, plus up to 6-leaf prose-free plate stitch across Toru Dutt `p.330->335`).
+
 ## 2026-11-23 — Wave 1 Stage-One Re-Digitization (`7` books -> `100.0` `machine_checked`, `$41.17` total)
 - **Question**: Can `akshara_new` v6 + D49 `audit-book` re-digitize all `7` clean-JP2 Wave 1 Stage-One books to `machine_checked` (`100.0`) with zero validator hotspots?
 - **Setup & Runs**: `g4-hydrogen-batch-v1` on `india-what-can-it-teach-us` (`350` pp., `$7.87`), `indian-shipping` (`358` pp., `$6.52`), `modern-religious-movements-india` (`518` pp., `$9.57`), `people-of-india` (`682` pp., `$13.54`); `g38-batch-v1` on `life-in-an-indian-village` (`228` pp., `$0.66`), `while-sewing-sandals` (`362` pp., `$1.18`), `religion-of-the-veda` (`334` pp., `$1.83`). Followed by `d49-wave1-v1` (`gemini-4-neon`), review-sheet/3x PDF inspection, `chapter_map.json`, and anchored canonical corrections.

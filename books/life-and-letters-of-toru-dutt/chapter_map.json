@@ -1,0 +1,156 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontispiece & Title Page",
+      "start_page": 5,
+      "end_page": 9,
+      "start_block_id": "p0005-b0001",
+      "end_block_id": "p0009-b0009"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Dedication & Epigraphs",
+      "start_page": 11,
+      "end_page": 12,
+      "start_block_id": "p0011-b0001",
+      "end_block_id": "p0012-b0003"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Foreword",
+      "start_page": 13,
+      "end_page": 15,
+      "start_block_id": "p0013-b0001",
+      "end_block_id": "p0015-b0006"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Author’s Preface",
+      "start_page": 17,
+      "end_page": 20,
+      "start_block_id": "p0017-b0001",
+      "end_block_id": "p0020-b0006"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents & Illustrations",
+      "start_page": 21,
+      "end_page": 22,
+      "start_block_id": "p0021-b0001",
+      "end_block_id": "p0022-b0015"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter I: The Dutt Family",
+      "start_page": 23,
+      "end_page": 42,
+      "start_block_id": "p0023-b0001",
+      "end_block_id": "p0042-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter II: Early Life, Visit to Europe, and Preparation for a Career",
+      "start_page": 43,
+      "end_page": 72,
+      "start_block_id": "p0043-b0001",
+      "end_block_id": "p0072-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter III: Return to India",
+      "start_page": 73,
+      "end_page": 83,
+      "start_block_id": "p0073-b0001",
+      "end_block_id": "p0083-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter IV: Toru’s Letters to Miss Martin, December 1873—December 1875",
+      "start_page": 84,
+      "end_page": 153,
+      "start_block_id": "p0084-b0001",
+      "end_block_id": "p0153-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter V: Toru’s Letters to Miss Martin, January—December 1876",
+      "start_page": 154,
+      "end_page": 282,
+      "start_block_id": "p0154-b0001",
+      "end_block_id": "p0282-b0010"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VI: Toru’s Letters to Miss Martin, January—July 1877",
+      "start_page": 283,
+      "end_page": 321,
+      "start_block_id": "p0283-b0001",
+      "end_block_id": "p0321-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VII: The Character of Toru Dutt as Revealed in Her Letters",
+      "start_page": 322,
+      "end_page": 326,
+      "start_block_id": "p0322-b0001",
+      "end_block_id": "p0326-b0014"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VIII: ‘A Sheaf Gleaned in French Fields’, and ‘A Scene from Contemporary History’",
+      "start_page": 327,
+      "end_page": 345,
+      "start_block_id": "p0327-b0001",
+      "end_block_id": "p0345-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter IX: Last Days",
+      "start_page": 346,
+      "end_page": 355,
+      "start_block_id": "p0346-b0001",
+      "end_block_id": "p0355-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter X: ‘Bianca’ and ‘Le Journal de Mlle D’Arvers’",
+      "start_page": 356,
+      "end_page": 368,
+      "start_block_id": "p0356-b0001",
+      "end_block_id": "p0368-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter XI: ‘Ancient Ballads and Legends of Hindustan’",
+      "start_page": 369,
+      "end_page": 381,
+      "start_block_id": "p0369-b0001",
+      "end_block_id": "p0381-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter XII: Supplementary Review",
+      "start_page": 382,
+      "end_page": 389,
+      "start_block_id": "p0382-b0001",
+      "end_block_id": "p0389-b0003"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix",
+      "start_page": 390,
+      "end_page": 399,
+      "start_block_id": "p0390-b0001",
+      "end_block_id": "p0399-b0003"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Index",
+      "start_page": 400,
+      "end_page": 404,
+      "start_block_id": "p0400-b0001",
+      "end_block_id": "p0404-b0017"
+    }
+  ]
+}

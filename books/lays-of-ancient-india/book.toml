@@ -1,0 +1,25 @@
+[book]
+book_id = "lays-of-ancient-india"
+title = "Lays of Ancient India"
+subtitle = "Selections from Indian Poetry Rendered into English Verse"
+authors = ["Romesh Chunder Dutt"]
+publication_year = 1894
+imprint = "London: Kegan Paul, Trench, Tr\u00fcbner & Co., Ltd."
+cover_archetype = "classical_and_philological"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "laysofancientind00dutt"
+source_pdf = "sources/lays-of-ancient-india.originals.pdf"
+source_pdf_sha256 = "3834f25b7648a385ecee1dfb9c59749f81c96008eb878e89df644eb6f098b922"
+
+[taxonomy]
+period_covered = "Vedic to Classical India"
+regions = ["All-India", "Northern India", "Magadha"]
+subjects = ["sanskrit_literature", "vedic_studies", "pali_literature", "indian_poetry", "translations"]
+
+[extraction]
+reader_profile = "transliteration"

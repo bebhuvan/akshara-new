@@ -1,0 +1,141 @@
+{
+  "version": "correction-v2",
+  "book_id": "letters-from-malabar",
+  "run_id": "g38-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0015-b0004-1",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0004",
+      "anchor_text": "letter xv.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC entry label on Contents page misclassified as heading.",
+      "created_at": "2026-11-22T21:42:22.387410+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0015-b0006-2",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0006",
+      "anchor_text": "letter xvi.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC entry label on Contents page misclassified as heading.",
+      "created_at": "2026-11-22T21:42:22.387972+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0015-b0008-3",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0008",
+      "anchor_text": "letter xvii.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC entry label on Contents page misclassified as heading.",
+      "created_at": "2026-11-22T21:42:22.388378+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0015-b0010-4",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0010",
+      "anchor_text": "letter xviii.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC entry label on Contents page misclassified as heading.",
+      "created_at": "2026-11-22T21:42:22.388672+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0015-b0012-5",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0012",
+      "anchor_text": "letter xix.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC entry label on Contents page misclassified as heading.",
+      "created_at": "2026-11-22T21:42:22.388933+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0015-b0014-6",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0014",
+      "anchor_text": "letter xx.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC entry label on Contents page misclassified as heading.",
+      "created_at": "2026-11-22T21:42:22.389186+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0015-b0016-7",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0016",
+      "anchor_text": "letter xxi.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC entry label on Contents page misclassified as heading.",
+      "created_at": "2026-11-22T21:42:22.389432+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0015-b0018-8",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0018",
+      "anchor_text": "letter xxii.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC entry label on Contents page misclassified as heading.",
+      "created_at": "2026-11-22T21:42:22.389640+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0015-b0020-9",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0020",
+      "anchor_text": "letter xxiii.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC entry label on Contents page misclassified as heading.",
+      "created_at": "2026-11-22T21:42:22.389848+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0015-b0022-10",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0022",
+      "anchor_text": "letter xxiv.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: TOC entry label on Contents page misclassified as heading.",
+      "created_at": "2026-11-22T21:42:22.390061+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0198-b0003-11",
+      "page_number": 198,
+      "block_id_hint": "p0198-b0003",
+      "anchor_text": "sent from Europe on an embassy to the Syrian Christians, to enquire concerning their state, learning, and religion after so long an interval.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Mid-sentence continuation of blockquote p0197-b0007 across page break.",
+      "created_at": "2026-11-22T21:42:22.390269+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-crop-d49-wave2-v1-p0126-b0006-tok",
+      "page_number": 126,
+      "block_id_hint": "p0126-b0006",
+      "anchor_text": "On the other hand, they are very influential at Calicut, and indeed are almost the masters of the place. The chief merchant there is always attended by a large ",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-22T21:44:45.696296+00:00",
+      "replacement_tagged_text": "On the other hand, they are very influential at Calicut, and indeed are almost the masters of the place. The chief merchant there is always attended by a large suite of his compatriots, who are armed with sword and shield, in imitation of the pomp and parade of the native princes. The East India Company make every year an agreement with him for turmeric, of which he usually furnishes 100 kandies to the Commissioners there."
+    }
+  ]
+}

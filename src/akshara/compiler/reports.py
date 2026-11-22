@@ -314,7 +314,11 @@ def _collect_verification_context(
     for sec in sections:
         sp = int(sec["start_page"])
         ep = int(sec["end_page"])
-        sec_leaves = [p for p in range(sp, ep + 1) if p in extracted_pages_set]
+        sec_pnums = sec.get("page_numbers")
+        if sec_pnums is not None:
+            sec_leaves = [int(p) for p in sec_pnums if int(p) in extracted_pages_set]
+        else:
+            sec_leaves = [p for p in range(sp, ep + 1) if p in extracted_pages_set]
         sec_hotspots = sum(hotspots_by_page[p] for p in sec_leaves)
         sec_verified = sum(1 for p in sec_leaves if p in verified_pages_set)
         section_rows.append(

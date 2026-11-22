@@ -11,12 +11,13 @@ from akshara.extraction.normalize import split_note_label_markers, upgrade_colon
 from akshara.validation import ReviewItem
 from akshara.validation.tables import detect_horizontal_spread_page_pairs
 
-# Every block type whose callouts the compiler links to a footnote (margin notes since 2026-11-15).
+# Every block type whose callouts the compiler links to a footnote (margin notes since 2026-11-15; epigraphs included per book_ast).
 FOOTNOTE_CALLOUT_CARRIERS = frozenset(
     {
         "body",
         "heading",
         "blockquote",
+        "epigraph",
         "verse",
         "table_row",
         "caption",

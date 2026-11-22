@@ -1,0 +1,1111 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "rig-veda-vedic-religion",
+  "pages": {
+    "37": {
+      "page_number": 37,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f873f28e0953ccc14d2c33f2a62db31f7514ece22f3c0f1ae52578d5f5bf613d",
+      "page_text_sha256": "3605f8c0051e111d4cb4693d00d92cf77fa918423428b5510ee3d007dc38b2e3",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0037-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0037-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "48": {
+      "page_number": 48,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "1849c58922cd03b4f2550a2363713287ef2aae339dc4f813a3022a54c50b7dc0",
+      "page_text_sha256": "a32a1d9983a2e4ff74f2070d0167c79cb7bf1062350255ef533b06049d7307c0",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0048-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0048-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "49": {
+      "page_number": 49,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "76cbce0f41cd40da492b320a6bf3ee86ec7af331c16c2a01ecad083c14a4c53f",
+      "page_text_sha256": "6c40c0a0fab8e11c8a6b9465d349c7960fc341a9ec1ce92c16fb35944e73608e",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0049-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0049-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "73": {
+      "page_number": 73,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "fba9a0b327a81a005c8bf9bba2ac6ec02c19e63e4eacf283531625e961e3c18d",
+      "page_text_sha256": "cb55236a647c21532fc664c55af46ed991af48aa74ae135af55518655867fb2b",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0073-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0073-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "77": {
+      "page_number": 77,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "0f92ace5b7a13b52b13f9cf439bbc29c368261f3a67e2600e39fae59dd71280e",
+      "page_text_sha256": "9e30cd7d360a07d1c7979605b07be456f9cc1313e742fbb05388bce7e607c187",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0077-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0077-b0008"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "78": {
+      "page_number": 78,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "7119bc84b67325be127f192f9b467294b83f08bfc2132b041467537acc07fa3c",
+      "page_text_sha256": "0f02f4fd29a3ac368ab8e554812e7563f0ebbd72dd4339088e5e16a807264772",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0078-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0078-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "80": {
+      "page_number": 80,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "19980d2c825bb1ec123c4a0b74d19e79ad4470c95a2f57144fea5e63c514ab00",
+      "page_text_sha256": "7c0ad1518d7e29e6b3653c597873aa453c7ec8a795dee9642d9b0299ee6e0b5b",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0080-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0080-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "91": {
+      "page_number": 91,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "d54d0252c3d2431140feb556e2608d8ea5ba4480d00318fa1ab509248b454185",
+      "page_text_sha256": "7c0bca466aa25a568395443e86d71ff4e774a7d225aa59dbfd17f30cd53e5eca",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0091-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0091-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "100": {
+      "page_number": 100,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "6125d20a5bcd7bb955db28388aa2801b2dcae684122ef0185232128782afc343",
+      "page_text_sha256": "a07f4ba928a88c6fdb358d8ebcd4f9b96b573862cd55d30e3ba27f5d2822fb51",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0100-b0004",
+          "p0100-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0100-b0004",
+          "p0100-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "101": {
+      "page_number": 101,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "94ca9d6a2fce540ff6c962c68693062c5646c2c43f3474c27f7c68ff986b30fa",
+      "page_text_sha256": "96735e469be7dcef2d131e62f08de9e5d489fc7e316d43d0c48af49417af2f36",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0101-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0101-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "102": {
+      "page_number": 102,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f93e9b22bc6811efb0d14a751dcfe4b5c76c45e08fb96448f12655d0fb9a0409",
+      "page_text_sha256": "453114919e7ed81ef0e4b0cf5e1ab76d8346281dd5261f150f849f137fe1b095",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0102-b0005",
+          "p0102-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0102-b0005",
+          "p0102-b0008"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "104": {
+      "page_number": 104,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "78f45322eac6008c3c369e7139280c7e2f123125e41e996f8b549e381d346d36",
+      "page_text_sha256": "8514284fde8ab5cb02c61062cd83fe6587a13236a36c242e801095332830310a",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0104-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0104-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "106": {
+      "page_number": 106,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "26fb11744a7c8db27d33f1324c64e4206b6ae91f50bae6c5386367a1aee0424a",
+      "page_text_sha256": "c675851795dbcd7c6cc2976744b03a64e2e1f5f25e93a14538595607cad2557b",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0106-b0004",
+          "p0106-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0106-b0004",
+          "p0106-b0008"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "107": {
+      "page_number": 107,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "bdb8c9377db7b487d56156007ef88c26a6b005d5efa1c956bab7f7474d3e659b",
+      "page_text_sha256": "ac6508ed7d810de253ebf982261539b2ad0ed580192381c41a6f78bf63cf0cc5",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0107-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0107-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "110": {
+      "page_number": 110,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "c21384c46aba2e593e616e4f9fd221394fc37cac8b5937efc5bc88c6ff2443ab",
+      "page_text_sha256": "a7540020261dbf782390e708f9d12890fcf2ccc5fc56b87eb2058bb063b4e802",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0110-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0110-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "140": {
+      "page_number": 140,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "14fc6c32bf7b7c5e503328a125800337f2751b57c0b67597db120181d251ec41",
+      "page_text_sha256": "c3b875869b982c3fe70087c078b18f9f5949977c4e043672d28013693c65db2b",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0140-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0140-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "143": {
+      "page_number": 143,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "32276eb43b2b60e530c12b04de82ef96d58920dc547d673f801290ac5ce8f88d",
+      "page_text_sha256": "52cdc3af40ca420cf9d076bd625d2e1eec5512b36f91d5f0fdfbde259c97a785",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0143-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0143-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "165": {
+      "page_number": 165,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "1ac65bac3cbcb06212a1bf0cb3e1428d3a82fb6ed7f2000638bdc35b66e752a6",
+      "page_text_sha256": "9686b9b7449f2ecd4480e5a00c67e5cd3d8424964577f51ae9c7b7e33b892f6e",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0165-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0165-b0008"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "175": {
+      "page_number": 175,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "8706d470a5182cfb41d4d59fbc905ea3fa055e541e1fb0e421ecd4d82d0b0188",
+      "page_text_sha256": "4250cb47a4bdd098724fc62aac6eb48ce1fdbbab1f21375d9aed8b68836a3aa2",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0175-b0009"
+        ],
+        "confirmed_block_ids": [
+          "p0175-b0009"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "176": {
+      "page_number": 176,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "209213891f3f224c97b3a685037345db6675962289d5da7502af6d64e6bb3e77",
+      "page_text_sha256": "f9e8000c9b7bd1433c5f17f92fb139d2996c34bc7c4f639d6e71416f1ea8d935",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0176-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0176-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "193": {
+      "page_number": 193,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "c6ab844e55f90180c8e42d02cbf95c43ffee428660b0722d7992cade04bef9b7",
+      "page_text_sha256": "d01da4074f917e73445b7d20c1b2169c0e657ad5cdcde3d12300872dd90a12f5",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0193-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0193-b0008"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "205": {
+      "page_number": 205,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "e2a2520dd8756f202ce2ea2a53d7ac21dfc52627ddae6deb0783efe12ffe00f6",
+      "page_text_sha256": "2c8c3a3e7569a57f776b0c5c1525c02f7ee754315b9d956b063d6d9a00e8eddc",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0205-b0009"
+        ],
+        "confirmed_block_ids": [
+          "p0205-b0009"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "206": {
+      "page_number": 206,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "0152e263378e1bcea25feb5a2415caa7f3d4975bff712439d5cad9da230d2657",
+      "page_text_sha256": "5c4463cce61e8de03797df0c6865d3af94c8164fa5d3bed516ee01825725938e",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0206-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0206-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "214": {
+      "page_number": 214,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "a836f965e3bc88c7658ae9238b90e84ea819e4babf27aa0f8423010329905816",
+      "page_text_sha256": "fbc81bef07f7eef2209b5b8227e8ad68d7240dce56033f0fbca05d962890f042",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0214-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0214-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "221": {
+      "page_number": 221,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "a09f4fe8e432160bee91d28b33bca9f18c3b940eb894c33debd40c1311982b4a",
+      "page_text_sha256": "12ca77e4158be7abc73ca08fb8ee836ad39f7e5d98ba9c4e995678780a427a6e",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0221-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0221-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "222": {
+      "page_number": 222,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "f650b06f21be5667197b600d170ec78dae6fe594871d30da27c0f2e0f47c817a",
+      "page_text_sha256": "33b445dd8a8e2a7d7306377e296d1171801fa8960e918c8eb98df91b8d6c9675",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0222-b0009"
+        ],
+        "confirmed_block_ids": [
+          "p0222-b0009"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "232": {
+      "page_number": 232,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "5993b9983b27af0ba58e5e041806862fd947816183d7f77aa4ef1df163960033",
+      "page_text_sha256": "100518aeed8035728e711c78a2aae6e720e3e789badaa1d7e07ee14c25202bba",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0232-b0013"
+        ],
+        "confirmed_block_ids": [
+          "p0232-b0013"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "259": {
+      "page_number": 259,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "522bbf7b05780a4eda31d20c702ffd88c44ccb7f85e53d5d83b9fc16103ea4ae",
+      "page_text_sha256": "01a5518e99edb42e6c7506fa0b1609d89cea221c19883f3ab982b94942b61cbf",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0259-b0014"
+        ],
+        "confirmed_block_ids": [
+          "p0259-b0014"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "262": {
+      "page_number": 262,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "94ee8c0c51ef4c19dd0d67096e5605e395e5102a923ed9945234ed2bbc434b08",
+      "page_text_sha256": "5070cc660f4b48503b6a452463b507ac5407e6b2eec195bc2dfd5a76178979d6",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0262-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0262-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "265": {
+      "page_number": 265,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "46fe5bacd727e5e88e3830f744916e98d5501c7bf0f0ce3a581a7789248c6b28",
+      "page_text_sha256": "a20ad4a64269c271ac7b3adcf0872b61b38b8c5ef7cc55c9070cde4a559f7302",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0265-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0265-b0008"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "268": {
+      "page_number": 268,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "1df67e8b7dbb7c53c3dcf0b1d341ea22129bca91650389ffb28fcf0b5c8d54be",
+      "page_text_sha256": "653efb56b734e13e95075fd517ded31bdffd7dce8818181ffc26c56b27ef7825",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0268-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0268-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "270": {
+      "page_number": 270,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "a3eed2e371a9cac2df6123adcfd7de32c3d64b0209dfe7f8eb8ab9210908230f",
+      "page_text_sha256": "2ebdc781b3373aa43d99247bfe4a5a166e20712916263747ca1ac7b0fb23e7a5",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0270-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0270-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "272": {
+      "page_number": 272,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "2bc041be0e52a72333e62b0e7bd572ee88860cffdcf830d301a756d9c1919745",
+      "page_text_sha256": "12b91c8a57f44b2447fe4a9b5cf875e239d6b36494a182cf680fd216488e51fb",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0272-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0272-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "273": {
+      "page_number": 273,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "92725d71684d64def730e2c19d099f5f850ba1a1aafb1c532b0a825f633f0c51",
+      "page_text_sha256": "10354bca0765f1e9367504dedf5c69904c850316e7acf9440059a397d1cd0a05",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0273-b0006",
+          "p0273-b0008"
+        ],
+        "confirmed_block_ids": [
+          "p0273-b0006",
+          "p0273-b0008"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "275": {
+      "page_number": 275,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "90fe7007e1123c16eee84d7eec2e745bf324350c0745d3dc14f044716e63cd93",
+      "page_text_sha256": "c50203edbe2454a8ea953b09e074d2924c78c7c7ffec189f208db12982e54a62",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0275-b0003"
+        ],
+        "confirmed_block_ids": [
+          "p0275-b0003"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "292": {
+      "page_number": 292,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "e1a700fbd0f6ec40adb0ac88d1d3aa1e3cec74dc0f7f41f471d9dd3c4b0f5200",
+      "page_text_sha256": "feaf000858afe8fc04d1717ae9748ea26bbb45f02b564a6422faf01977ca8e4f",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0292-b0035"
+        ],
+        "confirmed_block_ids": [
+          "p0292-b0035"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "295": {
+      "page_number": 295,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "98c2d84d86424bb86cc754304c548c2f2363b6ef1dd12bc55ae6d683429f29b3",
+      "page_text_sha256": "b6b72b90918e7964ec3bd2686687af7dfed3c5834c7990e77e4fb0644dfb4293",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0295-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0295-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-23",
+          "base_run_id": "g4-hydrogen-batch-v1",
+          "verifications_sha256": "fdf35768babc8e70b90416304bf30ffab0e78bb4b9306f1fed0761f49414db3c",
+          "reread_block_ids": [
+            "p0295-b0036"
+          ],
+          "confirmed_block_ids": [
+            "p0295-b0036"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
+    },
+    "297": {
+      "page_number": 297,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "78d66ef2bb96998335fc82ab9135a4772956b7b759b04a00a56e63ac9118d305",
+      "page_text_sha256": "5fec6667512e102b67e6a18ee4701e520380f3d0f6a74a3d9795132e4ef29530",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T22:14:09.827600+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "d4badd246847ae3ef984425960c0b7605b197f8571fc9c4cdabeb7220ede161c",
+        "reread_block_ids": [
+          "p0297-b0039"
+        ],
+        "confirmed_block_ids": [
+          "p0297-b0039"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "201": {
+      "page_number": 201,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "e163916cc1a62775794552bcee70e3b4098289e7ddaf3b33df75882fa5b7192e",
+      "page_text_sha256": "b56f1377d773f2d78185f8b111596fe3fb271f7598c07f383d55eea6a250f477",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T03:47:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "fdf35768babc8e70b90416304bf30ffab0e78bb4b9306f1fed0761f49414db3c",
+        "reread_block_ids": [
+          "p0201-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0201-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "204": {
+      "page_number": 204,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "8fd687534dd8dffc12a799c7a815d397fa400039de90c7031f69ff7fecceeca4",
+      "page_text_sha256": "8c65c4ce5116a9ea6aac472ef9fb0cd3703216de50c5c6f1311ed05923332bbb",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T03:47:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "fdf35768babc8e70b90416304bf30ffab0e78bb4b9306f1fed0761f49414db3c",
+        "reread_block_ids": [
+          "p0204-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0204-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "213": {
+      "page_number": 213,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "450d8748b0fd50e0f18c26b1b40ec6a89d26aac64ecde96276ba53845ab227b8",
+      "page_text_sha256": "448fac0a294294325b9e3b855a5934b12deb15eaeb50f3ad525c2525ee66971f",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T03:47:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "fdf35768babc8e70b90416304bf30ffab0e78bb4b9306f1fed0761f49414db3c",
+        "reread_block_ids": [
+          "p0213-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0213-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "243": {
+      "page_number": 243,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "d92de140ce0b0d27a110d873db65129df192e84845db5b23a5c95f847e90a363",
+      "page_text_sha256": "ea4309ad6371aea2611d6a20d4c6c7647603b1913427ca88ed59fd3f9c3afcab",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T03:47:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "fdf35768babc8e70b90416304bf30ffab0e78bb4b9306f1fed0761f49414db3c",
+        "reread_block_ids": [
+          "p0243-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0243-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "253": {
+      "page_number": 253,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "124a12d7f00d93eeace9ad311f9d6eb6c695171b1f18cfc686648c0c6df9affe",
+      "page_text_sha256": "1c3bbb68c5f43c271ce5db1cc7362c23b54d25d27262176a4fb6258742b0034c",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T03:47:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "fdf35768babc8e70b90416304bf30ffab0e78bb4b9306f1fed0761f49414db3c",
+        "reread_block_ids": [
+          "p0253-b0016"
+        ],
+        "confirmed_block_ids": [
+          "p0253-b0016"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "264": {
+      "page_number": 264,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "606b727c4598120902fa30afcee02b66048b2b8080bce646f885d4c4fee2956c",
+      "page_text_sha256": "f38cac4f53ffdc3401e11ef96ce485cf1b4b91dde3d99c165b7371815935431b",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T03:47:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "fdf35768babc8e70b90416304bf30ffab0e78bb4b9306f1fed0761f49414db3c",
+        "reread_block_ids": [
+          "p0264-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0264-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "294": {
+      "page_number": 294,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "718465318e6608f5db25bb34b01d0ae808ccc709c1968245dea1c907b922f78f",
+      "page_text_sha256": "2e2119c8697c5e2aa3137c5ff2183589fbaeb30a53b6419c63aeab00a15ca946",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T03:47:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "fdf35768babc8e70b90416304bf30ffab0e78bb4b9306f1fed0761f49414db3c",
+        "reread_block_ids": [
+          "p0294-b0035"
+        ],
+        "confirmed_block_ids": [
+          "p0294-b0035"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

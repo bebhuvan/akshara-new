@@ -1,0 +1,25 @@
+[book]
+book_id = "rig-veda-vedic-religion"
+title = "The Rig-Veda and Vedic Religion"
+subtitle = "With Readings from the Vedas"
+authors = ["A. C. Clayton"]
+publication_year = 1913
+imprint = "London and Madras: Christian Literature Society for India"
+cover_archetype = "classical_and_philological"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "rigvedavedicreli00clayiala"
+source_pdf = "sources/rig-veda-vedic-religion.originals.pdf"
+source_pdf_sha256 = "7959b9353b5413004a8822159207be2080c295134a7ed5b45d9a4f57abec9d1f"
+
+[taxonomy]
+period_covered = "Vedic Period (c. 1500\u2013500 BCE)"
+regions = ["Sapta Sindhu", "Northern India", "All-India"]
+subjects = ["rig_veda", "vedic_religion", "vedic_hymns", "hinduism", "comparative_religion"]
+
+[extraction]
+reader_profile = "transliteration"

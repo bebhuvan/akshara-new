@@ -318,7 +318,14 @@ def build_book_ast(
         sec_id = f"sec-{sec_idx:02d}"
         slug = _slugify(f"{sec_idx:02d}-{spec['title']}")
 
-        if "start_block_idx" in spec and "end_block_idx" in spec:
+        if "block_segments" in spec:
+            sec_blocks = [b for (si, ei) in spec["block_segments"] for b in clean_blocks[si:ei]]
+            ordered_pages = list(dict.fromkeys(int(b["page_number"]) for b in sec_blocks))
+            if ordered_pages:
+                start_p = ordered_pages[0]
+                end_p = ordered_pages[-1]
+            present_set = set(ordered_pages)
+        elif "start_block_idx" in spec and "end_block_idx" in spec:
             sec_blocks = list(clean_blocks[int(spec["start_block_idx"]) : int(spec["end_block_idx"])])
             present_pages = sorted({int(b["page_number"]) for b in sec_blocks})
             if present_pages:
@@ -329,7 +336,14 @@ def build_book_ast(
             sec_blocks = [b for b in clean_blocks if start_p <= int(b["page_number"]) <= end_p]
             present_set = set(range(start_p, end_p + 1))
 
-        if sec_idx < len(section_specs):
+        if "block_segments" in spec:
+            seg_ranges = [(int(seg["start_page"]), int(seg["end_page"])) for seg in (spec.get("segments") or [])]
+            sec_fail_pages = [
+                fp
+                for fp in all_fail_pages
+                if fp not in claimed_fail_pages and any(sp <= fp <= ep for (sp, ep) in seg_ranges)
+            ]
+        elif sec_idx < len(section_specs):
             nxt_spec = section_specs[sec_idx]
             if "start_block_idx" in nxt_spec and int(nxt_spec["start_block_idx"]) < len(clean_blocks):
                 next_sec_first_p = int(clean_blocks[int(nxt_spec["start_block_idx"])]["page_number"])
@@ -339,11 +353,26 @@ def build_book_ast(
         else:
             sec_fail_pages = [fp for fp in all_fail_pages if fp not in claimed_fail_pages]
         claimed_fail_pages.update(sec_fail_pages)
-        if sec_fail_pages:
+        if sec_fail_pages and "block_segments" not in spec:
             start_p = min(start_p, min(sec_fail_pages))
             end_p = max(end_p, max(sec_fail_pages))
 
-        if "start_block_idx" in spec and "end_block_idx" in spec:
+        if "block_segments" in spec:
+            seg_pages_ordered: list[int] = []
+            seen_seg_p: set[int] = set()
+            fail_set = set(sec_fail_pages)
+            for (si, ei), seg in zip(spec["block_segments"], spec.get("segments") or [], strict=False):
+                seg_p_from_blks = list(dict.fromkeys(int(b["page_number"]) for b in clean_blocks[si:ei]))
+                seg_lo = int(seg.get("start_page") or (seg_p_from_blks[0] if seg_p_from_blks else start_p))
+                seg_hi = int(seg.get("end_page") or (seg_p_from_blks[-1] if seg_p_from_blks else end_p))
+                extra_fail = [fp for fp in sorted(fail_set) if seg_lo <= fp <= seg_hi]
+                merged_seg_p = sorted({*seg_p_from_blks, *extra_fail}) if extra_fail else seg_p_from_blks
+                for sp_p in merged_seg_p:
+                    if sp_p in pages_by_num and sp_p not in seen_seg_p:
+                        seen_seg_p.add(sp_p)
+                        seg_pages_ordered.append(sp_p)
+            sec_pages = seg_pages_ordered
+        elif "start_block_idx" in spec and "end_block_idx" in spec:
             fail_set = set(sec_fail_pages)
             sec_pages = [
                 p
@@ -469,6 +498,7 @@ def build_book_ast(
                 )
                 open_table = None
 
+        prev_sec_page: int | None = None
         for pnum in sec_pages:
             p_meta = pages_by_num[pnum]
             folio_label = folio_by_page.get(pnum, str(pnum))
@@ -486,6 +516,7 @@ def build_book_ast(
                         "message": f"[Page {folio_label} (PDF leaf {pnum}) unavailable in machine transcription — inspect original page scan]",
                     }
                 )
+                prev_sec_page = pnum
                 continue
 
             p_blocks = blocks_by_page.get(pnum, [])
@@ -504,8 +535,18 @@ def build_book_ast(
                 intervening_clean = open_paragraph is not None and _intervening_leaves_prose_free(
                     open_end, pnum, blocks_by_page, pages_by_num
                 )
+                logical_adj = bool(
+                    open_paragraph is not None
+                    and prev_sec_page is not None
+                    and int(open_paragraph["end_page"]) == prev_sec_page
+                )
                 joins_prev = (not is_plate_leaf) and _can_join_open_paragraph(
-                    open_paragraph, first_blk, pjoin_top, pnum, intervening_clean=intervening_clean
+                    open_paragraph,
+                    first_blk,
+                    pjoin_top,
+                    pnum,
+                    intervening_clean=intervening_clean,
+                    logical_adjacent=logical_adj,
                 )
                 continues_open_table = open_table is not None and first_blk.get("type") == "table_row"
                 joins_prev_index = (
@@ -1042,8 +1083,18 @@ def build_book_ast(
                     intervening_clean = open_paragraph is not None and _intervening_leaves_prose_free(
                         open_end_p, pnum, blocks_by_page, pages_by_num
                     )
+                    logical_adj = bool(
+                        open_paragraph is not None
+                        and prev_sec_page is not None
+                        and int(open_paragraph["end_page"]) == prev_sec_page
+                    )
                     should_join = is_first_active and _can_join_open_paragraph(
-                        open_paragraph, blk, pjoin, pnum, intervening_clean=intervening_clean
+                        open_paragraph,
+                        blk,
+                        pjoin,
+                        pnum,
+                        intervening_clean=intervening_clean,
+                        logical_adjacent=logical_adj,
                     )
                     _, prev_plain_check, _ = parse_tagged_text(
                         re.sub(r"\[\[NOTE:[^\]]+\]\]|\[\[FOLIO:[^\]]+\]\]", "", open_paragraph["tagged_text"])
@@ -1186,6 +1237,8 @@ def build_book_ast(
                             "margin_notes": list(attached_margins),
                         }
 
+            prev_sec_page = pnum
+
         _flush_paragraph()
         _flush_table()
 
@@ -1200,20 +1253,21 @@ def build_book_ast(
         if id_remap:
             _rewrite_section_note_ids(nodes, sec_footnotes, id_remap)
 
-        assembled_sections.append(
-            {
-                "section_id": sec_id,
-                "slug": slug,
-                "kind": spec["kind"],
-                "title": spec["title"],
-                "start_page": start_p,
-                "end_page": end_p,
-                "printed_start_folio": folio_by_page.get(start_p, str(start_p)),
-                "printed_end_folio": folio_by_page.get(end_p, str(end_p)),
-                "nodes": nodes,
-                "footnotes": sec_footnotes,
-            }
-        )
+        sec_entry: dict[str, Any] = {
+            "section_id": sec_id,
+            "slug": slug,
+            "kind": spec["kind"],
+            "title": spec["title"],
+            "start_page": start_p,
+            "end_page": end_p,
+            "printed_start_folio": folio_by_page.get(start_p, str(start_p)),
+            "printed_end_folio": folio_by_page.get(end_p, str(end_p)),
+            "nodes": nodes,
+            "footnotes": sec_footnotes,
+        }
+        if "block_segments" in spec:
+            sec_entry["page_numbers"] = sec_pages
+        assembled_sections.append(sec_entry)
 
     assert emitted_fail_pages == set(all_fail_pages), (
         f"fail_closed conservation mismatch: emitted={sorted(emitted_fail_pages)} expected={all_fail_pages}"
@@ -1327,12 +1381,17 @@ def _intervening_leaves_prose_free(
 ) -> bool:
     if open_end + 1 == pnum:
         return True
-    if not (1 <= pnum - open_end - 1 <= 2):
+    if not (1 <= pnum - open_end - 1 <= 6):
         return False
     for q in range(open_end + 1, pnum):
         if pages_by_num.get(q, {}).get("status") == "fail_closed":
             return False
-        q_blocks = [b for b in blocks_by_page.get(q, []) if b.get("type") not in {"header", "footer", "page_number"}]
+        q_blocks = [
+            b
+            for b in blocks_by_page.get(q, [])
+            if b.get("type")
+            not in {"header", "footer", "page_number", "running_header", "folio", "scanner_residue", "noise"}
+        ]
         if not q_blocks:
             continue
         if _is_plate_only_leaf(q_blocks):
@@ -1371,6 +1430,7 @@ def _can_join_open_paragraph(
     pnum: int,
     *,
     intervening_clean: bool = True,
+    logical_adjacent: bool = False,
 ) -> bool:
     """Single source of truth for cross-page paragraph/blockquote stitching (shared by `page_anchor` suppression
     and `should_join` so a `[p. N]` folio turn is NEVER dropped at a paragraph/blockquote boundary).
@@ -1378,7 +1438,9 @@ def _can_join_open_paragraph(
     if open_paragraph is None:
         return False
     open_end = int(open_paragraph.get("end_page") or -1)
-    if not (open_end == pnum - 1 or (open_end < pnum and open_end >= pnum - 3 and intervening_clean)):
+    if not (
+        logical_adjacent or open_end == pnum - 1 or (open_end < pnum and open_end >= pnum - 7 and intervening_clean)
+    ):
         return False
     if open_paragraph.get("kind") not in {"paragraph", "blockquote", "list_item"}:
         return False
@@ -1397,10 +1459,12 @@ def _can_join_open_paragraph(
     )
     if not kind_compatible:
         return False
-    if open_end < pnum - 1 and not _ends_incomplete_prose(open_paragraph["tagged_text"]):
+    if open_end < pnum - 1 and not logical_adjacent and not _ends_incomplete_prose(open_paragraph["tagged_text"]):
         return False
     if explicit_join:
         return True
+    if logical_adjacent and open_end != pnum - 1:
+        return bool(pjoin.get("verdict") != "keep_separate" and _ends_incomplete_prose(open_paragraph["tagged_text"]))
     return bool(
         pjoin.get("verdict") != "keep_separate"
         and _is_syntactic_prose_continuation(open_paragraph["tagged_text"], str(next_blk.get("plain_text") or ""))
@@ -1432,7 +1496,7 @@ def _is_repeated_section_furniture(
     and leaked top-of-page running headers (`bbox[1] <= 95`) on continuation leaves (`page_number > start_p`).
     """
     pnum = int(blk["page_number"])
-    if pnum <= start_p:
+    if pnum == start_p:
         return False
     btype = blk.get("type")
     raw_txt = str(blk.get("plain_text") or "").replace("\n", " ").strip()
@@ -1500,19 +1564,49 @@ def _resolve_section_specs(
             resolved_manual: list[dict[str, Any]] = []
             for s in sections:
                 spec_copy = dict(s)
-                s_bid = spec_copy.get("start_block_id")
-                e_bid = spec_copy.get("end_block_id")
-                if s_bid and str(s_bid) in idx_by_bid:
-                    spec_copy["start_block_idx"] = idx_by_bid[str(s_bid)]
-                if e_bid and str(e_bid) in idx_by_bid:
-                    spec_copy["end_block_idx"] = idx_by_bid[str(e_bid)] + 1
-                elif "start_block_idx" in spec_copy and "end_block_idx" not in spec_copy:
-                    end_p = int(spec_copy["end_page"])
-                    last_i = max(
-                        (i for i, b in enumerate(clean_blocks) if int(b["page_number"]) <= end_p),
-                        default=len(clean_blocks) - 1,
-                    )
-                    spec_copy["end_block_idx"] = last_i + 1
+                raw_segs = spec_copy.get("segments") or []
+                if raw_segs:
+                    blk_segs: list[tuple[int, int]] = []
+                    for seg in raw_segs:
+                        seg_sb = seg.get("start_block_id")
+                        seg_eb = seg.get("end_block_id")
+                        if seg_sb and str(seg_sb) in idx_by_bid:
+                            si = idx_by_bid[str(seg_sb)]
+                        else:
+                            seg_sp = int(seg["start_page"])
+                            si = next(
+                                (i for i, b in enumerate(clean_blocks) if int(b["page_number"]) >= seg_sp),
+                                len(clean_blocks),
+                            )
+                        if seg_eb and str(seg_eb) in idx_by_bid:
+                            ei = idx_by_bid[str(seg_eb)] + 1
+                        else:
+                            end_seg_p = int(seg["end_page"])
+                            last_seg_i = max(
+                                (i for i, b in enumerate(clean_blocks) if int(b["page_number"]) <= end_seg_p),
+                                default=len(clean_blocks) - 1,
+                            )
+                            ei = last_seg_i + 1
+                        if ei > si:
+                            blk_segs.append((si, ei))
+                    if blk_segs:
+                        spec_copy["block_segments"] = blk_segs
+                        spec_copy["start_block_idx"] = blk_segs[0][0]
+                        spec_copy["end_block_idx"] = blk_segs[-1][1]
+                else:
+                    s_bid = spec_copy.get("start_block_id")
+                    e_bid = spec_copy.get("end_block_id")
+                    if s_bid and str(s_bid) in idx_by_bid:
+                        spec_copy["start_block_idx"] = idx_by_bid[str(s_bid)]
+                    if e_bid and str(e_bid) in idx_by_bid:
+                        spec_copy["end_block_idx"] = idx_by_bid[str(e_bid)] + 1
+                    elif "start_block_idx" in spec_copy and "end_block_idx" not in spec_copy:
+                        end_p = int(spec_copy["end_page"])
+                        last_i = max(
+                            (i for i, b in enumerate(clean_blocks) if int(b["page_number"]) <= end_p),
+                            default=len(clean_blocks) - 1,
+                        )
+                        spec_copy["end_block_idx"] = last_i + 1
                 resolved_manual.append(spec_copy)
             # Completeness guard: never drop non-empty blocks sitting before the first or after the last manual section!
             if clean_blocks and resolved_manual:
@@ -1537,7 +1631,7 @@ def _resolve_section_specs(
                         )
                 last_spec = resolved_manual[-1]
                 last_p = int(last_spec["end_page"])
-                has_explicit_end_bid = bool(sections[-1].get("end_block_id"))
+                has_explicit_end_bid = bool(sections[-1].get("end_block_id") or sections[-1].get("segments"))
                 if (
                     not has_explicit_end_bid
                     and ("end_block_idx" not in last_spec or int(last_spec["end_block_idx"]) < len(clean_blocks))

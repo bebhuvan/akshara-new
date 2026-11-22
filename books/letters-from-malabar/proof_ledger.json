@@ -1,0 +1,30 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "letters-from-malabar",
+  "pages": {
+    "147": {
+      "page_number": 147,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "6cfd7c10afc8ef8e74e8ae1a36f510299bbf175950cfbd4cab365201e09aad3a",
+      "page_text_sha256": "3da858e2a1ac4d221e050ae4e34ee846253f5ff8872fb0d69c6f8b7b3719a884",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T03:20:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "b32cab73b088399f2f0e0055bb9f4b82f252025ab692485807e622f9b4383958",
+        "reread_block_ids": [
+          "p0147-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0147-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "lays-of-ancient-india",
+  "check_id": "audit-d49-wave2-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T21:49:49.269317+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 5,
+      "block_id": "p0005-b0010",
+      "token": "KALIDASA, Kâlidâsa",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 7,
+      "block_id": "p0007-b0005",
+      "token": "Nepal, Nepâl",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 11,
+      "block_id": "p0011-b0011",
+      "token": "Mahabharata, Mahâbhârata",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 22,
+      "block_id": "p0022-b0004",
+      "token": "Sakya, Sâkya",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 155,
+      "block_id": "p0155-b0006",
+      "token": "Ganga, Gangâ",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

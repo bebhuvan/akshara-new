@@ -1,0 +1,83 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "brief-history-indian-peoples",
+  "check_id": "audit-d49-wave2-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-22T22:03:17.359906+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 110,
+      "block_id": "p0110-b0003",
+      "token": "Nanak, Nának",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 111,
+      "block_id": "p0111-b0007",
+      "token": "Ghazni, Ghazní",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 111,
+      "block_id": "p0111-b0013",
+      "token": "Khilji, Khiljí",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 112,
+      "block_id": "p0112-b0008",
+      "token": "Timur, Timúr",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 157,
+      "block_id": "p0157-b0012",
+      "token": "Hindustan, Hindustán",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 201,
+      "block_id": "p0201-b0004",
+      "token": "Rohilla, Rohillá, Sultan, Sultán",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 226,
+      "block_id": "p0226-b0004",
+      "token": "Kashmir, Kashmír",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 227,
+      "block_id": "p0227-b0004",
+      "token": "Herat, Herát",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    },
+    {
+      "page_number": 259,
+      "block_id": "p0259-b0041",
+      "token": "Sakuntala, Sakuntalá",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "speeches-writings-sarojini-naidu",
+  "check_id": "scan-check-2026-11-23",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-11-23T04:10:00+00:00",
+  "method": "400-DPI review-sheet crop verification against speecheswritings00naiduoft source PDF.",
+  "checks": [
+    {
+      "page_number": 404,
+      "block_id": "p0404-b0005",
+      "token": "thât",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0005.webp confirmed 'thât' printed with wrong-tray accented 'â' sort in 'say thât Hindus'."
+    }
+  ]
+}

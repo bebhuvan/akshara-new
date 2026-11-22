@@ -1,0 +1,30 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "speeches-writings-sarojini-naidu",
+  "pages": {
+    "404": {
+      "page_number": 404,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "a085ec5b76fa8302d1575d89c199501a3e47b4969d82f2e74aa43d1ddb322e3c",
+      "page_text_sha256": "1b8d15293a9ac8e4ac64a9284bd66e4c4541a19a66a721e426915be9563ec444",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T04:10:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "290c99a9e2cb4693dd42854409b9205a861de67e8bdc41ab7a1b7183a53069b4",
+        "reread_block_ids": [
+          "p0404-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0404-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

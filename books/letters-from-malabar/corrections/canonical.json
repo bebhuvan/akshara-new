@@ -1,0 +1,17 @@
+{
+  "version": "correction-v2",
+  "book_id": "letters-from-malabar",
+  "corrections": [
+    {
+      "correction_id": "manual-p0147-b0004-unclear-resolved",
+      "page_number": 147,
+      "block_id_hint": "p0147-b0004",
+      "anchor_text": "With these jogis may be classed the fakirs, mussulman pilgrims who live in like manner by mendicancy, and in the Mogul kingdom are often the r",
+      "op": "set_text",
+      "replacement_tagged_text": "With these jogis may be classed the fakirs, mussulman pilgrims who live in like manner by mendicancy, and in the Mogul kingdom are often the recipients of the splendid presents which are given to the monarch. This coast is annually visited by fakirs from the East Indian islands, on their way to Mecca and Medina, who generally return wearing dark grey cloaks they have received there, garments which are so highly venerated that all their fellow-mussulmans kiss them; and these black mahometans, many of whom look like thorough rogues, are held as great and learned men when they return to their homes.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Scan render malabar_p147.png verified printed 'look like thorough rogues' (small ink speck after 'look', no question mark).",
+      "created_at": "2026-11-23T03:20:00+00:00"
+    }
+  ]
+}

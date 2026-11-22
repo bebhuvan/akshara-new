@@ -23,6 +23,7 @@ _TOTAL_LABEL_RE = re.compile(r"^\s*(?:grand\s+|sub-?)?totals?\b", re.IGNORECASE)
 _TOTAL_HEADER_RE = re.compile(r"\b(?:grand\s+)?totals?\b", re.IGNORECASE)
 _INTENSIVE_COL_HEADER_RE = re.compile(
     r"\b(?:percentage|per\s*cent\.?|average|mean|index|ratio|rate\s+per|price\s+per|yield\s+per|proportion|"
+    r"per\s+sq(?:uare|\.)\s+(?:mile|kilomet\w*|km)|density|"
     r"equated\s+to\s+100|shown\s+as\s+100|base\s*=?\s*100)\b|%",
     re.IGNORECASE,
 )
@@ -105,7 +106,7 @@ def _normalize_blind_total_cell(raw: str) -> str:
     txt = txt.replace("\u2019", "'").replace("\u2018", "'").replace("\u2044", "/").replace("\u2215", "/")
     if _BLIND_LEADER_ONLY_RE.match(txt):
         return ""
-    txt = re.sub(r"(?:^(?:[\s.…·]+|(?:\s*[-‐–—]\s+)+)|(?:[\s.…·]+|(?:\s+[-‐–—]\s*)+)$)", "", txt).strip()
+    txt = re.sub(r"(?:^(?:[\s.…·]+|(?:\s*[-‐–—]\s+)+)|(?:[\s.…·}]+|(?:\s+[-‐–—]\s*)+)$)", "", txt).strip()
     txt = re.sub(r"\s+", " ", txt)
     if _BLIND_DITTO_ONLY_RE.match(txt):
         return '"'

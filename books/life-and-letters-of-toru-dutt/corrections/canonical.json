@@ -1,0 +1,154 @@
+{
+  "version": "correction-v2",
+  "book_id": "life-and-letters-of-toru-dutt",
+  "corrections": [
+    {
+      "correction_id": "manual-p0042-b0006-tree-bbox",
+      "page_number": 42,
+      "block_id_hint": "p0042-b0006",
+      "anchor_text": "Genealogical tree of the Dutt family descending from Nilmoni through Rasamoy, Harish, and Pitamber to Toru and Romesh.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        218,
+        650,
+        978,
+        825
+      ],
+      "reviewer": "fidelity-lead:plate-qa",
+      "note": "Tighten top bbox from y=644 to y=646 so 'public :' descenders above Nilmoni are not clipped into the genealogical diagram crop.",
+      "created_at": "2026-11-23T04:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0045-b0001-children-upright",
+      "page_number": 45,
+      "block_id_hint": "p0045-b0001",
+      "anchor_text": "Oval photographic portrait of three children standing together, Toru, Abju, and Aru.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        128,
+        170,
+        825,
+        740
+      ],
+      "replacement_orientation": "upright",
+      "reviewer": "fidelity-lead:plate-qa",
+      "note": "Fix transposed [y0, x0, y1, x1] coordinates and force upright orientation for portrait of Toru, Abju, and Aru.",
+      "created_at": "2026-11-23T04:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0045-b0002-caption-bbox",
+      "page_number": 45,
+      "block_id_hint": "p0045-b0002",
+      "anchor_text": "TORU, ABJU, ARU",
+      "op": "set_type",
+      "replacement_type": "caption",
+      "replacement_bbox": [
+        355,
+        754,
+        597,
+        773
+      ],
+      "reviewer": "fidelity-lead:plate-qa",
+      "note": "Fix transposed [y0, x0, y1, x1] coordinates on caption 'TORU, ABJU, ARU' so book_ast does not misdetect sideways layout.",
+      "created_at": "2026-11-23T04:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0332-b0001-ms-plate-p1",
+      "page_number": 332,
+      "block_id_hint": "p0332-b0001",
+      "anchor_text": "The Cedars of Lebanon A. De Lamartine",
+      "op": "set_text",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        140,
+        55,
+        975,
+        932
+      ],
+      "replacement_tagged_text": "Facsimile of page 1 of Toru Dutt’s handwritten manuscript translation of ‘The Cedars of Lebanon’ by A. de Lamartine, comprising stanzas 1–2 (“Eagles that wheel above our crests / Say to the storms that round us blow, / They cannot harm our gnarlëd breasts / Firm rooted as we are, below. / Their utmost efforts we defy! / They lift the sea-waves to the sky, / But when they wrestle with our arms / Nervous and gaunt, or lift our hair, / Balanced within its cradle fair / The tiniest bird has no alarms.” and “Sons of the rock, no mortal hand / Here planted us, God-sown we grew. / We're the diadem green and grand / On Eden's summit that He threw / When waters in a deluge rose / Our hollow planks could well enclose / Awhile, the whole of Adam's race; / And children of the patriarch / Within our forest built the Ark / Of covenant, foreshadowing grace.”).",
+      "reviewer": "fidelity-lead:plate-qa",
+      "note": "Convert MS facsimile leaf (Illustrations list p. 292) from text to illustration plate while preserving verified verse transcription in alt description.",
+      "created_at": "2026-11-23T04:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0332-b0002-ms-drop",
+      "page_number": 332,
+      "block_id_hint": "p0332-b0002",
+      "anchor_text": "Eagles that wheel above our crests\nSay to the storms that round us blow,\nThey cannot harm our gnarlëd breasts\nFirm rooted as we are, below.\nTheir utmost efforts",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead:plate-qa",
+      "note": "Superseded by MS facsimile illustration plate on p. 332 so Chapter VIII prose joins cleanly.",
+      "created_at": "2026-11-23T04:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0332-b0003-ms-drop",
+      "page_number": 332,
+      "block_id_hint": "p0332-b0003",
+      "anchor_text": "Sons of the rock, no mortal hand\nHere planted us, God-sown we grew.\nWe're the diadem green and grand\nOn Eden's summit that He threw\nWhen waters in a deluge rose",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead:plate-qa",
+      "note": "Superseded by MS facsimile illustration plate on p. 332 so Chapter VIII prose joins cleanly.",
+      "created_at": "2026-11-23T04:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0333-b0001-ms-plate-p2",
+      "page_number": 333,
+      "block_id_hint": "p0333-b0001",
+      "anchor_text": "We saw the tribes as captives led,\nWe saw them back return anon;\nAs rafters have our branches dead\nCovered the porch of Solomon.\nAnd later, when the Word made M",
+      "op": "set_text",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        15,
+        35,
+        900,
+        910
+      ],
+      "replacement_tagged_text": "Facsimile of page 2 of Toru Dutt’s handwritten manuscript translation of ‘The Cedars of Lebanon’ by A. de Lamartine, comprising stanzas 3–4 (“We saw the tribes as captives led, / We saw them back return anon; / As rafters have our branches dead / Covered the porch of Solomon. / And later, when the Word made Man / Came down in God's salvation-plan / To pay for sin the ransom price, / The beams that formed the Cross we gave, / These, red in blood of power to save, / Were altars of the Sacrifice” and “In memory of such great events, / Men come to worship our remains, / Kneel down in prayer within our tents, / And kiss our old trunks' weather-stains. / The saint, the poet, and the sage / Hear, and shall hear from age to age / Sounds in our foliage like the voice / Of many waters. In these shades / Their burning words are forged like blades, / While their uplifted souls rejoice”), signed and dated “Toru Dutt. 1st November 1876. Calcutta.”",
+      "reviewer": "fidelity-lead:plate-qa",
+      "note": "Convert page 2 of MS facsimile plate to illustration while preserving verified verse transcription and signature in alt description.",
+      "created_at": "2026-11-23T04:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0333-b0002-ms-drop",
+      "page_number": 333,
+      "block_id_hint": "p0333-b0002",
+      "anchor_text": "In memory of such great events,\nMen come to worship our remains,\nKneel down in prayer within our tents,\nAnd kiss our old trunks' weather-stains\nThe saint, the p",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead:plate-qa",
+      "note": "Superseded by MS facsimile illustration plate on p. 333 so Chapter VIII prose joins cleanly.",
+      "created_at": "2026-11-23T04:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0333-b0003-ms-drop",
+      "page_number": 333,
+      "block_id_hint": "p0333-b0003",
+      "anchor_text": "Toru Dutt.",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead:plate-qa",
+      "note": "Superseded by MS facsimile illustration plate on p. 333 so signature does not break Chapter VIII prose.",
+      "created_at": "2026-11-23T04:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0333-b0004-ms-drop",
+      "page_number": 333,
+      "block_id_hint": "p0333-b0004",
+      "anchor_text": "1st November 1876.",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead:plate-qa",
+      "note": "Superseded by MS facsimile illustration plate on p. 333 so date does not break Chapter VIII prose.",
+      "created_at": "2026-11-23T04:30:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0333-b0005-ms-drop",
+      "page_number": 333,
+      "block_id_hint": "p0333-b0005",
+      "anchor_text": "Calcutta,",
+      "op": "drop_residue",
+      "reviewer": "fidelity-lead:plate-qa",
+      "note": "Superseded by MS facsimile illustration plate on p. 333 so 'Calcutta,' does not merge into 'poet Victor Hugo'.",
+      "created_at": "2026-11-23T04:30:00+00:00"
+    }
+  ]
+}

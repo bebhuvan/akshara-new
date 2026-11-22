@@ -1,0 +1,32 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "life-and-letters-of-toru-dutt",
+  "check_id": "scan-check-2026-11-23",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-11-23T04:30:00+00:00",
+  "method": "400-DPI review-sheet crop verification against lifelettersoftor00duttuoft source PDF.",
+  "checks": [
+    {
+      "page_number": 217,
+      "block_id": "p0217-b0006",
+      "token": "Être",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0001.webp confirmed printed 'Être le point de mire' in French verse."
+    },
+    {
+      "page_number": 253,
+      "block_id": "p0253-b0005",
+      "token": "doña",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0002.webp confirmed printed 'doña Sabine' in Hugo verse quotation."
+    },
+    {
+      "page_number": 391,
+      "block_id": "p0391-b0005",
+      "token": "Orleans",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0003.webp confirmed 'Bishop of Orleans' is printed unaccented in this English-typeset OUP paragraph."
+    }
+  ]
+}

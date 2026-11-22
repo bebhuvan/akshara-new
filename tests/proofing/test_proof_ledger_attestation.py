@@ -519,3 +519,34 @@ def test_footnote_parity_counts_margin_and_caption_callouts_and_ignores_raised_a
     ]
     found = [i for i in validate_apparatus_and_integrity(pages, blocks) if i.category == "footnote_marker_mismatch"]
     assert found == []
+
+
+def test_footnote_parity_counts_epigraph_callouts() -> None:
+    # Lays of Ancient India p. 91: '*' callout sits inside an epigraph block.
+    from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
+
+    pages = [{"page_number": 91, "status": "extracted"}]
+    blocks = [
+        {
+            "block_id": "p0091-b0004",
+            "page_number": 91,
+            "type": "epigraph",
+            "note_label": None,
+            "tagged_text": "Quote mentioning the Oupnekhat.<sup>*</sup>",
+            "plain_text": "Quote mentioning the Oupnekhat.*",
+            "bbox": [100, 100, 900, 300],
+            "reading_order": 4,
+        },
+        {
+            "block_id": "p0091-b0005",
+            "page_number": 91,
+            "type": "footnote",
+            "note_label": "*",
+            "tagged_text": "<sup>*</sup> Latin translation of the Upanishads.",
+            "plain_text": "* Latin translation of the Upanishads.",
+            "bbox": [100, 600, 900, 660],
+            "reading_order": 5,
+        },
+    ]
+    found = [i for i in validate_apparatus_and_integrity(pages, blocks) if i.category == "footnote_marker_mismatch"]
+    assert found == []

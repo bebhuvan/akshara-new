@@ -1,0 +1,31 @@
+{
+  "version": "correction-v2",
+  "book_id": "rig-veda-vedic-religion",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0258-b0008-1",
+      "page_number": 258,
+      "block_id_hint": "p0258-b0008",
+      "anchor_text": "Etam te stomam tuvi-jāta vipro ratham na dhīraḥ svapāḥ ataksham |",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Sanskrit verse quotation with danda (|) matching the verse classification of parallel Rig-veda Sanskrit quotations on p257 and p263.",
+      "created_at": "2026-11-22T22:10:25.450944+00:00",
+      "replacement_type": "verse"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0267-b0009-2",
+      "page_number": 267,
+      "block_id_hint": "p0267-b0009",
+      "anchor_text": "Sarveshām tu sa nāmāni karmāṇi cha pṛithak pṛithak | Veda-śabdebhya evādau pṛithak samsthāś cha nirmame | karmātmanam cha devānām so ’sṛijat prāṇinām prabhuḥ | ",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Sanskrit verse quotation with dandas (|) that continues directly into the verse block p0268-b0003 on the next page.",
+      "created_at": "2026-11-22T22:10:25.451407+00:00",
+      "replacement_type": "verse"
+    }
+  ]
+}

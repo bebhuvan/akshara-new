@@ -1,0 +1,149 @@
+{
+  "version": "correction-v2",
+  "book_id": "brief-history-indian-peoples",
+  "corrections": [
+    {
+      "correction_id": "manual-p0084-b0004-popular",
+      "page_number": 84,
+      "block_id_hint": "p0084-b0004",
+      "anchor_text": "Victory of Bráhmanism, 700 to 900 A.D.—Between 700 and 900 a.d. there arose various great reformers of the Bráhman faith. After 800 a.d. Brá",
+      "op": "set_text",
+      "replacement_tagged_text": "<b>Victory of Bráhmanism, 700 to 900 A.D.</b>—Between 700 and 900 <sc>a.d.</sc> there arose various great reformers of the Bráhman faith. After 800 <sc>a.d.</sc> Bráhmanism gradually became the ruling religion. Legends dimly tell of persecutions stirred up by Bráhman reformers. But although there were severe local persecutions of Buddhists, the downfall of Buddhism seems to have resulted partly from its own decay, and from new movements of religious thought, rather than from any general suppression by the sword. In the tenth century, only outlying states, such as Kashmír and Orissa, remained faithful; and before the Muhammadans fairly came upon the scene, Buddhism as a popular faith had almost disappeared from India.",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI crop item-0007.webp confirmed printed 'popular'.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0123-b0004-that",
+      "page_number": 123,
+      "block_id_hint": "p0123-b0004",
+      "anchor_text": "House of Khiljí, 1290–1320.—In that year, Jalál-ud-dín, a ruler of Khiljí, succeeded to the Delhi throne, and founded a line which lasted fo",
+      "op": "set_text",
+      "replacement_tagged_text": "<b>House of Khiljí, 1290–1320.</b>—In that year, Jalál-ud-dín, a ruler of Khiljí, succeeded to the Delhi throne, and founded a line which lasted for thirty years. The Khiljí dynasty extended the Muhammadan power into Southern India. Alá-ud-dín, the nephew of Jalál-ud-dín, when governor of Karra near Allahábád, pierced through the Vindhya ranges with his cavalry, and plundered the Buddhist temple-city of Bhílsa, 300 miles off. After trying his powers against the rebellious Hindu princes of Bundelkhand and Málwá, Alá-ud-dín formed the idea of a grand raid into the Deccan. With a band of only 8000 horse, he rode into the heart of Southern India. On the way he gave out that he was flying from his uncle Jalál-ud-dín’s court, to seek service with the Hindu King of Rájámahendri. The generous Rájput princes abstained from attacking a refugee in his flight; and Alá-ud-dín surprised the great city of Deogiri, the modern Daulatábád, at that time the capital of the Hindu kingdom of Maháráshtra. Having suddenly galloped into its streets, he announced himself as only the advance guard of the whole imperial",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI crop item-0008.webp confirmed printed 'that'.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0263-b0001-flyleaf",
+      "page_number": 263,
+      "block_id_hint": "p0263-b0001",
+      "anchor_text": "On working your way thru School.",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page render p263.png confirmed handwritten pencil owner notes ('On working your way thru School') on blank rear flyleaf.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0263-b0002-flyleaf",
+      "page_number": 263,
+      "block_id_hint": "p0263-b0002",
+      "anchor_text": "I. Three Classes.",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page render p263.png confirmed handwritten pencil owner notes on rear flyleaf.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0263-b0003-flyleaf",
+      "page_number": 263,
+      "block_id_hint": "p0263-b0003",
+      "anchor_text": "(1) Ones who want to do a little work on the side to relieve dad of the stress.",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page render p263.png confirmed handwritten pencil owner notes on rear flyleaf.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0263-b0004-flyleaf",
+      "page_number": 263,
+      "block_id_hint": "p0263-b0004",
+      "anchor_text": "(a) Conversation.",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page render p263.png confirmed handwritten pencil owner notes on rear flyleaf.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0263-b0005-flyleaf",
+      "page_number": 263,
+      "block_id_hint": "p0263-b0005",
+      "anchor_text": "\"Dad I am going to do all I can to get work Etc.\"",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page render p263.png confirmed handwritten pencil owner notes on rear flyleaf.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0263-b0006-flyleaf",
+      "page_number": 263,
+      "block_id_hint": "p0263-b0006",
+      "anchor_text": "\"Alright son in case you do not get anything we will try to keep you there.",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page render p263.png confirmed handwritten pencil owner notes on rear flyleaf.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0263-b0007-flyleaf",
+      "page_number": 263,
+      "block_id_hint": "p0263-b0007",
+      "anchor_text": "(b) Results after trying a few places gives up writes home",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page render p263.png confirmed handwritten pencil owner notes on rear flyleaf.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0263-b0008-flyleaf",
+      "page_number": 263,
+      "block_id_hint": "p0263-b0008",
+      "anchor_text": "(c) 60% belong to this Class",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page render p263.png confirmed handwritten pencil owner notes on rear flyleaf.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0263-b0009-flyleaf",
+      "page_number": 263,
+      "block_id_hint": "p0263-b0009",
+      "anchor_text": "(2) The ones who means business - do anything, the ones that succeed. hear little about",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page render p263.png confirmed handwritten pencil owner notes on rear flyleaf.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0263-b0010-flyleaf",
+      "page_number": 263,
+      "block_id_hint": "p0263-b0010",
+      "anchor_text": "(3) \"Promoters\" hear lots about, but fail to graduate.",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page render p263.png confirmed handwritten pencil owner notes on rear flyleaf.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0263-b0011-flyleaf",
+      "page_number": 263,
+      "block_id_hint": "p0263-b0011",
+      "anchor_text": "Magazine stories of success without telling about the cost of the success.",
+      "op": "set_type",
+      "replacement_type": "scanner_residue",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Full-page render p263.png confirmed handwritten pencil owner notes on rear flyleaf.",
+      "created_at": "2026-11-23T03:42:00+00:00"
+    }
+  ]
+}

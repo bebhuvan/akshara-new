@@ -1,0 +1,42 @@
+{
+  "version": "correction-v2",
+  "book_id": "brief-history-indian-peoples",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0011-b0012-1",
+      "page_number": 11,
+      "block_id_hint": "p0011-b0012",
+      "anchor_text": "The non-Aryans or ‘Aborigines,’ 40; as described in the Veda, 40, 41; the non-Aryans at the present day, 41, 42; the Andaman islanders, 42; hill tribes in Madra",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter III summary in the Table of Contents is typed as body instead of toc_entry, inconsistent with toc_entry chapter summaries on pages 14, 16, and 17.",
+      "created_at": "2026-11-22T21:58:10.251030+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0013-b0012-2",
+      "page_number": 13,
+      "block_id_hint": "p0013-b0012",
+      "anchor_text": "Muhammadan influence on Hinduism, 109; chronological summary of Muhammadan dynasties, 109, 110; Arab invasions of Sind (647-828 A. D.), 110, 111; India on the e",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter IX summary in the Table of Contents is typed as body instead of toc_entry, inconsistent with toc_entry chapter summaries on pages 14, 16, and 17.",
+      "created_at": "2026-11-22T21:58:10.251526+00:00",
+      "replacement_type": "toc_entry"
+    },
+    {
+      "correction_id": "autoqa-struct-d49-wave2-v1-p0015-b0012-3",
+      "page_number": 15,
+      "block_id_hint": "p0015-b0012",
+      "anchor_text": "Table of Governors, Governors-General, and Viceroys of India (1758–1892), 176, 177; French and English in the south, 177; state of Southern India after the deat",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter XIII summary in the Table of Contents is typed as body instead of toc_entry, inconsistent with toc_entry chapter summaries on pages 14, 16, and 17.",
+      "created_at": "2026-11-22T21:58:10.252143+00:00",
+      "replacement_type": "toc_entry"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "life-and-letters-of-toru-dutt",
+  "pages": {
+    "217": {
+      "page_number": 217,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "ceb193ff0291fb3e0bf91f28fa1627a4a0cea371127b3b55d3e3c44bc6ebec9e",
+      "page_text_sha256": "38b5f745444b17f3fc66f0bff4aa8504b20576f5bbba0e68455906493977ebe1",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T04:30:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "22631d43f7096824c953a8d270db8f2fee102eef756ac5ea5a551f079ccdf77f",
+        "reread_block_ids": [
+          "p0217-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0217-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "253": {
+      "page_number": 253,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "4cb96db36d2a70f1da58e54c3e9fa4abe0f6b7847a37ed7122b015cb184c57a3",
+      "page_text_sha256": "4c73e31d679fe4ac112d44195102fa4d31a475d2aeb7a1ce847f7b12b2685eed",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T04:30:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "22631d43f7096824c953a8d270db8f2fee102eef756ac5ea5a551f079ccdf77f",
+        "reread_block_ids": [
+          "p0253-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0253-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "391": {
+      "page_number": 391,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "cec736046965ee91c61a8d6dd9b65ac025a0000f2e39a14e75e81119d7afd476",
+      "page_text_sha256": "1c747a22f17d46d075cc6887e52ca19eea8256348045079b31ede811b6cba70f",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T04:30:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "22631d43f7096824c953a8d270db8f2fee102eef756ac5ea5a551f079ccdf77f",
+        "reread_block_ids": [
+          "p0391-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0391-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

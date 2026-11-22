@@ -1,0 +1,25 @@
+[book]
+book_id = "brief-history-indian-peoples"
+title = "A Brief History of the Indian Peoples"
+subtitle = "Twenty-Fourth Edition. Ninety-Second Thousand (Revised by Rev. W. H. Hutton)"
+authors = ["Sir William Wilson Hunter"]
+publication_year = 1907
+imprint = "Oxford: At the Clarendon Press"
+cover_archetype = "court_and_chronicle"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "briefhistoryofin00hunt"
+source_pdf = "sources/brief-history-indian-peoples.originals.pdf"
+source_pdf_sha256 = "bdcfcca4e6f35ba1db2da4f00261808cfca754ba0a4f5074a977d7093d4a3b6e"
+
+[taxonomy]
+period_covered = "Ancient to Modern India"
+regions = ["All-India", "Northern India", "Deccan", "Bengal", "South India"]
+subjects = ["indian_history", "british_india", "mughal_empire", "ancient_india", "historical_survey"]
+
+[extraction]
+reader_profile = "transliteration"

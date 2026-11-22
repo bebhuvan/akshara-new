@@ -1,0 +1,18 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "letters-from-malabar",
+  "check_id": "scan-check-2026-11-23",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-11-23T03:20:00+00:00",
+  "method": "Direct 250-DPI page render verification of open unclear_ink_span hotspot against bub_gb_HMFw5dFAEK8C source PDF.",
+  "checks": [
+    {
+      "page_number": 147,
+      "block_id": "p0147-b0004",
+      "token": "whom look like thorough rogues",
+      "verdict": "printed_as_read",
+      "note": "Scan render confirmed printed 'whom look like thorough rogues,' with a small paper ink speck after 'look' rather than a printed glyph."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": "correction-v2",
+  "book_id": "rig-veda-vedic-religion",
+  "corrections": [
+    {
+      "correction_id": "manual-p0061-b0004-4col",
+      "page_number": 61,
+      "block_id_hint": "p0061-b0004",
+      "anchor_text": "Elijah, the Prophet, about 860 b.c. | | | Taittirīya | Gradual Compilation of the Atharva-Veda.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Elijah, the Pro-\nphet, about 860\n<sc>b.c.</sc>",
+          "plain_text": "Elijah, the Prophet, about 860 b.c.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "plain_text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "plain_text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Taittirīya</i>\nGradual Compilation of the <sc>Atharva-Veda.</sc>",
+          "plain_text": "Taittirīya\nGradual Compilation of the Atharva-Veda.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI crop item-0002.webp confirmed 'Taittirīya' and 'Gradual Compilation of the Atharva-Veda.' share column 4 (Literature) with no separating vertical rule.",
+      "created_at": "2026-11-23T03:47:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0253-b0016-unclear",
+      "page_number": 253,
+      "block_id_hint": "p0253-b0016",
+      "anchor_text": "Atharva-veda xii, 5]",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Atharva-veda</i> xii, 5]",
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI crop item-0011.webp confirmed printed closing bracket ']'.",
+      "created_at": "2026-11-23T03:47:00+00:00"
+    }
+  ]
+}

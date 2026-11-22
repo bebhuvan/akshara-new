@@ -1,0 +1,150 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "lays-of-ancient-india",
+  "pages": {
+    "5": {
+      "page_number": 5,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "5b1b3942b997ef0b706536603852143c253f2fcb662933b56a86b0174db5ea80",
+      "page_text_sha256": "982e74b393fd652909df4ff6699658e41687372fc4a89a91fecb6aea42769ee2",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T21:49:49.269317+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "8649be7c598d98cb00d1692d739664ce984bed42910497d9282d5c5b01d8768b",
+        "reread_block_ids": [
+          "p0005-b0010"
+        ],
+        "confirmed_block_ids": [
+          "p0005-b0010"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "7": {
+      "page_number": 7,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "33bd284b0ab795184b910e3851b3a9d8bf9e20bab87beb2b78617a6f54d2e849",
+      "page_text_sha256": "20cbd0046e9bdd604f7d9de8d81cae02c8d95e494adf36717dc56d5951e2610d",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T21:49:49.269317+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "8649be7c598d98cb00d1692d739664ce984bed42910497d9282d5c5b01d8768b",
+        "reread_block_ids": [
+          "p0007-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0007-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "11": {
+      "page_number": 11,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "a6f39adf622dd71076ae38aaacc15ef85f763ebb2f8783fd76080b9df2074ec8",
+      "page_text_sha256": "be1ea1f31ae51a258e32e870988ebd4f63fade6a26828bd2bc6af2864baec7e3",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T21:49:49.269317+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "8649be7c598d98cb00d1692d739664ce984bed42910497d9282d5c5b01d8768b",
+        "reread_block_ids": [
+          "p0011-b0011"
+        ],
+        "confirmed_block_ids": [
+          "p0011-b0011"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "22": {
+      "page_number": 22,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "e757aeb8acc39869e58e806f1d9c521beb5d0c31669aa2b6c4cfc0cc47fb2a74",
+      "page_text_sha256": "9f829c6e3b6d78b286a391d3f13701f548245598a6cf78fc53fa28053efa445a",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T21:49:49.269317+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "8649be7c598d98cb00d1692d739664ce984bed42910497d9282d5c5b01d8768b",
+        "reread_block_ids": [
+          "p0022-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0022-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "155": {
+      "page_number": 155,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "6b267b61b917ffed20ceea6d09f26bc299032b83a6ee69baae9a4780e8ffc0af",
+      "page_text_sha256": "8c560481b4cc7ccf58db3708fdadc2a792dd86913ec35ff902e59de92ac483fc",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-22T21:49:49.269317+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-d49-wave2-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "8649be7c598d98cb00d1692d739664ce984bed42910497d9282d5c5b01d8768b",
+        "reread_block_ids": [
+          "p0155-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0155-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "119": {
+      "page_number": 119,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "ab6040cb7bd799534d482ae087c5b3ccc6a8a141460fc0524f39a576d4d7c8ed",
+      "page_text_sha256": "c947cd1c2363b1e8bd406ff4032272d68a348dec82a91068b235c366ea6fa467",
+      "reviewer": "scan-check:fidelity-lead",
+      "verified_at": "2026-11-23T03:25:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-23",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "88cf854ff7efdda1bdcfc664fb558906a8fb89d7a1749a74232490c47b0762d3",
+        "reread_block_ids": [
+          "p0119-b0004"
+        ],
+        "confirmed_block_ids": [
+          "p0119-b0004"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

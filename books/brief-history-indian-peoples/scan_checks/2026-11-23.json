@@ -1,0 +1,46 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "brief-history-indian-peoples",
+  "check_id": "scan-check-2026-11-23",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:fidelity-lead",
+  "checked_at": "2026-11-23T03:42:00+00:00",
+  "method": "Full-page 250-DPI and review-sheet 400-DPI crop visual verification against briefhistoryofin00hunt source PDF.",
+  "checks": [
+    {
+      "page_number": 36,
+      "block_id": "p0036-b0024",
+      "token": "Total for British India (1,087,404 | 231,898,807 | 213)",
+      "verdict": "printed_as_read",
+      "note": "Full-page render p036.png confirmed all 19 rows and Total match 1907 Clarendon Press ink; indented Bombay/Sind/Aden and Agra/Oudh sub-rows are component breakdowns beneath items 7 and 14 (with original printed 3,000 difference in Bombay Presidency sub-row pop sum)."
+    },
+    {
+      "page_number": 84,
+      "block_id": "p0084-b0004",
+      "token": "popular",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0007.webp confirmed printed 'popular'."
+    },
+    {
+      "page_number": 123,
+      "block_id": "p0123-b0004",
+      "token": "that",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0008.webp confirmed printed 'that'."
+    },
+    {
+      "page_number": 225,
+      "block_id": "p0225-b0004",
+      "token": "Afghan, Afghanistan, Kashmir",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0010.webp confirmed all seven unaccented compositor occurrences on printed p. 239."
+    },
+    {
+      "page_number": 244,
+      "block_id": "p0244-b0005",
+      "token": "Rahman",
+      "verdict": "printed_as_read",
+      "note": "400-DPI crop item-0018.webp confirmed printed unaccented 'Amir Abdur Rahman'."
+    }
+  ]
+}

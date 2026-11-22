@@ -1,0 +1,25 @@
+[book]
+book_id = "life-and-letters-of-toru-dutt"
+title = "Life and Letters of Toru Dutt"
+subtitle = "With a Foreword by the Right Hon. H. A. L. Fisher, M.P."
+authors = ["Harihar Das"]
+publication_year = 1921
+imprint = "London: Humphrey Milford, Oxford University Press"
+cover_archetype = "epistolary_and_speeches"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "lifelettersoftor00duttuoft"
+source_pdf = "sources/life-and-letters-of-toru-dutt.originals.pdf"
+source_pdf_sha256 = "507c69626ace57979559da1e2bdbe013c99e5ca4064742e1f9e1dc1ecc1ce6b5"
+
+[taxonomy]
+period_covered = "Late 19th Century Bengal & Europe"
+regions = ["Bengal", "Calcutta", "Cambridge", "Paris"]
+subjects = ["toru_dutt", "biography", "letters", "indo_anglian_literature", "womens_writing"]
+
+[extraction]
+reader_profile = "transliteration"

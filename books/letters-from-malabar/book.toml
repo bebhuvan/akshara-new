@@ -1,0 +1,25 @@
+[book]
+book_id = "letters-from-malabar"
+title = "Letters from Malabar"
+subtitle = "Now First Translated from the Original Dutch; to Which Is Added An Account of Travancore, and Fra Bartolomeo's Travels in That Country, by Major Heber Drury"
+authors = ["Jacob Canter Visscher"]
+publication_year = 1862
+imprint = "Madras: Gantz Brothers, Adelphi Press"
+cover_archetype = "maritime_company_records"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "bub_gb_HMFw5dFAEK8C"
+source_pdf = "sources/letters-from-malabar.originals.pdf"
+source_pdf_sha256 = "19b24c89d662db3024003a80901a43f33df755367a55775a99142e13644eacf4"
+
+[taxonomy]
+period_covered = "18th Century Malabar"
+regions = ["Malabar Coast", "Travancore", "Cochin", "Kerala"]
+subjects = ["dutch_east_india_company", "malabar_history", "travelogue", "social_history", "maritime_trade"]
+
+[extraction]
+reader_profile = "english_prose"

@@ -1,0 +1,78 @@
+{
+  "version": "correction-v2",
+  "book_id": "lays-of-ancient-india",
+  "corrections": [
+    {
+      "correction_id": "manual-p0261-b0002-colspan",
+      "page_number": 261,
+      "block_id_hint": "p0261-b0002",
+      "anchor_text": "In the Translation. | In the Original Poem.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>In the Translation.</i>",
+          "plain_text": "In the Translation.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>In the Original Poem.</i>",
+          "plain_text": "In the Original Poem.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI crop item-0007.webp verified 2 spanning super-headers over 4 data columns (colspan=2 each, matching p. 262).",
+      "created_at": "2026-11-23T03:25:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0261-b0003-colspan",
+      "page_number": 261,
+      "block_id_hint": "p0261-b0003",
+      "anchor_text": "Books I. to VI. | Books I. to VI.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Books</sc> I. to VI.",
+          "plain_text": "Books I. to VI.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Books</sc> I. to VI.",
+          "plain_text": "Books I. to VI.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "400-DPI crop item-0007.webp verified 'Books I. to VI.' spans 2 columns on each side of the 4-column table.",
+      "created_at": "2026-11-23T03:25:00+00:00"
+    },
+    {
+      "correction_id": "manual-p0261-b0047-colspan",
+      "page_number": 261,
+      "block_id_hint": "p0261-b0047",
+      "anchor_text": "In the Translation. | In the Original Poem.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>In the Translation.</i>",
+          "plain_text": "In the Translation.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>In the Original Poem.</i>",
+          "plain_text": "In the Original Poem.",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead:scan-crop-review",
+      "note": "Second half-column super-header on p. 261 spans 2 columns on each side (colspan=2, matching p. 262).",
+      "created_at": "2026-11-23T03:25:00+00:00"
+    }
+  ]
+}
