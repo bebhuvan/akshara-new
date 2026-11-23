@@ -259,3 +259,59 @@ def test_title_waits_across_subheadings_for_its_table_and_page_heads_are_dropped
     assert {"block_id": "p0001-b0002", "reason": "column_head"} in ast_doc["sections"][0]["discarded_blocks"]
     table = next(n for n in nodes if n["kind"] == "table")
     assert table["caption_tagged"] == "Cost of absolute Necessaries of life.—(Punjab, 1876-7.)"
+
+
+def test_table_title_split_across_a_two_page_spread_is_joined() -> None:
+    # famines-and-land-assessments pp. 314-315: one table printed across facing pages, its title split as
+    # "Pensions" | "in India." (both typed as table titles). The recto half landed on the next table (p. 316).
+    stubs = ["Europeans", "Natives .", "Europeans", "Natives .", "Europeans"]
+    rights = ["4 | 22,957 | 338 | 10,16,976", "1 | 8,875 | 498 | 9,73,230", "2 | 4,364 | 926 | 16,57,159"]
+    rights += ["3 | 1,183 | 49 | 88,392", "5 | 11,891 | 63 | 93,546"]
+    blocks = [
+        _blk("p0001-b0001", 1, 1, "heading", "Appendix V", [400, 30, 650, 55]),
+        _blk("p0001-b0003", 1, 2, "table_caption", "Pen<unclear>sions</unclear>", [881, 55, 1000, 72]),
+        _blk(
+            "p0001-b0004",
+            1,
+            3,
+            "table_row",
+            " | R. 1,000 to R. 2,000. | R. 2,000 to R. 3,000.",
+            [0, 89, 1000, 137],
+            role="header",
+        ),
+        *(
+            _blk(
+                f"p0001-b00{10 + i}",
+                1,
+                4 + i,
+                "table_row",
+                f"{s} | {20 + i} | {2_000 + i}",
+                [0, 200 + 30 * i, 1000, 225 + 30 * i],
+            )
+            for i, s in enumerate(stubs)
+        ),
+        _blk("p0002-b0003", 2, 1, "table_caption", "in <i>India</i>.", [0, 75, 114, 91]),
+        _blk(
+            "p0002-b0004",
+            2,
+            2,
+            "table_row",
+            "R. 7,000 to R. 8,000. | R. 8,000 to R. 9,000.",
+            [0, 89, 1000, 137],
+            role="header",
+        ),
+        *(
+            _blk(f"p0002-b00{10 + i}", 2, 3 + i, "table_row", r, [0, 200 + 30 * i, 1000, 225 + 30 * i])
+            for i, r in enumerate(rights)
+        ),
+        _blk("p0003-b0003", 3, 1, "table_caption", "II.—Amounts Paid in England.", [27, 83, 564, 111]),
+        _blk("p0003-b0004", 3, 2, "table_row", "Grade | No. | Amount.", [0, 120, 1000, 140], role="header"),
+        _blk("p0003-b0005", 3, 3, "table_row", "Civil | 12 | 3,400", [0, 150, 1000, 170]),
+        _blk("p0003-b0006", 3, 4, "table_row", "Military | 7 | 2,100", [0, 175, 1000, 195]),
+    ]
+    tables = [n for n in _nodes(_build(blocks, [1, 2, 3])) if n["kind"] == "table"]
+    # The join keeps the reader's marks (p. 312's title has "Priv<unclear>ilege</unclear>").
+    assert [t["caption_tagged"] for t in tables] == [
+        "Pen<unclear>sions</unclear> in <i>India</i>.",
+        "II.—Amounts Paid in England.",
+    ]

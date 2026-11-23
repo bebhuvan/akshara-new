@@ -436,7 +436,7 @@ def build_book_ast(
                 nodes.append(
                     {
                         "kind": "paragraph",
-                        "block_ids": [t["block_id"] for t in pending_titles],
+                        "block_ids": [i for t in pending_titles for i in t["block_ids"]],
                         "page_number": pending_titles[0]["page_number"],
                         "end_page": pending_titles[-1]["page_number"],
                         "printed_folio": folio_by_page.get(pending_titles[0]["page_number"], ""),
@@ -687,7 +687,7 @@ def build_book_ast(
                         continue
                     pending_titles.append(
                         {
-                            "block_id": bid,
+                            "block_ids": [bid, *([blk["right_block_id"]] if blk.get("right_block_id") else [])],
                             "page_number": pnum,
                             "plain": re.sub(
                                 r"\s*\n+\s*",
@@ -746,7 +746,7 @@ def build_book_ast(
                             "kind": "table",
                             "caption": " — ".join(t["plain"] for t in pending_titles) or None,
                             "caption_tagged": " — ".join(t["tagged"] for t in pending_titles) or None,
-                            "caption_block_ids": [t["block_id"] for t in pending_titles],
+                            "caption_block_ids": [i for t in pending_titles for i in t["block_ids"]],
                             "start_page": pnum,
                             "end_page": row_end_page,
                             "column_count": sum(int(c.get("colspan") or 1) for c in row_cells),
@@ -906,7 +906,7 @@ def build_book_ast(
                     # A title above a family tree ("Table I / Slave Kings") is that figure's caption.
                     cap_tagged_parts: list[str] = [t["tagged"] for t in pending_titles]
                     cap_plain_parts: list[str] = [t["plain"] for t in pending_titles]
-                    title_ids = [t["block_id"] for t in pending_titles]
+                    title_ids = [i for t in pending_titles for i in t["block_ids"]]
                     pending_titles.clear()
                     if "<sup>" in str(blk.get("tagged_text") or "") or "(" in str(blk.get("tagged_text") or ""):
                         illus_linked = _attach_inline_note_refs(

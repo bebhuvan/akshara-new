@@ -29,7 +29,7 @@ def stitch_section_horizontal_spreads(sec_blocks: list[dict[str, Any]]) -> list[
 
     consumed_ids: set[str] = set()
     replacements_by_first_id: dict[str, list[dict[str, Any]]] = {}
-    heading_merges: dict[str, tuple[str, str]] = {}
+    heading_merges: dict[str, tuple[str, str, str]] = {}
 
     idx_by_id = {b["block_id"]: i for i, b in enumerate(sec_blocks)}
 
@@ -55,9 +55,10 @@ def stitch_section_horizontal_spreads(sec_blocks: list[dict[str, Any]]) -> list[
                 if li > 0 and ri > 0:
                     lh = sec_blocks[li - 1]
                     rh = sec_blocks[ri - 1]
+                    # A title split across the spread ("Pensions" | "in India."), typed as headings or table titles.
                     if (
-                        lh.get("type") == "heading"
-                        and rh.get("type") == "heading"
+                        lh.get("type") in {"heading", "table_caption"}
+                        and rh.get("type") == lh.get("type")
                         and int(lh["page_number"]) == int(g_left[0]["page_number"])
                         and int(rh["page_number"]) == p_right
                         and not CHAPTER_HEAD_RE.match(lh["plain_text"])
@@ -73,9 +74,11 @@ def stitch_section_horizontal_spreads(sec_blocks: list[dict[str, Any]]) -> list[
                             )
                             else " "
                         )
-                        comb_plain = f"{l_plain}{sep}{r_plain}"
-                        ct, cp, _ = parse_tagged_text(comb_plain)
-                        heading_merges[lh["block_id"]] = (ct, cp)
+                        # Join the tagged text: italics and <unclear> marks are part of the reading (D4).
+                        l_tagged = str(lh.get("tagged_text") or l_plain).strip()
+                        r_tagged = str(rh.get("tagged_text") or r_plain).strip()
+                        ct, cp, _ = parse_tagged_text(f"{l_tagged}{sep}{r_tagged}")
+                        heading_merges[lh["block_id"]] = (ct, cp, rh["block_id"])
                         consumed_ids.add(rh["block_id"])
 
                 g_i += 2
@@ -91,8 +94,8 @@ def stitch_section_horizontal_spreads(sec_blocks: list[dict[str, Any]]) -> list[
         if bid in consumed_ids:
             continue
         if bid in heading_merges:
-            ct, cp = heading_merges[bid]
-            out.append({**blk, "tagged_text": ct, "plain_text": cp})
+            ct, cp, right_id = heading_merges[bid]
+            out.append({**blk, "tagged_text": ct, "plain_text": cp, "right_block_id": right_id})
             continue
         if bid in replacements_by_first_id:
             out.extend(replacements_by_first_id[bid])
