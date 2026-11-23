@@ -322,3 +322,56 @@ def test_published_twice_reads_title_and_spread_ids() -> None:
         ]
     )
     assert ai.find_blocks_published_twice(ast_doc) == ["p0313-b0007", "p0314-b0004"]
+
+
+def test_figure_orientation_parity_and_caption_contradiction_validators() -> None:
+    pages = [
+        {"page_number": 68, "page_orientation": "rotated_cw_90"},
+        {"page_number": 138, "page_orientation": "rotated_ccw_90"},
+    ]
+    blocks = [
+        # while-sewing-sandals p.68 parity conflict: sideways page + upside_down figure_orientation
+        {
+            "block_id": "p0068-b0001",
+            "page_number": 68,
+            "type": "illustration",
+            "bbox": [113, 115, 879, 846],
+            "figure_orientation": "upside_down",
+        },
+        {
+            "block_id": "p0068-b0002",
+            "page_number": 68,
+            "type": "caption",
+            "bbox": [389, 885, 631, 908],
+        },
+        # clean modern-religious p.138: rotated_ccw_90 with right-side vertical caption -> NOT flagged
+        {
+            "block_id": "p0138-b0002",
+            "page_number": 138,
+            "type": "illustration",
+            "bbox": [89, 558, 879, 913],
+        },
+        {
+            "block_id": "p0138-b0003",
+            "page_number": 138,
+            "type": "caption",
+            "bbox": [896, 656, 944, 811],
+        },
+    ]
+    assert [c["block_id"] for c in ai.find_figure_orientation_parity_conflicts(pages, blocks)] == ["p0068-b0001"]
+
+    # early-history p.494 & while-sewing-sandals p.244: rotated_cw_90 + right-margin vertical caption OR bottom horizontal caption
+    side_pages = [
+        {"page_number": 494, "page_orientation": "rotated_cw_90"},
+        {"page_number": 244, "page_orientation": "rotated_cw_90"},
+    ]
+    side_blocks = [
+        {"block_id": "p0494-b0001", "page_number": 494, "type": "illustration", "bbox": [92, 42, 876, 908]},
+        {"block_id": "p0494-b0002", "page_number": 494, "type": "caption", "bbox": [342, 942, 929, 977]},
+        {"block_id": "p0244-b0001", "page_number": 244, "type": "illustration", "bbox": [106, 108, 895, 876]},
+        {"block_id": "p0244-b0002", "page_number": 244, "type": "caption", "bbox": [931, 395, 953, 652]},
+    ]
+    assert [c["block_id"] for c in ai.find_figure_orientation_caption_contradictions(side_pages, side_blocks)] == [
+        "p0244-b0001",
+        "p0494-b0001",
+    ]

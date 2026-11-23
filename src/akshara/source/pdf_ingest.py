@@ -681,6 +681,9 @@ def resolve_page_prerotation(
     return coord_frame if coord_frame in {"rotated_cw_90", "rotated_ccw_90", "upside_down"} else None
 
 
+_UNSET = object()
+
+
 def crop_normalized_bbox(
     source_image_or_pdf: str | Path,
     bbox: list[int] | tuple[int, int, int, int],
@@ -694,6 +697,8 @@ def crop_normalized_bbox(
     auto_grayscale: bool = False,
     transpose_orientation: str | None = None,
     prerotated_orientation: str | None = None,
+    crop_coord_frame: str | None | object = _UNSET,
+    is_absolute_override: bool = False,
     allow_landscape_bbox_heuristic: bool = True,
 ) -> Path:
     """Crop a [x0, y0, x1, y1] (0..1000) region from a rendered image or directly at high DPI from PDF."""
@@ -707,6 +712,8 @@ def crop_normalized_bbox(
     if x1 <= x0 or y1 <= y0:
         raise ValueError(f"Invalid bbox for crop: {bbox}")
 
+    explicit_frame = crop_coord_frame is not _UNSET or is_absolute_override
+    eff_frame = None if crop_coord_frame is _UNSET else crop_coord_frame
     src_path = Path(source_image_or_pdf)
     if src_path.suffix.lower() == ".pdf":
         if page_number is None:
@@ -716,20 +723,23 @@ def crop_normalized_bbox(
         with fitz.open(src_path) as doc:
             page = doc[page_number - 1]
             rect = page.rect
-            if prerotated_orientation == "upright_fx":
+            frame_orient = eff_frame if explicit_frame else prerotated_orientation
+            if frame_orient == "upright_fx":
                 x0, x1 = max(0, 1000 - x1), min(1000, 1000 - x0)
-                prerotated_orientation = None
-                transpose_orientation = None
-            has_prerot = prerotated_orientation in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}
+                frame_orient = None
+                if not is_absolute_override:
+                    transpose_orientation = None
+            has_prerot = frame_orient in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}
             landscape_bbox_on_portrait = (
                 allow_landscape_bbox_heuristic
                 and not has_prerot
+                and not explicit_frame
                 and transpose_orientation in {"rotated_cw_90", "rotated_ccw_90"}
                 and rect.width < rect.height
                 and (x1 - x0) > (y1 - y0) * 2.0
             )
             if has_prerot or landscape_bbox_on_portrait:
-                eff_pre = prerotated_orientation if has_prerot else transpose_orientation
+                eff_pre = frame_orient if has_prerot else transpose_orientation
                 zoom = dpi / 72.0
                 max_pts = max(1.0, rect.width, rect.height)
                 if max_dim is not None and max_dim > 0 and max_pts * zoom > max_dim:
@@ -743,14 +753,19 @@ def crop_normalized_bbox(
                 img = upright_img.crop(
                     (int(uw * x0 / 1000.0), int(uh * y0 / 1000.0), int(uw * x1 / 1000.0), int(uh * y1 / 1000.0))
                 )
-                if (
+                if is_absolute_override:
+                    d_pre = _ORIENT_CCW_DEG.get(str(frame_orient or "upright"), 0)
+                    d_tgt = _ORIENT_CCW_DEG.get(str(transpose_orientation or "upright"), 0)
+                    rem = _DEG_TO_ORIENT[(d_tgt - d_pre) % 360]
+                    transpose_orientation = None if rem == "upright" else rem
+                elif (
                     has_prerot
                     and transpose_orientation in {"rotated_cw_90", "rotated_ccw_90", "upside_down"}
-                    and transpose_orientation != prerotated_orientation
+                    and transpose_orientation != frame_orient
                 ):
                     pass
                 elif has_prerot and (y1 - y0) > (x1 - x0) * 1.4:
-                    transpose_orientation = compose_orientations(str(prerotated_orientation), "upside_down")
+                    transpose_orientation = compose_orientations(str(frame_orient), "upside_down")
                 else:
                     transpose_orientation = None
             else:

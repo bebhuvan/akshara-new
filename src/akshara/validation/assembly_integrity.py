@@ -306,3 +306,80 @@ def find_severed_paragraphs(ast_doc: dict[str, Any]) -> list[tuple[int, str]]:
                 hits.append((int(node.get("page_number") or 0), f"{prev[-30:]} ¶ {text[:30]}"))
             prev = text
     return hits
+
+
+def find_figure_orientation_parity_conflicts(
+    pages: list[dict[str, Any]], corrected_blocks: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Always-true check: a sideways page (`cw_90`/`ccw_90`) cannot carry an `upside_down` figure override."""
+    page_orient_by_num = {int(p.get("page_number") or 0): str(p.get("page_orientation") or "upright") for p in pages}
+    hits: list[dict[str, Any]] = []
+    for blk in corrected_blocks:
+        if blk.get("type") != "illustration":
+            continue
+        pnum = int(blk.get("page_number") or 0)
+        p_orient = page_orient_by_num.get(pnum, "upright")
+        if p_orient in {"rotated_cw_90", "rotated_ccw_90"} and blk.get("figure_orientation") == "upside_down":
+            hits.append(
+                {
+                    "page_number": pnum,
+                    "block_id": blk.get("block_id"),
+                    "page_orientation": p_orient,
+                    "figure_orientation": blk.get("figure_orientation"),
+                }
+            )
+    return hits
+
+
+def find_figure_orientation_caption_contradictions(
+    pages: list[dict[str, Any]], corrected_blocks: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Flag illustrations whose unoverridden `rotated_cw_90` conflicts with vertical right-margin or horizontal bottom captions."""
+    pages_by_num = {int(p.get("page_number") or 0): p for p in pages}
+    by_page: dict[int, list[dict[str, Any]]] = {}
+    for blk in corrected_blocks:
+        by_page.setdefault(int(blk.get("page_number") or 0), []).append(blk)
+
+    hits: list[dict[str, Any]] = []
+    for pnum, blks in sorted(by_page.items()):
+        p_rec = pages_by_num.get(pnum) or {}
+        p_orient = str(p_rec.get("page_orientation") or "upright")
+        prerot = p_rec.get("pre_rotation_applied")
+        captions = [b for b in blks if b.get("type") in {"caption", "table_caption"} and len(b.get("bbox") or []) == 4]
+        if not captions:
+            continue
+        for idx, blk in enumerate(blks):
+            if blk.get("type") != "illustration" or len(blk.get("bbox") or []) != 4:
+                continue
+            if blk.get("figure_orientation_is_override"):
+                continue
+            eff_orient = str(blk.get("figure_orientation") or p_orient)
+            if eff_orient != "rotated_cw_90":
+                continue
+            fb = [int(v) for v in blk["bbox"]]
+            fig_cx = (fb[0] + fb[2]) * 0.5
+            # Match closest adjacent caption block (by reading order / bbox distance).
+            best_cap = min(
+                captions,
+                key=lambda cb: (
+                    abs((int(cb.get("order_idx") or 0)) - (int(blk.get("order_idx") or idx))),
+                    abs((int(cb["bbox"][1]) + int(cb["bbox"][3])) - (fb[1] + fb[3])),
+                ),
+            )
+            cb = [int(v) for v in best_cap["bbox"]]
+            cw = abs(cb[2] - cb[0])
+            ch = abs(cb[3] - cb[1])
+            cap_cx = (cb[0] + cb[2]) * 0.5
+            cap_cy = (cb[1] + cb[3]) * 0.5
+            right_vertical = ch > cw * 1.8 and cw <= 140 and cap_cx > fig_cx + 40
+            bottom_horizontal = not prerot and cw > ch * 2.5 and cap_cy > 800
+            if right_vertical or bottom_horizontal:
+                hits.append(
+                    {
+                        "page_number": pnum,
+                        "block_id": blk.get("block_id"),
+                        "effective_orientation": eff_orient,
+                        "caption_bbox": cb,
+                    }
+                )
+    return hits

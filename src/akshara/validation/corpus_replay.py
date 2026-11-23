@@ -67,6 +67,7 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "ast_escaped_control_sequences",
     "ast_content_blocks_missing",
     "ast_blocks_published_twice",
+    "ast_figure_orientation_conflicts",
     "ast_prompt_text_leaks",
     "suspected_glued_words",
     "suspected_dead_body_callouts",
@@ -212,6 +213,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "ast_escaped_control_sequences": 0,
         "ast_content_blocks_missing": 0,
         "ast_blocks_published_twice": 0,
+        "ast_figure_orientation_conflicts": 0,
         "ast_prompt_text_leaks": 0,
         "suspected_glued_words": 0,
         "suspected_dead_body_callouts": 0,
@@ -273,6 +275,9 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                 counts["suspected_prose_below_footnotes"] += len(
                     assembly_integrity.find_prose_below_footnotes(corrected)
                 )
+                counts["ast_figure_orientation_conflicts"] += len(
+                    assembly_integrity.find_figure_orientation_parity_conflicts(pages, corrected)
+                ) + len(assembly_integrity.find_figure_orientation_caption_contradictions(pages, corrected))
 
         tables_by_id: dict[str, bool] = {}
         for sec in ast_doc.get("sections") or []:

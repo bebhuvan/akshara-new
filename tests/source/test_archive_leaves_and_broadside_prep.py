@@ -1626,3 +1626,107 @@ def test_crop_normalized_bbox_preserves_inverse_orientation_on_falsely_prerotate
             rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[1]
             > rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[2] + 40
         )
+
+
+def test_crop_coord_frame_and_absolute_override_handles_raw_and_pre_rotated_figures(tmp_path: Path) -> None:
+    import pymupdf as fitz
+    from PIL import Image
+    from akshara.compiler.figure_orientation import resolve_figure_crop_plan
+    from akshara.source.pdf_ingest import crop_normalized_bbox
+
+    # Sideways leaf on PDF: blue strip on LEFT half (sky), green strip on RIGHT half (ground),
+    # inside normalized [100, 100, 400, 900] -> needs ROTATE_270 (rotated_ccw_90, 90 CW) to stand upright.
+    pdf = tmp_path / "raw_strip.pdf"
+    doc = fitz.open()
+    page = doc.new_page(width=400, height=600)
+    page.draw_rect(fitz.Rect(40, 60, 100, 540), color=(0.1, 0.2, 0.8), fill=(0.1, 0.2, 0.8))  # x:100..250 -> left/top
+    page.draw_rect(fitz.Rect(100, 60, 160, 540), color=(0.1, 0.5, 0.1), fill=(0.1, 0.5, 0.1))  # x:250..400 -> right/bot
+    doc.save(pdf)
+    doc.close()
+
+    # Case A (palas p.101/103 pattern): page was falsely pre-rotated cw_90, override bbox was measured on raw PDF
+    # (`crop_coord_frame=None`, `is_absolute_override=True`, `transpose_orientation="rotated_ccw_90"`).
+    out_raw = tmp_path / "palas_raw.webp"
+    crop_normalized_bbox(
+        pdf,
+        [100, 100, 400, 900],
+        out_raw,
+        page_number=1,
+        dpi=150,
+        transpose_orientation="rotated_ccw_90",
+        prerotated_orientation="rotated_cw_90",
+        crop_coord_frame=None,
+        is_absolute_override=True,
+        allow_landscape_bbox_heuristic=False,
+    )
+    with Image.open(out_raw) as im:
+        rgb = im.convert("RGB")
+        assert rgb.width > rgb.height
+        assert (
+            rgb.getpixel((rgb.width // 2, rgb.height // 4))[2] > rgb.getpixel((rgb.width // 2, rgb.height // 4))[1] + 40
+        )
+        assert (
+            rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[1]
+            > rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[2] + 40
+        )
+
+    # Case B: `crop_coord_frame="rotated_cw_90"` + `is_absolute_override=True` + `transpose_orientation="rotated_ccw_90"`
+    # must pre-rotate cw_90 (putting green at y:600..750 and blue at y:750..900), crop [100, 600, 900, 900], then rotate delta 180 -> blue on top!
+    out_delta = tmp_path / "palas_delta.webp"
+    crop_normalized_bbox(
+        pdf,
+        [100, 600, 900, 900],
+        out_delta,
+        page_number=1,
+        dpi=150,
+        transpose_orientation="rotated_ccw_90",
+        prerotated_orientation="rotated_cw_90",
+        crop_coord_frame="rotated_cw_90",
+        is_absolute_override=True,
+        allow_landscape_bbox_heuristic=False,
+    )
+    with Image.open(out_delta) as im:
+        rgb = im.convert("RGB")
+        assert rgb.width > rgb.height
+        assert (
+            rgb.getpixel((rgb.width // 2, rgb.height // 4))[2] > rgb.getpixel((rgb.width // 2, rgb.height // 4))[1] + 40
+        )
+        assert (
+            rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[1]
+            > rgb.getpixel((rgb.width // 2, (rgb.height * 3) // 4))[2] + 40
+        )
+
+    # Case C: `resolve_figure_crop_plan` distinguishes horizontal-caption sideways plates (palas pp.109/113)
+    # from vertical-caption sideways plates (modern-religious pp.138/417) and raw bbox overrides (palas pp.101/103).
+    palas_109 = resolve_figure_crop_plan(
+        fig_blk={
+            "bbox": [192, 430, 807, 508],
+            "figure_orientation": "rotated_ccw_90",
+            "figure_orientation_is_override": True,
+        },
+        adj_cap_blk={"bbox": [246, 529, 752, 570]},
+        page_orientation="rotated_cw_90",
+        prerot_orient=None,
+    )
+    assert palas_109 == ("rotated_ccw_90", "rotated_ccw_90", True)
+
+    modern_138 = resolve_figure_crop_plan(
+        fig_blk={"bbox": [89, 558, 879, 913]},
+        adj_cap_blk={"bbox": [896, 656, 944, 811]},
+        page_orientation="rotated_ccw_90",
+        prerot_orient=None,
+    )
+    assert modern_138 == ("rotated_ccw_90", None, False)
+
+    palas_101 = resolve_figure_crop_plan(
+        fig_blk={
+            "bbox": [98, 49, 199, 930],
+            "figure_orientation": "rotated_ccw_90",
+            "figure_bbox_is_override": True,
+            "figure_orientation_is_override": True,
+        },
+        adj_cap_blk={"bbox": [251, 768, 769, 788]},
+        page_orientation="upside_down",
+        prerot_orient="rotated_cw_90",
+    )
+    assert palas_101 == ("rotated_ccw_90", None, True)

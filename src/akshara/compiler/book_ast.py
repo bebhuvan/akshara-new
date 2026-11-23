@@ -996,49 +996,36 @@ def build_book_ast(
                     ):
                         out_img = Path(figures_out_dir) / f"{fig_id}_p{pnum:04d}.webp"
                         try:
-                            explicit_orient = blk.get("figure_orientation")
-                            if explicit_orient:
-                                eff_orient = str(explicit_orient)
-                            else:
-                                eff_orient = str((pages_by_num.get(pnum) or {}).get("page_orientation") or "upright")
-                                if eff_orient == "upright" and adj_cap_blk is not None:
-                                    fb = blk.get("bbox") or [0, 0, 1000, 1000]
-                                    cb = adj_cap_blk.get("bbox") or [0, 0, 1000, 1000]
-                                    cw = abs(int(cb[2]) - int(cb[0]))
-                                    ch = abs(int(cb[3]) - int(cb[1]))
-                                    v_overlap = min(int(cb[3]), int(fb[3])) - max(int(cb[1]), int(fb[1]))
-                                    if ch > cw * 1.8 and cw <= 140 and ch >= 70 and v_overlap >= ch * 0.5:
-                                        fig_cx = (int(fb[0]) + int(fb[2])) * 0.5
-                                        cap_cx = (int(cb[0]) + int(cb[2])) * 0.5
-                                        if cap_cx < fig_cx - 40:
-                                            eff_orient = "rotated_cw_90"
-                                        elif cap_cx > fig_cx + 40:
-                                            eff_orient = "rotated_ccw_90"
+                            from akshara.compiler.figure_orientation import resolve_figure_crop_plan
+
+                            p_rec = pages_by_num.get(pnum) or {}
+                            prerot_orient = resolve_page_prerotation(
+                                p_rec, run_dir=resolved_run_dir, source_pdf_path=Path(source_pdf_path)
+                            )
+                            eff_orient, crop_frame, is_abs_override = resolve_figure_crop_plan(
+                                fig_blk=blk,
+                                adj_cap_blk=adj_cap_blk,
+                                page_orientation=p_rec.get("page_orientation"),
+                                prerot_orient=prerot_orient,
+                            )
                             fb_box = blk.get("bbox") or [0, 0, 1000, 1000]
                             is_map_or_wide = bool(
                                 re.search(r"\bmap\b", combined_title or "", re.I)
                                 or (abs(int(fb_box[2]) - int(fb_box[0])) > abs(int(fb_box[3]) - int(fb_box[1])) * 1.25)
                             )
-                            p_rec = pages_by_num.get(pnum) or {}
                             oriented_png = (
                                 resolved_run_dir / "evidence" / "renders" / f"page_{pnum:04d}.oriented.png"
                                 if resolved_run_dir is not None
                                 else None
                             )
-                            if (
+                            use_oriented_png = (
                                 oriented_png is not None
                                 and oriented_png.is_file()
                                 and str(p_rec.get("page_orientation") or "upright") == "upright"
-                            ):
-                                fig_crop_src: str | Path = oriented_png
-                                prerot_orient: str | None = None
-                            else:
-                                fig_crop_src = source_pdf_path
-                                prerot_orient = resolve_page_prerotation(
-                                    p_rec,
-                                    run_dir=resolved_run_dir,
-                                    source_pdf_path=Path(source_pdf_path),
-                                )
+                                and not is_abs_override
+                                and not blk.get("figure_bbox_is_override")
+                            )
+                            fig_crop_src: str | Path = oriented_png if use_oriented_png else source_pdf_path
                             crop_normalized_bbox(
                                 fig_crop_src,
                                 blk["bbox"],
@@ -1049,7 +1036,9 @@ def build_book_ast(
                                 max_dim=2600 if is_map_or_wide else 1800,
                                 auto_grayscale=True,
                                 transpose_orientation=eff_orient,
-                                prerotated_orientation=prerot_orient,
+                                prerotated_orientation=None if use_oriented_png else prerot_orient,
+                                crop_coord_frame=None if use_oriented_png else crop_frame,
+                                is_absolute_override=is_abs_override,
                                 allow_landscape_bbox_heuristic=False,
                             )
                             image_rel_path = f"figures/{out_img.name}"

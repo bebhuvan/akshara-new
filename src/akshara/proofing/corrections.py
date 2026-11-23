@@ -100,8 +100,10 @@ def apply_book_corrections(
                 target["note_label"] = corr["replacement_note_label"]
             if corr.get("replacement_bbox"):
                 target["bbox"] = [int(v) for v in corr["replacement_bbox"]]
+                target["figure_bbox_is_override"] = True
             if corr.get("replacement_orientation"):
                 target["figure_orientation"] = str(corr["replacement_orientation"])
+                target["figure_orientation_is_override"] = True
             if "replacement_continues_from_prev" in corr:
                 target["continues_from_prev"] = bool(corr["replacement_continues_from_prev"])
             page_blocks[idx] = target
@@ -111,8 +113,10 @@ def apply_book_corrections(
                 target["note_label"] = corr["replacement_note_label"]
             if corr.get("replacement_bbox"):
                 target["bbox"] = [int(v) for v in corr["replacement_bbox"]]
+                target["figure_bbox_is_override"] = True
             if corr.get("replacement_orientation"):
                 target["figure_orientation"] = str(corr["replacement_orientation"])
+                target["figure_orientation_is_override"] = True
             if "replacement_continues_from_prev" in corr:
                 target["continues_from_prev"] = bool(corr["replacement_continues_from_prev"])
             page_blocks[idx] = target
