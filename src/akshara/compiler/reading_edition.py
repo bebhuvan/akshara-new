@@ -40,6 +40,10 @@ _SPACE_BEFORE_CLOSE_QUOTE_RE = re.compile(r"(?<=[^\s“‘])[ \u00a0\u2009\u202f
 
 _TERMINAL_LINE_END_RE = re.compile(r"[.!?][\s”’\"')\]]*$")
 _FOLIO_TOKEN_RE = re.compile(r"\[\[(?:FN)?FOLIO:[^\]]*\]\]")
+_INLINE_STANZA_START_RE = re.compile(r"^\s*\(?(?:\d{1,3}|[IVXLC]{1,7}|[ivxlc]{1,7})[.)]\s")
+_LAT_MIN_PRIME_RE = re.compile(r"\d°\s*\d+(?:\.\d+)?$")
+_LAT_SEC_PRIME_RE = re.compile(r"\d°\s*\d+(?:\.\d+)?['’]\s*\d+(?:\.\d+)?$")
+_CLOSING_QUOTE_AFTER = set(".,;:!?)]}—–")
 
 
 # Words that begin with an apostrophe because letters were left out, not because a quotation opens.
@@ -63,6 +67,7 @@ _ELISIONS = frozenset(
         "round",
         "n",
         "s",
+        "st",
     }
 )
 _OPENING_CONTEXT = set(" \t\n([{—–‘“/") | {""}
@@ -75,25 +80,82 @@ def curl_straight_quotes(tagged_text: str) -> tuple[str, int]:
     parts = _PROTECTED_RE.split(tagged_text)
     out: list[str] = []
     prev = ""
+    plain_before = ""
+    double_stack: list[bool] = [False]
+    single_stack: list[bool] = [False]
     changes = 0
     for idx, part in enumerate(parts):
         if idx % 2 == 1:
             out.append(part)
             continue
+        rest_after_part = "".join(p for k, p in enumerate(parts[idx + 1 :], start=idx + 1) if k % 2 == 0)
         chars = list(part)
         for i, ch in enumerate(chars):
             before = chars[i - 1] if i else prev
-            if ch == "'":
-                if before in _OPENING_CONTEXT:
-                    word = re.match(r"[A-Za-z]+|\d", part[i + 1 :])
-                    elided = bool(word) and (word.group(0).isdigit() or word.group(0).lower() in _ELISIONS)
-                    chars[i] = "’" if elided else "‘"
+            if ch == "[":
+                double_stack.append(False)
+                single_stack.append(False)
+            elif ch == "]" and len(double_stack) > 1:
+                double_stack.pop()
+                single_stack.pop()
+            if ch in ("'", '"'):
+                tail = "".join(chars[i + 1 :]) + rest_after_part
+                tail_stripped = tail.lstrip(" \t\n")
+                next_ns = tail_stripped[:1]
+                after = tail[:1]
+                if ch == "'":
+                    if _LAT_MIN_PRIME_RE.search(plain_before):
+                        plain_before += ch
+                        continue
+                    if before in _OPENING_CONTEXT:
+                        word = re.match(r"[A-Za-z]+|\d+", tail)
+                        tok = word.group(0) if word else ""
+                        after_tok = tail[len(tok) :] if tok else ""
+                        elided = (
+                            bool(tok)
+                            and not after_tok.startswith("'")
+                            and ((tok.isdigit() and len(tok) >= 2) or tok.lower() in _ELISIONS)
+                        )
+                        is_spaced_close = (
+                            not elided
+                            and before in " \t\n"
+                            and (
+                                after == ""
+                                or next_ns in _CLOSING_QUOTE_AFTER
+                                or (after in " \t\n" and single_stack[-1])
+                            )
+                        )
+                        if elided:
+                            chars[i] = "’"
+                        elif is_spaced_close:
+                            chars[i] = "’"
+                            single_stack[-1] = False
+                        else:
+                            chars[i] = "‘"
+                            single_stack[-1] = True
+                    else:
+                        chars[i] = "’"
+                        single_stack[-1] = False
+                    changes += 1
                 else:
-                    chars[i] = "’"
-                changes += 1
-            elif ch == '"':
-                chars[i] = "“" if before in _OPENING_CONTEXT else "”"
-                changes += 1
+                    if _LAT_SEC_PRIME_RE.search(plain_before):
+                        plain_before += ch
+                        continue
+                    if before not in _OPENING_CONTEXT:
+                        chars[i] = "”"
+                        double_stack[-1] = False
+                    else:
+                        is_spaced_close = before in " \t\n" and (
+                            after == "" or next_ns in _CLOSING_QUOTE_AFTER or (after in " \t\n" and double_stack[-1])
+                        )
+                        if is_spaced_close:
+                            chars[i] = "”"
+                            double_stack[-1] = False
+                        else:
+                            chars[i] = "“"
+                            double_stack[-1] = True
+                    changes += 1
+            plain_before += chars[i]
         new = "".join(chars)
         out.append(new)
         if new:
@@ -115,17 +177,18 @@ def close_printer_spacing(tagged_text: str) -> tuple[str, int]:
             out.append(part)
             continue
         after_mark = idx > 0 and (parts[idx - 1].startswith("</") or parts[idx - 1].startswith("[["))
+        next_open_tag = idx + 1 < len(parts) and parts[idx + 1].startswith("<") and not parts[idx + 1].startswith("</")
+        nxt_vis = next((parts[k][:1] for k in range(idx + 1, len(parts)) if k % 2 == 0 and parts[k]), "")
+        work = ("x" + part) if after_mark else part
+        new, n1 = _close_in_segment(work, next_char=nxt_vis, next_is_open_tag=next_open_tag)
         if after_mark:
-            new, n1 = _close_in_segment("x" + part)
             new = new[1:]
-        else:
-            new, n1 = _close_in_segment(part)
         out.append(new)
         changes += n1
     return "".join(out), changes
 
 
-def _close_in_segment(seg: str) -> tuple[str, int]:
+def _close_in_segment(seg: str, *, next_char: str = "", next_is_open_tag: bool = False) -> tuple[str, int]:
     count = 0
 
     def _drop_before_punct(m: re.Match[str]) -> str:
@@ -147,9 +210,16 @@ def _close_in_segment(seg: str) -> tuple[str, int]:
         return f"{m.group(1)}{m.group(2)}"
 
     seg = _SPACE_AFTER_OPEN_QUOTE_RE.sub(_drop_after_open, seg)
+    if next_is_open_tag and next_char and not next_char.isspace():
+        m_trail_open = re.search(r"(^|[\s(\[—–])([“‘])[ \u00a0\u2009\u202f]+$", seg)
+        if m_trail_open:
+            seg = seg[: m_trail_open.start()] + m_trail_open.group(1) + m_trail_open.group(2)
+            count += 1
 
     def _drop_before_close(m: re.Match[str]) -> str:
         nonlocal count
+        if m.end() == len(seg) and seg.endswith("’") and next_char.isalnum():
+            return m.group(0)
         count += 1
         return m.group(1)
 
@@ -238,13 +308,17 @@ def join_split_stanzas(nodes: list[dict[str, Any]]) -> tuple[list[dict[str, Any]
             nxt = nodes[j]
             if nxt.get("kind") != "verse" or nxt.get("stanza_label"):
                 break
+            nxt_text = str(nxt.get("tagged_text") or "")
+            nxt_first_raw = next((ln for ln in nxt_text.split("\n") if ln.strip()), "")
+            nxt_first = re.sub(r"^\s*(?:<[^>]+>|\[\[[^\]]*\]\])+", "", nxt_first_raw).lstrip()
+            if _INLINE_STANZA_START_RE.match(nxt_first):
+                break
             continues = numbered or not _TERMINAL_LINE_END_RE.search(_visible_last_line(str(current["tagged_text"])))
             if not continues:
                 break
             marks = "".join(
                 f"[[FOLIO:{int(a['page_number'])}:{a.get('printed_folio') or a['page_number']}]]" for a in anchors
             )
-            nxt_text = str(nxt.get("tagged_text") or "")
             current["tagged_text"] = f"{str(current['tagged_text']).rstrip()}\n{marks}{nxt_text.lstrip()}"
             current["block_ids"] = list(current.get("block_ids") or [current.get("block_id")]) + [nxt.get("block_id")]
             current["end_page"] = nxt.get("page_number")
@@ -264,34 +338,65 @@ def _close_node_spacing(node: dict[str, Any], quotes: list[int]) -> int:
     for field in _TEXT_FIELDS:
         val = node.get(field)
         if isinstance(val, str) and val:
-            node[field], n = close_printer_spacing(val)
-            node[field], q = curl_straight_quotes(node[field])
+            node[field], q = curl_straight_quotes(val)
+            node[field], n = close_printer_spacing(node[field])
             changes += n
             quotes[0] += q
     for m in node.get("margin_notes") or []:
         val = m.get("tagged_text")
         if isinstance(val, str) and val:
-            m["tagged_text"], n = close_printer_spacing(val)
-            m["tagged_text"], q = curl_straight_quotes(m["tagged_text"])
+            m["tagged_text"], q = curl_straight_quotes(val)
+            m["tagged_text"], n = close_printer_spacing(m["tagged_text"])
             changes += n
             quotes[0] += q
     return changes
 
 
 _TITLE_LABEL_RES = (
-    re.compile(r"^((?:Part\s+)?[IVXLC]+\.(?:\d+\.)?)\s*(.+)$"),
-    re.compile(r"^((?:CHAPTER|Chapter|LECTURE|Lecture|BOOK|Book)\s+[IVXLC\d]+)[.:]?\s*(.+)$"),
-    re.compile(r"^(\d{4}[–-]\d{2,4})\.\s*(.+)$"),
+    re.compile(r"^((?:PART|Part)\s+[IVXLC]+\.?|[IVXLC]+\.(?:\d+\.)?)[.:—–\s]*(.+)$"),
+    re.compile(r"^((?:CHAPTER|Chapter|LECTURE|Lecture|BOOK|Book)\s+[IVXLC\d]+)[.:—–\s]*(.+)$"),
+    re.compile(r"^(\d{4}[–-]\d{2,4})[.:—–\s]+(.+)$"),
 )
 _SMALL_WORDS = frozenset({"of", "the", "and", "or", "in", "to", "a", "an", "on", "at", "by", "for", "from", "with"})
+_ROMAN_PART_RE = re.compile(r"^(?:X{1,3}(?:IX|IV|V?I{0,3})|IX|IV|V?I{1,3}|V|VI{1,3})$")
+_ABBREV_DOT_RE = re.compile(r"^(?:[A-Za-z]{1,3}\.?-)*[A-Za-z]{1,3}\.$")
+_EXPLICIT_STRUCTURAL_HEADING_RE = re.compile(
+    r"^(?:CHAPTER|CHAP|BOOK|PART|LECTURE|LETTER|APPENDIX|SECTION)\s+[IVXLC\dA-Z]+$",
+    re.I,
+)
+
+
+def _format_title_token(tok: str, *, is_first: bool) -> str:
+    m = re.match(r'^([“‘"\(\[]*)(.*?)([”’"\)\]\.,;:!?]*)$', tok)
+    if not m:
+        return tok
+    lead, core, trail = m.groups()
+    if not core:
+        return tok
+    if _ROMAN_PART_RE.fullmatch(core.upper()):
+        return f"{lead}{core.upper()}{trail}"
+    if trail.startswith(".") and _ABBREV_DOT_RE.fullmatch(f"{core}."):
+        parts = [p.upper() if len(p) <= 2 else p[:1].upper() + p[1:].lower() for p in core.split("-")]
+        return f"{lead}{'-'.join(parts)}{trail}"
+    low = core.lower()
+    if not is_first and not lead and low in _SMALL_WORDS:
+        return f"{low}{trail}"
+    return f"{lead}{low[:1].upper()}{low[1:]}{trail}"
 
 
 def _title_case_capitals(text: str) -> str:
     """A title the printer set in capitals, as words; any other title is left exactly as it is."""
     if text.upper() != text or not any(c.isalpha() for c in text):
         return text
-    words = text.lower().split()
-    return " ".join(w if (i and w in _SMALL_WORDS) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+    words = text.split()
+    return " ".join(_format_title_token(w, is_first=(i == 0)) for i, w in enumerate(words))
+
+
+def _strip_title_end_punct(text: str) -> str:
+    cleaned = text.rstrip(":")
+    if cleaned.endswith(".") and not re.search(r"(?:^|[\s.-])[A-Za-z]\.$", cleaned):
+        cleaned = cleaned.rstrip(".")
+    return cleaned
 
 
 def split_display_title(title: str) -> tuple[str, str]:
@@ -299,10 +404,11 @@ def split_display_title(title: str) -> tuple[str, str]:
     raw = re.sub(r"\s+", " ", title).strip()
     for pattern in _TITLE_LABEL_RES:
         m = pattern.match(raw)
-        if m and m.group(2).strip():
+        if m and m.group(2).lstrip(".:—– \t").strip():
             label = m.group(1).rstrip(".:")
-            return label, _title_case_capitals(m.group(2).strip().rstrip(".:"))
-    return "", _title_case_capitals(raw.rstrip(".:"))
+            rest = _strip_title_end_punct(m.group(2).lstrip(".:—– \t").strip())
+            return label, _title_case_capitals(rest)
+    return "", _title_case_capitals(_strip_title_end_punct(raw))
 
 
 def _letters(text: str) -> str:
@@ -312,19 +418,36 @@ def _letters(text: str) -> str:
 def drop_repeated_headings(nodes: list[dict[str, Any]], title: str) -> tuple[list[dict[str, Any]], int]:
     """Drop the printer's own heading at the top of a section when it only repeats the section title."""
     want = _letters(title)
+    label_part, body_part = split_display_title(title)
+    want_body = _letters(body_part)
+    label_cf = label_part.strip().rstrip(".:—–").casefold()
     out: list[dict[str, Any]] = []
     dropped = 0
     seen_text = False
     for node in nodes:
         kind = node.get("kind")
         if kind == "heading" and not seen_text and dropped < 2:
-            got = _letters(str(node.get("tagged_text") or ""))
-            if (
+            raw_tagged = str(node.get("tagged_text") or "")
+            plain_clean = re.sub(r"\[\[[^\]]*\]\]|<[^>]+>", "", raw_tagged).strip().rstrip(".:—–").strip()
+            got = _letters(plain_clean)
+            matched = bool(
                 got
-                and (got in want or want in got)
-                and not node.get("margin_notes")
-                and "[[NOTE" not in str(node.get("tagged_text"))
-            ):
+                and want
+                and (
+                    got == want
+                    or (len(want_body) >= 4 and got == want_body)
+                    or (
+                        len(plain_clean) >= 3
+                        and label_cf
+                        and plain_clean.casefold() == label_cf
+                        and (
+                            bool(_EXPLICIT_STRUCTURAL_HEADING_RE.match(plain_clean))
+                            or any(ch in label_cf for ch in ".0123456789–-")
+                        )
+                    )
+                )
+            )
+            if matched and not node.get("margin_notes") and "[[NOTE" not in raw_tagged and "[[FOLIO" not in raw_tagged:
                 dropped += 1
                 continue
         if kind not in ("page_anchor", "heading"):
@@ -349,12 +472,15 @@ def verse_indent_ch(nodes: list[dict[str, Any]], measure_ch: int = 64) -> float:
     return round(max(3.0, (measure_ch - longest) / 2), 1) if longest else 0.0
 
 
-_OPENING_WORDS_RE = re.compile(r"^((?:\[\[(?:FN)?FOLIO:[^\]]*\]\])*)([“‘\"]?)((?:[A-Za-zÀ-ɏḀ-ỿ’'-]+[ ,]?){1,3})")
+_OPENING_WORDS_RE = re.compile(
+    r"^((?:\[\[(?:FN)?FOLIO:[^\]]*\]\])*)([“‘\"]?)((?:[A-Za-zÀ-ɏḀ-ỿ\u02b0-\u02ff\u0300-\u036f\ua720-\ua7ff’'-]+[ ,]?){1,3})"
+)
 
 
 def with_opening_small_caps(tagged: str) -> str:
     """The first words of a chapter in small capitals, unless the printer already set them so."""
-    if tagged.lstrip('“‘"').startswith("<"):
+    stripped = re.sub(r"^(?:\[\[(?:FN)?FOLIO:[^\]]*\]\])+", "", tagged).lstrip('“‘"')
+    if stripped.startswith("<") or re.match(r"^[^\W\d_][\u0300-\u036f]*\s*<sc>", stripped):
         return tagged
 
     def _wrap(m: re.Match[str]) -> str:
@@ -367,7 +493,7 @@ def with_opening_small_caps(tagged: str) -> str:
 
 def _mark_opening(nodes: list[dict[str, Any]]) -> None:
     for node in nodes:
-        if node.get("kind") in ("paragraph", "imprint"):
+        if node.get("kind") == "paragraph":
             node["opening"] = True
             return
         if node.get("kind") in ("verse", "table", "figure", "list_item", "toc_entry", "index_entry"):
@@ -437,7 +563,7 @@ def build_reading_edition(
 
 AKSHARA_URL = "https://akshara.ink"
 _TIER_SENTENCES = {
-    "human_verified": "Read by machine, checked against the photographs by program, and checked by a person.",
+    "source_certified": "Read by machine, checked against the photographs by program, and checked by a person.",
     "machine_checked": (
         "Read by machine and checked against the photographs by program; not yet checked by a person, "
         "so it may still hold small errors."
@@ -446,6 +572,7 @@ _TIER_SENTENCES = {
         "Read by machine and checked against the photographs by program; some passages still wait for a "
         "reader to check them against the scan."
     ),
+    "blocked": "Still under verification; check passages against the scan before relying on them.",
 }
 
 
@@ -491,9 +618,12 @@ def front_pages(doc: dict[str, Any], front: dict[str, Any]) -> dict[str, Any]:
     first = [("This text was read from photographs of ", None), (copy_of, None)]
     if held:
         first.append((f" held by {held}", None))
-    first.append((", made available by the ", None))
-    first.append(("Internet Archive", "https://archive.org/"))
-    first.append((", without whose care for old books this edition could not exist.", None))
+    if archive_id:
+        first.append((", made available by the ", None))
+        first.append(("Internet Archive", "https://archive.org/"))
+        first.append((", without whose care for old books this edition could not exist.", None))
+    else:
+        first.append((".", None))
     how = []
     if scan.get("scan_date"):
         how.append(f"scanned on {scan['scan_date']}")
@@ -533,7 +663,14 @@ def front_pages(doc: dict[str, Any], front: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def verse_inner_html(line_htmls: list[str], *, stanza_label: str | None, xhtml: bool = False) -> str:
+def verse_inner_html(
+    line_htmls: list[str],
+    *,
+    stanza_label: str | None,
+    xhtml: bool = False,
+    label_class: str = "stanza-no",
+    line_class: str = "line",
+) -> str:
     """The inside of a stanza, the same in every reading form.
 
     Each line is its own span so a stylesheet can give wrapped lines a hanging indent; the <br>
@@ -542,6 +679,6 @@ def verse_inner_html(line_htmls: list[str], *, stanza_label: str | None, xhtml: 
     br = "<br/>" if xhtml else "<br>"
     parts: list[str] = []
     if stanza_label:
-        parts.append(f'<span class="stanza-no">{html.escape(stanza_label)}</span>')
-    parts.extend(f'<span class="line">{ln}</span>' for ln in line_htmls if ln.strip())
+        parts.append(f'<span class="{label_class}">{html.escape(stanza_label)}</span>')
+    parts.extend(f'<span class="{line_class}">{ln}</span>' for ln in line_htmls if ln.strip())
     return f"{br}\n".join(parts)

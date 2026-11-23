@@ -127,7 +127,9 @@ def render_epub3(
     if cover_bytes is not None:
         binary_payloads["images/cover.png"] = cover_bytes
         manifest_items.append(("cover-img", "images/cover.png", "image/png", "cover-image"))
-        xhtml_payloads["text/cover.xhtml"] = _build_cover_xhtml(meta["title"], cover_img_rel="../images/cover.png")
+        xhtml_payloads["text/cover.xhtml"] = _build_cover_xhtml(
+            meta["title"], cover_img_rel="../images/cover.png", lang=lang
+        )
         manifest_items.append(("cover-page", "text/cover.xhtml", "application/xhtml+xml", ""))
         spine_ids.append("cover-page")
 
@@ -176,7 +178,16 @@ def render_epub3(
         ):
             page_anchors_global.append((href, pid, html.unescape(folio)))
 
-    visible = "".join(re.sub(r"<[^>]+>", "", html.unescape(x)) for x in xhtml_payloads.values())
+    section_chrome = "".join(
+        f"{s.get('display_label') or ''}{s.get('display_title') or ''}{s.get('title') or ''}"
+        for s in ast_doc.get("sections") or []
+    )
+    visible = (
+        "".join(html.unescape(re.sub(r"<[^>]+>", "", x)) for x in xhtml_payloads.values())
+        + section_chrome
+        + str(meta.get("title") or "").upper()
+        + "Contents Cover Title page About this edition BY"
+    )
     font_urls: dict[str, str] = {}
     for style, data in subset_woff2(visible).items():
         name = f"fonts/garamond-{style}.woff2"
@@ -243,8 +254,10 @@ def _title_page_body(front: dict[str, Any]) -> str:
     parts = [f'<h1 class="tp-title">{html.escape(front["title"])}</h1>']
     if front["subtitle"]:
         parts.append(f'<p class="tp-sub">{html.escape(front["subtitle"])}</p>')
-    parts.append('<p class="tp-by">BY</p>')
-    parts.append(f'<p class="tp-au">{html.escape(", ".join(front["authors"]))}</p>')
+    clean_authors = [str(a).strip() for a in front["authors"] if str(a).strip()]
+    if clean_authors:
+        parts.append('<p class="tp-by">BY</p>')
+        parts.append(f'<p class="tp-au">{html.escape(", ".join(clean_authors))}</p>')
     imprint = html.escape(front["imprint"]) + (f"<br/>{html.escape(front['year'])}" if front["year"] else "")
     parts.append(f'<p class="tp-imp">{imprint}</p>')
     return f'<div class="titlepage">{"".join(parts)}</div>'
@@ -256,13 +269,20 @@ def _about_body(front: dict[str, Any]) -> str:
     return f'<div class="about"><h2>About Akshara</h2>{about}<h2>The source</h2>{source}</div>'
 
 
-def _build_cover_xhtml(title: str, *, cover_img_rel: str = "../images/cover.png") -> str:
+def _build_cover_xhtml(title: str, *, cover_img_rel: str = "../images/cover.png", lang: str = "en") -> str:
+    lang_esc = html.escape(lang)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{lang_esc}" lang="{lang_esc}">
 <head><meta charset="utf-8"/><title>{html.escape(title)}</title><link rel="stylesheet" type="text/css" href="../styles/epub.css"/></head>
 <body class="cover-body"><section epub:type="cover" class="cover-wrap"><img role="doc-cover" src="{html.escape(cover_img_rel)}" alt="Cover: {html.escape(title)}"/></section></body>
 </html>
 """
+
+
+def _nav_section_label(s: dict[str, Any]) -> str:
+    lbl = str(s.get("display_label") or "").strip()
+    ttl = str(s.get("display_title") or s["title"])
+    return f"{lbl} — {ttl}" if lbl else ttl
 
 
 def _build_nav_xhtml(
@@ -274,7 +294,7 @@ def _build_nav_xhtml(
     has_cover: bool = False,
 ) -> str:
     toc_lis = "".join(
-        f'<li><a href="text/{html.escape(s["slug"])}.xhtml">{html.escape(str(s.get("display_title") or s["title"]))}</a></li>'
+        f'<li><a href="text/{html.escape(s["slug"])}.xhtml">{html.escape(_nav_section_label(s))}</a></li>'
         for s in sections
     )
     landmark_items: list[str] = []
@@ -469,6 +489,7 @@ h3 { font-weight: normal; font-size: 1em; text-align: center; letter-spacing: 0.
 blockquote { margin: 1em 0 1em 1.4em; font-size: 0.95em; } blockquote p { text-indent: 0; }
 blockquote.epi { margin: 0 0 1.6em; opacity: 0.85; }
 .stanza { margin: 1.1em 0 1.1em 1.6em; text-indent: 0; hyphens: none; -epub-hyphens: none; page-break-inside: avoid; }
+.stanza br { display: none; }
 .stanza .l { display: block; padding-left: 1.5em; text-indent: -1.5em; }
 .stanza .sn { display: block; font-size: 0.78em; opacity: 0.6; margin-bottom: 0.3em; }
 p.li { padding-left: 1.4em; text-indent: -1.4em; margin: 0.3em 0; }

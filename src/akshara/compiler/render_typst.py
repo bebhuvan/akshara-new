@@ -22,8 +22,8 @@ _FOLIO_RE = re.compile(r"\[\[(FN)?FOLIO:(\d+):([^\]]*)\]\]")
 # Brackets too: "#h(1em)(" would otherwise read as a second call.
 _SPECIAL = set("\\#*_`$<>@[]~/-+='\".:(){};")
 _OPEN = {
-    "i": "#emph[",
-    "b": "#emph[",
+    "i": '#text(style: "italic")[',
+    "b": '#text(style: "italic")[',
     "sc": "#smallcaps[",
     "scall": "#smallcaps(all: true)[",
     "sup": "#super[",
@@ -84,23 +84,32 @@ def inline(tagged: str, notes: _Notes | None = None) -> str:
         m = _FOLIO_RE.fullmatch(part)
         if m:
             if not m.group(1):
-                out.append(f"#pm({str_lit(m.group(3))})")
+                out.append(f"#pm({str_lit(m.group(3) or m.group(2))})")
             continue
-        if part.startswith("<"):
-            tag = part.strip("</>")
-            if part.startswith("</"):
-                if tag in stack:
-                    while stack:
-                        out.append("]")
-                        if stack.pop() == tag:
-                            break
-            else:
-                stack.append(tag)
-                out.append(_OPEN[tag])
-            continue
+        if part.startswith("<") and part.endswith(">"):
+            tag = part[2:-1] if part.startswith("</") else part[1:-1]
+            if tag in _OPEN:
+                if part.startswith("</"):
+                    if tag in stack:
+                        while stack:
+                            out.append("]")
+                            if stack.pop() == tag:
+                                break
+                else:
+                    stack.append(tag)
+                    out.append(_OPEN[tag])
+                continue
         out.append(esc(html.unescape(part)))
     out.extend("]" for _ in stack)
     return re.sub(r"#super\[\]", "", "".join(out))
+
+
+def _short_runhead(text: str, max_len: int = 56) -> str:
+    clean = re.sub(r"\s+", " ", text).strip()
+    if len(clean) <= max_len:
+        return clean
+    cut = clean[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:—–-")
+    return (cut or clean[: max_len - 1]) + "…"
 
 
 def _runs(paragraph: list[tuple[str, str | None]]) -> str:
@@ -128,13 +137,13 @@ def _table_cells(
             while c + free < cols and not taken.get((r, c + free)):
                 free += 1
             colspan = max(1, min(int(cell.get("colspan") or 1), free))
-            rowspan = max(1, int(cell.get("rowspan") or 1))
+            rowspan = max(1, min(int(cell.get("rowspan") or 1), len(rows) - r_off))
             for dr in range(rowspan):
                 for dc in range(colspan):
                     taken[(r + dr, c + dc)] = True
             body = inline(str(cell.get("tagged_text") or ""), notes)
             if total and body:
-                body = f"#emph[{body}]"
+                body = f'#text(style: "italic")[{body}]'
             align = {"right": "right", "center": "center"}.get(str(cell.get("align") or ""), "left")
             span = (f", colspan: {colspan}" if colspan > 1 else "") + (f", rowspan: {rowspan}" if rowspan > 1 else "")
             cells.append(f"table.cell(x: {c}, y: {r}, align: {align}{span})[{body}]")
@@ -142,19 +151,63 @@ def _table_cells(
     return cells
 
 
-def _align_header_to_body(row: dict[str, Any], body: list[dict[str, Any]]) -> dict[str, Any]:
-    """A heading over a column of figures sits right, like the figures under it."""
-    right_cols: set[int] = set()
-    for c in range(64):
-        aligns = [
-            str((r.get("cells") or [{}] * 64)[c].get("align") or "") for r in body if len(r.get("cells") or []) > c
-        ]
-        if aligns and sum(a == "right" for a in aligns) > len(aligns) / 2:
-            right_cols.add(c)
-    cells = []
-    for c, cell in enumerate(row.get("cells") or []):
-        cells.append({**cell, "align": "right"} if c in right_cols and int(cell.get("colspan") or 1) == 1 else cell)
-    return {**row, "cells": cells}
+def _effective_table_cols(declared: int, head_rows: list[dict[str, Any]], body_rows: list[dict[str, Any]]) -> int:
+    width = max(1, declared)
+    for band in (head_rows, body_rows):
+        taken: dict[tuple[int, int], bool] = {}
+        for r_off, row in enumerate(band):
+            cells = row.get("cells") or []
+            c = 0
+            for c_idx, cell in enumerate(cells):
+                while taken.get((r_off, c)):
+                    c += 1
+                span = 1 if c_idx == len(cells) - 1 else max(1, int(cell.get("colspan") or 1))
+                rowspan = max(1, min(int(cell.get("rowspan") or 1), len(band) - r_off))
+                for dr in range(rowspan):
+                    for dc in range(span):
+                        taken[(r_off + dr, c + dc)] = True
+                width = max(width, c + span)
+                c += span
+    return width
+
+
+def _align_headers_to_body(head_rows: list[dict[str, Any]], body: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Headings over numeric body columns sit right, tracking 2D logical columns."""
+    col_aligns: dict[int, list[str]] = {}
+    taken_b: dict[tuple[int, int], bool] = {}
+    for r_off, row in enumerate(body):
+        c = 0
+        for cell in row.get("cells") or []:
+            while taken_b.get((r_off, c)):
+                c += 1
+            colspan = max(1, int(cell.get("colspan") or 1))
+            rowspan = max(1, min(int(cell.get("rowspan") or 1), len(body) - r_off))
+            for dr in range(rowspan):
+                for dc in range(colspan):
+                    taken_b[(r_off + dr, c + dc)] = True
+            if colspan == 1:
+                col_aligns.setdefault(c, []).append(str(cell.get("align") or ""))
+            c += colspan
+    right_cols = {
+        c for c, aligns in col_aligns.items() if aligns and sum(a == "right" for a in aligns) > len(aligns) / 2
+    }
+    out_rows: list[dict[str, Any]] = []
+    taken_h: dict[tuple[int, int], bool] = {}
+    for r_off, row in enumerate(head_rows):
+        c = 0
+        new_cells: list[dict[str, Any]] = []
+        for cell in row.get("cells") or []:
+            while taken_h.get((r_off, c)):
+                c += 1
+            colspan = max(1, int(cell.get("colspan") or 1))
+            rowspan = max(1, min(int(cell.get("rowspan") or 1), len(head_rows) - r_off))
+            for dr in range(rowspan):
+                for dc in range(colspan):
+                    taken_h[(r_off + dr, c + dc)] = True
+            new_cells.append({**cell, "align": "right"} if colspan == 1 and c in right_cols else cell)
+            c += colspan
+        out_rows.append({**row, "cells": new_cells})
+    return out_rows
 
 
 def _flat_lines(tagged: str) -> str:
@@ -164,12 +217,14 @@ def _flat_lines(tagged: str) -> str:
 
 def _table(node: dict[str, Any], notes: _Notes) -> str:
     """A table in the booktabs manner: rules above, below the header and below, no grid; wide ones turn."""
-    cols = int(node.get("column_count") or 1)
+    raw_heads = list(node.get("header_rows") or [])
+    raw_bodies = list(node.get("body_rows") or [])
+    cols = _effective_table_cols(int(node.get("column_count") or 1), raw_heads, raw_bodies)
     size = 9.4 if cols <= 4 else 8.4 if cols <= 7 else 7.2 if cols <= 12 else 6.2
     taken: dict[tuple[int, int], bool] = {}
-    head_rows = [_align_header_to_body(r, node.get("body_rows") or []) for r in node.get("header_rows") or []]
+    head_rows = _align_headers_to_body(raw_heads, raw_bodies)
     header = _table_cells(head_rows, cols, notes, taken, 0)
-    body = _table_cells(node.get("body_rows") or [], cols, notes, taken, len(head_rows))
+    body = _table_cells(raw_bodies, cols, notes, taken, len(head_rows))
     parts = ["table.hline(stroke: 0.6pt)"]
     if header:
         parts.append(f"table.header({', '.join(header)}, table.hline(stroke: 0.4pt))")
@@ -184,7 +239,10 @@ def _table(node: dict[str, Any], notes: _Notes) -> str:
 
 def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
     notes = _Notes(list(sec.get("footnotes") or []))
-    out = [f"#chapter({str_lit(str(sec.get('display_label') or ''))}, [{esc(str(sec.get('display_title') or ''))}])"]
+    d_label = str(sec.get("display_label") or "")
+    d_title = str(sec.get("display_title") or "")
+    runhead = _short_runhead(d_title or str(sec.get("title") or ""))
+    out = [f"#chapter({str_lit(d_label)}, [{esc(d_title)}], [{esc(runhead)}])"]
     indent = float(sec.get("verse_indent_ch") or 0) * 0.42
     pending = ""
     index_lines: list[str] = []
@@ -199,7 +257,8 @@ def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
         if kind != "index_entry":
             flush_index()
         if kind == "page_anchor":
-            pending += f"#pm({str_lit(str(node.get('printed_folio') or ''))}, hair: false)"
+            folio = str(node.get("printed_folio") or node.get("page_number") or "")
+            pending += f"#pm({str_lit(folio)}, hair: false)"
             continue
         marks, pending = pending, ""
         side = "".join(
@@ -220,6 +279,10 @@ def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
             out.append(f"{side}#quote-block[{marks}{inline(joined, notes)}]")
         elif kind in ("verse", "epigraph"):
             lines = [ln for ln in tagged.split("\n") if ln.strip()]
+            if not lines:
+                if side or marks:
+                    out.append(f"{side}{marks}")
+                continue
             body = ", ".join(f"[{(marks if i == 0 else '')}{inline(ln, notes)}]" for i, ln in enumerate(lines))
             label = node.get("stanza_label")
             out.append(f"{side}#stanza({str_lit(label) if label else 'none'}, ({body},), {indent:.1f})")
@@ -228,23 +291,28 @@ def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
             cap = inline(str(node.get("caption_tagged") or ""), notes)
             if src and str(src) in plates_on_disk:
                 out.append(
-                    f"{marks}#plate({str_lit('/' + str(src))}, [{cap}], {str_lit(str(node.get('alt_text') or ''))})"
+                    f"{side}{marks}#plate({str_lit('/' + str(src))}, [{cap}], {str_lit(str(node.get('alt_text') or ''))})"
                 )
             else:
-                out.append(f"{marks}#missing[{esc(str(node.get('placeholder_label') or ''))}]")
+                miss = esc(str(node.get("placeholder_label") or ""))
+                out.append(f"{side}{marks}#missing[{miss}" + (f" — {cap}]" if cap else "]"))
         elif kind == "table":
             out.append(f"{marks}{side}{_table(node, notes)}")
         elif kind == "list_item":
             out.append(f"{side}#list-item[{marks}{inline(tagged, notes)}]")
         elif kind == "toc_entry":
-            out.append(f"#toc-line[{marks}{inline(_flat_lines(tagged), notes)}]")
+            out.append(f"{side}#toc-line[{marks}{inline(_flat_lines(tagged), notes)}]")
         elif kind == "index_entry":
-            index_lines.append(f"#index-line[{marks}{inline(_flat_lines(tagged), notes)}]")
+            index_lines.append(f"{side}#index-line[{marks}{inline(_flat_lines(tagged), notes)}]")
         elif kind == "missing_page_banner":
-            out.append(f"#missing[{esc(str(node.get('message') or 'A page here could not be read; see the scan.'))}]")
-        elif tagged:
+            out.append(
+                f"{side}{marks}#missing[{esc(str(node.get('message') or 'A page here could not be read; see the scan.'))}]"
+            )
+        elif tagged or side or marks:
             out.append(f"{side}{marks}{inline(tagged, notes)}\n")
     flush_index()
+    if pending:
+        out.append(pending)
     unused = notes.unused()
     if unused:
         rows = "\n\n".join(
@@ -260,6 +328,13 @@ def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
 def _front(front: dict[str, Any], cover: str | None) -> str:
     title = esc(front["title"])
     sub = esc(front["subtitle"])
+    clean_authors = [str(a).strip() for a in front["authors"] if str(a).strip()]
+    author_block = ""
+    if clean_authors:
+        author_block = (
+            "\n  #v(2.2em)\n  #text(size: 8.5pt, tracking: 0.22em)[BY]\n  #v(0.6em)\n"
+            f"  #text(size: 12.5pt, tracking: 0.08em, smallcaps(all: true, upper({str_lit(', '.join(clean_authors))})))"
+        )
     parts: list[str] = []
     if cover:
         parts.append(f"#cover-page({str_lit(cover)})")
@@ -272,11 +347,7 @@ def _front(front: dict[str, Any], cover: str | None) -> str:
 #align(center)[
   #block(width: 88%, text(size: 25pt, hyphenate: false, par(justify: false, leading: 0.35em)[{title}]))
   #v(1.1em)
-  #block(width: 66%, text(size: 11pt, style: "italic", hyphenate: false, par(justify: false, leading: 0.55em)[{sub}]))
-  #v(2.2em)
-  #text(size: 8.5pt, tracking: 0.22em)[BY]
-  #v(0.6em)
-  #text(size: 12.5pt, tracking: 0.08em, smallcaps(all: true, upper({str_lit(", ".join(front["authors"]))})))
+  #block(width: 66%, text(size: 11pt, style: "italic", hyphenate: false, par(justify: false, leading: 0.55em)[{sub}])){author_block}
   #v(1fr)
   #text(size: 9.5pt, tracking: 0.03em)[{esc(front["imprint"])}]
   #v(0.3em)
@@ -293,8 +364,8 @@ def _front(front: dict[str, Any], cover: str | None) -> str:
 
 _TEMPLATE = r"""
 #set document(title: __TITLE__, author: __AUTHOR__)
-#set text(font: ("EB Garamond", "Noto Serif", "Noto Serif Devanagari", "Noto Serif Bengali", "Noto Naskh Arabic"),
-  size: 11.2pt, lang: "en", hyphenate: true, number-type: "old-style",
+#set text(font: ("EB Garamond", "Noto Serif", "Noto Serif Devanagari", "Noto Serif Bengali", "Noto Serif Gujarati", "Noto Serif Tamil", "Noto Serif Kannada", "Noto Serif Telugu", "Noto Serif Hebrew", "Noto Naskh Arabic", "Noto Sans Modi"),
+  size: 11.2pt, lang: __LANG__, hyphenate: true, number-type: "old-style",
   costs: (hyphenation: 90%, runt: 120%, widow: 200%, orphan: 200%))
 #set par(justify: true, leading: 0.63em, spacing: 0.63em, first-line-indent: 1.1em, linebreaks: "optimized")
 #set page(width: 6in, height: 9in, binding: left,
@@ -305,7 +376,7 @@ _TEMPLATE = r"""
     if query(<chapter-open>).any(c => c.location().page() == p) { return }
     let chs = query(<chapter-open>).filter(c => c.location().page() <= p)
     set text(size: 7.8pt, tracking: 0.12em, number-type: "lining")
-    if calc.even(p) { align(left, smallcaps(all: true, upper(__TITLE__))) }
+    if calc.even(p) { align(left, smallcaps(all: true, upper(__RUN_TITLE__))) }
     else if chs.len() > 0 { align(right, smallcaps(all: true, upper(chs.last().value))) }
   },
   footer: context {
@@ -326,8 +397,8 @@ _TEMPLATE = r"""
 #let pm(n, hair: true) = context {
   let pos = here().position()
   let recto = calc.odd(pos.page)
-  let x = if recto { page.width - 1.02in + 0.16in - pos.x } else { 1.02in - 0.16in - 0.36in - pos.x }
-  box(width: 0pt, place(dx: x, dy: -0.66em, box(width: 0.36in,
+  let x = if recto { page.width - 1.02in + 0.16in - pos.x } else { 1.02in - 0.16in - 0.55in - pos.x }
+  box(width: 0pt, place(dx: x, dy: -0.66em, box(width: 0.55in,
     align(if recto { left } else { right }, text(size: 7.2pt, fill: luma(105), number-type: "lining", n)))))
   if hair { box(width: 0pt, place(dx: -0.2pt, dy: -0.72em, line(angle: 90deg, length: 0.86em, stroke: 0.35pt + luma(150)))) }
 }
@@ -362,16 +433,19 @@ _TEMPLATE = r"""
   state("body").update(true)
   counter(page).update(1)
 }
-#let chapter(label, title) = {
+#let chapter(label, title, runhead) = {
   pagebreak(weak: true)
   v(1.5in)
-  [#metadata(title) <chapter-open>]
+  [#metadata(runhead) <chapter-open>]
   if label != "" {
     align(center, text(size: 9pt, tracking: 0.22em, number-type: "lining", upper(label)))
     v(0.5em)
   }
-  align(center, block(width: 85%, text(size: 19pt, hyphenate: false,
-    par(justify: false, leading: 0.4em, heading(level: 1, outlined: true, bookmarked: true, title)))))
+  {
+    show heading.where(level: 1): _ => align(center, block(width: 85%, text(size: 19pt, hyphenate: false,
+      par(justify: false, leading: 0.4em, title))))
+    heading(level: 1, outlined: true, bookmarked: true)[#(if label != "" [#label — #title] else [#title])]
+  }
   v(0.4em)
   align(center, line(length: 1.4em, stroke: 0.4pt + luma(140)))
   v(1.6em)
@@ -391,7 +465,17 @@ _TEMPLATE = r"""
   }
   block(above: 1.1em, below: 1.1em, breakable: lines.len() > 14, pad(left: indent * 1em, inner))
 }
-#let plate(src, cap, alt) = figure(image(src, width: 100%, alt: alt), caption: cap, supplement: none, numbering: none)
+#let plate(src, cap, alt) = figure(
+  layout(avail => {
+    let nat = measure(image(src, width: avail.width))
+    if nat.height > 5.4in {
+      image(src, width: avail.width, height: 5.4in, fit: "contain", alt: alt)
+    } else {
+      image(src, width: avail.width, alt: alt)
+    }
+  }),
+  caption: cap, supplement: none, numbering: none,
+)
 #show figure.caption: set text(size: 8.8pt)
 #let book-table(size, cols, wide, cap, body) = {
   let t = {
@@ -400,7 +484,11 @@ _TEMPLATE = r"""
     if cap != [] { block(below: 0.5em, sticky: true, align(center, text(size: (size + 0.8) * 1pt, cap))) }
     align(center, body)
   }
-  if wide == "wide" { page(flipped: true, header: none, t) } else { block(above: 1.2em, below: 1.2em, width: 100%, t) }
+  if wide == "wide" {
+    page(width: 9in, height: 6in, margin: (inside: 0.78in, outside: 1.02in, top: 0.72in, bottom: 0.72in), header: none, t)
+  } else {
+    block(above: 1.2em, below: 1.2em, width: 100%, t)
+  }
 }
 #let list-item(body) = pad(left: 1.2em, par(first-line-indent: 0pt, hanging-indent: 1em, body))
 #let toc-line(body) = par(first-line-indent: 0pt, hanging-indent: 1.5em, justify: false, text(size: 10pt, body))
@@ -428,6 +516,7 @@ def render_typst_pdf(
     edition_root = out.parent
     front = reading_doc["front"]
     book_id = str(reading_doc["book_id"])
+    lang = str((reading_doc.get("metadata") or {}).get("language") or "en")
     # A plate whose image is not in the edition folder is named in the text instead of stopping the book.
     plates_on_disk = {
         str(n.get("image_src"))
@@ -438,10 +527,12 @@ def render_typst_pdf(
     cover_rel = None
     if cover_png is not None and cover_png.is_file():
         cover_rel = "/" + cover_png.resolve().relative_to(edition_root.resolve()).as_posix()
+    clean_authors = [str(a).strip() for a in front["authors"] if str(a).strip()]
     source = (
-        _TEMPLATE.replace("__TITLE__", str_lit(front["title"])).replace(
-            "__AUTHOR__", str_lit(", ".join(front["authors"]))
-        )
+        _TEMPLATE.replace("__TITLE__", str_lit(front["title"]))
+        .replace("__RUN_TITLE__", str_lit(_short_runhead(front["title"])))
+        .replace("__AUTHOR__", str_lit(", ".join(clean_authors)))
+        .replace("__LANG__", str_lit(lang))
         + _front(front, cover_rel)
         + "\n".join(_section(s, plates_on_disk) for s in reading_doc.get("sections") or [])
     )

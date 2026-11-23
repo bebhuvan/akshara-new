@@ -17,10 +17,12 @@ from akshara.compiler.reading_edition import (
     split_display_title,
     with_opening_small_caps,
 )
+from akshara.compiler.reading_html import chapter_html
 from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.render_onepage import render_onepage_html
 from akshara.compiler.render_typst import esc, render_typst_pdf
 from akshara.source.scan_record import describe_scan
+from akshara.validation.compiled_edition import validate_compiled_edition
 
 SCAN_RECORD = {
     "retrieved_at": "2026-11-23T00:00:00Z",
@@ -188,3 +190,254 @@ def test_epub_carries_the_face_the_front_pages_and_pop_up_notes(tmp_path: Path) 
     assert 'epub:type="footnote"' in chapter and 'epub:type="noteref"' in chapter
     assert 'epub:type="pagebreak"' in chapter
     assert "Internet Archive" in about and "University of California Libraries" in about
+
+
+def test_source_certified_tier_and_no_archive_id_front_pages() -> None:
+    master = {
+        "book_id": "cert-no-ia",
+        "edition_tier": "source_certified",
+        "metadata": {"title": "Test Work", "authors": []},
+        "sections": [],
+    }
+    rd = build_reading_edition(master, front={})
+    src_text = " ".join(t for p in rd["front"]["source"] for t, _ in p)
+    assert "checked by a person." in src_text
+    assert "Internet Archive" not in src_text
+
+    rd_blocked = build_reading_edition({**master, "edition_tier": "blocked"}, front={})
+    blk_text = " ".join(t for p in rd_blocked["front"]["source"] for t, _ in p)
+    assert "not yet checked by a person" not in blk_text and "wait for a reader" not in blk_text
+
+
+def test_reading_html_literal_angles_multiline_verse_conservation_and_multiref_notes() -> None:
+    sec = {
+        "slug": "01-test",
+        "kind": "chapter",
+        "display_label": "Ch. I",
+        "display_title": "Tests",
+        "title": "Ch. I. Tests",
+        "verse_indent_ch": 4.0,
+        "nodes": [
+            {
+                "kind": "paragraph",
+                "tagged_text": "Val < ◖ and < 5 then </ 5 rest[[NOTE:fn1:1:*]] and again[[NOTE:fn1:2:*]] [[FOLIO:7:]]",
+            },
+            {
+                "kind": "verse",
+                "stanza_label": "1.",
+                "tagged_text": "<i>Line one\nLine two</i>",
+            },
+            {
+                "kind": "figure",
+                "image_src": None,
+                "placeholder_label": "[Plate missing]",
+                "caption_tagged": "Coin of <i>Akbar</i>",
+            },
+            {"kind": "page_anchor", "page_number": 8, "printed_folio": "8"},
+            {"kind": "toc_entry", "tagged_text": "Intro", "margin_notes": [{"tagged_text": "Margin note"}]},
+            {"kind": "index_entry", "tagged_text": "Agra, 8", "margin_notes": [{"tagged_text": "Idx note"}]},
+            {
+                "kind": "missing_page_banner",
+                "message": "Missing scan",
+                "margin_notes": [{"tagged_text": "Banner note"}],
+            },
+            {"kind": "page_anchor", "page_number": 9, "printed_folio": "9"},
+        ],
+        "footnotes": [{"note_id": "fn1", "label": "*", "tagged_text": "Repeated note [[FOLIO:7:vii]]."}],
+    }
+    _, _, body = chapter_html(sec, xhtml=True, figure_src=lambda _: None)
+    ET.fromstring(
+        f'<section xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">{body}</section>'
+    )
+    assert "&lt; ◖" in body and "&lt; 5" in body and "&lt;/ 5 rest" in body
+    assert '<span class="l"><i>Line one</i></span>' in body and '<span class="l"><i>Line two</i></span>' in body
+    assert "Coin of <i>Akbar</i>" in body
+    assert "Margin note" in body and "Idx note" in body and "Banner note" in body
+    assert 'data-n="7"' in body and 'data-n="9"' in body
+    assert body.count('class="nref"') == 2 and body.count('role="doc-backlink"') == 2
+    assert body.count('epub:type="footnote"') == 1
+
+
+def test_typst_handles_literal_angles_empty_verse_rowspan_overflow_wide_tables_tall_plates_and_fonts(
+    tmp_path: Path,
+) -> None:
+    from PIL import Image
+
+    ed = tmp_path / "ed"
+    fig_dir = ed / "figures"
+    fig_dir.mkdir(parents=True)
+    Image.new("RGB", (300, 1100), "navy").save(fig_dir / "tall.png")
+    Image.new("RGB", (1000, 300), "maroon").save(fig_dir / "wide.png")
+
+    master = {
+        "book_id": "edge-typ",
+        "edition_tier": "machine_checked",
+        "metadata": {"title": "A " * 45 + "Very Long Chapter Edge Test", "authors": [], "language": "sa"},
+        "sections": [
+            {
+                "slug": "01-test",
+                "kind": "chapter",
+                "title": "PART I. " + "Very Long Section Title " * 4,
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 5, "printed_folio": "xxxviii"},
+                    {
+                        "kind": "paragraph",
+                        "tagged_text": "Literal < ◖ and < 5 and </ 5 rest and <b>Outer <i>inner</i></b>",
+                    },
+                    {"kind": "verse", "tagged_text": "   "},
+                    {
+                        "kind": "figure",
+                        "image_src": "figures/tall.png",
+                        "caption_tagged": "Tall pillar",
+                        "alt_text": "Tall",
+                    },
+                    {
+                        "kind": "figure",
+                        "image_src": "figures/wide.png",
+                        "caption_tagged": "Wide relief",
+                        "alt_text": "Wide",
+                    },
+                    {
+                        "kind": "table",
+                        "column_count": 3,
+                        "caption_tagged": "Overflow & Total",
+                        "header_rows": [
+                            {
+                                "cells": [
+                                    {"tagged_text": "Place"},
+                                    {"tagged_text": "Val", "colspan": 2},
+                                    {"tagged_text": "Extra"},
+                                ]
+                            }
+                        ],
+                        "body_rows": [
+                            {
+                                "cells": [
+                                    {"tagged_text": "Burma.", "rowspan": 5},
+                                    {"tagged_text": "Anas."},
+                                    {"tagged_text": "7", "align": "right"},
+                                    {"tagged_text": "Extra2"},
+                                ]
+                            },
+                            {
+                                "role": "total",
+                                "cells": [{"tagged_text": "Total <i>sum</i>"}, {"tagged_text": "10", "align": "right"}],
+                            },
+                        ],
+                    },
+                    {
+                        "kind": "table",
+                        "column_count": 13,
+                        "caption_tagged": "Wide Landscape",
+                        "header_rows": [{"cells": [{"tagged_text": f"C{i}"} for i in range(13)]}],
+                        "body_rows": [{"cells": [{"tagged_text": "[[FOLIO:6:xlviii]]1"} for _ in range(13)]}],
+                    },
+                ],
+                "footnotes": [],
+            }
+        ],
+    }
+    rd = build_reading_edition(master)
+    res = render_typst_pdf(rd, ed / "print")
+    typ = Path(res["typ_path"]).read_text(encoding="utf-8")
+    assert "Noto Serif Gujarati" in typ and "Noto Sans Modi" in typ
+    assert 'lang: "sa"' in typ
+    assert "page(width: 9in, height: 6in" in typ and "flipped: true" not in typ
+    assert "box(width: 0.55in," in typ
+    assert "Burma\\." in typ and "Extra2" in typ
+    from akshara.compiler.render_typst import _align_headers_to_body
+
+    aligned = _align_headers_to_body(
+        [{"cells": [{"tagged_text": "Label"}, {"tagged_text": "Num"}]}],
+        [
+            {"cells": [{"tagged_text": "RowSpan", "rowspan": 2}, {"tagged_text": "10", "align": "right"}]},
+            {"cells": [{"tagged_text": "20", "align": "right"}]},
+        ],
+    )
+    assert aligned[0]["cells"][1].get("align") == "right"
+    assert "rowspan: 5" not in typ
+    with fitz.open(res["pdf_path"]) as pdf:
+        toc = pdf.get_toc()
+        assert any("PART I" in entry[1] for entry in toc)
+        all_txt = " ".join(p.get_text() for p in pdf)
+        assert "< 5" in all_txt and "</ 5 rest" in all_txt
+        assert "Burma." in all_txt and "Extra2" in all_txt
+        assert "[BY]" not in typ and "B Y" not in pdf[2].get_text()
+        # Verify tall plate stays inside single page with its caption
+        for page in pdf:
+            txt = page.get_text()
+            if "Tall pillar" in txt:
+                assert len(page.get_images()) >= 1
+        # Verify bold+italic and total+italic stay italic (no EBGaramond-Regular inversion)
+        for page in pdf:
+            for blk in page.get_text("dict")["blocks"]:
+                for ln in blk.get("lines", []):
+                    for sp in ln.get("spans", []):
+                        if sp["text"].strip() in {"inner", "sum"}:
+                            assert "Italic" in sp["font"], sp
+
+
+def test_onepage_and_epub_and_validator_edge_fixes(tmp_path: Path) -> None:
+    master = {
+        "book_id": "edge-forms",
+        "edition_tier": "community",
+        "metadata": {"title": "L’Édition < 5", "subtitle": "", "authors": [], "language": "fr"},
+        "figures_index": [{"image_src": "figures/f1.png", "alt_text": "F1", "caption_plain": "Cap"}],
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "slug": "01-intro",
+                "kind": "chapter",
+                "title": "CHAPTER I. LES INDES",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 1, "printed_folio": "1"},
+                    {"kind": "paragraph", "tagged_text": "Texte < 5 & <b>é</b>[[NOTE:fn1:1:*]][[NOTE:fn1:2:*]]"},
+                ],
+                "footnotes": [{"note_id": "fn1", "label": "*", "tagged_text": "Note unic."}],
+            }
+        ],
+    }
+    rd = build_reading_edition(master)
+    op = tmp_path / "html" / "edge-forms.html"
+    render_onepage_html(rd, op)
+    op_txt = op.read_text(encoding="utf-8")
+    assert "content-visibility:auto" not in op_txt
+    assert "left:calc(100% + 0.9rem)" in op_txt
+    assert "invert(.88)" not in op_txt
+    assert '<html lang="fr">' in op_txt
+    assert '<p class="by">BY</p>' not in op_txt
+
+    epub_p = tmp_path / "edge-forms.epub"
+    from PIL import Image
+
+    figs = tmp_path / "figs"
+    figs.mkdir()
+    Image.new("RGB", (200, 200), "gray").save(figs / "f1.png")
+    render_epub3(rd, epub_p, figures_dir=figs)
+    with zipfile.ZipFile(epub_p) as zf:
+        nav = zf.read("EPUB/nav.xhtml").decode()
+        ttl = zf.read("EPUB/text/title.xhtml").decode()
+        assert "CHAPTER I" in nav
+        assert '<p class="tp-by">BY</p>' not in ttl
+        # Tamper nav.xhtml to introduce a duplicate #{sid}-p{folio} page-list link and assert validator catches it
+        bad_epub = tmp_path / "bad.epub"
+        with zipfile.ZipFile(bad_epub, "w") as out_z:
+            out_z.writestr("mimetype", zf.read("mimetype"), compress_type=zipfile.ZIP_STORED)
+            for item in zf.infolist():
+                if item.filename == "mimetype":
+                    continue
+                data = zf.read(item.filename)
+                if item.filename == "EPUB/nav.xhtml":
+                    dup = nav.replace(
+                        'href="text/01-intro.xhtml#01-intro-p1">1</a></li>',
+                        'href="text/01-intro.xhtml#01-intro-p1">1</a></li><li><a href="text/01-intro.xhtml#01-intro-p1">1</a></li>',
+                    )
+                    data = dup.encode("utf-8")
+                out_z.writestr(item.filename, data, compress_type=zipfile.ZIP_DEFLATED)
+
+    # Confirm duplicate nav page-list check triggers even for #{sid}-p{folio} anchors
+    ed_dir = tmp_path / "ed_val"
+    (ed_dir / "epub").mkdir(parents=True)
+    (ed_dir / "epub" / "edge-forms.epub").write_bytes(bad_epub.read_bytes())
+    v = validate_compiled_edition(ed_dir, check_web=False, check_datasets=False)
+    assert any(e.get("code") == "duplicate_nav_page_list" for e in v["errors"])

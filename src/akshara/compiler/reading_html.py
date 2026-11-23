@@ -13,7 +13,8 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from akshara.compiler.reading_edition import with_opening_small_caps
+from akshara.compiler.reading_edition import verse_inner_html, with_opening_small_caps
+from akshara.core.tags import split_tagged_lines
 
 _TOKEN_RE = re.compile(r"(\[\[(?:NOTE|FOLIO|FNFOLIO):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
 _NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(\d+):([^\]]*)\]\]")
@@ -40,6 +41,8 @@ class Chapter:
         self.sid = re.sub(r"[^a-z0-9-]", "", str(sec.get("slug") or "")) or "section"
         self.notes = {str(fn.get("note_id")): fn for fn in sec.get("footnotes") or []}
         self.refs: list[dict[str, Any]] = []
+        self.fn_groups: list[dict[str, Any]] = []
+        self.fn_index: dict[str, dict[str, Any]] = {}
         self.used: set[str] = set()
         self.xhtml = xhtml
         self.seen_pages: set[str] = set()
@@ -74,12 +77,22 @@ class Chapter:
                 continue
             m = _NOTE_RE.fullmatch(part)
             if m:
-                fn = self.notes.get(m.group(1))
+                raw_nid = m.group(1)
+                fn = self.notes.get(raw_nid)
                 if fn is None:
                     continue
-                self.used.add(m.group(1))
+                self.used.add(raw_nid)
                 n = len(self.refs) + 1
-                ref = {"ref": f"{self.sid}-r{n}", "id": f"{self.sid}-n{n}", "mark": html.unescape(m.group(3)), "fn": fn}
+                ref_id = f"{self.sid}-r{n}"
+                mark = html.unescape(m.group(3))
+                grp = self.fn_index.get(raw_nid)
+                if grp is None:
+                    fn_idx = len(self.fn_groups) + 1
+                    grp = {"id": f"{self.sid}-n{fn_idx}", "mark": mark, "fn": fn, "backlinks": []}
+                    self.fn_index[raw_nid] = grp
+                    self.fn_groups.append(grp)
+                grp["backlinks"].append(ref_id)
+                ref = {"ref": ref_id, "id": grp["id"], "mark": mark, "fn": fn}
                 self.refs.append(ref)
                 epub = ' epub:type="noteref"' if self.xhtml else ""
                 if stack and stack[-1] == "sup":
@@ -93,21 +106,22 @@ class Chapter:
             m = _FOLIO_RE.fullmatch(part)
             if m:
                 if not m.group(1):
-                    out.append(self.page_mark(m.group(3), between_blocks=False))
+                    out.append(self.page_mark(m.group(3) or m.group(2), between_blocks=False))
                 continue
-            if part.startswith("<"):
-                tag = part.strip("</>")
-                if part.startswith("</"):
-                    if tag in stack:
-                        while stack:
-                            t = stack.pop()
-                            out.append(_TAGS[t][1])
-                            if t == tag:
-                                break
-                else:
-                    stack.append(tag)
-                    out.append(_TAGS[tag][0])
-                continue
+            if part.startswith("<") and part.endswith(">"):
+                tag = part[2:-1] if part.startswith("</") else part[1:-1]
+                if tag in _TAGS:
+                    if part.startswith("</"):
+                        if tag in stack:
+                            while stack:
+                                t = stack.pop()
+                                out.append(_TAGS[t][1])
+                                if t == tag:
+                                    break
+                    else:
+                        stack.append(tag)
+                        out.append(_TAGS[tag][0])
+                    continue
             out.append(esc(html.unescape(part)))
         out.extend(_TAGS[t][1] for t in reversed(stack))
         return re.sub(r"<sup></sup>", "", "".join(out))
@@ -181,7 +195,8 @@ def chapter_html(sec: dict[str, Any], *, xhtml: bool, figure_src: Callable[[str]
             out.append("</ul>")
             index_open = False
         if kind == "page_anchor":
-            pending += ch.page_mark(str(node.get("printed_folio") or ""), between_blocks=True)
+            folio = str(node.get("printed_folio") or node.get("page_number") or "")
+            pending += ch.page_mark(folio, between_blocks=True)
             continue
         marks, pending = pending, ""
         side = "".join(
@@ -197,40 +212,54 @@ def chapter_html(sec: dict[str, Any], *, xhtml: bool, figure_src: Callable[[str]
             out.append(f"{side}<p{cls}>{marks}{ch.inline(text)}</p>")
         elif kind == "blockquote" or (kind == "epigraph" and node.get("prose")):
             joined = " ".join(ln.strip() for ln in tagged.split("\n") if ln.strip())
-            cls = ' class="epi"' if kind == "epigraph" else ""
-            out.append(f"{side}<blockquote{cls}><p>{marks}{ch.inline(joined)}</p></blockquote>")
+            cls_epi = ' class="epi"' if kind == "epigraph" else ""
+            out.append(f"{side}<blockquote{cls_epi}><p>{marks}{ch.inline(joined)}</p></blockquote>")
         elif kind in ("verse", "epigraph"):
-            lines = [ln for ln in tagged.split("\n") if ln.strip()]
-            label_html = f'<span class="sn">{esc(str(node["stanza_label"]))}</span>' if node.get("stanza_label") else ""
-            body = "".join(f'<span class="l">{ch.inline(ln)}</span>' for ln in lines)
+            lines = [ln for ln in split_tagged_lines(tagged) if ln.strip()]
+            body = verse_inner_html(
+                [ch.inline(ln) for ln in lines],
+                stanza_label=node.get("stanza_label"),
+                xhtml=ch.xhtml,
+                label_class="sn",
+                line_class="l",
+            )
             style = f' style="--vi:{indent:.1f}ch"' if indent and not xhtml else ""
-            out.append(f'{side}<p class="stanza"{style}>{marks}{label_html}{body}</p>')
+            out.append(f'{side}<p class="stanza"{style}>{marks}{body}</p>')
         elif kind == "figure":
             src = figure_src(str(node["image_src"])) if node.get("image_src") else None
             cap = ch.inline(str(node.get("caption_tagged") or ""))
             if src:
                 img = f'<img src="{esc(src)}" alt="{esc(str(node.get("alt_text") or ""))}"'
                 img += "/>" if xhtml else ' loading="lazy">'
-                out.append(f"<figure>{marks}{img}" + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>")
+                out.append(
+                    f"{side}<figure>{marks}{img}" + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>"
+                )
             else:
-                out.append(f'<p class="missing">{marks}{esc(str(node.get("placeholder_label") or ""))}</p>')
+                cap_html = f' <span class="cap">{cap}</span>' if cap else ""
+                out.append(
+                    f'{side}<p class="missing">{marks}{esc(str(node.get("placeholder_label") or ""))}{cap_html}</p>'
+                )
         elif kind == "table":
             out.append(f"{marks}{side}{_table(ch, node)}")
         elif kind == "list_item":
             out.append(f'{side}<p class="li">{marks}{ch.inline(tagged)}</p>')
         elif kind == "toc_entry":
-            out.append(f'<p class="toc">{marks}{ch.inline(_flat_lines(tagged))}</p>')
+            out.append(f'{side}<p class="toc">{marks}{ch.inline(_flat_lines(tagged))}</p>')
         elif kind == "index_entry":
             if not index_open:
                 out.append('<ul class="index">')
                 index_open = True
-            out.append(f"<li>{marks}{ch.inline(_flat_lines(tagged))}</li>")
+            out.append(f"<li>{side}{marks}{ch.inline(_flat_lines(tagged))}</li>")
         elif kind == "missing_page_banner":
-            out.append(f'<p class="missing">{esc(str(node.get("message") or "A page here could not be read."))}</p>')
-        elif tagged:
+            out.append(
+                f'{side}<p class="missing">{marks}{esc(str(node.get("message") or "A page here could not be read."))}</p>'
+            )
+        elif tagged or side or marks:
             out.append(f"{side}<p>{marks}{ch.inline(tagged)}</p>")
     if index_open:
         out.append("</ul>")
+    if pending:
+        out.append(pending)
 
     unused = [fn for nid, fn in ch.notes.items() if nid not in ch.used]
     if ch.refs or unused:
@@ -241,18 +270,25 @@ def chapter_html(sec: dict[str, Any], *, xhtml: bool, figure_src: Callable[[str]
 
 def _notes_html(ch: Chapter, unused: list[dict[str, Any]]) -> str:
     items = []
-    for r in ch.refs:
-        body = Chapter({"slug": ch.sid}, xhtml=ch.xhtml).inline(str(r["fn"].get("tagged_text") or ""))
-        back = f'<a href="#{r["ref"]}" role="doc-backlink" aria-label="Back to the text">↩</a>'
+    for grp in ch.fn_groups:
+        body = ch.inline(str(grp["fn"].get("tagged_text") or ""))
+        backs = grp["backlinks"]
+        if len(backs) == 1:
+            back = f'<a href="#{backs[0]}" role="doc-backlink" aria-label="Back to the text">↩</a>'
+        else:
+            back = " ".join(
+                f'<a href="#{rid}" role="doc-backlink" aria-label="Back to reference {idx}">↩{idx}</a>'
+                for idx, rid in enumerate(backs, start=1)
+            )
         if ch.xhtml:
             items.append(
-                f'<aside id="{r["id"]}" epub:type="footnote" role="doc-footnote">'
-                f'<p><span class="nm">{esc(r["mark"])}</span> {body} {back}</p></aside>'
+                f'<aside id="{grp["id"]}" epub:type="footnote" role="doc-footnote">'
+                f'<p><span class="nm">{esc(grp["mark"])}</span> {body} {back}</p></aside>'
             )
         else:
-            items.append(f'<li id="{r["id"]}"><span class="nm">{esc(r["mark"])}</span> {body} {back}</li>')
+            items.append(f'<li id="{grp["id"]}"><span class="nm">{esc(grp["mark"])}</span> {body} {back}</li>')
     for fn in unused:
-        body = Chapter({"slug": ch.sid}, xhtml=ch.xhtml).inline(str(fn.get("tagged_text") or ""))
+        body = ch.inline(str(fn.get("tagged_text") or ""))
         # Said in the same words as the web reader and the Markdown, so a reader knows no mark points here.
         fol = esc(str(fn.get("printed_folio") or fn.get("page_number") or ""))
         mark = esc(str(fn.get("label") or "")) + (f" [Unlinked note, p. {fol}]" if fol else " [Unlinked note]")

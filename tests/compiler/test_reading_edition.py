@@ -11,9 +11,12 @@ from akshara.compiler.reading_edition import (
     build_reading_edition,
     close_printer_spacing,
     curl_straight_quotes,
+    drop_repeated_headings,
     fold_stanza_labels,
     join_split_stanzas,
+    split_display_title,
     verse_inner_html,
+    with_opening_small_caps,
 )
 
 
@@ -179,3 +182,104 @@ def test_straight_marks_become_the_printers_curly_ones(emitted: str, printed: st
 
 def test_tokens_keep_their_straight_characters() -> None:
     assert curl_straight_quotes("[[NOTE:a'b:1:*]] it's") == ("[[NOTE:a'b:1:*]] it’s", 1)
+
+
+def test_reading_edition_quotes_and_spacing_order_edge_cases() -> None:
+    master = {
+        "book_id": "quotes-edge",
+        "sections": [
+            {
+                "slug": "01-ch",
+                "kind": "chapter",
+                "title": "Quotes",
+                "nodes": [
+                    {"kind": "paragraph", "tagged_text": '" Whereas he said [" piper longum "] and body ? "'},
+                    {"kind": "paragraph", "tagged_text": "Then ' forcibly rooted up ', as in 's' or '1'."},
+                    {"kind": "paragraph", "tagged_text": "Lat 11° 50' N., 79° 50' 12\" E.; in '90s or '07; 'St. John."},
+                    {"kind": "paragraph", "tagged_text": "“ <i>Akbar</i> and de ’<i>sHertogenbosch</i>"},
+                ],
+                "footnotes": [],
+            }
+        ],
+    }
+    reading = build_reading_edition(master)
+    ps = [n["tagged_text"] for n in reading["sections"][0]["nodes"]]
+    assert ps[0] == "“Whereas he said [“piper longum”] and body?”"
+    assert ps[1] == "Then ‘forcibly rooted up’, as in ‘s’ or ‘1’."
+    assert ps[2] == "Lat 11° 50' N., 79° 50' 12\" E.; in ’90s or ’07; ’St. John."
+    assert ps[3] == "“<i>Akbar</i> and de ’<i>sHertogenbosch</i>"
+
+
+def test_drop_repeated_headings_never_drops_false_substrings() -> None:
+    nodes_keep = [
+        _heading("SANTAL."),
+        {"kind": "paragraph", "tagged_text": "Body."},
+    ]
+    _, dropped_santal = drop_repeated_headings(nodes_keep, "APPENDIX A. NOTES ON SANTAL TRIBES")
+    assert dropped_santal == 0
+
+    for tok in ("A", "I", "VI.", "X."):
+        _, d_tok = drop_repeated_headings(
+            [_heading(tok), {"kind": "paragraph", "tagged_text": "Body."}], "Introduction"
+        )
+        assert d_tok == 0
+
+    _, d_long = drop_repeated_headings(
+        [
+            _heading("EXTRACT FROM THE DUTCH EDITOR'S DEDICATION TO THE READER"),
+            {"kind": "paragraph", "tagged_text": "T."},
+        ],
+        "DEDICATION",
+    )
+    assert d_long == 0
+
+    nodes_drop = [
+        _heading("CHAPTER I."),
+        _heading("THE MAURYAS."),
+        {"kind": "paragraph", "tagged_text": "Body."},
+    ]
+    out, d_real = drop_repeated_headings(nodes_drop, "Chapter I. The Mauryas")
+    assert d_real == 2 and [n["kind"] for n in out] == ["paragraph"]
+
+
+def test_opening_small_caps_diacritics_modifier_dropcap_and_imprint() -> None:
+    assert (
+        with_opening_small_caps("I\u0304s\u0301vara kr\u0323s\u0323n\u0323a spoke")
+        == "<sc>I\u0304s\u0301vara kr\u0323s\u0323n\u0323a spoke</sc>"
+    )
+    assert with_opening_small_caps("ʻAbd al-Raḥmān wrote") == "<sc>ʻAbd al-Raḥmān wrote</sc>"
+    assert with_opening_small_caps("T <sc>his</sc> morning") == "T <sc>his</sc> morning"
+    assert with_opening_small_caps("É <sc>tat</sc> des Indes") == "É <sc>tat</sc> des Indes"
+
+    doc = {
+        "book_id": "imprint-open",
+        "sections": [
+            {
+                "slug": "01-title",
+                "kind": "frontmatter",
+                "title": "Title",
+                "nodes": [{"kind": "imprint", "tagged_text": "Calcutta: 1901"}],
+                "footnotes": [],
+            }
+        ],
+    }
+    rd = build_reading_edition(doc)
+    assert not rd["sections"][0]["nodes"][0].get("opening")
+
+
+def test_join_split_stanzas_skips_inline_stanza_numbers() -> None:
+    nodes = [
+        _verse("The mountain streams flowed on", 10, "v1"),
+        _anchor(11, "11"),
+        _verse("12. And Indra heard the prayer", 11, "v2"),
+        _verse("(iv) Another chorus rose", 12, "v3"),
+    ]
+    out, joins = join_split_stanzas(nodes)
+    assert joins == 0 and len(out) == 4
+
+
+def test_split_display_title_em_dash_roman_numerals_and_quotes() -> None:
+    assert split_display_title("CHAPTER II.—THE GUPTAS") == ("CHAPTER II", "The Guptas")
+    assert split_display_title("PART II. AKBAR II AND THE DECCAN") == ("PART II", "Akbar II and the Deccan")
+    assert split_display_title("“LEGISLATION” IN N.-W. P.") == ("", "“Legislation” in N.-W. P.")
+    assert split_display_title("BOOK VIII: REIGN OF III AND IV") == ("BOOK VIII", "Reign of III and IV")

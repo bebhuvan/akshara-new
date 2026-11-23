@@ -682,7 +682,7 @@ def validate_compiled_edition(
                                 if "page-list" in epub_type:
                                     for a_el in elem.iter():
                                         href = a_el.attrib.get("href", "")
-                                        if "#page-" in href:
+                                        if "#" in href:
                                             page_targets.append(href.split("#", 1)[1])
                             if not has_landmarks:
                                 _err(

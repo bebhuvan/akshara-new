@@ -14,16 +14,16 @@ import re
 from pathlib import Path
 from typing import Any
 
-from akshara.compiler.house_type import font_face_css, subset_woff2
+from akshara.compiler.house_type import FONT_STACK, font_face_css, subset_woff2
 from akshara.compiler.reading_html import chapter_html, esc, runs_html
 
 SITE = "https://akshara.ink"
 
-CSS = """
+_CSS_TEMPLATE = """
 :root{--paper:#fdfcf9;--ink:#1d1b18;--ink2:#5d574f;--ink3:#8d857a;--rule:#dcd6ca;--accent:#6d2a2a;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--paper:#191816;--ink:#e6e1d8;--ink2:#b0a99d;--ink3:#857e73;--rule:#3a3631;--accent:#d9a3a3}}
 html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
-body{margin:0;font:400 clamp(1.15rem,0.95rem + 0.6vw,1.32rem)/1.55 "EB Garamond",Georgia,serif;
+body{margin:0;font:400 clamp(1.15rem,0.95rem + 0.6vw,1.32rem)/1.55 __FONT_STACK__;
   font-variant-numeric:oldstyle-nums proportional-nums;font-kerning:normal;hyphens:auto;hanging-punctuation:first allow-end}
 main,header.book{max-width:33em;margin:0 auto;padding:0 1.25rem;position:relative}
 a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:.18em}a:hover{text-decoration-color:var(--accent)}
@@ -44,7 +44,7 @@ nav.toc ol{list-style:none;padding:0;margin:0 0 6em}
 nav.toc li{display:flex;gap:.6em;align-items:baseline;margin:.35em 0}
 nav.toc a{text-decoration:none}nav.toc a:hover{text-decoration:underline}
 nav.toc .lb{color:var(--ink3);min-width:3.4em;font-size:.82em;letter-spacing:.04em;flex:none}
-.chapter{margin:0 0 7em;scroll-margin-top:2em;content-visibility:auto;contain-intrinsic-size:auto 2000px}
+.chapter{margin:0 0 7em;scroll-margin-top:2em}
 .chapter .label{text-align:center;font-size:.72em;letter-spacing:.24em;color:var(--ink2);margin:0 0 .6em;font-variant-numeric:lining-nums;text-transform:uppercase}
 .chapter h2{font-weight:400;font-size:1.85em;line-height:1.15;text-align:center;margin:0;text-wrap:balance;hyphens:none}
 hr.orn{border:0;border-top:1px solid var(--ink3);width:1.6em;margin:1.1em auto 2.4em}
@@ -57,6 +57,7 @@ blockquote{margin:1em 0 1em 1.4em;font-size:.95em}
 blockquote p{text-indent:0!important}
 blockquote.epi{margin:0 0 2em;color:var(--ink2)}
 .stanza{margin:1.2em 0 1.2em clamp(1.2em,var(--vi,2ch),9em);text-indent:0!important;hyphens:none}
+.stanza br{display:none}
 .stanza .l{display:block;padding-left:1.5em;text-indent:-1.5em}
 .stanza .sn{display:block;font-size:.78em;color:var(--ink3);margin-bottom:.35em;letter-spacing:.04em}
 .stanza+p,h3+p,blockquote+p,.table-wrap+p,figure+p{text-indent:0!important}
@@ -67,7 +68,7 @@ ul.index li{padding-left:1.2em;text-indent:-1.2em;margin:0 0 .15em;break-inside:
 .missing{font-style:italic;color:var(--ink2);text-align:center;font-size:.9em;margin:1em 0}
 aside.side{font-size:.82em;font-style:italic;color:var(--ink2);margin:.6em 0 .3em 1.4em}
 figure{margin:2em 0}figure img{display:block;max-width:100%;height:auto;margin:0 auto}
-@media (prefers-color-scheme:dark){figure img{filter:invert(.88) hue-rotate(180deg) contrast(.9)}}
+@media (prefers-color-scheme:dark){figure img{background:#ece8df;padding:.35rem;border-radius:2px;filter:brightness(.92)}}
 figcaption{font-size:.82em;color:var(--ink2);text-align:center;margin-top:.6em}
 .table-wrap{overflow-x:auto;margin:1.6em 0;font-variant-numeric:lining-nums tabular-nums}
 .table-wrap[data-wide="1"]{font-size:.85em}.table-wrap[data-wide="2"]{font-size:.72em}
@@ -82,7 +83,7 @@ a.nref{font-size:.68em;vertical-align:.5em;line-height:0;text-decoration:none;co
 .pg::before{content:"";display:inline-block;width:1px;height:.8rem;background:var(--rule);vertical-align:-.05rem;margin:0 1px}
 .pg.pb::before{display:none}
 /* Wide screens: the printed page number in the margin, level with the line where the page turned. */
-@media (min-width:52em){.pg::after{content:attr(data-n);position:absolute;right:-2.2rem;font-size:.8rem;color:var(--ink2);font-variant-numeric:lining-nums}}
+@media (min-width:52em){.pg::after{content:attr(data-n);position:absolute;left:calc(100% + 0.9rem);font-size:.8rem;color:var(--ink2);font-variant-numeric:lining-nums}}
 aside.notes{margin-top:2.6em;border-top:1px solid var(--rule);padding-top:1em;font-size:.82em;line-height:1.45;color:var(--ink2)}
 aside.notes ol{list-style:none;padding:0;margin:0}
 aside.notes li{margin:.5em 0;padding-left:1.4em;text-indent:-1.4em}
@@ -91,10 +92,11 @@ aside.notes .nm{color:var(--accent);display:inline-block;min-width:1.2em;text-in
 aside.notes a[role=doc-backlink]{text-decoration:none;color:var(--ink3)}
 footer.colophon{max-width:33em;margin:0 auto;padding:3em 1.25rem 6em;font-size:.78em;color:var(--ink3);text-align:center}
 :target{scroll-margin-top:30vh}
-@media print{html,body{background:#fff;color:#000}body{font-size:11pt}header.book{break-after:page}
-  .chapter{break-before:page;margin:0;content-visibility:visible}nav.toc{break-after:page}.pg::before{display:none}
-  a{text-decoration:none}@page{size:A5;margin:18mm 16mm 20mm}}
+@media print{:root{--paper:#fff;--ink:#000;--ink2:#444;--ink3:#666;--rule:#ccc;--accent:#000}html,body{background:#fff;color:#000}
+  body{font-size:11pt}header.book{break-after:page}.chapter{break-before:page;margin:0}nav.toc{break-after:page}
+  .pg::before{display:none}figure img{background:none;padding:0;filter:none}a{text-decoration:none}@page{size:A5;margin:18mm 16mm 20mm}}
 """
+CSS = _CSS_TEMPLATE.replace("__FONT_STACK__", FONT_STACK)
 
 
 def render_onepage_html(reading_doc: dict[str, Any], out_path: str | Path) -> dict[str, Any]:
@@ -103,6 +105,7 @@ def render_onepage_html(reading_doc: dict[str, Any], out_path: str | Path) -> di
     out.parent.mkdir(parents=True, exist_ok=True)
     front = reading_doc["front"]
     book_id = str(reading_doc["book_id"])
+    lang = str((reading_doc.get("metadata") or {}).get("language") or "en")
     figure_url = f"{SITE}/figures/{book_id}"
     chapters = [
         chapter_html(s, xhtml=False, figure_src=lambda src: f"{figure_url}/{src.split('/')[-1]}")
@@ -114,11 +117,23 @@ def render_onepage_html(reading_doc: dict[str, Any], out_path: str | Path) -> di
         for lb, (sid, title, _) in zip(labels, chapters)
     )
     body = "\n".join(h for _, _, h in chapters)
-    authors = ", ".join(front["authors"])
+    clean_authors = [str(a).strip() for a in front["authors"] if str(a).strip()]
+    authors = ", ".join(clean_authors)
     about = "".join(f"<p>{runs_html(p)}</p>" for p in front["about"])
     source = "".join(f"<p>{runs_html(p)}</p>" for p in front["source"])
     visible = (
-        html.unescape(re.sub(r"<[^>]+>", "", body)) + front["title"] + front["subtitle"] + authors + front["imprint"]
+        html.unescape(re.sub(r"<[^>]+>", "", body))
+        + front["title"]
+        + front["title"].upper()
+        + front["subtitle"]
+        + authors
+        + authors.upper()
+        + front["imprint"]
+        + "".join(labels)
+        + "".join(lb.upper() for lb in labels)
+        + "".join(title for _, title, _ in chapters)
+        + "".join(re.findall(r'data-n="([^"]+)"', body))
+        + "Akshara BY About Akshara The source Contents Skip to contents Set in EB Garamond This book at Akshara, a library of India’s public-domain books."
     )
     visible += "".join(t for p in front["about"] + front["source"] for t, _ in p)
     fonts = font_face_css(
@@ -128,12 +143,14 @@ def render_onepage_html(reading_doc: dict[str, Any], out_path: str | Path) -> di
         }
     )
     year = esc(front["year"])
+    title_au = f" — {esc(authors)}" if authors else ""
+    au_block = f'<p class="by">BY</p>\n<p class="au">{esc(authors)}</p>\n' if authors else ""
     page = f"""<!doctype html>
-<html lang="en">
+<html lang="{esc(lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(front["title"])} — {esc(authors)}{f" ({year})" if year else ""} · Akshara</title>
+<title>{esc(front["title"])}{title_au}{f" ({year})" if year else ""} · Akshara</title>
 <meta name="description" content="{esc(front["subtitle"] or front["title"])}. The whole book on one page, from Akshara.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src {SITE}">
 <link rel="canonical" href="{esc(front["book_url"])}">
@@ -146,9 +163,7 @@ def render_onepage_html(reading_doc: dict[str, Any], out_path: str | Path) -> di
 <p class="series">Akshara</p>
 <h1>{esc(front["title"])}</h1>
 {f'<p class="sub">{esc(front["subtitle"])}</p>' if front["subtitle"] else ""}
-<p class="by">BY</p>
-<p class="au">{esc(authors)}</p>
-<p class="imp">{esc(front["imprint"])}{"<br>" + year if year else ""}</p>
+{au_block}<p class="imp">{esc(front["imprint"])}{"<br>" + year if year else ""}</p>
 </header>
 <main>
 <section class="about" aria-label="About this edition"><h2>About Akshara</h2>{about}<h2>The source</h2>{source}</section>
