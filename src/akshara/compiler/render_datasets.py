@@ -9,6 +9,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from akshara.core import licence
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.validation.tables import expand_table_grid_2d, parse_colonial_number
 
@@ -262,7 +263,7 @@ def export_table_datasets(ast_doc: dict[str, Any], out_datasets_dir: str | Path)
         "profile": "tabular-data-package",
         "name": f"akshara-{ast_doc['book_id']}",
         "title": f"{ast_doc['metadata'].get('title')} — Historical Statistical Tables",
-        "licenses": [{"name": "CC0-1.0", "title": "Public Domain"}],
+        "licenses": [{"name": licence.SPDX, "title": licence.TITLE, "path": licence.URL}],
         "contributors": [{"title": a, "role": "author"} for a in (ast_doc["metadata"].get("authors") or [])],
         "temporal": ast_doc["metadata"].get("period_covered") or str(ast_doc["metadata"].get("publication_year") or ""),
         "spatial": ", ".join(ast_doc["metadata"].get("regions") or []),

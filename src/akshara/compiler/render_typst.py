@@ -1,0 +1,455 @@
+"""The print edition: the reading copy set by Typst as a 6 × 9 inch book (D51).
+
+Typst, not a browser, so the book gets paragraph-at-a-time line breaking with hyphenation, footnotes
+at the foot of their page, running heads, mirrored margins, true small capitals and old-style figures,
+fonts embedded as TrueType, and a tagged (accessible) PDF. The `.typ` source is kept beside the PDF so
+anyone can see how a page was made. Rules: `design_directions/.../MANUAL.md`.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+from pathlib import Path
+from typing import Any
+
+from akshara.compiler.house_type import house_font_dir
+from akshara.compiler.reading_edition import with_opening_small_caps
+
+_TOKEN_RE = re.compile(r"(\[\[(?:NOTE|FOLIO|FNFOLIO):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
+_NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(\d+):([^\]]*)\]\]")
+_FOLIO_RE = re.compile(r"\[\[(FN)?FOLIO:(\d+):([^\]]*)\]\]")
+# Brackets too: "#h(1em)(" would otherwise read as a second call.
+_SPECIAL = set("\\#*_`$<>@[]~/-+='\".:(){};")
+_OPEN = {
+    "i": "#emph[",
+    "b": "#emph[",
+    "sc": "#smallcaps[",
+    "scall": "#smallcaps(all: true)[",
+    "sup": "#super[",
+    "sub": "#sub[",
+    "unclear": "#unclear[",
+}
+
+
+def esc(text: str) -> str:
+    """Text for Typst markup: every character Typst could read as markup is escaped."""
+    return "".join("\\" + c if c in _SPECIAL else c for c in text)
+
+
+def str_lit(text: str) -> str:
+    """Text for a Typst string literal."""
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+class _Notes:
+    """A section's footnotes, set at the foot of the page with the printer's own mark."""
+
+    def __init__(self, footnotes: list[dict[str, Any]]):
+        self.by_id = {str(fn.get("note_id")): fn for fn in footnotes}
+        self.used: set[str] = set()
+
+    def unused(self) -> list[dict[str, Any]]:
+        return [fn for nid, fn in self.by_id.items() if nid not in self.used]
+
+
+def inline(tagged: str, notes: _Notes | None = None) -> str:
+    """Tagged text (the BookAST's six tags and its NOTE/FOLIO tokens) as Typst markup."""
+    tagged = re.sub(
+        r"<sc>([^<]*)</sc>",
+        lambda m: f"<scall>{m.group(1)}</scall>" if m.group(1).upper() == m.group(1) else m.group(0),
+        tagged,
+    )
+    out: list[str] = []
+    stack: list[str] = []
+    for part in _TOKEN_RE.split(tagged):
+        if not part:
+            continue
+        if part == "\n":
+            out.append("#linebreak()")
+            continue
+        m = _NOTE_RE.fullmatch(part)
+        if m:
+            fn = notes.by_id.get(m.group(1)) if notes else None
+            if fn is None:
+                continue
+            notes.used.add(m.group(1))
+            mark = esc(html.unescape(m.group(3) or str(fn.get("label") or "")))
+            body = inline(str(fn.get("tagged_text") or ""))
+            # A footnote never sits inside a superscript: Typst sets its own mark.
+            closing_sup = "]" if stack and stack[-1] == "sup" else ""
+            reopen = "#super[" if closing_sup else ""
+            out.append(f"{closing_sup}#footnote(numbering: _ => [{mark}])[#h(0.3em){body}]{reopen}")
+            continue
+        m = _FOLIO_RE.fullmatch(part)
+        if m:
+            if not m.group(1):
+                out.append(f"#pm({str_lit(m.group(3))})")
+            continue
+        if part.startswith("<"):
+            tag = part.strip("</>")
+            if part.startswith("</"):
+                if tag in stack:
+                    while stack:
+                        out.append("]")
+                        if stack.pop() == tag:
+                            break
+            else:
+                stack.append(tag)
+                out.append(_OPEN[tag])
+            continue
+        out.append(esc(html.unescape(part)))
+    out.extend("]" for _ in stack)
+    return re.sub(r"#super\[\]", "", "".join(out))
+
+
+def _runs(paragraph: list[tuple[str, str | None]]) -> str:
+    return "".join(f"#link({str_lit(url)})[{esc(text)}]" if url else esc(text) for text, url in paragraph)
+
+
+def _table_cells(
+    rows: list[dict[str, Any]], cols: int, notes: _Notes, taken: dict[tuple[int, int], bool], row0: int
+) -> list[str]:
+    """Typst cells for these rows, with each span trimmed to the columns that exist.
+
+    `taken` records grid places already filled by cells spanning down from earlier rows.
+    """
+    cells: list[str] = []
+    for r_off, row in enumerate(rows):
+        r = row0 + r_off
+        c = 0
+        total = str(row.get("role") or "") in ("total", "subtotal")
+        for cell in row.get("cells") or []:
+            while c < cols and taken.get((r, c)):
+                c += 1
+            if c >= cols:
+                break
+            free = 0
+            while c + free < cols and not taken.get((r, c + free)):
+                free += 1
+            colspan = max(1, min(int(cell.get("colspan") or 1), free))
+            rowspan = max(1, int(cell.get("rowspan") or 1))
+            for dr in range(rowspan):
+                for dc in range(colspan):
+                    taken[(r + dr, c + dc)] = True
+            body = inline(str(cell.get("tagged_text") or ""), notes)
+            if total and body:
+                body = f"#emph[{body}]"
+            align = {"right": "right", "center": "center"}.get(str(cell.get("align") or ""), "left")
+            span = (f", colspan: {colspan}" if colspan > 1 else "") + (f", rowspan: {rowspan}" if rowspan > 1 else "")
+            cells.append(f"table.cell(x: {c}, y: {r}, align: {align}{span})[{body}]")
+            c += colspan
+    return cells
+
+
+def _align_header_to_body(row: dict[str, Any], body: list[dict[str, Any]]) -> dict[str, Any]:
+    """A heading over a column of figures sits right, like the figures under it."""
+    right_cols: set[int] = set()
+    for c in range(64):
+        aligns = [
+            str((r.get("cells") or [{}] * 64)[c].get("align") or "") for r in body if len(r.get("cells") or []) > c
+        ]
+        if aligns and sum(a == "right" for a in aligns) > len(aligns) / 2:
+            right_cols.add(c)
+    cells = []
+    for c, cell in enumerate(row.get("cells") or []):
+        cells.append({**cell, "align": "right"} if c in right_cols and int(cell.get("colspan") or 1) == 1 else cell)
+    return {**row, "cells": cells}
+
+
+def _flat_lines(tagged: str) -> str:
+    """Printed line breaks inside an index or contents entry, joined: "294-\n304" reads "294-304"."""
+    return re.sub(r"\s*\n\s*", " ", re.sub(r"-\s*\n\s*(?=\d)", "-", tagged))
+
+
+def _table(node: dict[str, Any], notes: _Notes) -> str:
+    """A table in the booktabs manner: rules above, below the header and below, no grid; wide ones turn."""
+    cols = int(node.get("column_count") or 1)
+    size = 9.4 if cols <= 4 else 8.4 if cols <= 7 else 7.2 if cols <= 12 else 6.2
+    taken: dict[tuple[int, int], bool] = {}
+    head_rows = [_align_header_to_body(r, node.get("body_rows") or []) for r in node.get("header_rows") or []]
+    header = _table_cells(head_rows, cols, notes, taken, 0)
+    body = _table_cells(node.get("body_rows") or [], cols, notes, taken, len(head_rows))
+    parts = ["table.hline(stroke: 0.6pt)"]
+    if header:
+        parts.append(f"table.header({', '.join(header)}, table.hline(stroke: 0.4pt))")
+    parts += body + ["table.hline(stroke: 0.6pt)"]
+    caption = inline(str(node.get("caption_tagged") or node.get("caption") or ""), notes)
+    wide = str_lit("wide" if cols > 12 else "")
+    return (
+        f"#book-table({size}, {cols}, {wide}, [{caption}], "
+        f"table(columns: {cols}, stroke: none, inset: (x: 0.28em, y: 0.22em), {', '.join(parts)}))"
+    )
+
+
+def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
+    notes = _Notes(list(sec.get("footnotes") or []))
+    out = [f"#chapter({str_lit(str(sec.get('display_label') or ''))}, [{esc(str(sec.get('display_title') or ''))}])"]
+    indent = float(sec.get("verse_indent_ch") or 0) * 0.42
+    pending = ""
+    index_lines: list[str] = []
+
+    def flush_index() -> None:
+        if index_lines:
+            out.append("#book-index[" + "\n\n".join(index_lines) + "]")
+            index_lines.clear()
+
+    for node in sec.get("nodes") or []:
+        kind = node.get("kind")
+        if kind != "index_entry":
+            flush_index()
+        if kind == "page_anchor":
+            pending += f"#pm({str_lit(str(node.get('printed_folio') or ''))}, hair: false)"
+            continue
+        marks, pending = pending, ""
+        side = "".join(
+            f"#side-note[{inline(str(m.get('tagged_text') or ''), notes)}]" for m in node.get("margin_notes") or []
+        )
+        tagged = str(node.get("tagged_text") or "")
+        if kind == "heading":
+            out.append(f"{side}#subhead[{marks}{inline(tagged, notes)}]")
+        elif kind in ("paragraph", "imprint"):
+            if node.get("opening"):
+                out.append(f"{side}#opening[{marks}{inline(with_opening_small_caps(tagged), notes)}]")
+            elif kind == "imprint":
+                out.append(f"{side}#align(center)[{marks}{inline(tagged, notes)}]")
+            else:
+                out.append(f"{side}{marks}{inline(tagged, notes)}\n")
+        elif kind == "blockquote" or (kind == "epigraph" and node.get("prose")):
+            joined = " ".join(ln.strip() for ln in tagged.split("\n") if ln.strip())
+            out.append(f"{side}#quote-block[{marks}{inline(joined, notes)}]")
+        elif kind in ("verse", "epigraph"):
+            lines = [ln for ln in tagged.split("\n") if ln.strip()]
+            body = ", ".join(f"[{(marks if i == 0 else '')}{inline(ln, notes)}]" for i, ln in enumerate(lines))
+            label = node.get("stanza_label")
+            out.append(f"{side}#stanza({str_lit(label) if label else 'none'}, ({body},), {indent:.1f})")
+        elif kind == "figure":
+            src = node.get("image_src")
+            cap = inline(str(node.get("caption_tagged") or ""), notes)
+            if src and str(src) in plates_on_disk:
+                out.append(
+                    f"{marks}#plate({str_lit('/' + str(src))}, [{cap}], {str_lit(str(node.get('alt_text') or ''))})"
+                )
+            else:
+                out.append(f"{marks}#missing[{esc(str(node.get('placeholder_label') or ''))}]")
+        elif kind == "table":
+            out.append(f"{marks}{side}{_table(node, notes)}")
+        elif kind == "list_item":
+            out.append(f"{side}#list-item[{marks}{inline(tagged, notes)}]")
+        elif kind == "toc_entry":
+            out.append(f"#toc-line[{marks}{inline(_flat_lines(tagged), notes)}]")
+        elif kind == "index_entry":
+            index_lines.append(f"#index-line[{marks}{inline(_flat_lines(tagged), notes)}]")
+        elif kind == "missing_page_banner":
+            out.append(f"#missing[{esc(str(node.get('message') or 'A page here could not be read; see the scan.'))}]")
+        elif tagged:
+            out.append(f"{side}{marks}{inline(tagged, notes)}\n")
+    flush_index()
+    unused = notes.unused()
+    if unused:
+        rows = "\n\n".join(
+            f"#strong[{esc(str(fn.get('label') or ''))}] "
+            f"{esc('[Unlinked note, p. ' + str(fn.get('printed_folio') or fn.get('page_number') or '') + ']')} "
+            f"{inline(str(fn.get('tagged_text') or ''))}"
+            for fn in unused
+        )
+        out.append(f"#end-notes[{rows}]")
+    return "\n\n".join(out) + "\n"
+
+
+def _front(front: dict[str, Any], cover: str | None) -> str:
+    title = esc(front["title"])
+    sub = esc(front["subtitle"])
+    parts: list[str] = []
+    if cover:
+        parts.append(f"#cover-page({str_lit(cover)})")
+    parts.append(
+        f"""#v(2.6in)
+#align(center, text(size: 12pt, tracking: 0.2em, smallcaps(all: true, upper({str_lit(front["title"])}))))
+#pagebreak()
+#pagebreak()
+#v(1.25in)
+#align(center)[
+  #block(width: 88%, text(size: 25pt, hyphenate: false, par(justify: false, leading: 0.35em)[{title}]))
+  #v(1.1em)
+  #block(width: 66%, text(size: 11pt, style: "italic", hyphenate: false, par(justify: false, leading: 0.55em)[{sub}]))
+  #v(2.2em)
+  #text(size: 8.5pt, tracking: 0.22em)[BY]
+  #v(0.6em)
+  #text(size: 12.5pt, tracking: 0.08em, smallcaps(all: true, upper({str_lit(", ".join(front["authors"]))})))
+  #v(1fr)
+  #text(size: 9.5pt, tracking: 0.03em)[{esc(front["imprint"])}]
+  #v(0.3em)
+  #text(size: 10pt)[{esc(front["year"])}]
+]
+#pagebreak()
+#about-page[{"\n\n".join(_runs(p) for p in front["about"])}][{"\n\n".join(_runs(p) for p in front["source"])}]
+#pagebreak()
+#contents-page()
+"""
+    )
+    return "\n".join(parts)
+
+
+_TEMPLATE = r"""
+#set document(title: __TITLE__, author: __AUTHOR__)
+#set text(font: ("EB Garamond", "Noto Serif", "Noto Serif Devanagari", "Noto Serif Bengali", "Noto Naskh Arabic"),
+  size: 11.2pt, lang: "en", hyphenate: true, number-type: "old-style",
+  costs: (hyphenation: 90%, runt: 120%, widow: 200%, orphan: 200%))
+#set par(justify: true, leading: 0.63em, spacing: 0.63em, first-line-indent: 1.1em, linebreaks: "optimized")
+#set page(width: 6in, height: 9in, binding: left,
+  margin: (inside: 0.78in, outside: 1.02in, top: 0.92in, bottom: 1.0in),
+  header: context {
+    if counter(page).get().first() < 1 or state("body").get() != true { return }
+    let p = here().page()
+    if query(<chapter-open>).any(c => c.location().page() == p) { return }
+    let chs = query(<chapter-open>).filter(c => c.location().page() <= p)
+    set text(size: 7.8pt, tracking: 0.12em, number-type: "lining")
+    if calc.even(p) { align(left, smallcaps(all: true, upper(__TITLE__))) }
+    else if chs.len() > 0 { align(right, smallcaps(all: true, upper(chs.last().value))) }
+  },
+  footer: context {
+    if state("body").get() != true { return }
+    set text(size: 9pt, number-type: "old-style")
+    align(center, counter(page).display())
+  },
+)
+#set footnote.entry(separator: line(length: 22%, stroke: 0.35pt + luma(120)), gap: 0.45em, clearance: 1.1em, indent: 0pt)
+#show footnote.entry: set text(size: 8.6pt)
+#show footnote.entry: set par(leading: 0.5em, first-line-indent: 0pt, hanging-indent: 0.9em)
+#show heading: set text(weight: 400)
+#show heading: it => it.body
+#show link: it => it
+#let unclear(body) = body
+
+// The printed page turns here: its number in the outer margin and, mid-text, a hairline at the place.
+#let pm(n, hair: true) = context {
+  let pos = here().position()
+  let recto = calc.odd(pos.page)
+  let x = if recto { page.width - 1.02in + 0.16in - pos.x } else { 1.02in - 0.16in - 0.36in - pos.x }
+  box(width: 0pt, place(dx: x, dy: -0.66em, box(width: 0.36in,
+    align(if recto { left } else { right }, text(size: 7.2pt, fill: luma(105), number-type: "lining", n)))))
+  if hair { box(width: 0pt, place(dx: -0.2pt, dy: -0.72em, line(angle: 90deg, length: 0.86em, stroke: 0.35pt + luma(150)))) }
+}
+
+#let cover-page(src) = {
+  set page(margin: 0pt, header: none, footer: none)
+  image(src, width: 100%, height: 100%, fit: "cover")
+  // The cover's back stays blank so the half-title opens on a right-hand page.
+  pagebreak(to: "odd")
+}
+#let about-page(about, source) = {
+  set par(justify: false, first-line-indent: 0pt, spacing: 0.9em)
+  set text(size: 8.8pt)
+  show link: set text(fill: luma(25))
+  v(0.6in)
+  align(left, text(size: 8pt, tracking: 0.2em)[ABOUT AKSHARA])
+  v(0.4em)
+  about
+  v(1.6em)
+  align(left, text(size: 8pt, tracking: 0.2em)[THE SOURCE])
+  v(0.4em)
+  source
+}
+#let contents-page() = {
+  v(1.1in)
+  align(center, text(size: 9pt, tracking: 0.22em)[CONTENTS])
+  v(1.6em)
+  show outline.entry: it => block(spacing: 0.72em, link(it.element.location(),
+    grid(columns: (1fr, auto), gutter: 1em, it.body(), text(number-type: "old-style", it.page()))))
+  outline(title: none, depth: 1)
+  pagebreak()
+  state("body").update(true)
+  counter(page).update(1)
+}
+#let chapter(label, title) = {
+  pagebreak(weak: true)
+  v(1.5in)
+  [#metadata(title) <chapter-open>]
+  if label != "" {
+    align(center, text(size: 9pt, tracking: 0.22em, number-type: "lining", upper(label)))
+    v(0.5em)
+  }
+  align(center, block(width: 85%, text(size: 19pt, hyphenate: false,
+    par(justify: false, leading: 0.4em, heading(level: 1, outlined: true, bookmarked: true, title)))))
+  v(0.4em)
+  align(center, line(length: 1.4em, stroke: 0.4pt + luma(140)))
+  v(1.6em)
+}
+#let opening(body) = par(first-line-indent: 0pt, body)
+#let subhead(body) = block(above: 1.3em, below: 0.8em, sticky: true, align(center, text(size: 10.2pt, tracking: 0.06em, body)))
+#let quote-block(body) = pad(left: 1.3em, right: 1.3em, top: 0.15em, bottom: 0.15em,
+  text(size: 10.4pt, par(first-line-indent: 0pt, body)))
+#let side-note(body) = block(above: 0.5em, below: 0.3em, pad(left: 1.3em, text(size: 8.6pt, style: "italic", fill: luma(60), par(first-line-indent: 0pt, justify: false, body))))
+#let stanza(label, lines, indent) = {
+  let inner = {
+    set par(justify: false, first-line-indent: 0pt, hanging-indent: 1.5em, spacing: 0.63em)
+    if label != none {
+      block(below: 0.7em, text(size: 9pt, tracking: 0.06em, fill: luma(80), number-type: "old-style", label))
+    }
+    for l in lines { par(l) }
+  }
+  block(above: 1.1em, below: 1.1em, breakable: lines.len() > 14, pad(left: indent * 1em, inner))
+}
+#let plate(src, cap, alt) = figure(image(src, width: 100%, alt: alt), caption: cap, supplement: none, numbering: none)
+#show figure.caption: set text(size: 8.8pt)
+#let book-table(size, cols, wide, cap, body) = {
+  let t = {
+    set text(size: size * 1pt, number-type: "lining", number-width: "tabular", hyphenate: false)
+    set par(justify: false, first-line-indent: 0pt, leading: 0.4em)
+    if cap != [] { block(below: 0.5em, sticky: true, align(center, text(size: (size + 0.8) * 1pt, cap))) }
+    align(center, body)
+  }
+  if wide == "wide" { page(flipped: true, header: none, t) } else { block(above: 1.2em, below: 1.2em, width: 100%, t) }
+}
+#let list-item(body) = pad(left: 1.2em, par(first-line-indent: 0pt, hanging-indent: 1em, body))
+#let toc-line(body) = par(first-line-indent: 0pt, hanging-indent: 1.5em, justify: false, text(size: 10pt, body))
+#let index-line(body) = par(first-line-indent: 0pt, hanging-indent: 1.2em, justify: false, spacing: 0.3em, body)
+#let book-index(body) = { set text(size: 9pt); columns(2, gutter: 1.6em, body) }
+#let missing(body) = block(above: 1em, below: 1em, align(center, text(size: 9pt, style: "italic", fill: luma(80), body)))
+#let end-notes(body) = {
+  v(1.6em)
+  line(length: 22%, stroke: 0.35pt + luma(120))
+  set text(size: 8.6pt)
+  set par(first-line-indent: 0pt, spacing: 0.5em)
+  body
+}
+"""
+
+
+def render_typst_pdf(
+    reading_doc: dict[str, Any], out_dir: str | Path, *, cover_png: Path | None = None
+) -> dict[str, Any]:
+    """Write `<book_id>.typ` and typeset it into `<book_id>.pdf` in `out_dir` (inside the edition folder)."""
+    import typst
+
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    edition_root = out.parent
+    front = reading_doc["front"]
+    book_id = str(reading_doc["book_id"])
+    # A plate whose image is not in the edition folder is named in the text instead of stopping the book.
+    plates_on_disk = {
+        str(n.get("image_src"))
+        for s in reading_doc.get("sections") or []
+        for n in s.get("nodes") or []
+        if n.get("kind") == "figure" and n.get("image_src") and (edition_root / str(n["image_src"])).is_file()
+    }
+    cover_rel = None
+    if cover_png is not None and cover_png.is_file():
+        cover_rel = "/" + cover_png.resolve().relative_to(edition_root.resolve()).as_posix()
+    source = (
+        _TEMPLATE.replace("__TITLE__", str_lit(front["title"])).replace(
+            "__AUTHOR__", str_lit(", ".join(front["authors"]))
+        )
+        + _front(front, cover_rel)
+        + "\n".join(_section(s, plates_on_disk) for s in reading_doc.get("sections") or [])
+    )
+    typ_path = out / f"{book_id}.typ"
+    typ_path.write_text(source, encoding="utf-8")
+    pdf_path = out / f"{book_id}.pdf"
+    try:
+        typst.compile(str(typ_path), output=str(pdf_path), font_paths=[str(house_font_dir())], root=str(edition_root))
+    except typst.TypstError as err:
+        raise RuntimeError(f"Typst could not set {book_id}:\n{err.diagnostic}") from err
+    return {"typ_path": str(typ_path), "pdf_path": str(pdf_path)}

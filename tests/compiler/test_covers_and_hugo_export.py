@@ -15,10 +15,9 @@ from akshara.compiler.covers import (
     resolve_cover_archetype,
 )
 from akshara.compiler.render_hugo import dump_hugo_frontmatter_md, render_hugo_edition
-from akshara.compiler.render_print_and_data import (
-    render_print_html_and_optional_pdf,
-    render_scholarly_markdown,
-)
+from akshara.compiler.reading_edition import build_reading_edition
+from akshara.compiler.render_onepage import render_onepage_html
+from akshara.compiler.render_print_and_data import render_scholarly_markdown
 from akshara.compiler.render_web import render_web_edition
 from akshara.core.config import BookConfig, RepoPaths
 from akshara.validation.compiled_edition import validate_compiled_edition
@@ -469,7 +468,7 @@ def test_validate_compiled_edition_hugo_pass_and_failure_cases(tmp_path: Path) -
     (ed_root / "EDITORIAL_NOTE.md").write_text("# Editorial Note\n", encoding="utf-8")
     (ed_root / "book_ast.json").write_text(json.dumps(ast_doc), encoding="utf-8")
     render_scholarly_markdown(ast_doc, ed_root / "markdown" / "sample-ledger-work.md")
-    render_print_html_and_optional_pdf(ast_doc, ed_root / "print")
+    render_onepage_html(build_reading_edition(ast_doc), ed_root / "html" / "sample-ledger-work.html")
     render_web_edition(
         ast_doc,
         ed_root / "web",

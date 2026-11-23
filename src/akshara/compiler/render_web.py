@@ -15,6 +15,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from akshara.core import licence
 from akshara.compiler.reading_edition import verse_inner_html
 from akshara.compiler.render_hugo import (
     DEFAULT_PROOFING_APP_URL,
@@ -425,7 +426,7 @@ def _render_book_landing_html(
     download_items: list[tuple[str, str, str]] = []
     if has_epub is not False:
         download_items.append((f"../epub/{book_id}.epub", "EPUB 3", "E-Readers, Apple Books & Kobo"))
-    pdf_href = f"../print/{book_id}.pdf" if has_pdf else f"../print/{book_id}.print.html"
+    pdf_href = f"../print/{book_id}.pdf" if has_pdf else f"../html/{book_id}.html"
     pdf_label = "Archival PDF" if has_pdf else "Print Edition (HTML)"
     pdf_meta = "Typeset 6×9 in · Public Domain" if has_pdf else "Paged-Media Print Sheet"
     download_items.append((pdf_href, pdf_label, pdf_meta))
@@ -484,7 +485,7 @@ def _render_book_landing_html(
       <p class="provenance-statement">{html.escape(str(qs.get("provenance_statement") or ""))}</p>
       {_render_taxonomy_ledger_html(ast_doc)}
       <div class="download-shelf" aria-labelledby="download-shelf-heading">
-        <h2 id="download-shelf-heading" class="ledger-heading">Download &amp; Reuse This Edition (CC0 Public Domain)</h2>
+        <h2 id="download-shelf-heading" class="ledger-heading">Download &amp; Reuse This Edition ({licence.NAME})</h2>
         <div class="shelf-grid">
           {shelf_links_html}
         </div>

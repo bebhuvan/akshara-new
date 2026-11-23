@@ -858,7 +858,9 @@ def test_split_tagged_lines_c01_fail_closed_and_honest_table_badges(tmp_path: Pa
     web = render_web_edition(ast_doc, ed_root / "web", has_pdf=False, has_datasets=True, has_tei=True)
     md = render_scholarly_markdown(ast_doc, ed_root / "markdown" / f"{book.book_id}.md")
     tei = render_tei_xml(ast_doc, ed_root / "tei" / f"{book.book_id}.tei.xml")
-    epub = render_epub3(ast_doc, ed_root / "epub" / f"{book.book_id}.epub", paths=repo)
+    from akshara.compiler.reading_edition import build_reading_edition
+
+    epub = render_epub3(build_reading_edition(ast_doc), ed_root / "epub" / f"{book.book_id}.epub", paths=repo)
 
     ch1_html = sorted((ed_root / "web" / "chapters").glob("*.html"))[0].read_text(encoding="utf-8")
     assert Path(web["web_index"]).is_file()
@@ -872,7 +874,7 @@ def test_split_tagged_lines_c01_fail_closed_and_honest_table_badges(tmp_path: Pa
     with zipfile.ZipFile(epub["epub_path"]) as zf:
         ch_xhtml_name = sorted(n for n in zf.namelist() if n.endswith(".xhtml") and "chapter-i" in n)[0]
         sec_xhtml = zf.read(ch_xhtml_name).decode("utf-8")
-    assert "<em>Verse Line Two</em>" in sec_xhtml
+    assert "<i>Verse Line Two</i>" in sec_xhtml
     assert '<span class="sc">Epigraph Two</span>' in sec_xhtml
 
     # reports.py Proofing Briefing reads `human_verified_pages` cleanly

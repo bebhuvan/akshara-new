@@ -21,6 +21,8 @@ import html
 import re
 from typing import Any
 
+from akshara.core import licence
+
 READING_LAYER_VERSION = "reading-layer-v1"
 
 # A printed stanza number: "1.", "12", "IV.", "(3)", "iv)".
@@ -276,8 +278,112 @@ def _close_node_spacing(node: dict[str, Any], quotes: list[int]) -> int:
     return changes
 
 
-def build_reading_edition(ast_doc: dict[str, Any], *, original_volume_slugs: list[str] | None = None) -> dict[str, Any]:
-    """Return the reading copy of a BookAST. The master passed in is never modified."""
+_TITLE_LABEL_RES = (
+    re.compile(r"^((?:Part\s+)?[IVXLC]+\.(?:\d+\.)?)\s*(.+)$"),
+    re.compile(r"^((?:CHAPTER|Chapter|LECTURE|Lecture|BOOK|Book)\s+[IVXLC\d]+)[.:]?\s*(.+)$"),
+    re.compile(r"^(\d{4}[–-]\d{2,4})\.\s*(.+)$"),
+)
+_SMALL_WORDS = frozenset({"of", "the", "and", "or", "in", "to", "a", "an", "on", "at", "by", "for", "from", "with"})
+
+
+def _title_case_capitals(text: str) -> str:
+    """A title the printer set in capitals, as words; any other title is left exactly as it is."""
+    if text.upper() != text or not any(c.isalpha() for c in text):
+        return text
+    words = text.lower().split()
+    return " ".join(w if (i and w in _SMALL_WORDS) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+
+
+def split_display_title(title: str) -> tuple[str, str]:
+    """A section title as a small label ("I.1", "Chapter III", "1583–91") and the title proper."""
+    raw = re.sub(r"\s+", " ", title).strip()
+    for pattern in _TITLE_LABEL_RES:
+        m = pattern.match(raw)
+        if m and m.group(2).strip():
+            label = m.group(1).rstrip(".:")
+            return label, _title_case_capitals(m.group(2).strip().rstrip(".:"))
+    return "", _title_case_capitals(raw.rstrip(".:"))
+
+
+def _letters(text: str) -> str:
+    return re.sub(r"[^a-z]", "", re.sub(r"\[\[[^\]]*\]\]|<[^>]+>", "", text).lower())
+
+
+def drop_repeated_headings(nodes: list[dict[str, Any]], title: str) -> tuple[list[dict[str, Any]], int]:
+    """Drop the printer's own heading at the top of a section when it only repeats the section title."""
+    want = _letters(title)
+    out: list[dict[str, Any]] = []
+    dropped = 0
+    seen_text = False
+    for node in nodes:
+        kind = node.get("kind")
+        if kind == "heading" and not seen_text and dropped < 2:
+            got = _letters(str(node.get("tagged_text") or ""))
+            if (
+                got
+                and (got in want or want in got)
+                and not node.get("margin_notes")
+                and "[[NOTE" not in str(node.get("tagged_text"))
+            ):
+                dropped += 1
+                continue
+        if kind not in ("page_anchor", "heading"):
+            seen_text = True
+        out.append(node)
+    return out, dropped
+
+
+def is_prose_epigraph(node: dict[str, Any]) -> bool:
+    """An epigraph whose printed lines run past 48 characters is a prose quotation, not verse."""
+    lines = [re.sub(r"\[\[[^\]]*\]\]|<[^>]+>", "", ln) for ln in str(node.get("tagged_text") or "").split("\n")]
+    return any(len(ln) > 48 for ln in lines)
+
+
+def verse_indent_ch(nodes: list[dict[str, Any]], measure_ch: int = 64) -> float:
+    """One left indent (in characters) for every stanza in a section, so the longest line sits near the middle."""
+    longest = 0
+    for n in nodes:
+        if n.get("kind") == "verse" or (n.get("kind") == "epigraph" and not n.get("prose")):
+            for ln in str(n.get("tagged_text") or "").split("\n"):
+                longest = max(longest, len(re.sub(r"\[\[[^\]]*\]\]|<[^>]+>", "", ln)))
+    return round(max(3.0, (measure_ch - longest) / 2), 1) if longest else 0.0
+
+
+_OPENING_WORDS_RE = re.compile(r"^((?:\[\[(?:FN)?FOLIO:[^\]]*\]\])*)([“‘\"]?)((?:[A-Za-zÀ-ɏḀ-ỿ’'-]+[ ,]?){1,3})")
+
+
+def with_opening_small_caps(tagged: str) -> str:
+    """The first words of a chapter in small capitals, unless the printer already set them so."""
+    if tagged.lstrip('“‘"').startswith("<"):
+        return tagged
+
+    def _wrap(m: re.Match[str]) -> str:
+        words = m.group(3)
+        core = words.rstrip(" ,")
+        return f"{m.group(1)}{m.group(2)}<sc>{core}</sc>{words[len(core) :]}"
+
+    return _OPENING_WORDS_RE.sub(_wrap, tagged, count=1)
+
+
+def _mark_opening(nodes: list[dict[str, Any]]) -> None:
+    for node in nodes:
+        if node.get("kind") in ("paragraph", "imprint"):
+            node["opening"] = True
+            return
+        if node.get("kind") in ("verse", "table", "figure", "list_item", "toc_entry", "index_entry"):
+            return
+
+
+def build_reading_edition(
+    ast_doc: dict[str, Any],
+    *,
+    original_volume_slugs: list[str] | None = None,
+    front: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Return the reading copy of a BookAST. The master passed in is never modified.
+
+    `front` carries the book's facts for the opening pages every reading form shares (see `front_pages`).
+    """
     doc = copy.deepcopy(ast_doc)
     sections = list(doc.get("sections") or [])
     wanted = list(original_volume_slugs or [])
@@ -300,6 +406,13 @@ def build_reading_edition(ast_doc: dict[str, Any], *, original_volume_slugs: lis
     for sec in sections:
         nodes, folded = fold_stanza_labels(list(sec.get("nodes") or []))
         nodes, joined = join_split_stanzas(nodes)
+        nodes, _ = drop_repeated_headings(nodes, str(sec.get("title") or ""))
+        for node in nodes:
+            if node.get("kind") == "epigraph":
+                node["prose"] = is_prose_epigraph(node)
+        _mark_opening(nodes)
+        sec["display_label"], sec["display_title"] = split_display_title(str(sec.get("title") or ""))
+        sec["verse_indent_ch"] = verse_indent_ch(nodes)
         stats["stanza_labels"] += folded
         stats["stanza_joins"] += joined
         for node in nodes:
@@ -318,7 +431,106 @@ def build_reading_edition(ast_doc: dict[str, Any], *, original_volume_slugs: lis
     stats["quotes_curled"] = quotes[0]
     doc["sections"] = sections
     doc["reading_layer"] = {"version": READING_LAYER_VERSION, **stats}
+    doc["front"] = front_pages(doc, front or {})
     return doc
+
+
+AKSHARA_URL = "https://akshara.ink"
+_TIER_SENTENCES = {
+    "human_verified": "Read by machine, checked against the photographs by program, and checked by a person.",
+    "machine_checked": (
+        "Read by machine and checked against the photographs by program; not yet checked by a person, "
+        "so it may still hold small errors."
+    ),
+    "community": (
+        "Read by machine and checked against the photographs by program; some passages still wait for a "
+        "reader to check them against the scan."
+    ),
+}
+
+
+def front_pages(doc: dict[str, Any], front: dict[str, Any]) -> dict[str, Any]:
+    """The pages every reading form opens with: what Akshara is, and where this text came from.
+
+    Paragraphs are lists of (text, link-or-None) runs, so each form can set its own links.
+    """
+    meta = doc.get("metadata") or {}
+    book_id = str(doc.get("book_id") or "")
+    book_url = f"{AKSHARA_URL}/books/{book_id}/"
+    year = str(meta.get("publication_year") or "")
+    scan = dict(front.get("scan") or {})
+    archive_id = scan.get("archive_id") or meta.get("archive_id") or ""
+    archive_url = scan.get("url") or (f"https://archive.org/details/{archive_id}" if archive_id else "")
+
+    about = [
+        [
+            (
+                "Akshara is a library of India’s public-domain books, set again with care so that anyone may "
+                "read, study and reuse them freely. Each book is read from photographs of a printed copy, checked "
+                "against those photographs, and published as web pages, EPUB, PDF, plain text and data, with every "
+                "page linked to its photograph.",
+                None,
+            ),
+        ],
+        [
+            (
+                "The book itself is in the public domain. This edition is free to copy, share, adapt and reuse "
+                "for any purpose, commercial included, as long as you credit Akshara: the transcription and its "
+                "setting are licensed under ",
+                None,
+            ),
+            (licence.NAME, licence.URL),
+            (". More books, and a way to report an error or help check a page, are at ", None),
+            ("akshara.ink", AKSHARA_URL),
+            (".", None),
+        ],
+    ]
+
+    held = scan.get("holding_library")
+    copy_of = f"the copy of the {year} edition" if year else "a copy of the book"
+    first = [("This text was read from photographs of ", None), (copy_of, None)]
+    if held:
+        first.append((f" held by {held}", None))
+    first.append((", made available by the ", None))
+    first.append(("Internet Archive", "https://archive.org/"))
+    first.append((", without whose care for old books this edition could not exist.", None))
+    how = []
+    if scan.get("scan_date"):
+        how.append(f"scanned on {scan['scan_date']}")
+    if scan.get("ppi"):
+        how.append(f"at {scan['ppi']} pixels to the inch")
+    if scan.get("sponsor"):
+        how.append(f"with support from {scan['sponsor']}")
+    second: list[tuple[str, str | None]] = []
+    if how:
+        second.append((f"The book was {', '.join(how)}. ", None))
+    if archive_url:
+        second += [("Turn its pages: ", None), (archive_url.replace("https://", ""), archive_url), (".", None)]
+    source = [first]
+    if second:
+        source.append(second)
+    source.append(
+        [
+            (_TIER_SENTENCES.get(str(doc.get("edition_tier") or ""), _TIER_SENTENCES["community"]) + " ", None),
+            ("The numbers in the margin are the pages of the printed book, for citing. This book online: ", None),
+            (book_url.replace("https://", "").rstrip("/"), book_url),
+            (".", None),
+        ]
+    )
+    if front.get("source_sha256"):
+        source.append([(f"Our copy of the scan: SHA-256 {front['source_sha256']}.", None)])
+
+    return {
+        "title": str(meta.get("title") or ""),
+        "subtitle": str(meta.get("subtitle") or ""),
+        "authors": list(meta.get("authors") or []),
+        "year": year,
+        "imprint": str(meta.get("imprint") or ""),
+        "book_url": book_url,
+        "archive_url": archive_url,
+        "about": about,
+        "source": source,
+    }
 
 
 def verse_inner_html(line_htmls: list[str], *, stanza_label: str | None, xhtml: bool = False) -> str:

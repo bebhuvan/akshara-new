@@ -5,7 +5,7 @@ long-term library preservation, digital humanities corpora, Wikisource/Perseus i
 and downstream conversion (`pandoc book.tei.xml -o book.docx`).
 
 Preserves:
-- `<teiHeader>` bibliographic metadata, Internet Archive witness ID, CC0-1.0 public-domain license,
+- `<teiHeader>` bibliographic metadata, Internet Archive witness ID, the CC BY 4.0 licence of the edition (D52),
   and 4-tier provenance counts (`extracted`, `machine_checked`, `human_verified`)
 - Monotonic `<pb xml:id="page-N" n="folio" edRef="#scan-leaf-N"/>` facsimile milestones
 - Diplomatic inline typography (`<hi rend="italic|bold|smallcaps|sup|sub">`, `<unclear>`)
@@ -23,6 +23,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+from akshara.core import licence
 from akshara.core.atomic import atomic_write_text
 from akshara.core.tags import render_tagged_to_tei, split_tagged_lines
 
@@ -173,7 +174,7 @@ def _build_tei_header(
         <idno type="book_id">{html.escape(book_id)}</idno>
         <idno type="collection">{html.escape(collection)}</idno>
         <availability status="free">
-          <licence target="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal (Public Domain Dedication)</licence>
+          <licence target="{html.escape(licence.URL)}">{html.escape(licence.RIGHTS_SENTENCE)}</licence>
         </availability>
       </publicationStmt>
       <sourceDesc>

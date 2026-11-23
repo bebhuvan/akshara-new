@@ -6,7 +6,7 @@ import copy
 
 import pytest
 
-from akshara.compiler.house_type import HOUSE_FONTS, font_face_css, house_font_files
+from akshara.compiler.house_type import font_face_css, house_font_files, subset_woff2
 from akshara.compiler.reading_edition import (
     build_reading_edition,
     close_printer_spacing,
@@ -152,11 +152,13 @@ def test_stanza_markup_keeps_lines_apart_without_a_stylesheet() -> None:
     assert "<br/>" in verse_inner_html(["a", "b"], stanza_label=None, xhtml=True)
 
 
-def test_house_fonts_are_present_and_declared() -> None:
+def test_house_face_is_present_cut_and_declared() -> None:
     files = house_font_files()
-    assert len(files) == len(HOUSE_FONTS) == 6
-    css = font_face_css({f.file_name: f"fonts/{f.file_name}" for f in HOUSE_FONTS})
-    assert css.count("@font-face") == 6 and 'font-family: "Newsreader"' in css
+    assert set(files) == {"normal", "italic"}
+    cuts = subset_woff2("Rāṣṭrakūṭa ṛ ṣ ṭ ḍ ṇ ḥ ṃ ṁ")
+    assert all(data[:4] == b"wOF2" for data in cuts.values())
+    css = font_face_css({style: f"fonts/{style}.woff2" for style in cuts})
+    assert css.count("@font-face") == 2 and 'font-family:"EB Garamond"' in css
 
 
 @pytest.mark.parametrize(

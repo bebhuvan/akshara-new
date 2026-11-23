@@ -370,7 +370,7 @@ def test_cap_height_footnotes_grouped_symbols_orphan_provenance_and_plate_marker
     ed_dir = Path(manifest["edition_root"])
     ast_doc = json.loads(Path(manifest["outputs"]["book_ast"]).read_text(encoding="utf-8"))
     md_text = Path(manifest["outputs"]["markdown"]).read_text(encoding="utf-8")
-    print_html = Path(manifest["outputs"]["print_html"]).read_text(encoding="utf-8")
+    onepage_html = Path(manifest["outputs"]["onepage_html"]).read_text(encoding="utf-8")
     web_files = list((ed_dir / "web").rglob("*.html"))
     web_html = "\n".join(p.read_text(encoding="utf-8") for p in web_files)
 
@@ -379,7 +379,7 @@ def test_cap_height_footnotes_grouped_symbols_orphan_provenance_and_plate_marker
     expected_marker = "[Map: PLATE II. — Map of the Brahmaputra Tea Tracts. (p. 15, scan leaf 3)]"
     assert expected_marker in md_text
     assert expected_marker in web_html
-    assert expected_marker in print_html
+    assert expected_marker in onepage_html
 
     # 2. Ellipsis `* * * *` and `§ 12` untouched, while `districts,*` and `intervals, †` both linked to fn-001!
     assert "cattle * * * *" in web_html
@@ -389,7 +389,7 @@ def test_cap_height_footnotes_grouped_symbols_orphan_provenance_and_plate_marker
     # 3. Genuine orphan footnote carries explicit `[Unlinked note, p. 14]` provenance across all formats!
     assert "[Unlinked note, p. 14]" in web_html
     assert "[Unlinked note, p. 14]" in md_text
-    assert "[Unlinked note, p. 14]" in print_html
+    assert "[Unlinked note, p. 14]" in onepage_html
     with zipfile.ZipFile(manifest["outputs"]["epub3"]) as zf:
         epub_xhtml = "\n".join(zf.read(n).decode("utf-8") for n in zf.namelist() if n.endswith(".xhtml"))
     assert expected_marker in epub_xhtml

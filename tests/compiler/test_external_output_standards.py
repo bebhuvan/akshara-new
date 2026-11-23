@@ -13,15 +13,17 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
 from PIL import Image
 
+from akshara.compiler.reading_edition import build_reading_edition
+from akshara.compiler.render_onepage import render_onepage_html
 from akshara.compiler.render_epub import _invert_author_file_as, render_epub3
 from akshara.compiler.render_print_and_data import (
-    render_print_html_and_optional_pdf,
     render_scholarly_markdown,
 )
 from akshara.compiler.render_tei import render_tei_xml
@@ -418,9 +420,10 @@ def test_epub3_a11y_landmarks_darkmode_plate_sizing_print_links_and_web_fallback
     (ed_root / "book_ast.json").write_text(json.dumps(ast_doc), encoding="utf-8")
     render_scholarly_markdown(ast_doc, ed_root / "markdown" / "standards-fixture.md")
     render_tei_xml(ast_doc, ed_root / "tei" / "standards-fixture.tei.xml")
-    pr_info = render_print_html_and_optional_pdf(ast_doc, ed_root / "print")
-    ep_info = render_epub3(ast_doc, ed_root / "epub" / "standards-fixture.epub", figures_dir=figs_dir, paths=repo)
-    render_web_edition(ast_doc, ed_root / "web", has_pdf=bool(pr_info["pdf_path"]), has_datasets=False, has_tei=True)
+    reading = build_reading_edition(ast_doc)
+    op_info = render_onepage_html(reading, ed_root / "html" / "standards-fixture.html")
+    ep_info = render_epub3(reading, ed_root / "epub" / "standards-fixture.epub", figures_dir=figs_dir, paths=repo)
+    render_web_edition(ast_doc, ed_root / "web", has_pdf=False, has_datasets=False, has_tei=True)
 
     # 1. EPUB 3 checks
     with zipfile.ZipFile(ep_info["epub_path"]) as zf:
@@ -442,15 +445,15 @@ def test_epub3_a11y_landmarks_darkmode_plate_sizing_print_links_and_web_fallback
     assert "<dc:source" in opf and "<dc:rights>" in opf and "<dc:subject>Famines</dc:subject>" in opf
     assert 'epub:type="landmarks"' in nav and 'href="#toc"' not in nav.split('epub:type="landmarks"')[1]
     assert "color: #181614" not in css and "#F6EFEF" not in css
-    assert ".verse" in css and "p.toc-line" in css and "p.imprint" in css
+    assert ".stanza" in css and "p.toc" in css and "p.imprint" in css
     assert 'role="doc-noteref"' in ch2 and 'role="doc-footnote"' in ch2 and 'role="doc-backlink"' in ch2
 
-    # 2. Print HTML bidirectional endnote + [p. folio] links
-    pr_html = Path(pr_info["print_html"]).read_text(encoding="utf-8")
-    assert "href='#sec-02-fn-001'" in pr_html and "id='ref-sec-02-fn-001'" in pr_html
-    assert "id='sec-02-fn-001'" in pr_html and "href='#ref-sec-02-fn-001'" in pr_html
-    assert "href='#page-2'>[p. 2]</a>" in pr_html
-    assert "[Unlinked note, p. 2]" in pr_html
+    # 2. One-page edition: every note mark links to its note and back; a note with no mark is kept
+    op_html = Path(op_info["html_path"]).read_text(encoding="utf-8")
+    ref_ids = re.findall(r'<a class="nref" id="([^"]+)" href="#([^"]+)"', op_html)
+    assert ref_ids and all(f'id="{note}"' in op_html and f'href="#{ref}"' in op_html for ref, note in ref_ids)
+    assert 'data-n="2"' in op_html
+    assert "Torn margin note." in op_html
 
     # 3. Web Reader omits dead data-fallback-scan when scans_bundled == 0, emits it when local scans exist
     web_ch = (ed_root / "web" / "chapters" / "02-chapter-i.html").read_text(encoding="utf-8")
@@ -484,7 +487,7 @@ def test_corpus_evidence_has_zero_external_standards_defects_on_synthetic_editio
     (ed / "book_ast.json").write_text(json.dumps(ast_doc), encoding="utf-8")
     render_scholarly_markdown(ast_doc, ed / "markdown" / "standards-fixture.md")
     render_tei_xml(ast_doc, ed / "tei" / "standards-fixture.tei.xml")
-    render_print_html_and_optional_pdf(ast_doc, ed / "print")
+    render_onepage_html(build_reading_edition(ast_doc), ed / "html" / "standards-fixture.html")
 
     ev = evaluate_corpus_evidence(RepoPaths.from_root(tmp_path))
     m = ev["metrics"]
