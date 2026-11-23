@@ -16,7 +16,7 @@ Replaces 24 fragmented legacy scripts with a single coherent subcommand tree:
 - `record-scan-checks`: Record a committed scan-check file as per-page machine re-read evidence (D30)
 - `publish`        : Stage `<50 MB` scrubbed Git bundle + GitHub Release binaries for `akshara.ink`
 - `benchmark`      : `--exam` scores the fixed hard-page exam per class (offline); `--corpus` runs $0 full-corpus & AST anti-hack replay; or score one table vs ground truth
-- `size-budget`    : Report source files over ~1,000 lines and total source lines (`--fail` to gate)
+- `size-budget`    : Report source files over ~1,000 lines; `--ratchet` fails if an over-budget file grew (D52)
 - `status`         : Refresh `CATALOG_STATUS.md` portfolio matrix & chronological run ledger
 - `gc`             : Safely reclaim regenerable workspace PNG renders, previews, & staging trees (dry-run default)
 - `doctor`         : Run 1-second environment, pricing, book-config, & stale-correction health checks
@@ -47,7 +47,15 @@ from akshara.maintenance import (
     query_books_catalog,
     run_repo_doctor,
 )
-from akshara.size_budget import FILE_LINE_BUDGET, format_report, measure_source
+from akshara.size_budget import (
+    FILE_LINE_BUDGET,
+    RATCHET_PATH,
+    format_report,
+    load_ratchet,
+    measure_source,
+    ratchet_violations,
+    tightened_ratchet,
+)
 from akshara.proofing import (
     build_review_sheets,
     export_proofing_shards,
@@ -356,6 +364,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_size = sub.add_parser("size-budget", help="Report source files over the line budget and total source lines")
     p_size.add_argument("--max-lines", type=int, default=FILE_LINE_BUDGET)
     p_size.add_argument("--fail", action="store_true", help="Exit 1 when any file is over budget")
+    p_size.add_argument(
+        "--ratchet", action="store_true", help="Exit 1 when an over-budget file grew or a new file crossed the budget"
+    )
+    p_size.add_argument(
+        "--tighten", action="store_true", help="Lower config/size_ratchet.json ceilings to current sizes (never raises)"
+    )
 
     # status
     sub.add_parser("status", help="Refresh CATALOG_STATUS.md master book matrix & chronological run ledger")
@@ -900,7 +914,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "size-budget":
         report = measure_source(repo.root / "src", file_line_budget=args.max_lines)
         print(format_report(report))
-        return 1 if (args.fail and report["files_over_budget"]) else 0
+        ratchet = load_ratchet(repo.root)
+        if args.tighten:
+            (repo.root / RATCHET_PATH).write_text(
+                json.dumps(tightened_ratchet(report, ratchet), indent=2) + "\n", encoding="utf-8"
+            )
+        problems = ratchet_violations(report, ratchet) if args.ratchet else []
+        for problem in problems:
+            print(f"RATCHET: {problem}")
+        return 1 if (problems or (args.fail and report["files_over_budget"])) else 0
 
     if args.command == "status":
         doc = build_catalog_status(paths=repo, write_markdown=True)

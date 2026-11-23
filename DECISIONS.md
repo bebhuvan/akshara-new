@@ -1074,3 +1074,16 @@ read it first).
 **Open, not fixed here (counts above, evidence in the brief):** footnote spills in 11 other books; severed paragraphs at inline figures (a heuristic candidate: Beveridge I–II plus others, needs an answer key first); unlinked back-of-book notes (Loveday, one book); margin notes dropped beside tables (3 books, meets the rule of three); title-page titles dropped.
 
 **Rejected:** a compiler heuristic joining any paragraph that ends on a preposition across pages (one confirmed case; declared per book instead); suppressing the reopened p. 568 findings instead of fixing the row on the scan.
+
+---
+
+## D52 — Anti-cruft rules and a size ratchet; how skills are written (2026-11-23)
+
+**Context:** Every audit wave (D33, D47, D48) added 10–20 compiler guards; 8 files are over the 1,000-line budget and `size-budget` only reported. The owner asked for a pipeline that improves without accumulating cruft, and for a durable rule on writing skills.
+
+**Decided:**
+1. `docs/ARCHITECTURE.md` §9 "Anti-Cruft Rules": measure the reader's book; invariants are cheap, heuristics are debt (test + counter + three books + leave-alone cases + retirement condition); every rule visible in `benchmark --corpus`; fix at the lowest owning layer; deletion is progress; one writer, many critics; no paid change without a free rehearsal.
+2. Size ratchet: `config/size_ratchet.json` records the current size of each over-budget file; `akshara size-budget --ratchet` (now a `./verify` gate) fails if one grows or a new file crosses 1,000 lines. `--tighten` lowers ceilings, never raises them.
+3. `AGENTS.md` §F: skills are procedures that point to the repo's rules and tools, one per workflow, tried on a real task and reviewed by another model before being relied on.
+
+**Rejected:** Making `--fail` (no file over budget) a gate now (would block all work until eight files are split); a separate philosophy document (would duplicate `ARCHITECTURE.md` §9 and drift).

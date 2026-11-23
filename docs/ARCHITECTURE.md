@@ -172,6 +172,34 @@ Generation 5 collapsed at 382 files because VLM quirks and per-book print except
 - **Declarative-First & Rule of Three:** Print quirks observed in 1–2 books live declaratively in `books/<id>/` (`book.toml`, `chapter_map.json`, `corrections/`, `scan_checks/`). Compiler/validator generalizations are admitted only on the **3rd independent book** showing the same structural pattern, backed by an invariant test in [`tests/compiler/test_corpus_invariants.py`](../tests/compiler/test_corpus_invariants.py).
 - **One-In, One-Out + Size Ratchet:** Retire superseded layers (`proofing_site.py`, duplicate export logic) once replacements pass validation, and enforce `akshara size-budget` + [`tests/governance/test_evidence_and_anti_hack_gates.py`](../tests/governance/test_evidence_and_anti_hack_gates.py) in CI (`0` hardcoded `book_id` slugs, `0` Zone A -> `providers` imports).
 
+### Anti-Cruft Rules: How the Pipeline Stays Small While It Gets Better (`D52`)
+
+Each audit finds new defects; the danger is answering each one with another special case until the
+compiler becomes the generation-5 tangle again. These rules decide what may enter the code.
+
+1. **Measure the reader's book, not the pipeline's opinion of it.** Quality claims come from the published
+   output checked against the scan, an answer key, or an always-true corpus counter. The rubric counts known
+   problems; it is never evidence that a book is correct.
+2. **Invariants are cheap; heuristics are debt.** An invariant states something true of every book (every
+   extracted block lands somewhere; every callout links). Add those freely, in `validation/`, with a corpus
+   counter. A heuristic guesses meaning from layout; it costs a test, a counter, three independent books of
+   evidence, a list of cases it must leave alone, and a retirement condition, or it does not go in.
+3. **Every rule earns its keep in numbers.** A compiler or validator rule must be visible in
+   `benchmark --corpus` (how often it fires) and in a test built from a real page. A rule that fires zero
+   times across the corpus for two waves is a deletion candidate.
+4. **Fix the cause at the lowest layer that owns it.** Model slips are cleaned once where text enters
+   (`core/hashes.nfc_text`, `extraction/wire_text.py`); book quirks live in `books/<id>/`; assembly logic lives
+   in the compiler once. Never patch a renderer or a published file to hide an upstream error.
+5. **Size ratchet.** `config/size_ratchet.json` caps every file already over 1,000 lines at its current size;
+   `./verify` fails if one grows or a new file crosses the budget. New behaviour goes into a focused module
+   or replaces lines. Ceilings only go down (`akshara size-budget --tighten`).
+6. **Deletion is progress.** A change that removes a special case, a scaffold past its sunset, or duplicate
+   logic while the corpus counters hold is as valuable as a new feature. Reports state lines added and removed.
+7. **One writer, many critics.** Only one agent edits pipeline code at a time; independent models review,
+   and every claim from any reviewer is checked on the data before it changes anything.
+8. **No paid change without a free rehearsal.** Prompt, reader or model changes are rehearsed on the exam
+   and a stratified canary before any batch; the owner approves spend.
+
 ---
 
 ## 10. Philosophy of Documentation & Clean Repository Topology (D39)

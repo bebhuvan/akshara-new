@@ -9,7 +9,7 @@ There is no army of proofreaders, so models do the reading and checking, and the
 book is measured in minutes. Strangers will read, cite and maintain these editions: a confident
 wrong answer is worse than an honest "not checked".
 
-Skills in `.claude/skills/` (also linked for Gemini) turn sections A–C below into step-by-step
+Skills in `.claude/skills/` (also linked for Gemini; how to write them: section F) turn sections A–C into step-by-step
 procedures: `akshara-audit`, `akshara-change`, and the global `verify-before-claiming`. They add
 procedure, not new rules; if a skill and this file disagree, this file wins and the skill is a bug.
 
@@ -122,3 +122,17 @@ procedure, not new rules; if a skill and this file disagree, this file wins and 
 - Paid probes and bake-offs get a `<= 15`-line entry in `docs/LAB_NOTEBOOK.md`; experiments and
   partial runs compile to `workspace/builds/previews/`, never `library/`. Refresh `CATALOG_STATUS.md`
   with `uv run akshara status`; reclaim renders with `uv run akshara gc` (dry run unless `--apply`).
+
+## F. Skills (how procedures are written down)
+
+Skills live in `.claude/skills/<name>/SKILL.md` (linked into `~/.gemini/config/skills/` for Gemini).
+
+1. A skill is a **procedure for a recurring kind of work** (auditing, changing the pipeline), never a store
+   of project facts. Facts live in the repo; a skill says which files to read and which commands to run.
+2. It never restates or overrides this file. If a rule is missing, add the rule here (and a `DECISIONS.md`
+   entry), then let the skill point to it.
+3. One skill per workflow, not per defect class. Prefer improving an existing skill to adding a new one.
+4. The description says exactly when to use it, in the words an owner or agent would use.
+5. Before relying on a new or changed skill, run it on one real task and have a different model review
+   the result. Remove skills nobody uses.
+6. Engineering rules for keeping the pipeline small are in `docs/ARCHITECTURE.md` §9 ("Anti-Cruft Rules").
