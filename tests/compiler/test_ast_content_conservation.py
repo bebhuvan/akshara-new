@@ -315,3 +315,41 @@ def test_table_title_split_across_a_two_page_spread_is_joined() -> None:
         "Pen<unclear>sions</unclear> in <i>India</i>.",
         "II.—Amounts Paid in England.",
     ]
+
+
+def test_title_above_a_map_with_its_table_below_stays_with_the_table() -> None:
+    # Adversarial review: a title was taken by whatever illustration came next, even when the table it heads
+    # follows the illustration on the same page.
+    blocks = [
+        _blk("p0001-b0001", 1, 1, "heading", "Revenue", [50, 40, 900, 70]),
+        _blk("p0001-b0002", 1, 2, "table_caption", "TABLE I. Revenue by Province", [200, 80, 800, 100]),
+        _blk("p0001-b0003", 1, 3, "illustration", "Map of the provinces of British India", [60, 110, 940, 500]),
+        _blk("p0001-b0004", 1, 4, "table_row", "Province | 1901 | 1911", [50, 520, 950, 540], role="header"),
+        _blk("p0001-b0005", 1, 5, "table_row", "Bengal | 12 | 14", [50, 545, 950, 560]),
+        _blk("p0001-b0006", 1, 6, "table_row", "Madras | 10 | 11", [50, 565, 950, 580]),
+    ]
+    nodes = _nodes(_build(blocks, [1]))
+    assert next(n for n in nodes if n["kind"] == "table")["caption_tagged"] == "TABLE I. Revenue by Province"
+    assert next(n for n in nodes if n["kind"] == "figure")["caption_plain"] != "TABLE I. Revenue by Province"
+
+
+def test_spread_with_the_full_title_on_both_pages_is_not_doubled_and_empty_titles_do_not_crash() -> None:
+    from akshara.compiler.ast_tables import stitch_section_horizontal_spreads
+
+    stubs = ["Europeans", "Natives .", "Europeans", "Natives .", "Europeans"]
+    left = [_blk("p0001-b0003", 1, 1, "table_caption", "TABLE II. Pensions in India.", [0, 55, 1000, 72])]
+    left += [
+        _blk(f"p0001-b00{10 + i}", 1, 2 + i, "table_row", f"{s} | {20 + i} | {2_000 + i}", [0, 200 + 30 * i, 1000, 225])
+        for i, s in enumerate(stubs)
+    ]
+    right = [_blk("p0002-b0003", 2, 1, "table_caption", "TABLE II. Pensions in India.", [0, 55, 1000, 72])]
+    right += [
+        _blk(
+            f"p0002-b00{10 + i}", 2, 2 + i, "table_row", f"{i + 1} | 1,{i}00 | 3 | 4,500", [0, 200 + 30 * i, 1000, 225]
+        )
+        for i in range(5)
+    ]
+    out = stitch_section_horizontal_spreads(left + right)
+    assert [b["tagged_text"] for b in out if b["type"] == "table_caption"] == ["TABLE II. Pensions in India."]
+    left[0]["plain_text"] = left[0]["tagged_text"] = ""
+    stitch_section_horizontal_spreads(left + right)  # must not raise

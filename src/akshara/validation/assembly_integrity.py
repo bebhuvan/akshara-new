@@ -202,14 +202,19 @@ def find_blocks_published_twice(ast_doc: dict[str, Any]) -> list[str]:
     """Always-true rule: no extracted block is published in more than one place (D54)."""
     seen: dict[str, int] = {}
     for sec in ast_doc.get("sections") or []:
-        for node in sec.get("nodes") or []:
-            ids = list(node.get("block_ids") or []) + ([node["block_id"]] if node.get("block_id") else [])
-            ids += [str(m.get("block_id")) for m in node.get("margin_notes") or [] if m.get("block_id")]
-            for bid in ids:
-                seen[str(bid)] = seen.get(str(bid), 0) + 1
-        for fn in sec.get("footnotes") or []:
-            for bid in fn.get("source_block_ids") or []:
-                seen[str(bid)] = seen.get(str(bid), 0) + 1
+        stack: list[Any] = [sec.get("nodes") or [], sec.get("footnotes") or []]
+        while stack:
+            item = stack.pop()
+            if isinstance(item, list):
+                stack.extend(item)
+            elif isinstance(item, dict):
+                for key, value in item.items():
+                    if key in _BLOCK_ID_FIELDS:
+                        for bid in value if isinstance(value, list) else [value]:
+                            if bid:
+                                seen[str(bid)] = seen.get(str(bid), 0) + 1
+                    elif isinstance(value, (dict, list)):
+                        stack.append(value)
     return sorted(bid for bid, n in seen.items() if n > 1)
 
 

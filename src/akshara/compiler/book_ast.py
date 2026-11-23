@@ -642,7 +642,9 @@ def build_book_ast(
                             occ_by_nid=occ_by_temp_nid,
                             claimed_order=section_claimed_temp_nids,
                         )
-                    discarded.append({"block_id": bid, "reason": "repeated_table_header"})
+                    if blk.get("type") in {"table_row", "table_caption"}:
+                        # The drop list comes from the page-pair model: only table furniture is excused (D55).
+                        discarded.append({"block_id": bid, "reason": "repeated_table_header"})
                     continue
 
                 btype = blk["type"]
@@ -903,11 +905,22 @@ def build_book_ast(
                     fig_id = f"fig-{figure_counter:03d}"
                     caption_tagged: str | None = None
                     caption_plain: str | None = None
-                    # A title above a family tree ("Table I / Slave Kings") is that figure's caption.
-                    cap_tagged_parts: list[str] = [t["tagged"] for t in pending_titles]
-                    cap_plain_parts: list[str] = [t["plain"] for t in pending_titles]
-                    title_ids = [i for t in pending_titles for i in t["block_ids"]]
-                    pending_titles.clear()
+                    # A title above a family tree ("Table I / Slave Kings") is that figure's caption, unless its
+                    # table follows the figure on the page (a map between a title and its table).
+                    next_kind = next(
+                        (
+                            nb["type"]
+                            for nb in p_blocks[b_idx + 1 :]
+                            if nb.get("type") in {"table_row", "table_caption"}
+                        ),
+                        None,
+                    )
+                    takes_titles = next_kind != "table_row"
+                    cap_tagged_parts: list[str] = [t["tagged"] for t in pending_titles] if takes_titles else []
+                    cap_plain_parts: list[str] = [t["plain"] for t in pending_titles] if takes_titles else []
+                    title_ids = [i for t in pending_titles for i in t["block_ids"]] if takes_titles else []
+                    if takes_titles:
+                        pending_titles.clear()
                     if "<sup>" in str(blk.get("tagged_text") or "") or "(" in str(blk.get("tagged_text") or ""):
                         illus_linked = _attach_inline_note_refs(
                             blk,

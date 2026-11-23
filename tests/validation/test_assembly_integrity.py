@@ -311,3 +311,14 @@ def test_missing_check_covers_table_rows_titles_and_figures() -> None:
     ast_doc["sections"][0]["discarded_blocks"] = [{"block_id": "p0101-b0004", "reason": "printer_ornament"}]
     missing = ai.find_content_blocks_missing_from_ast(ast_doc, [title, right_row, lost_row, ornament, lost_figure])
     assert [b["block_id"] for b in missing] == ["p0314-b0003", "p0313-b0008", "p0102-b0004"]
+
+
+def test_published_twice_reads_title_and_spread_ids() -> None:
+    # Adversarial review: a title carried in a table's caption_block_ids and again as a paragraph was not seen.
+    ast_doc = _ast(
+        [
+            {"kind": "table", "caption_block_ids": ["p0314-b0004"], "body_rows": [{"right_block_id": "p0313-b0007"}]},
+            {"kind": "paragraph", "block_ids": ["p0314-b0004", "p0313-b0007"], "tagged_text": "TABLE III. Excise"},
+        ]
+    )
+    assert ai.find_blocks_published_twice(ast_doc) == ["p0313-b0007", "p0314-b0004"]

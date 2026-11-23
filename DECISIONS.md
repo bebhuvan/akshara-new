@@ -1183,3 +1183,19 @@ read it first).
 3. The two copies of the failed-call helper became one, `release_error_or_record()` in `core/cost.py`; only fallback labels differed ("error"/"failed", "gemini"/"unknown").
 
 **Rejected:** a lock timeout on waiting workers (hides the leak); keeping a leaked reservation reserved (the deadlock itself).
+
+---
+
+## D59 — Corrections from the adversarial review of D55–D58 (2026-11-23)
+
+**Context:** A Sonnet subagent tried to break the D55–D58 commits (read-only; rebuilt all 66 books in memory; ran 153 tests). No high-severity findings; the cost-slot change (D58) checked clean at all 16 sites. Three medium and four low findings, each confirmed by it on synthetic pages, none seen on the shelf.
+
+**Decided (each with a test):**
+1. A pending title goes to an illustration only if no table row follows it on the page; a map between a title and its table no longer takes the title.
+2. A spread whose two pages both print the whole title keeps it once; an empty title half no longer crashes the stitcher.
+3. `ast_blocks_published_twice` reads the same id fields as the missing-block check (`caption_block_ids`, `right_block_id`, footnote `source_block_ids`).
+4. The model-supplied repeated-header drop list excuses only table rows and titles in `discarded_blocks`; any other type it drops is still reported.
+
+**Measured:** whole-shelf build: no published text changes; missing blocks 1 (D48 footnote), published twice 0.
+
+**Left as is:** fragments under 12 letters or digits stay unchecked (310 on the shelf, 307 of them chapter-marker scraps); a rescue that hits the ceiling marks every later rescued page fail-closed (as the live path does).

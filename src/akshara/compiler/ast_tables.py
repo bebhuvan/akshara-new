@@ -65,6 +65,9 @@ def stitch_section_horizontal_spreads(sec_blocks: list[dict[str, Any]]) -> list[
                     ):
                         l_plain = lh["plain_text"].strip()
                         r_plain = rh["plain_text"].strip()
+                        if not l_plain or not r_plain:
+                            g_i += 2
+                            continue
                         sep = (
                             ""
                             if (
@@ -77,7 +80,9 @@ def stitch_section_horizontal_spreads(sec_blocks: list[dict[str, Any]]) -> list[
                         # Join the tagged text: italics and <unclear> marks are part of the reading (D4).
                         l_tagged = str(lh.get("tagged_text") or l_plain).strip()
                         r_tagged = str(rh.get("tagged_text") or r_plain).strip()
-                        ct, cp, _ = parse_tagged_text(f"{l_tagged}{sep}{r_tagged}")
+                        # Both pages may print the whole title: keep it once.
+                        same = r_plain.casefold() in l_plain.casefold()
+                        ct, cp, _ = parse_tagged_text(l_tagged if same else f"{l_tagged}{sep}{r_tagged}")
                         heading_merges[lh["block_id"]] = (ct, cp, rh["block_id"])
                         consumed_ids.add(rh["block_id"])
 
