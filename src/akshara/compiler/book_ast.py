@@ -23,6 +23,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from akshara.compiler.chapter_map import resolve_manual_sections
 from akshara.compiler.margin_notes import map_margin_notes
 from akshara.compiler.page_furniture import BARE_SECTION_HEAD_RE, is_repeated_section_furniture
 from akshara.compiler.prose_seams import (
@@ -1332,54 +1333,7 @@ def _resolve_section_specs(
         data = json.loads(chapter_map_path.read_text(encoding="utf-8"))
         sections = data.get("sections") or []
         if sections:
-            idx_by_bid = {str(b["block_id"]): i for i, b in enumerate(clean_blocks)}
-            resolved_manual: list[dict[str, Any]] = []
-            for s in sections:
-                spec_copy = dict(s)
-                raw_segs = spec_copy.get("segments") or []
-                if raw_segs:
-                    blk_segs: list[tuple[int, int]] = []
-                    for seg in raw_segs:
-                        seg_sb = seg.get("start_block_id")
-                        seg_eb = seg.get("end_block_id")
-                        if seg_sb and str(seg_sb) in idx_by_bid:
-                            si = idx_by_bid[str(seg_sb)]
-                        else:
-                            seg_sp = int(seg["start_page"])
-                            si = next(
-                                (i for i, b in enumerate(clean_blocks) if int(b["page_number"]) >= seg_sp),
-                                len(clean_blocks),
-                            )
-                        if seg_eb and str(seg_eb) in idx_by_bid:
-                            ei = idx_by_bid[str(seg_eb)] + 1
-                        else:
-                            end_seg_p = int(seg["end_page"])
-                            last_seg_i = max(
-                                (i for i, b in enumerate(clean_blocks) if int(b["page_number"]) <= end_seg_p),
-                                default=len(clean_blocks) - 1,
-                            )
-                            ei = last_seg_i + 1
-                        if ei > si:
-                            blk_segs.append((si, ei))
-                    if blk_segs:
-                        spec_copy["block_segments"] = blk_segs
-                        spec_copy["start_block_idx"] = blk_segs[0][0]
-                        spec_copy["end_block_idx"] = blk_segs[-1][1]
-                else:
-                    s_bid = spec_copy.get("start_block_id")
-                    e_bid = spec_copy.get("end_block_id")
-                    if s_bid and str(s_bid) in idx_by_bid:
-                        spec_copy["start_block_idx"] = idx_by_bid[str(s_bid)]
-                    if e_bid and str(e_bid) in idx_by_bid:
-                        spec_copy["end_block_idx"] = idx_by_bid[str(e_bid)] + 1
-                    elif "start_block_idx" in spec_copy and "end_block_idx" not in spec_copy:
-                        end_p = int(spec_copy["end_page"])
-                        last_i = max(
-                            (i for i, b in enumerate(clean_blocks) if int(b["page_number"]) <= end_p),
-                            default=len(clean_blocks) - 1,
-                        )
-                        spec_copy["end_block_idx"] = last_i + 1
-                resolved_manual.append(spec_copy)
+            resolved_manual = resolve_manual_sections(sections, clean_blocks)
             # Completeness guard: never drop non-empty blocks sitting before the first or after the last manual section!
             if clean_blocks and resolved_manual:
                 first_spec = resolved_manual[0]

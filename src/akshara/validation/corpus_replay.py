@@ -66,6 +66,7 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "false_locus_margin_notes",
     "ast_escaped_control_sequences",
     "ast_content_blocks_missing",
+    "ast_blocks_published_twice",
     "suspected_dead_body_callouts",
     "suspected_footnote_spills_into_body",
     "suspected_severed_paragraphs",
@@ -208,6 +209,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "false_locus_margin_notes": 0,
         "ast_escaped_control_sequences": 0,
         "ast_content_blocks_missing": 0,
+        "ast_blocks_published_twice": 0,
         "suspected_dead_body_callouts": 0,
         "suspected_footnote_spills_into_body": 0,
         "suspected_severed_paragraphs": 0,
@@ -232,6 +234,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         counts["ast_thead_rowspan_overflows"] += count_ast_thead_rowspan_overflows(ast_doc)
         counts["ast_escaped_control_sequences"] += assembly_integrity.count_escaped_control_sequences(ast_doc)
         counts["suspected_dead_body_callouts"] += len(assembly_integrity.find_bare_body_callouts(ast_doc))
+        counts["ast_blocks_published_twice"] += len(assembly_integrity.find_blocks_published_twice(ast_doc))
         counts["suspected_severed_paragraphs"] += len(assembly_integrity.find_severed_paragraphs(ast_doc))
 
         if cfg.active_run_id:

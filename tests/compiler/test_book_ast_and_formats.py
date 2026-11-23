@@ -1323,3 +1323,36 @@ def test_d48_plate_apparatus_deferral_margin_seam_guards_and_apparatus_integrity
     assert tbl["header_rows"][0]["cells"][0]["rowspan"] == 2
     assert [c["plain_text"] for c in tbl["body_rows"][-1]["cells"]] == ["", "2,000"]
     assert [m["plain_text"] for m in tbl["margin_notes"]] == ["Civil suits."]
+
+
+def test_chapter_map_anchor_on_discarded_furniture_snaps_to_nearest_kept_block() -> None:
+    # Opus audit, speeches-writings-sarojini-naidu p. 67: a section's end_block_id named a page ornament the
+    # compiler discards, so the section ran to the end of the page and the next section's poem was printed twice.
+    from akshara.compiler.chapter_map import resolve_manual_sections
+
+    clean = [
+        {"block_id": "p0066-b0004", "page_number": 66},
+        {"block_id": "p0067-b0003", "page_number": 67},  # last line of chapter 9
+        # p0067-b0004 (ornament) was discarded
+        {"block_id": "p0067-b0005", "page_number": 67},  # "IN MEMORIAM: GOKHALE" (chapter 10)
+        {"block_id": "p0067-b0006", "page_number": 67},
+    ]
+    sections = [
+        {
+            "title": "Reminiscences",
+            "start_page": 66,
+            "end_page": 67,
+            "start_block_id": "p0066-b0004",
+            "end_block_id": "p0067-b0004",
+        },
+        {
+            "title": "In Memoriam",
+            "start_page": 67,
+            "end_page": 67,
+            "start_block_id": "p0067-b0004",
+            "end_block_id": "p0067-b0006",
+        },
+    ]
+    first, second = resolve_manual_sections(sections, clean)
+    assert (first["start_block_idx"], first["end_block_idx"]) == (0, 2)
+    assert (second["start_block_idx"], second["end_block_idx"]) == (2, 4)

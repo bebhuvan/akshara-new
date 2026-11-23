@@ -195,3 +195,38 @@ def test_prose_below_a_footnote_on_the_same_page_is_a_suspect() -> None:
         },
     ]
     assert [b["block_id"] for b in ai.find_prose_below_footnotes(page)] == ["p0105-b0010"]
+
+
+def test_a_block_published_twice_is_counted() -> None:
+    # Opus audit: speeches-writings-sarojini-naidu printed the Gokhale poem at the end of one chapter and again in
+    # the next. Every block must appear in exactly one place.
+    ast_doc = {
+        "sections": [
+            {
+                "title": "A",
+                "nodes": [{"kind": "verse", "block_id": "p0067-b0007", "tagged_text": "x"}],
+                "footnotes": [],
+            },
+            {
+                "title": "B",
+                "nodes": [
+                    {"kind": "verse", "block_id": "p0067-b0007", "tagged_text": "x"},
+                    {
+                        "kind": "paragraph",
+                        "block_ids": ["p0067-b0008"],
+                        "tagged_text": "y",
+                        "margin_notes": [{"block_id": "p0067-b0009", "tagged_text": "m"}],
+                    },
+                ],
+                "footnotes": [
+                    {
+                        "note_id": "n",
+                        "source_block_ids": ["p0067-b0010"],
+                        "linked_from_block_id": "p0067-b0008",
+                        "tagged_text": "f",
+                    }
+                ],
+            },
+        ]
+    }
+    assert ai.find_blocks_published_twice(ast_doc) == ["p0067-b0007"]
