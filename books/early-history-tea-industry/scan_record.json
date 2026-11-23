@@ -1,0 +1,42 @@
+{
+  "retrieved_at": "2026-11-23T18:26:51Z",
+  "retrieved_from": "https://archive.org/metadata/cu31924013772441/metadata",
+  "metadata": {
+    "mediatype": "texts",
+    "collection": [
+      "cornell",
+      "americana"
+    ],
+    "title": "The early history of the tea industry in north-east India",
+    "identifier": "cu31924013772441",
+    "uploader": "hank@archive.org",
+    "addeddate": "2009-10-17 03:39:46",
+    "identifier-access": "http://www.archive.org/details/cu31924013772441",
+    "identifier-ark": "ark:/13960/t0pr8bd42",
+    "sponsor": "MSN",
+    "contributor": "Cornell University Library",
+    "description": "The metadata below describe the original scanning. Follow the \"All Files: HTTP\" link in the \"View the book\" box to the left to find XML files that contain more metadata about the original images and the derived formats (OCR results, PDF etc.). See also the <a href=\"http://www.archive.org/about/faqs.php#140\" rel=\"ugc nofollow\">What is the directory structure for the texts?</a> FAQ for information about file content and naming conventions.",
+    "lccn": "19000083",
+    "camera": "EOS-1Ds",
+    "lcamid": "335454",
+    "rcamid": "318640",
+    "operator": "tfollett",
+    "scanner": "Kirtas APT 2400",
+    "ppi": "300",
+    "creator": "Mann, Harold H. (Harold Hart), b. 1872",
+    "publisher": "Calcutta, Printed by D.L. Monro, the Calcutta general printing co., ld.",
+    "date": "1918",
+    "subject": "Tea trade",
+    "language": "eng",
+    "imagecount": "44",
+    "ocr": "ABBYY FineReader 8.0",
+    "scandate": "20080324003652",
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "publicdate": "2009-10-22 14:30:41",
+    "filesxml": "Wed Mar 17 9:38:09 UTC 2010",
+    "backup_location": "ia903604_6",
+    "openlibrary_edition": "OL24176004M",
+    "openlibrary_work": "OL76276W"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-11-23T18:26:43Z",
+  "retrieved_from": "https://archive.org/metadata/comprehensivehis02beveuoft/metadata",
+  "metadata": {
+    "title": "A comprehensive history of India, civil, military, and social, from the first landing of the English to the suppression of the Sepoy revolt; including an outline of the early history of Hindoostan",
+    "volume": "2",
+    "creator": "Beveridge, Henry, 1837-1929",
+    "subject": [
+      "India -- History Sepoy Rebellion, 1857-1858",
+      "India -- History"
+    ],
+    "description": "26",
+    "publisher": "London, Blackie",
+    "date": "[n.d.]",
+    "language": "eng",
+    "sponsor": "msn",
+    "contributor": "Robarts - University of Toronto",
+    "scanningcenter": "uoft",
+    "mediatype": "texts",
+    "collection": [
+      "robarts",
+      "toronto",
+      "university_of_toronto"
+    ],
+    "call_number": "AEK-6597",
+    "updatedate": "2007-12-19 22:05:24",
+    "updater": "Pierre Custodio",
+    "identifier": "comprehensivehis02beveuoft",
+    "uploader": "pierre@archive.org",
+    "addeddate": "2007-12-19 22:05:37",
+    "publicdate": "2007-12-19 22:06:12",
+    "imagecount": "898",
+    "ppi": "400",
+    "camera": "Canon 5D",
+    "operator": "gabriel@archive.org",
+    "scanner": "scribe21",
+    "scandate": "20071220015931",
+    "identifier-access": "http://www.archive.org/details/comprehensivehis02beveuoft",
+    "identifier-ark": "ark:/13960/t1td9rf2z",
+    "curatestate": "approved",
+    "curatecode": "ut",
+    "sponsordate": "20080531",
+    "curation": "[curator]julie@archive.org[/curator][date]20080603171040[/date][state]approved[/state]",
+    "foldoutcount": "0",
+    "scanfactors": "0",
+    "repub_state": "4",
+    "filesxml": [
+      "Mon Aug 17 23:43:25 UTC 2009",
+      "Wed Dec 23 20:39:11 UTC 2020"
+    ],
+    "backup_location": "ia903601_17",
+    "openlibrary_edition": "OL7047343M",
+    "openlibrary_work": "OL15246762W",
+    "external-identifier": "urn:oclc:record:848245448",
+    "ocr_module_version": "0.0.14",
+    "ocr_converted": "abbyy-to-hocr 1.1.11",
+    "page_number_confidence": "95",
+    "page_number_module_version": "1.0.5",
+    "pdf_degraded": "invalid-jp2-headers",
+    "pdf_module_version": "0.0.25"
+  }
+}

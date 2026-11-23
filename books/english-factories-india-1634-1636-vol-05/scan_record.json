@@ -1,0 +1,71 @@
+{
+  "retrieved_at": "2026-11-23T18:28:08Z",
+  "retrieved_from": "https://archive.org/metadata/englishfactories05fostuoft/metadata",
+  "metadata": {
+    "title": "The English factories in India, 1618-1669 : a calendar of documents in the India Office, British Museum and Public Record Office",
+    "volume": "5",
+    "creator": "Foster, William, Sir, 1863-1951",
+    "subject": [
+      "East India Company",
+      "India -- History",
+      "India -- Commerce and industries",
+      "England -- Commerce and industries",
+      "genealogy"
+    ],
+    "description": [
+      "v. 1. 1618-21.- v. 2. 1622-23.- v. 3. 1624-29.- v. 4. 1630-33.- v. 5. 1634-36.- v. 6. 1637-41.- v. 7. 1642-45.- v. 8. 1646-50.- v. 9. 1651-54.- v. 10. 1655-1660.- v. 11. 1661-64.- v. 12. 1665-1667.- v. 13. 1668-1669",
+      "26"
+    ],
+    "publisher": "Oxford : Clarendon Press",
+    "date": "1906-1927",
+    "language": "eng",
+    "copyright-evidence-operator": "Pierre Custodio",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "copyright-region": "US",
+    "copyright-evidence": "Evidence reported by Pierre Custodio for item englishfactories05fostuoft on April 9, 2008: no visible notice of copyright; stated date is 1911.",
+    "copyright-evidence-date": "20080409212527",
+    "sponsor": "MSN",
+    "contributor": "Robarts - University of Toronto",
+    "scanningcenter": "uoft",
+    "mediatype": "texts",
+    "collection": [
+      "robarts",
+      "toronto",
+      "university_of_toronto"
+    ],
+    "call_number": "AEO-7031",
+    "updatedate": "2008-04-09 21:25:47",
+    "updater": "Pierre Custodio",
+    "identifier": "englishfactories05fostuoft",
+    "uploader": "pierre@archive.org",
+    "addeddate": "2008-04-09 21:25:50",
+    "publicdate": "2008-04-09 21:25:55",
+    "imagecount": "410",
+    "ppi": "400",
+    "camera": "Canon 5D",
+    "operator": "scanner-nicky-shieh@archive.org",
+    "scanner": "scribe11.toronto.archive.org",
+    "scandate": "20080414145335",
+    "foldoutcount": "0",
+    "identifier-access": "http://www.archive.org/details/englishfactories05fostuoft",
+    "identifier-ark": "ark:/13960/t7zk5d619",
+    "bookplateleaf": "0002",
+    "notes": "No+Contents+Page",
+    "curation": "[curator]julie@archive.org[/curator][date]20080523042711[/date][state]approved[/state]",
+    "sponsordate": "20080430",
+    "filesxml": [
+      "Tue Aug 18 16:51:53 UTC 2009",
+      "Thu Dec 24 4:37:06 UTC 2020"
+    ],
+    "repub_state": "4",
+    "backup_location": "ia903601_30",
+    "openlibrary_edition": "OL23297565M",
+    "openlibrary_work": "OL1150583W",
+    "external-identifier": "urn:oclc:record:848257224",
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "99",
+    "page_number_module_version": "1.0.3",
+    "pdf_module_version": "0.0.23"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "retrieved_at": "2026-11-23T18:27:12Z",
+  "retrieved_from": "https://archive.org/metadata/ed2economichisto00dutt/metadata",
+  "metadata": {
+    "title": "The economic history of India under early British rule; from the rise of the British power in 1757 to the accession of Queen Victoria in 1837",
+    "creator": "Dutt, Romesh Chunder, 1848-1909",
+    "description": [
+      "Bibliographical footnotes",
+      "52"
+    ],
+    "publisher": "London, K. Paul, Trench, Trübner",
+    "date": "1906",
+    "language": "eng",
+    "page-progression": "lr",
+    "sponsor": "University of Toronto",
+    "contributor": "Robarts - University of Toronto",
+    "scanningcenter": "uoft",
+    "mediatype": "texts",
+    "collection": [
+      "robarts",
+      "toronto",
+      "university_of_toronto"
+    ],
+    "call_number": "AEN-9763",
+    "repub_state": "4",
+    "updatedate": "2010-12-01 22:05:20",
+    "updater": "AlexAitken",
+    "identifier": "ed2economichisto00dutt",
+    "uploader": "alexaitken@archive.org",
+    "addeddate": "2010-12-01 22:05:23",
+    "publicdate": "2010-12-01 22:05:29",
+    "scanner": "scribe10.toronto.archive.org",
+    "ppi": "400",
+    "camera": "Canon 5D",
+    "operator": "scanner-naomi-hocura@archive.org",
+    "scandate": "20101202014606",
+    "imagecount": "470",
+    "foldoutcount": "0",
+    "identifier-access": "http://www.archive.org/details/ed2economichisto00dutt",
+    "identifier-ark": "ark:/13960/t54f2kp6j",
+    "bookplateleaf": "0006",
+    "curation": "[curator]sharda@archive.org[/curator][date]20101221001344[/date][state]approved[/state]",
+    "sponsordate": "20101231",
+    "backup_location": "ia903607_22",
+    "openlibrary_edition": "OL24489402M",
+    "openlibrary_work": "OL315283W",
+    "external-identifier": "urn:oclc:record:1043029064",
+    "filesxml": "Thu Dec 24 3:18:58 UTC 2020",
+    "subject": [
+      "India -- Economic conditions",
+      "India -- Politics and government"
+    ],
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "96",
+    "page_number_module_version": "1.0.3",
+    "pdf_module_version": "0.0.23"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "retrieved_at": "2026-11-23T18:31:16Z",
+  "retrieved_from": "https://archive.org/metadata/introductiontope00ranarich/metadata",
+  "metadata": {
+    "title": "Introduction to the Peishwa's diaries : a paper read before the Bombay branch of the Royal Asiatic Society",
+    "creator": "Ranade, Mahadev Govind, Rao Bahadur, 1842-1901",
+    "subject": [
+      "Selections from the Peshwa daftar",
+      "Marathas -- History",
+      "Maharashtra (India) -- History"
+    ],
+    "publisher": "Poona : Printed at the Civil Military Orphanage Press",
+    "date": "1900",
+    "language": "eng",
+    "copyright-evidence-operator": "judyjordan",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "copyright-region": "US",
+    "copyright-evidence": "Evidence reported by judyjordan for item introductiontope00ranarich on February 28, 2008: no visible notice of copyright; exact publication date unknown.",
+    "copyright-evidence-date": "20080228223306",
+    "sponsor": "MSN",
+    "contributor": "University of California Libraries",
+    "scanningcenter": "rich",
+    "mediatype": "texts",
+    "call_number": "nrlf_ucb:GLAD-151036592",
+    "collection-library": "nrlf_ucb",
+    "identifier-bib": "GLAD-151036592",
+    "updatedate": "2008-02-28 22:33:10",
+    "updater": "judyjordan",
+    "identifier": "introductiontope00ranarich",
+    "uploader": "jordan@archive.org",
+    "addeddate": "2008-02-28 22:30:01",
+    "publicdate": "2008-02-28 22:32:37",
+    "imagecount": "52",
+    "ppi": "500",
+    "lcamid": "333345",
+    "rcamid": "308821",
+    "camera": "1Ds",
+    "operator": "scanner-sierk-beij@archive.org",
+    "scanner": "rich3",
+    "scandate": "20080304024103",
+    "identifier-access": "http://www.archive.org/details/introductiontope00ranarich",
+    "identifier-ark": "ark:/13960/t7zk5bv8c",
+    "curation": "[curator]julie@archive.org[/curator][date]20080501062639[/date][state]approved[/state]",
+    "sponsordate": "20080331",
+    "filesxml": [
+      "Thu Mar 18 3:09:59 UTC 2010",
+      "Thu Dec 24 19:18:22 UTC 2020"
+    ],
+    "collection": [
+      "cdl",
+      "americana"
+    ],
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "backup_location": "ia903601_25",
+    "openlibrary_edition": "OL14015196M",
+    "openlibrary_work": "OL1771150W",
+    "external-identifier": "urn:oclc:record:1047493854",
+    "oclc-id": "1646341",
+    "description": [
+      "38 p. ; 21 cm",
+      "Cover title"
+    ],
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "79",
+    "page_number_module_version": "1.0.3"
+  }
+}

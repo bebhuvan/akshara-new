@@ -1,0 +1,35 @@
+{
+  "retrieved_at": "2026-11-23T18:27:48Z",
+  "retrieved_from": "https://archive.org/metadata/tdl.46404-the-english-factories-in-india-1622-1623-a-calendar-of-documents-in-th/metadata",
+  "metadata": {
+    "identifier": "tdl.46404-the-english-factories-in-india-1622-1623-a-calendar-of-documents-in-th",
+    "collection": [
+      "TamilVirtualAcademy",
+      "JaiGyan"
+    ],
+    "language": "tam",
+    "mediatype": "texts",
+    "original_url": "https://tamildigitallibrary.in/Articles/%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D-46404-The%20English%20factories%20in%20India%201622-1623-a%20calendar%20of%20documents%20in%20the%20India%20office%20and%20British%20museum",
+    "scanner": "Internet Archive Python library 5.4.0",
+    "subject": "Book",
+    "title": "நூல் - The English factories in India 1622-1623  : a calendar of documents in the India office and British museum",
+    "uploader": "omshivaprakash@gmail.com",
+    "collection_added": "JaiGyan",
+    "publicdate": "2026-05-27 10:56:38",
+    "addeddate": "2026-05-27 10:56:38",
+    "identifier-access": "http://archive.org/details/tdl.46404-the-english-factories-in-india-1622-1623-a-calendar-of-documents-in-th",
+    "identifier-ark": "ark:/13960/s2g6sk49f04",
+    "ppi": "533",
+    "ocr": "tesseract 5.3.0-6-g76ae",
+    "ocr_parameters": "-l tam",
+    "ocr_module_version": "0.0.21",
+    "ocr_detected_script": "Latin",
+    "ocr_detected_script_conf": "0.9834",
+    "ocr_detected_lang": "ta",
+    "ocr_detected_lang_conf": "1.0000",
+    "page_number_confidence": "91",
+    "page_number_module_version": "1.0.5",
+    "pdf_degraded": "invalid-jp2-headers",
+    "pdf_module_version": "0.0.25"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-11-23T18:30:30Z",
+  "retrieved_from": "https://archive.org/metadata/expositionofprac00ramm/metadata",
+  "metadata": {
+    "title": "Exposition of the practical operation of the judicial and revenue systems of India, and of the general character and condition of its native inhabitants, as submitted in evidence to the authorities in England. With notes and illustrations ..",
+    "creator": "Rammohun Roy, Raja, 1772?-1833",
+    "subject": [
+      "India -- Politics and government 1765-1947",
+      "India -- Economic conditions"
+    ],
+    "publisher": "London : Smith, Elder",
+    "date": "1832",
+    "language": "eng",
+    "copyright-evidence-operator": "tomworkman",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "copyright-region": "US",
+    "copyright-evidence": "Evidence reported by tomworkman for item expositionofprac00ramm on August 11, 2008: no visible notice of copyright; stated date is 1832.",
+    "copyright-evidence-date": "20080811215136",
+    "sponsor": "MSN",
+    "contributor": "University of California Libraries",
+    "scanningcenter": "la",
+    "mediatype": "texts",
+    "call_number": "SRLF_UCLA:LAGE-2674723",
+    "collection-library": "SRLF_UCLA",
+    "identifier-bib": "LAGE-2674723",
+    "repub_state": "4",
+    "updatedate": "2008-08-11 21:51:41",
+    "updater": "tomworkman",
+    "identifier": "expositionofprac00ramm",
+    "uploader": "tomworkman@archive.org",
+    "addeddate": "2008-08-11 21:50:43",
+    "publicdate": "2008-08-11 21:50:52",
+    "ppi": "400",
+    "camera": "Canon 5D",
+    "operator": "scanner-kelly-critch@archive.org",
+    "scanner": "scribe10.la.archive.org",
+    "scandate": "20080813143334",
+    "imagecount": "162",
+    "foldoutcount": "1",
+    "identifier-access": "http://www.archive.org/details/expositionofprac00ramm",
+    "identifier-ark": "ark:/13960/t3bz6c222",
+    "scanfactors": "0",
+    "curation": "[curator]julie@archive.org[/curator][date]20080829001937[/date][state]approved[/state]",
+    "collection": [
+      "cdl",
+      "americana"
+    ],
+    "backup_location": "ia903602_9",
+    "external-identifier": "urn:oclc:record:1045386649",
+    "filesxml": [
+      "Thu Dec 24 6:12:38 UTC 2020",
+      "Thu Dec 31 22:29:42 UTC 2020"
+    ],
+    "lccn": "08011550",
+    "oclc-id": "4269537",
+    "description": "xvi, 130 p. 23 cm",
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "91",
+    "page_number_module_version": "1.0.3"
+  }
+}

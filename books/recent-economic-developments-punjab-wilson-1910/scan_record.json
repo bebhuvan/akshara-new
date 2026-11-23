@@ -1,0 +1,63 @@
+{
+  "retrieved_at": "2026-11-23T18:31:26Z",
+  "retrieved_from": "https://archive.org/metadata/recenteconomicde00wilsrich/metadata",
+  "metadata": {
+    "title": "Recent economic developments in the Punjab. A paper read by Sir James Wilson ... to the Royal Economic Society, on the 9th February, 1910",
+    "creator": "Wilson, James, Sir, 1853-1926",
+    "subject": "Punjab (India) -- Economic conditions",
+    "publisher": "[London] : Printed by R. Clay and Sons, Limited",
+    "date": "1910",
+    "language": "eng",
+    "copyright-evidence-operator": "Internet Archive biblio tool",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "copyright-region": "US",
+    "copyright-evidence": "Evidence reported by Internet Archive biblio tool for item recenteconomicde00wilsrich on March 10, 2008: no visible notice of copyright; stated date is 1910.",
+    "copyright-evidence-date": "20080310230059",
+    "sponsor": "MSN",
+    "contributor": "University of California Libraries",
+    "scanningcenter": "rich",
+    "mediatype": "texts",
+    "call_number": "nrlf_ucb:GLAD-50478400",
+    "collection-library": "nrlf_ucb",
+    "identifier-bib": "GLAD-50478400",
+    "updatedate": "2008-03-10 23:01:02",
+    "updater": "judyjordan",
+    "identifier": "recenteconomicde00wilsrich",
+    "uploader": "jordan@archive.org",
+    "addeddate": "2008-03-10 23:01:04",
+    "publicdate": "2008-03-10 23:01:36",
+    "imagecount": "66",
+    "ppi": "500",
+    "camera": "Canon 5D",
+    "operator": "scanner-jennifer-mansfield@archive.org",
+    "scanner": "scribe10",
+    "scandate": "20080311204949",
+    "identifier-access": "http://www.archive.org/details/recenteconomicde00wilsrich",
+    "identifier-ark": "ark:/13960/t89g5p145",
+    "curation": "[curator]julie@archive.org[/curator][date]20080518063744[/date][state]approved[/state]",
+    "sponsordate": "20080331",
+    "filesxml": [
+      "Wed Aug 19 3:30:29 UTC 2009",
+      "Fri Dec 25 22:58:55 UTC 2020"
+    ],
+    "collection": [
+      "cdl",
+      "americana"
+    ],
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "backup_location": "ia903601_26",
+    "openlibrary_edition": "OL22891474M",
+    "openlibrary_work": "OL5978043W",
+    "external-identifier": "urn:oclc:record:1051738176",
+    "oclc-id": "12231808",
+    "description": [
+      "56 p., 1 l. 25 cm",
+      "Cover-title"
+    ],
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "70",
+    "page_number_module_version": "1.0.3"
+  }
+}

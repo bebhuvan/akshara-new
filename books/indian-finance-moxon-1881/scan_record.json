@@ -1,0 +1,73 @@
+{
+  "retrieved_at": "2026-11-23T18:30:00Z",
+  "retrieved_from": "https://archive.org/metadata/indianfinance00moxorich/metadata",
+  "metadata": {
+    "title": "Indian finance",
+    "creator": [
+      "Moxon, Thomas Bouchier",
+      "Manchester Statistical Society (Manchester, England)"
+    ],
+    "subject": [
+      "Finance -- India",
+      "India -- Economic conditions"
+    ],
+    "publisher": "Manchester, J. Heywood",
+    "date": "1881",
+    "language": "eng",
+    "copyright-evidence-operator": "judyjordan",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "copyright-region": "US",
+    "copyright-evidence": "Evidence reported by judyjordan for item indianfinance00moxorich on May 21, 2007: no visible notice of copyright; exact publication date unknown.",
+    "copyright-evidence-date": "20070521233841",
+    "sponsor": "MSN",
+    "contributor": "University of California Libraries",
+    "scanningcenter": "rich",
+    "mediatype": "texts",
+    "call_number": "nrlf_ucb:GLAD-343967",
+    "collection-library": "nrlf_ucb",
+    "identifier-bib": "GLAD-343967",
+    "identifier-access": "http://www.archive.org/details/indianfinance00moxorich",
+    "updatedate": "2007-05-21 23:38:43",
+    "updater": "judyjordan",
+    "identifier": "indianfinance00moxorich",
+    "uploader": "jordan@archive.org",
+    "addeddate": "2007-05-21 23:38:45",
+    "publicdate": "2007-05-21 23:38:54",
+    "imagecount": "60",
+    "ppi": "500",
+    "lcamid": "326022",
+    "rcamid": "324876",
+    "camera": "1Ds",
+    "operator": "scanner-eric-ostlund@archive.org",
+    "scanner": "rich3",
+    "scandate": "20070522221719",
+    "identifier-ark": "ark:/13960/t1cj89f8f",
+    "curation": "[curator]marcus@archive.org[/curator][date]20070605191814[/date][state]approved[/state]",
+    "sponsordate": "20070531",
+    "filesxml": [
+      "Thu Mar 18 2:17:54 UTC 2010",
+      "Thu Dec 24 18:16:15 UTC 2020"
+    ],
+    "collection": [
+      "cdl",
+      "americana"
+    ],
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "backup_location": "ia903601_0",
+    "openlibrary_edition": "OL7218648M",
+    "openlibrary_work": "OL16329161W",
+    "external-identifier": "urn:oclc:record:1047423898",
+    "oclc-id": "27796634",
+    "description": [
+      "48 p. 21 cm",
+      "Cover-title",
+      "At head of title: Manchester statistical society"
+    ],
+    "associated-names": "Manchester Statistical Society (Manchester, England)",
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "95",
+    "page_number_module_version": "1.0.3"
+  }
+}

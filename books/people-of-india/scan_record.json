@@ -1,0 +1,61 @@
+{
+  "retrieved_at": "2026-11-23T18:31:18Z",
+  "retrieved_from": "https://archive.org/metadata/cu31924024114773/metadata",
+  "metadata": {
+    "mediatype": "texts",
+    "collection": [
+      "cornell",
+      "americana"
+    ],
+    "title": "The people of India",
+    "identifier": "cu31924024114773",
+    "uploader": "hank@archive.org",
+    "addeddate": "2009-10-30 13:01:26",
+    "identifier-access": "http://www.archive.org/details/cu31924024114773",
+    "identifier-ark": "ark:/13960/t3jw8xs3h",
+    "sponsor": "MSN",
+    "contributor": "Cornell University Library",
+    "description": [
+      "The metadata below describe the original scanning. Follow the \"All Files: HTTP\" link in the \"View the book\" box to the left to find XML files that contain more metadata about the original images and the derived formats (OCR results, PDF etc.). See also the <a href=\"http://www.archive.org/about/faqs.php#140\" rel=\"ugc nofollow\">What is the directory structure for the texts?</a> FAQ for information about file content and naming conventions.",
+      "Plates accompanied by guard sheets with descriptive letterpress",
+      "\"Bibliography of the anthropological writings of Sir H. H. Risley\": p. [xxx]-xxxii"
+    ],
+    "lccn": "18002466",
+    "call_number": "DS421 .R6 1915",
+    "camera": "EOS-1Ds",
+    "lcamid": "335454",
+    "rcamid": "318640",
+    "operator": "djginther",
+    "scanner": "Kirtas APT 2400",
+    "ppi": "300",
+    "creator": [
+      "Risley, Herbert Hope, Sir, 1851-1911",
+      "Crooke, William, 1848-1923"
+    ],
+    "publisher": "Calcutta & Simla, Thacker, Spink & co.; London, W. Thacker & co.",
+    "date": "1915",
+    "subject": [
+      "Caste",
+      "Ethnology",
+      "Anthropometry"
+    ],
+    "language": "eng",
+    "imagecount": "682",
+    "bookplateleaf": "0003",
+    "ocr": "ABBYY FineReader 8.0",
+    "scandate": "20080222123245",
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "publicdate": "2009-11-02 15:08:41",
+    "filesxml": "Sun Mar 7 7:43:15 UTC 2010",
+    "backup_location": "ia903604_9",
+    "openlibrary_edition": "OL6605139M",
+    "openlibrary_work": "OL1078401W",
+    "ocr_module_version": "0.0.14",
+    "ocr_converted": "abbyy-to-hocr 1.1.11",
+    "page_number_confidence": "83",
+    "page_number_module_version": "1.0.5",
+    "pdf_degraded": "invalid-jp2-headers",
+    "pdf_module_version": "0.0.25"
+  }
+}

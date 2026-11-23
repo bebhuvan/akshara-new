@@ -1,0 +1,69 @@
+{
+  "retrieved_at": "2026-11-23T18:27:21Z",
+  "retrieved_from": "https://archive.org/metadata/indiainvictorian00duttuoft/metadata",
+  "metadata": {
+    "title": "India in the Victorian age; an economic history of the people",
+    "creator": "Dutt, Romesh Chunder, 1848-1909",
+    "subject": [
+      "India -- Economic conditions",
+      "India -- Politics and government"
+    ],
+    "description": [
+      "Bibliographical footnotes",
+      "26"
+    ],
+    "publisher": "London, K. Paul, Trench, Trübner",
+    "date": "1904",
+    "language": "eng",
+    "copyright-evidence-operator": "lexw@archive.org",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "copyright-region": "US",
+    "copyright-evidence": "Evidence reported by lexw@archive.org for item indiainvictorian00duttuoft on October 3, 2007: no visible notice of copyright; stated date is 1904.",
+    "copyright-evidence-date": "20071003020047",
+    "sponsor": "MSN",
+    "contributor": "Robarts - University of Toronto",
+    "scanningcenter": "uoft",
+    "mediatype": "texts",
+    "collection": [
+      "robarts",
+      "toronto",
+      "university_of_toronto"
+    ],
+    "call_number": "AEN-9766",
+    "updatedate": "2007-10-03 02:00:51",
+    "updater": "lexw@archive.org",
+    "identifier": "indiainvictorian00duttuoft",
+    "uploader": "lexw@archive.org",
+    "addeddate": "2007-10-03 02:00:53",
+    "publicdate": "2007-10-03 02:00:56",
+    "imagecount": "664",
+    "ppi": "500",
+    "lcamid": "319346",
+    "rcamid": "332491",
+    "camera": "1Ds",
+    "operator": "scanner-greg-deschamps@archive.org",
+    "scanner": "ias5",
+    "scandate": "20071003155748",
+    "identifier-access": "http://www.archive.org/details/indiainvictorian00duttuoft",
+    "identifier-ark": "ark:/13960/t6736q27w",
+    "bookplateleaf": "0004",
+    "sponsordate": "20071031",
+    "curation": "[curator]marcus@archive.org[/curator][date]20071103153408[/date][state]approved[/state]",
+    "filesxml": [
+      "Thu Mar 18 2:17:13 UTC 2010",
+      "Thu Dec 24 18:13:35 UTC 2020"
+    ],
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "backup_location": "ia903601_9",
+    "openlibrary_edition": "OL23306256M",
+    "openlibrary_work": "OL315293W",
+    "external-identifier": "urn:oclc:record:1046644614",
+    "ocr_module_version": "0.0.14",
+    "ocr_converted": "abbyy-to-hocr 1.1.11",
+    "page_number_confidence": "98",
+    "page_number_module_version": "1.0.5",
+    "pdf_degraded": "invalid-jp2-headers",
+    "pdf_module_version": "0.0.25"
+  }
+}

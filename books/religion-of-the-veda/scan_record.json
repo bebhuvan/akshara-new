@@ -1,0 +1,67 @@
+{
+  "retrieved_at": "2026-11-23T18:31:35Z",
+  "retrieved_from": "https://archive.org/metadata/religionveda00bloouoft/metadata",
+  "metadata": {
+    "identifier": "religionveda00bloouoft",
+    "call_number": "AJC-8177",
+    "scanningcenter": "uoft",
+    "sponsor": "MSN",
+    "mediatype": "texts",
+    "contributor": "Robarts - University of Toronto",
+    "collection": [
+      "robarts",
+      "toronto",
+      "university_of_toronto"
+    ],
+    "updatedate": "2006-08-24 22:11:57",
+    "updater": "scanner-scott-cairns",
+    "imagecount": "338",
+    "ppi": "500",
+    "operator": "scanner-andrea-mills@archive.org",
+    "scanner": "ias8",
+    "scandate": "20060825135017",
+    "identifier-access": "http://www.archive.org/details/religionveda00bloouoft",
+    "identifier-ark": "ark:/13960/t72v2cv0g",
+    "publicdate": "2006-08-27 12:40:56",
+    "title": "The religion of the Veda : the ancient religion of India (from Rig-Veda to Upanishads)",
+    "creator": "Bloomfield, Maurice, 1855-1928",
+    "subject": [
+      "Vedas",
+      "Hinduism",
+      "India -- Religion"
+    ],
+    "date": "1908",
+    "publisher": "New York : G. P. Putnam",
+    "language": "eng",
+    "copyright-evidence-operator": "University of Toronto scanning center",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "copyright-region": "US",
+    "copyright-evidence": "Evidence reported by University of Toronto scanning center for item religionveda00bloouoft on Sep 13, 2006; visible notice of copyright and date; stated date is 1908; not published by the US government; a copyright renewal record could not be found.",
+    "copyright-evidence-date": "2006-09-13 20:28:38",
+    "curation": "[curator]julie@archive.org[/curator][date]20060927054717[/date][state]approved[/state]",
+    "sponsordate": "20060930",
+    "filesxml": [
+      "Thu Mar 18 9:37:27 UTC 2010",
+      "Fri Dec 25 23:45:46 UTC 2020"
+    ],
+    "lcamid": "319346",
+    "rcamid": "325993",
+    "camera": "1Ds",
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "backup_location": "ia903600_19",
+    "openlibrary_edition": "OL7117227M",
+    "openlibrary_work": "OL320506W",
+    "external-identifier": "urn:oclc:record:1052523804",
+    "addeddate": "2006-08-27 12:40:56",
+    "description": [
+      "xv, 300 p. --",
+      "Includes bibliographical references and index"
+    ],
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "94",
+    "page_number_module_version": "1.0.3",
+    "pdf_module_version": "0.0.23"
+  }
+}

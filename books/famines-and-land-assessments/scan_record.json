@@ -1,0 +1,49 @@
+{
+  "retrieved_at": "2026-11-23T18:28:47Z",
+  "retrieved_from": "https://archive.org/metadata/cu31924022938264/metadata",
+  "metadata": {
+    "mediatype": "texts",
+    "collection": [
+      "cornell",
+      "americana"
+    ],
+    "title": "Famines and land assessments in India ;",
+    "identifier": "cu31924022938264",
+    "uploader": "hank@archive.org",
+    "addeddate": "2009-10-31 19:02:33",
+    "identifier-access": "http://www.archive.org/details/cu31924022938264",
+    "identifier-ark": "ark:/13960/t3vt27225",
+    "sponsor": "MSN",
+    "contributor": "Cornell University Library",
+    "description": [
+      "The metadata below describe the original scanning. Follow the \"All Files: HTTP\" link in the \"View the book\" box to the left to find XML files that contain more metadata about the original images and the derived formats (OCR results, PDF etc.). See also the <a href=\"http://www.archive.org/about/faqs.php#140\" rel=\"nofollow\">What is the directory structure for the texts?</a> FAQ for information about file content and naming conventions.",
+      "[Five] open letters to Lord Curzon.--Famine insurance grant, railways and irrigation.--Fallacies concerning the Indian land tax.--Appendices A-Z",
+      "Appendices A-Z are made up of parliamentary speeches, letters, public documents, etc",
+      "Includes bibliographical references"
+    ],
+    "lccn": "01027178",
+    "call_number": "HC435 .D98",
+    "camera": "EOS-1D",
+    "lcamid": "340426",
+    "rcamid": "337626",
+    "operator": "cmosca",
+    "scanner": "Kirtas APT 2400",
+    "ppi": "300",
+    "creator": "Dutt, Romesh Chunder, 1848-1909",
+    "publisher": "London, K. Paul, Trench, Trübner",
+    "date": "1900",
+    "subject": "Famines",
+    "language": "eng",
+    "imagecount": "352",
+    "bookplateleaf": "0003",
+    "ocr": "ABBYY FineReader 8.0",
+    "scandate": "20080111073853",
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "publicdate": "2009-11-09 20:22:53",
+    "filesxml": "Sun Mar 7 0:27:48 UTC 2010",
+    "backup_location": "ia903604_11",
+    "openlibrary_edition": "OL6910525M",
+    "openlibrary_work": "OL315285W"
+  }
+}

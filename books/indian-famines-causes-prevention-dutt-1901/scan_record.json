@@ -1,0 +1,68 @@
+{
+  "retrieved_at": "2026-11-23T18:29:50Z",
+  "retrieved_from": "https://archive.org/metadata/indianfaminesthe00duttrich/metadata",
+  "metadata": {
+    "title": "Indian famines, their causes and prevention",
+    "creator": "Dutt, Romesh Chunder, 1848-1909",
+    "subject": [
+      "India -- Famines",
+      "India -- Economic conditions"
+    ],
+    "publisher": "London, P.S. King",
+    "date": "1901",
+    "language": "eng",
+    "copyright-evidence-operator": "julielefevre",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "copyright-region": "US",
+    "copyright-evidence": "Evidence reported by julielefevre for item indianfaminesthe00duttrich on February 23, 2008: no visible notice of copyright; stated date is 1901.",
+    "copyright-evidence-date": "20080223051557",
+    "sponsor": "MSN",
+    "contributor": "University of California Libraries",
+    "scanningcenter": "rich",
+    "mediatype": "texts",
+    "call_number": "nrlf_ucb:GLAD-168107361",
+    "collection-library": "nrlf_ucb",
+    "identifier-bib": "GLAD-168107361",
+    "updatedate": "2008-02-23 05:16:14",
+    "updater": "julielefevre",
+    "identifier": "indianfaminesthe00duttrich",
+    "uploader": "julie@archive.org",
+    "addeddate": "2008-02-23 05:13:26",
+    "publicdate": "2008-02-23 05:15:47",
+    "imagecount": "28",
+    "ppi": "500",
+    "lcamid": "332895",
+    "rcamid": "319346",
+    "camera": "1Ds",
+    "operator": "scanner-chaud-edwards@archive.org",
+    "scanner": "rich1",
+    "scandate": "20080226172505",
+    "identifier-access": "http://www.archive.org/details/indianfaminesthe00duttrich",
+    "identifier-ark": "ark:/13960/t2h70dr9k",
+    "curation": "[curator]evan@archive.org[/curator][date]20080229013903[/date][state]approved[/state][comment]199[/comment]",
+    "foldoutcount": "0",
+    "sponsordate": "20080229",
+    "filesxml": [
+      "Sun Mar 7 15:11:35 UTC 2010",
+      "Thu Dec 24 18:16:09 UTC 2020"
+    ],
+    "collection": [
+      "cdl",
+      "americana"
+    ],
+    "repub_state": "4",
+    "backup_location": "ia903601_24",
+    "openlibrary_edition": "OL14014586M",
+    "openlibrary_work": "OL315257W",
+    "external-identifier": "urn:oclc:record:1047368896",
+    "oclc-id": "27387260",
+    "description": [
+      "16 p",
+      "Cover title"
+    ],
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "30",
+    "page_number_module_version": "1.0.3"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "retrieved_at": "2026-11-23T18:29:00Z",
+  "retrieved_from": "https://archive.org/metadata/historyeconomics00loveuoft/metadata",
+  "metadata": {
+    "title": "The history & economics of Indian famines",
+    "creator": "Loveday, Alexander",
+    "subject": [
+      "Famines -- India",
+      "India -- Economic conditions"
+    ],
+    "description": [
+      "Bibliography: p. 154-159",
+      "26"
+    ],
+    "publisher": "London, G. Bell and sons ltd.",
+    "date": "1914",
+    "language": "eng",
+    "copyright-evidence-operator": "scanner-liz-ridolfo",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "copyright-region": "US",
+    "copyright-evidence": "Evidence reported by scanner-liz-ridolfo for item historyeconomics00loveuoft on August 22, 2007: no visible notice of copyright; stated date is 1914.",
+    "copyright-evidence-date": "20070822130550",
+    "sponsor": "MSN",
+    "contributor": "Robarts - University of Toronto",
+    "scanningcenter": "uoft",
+    "mediatype": "texts",
+    "collection": [
+      "robarts",
+      "toronto",
+      "university_of_toronto"
+    ],
+    "call_number": "AAF-1835",
+    "updatedate": "2007-08-22 13:06:33",
+    "updater": "scanner-liz-ridolfo",
+    "identifier": "historyeconomics00loveuoft",
+    "uploader": "liz@archive.org",
+    "addeddate": "2007-08-22 13:06:35",
+    "publicdate": "2007-08-22 13:06:44",
+    "imagecount": "188",
+    "ppi": "500",
+    "lcamid": "319804",
+    "rcamid": "330952",
+    "camera": "1Ds",
+    "operator": "scanner-jen-ford@archive.org",
+    "scanner": "ias3",
+    "scandate": "20070823194100",
+    "identifier-access": "http://www.archive.org/details/historyeconomics00loveuoft",
+    "identifier-ark": "ark:/13960/t5z60fp46",
+    "bookplateleaf": "0004",
+    "curation": "[curator]marcus@archive.org[/curator][date]20070903235607[/date][state]approved[/state]",
+    "sponsordate": "20070831",
+    "filesxml": [
+      "Thu Mar 18 1:16:39 UTC 2010",
+      "Thu Dec 24 15:00:26 UTC 2020"
+    ],
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "backup_location": "ia903601_6",
+    "openlibrary_edition": "OL7022787M",
+    "openlibrary_work": "OL240306W",
+    "external-identifier": "urn:oclc:record:1046036786",
+    "lccn": "16013372",
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "92",
+    "page_number_module_version": "1.0.3",
+    "pdf_module_version": "0.0.23"
+  }
+}

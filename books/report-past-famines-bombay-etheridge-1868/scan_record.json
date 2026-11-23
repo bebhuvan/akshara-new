@@ -1,0 +1,52 @@
+{
+  "retrieved_at": "2026-11-23T18:31:39Z",
+  "retrieved_from": "https://archive.org/metadata/cu31924091209449/metadata",
+  "metadata": {
+    "mediatype": "texts",
+    "collection": [
+      "cornell",
+      "americana"
+    ],
+    "title": "Report on past famines in the Bombay presidency",
+    "identifier": "cu31924091209449",
+    "uploader": "hank@archive.org",
+    "addeddate": "2009-11-02 11:10:59",
+    "identifier-access": "http://www.archive.org/details/cu31924091209449",
+    "identifier-ark": "ark:/13960/t2j68155g",
+    "sponsor": "MSN",
+    "contributor": "Cornell University Library",
+    "description": [
+      "The metadata below describe the original scanning. Follow the \"All Files: HTTP\" link in the \"View the book\" box to the left to find XML files that contain more metadata about the original images and the derived formats (OCR results, PDF etc.). See also the <a href=\"http://www.archive.org/about/faqs.php#140\" rel=\"ugc nofollow\">What is the directory structure for the texts?</a> FAQ for information about file content and naming conventions.",
+      "156, cvii p. ; 25 cm"
+    ],
+    "call_number": "HC437.M34 .R47 1868",
+    "camera": "EOS-IDS Mark II",
+    "lcamid": "343636",
+    "rcamid": "343542",
+    "operator": "Cholla",
+    "scanner": "Kirtas APT 2400",
+    "ppi": "300",
+    "creator": "Etheridge, Alfred Thomas, 1825-",
+    "publisher": "Bombay : [s.n.]",
+    "date": "1868",
+    "subject": [
+      "Famines",
+      "Famines -- India -- Maharashtra -- History",
+      "Bombay (India) -- Economic conditions"
+    ],
+    "language": "eng",
+    "imagecount": "282",
+    "bookplateleaf": "0001",
+    "ocr": "ABBYY FineReader 8.0",
+    "scandate": "20080501080314",
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "publicdate": "2009-11-08 15:50:07",
+    "filesxml": "Wed Mar 17 14:25:48 UTC 2010",
+    "backup_location": "ia903604_10",
+    "openlibrary_edition": "OL24188785M",
+    "openlibrary_work": "OL18103311W",
+    "oclc-id": "45055934",
+    "associated-names": "Etheridge, Alfred Thomas, 1825-"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "retrieved_at": "2026-11-23T18:27:04Z",
+  "retrieved_from": "https://archive.org/metadata/eastindiatradein00khanuoft/metadata",
+  "metadata": {
+    "title": "The East India trade in the 17th century, in its political and economic aspects",
+    "creator": "Khan, Shafaat Ahmad / Sir, 1893-1947",
+    "subject": [
+      "East India Company",
+      "East Indies -- Commerce Great Britain",
+      "Great Britain -- Commerce East Indies"
+    ],
+    "description": "26 29",
+    "publisher": "London : Oxford University Press",
+    "date": "1923",
+    "language": "eng",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "sponsor": "msn",
+    "contributor": "Robarts - University of Toronto",
+    "scanningcenter": "uoft",
+    "mediatype": "texts",
+    "collection": [
+      "robarts",
+      "toronto",
+      "university_of_toronto"
+    ],
+    "call_number": "ABI-5966",
+    "repub_state": "-1",
+    "updatedate": "2008-01-23 16:26:30",
+    "updater": "KatieLawson",
+    "identifier": "eastindiatradein00khanuoft",
+    "uploader": "katie@archive.org",
+    "addeddate": "2008-01-23 16:25:34",
+    "publicdate": "2008-01-23 16:26:22",
+    "imagecount": "346",
+    "ppi": "500",
+    "lcamid": "330835",
+    "rcamid": "319804",
+    "camera": "1Ds",
+    "operator": "scanner-james-marchment@archive.org",
+    "scanner": "ias6",
+    "scandate": "20080123181352",
+    "identifier-access": "http://www.archive.org/details/eastindiatradein00khanuoft",
+    "identifier-ark": "ark:/13960/t8df6q60v",
+    "curation": "[curator]julie@archive.org[/curator][date]20080527214033[/date][state]approved[/state]",
+    "sponsordate": "20080531",
+    "filesxml": [
+      "Sun Mar 7 2:43:24 UTC 2010",
+      "Thu Dec 24 3:05:58 UTC 2020"
+    ],
+    "backup_location": "ia903601_20",
+    "openlibrary_edition": "OL14005605M",
+    "openlibrary_work": "OL10709092W",
+    "external-identifier": "urn:oclc:record:697729323",
+    "foldoutcount": "0",
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "99",
+    "page_number_module_version": "1.0.3",
+    "pdf_module_version": "0.0.23"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "retrieved_at": "2026-11-23T18:27:01Z",
+  "retrieved_from": "https://archive.org/metadata/pamphletsissuedb05grea/metadata",
+  "metadata": {
+    "title": "[Pamphlets issued by the India office and by other British and Indian governmental agencies, relating to the government of India, and to various political, economic, and social questions concerning it and Burma]",
+    "volume": "5",
+    "creator": "Great Britain. India Office",
+    "description": [
+      "[v.1] East India (constitutional reforms: Burma) Proposals ... for a new constitution for Burma. Cmd. 746. 1920.--[v.2] East India (disturbances in the Punjab, etc.) Correspondence ... on the report of Lord Hunter's committee. Cmd. 705. 1920.--[v.3] East India (Punjab disturbances) Reports, Cmd. 534. 1920.--[v.4] East India (army in India committee, 1919-20) Cmd. 943. 1920.--[v.5] East India (exchange and currency). Cmd. 626. 1920.--[v.6] East India (constitutional reforms - royal proclamation, & c.) Cmd. 610. 1920.--[v.7] East India (constitutional reforms: draft rules under the government of India act, 1919) no. 1. Draft rules for elections to provincial legislative councils. Cmd. 757. 1920.--[v.8-9] East India (constitutional reforms: Draft rules ... as approved by the Joint select committee). no.1-2. Cmd. 812-813. 1920.--",
+      "(con't.) [v.10] East India (constitutional reforms: Draft rules ...) no.2. Draft electoral rules for the India legislature. Cmd. 768. 1920.--[v.11] East India (constitutional reforms: Draft rules ...) no.3. Draft rules of business for provincial legislative councils ... Cmd. 764. 1920.--[v.12] East India (constitutional reforms: Burma) Cmd. 1194. 1921.--[v.13] East India (press acts) Cmd. 1489. 1921.--[v.14] East India (railways and irrigation loan bill) Cmd. 1626. 1922.--[v.15] East India (non-cooperation). Telegraphic correspondence. Cmd. 1586. 1922.--[v.16] East India (constitutional reforms: Draft rules ...) ... Constituting Burma a governor's province. Cmd. 1672. 1922.--[v.17] East India (racial distinctions). Report. Cmd. 1823. 1923.--[v.18] East India (census 1921). Tables. Cmd. 2004. 1923.--",
+      "(con't.) [v.19] East India (conspiracy) Copy of the judgment ... in the revolutionary conspiracy case. Cmd. 2309. 1924.--[v.20] East India (Hyderabad). Correspondence regarding the claim of the Nizan of Hyderabad to the restoration of the province of Berar. Cmd. 2439. 1925.--[v.21] East India (Hyderabad) Further correspondence. Cmd. 2621. 1926.--[v.22] Draft Indian church measure. Cmd. 2860. 1927.--[v.23] East India (press) The India press ordinance, 1930. Cmd. 3578. 1930.--[v.24] East India (Cawnpore riots) Report. Cmd. 3891. 1931.--[v.25] Agreement ... supplementary to the Ottawa trade agreement of August 20, 1932. Cmd. 4779. 1935.--[v.26] East India (constitutional reforms--Elections) Return. Cmd. 4939. 1935.--[v.27] East India (criminal law and amendment act, 1935) Cmd. 5011. 1935"
+    ],
+    "publisher": "London : H.M. Stationery Off.",
+    "date": "1920",
+    "language": "eng",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "sponsor": "Internet Archive",
+    "contributor": "University of California Libraries",
+    "scanningcenter": "la",
+    "mediatype": "texts",
+    "call_number": "SRLF_UCLA:LAGE-1540484",
+    "collection-library": "SRLF_UCLA",
+    "identifier-bib": "LAGE-1540484",
+    "updatedate": "2008-11-20 17:50:56",
+    "updater": "Alyson Wieczorek",
+    "identifier": "pamphletsissuedb05grea",
+    "uploader": "alyson@archive.org",
+    "addeddate": "2008-11-20 17:50:59",
+    "publicdate": "2008-11-20 17:51:03",
+    "ppi": "300",
+    "camera": "Canon 5D",
+    "operator": "scanner-jonathan-alcantara@archive.org",
+    "scanner": "scribe8.la.archive.org",
+    "scandate": "20081122055605",
+    "imagecount": "12",
+    "foldoutcount": "0",
+    "identifier-access": "http://www.archive.org/details/pamphletsissuedb05grea",
+    "identifier-ark": "ark:/13960/t45q56h8n",
+    "scanfactors": "1",
+    "repub_state": "4",
+    "curation": "[curator]tomworkman@archive.org[/curator][date]20081202045530[/date][state]approved[/state]",
+    "sponsordate": "20081130",
+    "collection": [
+      "cdl",
+      "americana"
+    ],
+    "backup_location": "ia903602_20",
+    "external-identifier": "urn:oclc:record:1050265790",
+    "filesxml": [
+      "Fri Dec 25 16:37:12 UTC 2020",
+      "Fri Jan 1 1:20:36 UTC 2021"
+    ],
+    "subject": [
+      "India -- Politics and government -- 1919-1947 -- Sources",
+      "Great Britain -- Colonies -- Asia"
+    ],
+    "oclc-id": "13224350",
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "0",
+    "page_number_module_version": "1.0.3"
+  }
+}
