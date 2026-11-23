@@ -23,6 +23,18 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Verified on scan p. 70 (printed 24): remove stray Cyrillic token leak ('объaccordation' -> 'accordation').",
       "created_at": "2026-11-19T12:35:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0251-b0004",
+      "page_number": 251,
+      "block_id_hint": "p0251-b0004",
+      "anchor_text": "were apparently apprehensive of an attack upon Fort St. George, for, on hearing of the los",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 205 on the scan: the paragraph below the main text is in the smaller note type and completes note 1 of p. 204 ('… between England and Holland. The English' / 'were apparently apprehensive of an attack upon Fort St. George…').",
+      "created_at": "2026-11-23T09:00:00+00:00"
     }
   ]
 }

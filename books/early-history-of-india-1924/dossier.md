@@ -27,3 +27,5 @@ vowel in `Godāvarī`, `Mañalūr`, and added `ṇ` to `Sātakarni` three times.
 - Printer is inconsistent within the book: `Sātakarni` and `Sātakarṇi`, `Krishnā` and `Kṛishṇa` both occur.
 - Marginal date notes (`256 B. C.`), two-column footnotes, small caps, Greek quotations (pp. 153, 190).
 - Landscape table of dynasties on p. 269.
+
+- **2026-11-23 — footnote continuations restored**: continuation blocks of notes running onto the next page had been typed as body and spliced into the main text. Retyped as unnumbered footnotes in `corrections/canonical.json` (ids `scan-check-2026-11-23-*`), each checked on the page scan by an independent verifier and spot-checked; see D53.

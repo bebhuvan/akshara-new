@@ -2905,6 +2905,42 @@
       ],
       "note": "Checked page 568 on the scan: two printed rows, A (admissions) and D (deaths), braced under 30; the reader packed both into one row with escaped line breaks, which hid the collapse until 2026-11-23. Raised points as printed.",
       "created_at": "2026-11-23T08:44:16.965765+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0154-b0006",
+      "page_number": 154,
+      "block_id_hint": "p0154-b0006",
+      "anchor_text": "high temperature to consider the maximum day temperature as the best indication of the int",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 116 on the scan: the three paragraphs below the main text are in the smaller note type and complete note 1 of p. 115 ('… accompanying the prevalence of increasing and' / 'high temperature to consider the maximum day temperature…').",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0154-b0007",
+      "page_number": 154,
+      "block_id_hint": "p0154-b0007",
+      "anchor_text": "In February the mean maximum temperature ranges from a mean of 66° in the Northern Punjab ",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 116 on the scan: second paragraph of the same continued note 1 ('In February the mean maximum temperature ranges…'), note type.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0154-b0008",
+      "page_number": 154,
+      "block_id_hint": "p0154-b0008",
+      "anchor_text": "The hottest area in India just before the invasion of the south-west monsoon currents is U",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 116 on the scan: third paragraph of the same continued note 1 ('The hottest area in India just before the invasion…'), note type.",
+      "created_at": "2026-11-23T09:00:00+00:00"
     }
   ]
 }

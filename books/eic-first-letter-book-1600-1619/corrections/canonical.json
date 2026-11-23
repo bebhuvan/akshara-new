@@ -2124,6 +2124,138 @@
       "reviewer": "visual-audit",
       "note": "Scan-verified 17th-c. Record-Type glyph transcription against 500-PPI Gerstein camera scan.",
       "created_at": "2026-11-20T08:25:00Z"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0026-b0005",
+      "page_number": 26,
+      "block_id_hint": "p0026-b0005",
+      "anchor_text": "the naked, or the simply sandaled, foot. But now-a-days, Hindu ladies, particularly in the",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. xx on the scan: the lower block is in the smaller note type and completes note 1 of p. xix ('… as they recline in statuesque repose, or move about,' / 'the naked, or the simply sandaled, foot.'). Was typed as body.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0188-b0020",
+      "page_number": 188,
+      "block_id_hint": "p0188-b0020",
+      "anchor_text": "pany determined to enter an action against him for private trading (1624), but finally the",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 96 on the scan: the lines under the table are in the smaller note type and complete note 1 of p. 95 ('… The Com-' / 'pany determined to enter an action against him… This is the last we hear of him.').",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0227-b0005",
+      "page_number": 227,
+      "block_id_hint": "p0227-b0005",
+      "anchor_text": "finally overpowered after much stubborn fighting, and with the loss of Captain Davis and m",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 135 on the scan: the three paragraphs below the main text are in the smaller note type and complete note 2 of p. 134 ('… They were' / 'finally overpowered after much stubborn fighting…').",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0227-b0006",
+      "page_number": 227,
+      "block_id_hint": "p0227-b0006",
+      "anchor_text": "During the voyage several native vessels were overhauled, including a Chinese junk bound f",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 135 on the scan: second paragraph of the same continued note 2 ('During the voyage several native vessels were overhauled…'), note type.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0227-b0007",
+      "page_number": 227,
+      "block_id_hint": "p0227-b0007",
+      "anchor_text": "The Company appear to have commenced a suit against Michelborne in the Admiralty Court on ",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 135 on the scan: third paragraph of the same continued note 2 ('The Company appear to have commenced a suit against Michelborne…'), note type.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0235-b0008",
+      "page_number": 235,
+      "block_id_hint": "p0235-b0008",
+      "anchor_text": "\" their service wth the said Company, & furder to giue advice in eury voyadge \" whereby th",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 143 on the scan: the quotation below the main text is in the smaller note type and completes note 1 of p. 142 ('… dureinge the Continuance of' / '‘their service wᵗʰ the said Company… (Court Minutes, 20th Jan., 1606/7.)'). Was typed as blockquote. The detector's block p0235-b0007 ('the condicon of this obligacon…') is genuine main text and is left alone.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0256-b0004",
+      "page_number": 256,
+      "block_id_hint": "p0256-b0004",
+      "anchor_text": "accuracy. As, however, it is evidently taken from an independent source, the two have been",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 164 on the scan: the paragraph above the numbered notes is in the smaller note type and completes the editor's note 1 of p. 163 ('… so far as can be judged, of inferior' / 'accuracy. As, however, it is evidently taken from an independent source…'). Was typed as body.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0257-b0003",
+      "page_number": 257,
+      "block_id_hint": "p0257-b0003",
+      "anchor_text": "Brooke Richard Chamblyn George Chamblen, Leonard White, Iohn Cornelius, Raphe Busbie,1 Wit",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_continues_from_prev": true,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked pp. 164-165 on the scan: the list of names in the main text of p. 164 ends '… Morrice Abbott, Robt Carill, Robt' and p. 165 continues 'Brooke Richard Chamblyn…'. The page-pair join had been blocked by the mistyped note block p0256-b0004.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0325-b0004",
+      "page_number": 325,
+      "block_id_hint": "p0325-b0004",
+      "anchor_text": "expressed their strong disapproval that their orders on this point had not been carried ou",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 233 on the scan: the three paragraphs below the main text are in the smaller note type and complete note 2 of p. 232 ('… and in later letters the Company' / 'expressed their strong disapproval…').",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0325-b0005",
+      "page_number": 325,
+      "block_id_hint": "p0325-b0005",
+      "anchor_text": "John Jourdain or Jourdan was elected a factor on 7th Dec., 1607, and was assigned to the A",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 233 on the scan: second paragraph of the same continued note 2 ('John Jourdain or Jourdan was elected a factor…'), note type.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0325-b0006",
+      "page_number": 325,
+      "block_id_hint": "p0325-b0006",
+      "anchor_text": "Philip Glascock was elected a factor at the same time as Jourdain, but a few days later wa",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 233 on the scan: third paragraph of the same continued note 2 ('Philip Glascock was elected a factor…'), note type, above the page's own note 1.",
+      "created_at": "2026-11-23T09:00:00+00:00"
     }
   ]
 }

@@ -8,3 +8,5 @@
 - **Gate 0 Rights Clearance**: Public Domain worldwide (published 1915 <= 1930; Sir William Foster 1863-1951 <= 1955).
 - **Recommended Reader Profile**: `english_prose` (`declared_scripts=['Latin']`).
 - **Editorial & Corpus Notes**: Vol. 9 of 13 in Foster's English Factories series.
+
+- **2026-11-23 — footnote continuations restored**: continuation blocks of notes running onto the next page had been typed as body and spliced into the main text. Retyped as unnumbered footnotes in `corrections/canonical.json` (ids `scan-check-2026-11-23-*`), each checked on the page scan by an independent verifier and spot-checked; see D53.

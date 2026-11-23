@@ -143,6 +143,30 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Verified on scan p. 422: chronological document reference list (1665 right column).",
       "created_at": "2026-11-18T16:10:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0196-b0006",
+      "page_number": 196,
+      "block_id_hint": "p0196-b0006",
+      "anchor_text": "he could not make up his own mind. Gifford added that Chamber had done good service and ha",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 182 on the scan: the last two lines are in the smaller note type and complete note 2 of p. 181 ('… did not intend to hinder Chamber's return, but' / 'he could not make up his own mind.').",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0197-b0003",
+      "page_number": 197,
+      "block_id_hint": "p0197-b0003",
+      "anchor_text": "Hopkins in the Bay was once in troble about such a bussiness. Therefore we conceive it mig",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_continues_from_prev": true,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked pp. 182-183 on the scan: main text of p. 182 ends '… if the Moores com to understand it. Mr.' and p. 183 continues 'Hopkins in the Bay was once in troble…'. The page-pair join had been blocked by the mistyped note block p0196-b0006.",
+      "created_at": "2026-11-23T09:00:00+00:00"
     }
   ]
 }

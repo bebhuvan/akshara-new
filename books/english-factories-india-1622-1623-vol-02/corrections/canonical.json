@@ -53,9 +53,16 @@
       "anchor_text": "Some, rupes",
       "op": "set_cells",
       "replacement_cells": [
-        { "text": "", "colspan": 2 },
-        { "text": "Some, rupes" },
-        { "text": "10,686¼" }
+        {
+          "text": "",
+          "colspan": 2
+        },
+        {
+          "text": "Some, rupes"
+        },
+        {
+          "text": "10,686¼"
+        }
       ],
       "reviewer": "scan-check:visual-audit",
       "note": "Verified on scan p. 346 (printed 307): align 2-cell total row ('Some, rupes | 10,686¼') to 4-column table grid.",
@@ -203,6 +210,30 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Verified on scan p. 403 (printed 364): restore printed macrons on Allahābād.",
       "created_at": "2026-11-19T12:38:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0056-b0005",
+      "page_number": 56,
+      "block_id_hint": "p0056-b0005",
+      "anchor_text": "beecome Christians, that they entertaine them not. And that if any English shall come unto",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 17 on the scan: the lines under the main text are in the smaller note type and complete note 1 of p. 16 ('… shall flye unto the English to' / 'beecome Christians, that they entertaine them not… lett us performe these articles.’').",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0056-b0006",
+      "page_number": 56,
+      "block_id_hint": "p0056-b0006",
+      "anchor_text": "For a later copy preserved at the Public Record Office see the Calendar of State Papers, E",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 17 on the scan: the editor's closing sentence of the same continued note ('For a later copy preserved at the Public Record Office see the Calendar of State Papers…'), note type.",
+      "created_at": "2026-11-23T09:00:00+00:00"
     }
   ]
 }

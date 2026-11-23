@@ -23,6 +23,18 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Verified on scan p. 210 (printed 172): repair three VLM glyph slips ('Wazġr' -> 'Wazīr', 'Mahmũd Taqġ' -> 'Mahmūd Taqī').",
       "created_at": "2026-11-19T12:52:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0093-b0004",
+      "page_number": 93,
+      "block_id_hint": "p0093-b0004",
+      "anchor_text": "when they brought them ashoare, and are now sould for 5 and 6 tale per heade, wheras at ot",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 55 on the scan: the lines under the main text are in the smaller note type and complete note 2 of p. 54 ('… were scarce able to crawle' / 'when they brought them ashoare…'). Was typed as blockquote.",
+      "created_at": "2026-11-23T09:00:00+00:00"
     }
   ]
 }

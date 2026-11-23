@@ -1677,6 +1677,54 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Verified on page_0514.png: remove duplicate Province cell from tier 2.",
       "created_at": "2026-11-21T19:22:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0509-b0007",
+      "page_number": 509,
+      "block_id_hint": "p0509-b0007",
+      "anchor_text": "cent. were field labourers, and about 1 per cent. were growers of special products or enga",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 467 on the scan: the block under the main text is in the smaller note type and completes note 1 of p. 466 ('… 52 per cent. were either landlords or tenants, 12 per' / 'cent. were field labourers…'). Was typed as blockquote.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0540-b0012",
+      "page_number": 540,
+      "block_id_hint": "p0540-b0012",
+      "anchor_text": "and this he attributed to the increased power of resistance and self-support among the lan",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 498 on the scan: the block under the main text is in the smaller note type and completes note 1 of p. 497 ('… effects were hardly noticeable in 1860–1,' / 'and this he attributed to the increased power of resistance…'). Was typed as blockquote.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0540-b0013",
+      "page_number": 540,
+      "block_id_hint": "p0540-b0013",
+      "anchor_text": "‘It may be said of India as a whole that of late years, owing to high prices, there has be",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 498 on the scan: second quoted paragraph of the same continued note ('It may be said of India as a whole… Report of the Commission of 1898, paragraph 592.'), note type.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0540-b0014",
+      "page_number": 540,
+      "block_id_hint": "p0540-b0014",
+      "anchor_text": "The subject was not referred to, or discussed by, the Famine Commission of 1901.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 498 on the scan: closing sentence of the same continued note ('The subject was not referred to, or discussed by, the Famine Commission of 1901.'), note type, above the page's own note 1.",
+      "created_at": "2026-11-23T09:00:00+00:00"
     }
   ]
 }

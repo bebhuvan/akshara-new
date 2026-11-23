@@ -240,6 +240,30 @@
           "tagged_text": "Kashmir, 17, 143, 424, 428, 447, 448,\n    449, 519, 520"
         }
       ]
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0514-b0005",
+      "page_number": 514,
+      "block_id_hint": "p0514-b0005",
+      "anchor_text": "ment, those obtained deductively from considerations based on the rise in prices, let it b",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 486 on the scan: the lines under the main text are in the smaller note type and complete the quotation in note 1 of p. 485 ('… used in rent enhance-' / 'ment, those obtained deductively…'). Was typed as blockquote.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0514-b0006",
+      "page_number": 514,
+      "block_id_hint": "p0514-b0006",
+      "anchor_text": "\"In the hands of inductive reasoning, the system is then an instrument for arriving at the",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 486 on the scan: second paragraph of the same continued note ('In the hands of inductive reasoning… a common denominator.'), in note type.",
+      "created_at": "2026-11-23T09:00:00+00:00"
     }
   ]
 }

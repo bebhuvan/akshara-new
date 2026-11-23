@@ -256,6 +256,42 @@
       "reviewer": "visual-audit",
       "note": "sheet_khan_3.png (p. 306): separate Tonnage 1,720/450 into col 6 and span Blank across cols 8-10 (w=10).",
       "created_at": "2026-11-17T22:15:00Z"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0253-b0004",
+      "page_number": 253,
+      "block_id_hint": "p0253-b0004",
+      "anchor_text": "the Great Seal time enough to send you a copy. In the meantime, His Majesty has been pleas",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 241 on the scan: the block under the main text is in the smaller note type and completes note 3 of p. 240 ('… may pass' / 'the Great Seal time enough to send you a copy.'). Was typed as blockquote.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0254-b0003",
+      "page_number": 254,
+      "block_id_hint": "p0254-b0003",
+      "anchor_text": "Company'. An amendment was proposed to substitute 'the' for 'an' East India Company. The H",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_continues_from_prev": true,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked pp. 241-242 on the scan: main text of p. 241 ends '…a motion was made to ‘bring in a Bill to establish an East India' and p. 242 continues 'Company’. An amendment was proposed…'. The page-pair join had been blocked by the mistyped note block p0253-b0004.",
+      "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0293-b0004",
+      "page_number": 293,
+      "block_id_hint": "p0293-b0004",
+      "anchor_text": "the Indians could not do less than laugh in their Sleeves at the Act that prevents Throwin",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Checked p. 281 on the scan: the last lines are in the smaller note type and complete note 5 of p. 280 ('… Throwing, Dyeing, and Weaving, when both they and' / 'the Indians could not do less than laugh in their Sleeves…'). Was typed as blockquote.",
+      "created_at": "2026-11-23T09:00:00+00:00"
     }
   ]
 }
