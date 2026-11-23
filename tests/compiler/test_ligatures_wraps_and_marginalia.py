@@ -5,7 +5,8 @@ from __future__ import annotations
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from akshara.compiler.book_ast import _map_margin_notes, build_book_ast
+from akshara.compiler.book_ast import build_book_ast
+from akshara.compiler.margin_notes import map_margin_notes
 from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.render_print_and_data import (
     render_print_html_and_optional_pdf,
@@ -154,7 +155,7 @@ def test_margin_note_vertical_containment_and_locus_role() -> None:
             "plain_text": "Subsequent paragraph below.",
         },
     ]
-    mapped = _map_margin_notes(sec_blocks, {})
+    mapped = map_margin_notes(sec_blocks, {})
     assert "p0010-b0001" in mapped
     assert "p0010-b0004" not in mapped
     notes = mapped["p0010-b0001"]
@@ -1043,3 +1044,55 @@ def test_multi_hyphen_wrap_joins_when_the_book_prints_the_joined_word() -> None:
     resolved, _ = resolve_book_line_wraps(blocks)
     assert "land-measurement means" in resolved[0]["plain_text"]
     assert "bar-ámad-navisán" in resolved[0]["plain_text"]
+
+
+def test_margin_note_never_attaches_to_a_block_that_cannot_show_it() -> None:
+    # Real cases (2026-11-23): the page-pair model anchored shoulder notes to a table caption
+    # (journey-from-madras-vol-iii p. 522), to a footnote (musalmans-and-money-lenders p. 105) and to a body
+    # block in the previous section (eic-first-letter-book-1600-1619 p. 117); all three were dropped.
+    note = {
+        "block_id": "p0105-b0008",
+        "page_number": 105,
+        "type": "margin_note",
+        "bbox": [122, 762, 338, 796],
+        "tagged_text": "Famine Commission's conclusions.",
+        "plain_text": "Famine Commission's conclusions.",
+    }
+    body = {
+        "block_id": "p0105-b0006",
+        "page_number": 105,
+        "type": "body",
+        "bbox": [115, 252, 903, 689],
+        "tagged_text": "Fifteen years ago",
+        "plain_text": "Fifteen years ago",
+    }
+    quote = {
+        "block_id": "p0105-b0010",
+        "page_number": 105,
+        "type": "blockquote",
+        "bbox": [124, 799, 904, 888],
+        "tagged_text": "In the Punjab",
+        "plain_text": "In the Punjab",
+    }
+    footnote = {
+        "block_id": "p0105-b0009",
+        "page_number": 105,
+        "type": "footnote",
+        "bbox": [360, 755, 902, 798],
+        "tagged_text": "† The available information",
+        "plain_text": "† The available information",
+    }
+    cont = {"0104_0105": {"margin_anchors": [{"margin_block_id": "p0105-b0008", "target_block_id": "p0105-b0009"}]}}
+    mapped = map_margin_notes([body, note, footnote, quote], cont)
+    assert "p0105-b0009" not in mapped
+    assert [n["block_id"] for n in mapped["p0105-b0010"]] == ["p0105-b0008"]
+
+    # A valid explicit anchor is still honoured over geometry.
+    cont_ok = {"0104_0105": {"margin_anchors": [{"margin_block_id": "p0105-b0008", "target_block_id": "p0105-b0006"}]}}
+    assert [n["block_id"] for n in map_margin_notes([body, note, footnote, quote], cont_ok)["p0105-b0006"]] == [
+        "p0105-b0008"
+    ]
+
+    # Anchored to a block outside this section's blocks: fall back to the nearest carrier in the section.
+    cont_out = {"0116_0117": {"margin_anchors": [{"margin_block_id": "p0105-b0008", "target_block_id": "p0105-b0005"}]}}
+    assert "p0105-b0008" in [n["block_id"] for n in map_margin_notes([body, note, quote], cont_out)["p0105-b0010"]]

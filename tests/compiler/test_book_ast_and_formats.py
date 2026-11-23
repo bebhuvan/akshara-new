@@ -340,7 +340,8 @@ def test_pdf_triage_and_rubric_scorer_on_synthetic_pdf(tmp_path: Path):
 def test_d47_book_ast_margin_notes_bridging_markdown_and_print_css(tmp_path: Path) -> None:
     import json
     from unittest.mock import patch
-    from akshara.compiler.book_ast import _classify_margin_note_role, build_book_ast
+    from akshara.compiler.book_ast import build_book_ast
+    from akshara.compiler.margin_notes import classify_margin_note_role
     from akshara.compiler.render_print_and_data import (
         render_print_html_and_optional_pdf,
         render_scholarly_markdown,
@@ -350,9 +351,9 @@ def test_d47_book_ast_margin_notes_bridging_markdown_and_print_css(tmp_path: Pat
     from akshara.validation.compiled_edition import validate_compiled_edition
 
     for gloss in ("Chinese", "First", "Plutarch", "Note."):
-        assert _classify_margin_note_role(gloss) == "gloss"
+        assert classify_margin_note_role(gloss) == "gloss"
     for locus in ("p. 51", "ch. iv", "A.D. 1018", "pp. 12–14", "f. 42b", "fol. 12r"):
-        assert _classify_margin_note_role(locus) == "locus"
+        assert classify_margin_note_role(locus) == "locus"
 
     cfg = BookConfig(
         book_id="d47-ast-sample",

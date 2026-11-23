@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from typing import Any
 
-from akshara.compiler.book_ast import _classify_margin_note_role
+from akshara.compiler.margin_notes import classify_margin_note_role
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.proofing.corrections import apply_book_corrections, load_book_corrections
@@ -287,7 +287,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                 for mn in node.get("margin_notes") or []:
                     if (
                         mn.get("role") == "locus"
-                        and _classify_margin_note_role(str(mn.get("plain_text") or "")) != "locus"
+                        and classify_margin_note_role(str(mn.get("plain_text") or "")) != "locus"
                     ):
                         counts["false_locus_margin_notes"] += 1
                 for field in ("tagged_text", "caption_tagged", "plain_text"):
