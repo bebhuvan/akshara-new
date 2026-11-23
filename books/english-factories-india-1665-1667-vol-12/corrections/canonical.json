@@ -335,6 +335,17 @@
       "op": "set_text",
       "replacement_tagged_text": "<sup>1</sup> The French envoys to Persia and India were the Sieur de Lalain and the Sieur de la Boullaye le Goût, on the part of the King, with Messieurs Béber, Du Pont, and Mariage, on behalf of the new Company. Of these the first and the last were designated for the negotiations in Persia, while the other three were to proceed to India. The party arrived at Ispahān early in July, 1665. Du Pont died near Shirāz later in the year. The two here mentioned as coming on to Surat were De La Boullaye and Béber. They started for Agra about a fortnight later.",
       "note": "300-DPI scan verification of p. 163 fn. 1 confirms Clarendon Press printed 'Boullaye le Goût' (circumflex û misread as 4)."
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0162-b0006-glue",
+      "page_number": 162,
+      "block_id_hint": "p0162-b0006",
+      "anchor_text": "The letter next narrated the efforts made to induce the Governor to forbid any hostilities",
+      "op": "set_text",
+      "replacement_tagged_text": "The letter next narrated the efforts made to induce the Governor to forbid any hostilities between the English and the Dutch ‘in this Kings ports’. After much delay he sent a message that he had received an assurance from the Hollanders, through their broker, that they would make no attack upon the English while in the road, though they held themselves at liberty to do so at sea. In reply he was told that ‘the word of a broker was not sufficient’, and was asked to require the Dutch either to give the assurance in writing or to ‘passe the obligation publikly’, in which case the",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: ‘passe the obligation publikly’. Model output had 'obligationClikly' there.",
+      "created_at": "2026-11-23T17:42:54+05:30"
     }
   ]
 }

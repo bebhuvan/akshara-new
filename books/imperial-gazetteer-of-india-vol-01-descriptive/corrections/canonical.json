@@ -2941,6 +2941,17 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Checked p. 116 on the scan: third paragraph of the same continued note 1 ('The hottest area in India just before the invasion…'), note type.",
       "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0580-b0024-glue",
+      "page_number": 580,
+      "block_id_hint": "p0580-b0024",
+      "anchor_text": "Deccan, the: its physical aspects, 37,\n42–46; its mountain ranges and elevated\ntable-land,",
+      "op": "set_text",
+      "replacement_tagged_text": "Deccan, the: its physical aspects, 37,\n42–46; its mountain ranges and elevated\ntable-land, 37, 42; its ‘cotton’ soil,\n43, 101; its forests, 43, 44; its rivers,\n42; the course and ‘anicuts’ or dams\nof the Godāvari, 44, 45; of the Kistna,\n45; of the Cauvery, 45, 46; their\ndeltas, the granaries of the Peninsula,\n42, 45, 46; moral and physical characteristics of SE. India, 46; geology of: the Deccan trap, its igneous\norigin, extent, depth, and composition, 2,\n87, 88; probable date of its formation,\n88; conceals ultra-basic rocks below,\n88, 89; association of Cardita beaumonti with trap, 91; regar or black\ncotton soil of Deccan, 101; meteorology of, 114, 124, 133, 137, 142, 143,\n145, 150; botany of Deccan Region,\n189–193; subdivision of plateau, 190;\nof Deccan proper, 191–193; indigenous\nplants of ‘cotton’ soil, 192; population\nand density, 453.",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: the course and ‘anicuts’ or dams of the Godāvari. Model output had 'anShield' there.",
+      "created_at": "2026-11-23T17:42:54+05:30"
     }
   ]
 }

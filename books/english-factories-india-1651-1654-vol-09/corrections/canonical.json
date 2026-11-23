@@ -35,6 +35,17 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Checked p. 205 on the scan: the paragraph below the main text is in the smaller note type and completes note 1 of p. 204 ('… between England and Holland. The English' / 'were apparently apprehensive of an attack upon Fort St. George…').",
       "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0096-b0003-glue",
+      "page_number": 96,
+      "block_id_hint": "p0096-b0003",
+      "anchor_text": "beeing in our judgments not much inferior in vallew to that given by the Kinge, allthough ",
+      "op": "set_text",
+      "replacement_tagged_text": "beeing in our judgments not much inferior in vallew to that given by the Kinge, allthough there bee noe dymonds on it. The Prince used to weare it himselfe; the favour therefore the greater.’ The broadcloth being sold and all debts gathered in, Davidge prepared to depart. He would have paid a farewell visit to the Begum, but Ḥaqīqat Khān pronounced this unnecessary, as Davidge ‘had at his first comeinge taken leave of her, when he received a sirpaw, and that since noe bissinesse had happned to have recouerse unto her’. Khalīl Khān gave him a horse (worth about 300 rupees), which shall be disposed of as may be directed. After taking leave of other friends, Davidge left Delhi on February 13 ‘with honour and reputation’, and reached Agra eight days later. The debt of ‘Zeruphden Hussene’ [Sharafuddīn Ḥusain] was settled in 1647. Particulars of indigo bought at Biāna, Khurja, and Agra. No borax will be provided. Andrews apologizes for sundry omissions and for sending an express to Surat with his private letters for England. Davidge trusts that the best construction will be placed on his own expressions, as he much desires to retain their good opinion. In his last letter he advised the procrastination of Sadullah Khān over the promised <i>parwānas</i>. As a last resource, he drew up a petition to the Khān (as is now the custom of those having business with him), soliciting three <i>parwānas</i>, the first for Surat, the second ‘for Tallgame,<sup>1</sup> where our Lucknow caphilles received trouble for radarres’, and the third for recovery of the three carts stolen (the district in which this occurred having just been transferred from Jafar Khān to Sadullah Khān). The two latter were granted at once ‘in ample forme’; but the one drawn for Surat was quite unacceptable, ‘it beeing only that the Governer of Surrat should in all points obey the firmand’; and so Davidge declined to receive it. He complained to Khalīl Khān, who thereupon gave him the accompanying <i>parwāna</i> to Mīrza Arab, ‘adviseing him to give you all content in your busseinesse, and not to send up any goods to the court, but to conclude a price there at Suratt’. This is all that can be got, and probably it will serve the purpose, as it is the general opinion here that the <i>farmān</i> only meant that articles of special rarity should be sent up to court, and these cases are not likely to occur often; while the way in which Muizz-ul-Mulk has been dealt with will",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: to have recouerse unto her. Model output had 'recParse' there.",
+      "created_at": "2026-11-23T17:42:54+05:30"
     }
   ]
 }

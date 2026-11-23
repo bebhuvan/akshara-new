@@ -224,6 +224,17 @@
       "reviewer": "chief-archivist",
       "note": "Scan-verified '(Copy. 2 1/2 pp.)' on p. 268.",
       "created_at": "2026-11-20T09:35:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0401-b0007-glue",
+      "page_number": 401,
+      "block_id_hint": "p0401-b0007",
+      "anchor_text": "‘Yours of the 10th currant wee receaved the 18th, togither with the copy of your consullta",
+      "op": "set_text",
+      "replacement_tagged_text": "‘Yours of the 10th currant wee receaved the 18th, togither with the copy of your consulltation, wherby wee now fully understand the many misseryes and extreame exegents you have been plungd into since the departure of our fleete through the more then barbarous tirannie and salvage dealinge of these viprous, dessemblinge, and crockadillike currs, whose [          ] over you wee may and doe lament but cannot amend.’ They trust that by the divine assistance they may be set free from the hands of ‘these monsters’ and duly requite them for ‘soe many unsufferable wrongs and disgraces’. ‘Wee perceave the dogg of Decan is of the same faithlesse faith these fyrebrands are, and his coule [<i>see</i> p. 274 <i>n.</i>] of as much value as this Kinges firmaunes that hee gives when hee is drunck and denyes when hee is sober. Thers noe reamidie but patience (perforce) for a while. Wee should all in this case remember the French poesie <i>Mon heur vindra.</i> You know when tyme and oppertunity meete what you have to doe in this as well as in the other, and therefore leave itt to your wanted cares to effect as you in your better knowledge shall see cause.’ They are glad Jeffries returned in",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: this Kinges firmaunes that hee gives. Model output had 'firmField' there.",
+      "created_at": "2026-11-23T17:42:54+05:30"
     }
   ]
 }

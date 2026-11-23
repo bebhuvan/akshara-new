@@ -2256,6 +2256,28 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Checked p. 233 on the scan: third paragraph of the same continued note 2 ('Philip Glascock was elected a factor…'), note type, above the page's own note 1.",
       "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0108-b0003-glue",
+      "page_number": 108,
+      "block_id_hint": "p0108-b0003",
+      "anchor_text": "starlinge by nomber out of wch xxijd the said mrs shall receiue for their workmanship & fo",
+      "op": "set_text",
+      "replacement_tagged_text": "starlinge by nomber out of w<sup>ch</sup> xxij<sup>d</sup> the said m<sup>rs</sup> shall receiue for their workmanship & for all other manner of waste, provisions & other necessaries in & aboute the making of the said moneys xiiij<sup>d</sup> by Tale, & soe shall remaine vnto vs vpon euery pounde weight soe Coyned viij<sup>d</sup>, out of w<sup>ch</sup> the said warden, Controller & other Officers of o<sup>r</sup> said Mynte shall receiue their ffees by the hand of o<sup>r</sup> said Warden, w<sup>ch</sup> o<sup>r</sup> will & pleasure is shall be paied in manner & forme as in the said mencioned Indentures beareing date the said xxx<sup>th</sup> day of Ianuarie in the said xxv<sup>th</sup> yeare of o<sup>r</sup> Reigne & a scedule to the said Indenture annexed is lymitted & appointed, & that for the same o<sup>r</sup> warden shall be chardged and accomptable to vs & o<sup>r</sup> heires & Successo<sup>rs</sup> in such manner as he is & ought to be, for that w<sup>ch</sup> is or ought to be cominge to vs by force of the said Indenture bearing date the said xxx<sup>th</sup> daye of Ianuarie in the said xxv<sup>th</sup> year of o<sup>r</sup> Reigne of or for the Coynadge of the sylver moneys made & Coyned by vertue of the said Indentures. And o<sup>r</sup> will & pleasure is & we doe straightlie commaund & chardge you & eu<sup>r</sup>y of you o<sup>r</sup> said Officers of o<sup>r</sup> Mynte to whome yt shall apptaine That from tyme to tyme you cause to be well and trulie entred & recorded in one Lieger & melting booke all such Bullion of Silver as from tyme to tyme shall be brought into the saied Minte to be Coyned by force of theis p<sup>r</sup>sente, w<sup>ch</sup> entrie shall comprehend the weight & ffines of the same Bullion, the pties name that brought yt in, & what day, & to be assayed tried & pixed & the rateing & the melting thereof don ou<sup>r</sup>seene & vouched as by the said former Indenture bearing date the said xxx<sup>th</sup> of Ianuarie in the xxv<sup>th</sup> yeare of o<sup>r</sup> Reigne is limitted & appointed to be don for the moneys of sylver therein mencioned. And that aswell we o<sup>r</sup> selues, as alsoe the Gou<sup>r</sup>no<sup>r</sup> & Companie of m<sup>r</sup>chaunte of London trading into the East Indies shall haue & inioye all & all manner such & as ample libties benefitte & Advantages to all intente & purposes for and concerning the said fower new moneys of sylver soe newlie to be made strocken & Coyned by force of theis presente and eu<sup>r</sup>y of them respectiuelie, rateablelie & pportionablie as we or they should might or ought to haue by the intent & true meaninge of the said former Indentures for the moneys of sylver therein mencioned. And that the said wardens, M<sup>rs</sup>, & all and euery of",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: newlie to be made strocken & Coyned. Model output had 'madeCPI' there. Also: print reads \"true meaninge\" where the reading had \"true planninge\" (checked on the scan).",
+      "created_at": "2026-11-23T17:42:54+05:30"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0250-b0007-glue",
+      "page_number": 250,
+      "block_id_hint": "p0250-b0007",
+      "anchor_text": "1 “According to the genʳall order taken at the last genʳall Courte touching the “devysing ",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> “According to the genʳall order taken at the last genʳall Courte touching the “devysing and conceaving of lawes and ordinaunces for the better governmᵗ of the “state of the trade, the Comitties then appointed did at this Court present ther “opinions by certein ordinaunces by them devysed and offered the same to the “Consideration of the Genʳalytie wᶜʰ severall ordinaunces being divers tymes “distinctly read and waighed and in some pointes reformed by this Court in ample “number assembled and throwghly digested and severally putt to Scruteny and “erection of handes the same severall lawes are agreed vppon establyshed and “confirmed for standing lawes and ordinaunces to be holden and observed by this “Soscyety vppon the severall paines and penalties therin severally Limited the tenor “of wᶜʰ Lawes Do followe in thes wordes videlt : . . . . .” (<i>Court Minutes</i>, 11th Jan., 1601/2) There are a few variations in the copy entered on the Court Minutes but none of any importance. See also Preface to <i>Dawn of British Trade to the East Indies</i>, p. xiv, and the note on page 21 of the present volume.",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: assembled and throwghly digested. Model output had 'andDecemb' there. Also: print reads \"throwghly\" where the reading had \"throughly\" (checked on the scan).",
+      "created_at": "2026-11-23T17:42:54+05:30"
     }
   ]
 }

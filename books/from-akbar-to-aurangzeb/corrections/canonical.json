@@ -360,6 +360,17 @@
       "reviewer": "diplomatic-scan-verification",
       "note": "Set 2-row header colspan/rowspan over Avoirdupois | Dutch subcolumns on p. 336.",
       "created_at": "2026-11-12T17:50:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0226-b0006-glue",
+      "page_number": 226,
+      "block_id_hint": "p0226-b0006",
+      "anchor_text": "The facts given regarding wages are taken from Pelsart, 16 ff.; Methwold, 1001; Begin ende",
+      "op": "set_text",
+      "replacement_tagged_text": "The facts given regarding wages are taken from <i>Pelsart</i>, 16 ff.; <i>Methwold</i>, 1001; <i>Begin ende Voortgangh</i> (van den Broecke's journal), ii. 77 ff.; and <i>English Factories</i>, v. 151, x. 261. As regards public works, the Burhanpur waterworks are described in <i>Imperial Gazetteer</i>, ix. 105; the canals, in <i>Elliot</i>, vii. 67, 86; the estimated cost of buildings, in <i>idem</i>, vii. 86, 142, and <i>Sarkar's Studies</i>, 30. For impressment, see <i>English Factories</i>, ii. 230, viii. 253, 299. For private buildings, see <i>Pelsart</i>, MS. ff. 2, 21.",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: Imperial Gazetteer, ix. 105. Model output had 'rollGazetteer' there.",
+      "created_at": "2026-11-23T17:42:54+05:30"
     }
   ]
 }

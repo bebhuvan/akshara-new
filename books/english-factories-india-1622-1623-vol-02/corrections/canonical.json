@@ -234,6 +234,17 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Checked p. 17 on the scan: the editor's closing sentence of the same continued note ('For a later copy preserved at the Public Record Office see the Calendar of State Papers…'), note type.",
       "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0149-b0007-glue",
+      "page_number": 149,
+      "block_id_hint": "p0149-b0007",
+      "anchor_text": "‘Fifteen dayes since I aryved heere, and left the cartes one this side the Ryver Nervada [",
+      "op": "set_text",
+      "replacement_tagged_text": "‘Fifteen dayes since I aryved heere, and left the cartes one this side the Ryver Nervada [Narbadā] aboutt 40 cources [<i>kos</i>] offe. Myselfe beinge then somewhatt ill disposed to health came before with the jewels, which with Rampaxads bills I have delyvered to Mr. Bangam. Since my cominge I returned to",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: came before with the jewels, which. Model output had 'jeweIs' there.",
+      "created_at": "2026-11-23T17:42:54+05:30"
     }
   ]
 }

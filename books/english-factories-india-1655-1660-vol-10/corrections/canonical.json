@@ -109,6 +109,28 @@
       "op": "set_text",
       "replacement_tagged_text": "Such was the commercial history of the Agency during the year. Of political events we hear nothing, except for a reference in a letter to Bengal of 8 August to the relief afforded by the rains, which had mitigated the previous scarcity and had brought down the price of grain. This scarcity had been partly due to ‘the feeding of two great armys neare us’—presumably the troops of the King of Golconda and of the Rāja of Chandragiri respectively; and the effect of these disturbances is seen in the fact that for much of the cotton goods sent home in 1659 it was necessary to go to Porto Novo and Pondicherri. Concerning the relations with the former ruler we have more information. Under date of 17 June, 1659, the Masulipatam factors wrote to Fort St. George:",
       "note": "300-DPI scan verification of p. 269 confirms printed 'Rāja of Chandragiri' (macron ā with ink speck misread as 1)."
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0256-b0004-glue",
+      "page_number": 256,
+      "block_id_hint": "p0256-b0004",
+      "anchor_text": "You must knowe that the further you send sylver downe the coast, the further you send it f",
+      "op": "set_text",
+      "replacement_tagged_text": "You must knowe that the further you send sylver downe the coast, the further you send it from the tancksall at Suratt, and therefore the more charge it is to bringe it upp againe by land, and soe the lesse will be given for it; for what can you immagine any shroffe should doe with barre sylver, which will neyther buy any thinge or sell here to any body but shroffes, who sends it to Suratt againe, and soe will pay a price accordingly. . . . If that you thought the tannksall in Rajapore would take them of, you are more mistaken, for that [the <i>lāri</i>?] is a tagg that's currant noe where but there (I cannot call it a coyne).",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: what can you immagine any shroffe should doe. Model output had 'youdrawString' there.",
+      "created_at": "2026-11-23T17:42:54+05:30"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0347-b0004-glue",
+      "page_number": 347,
+      "block_id_hint": "p0347-b0004",
+      "anchor_text": "The America must have returned to Surat either at the close of 1660 or at the beginning of",
+      "op": "set_text",
+      "replacement_tagged_text": "The <i>America</i> must have returned to Surat either at the close of 1660 or at the beginning of 1661. Presumably she brought a copy of the following letter, which the Company dispatched overland on 11 June, 1660, addressing it to ‘our verie loving freinds the comanders of the English ships, or any of them, at Gombroone, to bee by them comunicated to our Agent and factors, both aboard and ashore’. That its contents were not known at Surat by 27 December, 1660, is shown by the absence of any reference to the subject in the extant Surat Letters Sent, which go down to that date.",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: to bee by them comunicated. Model output had 'themFly' there.",
+      "created_at": "2026-11-23T17:42:54+05:30"
     }
   ]
 }

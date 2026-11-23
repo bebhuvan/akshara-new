@@ -41,6 +41,28 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Verified on scan p. 374 (printed 320): acute accent printed on 'Mór', not circumflex 'Môr'.",
       "created_at": "2026-11-19T03:55:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0330-b0003-glue",
+      "page_number": 330,
+      "block_id_hint": "p0330-b0003",
+      "anchor_text": "Bundur Laree from Asaph Ckaun, who had many yeares injoyed it, and farmed it to him; who i",
+      "op": "set_text",
+      "replacement_tagged_text": "Bundur Laree from Asaph Ckaun, who had many yeares injoyed it, and farmed it to him; who in all hast poasteth thither to setle his people theare and give directions for the managing of those affaires; whence he wrote unto the President a letter farsed [i. e. stuffed] with many kind expressions of his obligations to the English for the curtesies we did him in his passage to Gidda, which now, since the King had bestowed that port of Scinda on him, he had ample meanes to retribute; but it seemes intended nothing lesse, for from the passengers bound on the <i>Dyamond</i> to Persia, but inforced to winter with theire goods (which were not landed) in Bandur Laree, he inforced customes and causd theire goods to be brought on shoare against theire wills; which Asaph Ckaun had formerly remitted at our intreaties, which neverthelesse could not prevaile with him, who promised mountaines, yet thinke the best of his performances will not raise themselves to a molehills altitude. And therfore, though he very earnestly invited the President to come to Bundur Laree to speake and conferr with him about some propositions he is to make to us by the Kings order, and which he pretends will redound to our joint important benefits, yet his invitation coming at a time when the <i>Crispianaes</i> dispeed would not admit of any deviation to the President, and accompanied with advice of his late discurteous abearance in the matter of the <i>Dyamonds</i> customes, his owne enordered repaire to court when the Moors Rawmawzan [<i>Ramazān</i>] fast (which ends six daies hence) should be consumated conducing also therto, it was resolved to returne him as faire wordes as were received and no fewer promises of all ready willingnes to serve the King with our best and ablest faculties, to excuse the Presidents so suddaine repaire to Scinda for the reasons aforespecified, and to referr him to John Spiller, unto whom he might impart his pleasure touching the propositions he formerly pretended to prefer unto us, for that he had expresse order to further them with all expedition to our notice, as we would doe our answer to them by like hastned conveighance. We partly guesse at his meaning, which we thinke is to ingage you to carry and recarry (as here at Suratt accustomary) those merchants goods in your vessells to Persia and Bussora for fraught without touching at Muskatt, as now all vessells doe (yours excepted) which trade to and from that port, and soe defraud the Portugalls of the customes they",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: which neverthelesse could not prevaile. Model output had 'whichFilter' there.",
+      "created_at": "2026-11-23T17:42:54+05:30"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0364-b0003-glue",
+      "page_number": 364,
+      "block_id_hint": "p0364-b0003",
+      "anchor_text": "16 saile of Mallabar frigatts, who, after they had looked on her at some distance, shot fo",
+      "op": "set_text",
+      "replacement_tagged_text": "16 saile of Mallabar frigatts, who, after they had looked on her at some distance, shot four peeces artilery; and, being answered from the <i>Swan</i> with 24, awayted yet opportunity of a calme to board her. But the springing upp of a gale of wind giving motion to the <i>Swan</i>, her master, Michaell Yeats, steered directly with them and so daunted them that they disbanded, some roweing one way, some another, most to windward; yet all were too nimble for her, who was therefore enforced to leave them and ply her voyage.' Owing to contrary winds she spent fourteen days between Diu and Swally, which was reached on November 13. Error in the invoice of the <i>Supply</i>. Request a supply of horses, which are much needed, both for use and for sale. 'In Surat wee find wee can dispose of them to much better purpose then our freinds in Messlipatam did those sent them by the <i>Diamond</i>; which, having first undervalued (to make theire present appeare lesse grevious to the Company), they cloathed them in stamell broad cloth and at a clap gave them all away to the King of Goolcondah; who neverthelesse thinkes His Majestie will not accept of them. If he proves so conscionable, Mr. Cogans prophesy will, more then his (wee should call it) improvidence, please our masters.' For presents the Company have this year sent only some scarlet cloth and a few knives. Forward some of the latter, together with a supply of writing paper. Request an account of all freight dispatched from Gombroon from the time of Methwold's arrival there in 1633. <i>PS.</i>—The Agent may, if he pleases, reinstate Tulsī Dās as broker at Gombroon; otherwise, he should be sent back to India. (<i>Copy.</i> 17 <i>pp.</i>)",
+      "reviewer": "scan-check:claude-sonnet (AI)",
+      "note": "Scan shows: who neverthelesse thinkes His Majestie. Model output had 'whoFormat' there.",
+      "created_at": "2026-11-23T17:42:54+05:30"
     }
   ]
 }
