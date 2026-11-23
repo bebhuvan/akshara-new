@@ -1,0 +1,32 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "imperial-gazetteer-of-india-vol-01-descriptive",
+  "check_id": "scan-check-2026-11-23",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:claude-opus-5.5 (AI)",
+  "checked_at": "2026-11-23T09:40:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 568,
+      "block_id": "p0568-b0007-s1",
+      "token": "30 { A",
+      "verdict": "printed_as_read",
+      "note": "Checked page_0568 at 150 dpi: army table row A reads 30 {A | 1·5 | 327·9 | 3·0 | 43·6 | 58·7 | 37·5 | 782·9."
+    },
+    {
+      "page_number": 568,
+      "block_id": "p0568-b0007-s2",
+      "token": "D",
+      "verdict": "printed_as_read",
+      "note": "Checked page_0568 at 150 dpi: army table row D reads D | 0·9 | 1·8 | 0·7 | 4·0 | 0·7 | 0·1 | 11·7."
+    },
+    {
+      "page_number": 568,
+      "block_id": "p0568-b0015",
+      "token": "India",
+      "verdict": "printed_as_read",
+      "note": "Re-checked page_0568 at 150 dpi: jail table India row reads 1,230 | 10·8 | 20·7 | 9·3 | 1·3 | 70·7 (averages, not sums)."
+    }
+  ]
+}

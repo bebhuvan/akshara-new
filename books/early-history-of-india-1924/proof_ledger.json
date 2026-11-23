@@ -978,7 +978,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "4149943d05c134f8f661a5b786717b40cdd4c008dc40bd1149a44c15e6bdb9dc",
-      "page_text_sha256": "4ef7e4960cbb26277d6e7e400bf7ac9cc5e2d07aa20ffb946b3c88be7e648ac4",
+      "page_text_sha256": "fee632682af46031c4d90d45b2323ea26575a02b638a0fcb534daffbd683d478",
       "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
       "verified_at": "2026-11-15T02:03:25.306877+00:00",
       "evidence": {
@@ -995,7 +995,26 @@
         "verdicts": [
           "confirmed_original_compositor_ink"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-23",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "3e835bab9b7e5ad7ff337e38974b05a7a248ad68d742306ecba41c3896f399a9",
+          "reread_block_ids": [
+            "p0265-b0011",
+            "p0265-b0012"
+          ],
+          "confirmed_block_ids": [
+            "p0265-b0011",
+            "p0265-b0012"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "269": {
       "page_number": 269,
@@ -1465,7 +1484,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "120ba1020290bda368244ac9578c6a928cb8676d6dd592d7bf06dc801ff7e41e",
-      "page_text_sha256": "e6e2a268f9bda0055c682f3a493193c196e174b7b351c23c949a079b5fd1cb85",
+      "page_text_sha256": "db1b468f42a40e374e619e0718c07e402bf4fe5df881d13e606f71c812c77344",
       "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
       "verified_at": "2026-11-15T02:03:25.306877+00:00",
       "evidence": {
@@ -1484,7 +1503,26 @@
         "verdicts": [
           "confirmed_original_compositor_ink"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-23",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "3e835bab9b7e5ad7ff337e38974b05a7a248ad68d742306ecba41c3896f399a9",
+          "reread_block_ids": [
+            "p0389-b0029",
+            "p0389-b0030"
+          ],
+          "confirmed_block_ids": [
+            "p0389-b0029",
+            "p0389-b0030"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "390": {
       "page_number": 390,
