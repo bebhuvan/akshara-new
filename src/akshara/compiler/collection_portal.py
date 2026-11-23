@@ -28,6 +28,10 @@ except ImportError:  # pragma: no cover
 from akshara.core import licence
 from akshara.compiler.render_web import DEFAULT_PROOFING_APP_URL
 from akshara.compiler.taxonomy import build_edition_taxonomy
+from akshara.compiler.web_helpers import (
+    _render_portal_tax_chips_html as _render_portal_tax_chips_html,
+    _tier_badge_info as _tier_badge_info,
+)
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.config import BookConfig, CollectionConfig
 from akshara.core.paths import RepoPaths
@@ -604,45 +608,6 @@ def _build_master_catalog_payload(collections: list[dict[str, Any]]) -> dict[str
         ],
         "featured_certified": featured_certified,
     }
-
-
-def _tier_badge_info(tier: str, rubric_score: float) -> tuple[str, str]:
-    if tier == "source_certified":
-        return "tier-certified", f"Source-Certified · {rubric_score:.0f}/100"
-    if tier == "machine_checked":
-        return "tier-audited", f"Machine-Checked · {rubric_score:.0f}/100"
-    if tier == "blocked":
-        return "tier-blocked", f"Blocked Draft · {rubric_score:.0f}/100"
-    return "tier-community", f"Community Edition · {rubric_score:.0f}/100"
-
-
-def _render_portal_tax_chips_html(book: dict[str, Any], *, include_archival: bool = True) -> str:
-    tax = book.get("taxonomy") or {}
-    chips: list[str] = []
-    prov_tags = [
-        t
-        for t in (tax.get("provenance_tags") or [])
-        if t.get("label") and not str(t.get("id") or "").startswith("source:")
-    ][:3]
-    for t in prov_tags:
-        chips.append(
-            f'<span class="facet-chip chip-provenance" title="{html.escape(str(t.get("detail") or ""))}">'
-            f"{html.escape(str(t['label']))}</span>"
-        )
-    dip_tags = [t for t in (tax.get("diplomatic_and_script_tags") or []) if t.get("label")][:3]
-    for t in dip_tags:
-        chips.append(
-            f'<span class="facet-chip chip-diplomatic" title="{html.escape(str(t.get("detail") or ""))}">'
-            f"{html.escape(str(t['label']))}</span>"
-        )
-    if include_archival:
-        arch = tax.get("archival_tags") or {}
-        arch_regs = list(arch.get("regions") or book.get("regions") or [])[:3]
-        arch_subjs = list(arch.get("subjects") or book.get("subjects") or [])[:4]
-        for txt in [*arch_regs, *arch_subjs]:
-            if txt:
-                chips.append(f'<span class="facet-chip">{html.escape(str(txt))}</span>')
-    return f'<div class="facet-chips">{"".join(chips)}</div>' if chips else ""
 
 
 def _render_master_library_html(master: dict[str, Any]) -> str:

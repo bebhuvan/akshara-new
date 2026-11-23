@@ -24,7 +24,10 @@ from akshara.compiler.render_hugo import (
     linkify_index_folios_html,
     render_hugo_edition,
 )
-from akshara.compiler.taxonomy import build_edition_taxonomy
+from akshara.compiler.web_helpers import (
+    _render_taxonomy_ledger_html as _render_taxonomy_ledger_html,
+    _tier_badge_label as _tier_badge_label,
+)
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.tags import parse_tagged_text, render_tagged_to_html, split_tagged_lines
 
@@ -34,16 +37,6 @@ NOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]
 BARE_NOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
 FOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FOLIO:(\d+):(.*?)\]\]")
 FNFOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FNFOLIO:(\d+):(.*?)\]\]")
-
-
-def _tier_badge_label(tier: str) -> str:
-    if tier == "source_certified":
-        return "Source-Certified Edition"
-    if tier == "machine_checked":
-        return "Machine-Checked Edition"
-    if tier == "blocked":
-        return "Blocked Draft · Verification Pending"
-    return "Community Edition · Open for Proofing"
 
 
 def _scan_urls_for_page(page_number: int, *, archive_id: str | None, scans_rel_prefix: str) -> tuple[str, str]:
@@ -333,50 +326,6 @@ def _resolve_note_links_html(
     return rendered
 
 
-def _render_taxonomy_ledger_html(ast_doc: dict[str, Any]) -> str:
-    meta = ast_doc.get("metadata") or {}
-    q_sum = ast_doc.get("quality_summary") or {}
-    tax = (
-        meta.get("taxonomy")
-        or q_sum.get("taxonomy")
-        or build_edition_taxonomy(book=None, envelope=None, ast_doc=ast_doc)
-    )
-
-    def _pill_group(label: str, items: list[dict[str, str]], css_cls: str) -> str:
-        if not items:
-            return ""
-        pills = "".join(
-            f'<span class="tax-pill {css_cls}" title="{html.escape(str(it.get("detail") or ""))}">'
-            f"{html.escape(str(it.get('label') or ''))}</span>"
-            for it in items
-            if it.get("label")
-        )
-        return (
-            f'<div class="tax-group">'
-            f'<span class="tax-group-label">{html.escape(label)}</span>'
-            f'<div class="tax-pills">{pills}</div>'
-            f"</div>"
-        )
-
-    prov_html = _pill_group("Provenance & Verification", tax.get("provenance_tags") or [], "tax-provenance")
-    dip_html = _pill_group("Editorial Method & Scripts", tax.get("diplomatic_and_script_tags") or [], "tax-diplomatic")
-
-    arch = tax.get("archival_tags") or {}
-    arch_labels: list[str] = []
-    if arch.get("period_covered"):
-        arch_labels.append(f"Scope: {arch['period_covered']}")
-    arch_labels.extend(str(r) for r in (arch.get("regions") or []) if r)
-    arch_labels.extend(str(s) for s in (arch.get("subjects") or []) if s)
-    arch_labels.extend(str(a) for a in (arch.get("artifacts") or []) if a)
-    arch_html = _pill_group(
-        "Historical Scope, Regions & Subjects",
-        [{"label": lbl, "detail": lbl} for lbl in arch_labels],
-        "tax-archival",
-    )
-
-    return f'<div class="taxonomy-ledger" aria-label="Edition Provenance &amp; Taxonomy">{prov_html}{dip_html}{arch_html}</div>'
-
-
 def _render_book_landing_html(
     ast_doc: dict[str, Any],
     *,
@@ -428,7 +377,7 @@ def _render_book_landing_html(
         download_items.append((f"../epub/{book_id}.epub", "EPUB 3", "E-Readers, Apple Books & Kobo"))
     pdf_href = f"../print/{book_id}.pdf" if has_pdf else f"../html/{book_id}.html"
     pdf_label = "Archival PDF" if has_pdf else "Print Edition (HTML)"
-    pdf_meta = "Typeset 6×9 in · Public Domain" if has_pdf else "Paged-Media Print Sheet"
+    pdf_meta = f"Typeset 6×9 in · {licence.NAME}" if has_pdf else "Paged-Media Print Sheet"
     download_items.append((pdf_href, pdf_label, pdf_meta))
     download_items.append((f"../markdown/{book_id}.md", "Scholarly Markdown", "Plain Text + Footnotes + GFM Tables"))
     if has_tei:
