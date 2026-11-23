@@ -23,6 +23,8 @@ from typing import Any
 
 from PIL import Image, ImageStat
 
+from akshara.compiler.house_type import FONT_STACK, HOUSE_FONTS, font_face_css, house_font_files
+from akshara.compiler.reading_edition import verse_inner_html
 from akshara.compiler.covers import rasterize_cover_svg_to_png
 from akshara.core.paths import RepoPaths
 from akshara.core.tags import render_tagged_to_html, split_tagged_lines
@@ -119,6 +121,15 @@ def render_epub3(
     xhtml_payloads: dict[str, str] = {}
     binary_payloads: dict[str, bytes] = {}
 
+    for f_idx, font_file in enumerate(house_font_files(), start=1):
+        binary_payloads[f"fonts/{font_file.name}"] = font_file.read_bytes()
+        manifest_items.append((f"font-{f_idx:02d}", f"fonts/{font_file.name}", "font/woff2", ""))
+    epub_css = (
+        font_face_css({f.file_name: f"../fonts/{f.file_name}" for f in HOUSE_FONTS})
+        + "\n"
+        + EPUB_CSS.replace("__FONT_STACK__", FONT_STACK)
+    )
+
     if cover_svg_path and Path(cover_svg_path).is_file():
         svg_file = Path(cover_svg_path)
         png_bytes = _rasterize_cover_svg_to_png(svg_file)
@@ -206,7 +217,7 @@ def render_epub3(
         zf.writestr("mimetype", "application/epub+zip", compress_type=zipfile.ZIP_STORED)
         zf.writestr("META-INF/container.xml", CONTAINER_XML, compress_type=zipfile.ZIP_DEFLATED)
         zf.writestr("EPUB/package.opf", opf_xml, compress_type=zipfile.ZIP_DEFLATED)
-        zf.writestr("EPUB/styles/epub.css", EPUB_CSS, compress_type=zipfile.ZIP_DEFLATED)
+        zf.writestr("EPUB/styles/epub.css", epub_css, compress_type=zipfile.ZIP_DEFLATED)
         for rel_path, text_content in xhtml_payloads.items():
             zf.writestr(f"EPUB/{rel_path}", text_content.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
         for rel_path, raw_bytes in binary_payloads.items():
@@ -360,10 +371,14 @@ def _build_section_xhtml(
                 parts.append(
                     f'<aside class="{m_cls}"><p>{_resolve_epub_notes(m["tagged_text"], sec_pages, seen_pages, emitted_ref_ids)}</p></aside>'
                 )
-            vlines = "<br/>\n".join(
-                _resolve_epub_notes(ln, sec_pages, seen_pages, emitted_ref_ids)
-                for ln in split_tagged_lines(str(node["tagged_text"]))
-                if ln.strip()
+            vlines = verse_inner_html(
+                [
+                    _resolve_epub_notes(ln, sec_pages, seen_pages, emitted_ref_ids)
+                    for ln in split_tagged_lines(str(node["tagged_text"]))
+                    if ln.strip()
+                ],
+                stanza_label=node.get("stanza_label"),
+                xhtml=True,
             )
             parts.append(f'<div class="verse"><p>{vlines}</p></div>')
         elif k == "epigraph":
@@ -697,7 +712,7 @@ CONTAINER_XML = """<?xml version="1.0" encoding="UTF-8"?>
 </container>
 """
 
-EPUB_CSS = """body { font-family: "EB Garamond", Georgia, serif; line-height: 1.62; margin: 1.2em; }
+EPUB_CSS = """body { font-family: __FONT_STACK__; line-height: 1.62; margin: 1.2em; }
 h1, h2, h3, h4 { font-weight: 500; line-height: 1.22; margin-top: 1.6em; }
 p { margin: 0 0 0.85em; text-align: justify; }
 p.imprint { font-size: 0.9em; text-align: center; margin: 0.85em 0; font-style: italic; opacity: 0.88; }
@@ -714,7 +729,11 @@ figcaption { font-size: 0.88em; opacity: 0.85; margin-top: 0.45em; text-align: l
 .editorial-list { margin: 0.5em 0 0.9em 1.4em; padding: 0; }
 .editorial-list li { margin-bottom: 0.35em; text-align: justify; }
 .verse { margin: 0.9em 0 1.15em 1.4em; }
-.verse p { margin: 0; text-align: left; line-height: 1.55; }
+.verse p { margin: 0; text-align: left; line-height: 1.55; hyphens: none; }
+.verse br { display: none; }
+.verse .line { display: block; padding-left: 1.5em; text-indent: -1.5em; }
+.verse .stanza-no { display: block; font-size: 0.85em; letter-spacing: 0.04em; margin-bottom: 0.3em; opacity: 0.75; }
+.verse .folio-turn { float: right; margin-left: 0.8em; text-indent: 0; }
 .epigraph { margin: 0.9em 1.5em 1.2em; font-style: italic; opacity: 0.9; }
 .index-entry { margin: 0 0 0.25em; padding-left: 1.4em; text-indent: -1.4em; text-align: left; font-size: 0.92em; }
 table { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: 0.84em; }

@@ -1,0 +1,155 @@
+"""The reading layer (D50): presentation fixes for the reading forms that never touch the master."""
+
+from __future__ import annotations
+
+import copy
+
+import pytest
+
+from akshara.compiler.house_type import HOUSE_FONTS, font_face_css, house_font_files
+from akshara.compiler.reading_edition import (
+    build_reading_edition,
+    close_printer_spacing,
+    fold_stanza_labels,
+    join_split_stanzas,
+    verse_inner_html,
+)
+
+
+@pytest.mark.parametrize(
+    ("printed", "reading"),
+    [
+        ("bright !", "bright!"),
+        ("the Soma ;—in his hand", "the Soma;—in his hand"),
+        ("Proudly challenge Indra great ?", "Proudly challenge Indra great?"),
+        ("Bombay Association : 363-4", "Bombay Association: 363-4"),
+        ("“ A knowledge of the commonplace", "“A knowledge of the commonplace"),
+        ("let us lay a wager ”.", "let us lay a wager”."),
+        ("<i>L’Art de la guerre</i> ; I saw", "<i>L’Art de la guerre</i>; I saw"),
+        (
+            "night’s dark sky,<sup>[[NOTE:sec-08-fn-001:1:*]]</sup> !",
+            "night’s dark sky,<sup>[[NOTE:sec-08-fn-001:1:*]]</sup>!",
+        ),
+    ],
+)
+def test_compositor_space_before_marks_is_closed(printed: str, reading: str) -> None:
+    assert close_printer_spacing(printed)[0] == reading
+
+
+@pytest.mark.parametrize(
+    "unchanged",
+    [
+        "in the ratio 3 : 2 of the whole",  # a ratio between numbers
+        "an editorial query ( ? ) in the text",  # nothing before the mark to close onto
+        "’tis well, he said",  # an elision, not a closing quote
+        "[[FOLIO:42:4]]Thrice drank the Soma",  # tokens are never edited
+        "plain text with no marks",
+    ],
+)
+def test_spacing_that_is_not_the_compositors_is_left_alone(unchanged: str) -> None:
+    assert close_printer_spacing(unchanged) == (unchanged, 0)
+
+
+def _heading(text: str) -> dict:
+    return {"kind": "heading", "level": 3, "tagged_text": text, "plain_text": text}
+
+
+def _verse(text: str, page: int, bid: str) -> dict:
+    return {"kind": "verse", "block_id": bid, "page_number": page, "tagged_text": text, "margin_notes": []}
+
+
+def _anchor(page: int, folio: str) -> dict:
+    return {"kind": "page_anchor", "page_number": page, "printed_folio": folio}
+
+
+def test_stanza_number_heading_becomes_a_label_on_its_stanza() -> None:
+    nodes = [
+        _heading("1."),
+        _verse("I sing the lay,\nHow Indra slew!", 41, "b1"),
+        _heading("IV."),
+        _verse("x", 41, "b2"),
+    ]
+    out, folded = fold_stanza_labels(nodes)
+    assert folded == 2
+    assert [n["kind"] for n in out] == ["verse", "verse"]
+    assert out[0]["stanza_label"] == "1." and out[1]["stanza_label"] == "IV."
+
+
+def test_a_real_heading_is_never_folded() -> None:
+    nodes = [_heading("INDRA, THE RAIN-GIVER."), _verse("x", 41, "b1"), _heading("2."), {"kind": "paragraph"}]
+    out, folded = fold_stanza_labels(nodes)
+    assert folded == 0 and out == nodes
+
+
+def test_numbered_stanza_cut_by_a_page_turn_is_joined_with_the_page_mark_inside() -> None:
+    nodes, _ = fold_stanza_labels(
+        [
+            _heading("3."),
+            _verse("Impetuous like a bull in might,\nIndra, eager for the fight,", 41, "b1"),
+            _anchor(42, "4"),
+            _verse("Thrice drank the Soma;\nGrasped the lightning brand!", 42, "b2"),
+            _heading("4."),
+            _verse("Mighty god!", 42, "b3"),
+        ]
+    )
+    out, joins = join_split_stanzas(nodes)
+    assert joins == 1
+    assert [n.get("stanza_label") for n in out] == ["3.", "4."]
+    assert out[0]["tagged_text"].split("\n")[2] == "[[FOLIO:42:4]]Thrice drank the Soma;"
+    assert out[0]["block_ids"] == ["b1", "b2"]
+
+
+def test_unnumbered_verse_joins_only_when_the_page_ends_mid_sentence() -> None:
+    open_end = [_verse("The joyous streams rolled by,", 10, "a"), _anchor(11, "3"), _verse("And sang.", 11, "b")]
+    closed_end = [_verse("The streams rolled by.", 10, "a"), _anchor(11, "3"), _verse("A new song.", 11, "b")]
+    assert join_split_stanzas(open_end)[1] == 1
+    assert join_split_stanzas(closed_end)[1] == 0
+
+
+def _doc() -> dict:
+    return {
+        "book_id": "demo",
+        "sections": [
+            {"slug": "01-catalogue", "kind": "frontmatter", "nodes": [], "footnotes": []},
+            {
+                "slug": "02-hymn",
+                "kind": "chapter",
+                "nodes": [_heading("1."), _verse("bright !", 3, "b1")],
+                "footnotes": [{"tagged_text": "See p. 3 ;"}],
+            },
+        ],
+    }
+
+
+def test_reading_edition_leaves_the_master_untouched_and_moves_the_original_volume() -> None:
+    master = _doc()
+    before = copy.deepcopy(master)
+    reading = build_reading_edition(master, original_volume_slugs=["01-catalogue"])
+    assert master == before
+    assert [s["slug"] for s in reading["sections"]] == ["02-hymn", "01-catalogue"]
+    moved = reading["sections"][1]
+    assert moved["kind"] == "backmatter" and moved["reading_group"] == "original_volume"
+    hymn = reading["sections"][0]
+    assert hymn["nodes"][0]["tagged_text"] == "bright!"
+    assert hymn["footnotes"][0]["tagged_text"] == "See p. 3;"
+    assert reading["reading_layer"]["stanza_labels"] == 1
+
+
+def test_an_original_volume_slug_that_does_not_exist_stops_the_build() -> None:
+    with pytest.raises(ValueError, match="do not exist"):
+        build_reading_edition(_doc(), original_volume_slugs=["99-missing"])
+
+
+def test_stanza_markup_keeps_lines_apart_without_a_stylesheet() -> None:
+    out = verse_inner_html(["I sing", "How Indra"], stanza_label="1.")
+    assert out == (
+        '<span class="stanza-no">1.</span><br>\n<span class="line">I sing</span><br>\n<span class="line">How Indra</span>'
+    )
+    assert "<br/>" in verse_inner_html(["a", "b"], stanza_label=None, xhtml=True)
+
+
+def test_house_fonts_are_present_and_declared() -> None:
+    files = house_font_files()
+    assert len(files) == len(HOUSE_FONTS) == 6
+    css = font_face_css({f.file_name: f"fonts/{f.file_name}" for f in HOUSE_FONTS})
+    assert css.count("@font-face") == 6 and 'font-family: "Newsreader"' in css

@@ -26,6 +26,34 @@ _NON_ASCII_LETTER_RE = re.compile(r"[^\x00-\x7F]")
 _TYPOGRAPHIC_PUNCT = set("“”‘’—–…•†‡§‖¶£₹°×÷½¼¾¹²³⁰⁴⁵⁶⁷⁸⁹")
 
 
+def _reading_layer_lines(stats: dict[str, Any]) -> list[str]:
+    """What the reading forms (web, EPUB, PDF) change in presentation; TEI and Markdown keep the print."""
+    if not stats:
+        return []
+    done: list[str] = []
+    if stats.get("spacing_closed"):
+        done.append(
+            f"the space the compositor set before `! ? ; :` and inside double quotation marks is closed up "
+            f"(**{stats['spacing_closed']}** places)"
+        )
+    if stats.get("stanza_labels"):
+        done.append(f"**{stats['stanza_labels']}** printed stanza numbers are set as labels on their stanzas")
+    if stats.get("stanza_joins"):
+        done.append(f"**{stats['stanza_joins']}** stanzas cut by a page turn are joined, keeping the page mark")
+    if stats.get("original_volume_sections"):
+        done.append(
+            f"**{stats['original_volume_sections']}** section(s) printed only as part of the physical volume "
+            "(publishers' lists and advertisements) are placed at the end"
+        )
+    if not done:
+        return []
+    return [
+        "- **Reading Editions Only**: In the web chapters, the one-page edition, the EPUB and the PDF, "
+        + "; ".join(done)
+        + ". The TEI XML and Markdown keep the page exactly as printed."
+    ]
+
+
 def generate_edition_reports(
     *,
     book: BookConfig,
@@ -34,6 +62,7 @@ def generate_edition_reports(
     rubric_report: dict[str, Any],
     run_dir: Path,
     out_dir: Path,
+    reading_layer: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Generate `EDITORIAL_NOTE.md`, `EDITION_REPORT.md`, `PROOFING_BRIEFING.md`, and `proofing_briefing.json`."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -45,6 +74,7 @@ def generate_edition_reports(
         run_dir=run_dir,
     )
 
+    ctx["reading_layer"] = reading_layer or {}
     editorial_md = _render_editorial_note_md(ctx)
     operator_md = _render_operator_edition_report_md(ctx)
     briefing_md = _render_proofing_briefing_md(ctx)
@@ -503,6 +533,7 @@ def _render_editorial_note_md(ctx: dict[str, Any]) -> str:
             "- **Preserved Verbatim**: Period spellings, nineteenth-century romanization and diacritics "
             f"({len(ctx['distinct_non_ascii'])} distinct non-ASCII characters across {ctx['diacritic_page_count']} leaves), "
             "and printed statistical figures (`Rs. a. p.`, `£ s. d.`, lakhs/crores). We never alter printed totals to force column arithmetic.",
+            *_reading_layer_lines(ctx.get("reading_layer") or {}),
             "",
             "## 3. Transcription Provenance & Remaining Open Checks",
             "",

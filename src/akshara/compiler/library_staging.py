@@ -11,6 +11,7 @@ from typing import Any
 from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.collection_portal import build_library_portals
 from akshara.compiler.covers import generate_series_cover_assets
+from akshara.compiler.reading_edition import build_reading_edition
 from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.render_hugo import render_hugo_edition
 from akshara.compiler.render_print_and_data import (
@@ -90,6 +91,7 @@ def compile_all_formats(
         paths=repo,
     )
     atomic_write_json(edition_root / "book_ast.json", ast_doc)
+    reading_doc = build_reading_edition(ast_doc, original_volume_slugs=book.original_volume_sections)
 
     cover_info = generate_series_cover_assets(
         ast_doc,
@@ -99,7 +101,7 @@ def compile_all_formats(
     cover_svg = Path(cover_info["svg"])
     cover_webp = Path(cover_info["webp"])
     epub_info = render_epub3(
-        ast_doc,
+        reading_doc,
         edition_root / "epub" / f"{book.book_id}.epub",
         cover_svg_path=cover_svg,
         figures_dir=figures_dir,
@@ -107,7 +109,7 @@ def compile_all_formats(
     )
     md_path = render_scholarly_markdown(ast_doc, edition_root / "markdown" / f"{book.book_id}.md")
     tei_path = render_tei_xml(ast_doc, edition_root / "tei" / f"{book.book_id}.tei.xml")
-    print_info = render_print_html_and_optional_pdf(ast_doc, edition_root / "print")
+    print_info = render_print_html_and_optional_pdf(reading_doc, edition_root / "print")
 
     datasets_info: dict[str, Any] | None = None
     if collection.publishing.get("export_table_datasets") or ast_doc.get("tables_index"):
@@ -116,7 +118,7 @@ def compile_all_formats(
         shutil.rmtree(edition_root / "datasets", ignore_errors=True)
 
     web_info = render_web_edition(
-        ast_doc,
+        reading_doc,
         edition_root / "web",
         has_pdf=bool(print_info.get("pdf_path")),
         has_datasets=bool(datasets_info),
@@ -133,6 +135,7 @@ def compile_all_formats(
         rubric_report=rubric_report,
         run_dir=run_dir,
         out_dir=edition_root,
+        reading_layer=reading_doc.get("reading_layer"),
     )
 
     ed_note_txt = ""
@@ -140,7 +143,7 @@ def compile_all_formats(
     if ed_note_p.is_file():
         ed_note_txt = ed_note_p.read_text(encoding="utf-8", errors="replace")
     hugo_info = render_hugo_edition(
-        ast_doc,
+        reading_doc,
         edition_root / "web" / "hugo",
         rubric_report=rubric_report,
         editorial_note_md=ed_note_txt,
@@ -169,10 +172,12 @@ def compile_all_formats(
         q_sum["critical_count"] = sum(1 for r in rev_items if r.get("severity") == "critical")
         ast_doc["edition_tier"] = "blocked"
         atomic_write_json(edition_root / "book_ast.json", ast_doc)
+        reading_doc["edition_tier"] = "blocked"
+        reading_doc["quality_summary"] = ast_doc["quality_summary"]
         rubric_report = score_edition_rubric(ast_doc)
         atomic_write_json(edition_root / "rubric_score.json", rubric_report)
         hugo_info = render_hugo_edition(
-            ast_doc,
+            reading_doc,
             edition_root / "web" / "hugo",
             rubric_report=rubric_report,
             editorial_note_md=ed_note_txt,

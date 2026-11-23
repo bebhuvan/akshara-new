@@ -15,6 +15,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from akshara.compiler.reading_edition import verse_inner_html
 from akshara.compiler.render_hugo import (
     DEFAULT_PROOFING_APP_URL,
     format_proofing_href,
@@ -651,16 +652,19 @@ def _render_section_html(
                 emitted_ref_ids=emitted_ref_ids,
                 seen_page_ids=seen_page_ids,
             )
-            lines_html = "<br>\n".join(
-                _resolve_note_links_html(
-                    ln,
-                    scans_rel_prefix=scans_rel_prefix,
-                    archive_id=archive_id,
-                    emitted_ref_ids=emitted_ref_ids,
-                    seen_page_ids=seen_page_ids,
-                )
-                for ln in split_tagged_lines(str(node["tagged_text"]))
-                if ln.strip()
+            lines_html = verse_inner_html(
+                [
+                    _resolve_note_links_html(
+                        ln,
+                        scans_rel_prefix=scans_rel_prefix,
+                        archive_id=archive_id,
+                        emitted_ref_ids=emitted_ref_ids,
+                        seen_page_ids=seen_page_ids,
+                    )
+                    for ln in split_tagged_lines(str(node["tagged_text"]))
+                    if ln.strip()
+                ],
+                stanza_label=node.get("stanza_label"),
             )
             body_parts.append(
                 f'<div class="prose-unit">{sidenotes_html}<div class="verse-stanza">{lines_html}</div></div>'
@@ -1171,6 +1175,9 @@ body.editorial-shell {
 
 .prose-p, .imprint-line { margin: 0 0 1.15rem; grid-column: 1; text-align: justify; hyphens: auto; }
 .prose-unit > blockquote, .prose-unit > .verse-stanza { margin: 0 0 1.15rem 1.4rem; grid-column: 1; }
+.verse-stanza br { display: none; }
+.verse-stanza .line { display: block; padding-left: 1.5em; text-indent: -1.5em; }
+.verse-stanza .stanza-no { display: block; font-size: 0.85em; letter-spacing: 0.04em; margin-bottom: 0.3em; opacity: 0.75; }
 .prose-unit > .epigraph-block { margin: 0.4rem 0 1.6rem 1.8rem; grid-column: 1; font-style: italic; color: var(--ink-secondary); border-left: 1px solid var(--rule-hairline); padding-left: 1rem; }
 .editorial-list { margin: 0 0 1.15rem 1.4rem; padding: 0; grid-column: 1; }
 .editorial-list li { margin-bottom: 0.45rem; text-align: justify; }

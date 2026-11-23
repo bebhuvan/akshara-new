@@ -431,7 +431,7 @@ def test_render_hugo_edition_full_feature_surface(tmp_path: Path) -> None:
     assert "Figure margin gloss." in ch1_body
     assert "Table margin gloss." in ch1_body
     assert "Ships from Surat,<br>" in ch1_body
-    assert "Line one of chronicle,<br>" in ch1_body
+    assert '<span class="line">Line one of chronicle,</span><br>' in ch1_body
     assert 'data-fn-target="sec-01-fn-001"' in ch1_body
     assert 'data-fn-target="sec-01-fn-002"' in ch1_body
     assert "https://proof.akshara.ink/#desk/sample-ledger-work/2" in ch1_body

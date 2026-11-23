@@ -9,6 +9,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from akshara.compiler.house_type import FONT_STACK, HOUSE_FONTS, font_face_css, house_font_files
+from akshara.compiler.reading_edition import verse_inner_html
 from akshara.compiler.render_datasets import (
     _resolve_composite_headers as _resolve_composite_headers,
 )
@@ -306,7 +308,10 @@ def render_print_html_and_optional_pdf(
                 for m in node.get("margin_notes") or []:
                     m_cls = "margin-note margin-locus" if m.get("role") == "locus" else "margin-note"
                     nodes_html.append(f"<aside class='{m_cls}'>{_pin(m['tagged_text'])}</aside>")
-                vlines = "<br>\n".join(_pin(ln) for ln in split_tagged_lines(str(node["tagged_text"])) if ln.strip())
+                vlines = verse_inner_html(
+                    [_pin(ln) for ln in split_tagged_lines(str(node["tagged_text"])) if ln.strip()],
+                    stanza_label=node.get("stanza_label"),
+                )
                 nodes_html.append(f"<div class='verse'><p>{vlines}</p></div>")
             elif k == "epigraph":
                 elines = "<br>\n".join(_pin(ln) for ln in split_tagged_lines(str(node["tagged_text"])) if ln.strip())
@@ -385,17 +390,25 @@ def render_print_html_and_optional_pdf(
         sec_chunks.append(f"<section{sec_id_attr} class='print-chapter'>{''.join(nodes_html)}</section>")
 
     subtitle_block = f"<p class='tp-subtitle'>{subtitle_esc}</p>" if subtitle_esc else ""
+    # The house face travels beside the HTML so the PDF never falls back to whatever the build
+    # machine has installed (D50).
+    fonts_dir = pdir / "fonts"
+    fonts_dir.mkdir(parents=True, exist_ok=True)
+    for font_file in house_font_files():
+        shutil.copyfile(font_file, fonts_dir / font_file.name)
+    font_faces = font_face_css({f.file_name: f"fonts/{f.file_name}" for f in HOUSE_FONTS})
     print_html = f"""<!DOCTYPE html>
 <html lang="{lang_esc}">
 <head>
   <meta charset="utf-8">
   <title>{title_esc} — Archival Print Edition</title>
   <style>
-    @page {{ size: 6in 9in; margin: 0.8in 0.7in 0.85in 0.7in; @bottom-center {{ content: counter(page); font-size: 8.5pt; color: #555; }} }}
+    {font_faces}
+    @page {{ size: 6in 9in; margin: 0.8in 0.7in 0.85in 0.7in; @bottom-center {{ content: counter(page); font-family: {FONT_STACK}; font-size: 8.5pt; color: #555; }} }}
     @page :first {{ @bottom-center {{ content: none; }} }}
-    @page wide-ledger {{ size: 9in 6in; margin: 0.5in 0.55in 0.6in 0.55in; @bottom-center {{ content: counter(page); font-size: 8pt; color: #555; }} }}
-    @page broadside-ledger {{ size: 14in 8.5in; margin: 0.35in 0.35in 0.45in 0.35in; @bottom-center {{ content: counter(page); font-size: 7.5pt; color: #555; }} }}
-    body {{ font-family: "EB Garamond", "Liberation Serif", "Noto Serif", "Noto Serif Devanagari", "Noto Serif Bengali", "Noto Naskh Arabic", "Noto Serif Hebrew", "Noto Serif CJK SC", "DejaVu Serif", Georgia, serif; font-size: 10.8pt; line-height: 1.48; color: #111; }}
+    @page wide-ledger {{ size: 9in 6in; margin: 0.5in 0.55in 0.6in 0.55in; @bottom-center {{ content: counter(page); font-family: {FONT_STACK}; font-size: 8pt; color: #555; }} }}
+    @page broadside-ledger {{ size: 14in 8.5in; margin: 0.35in 0.35in 0.45in 0.35in; @bottom-center {{ content: counter(page); font-family: {FONT_STACK}; font-size: 7.5pt; color: #555; }} }}
+    body {{ font-family: {FONT_STACK}; font-size: 10.8pt; line-height: 1.48; color: #111; }}
     .archival-title-page {{ min-height: 7.1in; display: flex; flex-direction: column; justify-content: space-between; text-align: center; padding: 0.8in 0.25in 0.3in; border: 0.6pt solid #444; box-sizing: border-box; }}
     .tp-kicker {{ font-size: 8.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: #555; }}
     .tp-title {{ font-size: 20pt; font-weight: 500; line-height: 1.2; margin: 0.35in 0 0.15in; }}
@@ -412,6 +425,12 @@ def render_print_html_and_optional_pdf(
     figcaption {{ font-size: 8.8pt; color: #333; margin-top: 4pt; text-align: left; }}
     p {{ margin: 0 0 0.6em; text-align: justify; orphans: 2; widows: 2; }}
     .verse p, .epigraph p, .toc-line {{ text-align: left; }}
+    .verse {{ margin: 0.7em 0 0.9em 1.4em; break-inside: avoid; }}
+    .verse p {{ margin: 0; hyphens: none; }}
+    .verse br {{ display: none; }}
+    .verse .line {{ display: block; padding-left: 1.5em; text-indent: -1.5em; }}
+    .verse .stanza-no {{ display: block; font-size: 8.8pt; letter-spacing: 0.05em; color: #555; margin-bottom: 2pt; }}
+    .verse .folio-turn {{ float: right; margin-left: 0.6em; text-indent: 0; }}
     h2, h3, h4 {{ break-after: avoid; }}
     .sc {{ font-variant: small-caps; }}
     .page-turn-rail {{ margin: 0.35em 0 0.15em; }}
