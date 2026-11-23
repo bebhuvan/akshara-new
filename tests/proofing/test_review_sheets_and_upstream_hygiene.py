@@ -632,3 +632,41 @@ def test_mid_page_continues_from_prev_footnote_is_not_hijacked_to_previous_page(
     assert fns[0]["tagged_text"] == "Complete note on page 283."
     assert "βάνης; Latin—Abban" in fns[1]["tagged_text"]
     assert "Known in Latin, Gundaforus, or Gundoforus." in fns[2]["tagged_text"]
+
+
+def test_short_anchor_cannot_reanchor_a_correction_onto_another_block() -> None:
+    # Real case (famines-and-land-assessments p. 25, 2026-11-23): a drop_residue written for a stray
+    # "3" beside block b0003 in an earlier run. After re-extraction b0003 is the chapter heading and the
+    # stray mark is gone, so the 1-character anchor fell through to the only block containing a "3" --
+    # the chapter's opening paragraph ("130 years") -- and deleted it from every format.
+    page = [
+        {"block_id": "p0025-b0001", "page_number": 25, "type": "heading", "plain_text": "OPEN LETTERS TO LORD CURZON"},
+        {"block_id": "p0025-b0003", "page_number": 25, "type": "heading", "plain_text": "FAMINES IN INDIA"},
+        {
+            "block_id": "p0025-b0004",
+            "page_number": 25,
+            "type": "body",
+            "plain_text": "The Reports of the Indian Famine Commissions, published in 1880 and in 1898, tell a "
+            "melancholy tale. ... we have a sad record of twenty-two famines within a period of 130 years.",
+        },
+    ]
+    for blk in page:
+        blk["tagged_text"] = blk["plain_text"]
+    drop = {
+        "correction_id": "scan-check-2026-11-15-p0025-b0003",
+        "page_number": 25,
+        "block_id_hint": "p0025-b0003",
+        "anchor_text": "3",
+        "op": "drop_residue",
+    }
+    resolved, report = apply_book_corrections(page, [drop])
+    assert report["unmatched"] == 1
+    assert [b["type"] for b in resolved] == ["heading", "heading", "body"]
+
+    # The block id still wins when it matches, so short anchors on the intended block keep working.
+    page_with_mark = [
+        *page,
+        {"block_id": "p0025-b0005", "page_number": 25, "type": "body", "plain_text": "3", "tagged_text": "3"},
+    ]
+    _, ok = apply_book_corrections(page_with_mark, [{**drop, "block_id_hint": "p0025-b0005"}])
+    assert ok["applied"] == 1

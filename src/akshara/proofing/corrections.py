@@ -480,14 +480,16 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
                 if anchor in blk_plain or sim >= 0.55:
                     return idx
 
-    # 2. Fallback: unambiguous substring or (>= 12 char) fuzzy anchor match across blocks on the same page
-    if anchor:
+    # 2. Fallback: unambiguous (>= 12 char) substring or fuzzy anchor match across blocks on the same page.
+    # A short anchor identifies nothing once the hinted block is gone: "3" re-anchored a drop_residue onto
+    # a paragraph containing "130" and deleted it (famines-and-land-assessments p. 25).
+    if len(anchor) >= 12:
         substr_hits = [
             idx for idx, blk in enumerate(page_blocks) if anchor in nfc_text(str(blk.get("plain_text") or ""))
         ]
         if len(substr_hits) == 1:
             return substr_hits[0]
-        if len(substr_hits) > 1 or len(anchor) < 12:
+        if len(substr_hits) > 1:
             return None
         scored = sorted(
             (

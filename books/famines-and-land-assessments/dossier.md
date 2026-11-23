@@ -13,3 +13,5 @@
 ## Verified Archive.org Witnesses
 - **Primary In-Flight Witness**: [`cu31924022938264`](https://archive.org/details/cu31924022938264) — Cornell University Library (`300 PPI`, `352` leaves, `.originals.pdf` currently cached on disk).
 - **Higher-Resolution Alternate Witness**: [`openletterstolor00duttrich`](https://archive.org/details/openletterstolor00duttrich) — University of California Libraries (`500 PPI` camera scan, `358` leaves, `jp2=True`, `scandata=True`, `pdf=True`). Prefer this witness if launching a fresh JP2 re-extraction pass from Archive.org.
+
+- **2026-11-23 — p. 25 opening paragraph restored**: correction `scan-check-2026-11-15-p0025-b0003` (`drop_residue`, anchor `"3"`) was written for a stray mark read as a superscript `3` in an earlier run. The current run no longer reads the mark, so the 1-character anchor re-anchored onto the chapter's opening paragraph ("The Reports of the Indian Famine Commissions…") and deleted it. Correction removed (nothing left to fix; the mark beside "THE Reports" is an ink speck), and short anchors can no longer re-anchor (D51).
