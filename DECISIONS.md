@@ -1010,3 +1010,44 @@ Following our `D38` Corpus Evidence Gate audit across all 47 compiled editions (
 
 
 
+
+---
+
+## D50 — The Reading Layer: Presentation Fixes for the Reading Forms Only, and the House Face Embedded (2026-11-23)
+
+**Context:** An audit of the published forms (`design_directions/2026-11-reading-editions/STANDARD.md`, outside
+this repo) found faults that come from feeding the diplomatic master straight to the forms people read:
+compositor spacing before `! ? ;` (`bright !`, recorded inconsistently even within one book); stanza numbers emitted
+as headings (a screen reader's outline of a poem is forty headings called "1."); stanzas cut in two at every
+printed page turn; publishers' catalogues opening the book (*Lays of Ancient India* began with 22 pages of
+Trübner's list); and the print PDF and EPUB asking for "EB Garamond", which neither carried, so every PDF was set in
+Liberation Serif from the build machine and every EPUB in the device default.
+
+**Decided:**
+1. **One reading copy, made in one place (`compiler/reading_edition.py`).** `build_reading_edition()` deep-copies
+   the `BookAST` and, for presentation only: folds a stanza-number heading followed by verse into `stanza_label` on
+   that verse; joins verse cut by a page turn (always within numbered stanzas; elsewhere only when the page ends
+   mid-sentence) with a `[[FOLIO]]` mark inside; closes the compositor's space before `! ? ; :` and inside double
+   quotation marks (never a colon between numbers, never inside tags or tokens); and moves the sections a book
+   lists under `[reading] original_volume` in `book.toml` to the end, as `backmatter` with
+   `reading_group = "original_volume"`. A listed slug that does not exist stops the compile.
+2. **Who reads which.** Web chapters (Hugo), the standalone web reader, EPUB and print HTML/PDF render from the
+   reading copy. `book_ast.json`, TEI, scholarly Markdown, datasets and validators keep the master as printed.
+   Every book's `EDITORIAL_NOTE.md` gains a "Reading Editions Only" line counting each change.
+3. **Verse markup, the same in every form (`verse_inner_html`).** One `<span class="line">` per printed line,
+   `<span class="stanza-no">` for the label, `<br>` between lines for readers with no stylesheet; each form's CSS
+   hides the `<br>` and hangs wrapped lines by 1.5em. The site's matching CSS is akshara_site_v2 D34.
+4. **The house face travels with the file (`compiler/house_type.py`).** Newsreader (OFL 1.1, the site's own cuts,
+   `assets/fonts/newsreader/`) is embedded in every EPUB and copied beside every print HTML; a missing font file
+   stops the compile. EPUBs grow by ~0.5 MB until they are subset per book (planned with the EPUB work).
+5. **Touchstones marked:** `lays-of-ancient-india` (Trübner's catalogue) and `palas-of-bengal` (the Society's list
+   of Memoirs, printed twice).
+
+**Rejected:** Changing the master text (breaks the fidelity rule and the hashes proofing relies on); fixing each
+renderer separately (the drift this repo's Rule 3 forbids); detecting advertisement sections by title (a wrong
+guess would hide a real chapter; listing them is one line per book and visible); single quotation marks (the
+closing mark is also the apostrophe of elisions such as `’tis`).
+
+**Not yet done:** language marks for Sanskrit/Persian passages; chromium embeds the variable font as Type 3 (fine
+on screen, to be replaced by the PDF typesetter); the one-page HTML is still the print file (next phase).
+`akshara benchmark --corpus` was not re-run: it replays the master, which this change does not touch.

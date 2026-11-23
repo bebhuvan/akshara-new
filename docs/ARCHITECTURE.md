@@ -76,6 +76,13 @@ VLMs are phenomenal visual observers and terrible character-offset accountants. 
 4. Crops `illustration` regions from `.originals.pdf` into `figures/` (single-pass bounding-box rotation, `max_dim=1800`, automatic grayscale compression for low-saturation monochrome plates, and combined above+below `caption` attachment), emitting contributor-ready `[Plate / Map / Illustration: <Title> (p. <folio>, scan leaf <N>)]` markers across Web, Hugo, EPUB 3, Print HTML, and Markdown.
 5. Inserts an explicit `[Page N unavailable — inspect source scan]` banner if any page failed closed, and runs a mandatory **Post-Compile Output Gate** (`akshara.validation.compiled_edition.validate_compiled_edition`, CLI `akshara validate-edition`) verifying every local HTML/EPUB asset & `#fragment` backlink, strict XHTML and TEI P5 XML (`tei/<book_id>.tei.xml`) well-formedness + unique `xml:id`s, zero leaked `[[FOLIO:...]]`/`[[NOTE:...]]` placeholders, and strictly rectangular/non-empty CSV exports before any edition ships.
 
+**The reading copy (`D50`).** The forms people read (Hugo chapters, the web reader, EPUB 3, Print HTML/PDF) render
+from `akshara.compiler.reading_edition.build_reading_edition(book_ast)`, a deep copy that changes presentation only:
+stanza numbers become stanza labels, stanzas cut by a page turn are joined with the page mark inside, the
+compositor's space before `! ? ; :` is closed, and sections a book lists under `[reading] original_volume` move to
+the end. TEI, scholarly Markdown, datasets and the validators keep the master. The house face (Newsreader,
+`akshara.compiler.house_type`) is embedded in every EPUB and print PDF.
+
 ---
 
 ## 4. Squeezing Maximum Quality, Concurrency Safety & Cost Efficiency from Gemini
