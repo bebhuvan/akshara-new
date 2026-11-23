@@ -25,7 +25,7 @@ import pymupdf
 
 from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig
-from akshara.core.cost import CostCeilingExceeded, CostLedger
+from akshara.core.cost import CostCeilingExceeded, CostLedger, release_error_or_record
 from akshara.core.paths import RepoPaths
 from akshara.core.pricing import conservative_call_reservation_usd, ensure_priced_routes
 from akshara.core.schema import load_prompt, validate_data
@@ -616,38 +616,6 @@ def _cell_norm_key(cell: dict[str, Any]) -> str:
     return _norm_stub_key(str(cell.get("plain_text") or cell.get("text") or ""))
 
 
-def _release_hv_error_or_record(
-    ledger: CostLedger,
-    reserved: float,
-    stage: str,
-    provider: Any,
-    res: Any,
-    *,
-    page_number: int | None = None,
-) -> None:
-    prov = (getattr(res, "provenance", None) or {}) if res is not None else {}
-    cost_usd = float(prov.get("cost_estimate_usd") or 0.0)
-    in_tok = int(prov.get("input_tokens") or 0)
-    out_tok = int(prov.get("output_tokens") or 0)
-    th_tok = int(prov.get("thoughts_tokens") or 0)
-    if cost_usd > 0.0 or in_tok > 0 or out_tok > 0 or th_tok > 0:
-        ledger.release_and_record(
-            reserved,
-            stage=stage,
-            provider=prov.get("provider", getattr(provider, "name", "gemini")),
-            model=prov.get("model", getattr(provider, "model", "unknown")),
-            cost_usd=cost_usd,
-            page_number=page_number,
-            input_tokens=in_tok,
-            cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-            output_tokens=out_tok,
-            thoughts_tokens=th_tok,
-            status=str(getattr(getattr(res, "kind", None), "value", "error") or "error"),
-        )
-    else:
-        ledger.release_without_spend(reserved)
-
-
 def _match_column_strip_corrections(
     target: dict[str, Any],
     z_blocks: list[dict[str, Any]],
@@ -983,7 +951,7 @@ def verify_existing_run_hotspots(
                     transpose_orientation=crop_orient,
                     prerotated_orientation=prerot,
                 )
-                reserved = ledger.acquire_slot()
+                reserved = ledger.slot()
             except CostCeilingExceeded:
                 break
             except Exception as exc:
@@ -991,59 +959,59 @@ def verify_existing_run_hotspots(
                     {"page_number": pnum, "block_id": bid, "verdict": "crop_failed", "error": str(exc)}
                 )
                 continue
+            with reserved:
+                hint_notes: list[str] = [
+                    f"Isolated 450-DPI crop of `{btype}` block `{bid}` on physical PDF leaf {pnum}.",
+                    "Transcribe strictly from visible ink glyphs; NEVER smooth numbers or spellings to sequence expectations.",
+                ]
+                for nd in btarget["numeric_diffs"]:
+                    hint_notes.append(
+                        f"Check exact printed digits: full-page pass read `{nd['extracted_number']}` vs OCR witness {nd['witness_candidates']}."
+                    )
+                for pd in btarget["proper_noun_diffs"]:
+                    hint_notes.append(
+                        f"Check exact printed letters: full-page pass read `{pd['extracted_word']}` vs OCR witness {pd['witness_candidates']}."
+                    )
+                for df in btarget.get("diacritic_flecks", []):
+                    hint_notes.append(
+                        f"Check whether the accent on `{df['extracted_word']}` is genuine printed type or a paper/bleed-through ink fleck over plain `{df['bare_candidate']}`."
+                    )
 
-            hint_notes: list[str] = [
-                f"Isolated 450-DPI crop of `{btype}` block `{bid}` on physical PDF leaf {pnum}.",
-                "Transcribe strictly from visible ink glyphs; NEVER smooth numbers or spellings to sequence expectations.",
-            ]
-            for nd in btarget["numeric_diffs"]:
-                hint_notes.append(
-                    f"Check exact printed digits: full-page pass read `{nd['extracted_number']}` vs OCR witness {nd['witness_candidates']}."
+                crop_settings: dict[str, Any] = {
+                    "system_instruction": system_prompt,
+                    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                    "thinking_level": thinking_level or "low",
+                    "max_output_tokens": 8192,
+                }
+                if service_tier:
+                    crop_settings["service_tier"] = service_tier
+
+                req = ProviderRequest(
+                    prompt=crop_prompt,
+                    schema_name="page_extract_wire",
+                    image_paths=[str(crop_png)],
+                    dynamic_suffix="\n".join(hint_notes),
+                    settings=crop_settings,
                 )
-            for pd in btarget["proper_noun_diffs"]:
-                hint_notes.append(
-                    f"Check exact printed letters: full-page pass read `{pd['extracted_word']}` vs OCR witness {pd['witness_candidates']}."
+                res = provider.generate(req)
+                if not isinstance(res, ProviderSuccess):
+                    release_error_or_record(ledger, reserved, "surgical_hotspot_block", provider, res, page_number=pnum)
+                    verifications.append({"page_number": pnum, "block_id": bid, "verdict": "provider_error"})
+                    continue
+
+                prov = res.provenance
+                ledger.release_and_record(
+                    reserved,
+                    stage="surgical_hotspot_block",
+                    provider=prov.get("provider", getattr(provider, "name", prov_name)),
+                    model=prov.get("model", getattr(provider, "model", model_name)),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
                 )
-            for df in btarget.get("diacritic_flecks", []):
-                hint_notes.append(
-                    f"Check whether the accent on `{df['extracted_word']}` is genuine printed type or a paper/bleed-through ink fleck over plain `{df['bare_candidate']}`."
-                )
-
-            crop_settings: dict[str, Any] = {
-                "system_instruction": system_prompt,
-                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-                "thinking_level": thinking_level or "low",
-                "max_output_tokens": 8192,
-            }
-            if service_tier:
-                crop_settings["service_tier"] = service_tier
-
-            req = ProviderRequest(
-                prompt=crop_prompt,
-                schema_name="page_extract_wire",
-                image_paths=[str(crop_png)],
-                dynamic_suffix="\n".join(hint_notes),
-                settings=crop_settings,
-            )
-            res = provider.generate(req)
-            if not isinstance(res, ProviderSuccess):
-                _release_hv_error_or_record(ledger, reserved, "surgical_hotspot_block", provider, res, page_number=pnum)
-                verifications.append({"page_number": pnum, "block_id": bid, "verdict": "provider_error"})
-                continue
-
-            prov = res.provenance
-            ledger.release_and_record(
-                reserved,
-                stage="surgical_hotspot_block",
-                provider=prov.get("provider", getattr(provider, "name", prov_name)),
-                model=prov.get("model", getattr(provider, "model", model_name)),
-                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                page_number=pnum,
-                input_tokens=int(prov.get("input_tokens") or 0),
-                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                output_tokens=int(prov.get("output_tokens") or 0),
-                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-            )
             touched_pages.add(pnum)
 
             z_blocks = res.data.get("blocks") or []
@@ -1286,7 +1254,7 @@ def verify_existing_run_hotspots(
                     stub_cols=int(ctarget.get("stub_cols") or 1),
                     mask_y_spans_norm=ctarget.get("mask_y_spans_norm"),
                 )
-                reserved = ledger.acquire_slot()
+                reserved = ledger.slot()
             except CostCeilingExceeded:
                 break
             except Exception as exc:
@@ -1294,46 +1262,46 @@ def verify_existing_run_hotspots(
                     {"page_number": pnum, "block_id": totals_bid, "verdict": "crop_failed", "error": str(exc)}
                 )
                 continue
-
-            win_badges = ", ".join(f"C{c:02d}" for c in strip_meta["window_cols"])
-            c_settings: dict[str, Any] = {
-                "system_instruction": system_prompt,
-                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-                "thinking_level": thinking_level or "low",
-                "max_output_tokens": 4096,
-            }
-            if service_tier:
-                c_settings["service_tier"] = service_tier
-            req = ProviderRequest(
-                prompt=crop_prompt,
-                schema_name="page_extract_wire",
-                image_paths=[str(strip_png)],
-                dynamic_suffix=(
-                    f"450-DPI Set-of-Mark table column strip for leaf {pnum} (`C01` stub + `{win_badges}`). "
-                    "The Total row is intentionally excluded; transcribe each visible data row `[C01, "
-                    f"{win_badges}]` strictly from visible ink without column shift."
-                ),
-                settings=c_settings,
-            )
-            res = provider.generate(req)
-            if not isinstance(res, ProviderSuccess):
-                _release_hv_error_or_record(
-                    ledger, reserved, "surgical_hotspot_column_strip", provider, res, page_number=pnum
+            with reserved:
+                win_badges = ", ".join(f"C{c:02d}" for c in strip_meta["window_cols"])
+                c_settings: dict[str, Any] = {
+                    "system_instruction": system_prompt,
+                    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                    "thinking_level": thinking_level or "low",
+                    "max_output_tokens": 4096,
+                }
+                if service_tier:
+                    c_settings["service_tier"] = service_tier
+                req = ProviderRequest(
+                    prompt=crop_prompt,
+                    schema_name="page_extract_wire",
+                    image_paths=[str(strip_png)],
+                    dynamic_suffix=(
+                        f"450-DPI Set-of-Mark table column strip for leaf {pnum} (`C01` stub + `{win_badges}`). "
+                        "The Total row is intentionally excluded; transcribe each visible data row `[C01, "
+                        f"{win_badges}]` strictly from visible ink without column shift."
+                    ),
+                    settings=c_settings,
                 )
-                continue
-            prov = res.provenance
-            ledger.release_and_record(
-                reserved,
-                stage="surgical_hotspot_column_strip",
-                provider=prov.get("provider", getattr(provider, "name", prov_name)),
-                model=prov.get("model", getattr(provider, "model", model_name)),
-                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                page_number=pnum,
-                input_tokens=int(prov.get("input_tokens") or 0),
-                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                output_tokens=int(prov.get("output_tokens") or 0),
-                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-            )
+                res = provider.generate(req)
+                if not isinstance(res, ProviderSuccess):
+                    release_error_or_record(
+                        ledger, reserved, "surgical_hotspot_column_strip", provider, res, page_number=pnum
+                    )
+                    continue
+                prov = res.provenance
+                ledger.release_and_record(
+                    reserved,
+                    stage="surgical_hotspot_column_strip",
+                    provider=prov.get("provider", getattr(provider, "name", prov_name)),
+                    model=prov.get("model", getattr(provider, "model", model_name)),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                )
             touched_pages.add(pnum)
             ctarget_with_stub = {**ctarget, "stub_cols": len(strip_meta.get("stub_cols") or [1])}
             matches = _match_column_strip_corrections(
@@ -1408,7 +1376,7 @@ def verify_existing_run_hotspots(
                     transpose_orientation=app_orient,
                     prerotated_orientation=app_prerot,
                 )
-                reserved = ledger.acquire_slot()
+                reserved = ledger.slot()
             except CostCeilingExceeded:
                 break
             except Exception as exc:
@@ -1416,48 +1384,48 @@ def verify_existing_run_hotspots(
                     {"page_number": pnum, "block_id": "apparatus", "verdict": "crop_failed", "error": str(exc)}
                 )
                 continue
+            with reserved:
+                app_settings: dict[str, Any] = {
+                    "system_instruction": system_prompt,
+                    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                    "thinking_level": thinking_level or "low",
+                    "max_output_tokens": 8192,
+                }
+                if service_tier:
+                    app_settings["service_tier"] = service_tier
 
-            app_settings: dict[str, Any] = {
-                "system_instruction": system_prompt,
-                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-                "thinking_level": thinking_level or "low",
-                "max_output_tokens": 8192,
-            }
-            if service_tier:
-                app_settings["service_tier"] = service_tier
-
-            req = ProviderRequest(
-                prompt=crop_prompt,
-                schema_name="page_extract_wire",
-                image_paths=[str(crop_png)],
-                dynamic_suffix=(
-                    f"Foot-of-page apparatus band on physical PDF leaf {pnum}.\n"
-                    "CRITICAL: Segment EVERY distinct physical footnote line into its own separate `footnote` block. "
-                    "Never merge an unnumbered footnote line into the preceding numbered footnote, and never invent "
-                    "a footnote numeral if the compositor omitted the lead slug (leave `note_label` null on unnumbered lines)."
-                ),
-                settings=app_settings,
-            )
-            res = provider.generate(req)
-            if not isinstance(res, ProviderSuccess):
-                _release_hv_error_or_record(
-                    ledger, reserved, "surgical_hotspot_apparatus", provider, res, page_number=pnum
+                req = ProviderRequest(
+                    prompt=crop_prompt,
+                    schema_name="page_extract_wire",
+                    image_paths=[str(crop_png)],
+                    dynamic_suffix=(
+                        f"Foot-of-page apparatus band on physical PDF leaf {pnum}.\n"
+                        "CRITICAL: Segment EVERY distinct physical footnote line into its own separate `footnote` block. "
+                        "Never merge an unnumbered footnote line into the preceding numbered footnote, and never invent "
+                        "a footnote numeral if the compositor omitted the lead slug (leave `note_label` null on unnumbered lines)."
+                    ),
+                    settings=app_settings,
                 )
-                continue
+                res = provider.generate(req)
+                if not isinstance(res, ProviderSuccess):
+                    release_error_or_record(
+                        ledger, reserved, "surgical_hotspot_apparatus", provider, res, page_number=pnum
+                    )
+                    continue
 
-            prov = res.provenance
-            ledger.release_and_record(
-                reserved,
-                stage="surgical_hotspot_apparatus",
-                provider=prov.get("provider", getattr(provider, "name", prov_name)),
-                model=prov.get("model", getattr(provider, "model", model_name)),
-                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                page_number=pnum,
-                input_tokens=int(prov.get("input_tokens") or 0),
-                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                output_tokens=int(prov.get("output_tokens") or 0),
-                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-            )
+                prov = res.provenance
+                ledger.release_and_record(
+                    reserved,
+                    stage="surgical_hotspot_apparatus",
+                    provider=prov.get("provider", getattr(provider, "name", prov_name)),
+                    model=prov.get("model", getattr(provider, "model", model_name)),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                )
             touched_pages.add(pnum)
 
             z_fns = [zb for zb in (res.data.get("blocks") or []) if zb.get("type") in {"footnote", "body"}]

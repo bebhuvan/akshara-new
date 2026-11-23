@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -10,6 +11,7 @@ import pytest
 
 from akshara.cli import build_parser
 from akshara.core.cost import CostCeilingExceeded, CostLedger
+from akshara.core.paths import RepoPaths
 from akshara.core.pricing import ensure_priced_routes, estimate_cost_usd
 from akshara.providers.base import ProviderRequest
 from akshara.providers.gemini import (
@@ -49,6 +51,46 @@ def test_thread_safe_cost_ledger_concurrency_and_ceiling(tmp_path: Path):
     assert outcomes.count("halted") == 9
     assert ledger.total_spent_usd == pytest.approx(0.05)
     assert ledger.cancelled_event.is_set()
+
+
+def test_cost_slot_is_released_when_the_work_raises(tmp_path: Path):
+    # Gemini audit: 14 call sites reserved budget with `acquire_slot()` and released it only on the success or
+    # provider-failure paths; an exception in between (disk I/O, request building, a veto) leaked the reservation,
+    # and with a ceiling set the next worker waited on it forever.
+    ledger = CostLedger(tmp_path / "cost_ledger.json", ceiling_usd=0.015, default_reservation_usd=0.01)
+    with pytest.raises(OSError):
+        with ledger.slot():
+            raise OSError("disk full while writing the raw page")
+    outcome: list[str] = []
+
+    def _second_worker() -> None:
+        with ledger.slot() as reserved:
+            ledger.release_and_record(
+                reserved, stage="page_extract", provider="gemini", model="m", cost_usd=0.01, page_number=2
+            )
+        outcome.append("ran")
+
+    worker = threading.Thread(target=_second_worker, daemon=True)  # daemon: a regression must fail, not hang
+    worker.start()
+    worker.join(timeout=5)
+    assert outcome == ["ran"]
+    assert ledger.total_spent_usd == pytest.approx(0.01)
+
+
+def test_cost_slot_settles_once_and_can_be_renewed(tmp_path: Path):
+    # pipeline `_extract_one`: an expired-cache failure is recorded, then the same slot reserves again for the
+    # uncached retry. Recording twice must not release another worker's reservation.
+    ledger = CostLedger(tmp_path / "cost_ledger.json", ceiling_usd=1.0, default_reservation_usd=0.01)
+    other = ledger.slot()
+    with ledger.slot() as reserved:
+        ledger.release_and_record(reserved, stage="s", provider="p", model="m", cost_usd=0.0)
+        ledger.release_without_spend(reserved)
+        reserved.renew()
+        ledger.release_and_record(reserved, stage="s", provider="p", model="m", cost_usd=0.002)
+    assert ledger._reserved_usd == pytest.approx(0.01)  # only `other` is still reserved
+    with other:
+        pass
+    assert ledger._reserved_usd == 0.0
 
 
 def test_pricing_batch_discount_cached_tokens_and_fail_closed():
@@ -275,3 +317,16 @@ def test_qwen4_max_pricing_and_reasoning_payload():
     )
     assert or_low["reasoning"] == {"effort": "low"}
     assert or_low["max_tokens"] == 32768
+
+
+def test_no_call_site_reserves_budget_outside_a_slot():
+    # The leak class above returns if any call site goes back to a bare `acquire_slot()`.
+    src = RepoPaths.from_root().root / "src" / "akshara"
+    bare = [
+        f"{p.relative_to(src)}:{n}"
+        for p in sorted(src.rglob("*.py"))
+        if p.name != "cost.py"
+        for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
+        if ".acquire_slot(" in line
+    ]
+    assert bare == []

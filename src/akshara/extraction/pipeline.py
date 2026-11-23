@@ -19,7 +19,7 @@ from typing import Any
 
 from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig
-from akshara.core.cost import CostCeilingExceeded, CostLedger
+from akshara.core.cost import CostCeilingExceeded, CostLedger, release_error_or_record
 from akshara.core.hashes import sha256_bytes
 from akshara.core.paths import RepoPaths
 from akshara.core.pricing import conservative_call_reservation_usd, ensure_priced_routes, estimate_cost_usd
@@ -941,41 +941,42 @@ def _run_backup_witness_unclear_swaps(
             if not out_png.is_file():
                 continue
             try:
-                reserved = ledger.acquire_slot()
+                reserved = ledger.slot()
             except CostCeilingExceeded:
                 return results
-            req = _build_page_request(
-                png_path=out_png,
-                page_number=pnum,
-                total_pages=total_pdf_pages,
-                settings=settings,
-                system_prompt=system_prompt,
-                extract_prompt=extract_prompt,
-                cache_name=None,
-                book_glossary_hint=f"Alternate archival witness ({backup_id}) for damaged primary leaf {pnum}.",
-            )
-            res = primary_provider.generate(req)
-            if not isinstance(res, ProviderSuccess):
-                _release_error_or_record(
-                    ledger, reserved, "backup_witness_swap", primary_provider, res, page_number=pnum
+            with reserved:
+                req = _build_page_request(
+                    png_path=out_png,
+                    page_number=pnum,
+                    total_pages=total_pdf_pages,
+                    settings=settings,
+                    system_prompt=system_prompt,
+                    extract_prompt=extract_prompt,
+                    cache_name=None,
+                    book_glossary_hint=f"Alternate archival witness ({backup_id}) for damaged primary leaf {pnum}.",
                 )
-                results.append(
-                    {"page_number": pnum, "backup_archive_id": backup_id, "swapped": False, "error": res.message}
+                res = primary_provider.generate(req)
+                if not isinstance(res, ProviderSuccess):
+                    release_error_or_record(
+                        ledger, reserved, "backup_witness_swap", primary_provider, res, page_number=pnum
+                    )
+                    results.append(
+                        {"page_number": pnum, "backup_archive_id": backup_id, "swapped": False, "error": res.message}
+                    )
+                    continue
+                prov = dict(res.provenance or {})
+                ledger.release_and_record(
+                    reserved,
+                    stage="backup_witness_swap",
+                    provider=prov.get("provider", getattr(primary_provider, "name", "gemini")),
+                    model=prov.get("model", getattr(primary_provider, "model", "unknown")),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
                 )
-                continue
-            prov = dict(res.provenance or {})
-            ledger.release_and_record(
-                reserved,
-                stage="backup_witness_swap",
-                provider=prov.get("provider", getattr(primary_provider, "name", "gemini")),
-                model=prov.get("model", getattr(primary_provider, "model", "unknown")),
-                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                page_number=pnum,
-                input_tokens=int(prov.get("input_tokens") or 0),
-                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                output_tokens=int(prov.get("output_tokens") or 0),
-                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-            )
             if (
                 pf is not None
                 and _veto_corrupted_wire_page(res.data, pf, declared_scripts=declared_scripts) is not None
@@ -1056,38 +1057,38 @@ def _run_or_load_book_map(
         return saved.get("book_map") if isinstance(saved, dict) and "book_map" in saved else saved
 
     try:
-        reserved = ledger.acquire_slot(0.05)
+        reserved = ledger.slot(0.05)
     except CostCeilingExceeded:
         return None
-
-    req = ProviderRequest(
-        prompt=load_prompt("book_map"),
-        schema_name="book_map",
-        settings={
-            "thinking_level": "low",
-            "pdf_media_resolution": "MEDIA_RESOLUTION_MEDIUM",
-            "max_output_tokens": 8192,
-        },
-    )
-    res = provider.generate_from_pdf_file(pdf_path, req)
-    if isinstance(res, ProviderSuccess):
-        prov = res.provenance
-        ledger.release_and_record(
-            reserved,
-            stage="book_map",
-            provider=prov.get("provider", provider.name),
-            model=prov.get("model", provider.model),
-            cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-            input_tokens=int(prov.get("input_tokens") or 0),
-            output_tokens=int(prov.get("output_tokens") or 0),
-            thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+    with reserved:
+        req = ProviderRequest(
+            prompt=load_prompt("book_map"),
+            schema_name="book_map",
+            settings={
+                "thinking_level": "low",
+                "pdf_media_resolution": "MEDIA_RESOLUTION_MEDIUM",
+                "max_output_tokens": 8192,
+            },
         )
-        atomic_write_json(map_path, {"book_map": res.data, "provenance": prov})
-        suggested_path = run_root / "ir" / "chapter_map.suggested.json"
-        atomic_write_json(suggested_path, {"sections": res.data.get("sections", [])})
-        return res.data
+        res = provider.generate_from_pdf_file(pdf_path, req)
+        if isinstance(res, ProviderSuccess):
+            prov = res.provenance
+            ledger.release_and_record(
+                reserved,
+                stage="book_map",
+                provider=prov.get("provider", provider.name),
+                model=prov.get("model", provider.model),
+                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                input_tokens=int(prov.get("input_tokens") or 0),
+                output_tokens=int(prov.get("output_tokens") or 0),
+                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+            )
+            atomic_write_json(map_path, {"book_map": res.data, "provenance": prov})
+            suggested_path = run_root / "ir" / "chapter_map.suggested.json"
+            atomic_write_json(suggested_path, {"sections": res.data.get("sections", [])})
+            return res.data
 
-    _release_error_or_record(ledger, reserved, "book_map", provider, res)
+        release_error_or_record(ledger, reserved, "book_map", provider, res)
     return None
 
 
@@ -1165,42 +1166,6 @@ _CSX_MOJIBAKE_CHARS: frozenset[str] = frozenset(
 
 def _strip_csx_mojibake(text: str) -> str:
     return "".join(ch for ch in text if ch not in _CSX_MOJIBAKE_CHARS)
-
-
-def _release_error_or_record(
-    ledger: CostLedger,
-    reserved: float,
-    stage: str,
-    provider: Any,
-    res: Any,
-    *,
-    page_number: int | None = None,
-    is_batch: bool = False,
-) -> None:
-    prov = (getattr(res, "provenance", None) or {}) if res is not None else {}
-    cost_usd = float(prov.get("cost_estimate_usd") or 0.0)
-    in_tok = int(prov.get("input_tokens") or 0)
-    out_tok = int(prov.get("output_tokens") or 0)
-    th_tok = int(prov.get("thoughts_tokens") or 0)
-    if cost_usd > 0.0 or in_tok > 0 or out_tok > 0 or th_tok > 0:
-        kind = getattr(res, "kind", None)
-        status_str = str(getattr(kind, "value", None) or "failed")
-        ledger.release_and_record(
-            reserved,
-            stage=stage,
-            provider=prov.get("provider", getattr(provider, "name", "unknown")),
-            model=prov.get("model", getattr(provider, "model", "unknown")),
-            cost_usd=cost_usd,
-            page_number=page_number,
-            input_tokens=in_tok,
-            cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-            output_tokens=out_tok,
-            thoughts_tokens=th_tok,
-            status=status_str,
-            is_batch=is_batch,
-        )
-    else:
-        ledger.release_without_spend(reserved)
 
 
 # Sunset candidate per D38: kept solely so legacy/new runs catch Flash CSX/Maltese substitution regressions
@@ -1548,92 +1513,92 @@ def _run_concurrent_live_primary(
             cache_name=eff_cache,
             book_glossary_hint=hint_text,
         )
-        reserved = ledger.acquire_slot()
-        result = primary_provider.generate(req)
-        if eff_cache and _is_expired_or_invalid_cache_error(result):
-            _release_error_or_record(
-                ledger, reserved, "page_extract_failed", primary_provider, result, page_number=pnum
+        with ledger.slot() as reserved:
+            result = primary_provider.generate(req)
+            if eff_cache and _is_expired_or_invalid_cache_error(result):
+                release_error_or_record(
+                    ledger, reserved, "page_extract_failed", primary_provider, result, page_number=pnum
+                )
+                eff_cache = None
+                reserved.renew()
+                req_uncached = _build_page_request(
+                    png_path=png_path,
+                    page_number=pnum,
+                    total_pages=total_pdf_pages,
+                    settings=settings,
+                    system_prompt=system_prompt,
+                    extract_prompt=extract_prompt,
+                    cache_name=None,
+                    book_glossary_hint=hint_text,
+                )
+                result = primary_provider.generate(req_uncached)
+            veto_reason = (
+                _veto_corrupted_wire_page(result.data, pf, declared_scripts=declared_scripts)
+                if isinstance(result, ProviderSuccess)
+                else None
             )
-            eff_cache = None
-            reserved = ledger.acquire_slot()
-            req_uncached = _build_page_request(
-                png_path=png_path,
-                page_number=pnum,
-                total_pages=total_pdf_pages,
-                settings=settings,
-                system_prompt=system_prompt,
-                extract_prompt=extract_prompt,
-                cache_name=None,
-                book_glossary_hint=hint_text,
-            )
-            result = primary_provider.generate(req_uncached)
-        veto_reason = (
-            _veto_corrupted_wire_page(result.data, pf, declared_scripts=declared_scripts)
-            if isinstance(result, ProviderSuccess)
-            else None
-        )
-        if isinstance(result, ProviderSuccess) and veto_reason is None:
-            prov = result.provenance
+            if isinstance(result, ProviderSuccess) and veto_reason is None:
+                prov = result.provenance
+                ledger.release_and_record(
+                    reserved,
+                    stage="page_extract",
+                    provider=prov.get("provider", primary_provider.name),
+                    model=prov.get("model", primary_provider.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                )
+                atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": result.data, "provenance": prov})
+                p_rec, p_blocks = normalize_wire_page(
+                    result.data,
+                    page_number=pnum,
+                    page_count=total_pdf_pages,
+                    source_page_sha256=pf.source_page_sha256,
+                    provenance=prov,
+                )
+                _fix_upside_down_prerotated_page(
+                    pnum,
+                    p_rec,
+                    p_blocks,
+                    rotated_pages,
+                    renders_dir,
+                    raw_dir=raw_dir,
+                    pre_rot_by_page=pre_rot_by_page,
+                )
+                return pnum, p_rec, p_blocks, time.monotonic() - t0
+
+            # Record failed or vetoed primary attempt spend if any, then attempt bounded rescue
+            primary_baseline = ""
+            if isinstance(result, ProviderSuccess):
+                failed_prov = result.provenance or {}
+                err_for_rescue = ProviderError(
+                    kind=ProviderErrorKind.SCHEMA_INVALID,
+                    message=f"Primary extraction vetoed ({veto_reason})",
+                    provenance=failed_prov,
+                )
+                fail_status = str(veto_reason or "quality_veto")
+                raw_plain = _wire_plain_text(result.data)
+                primary_baseline = _strip_csx_mojibake(raw_plain) if veto_reason == "csx_mojibake_veto" else raw_plain
+            else:
+                failed_prov = result.provenance or {}
+                err_for_rescue = result
+                fail_status = result.kind.value
             ledger.release_and_record(
                 reserved,
-                stage="page_extract",
-                provider=prov.get("provider", primary_provider.name),
-                model=prov.get("model", primary_provider.model),
-                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                stage="page_extract_failed",
+                provider=failed_prov.get("provider", primary_provider.name),
+                model=failed_prov.get("model", primary_provider.model),
+                cost_usd=float(failed_prov.get("cost_estimate_usd") or 0.0),
                 page_number=pnum,
-                input_tokens=int(prov.get("input_tokens") or 0),
-                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                output_tokens=int(prov.get("output_tokens") or 0),
-                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                input_tokens=int(failed_prov.get("input_tokens") or 0),
+                cached_input_tokens=int(failed_prov.get("cached_input_tokens") or 0),
+                output_tokens=int(failed_prov.get("output_tokens") or 0),
+                thoughts_tokens=int(failed_prov.get("thoughts_tokens") or 0),
+                status=fail_status,
             )
-            atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": result.data, "provenance": prov})
-            p_rec, p_blocks = normalize_wire_page(
-                result.data,
-                page_number=pnum,
-                page_count=total_pdf_pages,
-                source_page_sha256=pf.source_page_sha256,
-                provenance=prov,
-            )
-            _fix_upside_down_prerotated_page(
-                pnum,
-                p_rec,
-                p_blocks,
-                rotated_pages,
-                renders_dir,
-                raw_dir=raw_dir,
-                pre_rot_by_page=pre_rot_by_page,
-            )
-            return pnum, p_rec, p_blocks, time.monotonic() - t0
-
-        # Record failed or vetoed primary attempt spend if any, then attempt bounded rescue
-        primary_baseline = ""
-        if isinstance(result, ProviderSuccess):
-            failed_prov = result.provenance or {}
-            err_for_rescue = ProviderError(
-                kind=ProviderErrorKind.SCHEMA_INVALID,
-                message=f"Primary extraction vetoed ({veto_reason})",
-                provenance=failed_prov,
-            )
-            fail_status = str(veto_reason or "quality_veto")
-            raw_plain = _wire_plain_text(result.data)
-            primary_baseline = _strip_csx_mojibake(raw_plain) if veto_reason == "csx_mojibake_veto" else raw_plain
-        else:
-            failed_prov = result.provenance or {}
-            err_for_rescue = result
-            fail_status = result.kind.value
-        ledger.release_and_record(
-            reserved,
-            stage="page_extract_failed",
-            provider=failed_prov.get("provider", primary_provider.name),
-            model=failed_prov.get("model", primary_provider.model),
-            cost_usd=float(failed_prov.get("cost_estimate_usd") or 0.0),
-            page_number=pnum,
-            input_tokens=int(failed_prov.get("input_tokens") or 0),
-            cached_input_tokens=int(failed_prov.get("cached_input_tokens") or 0),
-            output_tokens=int(failed_prov.get("output_tokens") or 0),
-            thoughts_tokens=int(failed_prov.get("thoughts_tokens") or 0),
-            status=fail_status,
-        )
         rp, p_rec, p_blocks = _rescue_failed_page(
             pnum=pnum,
             err=err_for_rescue,
@@ -1922,31 +1887,38 @@ def _run_gemini_batch_primary(
                     e.get("page_number") == pnum and e.get("stage") == "page_extract_batch_failed"
                     for e in getattr(ledger, "_entries", [])
                 ):
-                    _release_error_or_record(
+                    release_error_or_record(
                         ledger, 0.0, "page_extract_batch_failed", primary_provider, res, page_number=pnum, is_batch=True
                     )
                 err = res
             else:
                 err = ProviderError(ProviderErrorKind.UNKNOWN, "Missing from batch output")
-            _, p_rec, p_blocks = _rescue_failed_page(
-                pnum=pnum,
-                err=err,
-                png_path=_effective_page_png(renders_dir, pnum, rotated_pages),
-                pf=pf,
-                total_pdf_pages=total_pdf_pages,
-                primary_provider=primary_provider,
-                secondary_fallback=secondary_fallback,
-                tertiary_fallback=tertiary_fallback,
-                system_prompt=system_prompt,
-                raw_dir=raw_dir,
-                ledger=ledger,
-                primary_baseline_text=batch_baseline,
-                cache_name=cache_name,
-                service_tier=service_tier,
-                extract_prompt=extract_prompt,
-                primary_max_output_tokens=primary_max_tokens,
-                declared_scripts=declared_scripts,
-            )
+            try:  # a ceiling hit here must not abort the loop: later batch pages are already paid for
+                _, p_rec, p_blocks = _rescue_failed_page(
+                    pnum=pnum,
+                    err=err,
+                    png_path=_effective_page_png(renders_dir, pnum, rotated_pages),
+                    pf=pf,
+                    total_pdf_pages=total_pdf_pages,
+                    primary_provider=primary_provider,
+                    secondary_fallback=secondary_fallback,
+                    tertiary_fallback=tertiary_fallback,
+                    system_prompt=system_prompt,
+                    raw_dir=raw_dir,
+                    ledger=ledger,
+                    primary_baseline_text=batch_baseline,
+                    cache_name=cache_name,
+                    service_tier=service_tier,
+                    extract_prompt=extract_prompt,
+                    primary_max_output_tokens=primary_max_tokens,
+                    declared_scripts=declared_scripts,
+                )
+            except CostCeilingExceeded as exc:
+                page_records[pnum] = make_fail_closed_page_record(
+                    pnum, pf.source_page_sha256, f"halted_by_cost_ceiling: {exc}"
+                )
+                blocks_by_page[pnum] = []
+                continue
             _fix_upside_down_prerotated_page(
                 pnum,
                 p_rec,
@@ -1997,45 +1969,47 @@ def _run_pro_table_adjudicator(
             continue
 
         try:
-            reserved = ledger.acquire_slot(0.025)
+            reserved = ledger.slot(0.025)
         except CostCeilingExceeded:
             break
+        with reserved:
+            diag_lines = "\n".join(f"- {m}" for m in mismatches_by_page[pnum][:8])
+            req = ProviderRequest(
+                prompt=adjudicate_prompt,
+                schema_name="page_extract_wire",
+                image_paths=[str(png_path)],
+                dynamic_suffix=(
+                    f"Physical PDF leaf {pnum} of {total_pdf_pages}.\n"
+                    f"Initial pass arithmetic discrepancy notes (re-read visible ink only; never fabricate totals):\n{diag_lines}"
+                ),
+                settings={
+                    "system_instruction": system_prompt,
+                    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                    "thinking_level": "low",
+                    "max_output_tokens": 32768,
+                },
+            )
+            res = complex_provider.generate(req)
+            if not isinstance(res, ProviderSuccess):
+                release_error_or_record(
+                    ledger, reserved, "pro_table_adjudicate", complex_provider, res, page_number=pnum
+                )
+                records.append({"page_number": pnum, "accepted": False, "reason": "provider_error"})
+                continue
 
-        diag_lines = "\n".join(f"- {m}" for m in mismatches_by_page[pnum][:8])
-        req = ProviderRequest(
-            prompt=adjudicate_prompt,
-            schema_name="page_extract_wire",
-            image_paths=[str(png_path)],
-            dynamic_suffix=(
-                f"Physical PDF leaf {pnum} of {total_pdf_pages}.\n"
-                f"Initial pass arithmetic discrepancy notes (re-read visible ink only; never fabricate totals):\n{diag_lines}"
-            ),
-            settings={
-                "system_instruction": system_prompt,
-                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-                "thinking_level": "low",
-                "max_output_tokens": 32768,
-            },
-        )
-        res = complex_provider.generate(req)
-        if not isinstance(res, ProviderSuccess):
-            _release_error_or_record(ledger, reserved, "pro_table_adjudicate", complex_provider, res, page_number=pnum)
-            records.append({"page_number": pnum, "accepted": False, "reason": "provider_error"})
-            continue
-
-        prov = res.provenance
-        ledger.release_and_record(
-            reserved,
-            stage="pro_table_adjudicate",
-            provider=prov.get("provider", complex_provider.name),
-            model=prov.get("model", complex_provider.model),
-            cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-            page_number=pnum,
-            input_tokens=int(prov.get("input_tokens") or 0),
-            cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-            output_tokens=int(prov.get("output_tokens") or 0),
-            thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-        )
+            prov = res.provenance
+            ledger.release_and_record(
+                reserved,
+                stage="pro_table_adjudicate",
+                provider=prov.get("provider", complex_provider.name),
+                model=prov.get("model", complex_provider.model),
+                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                page_number=pnum,
+                input_tokens=int(prov.get("input_tokens") or 0),
+                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                output_tokens=int(prov.get("output_tokens") or 0),
+                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+            )
 
         veto_reason = _veto_corrupted_wire_page(res.data, pf, declared_scripts=declared_scripts)
         if veto_reason is not None:
@@ -2152,54 +2126,54 @@ def _rescue_failed_page(
     active_cache = cache_name
     # Step A1: If RECITATION, try scanline-indexed `[L01]` retry on primary first (never pass cached `page_extract`)
     if err.kind == ProviderErrorKind.RECITATION:
-        reserved = ledger.acquire_slot()
-        rec_settings: dict[str, Any] = {
-            "system_instruction": system_prompt,
-            "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-            "thinking_level": "low",
-            "max_output_tokens": 32768,
-        }
-        if service_tier:
-            rec_settings["service_tier"] = service_tier
-        retry_req = ProviderRequest(
-            prompt=load_prompt("recitation_retry"),
-            schema_name="page_extract_wire",
-            image_paths=[str(png_path)],
-            dynamic_suffix=f"Archival scan leaf {pnum}.",
-            settings=rec_settings,
-        )
-        retry_res = primary_provider.generate(retry_req)
-        if isinstance(retry_res, ProviderSuccess):
-            prov = retry_res.provenance
-            ledger.release_and_record(
-                reserved,
-                stage="recitation_retry",
-                provider=prov.get("provider", primary_provider.name),
-                model=prov.get("model", primary_provider.model),
-                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                page_number=pnum,
-                input_tokens=int(prov.get("input_tokens") or 0),
-                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                output_tokens=int(prov.get("output_tokens") or 0),
-                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+        with ledger.slot() as reserved:
+            rec_settings: dict[str, Any] = {
+                "system_instruction": system_prompt,
+                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                "thinking_level": "low",
+                "max_output_tokens": 32768,
+            }
+            if service_tier:
+                rec_settings["service_tier"] = service_tier
+            retry_req = ProviderRequest(
+                prompt=load_prompt("recitation_retry"),
+                schema_name="page_extract_wire",
+                image_paths=[str(png_path)],
+                dynamic_suffix=f"Archival scan leaf {pnum}.",
+                settings=rec_settings,
             )
-            if _veto_corrupted_wire_page(retry_res.data, pf, declared_scripts=declared_scripts) is None:
-                atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": retry_res.data, "provenance": prov})
-                p_rec, p_blocks = normalize_wire_page(
-                    retry_res.data,
+            retry_res = primary_provider.generate(retry_req)
+            if isinstance(retry_res, ProviderSuccess):
+                prov = retry_res.provenance
+                ledger.release_and_record(
+                    reserved,
+                    stage="recitation_retry",
+                    provider=prov.get("provider", primary_provider.name),
+                    model=prov.get("model", primary_provider.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                     page_number=pnum,
-                    page_count=total_pdf_pages,
-                    source_page_sha256=pf.source_page_sha256,
-                    provenance=prov,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
                 )
-                return pnum, p_rec, p_blocks
-            err = ProviderError(ProviderErrorKind.SCHEMA_INVALID, "recitation retry vetoed")
-        else:
-            _release_error_or_record(
-                ledger, reserved, "recitation_retry", primary_provider, retry_res, page_number=pnum
-            )
-            if retry_res.kind == ProviderErrorKind.MAX_TOKENS:
-                err = retry_res
+                if _veto_corrupted_wire_page(retry_res.data, pf, declared_scripts=declared_scripts) is None:
+                    atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": retry_res.data, "provenance": prov})
+                    p_rec, p_blocks = normalize_wire_page(
+                        retry_res.data,
+                        page_number=pnum,
+                        page_count=total_pdf_pages,
+                        source_page_sha256=pf.source_page_sha256,
+                        provenance=prov,
+                    )
+                    return pnum, p_rec, p_blocks
+                err = ProviderError(ProviderErrorKind.SCHEMA_INVALID, "recitation retry vetoed")
+            else:
+                release_error_or_record(
+                    ledger, reserved, "recitation_retry", primary_provider, retry_res, page_number=pnum
+                )
+                if retry_res.kind == ProviderErrorKind.MAX_TOKENS:
+                    err = retry_res
 
     # Step A1b: A page that ran out of output tokens is re-read by the same reader at 32k -> 65k
     # before any lower model sees it; jump straight to 65k if primary already ran >= 32k or used >= 30k tokens.
@@ -2214,91 +2188,93 @@ def _rescue_failed_page(
         skip_32k = already_failed_32k or primary_max_output_tokens >= 32768 or used_toks >= 30000
         should_try_64k = skip_32k
         if not skip_32k:
-            reserved = ledger.acquire_slot()
-            long_res, active_cache = _generate_page_extract_with_cache(
-                provider=primary_provider,
-                png_path=png_path,
-                dynamic_suffix=f"Physical PDF leaf {pnum} of {total_pdf_pages}.",
-                system_prompt=system_prompt,
-                extract_prompt=extract_prompt,
-                cache_name=active_cache,
-                service_tier=service_tier,
-                max_output_tokens=32768,
-            )
-            if isinstance(long_res, ProviderSuccess):
-                prov = long_res.provenance
-                ledger.release_and_record(
-                    reserved,
-                    stage="max_tokens_retry",
-                    provider=prov.get("provider", primary_provider.name),
-                    model=prov.get("model", primary_provider.model),
-                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                    page_number=pnum,
-                    input_tokens=int(prov.get("input_tokens") or 0),
-                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                    output_tokens=int(prov.get("output_tokens") or 0),
-                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+            with ledger.slot() as reserved:
+                long_res, active_cache = _generate_page_extract_with_cache(
+                    provider=primary_provider,
+                    png_path=png_path,
+                    dynamic_suffix=f"Physical PDF leaf {pnum} of {total_pdf_pages}.",
+                    system_prompt=system_prompt,
+                    extract_prompt=extract_prompt,
+                    cache_name=active_cache,
+                    service_tier=service_tier,
+                    max_output_tokens=32768,
                 )
-                if _veto_corrupted_wire_page(long_res.data, pf, declared_scripts=declared_scripts) is None:
-                    atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": long_res.data, "provenance": prov})
-                    p_rec, p_blocks = normalize_wire_page(
-                        long_res.data,
+                if isinstance(long_res, ProviderSuccess):
+                    prov = long_res.provenance
+                    ledger.release_and_record(
+                        reserved,
+                        stage="max_tokens_retry",
+                        provider=prov.get("provider", primary_provider.name),
+                        model=prov.get("model", primary_provider.model),
+                        cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                         page_number=pnum,
-                        page_count=total_pdf_pages,
-                        source_page_sha256=pf.source_page_sha256,
-                        provenance=prov,
+                        input_tokens=int(prov.get("input_tokens") or 0),
+                        cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                        output_tokens=int(prov.get("output_tokens") or 0),
+                        thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
                     )
-                    return pnum, p_rec, p_blocks
-                should_try_64k = True
-            else:
-                _release_error_or_record(
-                    ledger, reserved, "max_tokens_retry", primary_provider, long_res, page_number=pnum
-                )
-                if long_res.kind == ProviderErrorKind.MAX_TOKENS:
+                    if _veto_corrupted_wire_page(long_res.data, pf, declared_scripts=declared_scripts) is None:
+                        atomic_write_json(
+                            raw_dir / f"page_{pnum:04d}.json", {"wire": long_res.data, "provenance": prov}
+                        )
+                        p_rec, p_blocks = normalize_wire_page(
+                            long_res.data,
+                            page_number=pnum,
+                            page_count=total_pdf_pages,
+                            source_page_sha256=pf.source_page_sha256,
+                            provenance=prov,
+                        )
+                        return pnum, p_rec, p_blocks
                     should_try_64k = True
+                else:
+                    release_error_or_record(
+                        ledger, reserved, "max_tokens_retry", primary_provider, long_res, page_number=pnum
+                    )
+                    if long_res.kind == ProviderErrorKind.MAX_TOKENS:
+                        should_try_64k = True
 
         if should_try_64k:
             did_64k_primary_retry = True
-            reserved_64k = ledger.acquire_slot()
-            xl_res, active_cache = _generate_page_extract_with_cache(
-                provider=primary_provider,
-                png_path=png_path,
-                dynamic_suffix=f"Physical PDF leaf {pnum} of {total_pdf_pages}.",
-                system_prompt=system_prompt,
-                extract_prompt=extract_prompt,
-                cache_name=active_cache,
-                service_tier=service_tier,
-                max_output_tokens=65536,
-            )
-            if isinstance(xl_res, ProviderSuccess):
-                prov = xl_res.provenance
-                ledger.release_and_record(
-                    reserved_64k,
-                    stage="max_tokens_64k_retry",
-                    provider=prov.get("provider", primary_provider.name),
-                    model=prov.get("model", primary_provider.model),
-                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                    page_number=pnum,
-                    input_tokens=int(prov.get("input_tokens") or 0),
-                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                    output_tokens=int(prov.get("output_tokens") or 0),
-                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+            with ledger.slot() as reserved_64k:
+                xl_res, active_cache = _generate_page_extract_with_cache(
+                    provider=primary_provider,
+                    png_path=png_path,
+                    dynamic_suffix=f"Physical PDF leaf {pnum} of {total_pdf_pages}.",
+                    system_prompt=system_prompt,
+                    extract_prompt=extract_prompt,
+                    cache_name=active_cache,
+                    service_tier=service_tier,
+                    max_output_tokens=65536,
                 )
-                if _veto_corrupted_wire_page(xl_res.data, pf, declared_scripts=declared_scripts) is None:
-                    atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": xl_res.data, "provenance": prov})
-                    p_rec, p_blocks = normalize_wire_page(
-                        xl_res.data,
+                if isinstance(xl_res, ProviderSuccess):
+                    prov = xl_res.provenance
+                    ledger.release_and_record(
+                        reserved_64k,
+                        stage="max_tokens_64k_retry",
+                        provider=prov.get("provider", primary_provider.name),
+                        model=prov.get("model", primary_provider.model),
+                        cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                         page_number=pnum,
-                        page_count=total_pdf_pages,
-                        source_page_sha256=pf.source_page_sha256,
-                        provenance=prov,
+                        input_tokens=int(prov.get("input_tokens") or 0),
+                        cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                        output_tokens=int(prov.get("output_tokens") or 0),
+                        thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
                     )
-                    return pnum, p_rec, p_blocks
-                err = ProviderError(ProviderErrorKind.SCHEMA_INVALID, "64k retry vetoed")
-            else:
-                _release_error_or_record(
-                    ledger, reserved_64k, "max_tokens_64k_retry", primary_provider, xl_res, page_number=pnum
-                )
+                    if _veto_corrupted_wire_page(xl_res.data, pf, declared_scripts=declared_scripts) is None:
+                        atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": xl_res.data, "provenance": prov})
+                        p_rec, p_blocks = normalize_wire_page(
+                            xl_res.data,
+                            page_number=pnum,
+                            page_count=total_pdf_pages,
+                            source_page_sha256=pf.source_page_sha256,
+                            provenance=prov,
+                        )
+                        return pnum, p_rec, p_blocks
+                    err = ProviderError(ProviderErrorKind.SCHEMA_INVALID, "64k retry vetoed")
+                else:
+                    release_error_or_record(
+                        ledger, reserved_64k, "max_tokens_64k_retry", primary_provider, xl_res, page_number=pnum
+                    )
     else:
         did_64k_primary_retry = False
 
@@ -2306,57 +2282,58 @@ def _rescue_failed_page(
     # (e.g. batch glitch, SCHEMA_INVALID, timeout, rate limit) BEFORE falling back to any lower model.
     if not did_64k_primary_retry and err.kind not in {ProviderErrorKind.RECITATION, ProviderErrorKind.MAX_TOKENS}:
         try:
-            reserved = ledger.acquire_slot()
+            reserved = ledger.slot()
         except CostCeilingExceeded:
             reserved = None
         if reserved is not None:
-            prim_retry_res, active_cache = _generate_page_extract_with_cache(
-                provider=primary_provider,
-                png_path=png_path,
-                dynamic_suffix=f"Physical PDF leaf {pnum} of {total_pdf_pages}.",
-                system_prompt=system_prompt,
-                extract_prompt=extract_prompt,
-                cache_name=active_cache,
-                service_tier=service_tier,
-                max_output_tokens=65536,
-            )
-            if isinstance(prim_retry_res, ProviderSuccess):
-                prov = prim_retry_res.provenance
-                ledger.release_and_record(
-                    reserved,
-                    stage="primary_quality_retry",
-                    provider=prov.get("provider", primary_provider.name),
-                    model=prov.get("model", primary_provider.model),
-                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                    page_number=pnum,
-                    input_tokens=int(prov.get("input_tokens") or 0),
-                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                    output_tokens=int(prov.get("output_tokens") or 0),
-                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+            with reserved:
+                prim_retry_res, active_cache = _generate_page_extract_with_cache(
+                    provider=primary_provider,
+                    png_path=png_path,
+                    dynamic_suffix=f"Physical PDF leaf {pnum} of {total_pdf_pages}.",
+                    system_prompt=system_prompt,
+                    extract_prompt=extract_prompt,
+                    cache_name=active_cache,
+                    service_tier=service_tier,
+                    max_output_tokens=65536,
                 )
-                if _veto_corrupted_wire_page(prim_retry_res.data, pf, declared_scripts=declared_scripts) is None:
-                    atomic_write_json(
-                        raw_dir / f"page_{pnum:04d}.json", {"wire": prim_retry_res.data, "provenance": prov}
-                    )
-                    p_rec, p_blocks = normalize_wire_page(
-                        prim_retry_res.data,
+                if isinstance(prim_retry_res, ProviderSuccess):
+                    prov = prim_retry_res.provenance
+                    ledger.release_and_record(
+                        reserved,
+                        stage="primary_quality_retry",
+                        provider=prov.get("provider", primary_provider.name),
+                        model=prov.get("model", primary_provider.model),
+                        cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                         page_number=pnum,
-                        page_count=total_pdf_pages,
-                        source_page_sha256=pf.source_page_sha256,
-                        provenance=prov,
+                        input_tokens=int(prov.get("input_tokens") or 0),
+                        cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                        output_tokens=int(prov.get("output_tokens") or 0),
+                        thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
                     )
-                    return pnum, p_rec, p_blocks
-                err = ProviderError(ProviderErrorKind.SCHEMA_INVALID, "primary quality retry vetoed")
-            else:
-                _release_error_or_record(
-                    ledger, reserved, "primary_quality_retry", primary_provider, prim_retry_res, page_number=pnum
-                )
-                if prim_retry_res.kind in {
-                    ProviderErrorKind.MAX_TOKENS,
-                    ProviderErrorKind.RECITATION,
-                    ProviderErrorKind.SCHEMA_INVALID,
-                }:
-                    err = prim_retry_res
+                    if _veto_corrupted_wire_page(prim_retry_res.data, pf, declared_scripts=declared_scripts) is None:
+                        atomic_write_json(
+                            raw_dir / f"page_{pnum:04d}.json", {"wire": prim_retry_res.data, "provenance": prov}
+                        )
+                        p_rec, p_blocks = normalize_wire_page(
+                            prim_retry_res.data,
+                            page_number=pnum,
+                            page_count=total_pdf_pages,
+                            source_page_sha256=pf.source_page_sha256,
+                            provenance=prov,
+                        )
+                        return pnum, p_rec, p_blocks
+                    err = ProviderError(ProviderErrorKind.SCHEMA_INVALID, "primary quality retry vetoed")
+                else:
+                    release_error_or_record(
+                        ledger, reserved, "primary_quality_retry", primary_provider, prim_retry_res, page_number=pnum
+                    )
+                    if prim_retry_res.kind in {
+                        ProviderErrorKind.MAX_TOKENS,
+                        ProviderErrorKind.RECITATION,
+                        ProviderErrorKind.SCHEMA_INVALID,
+                    }:
+                        err = prim_retry_res
 
     # Step A2: Same-tier 2-band split on primary reader BEFORE downgrading model (Buchanan III / 2-col guard)
     can_primary_split = isinstance(primary_provider, GeminiProvider) or (
@@ -2411,55 +2388,57 @@ def _rescue_failed_page(
         fallback_chain.append((stage_name, fb))
 
     for stage_name, fb in fallback_chain:
-        reserved = ledger.acquire_slot()
-        sec_prompt = (
-            load_prompt("recitation_retry") if err.kind == ProviderErrorKind.RECITATION else load_prompt("page_extract")
-        )
-        sec_settings: dict[str, Any] = {
-            "system_instruction": system_prompt,
-            "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-            "thinking_level": "low",
-            "max_output_tokens": 65536 if err.kind == ProviderErrorKind.MAX_TOKENS else 32768,
-        }
-        if service_tier:
-            sec_settings["service_tier"] = service_tier
-        sec_req = ProviderRequest(
-            prompt=sec_prompt,
-            schema_name="page_extract_wire",
-            image_paths=[str(png_path)],
-            dynamic_suffix=f"Archival scan leaf {pnum} of {total_pdf_pages}.",
-            settings=sec_settings,
-        )
-        sec_res = fb.generate(sec_req)
-        fb_transient_or_auth = isinstance(sec_res, ProviderError) and sec_res.kind in _transient_or_auth
-        if isinstance(sec_res, ProviderSuccess):
-            prov = sec_res.provenance
-            ledger.release_and_record(
-                reserved,
-                stage=stage_name,
-                provider=prov.get("provider", fb.name),
-                model=prov.get("model", fb.model),
-                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                page_number=pnum,
-                input_tokens=int(prov.get("input_tokens") or 0),
-                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                output_tokens=int(prov.get("output_tokens") or 0),
-                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+        with ledger.slot() as reserved:
+            sec_prompt = (
+                load_prompt("recitation_retry")
+                if err.kind == ProviderErrorKind.RECITATION
+                else load_prompt("page_extract")
             )
-            if _veto_corrupted_wire_page(
-                sec_res.data, pf, declared_scripts=declared_scripts
-            ) is None and not should_veto_rescue_diacritic_loss(baseline_text, _wire_plain_text(sec_res.data)):
-                atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": sec_res.data, "provenance": prov})
-                p_rec, p_blocks = normalize_wire_page(
-                    sec_res.data,
+            sec_settings: dict[str, Any] = {
+                "system_instruction": system_prompt,
+                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                "thinking_level": "low",
+                "max_output_tokens": 65536 if err.kind == ProviderErrorKind.MAX_TOKENS else 32768,
+            }
+            if service_tier:
+                sec_settings["service_tier"] = service_tier
+            sec_req = ProviderRequest(
+                prompt=sec_prompt,
+                schema_name="page_extract_wire",
+                image_paths=[str(png_path)],
+                dynamic_suffix=f"Archival scan leaf {pnum} of {total_pdf_pages}.",
+                settings=sec_settings,
+            )
+            sec_res = fb.generate(sec_req)
+            fb_transient_or_auth = isinstance(sec_res, ProviderError) and sec_res.kind in _transient_or_auth
+            if isinstance(sec_res, ProviderSuccess):
+                prov = sec_res.provenance
+                ledger.release_and_record(
+                    reserved,
+                    stage=stage_name,
+                    provider=prov.get("provider", fb.name),
+                    model=prov.get("model", fb.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
                     page_number=pnum,
-                    page_count=total_pdf_pages,
-                    source_page_sha256=pf.source_page_sha256,
-                    provenance=prov,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
                 )
-                return pnum, p_rec, p_blocks
-        else:
-            _release_error_or_record(ledger, reserved, stage_name, fb, sec_res, page_number=pnum)
+                if _veto_corrupted_wire_page(
+                    sec_res.data, pf, declared_scripts=declared_scripts
+                ) is None and not should_veto_rescue_diacritic_loss(baseline_text, _wire_plain_text(sec_res.data)):
+                    atomic_write_json(raw_dir / f"page_{pnum:04d}.json", {"wire": sec_res.data, "provenance": prov})
+                    p_rec, p_blocks = normalize_wire_page(
+                        sec_res.data,
+                        page_number=pnum,
+                        page_count=total_pdf_pages,
+                        source_page_sha256=pf.source_page_sha256,
+                        provenance=prov,
+                    )
+                    return pnum, p_rec, p_blocks
+            else:
+                release_error_or_record(ledger, reserved, stage_name, fb, sec_res, page_number=pnum)
 
         split_kind: ProviderErrorKind | None = None
         if isinstance(sec_res, ProviderError) and sec_res.kind in {
@@ -2628,60 +2607,60 @@ def _rescue_recitation_split_bands(
     total_thoughts = 0
 
     for idx, (label, band_png, _, offset, scale) in enumerate(band_specs):
-        reserved = ledger.acquire_slot()
-        dyn_suffix = f"Archival scan leaf {pnum} ({label} {'column' if split_axis == 'vertical' else 'half'})."
-        if prompt_name == "page_extract" and active_cache:
-            res, active_cache = _generate_page_extract_with_cache(
-                provider=primary_provider,
-                png_path=band_png,
-                dynamic_suffix=dyn_suffix,
-                system_prompt=system_prompt,
-                extract_prompt=extract_prompt or prompt_txt,
-                cache_name=active_cache,
-                service_tier=service_tier,
-                max_output_tokens=band_max_tokens,
+        with ledger.slot() as reserved:
+            dyn_suffix = f"Archival scan leaf {pnum} ({label} {'column' if split_axis == 'vertical' else 'half'})."
+            if prompt_name == "page_extract" and active_cache:
+                res, active_cache = _generate_page_extract_with_cache(
+                    provider=primary_provider,
+                    png_path=band_png,
+                    dynamic_suffix=dyn_suffix,
+                    system_prompt=system_prompt,
+                    extract_prompt=extract_prompt or prompt_txt,
+                    cache_name=active_cache,
+                    service_tier=service_tier,
+                    max_output_tokens=band_max_tokens,
+                )
+            else:
+                band_settings: dict[str, Any] = {
+                    "system_instruction": system_prompt,
+                    "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+                    "thinking_level": "low",
+                    "max_output_tokens": band_max_tokens,
+                }
+                if service_tier:
+                    band_settings["service_tier"] = service_tier
+                req = ProviderRequest(
+                    prompt=prompt_txt,
+                    schema_name="page_extract_wire",
+                    image_paths=[str(band_png)],
+                    dynamic_suffix=dyn_suffix,
+                    settings=band_settings,
+                )
+                res = primary_provider.generate(req)
+            if not isinstance(res, ProviderSuccess):
+                release_error_or_record(
+                    ledger, reserved, f"recitation_band_{label}", primary_provider, res, page_number=pnum
+                )
+                return None
+            prov = res.provenance
+            cost = float(prov.get("cost_estimate_usd") or 0.0)
+            total_cost += cost
+            total_in += int(prov.get("input_tokens") or 0)
+            total_cached_in += int(prov.get("cached_input_tokens") or 0)
+            total_out += int(prov.get("output_tokens") or 0)
+            total_thoughts += int(prov.get("thoughts_tokens") or 0)
+            ledger.release_and_record(
+                reserved,
+                stage=f"recitation_band_{label}",
+                provider=prov.get("provider", primary_provider.name),
+                model=prov.get("model", primary_provider.model),
+                cost_usd=cost,
+                page_number=pnum,
+                input_tokens=int(prov.get("input_tokens") or 0),
+                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                output_tokens=int(prov.get("output_tokens") or 0),
+                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
             )
-        else:
-            band_settings: dict[str, Any] = {
-                "system_instruction": system_prompt,
-                "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
-                "thinking_level": "low",
-                "max_output_tokens": band_max_tokens,
-            }
-            if service_tier:
-                band_settings["service_tier"] = service_tier
-            req = ProviderRequest(
-                prompt=prompt_txt,
-                schema_name="page_extract_wire",
-                image_paths=[str(band_png)],
-                dynamic_suffix=dyn_suffix,
-                settings=band_settings,
-            )
-            res = primary_provider.generate(req)
-        if not isinstance(res, ProviderSuccess):
-            _release_error_or_record(
-                ledger, reserved, f"recitation_band_{label}", primary_provider, res, page_number=pnum
-            )
-            return None
-        prov = res.provenance
-        cost = float(prov.get("cost_estimate_usd") or 0.0)
-        total_cost += cost
-        total_in += int(prov.get("input_tokens") or 0)
-        total_cached_in += int(prov.get("cached_input_tokens") or 0)
-        total_out += int(prov.get("output_tokens") or 0)
-        total_thoughts += int(prov.get("thoughts_tokens") or 0)
-        ledger.release_and_record(
-            reserved,
-            stage=f"recitation_band_{label}",
-            provider=prov.get("provider", primary_provider.name),
-            model=prov.get("model", primary_provider.model),
-            cost_usd=cost,
-            page_number=pnum,
-            input_tokens=int(prov.get("input_tokens") or 0),
-            cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-            output_tokens=int(prov.get("output_tokens") or 0),
-            thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-        )
         if _veto_corrupted_wire_page(res.data, None, declared_scripts=declared_scripts) is not None:
             return None
         if not printed_folio and res.data.get("printed_folio"):
@@ -2979,32 +2958,33 @@ def _run_blind_totals_strip_checks(
                     atomic_write_json(saved, {"wire": res.data, "provenance": prov})
                     strip_wire_by_key[key] = res.data
                 elif isinstance(res, ProviderError):
-                    _release_error_or_record(
+                    release_error_or_record(
                         ledger, 0.0, "blind_totals_strip_batch", provider, res, page_number=pnum, is_batch=True
                     )
     else:
         for key, pnum, _, saved, req in pending_strips:
             try:
-                reserved = ledger.acquire_slot(0.004)
+                reserved = ledger.slot(0.004)
             except CostCeilingExceeded:
                 break
-            res = provider.generate(req)
-            if not isinstance(res, ProviderSuccess):
-                _release_error_or_record(ledger, reserved, "blind_totals_strip", provider, res, page_number=pnum)
-                continue
-            prov = res.provenance
-            ledger.release_and_record(
-                reserved,
-                stage="blind_totals_strip",
-                provider=prov.get("provider", provider.name),
-                model=prov.get("model", provider.model),
-                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                page_number=pnum,
-                input_tokens=int(prov.get("input_tokens") or 0),
-                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                output_tokens=int(prov.get("output_tokens") or 0),
-                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
-            )
+            with reserved:
+                res = provider.generate(req)
+                if not isinstance(res, ProviderSuccess):
+                    release_error_or_record(ledger, reserved, "blind_totals_strip", provider, res, page_number=pnum)
+                    continue
+                prov = res.provenance
+                ledger.release_and_record(
+                    reserved,
+                    stage="blind_totals_strip",
+                    provider=prov.get("provider", provider.name),
+                    model=prov.get("model", provider.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=pnum,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                )
             atomic_write_json(saved, {"wire": res.data, "provenance": prov})
             strip_wire_by_key[key] = res.data
 
@@ -3238,7 +3218,7 @@ def _run_selective_continuation_arbiter(
                 decisions[pair_key] = res.data
             else:
                 if isinstance(res, ProviderError):
-                    _release_error_or_record(
+                    release_error_or_record(
                         ledger, 0.0, "continuation_arbiter_batch", provider, res, page_number=left_p, is_batch=True
                     )
                 decisions[pair_key] = _deterministic_boundary_decision(
@@ -3251,41 +3231,41 @@ def _run_selective_continuation_arbiter(
         left_blocks = blocks_by_page.get(left_p) or []
         right_blocks = blocks_by_page.get(right_p) or []
         try:
-            reserved = ledger.acquire_slot(0.005)
+            reserved = ledger.slot(0.005)
         except CostCeilingExceeded:
             decisions[pair_key] = _deterministic_boundary_decision(left_blocks, right_blocks)
             continue
-
-        req = _build_arbiter_request(
-            arbiter_prompt=arbiter_prompt,
-            left_p=left_p,
-            right_p=right_p,
-            left_blocks=left_blocks,
-            right_blocks=right_blocks,
-            renders_dir=renders_dir,
-            rotated_pages=rotated_pages,
-            arbiter_dir=arbiter_dir,
-        )
-        res = provider.generate(req)
-        if isinstance(res, ProviderSuccess):
-            prov = res.provenance
-            ledger.release_and_record(
-                reserved,
-                stage="continuation_arbiter",
-                provider=prov.get("provider", provider.name),
-                model=prov.get("model", provider.model),
-                cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                page_number=left_p,
-                input_tokens=int(prov.get("input_tokens") or 0),
-                cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
-                output_tokens=int(prov.get("output_tokens") or 0),
-                thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+        with reserved:
+            req = _build_arbiter_request(
+                arbiter_prompt=arbiter_prompt,
+                left_p=left_p,
+                right_p=right_p,
+                left_blocks=left_blocks,
+                right_blocks=right_blocks,
+                renders_dir=renders_dir,
+                rotated_pages=rotated_pages,
+                arbiter_dir=arbiter_dir,
             )
-            atomic_write_json(cached_file, res.data)
-            decisions[pair_key] = res.data
-        else:
-            _release_error_or_record(ledger, reserved, "continuation_arbiter", provider, res, page_number=left_p)
-            decisions[pair_key] = _deterministic_boundary_decision(left_blocks, right_blocks)
+            res = provider.generate(req)
+            if isinstance(res, ProviderSuccess):
+                prov = res.provenance
+                ledger.release_and_record(
+                    reserved,
+                    stage="continuation_arbiter",
+                    provider=prov.get("provider", provider.name),
+                    model=prov.get("model", provider.model),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    page_number=left_p,
+                    input_tokens=int(prov.get("input_tokens") or 0),
+                    cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+                    output_tokens=int(prov.get("output_tokens") or 0),
+                    thoughts_tokens=int(prov.get("thoughts_tokens") or 0),
+                )
+                atomic_write_json(cached_file, res.data)
+                decisions[pair_key] = res.data
+            else:
+                release_error_or_record(ledger, reserved, "continuation_arbiter", provider, res, page_number=left_p)
+                decisions[pair_key] = _deterministic_boundary_decision(left_blocks, right_blocks)
 
     return decisions
 

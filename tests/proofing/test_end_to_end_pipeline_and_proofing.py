@@ -217,6 +217,67 @@ def test_wire_page_quality_vetoes_mojibake_repetition_and_omission():
     assert all(it.category != "suspected_text_omission" for it in google_items)
 
 
+def test_batch_rescue_stopped_by_the_cost_ceiling_keeps_the_paid_batch_pages(tmp_path: Path):
+    # Gemini audit: `_run_gemini_batch_primary` called the rescue without catching `CostCeilingExceeded`, so a
+    # ceiling hit while rescuing page 1 aborted the loop: pages 2-3, already paid for in the batch, were never
+    # written and `ir/blocks.json` was skipped. The live path marks such a page fail-closed and carries on.
+    renders_dir = tmp_path / "renders"
+    raw_dir = tmp_path / "raw"
+    renders_dir.mkdir(parents=True)
+    raw_dir.mkdir(parents=True)
+
+    from PIL import Image
+
+    for p in range(1, 4):
+        Image.new("RGB", (600, 900), "white").save(renders_dir / f"page_{p:04d}.png")
+    preflights = {
+        1: SimpleNamespace(witness_text="Nārāyaṇapāla copperplate grant.", source_page_sha256="1" * 64),
+        2: SimpleNamespace(witness_text="Clean page two.", source_page_sha256="2" * 64),
+        3: SimpleNamespace(witness_text="Clean page three.", source_page_sha256="3" * 64),
+    }
+
+    def _batch_resp(key: str, _req: ProviderRequest) -> dict[str, Any]:
+        text = "Mojibake ģarble řecord ţext." if key == "page_0001" else f"Clean {key}."
+        return {
+            "printed_folio": key[-1],
+            "page_orientation": "upright",
+            "warning_codes": [],
+            "blocks": [{"type": "body", "bbox": [80, 120, 900, 500], "text": text}],
+        }
+
+    ledger = CostLedger(tmp_path / "cost_ledger.jsonl", ceiling_usd=2.0)
+
+    class _CeilingHitWhileWaiting(_DummyBatchGeminiProvider):
+        def wait_and_collect_batches(self, *args: Any, **kwargs: Any) -> Any:
+            collected = super().wait_and_collect_batches(*args, **kwargs)
+            ledger.cancelled_event.set()  # spend elsewhere reached the ceiling while the batch ran
+            return collected
+
+    page_records: dict[int, dict[str, Any]] = {}
+    blocks_by_page: dict[int, list[dict[str, Any]]] = {}
+    _run_gemini_batch_primary(
+        primary_provider=_CeilingHitWhileWaiting(batch_responder=_batch_resp, live_responder=lambda _r: {}),
+        candidates=[1, 2, 3],
+        renders_dir=renders_dir,
+        raw_dir=raw_dir,
+        preflights=preflights,
+        total_pdf_pages=3,
+        settings={},
+        system_prompt="sys",
+        extract_prompt="extract",
+        cache_name=None,
+        book_glossary_hint="",
+        ledger=ledger,
+        page_records=page_records,
+        blocks_by_page=blocks_by_page,
+        secondary_fallback=None,
+        run_root=tmp_path,
+    )
+    assert page_records[1]["status"] == "fail_closed"
+    assert [page_records[p]["status"] for p in (2, 3)] == ["extracted", "extracted"]
+    assert (raw_dir / "page_0003.json").is_file()
+
+
 def test_batch_primary_veto_triggers_rescue_and_batch_arbiter_runs_at_four_pairs(tmp_path: Path):
     renders_dir = tmp_path / "renders"
     raw_dir = tmp_path / "raw"

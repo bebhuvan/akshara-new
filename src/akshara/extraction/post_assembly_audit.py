@@ -227,15 +227,16 @@ def _execute_provider_requests(
 
     for key, req in pending:
         try:
-            reserved = ledger.acquire_slot()
+            reserved = ledger.slot()
         except CostCeilingExceeded:
             break
-        res = provider.generate(req)
-        if isinstance(res, ProviderSuccess):
-            _record_success(key, res, reserved, is_batch=False)
-        else:
-            ledger.release_without_spend(reserved)
-            atomic_write_json(raw_dir / f"{key}.json", {"ok": False, "error": str(res)})
+        with reserved:
+            res = provider.generate(req)
+            if isinstance(res, ProviderSuccess):
+                _record_success(key, res, reserved, is_batch=False)
+            else:
+                ledger.release_without_spend(reserved)
+                atomic_write_json(raw_dir / f"{key}.json", {"ok": False, "error": str(res)})
     ledger.flush()
     return results
 

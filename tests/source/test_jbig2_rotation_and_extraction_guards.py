@@ -24,12 +24,11 @@ from PIL import Image, ImageDraw
 from akshara.compiler.book_ast import build_book_ast
 from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig, CollectionConfig
-from akshara.core.cost import CostLedger
+from akshara.core.cost import CostLedger, release_error_or_record
 from akshara.core.paths import RepoPaths
 from akshara.core.pricing import estimate_cost_usd
 from akshara.extraction import pipeline
 from akshara.extraction.hotspot_verifier import (
-    _release_hv_error_or_record,
     _resolve_unclear_spans_from_zoom,
     verify_existing_run_hotspots,
 )
@@ -852,7 +851,7 @@ def test_crash_concurrency_resume_d36_and_two_column_split(tmp_path: Path):
     # 1. hotspot_verifier P0 billed ProviderError + ledger.flush() + witness path + all 4 EXT-09 bugs
     hv_ledger = CostLedger(tmp_path / "hv_err_ledger.json")
     res_slot = hv_ledger.acquire_slot(0.01)
-    _release_hv_error_or_record(
+    release_error_or_record(
         hv_ledger,
         res_slot,
         "surgical_hotspot_block",

@@ -15,6 +15,48 @@ class CostCeilingExceeded(RuntimeError):
     pass
 
 
+class CostSlot:
+    """One budget reservation, released for certain when its `with` block ends (`with ledger.slot() as reserved:`).
+
+    Reserving happens when the slot is created, so `CostCeilingExceeded` can be caught around `ledger.slot()`
+    apart from errors raised by the work inside the block. Recording or releasing settles the slot once; a
+    second settle is a no-op, so it can never give back another worker's reservation. If the block raises
+    before the call was recorded, the reservation is returned without spend: a call that was paid for but
+    never recorded is under-counted, which is better than every other worker waiting on it forever.
+    """
+
+    def __init__(self, ledger: CostLedger, estimated_usd: float | None) -> None:
+        self._ledger = ledger
+        self._estimated_usd = estimated_usd
+        self.reserved_usd = ledger.acquire_slot(estimated_usd)
+        self.settled = False
+
+    def renew(self) -> None:
+        """Reserve again after settling, for a retry inside the same block (an expired cache, a larger output)."""
+        if not self.settled:
+            raise RuntimeError("renew() on a slot that still holds its reservation")
+        self.reserved_usd = self._ledger.acquire_slot(self._estimated_usd)
+        self.settled = False
+
+    def take(self) -> float:
+        """Settle the slot and return the amount to release (0.0 if it was already settled)."""
+        if self.settled:
+            return 0.0
+        self.settled = True
+        return self.reserved_usd
+
+    def __enter__(self) -> CostSlot:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        if not self.settled:
+            self._ledger.release_without_spend(self)
+
+
+def _reserved_amount(reserved: float | CostSlot) -> float:
+    return reserved.take() if isinstance(reserved, CostSlot) else float(reserved)
+
+
 class CostLedger:
     """Thread-safe spend tracker with pre-call reservation and shared cancellation event.
 
@@ -68,6 +110,10 @@ class CostLedger:
         with self._lock:
             return list(self._entries)
 
+    def slot(self, estimated_usd: float | None = None) -> CostSlot:
+        """Reserve budget for one API call; use as `with ledger.slot() as reserved:` so it is always released."""
+        return CostSlot(self, estimated_usd)
+
     def acquire_slot(self, estimated_usd: float | None = None) -> float:
         """Atomically reserve budget before an API call; raise CostCeilingExceeded if over ceiling."""
         reserve = self.default_reservation_usd if estimated_usd is None else max(0.0, float(estimated_usd))
@@ -98,7 +144,7 @@ class CostLedger:
 
     def release_and_record(
         self,
-        reserved_usd: float,
+        reserved_usd: float | CostSlot,
         *,
         stage: str,
         provider: str,
@@ -126,8 +172,9 @@ class CostLedger:
             "thoughts_tokens": int(thoughts_tokens),
             "cost_usd": round(float(cost_usd), 8),
         }
+        release_usd = _reserved_amount(reserved_usd)
         with self._cond:
-            self._reserved_usd = max(0.0, self._reserved_usd - float(reserved_usd))
+            self._reserved_usd = max(0.0, self._reserved_usd - release_usd)
             self._spent_usd = round(self._spent_usd + float(cost_usd), 8)
             self._entries.append(entry)
             if self.ceiling_usd is not None and self._spent_usd >= self.ceiling_usd:
@@ -156,7 +203,45 @@ class CostLedger:
         }
         atomic_write_json(self.ledger_path, snapshot)
 
-    def release_without_spend(self, reserved_usd: float) -> None:
+    def release_without_spend(self, reserved_usd: float | CostSlot) -> None:
+        release_usd = _reserved_amount(reserved_usd)
         with self._cond:
-            self._reserved_usd = max(0.0, self._reserved_usd - float(reserved_usd))
+            self._reserved_usd = max(0.0, self._reserved_usd - release_usd)
             self._cond.notify_all()
+
+
+def release_error_or_record(
+    ledger: CostLedger,
+    reserved: float | CostSlot,
+    stage: str,
+    provider: Any,
+    res: Any,
+    *,
+    page_number: int | None = None,
+    is_batch: bool = False,
+) -> None:
+    """Settle a failed provider call: record it if it was billed (tokens or cost reported), else release it."""
+    prov = (getattr(res, "provenance", None) or {}) if res is not None else {}
+    cost_usd = float(prov.get("cost_estimate_usd") or 0.0)
+    in_tok = int(prov.get("input_tokens") or 0)
+    out_tok = int(prov.get("output_tokens") or 0)
+    th_tok = int(prov.get("thoughts_tokens") or 0)
+    if cost_usd > 0.0 or in_tok > 0 or out_tok > 0 or th_tok > 0:
+        kind = getattr(res, "kind", None)
+        status_str = str(getattr(kind, "value", None) or "failed")
+        ledger.release_and_record(
+            reserved,
+            stage=stage,
+            provider=prov.get("provider", getattr(provider, "name", "unknown")),
+            model=prov.get("model", getattr(provider, "model", "unknown")),
+            cost_usd=cost_usd,
+            page_number=page_number,
+            input_tokens=in_tok,
+            cached_input_tokens=int(prov.get("cached_input_tokens") or 0),
+            output_tokens=out_tok,
+            thoughts_tokens=th_tok,
+            status=status_str,
+            is_batch=is_batch,
+        )
+    else:
+        ledger.release_without_spend(reserved)
