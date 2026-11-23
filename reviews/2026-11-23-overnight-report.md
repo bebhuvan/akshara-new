@@ -98,3 +98,38 @@ sign-offs: 0. Score changes: *Gazetteer* II 96.8 → 99.8, *Palas* 86.4 → 89.4
 - Beveridge merges were checked mechanically (all 152 merge points end mid-sentence and continue in
   lowercase) and by reading a random sample of 10, not one by one.
 - The three new audit classes (index, heading levels, inscriptions) were confirmed in three books only.
+
+---
+
+## Addendum: fixes from the two independent audits (later on 2026-11-23)
+
+Inputs: the read-only Opus audit and Gemini "chief architect" audit of all 66 books. Every claim acted on was
+re-checked on the data and, for text, on the page scan. Decisions D55–D59. Spend: $0. Not pushed or merged.
+
+| What | Audits said | Found on the data | Now |
+|---|---|---|---|
+| Missing-block check blind (read `quality_summary`; skipped table titles, rows, figures) | both | true; *Faridpur* p. 160 sentence deleted but "present" | exact by id over `sections[]` + explicit `discarded_blocks`; 1 on the shelf (the D48 footnote) |
+| Table titles lost | Opus 18 in 8 books; Gemini 40 in 13 | **38 in 11 books** (+20 bare "PAGE" heads dropped on purpose) | 0; whole-shelf diff: 30 passages in 11 books, all read |
+| Title halves split across a two-page spread | not reported | found reading the diff (*Famines* pp. 312–316) | joined, `<unclear>` marks kept |
+| Figure listed before the continuing text splits a sentence | Gemini (*Comprehensive History* I p. 68) | true, on the scan | 11 paragraphs rejoined in 4 books; split-paragraph suspects 13 → 3 |
+| Budget reservation leaks → workers wait forever | Gemini | true at all 16 call sites | `with ledger.slot()` everywhere; a test forbids bare reservations |
+| Batch rescue hitting the ceiling discards paid pages | Gemini | true | page marked fail-closed, loop continues |
+
+Checked on scans: *Gazetteer* II pp. 410, 420; IV p. 314; *People of India* p. 453; *Faridpur* p. 160; *Moxon* p. 12;
+*Comprehensive History* I p. 68; *Essays* p. 200; *Famines* pp. 312–315; *Poverty* p. 191; *Etheridge* pp. 193, 201.
+Ten signed-off pages whose published text changed got scan-check records. 40 editions recompiled; each matches a
+fresh build of the final code exactly. Gates: `./verify` (446 tests), corpus replay vs. the morning snapshot (no
+regression), `validate-edition --all --strict-shelf` 66/66, `doctor` clean.
+
+Audit claims that were wrong or imprecise: Opus's "18 titles in 8 books" (undercount); Gemini's "17 genealogical
+titles dropped" (14; three were typed as figure captions and survived). Gemini's code diagnoses (scalar caption,
+leading illustration, slot leaks, batch rescue) were all correct.
+
+Adversarial review (Sonnet subagent, after the fixes): no high-severity findings; 3 medium and 4 low, all on synthetic
+pages, none on the shelf; 4 fixed (D59), 3 accepted and recorded.
+
+**Not checked / open:** the 11 rejoined paragraphs were read as text, only p. 68 on the scan; one-book placements to
+fix by correction (*Essays* p. 200 summary line now above the next table; *Etheridge* pp. 193, 201 spread-heading
+fragments); 22 untouched editions lack the new (empty) id fields until their next compile; headings, figure captions,
+index entries and imprints are still checked by text, not id. Larger redesigns deliberately not started: footnote
+containers, plate groups / shared legends, index tree, book-wide heading levels, rubric/status card, editorial note.
