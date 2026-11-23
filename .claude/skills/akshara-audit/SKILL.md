@@ -30,7 +30,16 @@ sweep **all** compiled books, not a sample, unless the owner limits the scope.
 
 Design every detector to answer two questions: what did it flag, and what would it miss? A check
 that trusts block `type` cannot find text with the wrong type. A check that matches whole blocks
-cannot find two kinds of text fused in one block. Say what your detectors cannot see.
+cannot find two kinds of text fused in one block. A text-presence check is fooled when the same words
+are printed twice (a title on the half-title and the title page). Say what your detectors cannot see.
+
+Start from the counters the project already tracks (`uv run akshara benchmark --corpus`: the
+`suspected_*` and `ast_*` metrics, and `quality_summary.review_items` in each `book_ast.json`), then go
+beyond them; the defects worth finding are the ones no counter sees yet. When a new class is confirmed,
+recommend a counter for it in `validation/assembly_integrity.py`.
+
+To find out exactly what one compiler rule does across the shelf, wrap it with a logging spy and build
+every book's `BookAST` in memory; this shows every block the rule changes, not a guess.
 
 ## 3. Turn suspects into findings
 

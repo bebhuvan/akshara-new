@@ -67,6 +67,23 @@ Then **look**: diff the affected books' published text before and after, open ev
 counters show what changed, not whether it is correct. Any unintended change means the fix is not
 done.
 
+For a compiler change, measure its reach on the whole shelf before recompiling anything: check out the
+pre-change commit with `git worktree add --detach <scratch>/old HEAD`, symlink `sources/` and
+`workspace/runs/` into it, build every book's `BookAST` in memory with both versions
+(`build_book_ast(cfg, envelope, continuation_decisions=..., run_dir=..., paths=...)`), and diff the node
+sequences. Every changed passage is then known by book and page before any output is touched.
+
+## 5b. Things that bite
+
+- **Size ratchet:** if the file you must change is at its ceiling (`config/size_ratchet.json`), first move a
+  cohesive group of functions into a focused module (a pure refactor, its own commit, tests unchanged),
+  then make the fix, then `akshara size-budget --tighten`.
+- **Sign-offs are tied to page text.** If your change alters the text of a page that has a machine
+  sign-off in `proof_ledger.json`, the sign-off goes stale. Check the changed content on the scan and record
+  it (`books/<id>/scan_checks/<date>.json` + `akshara record-scan-checks`); never just re-hash.
+- **A finding can hide another.** Fixing one defect (an escape, a mistyped block) can expose a second one
+  that was masked; fix that on the scan too rather than suppressing the new warning.
+
 ## 6. Record and report
 
 - `DECISIONS.md`: a new numbered entry for any rule, heuristic or behaviour change (what, why, what
