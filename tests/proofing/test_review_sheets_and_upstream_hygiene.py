@@ -664,6 +664,35 @@ def test_short_anchor_cannot_reanchor_a_correction_onto_another_block() -> None:
     assert report["unmatched"] == 1
     assert [b["type"] for b in resolved] == ["heading", "heading", "body"]
 
+    # Same bug through the block id: after re-extraction the hinted id can point at a different block
+    # (religion-of-the-veda `canon-p0017-b0007-drop`, anchor "v"). A short anchor must be the block's
+    # opening words, and a short destructive anchor must match the whole block.
+    para = {
+        "block_id": "p0017-b0007",
+        "page_number": 17,
+        "type": "body",
+        "plain_text": "The Vedic gods have been studied",
+        "tagged_text": "The Vedic gods have been studied",
+    }
+    _, rep_v = apply_book_corrections(
+        [para], [{**drop, "page_number": 17, "block_id_hint": "p0017-b0007", "anchor_text": "v"}]
+    )
+    assert rep_v["unmatched"] == 1
+    _, rep_prefix_drop = apply_book_corrections(
+        [para], [{**drop, "page_number": 17, "block_id_hint": "p0017-b0007", "anchor_text": "The Vedic"}]
+    )
+    assert rep_prefix_drop["unmatched"] == 1
+    fix = {
+        "correction_id": "c-fix",
+        "page_number": 17,
+        "block_id_hint": "p0017-b0007",
+        "anchor_text": "The Vedic",
+        "op": "set_text",
+        "replacement_tagged_text": "The Vedic gods have been studied.",
+    }
+    _, rep_prefix_fix = apply_book_corrections([para], [fix])
+    assert rep_prefix_fix["applied"] == 1
+
     # The block id still wins when it matches, so short anchors on the intended block keep working.
     page_with_mark = [
         *page,

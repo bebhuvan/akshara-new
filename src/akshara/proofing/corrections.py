@@ -281,6 +281,8 @@ def _normalize_ir_block_orthography(blocks: list[dict[str, Any]]) -> list[dict[s
 
 
 _NON_TEXT_TYPES = frozenset({"illustration", "caption", "running_header", "folio", "scanner_residue", "noise"})
+# Retyping a block as one of these removes its text from the book.
+_PAGE_FURNITURE_TYPES = frozenset({"running_header", "folio", "scanner_residue", "noise"})
 
 
 def _footnotes_of_previous_text_page(by_page: dict[int, list[dict[str, Any]]], pnum: int) -> list[dict[str, Any]]:
@@ -472,7 +474,13 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
     hint_id = corr.get("block_id_hint")
     anchor = nfc_text((corr.get("anchor_text") or "").strip())
 
-    # 1. If block_id_hint matches AND anchor_text is either absent or reasonably similar, use exact block_id
+    # 1. If block_id_hint matches AND anchor_text is either absent or reasonably similar, use exact block_id.
+    # Block ids are positional, so after re-extraction the same id can name a different block. A short anchor
+    # must therefore be the block's opening words, and a short anchor that removes text must match the block
+    # as a whole (religion-of-the-veda `canon-p0017-b0007-drop`: anchor "v").
+    destructive = corr.get("op") == "drop_residue" or (
+        corr.get("op") == "set_type" and corr.get("replacement_type") in _PAGE_FURNITURE_TYPES
+    )
     if hint_id:
         for idx, blk in enumerate(page_blocks):
             if blk["block_id"] == hint_id:
@@ -480,7 +488,11 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
                     return idx
                 blk_plain = nfc_text(str(blk.get("plain_text") or ""))
                 sim = difflib.SequenceMatcher(None, anchor, blk_plain).ratio()
-                if anchor in blk_plain or sim >= 0.55:
+                if len(anchor) >= 12:
+                    matches = anchor in blk_plain or sim >= 0.55
+                else:
+                    matches = sim >= 0.55 or (not destructive and blk_plain.lstrip().startswith(anchor))
+                if matches:
                     return idx
 
     # 2. Fallback: unambiguous (>= 12 char) substring or fuzzy anchor match across blocks on the same page.
