@@ -1293,3 +1293,36 @@ def test_printers_ornament_always_ends_the_paragraph(tmp_path: Path) -> None:
         n for n in build_book_ast(book, envelope, paths=repo)["sections"][0]["nodes"] if n["kind"] != "page_anchor"
     ]
     assert [n["kind"] for n in nodes] == ["heading", "paragraph", "paragraph"], [n["kind"] for n in nodes]
+
+
+def test_margin_note_never_attaches_to_a_dropped_repeated_table_header() -> None:
+    # Adversarial review (journey-from-madras-vol-i/iii): shoulder notes such as "CHAPTER II. May 20, &c." were
+    # attached to a repeated table header that the compiler then drops, so 19 notes vanished.
+    note = {
+        "block_id": "p0144-b0003",
+        "page_number": 144,
+        "type": "margin_note",
+        "bbox": [60, 60, 150, 90],
+        "tagged_text": "CHAPTER II. May 20, &c.",
+        "plain_text": "CHAPTER II. May 20, &c.",
+    }
+    header = {
+        "block_id": "p0144-b0004",
+        "page_number": 144,
+        "type": "table_row",
+        "table_role": "header",
+        "bbox": [200, 60, 900, 90],
+        "tagged_text": "Names | Measures",
+        "plain_text": "Names | Measures",
+    }
+    row = {
+        "block_id": "p0144-b0005",
+        "page_number": 144,
+        "type": "table_row",
+        "table_role": "data",
+        "bbox": [200, 95, 900, 120],
+        "tagged_text": "Rice | 12",
+        "plain_text": "Rice | 12",
+    }
+    mapped = map_margin_notes([note, header, row], {}, unrendered_ids={"p0144-b0004"})
+    assert [n["block_id"] for n in mapped["p0144-b0005"]] == ["p0144-b0003"]

@@ -399,11 +399,11 @@ def build_book_ast(
         ]
 
         # Map margin/shoulder notes to target body block IDs
-        margin_by_target = map_margin_notes(sec_blocks, cont_map)
+        dropped_repeated_headers = _collect_dropped_table_headers(cont_map)
+        margin_by_target = map_margin_notes(sec_blocks, cont_map, unrendered_ids=dropped_repeated_headers)
 
         nodes: list[dict[str, Any]] = []
         consumed_caption_ids: set[str] = set()
-        dropped_repeated_headers = _collect_dropped_table_headers(cont_map)
 
         blocks_by_page: dict[int, list[dict[str, Any]]] = {}
         for b in sec_blocks:

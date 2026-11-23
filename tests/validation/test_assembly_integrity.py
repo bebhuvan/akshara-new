@@ -144,3 +144,25 @@ def test_callout_detector_only_skips_real_contents_and_index_sections() -> None:
     assert ai.find_bare_body_callouts(_ast([body], title="Appendix IV. The Contents of the Rig-Veda"))
     assert not ai.find_bare_body_callouts(_ast([body], title="INDEX"))
     assert not ai.find_bare_body_callouts(_ast([body], title="Table of Contents & Orthography Note"))
+
+
+def test_missing_check_uses_ids_for_margin_notes_and_ignores_bare_section_heads() -> None:
+    # Adversarial review: "CHAPTER II. May 20, &c." is printed on many pages, so a text match hid each lost copy.
+    ast_doc = _ast(
+        [
+            {
+                "kind": "paragraph",
+                "block_ids": ["p0143-b0004"],
+                "tagged_text": "x",
+                "margin_notes": [{"block_id": "p0143-b0003", "tagged_text": "CHAPTER II. May 20, &c."}],
+            }
+        ]
+    )
+    lost = {
+        "block_id": "p0144-b0003",
+        "page_number": 144,
+        "type": "margin_note",
+        "tagged_text": "CHAPTER II. May 20, &c.",
+    }
+    bare = {"block_id": "p0314-b0003", "page_number": 314, "type": "margin_note", "tagged_text": "CHAPTER XVIII."}
+    assert [b["block_id"] for b in ai.find_content_blocks_missing_from_ast(ast_doc, [lost, bare])] == ["p0144-b0003"]

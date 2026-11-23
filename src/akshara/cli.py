@@ -921,7 +921,7 @@ def main(argv: list[str] | None = None) -> int:
             (repo.root / RATCHET_PATH).write_text(
                 json.dumps(tightened_ratchet(base, ratchet), indent=2) + "\n", encoding="utf-8"
             )
-        problems = ratchet_violations(report, ratchet) if args.ratchet else []
+        problems = ratchet_violations(measure_source(repo.root / "src"), ratchet) if args.ratchet else []
         for problem in problems:
             print(f"RATCHET: {problem}")
         return 1 if (problems or (args.fail and report["files_over_budget"])) else 0

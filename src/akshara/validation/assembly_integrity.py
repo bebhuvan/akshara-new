@@ -17,6 +17,7 @@ import json
 import re
 from typing import Any
 
+from akshara.compiler.page_furniture import BARE_SECTION_HEAD_RE
 from akshara.core.hashes import count_escaped_newlines
 
 _TAG_OR_PLACEHOLDER_RE = re.compile(r"<[^>]+>|\[\[[^\]]*\]\]")
@@ -47,6 +48,11 @@ CONTENT_BLOCK_TYPES = frozenset(
     }
 )
 _PROSE_TYPES = frozenset({"body", "blockquote", "verse", "list_item"})
+# Types whose BookAST element always records its source block id: for these the id check is exact, and a
+# text match must not stand in for it (a shoulder note repeated on many pages would hide its own loss).
+_ID_TRACKED_TYPES = frozenset(
+    {"body", "blockquote", "verse", "list_item", "epigraph", "toc_entry", "footnote", "margin_note"}
+)
 
 
 def _plain(text: Any) -> str:
@@ -77,8 +83,8 @@ def find_content_blocks_missing_from_ast(
 
     `corrected_blocks` must already have the book's corrections applied, so blocks a correction deliberately
     turned into residue are not reported. A block counts as present if its id (with split suffixes such as
-    `-s1`) is referenced, or, because headings, captions and index entries carry no ids in `BookAST`, if a
-    stretch of its letters appears in the book. Fragments under 12 letters are not checked: the compiler
+    `-s1`) is referenced, or, only for types whose elements carry no ids in `BookAST` (headings, captions,
+    index entries, imprints), if its letters appear in the book. Fragments under 12 letters are not checked: the compiler
     deliberately drops some furniture such as digitless "PAGE" column heads (D47).
     """
     referenced = set(_BLOCK_ID_RE.findall(json.dumps(ast_doc, ensure_ascii=False)))
@@ -90,6 +96,11 @@ def find_content_blocks_missing_from_ast(
         own = _letters(_plain(blk.get("tagged_text")))
         bid = str(blk.get("block_id") or "")
         if len(own) < 12 or bid in referenced:
+            continue
+        if BARE_SECTION_HEAD_RE.match(_plain(blk.get("tagged_text")).replace("\n", " ")):
+            continue  # a bare "CHAPTER XVIII." shoulder head is dropped on purpose as repeated furniture
+        if blk.get("type") in _ID_TRACKED_TYPES:
+            missing.append(blk)
             continue
         if letters is None:
             letters = _letters("".join(_text_fields(ast_doc)))
@@ -131,10 +142,9 @@ def find_bare_body_callouts(ast_doc: dict[str, Any]) -> list[tuple[int, str]]:
 def find_footnote_spills_into_body(
     ast_doc: dict[str, Any], corrected_blocks: list[dict[str, Any]]
 ) -> list[dict[str, Any]]:
-    """Suspects: a note that stops mid-sentence, where the next page has no unnumbered continuation note
-    but does have lowercase-starting prose in its lower half: the rest of the note typed as body text
-    (Early Travels pp. 25-26). Misses continuations that start with a capital or are fused into a body
-    block; those need the page scan.
+    """Suspects: a note that stops mid-sentence, where the next page has lowercase-starting prose in its lower
+    half: the rest of the note typed as body text (Early Travels pp. 25-26). Misses continuations that start
+    with a capital, are fused into a body block, or sit below a note on the same page; those need the scan.
     """
     by_page: dict[int, list[dict[str, Any]]] = {}
     for blk in corrected_blocks:

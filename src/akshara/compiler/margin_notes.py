@@ -49,7 +49,11 @@ def margin_vertical_distance(m_bbox: list[int], c_bbox: list[int]) -> tuple[floa
 def map_margin_notes(
     sec_blocks: list[dict[str, Any]],
     cont_map: dict[str, Any],
+    *,
+    unrendered_ids: set[str] | frozenset[str] = frozenset(),
 ) -> dict[str, list[dict[str, Any]]]:
+    """Attach each margin note to the body block it belongs to; `unrendered_ids` (e.g. repeated table headers the
+    compiler drops) can never carry one, or the note would vanish with them."""
     explicit_target: dict[str, str] = {}
     for pdata in cont_map.values():
         for ma in pdata.get("margin_anchors") or []:
@@ -59,6 +63,8 @@ def map_margin_notes(
     by_page_body: dict[int, list[dict[str, Any]]] = {}
     by_id: dict[str, dict[str, Any]] = {}
     for b in sec_blocks:
+        if b["block_id"] in unrendered_ids:
+            continue
         by_id[b["block_id"]] = b
         if b["type"] in carrier_types:
             by_page_body.setdefault(int(b["page_number"]), []).append(b)
