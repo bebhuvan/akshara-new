@@ -16,7 +16,7 @@
     - **Leaf 32 (p. 28, `p0032-b0006`)**: Hyphenated institutional compound across line wrap `maintenance-\nallowances` -> `maintenance-allowances`.
     - **Leaf 37 (p. 33, `p0037-b0002` & `p0037-b0003`)**: Soft margin wraps `Vitho-\nba` -> `Vithoba` and `Putaji Band-\ngar` -> `Putaji Bandgar`.
     - **Leaf 42 (p. 38, `p0042-b0002`)**: Recto bleed-through fleck above `a` in `of cáste exclusiveness` -> `of caste exclusiveness`.
-- **Verified Authentic 1900 Poona Hot-Metal Compositor Quirks (Preserved Verbatim per Rule 4)**:
+- **Verified Authentic 1900 Poona Hot-Metal Compositor Quirks (Preserved Verbatim per AGENTS.md §D4)**:
   - **Leaf 10 (p. 6)**: `'dimunition'`, `'Paniput'`.
   - **Leaf 12 (p. 8)**: `'themselevs'`.
   - **Leaf 15 (p. 11)**: `'the chiet agency'` (foul-case `'t'` slug for `'f'`), trailing comma at paragraph foot (`'trained battalions,'`).

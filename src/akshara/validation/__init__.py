@@ -57,7 +57,7 @@ def run_all_validators(
 
     # A drift/arithmetic flag is downgraded only where someone actually looked: on pages a person
     # signed off (hash-matched), or on the exact blocks a recorded machine re-read confirmed as
-    # printed. Preserves authentic compositor spellings and sums under Rule 4.
+    # printed. Preserves authentic compositor spellings and sums under AGENTS.md §D4.
     run_id = envelope.get("run_id")
     confirmed_blocks: set[str] = set()
     if proof_ledger and (proof_ledger.get("pages") or {}):
@@ -84,11 +84,11 @@ def run_all_validators(
         _SCAN_CONFIRMED_UPGRADES: dict[str, tuple[str, str]] = {
             "orthographic_diacritic_drift": (
                 "orthographic_compositor_variant",
-                "Confirmed against scan as original compositor orthography (preserved per Rule 4).",
+                "Confirmed against scan as original compositor orthography (preserved per AGENTS.md §D4).",
             ),
             "table_total_mismatch": (
                 "table_compositor_arithmetic_variant",
-                "Confirmed against scan as original compositor arithmetic discrepancy (preserved per Rule 4).",
+                "Confirmed against scan as original compositor arithmetic discrepancy (preserved per AGENTS.md §D4).",
             ),
             "table_blind_total_disagreement": (
                 "table_blind_total_confirmed",
@@ -96,11 +96,11 @@ def run_all_validators(
             ),
             "footnote_marker_mismatch": (
                 "footnote_compositor_variant",
-                "Confirmed against scan as original compositor apparatus discrepancy (preserved per Rule 4).",
+                "Confirmed against scan as original compositor apparatus discrepancy (preserved per AGENTS.md §D4).",
             ),
             "script_anomaly": (
                 "script_character_confirmed",
-                "Confirmed against scan as authentic printed glyph (preserved per Rule 4).",
+                "Confirmed against scan as authentic printed glyph (preserved per AGENTS.md §D4).",
             ),
             "suspected_text_omission": (
                 "text_omission_confirmed",

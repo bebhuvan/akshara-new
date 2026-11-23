@@ -7,7 +7,7 @@
   - `01` — *Title & Imprint* (leaves 1–4, folios 1–2)
   - `02` — *Part I — Government Experiments (1834–1840)* (leaves 5–20, folios 3–18, footnotes `1–23`)
   - `03` — *Part II — The Assam Company (1839–1856)* (leaves 21–44, folios 19–37, footnotes `1–22`, 3 statistical tables)
-- **Verified Diplomatic Printing Quirks (Preserved Verbatim per Rule 4)**:
+- **Verified Diplomatic Printing Quirks (Preserved Verbatim per AGENTS.md §D4)**:
   - **Edinburgh Press Foul-Case `8`-for-`3` Lead Numeral Slugs (3 Occurrences)**:
     1. **Leaf 6 (folio 4, fn. 1)**: Prints `Vol. 29 (1889), p. 53` (foul-case `1889` for `1839`; preserved diplomatically).
     2. **Leaf 10 (folio 8, fn. 8)**: Prints `on 8rd February 1835.` (foul-case `8rd` for `3rd`; preserved diplomatically).

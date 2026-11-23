@@ -3,7 +3,7 @@
 Combines $0 deterministic cross-checks (OCR witness numeric near-misses, singleton proper-noun
 near-misses, apparatus callout parity, and <unclear>/script drift) with targeted 450-DPI zoomed
 VLM crops (`gemini-3.8-flash`, `MEDIA_RESOLUTION_ULTRA_HIGH`) to separate:
-1. Authentic historical compositor foul-case slugs (preserved verbatim per Rule 4), vs.
+1. Authentic historical compositor foul-case slugs (preserved verbatim per AGENTS.md §D4), vs.
 2. Full-page VLM autoregressive smoothing, proper-noun typos, or merged unnumbered footnotes
    (emitted as anchor-matched `correction-v2` proposals ready for `akshara intake`).
 """

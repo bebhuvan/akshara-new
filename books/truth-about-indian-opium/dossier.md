@@ -15,7 +15,7 @@ Official India Office statistical and policy monograph defending Government of I
 - **`tbl-010` (Leaf 31 / p. 27 — 90°-Rotated Landscape Broadside)**: Complete `22 x 17` (`374`-cell) export matrix of Indian opium chests by destination (`China/Hong Kong/Macao`, `Straits Settlements`, `UK`, `East Coast of Africa`, `Mauritius`, `Natal`, `Reunion`, `Aden`, `Ceylon`, `French Indo-China`, `Dutch East Indies`, `Philippines`, `Australia`, `Other Countries`, `Total`) from `1870–71` through `1919–20`.
 - **`tbl-011`–`tbl-013` (Leaves 32–33 / pp. 28–29)**: Exports to Japan (`1911–12` to `1919–20`), gross sterling export sales revenue (`1910–11` to `1920–21`), and total opium revenue (`Excise + Export`) vs Gross Revenue of British India (`1910–11` to `1918–19`).
 
-## Diplomatic Verification & Attested 1922 HMSO Arithmetic Slips (Rule 4)
+## Diplomatic Verification & Attested 1922 HMSO Arithmetic Slips (AGENTS.md §D4)
 - **Primary Canonical Run (`g38-canonical-v1`) & Surgical Verification (`surgical-verify-v1`)**: `50/50` leaves extracted (`$0.4822` USD); `8/8` Stage 2.5 450-DPI witness-diff crops confirmed **`100%` original compositor ink** (`$0.0398` USD).
 - **Curated Corrections (`corrections/canonical.json`, 4 entries)**:
   1. `p0012-b0003` (`tbl-004` header): Restored `123 3/7 lbs.` (`60` Indian seers) where VLM misread tiny vertical denominator `7` as Unicode `⅗` (`3/5`).
