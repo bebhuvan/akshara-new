@@ -1,0 +1,18 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "essays-speeches-addresses-writings-naoroji-1887",
+  "check_id": "scan-check-2026-11-23-table-titles",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:table-titles",
+  "checked_at": "2026-11-23T20:00:00+00:00",
+  "method": "Page scan rendered at 90-110 DPI from the book's originals PDF and compared by eye with the extracted block; the compiler change (DECISIONS D56) now publishes this printed title, which was dropped before.",
+  "checks": [
+    {
+      "page_number": 200,
+      "block_id": "p0200-b0011",
+      "token": "Average per acre, Rs. 28·51",
+      "verdict": "printed_as_read",
+      "note": "Printed between the Northern Division total and the 'Southern Division' head; it closes the Northern table but is now published above the Southern table (D56 known imperfect)."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "famines-and-land-assessments",
+  "check_id": "scan-check-2026-11-23-table-titles",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:table-titles",
+  "checked_at": "2026-11-23T20:00:00+00:00",
+  "method": "Page scan rendered at 90-110 DPI from the book's originals PDF and compared by eye with the extracted block; the compiler change (DECISIONS D56) now publishes this printed title, which was dropped before.",
+  "checks": [
+    {
+      "page_number": 312,
+      "block_id": "p0312-b0003",
+      "token": "Absentee Allowances of Officers on Leave, including Priv",
+      "verdict": "printed_as_read",
+      "note": "Left half of a title set across the pp. 312-313 spread; 'ilege' is cut at the gutter and stays marked unclear."
+    },
+    {
+      "page_number": 313,
+      "block_id": "p0313-b0003",
+      "token": "Leave, who drew Leave Allowances in India during the Year 1889-90.",
+      "verdict": "printed_as_read",
+      "note": "Right half of the pp. 312-313 spread title; now joined to its left half (D56.2)."
+    },
+    {
+      "page_number": 314,
+      "block_id": "p0314-b0003",
+      "token": "Pensions",
+      "verdict": "printed_as_read",
+      "note": "Left half of the pp. 314-315 spread title."
+    },
+    {
+      "page_number": 315,
+      "block_id": "p0315-b0003",
+      "token": "in India.",
+      "verdict": "printed_as_read",
+      "note": "Right half of the pp. 314-315 spread title; before, it was attached to the p. 316 table."
+    }
+  ]
+}

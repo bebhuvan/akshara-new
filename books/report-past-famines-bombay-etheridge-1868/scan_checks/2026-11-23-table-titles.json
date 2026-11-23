@@ -1,0 +1,18 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "report-past-famines-bombay-etheridge-1868",
+  "check_id": "scan-check-2026-11-23-table-titles",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:table-titles",
+  "checked_at": "2026-11-23T20:00:00+00:00",
+  "method": "Page scan rendered at 90-110 DPI from the book's originals PDF and compared by eye with the extracted block; the compiler change (DECISIONS D56) now publishes this printed title, which was dropped before.",
+  "checks": [
+    {
+      "page_number": 201,
+      "block_id": "p0201-b0004",
+      "token": "Jagheer and Surinjam Mahals.",
+      "verdict": "printed_as_read",
+      "note": "Fragment of a heading set across a two-page spread, printed above the A.D. 1804-1810 column heads; now published before them (D56 known imperfect)."
+    }
+  ]
+}

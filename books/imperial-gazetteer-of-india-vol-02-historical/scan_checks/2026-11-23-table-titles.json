@@ -1,0 +1,25 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "imperial-gazetteer-of-india-vol-02-historical",
+  "check_id": "scan-check-2026-11-23-table-titles",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:table-titles",
+  "checked_at": "2026-11-23T20:00:00+00:00",
+  "method": "Page scan rendered at 90-110 DPI from the book's originals PDF and compared by eye with the extracted block; the compiler change (DECISIONS D56) now publishes this printed title, which was dropped before.",
+  "checks": [
+    {
+      "page_number": 420,
+      "block_id": "p0420-b0004",
+      "token": "Table VII",
+      "verdict": "printed_as_read",
+      "note": "Printed 'Table VII' above 'Kings of Gujarāt, 1394–1572' and the family tree; now the figure's caption."
+    },
+    {
+      "page_number": 420,
+      "block_id": "p0420-b0005",
+      "token": "Kings of Gujarāt, 1394–1572",
+      "verdict": "printed_as_read",
+      "note": "Second line of the same title."
+    }
+  ]
+}

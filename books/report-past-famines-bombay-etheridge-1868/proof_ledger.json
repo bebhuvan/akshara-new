@@ -640,7 +640,24 @@
         "verdicts": [
           "printed_as_read"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-23-table-titles",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "ba196bc457ce1002a638456306aa737e730b976a4b7725d41bda9687a94d4ac1",
+          "reread_block_ids": [
+            "p0201-b0004"
+          ],
+          "confirmed_block_ids": [
+            "p0201-b0004"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "202": {
       "page_number": 202,

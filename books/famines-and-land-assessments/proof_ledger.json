@@ -96,7 +96,24 @@
         "verdicts": [
           "printed_as_read"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-23-table-titles",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "2d9d7b8b279fa0fb2e80818ccab7e1c66f826e7bc72197058f3e30c6a0935df2",
+          "reread_block_ids": [
+            "p0312-b0003"
+          ],
+          "confirmed_block_ids": [
+            "p0312-b0003"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "313": {
       "page_number": 313,
@@ -120,7 +137,24 @@
         "verdicts": [
           "printed_as_read"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-23-table-titles",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "2d9d7b8b279fa0fb2e80818ccab7e1c66f826e7bc72197058f3e30c6a0935df2",
+          "reread_block_ids": [
+            "p0313-b0003"
+          ],
+          "confirmed_block_ids": [
+            "p0313-b0003"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "314": {
       "page_number": 314,
@@ -144,7 +178,24 @@
         "verdicts": [
           "printed_as_read"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-23-table-titles",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "2d9d7b8b279fa0fb2e80818ccab7e1c66f826e7bc72197058f3e30c6a0935df2",
+          "reread_block_ids": [
+            "p0314-b0003"
+          ],
+          "confirmed_block_ids": [
+            "p0314-b0003"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "315": {
       "page_number": 315,
@@ -168,7 +219,24 @@
         "verdicts": [
           "printed_as_read"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-23-table-titles",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "2d9d7b8b279fa0fb2e80818ccab7e1c66f826e7bc72197058f3e30c6a0935df2",
+          "reread_block_ids": [
+            "p0315-b0003"
+          ],
+          "confirmed_block_ids": [
+            "p0315-b0003"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "317": {
       "page_number": 317,

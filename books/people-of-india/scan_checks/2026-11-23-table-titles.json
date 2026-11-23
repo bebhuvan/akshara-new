@@ -1,0 +1,32 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "people-of-india",
+  "check_id": "scan-check-2026-11-23-table-titles",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:table-titles",
+  "checked_at": "2026-11-23T20:00:00+00:00",
+  "method": "Page scan rendered at 90-110 DPI from the book's originals PDF and compared by eye with the extracted block; the compiler change (DECISIONS D56) now publishes this printed title, which was dropped before.",
+  "checks": [
+    {
+      "page_number": 453,
+      "block_id": "p0453-b0003",
+      "token": "SUMMARY OF MEASUREMENTS.",
+      "verdict": "printed_as_read",
+      "note": "Three stacked titles above the table; only the third was published before."
+    },
+    {
+      "page_number": 453,
+      "block_id": "p0453-b0004",
+      "token": "DRAVIDIAN TYPE.",
+      "verdict": "printed_as_read",
+      "note": "Second title line, printed bold."
+    },
+    {
+      "page_number": 453,
+      "block_id": "p0453-b0005",
+      "token": "MADRAS, CHOTA NAGPUR, MEWAR AND CEYLON. (In order of Nasal Index.)",
+      "verdict": "printed_as_read",
+      "note": "Third title line."
+    }
+  ]
+}

@@ -1048,7 +1048,28 @@
         "verdicts": [
           "printed_as_read"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-23-table-titles",
+          "base_run_id": "g4-hydrogen-batch-v1",
+          "verifications_sha256": "6aeed26ecf45c93002aba441a62e8a7d131126ba324ff207ad390e705fcb7948",
+          "reread_block_ids": [
+            "p0453-b0003",
+            "p0453-b0004",
+            "p0453-b0005"
+          ],
+          "confirmed_block_ids": [
+            "p0453-b0003",
+            "p0453-b0004",
+            "p0453-b0005"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "464": {
       "page_number": 464,
