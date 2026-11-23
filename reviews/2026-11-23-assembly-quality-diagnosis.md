@@ -16,12 +16,14 @@ finds new problems because nothing measures assembly against a known-correct ans
 
 ## Confirmed defects (by class)
 
+¹ Corrected 2026-11-23 after the adversarial review: the first figures (157 on web pages, 288 in `book_ast.json`, "12 books") counted escaped `\n` inside editorial report strings as well as reader-facing text. Status of every class after the fixes is in DECISIONS.md D53.
+
 | Class | Scale today | Example (checked on the scan) | Seen by score / D49? |
 |---|---|---|---|
 | Footnote continuation typed as body and spliced into the main text | 21 high-confidence cases in 12 books (lowercase starts only; true total higher) | *Early Travels* pp. 25–26 (printed 3–4): note 2 stops at "anxious to"; its rest is glued into the body as "From start for home." p. 53: note 5's rest fused into the line "I came to Bacola; the king Arakan (Fitch's 'Recon')…" | No / No |
 | Paragraph split at a page turn or plate | 528 paragraphs start lowercase in 48 books (some legitimate, e.g. key tables, letter closings) | Beveridge *Comprehensive History* (100.0): "…he was only in his ¶ fourteenth year" | No / Only next to margin notes and plates |
 | Text silently deleted by a correction that re-anchored to the wrong block | 1 of 1,626 corrections | Dutt *Famines and Land Assessments* p. 25: whole opening paragraph dropped by a `drop_residue` whose 1-character anchor `"3"` fell through to the paragraph | No / No |
-| Literal `\n` shown to readers (model wrote an escaped newline) | 157 on web pages, 288 in `book_ast.json`, 12 books | *Journey from Madras* II: "Different me-\nthods of cul-\ntivation." *Rig-Veda* (100.0): 29 | No / No |
+| Literal `\n` shown to readers (model wrote an escaped newline) | 171 in the extracted text of 6 books (*Journey from Madras* I–III, *Rig-Veda*, *Comprehensive History* II, *Gazetteer* I)¹ | *Journey from Madras* II: "Different me-\nthods of cul-\ntivation." *Rig-Veda* (100.0) | No / No |
 | Back-of-book notes never linked to their callouts | 57 dead callouts, 1 book; about 19 more scattered | Loveday *Indian Famines*: "Notes to Chapter I" in Appendix B | No / No |
 | Margin note dropped (never attached to any node) | 2 | *Musalmans and Money-Lenders* p. 105; *Journey from Madras* III p. 522 | No / No |
 | Two-column footnotes read across instead of down | Several in *Early History of India* | p. 237: "con- Tāranāth, p. 48). fused Tibetan traditions" | Partly / No |
@@ -53,7 +55,11 @@ block types and could not see a footnote typed as body; first counts of dead cal
 missing blocks (3,128) were mostly the checker's own noise (superscript abbreviations, fractions,
 stitched tables, link markers) until each was inspected; first reported a duplicated margin note
 that is printed twice in the original; could not find the owner's page and said so rather than
-guessing, but should have searched by defect class sooner.
+guessing, but should have searched by defect class sooner. Later the same day an adversarial
+reviewer (a fresh Claude subagent) found three more mistakes in Claude's own fixes, all since corrected:
+the short-anchor fix closed only the fallback path, not the block-id path; a page sign-off (Gazetteer I
+p. 568) was re-hashed over new content without new evidence; and the escaped-newline figures above were
+overstated. The escaped-newline decoder also would have corrupted some TeX commands inside formulas.
 
 **Lesson for both:** a detector's output is a list of suspects, not findings. Nothing is a defect
 until it is seen in the published output and on the scan. Both reviewers' wrong claims came from
