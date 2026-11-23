@@ -166,3 +166,32 @@ def test_missing_check_uses_ids_for_margin_notes_and_ignores_bare_section_heads(
     }
     bare = {"block_id": "p0314-b0003", "page_number": 314, "type": "margin_note", "tagged_text": "CHAPTER XVIII."}
     assert [b["block_id"] for b in ai.find_content_blocks_missing_from_ast(ast_doc, [lost, bare])] == ["p0144-b0003"]
+
+
+def test_prose_below_a_footnote_on_the_same_page_is_a_suspect() -> None:
+    # Second adversarial review (musalmans-and-money-lenders p. 105): the quotation inside footnote † was typed
+    # as a blockquote below the note and published as main text.
+    page = [
+        {
+            "block_id": "p0105-b0006",
+            "page_number": 105,
+            "type": "body",
+            "bbox": [115, 252, 903, 689],
+            "plain_text": "Fifteen years ago",
+        },
+        {
+            "block_id": "p0105-b0009",
+            "page_number": 105,
+            "type": "footnote",
+            "bbox": [360, 755, 902, 798],
+            "plain_text": "† The available information",
+        },
+        {
+            "block_id": "p0105-b0010",
+            "page_number": 105,
+            "type": "blockquote",
+            "bbox": [124, 799, 904, 888],
+            "plain_text": "In the Punjab the sale",
+        },
+    ]
+    assert [b["block_id"] for b in ai.find_prose_below_footnotes(page)] == ["p0105-b0010"]

@@ -69,6 +69,7 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "suspected_dead_body_callouts",
     "suspected_footnote_spills_into_body",
     "suspected_severed_paragraphs",
+    "suspected_prose_below_footnotes",
     "hardcoded_book_id_count",
     "zone_a_provider_import_count",
     "book_specific_compiler_literal_count",
@@ -210,6 +211,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "suspected_dead_body_callouts": 0,
         "suspected_footnote_spills_into_body": 0,
         "suspected_severed_paragraphs": 0,
+        "suspected_prose_below_footnotes": 0,
     }
     if not repo.books_dir.is_dir():
         return counts
@@ -257,6 +259,9 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                 )
                 counts["suspected_footnote_spills_into_body"] += len(
                     assembly_integrity.find_footnote_spills_into_body(ast_doc, corrected)
+                )
+                counts["suspected_prose_below_footnotes"] += len(
+                    assembly_integrity.find_prose_below_footnotes(corrected)
                 )
 
         tables_by_id: dict[str, bool] = {}

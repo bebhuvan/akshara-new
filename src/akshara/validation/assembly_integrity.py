@@ -165,6 +165,27 @@ def find_footnote_spills_into_body(
     return hits
 
 
+def find_prose_below_footnotes(corrected_blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Suspects: main-text prose that starts below the top of a footnote on the same page, usually the rest of a
+    note (a quotation, a second paragraph, verse) typed as body. Some hits are real text printed under a short
+    note, so each needs the scan."""
+    by_page: dict[int, list[dict[str, Any]]] = {}
+    for blk in corrected_blocks:
+        by_page.setdefault(int(blk.get("page_number") or 0), []).append(blk)
+    hits = []
+    for blocks in by_page.values():
+        tops = [int(b["bbox"][1]) for b in blocks if b.get("type") == "footnote" and len(b.get("bbox") or []) == 4]
+        if not tops:
+            continue
+        first_note = min(tops)
+        hits += [
+            b
+            for b in blocks
+            if b.get("type") in _PROSE_TYPES and len(b.get("bbox") or []) == 4 and int(b["bbox"][1]) > first_note
+        ]
+    return hits
+
+
 def find_severed_paragraphs(ast_doc: dict[str, Any]) -> list[tuple[int, str]]:
     """Suspects: a paragraph that ends mid-sentence followed by one that starts in lowercase, i.e. one
     paragraph split in two at a page turn, plate or misplaced block (Beveridge p. 156)."""
