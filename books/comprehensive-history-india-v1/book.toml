@@ -1,0 +1,25 @@
+[book]
+book_id = "comprehensive-history-india-v1"
+title = "A Comprehensive History of India, Vol. I"
+subtitle = "Civil, Military, and Social, from the First Landing of the English, to the Suppression of the Sepoy Revolt; Including an Outline of the Early History of Hindoostan"
+authors = ["Henry Beveridge"]
+publication_year = 1862
+imprint = "London: Blackie and Son, Paternoster Buildings, E.C.; and Glasgow and Edinburgh"
+cover_archetype = "court_and_chronicle"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "comprehensivehis01beve"
+source_pdf = "sources/comprehensive-history-india-v1.originals.pdf"
+source_pdf_sha256 = "4f50c86878ea23c9de768acf38ae675abe032aa7a191e9108399b8ec731fd302"
+
+[taxonomy]
+period_covered = "Ancient India to 1765"
+regions = ["All-India", "Bengal", "Carnatic", "Deccan", "Delhi"]
+subjects = ["indian_history", "ancient_india", "mughal_empire", "east_india_company", "anglo_french_wars", "battle_of_plassey"]
+
+[extraction]
+reader_profile = "transliteration"

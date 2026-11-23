@@ -1,0 +1,184 @@
+{
+  "version": "correction-v2",
+  "book_id": "comprehensive-history-india-v1",
+  "corrections": [
+    {
+      "correction_id": "comp-v1-p0019-b0066",
+      "page_number": 19,
+      "block_id_hint": "p0019-b0066",
+      "anchor_text": "Ship of Spain, Fifteenth Century, 161",
+      "op": "set_text",
+      "replacement_tagged_text": "Ship of Spain, Fifteenth Century, 161",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of p. 19 (List of Illustrations): folio is '161'.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v1-p0033-b0003",
+      "page_number": 33,
+      "block_id_hint": "p0033-b0003",
+      "anchor_text": "wn by E. Weller, F.R.G.S.",
+      "op": "set_text",
+      "replacement_tagged_text": "wn by E. Weller, F.R.G.S.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of folding map p. 33: 'Dra' is clipped in gutter; remaining visible ink reads 'wn by E. Weller, F.R.G.S.'.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v1-p0254-b0008",
+      "page_number": 254,
+      "block_id_hint": "p0254-b0008",
+      "anchor_text": "Houtmann made prisoner.",
+      "op": "set_text",
+      "replacement_tagged_text": "Houtmann made prisoner.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of p. 254: 'Houtmann made prisoner.'.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v1-p0600-b0004",
+      "page_number": 600,
+      "block_id_hint": "p0600-b0004",
+      "anchor_text": "A. D. 1757.",
+      "op": "set_text",
+      "replacement_tagged_text": "A. D. 1757.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of p. 600: 'A. D. 1757.'.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v1-p0739-b0010",
+      "page_number": 739,
+      "block_id_hint": "p0739-b0010",
+      "anchor_text": "His reception. in England",
+      "op": "set_text",
+      "replacement_tagged_text": "His reception in England",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of p. 739 (printed p. 705): 'His reception in England' (removed spurious mid-phrase period and <unclear> tag).",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v1-p0058-b0007",
+      "page_number": 58,
+      "block_id_hint": "p0058-b0007",
+      "anchor_text": "Engraving of the ruins of Tyre, showing stone arches, fallen columns, and coastal buildings.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        237,
+        279,
+        987,
+        517
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Ruins of Tyre' engraving above caption on scan p. 58.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v1-p0295-b0007",
+      "page_number": 295,
+      "block_id_hint": "p0295-b0007",
+      "anchor_text": "Engraving of the Castle of Amboyna.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        347,
+        544,
+        804,
+        756
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Castle of Amboyna' engraving above caption on scan p. 295.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v1-p0474-b0006",
+      "page_number": 474,
+      "block_id_hint": "p0474-b0006",
+      "anchor_text": "Engraved portrait of Robert, Lord Clive, in military uniform with sash.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        168,
+        187,
+        639,
+        594
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Robert, Lord Clive' portrait above caption on scan p. 474.",
+      "created_at": "2026-11-23T11:40:00+05:30",
+      "replacement_orientation": "upright"
+    },
+    {
+      "correction_id": "comp-v1-p0537-b0006",
+      "page_number": 537,
+      "block_id_hint": "p0537-b0006",
+      "anchor_text": "Engraving of the hill fortress of Dowletabad with figures and trees in the foreground.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        296,
+        250,
+        819,
+        496
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Dowletabad' engraving above caption on scan p. 537.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v1-p0727-b0009",
+      "page_number": 727,
+      "block_id_hint": "p0727-b0009",
+      "anchor_text": "Engraved portrait of Sujah Dowlah, Nabob of Oude, wearing a jewelled turban and holding a dagger.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        442,
+        473,
+        796,
+        731
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Sujah Dowlah' portrait above caption on scan p. 727.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v1-p0073-b0010",
+      "page_number": 73,
+      "block_id_hint": "p0073-b0010",
+      "anchor_text": "Decorative illuminated initial letter M",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Ornamental drop-cap letter M duplicated beside opening 'MAHOMETANISM' on scan p. 73.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v1-p0463-b0010",
+      "page_number": 463,
+      "block_id_hint": "p0463-b0010",
+      "anchor_text": "Ornamental drop-cap letter T",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Ornamental drop-cap letter T duplicated beside opening 'THE Carnatic' on scan p. 463.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v1-p0474-b0007",
+      "page_number": 474,
+      "block_id_hint": "p0474-b0007",
+      "anchor_text": "Robert, Lord Clive.—From the picture by Dance, engraved in\nMalcolm's Life of Clive.",
+      "op": "set_type",
+      "replacement_type": "caption",
+      "replacement_bbox": [
+        200,
+        599,
+        611,
+        621
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [y0, x0, y1, x1] -> [x0, y0, x1, y1] on Clive portrait caption that falsely triggered vertical-caption rotation.",
+      "created_at": "2026-11-23T11:57:00+05:30"
+    }
+  ]
+}

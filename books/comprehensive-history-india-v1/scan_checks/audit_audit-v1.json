@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "comprehensive-history-india-v1",
+  "check_id": "audit-audit-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-23T03:10:26.457410+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 640,
+      "block_id": "p0640-b0007",
+      "token": "Thome, Thomé",
+      "verdict": "printed_as_read",
+      "note": "450-DPI token_glyph crop confirmed unaccented/variant print matches ink.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

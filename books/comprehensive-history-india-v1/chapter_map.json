@@ -1,0 +1,284 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontispiece & Title Pages",
+      "start_page": 1,
+      "end_page": 12,
+      "start_block_id": "p0001-b0002",
+      "end_block_id": "p0012-b0003"
+    },
+    {
+      "kind": "preface",
+      "title": "Preface",
+      "start_page": 13,
+      "end_page": 14,
+      "start_block_id": "p0013-b0001",
+      "end_block_id": "p0014-b0004"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 15,
+      "end_page": 18,
+      "start_block_id": "p0015-b0001",
+      "end_block_id": "p0018-b0013"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "List of Illustrations & Maps",
+      "start_page": 19,
+      "end_page": 33,
+      "start_block_id": "p0019-b0001",
+      "end_block_id": "p0033-b0005"
+    },
+    {
+      "kind": "introduction",
+      "title": "Introduction",
+      "start_page": 35,
+      "end_page": 48,
+      "start_block_id": "p0035-b0001",
+      "end_block_id": "p0048-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Chapter I — Ancient India",
+      "start_page": 49,
+      "end_page": 73,
+      "start_block_id": "p0049-b0001",
+      "end_block_id": "p0073-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Chapter II — Arab Conquests and the House of Ghuznee",
+      "start_page": 73,
+      "end_page": 96,
+      "start_block_id": "p0073-b0008",
+      "end_block_id": "p0096-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Chapter III — The Slave Kings, Khiljis, and Toghluks",
+      "start_page": 96,
+      "end_page": 127,
+      "start_block_id": "p0096-b0010",
+      "end_block_id": "p0127-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Chapter IV — Invasion of Timour and the Lodi Dynasty",
+      "start_page": 128,
+      "end_page": 138,
+      "start_block_id": "p0128-b0004",
+      "end_block_id": "p0138-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Chapter V — The Mogul Dynasty: Baber and Hoomayoon",
+      "start_page": 139,
+      "end_page": 155,
+      "start_block_id": "p0139-b0004",
+      "end_block_id": "p0155-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Chapter VI — Reign of Akber",
+      "start_page": 155,
+      "end_page": 177,
+      "start_block_id": "p0155-b0007",
+      "end_block_id": "p0177-b0011"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Chapter VII — Modern India and Early European Intercourse",
+      "start_page": 178,
+      "end_page": 211,
+      "start_block_id": "p0178-b0004",
+      "end_block_id": "p0211-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Chapter VIII — Portuguese Progress: Almeida and Albuquerque",
+      "start_page": 212,
+      "end_page": 229,
+      "start_block_id": "p0212-b0004",
+      "end_block_id": "p0229-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Chapter IX — Search for Northern Passages and English Voyages",
+      "start_page": 229,
+      "end_page": 257,
+      "start_block_id": "p0229-b0008",
+      "end_block_id": "p0257-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book I, Chapter X — The First English East India Charter",
+      "start_page": 258,
+      "end_page": 271,
+      "start_block_id": "p0258-b0004",
+      "end_block_id": "p0271-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter I — Early Company Voyages and Sir Thomas Roe's Embassy",
+      "start_page": 272,
+      "end_page": 291,
+      "start_block_id": "p0272-b0001",
+      "end_block_id": "p0291-b0011"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter II — Persian Gulf Trade and the Massacre of Amboyna",
+      "start_page": 292,
+      "end_page": 301,
+      "start_block_id": "p0292-b0004",
+      "end_block_id": "p0301-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter III — Rival Companies and Settlement under Cromwell",
+      "start_page": 301,
+      "end_page": 315,
+      "start_block_id": "p0301-b0006",
+      "end_block_id": "p0315-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter IV — Shah Jehan, the Mahrattas, and Aurungzebe",
+      "start_page": 315,
+      "end_page": 342,
+      "start_block_id": "p0315-b0009",
+      "end_block_id": "p0342-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter V — Charters of Charles II and Company Privileges",
+      "start_page": 343,
+      "end_page": 358,
+      "start_block_id": "p0343-b0004",
+      "end_block_id": "p0358-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter VI — Administration and Progress of Bombay",
+      "start_page": 358,
+      "end_page": 374,
+      "start_block_id": "p0358-b0009",
+      "end_block_id": "p0374-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter VII — Accession of James II and War with the Mogul",
+      "start_page": 374,
+      "end_page": 385,
+      "start_block_id": "p0374-b0007",
+      "end_block_id": "p0385-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book II, Chapter VIII — New Charters, Bribery Disclosures, and Rival Company",
+      "start_page": 385,
+      "end_page": 415,
+      "start_block_id": "p0385-b0007",
+      "end_block_id": "p0415-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter I — Union of the Companies and Invasion of Nadir Shah",
+      "start_page": 416,
+      "end_page": 441,
+      "start_block_id": "p0416-b0001",
+      "end_block_id": "p0441-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter II — The French in India and Capture of Madras",
+      "start_page": 441,
+      "end_page": 452,
+      "start_block_id": "p0441-b0009",
+      "end_block_id": "p0452-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter III — Dupleix at Madras and the Peace of Aix-la-Chapelle",
+      "start_page": 452,
+      "end_page": 463,
+      "start_block_id": "p0452-b0008",
+      "end_block_id": "p0463-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter IV — The Carnatic, Tanjore, and Early Career of Clive",
+      "start_page": 463,
+      "end_page": 487,
+      "start_block_id": "p0463-b0008",
+      "end_block_id": "p0487-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter V — Mahomed Ali and the Defence of Arcot",
+      "start_page": 487,
+      "end_page": 504,
+      "start_block_id": "p0487-b0009",
+      "end_block_id": "p0504-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter VI — Siege of Trichinopoly and Lawrence's Campaign",
+      "start_page": 505,
+      "end_page": 535,
+      "start_block_id": "p0505-b0004",
+      "end_block_id": "p0535-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter VII — Salabut Jung, Bussy, and Recall of Dupleix",
+      "start_page": 535,
+      "end_page": 550,
+      "start_block_id": "p0535-b0008",
+      "end_block_id": "p0550-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter VIII — State of Bengal: Jaffier Khan to Ali Verdy Khan",
+      "start_page": 550,
+      "end_page": 564,
+      "start_block_id": "p0550-b0008",
+      "end_block_id": "p0564-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter IX — Surajah Dowlah and the Fall of Calcutta",
+      "start_page": 564,
+      "end_page": 580,
+      "start_block_id": "p0564-b0007",
+      "end_block_id": "p0580-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter X — Clive's Expedition to Bengal and the Battle of Plassey",
+      "start_page": 581,
+      "end_page": 628,
+      "start_block_id": "p0581-b0004",
+      "end_block_id": "p0628-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter XI — War in the Carnatic: Lally and Wandewash",
+      "start_page": 628,
+      "end_page": 678,
+      "start_block_id": "p0628-b0008",
+      "end_block_id": "p0678-b0011"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book III, Chapter XII — Meer Jaffier, Clive's Return, and Grant of the Dewannee",
+      "start_page": 679,
+      "end_page": 746,
+      "start_block_id": "p0679-b0004",
+      "end_block_id": "p0742-b0001"
+    }
+  ]
+}

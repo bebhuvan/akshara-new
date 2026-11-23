@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "comprehensive-history-india-v2",
+  "check_id": "editorial-audit-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:visual-audit",
+  "checked_at": "2026-11-23T11:40:00+05:30",
+  "method": "180-DPI source page inspection against rendered scan.",
+  "checks": [
+    {
+      "page_number": 742,
+      "block_id": "p0742-b0009",
+      "token": "2",
+      "verdict": "printed_as_read",
+      "note": "Verified on scans of leaves 741-742 (printed pp. 705-706): Footnote 2 belongs to caption callout on leaf 741 ('Flags of Tippoo Sultan...2') and overflowed onto leaf 742 after Footnote 1.",
+      "method": "visual-scan-audit"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[book]
+book_id = "comprehensive-history-india-v2"
+title = "A Comprehensive History of India, Vol. II"
+subtitle = "Civil, Military, and Social, from the First Landing of the English, to the Suppression of the Sepoy Revolt; Including an Outline of the Early History of Hindoostan"
+authors = ["Henry Beveridge"]
+publication_year = 1862
+imprint = "London: Blackie and Son, Paternoster Buildings, E.C.; and Glasgow and Edinburgh"
+cover_archetype = "court_and_chronicle"
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g4-hydrogen-batch-v1"
+
+[source]
+archive_id = "comprehensivehis02beveuoft"
+source_pdf = "sources/comprehensive-history-india-v2.originals.pdf"
+source_pdf_sha256 = "047a952cc362a74f3000349561f20600e1f62955a2d2ebfc2ec21c6905e42c07"
+
+[taxonomy]
+period_covered = "Hindu Civilization & 1765-1813"
+regions = ["All-India", "Bengal", "Carnatic", "Mysore", "Maratha Empire", "Delhi"]
+subjects = ["indian_history", "hindu_civilization", "east_india_company", "warren_hastings", "anglo_mysore_wars", "anglo_maratha_wars"]
+
+[extraction]
+reader_profile = "transliteration"

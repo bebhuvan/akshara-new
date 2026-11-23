@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import os
 import re
 import shutil
 import subprocess
@@ -469,6 +470,11 @@ def render_print_html_and_optional_pdf(
         browser_bin = shutil.which("chromium") or shutil.which("google-chrome") or shutil.which("chromium-browser")
         if browser_bin:
             try:
+                # Chromium creates <TMPDIR>/org.chromium.Chromium.XXXXXX/SingletonSocket,
+                # which aborts if the full path exceeds Linux's 108-byte sun_path limit.
+                browser_env = os.environ.copy()
+                if os.name == "posix" and Path("/tmp").is_dir() and len(browser_env.get("TMPDIR", "")) > 50:
+                    browser_env["TMPDIR"] = "/tmp"
                 subprocess.run(
                     [
                         browser_bin,
@@ -480,7 +486,8 @@ def render_print_html_and_optional_pdf(
                         f"--print-to-pdf={target_pdf}",
                         html_path.resolve().as_uri(),
                     ],
-                    timeout=90,
+                    env=browser_env,
+                    timeout=300,
                     check=False,
                     capture_output=True,
                 )

@@ -1,0 +1,54 @@
+{
+  "version": "proof-ledger-v3",
+  "book_id": "comprehensive-history-india-v1",
+  "pages": {
+    "640": {
+      "page_number": 640,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "cddb8433cafaa8a2ec17698fa91fd626c31c8fa78613a94b25a69b0afd335f16",
+      "page_text_sha256": "de6aeaf444cc0758f666816a2886ac205fa795c940598b75c91fae43d2cb7b34",
+      "reviewer": "audit-book:gemini-4-neon",
+      "verified_at": "2026-11-23T03:10:26.457410+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "audit-audit-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "55e2d97a86016673c293e89120311a64c73c10d1afe6e383c1f5914f2c3331b9",
+        "reread_block_ids": [
+          "p0640-b0007"
+        ],
+        "confirmed_block_ids": [
+          "p0640-b0007"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    },
+    "313": {
+      "page_number": 313,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "7149e031bfcfb2cf69451b0efed4a48bc8d11616455afd563ed611f6a623b183",
+      "page_text_sha256": "56743f8f67214b2a96e72fe38f9cf46d18280d75e822410ecd8017119ade613e",
+      "reviewer": "scan-check:visual-audit",
+      "verified_at": "2026-11-23T11:40:00+05:30",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "editorial-audit-v1",
+        "base_run_id": "g4-hydrogen-batch-v1",
+        "verifications_sha256": "98b23f356b92004f60e479e67b2bf35fdea99e9870af0a0cbd6472afa9355a01",
+        "reread_block_ids": [
+          "p0313-b0033"
+        ],
+        "confirmed_block_ids": [
+          "p0313-b0033"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ]
+      }
+    }
+  }
+}

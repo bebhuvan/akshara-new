@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "comprehensive-history-india-v1",
+  "check_id": "editorial-audit-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:visual-audit",
+  "checked_at": "2026-11-23T11:40:00+05:30",
+  "method": "180-DPI source page inspection against rendered scan.",
+  "checks": [
+    {
+      "page_number": 313,
+      "block_id": "p0313-b0033",
+      "token": "£185,589 7 0",
+      "verdict": "printed_as_read",
+      "note": "Verified all Debit and Credit figures on 180-DPI scan of printed p. 279 (leaf 313). Side-by-side Debit/Credit balance sheet; Footnote 1 explicitly notes Bruce's Annals (i. 507) Credit column sums to £186,588 19s 0d rather than the printed total £185,589 7s 0d.",
+      "method": "visual-scan-audit"
+    }
+  ]
+}

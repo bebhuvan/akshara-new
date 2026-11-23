@@ -1,0 +1,152 @@
+{
+  "version": "correction-v2",
+  "book_id": "comprehensive-history-india-v2",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0090-b0007-1",
+      "page_number": 90,
+      "block_id_hint": "p0090-b0007",
+      "anchor_text": "“The sights here beggar all description. Though Juggernaut made some progress on the 19th, and has travelled daily ever since, he has not yet reached",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Full-width quoted prose paragraph (same x-span 135..916 as preceding body block) whose continuation on page 91 (p0091-b0006) is typed as body; reclassify to body for cross-page structural consistency.",
+      "created_at": "2026-11-23T05:36:04.627578+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0187-b0005-2",
+      "page_number": 187,
+      "block_id_hint": "p0187-b0005",
+      "anchor_text": "had to uphold a mountain of rock, or the airiest dome, or merely an ornamental screen-work, in all instances the pillars are exactly proportioned to the work th",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Mid-sentence continuation of body paragraph p0186-b0010 ('for whether the architects / had to uphold a mountain of rock...') mistakenly typed as blockquote.",
+      "created_at": "2026-11-23T05:36:04.628703+00:00",
+      "replacement_type": "body"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0516-b0006-3",
+      "page_number": 516,
+      "block_id_hint": "p0516-b0006",
+      "anchor_text": "nated his disputes with every enemy and every rival, who buried their mutual animosities in their common detestation, he drew from every quarter whatever a sava",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Continuation of Edmund Burke's blockquote started in p0515-b0010 ('Having termi-' / 'nated his disputes...') and closing with quotation mark at the end of the block.",
+      "created_at": "2026-11-23T05:36:04.629503+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0683-b0006-4",
+      "page_number": 683,
+      "block_id_hint": "p0683-b0006",
+      "anchor_text": "was wanting. The avenues were lined with grenadiers. The streets were kept clear by cavalry. The peers, robed in gold and ermine, were marshalled by the heralds",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Continuation of Lord Macaulay's blockquote started in p0682-b0011 ('Neither civil nor military pomp' / 'was wanting...') and closing with quotation mark at the end of the block.",
+      "created_at": "2026-11-23T05:36:04.630677+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0691-b0005-5",
+      "page_number": 691,
+      "block_id_hint": "p0691-b0005",
+      "anchor_text": "Sir John Shore governor-general—Death of Mahadajee Scindia—War between the Nizam and the Mahrattas—Death of the Peishwa—Disputed succession in Oude—Death of Mah",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter IV argument/summary block immediately following the CHAPTER IV heading is typed as body, whereas equivalent chapter summaries (e.g., p0711-b0005, p0750-b0009, p0809-b0005, p0839-b0008) are typed as heading.",
+      "created_at": "2026-11-23T05:36:04.631452+00:00",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0775-b0009-6",
+      "page_number": 775,
+      "block_id_hint": "p0775-b0009",
+      "anchor_text": "New treaty with the Nizam—State of affairs among the Mahrattas—The treaty of Bassein—A new Mahratta war—Operations in the Deccan—Victory of Assaye—Operations in",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter VII argument/summary block immediately following the CHAPTER VII heading (p0775-b0008) is typed as body, whereas equivalent chapter summaries are typed as heading.",
+      "created_at": "2026-11-23T05:36:04.632463+00:00",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "autoqa-crop-audit-v1-p0120-b0005-tok",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0005",
+      "anchor_text": "Hope of final overthrow of Hindooism.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-23T05:40:31.154597+00:00",
+      "replacement_tagged_text": "Hope of final overthrow of Hindooism."
+    },
+    {
+      "correction_id": "autoqa-crop-audit-v1-p0284-b0005-tok",
+      "page_number": 284,
+      "block_id_hint": "p0284-b0005",
+      "anchor_text": "Resolutions of the Mad-ras council in regard to Hyder.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-23T05:40:31.155043+00:00",
+      "replacement_tagged_text": "Resolutions of the Mad-ras council in regard to Hyder."
+    },
+    {
+      "correction_id": "autoqa-crop-audit-v1-p0312-b0005-tok",
+      "page_number": 312,
+      "block_id_hint": "p0312-b0005",
+      "anchor_text": "Operations of Colonel Lang.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-23T05:40:31.155375+00:00",
+      "replacement_tagged_text": "Operations of Colonel Lang."
+    },
+    {
+      "correction_id": "autoqa-crop-audit-v1-p0312-b0007-tok",
+      "page_number": 312,
+      "block_id_hint": "p0312-b0007",
+      "anchor_text": "Hyder's successes.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-23T05:40:31.155645+00:00",
+      "replacement_tagged_text": "Hyder's successes."
+    },
+    {
+      "correction_id": "autoqa-crop-audit-v1-p0337-b0005-tok",
+      "page_number": 337,
+      "block_id_hint": "p0337-b0005",
+      "anchor_text": "Hastings made prisoner.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-23T05:40:31.157645+00:00",
+      "replacement_tagged_text": "Hastings made prisoner."
+    },
+    {
+      "correction_id": "autoqa-crop-audit-v1-p0686-b0009-tok",
+      "page_number": 686,
+      "block_id_hint": "p0686-b0009",
+      "anchor_text": "His real character determined by facts.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-23T05:40:31.157854+00:00",
+      "replacement_tagged_text": "Its real character determined by facts."
+    },
+    {
+      "correction_id": "autoqa-crop-audit-v1-p0840-b0010-tok",
+      "page_number": 840,
+      "block_id_hint": "p0840-b0010",
+      "anchor_text": "The new governor-general arrived at Calcutta on the 29th of July, 1805, and though his predecessor was still present, lost no time in entering upon the governme",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-23T05:40:31.168600+00:00",
+      "replacement_tagged_text": "The new governor-general arrived at Calcutta on the 29th of July, 1805, and though his predecessor was still present, lost no time in entering upon the government, for he was sworn in on the following day. Holding as before the united offices of governor-general and commander-in-chief, he had the destiny of India in his hands, and was determined to make all haste in carrying out his plans. To Lord Lake, who had descended to the subordinate position of provincial commander-in-chief, he wrote on the very day of his instalment: “It is my earnest desire, if it should be possible, to put an end to this most unprofitable and ruinous warfare.” He might have written more confidently, because he was determined to make peace at all events, and purchase it at any cost"
+    }
+  ]
+}

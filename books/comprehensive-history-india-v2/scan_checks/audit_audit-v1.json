@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "comprehensive-history-india-v2",
+  "check_id": "audit-audit-v1",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "checked_at": "2026-11-23T05:44:52.075885+00:00",
+  "method": "Pass B 450-DPI surgical crop adjudication.",
+  "checks": [
+    {
+      "page_number": 741,
+      "block_id": "p0741-b0011",
+      "token": "1",
+      "verdict": "printed_as_read",
+      "note": "450-DPI apparatus_pair confirmed printed footnote markers.",
+      "method": "audit-book-450dpi"
+    }
+  ]
+}

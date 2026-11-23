@@ -1,0 +1,269 @@
+{
+  "version": "correction-v2",
+  "book_id": "comprehensive-history-india-v2",
+  "corrections": [
+    {
+      "correction_id": "comp-v2-p0105-b0009",
+      "page_number": 105,
+      "block_id_hint": "p0105-b0009",
+      "anchor_text": "The Rama nujyias.",
+      "op": "set_text",
+      "replacement_tagged_text": "The Ramanujyias.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of p. 105 (printed p. 69): 'The Ramanujyias.' (rejoined line-wrapped word).",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0329-b0006",
+      "page_number": 329,
+      "block_id_hint": "p0329-b0006",
+      "anchor_text": "that though it was their most anxious desire to manifest unfeigned allegiance and inviolable attachment to his majesty’s most sacred person and government, yet ",
+      "op": "set_text",
+      "replacement_tagged_text": "that though it was their most anxious desire to manifest unfeigned allegiance and inviolable attachment to his majesty’s most sacred person and government, yet they could not render an account of their conduct to any one but a constitutional authority, such as the parliament of Great Britain, and the courts of civil judicature. In the other letter they showed some dexterity in turning Sir Robert Harland’s statement against himself:—“ We have it now in the most authentic manner from you, his majesty’s minister plenipotentiary, that they (the Mahrattas) threaten to destroy the whole Carnatic with fire and sword, if certain conditions which they require are not submitted to; which conditions are, as you express it, and as we believe they express it, friendship with the English and the nabob, and a certain assistance from both against Hyder Ali, who is their enemy. Words are only used to convey ideas; and the same words may convey different and even contrary ideas, according to the circumstances that attend them. Thus, if the Mahrattas were to propose friendship with the English and the nabob in the way that states generally propose treaties of friendship, for mutual advantage, we should understand by it what the word in its primitive and natural sense implies, and should most gladly embrace it in any way that might be advantageous to the Company’s commerce, productive of security to their possessions, and consistent with the rights and powers granted to them by charter; but when they require friendship and assistance, and denounce threats of fire and sword if their demands are not complied with, the words change their meaning. It is no more friendship they propose; it is an abject submission they demand to their imperious will—such a submission as is conformable to the usage of the country. The subjected powers are always compelled to attend the haughty conquerors with a certain number of troops. This is not all. It is not only a demand of servile submission they require; they mean to render it still more humiliating: it must be accompanied with the most flagrant breach of national faith. A formal treaty of peace and amity was concluded between this presidency, on the part of the Company, and Hyder Ally Cawn, in the year 1769. He hath committed no act that can give the least attaint to that engagement—at least, that we know of; but, on the contrary, he hath granted to the Company all the privileges and advantages of trade in his country which they enjoyed before the late war with him. The Mahrattas add to their haughty demand this specific condition—that the assistance to be given them by the English and the nabob be expressly employed, in open violation of the faith of that treaty, against Hyder Ally Cawn. We therefore offer it as our opinion, that a submission to such a demand would be in the highest degree derogatory to the honour of the British nation, and contrary to the interests of the Company.”",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of p. 329 (printed p. 293): 'if'.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0776-b0005",
+      "page_number": 776,
+      "block_id_hint": "p0776-b0005",
+      "anchor_text": "Relations with the Nizam.",
+      "op": "set_text",
+      "replacement_tagged_text": "Relations with the Nizam.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of p. 776 (printed p. 740): 'Relations with the Nizam.'.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0820-b0005",
+      "page_number": 820,
+      "block_id_hint": "p0820-b0005",
+      "anchor_text": "Battle of Deeg.",
+      "op": "set_text",
+      "replacement_tagged_text": "Battle of Deeg.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of p. 820 (printed p. 784): 'Battle of Deeg.'.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0851-b0005",
+      "page_number": 851,
+      "block_id_hint": "p0851-b0005",
+      "anchor_text": "Causes of Vellore mutiny.",
+      "op": "set_text",
+      "replacement_tagged_text": "Causes of Vellore mutiny.",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of p. 851 (printed p. 815): 'Causes of Vellore mutiny.'.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0883-b0006",
+      "page_number": 883,
+      "block_id_hint": "p0883-b0006",
+      "anchor_text": "numeroùs privateers, who preyed upon the British trade and inflicted enormous losses upon it. In 1807 the port of Calcutta alone, in the course of six weeks, su",
+      "op": "set_text",
+      "replacement_tagged_text": "numerous privateers, who preyed upon the British trade and inflicted enormous losses upon it. In 1807 the port of Calcutta alone, in the course of six weeks, sustained losses by capture to the amount of £300,000. As the most effectual means of escaping from these losses, and paralyzing the naval resources of the French in the Indian Ocean, it was determined to attempt the capture of the islands. With this view, after an important station had been obtained by seizing the small island of Rodriguez, situated about 100 leagues east of the Mauritius, and a descent had been made on the Isle of Bourbon, which seemed to prove that the capture of the whole island might be effected without difficulty, the",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of p. 883 (printed p. 847): speck above 'u' in 'numerous'; corrected 'numeroùs' -> 'numerous'.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0618-b0011",
+      "page_number": 618,
+      "block_id_hint": "p0618-b0011",
+      "anchor_text": "N the conclusion of the war which he had been carrying on with the Nizam and the Mahrattas, Tippoo returned to his capital, where he spent some months in making",
+      "op": "set_text",
+      "replacement_tagged_text": "ON the conclusion of the war which he had been carrying on with the Nizam and the Mahrattas, Tippoo returned to his capital, where he spent some months in making innovations, dictated for the most part by no regular system of policy, but by mere bigotry, caprice, and tyranny. Cham Raj, in whose name the government had been nominally conducted, having died by small-pox, no suc-",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Verified on 180-DPI scan of p. 618 (printed p. 582): ornate drop-cap 'O' begins 'ON the conclusion of the war' (not 'N').",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0112-b0010",
+      "page_number": 112,
+      "block_id_hint": "p0112-b0010",
+      "anchor_text": "Engraving depicting Urdhabahu ascetics, with one standing devotee holding his left arm raised above his head, another seated with both arms raised, and others lying or standing in the background.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        456,
+        497,
+        908,
+        828
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix swapped [y0, x0, y1, x1] -> [x0, y0, x1, y1] on 'Urdhabahus or Oodoobahoos' engraving above caption on scan p. 112.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0209-b0007",
+      "page_number": 209,
+      "block_id_hint": "p0209-b0007",
+      "anchor_text": "Engraving of two ox-drawn carriages: 1, a hackery, and 2, a dooly.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        159,
+        305,
+        748,
+        527
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Carriages drawn by Oxen' engraving above caption on scan p. 209.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0236-b0006",
+      "page_number": 236,
+      "block_id_hint": "p0236-b0006",
+      "anchor_text": "Engraving of a Brahmin schoolmaster seated on a mat teaching four young boys seated with writing tablets.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        153,
+        159,
+        608,
+        393
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Brahmin Schoolmaster' engraving above caption on scan p. 236.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0340-b0006",
+      "page_number": 340,
+      "block_id_hint": "p0340-b0006",
+      "anchor_text": "Engraving of Government House and Council Chamber, Madras, with palm tree, figures, and palanquin in the foreground.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        186,
+        173,
+        932,
+        400
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Government House and Council Chamber, Madras' engraving above caption on scan p. 340.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0424-b0007",
+      "page_number": 424,
+      "block_id_hint": "p0424-b0007",
+      "anchor_text": "Engraving of a ravine at Etawah with rocky cliffs, trees, and distant fortifications.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        272,
+        249,
+        854,
+        524
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Ravine at Etawah' engraving above caption on scan p. 424.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0792-b0007",
+      "page_number": 792,
+      "block_id_hint": "p0792-b0007",
+      "anchor_text": "Engraving of the Fort of Powanghur in Gujerat, showing a rocky mountain fortress with trees and two figures in the foreground.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        263,
+        355,
+        822,
+        581
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Fort of Powanghur' engraving above caption on scan p. 792.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0802-b0007",
+      "page_number": 802,
+      "block_id_hint": "p0802-b0007",
+      "anchor_text": "Plan to illustrate the Battle of Laswaree, Nov. 1, 1803, showing the positions of the enemy, British infantry and cavalry advances, artillery, and surrounding villages.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        153,
+        200,
+        921,
+        569
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Plan to illustrate the Battle of Laswaree' on scan p. 802.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0848-b0007",
+      "page_number": 848,
+      "block_id_hint": "p0848-b0007",
+      "anchor_text": "Engraving of the Gateway at Vellore, showing a fortified stone wall and temple gopuram beside water.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        224,
+        200,
+        845,
+        444
+      ],
+      "reviewer": "scan-check:visual-audit",
+      "note": "Fix transposed [x0, y0, y1, x1] -> [x0, y0, x1, y1] on 'Gateway at Vellore' engraving above caption on scan p. 848.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0242-b0005",
+      "page_number": 242,
+      "block_id_hint": "p0242-b0005",
+      "anchor_text": "Ornamental floral drop-cap letter P",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Ornamental floral drop-cap P duplicated beside opening 'PREVIOUS' on scan p. 242.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0335-b0010",
+      "page_number": 335,
+      "block_id_hint": "p0335-b0010",
+      "anchor_text": "Decorative woodcut initial letter W",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Decorative woodcut drop-cap W duplicated beside opening 'WHEN' on scan p. 335.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0476-b0010",
+      "page_number": 476,
+      "block_id_hint": "p0476-b0010",
+      "anchor_text": "Decorative illuminated initial letter T",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Decorative illuminated drop-cap T duplicated beside opening 'THE treaty' on scan p. 476.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0595-b0006",
+      "page_number": 595,
+      "block_id_hint": "p0595-b0006",
+      "anchor_text": "Ornamental illuminated initial letter W",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Ornamental illuminated drop-cap W duplicated beside opening 'WHEN Mr. Hastings' on scan p. 595.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    },
+    {
+      "correction_id": "comp-v2-p0618-b0010",
+      "page_number": 618,
+      "block_id_hint": "p0618-b0010",
+      "anchor_text": "Ornamental woodcut drop-cap letter I",
+      "op": "drop_residue",
+      "reviewer": "scan-check:visual-audit",
+      "note": "Ornamental woodcut drop-cap O (misread as I) restored into prose 'ON the conclusion' on scan p. 618.",
+      "created_at": "2026-11-23T11:40:00+05:30"
+    }
+  ]
+}

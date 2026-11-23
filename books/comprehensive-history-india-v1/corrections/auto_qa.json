@@ -1,0 +1,196 @@
+{
+  "version": "correction-v2",
+  "book_id": "comprehensive-history-india-v1",
+  "run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "audit-book:gemini-4-neon",
+  "generated_by": "audit-book:gemini-4-neon",
+  "corrections": [
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0031-b0002-1",
+      "page_number": 31,
+      "block_id_hint": "p0031-b0002",
+      "anchor_text": "Drawn by E. Weller, F.R.G.S.",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Map credit 'Drawn by E. Weller, F.R.G.S.' at bottom margin is typed as caption, whereas identical map credits on pages 25, 27, 29, and 33 are typed as imprint.",
+      "created_at": "2026-11-23T03:03:39.599630+00:00",
+      "replacement_type": "imprint"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0049-b0004-2",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0004",
+      "anchor_text": "Ancient India—The pre-historic period—Native sources of information — Other accounts— Invasion of India by Sesostris, Semiramis, Darius Hystaspes, Alexander the",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter I synopsis directly beneath CHAPTER I. is typed as body; reclassify as heading for consistency with chapter synopses on pages 73, 128, 139, 155, 212, and 258.",
+      "created_at": "2026-11-23T03:03:39.599792+00:00",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0096-b0011-3",
+      "page_number": 96,
+      "block_id_hint": "p0096-b0011",
+      "anchor_text": "Medieval India continued--The Slave Kings—Eibuk or Kutb-u-din—Altamsh—Sultana Rezia—Mogul irruptions into India—Gheias-u-din Bulbun—House of Khilji Jelal-u-din—",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter III synopsis directly beneath CHAPTER III. is typed as body; reclassify as heading for consistency with other chapter synopses.",
+      "created_at": "2026-11-23T03:03:39.600569+00:00",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0178-b0005-4",
+      "page_number": 178,
+      "block_id_hint": "p0178-b0005",
+      "anchor_text": "Modern India—Changes in the mode of intercourse with the East—Monopolies established by the Venetians, the Genoese, and other Italian republics—Doubling of the ",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter VII synopsis directly beneath CHAPTER VII. is typed as body; reclassify as heading for consistency with other chapter synopses.",
+      "created_at": "2026-11-23T03:03:39.601033+00:00",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0229-b0009-5",
+      "page_number": 229,
+      "block_id_hint": "p0229-b0009",
+      "anchor_text": "Attempts to reach India by other routes than that of the Cape —Their failure by the north-west and north-east—The south-west passage practicable but circuitous—",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter IX synopsis directly beneath CHAPTER IX. is typed as body; reclassify as heading for consistency with other chapter synopses.",
+      "created_at": "2026-11-23T03:03:39.601508+00:00",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0262-b0005-6",
+      "page_number": 262,
+      "block_id_hint": "p0262-b0005",
+      "anchor_text": "dians, Persians, Ethiopians, Turkes, and Portugals, have exceadinge greate traffique. Beyond the Gulf of Persia that kinge possesseth all the coast, and hath gr",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Continuation of the indented blockquote from p0261-b0010 (Fulke Greville's report) ending with closing quotation mark.",
+      "created_at": "2026-11-23T03:03:39.601981+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0262-b0010-7",
+      "page_number": 262,
+      "block_id_hint": "p0262-b0010",
+      "anchor_text": "“The iland of Sumatra or Taprobuna is possessed by many kinges, enemies to the Portugals; the cheif is the King of Dachem, who besieged them in Malacca, and wit",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Verbatim extract from Fulke Greville's report introduced by p0262-b0007, matching surrounding blockquote styling.",
+      "created_at": "2026-11-23T03:03:39.602686+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0271-b0005-8",
+      "page_number": 271,
+      "block_id_hint": "p0271-b0005",
+      "anchor_text": "first repaire of our merchaunts unto your countrie, resortinge thether in peaceable traffique, and shall entertaine this their first voiage, as an introducion t",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Continuation of Queen Elizabeth's letter blockquote from p0270-b0012.",
+      "created_at": "2026-11-23T03:03:39.603533+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0271-b0006-9",
+      "page_number": 271,
+      "block_id_hint": "p0271-b0006",
+      "anchor_text": "“And becawse, in the consideracion of the enterteynynge of amytie and friendshipp, and in the establishinge of an intercourse to be continewed betweene us, ther",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Final paragraph of Queen Elizabeth's letter blockquote continuing from p0271-b0005.",
+      "created_at": "2026-11-23T03:03:39.604045+00:00",
+      "replacement_type": "blockquote"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0535-b0009-10",
+      "page_number": 535,
+      "block_id_hint": "p0535-b0009",
+      "anchor_text": "Proceedings of Salabut Jung and Bussy—Great accession of territory to the French—Attempts at negotiation—Dupleix superseded returns to France—New arrangements—A",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter VII analytical subtitle/synopsis immediately following CHAPTER VII. heading (p0535-b0008), misclassified as body.",
+      "created_at": "2026-11-23T03:03:39.604626+00:00",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0564-b0008-11",
+      "page_number": 564,
+      "block_id_hint": "p0564-b0008",
+      "anchor_text": "Surajah Dowlah, Nabob of Bengal—His early career—First acts of his government—A rival claimant— His expedition against Purneah—His suspicion and hatred of the E",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter IX analytical subtitle/synopsis immediately following CHAPTER IX. heading (p0564-b0007), misclassified as body.",
+      "created_at": "2026-11-23T03:03:39.605102+00:00",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0581-b0005-12",
+      "page_number": 581,
+      "block_id_hint": "p0581-b0005",
+      "anchor_text": "Deliberations at Madras—Armament sails for Bengal—Recapture of Calcutta—Naval and military operations—Treaty of peace with the nabob—Capture of the French facto",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter X analytical subtitle/synopsis immediately following CHAPTER X. heading (p0581-b0004), misclassified as body.",
+      "created_at": "2026-11-23T03:03:39.605607+00:00",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0628-b0009-13",
+      "page_number": 628,
+      "block_id_hint": "p0628-b0009",
+      "anchor_text": "Position of affairs in the Carnatic—Desultory warfare—Arrival of a French squadron—Lally, commander-in-chief of French forces—Naval action—Siege and capture of ",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter XI analytical subtitle/synopsis immediately following CHAPTER XI. heading (p0628-b0008), misclassified as body.",
+      "created_at": "2026-11-23T03:03:39.606105+00:00",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "autoqa-struct-audit-v1-p0679-b0005-14",
+      "page_number": 679,
+      "block_id_hint": "p0679-b0005",
+      "anchor_text": "Meer Jaffier nabob, and Clive governor of Bengal—Attempt upon it by the Mogul's son—Hostilities with the Dutch—Departure of Clive—His successors, Holwell and Va",
+      "op": "set_type",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass A structural audit: Chapter XII analytical subtitle/synopsis immediately following CHAPTER XII. heading (p0679-b0004), misclassified as body.",
+      "created_at": "2026-11-23T03:03:39.606635+00:00",
+      "replacement_type": "heading"
+    },
+    {
+      "correction_id": "autoqa-crop-audit-v1-p0016-b0005-tok",
+      "page_number": 16,
+      "block_id_hint": "p0016-b0005",
+      "anchor_text": "Portuguese progress in the East—The viceroyships of Francisco Almeida and Alfonso Albuquerque, . . . . . . . . . 1 8",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-23T03:07:08.068264+00:00",
+      "replacement_tagged_text": "Portuguese progress in the East—The viceroyships of Francisco Almeida and Alfonso Albuquerque, . . . . . . . . . 1 8"
+    },
+    {
+      "correction_id": "autoqa-crop-audit-v1-p0235-b0010-tok",
+      "page_number": 235,
+      "block_id_hint": "p0235-b0010",
+      "anchor_text": "After leaving the river, the vessels were detained on the Essex coast till the 23d, when, the winds becoming favourable, they began their course across the Germ",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-23T03:07:08.118253+00:00",
+      "replacement_tagged_text": "After leaving the river, the vessels were detained on the Essex coast till the 23d, when, the winds becoming favourable, they began their course across the German Ocean. On the 14th of July they had reached lat. 68°, among the islands of the Norway coast, and not long after came within sight of the North Cape. Their intention was to remain together; but in the event of their being obliged to part company, Wardhuys, in Finmark, was appointed as the port of rendezvous. The contingency thus provided for happened sooner than any had anticipated, and with very fatal results. Shortly after passing the cape, the weather became so stormy that the vessels were forced out to sea, and driven at the mercy of the winds. Willoughby, whose skill and caution seem not to have been equal to his courage, carried so much sail that Chancellor was unable to keep up with him, and never saw him more. His fate remained unknown till some Russian sailors discovered two tall vessels frozen in on the coast of Lapland. On entering them, they found the lifeless bodies of Willoughby and his companions. Along with the journal of the voyage was a note, showing, by its date, that the crews were alive in January, 1554. They had reached the coast of Nova Zembla without being able to land upon it, and then penetrated still deeper into the abysses of the Arctic Ocean. Convinced at last of their mistake, they retraced their steps, and in returning westward unfortunately missed the opening of the White Sea, within which they might have found a sheltered anchorage. On reaching the coast beyond, they had resolved to make it their winter-quarters, intending to prosecute their voyage in the ensuing spring. Before it arrived the intense cold had frozen them to death."
+    },
+    {
+      "correction_id": "autoqa-crop-audit-v1-p0243-b0008-tok",
+      "page_number": 243,
+      "block_id_hint": "p0243-b0008",
+      "anchor_text": "Jewel presented to Drake\nby Queen Elizabeth.—From\noriginal in Nutwell Court.",
+      "op": "set_text",
+      "reviewer": "audit-book:gemini-4-neon",
+      "note": "Pass B token_glyph (resolved_1_unclear).",
+      "created_at": "2026-11-23T03:07:08.118777+00:00",
+      "replacement_tagged_text": "<sc>Jewel presented to Drake\nby Queen Elizabeth.</sc>—From\noriginal in Nutwell Court."
+    }
+  ]
+}

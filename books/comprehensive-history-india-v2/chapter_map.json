@@ -1,0 +1,228 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontispiece & Title Pages",
+      "start_page": 1,
+      "end_page": 12,
+      "start_block_id": "p0001-b0001",
+      "end_block_id": "p0012-b0003"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 13,
+      "end_page": 16,
+      "start_block_id": "p0013-b0001",
+      "end_block_id": "p0016-b0013"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "List of Illustrations & Maps",
+      "start_page": 17,
+      "end_page": 35,
+      "start_block_id": "p0017-b0001",
+      "end_block_id": "p0035-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book IV, Chapter I — Origin and Classification of the Hindoos",
+      "start_page": 37,
+      "end_page": 52,
+      "start_block_id": "p0037-b0001",
+      "end_block_id": "p0052-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book IV, Chapter II — The Religion of the Hindoos",
+      "start_page": 52,
+      "end_page": 120,
+      "start_block_id": "p0052-b0009",
+      "end_block_id": "p0120-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book IV, Chapter III — The Government of the Hindoos",
+      "start_page": 120,
+      "end_page": 149,
+      "start_block_id": "p0120-b0008",
+      "end_block_id": "p0149-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book IV, Chapter IV — Philosophy, Science, Literature, and Fine Arts of the Hindoos",
+      "start_page": 149,
+      "end_page": 187,
+      "start_block_id": "p0149-b0010",
+      "end_block_id": "p0187-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book IV, Chapter V — Agriculture, Manufactures, and Commerce of the Hindoos",
+      "start_page": 187,
+      "end_page": 203,
+      "start_block_id": "p0187-b0007",
+      "end_block_id": "p0203-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book IV, Chapter VI — Manners of the Hindoos",
+      "start_page": 203,
+      "end_page": 241,
+      "start_block_id": "p0203-b0007",
+      "end_block_id": "p0241-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book V, Chapter I — Affairs of the Carnatic and Rise of Hyder Ali",
+      "start_page": 242,
+      "end_page": 279,
+      "start_block_id": "p0242-b0001",
+      "end_block_id": "p0279-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book V, Chapter II — Alarm from Hyder Ali's Progress and First Mysore War",
+      "start_page": 279,
+      "end_page": 318,
+      "start_block_id": "p0279-b0008",
+      "end_block_id": "p0318-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book V, Chapter III — Arrangements in Bengal under Verelst and Cartier",
+      "start_page": 319,
+      "end_page": 335,
+      "start_block_id": "p0319-b0004",
+      "end_block_id": "p0335-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book V, Chapter IV — Warren Hastings, the Rohilla War, and the Regulating Act",
+      "start_page": 335,
+      "end_page": 386,
+      "start_block_id": "p0335-b0008",
+      "end_block_id": "p0386-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book V, Chapter V — Affairs of Madras and Bombay: Tanjore and First Mahratta Disputes",
+      "start_page": 387,
+      "end_page": 446,
+      "start_block_id": "p0387-b0004",
+      "end_block_id": "p0446-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book V, Chapter VI — Financial and Judicial Arrangements in Bengal and Nuncomar's Trial",
+      "start_page": 446,
+      "end_page": 476,
+      "start_block_id": "p0446-b0008",
+      "end_block_id": "p0476-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book V, Chapter VII — Rupture with the Mahrattas and Capture of Gwalior and Bassein",
+      "start_page": 476,
+      "end_page": 503,
+      "start_block_id": "p0476-b0008",
+      "end_block_id": "p0503-b0010"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book V, Chapter VIII — War with France and Hyder Ali in the Carnatic",
+      "start_page": 504,
+      "end_page": 567,
+      "start_block_id": "p0504-b0004",
+      "end_block_id": "p0567-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book V, Chapter IX — Benares, the Begums of Oude, and Resignation of Hastings",
+      "start_page": 567,
+      "end_page": 594,
+      "start_block_id": "p0567-b0008",
+      "end_block_id": "p0594-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book VI, Chapter I — Macpherson and Lord Cornwallis's Reforms",
+      "start_page": 595,
+      "end_page": 618,
+      "start_block_id": "p0595-b0001",
+      "end_block_id": "p0618-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book VI, Chapter II — War with Tippoo Sultan and Treaty of Seringapatam",
+      "start_page": 618,
+      "end_page": 676,
+      "start_block_id": "p0618-b0008",
+      "end_block_id": "p0676-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book VI, Chapter III — Impeachment of Warren Hastings and Return of Cornwallis",
+      "start_page": 676,
+      "end_page": 690,
+      "start_block_id": "p0676-b0007",
+      "end_block_id": "p0690-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book VI, Chapter IV — Administration of Sir John Shore",
+      "start_page": 691,
+      "end_page": 710,
+      "start_block_id": "p0691-b0004",
+      "end_block_id": "p0710-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book VI, Chapter V — Marquis Wellesley and the Fall of Tippoo Sultan",
+      "start_page": 711,
+      "end_page": 750,
+      "start_block_id": "p0711-b0004",
+      "end_block_id": "p0750-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book VI, Chapter VI — Settlements of Tanjore, Surat, the Carnatic, and Oude",
+      "start_page": 750,
+      "end_page": 775,
+      "start_block_id": "p0750-b0008",
+      "end_block_id": "p0775-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book VI, Chapter VII — The Treaty of Bassein and Mahratta War in the Deccan",
+      "start_page": 775,
+      "end_page": 808,
+      "start_block_id": "p0775-b0008",
+      "end_block_id": "p0808-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book VI, Chapter VIII — War with Holkar and Siege of Bharatpur",
+      "start_page": 809,
+      "end_page": 839,
+      "start_block_id": "p0809-b0004",
+      "end_block_id": "p0839-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book VI, Chapter IX — Cornwallis, Sir George Barlow, and the Mutiny of Vellore",
+      "start_page": 839,
+      "end_page": 856,
+      "start_block_id": "p0839-b0007",
+      "end_block_id": "p0856-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Book VI, Chapter X — Administration of Lord Minto to the Charter of 1813",
+      "start_page": 856,
+      "end_page": 892,
+      "start_block_id": "p0856-b0008",
+      "end_block_id": "p0888-b0010"
+    }
+  ]
+}
