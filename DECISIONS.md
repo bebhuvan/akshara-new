@@ -1053,3 +1053,75 @@ guess would hide a real chapter; listing them is one line per book and visible).
 **Not yet done:** language marks for Sanskrit/Persian passages; chromium embeds the variable font as Type 3 (fine
 on screen, to be replaced by the PDF typesetter); the one-page HTML is still the print file (next phase).
 `akshara benchmark --corpus` was not re-run: it replays the master, which this change does not touch.
+
+---
+
+## D51 — The Reading Forms Rebuilt: Typst Print Edition, One-Page Edition, EPUB, EB Garamond, Front Pages (2026-11-23)
+
+**Context:** A gold sample made to a written manual of style (`design_directions/2026-11-reading-editions/MANUAL.md`,
+outside this repo) was approved by Bhuvanesh, who asked for the whole pipeline to produce it without anyone
+running it by hand. Testing for the sample found that Newsreader, the face D50 embedded, has none of the
+transliteration letters ṛ ṣ ṭ ḍ ṇ ḥ ṃ ṁ (23 of the 88 accented letters the library uses, ~8,700 places), no true
+small capitals and no old-style figures; of ten free book faces only EB Garamond (and the plainer Noto Serif) had
+all three. He chose EB Garamond Regular (400).
+
+**Decided:**
+1. **House face:** EB Garamond (OFL, `assets/fonts/ebgaramond/`, from Google Fonts' repository), Regular 400. The
+   PDF reads the master files; the EPUB and the one-page HTML carry WOFF2 cuts holding only that book's letters
+   (`compiler/house_type.py`, fontTools). Newsreader files are removed from this repo; the site keeps Newsreader
+   for its own pages.
+2. **Print edition by Typst (`compiler/render_typst.py`)**, replacing the Chromium-printed HTML: 6 × 9 in,
+   mirrored margins, running heads, footnotes at the foot of their page with the printer's marks, printed page
+   numbers in the outer margin with a hairline where the page turned mid-text, chapter openings with label and
+   small-capital first words, verse on one indent per poem with stanzas kept whole, tables in the booktabs manner
+   (wider than twelve columns turned onto a landscape page; a span past the last column is trimmed), indexes in two
+   columns, side-notes, a half-title, a title page, the About/source page and a contents page; a tagged PDF with
+   TrueType fonts. The `.typ` source is kept beside the PDF. A missing plate image is named, not fatal.
+3. **One-page edition (`compiler/render_onepage.py`, `html/<book_id>.html`)**: one self-contained file, no scripts,
+   fonts inlined, a strict CSP meta, light/dark, print styles; plates load from akshara.ink (embedding them would
+   make some files tens of megabytes). It replaces the print HTML that was served as "one page".
+4. **EPUB (`compiler/render_epub.py`)** keeps D41's packaging and accessibility metadata; its pages now come from
+   the same markup as the one-page edition (`compiler/reading_html.py`), with cover, title page and the
+   About/source page first, pop-up notes, page list, and a stylesheet that leaves the reader's settings alone.
+5. **Front pages (`reading_edition.front_pages`)**: in every reading form, a short page on what Akshara is and the
+   licence (CC0), and one on the source: the holding library, the Internet Archive with thanks and a link, the scan
+   date, resolution and sponsor, the edition's checking status, the book's address at akshara.ink, and the SHA-256
+   of our copy of the scan. Scan facts come only from the Internet Archive's own record, fetched once by
+   `akshara fetch-scan-record` into `books/<id>/scan_record.json` with the date fetched; compiling never uses the
+   network, and nothing is shown that the record lacks.
+6. **Presentation decided once (`reading_edition`)**: display label and title for each section, the printer's
+   heading dropped when it only repeats the title, the opening paragraph marked, prose epigraphs told from verse,
+   one verse indent per section.
+7. **Covers:** a book's `books/<id>/cover.png`, when present, is the EPUB and PDF cover (to be exported from the
+   site's own cover design); until then the EPUB keeps the generated cover and the PDF has none.
+8. **Checks:** `validate-edition` now checks the one-page edition (viewport, ids, anchors, every note mark) and that
+   the print PDF embeds EB Garamond; corpus replay counts one-page note links under the old metric name.
+
+**Dependencies added:** `typst` (0.15.2, Python binding to the Typst typesetter, maintained by messense, widely
+used; no browser needed), `fonttools[woff]` (4.68.0, the standard font library, for the per-book cuts; brings
+`brotli` and `zopfli`). Each was over seven days old when added; versions are locked in `uv.lock`.
+
+**Rejected:** keeping Chromium for the PDF (no page-foot notes, poor line breaking, depended on the build
+machine's fonts); LaTeX (beautiful but far harder to drive and maintain); Newsreader (missing letters); embedding
+plates in the one-page file (size); inventing scan facts when a record is missing.
+
+**Known gaps:** fractions ⅕ ⅙, a full-width "＝" and Devanagari dandas fall back to Noto fonts from the build
+machine; site covers not yet exported; `proofing/review_sheets.py` imports `render_pdf_with_headless_chromium`,
+which no longer exists anywhere (an older break, unrelated to this change, only on its `--pdf` path).
+
+---
+
+## D52 — Editions Are Licensed CC BY 4.0 (2026-11-23)
+
+**Context:** Every format declared the transcription CC0 (public-domain dedication). Bhuvanesh set the licence:
+CC BY 4.0, which matches his standing default for content and data.
+
+**Decided:** The books themselves stay in the public domain; what Akshara adds (transcription, corrections,
+structure, tables as data, typesetting) is licensed CC BY 4.0, crediting "Akshara (akshara.ink)". Stated once in
+`core/licence.py` and used by the front pages of every reading form, the EPUB `dc:rights`, the TEI `<licence>`,
+the dataset `datapackage.json` files, the library portals and the web reader.
+
+**Rejected:** keeping CC0 (no longer the owner's choice); a licence per format (they must never disagree).
+
+**Not in this repo:** the site (`akshara_site_v2`) and the published library repository (`akshara_library`, whose
+README is written by the site's sync script) still say CC0 and must be changed with the next sync.

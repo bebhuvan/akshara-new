@@ -6,7 +6,7 @@ Built for a solo-and-AI operator exploiting frontier vision-language models (rea
 
 ```text
 Scans & JP2 Originals -> Lean Wire Observations -> Typed BlockIR -> Deterministic Validators
-                      -> Unified BookAST -> Web / EPUB 3 / Print HTML & PDF / Markdown / TEI P5 XML / Tidy Datasets / Static Proofing UI
+                      -> Unified BookAST -> Web / EPUB 3 / Typst PDF / one-page HTML / Markdown / TEI P5 XML / Tidy Datasets / Static Proofing UI
 ```
 
 ---
@@ -40,7 +40,7 @@ akshara_new/
     runs/<book>/<run>/  Immutable extraction evidence, run.log, events.jsonl, run_summary.json, & BlockIR
     experiments/        Isolated canaries, probes, and model bake-offs (never mixed with canonical runs)
     builds/previews/    Isolated compiled previews for experiments/partial runs (never touches library/)
-  library/              Canonical published editions: Web HTML, Hugo, EPUB 3, Print HTML/PDF, Markdown,
+  library/              Canonical published editions: Web HTML, Hugo, EPUB 3, Typst PDF, one-page HTML, Markdown,
                         TEI P5 XML, Diplomatic + Tidy CSV/JSON datasets, EDITORIAL_NOTE.md, EDITION_REPORT.md,
                         PROOFING_BRIEFING.md, & lossless proofing shard link integration
   reviews/              Active audits & wave handovers (<= 5 files; superseded briefs archived in reviews/archive/)
@@ -73,6 +73,9 @@ uv run akshara init-book early-history-tea-industry \
 
 # 4. One-command Archive.org JP2 + scandata download & de-blotted .originals.pdf build
 uv run akshara fetch-archive early-history-tea-industry
+
+# 4b. Keep the Internet Archive's record of the scan (holding library, date, ppi) for the source page
+uv run akshara fetch-scan-record early-history-tea-industry
 
 # 5. Triage optical DPI, MRC layers & complexity (C1-C4), then run canary or model bake-off (--model)
 uv run akshara triage-pdf sources/early-history-tea-industry.originals.pdf
