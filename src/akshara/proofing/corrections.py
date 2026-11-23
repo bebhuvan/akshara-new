@@ -103,6 +103,8 @@ def apply_book_corrections(
                 target["bbox"] = [int(v) for v in corr["replacement_bbox"]]
             if corr.get("replacement_orientation"):
                 target["figure_orientation"] = str(corr["replacement_orientation"])
+            if "replacement_continues_from_prev" in corr:
+                target["continues_from_prev"] = bool(corr["replacement_continues_from_prev"])
             page_blocks[idx] = target
         elif op == "set_type":
             target["type"] = str(corr.get("replacement_type") or target["type"])
@@ -112,6 +114,8 @@ def apply_book_corrections(
                 target["bbox"] = [int(v) for v in corr["replacement_bbox"]]
             if corr.get("replacement_orientation"):
                 target["figure_orientation"] = str(corr["replacement_orientation"])
+            if "replacement_continues_from_prev" in corr:
+                target["continues_from_prev"] = bool(corr["replacement_continues_from_prev"])
             page_blocks[idx] = target
         elif op == "set_cells":
             raw_cells = corr.get("replacement_cells") or []

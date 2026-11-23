@@ -170,6 +170,63 @@
       "reviewer": "codex-audit",
       "note": "Rotate CORYAT ON AN ELEPHANT plate 90° CW (`rotated_ccw_90`) cleanly.",
       "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0026-b0005",
+      "page_number": 26,
+      "block_id_hint": "p0026-b0005",
+      "anchor_text": "start for home. Moreover, Fitch tells us that Newbery promised to meet him in Bengal in two years' time",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus-5.5 (AI)",
+      "note": "Checked page 26 on the scan: smaller footnote type below the text block, continuing note 2 of p. 25 ('anxious to' / 'start for home'). Was typed as body and spliced into the main text.",
+      "created_at": "2026-11-23T08:25:33.669313+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0026-b0006",
+      "page_number": 26,
+      "block_id_hint": "p0026-b0006",
+      "anchor_text": "Another reason for supposing that we should read 1584 for 1585 is that, while Akbar was at Fatehpur",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus-5.5 (AI)",
+      "note": "Checked page 26 on the scan: second paragraph of the same continued note 2, in footnote type.",
+      "created_at": "2026-11-23T08:25:33.669313+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0053-b0004",
+      "page_number": 53,
+      "block_id_hint": "p0053-b0004",
+      "anchor_text": "From Chatigan in Bengala, I came to Bacola3; the king Arakan (Fitch’s ‘Recon’).",
+      "op": "split_block",
+      "reviewer": "scan-check:claude-opus-5.5 (AI)",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "From Chatigan in Bengala, I came to Bacola<sup>3</sup>; the king"
+        },
+        {
+          "type": "footnote",
+          "note_label": null,
+          "tagged_text": "Arakan (Fitch’s ‘Recon’). ‘Rame’ is supposed to have been the country round the present village of Ramu in the southern part of Chittagong district."
+        }
+      ],
+      "note": "Checked page 53 on the scan: the last text line (body type) and the first footnote line (smaller type, the rest of note 5 from p. 52) were read as one block. Split at the type change; no characters added or removed.",
+      "created_at": "2026-11-23T08:25:33.669313+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0027-b0003",
+      "page_number": 27,
+      "block_id_hint": "p0027-b0003",
+      "anchor_text": "Golconda they started for the court of the Mughal Emperor, whose dominions were entered near",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_continues_from_prev": true,
+      "reviewer": "scan-check:claude-opus-5.5 (AI)",
+      "note": "Checked pages 26-27 on the scan: the text block on p. 26 ends '…at any place of importance. From' and p. 27 continues 'Golconda they started…'. The page-pair decision had been made against the mistyped footnote block p0026-b0006.",
+      "created_at": "2026-11-23T08:26:59.921326+00:00"
     }
   ]
 }

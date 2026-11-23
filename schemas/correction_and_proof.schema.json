@@ -42,6 +42,10 @@
             "type": ["string", "null"],
             "enum": ["upright", "rotated_cw_90", "rotated_ccw_90", "upside_down", null]
           },
+          "replacement_continues_from_prev": {
+            "type": "boolean",
+            "description": "Scan-checked: this block continues the previous page's open paragraph (or note)."
+          },
           "replacement_cells": { "type": ["array", "null"] },
           "split_blocks": { "type": ["array", "null"] },
           "reviewer": { "type": "string" },

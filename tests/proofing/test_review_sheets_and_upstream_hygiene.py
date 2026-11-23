@@ -10,6 +10,7 @@ from akshara.compiler.book_ast import build_book_ast
 from akshara.core.config import BookConfig
 from akshara.core.hashes import nfc_text
 from akshara.core.paths import RepoPaths
+from akshara.core.schema import validate_data
 from akshara.core.tags import parse_tagged_text, render_tagged_to_markdown
 from akshara.proofing.corrections import apply_book_corrections, prepare_post_correction_blocks
 from akshara.proofing.review_sheets import _highlight_snippet_html, build_review_sheets
@@ -670,3 +671,31 @@ def test_short_anchor_cannot_reanchor_a_correction_onto_another_block() -> None:
     ]
     _, ok = apply_book_corrections(page_with_mark, [{**drop, "block_id_hint": "p0025-b0005"}])
     assert ok["applied"] == 1
+
+
+def test_correction_can_declare_a_cross_page_paragraph_continuation() -> None:
+    # early-travels-in-india-1583-1619 p. 27: "…at any place of importance. From" (p. 26) continues with
+    # "Golconda they started…", which starts with a capital, so only a scan-checked correction can say so.
+    page = [
+        {
+            "block_id": "p0027-b0003",
+            "page_number": 27,
+            "type": "body",
+            "tagged_text": "Golconda they started for the court of the Mughal Emperor",
+            "plain_text": "Golconda they started for the court of the Mughal Emperor",
+            "continues_from_prev": False,
+        }
+    ]
+    corr = {
+        "correction_id": "c-join",
+        "page_number": 27,
+        "block_id_hint": "p0027-b0003",
+        "anchor_text": "Golconda they started for the court",
+        "op": "set_type",
+        "replacement_type": "body",
+        "replacement_continues_from_prev": True,
+    }
+    validate_data("correction_and_proof", {"version": "correction-v2", "book_id": "x", "corrections": [corr]})
+    resolved, report = apply_book_corrections(page, [corr])
+    assert report["applied"] == 1
+    assert resolved[0]["continues_from_prev"] is True
