@@ -1330,3 +1330,16 @@ README is written by the site's sync script) still say CC0 and must be changed w
 6. **Heading reconciliation & footnote proximity tightening (`984262d`, `compiler/heading_levels.py`, `validation/assembly_integrity.py`):** Normalized modal structural prefixes (`CHAPTER`/`PART`/`BOOK`/`SECTION`/`APPENDIX`/`LETTER` when count >= 3) and enforced per-section outline contiguity via a parent-level stack (`ast_heading_level_skips` tracked in `corpus_replay.py`); filtered table footnotes, post-footnote section headings, and page-local transposed `[y0, x0, y1, x1]` false positives in `find_prose_below_footnotes` (`118 -> 39` suspects).
 
 **Rejected:** Suppressing index links via hardcoded book lists; relaxing stale-proof checks instead of refreshing `scan_checks` on scan-verified text changes; leaving split D52 monoliths over ratchet.
+
+---
+
+## D64 — Transcode WebP Plates to Baseline JPEG for Typst Print PDFs (2026-11-23)
+
+**Context:** PDF does not natively support WebP images, so Typst 0.15.2 decoded every `.webp` figure to uncompressed bitmaps stored as `/FlateDecode` streams, inflating `while-sewing-sandals.pdf` to `31.56 MB` (`2.6 MB` of `.webp` figures) and `periplus-erythraean-sea.pdf` to `202 MB`. Empirical tests confirmed Typst embeds baseline JPEG (`progressive=False`, both RGB and `"L"` grayscale) verbatim via `/DCTDecode`.
+
+**Decided:** Keep the canonical `<book_id>.typ` source clean with `/figures/*.webp` references, and when any referenced plate ends with `.webp`, transcode it into a temporary `.typst-plates-*` directory inside `print/` via `_transcode_plate_for_pdf` (alpha flattened on white, near-grayscale `HSV` mean saturation `< 12.0` converted to `"L"`, downsampled with `LANCZOS` above `1400 px` / `1800 px` wide-plate cap, baseline JPEG `quality=80`), compile from a matching temporary `.typ` that rewrites only `#plate("/figures/...",` calls, and remove the temporary directory immediately.
+
+**Result:** `while-sewing-sandals.pdf` dropped `31.56 MB -> 3.3M` and `periplus-erythraean-sea.pdf` dropped `202 MB -> 17M` with `/DCTDecode` embedding verified by unit test and visual inspection.
+
+**Rejected:** Keeping `/FlateDecode` uncompressed plate bitmaps inside print PDFs; storing duplicate `.jpg` plate trees permanently inside every edition directory; switching `figures/*.webp` archival crops to JPEG.
+

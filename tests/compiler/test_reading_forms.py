@@ -441,3 +441,61 @@ def test_onepage_and_epub_and_validator_edge_fixes(tmp_path: Path) -> None:
     (ed_dir / "epub" / "edge-forms.epub").write_bytes(bad_epub.read_bytes())
     v = validate_compiled_edition(ed_dir, check_web=False, check_datasets=False)
     assert any(e.get("code") == "duplicate_nav_page_list" for e in v["errors"])
+
+
+def test_typst_transcodes_webp_plates_to_dctdecode_without_leaking_temp_paths(tmp_path: Path) -> None:
+    import random
+
+    from PIL import Image
+
+    ed = tmp_path / "ed_webp"
+    fig_dir = ed / "figures"
+    fig_dir.mkdir(parents=True)
+    cov = ed / "cover.png"
+    Image.new("RGB", (400, 600), "linen").save(cov)
+
+    # Noisy grayscale plate saved as WebP (2000x1500 so it exercises LANCZOS resize + grayscale detection too)
+    rng = random.Random(42)
+    w, h = 2000, 1500
+    gray_img = Image.frombytes("L", (w, h), bytes(rng.randrange(256) for _ in range(w * h))).convert("RGB")
+    gray_img.save(fig_dir / "plate1.webp", format="WEBP", quality=80)
+
+    # Also test a literal mention of "/figures/plate1.webp" in prose does not break when rewriting plate() calls
+    master = {
+        "book_id": "webp-typ",
+        "edition_tier": "machine_checked",
+        "metadata": {"title": "WebP Plate Test", "authors": ["Test Author"], "language": "en"},
+        "sections": [
+            {
+                "slug": "01-ch",
+                "kind": "chapter",
+                "title": "Chapter I",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 1, "printed_folio": "1"},
+                    {"kind": "paragraph", "tagged_text": "See plate at /figures/plate1.webp below."},
+                    {
+                        "kind": "figure",
+                        "image_src": "figures/plate1.webp",
+                        "caption_tagged": "Archival engraving",
+                        "alt_text": "Archival engraving",
+                    },
+                ],
+                "footnotes": [],
+            }
+        ],
+    }
+    rd = build_reading_edition(master)
+    out_dir = ed / "print"
+    res = render_typst_pdf(rd, out_dir, cover_png=cov)
+
+    typ_txt = Path(res["typ_path"]).read_text(encoding="utf-8")
+    assert '"/figures/plate1.webp"' in typ_txt
+    assert ".typst-plates-" not in typ_txt
+    assert not list(out_dir.glob(".typst-plates-*"))
+
+    with fitz.open(res["pdf_path"]) as pdf_doc:
+        filters: list[str] = []
+        for xref in range(1, pdf_doc.xref_length()):
+            if pdf_doc.xref_is_stream(xref) and "/Subtype /Image" in pdf_doc.xref_object(xref, compressed=False):
+                filters.append(pdf_doc.xref_get_key(xref, "Filter")[1])
+        assert "/DCTDecode" in filters, f"Expected /DCTDecode for WebP plate, got {filters}"

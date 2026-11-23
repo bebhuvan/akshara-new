@@ -10,8 +10,11 @@ from __future__ import annotations
 
 import html
 import re
+import tempfile
 from pathlib import Path
 from typing import Any
+
+from PIL import Image, ImageStat
 
 from akshara.compiler.house_type import house_font_dir
 from akshara.compiler.reading_edition import with_opening_small_caps
@@ -505,6 +508,34 @@ _TEMPLATE = r"""
 """
 
 
+def _transcode_plate_for_pdf(src_file: Path, dst_jpg: Path) -> None:
+    """Transcode a WebP plate to baseline JPEG so Typst embeds `/DCTDecode` instead of raw `/FlateDecode`."""
+    with Image.open(src_file) as raw:
+        if raw.mode in {"RGBA", "LA"} or (raw.mode == "P" and "transparency" in raw.info):
+            bg = Image.new("RGB", raw.size, (255, 255, 255))
+            rgba = raw.convert("RGBA")
+            bg.paste(rgba, mask=rgba.split()[3])
+            img: Image.Image = bg
+        elif raw.mode == "L":
+            img = raw.copy()
+        else:
+            img = raw.convert("RGB")
+
+        if img.mode == "RGB" and ImageStat.Stat(img.convert("HSV")).mean[1] < 12.0:
+            img = img.convert("L")
+
+        long_side = max(img.size)
+        short_side = max(1, min(img.size))
+        max_dim = 1800 if (long_side / float(short_side)) >= 1.8 else 1400
+        if long_side > max_dim:
+            scale = max_dim / float(long_side)
+            img = img.resize(
+                (max(1, int(round(img.width * scale))), max(1, int(round(img.height * scale)))),
+                Image.Resampling.LANCZOS,
+            )
+        img.save(dst_jpg, format="JPEG", quality=80, optimize=True, progressive=False)
+
+
 def render_typst_pdf(
     reading_doc: dict[str, Any], out_dir: str | Path, *, cover_png: Path | None = None
 ) -> dict[str, Any]:
@@ -513,7 +544,7 @@ def render_typst_pdf(
 
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    edition_root = out.parent
+    edition_root = out.resolve().parent
     front = reading_doc["front"]
     book_id = str(reading_doc["book_id"])
     lang = str((reading_doc.get("metadata") or {}).get("language") or "en")
@@ -526,7 +557,7 @@ def render_typst_pdf(
     }
     cover_rel = None
     if cover_png is not None and cover_png.is_file():
-        cover_rel = "/" + cover_png.resolve().relative_to(edition_root.resolve()).as_posix()
+        cover_rel = "/" + cover_png.resolve().relative_to(edition_root).as_posix()
     clean_authors = [str(a).strip() for a in front["authors"] if str(a).strip()]
     source = (
         _TEMPLATE.replace("__TITLE__", str_lit(front["title"]))
@@ -539,8 +570,29 @@ def render_typst_pdf(
     typ_path = out / f"{book_id}.typ"
     typ_path.write_text(source, encoding="utf-8")
     pdf_path = out / f"{book_id}.pdf"
+    webp_plates = sorted(s for s in plates_on_disk if s.lower().endswith(".webp"))
     try:
-        typst.compile(str(typ_path), output=str(pdf_path), font_paths=[str(house_font_dir())], root=str(edition_root))
+        if webp_plates:
+            with tempfile.TemporaryDirectory(prefix=".typst-plates-", dir=out) as tmp_dir:
+                tmp_path = Path(tmp_dir)
+                compile_source = source
+                for idx, src in enumerate(webp_plates):
+                    jpg_path = tmp_path / f"plate_{idx:04d}.jpg"
+                    _transcode_plate_for_pdf(edition_root / src, jpg_path)
+                    jpg_rel = "/" + jpg_path.resolve().relative_to(edition_root).as_posix()
+                    compile_source = compile_source.replace(
+                        f"#plate({str_lit('/' + src)},",
+                        f"#plate({str_lit(jpg_rel)},",
+                    )
+                tmp_typ = tmp_path / f"{book_id}.typ"
+                tmp_typ.write_text(compile_source, encoding="utf-8")
+                typst.compile(
+                    str(tmp_typ), output=str(pdf_path), font_paths=[str(house_font_dir())], root=str(edition_root)
+                )
+        else:
+            typst.compile(
+                str(typ_path), output=str(pdf_path), font_paths=[str(house_font_dir())], root=str(edition_root)
+            )
     except typst.TypstError as err:
         raise RuntimeError(f"Typst could not set {book_id}:\n{err.diagnostic}") from err
     return {"typ_path": str(typ_path), "pdf_path": str(pdf_path)}
