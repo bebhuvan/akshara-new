@@ -167,6 +167,63 @@ def test_title_of_a_table_too_small_to_keep_stays_with_its_text() -> None:
     assert nodes[1]["tagged_text"] == "Division on the Second Reading — Europeans: For — 49"
 
 
+def _history_pages(p2_first: str) -> list[dict[str, Any]]:
+    # comprehensive-history-india-v1 pp. 67-68 (printed 33-34): the sentence "...which first became independent"
+    # runs onto p. 68, where the reader listed the coin cut and its caption before the continuing body block.
+    figure = [
+        _blk(
+            "p0002-b0006",
+            2,
+            6,
+            "illustration",
+            "Obverse and reverse of a silver coin of Eucratides.",
+            [206, 206, 639, 377],
+        ),
+        _blk(
+            "p0002-b0007",
+            2,
+            7,
+            "caption",
+            "Silver Coin of Eucratides.—From a specimen in British Museum.",
+            [215, 386, 642, 396],
+        ),
+    ]
+    body = _blk(
+        "p0002-b0009",
+        2,
+        9,
+        "body",
+        "of the Syrian empire, were Greeks. Their coins are found in great numbers.",
+        [202, 108, 959, 655],
+        continues_from_prev=True,
+    )
+    return [
+        _blk("p0001-b0001", 1, 1, "heading", "Sandracottus and Seleucus", [30, 60, 811, 90]),
+        _blk(
+            "p0001-b0009",
+            1,
+            9,
+            "body",
+            "spicuous, and several Kings of Bactria, which first became independent",
+            [30, 563, 811, 881],
+        ),
+        *(figure + [body] if p2_first == "figure" else [body] + figure),
+    ]
+
+
+def test_figure_listed_before_the_continuing_text_does_not_split_the_sentence() -> None:
+    nodes = _nodes(_build(_history_pages("figure"), [1, 2]))
+    assert [n["kind"] for n in nodes] == ["heading", "paragraph", "figure"]
+    assert nodes[1]["block_ids"] == ["p0001-b0009", "p0002-b0009"]
+    assert "which first became independent [[FOLIO:2:2]] of the Syrian empire" in nodes[1]["tagged_text"]
+
+
+def test_text_listed_first_still_joins_and_the_figure_follows_the_paragraph() -> None:
+    # Leave-alone case: the order the reader usually gives was already handled by D53.3.
+    nodes = _nodes(_build(_history_pages("body"), [1, 2]))
+    assert [n["kind"] for n in nodes] == ["heading", "paragraph", "figure"]
+
+
 def test_title_waits_across_subheadings_for_its_table_and_page_heads_are_dropped() -> None:
     # essays-speeches-addresses-writings-naoroji-1887 p. 458: the title, then the subheadings "Food." and "Man.",
     # then the table. imperial-gazetteer-of-india-vol-01-descriptive p. 21: a bare "PAGE" column head on a

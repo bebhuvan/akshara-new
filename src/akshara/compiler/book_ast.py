@@ -553,11 +553,23 @@ def build_book_ast(
             ]
             is_plate_leaf = is_plate_only_leaf(active_p_blocks)
             plate_only_open_leaf = False
+            page_lead_id: str | None = None
             if active_p_blocks:
                 open_end = int(open_paragraph["end_page"]) if open_paragraph is not None else pnum - 1
                 pair_dec = cont_map.get(f"{open_end:04d}_{pnum:04d}", {})
                 pjoin_top = pair_dec.get("prose_join") or {}
                 first_blk = active_p_blocks[0]
+                if (
+                    open_paragraph is not None
+                    and open_paragraph.get("kind") in {"paragraph", "blockquote"}
+                    and ends_incomplete_prose(open_paragraph["tagged_text"])
+                ):
+                    # The reader may list a cut and its caption before the text that finishes the sentence: judge the
+                    # join on that text; the figure is then held until the paragraph closes (D53.3).
+                    first_blk = next(
+                        (b for b in active_p_blocks if b.get("type") not in {"illustration", "caption"}), first_blk
+                    )
+                page_lead_id = first_blk["block_id"]
                 intervening_clean = open_paragraph is not None and intervening_leaves_prose_free(
                     open_end, pnum, blocks_by_page, pages_by_num
                 )
@@ -1143,7 +1155,7 @@ def build_book_ast(
                     open_end_p = int(open_paragraph["end_page"]) if open_paragraph is not None else pnum - 1
                     pair_dec = cont_map.get(f"{open_end_p:04d}_{pnum:04d}", {})
                     pjoin = pair_dec.get("prose_join") or {}
-                    is_first_active = bool(active_p_blocks and active_p_blocks[0]["block_id"] == bid)
+                    is_first_active = page_lead_id == bid
                     intervening_clean = open_paragraph is not None and intervening_leaves_prose_free(
                         open_end_p, pnum, blocks_by_page, pages_by_num
                     )
