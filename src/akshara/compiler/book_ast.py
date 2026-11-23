@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from akshara.compiler.margin_notes import map_margin_notes
+from akshara.compiler.page_furniture import BARE_SECTION_HEAD_RE, is_repeated_section_furniture
 from akshara.compiler.prose_seams import (
     allows_uppercase_margin_seam_join,
     can_join_open_paragraph,
@@ -57,7 +58,6 @@ from akshara.extraction.line_wraps import (
 )
 from akshara.extraction.normalize import (
     is_bottom_volume_signature,
-    roman_to_int,
     solve_monotonic_folios,
     split_note_label_markers,
 )
@@ -140,10 +140,6 @@ _EPISTOLARY_DISPATCH_HEAD_RE = re.compile(
 _APPENDIX_CODE_RE = re.compile(r"^\s*APPENDIX\s+([A-Z0-9]+)\b", re.IGNORECASE)
 _SECTION_CODE_RE = re.compile(
     r"^\s*(APPENDIX|CHAPTER|PART|BOOK|LECTURE)\s+([A-Z0-9IVXLCDM]+)\b",
-    re.IGNORECASE,
-)
-_BARE_SECTION_HEAD_RE = re.compile(
-    r"^\s*(?:(?:APPENDIX|CHAPTER|PART|BOOK|LECTURE)\s+[A-Z0-9IVXLCDM]+|INTRODUCTION|PREFACE|INDEX|GLOSSARY)\.?$",
     re.IGNORECASE,
 )
 _ILLUS_WRAPPER_RE = re.compile(r"^\s*\[\s*illustration(?:\s*:\s*([^\]]*))?\s*\]\s*", re.IGNORECASE)
@@ -399,11 +395,7 @@ def build_book_ast(
 
         # Suppress leaked top running headers & repeated shoulder section-code labels on continuation leaves
         sec_blocks = [
-            b
-            for b in sec_blocks
-            if not _is_repeated_section_furniture(
-                b, sec_title=str(spec["title"]), book_title=book.title, start_p=start_p
-            )
+            b for b in sec_blocks if not is_repeated_section_furniture(b, sec_title=str(spec["title"]), start_p=start_p)
         ]
 
         # Map margin/shoulder notes to target body block IDs
@@ -790,7 +782,14 @@ def build_book_ast(
                     # Defer above-plate caption so the immediately following `illustration` block consumes it
                     continue
                 elif btype == "illustration":
-                    if not plate_only_open_leaf:
+                    # A figure never splits a sentence: a cut printed inside an unfinished paragraph waits until
+                    # the paragraph closes (Beveridge I-II: 156 paragraphs split at inline woodcuts).
+                    defer_figure = plate_only_open_leaf or (
+                        open_paragraph is not None
+                        and open_paragraph.get("kind") in {"paragraph", "blockquote"}
+                        and ends_incomplete_prose(open_paragraph["tagged_text"])
+                    )
+                    if not defer_figure:
                         _flush_paragraph()
                     if is_plate_leaf:
                         next_illus_idx = next(
@@ -834,6 +833,7 @@ def build_book_ast(
                         page_count=page_count,
                         has_adjacent_caption=bool(adj_cap_blks),
                     ):
+                        _flush_paragraph()  # a printer's ornament separates; it is never held back like a figure
                         continue
 
                     figure_counter += 1
@@ -993,7 +993,7 @@ def build_book_ast(
                         "image_src": image_rel_path,
                         "bbox": blk["bbox"],
                     }
-                    if plate_only_open_leaf:
+                    if defer_figure:
                         pending_deferred_nodes.append(fig_node)
                     else:
                         nodes.append(fig_node)
@@ -1322,71 +1322,6 @@ def build_book_ast(
     return ast_doc
 
 
-def _is_repeated_section_furniture(
-    blk: dict[str, Any],
-    *,
-    sec_title: str,
-    book_title: str,
-    start_p: int,
-) -> bool:
-    """Suppress repeated outer-margin shoulder section codes (e.g. `CHAPTER I.` or `CHAPTER I. ~~~` on quarto leaves)
-    and leaked top-of-page running headers (`bbox[1] <= 95`) on continuation leaves (`page_number > start_p`).
-    """
-    pnum = int(blk["page_number"])
-    if pnum == start_p:
-        return False
-    btype = blk.get("type")
-    raw_txt = str(blk.get("plain_text") or "").replace("\n", " ").strip()
-    raw_txt = re.sub(r"[\s~—–\-_*·•]+$", "", raw_txt).strip()
-    if not raw_txt:
-        return False
-
-    if btype in {"heading", "margin_note"} and _BARE_SECTION_HEAD_RE.match(raw_txt):
-        norm_blk = re.sub(r"[^A-Z0-9]+", " ", raw_txt.upper()).strip()
-        norm_sec = re.sub(r"[^A-Z0-9]+", " ", sec_title.upper()).strip()
-        if norm_blk and (norm_sec == norm_blk or norm_sec.startswith(norm_blk + " ")):
-            return True
-
-    bbox = blk.get("bbox") or [0, 0, 1000, 1000]
-    # Split outer/inner running-header shoulder fragments (`CHAP.` on verso top-right, Roman `IV` on recto top-left)
-    if (
-        btype in {"heading", "margin_note"}
-        and bbox != [0, 0, 1000, 1000]
-        and int(bbox[1]) <= 85
-        and int(bbox[3]) <= 105
-        and (int(bbox[2]) <= 190 or int(bbox[0]) >= 800)
-    ):
-        clean_tok = raw_txt.strip(" .,:;—–-()[]")
-        if clean_tok.upper() in {
-            "CHAP",
-            "CHAPTER",
-            "CH",
-            "SECT",
-            "SECTION",
-            "SEC",
-            "BK",
-            "BOOK",
-            "PT",
-            "PART",
-            "VOL",
-            "APP",
-            "APPENDIX",
-        }:
-            return True
-        r_val = roman_to_int(clean_tok)
-        if r_val is not None and 1 <= r_val <= 35:
-            return True
-
-    if btype in {"body", "heading"} and bbox != [0, 0, 1000, 1000] and int(bbox[1]) <= 95 and len(raw_txt) <= 70:
-        if raw_txt.isupper() or raw_txt.rstrip(".").isupper():
-            norm_blk = re.sub(r"[^A-Z0-9]+", " ", raw_txt.upper()).strip()
-            norm_book = re.sub(r"[^A-Z0-9]+", " ", book_title.upper()).strip()
-            norm_sec = re.sub(r"[^A-Z0-9]+", " ", sec_title.upper()).strip()
-            if len(norm_blk) >= 5 and (norm_blk in norm_book or norm_blk in norm_sec):
-                return True
-    return False
-
-
 def _resolve_section_specs(
     chapter_map_path: Path,
     clean_blocks: list[dict[str, Any]],
@@ -1590,7 +1525,7 @@ def _resolve_section_specs(
                 if norm_upper in {"INDEX", "GLOSSARY", "CONTENTS", "PREFACE", "ERRATA"} and prev_norm == norm_upper:
                     idx += 1
                     continue
-                if _BARE_SECTION_HEAD_RE.match(title):
+                if BARE_SECTION_HEAD_RE.match(title):
                     m_cur_code = _SECTION_CODE_RE.match(norm_upper)
                     m_prev_code = _SECTION_CODE_RE.match(prev_norm)
                     if (

@@ -783,7 +783,7 @@ def test_cross_page_footnote_continuation_and_analytic_toc_slicing() -> None:
 
 
 def test_rowspan_headers_index_tables_shelfmarks_shoulders_and_multi_hyphen_wraps(tmp_path: Path) -> None:
-    from akshara.compiler.book_ast import _is_repeated_section_furniture
+    from akshara.compiler.page_furniture import is_repeated_section_furniture
     from akshara.core.tags import extract_inline_markers, strip_footnote_callouts_plain
     from akshara.extraction.line_wraps import resolve_book_line_wraps
     from akshara.extraction.normalize import upgrade_colonial_table_blocks
@@ -966,22 +966,19 @@ def test_rowspan_headers_index_tables_shelfmarks_shoulders_and_multi_hyphen_wrap
     assert "DDi" in strip_footnote_callouts_plain(shelf_txt)
 
     # 5. Split outer/inner running-header shoulders suppressed on continuation leaves only
-    assert _is_repeated_section_furniture(
+    assert is_repeated_section_furniture(
         {"page_number": 141, "type": "heading", "bbox": [88, 52, 114, 70], "plain_text": "iv"},
         sec_title="CHAPTER IV: The Markets",
-        book_title="From Akbar to Aurangzeb",
         start_p=130,
     )
-    assert _is_repeated_section_furniture(
+    assert is_repeated_section_furniture(
         {"page_number": 154, "type": "margin_note", "bbox": [846, 74, 908, 86], "plain_text": "CHAP."},
         sec_title="CHAPTER IV: The Markets",
-        book_title="From Akbar to Aurangzeb",
         start_p=130,
     )
-    assert not _is_repeated_section_furniture(
+    assert not is_repeated_section_furniture(
         {"page_number": 141, "type": "heading", "bbox": [450, 320, 550, 350], "plain_text": "IV"},
         sec_title="CHAPTER IV: The Markets",
-        book_title="From Akbar to Aurangzeb",
         start_p=130,
     )
 
@@ -1096,3 +1093,203 @@ def test_margin_note_never_attaches_to_a_block_that_cannot_show_it() -> None:
     # Anchored to a block outside this section's blocks: fall back to the nearest carrier in the section.
     cont_out = {"0116_0117": {"margin_anchors": [{"margin_block_id": "p0105-b0008", "target_block_id": "p0105-b0005"}]}}
     assert "p0105-b0008" in [n["block_id"] for n in map_margin_notes([body, note, quote], cont_out)["p0105-b0010"]]
+
+
+def _two_page_book(tmp_path: Path, blocks: list[dict]) -> tuple[BookConfig, dict, RepoPaths]:
+    (tmp_path / "collections").mkdir()
+    (tmp_path / "books" / "demo-book").mkdir(parents=True)
+    (tmp_path / "schemas").mkdir()
+    for schema_file in RepoPaths.from_root().schemas_dir.glob("*.json"):
+        (tmp_path / "schemas" / schema_file.name).write_text(schema_file.read_text(encoding="utf-8"), encoding="utf-8")
+    (tmp_path / "collections" / "demo-col.toml").write_text(
+        'slug = "demo-col"\ntitle = "Demo"\nsubtitle = "Test"\n[publishing]\ncover_palette = "burgundy_ledger"\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "books" / "demo-book" / "book.toml").write_text(
+        'book_id = "demo-book"\ncollection = "demo-col"\ntitle = "Demo Book"\nauthors = ["A"]\n'
+        'publication_year = 1862\nlanguage = "en"\ndeclared_scripts = ["Latin"]\n',
+        encoding="utf-8",
+    )
+    repo = RepoPaths.from_root(tmp_path)
+    pages = [
+        {
+            "page_number": n,
+            "status": "extracted",
+            "printed_folio": str(n),
+            "page_orientation": "upright",
+            "warning_codes": [],
+            "source_page_sha256": str(n) * 64,
+            "provenance": {},
+        }
+        for n in (1, 2)
+    ]
+    for i, blk in enumerate(blocks, start=1):
+        blk.setdefault("reading_order", i)
+        blk.setdefault("plain_text", blk["tagged_text"])
+        blk.setdefault("style_spans", [])
+    envelope = {
+        "version": "block-ir-v2",
+        "book_id": "demo-book",
+        "run_id": "t",
+        "page_count": 2,
+        "pages": pages,
+        "blocks": blocks,
+    }
+    return BookConfig.load("demo-book", paths=repo), envelope, repo
+
+
+def test_inline_figure_never_splits_a_sentence(tmp_path: Path) -> None:
+    # comprehensive-history-india-v1 pp. 155-156: a woodcut printed inside the paragraph closed it early, so
+    # "…he was only in his" and "fourteenth year." became two paragraphs (156 such splits in Beveridge I-II).
+    blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "type": "heading",
+            "heading_level": 1,
+            "bbox": [300, 80, 700, 100],
+            "tagged_text": "CHAPTER VI.",
+        },
+        {
+            "block_id": "p0001-b0002",
+            "page_number": 1,
+            "type": "body",
+            "bbox": [60, 410, 820, 900],
+            "continues_to_next": True,
+            "tagged_text": "AKBER might be called a child of the desert; when his father died he was only in his",
+        },
+        {
+            "block_id": "p0001-b0003",
+            "page_number": 1,
+            "type": "illustration",
+            "bbox": [310, 570, 820, 780],
+            "tagged_text": "Engraving of Cabool.",
+        },
+        {
+            "block_id": "p0001-b0004",
+            "page_number": 1,
+            "type": "caption",
+            "bbox": [430, 787, 710, 796],
+            "tagged_text": "Cabool.—Atkinson's Sketches in Afghanistan.",
+        },
+        {
+            "block_id": "p0002-b0001",
+            "page_number": 2,
+            "type": "body",
+            "bbox": [150, 120, 920, 310],
+            "continues_from_prev": True,
+            "tagged_text": "fourteenth year. When the melancholy tidings reached him he was absent.",
+        },
+    ]
+    book, envelope, repo = _two_page_book(tmp_path, blocks)
+    nodes = [
+        n for n in build_book_ast(book, envelope, paths=repo)["sections"][0]["nodes"] if n["kind"] != "page_anchor"
+    ]
+    kinds = [n["kind"] for n in nodes]
+    assert kinds == ["heading", "paragraph", "figure"], kinds
+    assert nodes[1]["block_ids"] == ["p0001-b0002", "p0002-b0001"]
+    assert nodes[2]["caption_plain"].startswith("Cabool")
+
+
+def test_figure_between_finished_paragraphs_keeps_its_place(tmp_path: Path) -> None:
+    blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "type": "heading",
+            "heading_level": 1,
+            "bbox": [300, 80, 700, 100],
+            "tagged_text": "CHAPTER VI.",
+        },
+        {
+            "block_id": "p0001-b0002",
+            "page_number": 1,
+            "type": "body",
+            "bbox": [60, 110, 820, 400],
+            "tagged_text": "The city stood on the river and was famous for its gardens.",
+        },
+        {
+            "block_id": "p0001-b0003",
+            "page_number": 1,
+            "type": "illustration",
+            "bbox": [310, 420, 820, 780],
+            "tagged_text": "Engraving of Cabool.",
+        },
+        {
+            "block_id": "p0002-b0001",
+            "page_number": 2,
+            "type": "body",
+            "bbox": [150, 120, 920, 310],
+            "tagged_text": "The next spring the army marched north.",
+        },
+    ]
+    book, envelope, repo = _two_page_book(tmp_path, blocks)
+    nodes = [
+        n for n in build_book_ast(book, envelope, paths=repo)["sections"][0]["nodes"] if n["kind"] != "page_anchor"
+    ]
+    assert [n["kind"] for n in nodes] == ["heading", "paragraph", "figure", "paragraph"]
+
+
+def test_title_page_title_is_not_running_furniture() -> None:
+    from akshara.compiler.page_furniture import is_repeated_section_furniture
+
+    # famines-and-land-assessments p. 7: the book's title on its own title page (large type, top of page) was
+    # removed as a "running head" because it matched the book title; 29 title pages lost their title.
+    title = {
+        "page_number": 7,
+        "type": "heading",
+        "bbox": [210, 80, 790, 153],
+        "plain_text": "FAMINES AND LAND ASSESSMENTS IN INDIA",
+    }
+    assert not is_repeated_section_furniture(title, sec_title="Frontmatter", start_p=5)
+    # A repeated section head at the top of a later page is still furniture.
+    index_head = {"page_number": 429, "type": "heading", "bbox": [440, 60, 560, 76], "plain_text": "INDEX"}
+    assert is_repeated_section_furniture(index_head, sec_title="INDEX", start_p=411)
+
+
+def test_printers_ornament_always_ends_the_paragraph(tmp_path: Path) -> None:
+    # eic-first-letter-book-1600-1619 p. 136: a signatories list (no closing stop), a headpiece ornament, then
+    # a new letter. Holding the ornament back like a figure merged the two letters into one paragraph.
+    blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "type": "heading",
+            "heading_level": 1,
+            "bbox": [300, 60, 700, 80],
+            "tagged_text": "LETTERS.",
+        },
+        {
+            "block_id": "p0001-b0002",
+            "page_number": 1,
+            "type": "body",
+            "bbox": [336, 175, 915, 250],
+            "tagged_text": "Suffolke Buckhurst E Worcester I ffortescue I Popham",
+        },
+        {
+            "block_id": "p0001-b0003",
+            "page_number": 1,
+            "type": "illustration",
+            "bbox": [490, 269, 637, 296],
+            "tagged_text": "Typographic headpiece ornament with stylized foliage and winged figures.",
+        },
+        {
+            "block_id": "p0001-b0005",
+            "page_number": 1,
+            "type": "margin_note",
+            "bbox": [179, 431, 326, 459],
+            "tagged_text": "The Companies aunsweare to th: lls lre.",
+        },
+        {
+            "block_id": "p0001-b0004",
+            "page_number": 1,
+            "type": "body",
+            "bbox": [176, 311, 951, 870],
+            "tagged_text": "RIGHT hon: our duties most humblie remembred: we haue accordinge to your letters.",
+        },
+    ]
+    book, envelope, repo = _two_page_book(tmp_path, blocks)
+    nodes = [
+        n for n in build_book_ast(book, envelope, paths=repo)["sections"][0]["nodes"] if n["kind"] != "page_anchor"
+    ]
+    assert [n["kind"] for n in nodes] == ["heading", "paragraph", "paragraph"], [n["kind"] for n in nodes]
