@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
 from typing import Any
 
 from akshara.compiler.page_furniture import BARE_SECTION_HEAD_RE
@@ -113,6 +114,46 @@ def find_content_blocks_missing_from_ast(
 
 def _letters(text: str) -> str:
     return re.sub(r"[\W\d_]", "", _plain(text)).casefold()
+
+
+_GLUED_WORD_RE = re.compile(r"\b[a-z]{3,}[A-Z][a-z]+[A-Za-z]*\b|\b[a-z]{3,}[A-Z]{2,}\b")
+_PROMPT_TITLE_RE = re.compile(r"\[([A-Za-z][A-Za-z ]{19,})\]")
+
+
+def load_prompt_phrases(prompts_dir: Path) -> set[str]:
+    """Distinctive phrases from the model prompts: bracketed titles and lines of five or more words."""
+    phrases: set[str] = set()
+    for path in sorted(prompts_dir.glob("*.md")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            phrases.update(m.group(1).strip() for m in _PROMPT_TITLE_RE.finditer(line))
+            text = re.sub(r"[#*`>_\-]+", "", line).strip()
+            if len(text.split()) >= 5 and 20 <= len(text) <= 120:
+                phrases.add(text)
+    return phrases
+
+
+def count_prompt_text_leaks(ast_doc: dict[str, Any], phrases: set[str]) -> int:
+    """Always-true rule: no published text contains a phrase from the model's own prompts (D54). Counts passages."""
+    return sum(1 for t in _text_fields(ast_doc) if any(ph in _plain(t) for ph in phrases))
+
+
+def find_glued_words(ast_doc: dict[str, Any]) -> list[tuple[int, str]]:
+    """Suspects: a lowercase word with a capital glued inside it ("rollGazetteer", "madeCPI"), the shape of words a
+    reader injects or spaces it drops. Some are printed so (tight margin notes); each needs the scan."""
+    hits: list[tuple[int, str]] = []
+    for sec in ast_doc.get("sections") or []:
+        for node in sec.get("nodes") or []:
+            texts = [str(node.get("tagged_text") or "")] + [
+                str(m.get("tagged_text") or "") for m in node.get("margin_notes") or []
+            ]
+            for text in texts:
+                hits += [(int(node.get("page_number") or 0), m.group(0)) for m in _GLUED_WORD_RE.finditer(_plain(text))]
+        for fn in sec.get("footnotes") or []:
+            hits += [
+                (int(fn.get("page_number") or 0), m.group(0))
+                for m in _GLUED_WORD_RE.finditer(_plain(fn.get("tagged_text")))
+            ]
+    return hits
 
 
 def find_blocks_published_twice(ast_doc: dict[str, Any]) -> list[str]:

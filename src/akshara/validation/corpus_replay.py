@@ -67,6 +67,8 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "ast_escaped_control_sequences",
     "ast_content_blocks_missing",
     "ast_blocks_published_twice",
+    "ast_prompt_text_leaks",
+    "suspected_glued_words",
     "suspected_dead_body_callouts",
     "suspected_footnote_spills_into_body",
     "suspected_severed_paragraphs",
@@ -210,6 +212,8 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "ast_escaped_control_sequences": 0,
         "ast_content_blocks_missing": 0,
         "ast_blocks_published_twice": 0,
+        "ast_prompt_text_leaks": 0,
+        "suspected_glued_words": 0,
         "suspected_dead_body_callouts": 0,
         "suspected_footnote_spills_into_body": 0,
         "suspected_severed_paragraphs": 0,
@@ -217,6 +221,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
     }
     if not repo.books_dir.is_dir():
         return counts
+    prompt_phrases = assembly_integrity.load_prompt_phrases(repo.root / "prompts")
 
     for toml_path in sorted(repo.books_dir.glob("*/book.toml")):
         book_id = toml_path.parent.name
@@ -235,6 +240,8 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         counts["ast_escaped_control_sequences"] += assembly_integrity.count_escaped_control_sequences(ast_doc)
         counts["suspected_dead_body_callouts"] += len(assembly_integrity.find_bare_body_callouts(ast_doc))
         counts["ast_blocks_published_twice"] += len(assembly_integrity.find_blocks_published_twice(ast_doc))
+        counts["ast_prompt_text_leaks"] += assembly_integrity.count_prompt_text_leaks(ast_doc, prompt_phrases)
+        counts["suspected_glued_words"] += len(assembly_integrity.find_glued_words(ast_doc))
         counts["suspected_severed_paragraphs"] += len(assembly_integrity.find_severed_paragraphs(ast_doc))
 
         if cfg.active_run_id:

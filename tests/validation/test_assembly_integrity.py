@@ -230,3 +230,31 @@ def test_a_block_published_twice_is_counted() -> None:
         ]
     }
     assert ai.find_blocks_published_twice(ast_doc) == ["p0067-b0007"]
+
+
+def test_prompt_text_and_glued_injected_words_are_counted(tmp_path) -> None:
+    # Opus audit: english-factories-india-1661-1664-vol-11 p. 193 published "plundSubject: [Akshara Archival
+    # Transcription System Constitution]eringe": the reader copied a line of its own instructions into the text.
+    prompts = tmp_path / "prompts"
+    prompts.mkdir()
+    (prompts / "page_extract_system.md").write_text(
+        "# [Akshara Archival Transcription System Constitution]\n", encoding="utf-8"
+    )
+    phrases = ai.load_prompt_phrases(prompts)
+    leaked = _ast(
+        [
+            {
+                "kind": "paragraph",
+                "tagged_text": "from plundSubject: [Akshara Archival Transcription System Constitution]eringe",
+            }
+        ]
+    )
+    assert ai.count_prompt_text_leaks(leaked, phrases) == 1
+    assert ai.count_prompt_text_leaks(_ast([{"kind": "paragraph", "tagged_text": "from plunderinge"}]), phrases) == 0
+    glued = _ast(
+        [
+            {"kind": "paragraph", "page_number": 167, "tagged_text": "see the Bombay rollGazetteer : Surat"},
+            {"kind": "paragraph", "page_number": 3, "tagged_text": "Mr. McDonald and MacGregor of the iPhone"},
+        ]
+    )
+    assert [w for _, w in ai.find_glued_words(glued)] == ["rollGazetteer"]
