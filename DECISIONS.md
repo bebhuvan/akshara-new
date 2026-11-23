@@ -1057,3 +1057,20 @@ audits; the repeated failure was claiming defects or fixes without looking at th
 **Rejected:** One skill per defect class (sprawl, and the content drifts from the repo); copying
 project facts into skills (they go stale); leaving the rules only in `DECISIONS.md` (agents do not
 read it first).
+
+---
+
+## D51 — Assembly integrity fixes and checks from the 2026-11-23 diagnosis (2026-11-23)
+
+**Context:** `reviews/2026-11-23-assembly-quality-diagnosis.md` confirmed, on the scans, assembly defects that no score or the D49 audit saw.
+
+**Decided:**
+1. **Short anchors cannot re-anchor** (`proofing/corrections.py`): when a correction's `block_id_hint` no longer matches, its anchor must be at least 12 characters, as fuzzy matching already required. Only 1 of 1,626 corrections resolved through a shorter anchor (the deletion of the opening paragraph of *Famines and Land Assessments*); that obsolete correction is removed.
+2. **Escaped newlines decoded once, in `nfc_text`** (`core/hashes.py`): literal `\n` from double-escaped model JSON becomes a line break (formula commands such as `\neq` kept). 75 published occurrences in 12 books → 0; line-wrap joining now applies to them. Page-text hashes change only on affected pages.
+3. **Assembly integrity counters on every corpus replay** (`validation/assembly_integrity.py`): always-true `ast_escaped_control_sequences` (0) and `ast_content_blocks_missing` (9: 5 margin notes beside tables or headings in 3 books, 4 title-page titles); suspects `suspected_dead_body_callouts` (76), `suspected_footnote_spills_into_body` (20), `suspected_severed_paragraphs` (173, 156 of them in Beveridge Vols. I–II at inline woodcuts). All lower-is-better.
+4. **A correction may declare a cross-page continuation** (`replacement_continues_from_prev` on `set_type`/`set_text`), for scan-checked cases where the page-pair decision was made against a mistyped block.
+5. Scan-checked corrections for *Early Travels* pp. 25–27 and 52–54 and *Imperial Gazetteer* Vol. I p. 568.
+
+**Open, not fixed here (counts above, evidence in the brief):** footnote spills in 11 other books; severed paragraphs at inline figures (a heuristic candidate: Beveridge I–II plus others, needs an answer key first); unlinked back-of-book notes (Loveday, one book); margin notes dropped beside tables (3 books, meets the rule of three); title-page titles dropped.
+
+**Rejected:** a compiler heuristic joining any paragraph that ends on a preposition across pages (one confirmed case; declared per book instead); suppressing the reopened p. 568 findings instead of fixing the row on the scan.
