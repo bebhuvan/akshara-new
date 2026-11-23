@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from akshara.compiler.chapter_map import resolve_manual_sections
+from akshara.compiler.heading_levels import reconcile_section_heading_levels
 from akshara.compiler.margin_notes import map_margin_notes
 from akshara.compiler.ast_tables import (
     apply_ast_header_colspans,
@@ -1282,6 +1283,7 @@ def build_book_ast(
     assert emitted_fail_pages == set(all_fail_pages), (
         f"fail_closed conservation mismatch: emitted={sorted(emitted_fail_pages)} expected={all_fail_pages}"
     )
+    reconcile_section_heading_levels(assembled_sections)
 
     ast_doc = {
         "version": "book-ast-v2",

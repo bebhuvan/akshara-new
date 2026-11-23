@@ -268,24 +268,49 @@ def find_footnote_spills_into_body(
     return hits
 
 
+def _is_transposed_footnote_page(footnotes: list[dict[str, Any]]) -> bool:
+    return bool(footnotes) and all(
+        int(f["bbox"][0]) > 250
+        and int(f["bbox"][1]) < 350
+        and int(f["bbox"][3]) > 500
+        and (int(f["bbox"][3]) - int(f["bbox"][1])) > (int(f["bbox"][2]) - int(f["bbox"][0])) * 1.5
+        for f in footnotes
+    )
+
+
 def find_prose_below_footnotes(corrected_blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Suspects: main-text prose that starts below the top of a footnote on the same page, usually the rest of a
-    note (a quotation, a second paragraph, verse) typed as body. Some hits are real text printed under a short
-    note, so each needs the scan."""
+    """Suspects: main-text prose starting below a non-table footnote on the same page without an intervening heading."""
     by_page: dict[int, list[dict[str, Any]]] = {}
     for blk in corrected_blocks:
         by_page.setdefault(int(blk.get("page_number") or 0), []).append(blk)
-    hits = []
+    hits: list[dict[str, Any]] = []
     for blocks in by_page.values():
-        tops = [int(b["bbox"][1]) for b in blocks if b.get("type") == "footnote" and len(b.get("bbox") or []) == 4]
-        if not tops:
+        fns = [b for b in blocks if b.get("type") == "footnote" and len(b.get("bbox") or []) == 4]
+        if not fns:
             continue
-        first_note = min(tops)
-        hits += [
-            b
-            for b in blocks
-            if b.get("type") in _PROSE_TYPES and len(b.get("bbox") or []) == 4 and int(b["bbox"][1]) > first_note
+        top_idx = 0 if _is_transposed_footnote_page(fns) else 1
+
+        note_tops: list[int] = []
+        last_non_fn_content: str | None = None
+        for b in blocks:
+            bt = b.get("type")
+            if bt == "footnote":
+                if len(b.get("bbox") or []) == 4 and last_non_fn_content not in {"table_row", "table_caption"}:
+                    note_tops.append(int(b["bbox"][top_idx]))
+            elif bt in CONTENT_BLOCK_TYPES:
+                last_non_fn_content = bt
+
+        if not note_tops:
+            continue
+        heading_tops = [
+            int(b["bbox"][top_idx]) for b in blocks if b.get("type") == "heading" and len(b.get("bbox") or []) == 4
         ]
+        for b in blocks:
+            if b.get("type") not in _PROSE_TYPES or len(b.get("bbox") or []) != 4:
+                continue
+            prose_y = int(b["bbox"][top_idx])
+            if any(ny < prose_y and not any(ny < hy < prose_y for hy in heading_tops) for ny in note_tops):
+                hits.append(b)
     return hits
 
 
@@ -382,4 +407,27 @@ def find_figure_orientation_caption_contradictions(
                         "caption_bbox": cb,
                     }
                 )
+    return hits
+
+
+def find_heading_level_skips(ast_doc: dict[str, Any]) -> list[dict[str, Any]]:
+    """Flag sections whose heading hierarchy skips a level (e.g. L1 -> L3 or opening on L2/L3)."""
+    hits: list[dict[str, Any]] = []
+    for sec in ast_doc.get("sections") or []:
+        prev = 0
+        for node in sec.get("nodes") or []:
+            if node.get("kind") != "heading":
+                continue
+            lvl = max(1, min(3, int(node.get("level") or 2)))
+            if lvl > prev + 1:
+                hits.append(
+                    {
+                        "slug": sec.get("slug"),
+                        "page_number": node.get("page_number"),
+                        "prev_level": prev,
+                        "level": lvl,
+                        "plain_text": str(node.get("plain_text") or "")[:80],
+                    }
+                )
+            prev = lvl
     return hits
