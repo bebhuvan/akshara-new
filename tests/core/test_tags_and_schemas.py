@@ -167,3 +167,17 @@ def test_stacked_sup_sub_vulgar_fractions_insert_fraction_slash_and_skip_callout
     )
     assert plain == "The Edangally contains 91 1\u20444 cubical inches, or 1,864\u20441000 bushel."
     assert extract_inline_markers(canonical) == []
+
+
+def test_escaped_newlines_from_model_json_become_real_line_breaks() -> None:
+    from akshara.core.hashes import nfc_text
+
+    # Real wire text: journey-from-madras-vol-ii p. 473 shoulder note, shown to readers as "me-\nthods".
+    assert nfc_text("Different me-\\nthods of cul-\\ntivation.") == "Different me-\nthods of cul-\ntivation."
+    # rig-veda-vedic-religion p. 180 verse: escaped break followed by a real one is one break, not a stanza gap.
+    assert nfc_text("earth is\\n\nsteadfast") == "earth is\nsteadfast"
+    # Formula commands that begin with n are left alone.
+    assert nfc_text(r"a \neq b, \nabla f, \neg p") == r"a \neq b, \nabla f, \neg p"
+    # A real break before a list item is still a break.
+    assert nfc_text("first\\ni. second") == "first\ni. second"
+    assert nfc_text("no escapes here") == "no escapes here"

@@ -29,6 +29,9 @@ _VLM_UTF8_PERCENT_RE = re.compile(
     r"|%E[0-9A-Fa-f](?:%[89ABab][0-9A-Fa-f]){2}"
     r"|%F[0-4](?:%[89ABab][0-9A-Fa-f]){3})+"
 )
+# A model double-escaping its JSON writes the two characters "\" "n" instead of a line break, which then
+# reached readers as "me-\nthods" (12 books, 2026-11-23). Formula commands starting with n are kept.
+_VLM_ESCAPED_NEWLINE_RE = re.compile(r"\\n(?!(?:eq|abla|eg|ot|otin|olimits|ewline|ewcommand)\b)\n?")
 _HTML_CHAR_ENT_RE = re.compile(r"&(?:#\d{1,7}|#x[0-9a-fA-F]{1,6}|[a-zA-Z][a-zA-Z0-9]{1,15});")
 
 
@@ -112,6 +115,8 @@ def nfc_text(text: str) -> str:
     """
     if not text:
         return ""
+    if "\\n" in text:
+        text = _VLM_ESCAPED_NEWLINE_RE.sub("\n", text)
     cleaned = _decode_vlm_html_entities(_decode_vlm_utf8_percent_escapes(text)).translate(_TYPOGRAPHIC_LIGATURE_MAP)
     return unicodedata.normalize("NFC", cleaned)
 
