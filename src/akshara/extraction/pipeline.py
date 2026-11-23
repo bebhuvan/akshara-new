@@ -27,6 +27,7 @@ from akshara.core.run_log import RunLogger
 from akshara.core.schema import load_prompt, validate_data
 from akshara.core.scripts import declarable_scripts_of, normalize_declared_scripts
 from akshara.extraction.hotspot_verifier import compute_witness_proper_noun_diffs
+from akshara.extraction.hyphen_policy import decide_boundary_hyphen_action
 from akshara.extraction.line_wraps import resolve_book_line_wraps
 from akshara.extraction.spelling_note import pages_read_as_tables, plan_spelling_note
 from akshara.extraction.wire_text import _CONTROL_CHARS_RE
@@ -3310,11 +3311,10 @@ def _deterministic_boundary_decision(
         ):
             verdict = "join_same_paragraph"
             if last_txt.endswith(("-", "‐")):
-                last_word = last_txt.rsplit(None, 1)[-1][:-1]
-                if any(ch in last_word for ch in ("-", "‐", "'", "’")) or first_txt[:1].isupper():
-                    hyphen_action = "keep_hard_hyphen"
-                else:
-                    hyphen_action = "drop_soft_hyphen"
+                act = decide_boundary_hyphen_action(last_txt, first_txt)
+                hyphen_action = (
+                    "drop_soft_hyphen" if act == "drop" else ("keep_hard_hyphen" if act != "none" else "none")
+                )
         else:
             verdict = "keep_separate"
     return {

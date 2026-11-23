@@ -58,12 +58,8 @@ from akshara.core.tags import (
     split_tagged_lines,
     strip_footnote_callouts_plain,
 )
+from akshara.extraction.hyphen_policy import join_boundary_tagged_pair
 from akshara.extraction.line_wraps import (
-    _TAGGED_HYPHEN_WRAP_RE,
-    _has_adjacent_compound_hyphen,
-    _hyphen_outside_close_tag,
-    _joined_form_attested,
-    _judge_pair,
     count_corpus_usage,
     merge_hyphenated_tagged_pair,
     normalize_multiline_cell_tagged,
@@ -299,7 +295,12 @@ def build_book_ast(
 
     # Pre-stitch footnotes globally BEFORE section slicing so cross-page/shared-page notes never orphan
     global_footnotes, global_note_id_by_block_id = _assemble_global_footnotes(
-        clean_blocks, cont_map, folio_by_page, spread_pairs
+        clean_blocks,
+        cont_map,
+        folio_by_page,
+        spread_pairs,
+        cell_joined_counts=cell_joined_counts,
+        cell_hyphen_counts=cell_hyphen_counts,
     )
 
     # Partition book into sections (from `books/<id>/chapter_map.json` if present, else TOC-anchored / heading-inferred)
@@ -1200,98 +1201,26 @@ def build_book_ast(
                         )
                     )
                     if same_page_margin_join and open_paragraph is not None:
-                        prev_txt = open_paragraph["tagged_text"].rstrip()
-                        right_txt = tagged_with_notes.lstrip()
-                        if re.search(r"[-‐](?:</(?:i|b|sc|sup|sub|unclear)>)*$", prev_txt) and re.match(
-                            r"^(?:<(?:i|b|sc|sup|sub|unclear)>)*[a-z\u00e0-\u024f\u1e01-\u1eff]", right_txt
-                        ):
-                            merged_same, did_m = merge_hyphenated_tagged_pair(prev_txt, right_txt)
-                            open_paragraph["tagged_text"] = merged_same if did_m else (prev_txt + right_txt)
-                        else:
-                            m_close_seam = re.search(r"</(i|b|sc)>$", prev_txt, re.IGNORECASE)
-                            if m_close_seam and re.match(
-                                rf"^<{re.escape(m_close_seam.group(1))}>", right_txt, re.IGNORECASE
-                            ):
-                                open_paragraph["tagged_text"] = (
-                                    prev_txt[: -len(m_close_seam.group(0))]
-                                    + " "
-                                    + right_txt[len(m_close_seam.group(1)) + 2 :]
-                                )
-                            else:
-                                open_paragraph["tagged_text"] = prev_txt + " " + right_txt
+                        open_paragraph["tagged_text"] = join_boundary_tagged_pair(
+                            open_paragraph["tagged_text"],
+                            tagged_with_notes,
+                            separator=" ",
+                            joined_counts=cell_joined_counts,
+                            hyphen_counts=cell_hyphen_counts,
+                        )
                         open_paragraph["block_ids"].append(bid)
                         open_paragraph["margin_notes"].extend(attached_margins)
                     elif should_join and open_paragraph is not None:
                         emitted_page_anchors.add(pnum)
                         folio_inline = f" [[FOLIO:{pnum}:{folio_label}]] "
-                        prev_txt = open_paragraph["tagged_text"].rstrip()
-                        right_txt = tagged_with_notes.lstrip()
-                        hyph_action = pjoin.get("hyphen_action")
-                        if hyph_action == "drop_soft_hyphen":
-                            drop_hyph = True
-                        elif hyph_action is not None:
-                            drop_hyph = False
-                        else:
-                            drop_hyph = False
-                            boundary_sample = (
-                                _hyphen_outside_close_tag(prev_txt.rsplit("\n", 1)[-1][-96:] + "\n")
-                                + right_txt.split("\n", 1)[0][:96]
-                            )
-                            m_wrap = _TAGGED_HYPHEN_WRAP_RE.search(boundary_sample)
-                            if m_wrap and m_wrap.start() < len(prev_txt.rsplit("\n", 1)[-1][-96:]) + 8:
-                                left_w, _ct, _hy, _ot, right_w = m_wrap.groups()
-                                if _has_adjacent_compound_hyphen(
-                                    boundary_sample, m_wrap.start(), m_wrap.end()
-                                ) and not _joined_form_attested(
-                                    left_w, right_w, cell_joined_counts, cell_hyphen_counts
-                                ):
-                                    drop_hyph = False
-                                elif right_w[:1].islower():
-                                    verdict, _ = _judge_pair(left_w, right_w, cell_joined_counts, cell_hyphen_counts)
-                                    drop_hyph = verdict == "join"
-                        has_end_hyphen = bool(
-                            re.search(
-                                r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF](?:</(?:i|b|sc|sup|sub|unclear)>)*[-‐](?:</(?:i|b|sc|sup|sub|unclear)>)*$",
-                                prev_txt,
-                            )
+                        open_paragraph["tagged_text"] = join_boundary_tagged_pair(
+                            open_paragraph["tagged_text"],
+                            tagged_with_notes,
+                            separator=folio_inline,
+                            explicit_action=pjoin.get("hyphen_action"),
+                            joined_counts=cell_joined_counts,
+                            hyphen_counts=cell_hyphen_counts,
                         )
-                        starts_word = bool(
-                            re.match(
-                                r"^(?:<(?:i|b|sc|sup|sub|unclear)>)*[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]",
-                                right_txt,
-                            )
-                        )
-                        if drop_hyph and re.search(r"[-‐](?:</(?:i|b|sc|sup|sub|unclear)>)*$", prev_txt):
-                            parts_right = right_txt.split(None, 1)
-                            if len(parts_right) == 2:
-                                merged_word, did_m = merge_hyphenated_tagged_pair(prev_txt, parts_right[0])
-                                if not did_m:
-                                    merged_word = prev_txt + parts_right[0]
-                                open_paragraph["tagged_text"] = merged_word + folio_inline + parts_right[1]
-                            else:
-                                merged_word, did_m = merge_hyphenated_tagged_pair(prev_txt, right_txt)
-                                if not did_m:
-                                    merged_word = prev_txt + right_txt
-                                open_paragraph["tagged_text"] = merged_word + folio_inline.rstrip()
-                        elif has_end_hyphen and starts_word:
-                            parts_right = right_txt.split(None, 1)
-                            tok_right = parts_right[0] if len(parts_right) == 2 else right_txt
-                            m_close_seam = re.search(r"</(i|b|sc)>$", prev_txt, re.IGNORECASE)
-                            if m_close_seam and re.match(
-                                rf"^<{re.escape(m_close_seam.group(1))}>", tok_right, re.IGNORECASE
-                            ):
-                                merged_ret = (
-                                    prev_txt[: -len(m_close_seam.group(0))]
-                                    + tok_right[len(m_close_seam.group(1)) + 2 :]
-                                )
-                            else:
-                                merged_ret = prev_txt + tok_right
-                            if len(parts_right) == 2:
-                                open_paragraph["tagged_text"] = merged_ret + folio_inline + parts_right[1]
-                            else:
-                                open_paragraph["tagged_text"] = merged_ret + folio_inline.rstrip()
-                        else:
-                            open_paragraph["tagged_text"] = prev_txt + folio_inline + right_txt
                         open_paragraph["end_page"] = pnum
                         open_paragraph["block_ids"].append(bid)
                         open_paragraph["margin_notes"].extend(attached_margins)
@@ -2415,6 +2344,9 @@ def _assemble_global_footnotes(
     cont_map: dict[str, Any],
     folio_by_page: dict[int, str],
     spread_pairs: set[tuple[int, int]],
+    *,
+    cell_joined_counts: Counter[str] | None = None,
+    cell_hyphen_counts: Counter[str] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, str]]:
     """Stitch cross-page, 2-column, same-page multi-paragraph, bibliographic, and 1-to-1 inferred footnotes."""
     explicit_parent_by_cont: dict[str, tuple[str, str]] = {}
@@ -2572,34 +2504,17 @@ def _assemble_global_footnotes(
             cont_txt = blk["tagged_text"].lstrip()
             if plain.startswith("*;") and parent_entry.get("is_bibliographic"):
                 cont_txt = re.sub(r"^\s*\*\s*", "", cont_txt)
-            if same_page_para_join:
-                if re.search(r"[-‐](?:</(?:i|b|sc|sup|sub|unclear)>)*$", left_txt):
-                    parts_cont = cont_txt.split(None, 1)
-                    first_right = parts_cont[0] if parts_cont else cont_txt
-                    merged_w, did_m = merge_hyphenated_tagged_pair(left_txt, first_right)
-                    if not did_m:
-                        merged_w = left_txt + first_right
-                    parent_entry["tagged_text"] = f"{merged_w} {parts_cont[1]}" if len(parts_cont) == 2 else merged_w
-                else:
-                    parent_entry["tagged_text"] = left_txt + " " + cont_txt
-            else:
-                turn_tag = f" [[FNFOLIO:{pnum}:{folio}]] " if pnum != parent_entry["end_page"] else " "
-                if hyphen_act == "drop_soft_hyphen" and re.search(r"[-‐](?:</(?:i|b|sc|sup|sub|unclear)>)*$", left_txt):
-                    parts_cont = cont_txt.split(None, 1)
-                    if len(parts_cont) == 2 and pnum != parent_entry["end_page"]:
-                        merged_w, did_m = merge_hyphenated_tagged_pair(left_txt, parts_cont[0])
-                        if not did_m:
-                            merged_w = left_txt + parts_cont[0]
-                        parent_entry["tagged_text"] = merged_w + turn_tag + parts_cont[1]
-                    else:
-                        merged_w, did_m = merge_hyphenated_tagged_pair(left_txt, cont_txt)
-                        if not did_m:
-                            merged_w = left_txt + cont_txt
-                        parent_entry["tagged_text"] = merged_w + (
-                            turn_tag.rstrip() if pnum != parent_entry["end_page"] else ""
-                        )
-                else:
-                    parent_entry["tagged_text"] = left_txt + turn_tag + cont_txt
+            turn_tag = (
+                " " if (same_page_para_join or pnum == parent_entry["end_page"]) else f" [[FNFOLIO:{pnum}:{folio}]] "
+            )
+            parent_entry["tagged_text"] = join_boundary_tagged_pair(
+                left_txt,
+                cont_txt,
+                separator=turn_tag,
+                explicit_action=hyphen_act if not same_page_para_join and hyphen_act != "none" else None,
+                joined_counts=cell_joined_counts,
+                hyphen_counts=cell_hyphen_counts,
+            )
             parent_entry["end_page"] = max(int(parent_entry["end_page"]), pnum)
             parent_entry["continues_to_next"] = bool(blk.get("continues_to_next", False))
             parent_entry["source_block_ids"].append(bid)
