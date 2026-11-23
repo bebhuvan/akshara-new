@@ -44,6 +44,8 @@ SCAN_RECORD = {
         ("I.1. Indra, the Rain-Giver", "I.1", "Indra, the Rain-Giver"),
         ("1583–91. RALPH FITCH", "1583–91", "Ralph Fitch"),
         ("CHAPTER III: THE STRUGGLE WITH THE PRATĪHĀRAS.", "CHAPTER III", "The Struggle with the Pratīhāras"),
+        ("Book I, Chapter I — Ancient India", "Book I", "Chapter I — Ancient India"),
+        ("PART II, Section 3", "PART II", "Section 3"),
         ("Preface", "", "Preface"),
     ],
 )
@@ -499,3 +501,70 @@ def test_typst_transcodes_webp_plates_to_dctdecode_without_leaking_temp_paths(tm
             if pdf_doc.xref_is_stream(xref) and "/Subtype /Image" in pdf_doc.xref_object(xref, compressed=False):
                 filters.append(pdf_doc.xref_get_key(xref, "Filter")[1])
         assert "/DCTDecode" in filters, f"Expected /DCTDecode for WebP plate, got {filters}"
+
+
+def test_typst_pm_wrap_recto_parity_and_about_lining(tmp_path: Path) -> None:
+    # Fill line 1 so '#pm("84")' lands right at the line break after 'and '
+    filler = "Word word word word word word word word word word "
+    master = {
+        "book_id": "pm-wrap-typ",
+        "archive_id": "comprehensivehis01beve",
+        "source_pdf_sha256": "4f50c86878ea23c9de768acf38ae675abe032aa7a191e9108399b8ec731fd302",
+        "edition_tier": "machine_checked",
+        "metadata": {
+            "title": "Parity Test",
+            "authors": ["Test Author"],
+            "imprint": "London: Blackie and Son, Edinburgh and Glasgow",
+            "language": "en",
+        },
+        "sections": [
+            {
+                "slug": "01-ch",
+                "kind": "chapter",
+                "title": "Chapter I",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 1, "printed_folio": "1"},
+                    {
+                        "kind": "paragraph",
+                        "tagged_text": (
+                            f"{filler}{filler[:15]}sold at rupee, and [[FOLIO:84:84]] "
+                            f"great famine was the result across the provinces. {filler}"
+                        ),
+                    },
+                ],
+                "footnotes": [],
+            }
+        ],
+    }
+    rd = build_reading_edition(master)
+    res = render_typst_pdf(rd, tmp_path / "print")
+    typ_txt = Path(res["typ_path"]).read_text(encoding="utf-8")
+    assert 'pagebreak(to: "odd")' in typ_txt
+    assert 'number-type: "lining"' in typ_txt
+    assert "hyphenate: false" in typ_txt
+
+    with fitz.open(res["pdf_path"]) as pdf_doc:
+        # 1. Body page '1' must land on an odd (1-indexed) physical page (page_idx even)
+        page_1_indices = [
+            idx + 1
+            for idx, pg in enumerate(pdf_doc)
+            if any(
+                s["text"].strip() == "1" and s["bbox"][1] > 580
+                for b in pg.get_text("dict")["blocks"]
+                for ln in b.get("lines", [])
+                for s in ln.get("spans", [])
+            )
+        ]
+        assert page_1_indices and page_1_indices[0] % 2 == 1, f"Body page 1 landed on physical page {page_1_indices}"
+
+        # 2. Every folio margin span must exist and sit in outer margin (never colliding inside prose 62..365pt)
+        spans_84 = [
+            (idx + 1, s["text"], round(s["bbox"][0], 1))
+            for idx, pg in enumerate(pdf_doc)
+            for b in pg.get_text("dict")["blocks"]
+            for ln in b.get("lines", [])
+            for s in ln.get("spans", [])
+            if 7.0 <= s["size"] <= 7.4 and 55.0 < s["bbox"][1] < 580.0 and s["text"].strip() == "84"
+        ]
+        assert len(spans_84) == 1, f"Expected folio 84 margin span, got {spans_84}"
+        assert not (62.0 < spans_84[0][2] < 365.0), f"Folio margin collided inside prose: {spans_84}"

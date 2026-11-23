@@ -352,7 +352,7 @@ def _front(front: dict[str, Any], cover: str | None) -> str:
   #v(1.1em)
   #block(width: 66%, text(size: 11pt, style: "italic", hyphenate: false, par(justify: false, leading: 0.55em)[{sub}])){author_block}
   #v(1fr)
-  #text(size: 9.5pt, tracking: 0.03em)[{esc(front["imprint"])}]
+  #text(size: 9.5pt, tracking: 0.03em, hyphenate: false)[{esc(front["imprint"])}]
   #v(0.3em)
   #text(size: 10pt)[{esc(front["year"])}]
 ]
@@ -397,14 +397,16 @@ _TEMPLATE = r"""
 #let unclear(body) = body
 
 // The printed page turns here: its number in the outer margin and, mid-text, a hairline at the place.
-#let pm(n, hair: true) = context {
-  let pos = here().position()
-  let recto = calc.odd(pos.page)
-  let x = if recto { page.width - 1.02in + 0.16in - pos.x } else { 1.02in - 0.16in - 0.55in - pos.x }
-  box(width: 0pt, place(dx: x, dy: -0.66em, box(width: 0.55in,
-    align(if recto { left } else { right }, text(size: 7.2pt, fill: luma(105), number-type: "lining", n)))))
-  if hair { box(width: 0pt, place(dx: -0.2pt, dy: -0.72em, line(angle: 90deg, length: 0.86em, stroke: 0.35pt + luma(150)))) }
-}
+#let pm(n, hair: true) = box(width: 0pt, {
+  if hair { place(dx: -0.2pt, dy: -0.72em, line(angle: 90deg, length: 0.86em, stroke: 0.35pt + luma(150))) }
+  context {
+    let pos = here().position()
+    let recto = calc.odd(pos.page)
+    let x = if recto { page.width - 1.02in + 0.16in - pos.x } else { 1.02in - 0.16in - 0.55in - pos.x }
+    place(dx: x, dy: -0.66em, box(width: 0.55in,
+      align(if recto { left } else { right }, text(size: 7.2pt, fill: luma(105), number-type: "lining", n))))
+  }
+})
 
 #let cover-page(src) = {
   set page(margin: 0pt, header: none, footer: none)
@@ -415,7 +417,8 @@ _TEMPLATE = r"""
 #let about-page(about, source) = {
   set par(justify: false, first-line-indent: 0pt, spacing: 0.9em)
   set text(size: 8.8pt)
-  show link: set text(fill: luma(25))
+  show link: set text(fill: luma(25), number-type: "lining")
+  show regex("[0-9a-f]{64}"): set text(number-type: "lining")
   v(0.6in)
   align(left, text(size: 8pt, tracking: 0.2em)[ABOUT AKSHARA])
   v(0.4em)
@@ -432,7 +435,7 @@ _TEMPLATE = r"""
   show outline.entry: it => block(spacing: 0.72em, link(it.element.location(),
     grid(columns: (1fr, auto), gutter: 1em, it.body(), text(number-type: "old-style", it.page()))))
   outline(title: none, depth: 1)
-  pagebreak()
+  pagebreak(to: "odd")
   state("body").update(true)
   counter(page).update(1)
 }

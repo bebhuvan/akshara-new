@@ -1343,3 +1343,15 @@ README is written by the site's sync script) still say CC0 and must be changed w
 
 **Rejected:** Keeping `/FlateDecode` uncompressed plate bitmaps inside print PDFs; storing duplicate `.jpg` plate trees permanently inside every edition directory; switching `figures/*.webp` archival crops to JPEG.
 
+---
+
+## D65 — Typst Folio Margin Lock, Recto Page-1 Parity, and Multi-Volume Index / Display-Title Fixes (2026-11-24)
+
+**Context:** Visual QA across the 66 recompiled Typst PDFs and an independent adversarial audit of `integrate/reading-and-assembly` and `integrate/reading-and-r2` uncovered three concrete bugs:
+1. `#let pm(n) = context { ... }` in `render_typst.py` evaluated `here().position()` in an outer `context` BEFORE Typst wrapped a line-end `box(width: 0pt)` to the start of the next line, placing `200` printed folio numbers across `52` books over body prose (`x ~ 67.7pt`); `#contents-page()` ended with `pagebreak()` instead of `pagebreak(to: "odd")`, putting body page `1` on even PDF pages in `51/66` books; and old-style figures rendered archive URLs and 64-hex SHA-256 digests inconsistently on `#about-page`, while title-page imprints lacked `hyphenate: false`.
+2. In `compiler/index_links.py`, `_INDEX_LOCATOR_NUM_RE` required punctuation before locators, so Roman volume markers preceded by a word (`and i. 2`), a closing HTML tag (`</em> i. 193`), or a bare number (`310 iii. 25`) leaked Vol I/II locators into Vol III links; additionally `index_line_continues_locators()` and `<br>` continuation handling dropped two-line Roman volume markers (`iii.<br>342.`).
+3. `split_display_title()` (`compiler/reading_edition.py`) and `chapter/name.html` (`akshara_site_v2`) omitted comma `,` after `Book <N>` / `PART <N>`, leaving `, Chapter I — ...` across `72` chapters in *Comprehensive History of India* Vols I & II (while `reading/text.html` in `akshara_site_v2` also needed to preserve opening `<h2 class="sec-h1">` when it holds a `fn-ref` anchor).
+
+**Decided:** Scoped `pm`'s `context { here().position() ... }` inside a single indivisible `box(width: 0pt, ...)` with `#contents-page()` ending in `pagebreak(to: "odd")`, lining numerals on `#about-page` links and SHA-256 digests, and `hyphenate: false` on imprints; extended `index_links.py` to match lowercase Roman volume markers cleanly after tags/words/numbers and across `<br>` / multi-line boundaries (guarded against `q.v.` and `chap.` prefixes); and added comma delimiter stripping to `split_display_title()` (`reading_edition.py`).
+
+

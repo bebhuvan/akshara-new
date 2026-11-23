@@ -353,8 +353,8 @@ def _close_node_spacing(node: dict[str, Any], quotes: list[int]) -> int:
 
 
 _TITLE_LABEL_RES = (
-    re.compile(r"^((?:PART|Part)\s+[IVXLC]+\.?|[IVXLC]+\.(?:\d+\.)?)[.:—–\s]*(.+)$"),
-    re.compile(r"^((?:CHAPTER|Chapter|LECTURE|Lecture|BOOK|Book)\s+[IVXLC\d]+)[.:—–\s]*(.+)$"),
+    re.compile(r"^((?:PART|Part)\s+[IVXLC]+\.?|[IVXLC]+\.(?:\d+\.)?)[.,:—–\s]*(.+)$"),
+    re.compile(r"^((?:CHAPTER|Chapter|LECTURE|Lecture|BOOK|Book)\s+[IVXLC\d]+)[.,:—–\s]*(.+)$"),
     re.compile(r"^(\d{4}[–-]\d{2,4})[.:—–\s]+(.+)$"),
 )
 _SMALL_WORDS = frozenset({"of", "the", "and", "or", "in", "to", "a", "an", "on", "at", "by", "for", "from", "with"})
@@ -404,9 +404,9 @@ def split_display_title(title: str) -> tuple[str, str]:
     raw = re.sub(r"\s+", " ", title).strip()
     for pattern in _TITLE_LABEL_RES:
         m = pattern.match(raw)
-        if m and m.group(2).lstrip(".:—– \t").strip():
+        if m and m.group(2).lstrip(".,:—– \t").strip():
             label = m.group(1).rstrip(".:")
-            rest = _strip_title_end_punct(m.group(2).lstrip(".:—– \t").strip())
+            rest = _strip_title_end_punct(m.group(2).lstrip(".,:—– \t").strip())
             return label, _title_case_capitals(rest)
     return "", _title_case_capitals(_strip_title_end_punct(raw))
 

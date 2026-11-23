@@ -138,3 +138,90 @@ def test_per_entry_volume_state_guard_links_matching_volume_only() -> None:
     assert "#page-23" not in out1 and "#page-45" not in out1
     assert "#page-10" not in out2 and ">ii<" not in out2 and ">iii<" not in out2
     assert '<a class="index-folio-link" href="02-ch.html#page-96">96</a>' in out2
+
+
+def test_multivolume_markers_after_space_html_tags_and_breaks() -> None:
+    from akshara.compiler.index_links import index_line_continues_locators
+
+    targets = {
+        "1": ("01-front", 1),
+        "2": ("01-front", 2),
+        "3": ("02-contents", 5),
+        "10": ("03-ch", 24),
+        "11": ("03-ch", 25),
+        "15": ("03-ch", 29),
+        "25": ("03-ch", 39),
+        "143": ("04-ch", 159),
+        "193": ("04-ch", 209),
+        "240": ("05-ch", 256),
+        "274": ("06-ch", 300),
+        "342": ("07-ch", 368),
+        "465": ("09-ch", 513),
+        "466": ("09-ch", 514),
+        "i": ("01-front", 1),
+        "ii": ("01-front", 2),
+        "iii": ("02-contents", 5),
+    }
+
+    def href(s: str, p: int) -> str:
+        return f"{s}.html#page-{p}"
+
+    # 1. Volume marker preceded by word + space ("and i. 2, 10, ...")
+    acc = "Accommodation for travellers. See <em>Choultry</em>, Inn, and i. 2, 10, 11, 15, 274. ii. 175. iii. 465, 466."
+    out_acc = linkify_index_folios_html(acc, folio_targets=targets, build_href=href, book_volume=3)
+    for leaked in ("#page-1", "#page-2", "#page-24", "#page-25", "#page-29", "#page-300"):
+        assert leaked not in out_acc, out_acc
+    assert '<a class="index-folio-link" href="09-ch.html#page-513">465</a>' in out_acc
+    assert '<a class="index-folio-link" href="09-ch.html#page-514">466</a>' in out_acc
+
+    # 2. Volume marker after closing HTML tag
+    mys = "<em>Mysore, &amp;c.</em> i. 193."
+    out_mys = linkify_index_folios_html(mys, folio_targets=targets, build_href=href, book_volume=3)
+    assert "<a " not in out_mys
+
+    # 3. Volume marker after bare number
+    bah = "Bahadury Pagoda, 310 iii. 25."
+    out_bah = linkify_index_folios_html(bah, folio_targets=targets, build_href=href, book_volume=3)
+    assert ">iii<" not in out_bah
+    assert '<a class="index-folio-link" href="03-ch.html#page-39">25</a>' in out_bah
+
+    # 4. Internal <br> after Roman volume marker
+    kal = "<em>Kalikantama</em>, iii.<br>342."
+    out_kal = linkify_index_folios_html(kal, folio_targets=targets, build_href=href, book_volume=3)
+    assert "#page-5" not in out_kal and ">iii<" not in out_kal
+    assert '<a class="index-folio-link" href="07-ch.html#page-368">342</a>' in out_kal
+
+    jai = "<em>Jainas</em>, i.<br>143, 240."
+    out_jai = linkify_index_folios_html(jai, folio_targets=targets, build_href=href, book_volume=3)
+    assert "<a " not in out_jai
+
+    # 5. Cross-line continuation + guards against false Roman volume markers ("q. v.", "Henry V.", single-vol Roman)
+    assert index_line_continues_locators("Kalikantama, iii.") is True
+    assert index_line_continues_locators("See Mysore, q. v.") is False
+    assert index_line_continues_locators("See chap. ii.") is False
+
+    state: list[int | None] = [None]
+    l1 = linkify_index_folios_html(
+        "<em>Kalikantama</em>, iii.", folio_targets=targets, build_href=href, book_volume=3, entry_volume_state=state
+    )
+    assert "<a " not in l1 and state == [3]
+    l2 = linkify_index_folios_html(
+        "342.",
+        folio_targets=targets,
+        build_href=href,
+        allow_leading_locator=True,
+        book_volume=3,
+        entry_volume_state=state,
+    )
+    assert '<a class="index-folio-link" href="07-ch.html#page-368">342</a>' in l2
+
+    # q.v. and structural Roman in multi-volume index stay unlinked and do NOT clobber entry_volume_state
+    state2: list[int | None] = [None]
+    out_qv = linkify_index_folios_html(
+        "See Mysore, q. v.", folio_targets=targets, build_href=href, book_volume=3, entry_volume_state=state2
+    )
+    assert "<a " not in out_qv and state2 == [None]
+
+    # Single-volume index still allows Roman preface folio at end of line
+    out_single = linkify_index_folios_html("Preface, iii.", folio_targets=targets, build_href=href, book_volume=None)
+    assert '<a class="index-folio-link" href="02-contents.html#page-5">iii</a>' in out_single

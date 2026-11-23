@@ -10,9 +10,11 @@ from typing import Any
 _ANY_FOLIO_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
 _STRIP_HTML_TAGS_RE = re.compile(r"<[^>]+>")
 _INDEX_LOCATOR_NUM_RE = re.compile(
-    r"(?:(?<=,\s)|(?<=;\s)|(?<=:\s)|(?<=\.\s)|(?<=[–—-]))(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))",
+    r"(?:(?<=,\s)|(?<=;\s)|(?<=:\s)|(?<=\.\s)|(?<=[–—-]))(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))"
+    r"|(?-i:(?<![A-Za-z0-9.])([ivx]{1,5})(?=\.(?:\s+\d|\s*$)))",
     re.IGNORECASE,
 )
+_INDEX_VOL_MARKER_END_RE = re.compile(r"(?:^|[\s(,;:])([ivx]{1,5})\.$")
 _INDEX_LEADING_LOCATOR_RE = re.compile(
     r"^(\s*)(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))",
     re.IGNORECASE,
@@ -140,7 +142,17 @@ def collect_folio_targets(
 
 def index_line_continues_locators(prev_plain: str) -> bool:
     s = prev_plain.rstrip()
-    return bool(s) and (not s.endswith((".", "?", "!")) or bool(_INDEX_ABBREV_DOT_END_RE.search(s)))
+    if not s:
+        return False
+    if not s.endswith((".", "?", "!")) or _INDEX_ABBREV_DOT_END_RE.search(s):
+        return True
+    m_vol = _INDEX_VOL_MARKER_END_RE.search(s)
+    if m_vol:
+        before_vol = s[: m_vol.start(1)]
+        if not _INDEX_QV_BEFORE_RE.search(before_vol) and not _INDEX_STRUCT_PREFIX_RE.search(before_vol):
+            vol_n = _roman_to_int(m_vol.group(1))
+            return vol_n is not None and 1 <= vol_n <= 20
+    return False
 
 
 def linkify_index_folios_html(
@@ -164,7 +176,10 @@ def linkify_index_folios_html(
         r"|<[^>]+>)",
         rendered_html,
     )
-    plain_parts = [(_STRIP_HTML_TAGS_RE.sub("", p) if i % 2 == 1 else p) for i, p in enumerate(parts)]
+    plain_parts = [
+        ("\n" if p.lower().startswith("<br") else (_STRIP_HTML_TAGS_RE.sub("", p) if i % 2 == 1 else p))
+        for i, p in enumerate(parts)
+    ]
     out: list[str] = []
     for idx, seg in enumerate(parts):
         if idx % 2 == 1 or not seg:
@@ -179,17 +194,6 @@ def linkify_index_folios_html(
             after_seg = seg[end:]
             after_txt = after_seg + suffix_plain
 
-            # Volume markers like "i. 23, 45; ii. 10; iii. 96" advance the entry's active volume.
-            if (
-                tok.islower()
-                and re.match(r"^\.\s+\d", after_seg)
-                and (not before_txt or before_txt[-1] in " \t\n,;:.(")
-            ):
-                vol_n = _roman_to_int(tok)
-                if vol_n is not None and 1 <= vol_n <= 20:
-                    cur_vol[0] = vol_n
-                    return tok
-
             if _INDEX_ERA_BEFORE_RE.search(before_txt) or _INDEX_ERA_AFTER_RE.search(after_txt):
                 return tok
             if re.search(r"\bvol(?:ume)?\.?\s*$", before_txt, re.I):
@@ -201,6 +205,18 @@ def linkify_index_folios_html(
                 return tok
             if tok.lower() == "v" and _INDEX_QV_BEFORE_RE.search(before_txt):
                 return tok
+
+            # Volume markers like "i. 23, 45; ii. 10; iii. 96", "and i. 2", or "iii.<br>342" update active volume.
+            if (
+                tok.islower()
+                and (re.match(r"^\.\s+\d", after_txt) or (book_volume is not None and re.match(r"^\.\s*$", after_txt)))
+                and (not before_txt or before_txt[-1] in " \t\n,;:.(")
+            ):
+                vol_n = _roman_to_int(tok)
+                if vol_n is not None and 1 <= vol_n <= 20:
+                    cur_vol[0] = vol_n
+                    return tok
+
             if _INDEX_DOUBLE_INITIAL_RE.search(before_txt):
                 return tok
             m_init = _INDEX_SINGLE_INITIAL_RE.search(before_txt)
@@ -233,8 +249,10 @@ def linkify_index_folios_html(
             )
 
         prev_tag = parts[idx - 1] if idx >= 1 else ""
-        can_lead = (idx == 0 and allow_leading_locator) or (
-            idx >= 2 and ("folio-turn" in prev_tag or "folio-trigger" in prev_tag)
+        can_lead = (
+            (idx == 0 and allow_leading_locator)
+            or (idx >= 2 and ("folio-turn" in prev_tag or "folio-trigger" in prev_tag))
+            or (idx >= 2 and prev_tag.lower().startswith("<br") and index_line_continues_locators(prefix_plain))
         )
         lead_done = 0
         lead_out = ""
@@ -253,7 +271,12 @@ def linkify_index_folios_html(
                 lead_out = f"{m_lead.group(1)}{_repl_tok(m_lead.group(2), m_lead.start(2), m_lead.end(2))}"
         tail_seg = seg[lead_done:]
         tail_out = _INDEX_LOCATOR_NUM_RE.sub(
-            lambda m: _repl_tok(m.group(1), lead_done + m.start(1), lead_done + m.end(1)), tail_seg
+            lambda m: _repl_tok(
+                m.group(1) or m.group(2),
+                lead_done + m.start(1 if m.group(1) is not None else 2),
+                lead_done + m.end(1 if m.group(1) is not None else 2),
+            ),
+            tail_seg,
         )
         out.append(lead_out + tail_out)
 
