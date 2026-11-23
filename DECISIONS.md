@@ -1010,3 +1010,50 @@ Following our `D38` Corpus Evidence Gate audit across all 47 compiled editions (
 
 
 
+
+---
+
+## D49 — Post-assembly audit (`akshara audit-book`) adopted (recorded 2026-11-23)
+
+**Context:** Built and run on 2026-11-22 (commits `47b7c5b`..`4913b04`; spec now in
+`reviews/archive/2026-11-22-post-assembly-audit-spec.md`; results in `docs/LAB_NOTEBOOK.md`), but no
+decision entry was written at the time. This entry records it.
+
+**Decided:** Keep `audit-book` as an optional Zone B pass that writes only to
+`books/<id>/corrections/auto_qa.json` (lowest-priority correction layer, removable in one step),
+with its character-conservation, token-scope and transactional non-regression gates.
+
+**Known limit (found 2026-11-23, `reviews/2026-11-23-assembly-quality-diagnosis.md`):** it inspects
+only spots that existing rules have flagged, so defect classes no rule flags are invisible to it.
+Its "0 regressions" is measured by its own counters, not against a known-correct answer.
+
+**Rejected:** Nothing new; this records an earlier choice.
+
+---
+
+## D50 — Agent rules rewritten: output-first audits, evidence-first fixes, honesty rules; three skills (2026-11-23)
+
+**Context:** Each audit round found new assembly defects, and two independent agents (Claude and
+Gemini) given the same brief each made confident claims that the data contradicted
+(`reviews/2026-11-23-assembly-quality-diagnosis.md`). The owner had to repeat the same working
+rules to every new session.
+
+**Decided:**
+1. `AGENTS.md` rewritten in plain language with three new sections every agent follows: A — how to
+   audit (output first, against the scan; detector hits are suspects, not findings; never trust block
+   types when hunting assembly bugs); B — how to change things (prove first; book correction vs
+   always-true rule vs heuristic with the rule of three; test first; corpus replay shows change, not
+   correctness, so look at changed pages; corrections must survive re-extraction); C — honesty
+   (every number from a command run this session; named always-true rules the build must enforce).
+   All earlier invariants kept unchanged as section D; old "Rule 3"/"Rule 4" are now §D3/§D4.
+2. Procedures as skills, which point to the rules instead of copying them: `akshara-audit` and
+   `akshara-change` in `.claude/skills/` (versioned with the repo), `verify-before-claiming` as a
+   global skill. All three are linked into `~/.gemini/config/skills/` so Gemini loads the same files.
+3. Always-true rules (§C2) are encouraged without the rule of three; heuristics still need it.
+
+**Why:** The rules were already partly in D33/D38, but scattered and written for code, not for
+audits; the repeated failure was claiming defects or fixes without looking at the output and scan.
+
+**Rejected:** One skill per defect class (sprawl, and the content drifts from the repo); copying
+project facts into skills (they go stale); leaving the rules only in `DECISIONS.md` (agents do not
+read it first).

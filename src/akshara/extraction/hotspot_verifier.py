@@ -1494,7 +1494,7 @@ def verify_existing_run_hotspots(
                                     "note_label": str(zlbl) if zlbl is not None else None,
                                 }
                             )
-                        # Diplomatic fidelity (AGENTS.md Rule 4): never invent or bracket-insert a footnote
+                        # Diplomatic fidelity (AGENTS.md §D4): never invent or bracket-insert a footnote
                         # label (`[21]`) when the compositor omitted the lead slug; keep `note_label: None`
                         # and record any candidate callout parity hint strictly in the editorial note.
 
