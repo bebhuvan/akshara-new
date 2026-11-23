@@ -25,6 +25,8 @@ from akshara.compiler.reading_edition import (
         ("Bombay Association : 363-4", "Bombay Association: 363-4"),
         ("“ A knowledge of the commonplace", "“A knowledge of the commonplace"),
         ("let us lay a wager ”.", "let us lay a wager”."),
+        ("a duet ‘ Hame never cam He ’, a very", "a duet ‘Hame never cam He’, a very"),
+        ("p ‘ Whoop ! whoop ! ’) playing", "p ‘Whoop! whoop!’) playing"),
         ("<i>L’Art de la guerre</i> ; I saw", "<i>L’Art de la guerre</i>; I saw"),
         (
             "night’s dark sky,<sup>[[NOTE:sec-08-fn-001:1:*]]</sup> !",
@@ -42,6 +44,7 @@ def test_compositor_space_before_marks_is_closed(printed: str, reading: str) -> 
         "in the ratio 3 : 2 of the whole",  # a ratio between numbers
         "an editorial query ( ? ) in the text",  # nothing before the mark to close onto
         "’tis well, he said",  # an elision, not a closing quote
+        "in the ’90s, and the boys’ books",  # elisions and a possessive
         "[[FOLIO:42:4]]Thrice drank the Soma",  # tokens are never edited
         "plain text with no marks",
     ],

@@ -1027,8 +1027,9 @@ Liberation Serif from the build machine and every EPUB in the device default.
 1. **One reading copy, made in one place (`compiler/reading_edition.py`).** `build_reading_edition()` deep-copies
    the `BookAST` and, for presentation only: folds a stanza-number heading followed by verse into `stanza_label` on
    that verse; joins verse cut by a page turn (always within numbered stanzas; elsewhere only when the page ends
-   mid-sentence) with a `[[FOLIO]]` mark inside; closes the compositor's space before `! ? ; :` and inside double
-   quotation marks (never a colon between numbers, never inside tags or tokens); and moves the sections a book
+   mid-sentence) with a `[[FOLIO]]` mark inside; closes the compositor's space before `! ? ; :` and inside
+   quotation marks (never a colon between numbers, never inside tags or tokens; a right single mark followed by a
+   letter or digit is an elision such as `’tis`, never a closing quote, so its space is kept); and moves the sections a book
    lists under `[reading] original_volume` in `book.toml` to the end, as `backmatter` with
    `reading_group = "original_volume"`. A listed slug that does not exist stops the compile.
 2. **Who reads which.** Web chapters (Hugo), the standalone web reader, EPUB and print HTML/PDF render from the
@@ -1045,8 +1046,7 @@ Liberation Serif from the build machine and every EPUB in the device default.
 
 **Rejected:** Changing the master text (breaks the fidelity rule and the hashes proofing relies on); fixing each
 renderer separately (the drift this repo's Rule 3 forbids); detecting advertisement sections by title (a wrong
-guess would hide a real chapter; listing them is one line per book and visible); single quotation marks (the
-closing mark is also the apostrophe of elisions such as `’tis`).
+guess would hide a real chapter; listing them is one line per book and visible).
 
 **Not yet done:** language marks for Sanskrit/Persian passages; chromium embeds the variable font as Type 3 (fine
 on screen, to be replaced by the PDF typesetter); the one-page HTML is still the print file (next phase).

@@ -6,7 +6,7 @@ presentation only, never the author's or printer's words:
 
 - stanza numbers printed above verse become labels on the stanza, not headings;
 - a stanza the printed page turn cut in two is joined again, with the page mark kept inside it;
-- the space compositors set before ! ? ; : and inside double quotation marks is closed up;
+- the space compositors set before ! ? ; : and inside quotation marks is closed up;
 - sections the book declares as part of the original volume only (publishers' catalogues,
   series advertisements) move to the end of the book.
 
@@ -31,15 +31,16 @@ _PROTECTED_RE = re.compile(r"(\[\[[A-Z]+:[^\]]*\]\]|<[^>]+>)")
 # A space before ! ? ; : that ends a word or a closing mark, followed by a break, a closing
 # mark, a dash, a tag or a token. The colon between two numbers ("3 : 2") is left alone.
 _SPACE_BEFORE_PUNCT_RE = re.compile(r"(?<=[\w’”\"')\]\.])[    ]+(?=([!?;:])(?:$|[\s”’\"')\]—–<]|\[\[))")
-_SPACE_AFTER_OPEN_QUOTE_RE = re.compile(r"(^|[\s(\[—–])“[    ]+(?=\S)")
-_SPACE_BEFORE_CLOSE_QUOTE_RE = re.compile(r"(?<=\S)[    ]+”")
+_SPACE_AFTER_OPEN_QUOTE_RE = re.compile(r"(^|[\s(\[—–])([“‘])[ \u00a0\u2009\u202f]+(?=\S)")
+# A right single mark followed by a letter or digit is an elision (’tis, ’90), never a closing quote.
+_SPACE_BEFORE_CLOSE_QUOTE_RE = re.compile(r"(?<=[^\s“‘])[ \u00a0\u2009\u202f]+(”|’(?!\w))")
 
 _TERMINAL_LINE_END_RE = re.compile(r"[.!?][\s”’\"')\]]*$")
 _FOLIO_TOKEN_RE = re.compile(r"\[\[(?:FN)?FOLIO:[^\]]*\]\]")
 
 
 def close_printer_spacing(tagged_text: str) -> tuple[str, int]:
-    """Close the compositor's space before ! ? ; : and inside double quotes. Returns (text, changes)."""
+    """Close the compositor's space before ! ? ; : and inside quotation marks. Returns (text, changes)."""
     if not tagged_text:
         return tagged_text, 0
     parts = _PROTECTED_RE.split(tagged_text)
@@ -81,14 +82,14 @@ def _close_in_segment(seg: str) -> tuple[str, int]:
     def _drop_after_open(m: re.Match[str]) -> str:
         nonlocal count
         count += 1
-        return f"{m.group(1)}“"
+        return f"{m.group(1)}{m.group(2)}"
 
     seg = _SPACE_AFTER_OPEN_QUOTE_RE.sub(_drop_after_open, seg)
 
-    def _drop_before_close(_m: re.Match[str]) -> str:
+    def _drop_before_close(m: re.Match[str]) -> str:
         nonlocal count
         count += 1
-        return "”"
+        return m.group(1)
 
     seg = _SPACE_BEFORE_CLOSE_QUOTE_RE.sub(_drop_before_close, seg)
     return seg, count

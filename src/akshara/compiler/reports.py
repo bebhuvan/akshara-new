@@ -33,7 +33,7 @@ def _reading_layer_lines(stats: dict[str, Any]) -> list[str]:
     done: list[str] = []
     if stats.get("spacing_closed"):
         done.append(
-            f"the space the compositor set before `! ? ; :` and inside double quotation marks is closed up "
+            f"the space the compositor set before `! ? ; :` and inside quotation marks is closed up "
             f"(**{stats['spacing_closed']}** places)"
         )
     if stats.get("stanza_labels"):
