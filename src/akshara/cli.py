@@ -2,6 +2,7 @@
 
 Replaces 24 fragmented legacy scripts with a single coherent subcommand tree:
 - `init-book`      : Scaffold `books/<book_id>/book.toml` & `dossier.md`
+- `fetch-scan-record`: Keep the Internet Archive's record of the scan (holding library, date, ppi)
 - `fetch-archive`  : Download Archive.org `_jp2.zip` + PDF + `scandata` & build clean `<book_id>.originals.pdf`
 - `triage-pdf`     : Gate 1 & Gate 2 deterministic PDF complexity classifier (`C1`–`C4`) & stratified canary selector
 - `prepare-source` : Rebuild Archive.org PDF from local `_jp2.zip` + `scandata.xml`
@@ -133,6 +134,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_fetch.add_argument(
         "--purge-cache", action="store_true", help="Delete downloaded _jp2.zip cache after building .originals.pdf"
     )
+
+    # fetch-scan-record
+    p_scanrec = sub.add_parser(
+        "fetch-scan-record",
+        help="Fetch the Internet Archive's record of a book's scan into books/<book_id>/scan_record.json",
+    )
+    p_scanrec.add_argument("book_id", nargs="?")
+    p_scanrec.add_argument("--all", action="store_true", help="Every book with an archive_id that has no record yet")
 
     # extract
     p_ext = sub.add_parser("extract", help="Run VLM extraction pipeline on a book")
@@ -440,6 +449,27 @@ def main(argv: list[str] | None = None) -> int:
         scandata_xml = Path(args.scandata).read_text(encoding="utf-8")
         res = build_originals_pdf(args.pdf, args.jp2_zip, scandata_xml, out_pdf, workers=args.workers)
         print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "fetch-scan-record":
+        from akshara.source.scan_record import fetch_scan_record, scan_record_path
+
+        if args.all:
+            ids = sorted(p.parent.name for p in repo.books_dir.glob("*/book.toml"))
+        elif args.book_id:
+            ids = [args.book_id]
+        else:
+            raise ValueError("Pass a book_id or --all.")
+        fetched = []
+        for bid in ids:
+            cfg = BookConfig.load(bid, paths=repo)
+            target = scan_record_path(repo.book_dir(bid))
+            if not cfg.archive_id or (args.all and target.is_file()):
+                continue
+            record = fetch_scan_record(cfg.archive_id)
+            target.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            fetched.append(bid)
+        print(json.dumps({"fetched": fetched}, indent=2))
         return 0
 
     if args.command == "fetch-archive":
