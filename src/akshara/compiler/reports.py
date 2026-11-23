@@ -36,6 +36,8 @@ def _reading_layer_lines(stats: dict[str, Any]) -> list[str]:
             f"the space the compositor set before `! ? ; :` and inside quotation marks is closed up "
             f"(**{stats['spacing_closed']}** places)"
         )
+    if stats.get("quotes_curled"):
+        done.append(f"**{stats['quotes_curled']}** straight quotation marks and apostrophes are set as curly ones")
     if stats.get("stanza_labels"):
         done.append(f"**{stats['stanza_labels']}** printed stanza numbers are set as labels on their stanzas")
     if stats.get("stanza_joins"):

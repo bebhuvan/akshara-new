@@ -1029,7 +1029,9 @@ Liberation Serif from the build machine and every EPUB in the device default.
    that verse; joins verse cut by a page turn (always within numbered stanzas; elsewhere only when the page ends
    mid-sentence) with a `[[FOLIO]]` mark inside; closes the compositor's space before `! ? ; :` and inside
    quotation marks (never a colon between numbers, never inside tags or tokens; a right single mark followed by a
-   letter or digit is an elision such as `’tis`, never a closing quote, so its space is kept); and moves the sections a book
+   letter or digit is an elision such as `’tis`, never a closing quote, so its space is kept); sets the straight
+   `'` and `"` a reader sometimes emits as the printer's curly marks (an apostrophe opening `’tis`, `’twas` or a
+   year such as `’90s` is an elision, from a fixed list, not an opening quote); and moves the sections a book
    lists under `[reading] original_volume` in `book.toml` to the end, as `backmatter` with
    `reading_group = "original_volume"`. A listed slug that does not exist stops the compile.
 2. **Who reads which.** Web chapters (Hugo), the standalone web reader, EPUB and print HTML/PDF render from the

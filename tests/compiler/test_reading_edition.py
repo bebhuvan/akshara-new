@@ -10,6 +10,7 @@ from akshara.compiler.house_type import HOUSE_FONTS, font_face_css, house_font_f
 from akshara.compiler.reading_edition import (
     build_reading_edition,
     close_printer_spacing,
+    curl_straight_quotes,
     fold_stanza_labels,
     join_split_stanzas,
     verse_inner_html,
@@ -156,3 +157,23 @@ def test_house_fonts_are_present_and_declared() -> None:
     assert len(files) == len(HOUSE_FONTS) == 6
     css = font_face_css({f.file_name: f"fonts/{f.file_name}" for f in HOUSE_FONTS})
     assert css.count("@font-face") == 6 and 'font-family: "Newsreader"' in css
+
+
+@pytest.mark.parametrize(
+    ("emitted", "printed"),
+    [
+        ("the Jesuits' convent", "the Jesuits’ convent"),
+        ("the Emperor's departure", "the Emperor’s departure"),
+        ("'tis well, and 'twas so", "’tis well, and ’twas so"),
+        ("in the '90s", "in the ’90s"),
+        ("said 'unknown when or where.'", "said ‘unknown when or where.’"),
+        ('"Is it?" he asked', "“Is it?” he asked"),
+        ("<i>Akbar</i>'s court", "<i>Akbar</i>’s court"),
+    ],
+)
+def test_straight_marks_become_the_printers_curly_ones(emitted: str, printed: str) -> None:
+    assert curl_straight_quotes(emitted)[0] == printed
+
+
+def test_tokens_keep_their_straight_characters() -> None:
+    assert curl_straight_quotes("[[NOTE:a'b:1:*]] it's") == ("[[NOTE:a'b:1:*]] it’s", 1)

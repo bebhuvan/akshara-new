@@ -6,6 +6,7 @@ presentation only, never the author's or printer's words:
 
 - stanza numbers printed above verse become labels on the stanza, not headings;
 - a stanza the printed page turn cut in two is joined again, with the page mark kept inside it;
+- straight quotation marks and apostrophes a reader emitted are set as the printer's curly ones;
 - the space compositors set before ! ? ; : and inside quotation marks is closed up;
 - sections the book declares as part of the original volume only (publishers' catalogues,
   series advertisements) move to the end of the book.
@@ -37,6 +38,65 @@ _SPACE_BEFORE_CLOSE_QUOTE_RE = re.compile(r"(?<=[^\s“‘])[ \u00a0\u2009\u202f
 
 _TERMINAL_LINE_END_RE = re.compile(r"[.!?][\s”’\"')\]]*$")
 _FOLIO_TOKEN_RE = re.compile(r"\[\[(?:FN)?FOLIO:[^\]]*\]\]")
+
+
+# Words that begin with an apostrophe because letters were left out, not because a quotation opens.
+_ELISIONS = frozenset(
+    {
+        "tis",
+        "twas",
+        "twere",
+        "twill",
+        "twould",
+        "em",
+        "neath",
+        "gainst",
+        "mid",
+        "midst",
+        "tween",
+        "twixt",
+        "ere",
+        "cause",
+        "bout",
+        "round",
+        "n",
+        "s",
+    }
+)
+_OPENING_CONTEXT = set(" \t\n([{—–‘“/") | {""}
+
+
+def curl_straight_quotes(tagged_text: str) -> tuple[str, int]:
+    """Turn the straight ' and " a reader sometimes emits into the printer's curly marks."""
+    if not tagged_text or ("'" not in tagged_text and '"' not in tagged_text):
+        return tagged_text, 0
+    parts = _PROTECTED_RE.split(tagged_text)
+    out: list[str] = []
+    prev = ""
+    changes = 0
+    for idx, part in enumerate(parts):
+        if idx % 2 == 1:
+            out.append(part)
+            continue
+        chars = list(part)
+        for i, ch in enumerate(chars):
+            before = chars[i - 1] if i else prev
+            if ch == "'":
+                if before in _OPENING_CONTEXT:
+                    word = re.match(r"[A-Za-z]+|\d", part[i + 1 :])
+                    elided = bool(word) and (word.group(0).isdigit() or word.group(0).lower() in _ELISIONS)
+                    chars[i] = "’" if elided else "‘"
+                else:
+                    chars[i] = "’"
+                changes += 1
+            elif ch == '"':
+                chars[i] = "“" if before in _OPENING_CONTEXT else "”"
+                changes += 1
+        new = "".join(chars)
+        out.append(new)
+        if new:
+            prev = new[-1]
+    return "".join(out), changes
 
 
 def close_printer_spacing(tagged_text: str) -> tuple[str, int]:
@@ -197,18 +257,22 @@ def join_split_stanzas(nodes: list[dict[str, Any]]) -> tuple[list[dict[str, Any]
 _TEXT_FIELDS = ("tagged_text", "caption_tagged")
 
 
-def _close_node_spacing(node: dict[str, Any]) -> int:
+def _close_node_spacing(node: dict[str, Any], quotes: list[int]) -> int:
     changes = 0
     for field in _TEXT_FIELDS:
         val = node.get(field)
         if isinstance(val, str) and val:
             node[field], n = close_printer_spacing(val)
+            node[field], q = curl_straight_quotes(node[field])
             changes += n
+            quotes[0] += q
     for m in node.get("margin_notes") or []:
         val = m.get("tagged_text")
         if isinstance(val, str) and val:
             m["tagged_text"], n = close_printer_spacing(val)
+            m["tagged_text"], q = curl_straight_quotes(m["tagged_text"])
             changes += n
+            quotes[0] += q
     return changes
 
 
@@ -225,17 +289,24 @@ def build_reading_edition(ast_doc: dict[str, Any], *, original_volume_slugs: lis
             f"Known sections: {sorted(known)}"
         )
 
-    stats = {"stanza_labels": 0, "stanza_joins": 0, "spacing_closed": 0, "original_volume_sections": len(wanted)}
+    stats = {
+        "stanza_labels": 0,
+        "stanza_joins": 0,
+        "spacing_closed": 0,
+        "quotes_curled": 0,
+        "original_volume_sections": len(wanted),
+    }
+    quotes = [0]
     for sec in sections:
         nodes, folded = fold_stanza_labels(list(sec.get("nodes") or []))
         nodes, joined = join_split_stanzas(nodes)
         stats["stanza_labels"] += folded
         stats["stanza_joins"] += joined
         for node in nodes:
-            stats["spacing_closed"] += _close_node_spacing(node)
+            stats["spacing_closed"] += _close_node_spacing(node, quotes)
         sec["nodes"] = nodes
         for fn in sec.get("footnotes") or []:
-            stats["spacing_closed"] += _close_node_spacing(fn)
+            stats["spacing_closed"] += _close_node_spacing(fn, quotes)
 
     if wanted:
         moved = [s for s in sections if s.get("slug") in wanted]
@@ -244,6 +315,7 @@ def build_reading_edition(ast_doc: dict[str, Any], *, original_volume_slugs: lis
             s["kind"] = "backmatter"
             s["reading_group"] = "original_volume"
         sections = kept + moved
+    stats["quotes_curled"] = quotes[0]
     doc["sections"] = sections
     doc["reading_layer"] = {"version": READING_LAYER_VERSION, **stats}
     return doc
