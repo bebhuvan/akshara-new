@@ -181,3 +181,12 @@ def test_escaped_newlines_from_model_json_become_real_line_breaks() -> None:
     # A real break before a list item is still a break.
     assert nfc_text("first\\ni. second") == "first\ni. second"
     assert nfc_text("no escapes here") == "no escapes here"
+    # Adversarial review: a word boundary does not end a command before "_", and formula spans are never touched.
+    assert nfc_text(r"gradient \nabla_x of f") == r"gradient \nabla_x of f"
+    assert (
+        nfc_text(r"<formula>\nu + \ne + \noindent</formula> and\nthen")
+        == "<formula>\\nu + \\ne + \\noindent</formula> and\nthen"
+    )
+    assert nfc_text(r"cost $\nu_1$ here") == r"cost $\nu_1$ here"
+    # English words that happen to follow the escape are prose, not commands.
+    assert nfc_text(r"it\nexists at the\nmid-day and runs\nparallel") == "it\nexists at the\nmid-day and runs\nparallel"

@@ -17,12 +17,12 @@ import json
 import re
 from typing import Any
 
+from akshara.core.hashes import count_escaped_newlines
+
 _TAG_OR_PLACEHOLDER_RE = re.compile(r"<[^>]+>|\[\[[^\]]*\]\]")
-# Literal "\n" / "\t" from double-escaped model JSON; formula commands (\neq, \nabla, \text, \times, ...) are not.
-_ESCAPED_CONTROL_RE = re.compile(
-    r"\\n(?!(?:eq|abla|eg|ot|otin|olimits|ewline|ewcommand)\b)"
-    r"|\\t(?!(?:ext|extbf|extit|imes|au|heta|an|o|ilde|op|riangle)\b)"
-)
+# Literal "\t" from double-escaped model JSON; formula commands (\text, \times, ...) are not. Literal "\n"
+# is counted with the same rule that decodes it (`core.hashes.count_escaped_newlines`), so they cannot disagree.
+_ESCAPED_TAB_RE = re.compile(r"\\t(?!(?:ext|extbf|extit|imes|au|heta|an|o|ilde|op|riangle)(?![A-Za-z]))")
 _BLOCK_ID_RE = re.compile(r'"(p\d{4}-b\d{4}(?:-s\d+)*)')
 _BARE_CALLOUT_RE = re.compile(r"<sup>(\d{1,3}|[*†‡§‖¶])</sup>")
 _SENTENCE_END_RE = re.compile(r"""[.!?)\]”"’'—:;।॥]\s*$|\d\s*$|seq\.?\s*$|ff\.?\s*$""")
@@ -67,7 +67,7 @@ def _text_fields(ast_doc: dict[str, Any]) -> list[str]:
 
 def count_escaped_control_sequences(ast_doc: dict[str, Any]) -> int:
     """Always-true rule: published text never contains a literal backslash-n or backslash-t."""
-    return sum(len(_ESCAPED_CONTROL_RE.findall(t)) for t in _text_fields(ast_doc) if "\\" in t)
+    return sum(count_escaped_newlines(t) + len(_ESCAPED_TAB_RE.findall(t)) for t in _text_fields(ast_doc) if "\\" in t)
 
 
 def find_content_blocks_missing_from_ast(
@@ -93,8 +93,9 @@ def find_content_blocks_missing_from_ast(
             continue
         if letters is None:
             letters = _letters("".join(_text_fields(ast_doc)))
-        probes = [own[i : i + 24] for i in range(0, max(1, len(own) - 24), 24)] or [own]
-        if sum(p in letters for p in probes) * 2 < len(probes):
+        # Probe the whole block, tail included, so a block whose opening words recur elsewhere is still checked.
+        probes = [own[i : i + 24] for i in range(0, max(1, len(own) - 23), 24)] + [own[-24:]]
+        if sum(p in letters for p in probes) < 0.8 * len(probes):
             missing.append(blk)
     return missing
 
