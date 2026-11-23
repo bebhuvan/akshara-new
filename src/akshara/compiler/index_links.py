@@ -1,0 +1,262 @@
+"""Shared index-locator collection and HTML linkification across Hugo and Web readers (`D63`)."""
+
+from __future__ import annotations
+
+import html
+import re
+from collections.abc import Callable
+from typing import Any
+
+_ANY_FOLIO_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
+_STRIP_HTML_TAGS_RE = re.compile(r"<[^>]+>")
+_INDEX_LOCATOR_NUM_RE = re.compile(
+    r"(?:(?<=,\s)|(?<=;\s)|(?<=:\s)|(?<=\.\s)|(?<=[–—-]))(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))",
+    re.IGNORECASE,
+)
+_INDEX_LEADING_LOCATOR_RE = re.compile(
+    r"^(\s*)(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))",
+    re.IGNORECASE,
+)
+_INDEX_ABBREV_DOT_END_RE = re.compile(
+    r"\b(?:n|no|nos|pp?|vol|vols|ff|seq|cf|q\.v|etc|ib|ibid|id|op|cit)\.$",
+    re.IGNORECASE,
+)
+_INDEX_ERA_BEFORE_RE = re.compile(
+    r"\b(?:b\.\s*c\.?|a\.\s*d\.?|a\.\s*h\.?|b\.c\.?|a\.d\.?|a\.h\.?|samvat|śaka|saka)\s*(?:[–—-]\s*\d{1,4}\s*)?$",
+    re.IGNORECASE,
+)
+_INDEX_ERA_AFTER_RE = re.compile(
+    r"^\s*(?:[–—-]\s*\d{1,4}\s*)?(?:b\.\s*c\.?|a\.\s*d\.?|a\.\s*h\.?|b\.c\.?|a\.d\.?|a\.h\.?)(?!\w)",
+    re.IGNORECASE,
+)
+_INDEX_STRUCT_PREFIX_RE = re.compile(
+    r"(?:^|[\s(,;])(?:ch(?:ap(?:ter)?)?|app(?:x|endix)?|vol(?:ume)?s?|bk|book|pt|part|sec(?:tion)?|sect|art(?:icle)?|ser|series|fasc|no|nos|fig|pl|plate|tab(?:le)?)\.?\s*$",
+    re.IGNORECASE,
+)
+_INDEX_QV_BEFORE_RE = re.compile(r"(?:^|[\s(,;])(?:q{1,2}|s)\.\s*$", re.IGNORECASE)
+_INDEX_DOUBLE_INITIAL_RE = re.compile(r"(?:^|[\s(,;])[A-Za-z]\.\s+[A-Za-z]\.\s*$")
+_INDEX_SINGLE_INITIAL_RE = re.compile(r"(?:^|[\s(,;])([A-Za-z])\.\s*$")
+_RANGE_LEFT_NUM_RE = re.compile(r"(?:^|[\s,;:.(])(\d{1,4})\s*[–—-]\s*$")
+_BOOK_VOL_RE = re.compile(r"\bvol(?:ume)?\.?\s*([IVX]{1,5}|\d{1,2})\b(?!\s*,\s*No\.?)", re.IGNORECASE)
+_FRONT_BACK_KINDS = frozenset({"frontmatter", "preface", "contents", "half_title", "title_page", "colophon", "index"})
+_ROMAN_VALS = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
+
+
+def _roman_to_int(tok: str) -> int | None:
+    s = tok.strip().lower()
+    if not s or any(ch not in _ROMAN_VALS for ch in s):
+        return None
+    total = 0
+    prev = 0
+    for ch in reversed(s):
+        val = _ROMAN_VALS[ch]
+        total = total - val if val < prev else total + val
+        prev = val
+    return total if total > 0 else None
+
+
+def infer_book_volume(ast_doc: dict[str, Any]) -> int | None:
+    """Infer an edition's volume number from `metadata` without hardcoding any `book_id`."""
+    meta = ast_doc.get("metadata") or {}
+    if meta.get("volume") is not None:
+        raw_v = str(meta["volume"]).strip()
+        if raw_v.isdigit():
+            return int(raw_v)
+        rv = _roman_to_int(raw_v)
+        if rv is not None:
+            return rv
+    for field in ("title", "subtitle"):
+        txt = str(meta.get(field) or "")
+        m = _BOOK_VOL_RE.search(txt)
+        if m:
+            tok = m.group(1)
+            return int(tok) if tok.isdigit() else _roman_to_int(tok)
+    return None
+
+
+def collect_folio_targets(
+    sections: list[dict[str, Any]],
+    *,
+    slug_fn: Callable[[dict[str, Any], int], str] | None = None,
+) -> dict[str, tuple[str, int]]:
+    """Map printed folio strings to `(slug, page_number)`, prioritizing body sections over frontmatter."""
+    targets: dict[str, tuple[str, int]] = {}
+    body_passes = [
+        [
+            (idx, sec)
+            for idx, sec in enumerate(sections)
+            if str(sec.get("kind") or "chapter").lower() not in _FRONT_BACK_KINDS
+        ],
+        [
+            (idx, sec)
+            for idx, sec in enumerate(sections)
+            if str(sec.get("kind") or "chapter").lower() in _FRONT_BACK_KINDS
+        ],
+    ]
+    for is_front_back, group in enumerate(body_passes):
+        for idx, sec in group:
+            slug = slug_fn(sec, idx) if slug_fn is not None else str(sec["slug"])
+
+            def _rec(pnum: int, fol_raw: str | None) -> None:
+                fol_clean = str(fol_raw or "").strip()
+                if not fol_clean or fol_clean.lower().startswith("leaf "):
+                    return
+                if is_front_back and fol_clean.isdigit() and fol_clean in targets:
+                    return
+                if fol_clean not in targets:
+                    targets[fol_clean] = (slug, pnum)
+
+            for node in sec.get("nodes") or []:
+                k = node.get("kind")
+                if k in {"page_anchor", "missing_page_banner"}:
+                    p = int(node["page_number"])
+                    pf = node.get("printed_folio")
+                    _rec(p, pf if pf is not None else (None if is_front_back else str(p)))
+                    continue
+                for field in ("tagged_text", "caption_tagged"):
+                    val = node.get(field)
+                    if isinstance(val, str) and "FOLIO:" in val:
+                        for m in _ANY_FOLIO_RE.finditer(val):
+                            _rec(int(m.group(1)), m.group(2))
+                for mn in node.get("margin_notes") or []:
+                    mt = str(mn.get("tagged_text") or "")
+                    if "FOLIO:" in mt:
+                        for m in _ANY_FOLIO_RE.finditer(mt):
+                            _rec(int(m.group(1)), m.group(2))
+                if k == "table":
+                    for row in [*(node.get("header_rows") or []), *(node.get("body_rows") or [])]:
+                        for cell in row.get("cells") or []:
+                            ct = str(cell.get("tagged_text") or "")
+                            if "FOLIO:" in ct:
+                                for m in _ANY_FOLIO_RE.finditer(ct):
+                                    _rec(int(m.group(1)), m.group(2))
+            for fn in sec.get("footnotes") or []:
+                ft = str(fn.get("tagged_text") or "")
+                if "FOLIO:" in ft:
+                    for m in _ANY_FOLIO_RE.finditer(ft):
+                        _rec(int(m.group(1)), m.group(2))
+    return targets
+
+
+def index_line_continues_locators(prev_plain: str) -> bool:
+    s = prev_plain.rstrip()
+    return bool(s) and (not s.endswith((".", "?", "!")) or bool(_INDEX_ABBREV_DOT_END_RE.search(s)))
+
+
+def linkify_index_folios_html(
+    rendered_html: str,
+    *,
+    folio_targets: dict[str, tuple[str, int]] | None,
+    build_href: Callable[[str, int], str],
+    allow_leading_locator: bool = False,
+    book_volume: int | None = None,
+    entry_volume_state: list[int | None] | None = None,
+) -> str:
+    if not folio_targets or not rendered_html:
+        return rendered_html
+    if entry_volume_state is not None and not allow_leading_locator:
+        entry_volume_state[0] = None
+    cur_vol: list[int | None] = [entry_volume_state[0] if entry_volume_state is not None else None]
+
+    parts = re.split(
+        r"(<a\b[\s\S]*?</a>|<button\b[\s\S]*?</button>"
+        r"|<span\b[^>]*\bclass=[\"'][^\"']*\bfolio-(?:turn|trigger)\b[^\"']*[\"'][^>]*>[\s\S]*?</span>"
+        r"|<[^>]+>)",
+        rendered_html,
+    )
+    plain_parts = [(_STRIP_HTML_TAGS_RE.sub("", p) if i % 2 == 1 else p) for i, p in enumerate(parts)]
+    out: list[str] = []
+    for idx, seg in enumerate(parts):
+        if idx % 2 == 1 or not seg:
+            out.append(seg)
+            continue
+        prefix_plain = "".join(plain_parts[:idx])
+        suffix_plain = "".join(plain_parts[idx + 1 :])
+
+        def _repl_tok(tok: str, start: int, end: int) -> str:
+            before_seg = seg[:start]
+            before_txt = prefix_plain + before_seg
+            after_seg = seg[end:]
+            after_txt = after_seg + suffix_plain
+
+            # Volume markers like "i. 23, 45; ii. 10; iii. 96" advance the entry's active volume.
+            if (
+                tok.islower()
+                and re.match(r"^\.\s+\d", after_seg)
+                and (not before_txt or before_txt[-1] in " \t\n,;:.(")
+            ):
+                vol_n = _roman_to_int(tok)
+                if vol_n is not None and 1 <= vol_n <= 20:
+                    cur_vol[0] = vol_n
+                    return tok
+
+            if _INDEX_ERA_BEFORE_RE.search(before_txt) or _INDEX_ERA_AFTER_RE.search(after_txt):
+                return tok
+            if re.search(r"\bvol(?:ume)?\.?\s*$", before_txt, re.I):
+                vol_n = int(tok) if tok.isdigit() else _roman_to_int(tok)
+                if vol_n is not None:
+                    cur_vol[0] = vol_n
+                return tok
+            if _INDEX_STRUCT_PREFIX_RE.search(before_txt):
+                return tok
+            if tok.lower() == "v" and _INDEX_QV_BEFORE_RE.search(before_txt):
+                return tok
+            if _INDEX_DOUBLE_INITIAL_RE.search(before_txt):
+                return tok
+            m_init = _INDEX_SINGLE_INITIAL_RE.search(before_txt)
+            if m_init:
+                ltr = m_init.group(1).lower()
+                if ltr not in {"p", "i", "v", "x"}:
+                    return tok
+                if ltr in {"i", "v", "x"} and cur_vol[0] is None:
+                    return tok
+
+            if book_volume is not None and cur_vol[0] is not None and cur_vol[0] != book_volume:
+                return tok
+
+            lookup_tok = tok
+            m_rng = _RANGE_LEFT_NUM_RE.search(before_seg)
+            if m_rng and tok.isdigit():
+                left_num = m_rng.group(1)
+                if len(tok) < len(left_num):
+                    expanded = left_num[: len(left_num) - len(tok)] + tok
+                    if int(expanded) <= int(left_num):
+                        return tok
+                    lookup_tok = expanded
+
+            hit = folio_targets.get(lookup_tok) or folio_targets.get(lookup_tok.lower())
+            if not hit:
+                return tok
+            t_slug, t_pnum = hit
+            return (
+                f'<a class="index-folio-link" href="{html.escape(build_href(t_slug, t_pnum))}">{html.escape(tok)}</a>'
+            )
+
+        prev_tag = parts[idx - 1] if idx >= 1 else ""
+        can_lead = (idx == 0 and allow_leading_locator) or (
+            idx >= 2 and ("folio-turn" in prev_tag or "folio-trigger" in prev_tag)
+        )
+        lead_done = 0
+        lead_out = ""
+        if idx == 0:
+            m_vol_lead = re.match(r"^(\s*)([ivxlcdm]{1,5})(?=\.\s+\d)", seg)
+            if m_vol_lead:
+                vol_n = _roman_to_int(m_vol_lead.group(2))
+                if vol_n is not None and 1 <= vol_n <= 20:
+                    cur_vol[0] = vol_n
+                    lead_done = m_vol_lead.end(2)
+                    lead_out = m_vol_lead.group(0)
+        if not lead_done and can_lead:
+            m_lead = _INDEX_LEADING_LOCATOR_RE.match(seg)
+            if m_lead:
+                lead_done = m_lead.end(2)
+                lead_out = f"{m_lead.group(1)}{_repl_tok(m_lead.group(2), m_lead.start(2), m_lead.end(2))}"
+        tail_seg = seg[lead_done:]
+        tail_out = _INDEX_LOCATOR_NUM_RE.sub(
+            lambda m: _repl_tok(m.group(1), lead_done + m.start(1), lead_done + m.end(1)), tail_seg
+        )
+        out.append(lead_out + tail_out)
+
+    if entry_volume_state is not None:
+        entry_volume_state[0] = cur_vol[0]
+    return "".join(out)

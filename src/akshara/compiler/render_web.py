@@ -16,12 +16,16 @@ from pathlib import Path
 from typing import Any
 
 from akshara.core import licence
+from akshara.compiler.index_links import (
+    collect_folio_targets,
+    index_line_continues_locators,
+    infer_book_volume,
+    linkify_index_folios_html,
+)
 from akshara.compiler.reading_edition import verse_inner_html
 from akshara.compiler.render_hugo import (
     DEFAULT_PROOFING_APP_URL,
     format_proofing_href,
-    index_line_continues_locators,
-    linkify_index_folios_html,
     render_hugo_edition,
 )
 from akshara.compiler.web_helpers import (
@@ -130,45 +134,7 @@ def _collect_emitted_folio_targets(sections: list[dict[str, Any]]) -> dict[str, 
     """Map printed folio strings (`'14'`, `'xii'`) to `(chapter_slug, page_number)` strictly for pages
     that emit `id="page-{pnum}"` in their rendered chapter HTML.
     """
-    targets: dict[str, tuple[str, int]] = {}
-    folio_re = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
-    for sec in sections:
-        slug = str(sec["slug"])
-
-        def _record(pnum: int, fol_raw: str) -> None:
-            fol_clean = fol_raw.strip()
-            if fol_clean and fol_clean not in targets:
-                targets[fol_clean] = (slug, pnum)
-
-        for node in sec.get("nodes") or []:
-            k = node.get("kind")
-            if k in {"page_anchor", "missing_page_banner"}:
-                p = int(node["page_number"])
-                _record(p, str(node.get("printed_folio") or p))
-                continue
-            for field in ("tagged_text", "caption_tagged"):
-                val = node.get(field)
-                if isinstance(val, str) and "FOLIO:" in val:
-                    for m in folio_re.finditer(val):
-                        _record(int(m.group(1)), m.group(2))
-            for mn in node.get("margin_notes") or []:
-                mt = str(mn.get("tagged_text") or "")
-                if "FOLIO:" in mt:
-                    for m in folio_re.finditer(mt):
-                        _record(int(m.group(1)), m.group(2))
-            if k == "table":
-                for r in [*(node.get("header_rows") or []), *(node.get("body_rows") or [])]:
-                    for c in r.get("cells") or []:
-                        ct = str(c.get("tagged_text") or "")
-                        if "FOLIO:" in ct:
-                            for m in folio_re.finditer(ct):
-                                _record(int(m.group(1)), m.group(2))
-        for fn in sec.get("footnotes") or []:
-            ft = str(fn.get("tagged_text") or "")
-            if "FOLIO:" in ft:
-                for m in folio_re.finditer(ft):
-                    _record(int(m.group(1)), m.group(2))
-    return targets
+    return collect_folio_targets(sections)
 
 
 def _linkify_index_folios_html(
@@ -177,6 +143,8 @@ def _linkify_index_folios_html(
     cur_slug: str,
     folio_targets: dict[str, tuple[str, int]] | None,
     allow_leading_locator: bool = False,
+    book_volume: int | None = None,
+    entry_volume_state: list[int | None] | None = None,
 ) -> str:
     """Turn printed folio locators inside an index entry (`Akbar, 14, 28–30`) into verified chapter `#page-N` links."""
     return linkify_index_folios_html(
@@ -184,6 +152,8 @@ def _linkify_index_folios_html(
         folio_targets=folio_targets,
         build_href=lambda t_slug, t_pnum: f"#page-{t_pnum}" if t_slug == cur_slug else f"{t_slug}.html#page-{t_pnum}",
         allow_leading_locator=allow_leading_locator,
+        book_volume=book_volume,
+        entry_volume_state=entry_volume_state,
     )
 
 
@@ -490,6 +460,7 @@ def _render_section_html(
     folio_targets: dict[str, tuple[str, int]] | None = None,
 ) -> str:
     meta = ast_doc["metadata"]
+    book_volume = infer_book_volume(ast_doc)
     archive_id = meta.get("archive_id")
     cur_slug = str(sec["slug"])
     body_parts: list[str] = []
@@ -648,6 +619,7 @@ def _render_section_html(
         elif kind == "index_entry":
             idx_lines_html = []
             prev_plain_line = ""
+            vol_state: list[int | None] = [None]
             for ln in split_tagged_lines(str(node["tagged_text"])):
                 if not ln.strip():
                     continue
@@ -664,6 +636,8 @@ def _render_section_html(
                         cur_slug=cur_slug,
                         folio_targets=folio_targets,
                         allow_leading_locator=index_line_continues_locators(prev_plain_line),
+                        book_volume=book_volume,
+                        entry_volume_state=vol_state,
                     )
                 )
                 prev_plain_line = re.sub(r"<[^>]+>", "", ln).strip()
