@@ -1,0 +1,25 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "report-past-famines-bombay-etheridge-1868",
+  "check_id": "scan-check-2026-11-23-phase0",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:phase0-d63",
+  "checked_at": "2026-11-23T23:42:00+00:00",
+  "method": "180-DPI page scan rendered from report-past-famines-bombay-etheridge-1868.originals.pdf and compared by eye with BookAST; blocks p0201-b0004 and p0201-b0006 reclassified under D63 so tbl-051 retains the A. D. 1804–1810 header row.",
+  "checks": [
+    {
+      "page_number": 201,
+      "block_id": "p0201-b0004",
+      "token": "Jagheer and Surinjam Mahals.",
+      "verdict": "printed_as_read",
+      "note": "Scan p.201 confirms 'Jagheer and Surinjam Mahals.' completes the introductory prose sentence immediately above the top table rule."
+    },
+    {
+      "page_number": 201,
+      "block_id": "p0201-b0006",
+      "token": "the extent that the records furnish evidence.",
+      "verdict": "printed_as_read",
+      "note": "Scan p.201 confirms this fragment sits inside the table beneath the A. D. 1804–1810 column heads and above the grain prices."
+    }
+  ]
+}

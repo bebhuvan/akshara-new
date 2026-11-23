@@ -1314,3 +1314,19 @@ the dataset `datapackage.json` files, the library portals and the web reader.
 
 **Not in this repo:** the site (`akshara_site_v2`) and the published library repository (`akshara_library`, whose
 README is written by the site's sync script) still say CC0 and must be changed with the next sync.
+
+---
+
+## D63 — Reading-Layer Polish, Orientation Frame Separation, Hyphen Policy, Heading Reconciliation, and Integrity Tightening (2026-11-23)
+
+**Context:** Integration of `feat/reading-layer` (`D60–D62`) and `assembly-quality-and-agent-rules` (`D49–D59`), followed by an adversarial audit of Typst, EPUB, One-Page HTML, Hugo, `BookAST`, and extraction/validation code across the 66-book library (`$0.00` offline code and scan-checked fixes).
+
+**Decided:**
+1. **Reading-layer & Typst/EPUB/HTML parity (`22b097d`):** Escaped literal `<` / `</` Typst content tokens in `reading_html.py` and `render_typst.py`; guarded empty verse stanzas and `rowspan` header overflow; ordered curly-quote normalization before spacing closure; prevented substring drops in `drop_repeated_headings`; made Typst `#plate` height cap conditional (`5.4in`); enforced `_effective_table_cols`, `#text(style: "italic")`, `9in×6in` landscape table orientation, and 2D header alignment; installed Noto script fallback fonts (Gujarati, Tamil, Kannada, Telugu, Hebrew, Modi); added `display_label` to Typst TOC/outlines and truncated running heads; fixed One-Page HTML print contrast, outward folio markers, `FONT_STACK`, and multi-ref endnote deduplication across HTML/EPUB; synchronized metadata/margin conservation in `reading_edition.py` and EPUB `visible` / `nav` spine order.
+2. **Table spread-title dedup & lookahead (`cf103eb`):** Deduplicated/dehyphenated spread-split titles in `ast_tables.py` and bounded `takes_titles` lookahead in `book_ast.py` to `{illustration, caption, heading}`.
+3. **Figure crop-frame separation (`d9e1f2b`, `D63`):** Separated raw bbox coordinate frame (`crop_coord_frame`) from target orientation (`is_absolute_override`) via `compiler/figure_orientation.py` and `source/pdf_ingest.py`; fixed `while-sewing-sandals` pp. 68, 191, 244 and 9 additional scan-verified sideways plates to `rotated_ccw_90`; gated landscape-caption frame inference (`fw > fh * 2.0`) and `prerot + page_orientation == upright` cancellation; added `ast_figure_orientation_conflicts` invariant check in `validation/corpus_replay.py`.
+4. **Shared index-locator linking (`bee1e6c`, `compiler/index_links.py`):** Unified Hugo/Web index linkification with body-first folio priority, abbreviated range expansion (`234–5 -> 235`), structural/initial exclusions, multi-volume state filtering (`i. 23; ii. 10; iii. 96`), and two-line Roman volume continuation handling.
+5. **Shared boundary hyphen policy (`5e77f6a`, `extraction/hyphen_policy.py`):** Unified page-break prose, margin-seam, and footnote continuation stitching across `book_ast.py` and `pipeline.py`, separating `drop`, `keep_joined` (retained compounds like `non-Dravidian`, `to-morrow`, `Governor-General`, `sub-assistant` while letting non-compass `West-minster` join), and `keep_spaced` (suspended hyphens like `Münz- und`).
+6. **Heading reconciliation & footnote proximity tightening (`984262d`, `compiler/heading_levels.py`, `validation/assembly_integrity.py`):** Normalized modal structural prefixes (`CHAPTER`/`PART`/`BOOK`/`SECTION`/`APPENDIX`/`LETTER` when count >= 3) and enforced per-section outline contiguity via a parent-level stack (`ast_heading_level_skips` tracked in `corpus_replay.py`); filtered table footnotes, post-footnote section headings, and page-local transposed `[y0, x0, y1, x1]` false positives in `find_prose_below_footnotes` (`118 -> 39` suspects).
+
+**Rejected:** Suppressing index links via hardcoded book lists; relaxing stale-proof checks instead of refreshing `scan_checks` on scan-verified text changes; leaving split D52 monoliths over ratchet.

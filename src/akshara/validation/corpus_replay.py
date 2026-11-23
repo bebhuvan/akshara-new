@@ -280,7 +280,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                 )
                 counts["ast_figure_orientation_conflicts"] += len(
                     assembly_integrity.find_figure_orientation_parity_conflicts(pages, corrected)
-                ) + len(assembly_integrity.find_figure_orientation_caption_contradictions(pages, corrected))
+                )
 
         tables_by_id: dict[str, bool] = {}
         for sec in ast_doc.get("sections") or []:

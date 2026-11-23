@@ -9,9 +9,9 @@
       "anchor_text": "Buffaloes bathing in a pond or tank with herders standing nearby.",
       "op": "set_type",
       "replacement_type": "illustration",
-      "replacement_orientation": "upside_down",
+      "replacement_orientation": "rotated_ccw_90",
       "reviewer": "fidelity-lead:plate-audit",
-      "note": "Visual inspection of extracted fig-002_p0068.webp showed the plate compiled 180 deg inverted; apply upside_down orientation.",
+      "note": "Visual scan check (D63): page is rotated_ccw_90 in PDF; rotated_ccw_90 renders upright (replaced upside_down).",
       "created_at": "2026-11-22T14:03:00+00:00"
     },
     {
@@ -21,9 +21,9 @@
       "anchor_text": "A man performing rituals before snake deity stones (nāgakkal / naga stones) and a small shrine or platform under trees.",
       "op": "set_type",
       "replacement_type": "illustration",
-      "replacement_orientation": "upside_down",
+      "replacement_orientation": "rotated_ccw_90",
       "reviewer": "fidelity-lead:plate-audit",
-      "note": "Visual inspection of extracted fig-006_p0191.webp showed the plate compiled 180 deg inverted; apply upside_down orientation.",
+      "note": "Visual scan check (D63): page is rotated_ccw_90 in PDF; rotated_ccw_90 renders upright (replaced upside_down).",
       "created_at": "2026-11-22T14:03:00+00:00"
     },
     {
@@ -57,6 +57,18 @@
       "reviewer": "fidelity-lead:plate-audit",
       "note": "Physical back cloth cover scan (not an illustration plate); suppress from figures index.",
       "created_at": "2026-11-22T14:03:00+00:00"
+    },
+    {
+      "correction_id": "plate-orient-p0244-b0001",
+      "page_number": 244,
+      "block_id_hint": "p0244-b0001",
+      "anchor_text": "Five Madiga men in traditional dress and turbans standing in a row outdoors holding circular frame drums (daff/parai).",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Scan check (p. 244) and compiled fig-007_p0244.webp confirmed plate was rotated 180 deg under rotated_cw_90; set rotated_ccw_90 (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
     }
   ]
 }

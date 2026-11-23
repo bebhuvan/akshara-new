@@ -238,6 +238,30 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Scan shows: Bombay Gazetteer : Surat, p. 299. Model output had 'rollGazetteer' there.",
       "created_at": "2026-11-23T17:42:54+05:30"
+    },
+    {
+      "correction_id": "plate-orient-p0045-b0002",
+      "page_number": 45,
+      "block_id_hint": "p0045-b0002",
+      "anchor_text": "The Ghâts at Benares, showing temples, bathing steps, and riverfront along the Ganges",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Visual scan & WebP inspection confirmed plate p.45 top points left in PDF; rotated_ccw_90 renders upright (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "plate-orient-p0171-b0002",
+      "page_number": 171,
+      "block_id_hint": "p0171-b0002",
+      "anchor_text": "View of Burhānpur Castle across the river with ghats, boats, carts, and figures in the foreground.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Visual scan & WebP inspection confirmed plate p.171 top points left in PDF; rotated_ccw_90 renders upright (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
     }
   ]
 }

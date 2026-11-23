@@ -117,7 +117,7 @@ re-checked on the data and, for text, on the page scan. Decisions D55–D59. Spe
 
 Checked on scans: *Gazetteer* II pp. 410, 420; IV p. 314; *People of India* p. 453; *Faridpur* p. 160; *Moxon* p. 12;
 *Comprehensive History* I p. 68; *Essays* p. 200; *Famines* pp. 312–315; *Poverty* p. 191; *Etheridge* pp. 193, 201.
-Ten signed-off pages whose published text changed got scan-check records. 40 editions recompiled; each matches a
+Nine signed-off pages (12 check items across six books in commit `4128345`) whose published text changed got scan-check records. 40 editions recompiled; each matches a
 fresh build of the final code exactly. Gates: `./verify` (446 tests), corpus replay vs. the morning snapshot (no
 regression), `validate-edition --all --strict-shelf` 66/66, `doctor` clean.
 

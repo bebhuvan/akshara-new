@@ -1730,3 +1730,16 @@ def test_crop_coord_frame_and_absolute_override_handles_raw_and_pre_rotated_figu
         prerot_orient="rotated_cw_90",
     )
     assert palas_101 == ("rotated_ccw_90", None, True)
+
+    # Full-page plates (`fw <= fh * 2.0`) whose caption bbox was transposed (`cw > ch * 2.5`) keep `crop_coord_frame=None`
+    early_hist_494 = resolve_figure_crop_plan(
+        fig_blk={
+            "bbox": [92, 42, 876, 908],
+            "figure_orientation": "rotated_ccw_90",
+            "figure_orientation_is_override": True,
+        },
+        adj_cap_blk={"bbox": [342, 942, 929, 977]},
+        page_orientation="rotated_cw_90",
+        prerot_orient=None,
+    )
+    assert early_hist_494 == ("rotated_ccw_90", None, True)

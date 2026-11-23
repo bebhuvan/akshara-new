@@ -49,10 +49,13 @@ def resolve_figure_crop_plan(
         return eff_orient, prerot_orient, is_orient_override
 
     if eff_orient in {"rotated_cw_90", "rotated_ccw_90"} and adj_cap_blk is not None:
+        fb = fig_blk.get("bbox") or [0, 0, 1000, 1000]
+        fw = abs(int(fb[2]) - int(fb[0]))
+        fh = abs(int(fb[3]) - int(fb[1]))
         cb = adj_cap_blk.get("bbox") or [0, 0, 1000, 1000]
         cw = abs(int(cb[2]) - int(cb[0]))
         ch = abs(int(cb[3]) - int(cb[1]))
-        if cw > ch * 2.5 and cw >= 100:
+        if fw > fh * 2.0 and cw > ch * 2.5 and cw >= 100:
             return eff_orient, eff_orient, True
 
     return eff_orient, None, is_orient_override

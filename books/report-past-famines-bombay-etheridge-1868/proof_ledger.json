@@ -623,7 +623,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "51c26cfc282d3cf0fa7c936de77d841a30a770df42638d9dc8e9d267afbe4857",
-      "page_text_sha256": "0853c427738be9d14440a6f0a9acbd1e5259fd97e235a5ffe06a3d34aefa842f",
+      "page_text_sha256": "433974c3ef1d5cf0ed9988ab5d8514f75e59a81368313c56467b241eea855782",
       "reviewer": "visual-audit",
       "verified_at": "2026-11-17T22:00:00Z",
       "evidence": {
@@ -652,6 +652,23 @@
           ],
           "confirmed_block_ids": [
             "p0201-b0004"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        },
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-23-phase0",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "7f3c864035564d47ea1de14112a6b58597019881f38bcf4ec04e100656a50c0b",
+          "reread_block_ids": [
+            "p0201-b0004",
+            "p0201-b0006"
+          ],
+          "confirmed_block_ids": [
+            "p0201-b0004",
+            "p0201-b0006"
           ],
           "verdicts": [
             "printed_as_read"

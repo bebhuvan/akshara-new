@@ -19,6 +19,7 @@ from typing import Any
 
 from akshara.compiler.page_furniture import BARE_SECTION_HEAD_RE
 from akshara.core.hashes import count_escaped_newlines
+from akshara.source.pdf_ingest import compose_orientations
 
 _TAG_OR_PLACEHOLDER_RE = re.compile(r"<[^>]+>|\[\[[^\]]*\]\]")
 # Literal "\t" from double-escaped model JSON; formula commands (\text, \times, ...) are not. Literal "\n"
@@ -379,6 +380,8 @@ def find_figure_orientation_caption_contradictions(
             if blk.get("figure_orientation_is_override"):
                 continue
             eff_orient = str(blk.get("figure_orientation") or p_orient)
+            if prerot and compose_orientations(str(prerot), eff_orient) == "upright":
+                continue
             if eff_orient != "rotated_cw_90":
                 continue
             fb = [int(v) for v in blk["bbox"]]

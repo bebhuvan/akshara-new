@@ -1045,6 +1045,18 @@
       "note": "220-DPI scan verified: normalize Roman/Parthian chronology table to 4 columns and place Augustus Caesar / Phraates IV on 39-14 row.",
       "created_at": "2026-11-12T10:29:52.438556+00:00",
       "anchor_text": "222–235 | Alexander Severus"
+    },
+    {
+      "correction_id": "plate-orient-p0241-b0002",
+      "page_number": 241,
+      "block_id_hint": "p0241-b0002",
+      "anchor_text": "Stern of a Burmese rice-boat, showing method of steering with ornamental carved woodwork and steersman.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Visual scan & WebP inspection confirmed plate p.241 top points left in PDF; rotated_ccw_90 renders upright (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
     }
   ]
 }

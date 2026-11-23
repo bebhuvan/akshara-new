@@ -375,3 +375,13 @@ def test_figure_orientation_parity_and_caption_contradiction_validators() -> Non
         "p0244-b0001",
         "p0494-b0001",
     ]
+
+    # When `pre_rotation_applied` + `page_orientation` cancel to `upright` (people-of-india p.635), never flag
+    cancelled_pages = [
+        {"page_number": 635, "page_orientation": "rotated_cw_90", "pre_rotation_applied": "rotated_ccw_90"}
+    ]
+    cancelled_blocks = [
+        {"block_id": "p0635-b0001", "page_number": 635, "type": "caption", "bbox": [892, 425, 908, 583]},
+        {"block_id": "p0635-b0002", "page_number": 635, "type": "illustration", "bbox": [145, 181, 868, 822]},
+    ]
+    assert ai.find_figure_orientation_caption_contradictions(cancelled_pages, cancelled_blocks) == []

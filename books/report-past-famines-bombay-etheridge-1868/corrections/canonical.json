@@ -2563,6 +2563,56 @@
       "reviewer": "visual-audit",
       "note": "Align 4-column schedule on p0259.",
       "created_at": "2026-11-17T22:00:00Z"
+    },
+    {
+      "correction_id": "canon-p0193-b0003-body",
+      "page_number": 193,
+      "block_id_hint": "p0193-b0003",
+      "anchor_text": "the late Government in the years of scarcity specified, in the Prants Poona and limits of the present Poona Collectorate.\nof the Peishwa; there is no information respecting Jagheer and Surinjam Mahals.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "reviewer": "fidelity-lead:scan-audit",
+      "note": "Scan p.193 shows spread continuation narrative above table rule; publish as body paragraph (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0201-b0004-body",
+      "page_number": 201,
+      "block_id_hint": "p0201-b0004",
+      "anchor_text": "Jagheer and Surinjam Mahals.",
+      "op": "set_type",
+      "replacement_type": "body",
+      "reviewer": "fidelity-lead:scan-audit",
+      "note": "Scan p.201 confirms 'Jagheer and Surinjam Mahals.' completes the sentence above the table rule, before A. D. 1804–1810 header row (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0201-b0006-row",
+      "page_number": 201,
+      "block_id_hint": "p0201-b0006",
+      "anchor_text": "the extent that the records furnish evidence.",
+      "op": "set_type",
+      "replacement_type": "table_row",
+      "reviewer": "fidelity-lead:scan-audit",
+      "note": "Scan p.201 places 'the extent that the records furnish evidence.' inside table F below A.D. 1804-1810; promote to table_row so header stays attached to tbl-051 (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "canon-p0201-b0006-cells",
+      "page_number": 201,
+      "block_id_hint": "p0201-b0006",
+      "anchor_text": "the extent that the records furnish evidence.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "the extent that the records furnish evidence.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "fidelity-lead:scan-audit",
+      "note": "Populate spanning subheader cell for p0201-b0006 (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
     }
   ]
 }

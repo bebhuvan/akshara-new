@@ -730,6 +730,66 @@
       "reviewer": "scan-check:claude-opus-5.5 (AI), found by Gemini review",
       "note": "Checked page 483 on the scan: two small-type columns above note 1 continue note 2 of p. 482 ('contemporary with Vijayasena in the' / 'eleventh and beginning of the twelfth century ... Ka-|nauj'). Missed by the first spill detector, which stopped at the page's other unnumbered note.",
       "created_at": "2026-11-23T09:50:22.030370+00:00"
+    },
+    {
+      "correction_id": "plate-orient-p0323-b0001",
+      "page_number": 323,
+      "block_id_hint": "p0323-b0001",
+      "anchor_text": "Carved stone relief showing Buddha seated on a pedestal flanked by standing attendants, with an inscription along the lower pedestal band.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Visual scan & WebP inspection confirmed plate p.323 top points left in PDF; rotated_ccw_90 renders upright (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "plate-orient-p0434-b0001",
+      "page_number": 434,
+      "block_id_hint": "p0434-b0001",
+      "anchor_text": "Ruins of the Sun Temple at Mārtaṇḍa, Kashmir, viewed from an elevation with landscape in the background.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Visual scan & WebP inspection confirmed plate p.434 top points left in PDF; rotated_ccw_90 renders upright (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "plate-orient-p0494-b0001",
+      "page_number": 494,
+      "block_id_hint": "p0494-b0001",
+      "anchor_text": "Photograph of the rock-cut Kailāsa temple at Elūra from the north-west.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Visual scan & WebP inspection confirmed plate p.494 top points left in PDF; rotated_ccw_90 renders upright (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "plate-orient-p0537-b0001",
+      "page_number": 537,
+      "block_id_hint": "p0537-b0001",
+      "anchor_text": "Photograph showing the Great Temple at Tanjore seen from outside the fort wall, featuring the towering gopuram and surrounding trees.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Visual scan & WebP inspection confirmed plate p.537 top points left in PDF; rotated_ccw_90 renders upright (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "plate-orient-p0549-b0001",
+      "page_number": 549,
+      "block_id_hint": "p0549-b0001",
+      "anchor_text": "Photograph of the Gaṇēśa Ratha monolithic temple at Māmallapuram (Seven Pagodas), viewed from the side, showing the tiered roof with finials and the pillared portico.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "reviewer": "fidelity-lead:plate-audit",
+      "note": "Visual scan & WebP inspection confirmed plate p.549 top points left in PDF; rotated_ccw_90 renders upright (D63).",
+      "created_at": "2026-11-23T23:25:00+00:00"
     }
   ]
 }
