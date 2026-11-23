@@ -353,3 +353,59 @@ def test_spread_with_the_full_title_on_both_pages_is_not_doubled_and_empty_title
     assert [b["tagged_text"] for b in out if b["type"] == "table_caption"] == ["TABLE II. Pensions in India."]
     left[0]["plain_text"] = left[0]["tagged_text"] = ""
     stitch_section_horizontal_spreads(left + right)  # must not raise
+
+
+def test_spread_title_does_not_drop_repeated_word_or_glue_lowercase_tail() -> None:
+    from akshara.compiler.ast_tables import stitch_section_horizontal_spreads
+
+    def _make_pair(cap_l: str, cap_r: str) -> list[dict]:
+        stubs = ["Europeans", "Natives", "Others", "Madras", "Bombay"]
+        left = [_blk("p0001-b0003", 1, 1, "table_caption", cap_l, [0, 55, 1000, 72])]
+        left += [
+            _blk(
+                f"p0001-b00{10 + i}",
+                1,
+                2 + i,
+                "table_row",
+                f"{s} | {20 + i} | {2000 + i}",
+                [0, 200 + 30 * i, 1000, 225],
+            )
+            for i, s in enumerate(stubs)
+        ]
+        right = [_blk("p0002-b0003", 2, 1, "table_caption", cap_r, [0, 55, 1000, 72])]
+        right += [
+            _blk(
+                f"p0002-b00{10 + i}",
+                2,
+                2 + i,
+                "table_row",
+                f"{i + 1} | {100 + i} | {300 + i}",
+                [0, 200 + 30 * i, 1000, 225],
+            )
+            for i in range(5)
+        ]
+        return left + right
+
+    out1 = stitch_section_horizontal_spreads(_make_pair("Exports of Indigo, Cotton, and", "Cotton"))
+    assert [b["tagged_text"] for b in out1 if b["type"] == "table_caption"] == ["Exports of Indigo, Cotton, and Cotton"]
+
+    out2 = stitch_section_horizontal_spreads(_make_pair("Statement of Cotton and Opium", "on the Coast."))
+    assert [b["tagged_text"] for b in out2 if b["type"] == "table_caption"] == [
+        "Statement of Cotton and Opium on the Coast."
+    ]
+
+    out3 = stitch_section_horizontal_spreads(_make_pair("Trade in Indo-", "European Goods"))
+    assert [b["tagged_text"] for b in out3 if b["type"] == "table_caption"] == ["Trade in Indo-European Goods"]
+
+
+def test_illustration_followed_by_body_keeps_its_title_over_later_unrelated_table() -> None:
+    blocks = [
+        _blk("p0001-b0001", 1, 1, "table_caption", "Plate IV. Ancient Coinage", [100, 80, 900, 100]),
+        _blk("p0001-b0002", 1, 2, "illustration", "Coin obverse", [100, 110, 900, 400]),
+        _blk("p0001-b0003", 1, 3, "body", "The inscription reads as follows.", [60, 420, 940, 480]),
+        _blk("p0001-b0004", 1, 4, "table_row", "Year | Amount", [50, 520, 950, 540], role="header"),
+        _blk("p0001-b0005", 1, 5, "table_row", "1901 | 42", [50, 545, 950, 560]),
+    ]
+    nodes = _nodes(_build(blocks, [1]))
+    assert next(n for n in nodes if n["kind"] == "figure")["caption_plain"] == "Plate IV. Ancient Coinage"
+    assert not next(n for n in nodes if n["kind"] == "table").get("caption")

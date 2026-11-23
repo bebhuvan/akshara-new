@@ -911,7 +911,7 @@ def build_book_ast(
                         (
                             nb["type"]
                             for nb in p_blocks[b_idx + 1 :]
-                            if nb.get("type") in {"table_row", "table_caption"}
+                            if nb.get("type") not in {"illustration", "caption", "heading"}
                         ),
                         None,
                     )

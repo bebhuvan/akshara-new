@@ -68,20 +68,30 @@ def stitch_section_horizontal_spreads(sec_blocks: list[dict[str, Any]]) -> list[
                         if not l_plain or not r_plain:
                             g_i += 2
                             continue
-                        sep = (
-                            ""
-                            if (
-                                r_plain[:1].islower()
-                                and len(l_plain.split()[-1]) <= 6
-                                and not l_plain.endswith(("in", "on", "of", "to", "by", "at"))
-                            )
-                            else " "
-                        )
+                        sep = "" if l_plain.endswith(("-", "‐")) else " "
                         # Join the tagged text: italics and <unclear> marks are part of the reading (D4).
                         l_tagged = str(lh.get("tagged_text") or l_plain).strip()
                         r_tagged = str(rh.get("tagged_text") or r_plain).strip()
-                        # Both pages may print the whole title: keep it once.
-                        same = r_plain.casefold() in l_plain.casefold()
+                        # Both pages may print the whole title (optionally with "continued"): keep it once.
+                        norm_l = (
+                            re.sub(
+                                r"\s+",
+                                " ",
+                                re.sub(r"\(\s*cont(?:inued|\.?)\s*\)|\bcont(?:inued|\.?)$", "", l_plain, flags=re.I),
+                            )
+                            .strip(" .,:;—–-")
+                            .casefold()
+                        )
+                        norm_r = (
+                            re.sub(
+                                r"\s+",
+                                " ",
+                                re.sub(r"\(\s*cont(?:inued|\.?)\s*\)|\bcont(?:inued|\.?)$", "", r_plain, flags=re.I),
+                            )
+                            .strip(" .,:;—–-")
+                            .casefold()
+                        )
+                        same = bool(norm_r) and norm_r == norm_l
                         ct, cp, _ = parse_tagged_text(l_tagged if same else f"{l_tagged}{sep}{r_tagged}")
                         heading_merges[lh["block_id"]] = (ct, cp, rh["block_id"])
                         consumed_ids.add(rh["block_id"])
