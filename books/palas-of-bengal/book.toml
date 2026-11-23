@@ -24,3 +24,7 @@ subjects = ["Pala Dynasty", "Sanskrit Epigraphy", "Copper-Plate Grants", "Mediev
 # Reader profile (DECISIONS.md D15): 12.1% of words carry diacritics (IAST, Sanskrit verse). Rule of thumb: >=0.5% marked words or non-Latin script ->
 # transliteration/indic_script (Hydrogen); tables on >=15% of pages -> tables (Hydrogen, no note; D28); else english_prose.
 reader_profile = "transliteration"
+
+[reading]
+# The Society's list of its Memoirs, printed twice in the issue; the reading forms put it at the end (D50).
+original_volume = ["09-memoirs-of-the-asiatic-society-of-bengal", "12-memoirs-of-the-asiatic-society-of-bengal"]
