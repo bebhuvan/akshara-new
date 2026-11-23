@@ -1,5 +1,5 @@
 {
-  "src/akshara/compiler/book_ast.py": 3473,
+  "src/akshara/compiler/book_ast.py": 3309,
   "src/akshara/compiler/collection_portal.py": 1701,
   "src/akshara/compiler/render_web.py": 1522,
   "src/akshara/extraction/hotspot_verifier.py": 1606,
