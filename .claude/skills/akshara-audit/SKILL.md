@@ -21,6 +21,20 @@ Name the books, the defect classes and the formats in scope. For each class, wri
 what a correct output looks like (for example: "every note's full text is in a note, none in the
 body"). If you cannot state that, you cannot check it.
 
+## Where things live (check against `schemas/book_ast.schema.json` if in doubt)
+
+- `book_ast.json`: `sections[].nodes[]` (kinds: `paragraph`, `heading`, `figure`, `table`, `verse`,
+  `blockquote`, `list_item`, `index_entry`, `page_anchor`, ...; each with `block_ids`, `page_number`,
+  `tagged_text`, `margin_notes[]`); `sections[].footnotes[]` (note text, `label`, `source_block_ids`,
+  `linked_from_block_id`, `is_unlinked`); tables carry `start_page`/`end_page`, `header_rows`, `body_rows`.
+- Inline markers in `tagged_text`: `[[NOTE:<note_id>:<occurrence>:<label>]]` is a linked callout,
+  `[[FOLIO:<pdf page>:<printed folio>]]` a page turn; a bare `<sup>3</sup>` in body text is an unlinked callout.
+- `ir/blocks.json` block `type` vocabulary: `schemas/page_extract_wire.schema.json` (`running_header`,
+  `folio`, `noise`, `scanner_residue` are furniture and should never reach the text).
+- Python with the project's packages (PyMuPDF etc.) is `uv run python` or `.venv/bin/python`, not the
+  system Python. Render a page: `uv run python .claude/skills/akshara-audit/render_page.py <book_id> <pdf page>
+  [out.png] [--top|--bottom]`, then open the PNG.
+
 ## 2. Look at the output, not the code
 
 Work from `library/<collection>/<book_id>/book_ast.json` and the rendered formats. Use the run's
@@ -44,7 +58,11 @@ every book's `BookAST` in memory; this shows every block the rule changes, not a
 ## 3. Turn suspects into findings
 
 For every class, open the flagged items. Inspect all of them when there are fewer than about 30;
-otherwise inspect a stated random sample and report the false-alarm rate. For each real one:
+otherwise inspect a stated random sample and report the false-alarm rate. When auditing a few whole
+books rather than one class, look at no fewer than 8 scan pages per book, spread over front matter,
+body, note-heavy pages, plates and the index, and say how many you looked at. Check figure captions
+against the image crops on plate pages: no detector sees a caption attached to the wrong image. For
+each real one:
 
 1. Confirm it in the published output (quote the text as a reader sees it).
 2. Confirm it on the scan: render the PDF page with PyMuPDF (`pymupdf`, already a dependency) to
@@ -67,7 +85,10 @@ where the fix belongs, using `AGENTS.md` §B2. Do not write fixes in an audit; h
 
 ## 6. Report
 
-One brief in `reviews/` (archive a finished one if five are active). Sections: in plain words;
+If you were asked for a read-only audit, return the report in your final message instead of writing a
+file. Otherwise one brief in `reviews/` (archive a finished one if five are active). Note whether the
+published `library/` you audited was built from the current code (`akshara doctor` warns when a book's
+inputs are newer than its edition). Sections: in plain words;
 confirmed findings table (class, scale, example, does the score or `audit-book` see it); false alarms
 worth remembering; what was not checked; what earlier reviewers got right and wrong; recommended
 order of work. Every number must come from a command you ran in this session.

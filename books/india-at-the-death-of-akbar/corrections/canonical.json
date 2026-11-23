@@ -78,6 +78,17 @@
       "reviewer": "diplomatic-scan-verification",
       "note": "450-DPI scan crop confirmed macron 'Sūwar rank, 66' (not CSX mojibake 'Sťwar').",
       "created_at": "2026-11-12T16:15:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0329-b0001",
+      "page_number": 329,
+      "block_id_hint": "p0329-b0001",
+      "anchor_text": "app. d",
+      "op": "set_type",
+      "replacement_type": "running_header",
+      "reviewer": "scan-check:claude-opus-5.5 (AI)",
+      "note": "Checked page 329 (printed 311) on the scan: 'APP. D' is the left half of the running head 'APP. D  THE SHIPPING TON  311'; typed as a heading it broke the paragraph '...volume measured on | the lines adopted'.",
+      "created_at": "2026-11-23T09:48:35.909259+00:00"
     }
   ]
 }

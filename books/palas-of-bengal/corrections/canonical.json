@@ -401,6 +401,30 @@
       "reviewer": "codex-audit",
       "note": "Rotate sideways PLATE strip on p. 113 90° CW (`rotated_ccw_90`).",
       "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0065-b0017",
+      "page_number": 65,
+      "block_id_hint": "p0065-b0017",
+      "anchor_text": "Ibid., Vol. XVI, p. 64.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>3</sup> Ibid., Vol. XVI, p. 64.",
+      "replacement_note_label": "3",
+      "reviewer": "scan-check:claude-opus-5.5 (AI)",
+      "note": "Checked page 65 (printed 95): notes are set in a 3-column grid numbered 1-9; this is note 3 (label misread as 5), cited after 'Pala family.'",
+      "created_at": "2026-11-23T09:48:35.909259+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0065-b0019",
+      "page_number": 65,
+      "block_id_hint": "p0065-b0019",
+      "anchor_text": "J.A.S.B. 1900, pt. I, pp. 192-93.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>5</sup> J.A.S.B. 1900, pt. I, pp. 192-93.",
+      "replacement_note_label": "5",
+      "reviewer": "scan-check:claude-opus-5.5 (AI)",
+      "note": "Checked page 65: this is note 5 (label misread as 6), cited after '15th year of Nayapaladeva' in item (1).",
+      "created_at": "2026-11-23T09:48:35.909259+00:00"
     }
   ]
 }
