@@ -258,3 +258,56 @@ def test_prompt_text_and_glued_injected_words_are_counted(tmp_path) -> None:
         ]
     )
     assert [w for _, w in ai.find_glued_words(glued)] == ["rollGazetteer"]
+
+
+def test_missing_check_reads_only_sections_never_quality_summary() -> None:
+    # economic-life-bengal-district-faridpur-1916 p. 160: a scan-checked correction retyped this sentence as a
+    # table title, the compiler dropped it, and its id survived only in the correction log under quality_summary.
+    lost = {
+        "block_id": "p0160-b0012",
+        "page_number": 160,
+        "type": "table_caption",
+        "tagged_text": "Of others (chiefly Christians) 70 per cent. of families were free from debt and only 30 per "
+        "cent. indebted.",
+    }
+    ast_doc = {
+        **_ast([{"kind": "paragraph", "block_ids": ["p0160-b0011"], "tagged_text": "x"}]),
+        "quality_summary": {"corrections": {"applied": [{"block_id": "p0160-b0012"}]}},
+    }
+    assert [b["block_id"] for b in ai.find_content_blocks_missing_from_ast(ast_doc, [lost])] == ["p0160-b0012"]
+
+
+def test_missing_check_covers_table_rows_titles_and_figures() -> None:
+    # Gemini audit: table titles, table rows and illustrations were never checked. famines-and-land-assessments
+    # p. 313 is the right half of a two-page table: each row is stitched to its p. 312 row and kept as its
+    # `right_block_id`. A printer's ornament dropped on purpose is listed in the section's `discarded_blocks`.
+    title = {
+        "block_id": "p0314-b0003",
+        "page_number": 314,
+        "type": "table_caption",
+        "tagged_text": "TABLE III. Excise",
+    }
+    right_row = {
+        "block_id": "p0313-b0007",
+        "page_number": 313,
+        "type": "table_row",
+        "tagged_text": "309 | 4,92,859 | 113 | 3,32,029 | 49 | 1,98,637",
+    }
+    lost_row = {**right_row, "block_id": "p0313-b0008", "tagged_text": "2 | 4,287 | 2 | 3,979 | ... | 443 | 1,77,834"}
+    ornament = {
+        "block_id": "p0101-b0004",
+        "page_number": 101,
+        "type": "illustration",
+        "tagged_text": "Decorative typographic tailpiece ornament depicting a mythical sea serpent",
+    }
+    lost_figure = {**ornament, "block_id": "p0102-b0004", "tagged_text": "Map of the Coromandel coast and Golconda"}
+    table = {
+        "kind": "table",
+        "caption": "TABLE III. Excise",
+        "header_rows": [],
+        "body_rows": [{"block_id": "p0312-b0008", "right_block_id": "p0313-b0007", "cells": []}],
+    }
+    ast_doc = _ast([table])
+    ast_doc["sections"][0]["discarded_blocks"] = [{"block_id": "p0101-b0004", "reason": "printer_ornament"}]
+    missing = ai.find_content_blocks_missing_from_ast(ast_doc, [title, right_row, lost_row, ornament, lost_figure])
+    assert [b["block_id"] for b in missing] == ["p0314-b0003", "p0313-b0008", "p0102-b0004"]

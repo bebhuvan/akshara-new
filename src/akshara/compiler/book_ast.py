@@ -399,6 +399,8 @@ def build_book_ast(
         margin_by_target = map_margin_notes(sec_blocks, cont_map, unrendered_ids=dropped_repeated_headers)
 
         nodes: list[dict[str, Any]] = []
+        # Blocks left out on purpose, with the reason: the missing-block check (AGENTS.md §C2) accepts only these.
+        discarded: list[dict[str, str]] = []
         consumed_caption_ids: set[str] = set()
 
         blocks_by_page: dict[int, list[dict[str, Any]]] = {}
@@ -411,6 +413,7 @@ def build_book_ast(
         open_table: dict[str, Any] | None = None
         pending_table_caption: str | None = None
         pending_table_caption_tagged: str | None = None
+        pending_table_caption_ids: list[str] = []
         occ_by_temp_nid: dict[str, int] = {}
         section_claimed_temp_nids: list[str] = []
 
@@ -601,6 +604,7 @@ def build_book_ast(
                             occ_by_nid=occ_by_temp_nid,
                             claimed_order=section_claimed_temp_nids,
                         )
+                    discarded.append({"block_id": bid, "reason": "repeated_table_header"})
                     continue
 
                 btype = blk["type"]
@@ -644,6 +648,7 @@ def build_book_ast(
                         r"\s*\n+\s*", " ", strip_footnote_callouts_plain(blk["tagged_text"]) or blk["plain_text"]
                     ).strip()
                     pending_table_caption_tagged = re.sub(r"\s*\n+\s*", " ", tagged_with_notes).strip()
+                    pending_table_caption_ids = [bid]
                     continue
 
                 if btype == "table_row":
@@ -673,6 +678,7 @@ def build_book_ast(
                         }
                     )
                     if is_repeated_cont_header:
+                        discarded.append({"block_id": bid, "reason": "repeated_table_header"})
                         _reconcile_dropped_repeated_table_header(
                             blk,
                             open_table=open_table,
@@ -692,6 +698,7 @@ def build_book_ast(
                             "kind": "table",
                             "caption": pending_table_caption,
                             "caption_tagged": pending_table_caption_tagged,
+                            "caption_block_ids": pending_table_caption_ids,
                             "start_page": pnum,
                             "end_page": row_end_page,
                             "column_count": sum(int(c.get("colspan") or 1) for c in row_cells),
@@ -701,6 +708,7 @@ def build_book_ast(
                         }
                         pending_table_caption = None
                         pending_table_caption_tagged = None
+                        pending_table_caption_ids = []
                     else:
                         if attached_margins:
                             open_table.setdefault("margin_notes", []).extend(attached_margins)
@@ -736,6 +744,8 @@ def build_book_ast(
                             is_body_group_divider = True
 
                     row_obj = {"block_id": bid, "page_number": pnum, "role": role, "cells": row_cells}
+                    if blk.get("right_block_id"):
+                        row_obj["right_block_id"] = blk["right_block_id"]  # recto half of a two-page spread row
                     if role in {"header", "subheader"} and not open_table["body_rows"] and not is_body_group_divider:
                         open_table["header_rows"].append(row_obj)
                     else:
@@ -830,6 +840,7 @@ def build_book_ast(
                         has_adjacent_caption=bool(adj_cap_blks),
                     ):
                         _flush_paragraph()  # a printer's ornament separates; it is never held back like a figure
+                        discarded.append({"block_id": bid, "reason": "printer_ornament"})
                         continue
 
                     figure_counter += 1
@@ -986,6 +997,7 @@ def build_book_ast(
                         "placeholder_label": placeholder_label,
                         "caption_tagged": caption_tagged,
                         "caption_plain": caption_plain,
+                        "caption_block_ids": [cb["block_id"] for cb in adj_cap_blks],
                         "image_src": image_rel_path,
                         "bbox": blk["bbox"],
                     }
@@ -1272,6 +1284,8 @@ def build_book_ast(
         }
         if "block_segments" in spec:
             sec_entry["page_numbers"] = sec_pages
+        if discarded:
+            sec_entry["discarded_blocks"] = discarded
         assembled_sections.append(sec_entry)
 
     assert emitted_fail_pages == set(all_fail_pages), (

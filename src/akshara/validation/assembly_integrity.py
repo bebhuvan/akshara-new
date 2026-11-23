@@ -13,7 +13,6 @@ Nothing here changes text. Fixes go through `books/<book_id>/corrections/` or th
 
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 from typing import Any
@@ -25,16 +24,16 @@ _TAG_OR_PLACEHOLDER_RE = re.compile(r"<[^>]+>|\[\[[^\]]*\]\]")
 # Literal "\t" from double-escaped model JSON; formula commands (\text, \times, ...) are not. Literal "\n"
 # is counted with the same rule that decodes it (`core.hashes.count_escaped_newlines`), so they cannot disagree.
 _ESCAPED_TAB_RE = re.compile(r"\\t(?!(?:ext|extbf|extit|imes|au|heta|an|o|ilde|op|riangle)(?![A-Za-z]))")
-_BLOCK_ID_RE = re.compile(r'"(p\d{4}-b\d{4}(?:-s\d+)*)')
 _BARE_CALLOUT_RE = re.compile(r"<sup>(\d{1,3}|[*†‡§‖¶])</sup>")
 _SENTENCE_END_RE = re.compile(r"""[.!?)\]”"’'—:;।॥]\s*$|\d\s*$|seq\.?\s*$|ff\.?\s*$""")
 
-# Block types that carry the book's text. Running heads, folios, noise and scanner residue are page
-# furniture; tables, table captions and illustrations are assembled by their own stitching and checked
-# by `validation/tables.py`.
+# Block types that carry the book's text. Running heads, folios, noise and scanner residue are page furniture.
 CONTENT_BLOCK_TYPES = frozenset(
     {
         "heading",
+        "table_caption",
+        "table_row",
+        "illustration",
         "body",
         "blockquote",
         "verse",
@@ -52,8 +51,23 @@ _PROSE_TYPES = frozenset({"body", "blockquote", "verse", "list_item"})
 # Types whose BookAST element always records its source block id: for these the id check is exact, and a
 # text match must not stand in for it (a shoulder note repeated on many pages would hide its own loss).
 _ID_TRACKED_TYPES = frozenset(
-    {"body", "blockquote", "verse", "list_item", "epigraph", "toc_entry", "footnote", "margin_note"}
+    {
+        "body",
+        "blockquote",
+        "verse",
+        "list_item",
+        "epigraph",
+        "toc_entry",
+        "footnote",
+        "margin_note",
+        "table_caption",
+        "table_row",
+        "illustration",
+    }
 )
+# Fields through which a BookAST element (or a section's `discarded_blocks` list) claims a source block.
+# `linked_from_block_id` is deliberately absent: it points from a note to its callout, it does not hold text.
+_BLOCK_ID_FIELDS = frozenset({"block_id", "block_ids", "source_block_ids", "caption_block_ids", "right_block_id"})
 
 
 def _plain(text: Any) -> str:
@@ -77,31 +91,59 @@ def count_escaped_control_sequences(ast_doc: dict[str, Any]) -> int:
     return sum(count_escaped_newlines(t) + len(_ESCAPED_TAB_RE.findall(t)) for t in _text_fields(ast_doc) if "\\" in t)
 
 
+def section_block_ids(ast_doc: dict[str, Any]) -> set[str]:
+    """Every source block id claimed by an element of `sections[]`, including each section's `discarded_blocks`.
+
+    Only `sections[]` is read: ids quoted in `quality_summary` (correction logs, review items) prove nothing
+    about what a reader gets.
+    """
+    found: set[str] = set()
+    stack: list[Any] = list(ast_doc.get("sections") or [])
+    while stack:
+        item = stack.pop()
+        if isinstance(item, list):
+            stack.extend(item)
+        elif isinstance(item, dict):
+            for key, value in item.items():
+                if key in _BLOCK_ID_FIELDS:
+                    found.update(str(v) for v in (value if isinstance(value, list) else [value]) if v)
+                elif isinstance(value, (dict, list)):
+                    stack.append(value)
+    return found
+
+
 def find_content_blocks_missing_from_ast(
     ast_doc: dict[str, Any], corrected_blocks: list[dict[str, Any]]
 ) -> list[dict[str, Any]]:
-    """Always-true rule: every post-correction content block is referenced by some `BookAST` element.
+    """Always-true rule: every post-correction content block is claimed by some element of `sections[]`.
 
     `corrected_blocks` must already have the book's corrections applied, so blocks a correction deliberately
-    turned into residue are not reported. A block counts as present if its id (with split suffixes such as
-    `-s1`) is referenced, or, only for types whose elements carry no ids in `BookAST` (headings, captions,
-    index entries, imprints), if its letters appear in the book. Fragments under 12 letters are not checked: the compiler
-    deliberately drops some furniture such as digitless "PAGE" column heads (D47).
+    turned into residue are not reported. For types whose BookAST elements carry source ids (prose, notes,
+    margin notes, table titles and rows, figures) the check is exact: the id must be claimed by an element or
+    by the section's `discarded_blocks` list (a reasoned, deliberate drop). Headings, figure captions, index
+    entries and imprints carry no ids yet, so for them the block's letters must appear in the sections' text.
+    Fragments under 12 letters (12 letters or digits for id-tracked types) are not checked: the compiler drops
+    some furniture such as digitless "PAGE" column heads (D47).
     """
-    referenced = set(_BLOCK_ID_RE.findall(json.dumps(ast_doc, ensure_ascii=False)))
+    referenced = section_block_ids(ast_doc)
     letters: str | None = None
     missing = []
     for blk in corrected_blocks:
-        if blk.get("type") not in CONTENT_BLOCK_TYPES:
+        btype = blk.get("type")
+        if btype not in CONTENT_BLOCK_TYPES:
             continue
-        own = _letters(_plain(blk.get("tagged_text")))
+        plain = _plain(blk.get("tagged_text"))
+        own = _letters(plain)
         bid = str(blk.get("block_id") or "")
-        if len(own) < 12 or bid in referenced:
+        if bid in referenced:
             continue
-        if BARE_SECTION_HEAD_RE.match(_plain(blk.get("tagged_text")).replace("\n", " ")):
+        if BARE_SECTION_HEAD_RE.match(plain.replace("\n", " ")):
             continue  # a bare "CHAPTER XVIII." shoulder head is dropped on purpose as repeated furniture
-        if blk.get("type") in _ID_TRACKED_TYPES:
-            missing.append(blk)
+        if btype in _ID_TRACKED_TYPES:
+            if len(re.sub(r"[\W_]", "", plain)) >= 12:
+                missing.append(blk)
+            continue
+        if len(own) < 12:
             continue
         if letters is None:
             letters = _letters("".join(_text_fields(ast_doc)))
