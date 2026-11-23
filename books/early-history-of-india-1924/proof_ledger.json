@@ -1001,7 +1001,7 @@
           "kind": "scan_check",
           "verify_id": "scan-check-2026-11-23",
           "base_run_id": "g38-batch-v1",
-          "verifications_sha256": "3e835bab9b7e5ad7ff337e38974b05a7a248ad68d742306ecba41c3896f399a9",
+          "verifications_sha256": "ef0ca93d54d218d1c67fcf67b80a9b495ee0d51f64b1eecd295939ebc178f262",
           "reread_block_ids": [
             "p0265-b0011",
             "p0265-b0012"
@@ -1509,7 +1509,7 @@
           "kind": "scan_check",
           "verify_id": "scan-check-2026-11-23",
           "base_run_id": "g38-batch-v1",
-          "verifications_sha256": "3e835bab9b7e5ad7ff337e38974b05a7a248ad68d742306ecba41c3896f399a9",
+          "verifications_sha256": "ef0ca93d54d218d1c67fcf67b80a9b495ee0d51f64b1eecd295939ebc178f262",
           "reread_block_ids": [
             "p0389-b0029",
             "p0389-b0030"
@@ -3227,7 +3227,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "7196f71d9d93e4913affb4da656575853365cf2311a995656cd3389231a53505",
-      "page_text_sha256": "e54de4f71737228b48483d4af22a4f2b98cb7263990847dd275d7380089eb6f5",
+      "page_text_sha256": "d2a4b5c65e662f6714e4e5facffae75dbe55f01a6de3d0fe4a86763daac7255b",
       "reviewer": "scan-check:fidelity-lead (Claude, AI)",
       "verified_at": "2026-11-15T12:00:00+00:00",
       "evidence": {
@@ -3242,7 +3242,26 @@
         "verdicts": [
           "corrected"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-23",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "ef0ca93d54d218d1c67fcf67b80a9b495ee0d51f64b1eecd295939ebc178f262",
+          "reread_block_ids": [
+            "p0483-b0010",
+            "p0483-b0011"
+          ],
+          "confirmed_block_ids": [
+            "p0483-b0010",
+            "p0483-b0011"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "492": {
       "page_number": 492,

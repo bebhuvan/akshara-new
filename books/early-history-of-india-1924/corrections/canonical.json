@@ -708,54 +708,6 @@
       "created_at": "2026-11-23T09:00:00+00:00"
     },
     {
-      "correction_id": "scan-check-2026-11-23-p0451-b0005",
-      "page_number": 451,
-      "block_id_hint": "p0451-b0005",
-      "anchor_text": "supported by the inscriptions. The correct lineage of Pṛithivī-",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "replacement_note_label": null,
-      "reviewer": "scan-check:claude-sonnet (AI)",
-      "note": "Checked p. 403 on the scan: the two-column lines below the main text are in the smaller note type and continue note 2 of p. 402 ('Its genealogical statements are' / 'supported by the inscriptions.').",
-      "created_at": "2026-11-23T09:00:00+00:00"
-    },
-    {
-      "correction_id": "scan-check-2026-11-23-p0451-b0006",
-      "page_number": 451,
-      "block_id_hint": "p0451-b0006",
-      "anchor_text": "rāja according to the Pṛithivīrājavijaya is:—",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "replacement_note_label": null,
-      "reviewer": "scan-check:claude-sonnet (AI)",
-      "note": "Checked p. 403 on the scan: right column of the same small-type continued note ('rāja according to the Pṛithivīrājavijaya is:—'), leading into the genealogical tree.",
-      "created_at": "2026-11-23T09:00:00+00:00"
-    },
-    {
-      "correction_id": "scan-check-2026-11-23-p0451-b0008",
-      "page_number": 451,
-      "block_id_hint": "p0451-b0008",
-      "anchor_text": "Chand's statement that Rāi Pithōra (Prithirāj) was the son of the daughter of Ānangapāla, ",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "replacement_note_label": null,
-      "reviewer": "scan-check:claude-sonnet (AI)",
-      "note": "Checked p. 403 on the scan: same small-type continued note after the genealogical tree ('Chand's statement that Rāi Pithōra…'), left column.",
-      "created_at": "2026-11-23T09:00:00+00:00"
-    },
-    {
-      "correction_id": "scan-check-2026-11-23-p0451-b0009",
-      "page_number": 451,
-      "block_id_hint": "p0451-b0009",
-      "anchor_text": "(Bühler, Proc. A. S. B., 1893, p. 94). It seems to be contradicted by verse 22 of the Bijo",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "replacement_note_label": null,
-      "reviewer": "scan-check:claude-sonnet (AI)",
-      "note": "Checked p. 403 on the scan: right column of the same continued note ('(Bühler, Proc. A. S. B., 1893, p. 94). It seems to be contradicted…'), above the page's own note 1.",
-      "created_at": "2026-11-23T09:00:00+00:00"
-    },
-    {
       "correction_id": "scan-check-2026-11-23-p0483-b0010",
       "page_number": 483,
       "block_id_hint": "p0483-b0010",

@@ -29,3 +29,4 @@ vowel in `Godāvarī`, `Mañalūr`, and added `ṇ` to `Sātakarni` three times.
 - Landscape table of dynasties on p. 269.
 
 - **2026-11-23 — footnote continuations restored**: continuation blocks of notes running onto the next page had been typed as body and spliced into the main text. Retyped as unnumbered footnotes in `corrections/canonical.json` (ids `scan-check-2026-11-23-*`), each checked on the page scan by an independent verifier and spot-checked; see D53.
+- **2026-11-23 — p. 451 (printed 403) left as before**: note 2's continuation is printed in two columns split into two bands by a genealogical tree. Retyping the four blocks as footnotes joined them to the note but in column order (left-top, left-bottom, right-top, right-bottom), scrambling the text, so the four corrections were withdrawn. Needs band-aware two-column note ordering (open in D53).

@@ -8,6 +8,12 @@
 
 ---
 
+## 2026-11-23 — Assembly audit and fixes, two-agent diagnosis + adversarial reviews (`D50`–`D53`, `$0.00`)
+- **Question**: Why does each audit find new assembly defects, and can they be fixed with evidence rather than new special cases?
+- **Setup**: Claude and Gemini diagnosed independently; findings verified on scans (`reviews/2026-11-23-assembly-quality-diagnosis.md`). New corpus counters (`validation/assembly_integrity.py`). Every compiler change measured with a whole-shelf before/after `BookAST` build; reviews by an adversarial Claude subagent, two Sonnet subagents and Gemini 4 Neon (sandbox copy, read-only).
+- **Result** (verified after rebuilding all 66 editions): footnote spills fixed `21` (one more withdrawn, see D53); `suspected_severed_paragraphs` `173 -> 13`; margin notes recovered `10`; title-page titles restored `29`; `ast_content_blocks_missing` `9 -> 0`; escaped `\n` `171 -> 0`; Dutt opening paragraph restored; 1,668 corrections all applying; stale sign-offs `0`. Adversarial review found 3 defects in the evening's own fixes; all fixed.
+- **Decision**: D50 (agent rules), D51, D52 (anti-cruft + size ratchet), D53. Lessons in `HARD_WON_LESSONS.md` §8.
+
 ## 2026-11-23 — Wave 3 Stage-One Supersession: Beveridge Vol. I & II (`100.0` `machine_checked`, `$33.41` total)
 - **Question**: Can the final `2` Stage-One heavy volumes (`comprehensive-history-india-v1` & `v2`, Henry Beveridge, 1862, d. 1863 — clear `PD-India+US+UK`) be upgraded from poor/modern DLI scans to camera-original Toronto Robarts JP2s (`comprehensivehis01beve`, `comprehensivehis02beveuoft`) and compiled to `100.0` `machine_checked`?
 - **Canaries & Canonical Batch (`$33.4133`: canaries `$0.9803`, canonical `$30.8128`, D49 `$1.6197`)**: Stratified `10`-page canaries decisively favored `gemini-4-hydrogen` (`$0.3930` / `$0.4011`) over `gemini-3.8-flash` (`$0.0910` / `$0.0952`), which split ornate drop-caps, broke paragraphs at illustrations, and dropped small caps. Full canonical batches extracted `733` (`13` blank, `$14.1172`) and `876` (`16` blank, `$16.6956`) leaves (`0` failed); `d49-audit-v1` + visual scan inspection applied `30` (`12` canonical) & `33` (`20` canonical) anchored fixes plus `printed_as_read` scan checks (`p.313` Bruce's *Annals* Credit discrepancy; `p.742` overflow fn. `2`), raising both from `84.4`/`91.6` -> **`100.0` `machine_checked`** (`35` & `28` sections via `chapter_map.json`, `185` & `204` WebP plates).

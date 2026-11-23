@@ -34,6 +34,20 @@
       "token": "prefer to identify it",
       "verdict": "printed_as_read",
       "note": "Checked page_0389 at 110 dpi: set in footnote type below the text block, continuing the previous page's note; retyped as an unnumbered footnote (correction scan-check-2026-11-23-p0389-b0030)."
+    },
+    {
+      "page_number": 483,
+      "block_id": "p0483-b0010",
+      "token": "eleventh and beginning",
+      "verdict": "printed_as_read",
+      "note": "Checked page_0483 at 120 dpi: small-type two-column continuation of note 2 from p. 482, above the page's note 1; retyped as an unnumbered footnote (correction scan-check-2026-11-23-p0483-b0010)."
+    },
+    {
+      "page_number": 483,
+      "block_id": "p0483-b0011",
+      "token": "nauj (Monmohan",
+      "verdict": "printed_as_read",
+      "note": "Checked page_0483 at 120 dpi: small-type two-column continuation of note 2 from p. 482, above the page's note 1; retyped as an unnumbered footnote (correction scan-check-2026-11-23-p0483-b0011)."
     }
   ]
 }
