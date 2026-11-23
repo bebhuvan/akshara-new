@@ -1,0 +1,175 @@
+"""Read-only checks on how pages were assembled into a book (AGENTS.md §A, §C2; DECISIONS.md D51).
+
+Two kinds of check live here and are kept apart on purpose:
+
+- Always-true rules, which should be zero in every book: no escaped control sequences in published text,
+  and every extracted content block (after corrections) ends up somewhere in the `BookAST`.
+- Suspect detectors, which list places worth looking at on the scan. Their counts are not defect counts:
+  some hits are correct printing (a key table that starts in lowercase, a numbered list). They exist so a
+  class is measured on every corpus replay instead of being found by accident.
+
+Nothing here changes text. Fixes go through `books/<book_id>/corrections/` or the compiler.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from typing import Any
+
+_TAG_OR_PLACEHOLDER_RE = re.compile(r"<[^>]+>|\[\[[^\]]*\]\]")
+# Literal "\n" / "\t" from double-escaped model JSON; formula commands (\neq, \nabla, \text, \times, ...) are not.
+_ESCAPED_CONTROL_RE = re.compile(
+    r"\\n(?!(?:eq|abla|eg|ot|otin|olimits|ewline|ewcommand)\b)"
+    r"|\\t(?!(?:ext|extbf|extit|imes|au|heta|an|o|ilde|op|riangle)\b)"
+)
+_BLOCK_ID_RE = re.compile(r'"(p\d{4}-b\d{4}(?:-s\d+)*)')
+_BARE_CALLOUT_RE = re.compile(r"<sup>(\d{1,3}|[*†‡§‖¶])</sup>")
+_SENTENCE_END_RE = re.compile(r"""[.!?)\]”"’'—:;।॥]\s*$|\d\s*$|seq\.?\s*$|ff\.?\s*$""")
+
+# Block types that carry the book's text. Running heads, folios, noise and scanner residue are page
+# furniture; tables, table captions and illustrations are assembled by their own stitching and checked
+# by `validation/tables.py`.
+CONTENT_BLOCK_TYPES = frozenset(
+    {
+        "heading",
+        "body",
+        "blockquote",
+        "verse",
+        "list_item",
+        "toc_entry",
+        "index_entry",
+        "footnote",
+        "margin_note",
+        "caption",
+        "epigraph",
+        "imprint",
+    }
+)
+_PROSE_TYPES = frozenset({"body", "blockquote", "verse", "list_item"})
+
+
+def _plain(text: Any) -> str:
+    return _TAG_OR_PLACEHOLDER_RE.sub("", str(text or "")).strip()
+
+
+def _text_fields(ast_doc: dict[str, Any]) -> list[str]:
+    out: list[str] = []
+    for sec in ast_doc.get("sections") or []:
+        for node in sec.get("nodes") or []:
+            out.extend(str(node.get(f) or "") for f in ("tagged_text", "caption_tagged"))
+            out.extend(str(m.get("tagged_text") or "") for m in node.get("margin_notes") or [])
+            for row in (node.get("header_rows") or []) + (node.get("body_rows") or []):
+                out.extend(str(c.get("tagged_text") or c.get("text") or "") for c in row.get("cells") or [])
+        out.extend(str(fn.get("tagged_text") or "") for fn in sec.get("footnotes") or [])
+    return out
+
+
+def count_escaped_control_sequences(ast_doc: dict[str, Any]) -> int:
+    """Always-true rule: published text never contains a literal backslash-n or backslash-t."""
+    return sum(len(_ESCAPED_CONTROL_RE.findall(t)) for t in _text_fields(ast_doc) if "\\" in t)
+
+
+def find_content_blocks_missing_from_ast(
+    ast_doc: dict[str, Any], corrected_blocks: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Always-true rule: every post-correction content block is referenced by some `BookAST` element.
+
+    `corrected_blocks` must already have the book's corrections applied, so blocks a correction deliberately
+    turned into residue are not reported. A block counts as present if its id (with split suffixes such as
+    `-s1`) is referenced, or, because headings, captions and index entries carry no ids in `BookAST`, if a
+    stretch of its letters appears in the book. Fragments under 12 letters are not checked: the compiler
+    deliberately drops some furniture such as digitless "PAGE" column heads (D47).
+    """
+    referenced = set(_BLOCK_ID_RE.findall(json.dumps(ast_doc, ensure_ascii=False)))
+    letters: str | None = None
+    missing = []
+    for blk in corrected_blocks:
+        if blk.get("type") not in CONTENT_BLOCK_TYPES:
+            continue
+        own = _letters(_plain(blk.get("tagged_text")))
+        bid = str(blk.get("block_id") or "")
+        if len(own) < 12 or bid in referenced:
+            continue
+        if letters is None:
+            letters = _letters("".join(_text_fields(ast_doc)))
+        probes = [own[i : i + 24] for i in range(0, max(1, len(own) - 24), 24)] or [own]
+        if sum(p in letters for p in probes) * 2 < len(probes):
+            missing.append(blk)
+    return missing
+
+
+def _letters(text: str) -> str:
+    return re.sub(r"[\W\d_]", "", _plain(text)).casefold()
+
+
+def find_bare_body_callouts(ast_doc: dict[str, Any]) -> list[tuple[int, str]]:
+    """Suspects: a note-style superscript in body text that links to no note (dead callout).
+
+    Skips superscripts right after a digit (fractions, exponents) and at the start of a node (a note's own
+    printed label). Contents and index sections are skipped.
+    """
+    hits: list[tuple[int, str]] = []
+    for sec in ast_doc.get("sections") or []:
+        if re.search(r"index|contents", str(sec.get("title") or ""), re.IGNORECASE):
+            continue
+        for node in sec.get("nodes") or []:
+            if node.get("kind") == "table":
+                continue
+            text = str(node.get("tagged_text") or "")
+            for m in _BARE_CALLOUT_RE.finditer(text):
+                before = text[: m.start()]
+                if m.start() < 3 or text[m.end() : m.end() + 5].startswith(("<sub>", "/", "⁄")):
+                    continue
+                if re.search(r"\d\s*(?:<[^>]+>)?\s*$", before):
+                    continue
+                hits.append((int(node.get("page_number") or 0), _plain(before[-40:]) + m.group(0)))
+    return hits
+
+
+def find_footnote_spills_into_body(
+    ast_doc: dict[str, Any], corrected_blocks: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Suspects: a note that stops mid-sentence, where the next page has no unnumbered continuation note
+    but does have lowercase-starting prose in its lower half: the rest of the note typed as body text
+    (Early Travels pp. 25-26). Misses continuations that start with a capital or are fused into a body
+    block; those need the page scan.
+    """
+    by_page: dict[int, list[dict[str, Any]]] = {}
+    for blk in corrected_blocks:
+        by_page.setdefault(int(blk.get("page_number") or 0), []).append(blk)
+    hits = []
+    for sec in ast_doc.get("sections") or []:
+        for fn in sec.get("footnotes") or []:
+            text = _plain(fn.get("tagged_text"))
+            if len(text) < 15 or _SENTENCE_END_RE.search(text):
+                continue
+            nxt = by_page.get(int(fn.get("end_page") or fn.get("page_number") or 0) + 1) or []
+            if any(b.get("type") == "footnote" and b.get("note_label") is None for b in nxt):
+                continue
+            for blk in nxt:
+                bbox = blk.get("bbox") or [0, 0, 0, 0]
+                if blk.get("type") in _PROSE_TYPES and len(bbox) == 4 and int(bbox[1]) > 500:
+                    if str(blk.get("plain_text") or "")[:1].islower():
+                        hits.append({"note_id": fn.get("note_id"), "block_id": blk.get("block_id"), "tail": text[-40:]})
+                        break
+    return hits
+
+
+def find_severed_paragraphs(ast_doc: dict[str, Any]) -> list[tuple[int, str]]:
+    """Suspects: a paragraph that ends mid-sentence followed by one that starts in lowercase, i.e. one
+    paragraph split in two at a page turn, plate or misplaced block (Beveridge p. 156)."""
+    hits: list[tuple[int, str]] = []
+    for sec in ast_doc.get("sections") or []:
+        prev = ""
+        for node in sec.get("nodes") or []:
+            if node.get("kind") != "paragraph":
+                # A plate or page break between the halves is the commonest cause, so they do not reset.
+                if node.get("kind") not in {"page_anchor", "figure", None}:
+                    prev = ""
+                continue
+            text = _plain(node.get("tagged_text"))
+            if prev and text[:1].islower() and not _SENTENCE_END_RE.search(prev):
+                hits.append((int(node.get("page_number") or 0), f"{prev[-30:]} ¶ {text[:30]}"))
+            prev = text
+    return hits

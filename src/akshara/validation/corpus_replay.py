@@ -18,7 +18,9 @@ from typing import Any
 from akshara.compiler.book_ast import _classify_margin_note_role
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
+from akshara.proofing.corrections import apply_book_corrections, load_book_corrections
 from akshara.size_budget import measure_source
+from akshara.validation import assembly_integrity
 from akshara.validation.compiled_edition import (
     _MD_LAZY_MARGIN_BLOCKQUOTE_RE,
     count_ast_leaked_entities_and_pseudo_tags,
@@ -62,6 +64,11 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "swallowed_table_subheaders",
     "ast_thead_rowspan_overflows",
     "false_locus_margin_notes",
+    "ast_escaped_control_sequences",
+    "ast_content_blocks_missing",
+    "suspected_dead_body_callouts",
+    "suspected_footnote_spills_into_body",
+    "suspected_severed_paragraphs",
     "hardcoded_book_id_count",
     "zone_a_provider_import_count",
     "book_specific_compiler_literal_count",
@@ -198,6 +205,11 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "swallowed_table_subheaders": 0,
         "ast_thead_rowspan_overflows": 0,
         "false_locus_margin_notes": 0,
+        "ast_escaped_control_sequences": 0,
+        "ast_content_blocks_missing": 0,
+        "suspected_dead_body_callouts": 0,
+        "suspected_footnote_spills_into_body": 0,
+        "suspected_severed_paragraphs": 0,
     }
     if not repo.books_dir.is_dir():
         return counts
@@ -216,6 +228,9 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         ast_doc = json.loads(ast_path.read_text(encoding="utf-8"))
         counts["ast_leaked_html_entities_or_pseudo_tags"] += count_ast_leaked_entities_and_pseudo_tags(ast_doc)
         counts["ast_thead_rowspan_overflows"] += count_ast_thead_rowspan_overflows(ast_doc)
+        counts["ast_escaped_control_sequences"] += assembly_integrity.count_escaped_control_sequences(ast_doc)
+        counts["suspected_dead_body_callouts"] += len(assembly_integrity.find_bare_body_callouts(ast_doc))
+        counts["suspected_severed_paragraphs"] += len(assembly_integrity.find_severed_paragraphs(ast_doc))
 
         if cfg.active_run_id:
             ir_path = repo.run_dir(cfg.book_id, cfg.active_run_id, kind="canonical") / "ir" / "blocks.json"
@@ -234,6 +249,15 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                 if not ir_doc.get("is_partial") and expected_pc and len(pages) != int(expected_pc):
                     counts["page_accounting_mismatches"] += 1
                 counts["raw_ir_blocks"] += len(ir_doc.get("blocks") or [])
+                corrected, _ = apply_book_corrections(
+                    ir_doc.get("blocks") or [], load_book_corrections(cfg.book_id, paths=repo)
+                )
+                counts["ast_content_blocks_missing"] += len(
+                    assembly_integrity.find_content_blocks_missing_from_ast(ast_doc, corrected)
+                )
+                counts["suspected_footnote_spills_into_body"] += len(
+                    assembly_integrity.find_footnote_spills_into_body(ast_doc, corrected)
+                )
 
         tables_by_id: dict[str, bool] = {}
         for sec in ast_doc.get("sections") or []:

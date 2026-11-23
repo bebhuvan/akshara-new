@@ -1,0 +1,110 @@
+from __future__ import annotations
+
+from akshara.validation import assembly_integrity as ai
+
+
+def _ast(nodes: list[dict], footnotes: list[dict] | None = None, title: str = "Chapter") -> dict:
+    return {"sections": [{"title": title, "nodes": nodes, "footnotes": footnotes or []}]}
+
+
+def test_escaped_control_sequences_are_counted_but_formula_commands_are_not() -> None:
+    # journey-from-madras-vol-ii p. 473, as published before the fix.
+    published = _ast(
+        [{"kind": "paragraph", "margin_notes": [{"tagged_text": "Different me-\\nthods of cul-\\ntivation."}]}]
+    )
+    assert ai.count_escaped_control_sequences(published) == 2
+    formula = _ast([{"kind": "paragraph", "tagged_text": r"where \nabla f \neq 0 and \times"}])
+    assert ai.count_escaped_control_sequences(formula) == 0
+
+
+def test_dropped_margin_note_is_reported_and_correction_residue_is_not() -> None:
+    # musalmans-and-money-lenders p. 105: printed shoulder note that no BookAST node carries.
+    note = {
+        "block_id": "p0105-b0008",
+        "page_number": 105,
+        "type": "margin_note",
+        "tagged_text": "Famine Commission's conclusions on alienations made to money-lenders.",
+    }
+    body = {"block_id": "p0105-b0006", "page_number": 105, "type": "body", "tagged_text": "Fifteen years ago, when"}
+    residue = {**note, "block_id": "p0105-b0009", "type": "scanner_residue"}
+    ast_doc = _ast([{"kind": "paragraph", "block_ids": ["p0105-b0006"], "tagged_text": "Fifteen years ago, when"}])
+    missing = ai.find_content_blocks_missing_from_ast(ast_doc, [body, note, residue])
+    assert [b["block_id"] for b in missing] == ["p0105-b0008"]
+
+    # A heading carries no block id in BookAST, so its text is enough to count as present.
+    heading = {
+        "block_id": "p0009-b0001",
+        "page_number": 9,
+        "type": "heading",
+        "tagged_text": "OPEN LETTERS TO LORD CURZON",
+    }
+    with_heading = _ast([{"kind": "heading", "tagged_text": "OPEN LETTERS TO LORD CURZON"}])
+    assert ai.find_content_blocks_missing_from_ast(with_heading, [heading]) == []
+
+
+def test_bare_body_callouts_skip_fractions_and_note_labels() -> None:
+    # history-and-economics-indian-famines-loveday-1914 p. 28: callout to an unlinked back-of-book note.
+    ast_doc = _ast(
+        [
+            {"kind": "paragraph", "page_number": 28, "tagged_text": "than in those of dynastic decay.<sup>3</sup>"},
+            {
+                "kind": "paragraph",
+                "page_number": 30,
+                "tagged_text": "weighs, when dry, about 42 <sup>1</sup><sub>2</sub> lb",
+            },
+            {"kind": "paragraph", "page_number": 31, "tagged_text": "<sup>4</sup> Not until the seventeenth century"},
+        ]
+    )
+    hits = ai.find_bare_body_callouts(ast_doc)
+    assert [p for p, _ in hits] == [28]
+
+
+def test_footnote_spill_detector_finds_early_travels_page_26() -> None:
+    footnote = {
+        "note_id": "sec-05-fn-004",
+        "page_number": 25,
+        "end_page": 25,
+        "tagged_text": "and once they had seen the Emperor, Newbery would doubtless be anxious to",
+    }
+    page_26 = [
+        {
+            "block_id": "p0026-b0003",
+            "page_number": 26,
+            "type": "body",
+            "bbox": [75, 78, 898, 355],
+            "plain_text": "excursion, they slipped",
+        },
+        {
+            "block_id": "p0026-b0005",
+            "page_number": 26,
+            "type": "body",
+            "bbox": [75, 549, 898, 688],
+            "plain_text": "start for home. Moreover,",
+        },
+    ]
+    hits = ai.find_footnote_spills_into_body(_ast([], [footnote]), page_26)
+    assert [h["block_id"] for h in hits] == ["p0026-b0005"]
+
+    # Once the continuation is typed as an unnumbered footnote, nothing is reported.
+    fixed = [page_26[0], {**page_26[1], "type": "footnote", "note_label": None}]
+    assert ai.find_footnote_spills_into_body(_ast([], [footnote]), fixed) == []
+
+
+def test_severed_paragraph_across_a_plate_is_reported_but_sentence_ends_are_not() -> None:
+    # comprehensive-history-india-v1 pp. 155-156: a woodcut sits between the two halves.
+    split = _ast(
+        [
+            {"kind": "paragraph", "page_number": 155, "tagged_text": "when his father died he was only in his"},
+            {"kind": "figure", "page_number": 155},
+            {"kind": "page_anchor", "page_number": 156},
+            {"kind": "paragraph", "page_number": 156, "tagged_text": "fourteenth year. When the melancholy tidings"},
+        ]
+    )
+    assert [p for p, _ in ai.find_severed_paragraphs(split)] == [156]
+    whole = _ast(
+        [
+            {"kind": "paragraph", "tagged_text": "The siege ended."},
+            {"kind": "paragraph", "tagged_text": "and the garrison marched out."},
+        ]
+    )
+    assert ai.find_severed_paragraphs(whole) == []
