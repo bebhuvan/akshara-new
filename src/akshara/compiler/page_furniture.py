@@ -86,3 +86,12 @@ def is_repeated_section_furniture(
             if len(norm_blk) >= 5 and norm_blk in norm_sec:
                 return True
     return False
+
+
+_COLUMN_HEAD_WORDS = frozenset({"PAGE", "PAGES", "FOLIO", "FOLIOS", "CHAP", "CHAPTER"})
+
+
+def is_bare_column_head(text: str) -> bool:
+    """A digitless "PAGE" / "CHAPTER PAGE" column head over a contents or index list: furniture, not a title (D47)."""
+    words = re.sub(r"<[^>]+>", "", text).replace(".", " ").upper().split()
+    return bool(words) and len(" ".join(words)) <= 14 and all(w in _COLUMN_HEAD_WORDS for w in words)

@@ -31,7 +31,12 @@ from akshara.compiler.ast_tables import (
     normalize_ast_table_columns,
     stitch_section_horizontal_spreads,
 )
-from akshara.compiler.page_furniture import CHAPTER_HEAD_RE, BARE_SECTION_HEAD_RE, is_repeated_section_furniture
+from akshara.compiler.page_furniture import (
+    BARE_SECTION_HEAD_RE,
+    CHAPTER_HEAD_RE,
+    is_bare_column_head,
+    is_repeated_section_furniture,
+)
 from akshara.compiler.prose_seams import (
     allows_uppercase_margin_seam_join,
     can_join_open_paragraph,
@@ -411,9 +416,8 @@ def build_book_ast(
         open_paragraph: dict[str, Any] | None = None
         pending_deferred_nodes: list[dict[str, Any]] = []
         open_table: dict[str, Any] | None = None
-        pending_table_caption: str | None = None
-        pending_table_caption_tagged: str | None = None
-        pending_table_caption_ids: list[str] = []
+        # Table titles wait for the table (or family-tree figure) they head; several may stack (title, units line).
+        pending_titles: list[dict[str, Any]] = []
         occ_by_temp_nid: dict[str, int] = {}
         section_claimed_temp_nids: list[str] = []
 
@@ -425,6 +429,22 @@ def build_book_ast(
             if pending_deferred_nodes:
                 nodes.extend(pending_deferred_nodes)
                 pending_deferred_nodes.clear()
+
+        def _emit_pending_titles() -> None:
+            # A title no table or figure took (it follows its table, or heads prose) is published where it stands.
+            if pending_titles:
+                nodes.append(
+                    {
+                        "kind": "paragraph",
+                        "block_ids": [t["block_id"] for t in pending_titles],
+                        "page_number": pending_titles[0]["page_number"],
+                        "end_page": pending_titles[-1]["page_number"],
+                        "printed_folio": folio_by_page.get(pending_titles[0]["page_number"], ""),
+                        "tagged_text": " — ".join(t["tagged"] for t in pending_titles),
+                        "margin_notes": [],
+                    }
+                )
+                pending_titles.clear()
 
         def _flush_table() -> None:
             nonlocal open_table, table_counter
@@ -445,18 +465,23 @@ def build_book_ast(
                         for c in (r.get("cells") or [])
                         if str(c.get("plain_text") or "").strip()
                     ]
+                    if open_table.get("caption_tagged"):
+                        orphan_parts.insert(0, str(open_table["caption_tagged"]))
                     if orphan_parts:
                         nodes.append(
                             {
                                 "kind": "paragraph",
-                                "block_ids": [str(r["block_id"]) for r in orphan_rows if r.get("block_id")],
+                                "block_ids": [
+                                    *open_table.get("caption_block_ids", []),
+                                    *(str(r["block_id"]) for r in orphan_rows if r.get("block_id")),
+                                ],
                                 "page_number": open_table["start_page"],
                                 "end_page": open_table["end_page"],
                                 "printed_folio": folio_by_page.get(
                                     open_table["start_page"], str(open_table["start_page"])
                                 ),
                                 "tagged_text": " — ".join(orphan_parts),
-                                "margin_notes": [],
+                                "margin_notes": list(open_table.get("margin_notes") or []),
                             }
                         )
                     open_table = None
@@ -506,6 +531,7 @@ def build_book_ast(
             if p_meta.get("status") == "fail_closed" and pnum not in emitted_fail_pages:
                 _flush_paragraph()
                 _flush_table()
+                _emit_pending_titles()
                 emitted_fail_pages.add(pnum)
                 emitted_page_anchors.add(pnum)
                 nodes.append(
@@ -644,11 +670,21 @@ def build_book_ast(
                 if btype == "table_caption":
                     _flush_paragraph()
                     _flush_table()
-                    pending_table_caption = re.sub(
-                        r"\s*\n+\s*", " ", strip_footnote_callouts_plain(blk["tagged_text"]) or blk["plain_text"]
-                    ).strip()
-                    pending_table_caption_tagged = re.sub(r"\s*\n+\s*", " ", tagged_with_notes).strip()
-                    pending_table_caption_ids = [bid]
+                    if is_bare_column_head(str(blk.get("plain_text") or "")):
+                        discarded.append({"block_id": bid, "reason": "column_head"})
+                        continue
+                    pending_titles.append(
+                        {
+                            "block_id": bid,
+                            "page_number": pnum,
+                            "plain": re.sub(
+                                r"\s*\n+\s*",
+                                " ",
+                                strip_footnote_callouts_plain(blk["tagged_text"]) or blk["plain_text"],
+                            ).strip(),
+                            "tagged": re.sub(r"\s*\n+\s*", " ", tagged_with_notes).strip(),
+                        }
+                    )
                     continue
 
                 if btype == "table_row":
@@ -696,9 +732,9 @@ def build_book_ast(
                     if open_table is None:
                         open_table = {
                             "kind": "table",
-                            "caption": pending_table_caption,
-                            "caption_tagged": pending_table_caption_tagged,
-                            "caption_block_ids": pending_table_caption_ids,
+                            "caption": " — ".join(t["plain"] for t in pending_titles) or None,
+                            "caption_tagged": " — ".join(t["tagged"] for t in pending_titles) or None,
+                            "caption_block_ids": [t["block_id"] for t in pending_titles],
                             "start_page": pnum,
                             "end_page": row_end_page,
                             "column_count": sum(int(c.get("colspan") or 1) for c in row_cells),
@@ -706,9 +742,7 @@ def build_book_ast(
                             "body_rows": [],
                             "margin_notes": list(attached_margins),
                         }
-                        pending_table_caption = None
-                        pending_table_caption_tagged = None
-                        pending_table_caption_ids = []
+                        pending_titles.clear()
                     else:
                         if attached_margins:
                             open_table.setdefault("margin_notes", []).extend(attached_margins)
@@ -753,6 +787,16 @@ def build_book_ast(
                     continue
                 else:
                     _flush_table()
+                    heads_figure = btype in {"illustration", "caption"} or (
+                        is_plate_leaf and is_plate_apparatus_block(blk)
+                    )
+                    # Subheadings may stand between a title and its table ("Food." / "Man.", essays p. 458).
+                    next_text = next((nb for nb in p_blocks[b_idx + 1 :] if nb.get("type") != "heading"), {})
+                    heads_table = btype == "heading" and next_text.get("type") in {"table_row", "table_caption"}
+                    if not heads_table and not (
+                        heads_figure and any(nb.get("type") == "illustration" for nb in p_blocks[b_idx:])
+                    ):
+                        _emit_pending_titles()
 
                 if is_plate_leaf and btype != "illustration" and is_plate_apparatus_block(blk):
                     # Defer above-plate apparatus on a plate-only leaf so the following `illustration` consumes it
@@ -847,8 +891,11 @@ def build_book_ast(
                     fig_id = f"fig-{figure_counter:03d}"
                     caption_tagged: str | None = None
                     caption_plain: str | None = None
-                    cap_tagged_parts: list[str] = []
-                    cap_plain_parts: list[str] = []
+                    # A title above a family tree ("Table I / Slave Kings") is that figure's caption.
+                    cap_tagged_parts: list[str] = [t["tagged"] for t in pending_titles]
+                    cap_plain_parts: list[str] = [t["plain"] for t in pending_titles]
+                    title_ids = [t["block_id"] for t in pending_titles]
+                    pending_titles.clear()
                     if "<sup>" in str(blk.get("tagged_text") or "") or "(" in str(blk.get("tagged_text") or ""):
                         illus_linked = _attach_inline_note_refs(
                             blk,
@@ -997,7 +1044,7 @@ def build_book_ast(
                         "placeholder_label": placeholder_label,
                         "caption_tagged": caption_tagged,
                         "caption_plain": caption_plain,
-                        "caption_block_ids": [cb["block_id"] for cb in adj_cap_blks],
+                        "caption_block_ids": [*title_ids, *(cb["block_id"] for cb in adj_cap_blks)],
                         "image_src": image_rel_path,
                         "bbox": blk["bbox"],
                     }
@@ -1258,6 +1305,7 @@ def build_book_ast(
 
         _flush_paragraph()
         _flush_table()
+        _emit_pending_titles()
 
         # Finalize section footnotes & rename temporary global note IDs -> `sec-XX-fn-YYY`
         sec_footnotes, id_remap = _finalize_section_footnotes(

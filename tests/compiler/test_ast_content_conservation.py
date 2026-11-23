@@ -1,0 +1,204 @@
+"""Every extracted block reaches the BookAST (AGENTS.md §C2): table titles and figures held for a sentence.
+
+Each case is a minimal copy of real blocks from a published book; ids and text as extracted.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from akshara.compiler.book_ast import build_book_ast
+from akshara.core.config import BookConfig
+from akshara.validation.assembly_integrity import find_content_blocks_missing_from_ast
+
+
+def _blk(bid: str, page: int, order: int, btype: str, text: str, bbox: list[int], **extra: Any) -> dict[str, Any]:
+    blk = {
+        "block_id": bid,
+        "page_number": page,
+        "reading_order": order,
+        "type": btype,
+        "bbox": bbox,
+        "tagged_text": text,
+        "plain_text": text.replace("<i>", "").replace("</i>", ""),
+        "style_spans": [],
+        "heading_level": 2 if btype == "heading" else None,
+        "note_label": None,
+        "continues_from_prev": extra.pop("continues_from_prev", False),
+        "continues_to_next": False,
+        "table_role": extra.pop("role", "data" if btype == "table_row" else None),
+        "cells": None,
+    }
+    if btype == "table_row":
+        parts = [p.strip() for p in text.split("|")]
+        blk["cells"] = [{"text": p, "plain_text": p, "colspan": 1, "rowspan": 1} for p in parts]
+    blk.update(extra)
+    return blk
+
+
+def _build(blocks: list[dict[str, Any]], pages: list[int]) -> dict[str, Any]:
+    cfg = BookConfig(
+        book_id="conservation-test",
+        title="Conservation Test",
+        authors=["Test"],
+        publication_year=1908,
+        collection="indian-economic-history",
+    )
+    env = {
+        "version": "block-ir-v2",
+        "book_id": cfg.book_id,
+        "run_id": "r1",
+        "source_pdf_sha256": "a" * 64,
+        "page_count": max(pages),
+        "pages": [
+            {
+                "page_number": p,
+                "status": "extracted",
+                "printed_folio": str(p),
+                "page_orientation": "upright",
+                "source_page_sha256": f"{p % 10}" * 64,
+                "warning_codes": [],
+            }
+            for p in range(1, max(pages) + 1)
+        ],
+        "blocks": blocks,
+    }
+    ast_doc = build_book_ast(cfg, env)
+    assert find_content_blocks_missing_from_ast(ast_doc, blocks) == []
+    return ast_doc
+
+
+def _nodes(ast_doc: dict[str, Any]) -> list[dict[str, Any]]:
+    return [n for sec in ast_doc["sections"] for n in sec["nodes"] if n["kind"] != "page_anchor"]
+
+
+def test_two_titles_above_one_table_are_both_kept() -> None:
+    # imperial-gazetteer-of-india-vol-04-administrative p. 314: "TABLE III. Excise" was overwritten by
+    # "(In lakhs of rupees)", and likewise "TABLE IV. Customs".
+    blocks = [
+        _blk("p0001-b0001", 1, 1, "heading", "Chapter I", [50, 40, 900, 70]),
+        _blk("p0001-b0004", 1, 2, "table_caption", "TABLE III. Excise", [300, 100, 700, 120]),
+        _blk("p0001-b0005", 1, 3, "table_caption", "(In lakhs of rupees)", [350, 125, 650, 140]),
+        _blk("p0001-b0006", 1, 4, "table_row", " | 1860-1. | 1870-1. | 1880-1.", [50, 150, 950, 170], role="header"),
+        _blk("p0001-b0007", 1, 5, "table_row", "Intoxicating liquors . . | 91 | 1,56 | 2,12", [50, 175, 950, 190]),
+        _blk("p0001-b0008", 1, 6, "table_row", "Opium and its preparations | 16 | 36 | 74", [50, 195, 950, 210]),
+        _blk("p0001-b0014", 1, 7, "table_caption", "TABLE IV. Customs", [300, 300, 700, 320]),
+        _blk("p0001-b0015", 1, 8, "table_caption", "(In lakhs of rupees)", [350, 325, 650, 340]),
+        _blk("p0001-b0016", 1, 9, "table_row", " | 1892-3. | 1894-5. | 1897-8.", [50, 350, 950, 370], role="header"),
+        _blk("p0001-b0019", 1, 10, "table_row", "Liquors . . . . | 60 | 61 | 66", [50, 375, 950, 390]),
+        _blk("p0001-b0020", 1, 11, "table_row", "Petroleum . . . . | 20 | * | *", [50, 395, 950, 410]),
+    ]
+    tables = [n for n in _nodes(_build(blocks, [1])) if n["kind"] == "table"]
+    assert [t["caption_tagged"] for t in tables] == [
+        "TABLE III. Excise — (In lakhs of rupees)",
+        "TABLE IV. Customs — (In lakhs of rupees)",
+    ]
+
+
+def test_title_above_a_genealogical_tree_becomes_the_figure_caption() -> None:
+    # imperial-gazetteer-of-india-vol-02-historical p. 410: each family tree is an illustration with its
+    # "Table I ..." title above it; the titles never reached the book.
+    blocks = [
+        _blk("p0001-b0005", 1, 1, "heading", "TABLES OF DELHI KINGS, 1206–1526", [200, 60, 800, 80]),
+        _blk("p0001-b0006", 1, 2, "table_caption", "Table I\nMuʿizzī Slave Kings, 1206–90", [300, 90, 700, 120]),
+        _blk(
+            "p0001-b0007",
+            1,
+            3,
+            "illustration",
+            "Genealogical tree diagram of the Muʿizzī Slave Kings",
+            [60, 130, 940, 450],
+        ),
+        _blk("p0001-b0008", 1, 4, "table_caption", "Table II\nKhaljī Kings of Delhi, 1290–1320", [300, 470, 700, 500]),
+        _blk("p0001-b0009", 1, 5, "illustration", "Genealogical tree diagram of the Khaljī Kings", [60, 510, 940, 850]),
+    ]
+    figures = [n for n in _nodes(_build(blocks, [1])) if n["kind"] == "figure"]
+    assert [f["caption_plain"] for f in figures] == [
+        "Table I Muʿizzī Slave Kings, 1206–90",
+        "Table II Khaljī Kings of Delhi, 1290–1320",
+    ]
+
+
+def test_title_with_no_table_after_it_is_published_in_place() -> None:
+    # economic-life-bengal-district-faridpur-1916 p. 160: a scan-checked correction typed this closing sentence
+    # as a table title; it follows the table, so no table consumed it and it vanished. A title left at the end
+    # of a section, or followed by prose, is published where it stands.
+    blocks = [
+        _blk("p0001-b0001", 1, 1, "heading", "Indebtedness", [50, 40, 900, 70]),
+        _blk(
+            "p0001-b0003", 1, 2, "table_caption", "(b) Proportion per cent. of Families Indebted", [200, 80, 800, 100]
+        ),
+        _blk(
+            "p0001-b0004",
+            1,
+            3,
+            "table_row",
+            "Amongst | free from debt. | indebted.",
+            [50, 110, 950, 130],
+            role="header",
+        ),
+        _blk("p0001-b0007", 1, 4, "table_row", "Hindu | 60 | 40", [50, 135, 950, 150]),
+        _blk("p0001-b0008", 1, 5, "table_row", "Muhammadan | 53 | 47", [50, 155, 950, 170]),
+        _blk(
+            "p0001-b0012",
+            1,
+            6,
+            "table_caption",
+            "Of others (chiefly Christians) 70 per cent. of families were free from debt and only 30 per cent. "
+            "indebted.",
+            [50, 180, 950, 210],
+        ),
+    ]
+    nodes = _nodes(_build(blocks, [1]))
+    assert [n["kind"] for n in nodes] == ["heading", "table", "paragraph"]
+    assert nodes[2]["tagged_text"].startswith("Of others (chiefly Christians) 70 per cent.")
+
+
+def test_title_of_a_table_too_small_to_keep_stays_with_its_text() -> None:
+    # Gemini audit: a one-row "table" collapses into a paragraph and its title and margin note were dropped.
+    blocks = [
+        _blk("p0001-b0001", 1, 1, "heading", "Votes", [50, 40, 900, 70]),
+        _blk("p0001-b0002", 1, 2, "table_caption", "Division on the Second Reading", [200, 80, 800, 100]),
+        _blk("p0001-b0003", 1, 3, "table_row", "Europeans: For | 49", [50, 110, 950, 130]),
+        _blk("p0001-b0004", 1, 4, "body", "The motion was therefore carried by a large majority.", [50, 150, 950, 200]),
+    ]
+    nodes = _nodes(_build(blocks, [1]))
+    assert nodes[1]["kind"] == "paragraph"
+    assert nodes[1]["tagged_text"] == "Division on the Second Reading — Europeans: For — 49"
+
+
+def test_title_waits_across_subheadings_for_its_table_and_page_heads_are_dropped() -> None:
+    # essays-speeches-addresses-writings-naoroji-1887 p. 458: the title, then the subheadings "Food." and "Man.",
+    # then the table. imperial-gazetteer-of-india-vol-01-descriptive p. 21: a bare "PAGE" column head on a
+    # contents page typed as a table title is furniture (D47), recorded as a deliberate drop.
+    blocks = [
+        _blk("p0001-b0001", 1, 1, "toc_entry", "Physical Aspects . . . 1", [50, 40, 900, 60]),
+        _blk("p0001-b0002", 1, 2, "table_caption", "<sc>PAGE</sc>", [850, 70, 900, 80]),
+        _blk(
+            "p0002-b0002",
+            2,
+            1,
+            "table_caption",
+            "Cost of absolute Necessaries of life.—(Punjab, 1876-7.)",
+            [100, 60, 900, 80],
+        ),
+        _blk("p0002-b0003", 2, 2, "heading", "Food.", [450, 90, 550, 100]),
+        _blk("p0002-b0004", 2, 3, "heading", "Man.", [450, 105, 550, 115]),
+        _blk(
+            "p0002-b0005",
+            2,
+            4,
+            "table_row",
+            "Items. | Quantity per day. | Cost for 1 year.",
+            [50, 120, 950, 140],
+            role="header",
+        ),
+        _blk("p0002-b0007", 2, 5, "table_row", "Flour ... ... | 1 | 14", [50, 145, 950, 160]),
+        _blk("p0002-b0008", 2, 6, "table_row", "Rice ... ... | ¼ | 7", [50, 165, 950, 180]),
+    ]
+    ast_doc = _build(blocks, [1, 2])
+    nodes = _nodes(ast_doc)
+    assert not any(n.get("tagged_text") == "<sc>PAGE</sc>" for n in nodes)
+    assert {"block_id": "p0001-b0002", "reason": "column_head"} in ast_doc["sections"][0]["discarded_blocks"]
+    table = next(n for n in nodes if n["kind"] == "table")
+    assert table["caption_tagged"] == "Cost of absolute Necessaries of life.—(Punjab, 1876-7.)"
