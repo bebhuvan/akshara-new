@@ -2801,6 +2801,110 @@
       "op": "set_text",
       "replacement_tagged_text": "Nowadays the recorded rainfall is scanty (4 to 8 inches per annum in Sind, about the lower Indus), and the heat of the hot-weather months (April–July) is occasionally terrific. Monsoon-laden currents sweep up over Sind month after month, but no vapour is condensed in the hot dry air. No coast range about Karāchi faces the sea to send those currents circling aloft into the cooler strata of higher altitudes, where rain is made and the heavy atmosphere is deprived of its moisture. No part of the Indus valley is subject to a regular and systematic rainfall in the monsoon season, although the fall gradually increases from Sind upwards to Lahore. Neither can the frontier hills west of the Indus be said to lie under the influence of the south-west monsoon in spite of their altitude. Thus the climate of the Indus valley is hot and dry, and the vegetation which feeds on the reeking atmosphere of Bengal is entirely wanting. Tamarisk and other scrub fringes the river banks, and occasionally stretches outwards into something approaching forest dimensions. Irrigation has greatly developed lately; and there are green spots about the Indus river and the newly-spread network of the Punjab canals, which are once again slowly but surely altering the character of the landscape, if not of the climate.",
       "note": "300-DPI scan verification of p. 67 (folio 29) confirms printed 'cooler strata of higher altitudes'."
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0568-b0007",
+      "page_number": 568,
+      "block_id_hint": "p0568-b0007",
+      "anchor_text": "30 { A",
+      "op": "split_block",
+      "reviewer": "scan-check:claude-opus-5.5 (AI)",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "30 { A",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "327·9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3·0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "43·6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "58·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "37·5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "782·9",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "D",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1·8",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "4·0",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "0·1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "11·7",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "note": "Checked page 568 on the scan: two printed rows, A (admissions) and D (deaths), braced under 30; the reader packed both into one row with escaped line breaks, which hid the collapse until 2026-11-23. Raised points as printed.",
+      "created_at": "2026-11-23T08:44:16.965765+00:00"
     }
   ]
 }

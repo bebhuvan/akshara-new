@@ -405,7 +405,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "99c3ca7329d40da8359d99d489b60867d3fdd1869bd156986084c9307cebeef7",
-      "page_text_sha256": "beebd59efc3681ae963556b81c0f24c6448e75d3295c5a6eaed28afe36bdc8c6",
+      "page_text_sha256": "775f5f9b153c49743202c9ee5c656393257f6c733c483a2aa92fb1099c74f456",
       "reviewer": "visual-audit",
       "verified_at": "2026-11-21T07:55:00+00:00",
       "evidence": {
