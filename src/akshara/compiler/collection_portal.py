@@ -25,6 +25,7 @@ try:
 except ImportError:  # pragma: no cover
     fcntl = None  # type: ignore[assignment]
 
+from akshara.core import licence
 from akshara.compiler.render_web import DEFAULT_PROOFING_APP_URL
 from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core.atomic import atomic_write_json, atomic_write_text
@@ -401,7 +402,7 @@ def build_collection_portal(
                     "cover": f"{book_id}/cover.svg" if (ed_dir / "cover.svg").is_file() else "",
                     "web": f"{book_id}/web/index.html",
                     "epub": f"{book_id}/epub/{book_id}.epub" if (ed_dir / "epub" / f"{book_id}.epub").is_file() else "",
-                    "pdf": f"{book_id}/print/{book_id}.pdf" if has_pdf else f"{book_id}/print/{book_id}.print.html",
+                    "pdf": f"{book_id}/print/{book_id}.pdf" if has_pdf else f"{book_id}/html/{book_id}.html",
                     "has_binary_pdf": has_pdf,
                     "markdown": f"{book_id}/markdown/{book_id}.md",
                     "tei": f"{book_id}/tei/{book_id}.tei.xml"
@@ -446,7 +447,7 @@ def build_collection_portal(
             "profile": "tabular-data-package",
             "name": f"akshara-{collection_slug}-atlas",
             "title": f"{coll_title} — Unified Archival Statistical Commons",
-            "licenses": [{"name": "CC0-1.0", "title": "Public Domain"}],
+            "licenses": [{"name": licence.SPDX, "title": licence.TITLE, "path": licence.URL}],
             "resources": [
                 {
                     "name": "certified-tidy-observations",
@@ -756,7 +757,7 @@ def _render_master_library_html(master: dict[str, Any]) -> str:
   <header class="masthead">
     <div class="masthead-brand">AKSHARA · DIGITAL ARCHIVAL COMMONS</div>
     <nav class="masthead-actions">
-      <span class="edition-pill">CC0 1.0 Public Domain</span>
+      <span class="edition-pill">{licence.NAME}</span>
       <a class="ghost-action" href="catalog.json">Catalog JSON</a>
     </nav>
   </header>
@@ -908,7 +909,7 @@ def _render_collection_portal_html(
         )
         commons_strip = f"""<div class="commons-download-bar">
   <div class="commons-copy">
-    <strong>Unified Quantitative Commons (CC0 1.0)</strong>
+    <strong>Unified Quantitative Commons ({licence.NAME})</strong>
     <span>Cross-book Tidy economic time series &amp; diplomatic matrices compiled across all volumes in <em>{html.escape(catalog["title"])}</em>.</span>
   </div>
   <div class="commons-links">
@@ -956,7 +957,7 @@ def _render_collection_portal_html(
       <a href="../index.html">← AKSHARA LIBRARY</a> · <span>{html.escape(catalog["title"].upper())}</span>
     </div>
     <nav class="masthead-actions">
-      <span class="edition-pill">CC0 Public Domain</span>
+      <span class="edition-pill">{licence.NAME}</span>
       <a class="ghost-action" href="collection_catalog.json">Collection JSON</a>
     </nav>
   </header>

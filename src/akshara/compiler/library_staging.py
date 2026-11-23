@@ -11,20 +11,20 @@ from typing import Any
 from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.collection_portal import build_library_portals
 from akshara.compiler.covers import generate_series_cover_assets
+from akshara.compiler.reading_edition import build_reading_edition
 from akshara.compiler.render_epub import render_epub3
 from akshara.compiler.render_hugo import render_hugo_edition
-from akshara.compiler.render_print_and_data import (
-    export_table_datasets,
-    render_print_html_and_optional_pdf,
-    render_scholarly_markdown,
-)
+from akshara.compiler.render_onepage import render_onepage_html
+from akshara.compiler.render_print_and_data import export_table_datasets, render_scholarly_markdown
 from akshara.compiler.render_tei import render_tei_xml
+from akshara.compiler.render_typst import render_typst_pdf
 from akshara.compiler.render_web import render_web_edition
 from akshara.compiler.reports import generate_edition_reports
 from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig, CollectionConfig
 from akshara.core.paths import RepoPaths
 from akshara.rubric import score_edition_rubric
+from akshara.source.scan_record import describe_scan, load_scan_record
 from akshara.validation.compiled_edition import validate_compiled_edition
 
 SECRET_OR_LOCAL_PATH_RE = re.compile(r"(?:AIza[0-9A-Za-z\-_]{30,}|sk-[0-9A-Za-z\-_]{20,}|/home/[A-Za-z0-9._\-]+/)")
@@ -40,7 +40,7 @@ def compile_all_formats(
     build_portals: bool = True,
     paths: RepoPaths | None = None,
 ) -> dict[str, Any]:
-    """Build canonical `BookAST` once and render Web, Hugo, EPUB 3, Markdown, Print HTML/PDF, Cover, CSV Datasets, & Reports.
+    """Build canonical `BookAST` once and render Web, Hugo, EPUB 3, Markdown, Typst PDF, one-page HTML, Cover, CSV Datasets, & Reports.
 
     Experiment or partial-page runs automatically compile into `workspace/builds/previews/<book_id>/<run_id>/`
     unless `promote_experiment=True`, ensuring canary tests never overwrite canonical `library/` editions.
@@ -90,6 +90,17 @@ def compile_all_formats(
         paths=repo,
     )
     atomic_write_json(edition_root / "book_ast.json", ast_doc)
+    reading_doc = build_reading_edition(
+        ast_doc,
+        original_volume_slugs=book.original_volume_sections,
+        front={
+            "scan": describe_scan(load_scan_record(repo.book_dir(book.book_id)), book.archive_id),
+            "source_sha256": book.source_pdf_sha256,
+        },
+    )
+    # A cover drawn in the site's design, exported as an image into the book's folder (D61); until a
+    # book has one, the EPUB falls back to the generated cover.
+    cover_png = repo.book_dir(book.book_id) / "cover.png"
 
     cover_info = generate_series_cover_assets(
         ast_doc,
@@ -99,15 +110,22 @@ def compile_all_formats(
     cover_svg = Path(cover_info["svg"])
     cover_webp = Path(cover_info["webp"])
     epub_info = render_epub3(
-        ast_doc,
+        reading_doc,
         edition_root / "epub" / f"{book.book_id}.epub",
+        cover_png_path=cover_png if cover_png.is_file() else None,
         cover_svg_path=cover_svg,
         figures_dir=figures_dir,
         paths=repo,
     )
     md_path = render_scholarly_markdown(ast_doc, edition_root / "markdown" / f"{book.book_id}.md")
     tei_path = render_tei_xml(ast_doc, edition_root / "tei" / f"{book.book_id}.tei.xml")
-    print_info = render_print_html_and_optional_pdf(ast_doc, edition_root / "print")
+    if cover_png.is_file():
+        shutil.copy2(cover_png, edition_root / "cover.png")
+    shutil.rmtree(edition_root / "print", ignore_errors=True)
+    print_info = render_typst_pdf(
+        reading_doc, edition_root / "print", cover_png=edition_root / "cover.png" if cover_png.is_file() else None
+    )
+    onepage_info = render_onepage_html(reading_doc, edition_root / "html" / f"{book.book_id}.html")
 
     datasets_info: dict[str, Any] | None = None
     if collection.publishing.get("export_table_datasets") or ast_doc.get("tables_index"):
@@ -116,7 +134,7 @@ def compile_all_formats(
         shutil.rmtree(edition_root / "datasets", ignore_errors=True)
 
     web_info = render_web_edition(
-        ast_doc,
+        reading_doc,
         edition_root / "web",
         has_pdf=bool(print_info.get("pdf_path")),
         has_datasets=bool(datasets_info),
@@ -133,6 +151,7 @@ def compile_all_formats(
         rubric_report=rubric_report,
         run_dir=run_dir,
         out_dir=edition_root,
+        reading_layer=reading_doc.get("reading_layer"),
     )
 
     ed_note_txt = ""
@@ -140,7 +159,7 @@ def compile_all_formats(
     if ed_note_p.is_file():
         ed_note_txt = ed_note_p.read_text(encoding="utf-8", errors="replace")
     hugo_info = render_hugo_edition(
-        ast_doc,
+        reading_doc,
         edition_root / "web" / "hugo",
         rubric_report=rubric_report,
         editorial_note_md=ed_note_txt,
@@ -169,10 +188,12 @@ def compile_all_formats(
         q_sum["critical_count"] = sum(1 for r in rev_items if r.get("severity") == "critical")
         ast_doc["edition_tier"] = "blocked"
         atomic_write_json(edition_root / "book_ast.json", ast_doc)
+        reading_doc["edition_tier"] = "blocked"
+        reading_doc["quality_summary"] = ast_doc["quality_summary"]
         rubric_report = score_edition_rubric(ast_doc)
         atomic_write_json(edition_root / "rubric_score.json", rubric_report)
         hugo_info = render_hugo_edition(
-            ast_doc,
+            reading_doc,
             edition_root / "web" / "hugo",
             rubric_report=rubric_report,
             editorial_note_md=ed_note_txt,
@@ -217,8 +238,9 @@ def compile_all_formats(
             "epub3": _rel(epub_info["epub_path"]),
             "markdown": _rel(md_path),
             "tei_xml": _rel(tei_path),
-            "print_html": _rel(print_info["print_html"]),
+            "print_source": _rel(print_info["typ_path"]),
             "pdf": _rel(print_info["pdf_path"]),
+            "onepage_html": _rel(onepage_info["html_path"]),
             "datasets": _rel(edition_root / "datasets" / "tables_manifest.json") if datasets_info else None,
             "datapackage": _rel(edition_root / "datasets" / "datapackage.json") if datasets_info else None,
         },
@@ -246,8 +268,9 @@ def compile_all_formats(
             "epub3": epub_info["epub_path"],
             "markdown": str(md_path),
             "tei_xml": str(tei_path),
-            "print_html": print_info["print_html"],
+            "print_source": print_info["typ_path"],
             "pdf": print_info["pdf_path"],
+            "onepage_html": onepage_info["html_path"],
             "datasets": str(edition_root / "datasets" / "tables_manifest.json") if datasets_info else None,
             "datapackage": str(edition_root / "datasets" / "datapackage.json") if datasets_info else None,
         },
@@ -340,11 +363,14 @@ def stage_public_library_bundle(
         if src_top.is_file() and src_top.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
             shutil.copy2(src_top, git_tree / top_doc)
 
-    # Always include print.html sheet inside git_tree/print/
-    src_print_html = edition_root / "print" / f"{book_id}.print.html"
-    if src_print_html.is_file() and src_print_html.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
-        (git_tree / "print").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src_print_html, git_tree / "print" / src_print_html.name)
+    # The one-page edition and the Typst source of the print edition travel with the book.
+    for src_doc, sub_dir in (
+        (edition_root / "html" / f"{book_id}.html", "html"),
+        (edition_root / "print" / f"{book_id}.typ", "print"),
+    ):
+        if src_doc.is_file() and src_doc.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
+            (git_tree / sub_dir).mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_doc, git_tree / sub_dir / src_doc.name)
 
     # Refresh & stage collection-level shelf/atlas and master library front door
     build_library_portals(collection_slug=collection_slug, paths=repo)
@@ -407,16 +433,6 @@ def stage_public_library_bundle(
         elif pdf_src.stat().st_size <= MAX_GIT_REPO_FILE_BYTES:
             (git_tree / "print").mkdir(parents=True, exist_ok=True)
             shutil.copy2(pdf_src, git_tree / "print" / pdf_src.name)
-        elif (git_tree / "print" / f"{book_id}.print.html").is_file():
-            for hp in html_rewrite_targets:
-                t = hp.read_text(encoding="utf-8")
-                t = t.replace(f"../print/{book_id}.pdf", f"../print/{book_id}.print.html")
-                t = t.replace(
-                    f"{collection_slug}/{book_id}/print/{book_id}.pdf",
-                    f"{collection_slug}/{book_id}/print/{book_id}.print.html",
-                )
-                t = t.replace(f"{book_id}/print/{book_id}.pdf", f"{book_id}/print/{book_id}.print.html")
-                hp.write_text(t, encoding="utf-8")
 
     # Scrub & audit every file in git_root for leaked API keys, /home/<user>/ paths, and size caps
     total_git_bytes = 0

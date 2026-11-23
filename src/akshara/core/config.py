@@ -63,6 +63,9 @@ class BookConfig:
     regions: list[str] = field(default_factory=list)
     subjects: list[str] = field(default_factory=list)
     extraction_overrides: dict[str, Any] = field(default_factory=dict)
+    # Sections printed only as part of the physical volume (publishers' catalogues, series
+    # advertisements), by section slug; the reading forms move them to the end (D60).
+    original_volume_sections: list[str] = field(default_factory=list)
 
     @classmethod
     def load(cls, book_id: str, paths: RepoPaths | None = None) -> BookConfig:
@@ -98,6 +101,7 @@ class BookConfig:
             regions=list(taxonomy.get("regions") or []),
             subjects=list(taxonomy.get("subjects") or []),
             extraction_overrides=dict(raw.get("extraction") or {}),
+            original_volume_sections=[str(x) for x in ((raw.get("reading") or {}).get("original_volume") or [])],
         )
 
     def resolved_extraction_settings(self, paths: RepoPaths | None = None) -> dict[str, Any]:

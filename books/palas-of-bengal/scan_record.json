@@ -1,0 +1,51 @@
+{
+  "retrieved_at": "2026-11-23T03:12:26Z",
+  "retrieved_from": "https://archive.org/metadata/cu31924096224476/metadata",
+  "metadata": {
+    "mediatype": "texts",
+    "collection": [
+      "cornell",
+      "americana"
+    ],
+    "title": "The Pālas of Bengal",
+    "identifier": "cu31924096224476",
+    "uploader": "hank@archive.org",
+    "addeddate": "2009-11-07 09:21:25",
+    "identifier-access": "http://www.archive.org/details/cu31924096224476",
+    "identifier-ark": "ark:/13960/t8ff4c70q",
+    "sponsor": "MSN",
+    "contributor": "Cornell University Library",
+    "description": [
+      "The metadata below describe the original scanning. Follow the \"All Files: HTTP\" link in the \"View the book\" box to the left to find XML files that contain more metadata about the original images and the derived formats (OCR results, PDF etc.). See also the <a href=\"http://www.archive.org/about/faqs.php#140\" rel=\"ugc nofollow\">What is the directory structure for the texts?</a> FAQ for information about file content and naming conventions.",
+      "Includes bibliographical references and index",
+      "113 p., [12] leaves of plates (1 folded) : 32 cm"
+    ],
+    "camera": "EOS-1D",
+    "lcamid": "337562",
+    "rcamid": "337626",
+    "operator": "djginther",
+    "scanner": "Kirtas APT 2400",
+    "ppi": "300",
+    "creator": "Banerji, Rakhal Das, 1885-1930",
+    "publisher": "Calcutta : Asiatic Society",
+    "date": "1915",
+    "language": "eng",
+    "imagecount": "126",
+    "bookplateleaf": "0003",
+    "ocr": "ABBYY FineReader 8.0",
+    "scandate": "20080114150423",
+    "foldoutcount": "0",
+    "repub_state": "4",
+    "publicdate": "2009-11-23 18:15:22",
+    "filesxml": "Sun Mar 7 0:07:53 UTC 2010",
+    "backup_location": "ia903604_15",
+    "openlibrary_edition": "OL24150008M",
+    "openlibrary_work": "OL18097601W",
+    "subject": [
+      "Bengal (India) -- History",
+      "Bengal (India) -- Antiquities",
+      "India -- Antiquities"
+    ],
+    "oclc-id": "10126999"
+  }
+}

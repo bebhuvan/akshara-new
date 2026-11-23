@@ -244,10 +244,11 @@ def test_end_to_end_compile_all_formats_epub_xml_csv_proofing_and_scrubber(tmp_p
     assert "[p. 2]" in sec_html
 
     md_text = Path(manifest["outputs"]["markdown"]).read_text(encoding="utf-8")
-    print_html_text = Path(manifest["outputs"]["print_html"]).read_text(encoding="utf-8")
+    onepage_text = Path(manifest["outputs"]["onepage_html"]).read_text(encoding="utf-8")
     assert "[[FOLIO:" not in md_text and "[[FNFOLIO:" not in md_text
     assert "[p. 2]" in md_text
-    assert "&lt;span" not in print_html_text and "[p. 2]" in print_html_text
+    assert "&lt;span" not in onepage_text and 'data-n="2"' in onepage_text
+    assert Path(manifest["outputs"]["pdf"]).is_file()
 
     # Validate every XHTML file inside EPUB 3 zip is strictly well-formed XML and contains zero unexpanded placeholders
     with zipfile.ZipFile(manifest["outputs"]["epub3"]) as zf:
@@ -339,13 +340,11 @@ def test_pdf_triage_and_rubric_scorer_on_synthetic_pdf(tmp_path: Path):
 
 def test_d47_book_ast_margin_notes_bridging_markdown_and_print_css(tmp_path: Path) -> None:
     import json
-    from unittest.mock import patch
     from akshara.compiler.book_ast import build_book_ast
     from akshara.compiler.margin_notes import classify_margin_note_role
-    from akshara.compiler.render_print_and_data import (
-        render_print_html_and_optional_pdf,
-        render_scholarly_markdown,
-    )
+    from akshara.compiler.reading_edition import build_reading_edition
+    from akshara.compiler.render_print_and_data import render_scholarly_markdown
+    from akshara.compiler.render_typst import render_typst_pdf
     from akshara.compiler.render_tei import render_tei_xml
     from akshara.core.config import BookConfig
     from akshara.validation.compiled_edition import validate_compiled_edition
@@ -815,15 +814,13 @@ def test_d47_book_ast_margin_notes_bridging_markdown_and_print_css(tmp_path: Pat
     assert bad_val["ok"] is False
     assert any(e.get("code") == "lazy_margin_blockquote_continuation" for e in bad_val["errors"])
 
-    # Print HTML tiers (`@page broadside-ledger`, `broadside-table`, portrait map `portrait-plate`, `.verse p` left-aligned)
-    with patch("shutil.which", return_value=None):
-        pinfo = render_print_html_and_optional_pdf(ast_doc, tmp_path / "print")
-    print_html = Path(pinfo["print_html"]).read_text(encoding="utf-8")
-    assert "@page broadside-ledger" in print_html
-    assert "table.broadside-table" in print_html
-    assert "class='broadside-table'" in print_html
-    assert "id='fig-001' class='portrait-plate'" in print_html
-    assert ".verse p, .epigraph p, .toc-line { text-align: left; }" in print_html
+    # The print edition turns a table wider than twelve columns onto a landscape page, and names a plate
+    # whose image is not in the edition folder instead of failing the book.
+    pinfo = render_typst_pdf(build_reading_edition(ast_doc), tmp_path / "print")
+    typ = Path(pinfo["typ_path"]).read_text(encoding="utf-8")
+    assert ', "wide", ' in typ
+    assert "#missing[" in typ
+    assert Path(pinfo["pdf_path"]).is_file()
 
 
 def test_same_page_continuation_tag_coalescing_and_equation_guard() -> None:

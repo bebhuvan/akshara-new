@@ -8,10 +8,9 @@ from pathlib import Path
 from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.margin_notes import map_margin_notes
 from akshara.compiler.render_epub import render_epub3
-from akshara.compiler.render_print_and_data import (
-    render_print_html_and_optional_pdf,
-    render_scholarly_markdown,
-)
+from akshara.compiler.reading_edition import build_reading_edition
+from akshara.compiler.render_onepage import render_onepage_html
+from akshara.compiler.render_print_and_data import render_scholarly_markdown
 from akshara.compiler.render_tei import render_tei_xml
 from akshara.compiler.render_web import render_web_edition
 from akshara.core.config import BookConfig
@@ -334,8 +333,9 @@ def test_semantic_nodes_markdown_verse_and_tei_validation(tmp_path: Path) -> Non
     atomic_write_json(ed_root / "book_ast.json", ast_doc)
     md_path = render_scholarly_markdown(ast_doc, ed_root / "markdown" / "demo-book.md")
     tei_path = render_tei_xml(ast_doc, ed_root / "tei" / "demo-book.tei.xml")
-    render_print_html_and_optional_pdf(ast_doc, ed_root / "print")
-    render_epub3(ast_doc, ed_root / "epub" / "demo-book.epub", paths=repo)
+    reading = build_reading_edition(ast_doc)
+    render_onepage_html(reading, ed_root / "html" / "demo-book.html")
+    render_epub3(reading, ed_root / "epub" / "demo-book.epub", paths=repo)
     render_web_edition(ast_doc, ed_root / "web", has_pdf=False, has_datasets=False, has_tei=True)
 
     # Verify Markdown never indents verse by 4 spaces (CommonMark code block bug)

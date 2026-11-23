@@ -38,6 +38,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
+import pymupdf as fitz
+
 from akshara.core.paths import RepoPaths
 
 _RAW_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):")
@@ -470,35 +472,43 @@ def validate_compiled_edition(
                     file="web/hugo",
                 )
 
-    for pr_path in sorted((root / "print").glob("*.print.html")) if (root / "print").is_dir() else []:
-        rel_pr = str(pr_path.relative_to(root))
-        pr_ids, pr_dups, pr_links, pr_txt = _inspect_html_file(pr_path)
-        if _RAW_PLACEHOLDER_RE.search(pr_txt):
-            _err("print", "leaked_placeholder", f"Raw compiler placeholder leaked in {rel_pr}", file=rel_pr)
-        for dup_id in pr_dups:
-            _err("print", "duplicate_html_id", f"Duplicate HTML id={dup_id!r} in {rel_pr}", file=rel_pr)
-        for tag, attr, raw_url in pr_links:
+    for op_path in sorted((root / "html").glob("*.html")) if (root / "html").is_dir() else []:
+        rel_op = str(op_path.relative_to(root))
+        op_ids, op_dups, op_links, op_txt = _inspect_html_file(op_path)
+        if _RAW_PLACEHOLDER_RE.search(op_txt):
+            _err("onepage", "leaked_placeholder", f"Raw compiler placeholder leaked in {rel_op}", file=rel_op)
+        for dup_id in op_dups:
+            _err("onepage", "duplicate_html_id", f"Duplicate HTML id={dup_id!r} in {rel_op}", file=rel_op)
+        for tag, attr, raw_url in op_links:
             if attr == "href" and raw_url.startswith("#") and len(raw_url) > 1:
                 frag = unquote(raw_url[1:])
-                if frag not in pr_ids:
+                if frag not in op_ids:
                     _err(
-                        "print",
+                        "onepage",
                         "broken_anchor_fragment",
-                        f"Broken print anchor #{frag} in <{tag} {attr}={raw_url!r}> in {rel_pr}",
-                        file=rel_pr,
+                        f"Broken anchor #{frag} in <{tag} {attr}={raw_url!r}> in {rel_op}",
+                        file=rel_op,
                     )
-        if "<p class='fn-item'>" in pr_txt or '<p class="fn-item">' in pr_txt:
-            _err("print", "unanchored_print_endnote", f"Print endnotes missing id/#anchor in {rel_pr}", file=rel_pr)
+        if 'name="viewport"' not in op_txt:
+            _err("onepage", "missing_viewport", f"One-page edition has no mobile viewport ({rel_op})", file=rel_op)
         if ast_note_counts:
-            fn_ref_cnt = pr_txt.count("class='fn-ref'") + pr_txt.count('class="fn-ref"')
+            ref_cnt = op_txt.count('class="nref"')
             expected_refs = sum(ast_note_counts.values())
-            if fn_ref_cnt < expected_refs:
+            if ref_cnt < expected_refs:
                 _err(
-                    "print",
-                    "missing_print_fn_ref",
-                    f"Print HTML has {fn_ref_cnt} fn-ref callout links vs {expected_refs} in BookAST ({rel_pr})",
-                    file=rel_pr,
+                    "onepage",
+                    "missing_note_ref",
+                    f"One-page edition has {ref_cnt} note marks vs {expected_refs} in BookAST ({rel_op})",
+                    file=rel_op,
                 )
+
+    # The print edition must carry the house face: a substituted font is the fault D61 fixed.
+    for pdf_path in sorted((root / "print").glob("*.pdf")) if (root / "print").is_dir() else []:
+        rel_pdf = str(pdf_path.relative_to(root))
+        with fitz.open(pdf_path) as pdf_doc:
+            names = {f[3] for page in pdf_doc for f in page.get_fonts(full=True)}
+        if not any("EBGaramond" in n for n in names):
+            _err("print", "house_face_missing", f"Print PDF does not embed EB Garamond ({rel_pdf})", file=rel_pdf)
 
     for tei_path in sorted((root / "tei").glob("*.xml")):
         rel_tei = str(tei_path.relative_to(root))

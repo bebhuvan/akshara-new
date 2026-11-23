@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from akshara.compiler.reading_edition import verse_inner_html
 from akshara.compiler.covers import COVER_ARCHETYPES, resolve_cover_archetype
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.tags import render_tagged_to_html, split_tagged_lines
@@ -532,13 +533,16 @@ def _render_hugo_section_body_html(
                 body_parts.append(f'<div class="prose-unit">{sidenotes_html}<p class="{cls}">{inner}</p></div>')
         elif kind in {"verse", "epigraph"}:
             sidenotes_html = _margins(node.get("margin_notes") or [])
-            lines_html = "<br>\n".join(
+            line_htmls = [
                 _resolve_inline_markers_html(
                     ln, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids
                 )
                 for ln in split_tagged_lines(str(node.get("tagged_text") or ""))
                 if ln.strip()
-            )
+            ]
+            lines_html = "<br>\n".join(line_htmls)
+            if kind == "verse":
+                lines_html = verse_inner_html(line_htmls, stanza_label=node.get("stanza_label"))
             if kind == "epigraph":
                 body_parts.append(
                     f'<div class="prose-unit">{sidenotes_html}<blockquote class="epigraph-block"><p>{lines_html}</p></blockquote></div>'

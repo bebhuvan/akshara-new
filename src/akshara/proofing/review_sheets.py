@@ -294,6 +294,40 @@ def _highlight_snippet_html(tagged_text: str, focus_tokens: list[str]) -> str:
     return "".join(parts)
 
 
+def _render_review_pdf_chromium(html_path: Path, cand_pdf: Path) -> bool:
+    import os
+    import shutil
+    import subprocess
+
+    browser_bin = shutil.which("chromium") or shutil.which("google-chrome") or shutil.which("chromium-browser")
+    if not browser_bin:
+        return False
+    # Chromium creates <TMPDIR>/org.chromium.Chromium.XXXXXX/SingletonSocket (<108B sun_path limit).
+    env = os.environ.copy()
+    if os.name == "posix" and Path("/tmp").is_dir() and len(env.get("TMPDIR", "")) > 50:
+        env["TMPDIR"] = "/tmp"
+    try:
+        subprocess.run(
+            [
+                browser_bin,
+                "--headless",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--disable-background-networking",
+                "--no-pdf-header-footer",
+                f"--print-to-pdf={cand_pdf}",
+                html_path.resolve().as_uri(),
+            ],
+            env=env,
+            timeout=300,
+            check=False,
+            capture_output=True,
+        )
+    except Exception:
+        return False
+    return cand_pdf.is_file() and cand_pdf.stat().st_size > 1000
+
+
 def build_review_sheets(
     book_id: str,
     run_id: str | None = None,
@@ -611,10 +645,8 @@ def build_review_sheets(
 
     pdf_out_path: str | None = None
     if render_pdf:
-        from akshara.compiler.render_print_and_data import render_pdf_with_headless_chromium
-
         cand_pdf = target_dir / "review_sheet.pdf"
-        if render_pdf_with_headless_chromium(html_path, cand_pdf):
+        if _render_review_pdf_chromium(html_path, cand_pdf):
             pdf_out_path = str(cand_pdf)
 
     return {

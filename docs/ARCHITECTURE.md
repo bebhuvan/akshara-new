@@ -26,7 +26,7 @@ flowchart TD
         AST["Canonical BookAST\n(Replays Anchor-Matched Corrections, Headings H1-H3,\nCross-Page Footnotes/Tables, Cropped Figures, [p. N] Folios)"]
         WEB["Editorial Web HTML + Hugo\n(Glassmorphic Scan Drawer + Diacritic Search)"]
         EPUB["Semantic EPUB 3\n(OPF + Pop-up Notes + Progressive JPEG ZIP_STORED)"]
-        PRINT["Archival Print HTML / PDF / Markdown\n(Noto Polyglot Stack + Landscape Broadsides)"]
+        PRINT["Typst Print PDF / One-Page HTML / Markdown\n(EB Garamond, D61)"]
         TEI["TEI P5 XML (tei/<book_id>.tei.xml)\n(Archival Preservation + Pandoc/DOCX Ready)"]
         CSV["2D Rectangular Diplomatic & Two-Up Unpivoted Tidy Datasets\n+ Frictionless datapackage.json"]
         PROOF["Static Proofing Site (#page-N Deep Links)\n+ Stateless Cloudflare Worker PR Relay"]
@@ -73,8 +73,17 @@ VLMs are phenomenal visual observers and terrible character-offset accountants. 
 1. Replays book-scoped **anchor-matched corrections** (`set`, `split`, `merge`, `structure`, `drop_residue`), legacy IR inline tag refresh (`_normalize_ir_block_orthography`), and post-correction dehyphenation (`prepare_post_correction_blocks`) against `BlockIR` — surviving re-extractions even when block numbering shifts.
 2. Applies `chapter_map.json` (or TOC-anchored / heading-hierarchy logical section slicing with alphabetical-index rejection, `I. 1.` -> `I.` + numbered analytic sub-entry filtering, dual-paginated folio `1` candidate overlap disambiguation, distinct-numeral `I.—` guard on `CHAPTER N.` interleaving, `table_caption` and title-like `margin_note` target matching, `[target_p - 3, target_p + 3]` exact-heading/sub-number lookaround with mid-sentence continuation fallback advance, pre-/post-`CONTENTS` `PREFACE`/`INTRODUCTION`/`PRELIMINARY REMARKS`/`MEMOIR`/`BIOGRAPHICAL SKETCH` preservation, and publisher price-catalog backmatter consolidation) while stripping outer-flyleaf scanner/library boilerplate and suppressing repeated outer-margin shoulder headers (`CHAPTER I.`, `CHAPTER I. ~~~`) across mid-sentence page turns.
 3. Applies **2-Page Continuation & Apparatus Arbiter** decisions: preserves semantic `epigraph`, `list_item`, and `index_entry` (with verified `#page-N` folio hyperlinks) nodes, stitches cross-page split footnotes (`continues_from_prev=true`) onto their originating anchor's note body with inline tag coalescing, merges multi-page and 2-page horizontal spread tables under unified `<thead>` column headers, joins cross-page paragraphs, blockquotes, and list items via `_judge_pair` + `_has_adjacent_compound_hyphen` + `_joined_form_attested` (placing inline `[[FOLIO:N:label]]` / `[p. N]` markers cleanly *after* completed dehyphenated or retained hyphenated words), links numbered/symbol/grouped footnote callouts across prose, tables, captions, and `list_item`s (while excluding vulgar fraction numerators and Georgian ordinals, and tagging genuine orphans with `[Unlinked note, p. <folio>]`), and anchors shoulder/margin notes via vertical bounding-box containment with `locus` vs `gloss` role classification.
-4. Crops `illustration` regions from `.originals.pdf` into `figures/` (single-pass bounding-box rotation, `max_dim=1800`, automatic grayscale compression for low-saturation monochrome plates, and combined above+below `caption` attachment), emitting contributor-ready `[Plate / Map / Illustration: <Title> (p. <folio>, scan leaf <N>)]` markers across Web, Hugo, EPUB 3, Print HTML, and Markdown.
+4. Crops `illustration` regions from `.originals.pdf` into `figures/` (single-pass bounding-box rotation, `max_dim=1800`, automatic grayscale compression for low-saturation monochrome plates, and combined above+below `caption` attachment), emitting contributor-ready `[Plate / Map / Illustration: <Title> (p. <folio>, scan leaf <N>)]` markers across Web, Hugo, EPUB 3, the print PDF, the one-page HTML, and Markdown.
 5. Inserts an explicit `[Page N unavailable — inspect source scan]` banner if any page failed closed, and runs a mandatory **Post-Compile Output Gate** (`akshara.validation.compiled_edition.validate_compiled_edition`, CLI `akshara validate-edition`) verifying every local HTML/EPUB asset & `#fragment` backlink, strict XHTML and TEI P5 XML (`tei/<book_id>.tei.xml`) well-formedness + unique `xml:id`s, zero leaked `[[FOLIO:...]]`/`[[NOTE:...]]` placeholders, and strictly rectangular/non-empty CSV exports before any edition ships.
+
+**The reading copy (`D60`).** The forms people read (Hugo chapters, the web reader, EPUB 3, the Typst print PDF, the one-page HTML) render
+from `akshara.compiler.reading_edition.build_reading_edition(book_ast)`, a deep copy that changes presentation only:
+stanza numbers become stanza labels, stanzas cut by a page turn are joined with the page mark inside, the
+compositor's space before `! ? ; :` is closed, and sections a book lists under `[reading] original_volume` move to
+the end. TEI, scholarly Markdown, datasets and the validators keep the master. The house face is EB Garamond (`akshara.compiler.house_type`, D61), embedded in every
+EPUB, print PDF and one-page file. Since D61 the print PDF is set by Typst (`render_typst`), the one-page HTML
+and the EPUB share their markup (`reading_html`), and every reading form opens with a page on Akshara and on the
+source, credited from the Internet Archive's own scan record (`books/<id>/scan_record.json`).
 
 ---
 

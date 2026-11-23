@@ -6,8 +6,10 @@ Akshara is licensed in two parts.
 
 2. Transcribed texts and datasets produced from public-domain books (everything
    under books/*/corrections/, books/*/chapter_map.json and the published
-   editions and datasets in library/) are dedicated to the public domain under
-   CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).
+   editions and datasets in library/) are licensed under Creative Commons
+   Attribution 4.0 International (CC BY 4.0,
+   https://creativecommons.org/licenses/by/4.0/), crediting Akshara
+   (akshara.ink) — see DECISIONS.md D62.
    The underlying books are themselves in the public domain; scan images remain
    subject to the terms of the archive that holds them (recorded per book in
    books/<book_id>/book.toml).

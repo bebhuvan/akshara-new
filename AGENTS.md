@@ -84,9 +84,10 @@ procedure, not new rules; if a skill and this file disagree, this file wins and 
    block type, normalised `bbox`, text with `<i>`, `<b>`, `<sc>`, `<sup>`, `<sub>`, `<unclear>`, table
    `cells[]`, `note_label`, `continues_from_prev` / `continues_to_next`. Never ask a model for character
    offsets or compiler bookkeeping.
-3. **One `BookAST`.** Every format (web, Hugo, EPUB 3, print, Markdown, TEI P5, CSV/JSON tables,
-   proofing view) renders from `akshara.compiler.book_ast.BookAST`. Never redo footnote linking,
-   continuations, headings or dehyphenation inside a renderer.
+3. **One `BookAST`.** Every format (web, Hugo, EPUB 3, Typst print PDF, one-page HTML, Markdown, TEI P5,
+   CSV/JSON tables, proofing view) renders from `akshara.compiler.book_ast.BookAST`. Never redo footnote
+   linking, continuations, headings or dehyphenation inside a renderer. Presentation fixes for the reading
+   forms belong in `compiler/reading_edition.py` (the reading copy, `D60`), never in one renderer.
 4. **Diplomatic fidelity (non-negotiable).** Never modernise spelling (`shew`, `connexion`, printer
    typos like `treament`), normalise transliteration (`Rájput`), strip diacritics or lexical ligatures
    (`æ`, `œ`, `ſ`; only presentation ligatures `U+FB00..U+FB06` are decomposed in `nfc_text()`),

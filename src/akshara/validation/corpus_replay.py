@@ -437,19 +437,15 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                     elif el.tag == f"{_TEI_NS}row" and el.attrib.get("role", "data") not in {"data", "label"}:
                         counts["tei_divtop_or_schema_violations"] += 1
 
-        pr_dir = ed_dir / "print"
-        if pr_dir.is_dir():
-            for pr_file in pr_dir.glob("*.print.html"):
-                pr_txt = pr_file.read_text(encoding="utf-8")
-                fn_ref_cnt = pr_txt.count("class='fn-ref'") + pr_txt.count('class="fn-ref"')
-                fn_backref_cnt = pr_txt.count("class='fn-backref'") + pr_txt.count('class="fn-backref"')
-                fn_page_cnt = pr_txt.count("class='fn-page-link'") + pr_txt.count('class="fn-page-link"')
-                sec_fn_cnt = sum(len(s.get("footnotes") or []) for s in (ast_doc.get("sections") or []))
-                counts["print_unlinked_endnotes"] += (
-                    max(0, expected_note_occ - fn_ref_cnt)
-                    + max(0, len(ast_note_counts) - fn_backref_cnt)
-                    + max(0, sec_fn_cnt - fn_page_cnt)
-                )
+        # The one-page edition carries every note mark and a link back from each note (D61; the
+        # metric keeps its old name so corpus snapshots stay comparable).
+        op_dir = ed_dir / "html"
+        if op_dir.is_dir():
+            for op_file in op_dir.glob("*.html"):
+                op_txt = op_file.read_text(encoding="utf-8")
+                ref_cnt = op_txt.count('class="nref"')
+                back_cnt = op_txt.count('role="doc-backlink"')
+                counts["print_unlinked_endnotes"] += max(0, expected_note_occ - ref_cnt) + max(0, ref_cnt - back_cnt)
 
     return counts
 

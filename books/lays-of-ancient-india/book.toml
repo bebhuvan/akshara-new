@@ -23,3 +23,7 @@ subjects = ["sanskrit_literature", "vedic_studies", "pali_literature", "indian_p
 
 [extraction]
 reader_profile = "transliteration"
+
+[reading]
+# Printed only as part of the physical volume; the reading forms put it at the end (D50).
+original_volume = ["01-cover-seal-trubner-s-oriental-series-catalogue"]

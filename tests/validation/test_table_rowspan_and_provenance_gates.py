@@ -27,6 +27,7 @@ from __future__ import annotations
 import csv
 import fcntl
 import json
+import re
 import shutil
 import zipfile
 from pathlib import Path
@@ -543,7 +544,8 @@ def test_full_compile_formats_two_up_datasets_epub_webp_search_and_public_stagin
             raw_xh = zf.read(xh).decode("utf-8")
             assert "<span/>" not in raw_xh
         nav_txt = zf.read("EPUB/nav.xhtml").decode("utf-8")
-        assert nav_txt.count("#page-1") == 1 and nav_txt.count("#page-2") == 1
+        page_targets = re.findall(r'<li><a href="[^"#]+#([^"]+)">', nav_txt.split('epub:type="page-list"')[1])
+        assert page_targets and len(page_targets) == len(set(page_targets))
 
     # 5. Public staging bundle: zero 404s inside staged git_repo AND allow_blocked=False guard
     stage_out = tmp_path / "staged_bundle"
