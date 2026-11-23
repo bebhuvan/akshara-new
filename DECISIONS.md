@@ -1125,3 +1125,61 @@ read it first).
 **Open:** a real hyphen at a page break is dropped when the page join treats it as a line-end hyphen (*People of India* "non-Dravidian", *Gazetteer* IV "Governor-in-Council"); plausible-word substitutions by the reader ("planninge" for "meaninge") are invisible to every counter; the remaining Opus findings (paragraph joins at page tops, table headers and titles, caption shifts, index links across volumes, EIC document boundaries) wait for the Gemini fleet's reports.
 
 **Rejected:** splitting glued words automatically (would break names such as "MacGregor" and words the printer really set tight); stripping undeclared-script characters during compile (hides the reader slip instead of fixing the text on the scan).
+
+---
+
+## D55 — The missing-block check is exact: sections only, every content type, explicit drop list (2026-11-23)
+
+**Context:** The Opus and Gemini audits of all 66 books (both read-only) found that `ast_content_blocks_missing` (D51.3) could not see lost table titles. Verified on the data: ids were collected from `json.dumps` of the whole BookAST, so a block deleted from the text but named in a correction log under `quality_summary` counted as present (*Faridpur* p. 160, `p0160-b0012`); `table_caption`, `table_row` and `illustration` were never checked.
+
+**Decided:**
+1. The check walks `sections[]` only, through the fields that claim a source block: `block_id(s)`, `source_block_ids`, `caption_block_ids`, `right_block_id`, plus each section's new `discarded_blocks` list `[{block_id, reason}]`, the explicit record of deliberate drops (`printer_ornament`, `repeated_table_header`, `column_head`). `quality_summary` is never read.
+2. Table titles, rows and figures are checked by id, like prose, notes and margin notes. Headings, figure captions, index entries and imprints still use the text fallback (their nodes carry no ids yet). Fragments under 12 letters (12 letters or digits for id-checked types) are skipped as before.
+3. The compiler records what it consumes: `caption_block_ids` on tables and figures; `right_block_id` on rows (and split titles) stitched across a two-page spread.
+
+**Measured (whole-shelf in-memory build of all 66 books):** adding the ids changed no published text. The exact check then reported 34 blocks: 33 dropped table titles in 11 books, and the footnote deduplicated on purpose under D48 (*Gazetteer* IV p. 405). After D56: 1 (that footnote).
+
+**Rejected:** keeping the regex scrape restricted to sections (still blind to ids that appear only in text or captions); giving every node `source_block_ids` now (the full Gemini proposal: right, but touches every node kind; the four untracked kinds are the next step).
+
+---
+
+## D56 — Table titles are never silently dropped (2026-11-23)
+
+**Context:** Both audits reported lost table titles (Opus: 18 in 8 books; Gemini: 40 substantive in 13). Re-counted with D55: **38 printed titles missing from 11 books** (33 the check reports, plus 5 under 12 letters such as "Table VII"); 20 more were bare "PAGE" column heads on contents pages, dropped on purpose (D47). Opus undercounted; Gemini's count was close. Causes in `book_ast.py`: one pending title in a scalar, so a second title overwrote the first (*Gazetteer* IV p. 314: "TABLE III. Excise" lost to "(In lakhs of rupees)"); titles above genealogical trees never consumed (*Gazetteer* II pp. 410–455: 14 of its 17 family-tree titles; the other 3 were typed as figure captions and survived); titles after their table or at section end discarded (*Faridpur* p. 160); a one-row table collapsed into a paragraph lost its title and margin notes; a pending title could wait through prose and land on a much later table.
+
+**Decided:**
+1. Titles accumulate; a table takes all of them, joined with " — " (as figure captions already are). A family-tree figure takes them as its caption. Titles wait across subheadings that stand between them and their table (*Essays* p. 458). Any other title is published where it stands, as a paragraph.
+2. A title split across a two-page spread ("Pensions" | "in India.") is joined like a split heading (`compiler/ast_tables.py`); found by reading the shelf diff, where the recto half had attached to the next table (*Famines* pp. 312–316). The join now uses the tagged text of both halves; the old heading join used plain text and dropped italics and `<unclear>` marks.
+3. A bare "PAGE"/"CHAPTER PAGE" column head typed as a title goes on the drop list (reason `column_head`), matching the heading rule.
+4. Table helpers moved to `compiler/ast_tables.py` first (D52 ratchet; book_ast.py 3,198 → 2,912 before the fixes).
+
+**Measured:** whole-shelf before/after build; every changed passage read (see `reviews/2026-11-23-overnight-report.md`, addendum). Figure and table counts unchanged in every book. Scans checked: *Gazetteer* II pp. 410, 420; IV p. 314; *People of India* p. 453; *Faridpur* p. 160; *Moxon* p. 12; *Essays* p. 200; *Famines* p. 314; *Poverty* p. 191; *Etheridge* pp. 193, 201.
+
+**Known imperfect (one-book, for corrections):** *Essays* p. 200 "Average per acre, Rs. 28·51" closes the Northern table but now heads the Southern one (before, it was lost); *Etheridge* pp. 193, 201: fragments of a heading split across a spread now print in order as paragraphs or a title prefix (before, one fragment was used as a caption).
+
+**Rejected:** emitting orphan titles as headings (would change the contents and heading levels); dropping titles that no table takes (that was the bug).
+
+---
+
+## D57 — A figure listed before the continuing text does not split the sentence (2026-11-23)
+
+**Context:** Gemini audit, confirmed on the scan: *Comprehensive History* I pp. 67–68. The reader listed the coin cut and its caption before the body block that finishes p. 67's sentence, so the page-top join test (`book_ast.py`) saw a figure and closed the paragraph before D53.3's deferral could act.
+
+**Decided:** when an unfinished paragraph (D53.3's condition) is open, the page-top join is judged on the first block that is not an illustration or caption; the figure is then held until the paragraph closes. No re-sorting of multi-column pages.
+
+**Measured:** whole-shelf build: 11 paragraphs rejoined in 4 books (*Comprehensive History* I–II, *Periplus*, *Rig-Veda*); each left part ends mid-sentence and the right continues in lowercase; figure counts unchanged. Leave-alone test: text listed first behaves as before.
+
+**Rejected:** sorting page blocks by position (breaks two-column pages); joining whatever follows a leading figure regardless of the open paragraph (would join finished paragraphs).
+
+---
+
+## D58 — Budget reservations are always released; batch rescue survives the ceiling (2026-11-23)
+
+**Context:** Gemini audit, verified in code: all 16 `CostLedger.acquire_slot()` call sites released their reservation only on success or provider-failure paths; any exception between (disk I/O, request building) leaked it, and under a ceiling other workers then waited forever. Also verified: in `_run_gemini_batch_primary`, a `CostCeilingExceeded` raised while rescuing one page aborted the loop, so later pages already paid for in the batch were never written and `ir/blocks.json` was skipped.
+
+**Decided:**
+1. `CostLedger.slot()` returns a `CostSlot` used as a `with` block: leaving the block always returns a reservation that was not recorded; settling twice is a no-op; `renew()` covers the expired-cache retry. Every call site uses it; a test fails if a bare `acquire_slot()` returns. An exception after a paid call returns the reservation unrecorded (under-counting that call), which is preferred to deadlock.
+2. The batch loop marks a page whose rescue hits the ceiling fail-closed (as the live path does) and carries on.
+3. The two copies of the failed-call helper became one, `release_error_or_record()` in `core/cost.py`; only fallback labels differed ("error"/"failed", "gemini"/"unknown").
+
+**Rejected:** a lock timeout on waiting workers (hides the leak); keeping a leaked reservation reserved (the deadlock itself).
