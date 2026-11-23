@@ -112,7 +112,7 @@ def find_bare_body_callouts(ast_doc: dict[str, Any]) -> list[tuple[int, str]]:
     """
     hits: list[tuple[int, str]] = []
     for sec in ast_doc.get("sections") or []:
-        if re.search(r"index|contents", str(sec.get("title") or ""), re.IGNORECASE):
+        if re.match(r"\W*(?:table of\s+)?(?:contents|index)\b", str(sec.get("title") or ""), re.IGNORECASE):
             continue
         for node in sec.get("nodes") or []:
             if node.get("kind") == "table":
@@ -146,8 +146,6 @@ def find_footnote_spills_into_body(
             if len(text) < 15 or _SENTENCE_END_RE.search(text):
                 continue
             nxt = by_page.get(int(fn.get("end_page") or fn.get("page_number") or 0) + 1) or []
-            if any(b.get("type") == "footnote" and b.get("note_label") is None for b in nxt):
-                continue
             for blk in nxt:
                 bbox = blk.get("bbox") or [0, 0, 0, 0]
                 if blk.get("type") in _PROSE_TYPES and len(bbox) == 4 and int(bbox[1]) > 500:

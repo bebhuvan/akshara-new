@@ -916,8 +916,10 @@ def main(argv: list[str] | None = None) -> int:
         print(format_report(report))
         ratchet = load_ratchet(repo.root)
         if args.tighten:
+            # Ceilings are always judged against the real budget, whatever --max-lines asks to report.
+            base = measure_source(repo.root / "src")
             (repo.root / RATCHET_PATH).write_text(
-                json.dumps(tightened_ratchet(report, ratchet), indent=2) + "\n", encoding="utf-8"
+                json.dumps(tightened_ratchet(base, ratchet), indent=2) + "\n", encoding="utf-8"
             )
         problems = ratchet_violations(report, ratchet) if args.ratchet else []
         for problem in problems:

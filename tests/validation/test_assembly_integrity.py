@@ -108,3 +108,39 @@ def test_severed_paragraph_across_a_plate_is_reported_but_sentence_ends_are_not(
         ]
     )
     assert ai.find_severed_paragraphs(whole) == []
+
+
+def test_spill_detector_checks_every_note_type_block_not_just_the_first() -> None:
+    # Gemini review, early-history-of-india-1924 pp. 482-483: the page also carried an unnumbered continuation
+    # of its own note 1, and the detector stopped there, missing note 2's two-column spill typed as body.
+    footnote = {
+        "note_id": "n2",
+        "page_number": 482,
+        "end_page": 482,
+        "tagged_text": "Nanya was contemporary with Vijayasena in the",
+    }
+    page = [
+        {
+            "block_id": "p0483-b0010",
+            "page_number": 483,
+            "type": "body",
+            "bbox": [42, 549, 385, 590],
+            "plain_text": "eleventh and beginning of the twelfth century",
+        },
+        {
+            "block_id": "p0483-b0015",
+            "page_number": 483,
+            "type": "footnote",
+            "note_label": None,
+            "bbox": [36, 835, 754, 878],
+            "plain_text": "The lakshana, or emblem",
+        },
+    ]
+    assert [h["block_id"] for h in ai.find_footnote_spills_into_body(_ast([], [footnote]), page)] == ["p0483-b0010"]
+
+
+def test_callout_detector_only_skips_real_contents_and_index_sections() -> None:
+    body = {"kind": "paragraph", "page_number": 300, "tagged_text": "a hymn to the dawn goddess.<sup>3</sup>"}
+    assert ai.find_bare_body_callouts(_ast([body], title="Appendix IV. The Contents of the Rig-Veda"))
+    assert not ai.find_bare_body_callouts(_ast([body], title="INDEX"))
+    assert not ai.find_bare_body_callouts(_ast([body], title="Table of Contents & Orthography Note"))

@@ -484,9 +484,10 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
     if hint_id:
         for idx, blk in enumerate(page_blocks):
             if blk["block_id"] == hint_id:
-                if not anchor:
-                    return idx
                 blk_plain = nfc_text(str(blk.get("plain_text") or ""))
+                if not anchor:
+                    # With nothing quoted, only a block with no words or figures may be removed.
+                    return idx if not (destructive and re.search(r"\w", blk_plain)) else None
                 sim = difflib.SequenceMatcher(None, anchor, blk_plain).ratio()
                 if len(anchor) >= 12:
                     matches = anchor in blk_plain or sim >= 0.55

@@ -728,3 +728,31 @@ def test_correction_can_declare_a_cross_page_paragraph_continuation() -> None:
     resolved, report = apply_book_corrections(page, [corr])
     assert report["applied"] == 1
     assert resolved[0]["continues_from_prev"] is True
+
+
+def test_empty_anchor_may_only_remove_an_empty_block() -> None:
+    # Gemini review: an empty anchor skipped every check, so a drop_residue with a stale block id could
+    # remove any block. The one real case (gazetteer vol-03 p. 470) drops an all-blank table row.
+    blank = {
+        "block_id": "p0470-b0007",
+        "page_number": 470,
+        "type": "table_row",
+        "plain_text": "| | | |",
+        "tagged_text": "| | | |",
+    }
+    para = {
+        "block_id": "p0470-b0007",
+        "page_number": 470,
+        "type": "body",
+        "plain_text": "Real text here.",
+        "tagged_text": "Real text here.",
+    }
+    drop = {
+        "correction_id": "c",
+        "page_number": 470,
+        "block_id_hint": "p0470-b0007",
+        "anchor_text": "",
+        "op": "drop_residue",
+    }
+    assert apply_book_corrections([blank], [drop])[1]["applied"] == 1
+    assert apply_book_corrections([para], [drop])[1]["unmatched"] == 1

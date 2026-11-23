@@ -754,6 +754,30 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Checked p. 403 on the scan: right column of the same continued note ('(Bühler, Proc. A. S. B., 1893, p. 94). It seems to be contradicted…'), above the page's own note 1.",
       "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0483-b0010",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0010",
+      "anchor_text": "eleventh and beginning of the twelfth century, and probably",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus-5.5 (AI), found by Gemini review",
+      "note": "Checked page 483 on the scan: two small-type columns above note 1 continue note 2 of p. 482 ('contemporary with Vijayasena in the' / 'eleventh and beginning of the twelfth century ... Ka-|nauj'). Missed by the first spill detector, which stopped at the page's other unnumbered note.",
+      "created_at": "2026-11-23T09:50:22.030370+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-23-p0483-b0011",
+      "page_number": 483,
+      "block_id_hint": "p0483-b0011",
+      "anchor_text": "nauj (Monmohan Chakravarti in J. & Proc. A. S. B., 1915",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus-5.5 (AI), found by Gemini review",
+      "note": "Checked page 483 on the scan: two small-type columns above note 1 continue note 2 of p. 482 ('contemporary with Vijayasena in the' / 'eleventh and beginning of the twelfth century ... Ka-|nauj'). Missed by the first spill detector, which stopped at the page's other unnumbered note.",
+      "created_at": "2026-11-23T09:50:22.030370+00:00"
     }
   ]
 }

@@ -51,3 +51,16 @@ def test_committed_ratchet_holds_for_the_repo():
 
     root = RepoPaths.from_root().root
     assert ratchet_violations(measure_source(root / "src"), load_ratchet(root)) == []
+
+
+def test_tighten_ignores_a_custom_line_budget(tmp_path: Path):
+    # Gemini review: `--max-lines 2000 --tighten` dropped every ceiling for files between 1,000 and 2,000 lines.
+    import json
+
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "big.py").write_text("y = 2\n" * 1500, encoding="utf-8")
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "size_ratchet.json").write_text(json.dumps({"src/big.py": 1600}), encoding="utf-8")
+    cli_main(["--root", str(tmp_path), "size-budget", "--max-lines", "2000", "--tighten"])
+    assert json.loads((tmp_path / "config" / "size_ratchet.json").read_text()) == {"src/big.py": 1500}

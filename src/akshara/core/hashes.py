@@ -36,7 +36,11 @@ _VLM_ESCAPED_NEWLINE_RE = re.compile(
     r"\\n(?!(?:eq|eqq|abla|eg|ot|otin|olimits|ewline|ewcommand|leq|geq|equiv|atural|oindent)"
     r"(?![A-Za-z]))\n?"
 )
-_FORMULA_SPAN_RE = re.compile(r"<formula\b.*?</formula>|<math\b.*?</math>|\$[^$\n]+\$", re.DOTALL)
+# `$...$` counts as a formula only if it holds a TeX command; money written with dollar signs is prose.
+_TEX_COMMAND = r"\\(?:(?!n)[A-Za-z]{2,}|n(?:u|e|i|eq|eg|ot|abla)(?![A-Za-z]))"
+_FORMULA_SPAN_RE = re.compile(
+    r"<formula\b.*?</formula>|<math\b.*?</math>|\$[^$\n]*" + _TEX_COMMAND + r"[^$\n]*\$", re.DOTALL
+)
 _HTML_CHAR_ENT_RE = re.compile(r"&(?:#\d{1,7}|#x[0-9a-fA-F]{1,6}|[a-zA-Z][a-zA-Z0-9]{1,15});")
 
 

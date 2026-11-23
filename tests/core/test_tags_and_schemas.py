@@ -188,5 +188,7 @@ def test_escaped_newlines_from_model_json_become_real_line_breaks() -> None:
         == "<formula>\\nu + \\ne + \\noindent</formula> and\nthen"
     )
     assert nfc_text(r"cost $\nu_1$ here") == r"cost $\nu_1$ here"
+    # Gemini review: money written with dollar signs is prose, not a formula span.
+    assert nfc_text(r"paid $5 and\nthen $10") == "paid $5 and\nthen $10"
     # English words that happen to follow the escape are prose, not commands.
     assert nfc_text(r"it\nexists at the\nmid-day and runs\nparallel") == "it\nexists at the\nmid-day and runs\nparallel"
