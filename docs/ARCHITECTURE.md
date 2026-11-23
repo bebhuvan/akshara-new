@@ -54,7 +54,7 @@ Every file belongs to one of five strictly separated planes so solo operation st
 | **2. Canonical Book State** | `books/<book_id>/` | **Yes** | Durable intellectual state of a book: `book.toml`, `dossier.md`, `chapter_map.json`, anchor-matched `corrections/*.json`, lossless human-proofread `human_pages/pNNNN.json` (`D43`), and page-scoped `proof_ledger.json`. Survives every model upgrade and rerun. |
 | **3. Collection Presets** | `collections/*.toml` | **Yes** | Declarative extraction, validation, cover palette, and dataset export presets (`indian-economic-history.toml`, `general-heritage.toml`). |
 | **4. Ephemeral Workspace** | `workspace/runs/<book>/<run>/`<br>`workspace/experiments/<book>/<exp>/`<br>`workspace/builds/` | No | Immutable extraction evidence (`evidence/`), normalized `ir/blocks.json`, `validation/review_queue.json`, and isolated canary/benchmark experiments. Safe to prune anytime. |
-| **5. Published Library** | `library/<collection>/<book_id>/` | Exported to `akshara-library` | Canonical multi-format editions (`web/`, `epub/`, `pdf/`, `markdown/`, `tei/`, `datasets/`, `proofing/`) + `<50 MB` Git repo staging and GitHub Release binary bundles. |
+| **5. Published Library** | `library/<collection>/<book_id>/` | Exported to `akshara-library` | Canonical multi-format editions (`web/`, `epub/`, `print/`, `markdown/`, `tei/`, `datasets/`, `proofing/`) + `<50 MB` Git repo staging and GitHub Release binary bundles. |
 
 ---
 
@@ -117,7 +117,7 @@ Akshara blends Wikisource's low-ceremony single-page editing with Distributed Pr
    - **Zero-Storage Scan Streaming**: Streams `2400px` full-resolution Internet Archive BookReader camera scans (`https://archive.org/download/{archive_id}/page/n{page_number - 1}_w2400.jpg`) directly into OpenSeadragon (`drawer: "html"`), with exact `.originals.report.json` IIIF v3 camera-leaf fallback.
    - **Lossless Block-Anchored Codec & Cursor Export (`D37`/`D43`)**: Exports lossless `[@block_id ...]` DP shards via `export_proofing_shards()`, enforces `D37` single-step `save_and_verify` (`0s` dwell for maintainer, 1-person vs 2-person `verification_level`) and `Origin`/`Sec-Fetch-Site` CSRF guards in D1, and ingests cursor-paginated `/api/export` pulls into `books/<id>/human_pages/pNNNN.json` + `proof_ledger.json` via `akshara intake-proofs` (or solo local `akshara signoff-page`).
 3. **GitHub Actions Gate (`.github/workflows/validate-proposal.yml`)**:
-   - Validates JSON schema (`uv run pytest` + `akshara intake` dry-run), verifies `source_page_sha256`, and lets Bhuvan merge from mobile in one tap.
+   - `.github/workflows/validate-proposal.yml` validates every proposal, correction and ledger file against `schemas/correction_and_proof.schema.json`, parses their inline tags, and runs the test suite; the owner reviews and merges.
 
 ---
 

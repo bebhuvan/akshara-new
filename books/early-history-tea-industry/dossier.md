@@ -2,7 +2,7 @@
 
 - **Author & Imprint**: Harold H. Mann, D.Sc. (Calcutta: Printed by D. L. Monro at The Calcutta General Printing Co., Ltd., Edinburgh Press, 300 Bowbazar Street, 1918; reprinted from the *Bengal Economic Journal* for private circulation).
 - **Source Provenance**: Internet Archive `cu31924013772441` (Cornell University Library copy, 44 PDF leaves / 37 numbered pamphlet pages, `300.4` optical DPI; `.originals.pdf` rebuilt from `_jp2.zip` with `min_match=0.9737`, eliminating `2.50M` compression-blot pixels across 34 pages).
-- **Canonical Run & Verification**: `g38-canonical-v1` (`gemini/gemini-3.8-flash`, `$0.2456`) + Stage 2.5 Surgical 450-DPI VLM Hotspot Verifier `surgical-verify-v1` (`$0.0350`, 8 zoomed crops) + Two-Round `P1 -> P2` diplomatic scan verification (`40/40` extracted leaves verified; **`100.0 / 100.0` Rubric · `source_certified` Edition**).
+- **Canonical Run & Verification**: `g38-canonical-v1` (`gemini/gemini-3.8-flash`, `$0.2456`) + Stage 2.5 Surgical 450-DPI VLM Hotspot Verifier `surgical-verify-v1` (`$0.0350`, 8 zoomed crops) + Two-Round `P1 -> P2` diplomatic scan verification (`40/40` extracted leaves checked by machine and AI scan re-reads; current rubric and tier are in `CATALOG_STATUS.md`. No book is `source_certified` yet: that needs one named human per page, D37).
 - **Architectural Structure (`chapter_map.json`)**:
   - `01` — *Title & Imprint* (leaves 1–4, folios 1–2)
   - `02` — *Part I — Government Experiments (1834–1840)* (leaves 5–20, folios 3–18, footnotes `1–23`)

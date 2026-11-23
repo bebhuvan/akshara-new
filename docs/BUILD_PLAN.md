@@ -2,11 +2,11 @@
 
 ## 1. Focused Module Map (`src/akshara/`)
 
-Instead of 246 scattered modules and 127 standalone scripts, `akshara_new` organizes the entire compiler into **7 cohesive subpackages + top-level CLI, rubric, size budget & maintenance (63 Python files)** behind one unified CLI (`akshara`), mirrored 1-for-1 by **`tests/{core,source,extraction,validation,compiler,proofing,governance}/`** (`25` subsystem test modules + `tests/conftest.py`) while keeping active `reviews/*.md <= 5` (completed briefs archived in `reviews/archive/`):
+Instead of 246 scattered modules and 127 standalone scripts, `akshara_new` organizes the entire compiler into **7 cohesive subpackages + top-level CLI, rubric, size budget & maintenance ** behind one unified CLI (`akshara`), mirrored 1-for-1 by **`tests/{core,source,extraction,validation,compiler,proofing,governance}/`** (`25` subsystem test modules + `tests/conftest.py`) while keeping active `reviews/*.md <= 5` (completed briefs archived in `reviews/archive/`):
 
 | Subpackage | Modules | Responsibility |
 | :--- | :--- | :--- |
-| `akshara` (top) | `cli`, `rubric`, `maintenance`, `size_budget` | Unified 24-command `akshara` CLI (`fetch-archive`, `extract --model`, `verify-hotspots`, `review-sheets`, `record-rereads`, `record-scan-checks`, `validate-edition`, `shelf`, `books`, `benchmark --corpus`, `size-budget`, etc.), deterministic `C1`–`C4` optical-DPI/MRC PDF profiler & 100-Point Edition Quality Rubric scorer, `CATALOG_STATUS.md` digitized/queued catalog (`status`, `books`), safe workspace garbage collector (`gc`), and repository/sprawl health check (`doctor`). |
+| `akshara` (top) | `cli`, `rubric`, `maintenance`, `size_budget` | Unified `akshara` CLI (`uv run akshara --help` lists every command) (`fetch-archive`, `extract --model`, `verify-hotspots`, `review-sheets`, `record-rereads`, `record-scan-checks`, `validate-edition`, `shelf`, `books`, `benchmark --corpus`, `size-budget`, etc.), deterministic `C1`–`C4` optical-DPI/MRC PDF profiler & 100-Point Edition Quality Rubric scorer, `CATALOG_STATUS.md` digitized/queued catalog (`status`, `books`), safe workspace garbage collector (`gc`), and repository/sprawl health check (`doctor`). |
 | `akshara.core` | `paths`, `config`, `atomic`, `hashes`, `env`, `schema`, `scripts`, `tags`, `pricing`, `cost`, `run_log` | 5-plane + preview path resolution, TOML book/collection loading (`active_run_id`), NFC + presentation-ligature (`U+FB00..U+FB06`) + VLM UTF-8 percent-escape normalization (`hashes`), inline semantic tag parser + HTML/EPUB/TEI serializers (`<i>`/`<b>`/`<sc>`/`<sup>`/`<sub>`/`<unclear>` with vulgar-fraction & Georgian-ordinal guards), Latin/Orientalist/Indic/Perso-Arabic Unicode script tables, fail-closed pricing (`scheduled_rates`), crash-durable `CostLedger`, and live `stderr` + `run.log` + `events.jsonl` progress telemetry (`RunLogger`). |
 | `akshara.source` | `archive_originals`, `pdf_ingest`, `sideways_table` | One-command Archive.org `_jp2.zip` + `scandata` `.originals.pdf` builder (handling rotated leaves & blank flyleaves), Native-Pixel Adaptive DPI PyMuPDF page rendering (`1:1` camera px bounded to `2200–3600 px` portrait / `4000 px` landscape) + OCR witness extraction + figure cropping, blank/tissue-guard preflight, and `MinFilter(3)` rule-preserving sideways broadside detection & de-rotation. |
 | `akshara.providers` | `base`, `gemini`, `openai_compat`, `anthropic` | Native `google-genai` engine (`gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`, archival `BLOCK_NONE` safety settings, streaming sharded Batch API 50% discount + Context Cache TTL, prefix-ordered parts, Files API cleanup, `_THINKING_LEVEL_FLOORS`, 429/503 exponential backoff), disjoint witness adapters (`qwen_cloud`, DeepSeek, OpenRouter), and quarantined `anthropic` benchmark adapter. |
@@ -17,7 +17,7 @@ Instead of 246 scattered modules and 127 standalone scripts, `akshara_new` organ
 
 ---
 
-## 2. Six Canonical JSON Schemas (`schemas/`) & Seven Prompts (`prompts/`)
+## 2. JSON Schemas (`schemas/`) & Prompts (`prompts/`)
 
 ### Schemas (`schemas/`)
 1. `page_extract_wire.schema.json` — Lean VLM observation wire contract (structured 2D `cells[]`, inline tags, `continues_from_prev` / `continues_to_next`).
@@ -26,6 +26,9 @@ Instead of 246 scattered modules and 127 standalone scripts, `akshara_new` organ
 4. `block_ir.schema.json` — Normalized `BlockIR` & page evidence contract.
 5. `book_ast.schema.json` — Canonical assembled `BookAST` contract.
 6. `correction_and_proof.schema.json` — Anchor-matched corrections & page-scoped `proof_ledger.json` contract.
+7. `human_page.schema.json` — One person's lossless proofread of a page (`books/<id>/corrections/human_pages/`).
+8. `post_assembly_structural_audit.schema.json` — `akshara audit-book` structural findings (D49).
+9. `tei_all.rng` — TEI P5 RelaxNG schema used to validate TEI output.
 
 ### Prompts (`prompts/`)
 1. `page_extract_system.md` — Cached archival transcription constitution & orthographic preservation laws.
@@ -35,6 +38,8 @@ Instead of 246 scattered modules and 127 standalone scripts, `akshara_new` organ
 5. `table_adjudicate.md` — Closed-loop surgical table re-inspection prompt (`gemini-4-argon`, `thinking_level=low`, `32k` max tokens).
 6. `continuation_and_apparatus.md` — Selective 2-page split-footnote, multi-page table, and sidenote linker prompt.
 7. `book_map.md` — Whole-PDF structural & orthographic survey prompt (`client.files.upload`).
+8. `post_assembly_structural_audit.md` — `audit-book` Pass A: whole-book structure check from a digest of flagged spots (D49).
+9. `post_assembly_crop_adjudicate.md` — `audit-book` Pass B: close-up scan crops of flagged spots (D49).
 
 ---
 
@@ -89,9 +94,9 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
 
 ---
 
-## 4. Current Status (2026-11-19) and how a new book is done
+## 4. How a new book is done
 
-**State.** **80** registered books (`47` compiled active editions: `20` `machine_checked` at `100.0`, `27` `community`, `0` `blocked`, `0` `blocked_draft`), completing all 12 volumes of *The English Factories in India* (`vol-01, 04, 05, 07, 08, 09, 11` at `100.0` `machine_checked`, `vol-03, 06, 10, 12` at `100.0` `community`, and `vol-02` at `87.0` `community` — honest `D32` preservation of ~28 physically damaged/occluded `tdl.46404` scan leaves). All `47/47` compiled editions pass `akshara validate-edition --all --strict-shelf` with `0` split same-style tags and `0` stale proof pages; `./verify` passes (`314` offline tests); `akshara doctor` is clean (`ok: true`); nothing is published publicly yet. Measurements and caveats: `docs/EXPERIMENTS.md` §6.6; rules learnt: `docs/HARD_WON_LESSONS.md` §5–7; decisions `D23–D36`.
+**State.** Live numbers (books, tiers, pages, spend) are generated in [`CATALOG_STATUS.md`](../CATALOG_STATUS.md) by `uv run akshara status`; they are deliberately not copied here (they go stale).
 
 **Readers** (`DECISIONS.md` D28; the profile is a default, not a law):
 - `english_prose` -> gemini-3.8-flash; `transliteration` / `indic_script` / `tables` -> gemini-4-hydrogen.
@@ -115,12 +120,7 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
    `books/<id>/scan_checks/<date>.json` and `akshara record-scan-checks` (D30). Recompile, `./verify`, commit.
    Expect a 55–75 first pass rising to the 80s (Smith 54.8 -> 83.8).
 
-**Resolved decisions (`D35`, 2026-11-18):**
-- IA item `b29352678_0002` (Wellcome 1665–1667) re-slugged to `english-factories-india-1665-1667-vol-12` (`100.0` `community`), and `english-factories-india-1622-1623-vol-02` reset to `englishfactories02fost` awaiting fetch/extraction.
-- `mughal-administration` promoted to scan-checked Hydrogen canonical run `g4-hydrogen-batch-v1` (`100.0` `machine_checked`, `0` open hotspots, `7` scan-verified compositor variants).
-- Solo-project verification & provenance (`D18` answered): `src/akshara/compiler/taxonomy.py` (`taxonomy-v1`) exposes explicit 4-axis provenance metadata (Tier Contract, Reader/Source/Scan-Triage/Human-Proofing/Table-Arithmetic tags, Diplomatic & Script profile tags, and Historical Scope/Regions/Subjects tags) across `book_ast.json`, `edition_manifest.json`, book landing pages, and portals.
-
-**Next engineering, when a real need appears:** split the nine source files over 1,000 lines (`akshara size-budget`: `files_over_budget_count == 9` across 63 Python files).
+**Code size.** Files already over 1,000 lines may shrink but never grow (`config/size_ratchet.json`, enforced by `./verify`; D52). Split them when a change touches them, as done for `compiler/margin_notes.py` and `proofing/ledger.py`.
 
 **Candidate status for the Indian economic history collection** (`reviews/2026-11-18-master-canon-110-books-economic-and-general-heritage.md`, checked 2026-11-19).
 1. Already compiled in `akshara_new`: all 12 volumes of *The English Factories in India* (`vol-01..vol-12`), Shafaat Ahmad Khan (*The East India Trade in the 17th Century*, 100.0), Dutt's *Early British Rule* (100.0) & *Victorian Age* (95.5), Lajpat Rai's *England's Debt to India* (99.0), and Moreland's *India at the Death of Akbar* (100.0).

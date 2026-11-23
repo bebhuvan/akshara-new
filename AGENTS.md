@@ -49,8 +49,8 @@ procedure, not new rules; if a skill and this file disagree, this file wins and 
      the class as known and open. A fix that does not generalise is worse than no fix.
 3. **Test first.** Write the test that fails on the real bug before changing code. Every bug fix
    ships with the test that would have caught it. Tests use no network and spend no money.
-4. **Measure, do not assume.** Run `./verify`, `uv run akshara benchmark --corpus --diff-snapshot`
-   ($0 replay of every compiled book), `uv run akshara validate-edition --all --strict-shelf` and
+4. **Measure, do not assume.** Before the change save `uv run akshara benchmark --corpus --save-snapshot <file>`
+   ($0 replay of every compiled book); after it run `./verify`, `benchmark --corpus --diff-snapshot <file>`, `uv run akshara validate-edition --all --strict-shelf` and
    `uv run akshara doctor`. Prompt, reader or model changes also need `benchmark --exam --check` and
    the tune-then-held-out protocol in `docs/EXPERIMENTS.md` §2. Corpus replay shows what *changed*,
    not what is *correct*: open the changed pages and look before calling it an improvement.
