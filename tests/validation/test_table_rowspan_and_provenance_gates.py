@@ -35,7 +35,7 @@ from typing import Any
 import pymupdf as fitz
 import pytest
 
-from akshara.compiler.book_ast import _apply_ast_header_colspans
+from akshara.compiler.ast_tables import apply_ast_header_colspans as _apply_ast_header_colspans
 from akshara.compiler.library_staging import compile_all_formats, stage_public_library_bundle
 from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig

@@ -531,7 +531,8 @@ def test_singleton_accent_fleck_detector_catches_bleed_through_not_french_loanwo
 
 
 def test_hmso_bluebook_apparatus_fractions_and_table_self_consistency() -> None:
-    from akshara.compiler.book_ast import _clean_toc_display_title, _normalize_ast_table_columns
+    from akshara.compiler.ast_tables import normalize_ast_table_columns as _normalize_ast_table_columns
+    from akshara.compiler.book_ast import _clean_toc_display_title
     from akshara.core.tags import parse_tagged_text
     from akshara.extraction.hotspot_verifier import compute_table_row_internal_disagreements
     from akshara.extraction.normalize import upgrade_colonial_table_blocks
