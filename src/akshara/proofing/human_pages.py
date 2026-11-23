@@ -534,7 +534,7 @@ def save_human_page(
     paths: RepoPaths | None = None,
 ) -> Path:
     """Persist a lossless human-proofread page into `books/<book_id>/human_pages/pNNNN.json`."""
-    from akshara.proofing.corrections import GENERIC_HUMAN_HANDLES, compute_page_text_sha256
+    from akshara.proofing.ledger import GENERIC_HUMAN_HANDLES, compute_page_text_sha256
 
     rev_clean = reviewer.strip()
     if not rev_clean or rev_clean.casefold() in GENERIC_HUMAN_HANDLES:
@@ -586,7 +586,7 @@ def compute_reextraction_diffs_against_human_pages(
     paths: RepoPaths | None = None,
 ) -> list[dict[str, Any]]:
     """Compare a new model extraction against human-locked pages without overwriting human text (Decision #9)."""
-    from akshara.proofing.corrections import compute_page_text_sha256
+    from akshara.proofing.ledger import compute_page_text_sha256
 
     human_map = load_human_pages(book_id, paths=paths)
     if not human_map:

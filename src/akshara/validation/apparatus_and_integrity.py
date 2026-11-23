@@ -519,7 +519,7 @@ def evaluate_edition_readiness(
     never be generic. Under `D37`, one named human verification achieves `verified` (`source_certified`
     when all pages pass); an optional second distinct reviewer is tracked separately in `two_person_verified_page_count`.
     """
-    from akshara.proofing.corrections import (
+    from akshara.proofing.ledger import (
         compute_page_text_sha256,
         is_human_verified_record,
         is_reread_record,

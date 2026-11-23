@@ -787,7 +787,7 @@ def test_rowspan_headers_index_tables_shelfmarks_shoulders_and_multi_hyphen_wrap
     from akshara.core.tags import extract_inline_markers, strip_footnote_callouts_plain
     from akshara.extraction.line_wraps import resolve_book_line_wraps
     from akshara.extraction.normalize import upgrade_colonial_table_blocks
-    from akshara.proofing.corrections import compute_page_text_sha256
+    from akshara.proofing.ledger import compute_page_text_sha256
     from akshara.validation import run_all_validators
     from akshara.validation.tables import (
         expand_table_grid_2d,

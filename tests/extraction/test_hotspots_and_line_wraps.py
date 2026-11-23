@@ -960,7 +960,7 @@ def test_impossible_letters_are_fixed_only_from_an_unambiguous_close_up_reading(
     # Smith (1924) came back with `PŁros`, `Mahmšd`: recalled mojibake. The close-up read the ink correctly, but the
     # verifier called the block "confirmed" and kept the garble.
     from akshara.extraction.hotspot_verifier import impossible_character_fixes
-    from akshara.proofing.corrections import REREAD_VERDICTS
+    from akshara.proofing.ledger import REREAD_VERDICTS
 
     fixed, notes = impossible_character_fixes("the forces of <i>PŁros</i> and Mahmšd", "the forces of Pōros and Mahmūd")
     assert fixed == "the forces of <i>Pōros</i> and Mahmūd"

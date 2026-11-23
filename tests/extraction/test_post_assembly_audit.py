@@ -30,7 +30,7 @@ from akshara.extraction.post_assembly_audit import (
     run_post_assembly_audit,
 )
 from akshara.proofing import intake_community_proposal
-from akshara.proofing.corrections import compute_page_text_sha256, load_proof_ledger
+from akshara.proofing.ledger import compute_page_text_sha256, load_proof_ledger
 from akshara.proofing.human_pages import save_human_page
 from akshara.providers.base import MockProvider, ProviderRequest
 from akshara.rubric import score_edition_rubric

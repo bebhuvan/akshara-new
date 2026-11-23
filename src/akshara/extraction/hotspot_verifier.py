@@ -35,7 +35,7 @@ from akshara.extraction.normalize import (
     upgrade_colonial_table_blocks,
     upright_table_bboxes_for_page,
 )
-from akshara.proofing.corrections import record_machine_rereads
+from akshara.proofing.ledger import record_machine_rereads
 from akshara.providers import (
     ProviderRequest,
     ProviderSuccess,

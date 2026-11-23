@@ -37,7 +37,7 @@ def run_all_validators(
     blind_totals_findings: list[dict[str, Any]] | None = None,
     proof_ledger: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    from akshara.proofing.corrections import compute_page_text_sha256, is_human_verified_record, is_reread_record
+    from akshara.proofing.ledger import compute_page_text_sha256, is_human_verified_record, is_reread_record
     from akshara.validation.apparatus_and_integrity import (
         evaluate_edition_readiness,
         validate_apparatus_and_integrity,

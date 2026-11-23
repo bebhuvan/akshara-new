@@ -67,13 +67,8 @@ def export_proofing_shards(
     `prepare_post_correction_blocks` with exact `source_page_sha256` and `page_text_sha256`.
     """
     from akshara.compiler.book_ast import solve_monotonic_folios
-    from akshara.proofing.corrections import (
-        SIGNOFF_HUMAN,
-        compute_page_text_sha256,
-        load_book_corrections,
-        load_proof_ledger,
-        prepare_post_correction_blocks,
-    )
+    from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
+    from akshara.proofing.ledger import SIGNOFF_HUMAN, compute_page_text_sha256, load_proof_ledger
 
     repo = paths or RepoPaths.from_root()
     book = BookConfig.load(book_id, paths=repo)
@@ -374,13 +369,12 @@ def signoff_page_local(
 ) -> dict[str, Any]:
     """Record a local solo-maintainer scan sign-off (`D37`) into `books/<book_id>/human_pages/` + `proof_ledger.json`."""
     from akshara.compiler.book_ast import solve_monotonic_folios
-    from akshara.proofing.corrections import (
+    from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
+    from akshara.proofing.ledger import (
         GENERIC_HUMAN_HANDLES,
         SIGNOFF_HUMAN,
         compute_page_text_sha256,
-        load_book_corrections,
         load_proof_ledger,
-        prepare_post_correction_blocks,
         record_page_proof,
     )
 
@@ -497,11 +491,8 @@ def intake_proofing_export(
     """Ingest an `akshara_proofing` `/api/export` JSON payload (or exported data repo directory)
     into `books/<book_id>/human_pages/pNNNN.json` + `books/<book_id>/proof_ledger.json`.
     """
-    from akshara.proofing.corrections import (
-        load_book_corrections,
-        prepare_post_correction_blocks,
-        record_page_proof,
-    )
+    from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
+    from akshara.proofing.ledger import record_page_proof
 
     repo = paths or RepoPaths.from_root()
     src = Path(export_path)

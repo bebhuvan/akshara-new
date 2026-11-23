@@ -35,13 +35,8 @@ from akshara.extraction.audit_pass_a import (
     validate_chapter_map_proposal,
     verify_pass_a_char_conservation,
 )
-from akshara.proofing.corrections import (
-    apply_book_corrections,
-    load_book_corrections,
-    load_proof_ledger,
-    prepare_post_correction_blocks,
-    record_scan_checks,
-)
+from akshara.proofing.corrections import apply_book_corrections, load_book_corrections, prepare_post_correction_blocks
+from akshara.proofing.ledger import load_proof_ledger, record_scan_checks
 from akshara.providers import BatchItemRequest, ProviderRequest, ProviderSuccess, build_provider
 from akshara.rubric import score_edition_rubric
 from akshara.validation import run_all_validators

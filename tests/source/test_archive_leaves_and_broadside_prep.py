@@ -1034,7 +1034,7 @@ def test_table_run_width_padding_and_sideways_halfwidth_footer_guard(tmp_path: P
 
 def test_audit_hardening_alpha_notes_toc_jbig2_prerotate_and_scan_hash(tmp_path: Path) -> None:
     from akshara.compiler.book_ast import _infer_section_kind, _resolve_section_specs
-    from akshara.proofing.corrections import load_proof_ledger, record_scan_checks
+    from akshara.proofing.ledger import load_proof_ledger, record_scan_checks
     from akshara.source.pdf_ingest import _top_layer_uses_jbig2
     from akshara.validation.apparatus_and_integrity import validate_apparatus_and_integrity
 

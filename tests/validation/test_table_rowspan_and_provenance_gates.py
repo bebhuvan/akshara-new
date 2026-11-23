@@ -111,7 +111,7 @@ def test_strip_footnote_callouts_preserves_vulgar_fractions_and_wraps_brahmanica
 def test_four_tier_provenance_and_d37_single_and_two_person_verification(tmp_path: Path):
     import pytest
 
-    from akshara.proofing.corrections import is_two_person_verified_record
+    from akshara.proofing.ledger import is_two_person_verified_record
     from akshara.validation import run_all_validators
 
     repo = _setup_mini_repo(tmp_path)

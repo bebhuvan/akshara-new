@@ -394,11 +394,7 @@ def test_an_unnumbered_note_heading_a_page_continues_the_previous_note_even_acro
 def test_scan_checks_are_recorded_beside_verifier_evidence_and_never_over_a_person(tmp_path: Path):
     # D30: the AI lead's scan checks are machine evidence of their own kind, with the sha256 of the committed file.
     from akshara.core.paths import RepoPaths
-    from akshara.proofing.corrections import (
-        ledger_record_problems,
-        load_proof_ledger,
-        record_scan_checks,
-    )
+    from akshara.proofing.ledger import ledger_record_problems, load_proof_ledger, record_scan_checks
 
     repo = RepoPaths.from_root(tmp_path)
     book_dir = repo.book_dir("b")

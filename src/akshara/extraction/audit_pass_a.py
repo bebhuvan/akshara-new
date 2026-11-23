@@ -15,13 +15,8 @@ from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.core.schema import validate_data
 from akshara.extraction.normalize import solve_monotonic_folios
-from akshara.proofing.corrections import (
-    SIGNOFF_HUMAN,
-    SIGNOFF_MACHINE_REREAD,
-    apply_book_corrections,
-    compute_page_text_sha256,
-    load_proof_ledger,
-)
+from akshara.proofing.corrections import apply_book_corrections
+from akshara.proofing.ledger import SIGNOFF_HUMAN, SIGNOFF_MACHINE_REREAD, compute_page_text_sha256, load_proof_ledger
 from akshara.proofing.human_pages import load_human_pages
 from akshara.validation.apparatus_and_integrity import FOOTNOTE_CALLOUT_CARRIERS
 

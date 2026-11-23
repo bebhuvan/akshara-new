@@ -23,13 +23,12 @@ from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
 from akshara.core.tags import render_tagged_to_html
 from akshara.extraction.normalize import solve_monotonic_folios
-from akshara.proofing.corrections import (
+from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
+from akshara.proofing.ledger import (
     compute_page_text_sha256,
     is_human_verified_record,
     is_reread_record,
-    load_book_corrections,
     load_proof_ledger,
-    prepare_post_correction_blocks,
 )
 from akshara.source.sideways_table import infer_page_crop_plan
 from akshara.validation import run_all_validators

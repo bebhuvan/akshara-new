@@ -50,11 +50,8 @@ from akshara.extraction.normalize import (
     solve_monotonic_folios,
     split_note_label_markers,
 )
-from akshara.proofing.corrections import (
-    load_book_corrections,
-    load_proof_ledger,
-    prepare_post_correction_blocks,
-)
+from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
+from akshara.proofing.ledger import load_proof_ledger
 from akshara.source.pdf_ingest import crop_normalized_bbox, resolve_page_prerotation
 from akshara.validation import ReviewItem, run_all_validators
 from akshara.validation.apparatus_and_integrity import (

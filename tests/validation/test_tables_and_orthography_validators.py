@@ -188,7 +188,7 @@ def test_multiline_footnoted_cells_never_concatenate_and_iso15919_combining_allo
             "plain_text": "Original text.",
         }
     ]
-    from akshara.proofing.corrections import compute_page_text_sha256
+    from akshara.proofing.ledger import compute_page_text_sha256
 
     ledger = {
         "pages": {

@@ -5,17 +5,19 @@ page-scoped proof ledger, headless proofing shards, and $0 visual contact sheets
 from akshara.proofing.corrections import (
     apply_book_corrections,
     intake_community_proposal,
+    load_book_corrections,
+    prepare_post_correction_blocks,
+    save_book_corrections,
+)
+from akshara.proofing.ledger import (
     is_human_verified_record,
     is_reread_record,
     is_two_person_verified_record,
     ledger_record_problems,
-    load_book_corrections,
     load_proof_ledger,
-    prepare_post_correction_blocks,
     record_machine_rereads,
     record_page_proof,
     record_scan_checks,
-    save_book_corrections,
 )
 from akshara.proofing.human_pages import (
     blocks_to_dp_text,

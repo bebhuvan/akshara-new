@@ -989,7 +989,7 @@ def test_heading_fallback_shoulder_dedup_and_publisher_catalog_consolidation(tmp
 
 
 def test_scan_confirmed_script_anomaly_upgrades_non_critical_only():
-    from akshara.proofing.corrections import compute_page_text_sha256
+    from akshara.proofing.ledger import compute_page_text_sha256
     from akshara.validation import run_all_validators
 
     blocks = [
@@ -1047,7 +1047,7 @@ def test_scan_confirmed_script_anomaly_upgrades_non_critical_only():
 
 
 def test_scan_confirmed_suspected_text_omission_upgrades():
-    from akshara.proofing.corrections import compute_page_text_sha256
+    from akshara.proofing.ledger import compute_page_text_sha256
     from akshara.validation import run_all_validators
 
     p1_blocks = [

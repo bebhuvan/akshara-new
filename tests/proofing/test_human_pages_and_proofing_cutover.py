@@ -31,7 +31,7 @@ from akshara.proofing import (
     save_book_corrections,
     signoff_page_local,
 )
-from akshara.proofing.corrections import compute_page_text_sha256
+from akshara.proofing.ledger import compute_page_text_sha256
 
 REPO_ROOT = RepoPaths.from_root().root
 
