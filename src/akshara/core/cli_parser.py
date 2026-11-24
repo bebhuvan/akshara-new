@@ -151,6 +151,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_rs.add_argument("--no-crops", action="store_true", help="Skip rendering WebP crops from source PDF")
     p_rs.add_argument("--pdf", action="store_true", help="Also render review_sheet.pdf via headless Chromium")
 
+    # review-plates
+    p_rp = sub.add_parser(
+        "review-plates",
+        help="Build a $0 HTML contact sheet of every plate cut from a sideways page (crop beside its scan)",
+    )
+    p_rp.add_argument("--book", action="append", default=None, help="Limit to this book_id (repeatable)")
+    p_rp.add_argument("--out", default=None, help="Output HTML path (default workspace/builds/plates/plate_sheet.html)")
+
     # intake
     p_int = sub.add_parser("intake", help="Ingest a community proofreading proposal JSON")
     p_int.add_argument("book_id")

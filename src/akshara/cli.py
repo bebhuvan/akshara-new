@@ -11,6 +11,7 @@ Replaces 24 fragmented legacy scripts with a single coherent subcommand tree:
 - `compile`        : Assemble `BookAST` once -> Web HTML, Hugo, EPUB 3, Markdown, Print HTML/PDF, Cover SVG, CSV Tables, & Rubric Score
 - `rubric`         : Print the 100-Point Quantitative Edition Quality Rubric & Tier Gate report
 - `diff-runs`      : Compare two extraction runs page-by-page (similarity & NFD diacritic retention)
+- `review-plates`  : $0 HTML contact sheet of every plate cut from a sideways page, crop beside scan (D67)
 - `export-proofing-shards`: Export headless lossless per-page proofing shards for `akshara_proofing`
 - `intake`         : Ingest a community proofreading proposal JSON into `books/<book_id>/`
 - `record-rereads` : Record an earlier `verify-hotspots` run as per-page re-read evidence in the proof ledger
@@ -68,6 +69,7 @@ from akshara.proofing import (
     record_scan_checks,
     signoff_page_local,
 )
+from akshara.proofing.plate_sheet import build_plate_sheet
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
 from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
 from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
@@ -288,6 +290,11 @@ def main(argv: list[str] | None = None) -> int:
             render_pdf=args.pdf,
             paths=repo,
         )
+        print(json.dumps(info, indent=2))
+        return 0
+
+    if args.command == "review-plates":
+        info = build_plate_sheet(paths=repo, out_path=Path(args.out) if args.out else None, book_ids=args.book)
         print(json.dumps(info, indent=2))
         return 0
 

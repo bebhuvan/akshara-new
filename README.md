@@ -104,6 +104,7 @@ uv run akshara extract $BOOK \
 # 7. Compile unified BookAST (pinning active_run_id), build $0 review sheets, & stage public bundle
 uv run akshara compile $BOOK --run-id g38-batch-v1 --set-active
 uv run akshara review-sheets $BOOK
+uv run akshara review-plates --book $BOOK   # crop-beside-scan sheet of plates from sideways pages (omit --book for the shelf)
 uv run akshara publish $BOOK --staging-dir workspace/builds/public_stage
 
 # 8. Refresh portfolio ledger (`CATALOG_STATUS.md`), run repo health checks, & reclaim transient PNG cache
