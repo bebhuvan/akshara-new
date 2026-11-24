@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from akshara.compiler.section_notes import finalize_section_footnotes, rewrite_section_note_ids
+import pytest
+
+from akshara.compiler.section_notes import finalize_section_footnotes, rewrite_section_note_ids, starts_note_paragraph
 
 
 def _note(
@@ -88,3 +90,26 @@ def test_raised_marks_in_notes_that_are_not_sub_note_callouts_stay_as_printed() 
     out = _finalize(notes, ["tmpfn-0001", "tmpfn-0002", "tmpfn-0004", "tmpfn-0005", "tmpfn-0006"])
     assert all("[[NOTE:" not in n["tagged_text"] for n in out)
     assert {n["label"] for n in out if n["is_unlinked"]} == {"4", "‡"}
+
+
+@pytest.mark.parametrize(
+    ("prev_bbox", "cur_bbox", "left", "right", "expected"),
+    [
+        # english-factories-india-1642-1645-vol-07 p. 290: "Garry was elected…" is an indented new paragraph.
+        ([156, 696, 930, 804], [159, 805, 930, 834], "courtier’ (New Account, p. 157).", "Garry was elected", True),
+        # religion-of-the-veda p. 213: a verse set off after "Or consider :" inside note 2.
+        ([120, 610, 560, 640], [211, 646, 663, 727], "Or consider :", "“Gieb regen und gieb sonnenschein", True),
+        # early-history-of-india-1924 p. 383: the note runs on at the top of the next column.
+        ([29, 820, 380, 874], [414, 780, 766, 877], "ii. 145.", "See also Tod’s", False),
+        # Same column, but the second block opens in lowercase or follows a comma: the same paragraph.
+        ([58, 811, 848, 861], [58, 862, 848, 878], "the Company’s", "factors at Surat.", False),
+        ([58, 811, 848, 861], [58, 862, 848, 878], "Batavia to Holland,", "December 16.", False),
+        # Transposed boxes never look like a stack in one column, so nothing changes there.
+        ([300, 600, 340, 900], [345, 600, 380, 900], "end.", "Next", False),
+        (None, [58, 862, 848, 878], "end.", "Next", False),
+    ],
+)
+def test_a_note_block_set_below_its_note_in_the_same_column_starts_a_new_paragraph(
+    prev_bbox: list[int] | None, cur_bbox: list[int], left: str, right: str, expected: bool
+) -> None:
+    assert starts_note_paragraph(prev_bbox, cur_bbox, left, right) is expected

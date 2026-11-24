@@ -22,7 +22,7 @@ from akshara.compiler.index_links import (
 )
 from akshara.compiler.reading_edition import verse_inner_html
 from akshara.core.atomic import atomic_write_json, atomic_write_text
-from akshara.core.tags import render_tagged_to_html, split_tagged_lines
+from akshara.core.tags import note_breaks_html, render_tagged_to_html, split_tagged_lines
 
 DEFAULT_PROOFING_APP_URL = "https://proof.akshara.ink"
 
@@ -527,11 +527,13 @@ def _render_hugo_section_body_html(
                 )
             else:
                 back_html = f'<strong class="fn-backlink">{lbl_disp}</strong>'
-            fn_body = _resolve_inline_markers_html(
-                str(fn.get("tagged_text") or ""),
-                archive_id=archive_id,
-                emitted_ref_ids=emitted_ref_ids,
-                seen_page_ids=seen_page_ids,
+            fn_body = note_breaks_html(
+                _resolve_inline_markers_html(
+                    str(fn.get("tagged_text") or ""),
+                    archive_id=archive_id,
+                    emitted_ref_ids=emitted_ref_ids,
+                    seen_page_ids=seen_page_ids,
+                )
             )
             fn_items.append(
                 f'<li id="{nid}" class="apparatus-item" role="doc-endnote">{back_html} <span class="fn-body">{fn_body}</span></li>'

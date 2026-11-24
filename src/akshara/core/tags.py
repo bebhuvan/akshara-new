@@ -479,6 +479,12 @@ def _can_use_cm_asterisks(plain: str, start: int, end: int) -> bool:
     return left_ok and right_ok
 
 
+def note_breaks_html(rendered: str) -> str:
+    """A note's rendered HTML with its printed breaks shown (D72): a blank line in a note's tagged text is a
+    new paragraph of that note, a single newline a verse or list line."""
+    return rendered.replace("\n\n", '<br class="fn-para">').replace("\n", "<br>")
+
+
 def render_tagged_to_markdown(tagged_text: str) -> str:
     """Render canonical tagged text to scholarly Markdown (falling back to `<em>`/`<strong>` on CommonMark flanking edge cases)."""
     _, plain, spans = parse_tagged_text(tagged_text)

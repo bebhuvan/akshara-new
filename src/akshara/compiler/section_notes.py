@@ -118,6 +118,7 @@ def assemble_global_footnotes(
 
     prev_non_fn_type_by_page: dict[int, str | None] = {}
     last_fn_on_page: dict[int, dict[str, Any]] = {}
+    last_bbox_by_note: dict[str, Any] = {}
 
     for blk in ordered_fn_blocks:
         pnum = int(blk["page_number"])
@@ -200,14 +201,20 @@ def assemble_global_footnotes(
             turn_tag = (
                 " " if (same_page_para_join or pnum == parent_entry["end_page"]) else f" [[FNFOLIO:{pnum}:{folio}]] "
             )
-            parent_entry["tagged_text"] = join_boundary_tagged_pair(
-                left_txt,
-                cont_txt,
-                separator=turn_tag,
-                explicit_action=hyphen_act if not same_page_para_join and hyphen_act != "none" else None,
-                joined_counts=cell_joined_counts,
-                hyphen_counts=cell_hyphen_counts,
-            )
+            if same_page_para_join and starts_note_paragraph(
+                last_bbox_by_note.get(parent_entry["note_id"]), blk.get("bbox"), cand_left_plain, plain
+            ):
+                parent_entry["tagged_text"] = f"{left_txt}\n\n{cont_txt}"
+            else:
+                parent_entry["tagged_text"] = join_boundary_tagged_pair(
+                    left_txt,
+                    cont_txt,
+                    separator=turn_tag,
+                    explicit_action=hyphen_act if not same_page_para_join and hyphen_act != "none" else None,
+                    joined_counts=cell_joined_counts,
+                    hyphen_counts=cell_hyphen_counts,
+                )
+            last_bbox_by_note[parent_entry["note_id"]] = blk.get("bbox")
             parent_entry["end_page"] = max(int(parent_entry["end_page"]), pnum)
             parent_entry["continues_to_next"] = bool(blk.get("continues_to_next", False))
             parent_entry["source_block_ids"].append(bid)
@@ -243,10 +250,28 @@ def assemble_global_footnotes(
         note_by_block_id[bid] = entry
         note_id_by_block_id[bid] = temp_id
         last_fn_on_page[pnum] = entry
+        last_bbox_by_note[temp_id] = blk.get("bbox")
 
     for fn_entry in assembled:
         fn_entry["tagged_text"], _, _ = parse_tagged_text(fn_entry["tagged_text"])
     return assembled, note_id_by_block_id
+
+
+def starts_note_paragraph(prev_bbox: Any, cur_bbox: Any, left_plain: str, right_plain: str) -> bool:
+    """A second block of the same note on the same page, set directly below the first in the same column,
+    starts a new paragraph of that note (D72): a further paragraph, or a quotation or verse set off after a
+    colon. A block at the top of the next column, one that opens in lowercase, or one after a comma,
+    semicolon, bracket or hyphen carries on the same paragraph, as before.
+    """
+    left = re.sub(r"<[^>]+>", "", left_plain).rstrip()
+    if not right_plain[:1] or right_plain[:1].islower() or not left or left[-1] in ",;([-‐":
+        return False
+    if not (isinstance(prev_bbox, list) and isinstance(cur_bbox, list) and len(prev_bbox) == len(cur_bbox) == 4):
+        return False
+    p_x0, _, p_x1, p_y1 = (int(v) for v in prev_bbox)
+    c_x0, c_y0, c_x1, _ = (int(v) for v in cur_bbox)
+    overlap = min(p_x1, c_x1) - max(p_x0, c_x0)
+    return overlap > 0.5 * min(p_x1 - p_x0, c_x1 - c_x0) and c_y0 >= p_y1 - 15
 
 
 def finalize_section_footnotes(

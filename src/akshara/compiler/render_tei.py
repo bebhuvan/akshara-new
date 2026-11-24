@@ -462,7 +462,9 @@ def _render_section_div(
                 if str(fn["note_id"]) in emitted_ref_ids
                 else ""
             )
-            inner = _tin(str(fn.get("tagged_text") or ""))
+            # A note's printed breaks (D72): a new paragraph of the note, or a verse or list line.
+            inner = _tin(str(fn.get("tagged_text") or "")).replace("\n\n", '<lb type="paragraph"/>')
+            inner = inner.replace("\n", "<lb/>")
             fn_xml_rows.append(
                 f'      <item><note xml:id="{nid}" place="foot" n="{lbl}"{unlinked_attr}{corresp}>{inner}</note></item>'
             )

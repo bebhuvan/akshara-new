@@ -495,3 +495,38 @@ def test_corpus_evidence_has_zero_external_standards_defects_on_synthetic_editio
     assert m["tei_divtop_or_schema_violations"] == 0
     assert m["tei_dangling_internal_refs"] == 0
     assert m["print_unlinked_endnotes"] == 0
+
+
+def test_a_notes_printed_paragraphs_and_verse_lines_survive_in_every_format(tmp_path: Path) -> None:
+    # D72: religion-of-the-veda p. 213, note 2 is "Or consider :", a German verse, a sentence, an English verse.
+    ast_doc = _build_standards_fixture_ast()
+    note = ast_doc["sections"][1]["footnotes"][0]
+    note["tagged_text"] = (
+        "Or consider :\n\n“Gieb regen und gieb sonnenschein\nFür Reuss und Schleuss und Lobenstein ;”\n\n"
+        "My colleague, <i>Professor Gildersleeve</i>, proposes the following."
+    )
+    web_root = tmp_path / "web"
+    render_web_edition(ast_doc, web_root, has_pdf=False, has_datasets=False, has_tei=True)
+    web = (web_root / "chapters" / "02-chapter-i.html").read_text(encoding="utf-8")
+    assert (
+        'Or consider :<br class="fn-para">“Gieb regen und gieb sonnenschein<br>Für Reuss und Schleuss und Lobenstein ;”'
+        '<br class="fn-para">My colleague, <em>Professor Gildersleeve</em>, proposes the following.'
+    ) in web
+
+    md = render_scholarly_markdown(ast_doc, tmp_path / "md" / "f.md").read_text(encoding="utf-8")
+    notes = md.split("### Notes")[1]
+    # Later paragraphs and lines stay inside the footnote definition (indented), never a stray body paragraph.
+    assert "Or consider :\n\n    “Gieb regen und gieb sonnenschein\\\n    Für Reuss" in notes
+    assert "\n\n    My colleague, *Professor Gildersleeve*, proposes the following." in notes
+
+    tei = render_tei_xml(ast_doc, tmp_path / "f.tei.xml")
+    tei_txt = tei.read_text(encoding="utf-8")
+    assert 'Or consider :<lb type="paragraph"/>“Gieb regen und gieb sonnenschein<lb/>Für Reuss' in tei_txt
+    res = validate_tei_relaxng([tei], RepoPaths.from_root().schemas_dir / "tei_all.rng")
+    assert res["ok"] is True, res["error_lines"]
+
+    reading = build_reading_edition(ast_doc)
+    render_onepage_html(reading, tmp_path / "one.html")
+    one = (tmp_path / "one.html").read_text(encoding="utf-8")
+    # The reading copy closes the space before a colon (D60); the breaks stay.
+    assert "Gieb regen und gieb sonnenschein<br>Für Reuss" in one and "Or consider:<br><br>“Gieb" in one

@@ -33,7 +33,7 @@ from akshara.compiler.web_helpers import (
     _tier_badge_label as _tier_badge_label,
 )
 from akshara.core.atomic import atomic_write_json, atomic_write_text
-from akshara.core.tags import parse_tagged_text, render_tagged_to_html, split_tagged_lines
+from akshara.core.tags import note_breaks_html, parse_tagged_text, render_tagged_to_html, split_tagged_lines
 
 _format_proofing_href = format_proofing_href
 
@@ -706,7 +706,7 @@ def _render_section_html(
             fn_items.append(
                 f'<li id="{nid}" class="apparatus-item" role="doc-endnote">'
                 f"{back_html} "
-                f'<span class="fn-body">{_resolve_note_links_html(fn["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</span>'
+                f'<span class="fn-body">{note_breaks_html(_resolve_note_links_html(fn["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids))}</span>'
                 f"</li>"
             )
         footnotes_html = (

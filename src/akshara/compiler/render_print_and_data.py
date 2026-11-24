@@ -131,17 +131,23 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 if fn.get("is_unlinked"):
                     lbl_prefix = f"({fn['label']}) " if fn["label"] not in {"Unmarked", "Note"} else ""
                     lines.append(
-                        f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}] {_md_notes(fn['tagged_text'])}"
+                        f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}] {_md_note_body(fn['tagged_text'])}"
                     )
                 else:
                     lbl_fmt = str(fn["label"]) if str(fn["label"]).startswith("[") else f"({fn['label']})"
-                    lines.append(f"[^{fn['note_id']}]: {lbl_fmt} {_md_notes(fn['tagged_text'])}")
+                    lines.append(f"[^{fn['note_id']}]: {lbl_fmt} {_md_note_body(fn['tagged_text'])}")
             lines.append("")
 
     return atomic_write_text(out_md_path, "\n".join(lines).strip() + "\n")
 
 
 _PURE_EMPH_FN_RE = re.compile(r"<(i|b)>(\[\^[^\]]+\])</\1>")
+
+
+def _md_note_body(tagged: str) -> str:
+    """A footnote definition's text: later paragraphs and lines of the note are indented so they stay inside
+    the definition (D72); a line break is a hard break."""
+    return _md_notes(tagged).replace("\n\n", "\0").replace("\n", "\\\n    ").replace("\0", "\n\n    ")
 
 
 def _md_notes(tagged: str) -> str:
