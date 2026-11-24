@@ -207,6 +207,18 @@
       "note": "Fix Flash %c OCR glitch on printed 'Ança' (verified on review crop).",
       "created_at": "2026-11-22T17:40:00+00:00",
       "replacement_tagged_text": "both as to number and the individuals which it is supposed to harbor. As regards number, the god Indra sometimes swells the three to four. Then there is seven, a favourite and vague number; to this the legendary Mārtānda<sup>1</sup> (Indra) is at times added as eighth. In later times the number rises to twelve. Not more than six are ever mentioned by name outright in the Veda: Bhaga, Daksha, and Ança in addition to the three mentioned above. Bhaga, “ Fortune,” is not only Indo-Iranian, but even Indo-European, as we have seen.<sup>1</sup> Ança, “ Portion,” “ Apportioner,” is a very faint abstraction. And so is Daksha, “ Dexterity,” “ Cleverness.”"
+    },
+    {
+      "correction_id": "join-hyphen-p0145-b0003",
+      "page_number": 145,
+      "block_id_hint": "p0145-b0003",
+      "anchor_text": "quarian will ignore such parallels as shows the story",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_join_hyphen": "drop",
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "religion-of-the-veda p.144 ends 'historian or anti-', p.145 begins 'quarian': one word, antiquarian (scan-checked).",
+      "created_at": "2026-11-24T12:00:00+05:30"
     }
   ]
 }

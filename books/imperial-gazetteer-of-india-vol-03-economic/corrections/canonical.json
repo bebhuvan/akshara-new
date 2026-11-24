@@ -1725,6 +1725,18 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Checked p. 498 on the scan: closing sentence of the same continued note ('The subject was not referred to, or discussed by, the Famine Commission of 1901.'), note type, above the page's own note 1.",
       "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "join-hyphen-p0177-b0003",
+      "page_number": 177,
+      "block_id_hint": "p0177-b0003",
+      "anchor_text": "pur District, and on the south in the Districts of Bet",
+      "op": "set_type",
+      "replacement_type": "body",
+      "replacement_join_hyphen": "drop",
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "p.176 ends 'in Narsingh-', p.177 begins 'pur District': Narsinghpur, a soft wrap (scan-checked).",
+      "created_at": "2026-11-24T12:00:00+05:30"
     }
   ]
 }

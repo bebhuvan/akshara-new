@@ -46,6 +46,11 @@
             "type": "boolean",
             "description": "Scan-checked: this block continues the previous page's open paragraph (or note)."
           },
+          "replacement_join_hyphen": {
+            "type": "string",
+            "enum": ["drop", "keep"],
+            "description": "Scan-checked: where this block joins the previous page's paragraph, the line-end hyphen is a soft wrap (drop) or a printed compound (keep)."
+          },
           "replacement_cells": { "type": ["array", "null"] },
           "split_blocks": { "type": ["array", "null"] },
           "reviewer": { "type": "string" },

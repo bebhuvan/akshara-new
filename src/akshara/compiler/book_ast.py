@@ -1218,7 +1218,7 @@ def build_book_ast(
                             open_paragraph["tagged_text"],
                             tagged_with_notes,
                             separator=folio_inline,
-                            explicit_action=pjoin.get("hyphen_action"),
+                            explicit_action=blk.get("join_hyphen_override") or pjoin.get("hyphen_action"),
                             joined_counts=cell_joined_counts,
                             hyphen_counts=cell_hyphen_counts,
                         )

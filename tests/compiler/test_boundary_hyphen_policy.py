@@ -215,3 +215,49 @@ def test_footnote_seams_in_book_ast_honor_hyphen_policy(tmp_path: Path) -> None:
     assert "how- ever" not in fns["1"]
     assert "to-morrow on Münz- und Geldwesen." in fns["2"]
     assert "non-Dravidian [[FNFOLIO:2:2]] usage." in fns["3"]
+
+
+def test_scan_checked_join_hyphen_beats_the_compound_guess() -> None:
+    # speeches-writings-sarojini-naidu p. 456 -> 457 prints "Colonel Wedg-" / "wood": a soft wrap the
+    # compound-head guess kept as "Wedg-wood". A scan-checked correction settles it either way.
+    assert decide_boundary_hyphen_action("Colonel Wedg-", "wood and all") == "keep_joined"
+    assert decide_boundary_hyphen_action("Colonel Wedg-", "wood and all", explicit_action="confirmed_drop") == "drop"
+    assert decide_boundary_hyphen_action("the late how-", "ever it", explicit_action="confirmed_keep") == "keep_joined"
+
+
+def test_join_hyphen_correction_reaches_the_page_break_join(tmp_path: Path) -> None:
+    from akshara.core.schema import validate_data
+    from akshara.proofing.corrections import apply_book_corrections
+
+    repo, cfg = _setup_repo(tmp_path)
+    p1 = [
+        {**_blk("p0001-b0001", 1, 1, "heading", "CHAPTER I"), "heading_level": 1},
+        _blk("p0001-b0002", 1, 2, "body", "My friends, Mr. Clynes, Colonel Wedg-"),
+    ]
+    p2 = [_blk("p0002-b0001", 2, 1, "body", "wood and all the other members of the Government.")]
+    corr = {
+        "correction_id": "join-hyphen-p0002",
+        "page_number": 2,
+        "block_id_hint": "p0002-b0001",
+        "anchor_text": "wood and all the other members",
+        "op": "set_type",
+        "replacement_type": "body",
+        "replacement_join_hyphen": "drop",
+    }
+    validate_data("correction_and_proof", {"version": "correction-v2", "book_id": "x", "corrections": [corr]})
+    env = _two_page_env(p1, p2)
+    env["blocks"], report = apply_book_corrections(env["blocks"], [corr])
+    assert report["applied"] == 1
+    decisions = {
+        "0001_0002": {
+            "prose_join": {
+                "left_block_id": "p0001-b0002",
+                "right_block_id": "p0002-b0001",
+                "verdict": "join_same_paragraph",
+                "hyphen_action": "drop_soft_hyphen",
+            }
+        }
+    }
+    ast_doc = build_book_ast(cfg, env, continuation_decisions=decisions, paths=repo)
+    text = " ".join(n.get("tagged_text") or "" for s in ast_doc["sections"] for n in s["nodes"])
+    assert "Colonel Wedgwood [[FOLIO:2:2]] and all" in text

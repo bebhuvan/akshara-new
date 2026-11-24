@@ -119,6 +119,8 @@ def apply_book_corrections(
                 target["figure_orientation_is_override"] = True
             if "replacement_continues_from_prev" in corr:
                 target["continues_from_prev"] = bool(corr["replacement_continues_from_prev"])
+            if corr.get("replacement_join_hyphen"):
+                target["join_hyphen_override"] = f"confirmed_{corr['replacement_join_hyphen']}"
             page_blocks[idx] = target
         elif op == "set_cells":
             raw_cells = corr.get("replacement_cells") or []

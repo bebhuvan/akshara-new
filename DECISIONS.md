@@ -1355,3 +1355,13 @@ README is written by the site's sync script) still say CC0 and must be changed w
 **Decided:** Scoped `pm`'s `context { here().position() ... }` inside a single indivisible `box(width: 0pt, ...)` with `#contents-page()` ending in `pagebreak(to: "odd")`, lining numerals on `#about-page` links and SHA-256 digests, and `hyphenate: false` on imprints; extended `index_links.py` to match lowercase Roman volume markers cleanly after tags/words/numbers and across `<br>` / multi-line boundaries (guarded against `q.v.` and `chap.` prefixes); and added comma delimiter stripping to `split_display_title()` (`reading_edition.py`).
 
 
+
+---
+
+## D66 — A scan-checked correction can settle a page-break hyphen (2026-11-24)
+
+**Context:** The independent check of Phase 0 (D63) found 29 published page-break joins where the stored decision said "drop the hyphen" but the D63 policy kept it. Checked one by one: the stored decision came from the continuation arbiter model in 28 of the 29, and it was wrong in most of them (`thirty-two`, `co-operation`, `to-day`, `non-Dravidian` would have been glued), so D63 is right to overrule it. Three were D63 errors, each confirmed on the scan: `religion-of-the-veda` p. 144→145 "anti-quarian" (the book's text has that misreading once more, so the policy saw it as attested), `speeches-writings-sarojini-naidu` p. 456→457 "Colonel Wedg-wood" and `imperial-gazetteer-of-india-vol-03-economic` p. 176→177 "Narsingh-pur" (both kept by the compound-head guess, which is also right for `conch-shell` and `panic-stricken`).
+
+**Decided:** No rule change: nothing in the data separates `Wedg-wood` from `conch-shell` reliably (AGENTS.md §B2, a fix that does not generalise is worse than none). Instead a correction may carry `replacement_join_hyphen: "drop" | "keep"` on the block that opens the new page; the policy obeys it before any guess. The three books carry one such correction each. The class (compound-head guess on a soft wrap whose left half is not a word) stays known and open.
+
+**Rejected:** Obeying the arbiter's stored "drop" again (reintroduces about 25 glued compounds); requiring the left half to be a word the book prints elsewhere (the count includes the seam token itself, so `Wedg` and `conch` differ only by one or two uses); editing `continuation_decisions.json` (run evidence is never mutated, D1).

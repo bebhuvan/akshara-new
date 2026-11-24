@@ -143,6 +143,11 @@ def decide_boundary_hyphen_action(
         return "none"
 
     left_w, _ct, _hy, _ot, right_w = m_wrap.groups()
+    # A scan-checked correction (`replacement_join_hyphen`) outranks every guess below.
+    if explicit_action == "confirmed_drop":
+        return "drop"
+    if explicit_action == "confirmed_keep":
+        return "keep_joined"
     jc = joined_counts if joined_counts is not None else Counter()
     hc = hyphen_counts if hyphen_counts is not None else Counter()
 
