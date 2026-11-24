@@ -271,7 +271,8 @@ def starts_note_paragraph(prev_bbox: Any, cur_bbox: Any, left_plain: str, right_
     p_x0, _, p_x1, p_y1 = (int(v) for v in prev_bbox)
     c_x0, c_y0, c_x1, _ = (int(v) for v in cur_bbox)
     overlap = min(p_x1, c_x1) - max(p_x0, c_x0)
-    return overlap > 0.5 * min(p_x1 - p_x0, c_x1 - c_x0) and c_y0 >= p_y1 - 15
+    # Any overlap: a short line ("Or consider :") above an indented verse is still the same column (D73).
+    return overlap > 0 and c_y0 >= p_y1 - 15
 
 
 def finalize_section_footnotes(

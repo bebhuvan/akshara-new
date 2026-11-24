@@ -475,6 +475,30 @@
       "reviewer": "codex-audit",
       "note": "Exclude Cornell University Library barcode sticker from editorial figures.",
       "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0105-b0010-note",
+      "page_number": 105,
+      "block_id_hint": "p0105-b0010",
+      "anchor_text": "\"In the Punjab the sale of landed property is not decreed by the civil court as an ordinary process for recovering a debt, and is only sanct",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 105 on the scan: Famine Commission quotation inside note †. Was typed blockquote and published as main text (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0138-b0015-note",
+      "page_number": 138,
+      "block_id_hint": "p0138-b0015",
+      "anchor_text": "\"The award of interest after decree has been discussed in the section which deals with disposal of suits. A more difficult matter to deal wi",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 138 on the scan: Civil Administration Report quotation inside note ‡. Was typed blockquote and published as main text (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00"
     }
   ]
 }

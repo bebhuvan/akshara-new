@@ -790,6 +790,44 @@
       "reviewer": "fidelity-lead:plate-audit",
       "note": "Visual scan & WebP inspection confirmed plate p.549 top points left in PDF; rotated_ccw_90 renders upright (D63).",
       "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0068-b0010-note",
+      "page_number": 68,
+      "block_id_hint": "p0068-b0010",
+      "anchor_text": "Sir G. Grierson informs me that the Nandas were reputed to be bitter enemies of the Brahmans, and that their reign was therefore excluded fr",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 68 on the scan: right-hand column of the two-column note area: a later paragraph of note 2. Was typed body and published as main text (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0070-b0011-note",
+      "page_number": 70,
+      "block_id_hint": "p0070-b0011",
+      "anchor_text": "‘Nine months have over us\npassed since that sad day\nMy father perished.’",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 70 on the scan: verse that ends note 2's quotation, in note type. Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0150-b0005-note",
+      "page_number": 150,
+      "block_id_hint": "p0150-b0005",
+      "anchor_text": "‘The East bowed low before the\nblast\nIn patient, deep disdain ;\nShe let the legions thunder past,\nAnd plunged in thought again.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 150 on the scan: Matthew Arnold verse quoted inside note 1. Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
     }
   ]
 }

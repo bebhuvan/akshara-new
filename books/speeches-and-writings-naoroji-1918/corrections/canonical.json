@@ -1043,6 +1043,18 @@
           "rowspan": 1
         }
       ]
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0840-b0007-note",
+      "page_number": 840,
+      "block_id_hint": "p0840-b0007",
+      "anchor_text": "“In former reports it was explained how the circumstance of so much money going out of the Punjab contributed to depress the agriculturist. ",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 840 on the scan: Temple report quotation inside note *. Was typed blockquote and published as main text (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00"
     }
   ]
 }

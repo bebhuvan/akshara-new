@@ -51,6 +51,10 @@
             "enum": ["drop", "keep"],
             "description": "Scan-checked: where this block joins the previous page's paragraph, the line-end hyphen is a soft wrap (drop) or a printed compound (keep)."
           },
+          "replacement_keeps_lines": {
+            "type": "boolean",
+            "description": "Scan-checked: keep this block's printed lines (verse or a list quoted inside a note) instead of joining them as soft wraps (D73)."
+          },
           "replacement_cells": { "type": ["array", "null"] },
           "split_blocks": { "type": ["array", "null"] },
           "reviewer": { "type": "string" },

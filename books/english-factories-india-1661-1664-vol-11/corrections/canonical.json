@@ -1355,6 +1355,19 @@
       "reviewer": "claude-opus:index-audit",
       "note": "D70: block of the 'References to Documents Quoted' list (archive series letter + page, e.g. 'F, 373'), not the index; as an index_entry the index linker sent its archive page numbers to this book's own pages. Retyped list_item, as the rest of the list (and vol. 12's) is. Overrides any auto_qa retype to index_entry.",
       "created_at": "2026-11-24T15:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0186-b0007-note",
+      "page_number": 186,
+      "block_id_hint": "p0186-b0007",
+      "anchor_text": "Thrice twenty mounted Moors he overthrew\nSingly on foot; some wounded, some he slew;\nDispersd the rest. What more cou’d Sampson do ?",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 186 on the scan: Battersea monument verse ending the note carried over from p. 185. Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
     }
   ]
 }

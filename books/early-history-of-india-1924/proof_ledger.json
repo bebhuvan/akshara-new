@@ -405,7 +405,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "83be065de55b0f6ec65730432220c902ac30cf3f51fb94339e316ca635ac0435",
-      "page_text_sha256": "cff2350277c80cf45e173617cce9a3304f61f99eddb8d30426019d8215c87f7b",
+      "page_text_sha256": "4601c1d09f1a179fcc2bdf0bc4f8c4737ada299cb921a072a08ddcb72896c1c7",
       "reviewer": "surgical-vlm-450dpi:gemini-3.8-flash",
       "verified_at": "2026-11-15T02:03:25.306877+00:00",
       "evidence": {
@@ -422,7 +422,24 @@
         "verdicts": [
           "confirmed_original_compositor_ink"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-24",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "880f24cdb1e686ff331a301bc29f8026eba287162650308d9aa03fdb5282750a",
+          "reread_block_ids": [
+            "p0150-b0005"
+          ],
+          "confirmed_block_ids": [
+            "p0150-b0005"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ]
+        }
+      ]
     },
     "152": {
       "page_number": 152,

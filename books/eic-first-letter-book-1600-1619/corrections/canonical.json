@@ -3,17 +3,6 @@
   "book_id": "eic-first-letter-book-1600-1619",
   "corrections": [
     {
-      "correction_id": "eic-p0023-b0007-type",
-      "page_number": 23,
-      "block_id_hint": "p0023-b0007",
-      "anchor_text": "We have, in truth, by means of the leverage of our free-trade policy, raised the whole world in company with ourselves, our colonies, and dependencies, to the highest pitch of industrial and commercial greatness yet reached by mankind. The great evil that has grown up with free trade, as established in the United Kingdom, is the concentration of wealth, often of inordinate wealth, in the hands of a few, and the corresponding increase in the number of the unemployed poor; and the most pressing social need of our generation is the more equable distribution of wealth among all classes of the community: but this is not to be brought about by aggressive combinations of labour, with their direct corollary in universal commercial protection against foreign competition; a return to which would but hasten our emphatically trading empire to swift decay.",
-      "op": "set_type",
-      "reviewer": "visual-audit",
-      "note": "Main prose paragraph resuming after Spenser verse quotation in footnote 1.",
-      "created_at": "2026-11-18T02:30:00Z",
-      "replacement_type": "body"
-    },
-    {
       "correction_id": "eic-p0468-b0009-type",
       "page_number": 468,
       "block_id_hint": "p0468-b0009",
@@ -2278,6 +2267,132 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Scan shows: assembled and throwghly digested. Model output had 'andDecemb' there. Also: print reads \"throwghly\" where the reading had \"throughly\" (checked on the scan).",
       "created_at": "2026-11-23T17:42:54+05:30"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0023-b0006-note",
+      "page_number": 23,
+      "block_id_hint": "p0023-b0006",
+      "anchor_text": "“Who list the Romane greatnes forth to figure,\nHim needeth not to seeke for usage right\nOr line, or lead, or rule, or squaire, to measure\nHe",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 23 on the scan: Spenser verse quoted inside note 1. Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0292-b0006-note",
+      "page_number": 292,
+      "block_id_hint": "p0292-b0006",
+      "anchor_text": "\"A chambir had he in that hostillerye\nAlone, withouten eny compaignye,\nFul fetisly i-dight with herbes soote,\nAnd he himself as swete as is ",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 292 on the scan: verse or its source line, inside note 2 (which carries on in b0014). Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0292-b0007-note",
+      "page_number": 292,
+      "block_id_hint": "p0292-b0007",
+      "anchor_text": "Chaucer: Milleres Tale.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 292 on the scan: verse or its source line, inside note 2 (which carries on in b0014). Was typed body and published as main text (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0292-b0008-note",
+      "page_number": 292,
+      "block_id_hint": "p0292-b0008",
+      "anchor_text": "\"Ther was eke wexing many a spice,\nAs clowe-gelofre, and lycorice,\nGyngevre, and greyn de Parys,\nCanelle, and setewale of prys.\"",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 292 on the scan: verse or its source line, inside note 2 (which carries on in b0014). Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0292-b0009-note",
+      "page_number": 292,
+      "block_id_hint": "p0292-b0009",
+      "anchor_text": "Chaucer: Romaunt of the Rose.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 292 on the scan: verse or its source line, inside note 2 (which carries on in b0014). Was typed body and published as main text (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0292-b0010-note",
+      "page_number": 292,
+      "block_id_hint": "p0292-b0010",
+      "anchor_text": "\"Embathed Balme and chearfull Galingale\n• • • • •\nDull Poppy and drink quenching Setuale.\"",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 292 on the scan: verse or its source line, inside note 2 (which carries on in b0014). Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0292-b0011-note",
+      "page_number": 292,
+      "block_id_hint": "p0292-b0011",
+      "anchor_text": "Spenser: Muiopotmos.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 292 on the scan: verse or its source line, inside note 2 (which carries on in b0014). Was typed body and published as main text (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0292-b0012-note",
+      "page_number": 292,
+      "block_id_hint": "p0292-b0012",
+      "anchor_text": "\"Went forth when May was in her prime (O: S:)\nTo get sweet Setywale.\"",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 292 on the scan: verse or its source line, inside note 2 (which carries on in b0014). Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0292-b0013-note",
+      "page_number": 292,
+      "block_id_hint": "p0292-b0013",
+      "anchor_text": "Drayton: Pastorals, Ec: IV.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 292 on the scan: verse or its source line, inside note 2 (which carries on in b0014). Was typed body and published as main text (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0436-b0008-note",
+      "page_number": 436,
+      "block_id_hint": "p0436-b0008",
+      "anchor_text": "“ In grace whereof,\nNo jocund health that Denmark drinks to-day,\nBut the great cannon to the clouds shall tell,\nAnd the king’s rouse the hea",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 436 on the scan: Hamlet lines quoted in note 2. Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
     }
   ]
 }

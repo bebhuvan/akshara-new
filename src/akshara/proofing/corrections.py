@@ -121,6 +121,8 @@ def apply_book_corrections(
                 target["continues_from_prev"] = bool(corr["replacement_continues_from_prev"])
             if corr.get("replacement_join_hyphen"):
                 target["join_hyphen_override"] = f"confirmed_{corr['replacement_join_hyphen']}"
+            if corr.get("replacement_keeps_lines"):
+                target["keeps_lines"] = True
             page_blocks[idx] = target
         elif op == "set_cells":
             raw_cells = corr.get("replacement_cells") or []

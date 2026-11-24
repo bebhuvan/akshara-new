@@ -1326,3 +1326,49 @@ def test_margin_note_never_attaches_to_a_dropped_repeated_table_header() -> None
     }
     mapped = map_margin_notes([note, header, row], {}, unrendered_ids={"p0144-b0004"})
     assert [n["block_id"] for n in mapped["p0144-b0005"]] == ["p0144-b0003"]
+
+
+def test_a_verse_retyped_into_a_note_keeps_its_lines() -> None:
+    # D73: religion-of-the-veda p. 213, a German verse printed inside note 2 was typed verse and published in the
+    # main text. A correction makes it part of the note; its printed lines must survive the prose wrap-joining.
+    from akshara.core.schema import validate_data
+    from akshara.proofing.corrections import apply_book_corrections
+
+    verse = {
+        "block_id": "p0213-b0006",
+        "page_number": 213,
+        "reading_order": 6,
+        "type": "verse",
+        "bbox": [211, 646, 663, 727],
+        "tagged_text": '"Gieb regen und gieb sonnenschein\nFür Reuss und Schleuss und Lobenstein ;',
+        "plain_text": '"Gieb regen und gieb sonnenschein\nFür Reuss und Schleuss und Lobenstein ;',
+    }
+    prose = {
+        "block_id": "p0213-b0007",
+        "page_number": 213,
+        "reading_order": 7,
+        "type": "footnote",
+        "bbox": [92, 725, 804, 769],
+        "tagged_text": "My colleague, Professor Gildersleeve, proposes the\nfollowing English transfusion :",
+        "plain_text": "My colleague, Professor Gildersleeve, proposes the\nfollowing English transfusion :",
+    }
+    corr = {
+        "correction_id": "t-verse-note",
+        "page_number": 213,
+        "block_id_hint": "p0213-b0006",
+        "anchor_text": '"Gieb regen und gieb sonnenschein',
+        "op": "set_type",
+        "replacement_type": "footnote",
+        "replacement_note_label": None,
+        "replacement_keeps_lines": True,
+    }
+    validate_data("correction_and_proof", {"version": "correction-v2", "book_id": "x", "corrections": [corr]})
+    blocks, report = apply_book_corrections([verse, prose], [corr])
+    assert report["applied"] == 1 and blocks[0]["type"] == "footnote"
+    resolved, _ = resolve_book_line_wraps(blocks)
+    assert resolved[0]["tagged_text"] == verse["tagged_text"]
+    # An ordinary note block still has its line ends joined as soft wraps.
+    assert (
+        resolved[1]["tagged_text"]
+        == "My colleague, Professor Gildersleeve, proposes the following English transfusion :"
+    )

@@ -219,6 +219,57 @@
       "reviewer": "scan-check:claude-opus (AI)",
       "note": "religion-of-the-veda p.144 ends 'historian or anti-', p.145 begins 'quarian': one word, antiquarian (scan-checked).",
       "created_at": "2026-11-24T12:00:00+05:30"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0213-b0006-note",
+      "page_number": 213,
+      "block_id_hint": "p0213-b0006",
+      "anchor_text": "\"Gieb regen und gieb sonnenschein\nFür Reuss und Schleuss und Lobenstein ;\nUnd wollen andre auch was ha'n\nSo mögen sie's dir selber sa'n.\"",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 213 on the scan: German verse inside note 2 (after \"Or consider :\"). Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0213-b0007-note",
+      "page_number": 213,
+      "block_id_hint": "p0213-b0007",
+      "anchor_text": "My colleague, Professor Gildersleeve, proposes the following English transfusion:",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 213 on the scan: Gildersleeve sentence inside note 2. Was typed body and published as main text (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00"
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0213-b0008-note",
+      "page_number": 213,
+      "block_id_hint": "p0213-b0008",
+      "anchor_text": "\"Give rain and sunshine we implo'\nFor us upon the Eastern sho' ;\nIf any others want a share\nThemselves may offer up the prayer.\"",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 213 on the scan: English verse inside note 2. Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
+    },
+    {
+      "correction_id": "scan-check-2026-11-24-p0303-b0007-note",
+      "page_number": 303,
+      "block_id_hint": "p0303-b0007",
+      "anchor_text": "“Ich bin so gross wie Gott,\nEr ist wie ich so klein ;\nIch kann nicht unter ihm,\nEr über mich nicht sein.”",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": null,
+      "reviewer": "scan-check:claude-opus (AI)",
+      "note": "Checked PDF p. 303 on the scan: Angelus Silesius stanza inside note 1. Was typed verse and published as main text; its printed lines are kept (D73).",
+      "created_at": "2026-11-24T12:00:00+00:00",
+      "replacement_keeps_lines": true
     }
   ]
 }

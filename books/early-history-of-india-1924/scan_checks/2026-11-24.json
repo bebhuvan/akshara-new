@@ -1,0 +1,18 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "early-history-of-india-1924",
+  "check_id": "scan-check-2026-11-24",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:claude-opus (AI)",
+  "checked_at": "2026-11-24T12:00:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 150,
+      "block_id": "p0150-b0005",
+      "token": "The East bowed low before the",
+      "verdict": "printed_as_read",
+      "note": "Checked PDF p. 150 (printed 118) at 120 dpi: the Matthew Arnold lines are printed inside note 1, in note type in the left column of the two-column note area; the text reads as extracted. Retyped from verse to footnote, keeping its lines (correction scan-check-2026-11-24-p0150-b0005-note, D73)."
+    }
+  ]
+}

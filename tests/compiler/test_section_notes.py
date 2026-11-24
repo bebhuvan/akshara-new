@@ -108,6 +108,8 @@ def test_raised_marks_in_notes_that_are_not_sub_note_callouts_stay_as_printed() 
         ([156, 696, 930, 804], [159, 805, 930, 834], "courtier’ (New Account, p. 157).", "Garry was elected", True),
         # religion-of-the-veda p. 213: a verse set off after "Or consider :" inside note 2.
         ([120, 610, 560, 640], [211, 646, 663, 727], "Or consider :", "“Gieb regen und gieb sonnenschein", True),
+        # Same page, after D73 put the verse back into note 2: a short line above an indented verse (D73).
+        ([122, 617, 266, 642], [211, 646, 663, 727], "Or consider :", "“Gieb regen und gieb sonnenschein", True),
         # early-history-of-india-1924 p. 383: the note runs on at the top of the next column.
         ([29, 820, 380, 874], [414, 780, 766, 877], "ii. 145.", "See also Tod’s", False),
         # Same column, but the second block opens in lowercase or follows a comma: the same paragraph.

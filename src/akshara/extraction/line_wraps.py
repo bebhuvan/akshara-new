@@ -969,8 +969,8 @@ def resolve_book_line_wraps(
                             }
                         )
 
-        # Collapse remaining mid-prose newlines to spaces; preserve intentional line breaks in epigraph/index/toc/caption
-        if btype in PROSE_TYPES or btype in HEADING_TYPES:
+        # Collapse mid-prose newlines to spaces, except where a correction keeps printed lines (verse in a note, D73)
+        if (btype in PROSE_TYPES or btype in HEADING_TYPES) and not block.get("keeps_lines"):
             new_tagged = re.sub(r"[ \t]*\n[ \t]*", " ", new_tagged)
 
         if new_tagged != tagged:
