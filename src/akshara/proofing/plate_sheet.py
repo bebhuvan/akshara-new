@@ -219,6 +219,7 @@ def render_plate_sheet(
         f"<div><dt>Plates</dt><dd>{len(plates)}</dd></div>",
         f"<div><dt>Books</dt><dd>{len(books)}</dd></div>",
         f"<div><dt>Orientation set by a correction</dt><dd>{overridden}</dd></div>",
+        f"<div><dt>Box set by a correction</dt><dd>{sum(p.box_overridden_by_correction for p in plates)}</dd></div>",
         f"<div><dt>No published crop</dt><dd>{no_crop}</dd></div>",
         "</dl>",
     ]
@@ -310,6 +311,7 @@ def build_plate_sheet(
         "plates": len(plates),
         "books": len({p.book_id for p in plates}),
         "overridden_by_correction": sum(p.overridden_by_correction for p in plates),
+        "box_set_by_correction": sum(p.box_overridden_by_correction for p in plates),
         "without_published_crop": [
             f"{p.book_id} p{p.page_number} {p.block_id}"
             for p in plates

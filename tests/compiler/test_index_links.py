@@ -262,3 +262,15 @@ def test_chains_of_volume_marks_and_a_mark_chain_at_line_end_are_not_folios() ->
     assert "<a " not in three, three
     line_end = linkify_index_folios_html("Foo, iii. ii.", folio_targets=targets, build_href=href, book_volume=3)
     assert "<a " not in line_end, line_end
+
+
+def test_page_ranges_in_roman_stay_linked_in_a_single_volume_book() -> None:
+    """judicial-revenue-systems-india-rammohun-1832 prints "p. ix. x." for a range of preface pages; with no
+    volume number known, the mark-chain rule must not touch it."""
+    targets = {"ix": ("00-pref", 9), "x": ("00-pref", 10)}
+
+    def href(s: str, p: int) -> str:
+        return f"{s}.html#page-{p}"
+
+    out = linkify_index_folios_html("Courts, origin of, p. ix. x.", folio_targets=targets, build_href=href)
+    assert '<a class="index-folio-link" href="00-pref.html#page-9">ix</a>' in out, out

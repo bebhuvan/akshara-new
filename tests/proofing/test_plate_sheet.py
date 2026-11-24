@@ -218,3 +218,4 @@ def test_a_correction_that_sets_only_the_box_is_shown(tmp_path: Path) -> None:
     build_plate_sheet(paths=paths, out_path=tmp_path / "out.html")
     sheet = (tmp_path / "out.html").read_text(encoding="utf-8")
     assert '<dt>Correction</dt><dd><span class="flag">box</span></dd>' in sheet
+    assert "<div><dt>Box set by a correction</dt><dd>1</dd></div>" in sheet
