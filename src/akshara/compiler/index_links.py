@@ -207,12 +207,12 @@ def linkify_index_folios_html(
                 return tok
 
             # Volume markers like "i. 23, 45; ii. 10; iii. 96", "and i. 2", or "iii.<br>342" update active volume;
-            # so does a mark followed directly by another mark ("iii. i. 33", D69), which is never a folio.
+            # so does a mark followed directly by other marks ("iii. i. 33", D69), which is never a folio.
             if (
                 tok.islower()
                 and (
-                    re.match(r"^\.\s+(?:[ivx]{1,5}\.\s+)?\d", after_txt)
-                    or (book_volume is not None and re.match(r"^\.\s*$", after_txt))
+                    re.match(r"^\.\s+(?:[ivx]{1,5}\.\s+)*\d", after_txt)
+                    or (book_volume is not None and re.match(r"^\.(?:\s+[ivx]{1,5}\.)*\s*$", after_txt))
                 )
                 and (not before_txt or before_txt[-1] in " \t\n,;:.(")
             ):

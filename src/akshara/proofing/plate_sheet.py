@@ -46,6 +46,7 @@ class RotatedPlate:
     pre_rotation: str
     applied_orientation: str
     overridden_by_correction: bool
+    box_overridden_by_correction: bool
     caption: str
     image_src: str | None
 
@@ -97,6 +98,7 @@ def find_rotated_plates(
                 pre_rotation=pre or "none",
                 applied_orientation=applied,
                 overridden_by_correction=bool(blk.get("figure_orientation_is_override")),
+                box_overridden_by_correction=bool(blk.get("figure_bbox_is_override")),
                 caption=str(fig.get("caption_plain") or fig.get("alt_text") or ""),
                 image_src=fig.get("image_src") or None,
             )
@@ -211,12 +213,12 @@ def render_plate_sheet(
         '<p class="lede">Each row: the crop as published, the scan page it was cut from, and what the build did. '
         "A crop should read upright. “Extracted” is the orientation the reader model reported; “pre-rotation” "
         "is how the scan page was turned before the reader saw it. “Applied” is the orientation the build "
-        "used after corrections: when a correction set it, it is the turn from the raw scan; otherwise it "
-        "is the turn from the page as the reader saw it, after any pre-rotation.</p>",
+        "used after corrections: when a correction set the box or the orientation, it is the turn from the "
+        "raw scan; otherwise it is the turn from the page as the reader saw it, after any pre-rotation.</p>",
         '<dl class="totals">',
         f"<div><dt>Plates</dt><dd>{len(plates)}</dd></div>",
         f"<div><dt>Books</dt><dd>{len(books)}</dd></div>",
-        f"<div><dt>Set by a correction</dt><dd>{overridden}</dd></div>",
+        f"<div><dt>Orientation set by a correction</dt><dd>{overridden}</dd></div>",
         f"<div><dt>No published crop</dt><dd>{no_crop}</dd></div>",
         "</dl>",
     ]
@@ -238,7 +240,12 @@ def render_plate_sheet(
                 if scan
                 else '<div class="none">Scan not found</div>'
             )
-            override = '<span class="flag">yes</span>' if p.overridden_by_correction else "no"
+            set_by = [
+                w
+                for w, on in (("box", p.box_overridden_by_correction), ("orientation", p.overridden_by_correction))
+                if on
+            ]
+            override = f'<span class="flag">{" and ".join(set_by)}</span>' if set_by else "no"
             out.append(
                 f'<article id="{esc(p.book_id)}-{esc(p.block_id)}">'
                 f"<figure>{crop_html}<figcaption>Published crop</figcaption></figure>"

@@ -197,3 +197,24 @@ def test_a_retyped_block_on_a_sideways_page_is_listed_even_if_a_correction_sets_
     save_book_corrections(BOOK, [corr], paths=paths)
     info = build_plate_sheet(paths=paths, out_path=tmp_path / "out.html")
     assert info["plates"] == 1
+
+
+def test_a_correction_that_sets_only_the_box_is_shown(tmp_path: Path) -> None:
+    """A box override is cropped from the raw scan even without an orientation (people-of-india p. 406
+    before D68), so the sheet must say a correction set the box."""
+    corr = {
+        "correction_id": "c1",
+        "page_number": 1,
+        "block_id_hint": "p0001-b0001",
+        "anchor_text": "A temple gateway.",
+        "op": "set_type",
+        "replacement_type": "illustration",
+        "replacement_bbox": [50, 50, 950, 950],
+        "reviewer": "test",
+        "note": "scan check",
+        "created_at": "2026-11-24T00:00:00+00:00",
+    }
+    paths = _synthetic_repo(tmp_path, corrections=[corr])
+    build_plate_sheet(paths=paths, out_path=tmp_path / "out.html")
+    sheet = (tmp_path / "out.html").read_text(encoding="utf-8")
+    assert '<dt>Correction</dt><dd><span class="flag">box</span></dd>' in sheet

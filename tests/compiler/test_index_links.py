@@ -230,7 +230,7 @@ def test_multivolume_markers_after_space_html_tags_and_breaks() -> None:
 def test_volume_mark_followed_by_another_volume_mark_is_not_a_folio() -> None:
     """journey-from-madras-vol-iii general index, PDF p. 584: the 1807 index prints
     "Ravenshaw, Mr. a collector in Canara, iii. i. 33, 75, 102." (checked on the scan). The first
-    "iii." is a volume mark followed by another volume mark; it must not be linked to preface page iii."""
+    "iii." is a volume mark followed by another volume mark; it must not be linked to contents page iii."""
     targets = {
         "iii": ("02-contents", 5),
         "33": ("03-ch", 50),
@@ -243,8 +243,22 @@ def test_volume_mark_followed_by_another_volume_mark_is_not_a_folio() -> None:
 
     line = "Ravenshaw, Mr. a collector in <em>Canara</em>, iii. i. 33, 75, 102."
     out = linkify_index_folios_html(line, folio_targets=targets, build_href=href, book_volume=3)
-    assert "<a " not in out, out  # "iii." is a volume mark and 33, 75, 102 are Vol. I pages
+    # "iii." is a volume mark; the printed "i." then governs 33, 75, 102, so they stay unlinked (the
+    # pages are in fact Vol. III's, "i." being most likely a printer's slip for "1,"; no link beats a wrong one).
+    assert "<a " not in out, out
 
     # The same shape in a single-volume book still leaves both marks unlinked.
     out_single = linkify_index_folios_html(line, folio_targets=targets, build_href=href)
     assert ">iii<" not in out_single, out_single
+
+
+def test_chains_of_volume_marks_and_a_mark_chain_at_line_end_are_not_folios() -> None:
+    targets = {"ii": ("02-contents", 4), "iii": ("02-contents", 5), "33": ("03-ch", 50)}
+
+    def href(s: str, p: int) -> str:
+        return f"{s}.html#page-{p}"
+
+    three = linkify_index_folios_html("Foo, iii. ii. i. 33.", folio_targets=targets, build_href=href, book_volume=3)
+    assert "<a " not in three, three
+    line_end = linkify_index_folios_html("Foo, iii. ii.", folio_targets=targets, build_href=href, book_volume=3)
+    assert "<a " not in line_end, line_end
