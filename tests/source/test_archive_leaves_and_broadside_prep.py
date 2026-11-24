@@ -1253,7 +1253,7 @@ def test_audit_hardening_alpha_notes_toc_jbig2_prerotate_and_scan_hash(tmp_path:
         stage_public_library_bundle("indian-economic-history", "alpha-notes-test", tmp_path / "stage", paths=repo)
 
     # 9. Standalone `Note.—` after table_row never merges into an earlier prose footnote
-    from akshara.compiler.book_ast import _assemble_global_footnotes
+    from akshara.compiler.section_notes import assemble_global_footnotes
 
     table_note_blks = [
         {
@@ -1280,7 +1280,7 @@ def test_audit_hardening_alpha_notes_toc_jbig2_prerotate_and_scan_hash(tmp_path:
             "plain_text": "Note.—Separate table note.",
         },
     ]
-    g_notes, _ = _assemble_global_footnotes(table_note_blks, {}, {1: "1"}, set())
+    g_notes, _ = assemble_global_footnotes(table_note_blks, {}, {1: "1"}, set())
     assert len(g_notes) == 2 and "Note.—" not in g_notes[0]["tagged_text"]
     app_items = validate_apparatus_and_integrity(
         [{"page_number": 1, "status": "extracted"}],

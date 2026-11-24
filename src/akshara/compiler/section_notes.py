@@ -1,14 +1,252 @@
-"""Per-section footnote bookkeeping for `BookAST`: which notes a section owns, and their final ids."""
+"""Footnote assembly for `BookAST`: stitching note blocks into notes, which notes a section owns, their final
+ids, and links from a note to its sub-notes."""
 
 from __future__ import annotations
 
 import re
+from collections import Counter
 from typing import Any
+
+from akshara.compiler.prose_seams import ends_sentence_stop
+from akshara.core.tags import extract_inline_markers, parse_tagged_text
+from akshara.extraction.hyphen_policy import join_boundary_tagged_pair
+from akshara.extraction.normalize import split_note_label_markers
+from akshara.validation.apparatus_and_integrity import (
+    FOOTNOTE_CALLOUT_CARRIERS,
+    is_unnumbered_bibliographic_note,
+    order_two_column_page_footnotes,
+)
 
 # A raised printer's symbol inside a note's own text. Digits and letters are left alone: inside notes they are
 # overwhelmingly raised dates, fractions and abbreviations (`Jan. ⁴`, `wᵗʰ`), not callouts (D71).
 _SUB_NOTE_CALLOUT_RE = re.compile(r"<sup>\s*([*†‡§‖¶]+)\s*</sup>")
 _NOTE_PAGE_TURN_RE = re.compile(r"(\[\[FNFOLIO:(\d+):[^\]]*\]\])")
+
+
+LEADING_MARKER_STRIP_RE = re.compile(
+    r"^\s*(?:<sup>\s*[\(\[]?\s*(?:[*†‡§‖¶]+|\d+|[a-zA-Z])\s*[\)\]]?\s*</sup>|"
+    r"\(\s*(?:<i>)?\s*(?:[*†‡§‖¶]+|\d+|[a-zA-Z])\s*(?:</i>)?\s*\)|"
+    r"<i>\s*\(\s*[a-zA-Z]\s*\)\s*</i>|"
+    r"<i>([a-zA-Z])</i>(?=\s+[A-Z])|"
+    r"(?:[*†‡§‖¶]+|\d+\.|[a-zA-Z]\)))\s*"
+)
+
+
+def assemble_global_footnotes(
+    clean_blocks: list[dict[str, Any]],
+    cont_map: dict[str, Any],
+    folio_by_page: dict[int, str],
+    spread_pairs: set[tuple[int, int]],
+    *,
+    cell_joined_counts: Counter[str] | None = None,
+    cell_hyphen_counts: Counter[str] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, str]]:
+    """Stitch cross-page, 2-column, same-page multi-paragraph, bibliographic, and 1-to-1 inferred footnotes."""
+    explicit_parent_by_cont: dict[str, tuple[str, str]] = {}
+    for pair_data in cont_map.values():
+        for fc in pair_data.get("footnote_continuations") or []:
+            explicit_parent_by_cont[fc["continuation_footnote_id"]] = (
+                fc["parent_footnote_id"],
+                fc.get("hyphen_action", "none"),
+            )
+
+    # Precompute per-page callouts and foot-of-page footnote metadata for 1-to-1 unclaimed inference
+    by_page: dict[int, list[dict[str, Any]]] = {}
+    for b in clean_blocks:
+        by_page.setdefault(int(b["page_number"]), []).append(b)
+    for pnum in list(by_page):
+        by_page[pnum] = order_two_column_page_footnotes(by_page[pnum])
+    ordered_fn_blocks = [b for p in sorted(by_page) for b in by_page[p]]
+
+    def _is_refuted_single_page_fn_cont(pnum: int, b: dict[str, Any]) -> bool:
+        if not b.get("continues_from_prev") or b.get("note_label") is not None:
+            return False
+        if b["block_id"] in explicit_parent_by_cont:
+            return False
+        pair_key = f"{pnum - 1:04d}_{pnum:04d}"
+        if pair_key not in cont_map:
+            return False
+        if (cont_map.get(pair_key) or {}).get("footnote_continuations"):
+            return False
+        prev_fns = [x for x in by_page.get(pnum - 1, []) if x.get("type") == "footnote"]
+        if not prev_fns:
+            return False
+        prev_last_plain = str(prev_fns[-1].get("plain_text") or "").rstrip()
+        cur_plain = str(b.get("plain_text") or "").lstrip()
+        return bool(prev_last_plain and ends_sentence_stop(prev_last_plain) and cur_plain[:1].isupper())
+
+    inferred_single_labels: dict[str, str] = {}
+    for pnum, p_blocks in by_page.items():
+        callouts: list[str] = []
+        labelled_set: set[str] = set()
+        orphan_cands: list[dict[str, Any]] = []
+        prev_type: str | None = None
+        prev_fn = False
+        for b in p_blocks:
+            bt = b["type"]
+            if bt in FOOTNOTE_CALLOUT_CARRIERS:
+                for m in extract_inline_markers(str(b.get("tagged_text") or "")):
+                    callouts.append(m)
+            if bt == "footnote":
+                if b.get("continues_from_prev") and not _is_refuted_single_page_fn_cont(pnum, b):
+                    prev_fn = True
+                    continue
+                if b.get("note_label") is not None:
+                    for m_lbl in split_note_label_markers(str(b["note_label"])) or (str(b["note_label"]),):
+                        labelled_set.add(m_lbl)
+                    prev_fn = True
+                else:
+                    if not prev_fn:
+                        plain_cand = str(b.get("plain_text") or "").strip()
+                        if not re.match(r"^\s*notes?\b\s*[.:—–\-]", plain_cand, re.IGNORECASE) and (
+                            not is_unnumbered_bibliographic_note(plain_cand, prev_type) or prev_type != "table_row"
+                        ):
+                            orphan_cands.append(b)
+                    prev_fn = True
+            else:
+                prev_type = bt
+                prev_fn = False
+        unclaimed = [c for c in dict.fromkeys(callouts) if c not in labelled_set]
+        if len(unclaimed) == 1 and len(orphan_cands) == 1:
+            inferred_single_labels[orphan_cands[0]["block_id"]] = unclaimed[0]
+
+    spread_right_to_left = {pr: pl for pl, pr in spread_pairs}
+
+    assembled: list[dict[str, Any]] = []
+    note_by_block_id: dict[str, dict[str, Any]] = {}
+    note_id_by_block_id: dict[str, str] = {}
+
+    prev_non_fn_type_by_page: dict[int, str | None] = {}
+    last_fn_on_page: dict[int, dict[str, Any]] = {}
+
+    for blk in ordered_fn_blocks:
+        pnum = int(blk["page_number"])
+        if blk["type"] != "footnote":
+            prev_non_fn_type_by_page[pnum] = blk["type"]
+            continue
+
+        bid = blk["block_id"]
+        folio = folio_by_page.get(pnum, str(pnum))
+        plain = str(blk.get("plain_text") or "").strip()
+        # A correction may mark a note whose printed number is missing (the text's callout is printed):
+        # it stays its own note, unlabelled and unlinked, never inferred or joined to the note above it.
+        unlinked_note = bool(blk.get("unlinked_note"))
+        eff_label = None if unlinked_note else blk.get("note_label") or inferred_single_labels.get(bid)
+
+        parent_entry: dict[str, Any] | None = None
+        hyphen_act = "none"
+        same_page_para_join = False
+
+        eff_prev_type = "footnote" if pnum in last_fn_on_page else prev_non_fn_type_by_page.get(pnum)
+        cand_same_pre = last_fn_on_page.get(pnum)
+        cand_left_plain = (
+            re.sub(r"</(?:i|b|sc|sup|sub|unclear)>", "", cand_same_pre["tagged_text"]).rstrip() if cand_same_pre else ""
+        )
+        continues_open_same_sentence = bool(
+            cand_same_pre is not None
+            and cand_left_plain
+            and not re.search(r"[.?!][\"'”’)\]]*$", cand_left_plain)
+            and (plain[:1].islower() or re.search(r"[,;:—–\-‐(\[]$", cand_left_plain))
+            and not re.match(r"^\s*(?:notes?\b\s*[.:—–\-]|n\.?\s*b\.?\b)", plain, re.IGNORECASE)
+        )
+
+        if unlinked_note:
+            pass
+        elif bid in explicit_parent_by_cont and blk.get("note_label") is None:
+            p_bid, hyphen_act = explicit_parent_by_cont[bid]
+            parent_entry = note_by_block_id.get(p_bid)
+        elif pnum in spread_right_to_left and eff_label == "*" and plain.startswith("*;"):
+            # Gutter-split continuation of verso `Note.—` across a 2-page horizontal spread (`310+311`)
+            verso_p = spread_right_to_left[pnum]
+            cand_v = last_fn_on_page.get(verso_p)
+            if cand_v is not None and cand_v.get("is_bibliographic"):
+                parent_entry = cand_v
+        elif blk.get("continues_from_prev") and assembled and eff_label is None and pnum not in last_fn_on_page:
+            # Prefer continuing the earliest or matching open footnote from `pnum - 1`
+            prev_page_notes = [fn for fn in assembled if fn["end_page"] == pnum - 1]
+            if prev_page_notes:
+                parent_entry = next((fn for fn in prev_page_notes if fn.get("continues_to_next")), prev_page_notes[-1])
+            else:
+                parent_entry = assembled[-1]
+            if parent_entry["tagged_text"].rstrip().endswith(("-", "‐")):
+                hyphen_act = "drop_soft_hyphen"
+        elif (
+            eff_label is None
+            and pnum in last_fn_on_page
+            and (continues_open_same_sentence or not is_unnumbered_bibliographic_note(plain, eff_prev_type))
+        ):
+            cand_same = last_fn_on_page[pnum]
+            # Do not fuse two distinct complete unnumbered bibliographic citations on the same page
+            if continues_open_same_sentence or not (
+                cand_same.get("is_bibliographic") and cand_left_plain.endswith(".") and plain[:1].isupper()
+            ):
+                parent_entry = cand_same
+                same_page_para_join = True
+        elif (
+            eff_label is None
+            and assembled
+            and assembled[-1].get("continues_to_next")
+            and assembled[-1]["end_page"] == pnum - 1
+        ):
+            parent_entry = assembled[-1]
+            if parent_entry["tagged_text"].rstrip().endswith(("-", "‐")):
+                hyphen_act = "drop_soft_hyphen"
+
+        if parent_entry is not None:
+            left_txt = parent_entry["tagged_text"].rstrip()
+            cont_txt = blk["tagged_text"].lstrip()
+            if plain.startswith("*;") and parent_entry.get("is_bibliographic"):
+                cont_txt = re.sub(r"^\s*\*\s*", "", cont_txt)
+            turn_tag = (
+                " " if (same_page_para_join or pnum == parent_entry["end_page"]) else f" [[FNFOLIO:{pnum}:{folio}]] "
+            )
+            parent_entry["tagged_text"] = join_boundary_tagged_pair(
+                left_txt,
+                cont_txt,
+                separator=turn_tag,
+                explicit_action=hyphen_act if not same_page_para_join and hyphen_act != "none" else None,
+                joined_counts=cell_joined_counts,
+                hyphen_counts=cell_hyphen_counts,
+            )
+            parent_entry["end_page"] = max(int(parent_entry["end_page"]), pnum)
+            parent_entry["continues_to_next"] = bool(blk.get("continues_to_next", False))
+            parent_entry["source_block_ids"].append(bid)
+            note_by_block_id[bid] = parent_entry
+            note_id_by_block_id[bid] = parent_entry["note_id"]
+            last_fn_on_page[pnum] = parent_entry
+            continue
+
+        temp_id = f"tmpfn-{len(assembled) + 1:04d}"
+        is_biblio = eff_label is None and (
+            is_unnumbered_bibliographic_note(plain, prev_non_fn_type_by_page.get(pnum))
+            or bool(pnum in last_fn_on_page and last_fn_on_page[pnum].get("is_bibliographic"))
+        )
+        label = str(eff_label) if eff_label is not None else ("Note" if is_biblio else "Unmarked")
+        match_labels = (
+            list(split_note_label_markers(str(eff_label)) or (str(eff_label),)) if eff_label is not None else []
+        )
+        body_tagged = LEADING_MARKER_STRIP_RE.sub("", blk["tagged_text"]).strip() or blk["tagged_text"]
+        entry = {
+            "note_id": temp_id,
+            "label": label,
+            "match_labels": match_labels,
+            "page_number": pnum,
+            "end_page": pnum,
+            "printed_folio": folio,
+            "tagged_text": body_tagged,
+            "continues_to_next": bool(blk.get("continues_to_next", False)),
+            "source_block_ids": [bid],
+            "linked_from_block_id": None,
+            "is_bibliographic": is_biblio,
+        }
+        assembled.append(entry)
+        note_by_block_id[bid] = entry
+        note_id_by_block_id[bid] = temp_id
+        last_fn_on_page[pnum] = entry
+
+    for fn_entry in assembled:
+        fn_entry["tagged_text"], _, _ = parse_tagged_text(fn_entry["tagged_text"])
+    return assembled, note_id_by_block_id
 
 
 def finalize_section_footnotes(

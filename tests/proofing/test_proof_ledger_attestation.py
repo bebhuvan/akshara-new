@@ -326,7 +326,7 @@ def test_provenance_counts_one_person_as_one_person():
 
 def test_a_note_printed_without_its_number_stays_separate_and_unlabelled():
     # Tea p. 36 prints "season21" in the text but no "21" before the note; the edition once invented "[21]".
-    from akshara.compiler.book_ast import _assemble_global_footnotes
+    from akshara.compiler.section_notes import assemble_global_footnotes
 
     def fn(bid: str, text: str, label: str | None, **extra) -> dict:
         return {
@@ -347,11 +347,11 @@ def test_a_note_printed_without_its_number_stays_separate_and_unlabelled():
         "plain_text": "season21 and",
     }
     blocks = [body, fn("n20", "Report dated May 7th, 1852.", "20"), fn("n21", "Report dated May 6th, 1853.", None)]
-    joined, _ = _assemble_global_footnotes(blocks, {}, {36: "34"}, set())
+    joined, _ = assemble_global_footnotes(blocks, {}, {36: "34"}, set())
     assert [n["tagged_text"] for n in joined] == ["Report dated May 7th, 1852. Report dated May 6th, 1853."]
 
     blocks[2] = fn("n21", "Report dated May 6th, 1853.", None, unlinked_note=True)
-    separate, _ = _assemble_global_footnotes(blocks, {}, {36: "34"}, set())
+    separate, _ = assemble_global_footnotes(blocks, {}, {36: "34"}, set())
     assert [(n["label"], n["tagged_text"]) for n in separate] == [
         ("20", "Report dated May 7th, 1852."),
         ("Unmarked", "Report dated May 6th, 1853."),
@@ -467,7 +467,7 @@ def test_scan_checks_are_recorded_beside_verifier_evidence_and_never_over_a_pers
 
 def test_a_numbered_note_is_never_merged_into_the_note_before_it():
     # Smith p. 54: a stale continuation decision made note 2 a continuation of note 1, which swallowed it.
-    from akshara.compiler.book_ast import _assemble_global_footnotes
+    from akshara.compiler.section_notes import assemble_global_footnotes
 
     def fn(bid: str, text: str, label: str | None, **extra) -> dict:
         return {
@@ -485,7 +485,7 @@ def test_a_numbered_note_is_never_merged_into_the_note_before_it():
         fn("n2", "The Sākya territory, to the north of the modern Bastī.", "2", continues_from_prev=True),
     ]
     cont_map = {"53-54": {"footnote_continuations": [{"parent_footnote_id": "n1", "continuation_footnote_id": "n2"}]}}
-    notes, _ = _assemble_global_footnotes(blocks, cont_map, {54: "32"}, set())
+    notes, _ = assemble_global_footnotes(blocks, cont_map, {54: "32"}, set())
     assert [n["label"] for n in notes] == ["1", "2"]
 
 
