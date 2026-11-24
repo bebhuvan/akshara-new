@@ -624,7 +624,7 @@
       ],
       "replacement_orientation": "rotated_cw_90",
       "reviewer": "claude-opus:plate-sweep",
-      "note": "Scan check 2026-11-24 (D68): Plate XXVIII (Figs. 75–76) is printed sideways; the extracted box was in the turned frame and the published crop lost both ends of the plate. Box in raw portrait-PDF coordinates covering the whole engraving with its two figure legends, turned rotated_cw_90 to read upright.",
+      "note": "Scan check 2026-11-24 (D68): Plate XXVIII (Figs. 75–76) is printed sideways; the reader wrote this block's box with x and y exchanged, so the published crop lost both ends of the plate. Box in raw portrait-PDF coordinates covering the whole engraving with its two figure legends, turned rotated_cw_90 to read upright.",
       "created_at": "2026-11-24T12:00:00+00:00"
     }
   ]

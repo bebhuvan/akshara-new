@@ -162,3 +162,38 @@ def test_repeated_book_is_listed_once(tmp_path: Path) -> None:
     paths = _synthetic_repo(tmp_path)
     info = build_plate_sheet(paths=paths, out_path=tmp_path / "out.html", book_ids=[BOOK, BOOK])
     assert info["plates"] == 1
+
+
+def test_a_missing_scan_shows_a_notice_instead_of_crashing(tmp_path: Path) -> None:
+    paths = _synthetic_repo(tmp_path)
+    (tmp_path / "sources" / f"{BOOK}.originals.pdf").unlink()
+    toml = tmp_path / "books" / BOOK / "book.toml"
+    toml.write_text(
+        toml.read_text(encoding="utf-8") + '\n[source]\nsource_pdf = "sources/gone.pdf"\n', encoding="utf-8"
+    )
+    info = build_plate_sheet(paths=paths, out_path=tmp_path / "out.html")
+    assert info["plates"] == 1
+    assert "Scan not found" in (tmp_path / "out.html").read_text(encoding="utf-8")
+
+
+def test_a_retyped_block_on_a_sideways_page_is_listed_even_if_a_correction_sets_it_upright(tmp_path: Path) -> None:
+    paths = _synthetic_repo(tmp_path)
+    ir_path = tmp_path / "workspace" / "runs" / BOOK / "r1" / "ir" / "blocks.json"
+    ir = json.loads(ir_path.read_text(encoding="utf-8"))
+    ir["blocks"][0]["type"] = "table_row"
+    ir_path.write_text(json.dumps(ir), encoding="utf-8")
+    corr = {
+        "correction_id": "c1",
+        "page_number": 1,
+        "block_id_hint": "p0001-b0001",
+        "anchor_text": "A temple gateway.",
+        "op": "set_type",
+        "replacement_type": "illustration",
+        "replacement_orientation": "upright",
+        "reviewer": "test",
+        "note": "scan shows a plate",
+        "created_at": "2026-11-24T00:00:00+00:00",
+    }
+    save_book_corrections(BOOK, [corr], paths=paths)
+    info = build_plate_sheet(paths=paths, out_path=tmp_path / "out.html")
+    assert info["plates"] == 1

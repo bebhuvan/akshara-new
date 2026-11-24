@@ -84,7 +84,7 @@ def find_rotated_plates(
             extracted = str(raw.get("figure_orientation") or page_o)
         applied = str(blk.get("figure_orientation") or page_o)
         pre = prerot.get(pnum) or ""
-        if not ({extracted, applied, pre} & SIDEWAYS):
+        if not ({extracted, applied, pre, page_o} & SIDEWAYS):
             continue
         fig = figures.get(str(blk["block_id"])) or {}
         plates.append(
@@ -131,10 +131,12 @@ def collect_rotated_plates(paths: RepoPaths, book_ids: list[str] | None = None) 
         corrected, _ = apply_book_corrections(ir_doc.get("blocks") or [], load_book_corrections(book_id, paths=paths))
         ast_doc = json.loads(ast_path.read_text(encoding="utf-8"))
         pdf = cfg.resolve_source_pdf_path(paths=paths) or paths.sources_dir / f"{book_id}.originals.pdf"
+        plate_pages = {int(b["page_number"]) for b in corrected if b.get("type") == "illustration"}
         prerotations = {
             int(p["page_number"]): r
             for p in ir_doc.get("pages") or []
-            if (r := resolve_page_prerotation(p, run_dir=ir_path.parent.parent, source_pdf_path=pdf))
+            if int(p["page_number"]) in plate_pages
+            and (r := resolve_page_prerotation(p, run_dir=ir_path.parent.parent, source_pdf_path=pdf))
         }
         plates.extend(find_rotated_plates(book_id, ir_doc, corrected, ast_doc, prerotations))
         edition_dirs[book_id] = ed_dir
@@ -207,9 +209,10 @@ def render_plate_sheet(
         f"<style>{_CSS}</style></head><body><main>",
         "<h1>Plates from sideways pages</h1>",
         '<p class="lede">Each row: the crop as published, the scan page it was cut from, and what the build did. '
-        "A crop should read upright. Orientation “extracted” is what the reader model saw; “pre-rotation” is "
-        "how the scan page was turned before the reader saw it; “applied” is what the build used after "
-        "corrections, on top of any pre-rotation.</p>",
+        "A crop should read upright. “Extracted” is the orientation the reader model reported; “pre-rotation” "
+        "is how the scan page was turned before the reader saw it. “Applied” is the orientation the build "
+        "used after corrections: when a correction set it, it is the turn from the raw scan; otherwise it "
+        "is the turn from the page as the reader saw it, after any pre-rotation.</p>",
         '<dl class="totals">',
         f"<div><dt>Plates</dt><dd>{len(plates)}</dd></div>",
         f"<div><dt>Books</dt><dd>{len(books)}</dd></div>",
@@ -283,7 +286,7 @@ def build_plate_sheet(
     def scan_uri(p: RotatedPlate) -> str | None:
         if p.book_id not in docs:
             pdf = BookConfig.load(p.book_id, paths=paths).resolve_source_pdf_path(paths=paths)
-            docs[p.book_id] = pymupdf.open(pdf) if pdf else None
+            docs[p.book_id] = pymupdf.open(pdf) if pdf and pdf.is_file() else None
         doc = docs[p.book_id]
         return _scan_data_uri(doc, p.page_number) if doc is not None else None
 
