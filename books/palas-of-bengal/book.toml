@@ -26,5 +26,5 @@ subjects = ["Pala Dynasty", "Sanskrit Epigraphy", "Copper-Plate Grants", "Mediev
 reader_profile = "transliteration"
 
 [reading]
-# The Society's list of its Memoirs, printed twice in the issue; the reading forms put it at the end (D50).
+# The Society's list of its Memoirs, printed twice in the issue; the reading forms put it at the end (D60).
 original_volume = ["09-memoirs-of-the-asiatic-society-of-bengal", "12-memoirs-of-the-asiatic-society-of-bengal"]

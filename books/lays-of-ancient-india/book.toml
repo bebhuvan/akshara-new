@@ -25,5 +25,5 @@ subjects = ["sanskrit_literature", "vedic_studies", "pali_literature", "indian_p
 reader_profile = "transliteration"
 
 [reading]
-# Printed only as part of the physical volume; the reading forms put it at the end (D50).
+# Printed only as part of the physical volume; the reading forms put it at the end (D60).
 original_volume = ["01-cover-seal-trubner-s-oriental-series-catalogue"]
