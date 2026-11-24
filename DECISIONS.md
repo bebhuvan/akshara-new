@@ -1391,3 +1391,15 @@ README is written by the site's sync script) still say CC0 and must be changed w
 **Decided:** Four anchored corrections (two on palas p. 101), each box measured on the raw scan and each crop checked on the recompiled edition: `people-of-india` p. 406 `p0406-b0011` (box converted to raw coordinates, chart only as on sibling leaves, `rotated_ccw_90`); `journey-from-madras-vol-iii` p. 351 `p0351-b0003` (new correction, whole Plate XXVIII, `rotated_cw_90`); `palas-of-bengal` p. 101 `p0101-b0010` / `p0101-b0011` (boxes re-measured so each strip of the Bodh-Gayā rubbing is whole). Recompiling the three books changed only those four figure boxes and crops (and the Vol. III count of applied corrections, 11 → 12); every other node of each `book_ast.json` is identical.
 
 **Rejected:** A compiler change that guesses which frame a box was written in: the three faults have three different causes in three books, so no class reaches the D38 bar. Instead, `review-plates` now shows every such plate beside its scan, so a wrong frame is caught by eye.
+
+---
+
+## D69 — An index volume mark followed by another volume mark is never a folio link (2026-11-24)
+
+**Context:** In the `journey-from-madras-vol-iii` general index (Vol. III carries the index for all three volumes), the entry printed "Ravenshaw, Mr. a collector in *Canara*, iii. i. 33, 75, 102." (PDF p. 584, checked on the scan) linked its first "iii" to preface page iii. The D65 volume-mark rule only recognised a mark followed by a page number, so a mark followed by another mark fell through to the folio lookup. Across all 66 published editions this shape occurs once.
+
+**Decided:** In `compiler/index_links.py` a lowercase Roman volume mark followed directly by another volume mark ("iii. i. 33") is treated as a volume mark, never linked (test from the real entry in `tests/compiler/test_index_links.py`). Recompiled Vol. III: 1,529 → 1,528 index links, the only changed line being that entry; no link sits under a Vol. I or Vol. II mark written with a full stop, before or after.
+
+**Known and open (same index, printer's variant marks, all checked on the scan):** "*Tari-holay*, iii, 152, 218." (PDF p. 588) links "iii" to preface page iii; "Chain, … *Russy*, ii 208, 279, iii. 102." (PDF p. 566) links "279" to Vol. III p. 279 although it is a Vol. II page; "*Palighat*, ii, 359." (PDF p. 568) links "359" to Vol. III p. 359 likewise. The text is transcribed faithfully; the links are wrong. Not fixed in code: reading "iii," or "ii " as a volume mark contradicts real front-matter citations of the same shape (the `english-factories-india-*` indexes cite introduction pages as "xxxvii, 235"; an existing test keeps "Buchanan, vii, 6" linked), and the three cases come from one 1807 index, short of the three independent books D38 requires. A correction cannot remove a link without changing the printed text.
+
+**Rejected:** Treating any lowercase Roman numeral up to the book's volume number, followed by a comma or space and a digit, as a volume mark (a one-book heuristic); dropping all index links to front matter in multi-volume books (loses real citations).

@@ -225,3 +225,26 @@ def test_multivolume_markers_after_space_html_tags_and_breaks() -> None:
     # Single-volume index still allows Roman preface folio at end of line
     out_single = linkify_index_folios_html("Preface, iii.", folio_targets=targets, build_href=href, book_volume=None)
     assert '<a class="index-folio-link" href="02-contents.html#page-5">iii</a>' in out_single
+
+
+def test_volume_mark_followed_by_another_volume_mark_is_not_a_folio() -> None:
+    """journey-from-madras-vol-iii general index, PDF p. 584: the 1807 index prints
+    "Ravenshaw, Mr. a collector in Canara, iii. i. 33, 75, 102." (checked on the scan). The first
+    "iii." is a volume mark followed by another volume mark; it must not be linked to preface page iii."""
+    targets = {
+        "iii": ("02-contents", 5),
+        "33": ("03-ch", 50),
+        "75": ("03-ch", 92),
+        "102": ("04-ch", 120),
+    }
+
+    def href(s: str, p: int) -> str:
+        return f"{s}.html#page-{p}"
+
+    line = "Ravenshaw, Mr. a collector in <em>Canara</em>, iii. i. 33, 75, 102."
+    out = linkify_index_folios_html(line, folio_targets=targets, build_href=href, book_volume=3)
+    assert "<a " not in out, out  # "iii." is a volume mark and 33, 75, 102 are Vol. I pages
+
+    # The same shape in a single-volume book still leaves both marks unlinked.
+    out_single = linkify_index_folios_html(line, folio_targets=targets, build_href=href)
+    assert ">iii<" not in out_single, out_single
