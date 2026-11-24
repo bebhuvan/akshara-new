@@ -83,13 +83,22 @@ def test_raised_marks_in_notes_that_are_not_sub_note_callouts_stay_as_printed() 
         # A `†` whose note is already linked from the main text is not taken over by a note.
         _note("tmpfn-0004", "1", 60, "See below<sup>†</sup>.", linked="p0060-b0002"),
         _note("tmpfn-0005", "†", 60, "Main-text note.", linked="p0060-b0003"),
+        # people-of-india again, with a second, unlinked `*` note below on the same page: the bracketed
+        # mark is the note's own and must not become a link to that note (second-reader finding, D71).
+        _note("tmpfn-0008", "*", 45, "[<sup>*</sup> The geographical isolation of India.]", linked="p0045-b0003"),
+        _note("tmpfn-0009", "*", 45, "A second note set under the same mark."),
+        # naoroji-1887 p. 437: "districts marked *" inside note `*` names the note's own mark.
+        _note("tmpfn-0010", "*", 437, "is given for 2 districts only marked <sup>*</sup>", linked="p0437-b0004"),
+        _note("tmpfn-0011", "*", 437, "Another `*` note on the page."),
         # A sub-note mark with no note of that mark on its page.
         _note("tmpfn-0006", "2", 61, "As marked<sup>‡</sup> in the table.", linked="p0061-b0002"),
         _note("tmpfn-0007", "‡", 62, "A note on the next page."),
     ]
-    out = _finalize(notes, ["tmpfn-0001", "tmpfn-0002", "tmpfn-0004", "tmpfn-0005", "tmpfn-0006"])
+    out = _finalize(
+        notes, ["tmpfn-0001", "tmpfn-0002", "tmpfn-0004", "tmpfn-0005", "tmpfn-0006", "tmpfn-0008", "tmpfn-0010"]
+    )
     assert all("[[NOTE:" not in n["tagged_text"] for n in out)
-    assert {n["label"] for n in out if n["is_unlinked"]} == {"4", "‡"}
+    assert sorted(n["label"] for n in out if n["is_unlinked"]) == ["*", "*", "4", "‡"]
 
 
 @pytest.mark.parametrize(

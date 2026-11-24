@@ -335,8 +335,13 @@ def link_sub_note_callouts(
         return []
     linked: list[dict[str, Any]] = []
     occurrences: dict[str, int] = {}
+    # A note never cites its own mark: "[* The …]" (people-of-india) and "districts marked *" (naoroji-1887
+    # p. 437) name it. Found by the second reader of D71; no book is hit today.
+    own_marks = {str(m).strip("[]().") for m in (parent.get("match_labels") or [parent["label"]])}
 
     def _target(marker: str, page: int) -> dict[str, Any] | None:
+        if marker in own_marks:
+            return None
         cands = [
             fn
             for fn in global_footnotes

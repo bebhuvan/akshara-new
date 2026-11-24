@@ -46,6 +46,8 @@ class Chapter:
         self.used: set[str] = set()
         self.xhtml = xhtml
         self.seen_pages: set[str] = set()
+        # While a note's own text is rendered, a sub-note it cites is listed right after it (D71).
+        self.sub_note_at: int | None = None
 
     def page_mark(self, folio: str, *, between_blocks: bool) -> str:
         pid = f"{self.sid}-p{re.sub(r'[^A-Za-z0-9]', '', folio)}"
@@ -90,7 +92,11 @@ class Chapter:
                     fn_idx = len(self.fn_groups) + 1
                     grp = {"id": f"{self.sid}-n{fn_idx}", "mark": mark, "fn": fn, "backlinks": []}
                     self.fn_index[raw_nid] = grp
-                    self.fn_groups.append(grp)
+                    if self.sub_note_at is None:
+                        self.fn_groups.append(grp)
+                    else:
+                        self.fn_groups.insert(self.sub_note_at, grp)
+                        self.sub_note_at += 1
                 grp["backlinks"].append(ref_id)
                 ref = {"ref": ref_id, "id": grp["id"], "mark": mark, "fn": fn}
                 self.refs.append(ref)
@@ -269,10 +275,15 @@ def chapter_html(sec: dict[str, Any], *, xhtml: bool, figure_src: Callable[[str]
 
 def _notes_html(ch: Chapter) -> str:
     items = []
-    # A note's own text may cite a sub-note (D71); rendering it appends that group, so this loop picks it up
-    # and the unlinked list is read only after every note body has been rendered.
-    for grp in ch.fn_groups:
+    # A note's own text may cite a sub-note (D71); rendering it inserts that group right after the note, so
+    # this loop reaches it next, and the unlinked list is read only after every note body has been rendered.
+    idx = 0
+    while idx < len(ch.fn_groups):
+        grp = ch.fn_groups[idx]
+        idx += 1
+        ch.sub_note_at = idx
         body = ch.inline(str(grp["fn"].get("tagged_text") or ""))
+        ch.sub_note_at = None
         backs = grp["backlinks"]
         if len(backs) == 1:
             back = f'<a href="#{backs[0]}" role="doc-backlink" aria-label="Back to the text">↩</a>'

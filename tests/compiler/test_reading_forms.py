@@ -600,3 +600,12 @@ def test_typst_sets_a_sub_note_as_a_footnote_of_its_note() -> None:
     src = _section(_sub_note_section(), set())
     assert "Kirâtas#footnote(numbering: _ => [\\*])[#h(0.3em)Lassen, i\\. p\\. 1029\\.]" in src
     assert src.count("Lassen") == 1 and "Unlinked note" not in src
+
+
+def test_reading_html_lists_a_sub_note_right_after_the_note_that_cites_it() -> None:
+    # Second-reader finding on D71: sub-notes were listed after all of the chapter's notes.
+    sec = _sub_note_section()
+    sec["nodes"].append({"kind": "paragraph", "tagged_text": "Later text[[NOTE:fn3:1:2]]."})
+    sec["footnotes"].append({"note_id": "fn3", "label": "2", "tagged_text": "The second main-text note."})
+    _, _, body = chapter_html(sec, xhtml=True, figure_src=lambda _: None)
+    assert body.index("Kirâtas") < body.index("Lassen, i. p. 1029.") < body.index("The second main-text note.")
