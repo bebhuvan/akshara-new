@@ -8,3 +8,4 @@
 - **Gate 0 Rights Clearance**: Public Domain worldwide (published 1921 <= 1930; Sir William Foster 1863-1951 <= 1955).
 - **Recommended Reader Profile**: `english_prose` (`declared_scripts=['Latin']`).
 - **Editorial & Corpus Notes**: Vol. 10 of 13 in Foster's English Factories series.
+- **References list retyped (2026-11-24, D70)**: "References to Documents Quoted" (pp. 429–434) was typed as index entries, so archive page numbers (e.g. "A, 283") linked to this book's pages. 43 blocks retyped `list_item` and 11 month names `heading`, as the rest of the list; text unchanged, links gone.

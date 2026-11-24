@@ -11,3 +11,4 @@
 - **Gate 0 Rights Clearance**: Public Domain worldwide (published 1887 <= 1930 US cutoff; Naoroji d. 1917 <= 1955).
 - **Recommended Reader Profile**: `english_prose` (`declared_scripts=['Latin']`).
 - **Editorial & Corpus Notes**: Essential early economic writings absent from both the 1901 and 1918 volumes, including *The Wants and Means of India*, *On the Commerce of India*, *Financial Administration of India*, *The Baroda Administration in 1874*, *Indian Exchanges*, *Bi-metallism*, and *Memorandum on Statements in the Report of the Indian Famine Commission, 1880*.
+- **Index digit fixed (2026-11-24, D70)**: PDF p. 606, "on truth, 11 and notes ... 1": the old-style figure 1 had been read as capital I; corrected on the scan, and it now links to p. 1.

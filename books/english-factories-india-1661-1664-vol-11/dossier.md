@@ -10,3 +10,4 @@
 - **Editorial & Corpus Notes**: Vol. 11 of 13 in Foster's English Factories series (also covers Shivaji at Surat and Bombay transfer).
 
 - **2026-11-23 — footnote continuations restored**: continuation blocks of notes running onto the next page had been typed as body and spliced into the main text. Retyped as unnumbered footnotes in `corrections/canonical.json` (ids `scan-check-2026-11-23-*`), each checked on the page scan by an independent verifier and spot-checked; see D53.
+- **References list retyped (2026-11-24, D70)**: "References to Documents Quoted" (pp. 418–422) was typed as index entries (partly by an `auto_qa` retype), so archive page numbers (e.g. "F, 373") linked to this book's pages. 106 blocks retyped `list_item`; text unchanged, links gone.

@@ -3426,6 +3426,17 @@
       "reviewer": "fidelity-lead:scan-audit",
       "note": "Scan p.200 confirms 'Average per acre, Rs. 28·51' closes the Northern Division table rather than titling Southern Division (D63).",
       "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "d70-p0606-b0030-digit-one",
+      "page_number": 606,
+      "block_id_hint": "p0606-b0030",
+      "anchor_text": "Manu on truth and falsehood, 10;\n on truth, 11 and notes ... I",
+      "op": "set_text",
+      "replacement_tagged_text": "Manu on truth and falsehood, 10;\n on truth, 11 and notes ... 1",
+      "reviewer": "claude-opus:index-audit",
+      "note": "D70 scan check: the locator after 'on truth, 11 and notes ...' is an old-style figure 1 (same glyph as in '10' and '11' on this line), misread as capital I. Transcribed as the digit 1.",
+      "created_at": "2026-11-24T15:00:00+00:00"
     }
   ]
 }
