@@ -608,6 +608,24 @@
       "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
       "note": "350-DPI camera-JP2 crop confirmed faint paper speck above 'u' in General Index entry 'Hindus' (not a grave accent).",
       "created_at": "2026-11-17T01:50:00+00:00"
+    },
+    {
+      "correction_id": "jfm3-p0351-b0003-plate",
+      "page_number": 351,
+      "block_id_hint": "p0351-b0003",
+      "anchor_text": "Engraving of two traditional South Indian agricultural implements (harrows/cultivators) with wooden beams, handles, and iron teeth, labelled with dimensions (17 inches, 6 inches, 31 inches, 3½ inches)",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        140,
+        110,
+        770,
+        910
+      ],
+      "replacement_orientation": "rotated_cw_90",
+      "reviewer": "claude-opus:plate-sweep",
+      "note": "Scan check 2026-11-24 (D68): Plate XXVIII (Figs. 75–76) is printed sideways; the extracted box was in the turned frame and the published crop lost both ends of the plate. Box in raw portrait-PDF coordinates covering the whole engraving with its two figure legends, turned rotated_cw_90 to read upright.",
+      "created_at": "2026-11-24T12:00:00+00:00"
     }
   ]
 }

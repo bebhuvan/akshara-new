@@ -444,15 +444,16 @@
       "op": "set_text",
       "replacement_type": "illustration",
       "replacement_bbox": [
-        55,
         495,
-        925,
-        930
+        105,
+        930,
+        945
       ],
       "replacement_tagged_text": "Seriation chart of Cephalic Index and Nasal Index (HEAD and NOSE) for Scytho-Dravidian Type (Coorg).",
       "reviewer": "fidelity-lead",
-      "note": "Convert lower seriation diamond-bar chart rows on p. 406 into illustration matching sibling seriation leaves.",
-      "created_at": "2026-11-22T19:20:00+00:00"
+      "note": "Convert lower seriation diamond-bar chart rows on p. 406 into illustration matching sibling seriation leaves. Scan check 2026-11-24 (D68): the box was given in the turned reading frame, but a box override is read in the raw scan frame, so the plate was published sideways and cut from the statistics table. Box now in raw portrait-PDF coordinates (the chart only, as on sibling leaves such as p. 392, without the running head) and turned rotated_ccw_90 to read upright.",
+      "created_at": "2026-11-22T19:20:00+00:00",
+      "replacement_orientation": "rotated_ccw_90"
     },
     {
       "correction_id": "canon-p0406-b0012-drop",

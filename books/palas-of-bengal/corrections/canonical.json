@@ -195,13 +195,13 @@
       "replacement_type": "illustration",
       "replacement_orientation": "rotated_ccw_90",
       "reviewer": "codex-audit",
-      "note": "Rotate sideways PLATE strip on p. 101 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map.",
+      "note": "Rotate sideways PLATE strip on p. 101 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map. Scan check 2026-11-24 (D68): the old boxes split the lower strip mid-way and dropped a band between them; box now covers the long lower strip of the Bodh-Gayā rubbing, whole.",
       "created_at": "2026-11-18T05:45:00Z",
       "replacement_bbox": [
-        839,
-        97,
-        952,
-        656
+        840,
+        340,
+        950,
+        908
       ]
     },
     {
@@ -213,13 +213,13 @@
       "replacement_type": "illustration",
       "replacement_orientation": "rotated_ccw_90",
       "reviewer": "codex-audit",
-      "note": "Rotate sideways PLATE strip on p. 101 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map.",
+      "note": "Rotate sideways PLATE strip on p. 101 90° CW (`rotated_ccw_90`). Apply portrait-PDF coordinate inverse map. Scan check 2026-11-24 (D68): the old boxes split the lower strip mid-way and dropped a band between them; box now covers the short upper strip of the same rubbing, whole.",
       "created_at": "2026-11-18T05:45:00Z",
       "replacement_bbox": [
-        846,
-        688,
-        956,
-        875
+        845,
+        120,
+        952,
+        314
       ]
     },
     {

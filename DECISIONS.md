@@ -1381,3 +1381,13 @@ README is written by the site's sync script) still say CC0 and must be changed w
 **Not covered:** plates on an upright page that the build turns because of a vertical caption beside them (the caption guess in `compiler/figure_orientation.py`, for example `journey-from-madras-vol-iii` pp. 377, 379, 382) are not listed, and neither are upside-down pages.
 
 **Rejected:** linking images from `library/` by relative path (breaks as soon as the file is moved or sent to a phone); writing the sheet into the edition directory (review aids are not part of an edition); a separate PNG per plate (the owner asked for one page to sweep); computing the full crop plan (`resolve_figure_crop_plan`) for the "applied" column (it needs the caption pairing done inside `book_ast.py`; the sheet shows the pre-rotation instead so both turns are visible).
+
+---
+
+## D68 — Three wrongly cropped plates fixed by scan-checked corrections (2026-11-24)
+
+**Context:** The first `review-plates` sweep (D67) found one plate published sideways and two cut wrong. The owner asked that clear fixes be made rather than handed back. In two of the three the cause is the same: a box was written in the turned reading frame, but a box override is read in raw scan coordinates (`figure_bbox_is_override` → `crop_coord_frame=None`, D63).
+
+**Decided:** One anchored correction per plate, each box measured on the raw scan and each crop checked on the recompiled edition: `people-of-india` p. 406 `p0406-b0011` (box converted to raw coordinates, chart only as on sibling leaves, `rotated_ccw_90`); `journey-from-madras-vol-iii` p. 351 `p0351-b0003` (new correction, whole Plate XXVIII, `rotated_cw_90`); `palas-of-bengal` p. 101 `p0101-b0010` / `p0101-b0011` (boxes re-measured so each strip of the Bodh-Gayā rubbing is whole). Recompiling the three books changed only those four figure boxes and crops (and the Vol. III count of applied corrections, 11 → 12); every other node of each `book_ast.json` is identical.
+
+**Rejected:** A compiler change that guesses which frame a box override was written in: the fault comes from how three corrections were written, not from a class seen in three independent books (D38). Instead, `review-plates` now shows every such plate beside its scan, so a wrong frame is caught by eye.
