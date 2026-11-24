@@ -146,8 +146,9 @@ _PURE_EMPH_FN_RE = re.compile(r"<(i|b)>(\[\^[^\]]+\])</\1>")
 
 def _md_note_body(tagged: str) -> str:
     """A footnote definition's text: later paragraphs and lines of the note are indented so they stay inside
-    the definition (D72); a line break is a hard break."""
-    return _md_notes(tagged).replace("\n\n", "\0").replace("\n", "\\\n    ").replace("\0", "\n\n    ")
+    the definition (D72); a line break is a hard break; a paragraph opening "6. " is not read as a list."""
+    paras = [_LEADING_OL_MARKER_RE.sub(r"\1\\.\2", p) for p in _md_notes(tagged).split("\n\n")]
+    return "\n\n    ".join(p.replace("\n", "\\\n    ") for p in paras)
 
 
 def _md_notes(tagged: str) -> str:

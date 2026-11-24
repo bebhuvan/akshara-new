@@ -124,3 +124,77 @@ def test_a_note_block_set_below_its_note_in_the_same_column_starts_a_new_paragra
     prev_bbox: list[int] | None, cur_bbox: list[int], left: str, right: str, expected: bool
 ) -> None:
     assert starts_note_paragraph(prev_bbox, cur_bbox, left, right) is expected
+
+
+def test_a_same_page_join_made_by_the_run_s_continuation_decisions_also_keeps_paragraphs() -> None:
+    # essays-speeches-addresses-writings-naoroji-1887 p. 31 (checked on the scan by the second reader of D72):
+    # note † gives three indented paragraphs, each joined by the run's continuation decisions, not by position.
+    from akshara.compiler.section_notes import assemble_global_footnotes
+
+    def fn(bid: str, label: str | None, bbox: list[int], text: str, cont: bool) -> dict[str, Any]:
+        return {
+            "block_id": bid,
+            "page_number": 31,
+            "reading_order": int(bid[-2:]),
+            "type": "footnote",
+            "bbox": bbox,
+            "note_label": label,
+            "continues_from_prev": cont,
+            "tagged_text": text,
+            "plain_text": text.replace("<sup>", "").replace("</sup>", ""),
+        }
+
+    blocks = [
+        fn(
+            "p0031-b0006",
+            "†",
+            [128, 591, 942, 635],
+            "<sup>†</sup> Mr. Ed. B. Eastwick … Persian Literature, &c., says :—",
+            False,
+        ),
+        fn(
+            "p0031-b0007",
+            None,
+            [128, 635, 942, 785],
+            '"I thoroughly agree in the opinions … that ocean of literature."',
+            True,
+        ),
+        fn(
+            "p0031-b0008",
+            None,
+            [128, 788, 939, 846],
+            "I am sorry that my very slight knowledge … the history of man.",
+            True,
+        ),
+        fn(
+            "p0031-b0009",
+            None,
+            [127, 847, 938, 959],
+            '"Oriental literature can only take its place … but it is slow',
+            True,
+        ),
+    ]
+    cont_map = {
+        "0030_0031": {
+            "footnote_continuations": [
+                {
+                    "parent_footnote_id": "p0031-b0006",
+                    "continuation_footnote_id": "p0031-b0007",
+                    "hyphen_action": "none",
+                },
+                {
+                    "parent_footnote_id": "p0031-b0007",
+                    "continuation_footnote_id": "p0031-b0008",
+                    "hyphen_action": "none",
+                },
+                {
+                    "parent_footnote_id": "p0031-b0008",
+                    "continuation_footnote_id": "p0031-b0009",
+                    "hyphen_action": "none",
+                },
+            ]
+        }
+    }
+    notes, _ = assemble_global_footnotes(blocks, cont_map, {31: "15"}, set())
+    assert len(notes) == 1
+    assert notes[0]["tagged_text"].count("\n\n") == 3

@@ -1214,7 +1214,7 @@ body.editorial-shell {
   text-transform: uppercase;
   color: var(--ink-muted);
 }
-.fn-ref a { color: var(--accent-burgundy); text-decoration: none; padding: 0 0.12em; }
+.fn-ref a { color: var(--accent-burgundy); text-decoration: none; padding: 0 0.12em; }  .fn-body br.fn-para { display: block; content: ""; margin-top: 0.45em; }
 
 .chapter-pagination {
   margin-top: 4rem;

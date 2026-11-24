@@ -201,8 +201,9 @@ def assemble_global_footnotes(
             turn_tag = (
                 " " if (same_page_para_join or pnum == parent_entry["end_page"]) else f" [[FNFOLIO:{pnum}:{folio}]] "
             )
-            if same_page_para_join and starts_note_paragraph(
-                last_bbox_by_note.get(parent_entry["note_id"]), blk.get("bbox"), cand_left_plain, plain
+            # Any join on the note's own page, whether found by position or by the run's continuation decisions.
+            if (same_page_para_join or pnum == parent_entry["end_page"]) and starts_note_paragraph(
+                last_bbox_by_note.get(parent_entry["note_id"]), blk.get("bbox"), left_txt, plain
             ):
                 parent_entry["tagged_text"] = f"{left_txt}\n\n{cont_txt}"
             else:

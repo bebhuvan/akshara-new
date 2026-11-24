@@ -530,3 +530,15 @@ def test_a_notes_printed_paragraphs_and_verse_lines_survive_in_every_format(tmp_
     one = (tmp_path / "one.html").read_text(encoding="utf-8")
     # The reading copy closes the space before a colon (D60); the breaks stay.
     assert "Gieb regen und gieb sonnenschein<br>Für Reuss" in one and "Or consider:<br><br>“Gieb" in one
+
+
+def test_a_numbered_paragraph_inside_a_note_is_not_turned_into_a_markdown_list(tmp_path: Path) -> None:
+    # Second reader of D72: essays-speeches-addresses-writings-naoroji-1887 p. 135 has a paragraph "6. The
+    # Commissioners …" inside note *; Markdown read it as an ordered list. The web edition spaces the paragraphs.
+    ast_doc = _build_standards_fixture_ast()
+    ast_doc["sections"][1]["footnotes"][0]["tagged_text"] = "The Report says :—\n\n6. The Commissioners were satisfied."
+    md = render_scholarly_markdown(ast_doc, tmp_path / "md" / "f.md").read_text(encoding="utf-8")
+    assert "\n\n    6\\. The Commissioners were satisfied." in md
+    web_root = tmp_path / "web"
+    render_web_edition(ast_doc, web_root, has_pdf=False, has_datasets=False, has_tei=True)
+    assert "br.fn-para" in (web_root / "editorial.css").read_text(encoding="utf-8")
