@@ -564,3 +564,67 @@ def test_density_column_and_grouping_brace_in_blind_total():
         ["Total for all India, including Burma . . . }", "1,768,061", "294,962,764", "166"],
         ["Total for all India, including Burma", "1,768,061", "294,962,764", "166"],
     )
+
+
+def _fn_block(bid: str, label: str | None, text: str, ro: int, pnum: int = 153, **extra: object) -> dict:
+    plain = text.replace("<sup>", "").replace("</sup>", "")
+    return {
+        "block_id": bid,
+        "page_number": pnum,
+        "reading_order": ro,
+        "type": "footnote",
+        "bbox": [80, 500 + ro * 60, 870, 540 + ro * 60],
+        "note_label": label,
+        "tagged_text": text,
+        "plain_text": plain,
+        **extra,
+    }
+
+
+def test_sub_note_callouts_printed_inside_a_note_satisfy_apparatus_parity():
+    # india-what-can-it-teach-us PDF p. 153 (checked on the scan): note 1 cites four sub-notes `*` `†` `‡` `§`
+    # printed below it; before D71 this page was flagged and only waved through as a printer's variant.
+    pages = [{"page_number": 153, "status": "extracted", "source_page_sha256": "c" * 64}]
+    body = {
+        "block_id": "p0153-b0003",
+        "page_number": 153,
+        "reading_order": 1,
+        "type": "body",
+        "bbox": [48, 113, 866, 468],
+        "tagged_text": "the Chinese literature<sup>1</sup>.",
+        "plain_text": "the Chinese literature1.",
+    }
+    blocks = [
+        body,
+        _fn_block(
+            "p0153-b0004",
+            "1",
+            "<sup>1</sup> an army of Kînas and Kirâtas<sup>*</sup>, gold or yellow coloured<sup>†</sup>, "
+            "trees with yellow flowers<sup>‡</sup> ... as Lassen thinks<sup>§</sup>, have become known",
+            2,
+        ),
+        _fn_block("p0153-b0005", "*", "<sup>*</sup> Lassen, i. p. 1029.", 3),
+        _fn_block("p0153-b0006", "†", "<sup>†</sup> Mahâbh. V. 18, v. 584.", 4),
+        _fn_block("p0153-b0007", "‡", "<sup>‡</sup> See Vâkaspatya s. v.", 5),
+        _fn_block("p0153-b0008", "§", "<sup>§</sup> Lassen, vol. i. p. 1029, n. 2.", 6),
+    ]
+    assert validate_apparatus_and_integrity(pages, blocks) == []
+
+
+def test_a_raised_mark_inside_a_note_with_no_matching_sub_note_is_not_a_callout():
+    # A raised day of the month in a note (english-factories) is not a callout, and a note's own leading mark
+    # is not a callout for itself; the page stays balanced.
+    pages = [{"page_number": 352, "status": "extracted", "source_page_sha256": "d" * 64}]
+    blocks = [
+        {
+            "block_id": "p0352-b0003",
+            "page_number": 352,
+            "reading_order": 1,
+            "type": "body",
+            "bbox": [60, 100, 900, 700],
+            "tagged_text": "was taken<sup>*</sup> by the Dutch.",
+            "plain_text": "was taken* by the Dutch.",
+        },
+        _fn_block("p0352-b0004", "*", "<sup>*</sup> Malacca was captured on Jan. <sup>4</sup>", 2, pnum=352),
+    ]
+    assert validate_apparatus_and_integrity(pages, blocks) == []

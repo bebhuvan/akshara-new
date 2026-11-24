@@ -568,3 +568,35 @@ def test_typst_pm_wrap_recto_parity_and_about_lining(tmp_path: Path) -> None:
         ]
         assert len(spans_84) == 1, f"Expected folio 84 margin span, got {spans_84}"
         assert not (62.0 < spans_84[0][2] < 365.0), f"Folio margin collided inside prose: {spans_84}"
+
+
+def _sub_note_section() -> dict[str, Any]:
+    # india-what-can-it-teach-us PDF p. 153: note 1 cites `*`, printed as its own sub-note below it (D71).
+    return {
+        "slug": "07-test",
+        "kind": "chapter",
+        "title": "Lecture IV",
+        "nodes": [{"kind": "paragraph", "tagged_text": "literature[[NOTE:fn1:1:1]]."}],
+        "footnotes": [
+            {"note_id": "fn1", "label": "1", "tagged_text": "an army of Kînas and Kirâtas<sup>[[NOTE:fn2:1:*]]</sup>."},
+            {"note_id": "fn2", "label": "*", "tagged_text": "Lassen, i. p. 1029."},
+        ],
+    }
+
+
+def test_reading_html_links_a_sub_note_from_its_note_and_does_not_call_it_unlinked() -> None:
+    _, _, body = chapter_html(_sub_note_section(), xhtml=True, figure_src=lambda _: None)
+    ET.fromstring(
+        f'<section xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">{body}</section>'
+    )
+    assert body.count('class="nref"') == 2 and body.count('epub:type="footnote"') == 2
+    assert "Lassen, i. p. 1029." in body and body.count("Lassen") == 1
+    assert "Unlinked note" not in body
+
+
+def test_typst_sets_a_sub_note_as_a_footnote_of_its_note() -> None:
+    from akshara.compiler.render_typst import _section
+
+    src = _section(_sub_note_section(), set())
+    assert "Kirâtas#footnote(numbering: _ => [\\*])[#h(0.3em)Lassen, i\\. p\\. 1029\\.]" in src
+    assert src.count("Lassen") == 1 and "Unlinked note" not in src

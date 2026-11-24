@@ -5,6 +5,11 @@ from __future__ import annotations
 import re
 from typing import Any
 
+# A raised printer's symbol inside a note's own text. Digits and letters are left alone: inside notes they are
+# overwhelmingly raised dates, fractions and abbreviations (`Jan. ⁴`, `wᵗʰ`), not callouts (D71).
+_SUB_NOTE_CALLOUT_RE = re.compile(r"<sup>\s*([*†‡§‖¶]+)\s*</sup>")
+_NOTE_PAGE_TURN_RE = re.compile(r"(\[\[FNFOLIO:(\d+):[^\]]*\]\])")
+
 
 def finalize_section_footnotes(
     *,
@@ -24,6 +29,11 @@ def finalize_section_footnotes(
         if t_nid in fn_by_id and t_nid not in claimed_global_notes and not fn_by_id[t_nid].get("suppressed_duplicate"):
             chosen.append(fn_by_id[t_nid])
             claimed_global_notes.add(t_nid)
+
+    for parent in list(chosen):
+        for sub in link_sub_note_callouts(parent, global_footnotes, claimed_global_notes):
+            chosen.append(sub)
+            claimed_global_notes.add(sub["note_id"])
 
     for fn in global_footnotes:
         t_nid = fn["note_id"]
@@ -47,6 +57,60 @@ def finalize_section_footnotes(
         clean_copy["is_unlinked"] = is_unlinked
         out_notes.append(clean_copy)
     return out_notes, id_remap
+
+
+def link_sub_note_callouts(
+    parent: dict[str, Any], global_footnotes: list[dict[str, Any]], claimed_global_notes: set[str]
+) -> list[dict[str, Any]]:
+    """Link the symbol callouts printed inside a note to the sub-notes printed below it on the same page
+    (india-what-can-it-teach-us pp. 114-115, 153: note 1 cites `*`, `†`, `‡`, `§`). A target must carry the
+    callout's mark, sit on the page where the callout is printed, come after the parent, and be linked from
+    nowhere else; anything else stays as printed. Rewrites `parent["tagged_text"]`; returns the new targets.
+    """
+    order = {id(fn): i for i, fn in enumerate(global_footnotes)}
+    if id(parent) not in order or "<sup>" not in parent["tagged_text"]:
+        return []
+    linked: list[dict[str, Any]] = []
+    occurrences: dict[str, int] = {}
+
+    def _target(marker: str, page: int) -> dict[str, Any] | None:
+        cands = [
+            fn
+            for fn in global_footnotes
+            if order[id(fn)] > order[id(parent)]
+            and int(fn["page_number"]) == page
+            and marker in (fn.get("match_labels") or [fn["label"]])
+            and (fn in linked or (fn["linked_from_block_id"] is None and fn["note_id"] not in claimed_global_notes))
+            and not fn.get("suppressed_duplicate")
+        ]
+        return next((fn for fn in cands if fn not in linked), cands[0] if cands else None)
+
+    pieces = _NOTE_PAGE_TURN_RE.split(parent["tagged_text"])
+    page = int(parent["page_number"])
+    out: list[str] = []
+    idx = 0
+    while idx < len(pieces):
+        if idx % 3 == 1:
+            out.append(pieces[idx])
+            page = int(pieces[idx + 1])
+            idx += 2
+            continue
+
+        def _sub(m: re.Match[str], page: int = page) -> str:
+            target = _target(m.group(1), page)
+            if target is None:
+                return m.group(0)
+            if target not in linked:
+                linked.append(target)
+                target["linked_from_block_id"] = parent["source_block_ids"][0]
+            nid = target["note_id"]
+            occurrences[nid] = occurrences.get(nid, 0) + 1
+            return f"<sup>[[NOTE:{nid}:{occurrences[nid]}:{m.group(1)}]]</sup>"
+
+        out.append(_SUB_NOTE_CALLOUT_RE.sub(_sub, pieces[idx]))
+        idx += 1
+    parent["tagged_text"] = "".join(out)
+    return linked
 
 
 def rewrite_section_note_ids(

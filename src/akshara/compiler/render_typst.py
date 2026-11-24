@@ -78,7 +78,8 @@ def inline(tagged: str, notes: _Notes | None = None) -> str:
                 continue
             notes.used.add(m.group(1))
             mark = esc(html.unescape(m.group(3) or str(fn.get("label") or "")))
-            body = inline(str(fn.get("tagged_text") or ""))
+            # A note's own text may cite a sub-note (D71); Typst sets a footnote inside a footnote below it.
+            body = inline(str(fn.get("tagged_text") or ""), notes)
             # A footnote never sits inside a superscript: Typst sets its own mark.
             closing_sup = "]" if stack and stack[-1] == "sup" else ""
             reopen = "#super[" if closing_sup else ""
@@ -321,7 +322,7 @@ def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
         rows = "\n\n".join(
             f"#strong[{esc(str(fn.get('label') or ''))}] "
             f"{esc('[Unlinked note, p. ' + str(fn.get('printed_folio') or fn.get('page_number') or '') + ']')} "
-            f"{inline(str(fn.get('tagged_text') or ''))}"
+            f"{inline(str(fn.get('tagged_text') or ''), notes)}"
             for fn in unused
         )
         out.append(f"#end-notes[{rows}]")

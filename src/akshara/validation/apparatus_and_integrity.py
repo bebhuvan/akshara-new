@@ -351,6 +351,14 @@ def validate_apparatus_and_integrity(
                             else:
                                 prose_callouts.append(marker)
                 if btype == "footnote":
+                    # A symbol printed inside a note that labels another note on the page is a sub-note callout
+                    # (D71; india-what-can-it-teach-us pp. 114-115, 153). Raised digits and letters are not.
+                    own_tt = re.sub(r"^\s*<sup>[^<]*</sup>", "", str(blk.get("tagged_text") or ""))
+                    own_labels = {m.strip("().") for m in split_note_label_markers(str(blk.get("note_label") or ""))}
+                    for marker in extract_inline_markers(own_tt):
+                        if marker in VALID_SYMBOL_MARKERS and marker in unit_note_labels and marker not in own_labels:
+                            callout_carrier_by_marker.setdefault(marker, str(blk["block_id"]))
+                            prose_callouts.append(marker)
                     plain = str(blk.get("plain_text") or "").strip()
                     nlabel = blk.get("note_label")
                     if blk.get("continues_from_prev") and nlabel is None:

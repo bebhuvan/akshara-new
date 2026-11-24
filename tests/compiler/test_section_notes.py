@@ -1,0 +1,90 @@
+"""Section note bookkeeping: a note's own callouts link to the sub-notes printed below it (D71)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from akshara.compiler.section_notes import finalize_section_footnotes, rewrite_section_note_ids
+
+
+def _note(
+    nid: str, label: str, page: int, text: str, *, end: int | None = None, linked: str | None = None
+) -> dict[str, Any]:
+    return {
+        "note_id": nid,
+        "label": label,
+        "match_labels": [label],
+        "page_number": page,
+        "end_page": end or page,
+        "printed_folio": str(page - 22),
+        "tagged_text": text,
+        "continues_to_next": False,
+        "source_block_ids": [f"blk-{nid}"],
+        "linked_from_block_id": linked,
+        "is_bibliographic": False,
+    }
+
+
+def _finalize(notes: list[dict[str, Any]], claimed: list[str]) -> list[dict[str, Any]]:
+    out, id_remap = finalize_section_footnotes(
+        sec_id="sec-06",
+        global_footnotes=notes,
+        section_claimed_temp_nids=claimed,
+        sec_footnote_block_ids={b for n in notes for b in n["source_block_ids"]},
+        claimed_global_notes=set(),
+    )
+    rewrite_section_note_ids([], out, id_remap)
+    return out
+
+
+def test_note_callouts_link_sub_notes_on_the_page_where_each_callout_is_printed() -> None:
+    # india-what-can-it-teach-us PDF pp. 114-115 (printed 92-93): note 1 carries `*` and `†` on each page,
+    # and each page prints its own `*` and `†` sub-notes below a short rule (checked on the scan).
+    parent = _note(
+        "tmpfn-0001",
+        "1",
+        114,
+        "in treating of the law of debt and debtors<sup>*</sup>, the Dharma-sûtras ... in a passage which may be "
+        "interpolated<sup>†</sup>, considering ... their qualifi- [[FNFOLIO:115:93]] cations ... Professor "
+        "Jolly<sup>*</sup>, it is true ... is most likely the latest<sup>†</sup>.",
+        end=115,
+        linked="p0114-b0005",
+    )
+    notes = [
+        parent,
+        _note("tmpfn-0002", "*", 114, "Über das Indische Schuldrecht von J. Jolly, p. 291."),
+        _note("tmpfn-0003", "†", 114, "Jolly, l. c. p. 322."),
+        _note("tmpfn-0004", "1", 115, "Kern, Preface to B<i>ri</i>hatsa<i>m</i>hitâ, p. 20.", linked="p0115-b0003"),
+        _note("tmpfn-0005", "*", 115, "L. c. p. 290."),
+        _note("tmpfn-0006", "†", 115, "Jolly, l. c. p. 322. He places Kâtyâyana ..."),
+    ]
+    out = _finalize(notes, ["tmpfn-0001", "tmpfn-0004"])
+    by_label_page = {(n["label"], n["page_number"]): n for n in out}
+    first = by_label_page[("1", 114)]
+    for key in [("*", 114), ("†", 114), ("*", 115), ("†", 115)]:
+        assert by_label_page[key]["is_unlinked"] is False, key
+    assert first["tagged_text"].count("[[NOTE:") == 4
+    assert f"debtors<sup>[[NOTE:{by_label_page[('*', 114)]['note_id']}:1:*]]</sup>" in first["tagged_text"]
+    assert f"Jolly<sup>[[NOTE:{by_label_page[('*', 115)]['note_id']}:1:*]]</sup>" in first["tagged_text"]
+    assert f"latest<sup>[[NOTE:{by_label_page[('†', 115)]['note_id']}:1:†]]</sup>" in first["tagged_text"]
+    # Notes keep their printed order, so a sub-note follows the note that cites it.
+    assert [n["page_number"] for n in out] == [114, 114, 114, 115, 115, 115]
+
+
+def test_raised_marks_in_notes_that_are_not_sub_note_callouts_stay_as_printed() -> None:
+    notes = [
+        # people-of-india: the note's own mark printed inside a bracket at its start.
+        _note("tmpfn-0001", "*", 44, "[<sup>*</sup> The figures are from the census.]", linked="p0044-b0003"),
+        # english-factories: a raised day of the month, with a numbered note 4 on the same page.
+        _note("tmpfn-0002", "3", 352, "Malacca was captured on Jan. <sup>4</sup>", linked="p0352-b0004"),
+        _note("tmpfn-0003", "4", 352, "Taken by the Dutch on March 3."),
+        # A `†` whose note is already linked from the main text is not taken over by a note.
+        _note("tmpfn-0004", "1", 60, "See below<sup>†</sup>.", linked="p0060-b0002"),
+        _note("tmpfn-0005", "†", 60, "Main-text note.", linked="p0060-b0003"),
+        # A sub-note mark with no note of that mark on its page.
+        _note("tmpfn-0006", "2", 61, "As marked<sup>‡</sup> in the table.", linked="p0061-b0002"),
+        _note("tmpfn-0007", "‡", 62, "A note on the next page."),
+    ]
+    out = _finalize(notes, ["tmpfn-0001", "tmpfn-0002", "tmpfn-0004", "tmpfn-0005", "tmpfn-0006"])
+    assert all("[[NOTE:" not in n["tagged_text"] for n in out)
+    assert {n["label"] for n in out if n["is_unlinked"]} == {"4", "‡"}

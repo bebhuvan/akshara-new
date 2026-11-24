@@ -261,15 +261,16 @@ def chapter_html(sec: dict[str, Any], *, xhtml: bool, figure_src: Callable[[str]
     if pending:
         out.append(pending)
 
-    unused = [fn for nid, fn in ch.notes.items() if nid not in ch.used]
-    if ch.refs or unused:
-        out.append(_notes_html(ch, unused))
+    if ch.refs or len(ch.used) < len(ch.notes):
+        out.append(_notes_html(ch))
     out.append("</section>")
     return ch.sid, title, "\n".join(out)
 
 
-def _notes_html(ch: Chapter, unused: list[dict[str, Any]]) -> str:
+def _notes_html(ch: Chapter) -> str:
     items = []
+    # A note's own text may cite a sub-note (D71); rendering it appends that group, so this loop picks it up
+    # and the unlinked list is read only after every note body has been rendered.
     for grp in ch.fn_groups:
         body = ch.inline(str(grp["fn"].get("tagged_text") or ""))
         backs = grp["backlinks"]
@@ -287,7 +288,7 @@ def _notes_html(ch: Chapter, unused: list[dict[str, Any]]) -> str:
             )
         else:
             items.append(f'<li id="{grp["id"]}"><span class="nm">{esc(grp["mark"])}</span> {body} {back}</li>')
-    for fn in unused:
+    for fn in [fn for nid, fn in ch.notes.items() if nid not in ch.used]:
         body = ch.inline(str(fn.get("tagged_text") or ""))
         # Said in the same words as the web reader and the Markdown, so a reader knows no mark points here.
         fol = esc(str(fn.get("printed_folio") or fn.get("page_number") or ""))
