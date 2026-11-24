@@ -274,3 +274,38 @@ def test_page_ranges_in_roman_stay_linked_in_a_single_volume_book() -> None:
 
     out = linkify_index_folios_html("Courts, origin of, p. ix. x.", folio_targets=targets, build_href=href)
     assert '<a class="index-folio-link" href="00-pref.html#page-9">ix</a>' in out, out
+
+
+def test_uppercase_roman_numerals_never_link_to_lowercase_folios() -> None:
+    """Regnal numbers, table numbers and initials printed in capitals are not page references (D70):
+    early-history-of-india-1924 "Govinda II, III, IV, Rāshtrakūṭa kings", imperial-gazetteer-of-india-vol-03
+    "Tables: I. Areas, cultivable", modern-religious-movements-india "Ramanan, V. V." were all linked to
+    front-matter pages i–v through the lowercase fallback. 135 such links in 13 books, none genuine."""
+    targets = {
+        "i": ("01-front", 1),
+        "ii": ("01-front", 2),
+        "iii": ("02-pref", 3),
+        "iv": ("02-pref", 4),
+        "v": ("02-pref", 5),
+        "vii": ("02-pref", 7),
+        "25": ("05-ch", 67),
+    }
+
+    def href(s: str, p: int) -> str:
+        return f"{s}.html#page-{p}"
+
+    for line in (
+        "Govinda II, III, IV, Rāshtrakūṭa kings, 25.",
+        "Tables: I. Areas, cultivable, 25.",
+        "Ramanan, V. V., 25.",
+    ):
+        out = linkify_index_folios_html(line, folio_targets=targets, build_href=href)
+        assert "01-front" not in out and "02-pref" not in out, out
+        assert '<a class="index-folio-link" href="05-ch.html#page-67">25</a>' in out, out
+
+    # Lowercase front-matter citations still link, and a folio printed in capitals still matches exactly.
+    out_lower = linkify_index_folios_html("Buchanan, vii, 25.", folio_targets=targets, build_href=href)
+    assert '<a class="index-folio-link" href="02-pref.html#page-7">vii</a>' in out_lower
+    upper_targets = {**targets, "XII": ("03-intro", 12)}
+    out_upper = linkify_index_folios_html("Dedication, XII, 25.", folio_targets=upper_targets, build_href=href)
+    assert '<a class="index-folio-link" href="03-intro.html#page-12">XII</a>' in out_upper

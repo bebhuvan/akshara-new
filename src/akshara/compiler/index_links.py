@@ -244,7 +244,11 @@ def linkify_index_folios_html(
                         return tok
                     lookup_tok = expanded
 
-            hit = folio_targets.get(lookup_tok) or folio_targets.get(lookup_tok.lower())
+            # A Roman numeral in capitals (regnal or table number, initial) only matches a folio printed in
+            # capitals; it never falls back to the lowercase front-matter folio (D70).
+            hit = folio_targets.get(lookup_tok)
+            if hit is None and not lookup_tok.isupper():
+                hit = folio_targets.get(lookup_tok.lower())
             if not hit:
                 return tok
             t_slug, t_pnum = hit
