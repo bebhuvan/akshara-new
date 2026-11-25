@@ -27,10 +27,7 @@
   ],
   "defect_class": "appendix_endnote_linking",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
-  "expected_baseline_passing_indices": [
-    0
-  ],
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scans pp. 155–160 (folios 139–144) print APPENDIX B 'NOTES TO CHAPTER I', 'NOTES TO CHAPTER II', and 'NOTES TO CHAPTER III' numbered with superscripts 1..10, 1..15, 1..8+ answering the bare numeric superscripts in Chapters I (p. 26 '1770.¹'), II (p. 47 'scourges.\"¹'), and III (p. 61 '1837.¹'). Baseline leaves all chapter endnote callouts bare unlinked <sup>N</sup>.",
   "assertions": [
     {

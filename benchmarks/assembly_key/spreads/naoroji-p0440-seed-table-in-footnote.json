@@ -11,7 +11,7 @@
   ],
   "defect_class": "footnote_embedded_content",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 440 (folio 421) prints the 'Seed required per acre.' table (Joár .. Arhar, total 6,534,963) braced to the calculation inside footnote † below the main Inferior Grains table. Baseline leaks the heading and seed rows into main-body nodes.",
   "assertions": [
     {

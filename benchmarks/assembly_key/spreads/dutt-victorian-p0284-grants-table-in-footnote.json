@@ -11,7 +11,7 @@
   ],
   "defect_class": "footnote_embedded_content",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 284 (folio 256) prints the 8-Province grants table (Bengal 1,168,592 .. Total £4,688,711) and concluding sentence ('But in a few years it was found necessary to modify this scheme...') inside footnote 1 below the rule. Baseline leaks both into main-body nodes.",
   "assertions": [
     {

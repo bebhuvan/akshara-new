@@ -11,7 +11,7 @@
   ],
   "defect_class": "footnote_embedded_content",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 147 (folio 135) prints footnote * ('The deductions are usually—'), its 6-row working-days table (52 Sundays .. 128), and its concluding equation ('Thus, ... working days in the month.') below the rule. Baseline leaks the table into main body.",
   "assertions": [
     {

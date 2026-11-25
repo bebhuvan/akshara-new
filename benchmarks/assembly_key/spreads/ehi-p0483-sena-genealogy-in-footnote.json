@@ -11,7 +11,7 @@
   ],
   "defect_class": "footnote_embedded_content",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 483 (folio 435) prints R. D. Banerji's Sena genealogical tree (Vīra -> Sāmanta -> ... -> Lakshmaṇa) inside footnote 1 below the main text. Baseline emits it as a main-body figure.",
   "assertions": [
     {

@@ -11,7 +11,7 @@
   ],
   "defect_class": "footnote_embedded_content",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 88 (folio 76) prints a horizontal rule followed by footnote * ('The following statement exhibits the increase in civil litigation since 1886 :—') and its 19-row 1866–1884 table below the rule. Baseline emits the table as a main-body node.",
   "assertions": [
     {

@@ -17,7 +17,7 @@
   ],
   "defect_class": "horizontal_spread_table",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scans pp. 40–43 form a 4-panel horizontal fold-out statement of Bhooj grain prices (16 articles across Sumvut 1802–1924 / A.D. 1745–1867; † on column 1924 on p. 43 links to footnote † on p. 40). Baseline vertically stacks pp. 40–42 into 52 rows, leaks p. 43's caption fragment '-years from Sumvut 1802...' as a paragraph, and leaves footnote † unlinked.",
   "assertions": [
     {
