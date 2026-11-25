@@ -772,3 +772,49 @@ def test_prose_below_footnotes_handles_side_by_side_sideways_footer_notes() -> N
         },
     ]
     assert [b["block_id"] for b in ai.find_prose_below_footnotes(with_spill)] == ["p0194-b0046"]
+
+
+def test_duplicate_adjacent_callouts_detected_and_gated(tmp_path) -> None:
+    import json
+
+    from akshara.validation.compiled_edition import validate_compiled_edition
+
+    bad_ast = {
+        "schema_version": "akshara.book_ast.v1",
+        "book_id": "test-book",
+        "metadata": {"title": "Test", "authors": ["Author"]},
+        "sections": [
+            {
+                "slug": "01-ch",
+                "title": "Chapter I",
+                "nodes": [
+                    {
+                        "kind": "heading",
+                        "page_number": 214,
+                        "tagged_text": "(<i>O.C.</i> 1690).<sup>[[NOTE:sec-06-fn-098:1:2]]</sup><sup>[[NOTE:sec-06-fn-098:2:2]]</sup>",
+                    },
+                    {
+                        "kind": "paragraph",
+                        "page_number": 215,
+                        "tagged_text": "Two distinct adjacent notes are legal.<sup>[[NOTE:sec-06-fn-099:1:*]]</sup><sup>[[NOTE:sec-06-fn-100:1:†]]</sup>",
+                    },
+                ],
+                "footnotes": [],
+            }
+        ],
+    }
+    hits = ai.find_duplicate_adjacent_callouts(bad_ast)
+    assert len(hits) == 1
+    assert hits[0]["note_id"] == "sec-06-fn-098"
+
+    ed_dir = tmp_path / "ed"
+    ed_dir.mkdir()
+    (ed_dir / "book_ast.json").write_text(json.dumps(bad_ast), encoding="utf-8")
+    report = validate_compiled_edition(ed_dir)
+    assert any(e["code"] == "duplicate_adjacent_callout" for e in report["errors"])
+
+    bad_ast["sections"][0]["nodes"][0]["tagged_text"] = "(<i>O.C.</i> 1690).<sup>[[NOTE:sec-06-fn-098:1:2]]</sup>"
+    assert ai.find_duplicate_adjacent_callouts(bad_ast) == []
+    (ed_dir / "book_ast.json").write_text(json.dumps(bad_ast), encoding="utf-8")
+    clean_report = validate_compiled_edition(ed_dir)
+    assert not any(e["code"] == "duplicate_adjacent_callout" for e in clean_report["errors"])

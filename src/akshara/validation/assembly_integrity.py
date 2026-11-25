@@ -593,3 +593,41 @@ def find_plate_caption_overlaps(
                         )
                         break
     return hits
+
+
+_DUP_ADJACENT_CALLOUT_RE = re.compile(r"\[\[NOTE:([^:\]]+):\d+:[^\]]+\]\](?:\s*</?sup>)*\s*\[\[NOTE:\1:\d+:[^\]]+\]\]")
+
+
+def find_duplicate_adjacent_callouts(ast_doc: dict[str, Any]) -> list[dict[str, Any]]:
+    """Flag back-to-back duplicate callouts pointing to the same footnote (`[[NOTE:id:1:2]][[NOTE:id:2:2]]`)."""
+    hits: list[dict[str, Any]] = []
+
+    def _scan(text: Any, *, page_number: int, field: str) -> None:
+        raw = str(text or "")
+        if "[[NOTE:" not in raw:
+            return
+        for m in _DUP_ADJACENT_CALLOUT_RE.finditer(raw):
+            hits.append(
+                {
+                    "page_number": page_number,
+                    "note_id": m.group(1),
+                    "field": field,
+                    "match": m.group(0),
+                }
+            )
+
+    for sec in ast_doc.get("sections") or []:
+        for node in sec.get("nodes") or []:
+            pnum = int(node.get("page_number") or node.get("start_page") or 0)
+            _scan(node.get("tagged_text"), page_number=pnum, field="tagged_text")
+            _scan(node.get("caption_tagged"), page_number=pnum, field="caption_tagged")
+            for mn in node.get("margin_notes") or []:
+                _scan(mn.get("tagged_text"), page_number=pnum, field="margin_note")
+            if node.get("kind") == "table":
+                for row in list(node.get("header_rows") or []) + list(node.get("body_rows") or []):
+                    for cell in row.get("cells") or []:
+                        _scan(cell.get("tagged_text") or cell.get("text"), page_number=pnum, field="table_cell")
+        for fn in sec.get("footnotes") or []:
+            pnum = int(fn.get("page_number") or 0)
+            _scan(fn.get("tagged_text"), page_number=pnum, field="footnote")
+    return hits

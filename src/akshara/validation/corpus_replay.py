@@ -82,6 +82,7 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "suspected_severed_paragraphs",
     "suspected_prose_below_footnotes",
     "ast_escaped_pseudo_tags",
+    "ast_duplicate_adjacent_callouts",
     "typst_duplicate_same_page_footnotes",
     "false_unlinked_note_stamps",
     "ast_notes_starting_with_own_label",
@@ -241,6 +242,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "suspected_severed_paragraphs": 0,
         "suspected_prose_below_footnotes": 0,
         "ast_escaped_pseudo_tags": 0,
+        "ast_duplicate_adjacent_callouts": 0,
         "typst_duplicate_same_page_footnotes": 0,
         "false_unlinked_note_stamps": 0,
         "ast_notes_starting_with_own_label": 0,
@@ -271,6 +273,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         ast_doc = json.loads(ast_path.read_text(encoding="utf-8"))
         counts["ast_leaked_html_entities_or_pseudo_tags"] += count_ast_leaked_entities_and_pseudo_tags(ast_doc)
         counts["ast_escaped_pseudo_tags"] += count_ast_escaped_pseudo_tags(ast_doc)
+        counts["ast_duplicate_adjacent_callouts"] += len(assembly_integrity.find_duplicate_adjacent_callouts(ast_doc))
         counts["ast_thead_rowspan_overflows"] += count_ast_thead_rowspan_overflows(ast_doc)
         counts["ast_escaped_control_sequences"] += assembly_integrity.count_escaped_control_sequences(ast_doc)
         counts["suspected_dead_body_callouts"] += len(assembly_integrity.find_bare_body_callouts(ast_doc))

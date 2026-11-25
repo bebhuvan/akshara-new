@@ -556,6 +556,16 @@ def validate_compiled_edition(
                 f"BookAST contains {escaped_ast_pseudo} escaped HTML/XML pseudo-tag(s) (e.g. &lt;small>)",
                 file="book_ast.json",
             )
+        from akshara.validation.assembly_integrity import find_duplicate_adjacent_callouts
+
+        dup_callouts = find_duplicate_adjacent_callouts(ast_doc_loaded)
+        if dup_callouts:
+            _err(
+                "ast",
+                "duplicate_adjacent_callout",
+                f"BookAST contains {len(dup_callouts)} back-to-back duplicate note callout(s) (e.g. {dup_callouts[0]['note_id']})",
+                file="book_ast.json",
+            )
         thead_overflows = count_ast_thead_rowspan_overflows(ast_doc_loaded)
         if thead_overflows > 0:
             _err(
