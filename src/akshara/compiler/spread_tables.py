@@ -1,9 +1,10 @@
 """Unified 2-page facing spread and multi-panel horizontal foldout table stitching (D2).
 
 Handles both classic 2-page Verso–Recto spreads (including spreads whose col 0 is a serial/count
-column and col 1 holds the prose row stub, such as Risley's *People of India* Appendix III) and
-3–4-panel horizontal foldouts (such as Etheridge's Bhooj grain-price statement across pp. 40–43),
-rejoining gutter-severed headings, captions, subheaders, and split column headers cleanly.
+column and col 1 holds the prose row stub) and 3–4-panel horizontal foldouts, rejoining
+gutter-severed headings, captions, subheaders, and split column headers cleanly while preserving
+exact 2D header grid occupancy and diplomatic fidelity (marking physical gutter lacunae with `[…]`
+rather than inventing clipped letters or emitting false fused typos).
 
 Zone A only: deterministic, geometric/structural, zero book-slug rules.
 """
@@ -14,6 +15,13 @@ import re
 from typing import Any
 
 from akshara.compiler.page_furniture import CHAPTER_HEAD_RE
+from akshara.compiler.spread_gutter import (
+    annotate_unspanned_panel_stubs,
+    build_book_vocab,
+    join_gutter_text as _join_gutter_text,
+    merge_gutter_header_cells as _merge_gutter_header_cells,
+    should_merge_gutter_header_cells as _should_merge_gutter_header_cells,
+)
 from akshara.core.tags import parse_tagged_text
 from akshara.validation.tables import (
     expand_row_cells,
@@ -23,37 +31,6 @@ from akshara.validation.tables import (
 
 _EMPTY_OR_LEADER_RE = re.compile(r"^[\s.…·\-–—:;,\"”'„]*$")
 _LEAD_DASH_NUM_RE = re.compile(r"^[\-–—]\s*\d")
-_STOPWORDS_BEFORE_SPACE = frozenset(
-    {
-        "of",
-        "and",
-        "in",
-        "for",
-        "to",
-        "by",
-        "the",
-        "on",
-        "at",
-        "from",
-        "with",
-        "or",
-        "as",
-        "per",
-        "into",
-        "over",
-        "under",
-        "many",
-        "all",
-        "their",
-        "its",
-        "a",
-        "an",
-        "is",
-        "are",
-        "was",
-        "were",
-    }
-)
 
 
 def _is_prose_stub(text: str) -> bool:
@@ -201,124 +178,72 @@ def detect_horizontal_spread_page_pairs(blocks: list[dict[str, Any]]) -> set[tup
     return pairs
 
 
-def _join_gutter_text(
-    l_tagged: str,
-    r_tagged: str,
-    l_bbox: Any = None,
-    r_bbox: Any = None,
-) -> tuple[str, str]:
-    """Rejoin a heading, caption, or subheader split across a facing gutter (mid-word vs word-boundary)."""
-    _, l_plain, _ = parse_tagged_text(l_tagged)
-    _, r_plain, _ = parse_tagged_text(r_tagged)
-    l_p = l_plain.strip()
-    r_p = r_plain.strip()
-    if not l_p:
-        ct, cp, _ = parse_tagged_text(r_tagged.strip())
-        return ct, cp
-    if not r_p:
-        ct, cp, _ = parse_tagged_text(l_tagged.strip())
-        return ct, cp
-
-    # Deduplicate identical repeated titles (optionally with "(continued)")
-    def _norm(s: str) -> str:
-        s2 = re.sub(r"\(\s*cont(?:inued|\.?)\s*\)|\bcont(?:inued|\.?)$", "", s, flags=re.I)
-        return re.sub(r"\s+", " ", s2).strip(" .,:;—–-").casefold()
-
-    if _norm(r_p) and _norm(r_p) == _norm(l_p):
-        ct, cp, _ = parse_tagged_text(l_tagged.strip())
-        return ct, cp
-
-    # Decide separator: `""` for mid-word gutter splits (`APPE|NDIX III`, `TURKO-IRA|NIAN TYPE.`), else `" "`.
-    l_hit_gutter = isinstance(l_bbox, list) and len(l_bbox) == 4 and int(l_bbox[2]) >= 980
-    r_hit_gutter = isinstance(r_bbox, list) and len(r_bbox) == 4 and int(r_bbox[0]) <= 20
-    last_words = re.findall(r"[A-Za-z]+$", l_p)
-    first_words = re.findall(r"^[A-Za-z]+", r_p)
-    l_tok = last_words[-1] if last_words else ""
-    r_tok = first_words[0] if first_words else ""
-    lw = l_tok.lower()
-    rw = r_tok.lower()
-    mid_word_case = bool(
-        l_tok and r_tok and ((l_tok.isupper() and r_tok.isupper()) or (l_tok[-1].islower() and r_tok.islower()))
-    )
-
-    if l_p.endswith(("-", "‐")):
-        sep = ""
-    elif r_p[:1] in ",.;:)]":
-        sep = ""
-    elif l_p[-1:] in ".,;:)]" or r_p[:1] in "([":
-        sep = " "
-    elif lw in _STOPWORDS_BEFORE_SPACE or rw in _STOPWORDS_BEFORE_SPACE:
-        sep = " "
-    elif l_hit_gutter and r_hit_gutter and mid_word_case:
-        sep = ""
-    else:
-        sep = " "
-
-    # Merge adjacent identical inline tags across the seam (`<i>SUMMARY OF</i>` + `<i>MEASUREMENTS.</i>`)
-    lt = l_tagged.strip()
-    rt = r_tagged.strip()
-    for tag in ("i", "b", "sc"):
-        if lt.endswith(f"</{tag}>") and rt.startswith(f"<{tag}>"):
-            lt = lt[: -len(f"</{tag}>")]
-            rt = rt[len(f"<{tag}>") :]
-            break
-    ct, cp, _ = parse_tagged_text(f"{lt}{sep}{rt}")
-    return ct, cp
-
-
 def _normalize_panel_cells(blk: dict[str, Any], target_w: int, *, is_recto: bool = False) -> list[dict[str, Any]]:
     blank_c = {"text": "", "plain_text": "", "colspan": 1, "rowspan": 1}
     raw_c = blk.get("cells")
     if isinstance(raw_c, list) and raw_c:
-        cur_w = sum(max(1, int(c.get("colspan") or 1)) for c in raw_c)
+        cells = [dict(c) for c in raw_c]
+        cur_w = sum(max(1, int(c.get("colspan") or 1)) for c in cells)
         if cur_w < target_w:
-            if is_recto and target_w - cur_w == 1 and "," in str(raw_c[0].get("plain_text") or ""):
-                return [dict(blank_c), *raw_c]
-            return [*raw_c, *[dict(blank_c) for _ in range(target_w - cur_w)]]
-        return [dict(c) for c in raw_c]
+            if is_recto and target_w - cur_w == 1 and "," in str(cells[0].get("plain_text") or ""):
+                return [dict(blank_c), *cells]
+            return [*cells, *[dict(blank_c) for _ in range(target_w - cur_w)]]
+        while cur_w > target_w and cells:
+            if not str(cells[-1].get("plain_text") or "").strip() and int(cells[-1].get("colspan") or 1) == 1:
+                cells.pop()
+                cur_w -= 1
+                continue
+            widest_i = max(range(len(cells)), key=lambda idx: int(cells[idx].get("colspan") or 1))
+            w_cs = int(cells[widest_i].get("colspan") or 1)
+            if w_cs > 1:
+                cells[widest_i] = {**cells[widest_i], "colspan": w_cs - 1}
+                cur_w -= 1
+            else:
+                cells.pop()
+                cur_w -= 1
+        return cells
     exp = expand_row_cells(blk)
     if len(exp) < target_w:
         if is_recto and target_w - len(exp) == 1 and exp and "," in exp[0]:
             exp = ["", *exp]
         else:
             exp = [*exp, *["" for _ in range(target_w - len(exp))]]
+    elif len(exp) > target_w:
+        exp = exp[:target_w]
     return [{"text": s, "plain_text": s, "colspan": 1, "rowspan": 1} for s in exp]
-
-
-def _should_merge_gutter_header_cells(l_cell: dict[str, Any], r_cell: dict[str, Any]) -> bool:
-    """Detect a table super-header cell physically split across a facing gutter (`PR TI` | `OPOR-NS OF EAD.`)."""
-    lt = re.sub(r"\s+", " ", str(l_cell.get("plain_text") or "")).strip()
-    rt = re.sub(r"\s+", " ", str(r_cell.get("plain_text") or "")).strip()
-    if not lt or not rt:
-        return False
-    if any(ch.isdigit() for ch in lt) or any(ch.isdigit() for ch in rt):
-        return False
-    if lt.endswith("."):
-        return False
-    # Short truncated fragment on left (<= 8 letters) paired with a continuation fragment on right
-    l_letters = re.sub(r"[^A-Za-z]", "", lt)
-    return 1 <= len(l_letters) <= 7 and rt[:1].isalpha()
 
 
 def _split_headers_and_body(
     rows: list[dict[str, Any]],
+    *,
+    is_left_panel: bool = False,
 ) -> tuple[list[dict[str, Any]], list[tuple[int, dict[str, Any]]], list[dict[str, Any]]]:
     """Split a panel's rows into `(top_headers, positioned_subheaders, data_rows)`."""
-    norm_rows = normalize_table_header_colspans(rows)
+    pre_rows = annotate_unspanned_panel_stubs(rows) if is_left_panel else rows
+    norm_rows = normalize_table_header_colspans(pre_rows)
     top_hdrs: list[dict[str, Any]] = []
     subheaders: list[tuple[int, dict[str, Any]]] = []
     data_rows: list[dict[str, Any]] = []
 
     seen_data = False
-    for r in norm_rows:
+    for idx_r, r in enumerate(norm_rows):
         role = str(r.get("table_role") or "data")
         if not seen_data and role == "header":
             top_hdrs.append(r)
         elif role == "subheader":
-            # Leading multi-column unit subheader (e.g. `CIVIL DEPT: | | R.`) stays in top_hdrs;
-            # 1-text-cell regional group banner (`WESTERN PUN`, `ALUCHISTAN.`) is a positioned body divider.
+            # Keep multi-column unit subheaders AND any subheader sandwiched before a later `header` row
+            # inside `top_hdrs`; 1-cell banners after the header band stay positioned body dividers.
             non_empty = [c for c in expand_row_cells(r) if c.strip()]
-            if not seen_data and len(non_empty) >= 2:
+            has_later_header_before_data = False
+            if not seen_data:
+                for nxt in norm_rows[idx_r + 1 :]:
+                    nr = str(nxt.get("table_role") or "data")
+                    if nr == "header":
+                        has_later_header_before_data = True
+                        break
+                    if nr != "subheader":
+                        break
+            if not seen_data and (len(non_empty) >= 2 or has_later_header_before_data):
                 top_hdrs.append(r)
             else:
                 subheaders.append((len(data_rows), r))
@@ -332,14 +257,15 @@ def merge_horizontal_spread_run(
     run: list[dict[str, Any]],
     *,
     header_suffix_by_panel_row: dict[tuple[int, int], tuple[str, str]] | None = None,
+    book_vocab: set[str] | None = None,
 ) -> list[dict[str, Any]] | None:
     """Horizontally merge 2 or more consecutive panels into unified wide `table_row` blocks with `spread_layout`."""
-    parsed = [_split_headers_and_body(g["rows"]) for g in run]
+    parsed = [_split_headers_and_body(g["rows"], is_left_panel=(idx == 0)) for idx, g in enumerate(run)]
     hdr_lists = [p[0] for p in parsed]
     sub_lists = [p[1] for p in parsed]
     data_lists = [p[2] for p in parsed]
 
-    # Legacy 2-panel Rs./£ first-data-row unit-header promotion (famines pp. 312-313)
+    # Legacy 2-panel Rs./£ first-data-row unit-header promotion (2-panel spread unit row)
     if len(run) == 2 and len(hdr_lists[1]) == len(hdr_lists[0]) + 1 and data_lists[0]:
         first_l = expand_row_cells(data_lists[0][0])
         if any(c.strip().rstrip(".") in {"R", "Rs", "£"} for c in first_l[1:]):
@@ -370,30 +296,51 @@ def merge_horizontal_spread_run(
         if sum(1 for flag in left_has_nums if flag) != len(data_lists[1]):
             return None
 
-    # 1. Bottom-align headers so super-header spanners on panel 0 align above sub-headers on panels 1..k
+    # 1. Bottom-align headers with per-panel 2D rowspan occupancy tracking so every stitched header row
+    #    has exact occupancy == sum(panel_widths) == column_count (zero column shifts or grid overflows).
     max_hdr = max((len(hl) for hl in hdr_lists), default=0)
+    panel_occ: list[set[tuple[int, int]]] = [set() for _ in run]
     stitched: list[dict[str, Any]] = []
     for h_i in range(max_hdr):
         row_cells: list[dict[str, Any]] = []
         extra_bids: list[str] = []
         base_blk: dict[str, Any] | None = None
+        prev_panel_ended_at_seam = False
+        max_rs_here = max(1, max_hdr - h_i)
+
         for p_idx, hl in enumerate(hdr_lists):
+            pw = panel_widths[p_idx]
+            occ = panel_occ[p_idx]
+            free_slots = sum(1 for col in range(pw) if (h_i, col) not in occ)
+            seam_right_free = (h_i, pw - 1) not in occ
+            seam_left_free = (h_i, 0) not in occ
+
             offset = max_hdr - len(hl)
             if h_i < offset:
-                # Top super-header row absent on continuation panel: extend previous panel's rightmost cell if non-empty
-                if row_cells and str(row_cells[-1].get("plain_text") or "").strip():
+                # Top super-header row absent on continuation panel: extend previous panel's rightmost cell if free
+                if (
+                    free_slots > 0
+                    and prev_panel_ended_at_seam
+                    and seam_left_free
+                    and row_cells
+                    and int(row_cells[-1].get("rowspan") or 1) == 1
+                    and str(row_cells[-1].get("plain_text") or "").strip()
+                ):
                     row_cells[-1] = {
                         **row_cells[-1],
-                        "colspan": int(row_cells[-1].get("colspan") or 1) + panel_widths[p_idx],
+                        "colspan": int(row_cells[-1].get("colspan") or 1) + free_slots,
                     }
-                else:
-                    row_cells.append({"text": "", "plain_text": "", "colspan": panel_widths[p_idx], "rowspan": 1})
+                elif free_slots > 0:
+                    row_cells.append({"text": "", "plain_text": "", "colspan": free_slots, "rowspan": 1})
+                for col in range(pw):
+                    occ.add((h_i, col))
                 if header_suffix_by_panel_row and (p_idx, h_i) in header_suffix_by_panel_row:
                     suf_tt, suf_bid = header_suffix_by_panel_row[(p_idx, h_i)]
                     if row_cells:
-                        ct, cp = _join_gutter_text(str(row_cells[-1].get("text") or ""), suf_tt)
+                        ct, cp = _join_gutter_text(str(row_cells[-1].get("text") or ""), suf_tt, book_vocab=book_vocab)
                         row_cells[-1] = {**row_cells[-1], "text": ct, "plain_text": cp}
                     extra_bids.append(suf_bid)
+                prev_panel_ended_at_seam = seam_right_free
                 continue
 
             hb = hl[h_i - offset]
@@ -401,20 +348,36 @@ def merge_horizontal_spread_run(
                 base_blk = hb
             else:
                 extra_bids.append(str(hb["block_id"]))
-            p_cells = _normalize_panel_cells(hb, panel_widths[p_idx], is_recto=(p_idx > 0))
-            if p_idx > 0 and row_cells and p_cells and _should_merge_gutter_header_cells(row_cells[-1], p_cells[0]):
-                l_last = row_cells[-1]
-                r_first = p_cells[0]
-                ct, cp = _join_gutter_text(str(l_last.get("text") or ""), str(r_first.get("text") or ""))
-                row_cells[-1] = {
-                    **l_last,
-                    "text": ct,
-                    "plain_text": cp,
-                    "colspan": int(l_last.get("colspan") or 1) + int(r_first.get("colspan") or 1),
-                }
+            raw_p_cells = _normalize_panel_cells(hb, free_slots, is_recto=(p_idx > 0)) if free_slots > 0 else []
+            # Clamp cell rowspans strictly inside the header band and update this panel's 2D occupancy grid
+            p_cells: list[dict[str, Any]] = []
+            col_cursor = 0
+            for cell in raw_p_cells:
+                while col_cursor < pw and (h_i, col_cursor) in occ:
+                    col_cursor += 1
+                cs = max(1, int(cell.get("colspan") or 1))
+                rs = max(1, min(int(cell.get("rowspan") or 1), max_rs_here))
+                c_fixed = {**cell, "colspan": cs, "rowspan": rs}
+                p_cells.append(c_fixed)
+                for dr in range(rs):
+                    for dc in range(cs):
+                        if col_cursor + dc < pw:
+                            occ.add((h_i + dr, col_cursor + dc))
+                col_cursor += cs
+
+            if (
+                p_idx > 0
+                and prev_panel_ended_at_seam
+                and seam_left_free
+                and row_cells
+                and p_cells
+                and _should_merge_gutter_header_cells(row_cells[-1], p_cells[0], book_vocab=book_vocab)
+            ):
+                row_cells[-1] = _merge_gutter_header_cells(row_cells[-1], p_cells[0], book_vocab=book_vocab)
                 row_cells.extend(p_cells[1:])
             else:
                 row_cells.extend(p_cells)
+            prev_panel_ended_at_seam = seam_right_free and bool(p_cells)
 
         if base_blk is None:
             continue
@@ -455,7 +418,9 @@ def merge_horizontal_spread_run(
         cur_t = parts_tagged[0]
         cur_bb = entries[0][1].get("bbox")
         for idx_s in range(1, len(entries)):
-            cur_t, _ = _join_gutter_text(cur_t, parts_tagged[idx_s], cur_bb, entries[idx_s][1].get("bbox"))
+            cur_t, _ = _join_gutter_text(
+                cur_t, parts_tagged[idx_s], cur_bb, entries[idx_s][1].get("bbox"), book_vocab=book_vocab
+            )
             cur_bb = entries[idx_s][1].get("bbox")
         ct, cp, _ = parse_tagged_text(cur_t)
         extra_s = [str(sb["block_id"]) for _, sb in entries[1:]]
@@ -548,15 +513,47 @@ def stitch_section_horizontal_spreads(
     if not runs:
         return sec_blocks
 
-    # Index gutter-touching `running_header` blocks by page so an orphaned facing heading half (`APPE` | `NDIX III`)
-    # can rejoin cleanly into `APPENDIX III`.
+    book_vocab = build_book_vocab(all_corrected_blocks or sec_blocks)
+
+    # Index gutter-touching `running_header` blocks and folio y-bands by page
     gutter_rh_by_page: dict[int, list[dict[str, Any]]] = {}
+    folio_y_by_page: dict[int, list[int]] = {}
     for blk in all_corrected_blocks or []:
-        if blk.get("type") != "running_header":
-            continue
+        bt = blk.get("type")
         bb = blk.get("bbox") or []
-        if len(bb) == 4 and (int(bb[0]) <= 30 or int(bb[2]) >= 970):
-            gutter_rh_by_page.setdefault(int(blk["page_number"]), []).append(blk)
+        if len(bb) != 4:
+            continue
+        p_b = int(blk["page_number"])
+        if bt == "running_header" and (int(bb[0]) <= 30 or int(bb[2]) >= 970):
+            gutter_rh_by_page.setdefault(p_b, []).append(blk)
+        elif bt == "folio":
+            folio_y_by_page.setdefault(p_b, []).append(int(bb[1]))
+
+    def _norm_head(s: str) -> str:
+        return re.sub(r"[^a-z0-9]+", "", str(s or "").casefold())
+
+    def _is_repeated_spread_running_head(
+        l_blk: dict[str, Any], r_blk: dict[str, Any], is_rh_pair: bool, prior_heads: set[str]
+    ) -> bool:
+        if not prior_heads:
+            return False
+        lp_n = _norm_head(l_blk.get("plain_text") or "")
+        rp_n = _norm_head(r_blk.get("plain_text") or "")
+        if not lp_n or not rp_n or len(lp_n) + len(rp_n) > 16:
+            return False
+        if not any(
+            ph.startswith(lp_n) and ph.endswith(rp_n) and len(ph) >= len(lp_n) + len(rp_n) for ph in prior_heads
+        ):
+            return False
+        if is_rh_pair:
+            return True
+        lbb = l_blk.get("bbox") or []
+        rbb = r_blk.get("bbox") or []
+        l_fol = folio_y_by_page.get(int(l_blk["page_number"]), [])
+        r_fol = folio_y_by_page.get(int(r_blk["page_number"]), [])
+        near_l = bool(len(lbb) == 4 and any(abs(int(lbb[1]) - fy) <= 25 for fy in l_fol))
+        near_r = bool(len(rbb) == 4 and any(abs(int(rbb[1]) - fy) <= 25 for fy in r_fol))
+        return near_l or near_r
 
     consumed_ids: set[str] = set()
     replacements_by_first_id: dict[str, list[dict[str, Any]]] = {}
@@ -566,6 +563,11 @@ def stitch_section_horizontal_spreads(
         p0 = int(run[0]["page"])
         left_start_idx = int(run[0]["start_idx"])
         left_hdr0_y0 = int(((run[0]["rows"][0].get("bbox") or [0, 0, 0, 0])[1]))
+        prior_section_heads = {
+            _norm_head(b.get("plain_text") or "")
+            for b in sec_blocks[:left_start_idx]
+            if b.get("type") == "heading" and int(b["page_number"]) < p0 and _norm_head(b.get("plain_text") or "")
+        }
 
         # Collect pre-table titles on p0 immediately preceding run[0]
         left_titles: list[dict[str, Any]] = []
@@ -694,14 +696,24 @@ def stitch_section_horizontal_spreads(
                 lb = left_titles[li]
                 rb, is_rh = remaining_right[ri_idx]
                 lbid = str(lb["block_id"])
+                if lb.get("type") == "heading" and _is_repeated_spread_running_head(lb, rb, is_rh, prior_section_heads):
+                    consumed_ids.add(lbid)
+                    if not is_rh:
+                        consumed_ids.add(str(rb["block_id"]))
+                    continue
                 prev_upd = block_updates.get(lbid, lb)
                 ct, cp = _join_gutter_text(
                     str(prev_upd.get("tagged_text") or prev_upd.get("plain_text") or ""),
                     str(rb.get("tagged_text") or rb.get("plain_text") or ""),
                     prev_upd.get("bbox"),
                     rb.get("bbox"),
+                    book_vocab=book_vocab,
                 )
                 upd = {**prev_upd, "tagged_text": ct, "plain_text": cp}
+                # When the final pre-table heading joins with a facing `table_caption` (`BENGAL AND ORISSA` +
+                # `(In order of Cephalic Index.)`), promote to `table_caption` so it is not published twice.
+                if li == n_l - 1 and lb.get("type") == "heading" and rb.get("type") == "table_caption":
+                    upd["type"] = "table_caption"
                 if not is_rh:
                     extra_ids = list(prev_upd.get("right_block_ids") or [])
                     if prev_upd.get("right_block_id") and prev_upd["right_block_id"] not in extra_ids:
@@ -715,7 +727,7 @@ def stitch_section_horizontal_spreads(
                     consumed_ids.add(str(rb["block_id"]))
                 block_updates[lbid] = upd
 
-            # Complete orphaned right gutter headings (`DIX III`) with facing verso gutter `running_header` (`APPEN`)
+            # Complete or discard orphaned right gutter headings (`DIX III`) with facing verso gutter `running_header`
             for ri_idx, (rb, is_rh) in enumerate(remaining_right):
                 if is_rh or ri_idx in used_right:
                     continue
@@ -731,15 +743,21 @@ def stitch_section_horizontal_spreads(
                     if lh_cands:
                         lh = min(lh_cands, key=lambda r: abs((int(r["bbox"][1]) - left_hdr0_y0) - rel_ry))
                         rbid = str(rb["block_id"])
+                        if _is_repeated_spread_running_head(lh, rb, True, prior_section_heads):
+                            consumed_ids.add(rbid)
+                            continue
                         ct, cp = _join_gutter_text(
                             str(lh.get("tagged_text") or ""),
                             str(rb.get("tagged_text") or ""),
                             lh.get("bbox"),
                             rb.get("bbox"),
+                            book_vocab=book_vocab,
                         )
                         block_updates[rbid] = {**rb, "tagged_text": ct, "plain_text": cp}
 
-        stitched = merge_horizontal_spread_run(run, header_suffix_by_panel_row=header_suffix_by_panel_row)
+        stitched = merge_horizontal_spread_run(
+            run, header_suffix_by_panel_row=header_suffix_by_panel_row, book_vocab=book_vocab
+        )
         if stitched is None:
             continue
         first_id = str(run[0]["rows"][0]["block_id"])

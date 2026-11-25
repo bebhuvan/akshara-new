@@ -643,3 +643,46 @@ def find_duplicate_adjacent_callouts(ast_doc: dict[str, Any]) -> list[dict[str, 
             pnum = int(fn.get("page_number") or 0)
             _scan(fn.get("tagged_text"), page_number=pnum, field="footnote")
     return hits
+
+
+def find_table_header_grid_overflows(ast_doc: dict[str, Any], *, spread_only: bool = False) -> list[dict[str, Any]]:
+    """Flag tables whose 2D header grid `(colspan, rowspan)` occupancy exceeds `column_count` on any row."""
+    hits: list[dict[str, Any]] = []
+    for sec in ast_doc.get("sections") or []:
+        all_nodes = list(sec.get("nodes") or [])
+        for fn in sec.get("footnotes") or []:
+            all_nodes.extend(fn.get("nodes") or [])
+        for node in all_nodes:
+            if node.get("kind") != "table":
+                continue
+            if spread_only and not node.get("spread_layout"):
+                continue
+            cc = int(node.get("column_count") or 0)
+            hrows = node.get("header_rows") or []
+            if cc <= 0 or not hrows:
+                continue
+            occ: set[tuple[int, int]] = set()
+            widths: list[int] = []
+            for r_i, hr in enumerate(hrows):
+                col = 0
+                for cell in hr.get("cells") or []:
+                    while (r_i, col) in occ:
+                        col += 1
+                    cs = max(1, int(cell.get("colspan") or 1))
+                    rs = max(1, int(cell.get("rowspan") or 1))
+                    for dr in range(rs):
+                        for dc in range(cs):
+                            occ.add((r_i + dr, col + dc))
+                    col += cs
+                widths.append(max((c + 1 for (rr, c) in occ if rr == r_i), default=0))
+            if any(w > cc for w in widths):
+                hits.append(
+                    {
+                        "table_id": str(node.get("table_id") or ""),
+                        "start_page": int(node.get("start_page") or 0),
+                        "column_count": cc,
+                        "header_row_widths": widths,
+                        "is_spread": bool(node.get("spread_layout")),
+                    }
+                )
+    return hits

@@ -70,6 +70,7 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "tidy_unparsed_raised_decimals",
     "swallowed_table_subheaders",
     "ast_thead_rowspan_overflows",
+    "ast_spread_header_grid_overflows",
     "false_locus_margin_notes",
     "ast_escaped_control_sequences",
     "ast_content_blocks_missing",
@@ -237,6 +238,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "tidy_unparsed_raised_decimals": 0,
         "swallowed_table_subheaders": 0,
         "ast_thead_rowspan_overflows": 0,
+        "ast_spread_header_grid_overflows": 0,
         "false_locus_margin_notes": 0,
         "ast_escaped_control_sequences": 0,
         "ast_content_blocks_missing": 0,
@@ -283,6 +285,9 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         counts["ast_escaped_pseudo_tags"] += count_ast_escaped_pseudo_tags(ast_doc)
         counts["ast_duplicate_adjacent_callouts"] += len(assembly_integrity.find_duplicate_adjacent_callouts(ast_doc))
         counts["ast_thead_rowspan_overflows"] += count_ast_thead_rowspan_overflows(ast_doc)
+        counts["ast_spread_header_grid_overflows"] += len(
+            assembly_integrity.find_table_header_grid_overflows(ast_doc, spread_only=True)
+        )
         counts["ast_escaped_control_sequences"] += assembly_integrity.count_escaped_control_sequences(ast_doc)
         counts["suspected_dead_body_callouts"] += len(assembly_integrity.find_bare_body_callouts(ast_doc))
         counts["ast_blocks_published_twice"] += len(assembly_integrity.find_blocks_published_twice(ast_doc))

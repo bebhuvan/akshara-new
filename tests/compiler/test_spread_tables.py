@@ -276,3 +276,336 @@ def test_gutter_join_preserves_word_space_on_mixed_case_captions() -> None:
         == "NORTH-WESTERN FRONTIER PROVINCE AND BALUCHISTAN."
     )
     assert _join_gutter_text("SUMMARY OF", "MEASUREMENTS.", lb, rb)[1] == "SUMMARY OF MEASUREMENTS."
+
+
+def test_spread_b2_subheader_in_header_band_and_nb2_adjacent_rs_unit_cells() -> None:
+    """B2 + NB2 regression: sandwiched `subheader` stays in header band; adjacent `Rs` | `Rs.` never merge."""
+    from akshara.validation.assembly_integrity import find_table_header_grid_overflows
+
+    def _c(txt: str, cs: int = 1, rs: int = 1) -> dict[str, Any]:
+        return {"text": txt, "plain_text": txt, "colspan": cs, "rowspan": rs}
+
+    blocks = [
+        _blk("p0001-b0001", "heading", "APPENDIX", page=1, bbox=[696, 94, 870, 110], heading_level=1),
+        _blk(
+            "p0001-b0002",
+            "table_row",
+            " | A. D. 1763. | A. D. 1765.",
+            page=1,
+            bbox=[100, 210, 868, 238],
+            table_role="header",
+            cells=[_c(""), _c("A. D. 1763.", 3), _c("A. D. 1765.", 3)],
+        ),
+        _blk(
+            "p0001-b0003",
+            "table_row",
+            " | Prices of Grain, &c., per rupee to",
+            page=1,
+            bbox=[100, 248, 867, 261],
+            table_role="header",
+            cells=[_c(""), _c("Prices of Grain, &c., per rupee to", 6)],
+        ),
+        _blk(
+            "p0001-b0004",
+            "table_row",
+            "NAMES OF DISTRICTS. | Rice 18 | Rice 10",
+            page=1,
+            bbox=[100, 281, 857, 415],
+            table_role="header",
+            cells=[_c("NAMES OF DISTRICTS."), _c("Rice 18", 3), _c("Rice 10", 3)],
+        ),
+        _row("p0001-b0005", 1, 433, "header", ["", "Rev.", "Rem.", "Pct.", "Rev.", "Rem.", "Pct."]),
+        _row("p0001-b0006", 1, 508, "header", ["", "Rs.", "Rs.", "Rs", "Rs.", "Rs.", "Rs"]),
+        _row("p0001-b0007", 1, 540, "data", ["I. Prant Poona", "100", "20", "20", "120", "30", "25"]),
+        _row("p0001-b0008", 1, 560, "data", ["II. Junnar", "200", "40", "20", "220", "50", "22"]),
+        _row("p0001-b0009", 1, 580, "data", ["III. Indapur", "300", "60", "20", "320", "70", "21"]),
+        _row("p0001-b0010", 1, 600, "data", ["IV. Supa", "400", "80", "20", "420", "90", "21"]),
+        # Panel 2: row 2 tagged `subheader` with 1 cell (colspan=9) followed by 3 `header` rows
+        _blk(
+            "p0002-b0001",
+            "table_row",
+            "A. D. 1770. | A. D. 1772. | A. D. 1773.",
+            page=2,
+            bbox=[200, 184, 770, 224],
+            table_role="header",
+            cells=[_c("A. D. 1770.", 3), _c("A. D. 1772.", 3), _c("A. D. 1773.", 3)],
+        ),
+        _blk(
+            "p0002-b0002",
+            "table_row",
+            "the extent that the records furnish evidence.",
+            page=2,
+            bbox=[200, 230, 545, 248],
+            table_role="subheader",
+            cells=[_c("the extent that the records furnish evidence.", 9)],
+        ),
+        _blk(
+            "p0002-b0003",
+            "table_row",
+            "Rice 10 | Rice 17 | Rice 11",
+            page=2,
+            bbox=[200, 243, 769, 410],
+            table_role="header",
+            cells=[_c("Rice 10", 3), _c("Rice 17", 3), _c("Rice 11", 3)],
+        ),
+        _row("p0002-b0004", 2, 412, "header", ["Rev.", "Rem.", "Pct.", "Rev.", "Rem.", "Pct.", "Rev.", "Rem.", "Pct."]),
+        _row("p0002-b0005", 2, 483, "header", ["Rs.", "Rs.", "Rs.", "Rs.", "Rs.", "Rs.", "Rs.", "Rs.", "Rs."]),
+        _row("p0002-b0006", 2, 540, "data", ["50", "10", "20", "60", "12", "20", "70", "14", "20"]),
+        _row("p0002-b0007", 2, 560, "data", ["55", "11", "20", "65", "13", "20", "75", "15", "20"]),
+        _row("p0002-b0008", 2, 580, "data", ["60", "12", "20", "70", "14", "20", "80", "16", "20"]),
+        _row("p0002-b0009", 2, 600, "data", ["65", "13", "20", "75", "15", "20", "85", "17", "20"]),
+    ]
+    pages = [
+        {"page_number": 1, "status": "ok", "printed_folio": "xvi"},
+        {"page_number": 2, "status": "ok", "printed_folio": "xvii"},
+    ]
+    ast_doc = _build(blocks, pages)
+    assert find_table_header_grid_overflows(ast_doc) == []
+    tbl = [n for n in ast_doc["sections"][0]["nodes"] if n["kind"] == "table"][0]
+    assert tbl["column_count"] == 16
+    assert len(tbl["header_rows"]) == 5
+    h0 = [(c["plain_text"], c["colspan"]) for c in tbl["header_rows"][0]["cells"]]
+    assert h0 == [
+        ("", 1),
+        ("A. D. 1763.", 3),
+        ("A. D. 1765.", 3),
+        ("A. D. 1770.", 3),
+        ("A. D. 1772.", 3),
+        ("A. D. 1773.", 3),
+    ]
+    h1 = [(c["plain_text"], c["colspan"]) for c in tbl["header_rows"][1]["cells"]]
+    assert h1 == [
+        ("", 1),
+        ("Prices of Grain, &c., per rupee to", 6),
+        ("the extent that the records furnish evidence.", 9),
+    ]
+    # All 15 Rs/Rs. cells preserved separately (col 6 `Rs` never merges with col 7 `Rs.`)
+    h4_rs = [c["plain_text"] for c in tbl["header_rows"][4]["cells"][1:]]
+    assert len(h4_rs) == 15 and all(c["colspan"] == 1 for c in tbl["header_rows"][4]["cells"][1:])
+    assert tbl["body_rows"][0]["role"] == "data"
+    assert tbl["body_rows"][0]["cells"][0]["plain_text"] == "I. Prant Poona"
+
+
+def test_spread_b3_rowspan_header_occupancy_and_gutter_diplomatic_joins() -> None:
+    """B3(a) + B3(b) regression: multi-row rowspan headers never overflow; gutter straddles & lacunae handled cleanly."""
+    from akshara.compiler.spread_gutter import join_gutter_text, merge_gutter_header_cells
+    from akshara.validation.assembly_integrity import find_table_header_grid_overflows
+
+    def _c(txt: str, cs: int = 1, rs: int = 1) -> dict[str, Any]:
+        return {"text": txt, "plain_text": txt, "colspan": cs, "rowspan": rs}
+
+    # B3(a): 11-col panel 0 with 4 rowspan=3 stub cols + 19-col panel 1 with rowspan=2 STATURE -> exact 30 cols on all 3 rows
+    blocks = [
+        _blk("p0001-b0001", "heading", "APPENDIX III", page=1, bbox=[100, 100, 400, 120], heading_level=1),
+        _blk(
+            "p0001-b0002",
+            "body",
+            " ".join(
+                [
+                    "appendix",
+                    "measurements",
+                    "turko",
+                    "iranian",
+                    "aryan",
+                    "scytho",
+                    "dravidian",
+                    "aryo",
+                    "mongolo",
+                    "mongoloid",
+                    "province",
+                    "ceylon",
+                    "proportions",
+                    "head",
+                    "cephalic",
+                    "index",
+                    "summary",
+                    "bengal",
+                    "orissa",
+                    "order",
+                ]
+                + [f"alpha{chr(97 + (i // 26))}{chr(97 + (i % 26))}" for i in range(45)]
+            ),
+            page=1,
+            bbox=[100, 140, 800, 180],
+        ),
+        # Spread on pages 2-3: repeated running header APP | NDIX III should be dropped; p. 2 heading + p. 3 table_caption promoted
+        _blk("p0002-b0001", "folio", "396", page=2, bbox=[64, 170, 105, 185]),
+        _blk("p0002-b0002", "heading", "APP", page=2, bbox=[938, 170, 1000, 184], heading_level=2),
+        _blk("p0002-b0003", "heading", "<i>SUMMARY OF M</i>", page=2, bbox=[724, 214, 1000, 229], heading_level=2),
+        _blk("p0002-b0004", "heading", "INDO-ARY", page=2, bbox=[871, 249, 1000, 260], heading_level=2),
+        _blk("p0002-b0005", "heading", "BENGAL AND ORISSA", page=2, bbox=[749, 277, 1000, 289], heading_level=2),
+        _blk(
+            "p0002-b0006",
+            "table_row",
+            "H0",
+            page=2,
+            bbox=[74, 300, 1000, 344],
+            table_role="header",
+            cells=[
+                _c("No.", 1, 3),
+                _c("Tribe", 1, 3),
+                _c("Lang", 1, 3),
+                _c("Loc", 1, 3),
+                _c("DIMENSIONS OF HEAD.", 6, 1),
+                _c("PRO\nTION\nHE", 1, 1),
+            ],
+        ),
+        _blk(
+            "p0002-b0007",
+            "table_row",
+            "H1",
+            page=2,
+            bbox=[623, 344, 1000, 385],
+            table_role="header",
+            cells=[_c("Length", 3, 1), _c("Breadth", 3, 1), _c("C\nI", 1, 1)],
+        ),
+        _row("p0002-b0008", 2, 385, "header", ["Avg", "Max", "Min", "Avg", "Max", "Min", "Avg"]),
+        *[
+            _row(
+                f"p0002-b00{10 + i}",
+                2,
+                420 + i * 20,
+                "data",
+                [str(i + 1), f"Tribe{i}", "Hindi", "West", "180", "190", "170", "140", "150", "130", "77"],
+            )
+            for i in range(4)
+        ],
+        # Recto page 3
+        _blk("p0003-b0001", "running_header", "NDIX III", page=3, bbox=[0, 155, 118, 173]),
+        _blk("p0003-b0002", "heading", "<i>MEASUREMENTS.</i>", page=3, bbox=[0, 198, 294, 217], heading_level=2),
+        _blk("p0003-b0003", "heading", "YAN TYPE.", page=3, bbox=[0, 232, 130, 248], heading_level=2),
+        _blk("p0003-b0004", "table_caption", "(In order of Cephalic Index.)", page=3, bbox=[0, 261, 310, 276]),
+        _blk(
+            "p0003-b0005",
+            "table_row",
+            "RH0",
+            page=3,
+            bbox=[0, 292, 954, 330],
+            table_role="header",
+            cells=[
+                _c("OPOR-\nNS OF\nEAD.", 2, 1),
+                _c("DIMENSIONS OF NOSE.", 6, 1),
+                _c("PROPORTIONS OF NOSE.", 3, 1),
+                _c("STATURE.", 3, 2),
+                _c("PROMINENCE.", 5, 1),
+            ],
+        ),
+        _blk(
+            "p0003-b0006",
+            "table_row",
+            "RH1",
+            page=3,
+            bbox=[0, 330, 954, 372],
+            table_role="header",
+            cells=[
+                _c("PHALIC\nIDEX.", 2, 1),
+                _c("HEIGHT.", 3, 1),
+                _c("BREADTH.", 3, 1),
+                _c("NASAL.", 3, 1),
+                _c("AVG DIM.", 2, 1),
+                _c("ORBITO.", 3, 1),
+            ],
+        ),
+        _row(
+            "p0003-b0007",
+            3,
+            372,
+            "header",
+            [
+                "Max",
+                "Min",
+                "Avg",
+                "Max",
+                "Min",
+                "Avg",
+                "Max",
+                "Min",
+                "Avg",
+                "Max",
+                "Min",
+                "Avg",
+                "Max",
+                "Min",
+                "Ext",
+                "Bi",
+                "Avg",
+                "Max",
+                "Min",
+            ],
+        ),
+        *[_row(f"p0003-b00{10 + i}", 3, 420 + i * 20, "data", [str(80 + j) for j in range(19)]) for i in range(4)],
+    ]
+    pages = [{"page_number": p, "status": "ok", "printed_folio": str(394 + p)} for p in (1, 2, 3)]
+    ast_doc = _build(blocks, pages)
+    assert find_table_header_grid_overflows(ast_doc) == []
+
+    sec = ast_doc["sections"][0]
+    headings = [n["plain_text"] for n in sec["nodes"] if n["kind"] == "heading"]
+    assert "SUMMARY OF MEASUREMENTS." in headings
+    assert "INDO-ARYAN TYPE." in headings
+    assert not any("MMEASUREMENTS" in h or "ARYYAN" in h or "APPNDIX" in h for h in headings)
+    # BENGAL AND ORISSA promoted to table_caption, never duplicated as both heading and caption
+    assert not any("BENGAL AND ORISSA" in h for h in headings)
+
+    tbl = [n for n in sec["nodes"] if n["kind"] == "table"][0]
+    assert tbl["column_count"] == 30
+    assert tbl["caption"] == "BENGAL AND ORISSA (In order of Cephalic Index.)"
+    # Multi-line gutter header cell merged line-by-line (no scrambling, straddled letters deduped!)
+    assert tbl["header_rows"][0]["cells"][5]["tagged_text"] == "PROPORTIONS OF HEAD."
+    assert tbl["header_rows"][0]["cells"][5]["plain_text"] == "PROPORTIONS OF HEAD."
+    assert tbl["header_rows"][0]["cells"][5]["colspan"] == 3
+    assert tbl["header_rows"][1]["cells"][2]["colspan"] == 3
+    # No bogus blank padding injected between panel 0 and panel 1 on H1 or H2
+    assert len(tbl["header_rows"][2]["cells"]) == 26  # 30 - 4 rowspan=3 stub columns
+
+    # B3(b) diplomatic lacuna marker tests with non-gutter book vocabulary
+    vocab = {
+        "appendix",
+        "aryan",
+        "measurements",
+        "scytho",
+        "dravidian",
+        "aryo",
+        "mongolo",
+        "mongoloid",
+        "ceylon",
+        "behar",
+        "summary",
+        "of",
+        "and",
+        "type",
+        "in",
+        "order",
+        "cephalic",
+        "index",
+        "esquire",
+        "proportions",
+        "head",
+    } | {f"w{i}" for i in range(50)}
+    lb, rb = [850, 100, 1000, 120], [0, 100, 250, 120]
+    assert (
+        join_gutter_text("<i>SUMMARY OF M</i>", "<i>MEASUREMENTS.</i>", lb, rb, book_vocab=vocab)[0]
+        == "<i>SUMMARY OF MEASUREMENTS.</i>"
+    )
+    assert join_gutter_text("INDO-ARY", "YAN TYPE.", lb, rb, book_vocab=vocab)[1] == "INDO-ARYAN TYPE."
+    assert join_gutter_text("SCYTHO-D", "AVIDIAN TYPE.", lb, rb, book_vocab=vocab)[1] == "SCYTHO-D[…]AVIDIAN TYPE."
+    assert join_gutter_text("SCYTHO-DR", "IDIAN TYPE.", lb, rb, book_vocab=vocab)[1] == "SCYTHO-DR[…]IDIAN TYPE."
+    assert join_gutter_text("ARYO-DRAV", "IAN TYPE.", lb, rb, book_vocab=vocab)[1] == "ARYO-DRAV[…]IAN TYPE."
+    assert join_gutter_text("MONGOLO-", "RAVIDIAN TYPE.", lb, rb, book_vocab=vocab)[1] == "MONGOLO-[…]RAVIDIAN TYPE."
+    assert join_gutter_text("MONGO", "OID TYPE.", lb, rb, book_vocab=vocab)[1] == "MONGO[…]OID TYPE."
+    assert join_gutter_text("SUMMARY OF", "EASUREMENTS.", lb, rb, book_vocab=vocab)[1] == "SUMMARY OF […]EASUREMENTS."
+    assert (
+        join_gutter_text("UNITED PROVINCES, BEHAR AN", "CEYLON.", lb, rb, book_vocab=vocab)[1]
+        == "UNITED PROVINCES, BEHAR AN[…] CEYLON."
+    )
+    assert join_gutter_text("[E. Thu", "N, Esquire.]", lb, rb, book_vocab=vocab)[1] == "[E. Thu[…]N, Esquire.]"
+    # Even if "tins" and "ad" are in book_vocab, hyphen-continued "PROPOR-TI[…]NS" and "OF […]AD." emit lacunae
+    vocab_with_noise = vocab | {"tins", "ad"}
+    assert (
+        join_gutter_text("<b>DIMENSIONS OF</b>", "AD.", lb, rb, book_vocab=vocab_with_noise)[1]
+        == "DIMENSIONS OF […]AD."
+    )
+    merged_hdr = merge_gutter_header_cells(_c("PR TI H", 1), _c("OPOR-\nNS OF\nEAD.", 2), book_vocab=vocab_with_noise)
+    assert merged_hdr["plain_text"] == "PROPOR-\nTI[…]NS OF\nHEAD."
+    merged_pr = merge_gutter_header_cells(_c("PR", 1), _c("OR-\nOF\nD.", 2), book_vocab=vocab_with_noise)
+    assert merged_pr["plain_text"] == "PR[…]OR-\nOF\nD."
