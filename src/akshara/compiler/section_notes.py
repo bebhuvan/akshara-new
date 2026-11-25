@@ -68,6 +68,7 @@ def assemble_global_footnotes(
     *,
     cell_joined_counts: Counter[str] | None = None,
     cell_hyphen_counts: Counter[str] | None = None,
+    container_plan: Any | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, str]]:
     """Stitch cross-page, 2-column, same-page multi-paragraph, bibliographic, and 1-to-1 inferred footnotes."""
     explicit_parent_by_cont: dict[str, tuple[str, str]] = {}
@@ -103,6 +104,14 @@ def assemble_global_footnotes(
         cur_plain = str(b.get("plain_text") or "").lstrip()
         return bool(prev_last_plain and ends_sentence_stop(prev_last_plain) and cur_plain[:1].isupper())
 
+    absorbed_ids: set[str] = set(getattr(container_plan, "absorbed_block_ids", ()) or ())
+    leading_by_fn: dict[str, list[dict[str, Any]]] = dict(getattr(container_plan, "leading_by_fn_bid", {}) or {})
+    trailing_by_fn: dict[str, list[dict[str, Any]]] = dict(getattr(container_plan, "trailing_by_fn_bid", {}) or {})
+    synthetic_after_fn: dict[str, list[dict[str, Any]]] = dict(
+        getattr(container_plan, "synthetic_fn_after_bid", {}) or {}
+    )
+    margins_by_fn: dict[str, list[dict[str, Any]]] = dict(getattr(container_plan, "margin_notes_by_fn_bid", {}) or {})
+
     inferred_single_labels: dict[str, str] = {}
     for pnum, p_blocks in by_page.items():
         callouts: list[str] = []
@@ -111,6 +120,8 @@ def assemble_global_footnotes(
         prev_type: str | None = None
         prev_fn = False
         for b in p_blocks:
+            if b["block_id"] in absorbed_ids:
+                continue
             bt = b["type"]
             if bt in FOOTNOTE_CALLOUT_CARRIERS:
                 for m in extract_inline_markers(str(b.get("tagged_text") or "")):
@@ -148,8 +159,49 @@ def assemble_global_footnotes(
     last_fn_on_page: dict[int, dict[str, Any]] = {}
     last_bbox_by_note: dict[str, Any] = {}
 
+    def _tail_tagged(entry_obj: dict[str, Any]) -> str:
+        raw_ch = entry_obj.get("_raw_children") or []
+        if raw_ch:
+            return str(raw_ch[-1].get("tagged_text") or "")
+        return str(entry_obj.get("tagged_text") or "")
+
+    def _attach_plan_extras(target_entry: dict[str, Any], anchor_bid: str, cur_pnum: int) -> None:
+        if anchor_bid in trailing_by_fn:
+            extra_ch = list(trailing_by_fn[anchor_bid])
+            target_entry.setdefault("_raw_children", []).extend(extra_ch)
+            target_entry["end_page"] = max(
+                int(target_entry["end_page"]),
+                *(int(cb["page_number"]) for cb in extra_ch),
+            )
+            last_bbox_by_note[target_entry["note_id"]] = extra_ch[-1].get("bbox")
+        if anchor_bid in margins_by_fn:
+            target_entry.setdefault("_raw_margin_notes", []).extend(margins_by_fn[anchor_bid])
+        if anchor_bid in synthetic_after_fn:
+            for syn in synthetic_after_fn[anchor_bid]:
+                syn_id = f"tmpfn-{len(assembled) + 1:04d}"
+                syn_p = int(syn["page_number"])
+                syn_entry = {
+                    "note_id": syn_id,
+                    "label": str(syn["label"]),
+                    "match_labels": list(split_note_label_markers(str(syn["label"])) or (str(syn["label"]),)),
+                    "page_number": syn_p,
+                    "end_page": int(syn["end_page"]),
+                    "printed_folio": folio_by_page.get(syn_p, str(syn_p)),
+                    "tagged_text": "",
+                    "continues_to_next": False,
+                    "source_block_ids": [],
+                    "_owner_block_ids": list(syn.get("owner_block_ids") or []),
+                    "_raw_children": list(syn.get("children") or []),
+                    "linked_from_block_id": None,
+                    "is_bibliographic": False,
+                }
+                assembled.append(syn_entry)
+                last_fn_on_page[cur_pnum] = syn_entry
+
     for blk in ordered_fn_blocks:
         pnum = int(blk["page_number"])
+        if blk["block_id"] in absorbed_ids:
+            continue
         if blk["type"] != "footnote":
             prev_non_fn_type_by_page[pnum] = blk["type"]
             continue
@@ -169,7 +221,7 @@ def assemble_global_footnotes(
         eff_prev_type = "footnote" if pnum in last_fn_on_page else prev_non_fn_type_by_page.get(pnum)
         cand_same_pre = last_fn_on_page.get(pnum)
         cand_left_plain = (
-            re.sub(r"</(?:i|b|sc|sup|sub|unclear)>", "", cand_same_pre["tagged_text"]).rstrip() if cand_same_pre else ""
+            re.sub(r"</(?:i|b|sc|sup|sub|unclear)>", "", _tail_tagged(cand_same_pre)).rstrip() if cand_same_pre else ""
         )
         continues_open_same_sentence = bool(
             cand_same_pre is not None
@@ -195,8 +247,8 @@ def assemble_global_footnotes(
                 elif int(cand_parent["end_page"]) < pnum:
                     prev_last = last_fn_on_page.get(int(cand_parent["end_page"]))
                     if prev_last is not None and prev_last is not cand_parent:
-                        cand_tail = re.sub(r"</(?:i|b|sc|sup|sub|unclear)>", "", cand_parent["tagged_text"]).rstrip()
-                        last_tail = re.sub(r"</(?:i|b|sc|sup|sub|unclear)>", "", prev_last["tagged_text"]).rstrip()
+                        cand_tail = re.sub(r"</(?:i|b|sc|sup|sub|unclear)>", "", _tail_tagged(cand_parent)).rstrip()
+                        last_tail = re.sub(r"</(?:i|b|sc|sup|sub|unclear)>", "", _tail_tagged(prev_last)).rstrip()
                         if re.search(r"[.?!][\"'”’)\]]*$", cand_tail) and not re.search(
                             r"[.?!][\"'”’)\]]*$", last_tail
                         ):
@@ -215,7 +267,7 @@ def assemble_global_footnotes(
                 parent_entry = next((fn for fn in prev_page_notes if fn.get("continues_to_next")), prev_page_notes[-1])
             else:
                 parent_entry = assembled[-1]
-            if parent_entry["tagged_text"].rstrip().endswith(("-", "‐")):
+            if _tail_tagged(parent_entry).rstrip().endswith(("-", "‐")):
                 hyphen_act = "drop_soft_hyphen"
         elif (
             eff_label is None
@@ -236,38 +288,52 @@ def assemble_global_footnotes(
             and assembled[-1]["end_page"] == pnum - 1
         ):
             parent_entry = assembled[-1]
-            if parent_entry["tagged_text"].rstrip().endswith(("-", "‐")):
+            if _tail_tagged(parent_entry).rstrip().endswith(("-", "‐")):
                 hyphen_act = "drop_soft_hyphen"
 
         if parent_entry is not None:
-            left_txt = parent_entry["tagged_text"].rstrip()
-            cont_txt = blk["tagged_text"].lstrip()
-            if plain.startswith("*;") and parent_entry.get("is_bibliographic"):
-                cont_txt = re.sub(r"^\s*\*\s*", "", cont_txt)
-            turn_tag = (
-                " " if (same_page_para_join or pnum == parent_entry["end_page"]) else f" [[FNFOLIO:{pnum}:{folio}]] "
-            )
-            # Any join on the note's own page, whether found by position or by the run's continuation decisions.
-            if (same_page_para_join or pnum == parent_entry["end_page"]) and starts_note_paragraph(
-                last_bbox_by_note.get(parent_entry["note_id"]), blk.get("bbox"), left_txt, plain
-            ):
-                parent_entry["tagged_text"] = f"{left_txt}\n\n{cont_txt}"
-            else:
-                parent_entry["tagged_text"] = join_boundary_tagged_pair(
-                    left_txt,
-                    cont_txt,
-                    separator=turn_tag,
-                    explicit_action=hyphen_act if not same_page_para_join and hyphen_act != "none" else None,
-                    joined_counts=cell_joined_counts,
-                    hyphen_counts=cell_hyphen_counts,
+            if parent_entry.get("_raw_children"):
+                parent_entry["_raw_children"].append(
+                    {
+                        **blk,
+                        "_as_fn_para": True,
+                        "_same_page_join": same_page_para_join,
+                        "_hyphen_action": hyphen_act,
+                    }
                 )
+                parent_entry.setdefault("_owner_block_ids", []).append(bid)
+            else:
+                left_txt = parent_entry["tagged_text"].rstrip()
+                cont_txt = blk["tagged_text"].lstrip()
+                if plain.startswith("*;") and parent_entry.get("is_bibliographic"):
+                    cont_txt = re.sub(r"^\s*\*\s*", "", cont_txt)
+                turn_tag = (
+                    " "
+                    if (same_page_para_join or pnum == parent_entry["end_page"])
+                    else f" [[FNFOLIO:{pnum}:{folio}]] "
+                )
+                # Any join on the note's own page, whether found by position or by the run's continuation decisions.
+                if (same_page_para_join or pnum == parent_entry["end_page"]) and starts_note_paragraph(
+                    last_bbox_by_note.get(parent_entry["note_id"]), blk.get("bbox"), left_txt, plain
+                ):
+                    parent_entry["tagged_text"] = f"{left_txt}\n\n{cont_txt}"
+                else:
+                    parent_entry["tagged_text"] = join_boundary_tagged_pair(
+                        left_txt,
+                        cont_txt,
+                        separator=turn_tag,
+                        explicit_action=hyphen_act if not same_page_para_join and hyphen_act != "none" else None,
+                        joined_counts=cell_joined_counts,
+                        hyphen_counts=cell_hyphen_counts,
+                    )
+                parent_entry["source_block_ids"].append(bid)
             last_bbox_by_note[parent_entry["note_id"]] = blk.get("bbox")
             parent_entry["end_page"] = max(int(parent_entry["end_page"]), pnum)
             parent_entry["continues_to_next"] = bool(blk.get("continues_to_next", False))
-            parent_entry["source_block_ids"].append(bid)
             note_by_block_id[bid] = parent_entry
             note_id_by_block_id[bid] = parent_entry["note_id"]
             last_fn_on_page[pnum] = parent_entry
+            _attach_plan_extras(parent_entry, bid, pnum)
             continue
 
         temp_id = f"tmpfn-{len(assembled) + 1:04d}"
@@ -280,24 +346,43 @@ def assemble_global_footnotes(
             list(split_note_label_markers(str(eff_label)) or (str(eff_label),)) if eff_label is not None else []
         )
         body_tagged = strip_leading_note_marker(blk["tagged_text"], eff_label)
-        entry = {
-            "note_id": temp_id,
-            "label": label,
-            "match_labels": match_labels,
-            "page_number": pnum,
-            "end_page": pnum,
-            "printed_folio": folio,
-            "tagged_text": body_tagged,
-            "continues_to_next": bool(blk.get("continues_to_next", False)),
-            "source_block_ids": [bid],
-            "linked_from_block_id": None,
-            "is_bibliographic": is_biblio,
-        }
+        if bid in leading_by_fn:
+            lead_children = list(leading_by_fn[bid])
+            entry = {
+                "note_id": temp_id,
+                "label": label,
+                "match_labels": match_labels,
+                "page_number": pnum,
+                "end_page": pnum,
+                "printed_folio": folio,
+                "tagged_text": "",
+                "continues_to_next": bool(blk.get("continues_to_next", False)),
+                "source_block_ids": [],
+                "_owner_block_ids": [bid],
+                "_raw_children": [*lead_children, {**blk, "_as_fn_para": True, "tagged_text": body_tagged}],
+                "linked_from_block_id": None,
+                "is_bibliographic": is_biblio,
+            }
+        else:
+            entry = {
+                "note_id": temp_id,
+                "label": label,
+                "match_labels": match_labels,
+                "page_number": pnum,
+                "end_page": pnum,
+                "printed_folio": folio,
+                "tagged_text": body_tagged,
+                "continues_to_next": bool(blk.get("continues_to_next", False)),
+                "source_block_ids": [bid],
+                "linked_from_block_id": None,
+                "is_bibliographic": is_biblio,
+            }
         assembled.append(entry)
         note_by_block_id[bid] = entry
         note_id_by_block_id[bid] = temp_id
         last_fn_on_page[pnum] = entry
         last_bbox_by_note[temp_id] = blk.get("bbox")
+        _attach_plan_extras(entry, bid, pnum)
 
     for fn_entry in assembled:
         fn_entry["tagged_text"], _, _ = parse_tagged_text(fn_entry["tagged_text"])
@@ -350,7 +435,8 @@ def finalize_section_footnotes(
         t_nid = fn["note_id"]
         if t_nid in claimed_global_notes or fn.get("suppressed_duplicate"):
             continue
-        if fn["linked_from_block_id"] is None and any(b in sec_footnote_block_ids for b in fn["source_block_ids"]):
+        owner_ids = [*fn["source_block_ids"], *(fn.get("_owner_block_ids") or [])]
+        if fn["linked_from_block_id"] is None and any(b in sec_footnote_block_ids for b in owner_ids):
             chosen.append(fn)
             claimed_global_notes.add(t_nid)
 
@@ -362,7 +448,9 @@ def finalize_section_footnotes(
         id_remap[fn["note_id"]] = final_id
         is_unlinked = bool(fn.get("linked_from_block_id") is None and not fn.get("is_bibliographic"))
         clean_copy = {
-            k: v for k, v in fn.items() if k not in {"is_bibliographic", "match_labels", "suppressed_duplicate"}
+            k: v
+            for k, v in fn.items()
+            if k not in {"is_bibliographic", "match_labels", "suppressed_duplicate", "_owner_block_ids"}
         }
         clean_copy["note_id"] = final_id
         clean_copy["is_unlinked"] = is_unlinked
@@ -418,7 +506,8 @@ def link_sub_note_callouts(
                 return m.group(0)
             if target not in linked:
                 linked.append(target)
-                target["linked_from_block_id"] = parent["source_block_ids"][0]
+                owner_src = parent["source_block_ids"] or parent.get("_owner_block_ids") or [parent["note_id"]]
+                target["linked_from_block_id"] = owner_src[0]
             nid = target["note_id"]
             occurrences[nid] = occurrences.get(nid, 0) + 1
             return f"<sup>[[NOTE:{nid}:{occurrences[nid]}:{m.group(1)}]]</sup>"
@@ -444,7 +533,7 @@ def rewrite_section_note_ids(
             text,
         )
 
-    for node in nodes:
+    def _rewrite_node(node: dict[str, Any]) -> None:
         if "tagged_text" in node and isinstance(node["tagged_text"], str):
             node["tagged_text"] = _sub(node["tagged_text"])
         if "caption_tagged" in node and isinstance(node["caption_tagged"], str):
@@ -458,6 +547,14 @@ def rewrite_section_note_ids(
                     if "tagged_text" in c:
                         c["tagged_text"] = _sub(c["tagged_text"])
 
+    for node in nodes:
+        _rewrite_node(node)
+
     for fn in footnotes:
         if "tagged_text" in fn:
             fn["tagged_text"] = _sub(fn["tagged_text"])
+        for m in fn.get("margin_notes") or []:
+            if "tagged_text" in m:
+                m["tagged_text"] = _sub(m["tagged_text"])
+        for child in fn.get("nodes") or []:
+            _rewrite_node(child)

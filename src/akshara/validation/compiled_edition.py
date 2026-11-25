@@ -61,6 +61,13 @@ _TEI_NS = "{http://www.tei-c.org/ns/1.0}"
 _XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
 
+def _iter_section_content_nodes(sec: dict[str, Any]) -> list[dict[str, Any]]:
+    nodes = list(sec.get("nodes") or [])
+    for fn in sec.get("footnotes") or []:
+        nodes.extend(fn.get("nodes") or [])
+    return nodes
+
+
 def count_ast_leaked_entities_and_pseudo_tags(ast_doc: dict[str, Any]) -> int:
     """Count literal HTML character entities (`&amp;`, `&#x1e9b;`, `&cogon;`) in plain fields and
     non-canonical HTML/MathML/LaTeX pseudo-tags (`<frac>`, `<math>`, `<font>`) in tagged fields.
@@ -80,7 +87,7 @@ def count_ast_leaked_entities_and_pseudo_tags(ast_doc: dict[str, Any]) -> int:
         return len(_NON_CANONICAL_TAG_RE.findall(s))
 
     for sec in ast_doc.get("sections") or []:
-        for node in sec.get("nodes") or []:
+        for node in _iter_section_content_nodes(sec):
             total += _count_plain(node.get("plain_text")) + _count_plain(node.get("caption_plain"))
             total += _count_tagged(node.get("tagged_text")) + _count_tagged(node.get("caption_tagged"))
             for mn in node.get("margin_notes") or []:
@@ -98,6 +105,8 @@ def count_ast_leaked_entities_and_pseudo_tags(ast_doc: dict[str, Any]) -> int:
                 fn_plain = re.sub(r"</?(?:i|b|sc|sup|sub|unclear)>", "", fn_tag)
                 fn_plain = fn_plain.replace("&lt;", "<").replace("&gt;", ">")
             total += _count_plain(fn_plain) + _count_tagged(fn_tag)
+            for mn in fn.get("margin_notes") or []:
+                total += _count_plain(mn.get("plain_text")) + _count_tagged(mn.get("tagged_text"))
     return total
 
 
@@ -109,7 +118,7 @@ def count_ast_escaped_pseudo_tags(ast_doc: dict[str, Any]) -> int:
         return len(_ESCAPED_PSEUDO_TAG_RE.findall(str(val))) if val and "&lt;" in str(val) else 0
 
     for sec in ast_doc.get("sections") or []:
-        for node in sec.get("nodes") or []:
+        for node in _iter_section_content_nodes(sec):
             total += _cnt(node.get("tagged_text")) + _cnt(node.get("caption_tagged"))
             for mn in node.get("margin_notes") or []:
                 total += _cnt(mn.get("tagged_text"))
@@ -119,6 +128,8 @@ def count_ast_escaped_pseudo_tags(ast_doc: dict[str, Any]) -> int:
                         total += _cnt(cell.get("tagged_text") or cell.get("text"))
         for fn in sec.get("footnotes") or []:
             total += _cnt(fn.get("tagged_text"))
+            for mn in fn.get("margin_notes") or []:
+                total += _cnt(mn.get("tagged_text"))
     return total
 
 
@@ -280,7 +291,7 @@ def count_ast_thead_rowspan_overflows(ast_doc: dict[str, Any]) -> int:
     """Count table `header_rows` cells whose `rowspan` spills past `len(header_rows)` into `<tbody>`."""
     overflows = 0
     for sec in ast_doc.get("sections") or []:
-        for node in sec.get("nodes") or []:
+        for node in _iter_section_content_nodes(sec):
             if node.get("kind") != "table":
                 continue
             hrows = node.get("header_rows") or []
@@ -295,7 +306,7 @@ def count_ast_section_note_callouts(ast_doc: dict[str, Any]) -> Counter[str]:
     """Count exact `[[NOTE:nid:...]]` callout occurrences across `ast_doc['sections']` (excluding `tables_index` copies)."""
     counts: Counter[str] = Counter()
     for sec in ast_doc.get("sections") or []:
-        for node in sec.get("nodes") or []:
+        for node in _iter_section_content_nodes(sec):
             for field in ("tagged_text", "caption_tagged"):
                 val = node.get(field)
                 if val:
@@ -312,6 +323,9 @@ def count_ast_section_note_callouts(ast_doc: dict[str, Any]) -> Counter[str]:
         for fn in sec.get("footnotes") or []:
             if fn.get("tagged_text"):
                 counts.update(_AST_NOTE_ID_RE.findall(str(fn["tagged_text"])))
+            for m in fn.get("margin_notes") or []:
+                if m.get("tagged_text"):
+                    counts.update(_AST_NOTE_ID_RE.findall(str(m["tagged_text"])))
     return counts
 
 

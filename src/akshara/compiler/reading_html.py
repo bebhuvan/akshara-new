@@ -343,12 +343,61 @@ def chapter_html(
         out.insert(3, ch.page_id_anchor(sec_start))
 
     if ch.refs or len(ch.used) < len(ch.notes):
-        out.append(_notes_html(ch))
+        out.append(_notes_html(ch, figure_src=figure_src))
     out.append("</section>")
     return ch.sid, title, "\n".join(out)
 
 
-def _notes_html(ch: Chapter) -> str:
+def _render_fn_children_html(
+    ch: Chapter, fn: dict[str, Any], figure_src: Callable[[str], str | None]
+) -> tuple[str, str]:
+    """Render optional footnote `margin_notes` and child `nodes` (D1) for EPUB 3 and One-Page HTML."""
+    side_parts = [
+        f'<p class="fn-side">{ch.inline(str(m.get("tagged_text") or ""))}</p>'
+        for m in fn.get("margin_notes") or []
+        if str(m.get("tagged_text") or "").strip()
+    ]
+    child_parts: list[str] = []
+    for cnode in fn.get("nodes") or []:
+        ckind = cnode.get("kind")
+        ctagged = str(cnode.get("tagged_text") or "")
+        if ckind == "table":
+            child_parts.append(_table(ch, cnode))
+        elif ckind == "figure":
+            src = figure_src(str(cnode["image_src"])) if cnode.get("image_src") else None
+            cap = ch.inline(str(cnode.get("caption_tagged") or ""))
+            if src:
+                img = f'<img src="{esc(src)}" alt="{esc(str(cnode.get("alt_text") or ""))}"'
+                img += "/>" if ch.xhtml else ' loading="lazy">'
+                child_parts.append(
+                    f'<figure class="fn-fig">{img}' + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>"
+                )
+            else:
+                cap_html = f' <span class="cap">{cap}</span>' if cap else ""
+                child_parts.append(f'<p class="missing">{esc(str(cnode.get("placeholder_label") or ""))}{cap_html}</p>')
+        elif ckind == "heading":
+            child_parts.append(f'<p class="fn-head">{ch.inline(ctagged)}</p>')
+        elif ckind == "verse":
+            vlines = [ln for ln in split_tagged_lines(ctagged) if ln.strip()]
+            vbody = verse_inner_html(
+                [ch.inline(ln) for ln in vlines],
+                stanza_label=cnode.get("stanza_label"),
+                xhtml=ch.xhtml,
+                label_class="sn",
+                line_class="l",
+            )
+            child_parts.append(f'<p class="stanza fn-stanza">{vbody}</p>')
+        elif ckind == "blockquote":
+            joined = " ".join(ln.strip() for ln in ctagged.split("\n") if ln.strip())
+            child_parts.append(f'<blockquote class="fn-quote"><p>{ch.inline(joined)}</p></blockquote>')
+        elif ckind == "list_item":
+            child_parts.append(f'<p class="li">{ch.inline(ctagged)}</p>')
+        elif ctagged.strip():
+            child_parts.append(f'<p class="fn-p">{ch.inline(ctagged)}</p>')
+    return "".join(side_parts), "".join(child_parts)
+
+
+def _notes_html(ch: Chapter, *, figure_src: Callable[[str], str | None]) -> str:
     items = []
     # A note's own text may cite a sub-note (D71); rendering it inserts that group right after the note, so
     # this loop reaches it next, and the unlinked list is read only after every note body has been rendered.
@@ -358,27 +407,32 @@ def _notes_html(ch: Chapter) -> str:
         idx += 1
         ch.sub_note_at = idx
         body = ch.inline(str(grp["fn"].get("tagged_text") or ""))
+        side_html, children_html = _render_fn_children_html(ch, grp["fn"], figure_src)
         ch.sub_note_at = None
         backs = grp["backlinks"]
         if len(backs) == 1:
             back = f'<a href="#{backs[0]}" role="doc-backlink" aria-label="Back to the text">↑</a>'
         else:
             back = " ".join(
-                f'<a href="#{rid}" role="doc-backlink" aria-label="Back to reference {idx}">↑{idx}</a>'
-                for idx, rid in enumerate(backs, start=1)
+                f'<a href="#{rid}" role="doc-backlink" aria-label="Back to reference {b_i}">↑{b_i}</a>'
+                for b_i, rid in enumerate(backs, start=1)
             )
+        lead_inner = f'<span class="nm">{esc(grp["mark"])}</span> ' + (f"{body} {back}" if body else back)
         if ch.xhtml:
             items.append(
                 f'<aside id="{grp["id"]}" epub:type="footnote" role="doc-footnote">'
-                f'<p><span class="nm">{esc(grp["mark"])}</span> {body} {back}</p></aside>'
+                f"{side_html}<p>{lead_inner}</p>{children_html}</aside>"
             )
+        elif side_html or children_html:
+            items.append(f'<li id="{grp["id"]}">{side_html}<p class="fn-lead">{lead_inner}</p>{children_html}</li>')
         else:
-            items.append(f'<li id="{grp["id"]}"><span class="nm">{esc(grp["mark"])}</span> {body} {back}</li>')
+            items.append(f'<li id="{grp["id"]}">{lead_inner}</li>')
     for fn in [fn for nid, fn in ch.notes.items() if nid not in ch.used]:
         raw_lbl = str(fn.get("label") or "").strip()
         raw_body = str(fn.get("tagged_text") or "")
         plain_body = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", raw_body).lstrip()
         body = ch.inline(raw_body)
+        side_html, children_html = _render_fn_children_html(ch, fn, figure_src)
         if fn.get("is_unlinked"):
             # Said in the same words as the web reader and the Markdown, so a reader knows no mark points here.
             fol = esc(str(fn.get("printed_folio") or fn.get("page_number") or ""))
@@ -390,12 +444,14 @@ def _notes_html(ch: Chapter) -> str:
         else:
             lbl_disp = esc(raw_lbl) if raw_lbl.startswith("[") else f"{esc(raw_lbl or 'Note')}."
             prefix_html = f'<span class="nm">{lbl_disp}</span> '
-        items.append(
-            # No mark in the text points here, so it stays in the reading order (a pop-up type would hide it).
-            f'<aside class="loose" role="doc-footnote"><p>{prefix_html}{body}</p></aside>'
-            if ch.xhtml
-            else f"<li>{prefix_html}{body}</li>"
-        )
+        if ch.xhtml:
+            items.append(
+                f'<aside class="loose" role="doc-footnote">{side_html}<p>{prefix_html}{body}</p>{children_html}</aside>'
+            )
+        elif side_html or children_html:
+            items.append(f'<li>{side_html}<p class="fn-lead">{prefix_html}{body}</p>{children_html}</li>')
+        else:
+            items.append(f"<li>{prefix_html}{body}</li>")
     if ch.xhtml:
         return '<section class="notes" role="doc-endnotes" aria-label="Notes">' + "".join(items) + "</section>"
     return '<aside class="notes" aria-label="Notes"><ol>' + "".join(items) + "</ol></aside>"

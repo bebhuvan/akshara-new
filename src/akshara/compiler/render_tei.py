@@ -462,12 +462,77 @@ def _render_section_div(
                 if str(fn["note_id"]) in emitted_ref_ids
                 else ""
             )
-            # A note's printed breaks (D72): a new paragraph of the note, or a verse or list line.
-            inner = _tin(str(fn.get("tagged_text") or "")).replace("\n\n", '<lb type="paragraph"/>')
-            inner = inner.replace("\n", "<lb/>")
-            fn_xml_rows.append(
-                f'      <item><note xml:id="{nid}" place="foot" n="{lbl}"{unlinked_attr}{corresp}>{inner}</note></item>'
-            )
+            fn_nodes = list(fn.get("nodes") or [])
+            fn_margins = list(fn.get("margin_notes") or [])
+            if not fn_nodes and not fn_margins:
+                # A note's printed breaks (D72): a new paragraph of the note, or a verse or list line.
+                inner = _tin(str(fn.get("tagged_text") or "")).replace("\n\n", '<lb type="paragraph"/>')
+                inner = inner.replace("\n", "<lb/>")
+                fn_xml_rows.append(
+                    f'      <item><note xml:id="{nid}" place="foot" n="{lbl}"{unlinked_attr}{corresp}>{inner}</note></item>'
+                )
+            else:
+                fn_parts: list[str] = []
+                for fm in fn_margins:
+                    role_m = html.escape(str(fm.get("role") or "gloss"))
+                    fn_parts.append(
+                        f'<note place="margin" type="{role_m}">{_tin(str(fm.get("tagged_text") or ""))}</note>'
+                    )
+                raw_lead = str(fn.get("tagged_text") or "")
+                if raw_lead.strip():
+                    for para in raw_lead.split("\n\n"):
+                        if para.strip():
+                            fn_parts.append(f"<p>{_tin(para).replace(chr(10), '<lb/>')}</p>")
+                c_idx = 0
+                while c_idx < len(fn_nodes):
+                    cn = fn_nodes[c_idx]
+                    ck = cn.get("kind")
+                    if ck == "list_item":
+                        li_xml: list[str] = []
+                        while c_idx < len(fn_nodes) and fn_nodes[c_idx].get("kind") == "list_item":
+                            li_xml.append(f"<item>{_tin(str(fn_nodes[c_idx].get('tagged_text') or ''))}</item>")
+                            c_idx += 1
+                        fn_parts.append(f"<list>{''.join(li_xml)}</list>")
+                        continue
+                    if ck == "table":
+                        fn_parts.append(
+                            _render_tei_table(
+                                cn,
+                                archive_id=archive_id,
+                                global_seen_pages=global_seen_pages,
+                                local_surfaces=local_surfaces,
+                                emitted_ref_ids=emitted_ref_ids,
+                                indent="        ",
+                            )
+                        )
+                    elif ck == "figure":
+                        fid = html.escape(str(cn.get("figure_id") or "fig"))
+                        g_xml = (
+                            f'<graphic url="../{html.escape(str(cn["image_src"]))}"/>' if cn.get("image_src") else ""
+                        )
+                        h_xml = f"<head>{_tin(str(cn['caption_tagged']))}</head>" if cn.get("caption_tagged") else ""
+                        d_txt = html.escape(str(cn.get("alt_text") or cn.get("placeholder_label") or ""))
+                        d_xml = f"<figDesc>{d_txt}</figDesc>" if d_txt else ""
+                        fn_parts.append(f'<figure xml:id="{fid}">{g_xml}{h_xml}{d_xml}</figure>')
+                    elif ck == "verse":
+                        vl = [
+                            f"<l>{_tin(ln)}</l>"
+                            for ln in split_tagged_lines(str(cn.get("tagged_text") or ""))
+                            if ln.strip()
+                        ]
+                        if vl:
+                            fn_parts.append(f"<lg>{''.join(vl)}</lg>")
+                    elif ck == "heading":
+                        fn_parts.append(f'<p rend="fn-heading">{_tin(str(cn.get("tagged_text") or ""))}</p>')
+                    elif ck == "blockquote":
+                        fn_parts.append(f"<quote><p>{_tin(str(cn.get('tagged_text') or ''))}</p></quote>")
+                    elif str(cn.get("tagged_text") or "").strip():
+                        fn_parts.append(f"<p>{_tin(str(cn.get('tagged_text') or '')).replace(chr(10), '<lb/>')}</p>")
+                    c_idx += 1
+                fn_xml_rows.append(
+                    f'      <item><note xml:id="{nid}" place="foot" n="{lbl}"{unlinked_attr}{corresp}>'
+                    f"{''.join(fn_parts)}</note></item>"
+                )
         out.append(
             '  <div type="notes">\n    <list type="footnotes">\n' + "\n".join(fn_xml_rows) + "\n    </list>\n  </div>"
         )

@@ -193,6 +193,41 @@ def _plan_table_layout(
     return sz, ix, "wide", page_w_in, _col_spec(cmin, cpref, avail_pt)
 
 
+def _plan_fn_table_layout(
+    head_rows: list[dict[str, Any]], body_rows: list[dict[str, Any]], cols: int
+) -> tuple[float, float, str]:
+    """Portrait-only zero-overlap layout planner for tables embedded inside a footnote container."""
+    min_em, pref_em = _measure_table_columns(head_rows, body_rows, cols)
+    avail_pt = 296.0
+    cands = [(7.6, 0.24), (7.0, 0.22), (6.4, 0.20), (5.8, 0.18), (5.2, 0.16)]
+    chosen_sz, chosen_ix = cands[-1]
+    chosen_cmin: list[float] = []
+    chosen_cpref: list[float] = []
+    for sz, ix in cands:
+        cmin = [(m + 2.0 * ix) * sz + 1.6 for m in min_em]
+        cpref = [max(cm, (p + 2.0 * ix) * sz + 1.6) for cm, p in zip(cmin, pref_em)]
+        chosen_sz, chosen_ix, chosen_cmin, chosen_cpref = sz, ix, cmin, cpref
+        if sum(cmin) <= avail_pt - 4.0:
+            break
+    t_min = sum(chosen_cmin)
+    if t_min > avail_pt - 2.0 and t_min > 0:
+        chosen_sz = max(4.6, round(chosen_sz * ((avail_pt - 4.0) / t_min), 2))
+        chosen_cmin = [(m + 2.0 * chosen_ix) * chosen_sz + 1.4 for m in min_em]
+        chosen_cpref = [max(cm, (p + 2.0 * chosen_ix) * chosen_sz + 1.4) for cm, p in zip(chosen_cmin, pref_em)]
+        t_min = sum(chosen_cmin)
+    if sum(chosen_cpref) <= avail_pt * 0.94 and cols <= 5:
+        return chosen_sz, chosen_ix, str(cols)
+    slack = max(0.0, avail_pt - t_min)
+    wants = [max(0.0, p - m) for m, p in zip(chosen_cmin, chosen_cpref)]
+    t_want = sum(wants)
+    alloc = (
+        [m + slack * (w / t_want) for m, w in zip(chosen_cmin, wants)]
+        if t_want > 0
+        else [m + slack / max(1, cols) for m in chosen_cmin]
+    )
+    return chosen_sz, chosen_ix, "(" + ", ".join(f"{w:.2f}fr" for w in alloc) + ")"
+
+
 _TEMPLATE = r"""
 #set document(title: __TITLE__, author: __AUTHOR__)
 #set text(font: ("EB Garamond", "Noto Serif", "Noto Serif Devanagari", "Noto Serif Bengali", "Noto Serif Gujarati", "Noto Serif Tamil", "Noto Serif Kannada", "Noto Serif Telugu", "Noto Serif Hebrew", "Noto Naskh Arabic", "Noto Sans Modi"),
@@ -350,4 +385,30 @@ _TEMPLATE = r"""
   set par(first-line-indent: 0pt, spacing: 0.5em)
   body
 }
+#let fn-side-note(body) = text(size: 8pt, style: "italic", fill: luma(70), body)
+#let fn-subhead(body) = block(above: 0.55em, below: 0.25em, sticky: true,
+  text(size: 8.6pt, style: "italic", par(first-line-indent: 0pt, hanging-indent: 0pt, justify: false, body)))
+#let fn-para(body) = block(above: 0.48em, below: 0.25em,
+  par(first-line-indent: 0pt, hanging-indent: 0pt, leading: 0.5em, body))
+#let fn-verse(lines) = block(above: 0.45em, below: 0.4em, pad(left: 1.1em, {
+  set par(justify: false, first-line-indent: 0pt, hanging-indent: 1em, spacing: 0.35em)
+  for l in lines { par(l) }
+}))
+#let fn-plate(src, cap, alt) = block(above: 0.55em, below: 0.5em, width: 100%, {
+  align(center, layout(avail => {
+    let max-w = avail.width * 0.96
+    let nat = measure(image(src, width: max-w))
+    if nat.height > 2.2in { image(src, width: max-w, height: 2.2in, fit: "contain", alt: alt) }
+    else { image(src, width: max-w, alt: alt) }
+  }))
+  if cap != [] {
+    block(above: 0.3em, align(center, text(size: 8pt, par(first-line-indent: 0pt, hanging-indent: 0pt, justify: false, cap))))
+  }
+})
+#let fn-table(size, cap, body) = block(above: 0.65em, below: 0.55em, width: 100%, {
+  set text(size: size * 1pt, number-type: "lining", number-width: "tabular", hyphenate: true)
+  set par(justify: false, first-line-indent: 0pt, hanging-indent: 0pt, leading: 0.38em)
+  if cap != [] { block(below: 0.3em, sticky: true, align(center, text(size: (size + 0.4) * 1pt, cap))) }
+  align(center, body)
+})
 """

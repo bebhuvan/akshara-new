@@ -1,16 +1,7 @@
 """Single Unified BookAST Assembler.
 
-Every output format (Web HTML, Hugo, EPUB 3, Print PDF, Markdown, CSV/Tidy Datasets, and Proofing UI)
-compiles exclusively from `BookAST`, guaranteeing zero semantic drift across formats:
-- Replays book-scoped anchor-matched corrections from `books/<book_id>/corrections/`
-- Solves monotonic Roman + Arabic printed folios (filtering octavo binder signatures like `b`, `G`, `H`)
-- Upgrades 1-column leader-dot colonial ledgers (`Rs. As. P.`) and stitches 2-page Verso–Recto spread tables
-- Partitions frontmatter, chapters, and appendices via `chapter_map.json`, TOC-anchored block slicing, or heading hierarchy
-- Stitches cross-page paragraphs with tag-preserving dehyphenation and inline `[p. N]` folio markers
-- Links inline superscript callouts (`* † ‡ § ‖ ¶`, numbers, letters, including `(1)`/`[*]`) to footnotes with unique XML ref IDs
-- Merges multi-page and horizontal-spread statistical tables with auto-inferred `colspan` headers
-- Crops `<figure>` illustrations and attaches adjacent `caption` blocks
-- Emits explicit `[Page N unavailable — inspect source scan]` banners on fail-closed pages
+Compiles post-correction BlockIR into the canonical `BookAST` consumed by every output format
+(Web HTML, Hugo, EPUB 3, Print PDF, Markdown, TEI P5 XML, CSV/Tidy Datasets, and Proofing UI).
 """
 
 from __future__ import annotations
@@ -23,6 +14,10 @@ from pathlib import Path
 from typing import Any
 
 from akshara.compiler.chapter_map import resolve_manual_sections
+from akshara.compiler.footnote_containers import (
+    materialize_footnote_containers,
+    partition_footnote_containers,
+)
 from akshara.compiler.heading_levels import reconcile_section_heading_levels
 from akshara.compiler.margin_notes import map_margin_notes
 from akshara.compiler.ast_tables import (
@@ -190,6 +185,7 @@ def build_book_ast(
     spread_pairs = detect_horizontal_spread_page_pairs(clean_blocks)
 
     # Pre-stitch footnotes globally BEFORE section slicing so cross-page/shared-page notes never orphan
+    fn_container_plan = partition_footnote_containers(clean_blocks)
     global_footnotes, global_note_id_by_block_id = assemble_global_footnotes(
         clean_blocks,
         cont_map,
@@ -197,6 +193,7 @@ def build_book_ast(
         spread_pairs,
         cell_joined_counts=cell_joined_counts,
         cell_hyphen_counts=cell_hyphen_counts,
+        container_plan=fn_container_plan,
     )
 
     # Partition book into sections (from `books/<id>/chapter_map.json` if present, else TOC-anchored / heading-inferred)
@@ -286,7 +283,13 @@ def build_book_ast(
         else:
             sec_pages = [p for p in range(start_p, end_p + 1) if p in pages_by_num]
 
-        sec_footnote_block_ids = {b["block_id"] for b in sec_blocks if b["type"] == "footnote"}
+        sec_footnote_block_ids = {
+            b["block_id"]
+            for b in sec_blocks
+            if b["type"] == "footnote" or b["block_id"] in fn_container_plan.absorbed_block_ids
+        }
+        if fn_container_plan.absorbed_block_ids:
+            sec_blocks = [b for b in sec_blocks if b["block_id"] not in fn_container_plan.absorbed_block_ids]
 
         # Stitch 2-page Verso–Recto horizontal spread tables & split spread headings within this section
         sec_blocks = stitch_section_horizontal_spreads(sec_blocks)
@@ -317,6 +320,30 @@ def build_book_ast(
         pending_titles: list[dict[str, Any]] = []
         occ_by_temp_nid: dict[str, int] = {}
         section_claimed_temp_nids: list[str] = []
+
+        def _link_notes(target_blk: dict[str, Any]) -> str:
+            return _attach_inline_note_refs(
+                target_blk,
+                footnotes_list=global_footnotes,
+                note_id_by_block_id=global_note_id_by_block_id,
+                cont_map=cont_map,
+                spread_pairs=spread_pairs,
+                occ_by_nid=occ_by_temp_nid,
+                claimed_order=section_claimed_temp_nids,
+            )
+
+        def _build_cells(row_blk: dict[str, Any]) -> list[dict[str, Any]]:
+            return _build_ast_table_cells(
+                row_blk,
+                global_footnotes,
+                global_note_id_by_block_id,
+                cont_map,
+                spread_pairs,
+                occ_by_temp_nid,
+                section_claimed_temp_nids,
+                cell_joined_counts=cell_joined_counts,
+                cell_hyphen_counts=cell_hyphen_counts,
+            )
 
         def _flush_paragraph() -> None:
             nonlocal open_paragraph
@@ -539,37 +566,21 @@ def build_book_ast(
                     continue
 
                 btype = blk["type"]
-                if btype in {"table_row", "illustration", "caption"}:
-                    tagged_with_notes = blk["tagged_text"]
-                else:
-                    tagged_with_notes = _attach_inline_note_refs(
-                        blk,
-                        footnotes_list=global_footnotes,
-                        note_id_by_block_id=global_note_id_by_block_id,
-                        cont_map=cont_map,
-                        spread_pairs=spread_pairs,
-                        occ_by_nid=occ_by_temp_nid,
-                        claimed_order=section_claimed_temp_nids,
-                    )
+                tagged_with_notes = (
+                    blk["tagged_text"] if btype in {"table_row", "illustration", "caption"} else _link_notes(blk)
+                )
                 attached_margins = margin_by_target.get(bid, [])
                 for m_note in attached_margins:
-                    # A callout printed in a margin note (`acc. A. D. 1018.³`) links to its footnote like any other.
                     if ("<sup>" in m_note["tagged_text"] or "(" in m_note["tagged_text"]) and "[[NOTE:" not in m_note[
                         "tagged_text"
                     ]:
                         m_note["plain_text"] = strip_footnote_callouts_plain(m_note["tagged_text"])
-                        m_note["tagged_text"] = _attach_inline_note_refs(
+                        m_note["tagged_text"] = _link_notes(
                             {
                                 "block_id": m_note["block_id"],
                                 "page_number": m_note["page_number"],
                                 "tagged_text": m_note["tagged_text"],
-                            },
-                            footnotes_list=global_footnotes,
-                            note_id_by_block_id=global_note_id_by_block_id,
-                            cont_map=cont_map,
-                            spread_pairs=spread_pairs,
-                            occ_by_nid=occ_by_temp_nid,
-                            claimed_order=section_claimed_temp_nids,
+                            }
                         )
 
                 if btype == "table_caption":
@@ -599,17 +610,7 @@ def build_book_ast(
                     )
                     if not defer_tbl:
                         _flush_paragraph()
-                    row_cells = _build_ast_table_cells(
-                        blk,
-                        global_footnotes,
-                        global_note_id_by_block_id,
-                        cont_map,
-                        spread_pairs,
-                        occ_by_temp_nid,
-                        section_claimed_temp_nids,
-                        cell_joined_counts=cell_joined_counts,
-                        cell_hyphen_counts=cell_hyphen_counts,
-                    )
+                    row_cells = _build_cells(blk)
                     role = blk.get("table_role") or "data"
                     row_end_page = int(blk.get("end_page") or pnum)
                     is_repeated_cont_header = (
@@ -781,15 +782,7 @@ def build_book_ast(
                         adj_cap_blk=adj_cap_blk,
                         pending_titles=pending_titles,
                         consumed_caption_ids=consumed_caption_ids,
-                        attach_note_refs_fn=lambda target_blk: _attach_inline_note_refs(
-                            target_blk,
-                            footnotes_list=global_footnotes,
-                            note_id_by_block_id=global_note_id_by_block_id,
-                            cont_map=cont_map,
-                            spread_pairs=spread_pairs,
-                            occ_by_nid=occ_by_temp_nid,
-                            claimed_order=section_claimed_temp_nids,
-                        ),
+                        attach_note_refs_fn=_link_notes,
                         cell_joined_counts=cell_joined_counts,
                         cell_hyphen_counts=cell_hyphen_counts,
                         pages_by_num=pages_by_num,
@@ -991,6 +984,24 @@ def build_book_ast(
             section_claimed_temp_nids=section_claimed_temp_nids,
             sec_footnote_block_ids=sec_footnote_block_ids,
             claimed_global_notes=claimed_global_notes,
+        )
+        table_counter, figure_counter = materialize_footnote_containers(
+            sec_footnotes,
+            sec_id=sec_id,
+            slug=slug,
+            folio_by_page=folio_by_page,
+            pages_by_num=pages_by_num,
+            attach_note_refs_fn=_link_notes,
+            build_table_cells_fn=_build_cells,
+            cell_joined_counts=cell_joined_counts,
+            cell_hyphen_counts=cell_hyphen_counts,
+            source_pdf_path=source_pdf_path,
+            figures_out_dir=figures_out_dir,
+            resolved_run_dir=resolved_run_dir,
+            tables_index=tables_index,
+            figures_index=figures_index,
+            table_counter=table_counter,
+            figure_counter=figure_counter,
         )
         if id_remap:
             rewrite_section_note_ids(nodes, sec_footnotes, id_remap)
@@ -1511,18 +1522,7 @@ def _build_ast_table_cells(
     return out
 
 
-_SLUG_LIGATURES = str.maketrans(
-    {
-        "æ": "ae",
-        "œ": "oe",
-        "ß": "ss",
-        "ſ": "s",
-        "đ": "d",
-        "ł": "l",
-        "ø": "o",
-        "þ": "th",
-    }
-)
+_SLUG_LIGATURES = str.maketrans({"æ": "ae", "œ": "oe", "ß": "ss", "ſ": "s", "đ": "d", "ł": "l", "ø": "o", "þ": "th"})
 
 
 def _slugify(value: str) -> str:

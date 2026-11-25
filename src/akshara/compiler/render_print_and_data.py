@@ -128,14 +128,54 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
             lines.append("\n### Notes\n")
             for fn in sec["footnotes"]:
                 fol = fn.get("printed_folio") or fn.get("page_number") or ""
+                body_md = _md_note_body(fn["tagged_text"]) if str(fn.get("tagged_text") or "").strip() else ""
                 if fn.get("is_unlinked"):
                     lbl_prefix = f"({fn['label']}) " if fn["label"] not in {"Unmarked", "Note"} else ""
-                    lines.append(
-                        f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}] {_md_note_body(fn['tagged_text'])}"
+                    lead_line = f"[^{fn['note_id']}]: {lbl_prefix}[Unlinked note, p. {fol}]" + (
+                        f" {body_md}" if body_md else ""
                     )
                 else:
                     lbl_fmt = str(fn["label"]) if str(fn["label"]).startswith("[") else f"({fn['label']})"
-                    lines.append(f"[^{fn['note_id']}]: {lbl_fmt} {_md_note_body(fn['tagged_text'])}")
+                    lead_line = f"[^{fn['note_id']}]: {lbl_fmt}" + (f" {body_md}" if body_md else "")
+                lines.append(lead_line)
+                for fm in fn.get("margin_notes") or []:
+                    lbl_m = "Locus" if fm.get("role") == "locus" else "Margin"
+                    lines.append(f"\n    > _[{lbl_m}: {_md_notes(str(fm.get('tagged_text') or ''))}]_")
+                for cnode in fn.get("nodes") or []:
+                    ck = cnode.get("kind")
+                    if ck == "table":
+                        tbl_md = _table_to_markdown(cnode).strip()
+                        if tbl_md:
+                            lines.append("\n" + "\n".join(f"    {ln}" if ln else "" for ln in tbl_md.splitlines()))
+                    elif ck == "figure":
+                        cap = cnode.get("caption_plain") or cnode.get("alt_text") or ""
+                        if cnode.get("image_src"):
+                            lines.append(f"\n    ![{cap}](../{cnode['image_src']})")
+                        else:
+                            ph = (
+                                cnode.get("placeholder_label")
+                                or f"[Illustration on p. {cnode.get('printed_folio', '')}: {cap}]"
+                            )
+                            lines.append(f"\n    *{ph}*")
+                    elif ck == "heading":
+                        lines.append(f"\n    **{_md_notes(str(cnode.get('tagged_text') or ''))}**")
+                    elif ck == "verse":
+                        vl = [v for v in split_tagged_lines(str(cnode.get("tagged_text") or "")) if v.strip()]
+                        if vl:
+                            lines.append(
+                                "\n"
+                                + "\n".join(
+                                    f"    > {_md_notes(v)}" + ("  " if i + 1 < len(vl) else "")
+                                    for i, v in enumerate(vl)
+                                )
+                            )
+                    elif ck == "blockquote":
+                        lines.append(f"\n    > {_md_notes(str(cnode.get('tagged_text') or ''))}")
+                    elif ck == "list_item":
+                        lines.append(f"\n    - {_md_notes(str(cnode.get('tagged_text') or ''))}")
+                    elif str(cnode.get("tagged_text") or "").strip():
+                        p_md = _LEADING_OL_MARKER_RE.sub(r"\1\\.\2", _md_notes(str(cnode["tagged_text"])))
+                        lines.append(f"\n    {p_md}")
             lines.append("")
 
     return atomic_write_text(out_md_path, "\n".join(lines).strip() + "\n")

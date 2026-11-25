@@ -215,8 +215,33 @@ def _build_book_search_records(sections: list[dict[str, Any]]) -> list[dict[str,
                     }
                 )
         for fn in sec.get("footnotes") or []:
-            _, fn_txt, _ = parse_tagged_text(clean_re.sub(" ", str(fn.get("tagged_text") or "")))
-            fn_txt = re.sub(r"\s+", " ", fn_txt).strip()
+            fn_parts: list[str] = []
+            for fm in fn.get("margin_notes") or []:
+                _, fm_p, _ = parse_tagged_text(clean_re.sub(" ", str(fm.get("tagged_text") or "")))
+                if fm_p.strip():
+                    fn_parts.append(fm_p.strip())
+            _, lead_p, _ = parse_tagged_text(clean_re.sub(" ", str(fn.get("tagged_text") or "")))
+            if lead_p.strip():
+                fn_parts.append(lead_p.strip())
+            for cn in fn.get("nodes") or []:
+                ck = cn.get("kind")
+                if ck == "table":
+                    if cn.get("caption"):
+                        fn_parts.append(str(cn["caption"]))
+                    for r in [*(cn.get("header_rows") or []), *(cn.get("body_rows") or [])]:
+                        for c in r.get("cells") or []:
+                            cp = str(c.get("plain_text") or "").strip()
+                            if cp:
+                                fn_parts.append(cp)
+                elif ck == "figure":
+                    ft = str(cn.get("caption_plain") or cn.get("alt_text") or "").strip()
+                    if ft:
+                        fn_parts.append(ft)
+                else:
+                    _, cp_txt, _ = parse_tagged_text(clean_re.sub(" ", str(cn.get("tagged_text") or "")))
+                    if cp_txt.strip():
+                        fn_parts.append(cp_txt.strip())
+            fn_txt = re.sub(r"\s+", " ", " ".join(fn_parts)).strip()
             if fn_txt:
                 records.append(
                     {
@@ -692,10 +717,79 @@ def _render_section_html(
                 )
             else:
                 back_html = f'<strong class="fn-backlink">{lbl_disp}</strong>'
+            fn_lead_raw = str(fn.get("tagged_text") or "")
+            fn_lead_html = (
+                f' <span class="fn-body">{note_breaks_html(_resolve_note_links_html(fn_lead_raw, scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids))}</span>'
+                if fn_lead_raw.strip()
+                else ""
+            )
+            fn_side_html = "".join(
+                f'<aside class="fn-sidenote">{_resolve_note_links_html(str(m.get("tagged_text") or ""), scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</aside>'
+                for m in fn.get("margin_notes") or []
+            )
+            fn_child_parts: list[str] = []
+            for cn in fn.get("nodes") or []:
+                ck = cn.get("kind")
+                if ck == "table":
+                    fn_child_parts.append(
+                        _render_html_table(
+                            cn,
+                            scans_rel_prefix=scans_rel_prefix,
+                            archive_id=archive_id,
+                            emitted_ref_ids=emitted_ref_ids,
+                            seen_page_ids=seen_page_ids,
+                        )
+                    )
+                elif ck == "figure":
+                    ph = (
+                        cn.get("placeholder_label")
+                        or f"[Plate on p. {cn.get('printed_folio', '')}: {cn.get('alt_text', '')}]"
+                    )
+                    im_h = (
+                        f'<img src="../../{html.escape(str(cn["image_src"]))}" alt="{html.escape(str(cn.get("alt_text") or ""))}" loading="lazy">'
+                        if cn.get("image_src")
+                        else f'<div class="figure-placeholder">{html.escape(str(ph))}</div>'
+                    )
+                    cp_h = (
+                        f"<figcaption>{_resolve_note_links_html(str(cn['caption_tagged']), scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</figcaption>"
+                        if cn.get("caption_tagged")
+                        else ""
+                    )
+                    fn_child_parts.append(
+                        f'<figure class="archival-plate fn-plate" id="{html.escape(str(cn.get("figure_id") or ""))}">{im_h}{cp_h}</figure>'
+                    )
+                elif ck == "heading":
+                    fn_child_parts.append(
+                        f'<p class="fn-subhead">{_resolve_note_links_html(str(cn.get("tagged_text") or ""), scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</p>'
+                    )
+                elif ck == "verse":
+                    vl_html = verse_inner_html(
+                        [
+                            _resolve_note_links_html(
+                                ln,
+                                scans_rel_prefix=scans_rel_prefix,
+                                archive_id=archive_id,
+                                emitted_ref_ids=emitted_ref_ids,
+                                seen_page_ids=seen_page_ids,
+                            )
+                            for ln in split_tagged_lines(str(cn.get("tagged_text") or ""))
+                            if ln.strip()
+                        ],
+                        stanza_label=cn.get("stanza_label"),
+                    )
+                    fn_child_parts.append(f'<div class="verse-stanza fn-verse">{vl_html}</div>')
+                elif ck == "blockquote":
+                    fn_child_parts.append(
+                        f'<blockquote class="fn-quote"><p>{_resolve_note_links_html(str(cn.get("tagged_text") or ""), scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</p></blockquote>'
+                    )
+                elif str(cn.get("tagged_text") or "").strip():
+                    fn_child_parts.append(
+                        f'<p class="fn-para">{_resolve_note_links_html(str(cn.get("tagged_text") or ""), scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</p>'
+                    )
+            fn_children_wrap = f'<div class="fn-children">{"".join(fn_child_parts)}</div>' if fn_child_parts else ""
             fn_items.append(
                 f'<li id="{nid}" class="apparatus-item" role="doc-endnote">'
-                f"{back_html} "
-                f'<span class="fn-body">{note_breaks_html(_resolve_note_links_html(fn["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids))}</span>'
+                f"{fn_side_html}{back_html}{fn_lead_html}{fn_children_wrap}"
                 f"</li>"
             )
         footnotes_html = (

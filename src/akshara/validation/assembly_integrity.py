@@ -78,13 +78,21 @@ def _plain(text: Any) -> str:
 
 def _text_fields(ast_doc: dict[str, Any]) -> list[str]:
     out: list[str] = []
+
+    def _collect_node(node: dict[str, Any]) -> None:
+        out.extend(str(node.get(f) or "") for f in ("tagged_text", "caption_tagged"))
+        out.extend(str(m.get("tagged_text") or "") for m in node.get("margin_notes") or [])
+        for row in (node.get("header_rows") or []) + (node.get("body_rows") or []):
+            out.extend(str(c.get("tagged_text") or c.get("text") or "") for c in row.get("cells") or [])
+
     for sec in ast_doc.get("sections") or []:
         for node in sec.get("nodes") or []:
-            out.extend(str(node.get(f) or "") for f in ("tagged_text", "caption_tagged"))
-            out.extend(str(m.get("tagged_text") or "") for m in node.get("margin_notes") or [])
-            for row in (node.get("header_rows") or []) + (node.get("body_rows") or []):
-                out.extend(str(c.get("tagged_text") or c.get("text") or "") for c in row.get("cells") or [])
-        out.extend(str(fn.get("tagged_text") or "") for fn in sec.get("footnotes") or [])
+            _collect_node(node)
+        for fn in sec.get("footnotes") or []:
+            out.append(str(fn.get("tagged_text") or ""))
+            out.extend(str(m.get("tagged_text") or "") for m in fn.get("margin_notes") or [])
+            for child in fn.get("nodes") or []:
+                _collect_node(child)
     return out
 
 

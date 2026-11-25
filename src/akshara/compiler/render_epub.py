@@ -555,6 +555,9 @@ a.nref { font-size: 0.7em; vertical-align: super; line-height: 0; text-decoratio
 .pg { display: inline-block; width: 1px; height: 0.75em; margin: 0 1px; vertical-align: -0.05em; background: currentColor; opacity: 0.22; }
 .pg.pb { display: none; }
 section.notes { margin-top: 2em; font-size: 0.85em; } section.notes p { text-indent: 0; margin: 0.4em 0; }
+section.notes .fn-side { font-style: italic; opacity: 0.8; margin: 0.35em 0 0.15em; }
+section.notes .fn-head { font-style: italic; margin: 0.55em 0 0.2em; }
+section.notes .fn-fig { margin: 0.7em 0; } section.notes .table-wrap { margin: 0.6em 0; }
 .nm { display: inline-block; min-width: 1.2em; }
 .titlepage { text-align: center; margin-top: 18%; }
 .titlepage p { text-indent: 0; }

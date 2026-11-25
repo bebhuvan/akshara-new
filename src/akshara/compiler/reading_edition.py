@@ -419,6 +419,9 @@ def _close_node_spacing(node: dict[str, Any], quotes: list[int]) -> int:
                 if isinstance(val, str) and val:
                     cell["tagged_text"], n = close_printer_spacing(val, table_cell=True)
                     changes += n
+    for child in node.get("nodes") or []:
+        if isinstance(child, dict):
+            changes += _close_node_spacing(child, quotes)
     return changes
 
 

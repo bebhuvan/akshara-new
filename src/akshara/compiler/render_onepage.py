@@ -90,6 +90,11 @@ a.nref{font-size:.68em;vertical-align:.5em;line-height:0;text-decoration:none;co
 aside.notes{margin-top:2.6em;border-top:1px solid var(--rule);padding-top:1em;font-size:.82em;line-height:1.45;color:var(--ink2)}
 aside.notes ol{list-style:none;padding:0;margin:0}
 aside.notes li{margin:.5em 0;padding-left:1.4em;text-indent:-1.4em}
+aside.notes li p{text-indent:0!important;margin:.35em 0}
+aside.notes .fn-lead{text-indent:-1.4em!important;margin-top:0}
+aside.notes .fn-side{font-style:italic;color:var(--ink3);margin:.3em 0 .15em}
+aside.notes .fn-head{font-style:italic;margin:.55em 0 .2em}
+aside.notes .table-wrap,aside.notes figure{margin:.75em 0;text-indent:0}
 aside.notes li:target{color:var(--ink)}
 aside.notes .nm{color:var(--accent);display:inline-block;min-width:1.2em;text-indent:0}
 aside.notes a[role=doc-backlink]{text-decoration:none;color:var(--ink3)}

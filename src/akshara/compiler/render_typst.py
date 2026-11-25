@@ -22,6 +22,7 @@ from akshara.compiler.reading_edition import with_opening_small_caps
 from akshara.compiler.typst_template import (
     _TEMPLATE,
     _measure_table_columns as _measure_table_columns,
+    _plan_fn_table_layout,
     _plan_table_layout,
 )
 
@@ -57,16 +58,89 @@ def str_lit(text: str) -> str:
 class _Notes:
     """A section's footnotes, set at the foot of the page with the printer's own mark."""
 
-    def __init__(self, footnotes: list[dict[str, Any]]):
+    def __init__(self, footnotes: list[dict[str, Any]], *, plates_on_disk: set[str] | None = None):
         self.by_id = {str(fn.get("note_id")): fn for fn in footnotes}
         self.used: set[str] = set()
         self.emitted_on_page: set[str] = set()
+        self.plates_on_disk: set[str] = plates_on_disk or set()
 
     def reset_page(self) -> None:
         self.emitted_on_page.clear()
 
     def unused(self) -> list[dict[str, Any]]:
         return [fn for nid, fn in self.by_id.items() if nid not in self.used]
+
+
+def _render_fn_child_table(node: dict[str, Any], notes: _Notes) -> str:
+    raw_heads = list(node.get("header_rows") or [])
+    raw_bodies = list(node.get("body_rows") or [])
+    cols = _effective_table_cols(int(node.get("column_count") or 1), raw_heads, raw_bodies)
+    taken: dict[tuple[int, int], bool] = {}
+    head_rows = _align_headers_to_body(raw_heads, raw_bodies)
+    size, inset_x, col_spec = _plan_fn_table_layout(head_rows, raw_bodies, cols)
+    caption = inline(str(node.get("caption_tagged") or node.get("caption") or ""), notes, emitted_page_labels=None)
+    header = _table_cells(head_rows, cols, notes, taken, 0, emitted_page_labels=None)
+    body = _table_cells(raw_bodies, cols, notes, taken, len(head_rows), emitted_page_labels=None)
+    parts = ["table.hline(stroke: 0.5pt)"]
+    if header:
+        parts.append(f"table.header({', '.join(header)}, table.hline(stroke: 0.35pt))")
+    parts += body + ["table.hline(stroke: 0.5pt)"]
+    return (
+        f"#fn-table({size}, [{caption}], "
+        f"table(columns: {col_spec}, stroke: none, inset: (x: {inset_x}em, y: 0.18em), {', '.join(parts)}))"
+    )
+
+
+def _render_fn_content(fn: dict[str, Any], notes: _Notes) -> str:
+    """Render a footnote's optional cut-in side-notes, lead-in text, and embedded child nodes."""
+    parts: list[str] = []
+    side_chunks = [
+        f"#fn-side-note[{inline(str(m.get('tagged_text') or ''), notes, emitted_page_labels=None)}]"
+        for m in fn.get("margin_notes") or []
+        if str(m.get("tagged_text") or "").strip()
+    ]
+    lead = inline(str(fn.get("tagged_text") or ""), notes, emitted_page_labels=None)
+    if side_chunks:
+        parts.append(" · ".join(side_chunks) + (" — " if lead else ""))
+    if lead:
+        parts.append(lead)
+    inline_open = not parts
+    for cnode in fn.get("nodes") or []:
+        ckind = cnode.get("kind")
+        ctagged = str(cnode.get("tagged_text") or "")
+        if ckind == "table":
+            parts.append(_render_fn_child_table(cnode, notes))
+            inline_open = False
+        elif ckind == "figure":
+            src = cnode.get("image_src")
+            cap = inline(str(cnode.get("caption_tagged") or ""), notes, emitted_page_labels=None)
+            if src and str(src) in notes.plates_on_disk:
+                parts.append(
+                    f"#fn-plate({str_lit('/' + str(src))}, [{cap}], {str_lit(str(cnode.get('alt_text') or ''))})"
+                )
+            else:
+                miss = esc(str(cnode.get("placeholder_label") or ""))
+                parts.append(f"#fn-para[{miss}" + (f" — {cap}]" if cap else "]"))
+            inline_open = False
+        elif ckind == "heading":
+            if inline_open:
+                parts.append(f'#text(style: "italic")[{inline(ctagged, notes, emitted_page_labels=None)}]')
+                inline_open = False
+            else:
+                parts.append(f"#fn-subhead[{inline(ctagged, notes, emitted_page_labels=None)}]")
+        elif ckind == "verse":
+            vlines = [ln for ln in ctagged.split("\n") if ln.strip()]
+            if vlines:
+                vbody = ", ".join(f"[{inline(ln, notes, emitted_page_labels=None)}]" for ln in vlines)
+                parts.append(f"#fn-verse(({vbody},))")
+                inline_open = False
+        elif ckind in {"paragraph", "blockquote", "list_item", "imprint"}:
+            if inline_open:
+                parts.append(inline(ctagged, notes, emitted_page_labels=None))
+                inline_open = False
+            else:
+                parts.append(f"#fn-para[{inline(ctagged, notes, emitted_page_labels=None)}]")
+    return "".join(parts)
 
 
 def _emit_pg_anchor(pnum: int | None, emitted_page_labels: set[int] | None) -> str:
@@ -115,11 +189,18 @@ def inline(
                 continue
             notes.emitted_on_page.add(nid)
             # Never emit global <page-N> labels inside a footnote body (footnotes may repeat on later pages).
-            body = inline(str(fn.get("tagged_text") or ""), notes, emitted_page_labels=None)
+            body = _render_fn_content(fn, notes)
             # A footnote never sits inside a superscript: Typst sets its own mark.
             closing_sup = "]" if stack and stack[-1] == "sup" else ""
             reopen = "#super[" if closing_sup else ""
-            out.append(f"{closing_sup}#footnote(numbering: _ => [{mark}])[#h(0.3em){body}]{reopen}")
+            first_child_kind = (fn.get("nodes") or [{}])[0].get("kind") if fn.get("nodes") else None
+            has_inline_start = bool(
+                str(fn.get("tagged_text") or "").strip()
+                or fn.get("margin_notes")
+                or first_child_kind in {"heading", "paragraph", "blockquote", "list_item", "imprint"}
+            )
+            lead_gap = "#h(0.3em)" if has_inline_start else ""
+            out.append(f"{closing_sup}#footnote(numbering: _ => [{mark}])[{lead_gap}{body}]{reopen}")
             continue
         m = _FOLIO_RE.fullmatch(part)
         if m:
@@ -311,7 +392,7 @@ def _section(
     folio_targets: dict[str, tuple[str, int]] | None = None,
     book_volume: int | None = None,
 ) -> str:
-    notes = _Notes(list(sec.get("footnotes") or []))
+    notes = _Notes(list(sec.get("footnotes") or []), plates_on_disk=plates_on_disk)
     d_label = str(sec.get("display_label") or "")
     d_title = str(sec.get("display_title") or "")
     runhead = _short_runhead(d_title or str(sec.get("title") or ""))
@@ -426,7 +507,7 @@ def _section(
             raw_lbl = str(fn.get("label") or "").strip()
             raw_body = str(fn.get("tagged_text") or "")
             plain_body = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", raw_body).lstrip()
-            body = inline(raw_body, notes)
+            body = _render_fn_content(fn, notes)
             if fn.get("is_unlinked"):
                 fol = str(fn.get("printed_folio") or fn.get("page_number") or "")
                 lbl_prefix = f"#strong[{esc(raw_lbl)}] " if raw_lbl and raw_lbl not in {"Unmarked", "Note"} else ""
@@ -520,12 +601,13 @@ def render_typst_pdf(
     book_id = str(reading_doc["book_id"])
     lang = str((reading_doc.get("metadata") or {}).get("language") or "en")
     # A plate whose image is not in the edition folder is named in the text instead of stopping the book.
-    plates_on_disk = {
-        str(n.get("image_src"))
+    all_fig_nodes = [
+        n
         for s in reading_doc.get("sections") or []
-        for n in s.get("nodes") or []
-        if n.get("kind") == "figure" and n.get("image_src") and (edition_root / str(n["image_src"])).is_file()
-    }
+        for n in [*(s.get("nodes") or []), *(cn for fn in s.get("footnotes") or [] for cn in fn.get("nodes") or [])]
+        if n.get("kind") == "figure" and n.get("image_src")
+    ]
+    plates_on_disk = {str(n["image_src"]) for n in all_fig_nodes if (edition_root / str(n["image_src"])).is_file()}
     plate_widths: dict[str, int] = {}
     for src in sorted(plates_on_disk):
         try:
@@ -582,6 +664,9 @@ def render_typst_pdf(
                     compile_source = compile_source.replace(
                         f"#plate({str_lit('/' + src)},",
                         f"#plate({str_lit(jpg_rel)},",
+                    ).replace(
+                        f"#fn-plate({str_lit('/' + src)},",
+                        f"#fn-plate({str_lit(jpg_rel)},",
                     )
                 tmp_typ = tmp_path / f"{book_id}.typ"
                 tmp_typ.write_text(compile_source, encoding="utf-8")

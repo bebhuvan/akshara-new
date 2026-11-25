@@ -377,6 +377,12 @@ body.editorial-shell {
   color: var(--ink-muted);
 }
 .fn-ref a { color: var(--accent-burgundy); text-decoration: none; padding: 0 0.12em; }  .fn-body br.fn-para { display: block; content: ""; margin-top: 0.45em; }
+.fn-sidenote { font-size: 0.86rem; font-style: italic; color: var(--ink-secondary); margin: 0.3rem 0 0.2rem; }
+.fn-children { margin: 0.45rem 0 0.25rem; }
+.fn-children .ledger-table-wrap { margin: 0.75rem 0; }
+.fn-children .fn-plate { margin: 0.75rem 0; }
+.fn-subhead { font-style: italic; font-weight: 600; margin: 0.55rem 0 0.2rem; }
+.fn-para { margin: 0.35rem 0; }
 
 .chapter-pagination {
   margin-top: 4rem;
