@@ -69,15 +69,9 @@ def test_hierarchical_index_tree_dash_ditto_and_all_renderers(tmp_path: Path) ->
             "Sanskrit, 10.\n— grammar, importance of, 10.\n— — rules of euphony, 11.",
             page=3,
         ),
-        _blk(
-            "p0003-b0004",
-            "index_entry",
-            "Agriculture, state of at\n<i>Angada-puram</i>, 10.\n<i>Animalaya</i>, 11.",
-            page=3,
-        ),
         _blk("p0003-b0005", "index_entry", "Shipping, Indian, 10.", page=3),
         _blk("p0003-b0006", "index_entry", "„ foreign evidences of, 11.", page=3),
-        # Page turn inside ditto run: #page-4 must stay preserved!
+        # Page turn inside ditto run: #page-4 must stay preserved, and double-ditto stays level-1 sibling!
         _blk("p0004-b0001", "index_entry", "„ „ early proofs, 11.", page=4),
         # Flat wrapped entry remains untouched without subentries
         _blk("p0004-b0002", "index_entry", "Vipâs river, 10,\n11.", page=4),
@@ -112,7 +106,7 @@ def test_hierarchical_index_tree_dash_ditto_and_all_renderers(tmp_path: Path) ->
     idx_sec = ast_doc["sections"][-1]
     assert idx_sec["kind"] == "index"
     entries = [n for n in idx_sec["nodes"] if n["kind"] == "index_entry"]
-    assert len(entries) == 5  # Alexander, Sanskrit, Agriculture, Shipping (with 2 dittos), Vipâs
+    assert len(entries) == 4  # Alexander, Sanskrit, Shipping (with 2 ditto siblings), Vipâs
 
     # 1. Alexander: 1-level dash subentries with wrapped continuation lines rejoined
     alex = entries[0]
@@ -129,20 +123,17 @@ def test_hierarchical_index_tree_dash_ditto_and_all_renderers(tmp_path: Path) ->
     assert sansk["subentries"][0]["subentries"][0]["level"] == 2
     assert "rules of euphony" in sansk["subentries"][0]["subentries"][0]["plain_text"]
 
-    # 3. Agriculture: headword-only list
-    agri = entries[2]
-    assert agri["plain_text"] == "Agriculture, state of at"
-    assert len(agri["subentries"]) == 2
-
-    # 4. Shipping: cross-page ditto marks nested at level 1 -> level 2 with inline FOLIO preserved
-    ship = entries[3]
-    assert len(ship["subentries"]) == 1
+    # 3. Shipping: cross-page ditto marks are BOTH level-1 siblings under Shipping with inline FOLIO preserved
+    ship = entries[2]
+    assert len(ship["subentries"]) == 2
+    assert ship["subentries"][0]["level"] == 1
     assert ship["subentries"][0]["block_id"] == "p0003-b0006"
-    assert ship["subentries"][0]["subentries"][0]["block_id"] == "p0004-b0001"
-    assert "[[FOLIO:4:13]]" in ship["subentries"][0]["subentries"][0]["tagged_text"]
+    assert ship["subentries"][1]["level"] == 1
+    assert ship["subentries"][1]["block_id"] == "p0004-b0001"
+    assert "[[FOLIO:4:13]]" in ship["subentries"][1]["tagged_text"]
 
-    # 5. Flat entry untouched
-    vipas = entries[4]
+    # 4. Flat entry untouched
+    vipas = entries[3]
     assert "subentries" not in vipas
     assert "\n" in vipas["tagged_text"]
 
@@ -193,9 +184,117 @@ def test_hierarchical_index_tree_dash_ditto_and_all_renderers(tmp_path: Path) ->
 
     # TEI nested <list type="index">
     tei_txt = tei_p.read_text(encoding="utf-8")
-    assert tei_txt.count('<list type="index">') >= 5
+    assert tei_txt.count('<list type="index">') >= 4
 
     # Markdown nested indentation
     md_txt = md_p.read_text(encoding="utf-8")
     assert "\n  - — Indian river names, at the time of, 11." in md_txt
     assert "\n    - — — rules of euphony, 11." in md_txt
+
+
+def test_wrapped_hanging_indent_index_entries_stay_flat_and_double_dittos_stay_siblings() -> None:
+    """B1 + NB3 regression: wrapped single entries never split into subentries; `„ „` stays level-1 sibling."""
+    from akshara.compiler.index_tree import structure_section_index_tree
+
+    nodes = [
+        # Page-number wrap (guide-to-india-office-records-1919 p. 145)
+        {
+            "kind": "index_entry",
+            "block_id": "b1",
+            "tagged_text": (
+                "Financial consultations, Bengal,\n"
+                "  54, 55, 57, 59; India, 64; N.W.\n"
+                "  Provinces, 68, 69; Madras, 78;\n"
+                "  Bombay, 87."
+            ),
+            "plain_text": (
+                "Financial consultations, Bengal,\n"
+                "  54, 55, 57, 59; India, 64; N.W.\n"
+                "  Provinces, 68, 69; Madras, 78;\n"
+                "  Bombay, 87."
+            ),
+        },
+        # Function-word wrap (english-factories-india-1618-1621-vol-01 p. 421)
+        {
+            "kind": "index_entry",
+            "block_id": "b2",
+            "tagged_text": (
+                "Jamieson, Archibald, account of voyage to\n"
+                "  Surat, 203; narrative of the fights off\n"
+                "  Jask, 226; and of the voyage to Arabia, 285."
+            ),
+            "plain_text": (
+                "Jamieson, Archibald, account of voyage to\n"
+                "  Surat, 203; narrative of the fights off\n"
+                "  Jask, 226; and of the voyage to Arabia, 285."
+            ),
+        },
+        # Colon + semicolon continuation wrap (imperial-gazetteer-of-india-vol-04 p. 568)
+        {
+            "kind": "index_entry",
+            "block_id": "b3",
+            "tagged_text": (
+                "Carnatic, the: the War of Succession in,\n"
+                "  71-74; rivalry between French and\n"
+                "  English, 71, 72; brought under direct\n"
+                "  British administration (1801), 73."
+            ),
+            "plain_text": (
+                "Carnatic, the: the War of Succession in,\n"
+                "  71-74; rivalry between French and\n"
+                "  English, 71, 72; brought under direct\n"
+                "  British administration (1801), 73."
+            ),
+        },
+        # Colon headword with run-on semicolon lines
+        {
+            "kind": "index_entry",
+            "block_id": "b4",
+            "tagged_text": (
+                "Revenue (separate) consultations:\n"
+                "  Bengal, 52, 57, 58, 59; law, Bengal, 46; India, 64;\n"
+                "  N.W. Provinces, 69; Saugor and\n"
+                "  Nerbudda Territories, 65."
+            ),
+            "plain_text": (
+                "Revenue (separate) consultations:\n"
+                "  Bengal, 52, 57, 58, 59; law, Bengal, 46; India, 64;\n"
+                "  N.W. Provinces, 69; Saugor and\n"
+                "  Nerbudda Territories, 65."
+            ),
+        },
+        # Preposition wrap (imperial-gazetteer-of-india-vol-04 p. 568)
+        {
+            "kind": "index_entry",
+            "block_id": "b5",
+            "tagged_text": (
+                "Chandra Gupta Maurya, grandfather of\n  Asoka, 1; ruler of Northern India from\n  Bihār to Punjab, 1."
+            ),
+            "plain_text": (
+                "Chandra Gupta Maurya, grandfather of\n  Asoka, 1; ruler of Northern India from\n  Bihār to Punjab, 1."
+            ),
+        },
+        # Double ditto siblings (indian-shipping p. 332 / speeches-writings-sarojini-naidu p. 483)
+        {
+            "kind": "index_entry",
+            "block_id": "b6",
+            "tagged_text": "Fleet of the Cholas, 175",
+            "plain_text": "Fleet of the Cholas, 175",
+        },
+        {"kind": "index_entry", "block_id": "b7", "tagged_text": "„ of Mahmud, 201", "plain_text": "„ of Mahmud, 201"},
+        {
+            "kind": "index_entry",
+            "block_id": "b8",
+            "tagged_text": "„ „ Portuguese, 201",
+            "plain_text": "„ „ Portuguese, 201",
+        },
+    ]
+    out = structure_section_index_tree(nodes)
+    assert len(out) == 6
+    for flat in out[:5]:
+        assert "subentries" not in flat, f"Wrapped hanging-indent entry falsely nested: {flat}"
+    fleet = out[5]
+    assert len(fleet["subentries"]) == 2
+    assert [s["level"] for s in fleet["subentries"]] == [1, 1]
+    assert [s["plain_text"] for s in fleet["subentries"]] == ["„ of Mahmud, 201", "„ „ Portuguese, 201"]
+    assert all("subentries" not in s for s in fleet["subentries"])

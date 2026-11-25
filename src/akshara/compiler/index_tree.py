@@ -1,11 +1,11 @@
 """Hierarchical index tree assembly and cross-format rendering (DECISIONS.md D79 / Bucket D3).
 
-Parses multi-level printed index entries into structured `subentries` trees on `BookAST`
-`index_entry` nodes while leaving flat single-level index entries untouched:
+Parses multi-level printed index entries attested by explicit sub-entry markers into structured
+`subentries` trees on `BookAST` `index_entry` nodes while leaving flat and wrapped hanging-indent
+index entries untouched:
 - Em-dash / en-dash sub-entries (`—`, `——`, `———`, `— —`, `— — —`) up to depth 3.
-- Headword-only colon / dash / preposition headers introducing locator-bearing sub-items
-  (e.g. `Acts—`, `Agriculture, state of at`, `Acila / (in S. W. Arabia), 114`).
-- Consecutive typographical ditto-mark (`„`, `„ „`) entries folded under their parent headword.
+- Typographical ditto-mark (`„`, `„ „`, `„ „ „`) entries folded as level-1 siblings under their
+  parent headword (double/triple dittos repeat multiple leading words rather than nesting deeper).
 
 Provides shared tree traversal and renderer helpers for Web HTML, Hugo, EPUB 3, One-Page HTML,
 Typst Print PDF, TEI P5 XML, and Archival Markdown so every format preserves `#page-N` index
@@ -26,12 +26,8 @@ from akshara.compiler.index_links import (
 from akshara.core.tags import parse_tagged_text, split_tagged_lines
 
 _FOLIO_LEAD_RE = re.compile(r"^\s*((?:\[\[(?:FN)?FOLIO:[^\]]*\]\]\s*)+)")
-_OPEN_TAGS_LEAD_RE = re.compile(r"^(?:<(?:i|b|sc|sup|sub|unclear)>\s*)*")
 _DASH_SUB_RE = re.compile(r"^([—–]+(?:\s+[—–]+)*)(?=\s|$|[,.;:])")
 _DITTO_SUB_RE = re.compile(r"^(„(?:\s*„)*)(?=\s|$|[,.;:—–-])")
-_HAS_LOCATOR_DIGIT_RE = re.compile(r"\d")
-_HEAD_CROSSREF_RE = re.compile(r"\b(?:see|vide|q\.v\.)\b", re.I)
-_SUB_ITEM_OPEN_RE = re.compile(r"^(?:<i>|\(|[A-Z\u00C0-\u024F\u1E00-\u1EFF])")
 _TRAILING_HYPHEN_RANGE_RE = re.compile(r"\d[–—-]\s*$")
 _LEADING_DIGIT_RE = re.compile(r"^\d")
 _INLINE_PLACEHOLDER_RE = re.compile(r"\[\[(?:NOTE|ENDNOTE|FOLIO|FNFOLIO):[^\]]*\]\]")
@@ -84,13 +80,13 @@ def _dash_sub_depth(line_tagged: str) -> int:
 
 
 def _ditto_sub_depth(line_tagged: str) -> int:
-    """Return 1..3 if `line_tagged` begins with typographical ditto mark(s) (`„`, `„ „`), else 0."""
+    """Return 1 if `line_tagged` begins with typographical ditto mark(s) (`„`, `„ „`), else 0.
+
+    Multiple ditto marks repeat multiple leading words of the headword (e.g. `„ „ Portuguese` for
+    `Fleet of Portuguese`), so all ditto entries sit as level-1 siblings under the parent headword.
+    """
     _, vis_plain = _strip_lead_meta(line_tagged)
-    m = _DITTO_SUB_RE.match(vis_plain)
-    if not m:
-        return 0
-    cnt = m.group(1).count("„")
-    return min(3, max(1, cnt))
+    return 1 if _DITTO_SUB_RE.match(vis_plain) else 0
 
 
 def _join_wrapped_tagged(prev_tagged: str, next_tagged: str) -> tuple[str, str]:
@@ -124,30 +120,6 @@ def _join_wrapped_tagged(prev_tagged: str, next_tagged: str) -> tuple[str, str]:
     return ct, re.sub(r"\s+", " ", plain).strip()
 
 
-def _is_colon_or_list_headword(lines_tagged: list[str]) -> bool:
-    """True when line 0 is a locator-less headword introducing distinct line-per-subentry items."""
-    if len(lines_tagged) < 2:
-        return False
-    _, p0 = _strip_lead_meta(lines_tagged[0])
-    p0_s = p0.strip()
-    if not p0_s or _HAS_LOCATOR_DIGIT_RE.search(p0_s) or _HEAD_CROSSREF_RE.search(p0_s):
-        return False
-    if p0_s.endswith(("—", "–", ":")):
-        # Line 1 must carry substantive text (not just bare numbers)
-        _, p1 = _strip_lead_meta(lines_tagged[1])
-        return bool(re.search(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]", p1))
-    # Preposition / bare headword followed by >=2 locator-bearing sub-items (`Agriculture, state of at\n<i>...</i>`)
-    if len(lines_tagged) >= 3:
-        sub_lines = lines_tagged[1:]
-        item_hits = 0
-        for ln in sub_lines:
-            s_t, p_s = _strip_lead_meta(ln)
-            if _SUB_ITEM_OPEN_RE.match(s_t) and _HAS_LOCATOR_DIGIT_RE.search(p_s):
-                item_hits += 1
-        return item_hits >= 2 and item_hits >= len(sub_lines) * 0.65
-    return False
-
-
 def _shift_levels(subentries: list[dict[str, Any]], delta: int) -> None:
     for sub in subentries:
         sub["level"] = min(4, int(sub.get("level") or 1) + delta)
@@ -168,19 +140,17 @@ def _attach_to_stack(stack: list[tuple[int, dict[str, Any]]], raw_depth: int, ch
 
 
 def parse_index_entry_tree(node: dict[str, Any]) -> dict[str, Any]:
-    """Parse intra-node hierarchical sub-entries on an `index_entry` node.
+    """Parse intra-node hierarchical sub-entries attested by explicit dash/ditto markers.
 
-    Flat single-level entries are returned unchanged (preserving exact existing markup).
+    Flat and wrapped hanging-indent entries without explicit sub-entry markers are returned unchanged.
     """
     raw_tagged = str(node.get("tagged_text") or "")
     lines = [ln for ln in split_tagged_lines(raw_tagged) if ln.strip()]
     if len(lines) < 2:
         return node
 
-    dash_depths = [_dash_sub_depth(ln) for ln in lines]
-    has_dash_subs = any(d > 0 for d in dash_depths[1:])
-    is_list_head = (not has_dash_subs) and _is_colon_or_list_headword(lines)
-    if not has_dash_subs and not is_list_head:
+    sub_depths = [_dash_sub_depth(ln) or _ditto_sub_depth(ln) for ln in lines]
+    if not any(d > 0 for d in sub_depths[1:]):
         return node
 
     out = dict(node)
@@ -194,37 +164,16 @@ def parse_index_entry_tree(node: dict[str, Any]) -> dict[str, Any]:
 
     for idx in range(1, len(lines)):
         ln = lines[idx]
-        if has_dash_subs:
-            d = dash_depths[idx]
-            if d > 0:
-                ct, cp = _join_wrapped_tagged("", ln)
-                child: dict[str, Any] = {"tagged_text": ct, "plain_text": cp, "level": 1}
-                _attach_to_stack(stack, d, child)
-                cur_item = child
-            else:
-                ct, cp = _join_wrapped_tagged(str(cur_item.get("tagged_text") or ""), ln)
-                cur_item["tagged_text"] = ct
-                cur_item["plain_text"] = cp
+        d = sub_depths[idx]
+        if d > 0:
+            ct, cp = _join_wrapped_tagged("", ln)
+            child: dict[str, Any] = {"tagged_text": ct, "plain_text": cp, "level": 1}
+            _attach_to_stack(stack, d, child)
+            cur_item = child
         else:
-            # Headword-only list: a line starts a new sub-entry unless it is a pure continuation
-            # (e.g. wrapped digits `333, 335, 490` or lowercase continuation of the previous sub-entry)
-            s_t, p_s = _strip_lead_meta(ln)
-            starts_new = cur_item is out or bool(
-                _SUB_ITEM_OPEN_RE.match(s_t)
-                and (
-                    _HAS_LOCATOR_DIGIT_RE.search(str(cur_item.get("plain_text") or ""))
-                    or str(cur_item.get("plain_text") or "").rstrip().endswith((".", ";", "&c."))
-                )
-            )
-            if starts_new:
-                ct, cp = _join_wrapped_tagged("", ln)
-                child = {"tagged_text": ct, "plain_text": cp, "level": 1}
-                _attach_to_stack(stack, 1, child)
-                cur_item = child
-            else:
-                ct, cp = _join_wrapped_tagged(str(cur_item.get("tagged_text") or ""), ln)
-                cur_item["tagged_text"] = ct
-                cur_item["plain_text"] = cp
+            ct, cp = _join_wrapped_tagged(str(cur_item.get("tagged_text") or ""), ln)
+            cur_item["tagged_text"] = ct
+            cur_item["plain_text"] = cp
 
     return out if out.get("subentries") else node
 
