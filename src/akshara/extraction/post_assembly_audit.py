@@ -154,6 +154,8 @@ def _execute_provider_requests(
     raw_dir.mkdir(parents=True, exist_ok=True)
     results: dict[str, ProviderSuccess] = {}
     pending: list[tuple[str, ProviderRequest]] = []
+    prev_billed_jobs: dict[str, set[str]] = {}
+    prev_billed_recorded: set[str] = set()
     for key, req in requests:
         rf = raw_dir / f"{key}.json"
         if rf.is_file():
@@ -165,10 +167,13 @@ def _execute_provider_requests(
                     provenance=cached.get("provenance") or {},
                 )
                 continue
-            if cached.get("ok") is False and any(
-                tag in str(cached.get("error") or "") for tag in ("RECITATION", "SAFETY")
-            ):
-                continue
+            if cached.get("ok") is False:
+                if isinstance(cached.get("billed_batch_jobs"), list):
+                    prev_billed_jobs[key] = {str(j) for j in cached["billed_batch_jobs"] if j}
+                if cached.get("billed_recorded"):
+                    prev_billed_recorded.add(key)
+                if any(tag in str(cached.get("error") or "") for tag in ("RECITATION", "SAFETY")):
+                    continue
         pending.append((key, req))
     if not pending:
         return results
@@ -225,15 +230,27 @@ def _execute_provider_requests(
             type(provider).wait_and_collect_batches is GeminiProvider.wait_and_collect_batches
         ):
             collect_kw["raw_output_dir"] = audit_root / "evidence" / "batch_outputs"
-        collected = provider.wait_and_collect_batches([str(s["job_name"]) for s in shards], dict(pending), **collect_kw)
+        job_names = [str(s["job_name"]) for s in shards]
+        current_jobs = {j for j in job_names if j}
+        collected = provider.wait_and_collect_batches(job_names, dict(pending), **collect_kw)
         for key, _ in pending:
             res = collected.get(key)
             if isinstance(res, ProviderSuccess):
                 _record_success(key, res, 0.0, is_batch=True)
             else:
-                if isinstance(res, ProviderError):
+                prior_jobs = prev_billed_jobs.get(key, set())
+                already_billed = (bool(current_jobs) and current_jobs.issubset(prior_jobs)) or (
+                    not current_jobs and key in prev_billed_recorded
+                )
+                if isinstance(res, ProviderError) and not already_billed:
                     release_error_or_record(ledger, 0.0, f"{stage}_batch", provider, res, is_batch=True)
-                atomic_write_json(raw_dir / f"{key}.json", {"ok": False, "error": str(res)})
+                err_payload: dict[str, Any] = {"ok": False, "error": str(res)}
+                if isinstance(res, ProviderError) or already_billed:
+                    err_payload["billed_recorded"] = True
+                    merged_jobs = sorted(prior_jobs | current_jobs)
+                    if merged_jobs:
+                        err_payload["billed_batch_jobs"] = merged_jobs
+                atomic_write_json(raw_dir / f"{key}.json", err_payload)
         ledger.flush()
         return results
 

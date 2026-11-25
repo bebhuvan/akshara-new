@@ -1566,3 +1566,109 @@ def test_audit_records_billed_failures_and_resumes_complete_batch_under_ceiling(
         if ".release_without_spend(" in line
     ]
     assert direct_calls == []
+
+
+def test_audit_batch_resume_replay_does_not_double_bill_failed_rows(tmp_path: Path) -> None:
+    from types import SimpleNamespace
+
+    from akshara.core.cost import CostLedger
+    from akshara.extraction.post_assembly_audit import _execute_provider_requests
+    from akshara.providers.gemini import GeminiProvider
+
+    # Real GeminiProvider with fake client exercising P1 local batch_outputs cache + P2 billed failure recording (N1).
+    jsonl_line = json.dumps(
+        {
+            "key": "k_bad",
+            "response": {
+                "candidates": [{"content": {"parts": [{"text": "NOT VALID JSON"}]}, "finishReason": "STOP"}],
+                "usageMetadata": {"promptTokenCount": 1000, "candidatesTokenCount": 200},
+            },
+        }
+    )
+    job_counter = {"n": 0}
+    download_calls = {"n": 0}
+
+    class _FakeFiles:
+        def upload(self, *, file: str, config: dict[str, Any]):
+            return SimpleNamespace(name=f"files/in-{job_counter['n']}")
+
+        def download(self, *, file: str) -> bytes:
+            download_calls["n"] += 1
+            return (jsonl_line + "\n").encode("utf-8")
+
+        def delete(self, *, name: str) -> None:
+            return None
+
+    class _FakeBatches:
+        def create(self, *, model: str, src: str, config: dict[str, Any]):
+            job_counter["n"] += 1
+            return SimpleNamespace(name=f"batches/audit-job-{job_counter['n']}")
+
+        def get(self, *, name: str):
+            return SimpleNamespace(
+                name=name,
+                state=SimpleNamespace(name="JOB_STATE_SUCCEEDED"),
+                dest=SimpleNamespace(file_name=f"files/out-{name.rsplit('/', 1)[-1]}"),
+            )
+
+    provider = GeminiProvider(model="gemini-3.8-flash", api_key="fake-key")
+    fake_client = SimpleNamespace(files=_FakeFiles(), batches=_FakeBatches())
+    provider._get_client = lambda _genai=None: fake_client  # type: ignore[method-assign]
+    audit_root = tmp_path / "audit_n1"
+    raw_dir = audit_root / "raw_responses"
+    ledger_path = audit_root / "cost_ledger.json"
+    reqs = [("k_bad", ProviderRequest(prompt="audit", schema_name="post_assembly_structural_audit"))]
+
+    # Run 1: submits batches/audit-job-1, downloads & caches response, records 1 billed failure.
+    ledger1 = CostLedger(ledger_path, ceiling_usd=5.0, default_reservation_usd=0.01)
+    _execute_provider_requests(
+        reqs,
+        provider=provider,
+        ledger=ledger1,
+        raw_dir=raw_dir,
+        stage="audit_pass_a",
+        use_batch=True,
+        audit_root=audit_root,
+        est_in_per_req=1000,
+        est_out_per_req=200,
+    )
+    assert len(ledger1.entries) == 1
+    spent_after_run1 = ledger1.total_spent_usd
+    assert spent_after_run1 > 0.0
+    assert download_calls["n"] == 1
+
+    # Run 2 & 3: resume replays from P1 batch_outputs cache for the SAME batch job -> must NOT re-bill!
+    for _ in range(2):
+        ledger_r = CostLedger(ledger_path, ceiling_usd=5.0, default_reservation_usd=0.01)
+        _execute_provider_requests(
+            reqs,
+            provider=provider,
+            ledger=ledger_r,
+            raw_dir=raw_dir,
+            stage="audit_pass_a",
+            use_batch=True,
+            audit_root=audit_root,
+            est_in_per_req=1000,
+            est_out_per_req=200,
+        )
+        assert len(ledger_r.entries) == 1
+        assert ledger_r.total_spent_usd == pytest.approx(spent_after_run1)
+        assert download_calls["n"] == 1
+
+    # Run 4: if batch meta is cleared and a genuinely NEW batch job is submitted & fails billed, it IS recorded.
+    (audit_root / "evidence" / "batch_job_audit_pass_a.json").unlink()
+    ledger4 = CostLedger(ledger_path, ceiling_usd=5.0, default_reservation_usd=0.01)
+    _execute_provider_requests(
+        reqs,
+        provider=provider,
+        ledger=ledger4,
+        raw_dir=raw_dir,
+        stage="audit_pass_a",
+        use_batch=True,
+        audit_root=audit_root,
+        est_in_per_req=1000,
+        est_out_per_req=200,
+    )
+    assert len(ledger4.entries) == 2
+    assert ledger4.total_spent_usd == pytest.approx(spent_after_run1 * 2)
+    assert download_calls["n"] == 2
