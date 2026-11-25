@@ -843,13 +843,13 @@ def test_book_ast_missing_folio_interpolation_shoulder_suppression_and_dp_proofi
     ast_doc = json.loads(Path(manifest["outputs"]["book_ast"]).read_text(encoding="utf-8"))
     sec_summary = [(s["kind"], s["title"], s["start_page"], s["end_page"]) for s in ast_doc["sections"]]
 
-    # Verify Frontmatter, pre-CONTENTS INTRODUCTION, CONTENTS, CHAPTER I (leaf 4..6), CHAPTER II (leaf 7..8), INDEX backmatter (9..10)
+    # Verify Frontmatter, pre-CONTENTS INTRODUCTION, CONTENTS, CHAPTER I (leaf 4..6), CHAPTER II (leaf 7..8), INDEX (9..10)
     assert sec_summary[0] == ("frontmatter", "Frontmatter", 1, 1)
     assert sec_summary[1] == ("introduction", "INTRODUCTION", 2, 2)
     assert sec_summary[2] == ("frontmatter", "CONTENTS", 3, 3)
     assert sec_summary[3][0] == "chapter" and sec_summary[3][2:] == (4, 6)
     assert sec_summary[4] == ("chapter", "CHAPTER II: Seringapatam and its Vicinity", 7, 8)
-    assert sec_summary[5] == ("backmatter", "INDEX.", 9, 10)
+    assert sec_summary[5] == ("index", "INDEX.", 9, 10)
 
     # Verify repeated shoulder header `CHAPTER\nI.` on leaf 5 was suppressed AND leaf 4->5 paragraph joined seamlessly!
     ch1_nodes = ast_doc["sections"][3]["nodes"]
