@@ -292,6 +292,17 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Checked p. 281 on the scan: the last lines are in the smaller note type and complete note 5 of p. 280 ('… Throwing, Dyeing, and Weaving, when both they and' / 'the Indians could not do less than laugh in their Sleeves…'). Was typed as blockquote.",
       "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0267-b0004-dual-year-1703-4",
+      "page_number": 267,
+      "block_id_hint": "p0267-b0004",
+      "anchor_text": "According to an Account laid before Parliament on 13th January 170",
+      "op": "set_text",
+      "replacement_tagged_text": "The demand for Indian silk goods seems to have considerably risen during the years 1697–1702. The <i>MS. Letter Books</i> in the India Office do not supply us with an exact account of the total quantity of silk goods imported into England in any one year. We cannot calculate the total amount of silk goods in, say, 1698. The <i>MSS. of the House of Lords</i> and some of the pamphlets in the Bodleian Library contain, however, extremely interesting information on the subject. No survey of the East India trade would be complete without them. According to an Account laid before Parliament on 13th January 1703/4, by Davenant,<sup>3</sup> there were exported in 1698–1702 from England, Indian manufactures, mixed with Silk, Cotton and Herba to the value of £487,896 6<i>s.</i> 10 <sup>1</sup>⁄<sub>4</sub><i>d.</i>, while Wrought Silks were exported to Ireland and the Plantations as follows :",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan khan_p267_17034.png (printed p. 255) confirms Old-Style dual year '13th January 1703/4' (printed 170 with stacked 3/4, mistakenly emitted as MathML fraction by VLM); normalized to corpus dual-date form '1703/4' (M4 R1 B3).",
+      "created_at": "2026-11-25T10:00:00+00:00"
     }
   ]
 }

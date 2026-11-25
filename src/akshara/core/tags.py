@@ -101,15 +101,9 @@ _MIXED_FRAC_TIGHT_RE = re.compile(
     r"(\d+)<sup\b[^>]*>\s*(\d+)\s*</sup\s*>(?=\s*[/\u2044\u2215]\s*(?:<sub\b[^>]*>\s*)?(\d+))",
     re.IGNORECASE,
 )
-_DUAL_YEAR_DATE_CUE_RE = re.compile(
-    r"(?:\b(?:a\.?\s*d\.?|b\.?\s*c\.?|s\.?\s*a\.?|sal\.?|christ|years?|dated?|in|from|to|until|till|"
-    r"jan\.?|january|feb\.?|february|mar\.?|march|apr\.?|april|may|june|july|aug\.?|sept\.?|oct\.?|nov\.?|dec\.?)"
-    r"\.?\s*$)",
-    re.IGNORECASE,
-)
 _MEASUREMENT_UNIT_AFTER_RE = re.compile(
     r"^\s*[/\u2044\u2215]\s*(?:<sub\b[^>]*>\s*\d+\s*</sub\s*>|\d+)"
-    r"\s*(?:%|per\s*cent|miles?|yards?|feet|foot|ft\.?|inches?|in\.?|cubical|sq\.?|square|acres?|bighas?|"
+    r"\s*(?:%|per\s*cent|lakhs?|crores?|miles?|yards?|feet|foot|ft\.?|inches?|in\.?|cubical|sq\.?|square|acres?|bighas?|"
     r"lbs?\.?|oz\.?|tons?|cwts?\.?|maunds?|mds?\.?|seers?|tolas?|grains?|gallons?|bushels?|fanams?|rupees?|rs\.?|"
     r"annas?|pies?|shillings?|pence|pagodas?|candies?|cawnies?|gunthas?|hours?|days?|months?|years?)\b",
     re.IGNORECASE,
@@ -222,13 +216,11 @@ def _sub_adj_tfrac_pair(match: re.Match[str]) -> str:
 
 def _separate_mixed_fractions_tight(text: str) -> str:
     """Insert a space between an integer and a tight fraction (`72<sup>1</sup>/<sub>2</sub>` -> `72 <sup>1</sup>/<sub>2</sub>`),
-    but leave historical dual-dated years (`16<sup>89</sup>/<sub>90</sub>`, `135<sup>0</sup>/<sub>1</sub>`,
-    `Feb. 170<sup>3</sup>/<sub>4</sub>`) unsplit.
+    while leaving structurally unambiguous dual-dated years (`16<sup>89</sup>/<sub>90</sub>`, `135<sup>0</sup>/<sub>1</sub>`) unsplit.
     """
 
     def _repl(m: re.Match[str]) -> str:
         whole_s, num_s, den_s = m.group(1), m.group(2), m.group(3)
-        before = text[max(0, m.start() - 32) : m.start()]
         after = text[m.end() : m.end() + 48]
         if not _MEASUREMENT_UNIT_AFTER_RE.match(after):
             num_i, den_i = int(num_s), int(den_s)
@@ -254,8 +246,6 @@ def _separate_mixed_fractions_tight(text: str) -> str:
                     (7, 8),
                     (8, 9),
                 }:
-                    return m.group(0)
-                if (num_i, den_i) in {(1, 2), (2, 3), (3, 4)} and _DUAL_YEAR_DATE_CUE_RE.search(before):
                     return m.group(0)
         return f"{whole_s} <sup>{num_s}</sup>"
 

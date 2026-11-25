@@ -195,25 +195,35 @@ def test_escaped_newlines_from_model_json_become_real_line_breaks() -> None:
 
 
 def test_mixed_fraction_spacing_guards_dual_dated_years_but_keeps_real_fractions() -> None:
-    # Dual-dated historical years stay unsplit (no space inserted before superscript).
+    # Structurally unambiguous dual-dated historical years stay unsplit (no space inserted before superscript).
     for dual in (
         "16<sup>89</sup>/<sub>90</sub>",
         "15<sup>19</sup>\u2044<sub>20</sub>",
         "16<sup>99</sup>/<sub>00</sub>",
         "135<sup>0</sup>\u2044<sub>1</sub>",
         "140<sup>7</sup>\u2044<sub>8</sub>",
-        "dated Feb. 170<sup>3</sup>/<sub>4</sub>",
     ):
         canon, _, _ = parse_tagged_text(dual)
         assert canon == dual
 
-    # Genuine mixed fractions still gain a separating space between integer and fraction.
-    for raw, expected in (
-        ("72<sup>1</sup>/<sub>2</sub>", "72 <sup>1</sup>/<sub>2</sub>"),
-        ("172<sup>1</sup>/<sub>2</sub> miles", "172 <sup>1</sup>/<sub>2</sub> miles"),
-        ("159<sup>3</sup>/<sub>4</sub> cubical inches", "159 <sup>3</sup>/<sub>4</sub> cubical inches"),
-        ("10<sup>10</sup>/<sub>11</sub>", "10 <sup>10</sup>/<sub>11</sub>"),
-        ("148<sup>1</sup>/<sub>2</sub>", "148 <sup>1</sup>/<sub>2</sub>"),
+    # Genuine mixed fractions still gain a separating space between integer and fraction,
+    # including when preceded by common prepositions (`from 103 to 180<fraction>1/2</fraction> lakhs`).
+    for raw, expected_canon, expected_plain in (
+        ("72<sup>1</sup>/<sub>2</sub>", "72 <sup>1</sup>/<sub>2</sub>", "72 1/2"),
+        ("172<sup>1</sup>/<sub>2</sub> miles", "172 <sup>1</sup>/<sub>2</sub> miles", "172 1/2 miles"),
+        (
+            "159<sup>3</sup>/<sub>4</sub> cubical inches",
+            "159 <sup>3</sup>/<sub>4</sub> cubical inches",
+            "159 3/4 cubical inches",
+        ),
+        ("10<sup>10</sup>/<sub>11</sub>", "10 <sup>10</sup>/<sub>11</sub>", "10 10/11"),
+        ("148<sup>1</sup>/<sub>2</sub>", "148 <sup>1</sup>/<sub>2</sub>", "148 1/2"),
+        (
+            "from 103 to 180<fraction>1/2</fraction> lakhs",
+            "from 103 to 180 <sup>1</sup>/<sub>2</sub> lakhs",
+            "from 103 to 180 1/2 lakhs",
+        ),
     ):
-        canon, _, _ = parse_tagged_text(raw)
-        assert canon == expected
+        canon, plain, _ = parse_tagged_text(raw)
+        assert canon == expected_canon
+        assert plain == expected_plain

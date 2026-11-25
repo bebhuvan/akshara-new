@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "east-india-trade-17th-century-khan",
+  "check_id": "scan-check-2026-11-25-m4",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:builder-m4 (AI)",
+  "checked_at": "2026-11-25T10:00:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 267,
+      "block_id": "p0267-b0007",
+      "category": "table_blind_total_disagreement",
+      "token": "£48,314 9 10¼",
+      "verdict": "printed_as_read",
+      "note": "Checked PDF p. 267 (printed 255) at 300 dpi (khan_p267_17034.png): table total '£48,314 9 10¼' matches print and exact column sum (£18,491 2s 7d + £29,823 7s 3¼d). Refreshed page_text_sha256 after fixing dual date 1703/4 on p0267-b0004."
+    }
+  ]
+}
