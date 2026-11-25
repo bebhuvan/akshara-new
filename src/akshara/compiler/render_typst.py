@@ -94,7 +94,7 @@ def inline(
             continue
         m = _IDXLINK_RE.fullmatch(part)
         if m:
-            tok_txt = esc(re.sub(r"\.{3}", "…", html.unescape(m.group(2))))
+            tok_txt = esc(html.unescape(m.group(2)))
             out.append(f"#link(<page-{int(m.group(1))}>)[{tok_txt}]")
             continue
         m = _NOTE_RE.fullmatch(part)
@@ -138,7 +138,7 @@ def inline(
                     stack.append(tag)
                     out.append(_OPEN[tag])
                 continue
-        out.append(esc(re.sub(r"\.{3}", "…", html.unescape(part))))
+        out.append(esc(html.unescape(part)))
     out.extend("]" for _ in stack)
     return re.sub(r"#super\[\]", "", "".join(out))
 
@@ -272,7 +272,7 @@ def _cell_plain(tagged: str) -> str:
     s = _NOTE_RE.sub(lambda m: m.group(3) or "", s)
     s = _IDXLINK_RE.sub(lambda m: m.group(2), s)
     s = re.sub(r"<[^>]+>", "", s)
-    return re.sub(r"\.{3}", "…", html.unescape(s))
+    return html.unescape(s)
 
 
 def _measure_em(text: str, *, styled: bool = False) -> float:

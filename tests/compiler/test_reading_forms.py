@@ -905,6 +905,7 @@ def test_commit_2d_bold_rtl_epub_subset_plate_cap_pm_collapse_ellipsis_web_link_
     op_html = op_p.read_text(encoding="utf-8")
     assert "<b>BoldWord</b>" in op_html
     assert '<bdi dir="rtl">מָנֶה</bdi>' in op_html
+    assert "… … …" in op_html
     assert ">↑</a>" in op_html and "↩" not in op_html
 
     ep1 = ed / "epub" / "determ-2d-1.epub"

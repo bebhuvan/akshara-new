@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 
 import pytest
 
@@ -337,3 +338,107 @@ def test_commit_2d_stanza_number_alone_on_line_heading_rebase_and_spacing_fixes(
     tbl = next(n for n in nodes if n["kind"] == "table")
     assert tbl["header_rows"][0]["cells"][0]["tagged_text"] == "Event; Place"
     assert tbl["body_rows"][0]["cells"][0]["tagged_text"] == "Hydaspes; defeat!"
+
+
+def test_m2_r2_table_cells_preserve_dittos_feet_inches_doubt_marks_and_leaders_and_ellipses_shared_across_forms(
+    tmp_path: Path,
+) -> None:
+    """Regression test from M2 R1 adversary findings B1 & B2 (real shelf cells & AGENTS.md §D3)."""
+    from akshara.compiler.render_epub import render_epub3
+    from akshara.compiler.render_onepage import render_onepage_html
+    from akshara.compiler.render_typst import render_typst_pdf
+    from akshara.validation.compiled_edition import inspect_print_pdf_overlaps
+    import zipfile
+
+    # Real failing cells from tea-industry, ray-1909, etheridge, englands-debt, people-of-india, early-history-of-india-1924.
+    real_cells = [
+        "5 ”",
+        "6 ,,",
+        "” ” 1897-98 .. 5,32 ”",
+        'Rice...... 8 Seers. Toor .... 9 " Wheat .... 8 " Bajree',
+        'Value 6d. under 8d.   "      " ;',
+        "Under 155 5' 1\"",
+        "either 360 or ? 163",
+        "<sc>B. C.</sc> ? 642",
+        "Śātakarṇi ? 3",
+        "...",
+        "....",
+        "......",
+    ]
+    efi2_lacuna = "<unclear>" + " ..." * 42 + "</unclear> had gone about their project two daies sooner."
+    master = {
+        "book_id": "m2-r2-b1-b2",
+        "edition_tier": "machine_checked",
+        "metadata": {"title": "B1 B2 Regression", "authors": ["Test Author"], "language": "en"},
+        "sections": [
+            {
+                "slug": "01-ch",
+                "kind": "chapter",
+                "title": "Chapter I",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 1, "printed_folio": "1"},
+                    {"kind": "paragraph", "tagged_text": "Prose ellipsis ... and four dots .... preserved."},
+                    {"kind": "paragraph", "tagged_text": efi2_lacuna},
+                    {"kind": "toc_entry", "tagged_text": "Account of the Topasses ... 95"},
+                    {"kind": "index_entry", "tagged_text": "„ Children of Durban ... 404"},
+                    {"kind": "list_item", "tagged_text": "(<i>a</i>) Baroda ... ... ... Inspectors."},
+                    {
+                        "kind": "table",
+                        "column_count": 2,
+                        "header_rows": [{"cells": [{"tagged_text": "Item"}, {"tagged_text": "Note ; Detail"}]}],
+                        "body_rows": [
+                            {"cells": [{"tagged_text": c}, {"tagged_text": "Hydaspes ; defeat !"}]} for c in real_cells
+                        ],
+                    },
+                ],
+                "footnotes": [{"note_id": "fn1", "label": "1", "tagged_text": "Note ellipsis ... here."}],
+            }
+        ],
+    }
+
+    rd = build_reading_edition(master)
+    nodes = rd["sections"][0]["nodes"]
+    paras = [n["tagged_text"] for n in nodes if n["kind"] == "paragraph"]
+    assert "Prose ellipsis … and four dots .... preserved." in paras[0]
+    assert "…" in paras[1] and "..." not in paras[1]
+    assert rd["sections"][0]["footnotes"][0]["tagged_text"] == "Note ellipsis … here."
+
+    # TOC / index / list dot leaders untouched
+    assert next(n for n in nodes if n["kind"] == "toc_entry")["tagged_text"] == "Account of the Topasses ... 95"
+    assert next(n for n in nodes if n["kind"] == "index_entry")["tagged_text"] == "„ Children of Durban ... 404"
+    assert (
+        next(n for n in nodes if n["kind"] == "list_item")["tagged_text"] == "(<i>a</i>) Baroda ... ... ... Inspectors."
+    )
+
+    # Every real ditto, feet-inches, doubt-mark, and leader cell stays completely intact!
+    tbl = next(n for n in nodes if n["kind"] == "table")
+    assert tbl["header_rows"][0]["cells"][1]["tagged_text"] == "Note; Detail"
+    for row, expected in zip(tbl["body_rows"], real_cells):
+        assert row["cells"][0]["tagged_text"] == expected, (
+            f"Corrupted table cell: {expected!r} -> {row['cells'][0]['tagged_text']!r}"
+        )
+        assert row["cells"][1]["tagged_text"] == "Hydaspes; defeat!"
+
+    # All reading forms (One-Page HTML, EPUB 3, Typst PDF) agree exactly on `…` vs `...`/`....`/`......` (§D3)
+    op_p = tmp_path / "html" / "m2-r2-b1-b2.html"
+    render_onepage_html(rd, op_p)
+    op_html = op_p.read_text(encoding="utf-8")
+
+    ep_p = tmp_path / "epub" / "m2-r2-b1-b2.epub"
+    render_epub3(rd, ep_p)
+    with zipfile.ZipFile(ep_p) as zf:
+        ep_ch = zf.read("EPUB/text/01-ch.xhtml").decode("utf-8")
+
+    pdf_info = render_typst_pdf(rd, tmp_path / "print")
+    typ = Path(pdf_info["typ_path"]).read_text(encoding="utf-8")
+
+    # Exact parity in unicode ellipsis count across One-Page HTML, EPUB, and Typst (excluding front-matter/CSS)
+    assert op_html.count("…") == ep_ch.count("…") == typ.count("…")
+    assert typ.count("…") == 44  # 1 prose + 42 efi2 lacuna + 1 footnote; ZERO table/TOC/index/list leaders converted!
+    assert "Rice\\.\\.\\.\\.\\.\\." in typ
+    assert "5 ”" in op_html and "5 ”" in ep_ch and "5 ”" in typ
+    assert "either 360 or ? 163" in op_html and "either 360 or ? 163" in ep_ch
+
+    # efi2-style repeated ellipsis lacuna has 0 offpage overflow in Typst PDF
+    ov = inspect_print_pdf_overlaps(pdf_info["pdf_path"])
+    assert ov["offpage_pages"] == 0, ov

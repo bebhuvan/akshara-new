@@ -45,6 +45,8 @@ _INLINE_STANZA_START_RE = re.compile(r"^\s*\(?(?:\d{1,3}|[IVXLC]{1,7}|[ivxlc]{1,
 _LAT_MIN_PRIME_RE = re.compile(r"\d°\s*\d+(?:\.\d+)?$")
 _LAT_SEC_PRIME_RE = re.compile(r"\d°\s*\d+(?:\.\d+)?['’]\s*\d+(?:\.\d+)?$")
 _CLOSING_QUOTE_AFTER = set(".,;:!?)]}—–")
+_THREE_DOT_ELLIPSIS_RE = re.compile(r"(?<!\.)\.{3}(?!\.)")
+_LEADER_NODE_KINDS = frozenset({"table", "toc_entry", "index_entry", "list_item"})
 
 
 # Words that begin with an apostrophe because letters were left out, not because a quotation opens.
@@ -164,8 +166,29 @@ def curl_straight_quotes(tagged_text: str) -> tuple[str, int]:
     return "".join(out), changes
 
 
-def close_printer_spacing(tagged_text: str) -> tuple[str, int]:
-    """Close the compositor's space before ! ? ; : and inside quotation marks. Returns (text, changes)."""
+def normalize_ellipses(tagged_text: str) -> tuple[str, int]:
+    """Turn true three-dot prose ellipses `...` into `…` (`U+2026`), leaving `..` and `....`+ leaders untouched."""
+    if not tagged_text or "..." not in tagged_text:
+        return tagged_text, 0
+    parts = _PROTECTED_RE.split(tagged_text)
+    changes = 0
+    out: list[str] = []
+    for idx, part in enumerate(parts):
+        if idx % 2 == 1:
+            out.append(part)
+            continue
+        new, n = _THREE_DOT_ELLIPSIS_RE.subn("…", part)
+        out.append(new)
+        changes += n
+    return "".join(out), changes
+
+
+def close_printer_spacing(tagged_text: str, *, table_cell: bool = False) -> tuple[str, int]:
+    """Close the compositor's space before ! ? ; : and inside quotation marks. Returns (text, changes).
+
+    When `table_cell=True`, quote-space closing is skipped (preserving ditto marks and feet/inches)
+    and doubt marks `?` preceding a token/figure (e.g. `? 163`) are left untouched.
+    """
     if not tagged_text:
         return tagged_text, 0
     parts = _PROTECTED_RE.split(tagged_text)
@@ -185,7 +208,7 @@ def close_printer_spacing(tagged_text: str) -> tuple[str, int]:
         )
         sentinel = "9" if prev_vis.isdigit() else "x"
         work = (sentinel + part) if after_mark else part
-        new, n1 = _close_in_segment(work, next_char=nxt_vis, next_is_open_tag=next_open_tag)
+        new, n1 = _close_in_segment(work, next_char=nxt_vis, next_is_open_tag=next_open_tag, table_cell=table_cell)
         if after_mark:
             new = new[1:]
         # Close a space sitting immediately before a [[FOLIO:...]] turn when the next text starts with ; ! ? :.
@@ -196,34 +219,50 @@ def close_printer_spacing(tagged_text: str) -> tuple[str, int]:
             and re.match(r"^[ \u00a0\u2009\u202f]*([!?;:])(?:$|[\s”’\"')\]—–\-!?<]|\[\[)", parts[idx + 2])
         ):
             nxt_p = parts[idx + 2].lstrip(" \u00a0\u2009\u202f")
-            is_ratio = (
-                nxt_p.startswith(":")
-                and new.rstrip(" \u00a0\u2009\u202f")[-1:].isdigit()
-                and nxt_p[1:].lstrip()[:1].isdigit()
+            stripped_prev = new.rstrip(" \u00a0\u2009\u202f")
+            is_ratio = nxt_p.startswith(":") and stripped_prev[-1:].isdigit() and nxt_p[1:].lstrip()[:1].isdigit()
+            is_table_skip = table_cell and (
+                stripped_prev[-1:] in {'"', "”", "'", "’"}
+                or (nxt_p.startswith(":") and stripped_prev.endswith(".."))
+                or (nxt_p.startswith("?") and nxt_p[1:2].isspace() and bool(nxt_p[1:].strip()))
             )
-            if not is_ratio:
-                new = new.rstrip(" \u00a0\u2009\u202f")
+            if not is_ratio and not is_table_skip:
+                new = stripped_prev
                 n1 += 1
         out.append(new)
         changes += n1
     return "".join(out), changes
 
 
-def _close_in_segment(seg: str, *, next_char: str = "", next_is_open_tag: bool = False) -> tuple[str, int]:
+def _close_in_segment(
+    seg: str, *, next_char: str = "", next_is_open_tag: bool = False, table_cell: bool = False
+) -> tuple[str, int]:
     count = 0
 
     def _drop_before_punct(m: re.Match[str]) -> str:
         nonlocal count
         start = m.start()
         punct = m.group(1)
+        after_punct = seg[m.end() + 1 :]
         if punct == ":" and start > 0 and seg[start - 1].isdigit():
-            after = seg[m.end() + 1 : m.end() + 3].lstrip()
-            if after[:1].isdigit():
+            if after_punct.lstrip()[:1].isdigit():
                 return m.group(0)
+        if table_cell:
+            # Never attach punctuation onto a ditto/inch mark or dot-leader nil marker.
+            if start > 0 and seg[start - 1] in {'"', "”", "'", "’"}:
+                return m.group(0)
+            if punct == ":" and start >= 2 and seg[start - 2 : start] == "..":
+                return m.group(0)
+            # Keep spaced `?` doubt marks preceding a token/figure (e.g. `? 163`, `B. C. ? 642`).
+            if punct == "?" and after_punct[:1].isspace():
+                if after_punct.strip() or (next_char and not next_char.isspace()):
+                    return m.group(0)
         count += 1
         return ""
 
     seg = _SPACE_BEFORE_PUNCT_RE.sub(_drop_before_punct, seg)
+    if table_cell:
+        return seg, count
 
     def _drop_after_open(m: re.Match[str]) -> str:
         nonlocal count
@@ -356,11 +395,14 @@ _TEXT_FIELDS = ("tagged_text", "caption_tagged")
 
 def _close_node_spacing(node: dict[str, Any], quotes: list[int]) -> int:
     changes = 0
+    kind = str(node.get("kind") or "")
     for field in _TEXT_FIELDS:
         val = node.get(field)
         if isinstance(val, str) and val:
             node[field], q = curl_straight_quotes(val)
             node[field], n = close_printer_spacing(node[field])
+            if field == "caption_tagged" or kind not in _LEADER_NODE_KINDS:
+                node[field], _ = normalize_ellipses(node[field])
             changes += n
             quotes[0] += q
     for m in node.get("margin_notes") or []:
@@ -368,17 +410,16 @@ def _close_node_spacing(node: dict[str, Any], quotes: list[int]) -> int:
         if isinstance(val, str) and val:
             m["tagged_text"], q = curl_straight_quotes(val)
             m["tagged_text"], n = close_printer_spacing(m["tagged_text"])
+            m["tagged_text"], _ = normalize_ellipses(m["tagged_text"])
             changes += n
             quotes[0] += q
-    if node.get("kind") == "table":
+    if kind == "table":
         for row in list(node.get("header_rows") or []) + list(node.get("body_rows") or []):
             for cell in row.get("cells") or []:
                 val = cell.get("tagged_text")
                 if isinstance(val, str) and val:
-                    cell["tagged_text"], q = curl_straight_quotes(val)
-                    cell["tagged_text"], n = close_printer_spacing(cell["tagged_text"])
+                    cell["tagged_text"], n = close_printer_spacing(val, table_cell=True)
                     changes += n
-                    quotes[0] += q
     return changes
 
 
