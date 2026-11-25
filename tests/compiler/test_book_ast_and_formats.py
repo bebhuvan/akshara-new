@@ -1566,3 +1566,97 @@ def test_prose_table_deferral_part_dividers_twocol_lists_and_index_continuations
         {"type": "list_item", "bbox": [120, 190, 600, 210], "plain_text": "1. Palaeozoic."},
     ]
     assert [b["plain_text"].split(".")[0] for b in reorder_twocol_numbered_list_runs(countdown)] == ["4", "3", "2", "1"]
+
+
+def test_compound_star_dagger_table_callout_links_both_footnotes_while_double_star_stays_whole(tmp_path: Path) -> None:
+    from akshara.compiler.book_ast import build_book_ast
+
+    repo = _setup_mini_repo(tmp_path)
+    cfg = BookConfig(book_id="compound-callout-book", title="Compound Callout", authors=["Tester"])
+    cfg.save(paths=repo)
+    env = {
+        "book_id": cfg.book_id,
+        "pages": [{"page_number": 1, "status": "extracted", "printed_folio": "557", "page_orientation": "upright"}],
+        "blocks": [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "heading",
+                "bbox": [100, 50, 900, 90],
+                "tagged_text": "APPENDIX",
+                "plain_text": "APPENDIX",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0002",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "table_row",
+                "table_role": "header",
+                "bbox": [100, 120, 900, 160],
+                "cells": [
+                    {"text": "Province", "plain_text": "Province", "colspan": 1, "rowspan": 1},
+                    {"text": "Area", "plain_text": "Area", "colspan": 1, "rowspan": 1},
+                ],
+                "tagged_text": "Province | Area",
+                "plain_text": "Province | Area",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0003",
+                "page_number": 1,
+                "reading_order": 3,
+                "type": "table_row",
+                "table_role": "data",
+                "bbox": [100, 170, 900, 210],
+                "cells": [
+                    {"text": "Ajmer-Merwara<sup>**</sup>", "plain_text": "Ajmer-Merwara**", "colspan": 1, "rowspan": 1},
+                    {"text": "460,552<sup>*†</sup>", "plain_text": "460,552*†", "colspan": 1, "rowspan": 1},
+                ],
+                "tagged_text": "Ajmer-Merwara<sup>**</sup> | 460,552<sup>*†</sup>",
+                "plain_text": "Ajmer-Merwara** | 460,552*†",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0004",
+                "page_number": 1,
+                "reading_order": 4,
+                "type": "footnote",
+                "note_label": "*",
+                "bbox": [100, 760, 900, 800],
+                "tagged_text": "<sup>*</sup> Includes territory in Baluchistan.",
+                "plain_text": "* Includes territory in Baluchistan.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0005",
+                "page_number": 1,
+                "reading_order": 5,
+                "type": "footnote",
+                "note_label": "†",
+                "bbox": [100, 810, 900, 850],
+                "tagged_text": "<sup>†</sup> Includes Manipur.",
+                "plain_text": "† Includes Manipur.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0006",
+                "page_number": 1,
+                "reading_order": 6,
+                "type": "footnote",
+                "note_label": "**",
+                "bbox": [100, 860, 900, 900],
+                "tagged_text": "<sup>**</sup> Administered directly.",
+                "plain_text": "** Administered directly.",
+                "style_spans": [],
+            },
+        ],
+    }
+    ast_doc = build_book_ast(cfg, env, paths=repo)
+    sec = ast_doc["sections"][0]
+    tbl = next(n for n in sec["nodes"] if n["kind"] == "table")
+    cells = tbl["body_rows"][0]["cells"]
+    assert cells[0]["tagged_text"].count("[[NOTE:") == 1
+    assert cells[1]["tagged_text"].count("[[NOTE:") == 2
+    assert all(not fn.get("is_unlinked") for fn in sec["footnotes"])

@@ -548,6 +548,14 @@ def validate_compiled_edition(
                 f"BookAST contains {leaked_ast_hygiene} unescaped HTML character entities or non-canonical pseudo-tags",
                 file="book_ast.json",
             )
+        escaped_ast_pseudo = count_ast_escaped_pseudo_tags(ast_doc_loaded)
+        if escaped_ast_pseudo > 0:
+            _err(
+                "ast",
+                "escaped_html_pseudo_tag",
+                f"BookAST contains {escaped_ast_pseudo} escaped HTML/XML pseudo-tag(s) (e.g. &lt;small>)",
+                file="book_ast.json",
+            )
         thead_overflows = count_ast_thead_rowspan_overflows(ast_doc_loaded)
         if thead_overflows > 0:
             _err(

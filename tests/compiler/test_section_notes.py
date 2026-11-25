@@ -198,3 +198,78 @@ def test_a_same_page_join_made_by_the_run_s_continuation_decisions_also_keeps_pa
     notes, _ = assemble_global_footnotes(blocks, cont_map, {31: "15"}, set())
     assert len(notes) == 1
     assert notes[0]["tagged_text"].count("\n\n") == 3
+
+
+def test_strip_leading_note_marker_handles_wrapped_labels_and_spares_mismatches() -> None:
+    from akshara.compiler.section_notes import (
+        assemble_global_footnotes,
+        split_compound_callout_marker,
+        strip_leading_note_marker,
+    )
+    from akshara.validation.assembly_integrity import find_notes_starting_with_own_label
+
+    # Crooke's People of India bracketed editorial notes: keep `[` and `]`, strip only `<sup>*</sup>`.
+    assert strip_leading_note_marker("[<sup>*</sup> The figures are from the census.]", "*") == (
+        "[The figures are from the census.]"
+    )
+    # Loveday italic parenthesised labels and italic-inside-sup labels: keep `<i>...</i>`, strip `(b)` / `<sup>(<i>a</i>)</sup>`.
+    assert strip_leading_note_marker("<i>(b) Ibid.</i>", "b") == "<i>Ibid.</i>"
+    assert strip_leading_note_marker("<sup>(<i>a</i>)</sup> Report of 1880.", "a") == "Report of 1880."
+    # Letters from Malabar `(<sup>1</sup>)` wrapper.
+    assert strip_leading_note_marker("(<sup>1</sup>) Rome.", "1") == "Rome."
+    # Negative controls: mismatched label inside `[...]` or `<i>(...)</i>` must not be stripped.
+    assert strip_leading_note_marker("[<sup>†</sup> Editorial bracket]", "*") == "[<sup>†</sup> Editorial bracket]"
+    assert strip_leading_note_marker("<i>(x) Unrelated italic</i>", "b") == "<i>(x) Unrelated italic</i>"
+    assert strip_leading_note_marker("[Note without marker.]", "*") == "[Note without marker.]"
+
+    # End-to-end assemble_global_footnotes emits zero doubled labels across all four wrapper patterns.
+    blocks = [
+        {
+            "block_id": "p0044-b0005",
+            "page_number": 44,
+            "reading_order": 5,
+            "type": "footnote",
+            "note_label": "*",
+            "continues_from_prev": False,
+            "tagged_text": "[<sup>*</sup> The figures are from the census.]",
+            "plain_text": "[* The figures are from the census.]",
+        },
+        {
+            "block_id": "p0083-b0006",
+            "page_number": 83,
+            "reading_order": 6,
+            "type": "footnote",
+            "note_label": "b",
+            "continues_from_prev": False,
+            "tagged_text": "<i>(b) Ibid.</i>",
+            "plain_text": "(b) Ibid.",
+        },
+        {
+            "block_id": "p0083-b0007",
+            "page_number": 83,
+            "reading_order": 7,
+            "type": "footnote",
+            "note_label": "a",
+            "continues_from_prev": False,
+            "tagged_text": "<sup>(<i>a</i>)</sup> Report of 1880.",
+            "plain_text": "(a) Report of 1880.",
+        },
+        {
+            "block_id": "p0012-b0008",
+            "page_number": 12,
+            "reading_order": 8,
+            "type": "footnote",
+            "note_label": "1",
+            "continues_from_prev": False,
+            "tagged_text": "(<sup>1</sup>) Rome.",
+            "plain_text": "(1) Rome.",
+        },
+    ]
+    notes, _ = assemble_global_footnotes(blocks, {}, {12: "12", 44: "44", 83: "83"}, set())
+    assert find_notes_starting_with_own_label({"sections": [{"nodes": [], "footnotes": notes}]}) == []
+
+    # Compound callout splitter: distinct symbols and comma-separated markers split; repeated `**` stays whole.
+    assert split_compound_callout_marker("*†") == (["*", "†"], "")
+    assert split_compound_callout_marker("1, 2") == (["1", "2"], "<sup>, </sup>")
+    assert split_compound_callout_marker("**") == (["**"], "")
+    assert split_compound_callout_marker("12") == (["12"], "")

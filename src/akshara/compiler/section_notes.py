@@ -24,12 +24,40 @@ _NOTE_PAGE_TURN_RE = re.compile(r"(\[\[FNFOLIO:(\d+):[^\]]*\]\])")
 
 
 LEADING_MARKER_STRIP_RE = re.compile(
-    r"^\s*(?:<sup>\s*[\(\[]?\s*(?:[*†‡§‖¶]+|\d+|[a-zA-Z])\s*[\)\]]?\s*</sup>|"
+    r"^\s*(?:<sup>\s*[\(\[]?\s*(?:<i>\s*)?(?:[*†‡§‖¶]+|\d+|[a-zA-Z])(?:\s*</i>)?\s*[\)\]]?\s*</sup>|"
+    r"\(\s*<sup>\s*(?:[*†‡§‖¶]+|\d+|[a-zA-Z])\s*</sup>\s*\)|"
     r"\(\s*(?:<i>)?\s*(?:[*†‡§‖¶]+|\d+|[a-zA-Z])\s*(?:</i>)?\s*\)|"
     r"<i>\s*\(\s*[a-zA-Z]\s*\)\s*</i>|"
     r"<i>([a-zA-Z])</i>(?=\s+[A-Z])|"
     r"(?:[*†‡§‖¶]+|\d+\.|[a-zA-Z]\)))\s*"
 )
+_BRACKET_SUP_LEADING_RE = re.compile(r"^(\s*\[)\s*<sup>\s*([*†‡§‖¶]+|\d+|[a-zA-Z])\s*</sup>\s*")
+_ITALIC_PAREN_LEADING_RE = re.compile(r"^(\s*<i>)\s*\(\s*([a-zA-Z])\s*\)\s*")
+_COMPOUND_SYMBOL_CHARS = frozenset({"*", "†", "‡", "§", "‖", "¶"})
+
+
+def strip_leading_note_marker(tagged_text: str, label: str | None) -> str:
+    """Strip a footnote's own leading printed label while preserving enclosing `[...]` or `<i>...</i>` wrappers."""
+    bare_lbl = str(label or "").strip("()[]").rstrip(".").casefold()
+    m_brk = _BRACKET_SUP_LEADING_RE.match(tagged_text)
+    if m_brk and (not bare_lbl or m_brk.group(2).casefold() == bare_lbl):
+        stripped = f"{m_brk.group(1)}{tagged_text[m_brk.end() :]}".strip()
+        return stripped or tagged_text
+    m_it = _ITALIC_PAREN_LEADING_RE.match(tagged_text)
+    if m_it and (not bare_lbl or m_it.group(2).casefold() == bare_lbl):
+        stripped = f"{m_it.group(1)}{tagged_text[m_it.end() :]}".strip()
+        return stripped or tagged_text
+    return LEADING_MARKER_STRIP_RE.sub("", tagged_text).strip() or tagged_text
+
+
+def split_compound_callout_marker(raw_marker: str) -> tuple[list[str], str]:
+    """Split comma-joined (`1, 2`) or distinct multi-symbol (`*†`) superscript callouts into `(parts, joiner)`."""
+    if "," in raw_marker:
+        parts = [p.strip() for p in raw_marker.split(",") if p.strip()]
+        return parts, "<sup>, </sup>"
+    if len(raw_marker) >= 2 and all(ch in _COMPOUND_SYMBOL_CHARS for ch in raw_marker) and len(set(raw_marker)) >= 2:
+        return list(raw_marker), ""
+    return [raw_marker], ""
 
 
 def assemble_global_footnotes(
@@ -233,7 +261,7 @@ def assemble_global_footnotes(
         match_labels = (
             list(split_note_label_markers(str(eff_label)) or (str(eff_label),)) if eff_label is not None else []
         )
-        body_tagged = LEADING_MARKER_STRIP_RE.sub("", blk["tagged_text"]).strip() or blk["tagged_text"]
+        body_tagged = strip_leading_note_marker(blk["tagged_text"], eff_label)
         entry = {
             "note_id": temp_id,
             "label": label,

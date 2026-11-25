@@ -361,6 +361,10 @@ def test_m2_r2_table_cells_preserve_dittos_feet_inches_doubt_marks_and_leaders_a
         "either 360 or ? 163",
         "<sc>B. C.</sc> ? 642",
         "Śātakarṇi ? 3",
+        "(68 ?)",
+        "[599 ?]",
+        "Mallows ?",
+        "<sc>B. C.</sc> ?",
         "...",
         "....",
         "......",
@@ -377,7 +381,7 @@ def test_m2_r2_table_cells_preserve_dittos_feet_inches_doubt_marks_and_leaders_a
                 "title": "Chapter I",
                 "nodes": [
                     {"kind": "page_anchor", "page_number": 1, "printed_folio": "1"},
-                    {"kind": "paragraph", "tagged_text": "Prose ellipsis ... and four dots .... preserved."},
+                    {"kind": "paragraph", "tagged_text": "Prose ellipsis ... and four dots .... preserved ?"},
                     {"kind": "paragraph", "tagged_text": efi2_lacuna},
                     {"kind": "toc_entry", "tagged_text": "Account of the Topasses ... 95"},
                     {"kind": "index_entry", "tagged_text": "„ Children of Durban ... 404"},
@@ -399,7 +403,7 @@ def test_m2_r2_table_cells_preserve_dittos_feet_inches_doubt_marks_and_leaders_a
     rd = build_reading_edition(master)
     nodes = rd["sections"][0]["nodes"]
     paras = [n["tagged_text"] for n in nodes if n["kind"] == "paragraph"]
-    assert "Prose ellipsis … and four dots .... preserved." in paras[0]
+    assert "Prose ellipsis … and four dots .... preserved?" in paras[0]
     assert "…" in paras[1] and "..." not in paras[1]
     assert rd["sections"][0]["footnotes"][0]["tagged_text"] == "Note ellipsis … here."
 

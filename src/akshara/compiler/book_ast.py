@@ -61,6 +61,7 @@ from akshara.compiler.section_notes import (
     assemble_global_footnotes,
     finalize_section_footnotes,
     rewrite_section_note_ids,
+    split_compound_callout_marker,
 )
 from akshara.compiler.taxonomy import build_edition_taxonomy
 from akshara.core.config import BookConfig, CollectionConfig
@@ -2173,23 +2174,21 @@ def _attach_inline_note_refs(
 
     def _sub_sup(match: re.Match[str]) -> str:
         raw_marker = match.group(1).strip()
-        if "," in raw_marker:
-            parts_m = [p.strip() for p in raw_marker.split(",") if p.strip()]
-            resolved_parts = [(pm, _resolve_target(pm, allow_claimed=True)) for pm in parts_m]
-            if not resolved_parts or any(te is None for _, te in resolved_parts):
-                return match.group(0)
-            return "<sup>, </sup>".join(_emit_note_tag(te, pm) for pm, te in resolved_parts if te is not None)
-        marker = raw_marker
         if (
-            marker.lower() in {"d", "st", "nd", "rd", "th"}
+            raw_marker.lower() in {"d", "st", "nd", "rd", "th"}
             and match.start() > 0
             and tagged[match.start() - 1].isdigit()
         ):
             return match.group(0)
-        target_entry = _resolve_target(marker, allow_claimed=True)
-        if target_entry is None:
-            return match.group(0)
-        return _emit_note_tag(target_entry, marker)
+        parts_m, joiner = split_compound_callout_marker(raw_marker)
+        if len(parts_m) >= 2 and ("," in raw_marker or _resolve_target(raw_marker, allow_claimed=True) is None):
+            resolved_parts = [(pm, _resolve_target(pm, allow_claimed=True)) for pm in parts_m]
+            if resolved_parts and all(te is not None for _, te in resolved_parts):
+                return joiner.join(_emit_note_tag(te, pm) for pm, te in resolved_parts if te is not None)
+            if "," in raw_marker:
+                return match.group(0)
+        target_entry = _resolve_target(raw_marker, allow_claimed=True)
+        return _emit_note_tag(target_entry, raw_marker) if target_entry is not None else match.group(0)
 
     out = INLINE_CALLOUT_SUP_RE.sub(_sub_sup, tagged) if "<sup>" in tagged else tagged
     if has_alpha_paren:

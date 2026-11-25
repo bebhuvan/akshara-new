@@ -688,3 +688,39 @@ def test_repair_transposed_upright_page_bboxes_fixes_upright_only_and_keeps_side
     prep_input = [{**b, "tagged_text": b["plain_text"]} for b in blocks]
     prep_blocks, _ = prepare_post_correction_blocks(prep_input, [], pages=pages)
     assert ai.find_transposed_upright_pages(pages, prep_blocks) == []
+
+
+def test_validate_compiled_edition_flags_escaped_html_pseudo_tags(tmp_path) -> None:
+    import json
+
+    from akshara.validation.compiled_edition import validate_compiled_edition
+
+    ed_dir = tmp_path / "ed"
+    ed_dir.mkdir()
+    bad_ast = {
+        "schema_version": "akshara.book_ast.v1",
+        "book_id": "test-book",
+        "metadata": {"title": "Test", "authors": ["Author"]},
+        "sections": [
+            {
+                "slug": "01-ch",
+                "title": "Chapter I",
+                "nodes": [
+                    {
+                        "kind": "paragraph",
+                        "page_number": 450,
+                        "tagged_text": "&lt;small&gt;DR.&lt;/small&gt; Francois was present.",
+                    }
+                ],
+                "footnotes": [],
+            }
+        ],
+    }
+    (ed_dir / "book_ast.json").write_text(json.dumps(bad_ast), encoding="utf-8")
+    report = validate_compiled_edition(ed_dir)
+    assert any(e["code"] == "escaped_html_pseudo_tag" for e in report["errors"])
+
+    bad_ast["sections"][0]["nodes"][0]["tagged_text"] = "DR. Francois was present."
+    (ed_dir / "book_ast.json").write_text(json.dumps(bad_ast), encoding="utf-8")
+    clean_report = validate_compiled_edition(ed_dir)
+    assert not any(e["code"] == "escaped_html_pseudo_tag" for e in clean_report["errors"])

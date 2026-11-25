@@ -224,7 +224,7 @@ def close_printer_spacing(tagged_text: str, *, table_cell: bool = False) -> tupl
             is_table_skip = table_cell and (
                 stripped_prev[-1:] in {'"', "”", "'", "’"}
                 or (nxt_p.startswith(":") and stripped_prev.endswith(".."))
-                or (nxt_p.startswith("?") and nxt_p[1:2].isspace() and bool(nxt_p[1:].strip()))
+                or nxt_p.startswith("?")
             )
             if not is_ratio and not is_table_skip:
                 new = stripped_prev
@@ -253,10 +253,9 @@ def _close_in_segment(
                 return m.group(0)
             if punct == ":" and start >= 2 and seg[start - 2 : start] == "..":
                 return m.group(0)
-            # Keep spaced `?` doubt marks preceding a token/figure (e.g. `? 163`, `B. C. ? 642`).
-            if punct == "?" and after_punct[:1].isspace():
-                if after_punct.strip() or (next_char and not next_char.isspace()):
-                    return m.group(0)
+            # Keep spaced `?` doubt marks inside table cells (`? 163`, `B. C. ? 642`, `(68 ?)`, `[599 ?]`, `Mallows ?`).
+            if punct == "?":
+                return m.group(0)
         count += 1
         return ""
 
