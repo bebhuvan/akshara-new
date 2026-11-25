@@ -2352,7 +2352,7 @@
       "op": "set_cells",
       "replacement_cells": [
         {
-          "text": "<unclear></unclear>1",
+          "text": "[…]1",
           "colspan": 1,
           "rowspan": 1
         },
@@ -2423,7 +2423,7 @@
         }
       ],
       "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
-      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "note": "Checked 300-DPI p. 311 left-gutter crop (famines_p0311_gutter_300dpi.png): leading digits of R.30,000–40,000 No. count are lost in the dark binding gutter leaving only final digit 1; marked diplomatically as […]1 (matching Active[…]rvice in the same spread; printed row total 13,178 implies 141 without inventing unprinted digits per AGENTS.md §D4).",
       "created_at": "2026-11-17T06:33:14.815767+00:00"
     },
     {
@@ -2598,7 +2598,7 @@
       "op": "set_cells",
       "replacement_cells": [
         {
-          "text": "<unclear></unclear>1",
+          "text": "[…]1",
           "colspan": 1,
           "rowspan": 1
         },
@@ -2669,7 +2669,7 @@
         }
       ],
       "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
-      "note": "Checked zoomed page_0311.png left gutter crop: restored dropped col 0 ('No.') cell so all 14 columns align with headers.",
+      "note": "Checked 300-DPI p. 311 left-gutter crop (famines_p0311_gutter_300dpi.png): leading digits of R.30,000–40,000 No. total are lost in the dark binding gutter leaving only final digit 1; marked diplomatically as […]1 (matching Active[…]rvice in the same spread; printed row total 28,041 implies 141 without inventing unprinted digits per AGENTS.md §D4).",
       "created_at": "2026-11-17T06:33:14.815767+00:00"
     },
     {
@@ -4557,7 +4557,7 @@
       "correction_id": "m6-e2-famines-p0238-fold-p0238-b0004",
       "page_number": 238,
       "block_id_hint": "p0238-b0004",
-      "anchor_text": "In Madras the field surveys take the form of a complete cadastral, combined with a topographical, survey. The next step consists in the inspection of villages a",
+      "anchor_text": "In Madras the field surveys take the form of a complete cadastral, combined with a topographical, survey. The next step consists in the inspection of villages and the classification of villages and soils. Inspection extends to the whole tract of country immediately under Settlement, and the Settlement Officer visits as large a proportion as possible of the villages contained in it, so as to make himself acquainted with the general features of the tract and the condition of each village. In Madras the extent of the tract settled sometimes comprises a whole subdivision of a district, with an area of 1000 square miles.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.238: content folded into aligned 2-column table rows anchored at p0238-b0003.",
@@ -4587,7 +4587,7 @@
       "correction_id": "m6-e2-famines-p0238-fold-p0238-b0007",
       "page_number": 238,
       "block_id_hint": "p0238-b0007",
-      "anchor_text": "The only classification of villages for settlement possible under a proper system is one of arrangement in classes with reference to climate and proximity to ma",
+      "anchor_text": "The only classification of villages for settlement possible under a proper system is one of arrangement in classes with reference to climate and proximity to markets for disposal of produce. If their existing condition is looked to, and those that are apparently prosperous are rated higher than others, and vice versâ, the system acts as a deterrent to industry and the expenditure of capital on agricultural improvements, and an incentive to sloth and slovenly cultivation. This was one of the objections taken in Bombay to a similar departure from right principle in the N.W. Provinces' settlements. The two points noted above must, of course, be considered by the settling officer, as well as the greater or smaller value of fields according to nearness to or distance from village site and water, in fixing the rates of individual villages; but all other points connected with value according to natural fertility should be provided for in the classification of soils.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.238: content folded into aligned 2-column table rows anchored at p0238-b0003.",
@@ -4597,7 +4597,7 @@
       "correction_id": "m6-e2-famines-p0238-fold-p0238-b0008",
       "page_number": 238,
       "block_id_hint": "p0238-b0008",
-      "anchor_text": "The theory as to the natural soils alone being looked to in the first instance, and manure being subsequently considered, is apparently at variance with the pra",
+      "anchor_text": "The theory as to the natural soils alone being looked to in the first instance, and manure being subsequently considered, is apparently at variance with the practice, for in the description of the fourth “order” of soils given below, viz. the “alluvial and permanently improved,” it is stated that that “order” provides for rich islands of extraordinary fertility, and for garden and other soils per-",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.238: content folded into aligned 2-column table rows anchored at p0238-b0003.",
@@ -4667,7 +4667,7 @@
       "correction_id": "m6-e2-famines-p0239-fold-p0239-b0004",
       "page_number": 239,
       "block_id_hint": "p0239-b0004",
-      "anchor_text": "By the time that the stage of assessment is entered upon, the Settlement Officer has before him a number of general statistics collected during the survey, insp",
+      "anchor_text": "By the time that the stage of assessment is entered upon, the Settlement Officer has before him a number of general statistics collected during the survey, inspection and classification of each village, and especially a scale showing the relative value of fields. The revenue rate per acre is thence determined. The Madras method of doing this is as follows :",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.239: content folded into aligned 2-column table rows anchored at p0239-b0003.",
@@ -4677,7 +4677,7 @@
       "correction_id": "m6-e2-famines-p0239-fold-p0239-b0005",
       "page_number": 239,
       "block_id_hint": "p0239-b0005",
-      "anchor_text": "From time immemorial the “field” has been the unit of landed estate and the public demand on the ryot is the sum of the assessments on his several fields, the a",
+      "anchor_text": "From time immemorial the “field” has been the unit of landed estate and the public demand on the ryot is the sum of the assessments on his several fields, the assessment on the field being the money value of the Government share of its produce. To",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.239: content folded into aligned 2-column table rows anchored at p0239-b0003.",
@@ -4697,7 +4697,7 @@
       "correction_id": "m6-e2-famines-p0239-fold-p0239-b0007",
       "page_number": 239,
       "block_id_hint": "p0239-b0007",
-      "anchor_text": "manently improved. Now there is no such thing as a soil permanently improved by manure, for the effect of the highest artificial manure, such as no native of In",
+      "anchor_text": "manently improved. Now there is no such thing as a soil permanently improved by manure, for the effect of the highest artificial manure, such as no native of India uses, must be but temporary, and, were there such soils in existence, to tax them more heavily would be to lay a direct impost on private enterprise. It is another matter to rate a field close to a village site higher than one at a distance on account of the facility for procuring manure possessed by the occupant of the former, and has nothing to do with the proper classification according to natural fertility.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.239: content folded into aligned 2-column table rows anchored at p0239-b0003.",
@@ -4707,7 +4707,7 @@
       "correction_id": "m6-e2-famines-p0239-fold-p0239-b0008",
       "page_number": 239,
       "block_id_hint": "p0239-b0008",
-      "anchor_text": "Here the Bombay system joins direct issue with that of Madras, and maintains that it is not only unnecessary to a proper assessment to know or estimate the actu",
+      "anchor_text": "Here the Bombay system joins direct issue with that of Madras, and maintains that it is not only unnecessary to a proper assessment to know or estimate the actual grain produce of a field, but that the attempt to arrive at any reliable estimate of the average produce per acre in any considerable tract of country is illusory and misleading. This was substantially the system originally adopted in Bombay by Mr Pringle (as described at pages 101 to 107, vol. ii., of the lately published “History of the Bombay Land Revenue”), which was proved to be so faulty that the Bombay Government finally came to the conclusion that the whole must be set aside, and, being satisfied that it could not even be made the basis of any revision, directed that the whole operation should be commenced de novo. What system was substituted for this in Bombay will be described hereafter, but attention may here be profitably",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.239: content folded into aligned 2-column table rows anchored at p0239-b0003.",
@@ -4777,7 +4777,7 @@
       "correction_id": "m6-e2-famines-p0240-fold-p0240-b0004",
       "page_number": 240,
       "block_id_hint": "p0240-b0004",
-      "anchor_text": "assess a field it is necessary to know either on the one hand the quantity of its produce without reference to its area, or on the other hand its area and the q",
+      "anchor_text": "assess a field it is necessary to know either on the one hand the quantity of its produce without reference to its area, or on the other hand its area and the quantity of produce of a given part of it or of an equal portion of other fields of similar quality and condition. A Settlement based on the former of these methods would be interminable, and necessity compels the adoption of the latter. The determination of areas being the province of the Survey Department, that of produce alone is that of the Settlement Department.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.240: content folded into aligned 2-column table rows anchored at p0240-b0003.",
@@ -4807,7 +4807,7 @@
       "correction_id": "m6-e2-famines-p0240-fold-p0240-b0007",
       "page_number": 240,
       "block_id_hint": "p0240-b0007",
-      "anchor_text": "The most superficial observer passing over a few acres of standing crops in any part of the world cannot fail to see the great differences there are in those cr",
+      "anchor_text": "The most superficial observer passing over a few acres of standing crops in any part of the world cannot fail to see the great differences there are in those crops even in adjoining fields, notwithstanding the apparently identical geological and climatic circumstances. Anyone walking over the same ground when bare of crops could see at a glance sufficient to account for such differences in the marks of rivulets of water caused by the natural flow of the drainage, and variety in colour of soil, which would be accentuated if he examined its texture on the surface, or digging a little deeper found a substratum, more or less near to that surface, of stone, or impervious clay, or sand, or other unfertile substance.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.240: content folded into aligned 2-column table rows anchored at p0240-b0003.",
@@ -4817,7 +4817,7 @@
       "correction_id": "m6-e2-famines-p0240-fold-p0240-b0008",
       "page_number": 240,
       "block_id_hint": "p0240-b0008",
-      "anchor_text": "If in a space of a few acres there are such differences to be seen, those to be found in thousands of square miles of country, in which geological and climatic ",
+      "anchor_text": "If in a space of a few acres there are such differences to be seen, those to be found in thousands of square miles of country, in which geological and climatic circumstances would vary immensely, must be altogether beyond calculation. Notwithstanding this, the Madras system of assessment is to this day based on the supposed average produce of soils, complicated after deduction of from one-fourth to one-sixth, to allow for vicissitudes of seasons, by conversion of that produce into money at an average of prices of the principal varieties of grain for a period of twenty years, and by deduction from the",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.240: content folded into aligned 2-column table rows anchored at p0240-b0003.",
@@ -4897,7 +4897,7 @@
       "correction_id": "m6-e2-famines-p0241-fold-p0241-b0005",
       "page_number": 241,
       "block_id_hint": "p0241-b0005",
-      "anchor_text": "money value thus arrived at of the average expense of cultivation per acre, such as the cost of agricultural cattle and of their keep, seed, hire of labour, per",
+      "anchor_text": "money value thus arrived at of the average expense of cultivation per acre, such as the cost of agricultural cattle and of their keep, seed, hire of labour, permanent and temporary, implements, manure, and transplanting. Some of these, such as the cost of cattle and farm tools, have even to be subdivided and spread over more than one year.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.241: content folded into aligned 2-column table rows anchored at p0241-b0003.",
@@ -4907,7 +4907,7 @@
       "correction_id": "m6-e2-famines-p0241-fold-p0241-b0006",
       "page_number": 241,
       "block_id_hint": "p0241-b0006",
-      "anchor_text": "The mere enumeration of the elaborate processes of calculation, gone through on experiments of crops to the number of 2000 or 3000 in a district, is sufficient ",
+      "anchor_text": "The mere enumeration of the elaborate processes of calculation, gone through on experiments of crops to the number of 2000 or 3000 in a district, is sufficient to convince anyone not under the influence of the magic of figures of the impracticable nature of the system of thus assessing the proper rents of individual fields, which are taken at half the residue, called the net produce, after the deductions noted above.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.241: content folded into aligned 2-column table rows anchored at p0241-b0003.",
@@ -4917,7 +4917,7 @@
       "correction_id": "m6-e2-famines-p0241-fold-p0241-b0007",
       "page_number": 241,
       "block_id_hint": "p0241-b0007",
-      "anchor_text": "Each series is divided into classes, the exceptional into two, the others into three each ; the class of a soil is determined by the quantity of “clay” it conta",
+      "anchor_text": "Each series is divided into classes, the exceptional into two, the others into three each ; the class of a soil is determined by the quantity of “clay” it contains, meaning by “clay” that impalpable matter which is formed by the combination of minute particles of the primitive earths with organic matter in a state of decay. The three soil classes are “clay,” “loam,” and “sand.” Clay soils of each series are those containing more than sixty - six per cent. of clay ; loamy soils",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.241: content folded into aligned 2-column table rows anchored at p0241-b0003.",
@@ -4927,7 +4927,7 @@
       "correction_id": "m6-e2-famines-p0241-fold-p0241-b0008",
       "page_number": 241,
       "block_id_hint": "p0241-b0008",
-      "anchor_text": "In order to decide to what category for assessment each field belongs, classifiers, checked by head classifiers and supervisors, examine it, and record it as of",
+      "anchor_text": "In order to decide to what category for assessment each field belongs, classifiers, checked by head classifiers and supervisors, examine it, and record it as of one of three or five “sorts,” of one of two or three “classes,” of one of five series or “orders” of land. The five orders are (1) the “regar” or black cotton, (2) the “red ferruginous,” (3) the “arinaceous,” (4) “the alluvial and permanently improved,” and (5) the “calcareous.” On the other side of the page are the methods of classification adopted. The classes are said to be few, and based on tangible differences. The former can hardly be said to be the case, when there may be three or five sorts multiplied by two or three classes multi-",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.241: content folded into aligned 2-column table rows anchored at p0241-b0003.",
@@ -4981,7 +4981,7 @@
       "correction_id": "m6-e2-famines-p0242-fold-p0242-b0004",
       "page_number": 242,
       "block_id_hint": "p0242-b0004",
-      "anchor_text": "are those with one-third to two-thirds clay, and the rest sand; sandy soils those with more than two-thirds sand. In selecting samples the soil is turned up to ",
+      "anchor_text": "are those with one-third to two-thirds clay, and the rest sand; sandy soils those with more than two-thirds sand. In selecting samples the soil is turned up to a depth of 6 or 8 inches, and the proportions of sand and clay, where doubtful, are tested by dissolution in water. The classes again are subdivided into \"sorts,\" the \"sorts\" being determined on the same consideration as the \"class.\" From the first Government has deprecated any attempt at making an accurately scientific classification of soils. . . . The classes adopted are few, and based on tangible differences of soil; for the most part eye, finger, and thumb are the classifier's only guides, and the nearest approach to a scientific method that is allowed him is when in cases of doubt he tests for clay by simple methods which give its bulk or weight, but do not indicate its chemical composition.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.242: content folded into aligned 2-column table rows anchored at p0242-b0003.",
@@ -5001,7 +5001,7 @@
       "correction_id": "m6-e2-famines-p0242-fold-p0242-b0006",
       "page_number": 242,
       "block_id_hint": "p0242-b0006",
-      "anchor_text": "plied by five orders to be taken into consideration, and it is recorded in the same paper (see p. 109, paragraph 112 of vol. i. of the \"Madras Manual of Adminis",
+      "anchor_text": "plied by five orders to be taken into consideration, and it is recorded in the same paper (see p. 109, paragraph 112 of vol. i. of the \"Madras Manual of Administration,\" 1885) that as many as thirty-five different money rates are sometimes struck for a single revenue district, ranging from 4 annas to Rs. 20 per acre. Again, if liberty to decide to what \"sort\" a field may belong, a palpably dangerous liberty, is allowed to a lowly paid classifier, by testing for \"clay\" with water, why should he not equally be allowed to test by fire, a quasi-chemical method by which the quantity of organic matter in a sample of earth would be more accurately ascertained than by that of dissolution in water? (This is, of course, a reductio ad absurdum of the system.) What, again, becomes of the element of depth, most important in determining the fertility of a soil, especially in a rocky country where in one part of a field rock may be close to the surface, and in other parts the earth may be several feet deep? Should not also a sloping surface, which causes the rain to wash away the fertilising properties of the so-called \"clay,\" be taken into consideration in fixing \"class\" and \"sort\"? Is such a serious deterioration in soil as that caused by impregnation with salt from salt springs, or occasional overflow of the tide, not looked to?",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.242: content folded into aligned 2-column table rows anchored at p0242-b0003.",
@@ -5075,7 +5075,7 @@
       "correction_id": "m6-e2-famines-p0243-fold-p0243-b0005",
       "page_number": 243,
       "block_id_hint": "p0243-b0005",
-      "anchor_text": "to the principles originally laid down in 1840, and acted upon up to the present time, the most naturally fertile soil in a district is ascertained from local i",
+      "anchor_text": "to the principles originally laid down in 1840, and acted upon up to the present time, the most naturally fertile soil in a district is ascertained from local inquiries, and that being taken as the best, or 16 annas in the rupee, faults taking from their productive qualities, such as want of depth, a mixture of sand or stones, a sloping surface, want of cohesion amongst the constituent particles of the soil, the mixture of soil impervious to water, liability to be swept over by running water, excess of moisture from surface springs, and impregnation with salt, are given proportionately to the degree of such deteriorating influences, so as to reduce the classification by one or more classes. Of these there are nine, found to be a sufficient number for all practical purposes, to lower the classification to 14 or 12 or more annas down as low as 2 annas.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.243: content folded into aligned 2-column table rows anchored at p0243-b0003.",
@@ -5085,7 +5085,7 @@
       "correction_id": "m6-e2-famines-p0243-fold-p0243-b0006",
       "page_number": 243,
       "block_id_hint": "p0243-b0006",
-      "anchor_text": "All faults found to exist in any field are shown on the face of its sketch-map drawn in the classer's book by conventional signs. On the sketch-map must also be",
+      "anchor_text": "All faults found to exist in any field are shown on the face of its sketch-map drawn in the classer's book by conventional signs. On the sketch-map must also be shown the segments into which the field is divided by him to ascertain depth of soil and deduction on account of unarable portions (such as on account of rock or of a road crossing it) and for other classification purposes, so that the supervising officer, in most cases an European assistant superintendent, can at any time test for himself the accuracy of the reasons given for the classer's relative value in annas assigned to the field. In Madras apparently the classifier only records",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.243: content folded into aligned 2-column table rows anchored at p0243-b0003.",
@@ -5155,7 +5155,7 @@
       "correction_id": "m6-e2-famines-p0245-fold-p0245-b0004",
       "page_number": 245,
       "block_id_hint": "p0245-b0004",
-      "anchor_text": "A revenue system based on field assessment seems to demand naturally and necessarily the separate classification of each individual field, and this is the sanct",
+      "anchor_text": "A revenue system based on field assessment seems to demand naturally and necessarily the separate classification of each individual field, and this is the sanctioned method of the department; it is at the same time laid down that \"though the details of classification extend to each field, the wider com-",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.245: content folded into aligned 2-column table rows anchored at p0245-b0003.",
@@ -5185,7 +5185,7 @@
       "correction_id": "m6-e2-famines-p0245-fold-p0245-b0007",
       "page_number": 245,
       "block_id_hint": "p0245-b0007",
-      "anchor_text": "It will be seen from what has been stated above that the separate assessment of fields is graduated down from a maximum rate from the highest to the lowest qual",
+      "anchor_text": "It will be seen from what has been stated above that the separate assessment of fields is graduated down from a maximum rate from the highest to the lowest qualities of soil according to a regular classification in annas or classes determined by faults causing fertility to diminish in consequence of qualities existing or wanting which are perceptible to the eye, a matter that can be tested by a subsequent examination. The idea that the amount of clay (as technically defined above) can be ascertained by dissolving earth in a test-tube—such is the method reported to be adopted—is chemically inaccurate, for there are many chemical ingredients, both fertilising and deteriorating, that are soluble in water, and that would accordingly elude detection by this test, to let alone the absurdity of ex-pecting classers to estimate with any accuracy the amount of any residum that might be left in a test-tube in the case of the hundreds of fields in any village.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.245: content folded into aligned 2-column table rows anchored at p0245-b0003.",
@@ -5195,7 +5195,7 @@
       "correction_id": "m6-e2-famines-p0245-fold-p0245-b0008",
       "page_number": 245,
       "block_id_hint": "p0245-b0008",
-      "anchor_text": "How far this system of arranging land in blocks is permitted to effect the assessment of individual fields is not apparent from the description quoted from the ",
+      "anchor_text": "How far this system of arranging land in blocks is permitted to effect the assessment of individual fields is not apparent from the description quoted from the Manual. The concluding remarks are, however, sufficient of themselves to condemn the system if it has been and is allowed in any way to influence that assessment, for it follows of neccessity that the assessment is unfair, and this may account for the unwillingness shown",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.245: content folded into aligned 2-column table rows anchored at p0245-b0003.",
@@ -5259,7 +5259,7 @@
       "correction_id": "m6-e2-famines-p0246-fold-p0246-b0005",
       "page_number": 246,
       "block_id_hint": "p0246-b0005",
-      "anchor_text": "parative view of the operations should never be lost sight of, as it is most desirable that the land should be viewed in a comprehensive way by the classifier. ",
+      "anchor_text": "parative view of the operations should never be lost sight of, as it is most desirable that the land should be viewed in a comprehensive way by the classifier. . . .\"",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.246: content folded into aligned 2-column table rows anchored at p0246-b0003.",
@@ -5269,7 +5269,7 @@
       "correction_id": "m6-e2-famines-p0246-fold-p0246-b0006",
       "page_number": 246,
       "block_id_hint": "p0246-b0006",
-      "anchor_text": "As a method of work the Government have disapproved of the plan, but encourage blocking as a sequel to field classification, and as, in fact, an office arrangem",
+      "anchor_text": "As a method of work the Government have disapproved of the plan, but encourage blocking as a sequel to field classification, and as, in fact, an office arrangement made for the purpose of check and revision. Under this system it is evident that the average run of soils must determine the classification of a block, and that isolated fields and tracts of better or worse quality than the average of the block must gain or lose by inclusion within it.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.246: content folded into aligned 2-column table rows anchored at p0246-b0003.",
@@ -5289,7 +5289,7 @@
       "correction_id": "m6-e2-famines-p0246-fold-p0246-b0008",
       "page_number": 246,
       "block_id_hint": "p0246-b0008",
-      "anchor_text": "In fixing rates of assessment, objection is raised in Madras to former collections being looked to. This objection can only apply to an attempt to assess indivi",
+      "anchor_text": "In fixing rates of assessment, objection is raised in Madras to former collections being looked to. This objection can only apply to an attempt to assess individual fields according to what may have been levied from them in the past, and in that case is right, inasmuch as if records were in any case in existence showing grain rents levied from fields under the old division of produce system, they would be untrustworthy for various reasons, and especially because the old recorded areas would be merely estimated and not actually measured. But for the purpose of determining the general level of assessment likely to lead to a successful settlement, no more reliable data than returns of former levies of revenue (and area as far as procurable) could be made use of. No more certain criteria exist of the general success or failure of previous revenue systems than such returns, which prove by increase or decrease of cultivated area, and consequent advance or falling off of land revenue, the suitability or otherwise of the general level of assessment to the condition of the people and the circumstances of the times. Taken into consideration with prospects of rising or falling prices of agricultural produce, with the opening up of new, and deterioration of old, markets, improvement in the means of communication, and other circumstances",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.246: content folded into aligned 2-column table rows anchored at p0246-b0003.",
@@ -5353,7 +5353,7 @@
       "correction_id": "m6-e2-famines-p0247-fold-p0247-b0005",
       "page_number": 247,
       "block_id_hint": "p0247-b0005",
-      "anchor_text": "tending to show the general condition of the agricultural population, such returns of previous assessments, taken over a sufficiently large area and for a serie",
+      "anchor_text": "tending to show the general condition of the agricultural population, such returns of previous assessments, taken over a sufficiently large area and for a series of years, are an infallible guide to what the level of assessment should be in future. They have invariably been so taken in the Bombay Revenue Survey Settlements, of which the success is undoubted. Compared with the complicated Madras process, already described, of endeavouring to ascertain the gross and net produce of land, the system, to a man of ordinary judgment, is simplicity itself, and may be confidently recommended for adoption in that Presidency, where the very slow advance in land revenue, notwithstanding a generally dense agricultural population, is a clear proof of the unsuitableness of the present method of assessment. It must be remembered that inequality of assessment, to which the system has been shown to be particularly liable, is almost as fertile a cause of the non-success of a settlement as an excessive rate of assessment. The fact of large areas of land, nearly 40,000 acres in the years 1887-8 to 1889-90, not being taken up by private purchasers when offered for sale by the revenue authorities goes far towards proving that the former is one of the faults of the existing assessments.",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.247: content folded into aligned 2-column table rows anchored at p0247-b0003.",
@@ -5363,7 +5363,7 @@
       "correction_id": "m6-e2-famines-p0247-fold-p0247-b0006",
       "page_number": 247,
       "block_id_hint": "p0247-b0006",
-      "anchor_text": "In addition to all this, it must be evident that the Madras assessments amounting to the full rent and not being a tax on that rent, as those of Bombay professe",
+      "anchor_text": "In addition to all this, it must be evident that the Madras assessments amounting to the full rent and not being a tax on that rent, as those of Bombay professedly are, the land will not acquire that marketable value",
       "op": "drop_residue",
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.247: content folded into aligned 2-column table rows anchored at p0247-b0003.",
@@ -5432,6 +5432,88 @@
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E2 Appendix R p.248: de-hyphenate line-end soft wraps (complete, investigation) inside final Remarks cell.",
       "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-r2-famines-p0311-b0012-gutter",
+      "page_number": 311,
+      "block_id_hint": "p0311-b0012",
+      "anchor_text": "5 | 40,89,975 | 46 | 20,34,004 | 7 | 3,70,000 | 13 | 8,81,760 | 1 | 86,000 | 6 | 8,16,800 | 4,128 | 3,87,09,216",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[…]5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "40,89,975",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "46",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20,34,004",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,70,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,81,760",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,16,800",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4,128",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,87,09,216",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6-r2 (AI)",
+      "note": "Checked 300-DPI p. 311 left-gutter crop (famines_p0311_gutter_300dpi.png): leading digits of Civil Europeans R.30,000–40,000 No. count are clipped by the binding gutter leaving only final digit 5; marked diplomatically as […]5 (printed row total 4,128 implies 125 without inventing unprinted digits per AGENTS.md §D4).",
+      "created_at": "2026-11-26T01:25:00+00:00"
     }
   ]
 }

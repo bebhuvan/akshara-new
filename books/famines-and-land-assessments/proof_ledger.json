@@ -54,7 +54,7 @@
           "kind": "scan_check",
           "verify_id": "scan-check-2026-11-25-m6",
           "base_run_id": "g38-batch-v1",
-          "verifications_sha256": "7ceb176b20a7ea3877af642e936999466d35ce486df86ae0401ad0a536e0e7b1",
+          "verifications_sha256": "6a9765c51a0446e1a69c7ce32cb981a03a3a679a803b81b89f69a59ff0258a6b",
           "reread_block_ids": [
             "p0310-b0017"
           ],
@@ -77,7 +77,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "f5ad4c51f68904d0a17ff1a661d6882df901342745f1164a50a140207f6e8269",
-      "page_text_sha256": "37f2ccbd19a8f45425e31966355cecdf5941d957ad0a49d07e53a3e4fa4f8a2e",
+      "page_text_sha256": "1bdfd3065aea723cb4582fa1116bb3fc25b489ffc37ac9c15deedeb78b0b90f3",
       "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
       "verified_at": "2026-11-17T06:33:14.815767+00:00",
       "evidence": {
@@ -94,7 +94,29 @@
         "verdicts": [
           "printed_as_read"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-25-m6",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "6a9765c51a0446e1a69c7ce32cb981a03a3a679a803b81b89f69a59ff0258a6b",
+          "reread_block_ids": [
+            "p0311-b0028"
+          ],
+          "confirmed_block_ids": [
+            "p0311-b0028"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ],
+          "confirmed_categories_by_block": {
+            "p0311-b0028": [
+              "table_total_mismatch"
+            ]
+          }
+        }
+      ]
     },
     "312": {
       "page_number": 312,

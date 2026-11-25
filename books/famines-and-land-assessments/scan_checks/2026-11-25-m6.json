@@ -3,17 +3,25 @@
   "book_id": "famines-and-land-assessments",
   "check_id": "scan-check-2026-11-25-m6",
   "base_run_id": "g38-batch-v1",
-  "reviewer": "scan-check:builder-m6 (AI)",
-  "checked_at": "2026-11-25T18:35:00+00:00",
+  "reviewer": "scan-check:builder-m6-r2 (AI)",
+  "checked_at": "2026-11-26T01:26:00+00:00",
   "method": "direct_png_inspection",
   "checks": [
     {
       "page_number": 310,
       "block_id": "p0310-b0017",
       "category": "table_total_mismatch",
-      "token": "15,591 .. 98,37,674",
+      "token": "27,05,556 (col 15) / […]5, […]1 (col 12)",
       "verdict": "printed_as_read",
-      "note": "Checked PDF p. 310 (folio 286, Appendix V) at 300 dpi (e1_famines_p0310.png): total row '15,591 | 2,45,74,236 | 5,890 | 2,13,43,401 | 4,172 | 3,13,58,510 | 1,741 | 2,37,60,716 | 412 | 98,37,674' matches original print verbatim. Refreshed after E1 row expansion."
+      "note": "Checked PDF pp. 310-311 (folios 286-287, Appendix V, spread tbl-021) at 300 dpi (e1_famines_p0310.png, famines_p0311_gutter_300dpi.png): p. 310 totals match print verbatim; on facing p. 311, col 12 ('R. 30,000 to less than R. 40,000 :: No.') is clipped by the dark binding gutter (marked diplomatically as […]5 / […]1 / […]1 without inventing digits, though printed row sums imply 125 / 141 / 141), and col 15 ('R. 40,000 to less than R. 50,000 :: Amount.') has a genuine 4-rupee compositor discrepancy in print (20,34,004 + 4,01,556 = 24,35,560 vs printed 24,35,556; + 2,70,000 = 27,05,560 vs printed 27,05,556)."
+    },
+    {
+      "page_number": 311,
+      "block_id": "p0311-b0028",
+      "category": "table_total_mismatch",
+      "token": "[…]1 | 45,98,117 | 64 | 27,05,556",
+      "verdict": "printed_as_read",
+      "note": "Checked PDF p. 311 at 300 dpi (famines_p0311_gutter_300dpi.png): col 0 ('R. 30,000 to less than R. 40,000 :: No.') leading digits are physically lost in the binding gutter (marked diplomatically as […]1 on p0311-b0025/b0028 and […]5 on p0311-b0012 per AGENTS.md §D4; printed row totals imply 141 and 125); col 3 ('Amount.') literally prints 27,05,556 (4 rupees below the printed column sum 27,05,560)."
     }
   ]
 }
