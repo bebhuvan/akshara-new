@@ -14,6 +14,7 @@ Nothing here changes text. Fixes go through `books/<book_id>/corrections/` or th
 from __future__ import annotations
 
 import re
+import statistics
 from pathlib import Path
 from typing import Any
 
@@ -433,4 +434,160 @@ def find_heading_level_skips(ast_doc: dict[str, Any]) -> list[dict[str, Any]]:
                     }
                 )
             prev = lvl
+    return hits
+
+
+def find_notes_starting_with_own_label(ast_doc: dict[str, Any]) -> list[dict[str, Any]]:
+    """Flag footnotes whose `tagged_text` still starts with a repeated copy of their own printed label."""
+    hits: list[dict[str, Any]] = []
+    for sec in ast_doc.get("sections") or []:
+        for fn in sec.get("footnotes") or []:
+            lbl = str(fn.get("label") or "").strip()
+            txt = str(fn.get("tagged_text") or "").lstrip()
+            if not lbl or lbl in {"Note", "Unmarked"} or not txt:
+                continue
+            core = lbl.strip("()[]")
+            if not core:
+                continue
+            plain = _plain(txt).lstrip()
+            # Exclude genuine inline enumerated lists like "(1) The East Indian; (2) the Great..." inside note 1.
+            if lbl == "1" and plain.startswith("(1)") and "(2)" in plain:
+                continue
+            ec = re.escape(core)
+            if re.match(
+                rf"^(?:\[|<i>\s*)?(?:\(\s*{ec}\s*\)|\[\s*{ec}\s*\]|{ec}[\)\.]|<sup>\s*(?:<i>)?\s*{ec}\s*(?:</i>)?\s*</sup>|<sup>\s*\(\s*(?:<i>)?\s*{ec}\s*(?:</i>)?\s*\)\s*</sup>)",
+                txt,
+            ) or re.match(rf"^[\[\(]\s*{ec}\s*[\]\)]", plain):
+                hits.append(
+                    {
+                        "note_id": fn.get("note_id"),
+                        "page_number": fn.get("page_number"),
+                        "label": lbl,
+                        "snippet": txt[:60],
+                    }
+                )
+    return hits
+
+
+def find_paragraphs_split_by_table(ast_doc: dict[str, Any]) -> list[tuple[int, str]]:
+    """Suspects: a paragraph ending mid-sentence followed by a table and a lowercase-starting paragraph."""
+    hits: list[tuple[int, str]] = []
+    for sec in ast_doc.get("sections") or []:
+        prev = ""
+        saw_table = False
+        for node in sec.get("nodes") or []:
+            kind = node.get("kind")
+            if kind == "table":
+                saw_table = True
+                continue
+            if kind != "paragraph":
+                if kind not in {"page_anchor", "figure", None}:
+                    prev = ""
+                    saw_table = False
+                continue
+            text = _plain(node.get("tagged_text"))
+            if saw_table and prev and text[:1].islower() and not _SENTENCE_END_RE.search(prev):
+                hits.append((int(node.get("page_number") or 0), f"{prev[-30:]} [table] {text[:30]}"))
+            prev = text
+            saw_table = False
+    return hits
+
+
+_TRANSPOSED_TEXT_TYPES = frozenset(
+    {
+        "body",
+        "footnote",
+        "heading",
+        "table_row",
+        "index_entry",
+        "toc_entry",
+        "list_item",
+        "blockquote",
+        "imprint",
+        "caption",
+        "margin_note",
+    }
+)
+
+
+def find_transposed_upright_pages(
+    pages: list[dict[str, Any]], corrected_blocks: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Flag upright pages (>=4 text blocks) whose median bbox aspect ratio h/w > 2.5 (transposed [y0,x0,y1,x1])."""
+    orient_by_page = {int(p.get("page_number") or 0): str(p.get("page_orientation") or "upright") for p in pages}
+    ratios_by_page: dict[int, list[float]] = {}
+    for blk in corrected_blocks:
+        if blk.get("type") not in _TRANSPOSED_TEXT_TYPES:
+            continue
+        bb = blk.get("bbox")
+        if not isinstance(bb, list) or len(bb) != 4:
+            continue
+        if len(str(blk.get("plain_text") or "")) < 8:
+            continue
+        x0, y0, x1, y1 = (float(v) for v in bb)
+        ratios_by_page.setdefault(int(blk.get("page_number") or 0), []).append((y1 - y0) / max(1e-6, x1 - x0))
+    hits: list[dict[str, Any]] = []
+    for pnum, ratios in sorted(ratios_by_page.items()):
+        if orient_by_page.get(pnum) == "upright" and len(ratios) >= 4:
+            med = statistics.median(ratios)
+            if med > 2.5:
+                hits.append({"page_number": pnum, "block_count": len(ratios), "median_hw": round(med, 2)})
+    return hits
+
+
+def _bbox_ioa(inner: list[Any], outer: list[Any]) -> float:
+    x0 = max(float(inner[0]), float(outer[0]))
+    y0 = max(float(inner[1]), float(outer[1]))
+    x1 = min(float(inner[2]), float(outer[2]))
+    y1 = min(float(inner[3]), float(outer[3]))
+    inter = max(0.0, x1 - x0) * max(0.0, y1 - y0)
+    area = max(1.0, (float(inner[2]) - float(inner[0])) * (float(inner[3]) - float(inner[1])))
+    return inter / area
+
+
+def find_plate_caption_overlaps(
+    ast_doc: dict[str, Any], corrected_blocks: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Flag multi-figure pages where a figure's attached caption block overlaps a different figure's bbox."""
+    figs_by_page: dict[int, list[dict[str, Any]]] = {}
+    for sec in ast_doc.get("sections") or []:
+        for node in sec.get("nodes") or []:
+            if node.get("kind") == "figure" and len(node.get("bbox") or []) == 4:
+                figs_by_page.setdefault(int(node.get("page_number") or 0), []).append(node)
+    caps_by_page: dict[int, list[dict[str, Any]]] = {}
+    for blk in corrected_blocks:
+        if blk.get("type") == "caption" and len(blk.get("bbox") or []) == 4:
+            caps_by_page.setdefault(int(blk.get("page_number") or 0), []).append(blk)
+    hits: list[dict[str, Any]] = []
+    for pnum, fnodes in sorted(figs_by_page.items()):
+        if len(fnodes) < 2:
+            continue
+        caps = caps_by_page.get(pnum) or []
+        if not caps:
+            continue
+        for fn in fnodes:
+            cap_plain = str(fn.get("caption_plain") or "").strip()
+            if not cap_plain:
+                continue
+            for cb in caps:
+                c_txt = str(cb.get("plain_text") or "").strip()
+                if len(c_txt) < 4 or c_txt not in cap_plain:
+                    continue
+                own_ov = _bbox_ioa(cb["bbox"], fn["bbox"])
+                for other in fnodes:
+                    if other is fn:
+                        continue
+                    oth_ov = _bbox_ioa(cb["bbox"], other["bbox"])
+                    if oth_ov >= 0.3 and oth_ov > own_ov + 0.2:
+                        hits.append(
+                            {
+                                "page_number": pnum,
+                                "figure_id": fn.get("figure_id"),
+                                "other_figure_id": other.get("figure_id"),
+                                "caption": c_txt[:60],
+                                "own_ioa": round(own_ov, 2),
+                                "other_ioa": round(oth_ov, 2),
+                            }
+                        )
+                        break
     return hits

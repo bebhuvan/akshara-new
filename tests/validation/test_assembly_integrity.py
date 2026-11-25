@@ -385,3 +385,177 @@ def test_figure_orientation_parity_and_caption_contradiction_validators() -> Non
         {"block_id": "p0635-b0002", "page_number": 635, "type": "illustration", "bbox": [145, 181, 868, 822]},
     ]
     assert ai.find_figure_orientation_caption_contradictions(cancelled_pages, cancelled_blocks) == []
+
+
+def test_bucket_a_ast_and_ir_detectors_notes_tables_transposed_and_plate_captions() -> None:
+    # 1. Notes starting with their own label (people-of-india, loveday, letters-from-malabar) vs clean & enumerated list
+    notes_ast = _ast(
+        [],
+        footnotes=[
+            {
+                "note_id": "fn1",
+                "page_number": 44,
+                "label": "*",
+                "tagged_text": "[<sup>*</sup> The geographical isolation",
+            },
+            {"note_id": "fn2", "page_number": 34, "label": "b", "tagged_text": "<i>(b) Investigador Portuguez</i>"},
+            {"note_id": "fn3", "page_number": 18, "label": "(a)", "tagged_text": "<sup>(<i>a</i>)</sup> Census Report"},
+            {"note_id": "fn4", "page_number": 42, "label": "(1)", "tagged_text": "(<sup>1</sup>) Rome."},
+            # Clean leave-alone cases: Bible citation & inline enumerated list & editorial Note
+            {"note_id": "fn5", "page_number": 33, "label": "1", "tagged_text": "1 Kings iii. 25."},
+            {"note_id": "fn6", "page_number": 408, "label": "1", "tagged_text": "(1) East Indian; (2) G.I.P."},
+            {"note_id": "fn7", "page_number": 150, "label": "Note", "tagged_text": "NOTE.—Includes cantonment."},
+        ],
+    )
+    assert [h["note_id"] for h in ai.find_notes_starting_with_own_label(notes_ast)] == ["fn1", "fn2", "fn3", "fn4"]
+
+    # 2. Paragraphs split across floating tables (dutt-victorian pp. 146->147) vs closed sentence before table
+    split_tbl_ast = _ast(
+        [
+            {"kind": "paragraph", "page_number": 146, "tagged_text": "But im-"},
+            {"kind": "table", "page_number": 147},
+            {"kind": "page_anchor", "page_number": 147},
+            {"kind": "paragraph", "page_number": 147, "tagged_text": "mediately after the settlement"},
+            {"kind": "paragraph", "page_number": 148, "tagged_text": "The returns were complete."},
+            {"kind": "table", "page_number": 148},
+            {"kind": "paragraph", "page_number": 148, "tagged_text": "and yet nothing changed."},
+        ]
+    )
+    assert [p for p, _ in ai.find_paragraphs_split_by_table(split_tbl_ast)] == [147]
+
+    # 3. Page-wide transposed upright bbox pages (v05b) vs sideways rotated page
+    pages = [
+        {"page_number": 28, "page_orientation": "upright"},
+        {"page_number": 134, "page_orientation": "rotated_cw_90"},
+        {"page_number": 29, "page_orientation": "upright"},
+    ]
+    blocks = [
+        *[
+            {
+                "page_number": 28,
+                "type": "body",
+                "bbox": [100 + i * 90, 50, 150 + i * 90, 900],
+                "plain_text": f"Transposed paragraph {i} on upright leaf.",
+            }
+            for i in range(4)
+        ],
+        *[
+            {
+                "page_number": 134,
+                "type": "body",
+                "bbox": [100 + i * 90, 50, 150 + i * 90, 900],
+                "plain_text": f"Sideways paragraph {i} on rotated leaf.",
+            }
+            for i in range(4)
+        ],
+        *[
+            {
+                "page_number": 29,
+                "type": "body",
+                "bbox": [80, 100 + i * 150, 900, 200 + i * 150],
+                "plain_text": f"Normal horizontal paragraph {i}.",
+            }
+            for i in range(4)
+        ],
+    ]
+    assert [h["page_number"] for h in ai.find_transposed_upright_pages(pages, blocks)] == [28]
+
+    # 4. Plate captions overlapping another figure's bbox (madras-ii p. 17)
+    plate_ast = _ast(
+        [
+            {
+                "kind": "figure",
+                "figure_id": "fig-001",
+                "page_number": 17,
+                "bbox": [100, 100, 900, 480],
+                "caption_plain": "Fig 34. Fig 35.",
+            },
+            {
+                "kind": "figure",
+                "figure_id": "fig-002",
+                "page_number": 17,
+                "bbox": [100, 535, 900, 901],
+                "caption_plain": "",
+            },
+        ]
+    )
+    ir_caps = [
+        {"page_number": 17, "type": "caption", "bbox": [400, 490, 550, 520], "plain_text": "Fig 34."},
+        {"page_number": 17, "type": "caption", "bbox": [400, 560, 550, 590], "plain_text": "Fig 35."},
+    ]
+    ov = ai.find_plate_caption_overlaps(plate_ast, ir_caps)
+    assert len(ov) == 1 and ov[0]["figure_id"] == "fig-001" and ov[0]["other_figure_id"] == "fig-002"
+
+
+def test_bucket_a_rendered_output_counters_and_pdf_overlap_inspector(tmp_path) -> None:
+    import zipfile
+    import pymupdf as fitz
+
+    from akshara.validation.compiled_edition import (
+        count_ast_escaped_pseudo_tags,
+        count_false_unlinked_note_stamps,
+        count_fragmented_index_blocks,
+        count_html_heading_level_skips,
+        count_typst_same_page_duplicate_footnotes,
+        inspect_print_pdf_overlaps,
+    )
+
+    # 1. Escaped pseudo-tags (speeches-writings-sarojini-naidu p. 450)
+    esc_ast = _ast([{"kind": "paragraph", "tagged_text": "<sc>D&lt;small>R.&lt;/small> Francois</sc>"}])
+    assert count_ast_escaped_pseudo_tags(esc_ast) == 2
+    assert count_ast_escaped_pseudo_tags(_ast([{"kind": "paragraph", "tagged_text": "x &lt; 5 &amp; y"}])) == 0
+
+    # 2. Duplicate same-page #footnote in .typ vs legitimate cross-page repeat
+    typ_same = (
+        '#chapter("", [Ch], [Ch])\n'
+        '#pm("10", hair: false)Alpha#footnote(numbering: _ => [\\*])[#h(0.3em)Includes cantonment\\.] '
+        "Beta#footnote(numbering: _ => [\\*])[#h(0.3em)Includes cantonment\\.]\n"
+        '#pm("11", hair: false)Gamma#footnote(numbering: _ => [\\*])[#h(0.3em)Includes cantonment\\.]\n'
+    )
+    assert count_typst_same_page_duplicate_footnotes(typ_same) == 1
+
+    # 3. False [Unlinked note stamps, fragmented index blocks, post-reading heading skips
+    ed = tmp_path / "ed"
+    (ed / "print").mkdir(parents=True)
+    (ed / "html").mkdir(parents=True)
+    (ed / "epub").mkdir(parents=True)
+    (ed / "web" / "chapters").mkdir(parents=True)
+    (ed / "web" / "hugo" / "chapters").mkdir(parents=True)
+    fn_ast = _ast([], footnotes=[{"note_id": "n1", "label": "Note", "is_unlinked": False, "tagged_text": "Note.—x"}])
+    (ed / "print" / "b.typ").write_text(
+        '#chapter("", [Index], [Index])\n#book-index[a]\n#book-index[b]\n#end-notes[Note [Unlinked note, p. 1] x]\n',
+        encoding="utf-8",
+    )
+    (ed / "html" / "b.html").write_text(
+        '<section class="chapter"><ul class="index"><li>a</li></ul><ul class="index"><li>b</li></ul>'
+        '<aside class="notes"><li>Note [Unlinked note, p. 1]</li></aside></section>',
+        encoding="utf-8",
+    )
+    with zipfile.ZipFile(ed / "epub" / "b.epub", "w") as zf:
+        zf.writestr(
+            "EPUB/text/01-idx.xhtml",
+            '<ul class="index"><li>a</li></ul><ul class="index"><li>b</li></ul><aside>[Unlinked note, p. 1]</aside>',
+        )
+    (ed / "web" / "chapters" / "01.html").write_text("<h1>Ch</h1><h4>Deep</h4><h2>Back</h2>", encoding="utf-8")
+    (ed / "web" / "hugo" / "chapters" / "01.md").write_text("---\ntitle: Ch\n---\n<h4>Deep</h4>\n", encoding="utf-8")
+
+    assert count_false_unlinked_note_stamps(fn_ast, ed) == 3
+    assert count_fragmented_index_blocks(ed) == 3
+    assert count_html_heading_level_skips(ed) == 2
+
+    # 4. Print PDF text/table overlap inspector (v03 logic)
+    pdf_path = ed / "print" / "b.pdf"
+    doc = fitz.open()
+    pg = doc.new_page(width=432, height=648)
+    pg.insert_text((72, 100), "ARTICLE", fontsize=6.5)
+    pg.insert_text((82, 100), "PORTED", fontsize=6.5)
+    pg2 = doc.new_page(width=432, height=648)
+    pg2.insert_text((72, 100), "Clean left", fontsize=11.0)
+    pg2.insert_text((250, 100), "Clean right", fontsize=11.0)
+    doc.save(pdf_path)
+    doc.close()
+
+    ov = inspect_print_pdf_overlaps(pdf_path)
+    assert ov["table_overlap_pages"] == 1
+    assert ov["overlap_pages"] == 1
+    assert ov["offpage_pages"] == 0

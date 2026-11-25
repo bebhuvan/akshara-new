@@ -23,9 +23,15 @@ from akshara.size_budget import measure_source
 from akshara.validation import assembly_integrity
 from akshara.validation.compiled_edition import (
     _MD_LAZY_MARGIN_BLOCKQUOTE_RE,
+    count_ast_escaped_pseudo_tags,
     count_ast_leaked_entities_and_pseudo_tags,
     count_ast_section_note_callouts,
     count_ast_thead_rowspan_overflows,
+    count_false_unlinked_note_stamps,
+    count_fragmented_index_blocks,
+    count_html_heading_level_skips,
+    count_typst_same_page_duplicate_footnotes,
+    inspect_print_pdf_overlaps,
 )
 
 _ADJ_STYLE_TAG_RE = re.compile(r"</(i|b|sc)>\s*<\1>")
@@ -75,6 +81,18 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "suspected_footnote_spills_into_body",
     "suspected_severed_paragraphs",
     "suspected_prose_below_footnotes",
+    "ast_escaped_pseudo_tags",
+    "typst_duplicate_same_page_footnotes",
+    "false_unlinked_note_stamps",
+    "ast_notes_starting_with_own_label",
+    "fragmented_index_blocks",
+    "post_reading_heading_skips",
+    "suspected_paragraphs_split_by_table",
+    "ir_transposed_upright_pages",
+    "ast_plate_caption_overlaps",
+    "print_pdf_table_overlap_pages",
+    "print_pdf_text_overlap_pages",
+    "print_pdf_offpage_pages",
     "hardcoded_book_id_count",
     "zone_a_provider_import_count",
     "book_specific_compiler_literal_count",
@@ -222,6 +240,18 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "suspected_footnote_spills_into_body": 0,
         "suspected_severed_paragraphs": 0,
         "suspected_prose_below_footnotes": 0,
+        "ast_escaped_pseudo_tags": 0,
+        "typst_duplicate_same_page_footnotes": 0,
+        "false_unlinked_note_stamps": 0,
+        "ast_notes_starting_with_own_label": 0,
+        "fragmented_index_blocks": 0,
+        "post_reading_heading_skips": 0,
+        "suspected_paragraphs_split_by_table": 0,
+        "ir_transposed_upright_pages": 0,
+        "ast_plate_caption_overlaps": 0,
+        "print_pdf_table_overlap_pages": 0,
+        "print_pdf_text_overlap_pages": 0,
+        "print_pdf_offpage_pages": 0,
     }
     if not repo.books_dir.is_dir():
         return counts
@@ -240,6 +270,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         counts["compiled_books"] += 1
         ast_doc = json.loads(ast_path.read_text(encoding="utf-8"))
         counts["ast_leaked_html_entities_or_pseudo_tags"] += count_ast_leaked_entities_and_pseudo_tags(ast_doc)
+        counts["ast_escaped_pseudo_tags"] += count_ast_escaped_pseudo_tags(ast_doc)
         counts["ast_thead_rowspan_overflows"] += count_ast_thead_rowspan_overflows(ast_doc)
         counts["ast_escaped_control_sequences"] += assembly_integrity.count_escaped_control_sequences(ast_doc)
         counts["suspected_dead_body_callouts"] += len(assembly_integrity.find_bare_body_callouts(ast_doc))
@@ -248,6 +279,24 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         counts["ast_prompt_text_leaks"] += assembly_integrity.count_prompt_text_leaks(ast_doc, prompt_phrases)
         counts["suspected_glued_words"] += len(assembly_integrity.find_glued_words(ast_doc))
         counts["suspected_severed_paragraphs"] += len(assembly_integrity.find_severed_paragraphs(ast_doc))
+        counts["ast_notes_starting_with_own_label"] += len(
+            assembly_integrity.find_notes_starting_with_own_label(ast_doc)
+        )
+        counts["suspected_paragraphs_split_by_table"] += len(assembly_integrity.find_paragraphs_split_by_table(ast_doc))
+        counts["false_unlinked_note_stamps"] += count_false_unlinked_note_stamps(ast_doc, ed_dir)
+        counts["fragmented_index_blocks"] += count_fragmented_index_blocks(ed_dir)
+        counts["post_reading_heading_skips"] += count_html_heading_level_skips(ed_dir)
+        print_dir = ed_dir / "print"
+        if print_dir.is_dir():
+            for typ_f in sorted(print_dir.glob("*.typ")):
+                counts["typst_duplicate_same_page_footnotes"] += count_typst_same_page_duplicate_footnotes(
+                    typ_f.read_text(encoding="utf-8")
+                )
+            for pdf_f in sorted(print_dir.glob("*.pdf")):
+                ov = inspect_print_pdf_overlaps(pdf_f)
+                counts["print_pdf_table_overlap_pages"] += ov["table_overlap_pages"]
+                counts["print_pdf_text_overlap_pages"] += ov["overlap_pages"]
+                counts["print_pdf_offpage_pages"] += ov["offpage_pages"]
 
         if cfg.active_run_id:
             ir_path = repo.run_dir(cfg.book_id, cfg.active_run_id, kind="canonical") / "ir" / "blocks.json"
@@ -280,6 +329,12 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                 )
                 counts["ast_figure_orientation_conflicts"] += len(
                     assembly_integrity.find_figure_orientation_parity_conflicts(pages, corrected)
+                )
+                counts["ir_transposed_upright_pages"] += len(
+                    assembly_integrity.find_transposed_upright_pages(pages, corrected)
+                )
+                counts["ast_plate_caption_overlaps"] += len(
+                    assembly_integrity.find_plate_caption_overlaps(ast_doc, corrected)
                 )
 
         tables_by_id: dict[str, bool] = {}

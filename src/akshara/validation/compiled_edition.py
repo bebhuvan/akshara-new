@@ -49,6 +49,10 @@ _HUGO_FRONTMATTER_RE = re.compile(r"^---\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)")
 _URL_RE = re.compile(r"(?:https?|file)://\S+", re.I)
 _LEAKED_HTML_ENTITY_RE = re.compile(r"&(?:#\d{1,7}|#x[0-9a-fA-F]{1,6}|[a-zA-Z][a-zA-Z0-9]{1,15});")
 _NON_CANONICAL_TAG_RE = re.compile(r"</?(?!(?:i|b|sc|sup|sub|unclear)>)[a-zA-Z][a-zA-Z0-9-]*(?:\s[^>]*)?>")
+_ESCAPED_PSEUDO_TAG_RE = re.compile(r"&lt;[a-zA-Z/!?][^&<>]*?(?:&gt;|>)")
+_TYPST_FN_CALL_RE = re.compile(r"#footnote\(numbering:\s*_\s*=>\s*\[([^\]]*)\]\)\[")
+_TYPST_PAGE_SPLIT_RE = re.compile(r"#(?:chapter\(|pm\()")
+_HTML_HEADING_RE = re.compile(r"<h([1-6])\b", re.I)
 _SELF_CLOSING_SPAN_RE = re.compile(r"<span\b[^>]*/>")
 _EPUB_BODY_HEX_COLOR_RE = re.compile(r"body\s*\{[^}]*\bcolor\s*:\s*#[0-9a-fA-F]{3,8}", re.I)
 _MD_LAZY_MARGIN_BLOCKQUOTE_RE = re.compile(r"^> _\[(?:Margin|Locus):[^\n]*\n[^>\n#<!\s]", re.M)
@@ -95,6 +99,181 @@ def count_ast_leaked_entities_and_pseudo_tags(ast_doc: dict[str, Any]) -> int:
                 fn_plain = fn_plain.replace("&lt;", "<").replace("&gt;", ">")
             total += _count_plain(fn_plain) + _count_tagged(fn_tag)
     return total
+
+
+def count_ast_escaped_pseudo_tags(ast_doc: dict[str, Any]) -> int:
+    """Count escaped HTML/XML pseudo-tags (`&lt;small>`, `&lt;/small>`, `&lt;div&gt;`) inside AST tagged fields."""
+    total = 0
+
+    def _cnt(val: Any) -> int:
+        return len(_ESCAPED_PSEUDO_TAG_RE.findall(str(val))) if val and "&lt;" in str(val) else 0
+
+    for sec in ast_doc.get("sections") or []:
+        for node in sec.get("nodes") or []:
+            total += _cnt(node.get("tagged_text")) + _cnt(node.get("caption_tagged"))
+            for mn in node.get("margin_notes") or []:
+                total += _cnt(mn.get("tagged_text"))
+            if node.get("kind") == "table":
+                for row in list(node.get("header_rows") or []) + list(node.get("body_rows") or []):
+                    for cell in row.get("cells") or []:
+                        total += _cnt(cell.get("tagged_text") or cell.get("text"))
+        for fn in sec.get("footnotes") or []:
+            total += _cnt(fn.get("tagged_text"))
+    return total
+
+
+def count_typst_same_page_duplicate_footnotes(typ_text: str) -> int:
+    """Count duplicate identical `#footnote(...)` copies emitted within the same printed-page `#pm` span."""
+    dups = 0
+    for seg in _TYPST_PAGE_SPLIT_RE.split(typ_text):
+        seen: set[tuple[str, str]] = set()
+        for m in _TYPST_FN_CALL_RE.finditer(seg):
+            idx = m.end()
+            depth = 1
+            while idx < len(seg) and depth > 0:
+                ch = seg[idx]
+                if ch == "\\" and idx + 1 < len(seg):
+                    idx += 2
+                    continue
+                if ch == "[":
+                    depth += 1
+                elif ch == "]":
+                    depth -= 1
+                idx += 1
+            key = (m.group(1), seg[m.end() : idx - 1])
+            if key in seen:
+                dups += 1
+            else:
+                seen.add(key)
+    return dups
+
+
+def count_false_unlinked_note_stamps(ast_doc: dict[str, Any], edition_root: str | Path) -> int:
+    """Count `[Unlinked note` stamps in rendered `.typ`, one-page HTML, and EPUB exceeding `is_unlinked=True` notes."""
+    root = Path(edition_root)
+    true_unlinked = sum(
+        1 for sec in ast_doc.get("sections") or [] for fn in sec.get("footnotes") or [] if fn.get("is_unlinked")
+    )
+    excess = 0
+    for typ_p in sorted((root / "print").glob("*.typ")) if (root / "print").is_dir() else []:
+        excess += max(0, typ_p.read_text(encoding="utf-8").count("[Unlinked note") - true_unlinked)
+    for op_p in sorted((root / "html").glob("*.html")) if (root / "html").is_dir() else []:
+        excess += max(0, op_p.read_text(encoding="utf-8").count("[Unlinked note") - true_unlinked)
+    for ep_p in sorted((root / "epub").glob("*.epub")) if (root / "epub").is_dir() else []:
+        with zipfile.ZipFile(ep_p, "r") as zf:
+            stamps = sum(
+                zf.read(name).decode("utf-8", errors="replace").count("[Unlinked note")
+                for name in zf.namelist()
+                if name.endswith(".xhtml")
+            )
+        excess += max(0, stamps - true_unlinked)
+    return excess
+
+
+def count_fragmented_index_blocks(edition_root: str | Path) -> int:
+    """Count surplus fragmented `#book-index[` / `<ul class="index">` blocks (>1 per chapter section)."""
+    root = Path(edition_root)
+    frag = 0
+    for typ_p in sorted((root / "print").glob("*.typ")) if (root / "print").is_dir() else []:
+        for sec_chunk in re.split(r"#chapter\(", typ_p.read_text(encoding="utf-8"))[1:]:
+            cnt = sec_chunk.count("#book-index[")
+            if cnt > 1:
+                frag += cnt - 1
+    for op_p in sorted((root / "html").glob("*.html")) if (root / "html").is_dir() else []:
+        for sec_chunk in re.split(r'<section class="chapter"', op_p.read_text(encoding="utf-8"))[1:]:
+            cnt = sec_chunk.count('<ul class="index">')
+            if cnt > 1:
+                frag += cnt - 1
+    for ep_p in sorted((root / "epub").glob("*.epub")) if (root / "epub").is_dir() else []:
+        with zipfile.ZipFile(ep_p, "r") as zf:
+            for name in zf.namelist():
+                if name.startswith("EPUB/text/") and name.endswith(".xhtml"):
+                    cnt = zf.read(name).decode("utf-8", errors="replace").count('<ul class="index">')
+                    if cnt > 1:
+                        frag += cnt - 1
+    return frag
+
+
+def count_html_heading_level_skips(edition_root: str | Path) -> int:
+    """Count post-reading-edition heading level skips (`h1->h3`, `h1->h4`, `h2->h4`) in Web and Hugo chapters."""
+    root = Path(edition_root)
+    skips = 0
+    web_ch = root / "web" / "chapters"
+    if web_ch.is_dir():
+        for hp in sorted(web_ch.glob("*.html")):
+            prev = 0
+            for m in _HTML_HEADING_RE.finditer(hp.read_text(encoding="utf-8")):
+                lvl = int(m.group(1))
+                if prev > 0 and lvl > prev + 1:
+                    skips += 1
+                prev = lvl
+    hugo_ch = root / "web" / "hugo" / "chapters"
+    if hugo_ch.is_dir():
+        for hp in sorted(hugo_ch.glob("*.md")):
+            txt = hp.read_text(encoding="utf-8")
+            fm = _HUGO_FRONTMATTER_RE.match(txt)
+            body = txt[fm.end() :] if fm else txt
+            prev = 1
+            for m in _HTML_HEADING_RE.finditer(body):
+                lvl = int(m.group(1))
+                if lvl > prev + 1:
+                    skips += 1
+                prev = lvl
+    return skips
+
+
+def inspect_print_pdf_overlaps(pdf_path: str | Path) -> dict[str, int]:
+    """Count Print PDF pages with overlapping text/table spans (`v03` geometry) or off-page text spans."""
+    overlap_pages = 0
+    table_overlap_pages = 0
+    offpage_pages = 0
+    total_overlaps = 0
+    table_overlaps = 0
+    with fitz.open(pdf_path) as doc:
+        for pg in doc:
+            width = float(pg.rect.width)
+            spans: list[tuple[float, float, float, float, float, float]] = []
+            for blk in pg.get_text("dict")["blocks"]:
+                for line in blk.get("lines", []):
+                    for sp in line.get("spans", []):
+                        if sp.get("text", "").strip():
+                            x0, y0, x1, y1 = sp["bbox"]
+                            spans.append((x0, y0, x1, y1, float(sp["size"]), max(1e-6, (x1 - x0) * (y1 - y0))))
+            if any(x1 > width + 0.5 or x0 < -0.5 for x0, _, x1, _, _, _ in spans):
+                offpage_pages += 1
+            spans.sort(key=lambda s: s[0])
+            n_ov = 0
+            n_tbl = 0
+            count = len(spans)
+            for i in range(count):
+                ax0, ay0, ax1, ay1, asz, a_area = spans[i]
+                ah = max(1e-6, ay1 - ay0)
+                for j in range(i + 1, count):
+                    bx0, by0, bx1, by1, bsz, b_area = spans[j]
+                    if bx0 >= ax1:
+                        break
+                    iw = min(ax1, bx1) - max(ax0, bx0)
+                    ih = min(ay1, by1) - max(ay0, by0)
+                    if iw <= 0.0 or ih <= 0.0:
+                        continue
+                    vo = ih / min(ah, max(1e-6, by1 - by0))
+                    if vo > 0.4 and (iw * ih) / min(a_area, b_area) > 0.15:
+                        n_ov += 1
+                        if max(asz, bsz) <= 7.6:
+                            n_tbl += 1
+            if n_ov:
+                overlap_pages += 1
+                total_overlaps += n_ov
+            if n_tbl:
+                table_overlap_pages += 1
+                table_overlaps += n_tbl
+    return {
+        "overlap_pages": overlap_pages,
+        "table_overlap_pages": table_overlap_pages,
+        "offpage_pages": offpage_pages,
+        "total_overlaps": total_overlaps,
+        "table_overlaps": table_overlaps,
+    }
 
 
 def count_ast_thead_rowspan_overflows(ast_doc: dict[str, Any]) -> int:
