@@ -12,7 +12,7 @@
   "defect_class": "leave_alone_below_captions",
   "polarity": "leave_alone",
   "expected_baseline_status": "PASS",
-  "scan_evidence": "Scan p. 103 (PLATE IV) prints a 2x2 portrait grid with below-captions (Mr. Justice Ranade, Sir N. G. Chandavarkar, Sir R. G. Bhandarkar, Kharshedji Rustamji Cama). Already cleanly paired 1-to-1; plate-caption fixes must not regress this layout.",
+  "scan_evidence": "Scan p. 103 (PLATE IV) prints a 2x2 portrait grid with below-captions: top-left Mr. Justice Ranade (x≈93..449, y≈125..517), top-right Sir N. G. Chandavarkar (x≈517..872, y≈127..519), bottom-left Sir R. G. Bhandarkar (x≈91..449, y≈559..882), bottom-right Kharshedji Rustamji Cama (x≈517..869, y≈558..883). Already cleanly paired 1-to-1; plate-caption fixes must not permute or regress this layout.",
   "assertions": [
     {
       "type": "page_figures_all_captioned",
@@ -24,7 +24,13 @@
     {
       "type": "figure_caption_contains",
       "page": 103,
-      "description": "Ranade portrait keeps its own below-caption",
+      "bbox_region": [
+        0,
+        0,
+        500,
+        540
+      ],
+      "description": "Top-left portrait keeps Mr. Justice Ranade below-caption",
       "contains_all": [
         "Ranade"
       ],
@@ -37,7 +43,13 @@
     {
       "type": "figure_caption_contains",
       "page": 103,
-      "description": "Chandavarkar portrait keeps its own below-caption",
+      "bbox_region": [
+        500,
+        0,
+        1000,
+        540
+      ],
+      "description": "Top-right portrait keeps Sir N. G. Chandavarkar below-caption",
       "contains_all": [
         "Chandavarkar"
       ],
@@ -50,7 +62,13 @@
     {
       "type": "figure_caption_contains",
       "page": 103,
-      "description": "Bhandarkar portrait keeps its own below-caption",
+      "bbox_region": [
+        0,
+        540,
+        500,
+        1000
+      ],
+      "description": "Bottom-left portrait keeps Sir R. G. Bhandarkar below-caption",
       "contains_all": [
         "Bhandarkar"
       ],
@@ -63,7 +81,13 @@
     {
       "type": "figure_caption_contains",
       "page": 103,
-      "description": "Cama portrait keeps its own below-caption",
+      "bbox_region": [
+        500,
+        540,
+        1000,
+        1000
+      ],
+      "description": "Bottom-right portrait keeps Kharshedji Rustamji Cama below-caption",
       "contains_all": [
         "Cama"
       ],

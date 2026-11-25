@@ -14,6 +14,9 @@
   "defect_class": "paragraph_split_by_table",
   "polarity": "positive_fix",
   "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_passing_indices": [
+    1
+  ],
   "scan_evidence": "Scan p. 146 (folio 118) ends mid-word 'But im-' and p. 147 (folio 119) opens with a floating box table ('Exported from the United Kingdom to France.') before continuing 'mediately the prohibition was taken off'. Baseline leaves 'But im-' and 'mediately' split.",
   "assertions": [
     {

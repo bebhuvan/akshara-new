@@ -12,7 +12,7 @@
   "defect_class": "leave_alone_note_near_table",
   "polarity": "leave_alone",
   "expected_baseline_status": "PASS",
-  "scan_evidence": "Scan p. 170 (folio ii, APPENDIX) prints an editorial 'Note.—There is no information respecting' directly above the Peishwa grain/revenue table. Already preserved as an editorial linked note with the table intact; must NOT be misclassified as a footnote-embedded table.",
+  "scan_evidence": "Scan p. 170 (folio ii, APPENDIX) prints 'Note.—There is no information respecting' directly above the Peishwa grain/revenue table (whose continuation runs onto p. 171). This guard protects the main-body revenue table (tbl-028) from being swallowed into a footnote by footnote-embedded-table heuristics, while keeping the editorial 'Note.—' preserved and not stamped unlinked.",
   "assertions": [
     {
       "type": "table_check",

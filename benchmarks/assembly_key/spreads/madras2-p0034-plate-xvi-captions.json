@@ -12,11 +12,17 @@
   "defect_class": "plate_caption_pairing",
   "polarity": "positive_fix",
   "expected_baseline_status": "EXPECTED_OPEN",
-  "scan_evidence": "Scan p. 34 (PLATE XVI) prints two steel-furnace diagrams: Fig 40 (direction of the Ash-pit) and Fig 41 (right angles to the Ash-pit). Baseline AST steals both captions onto fig 1 and leaves fig 2 empty.",
+  "scan_evidence": "Scan p. 34 (PLATE XVI) prints two steel-furnace diagrams stacked vertically: top Fig 40 (direction of the Ash-pit, y≈193..443) and bottom Fig 41 (right angles to the Ash-pit, y≈656..859). Baseline AST steals both captions onto the top figure and leaves the bottom figure empty.",
   "assertions": [
     {
       "type": "figure_caption_contains",
-      "description": "Fig 40 has only the direction-of-Ash-pit caption",
+      "description": "Top figure pairs Fig 40 with direction-of-Ash-pit caption only",
+      "bbox_region": [
+        0,
+        0,
+        1000,
+        540
+      ],
       "contains_all": [
         "Fig 40",
         "direction of the Ash-pit"
@@ -28,7 +34,13 @@
     },
     {
       "type": "figure_caption_contains",
-      "description": "Fig 41 has only the right-angles-to-Ash-pit caption",
+      "description": "Bottom figure pairs Fig 41 with right-angles-to-Ash-pit caption only",
+      "bbox_region": [
+        0,
+        540,
+        1000,
+        1000
+      ],
       "contains_all": [
         "Fig 41",
         "right angles to the Ash-pit"

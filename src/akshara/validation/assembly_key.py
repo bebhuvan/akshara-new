@@ -112,10 +112,15 @@ def _table_all_cell_texts(table_node: dict[str, Any], *, raw: bool = False) -> l
 
 def _node_searchable_plain(node: dict[str, Any]) -> str:
     parts: list[str] = []
-    for field in ("tagged_text", "plain_text", "caption_tagged", "caption_plain", "caption", "alt_text"):
-        val = node.get(field)
-        if val:
-            parts.append(_norm_plain(val))
+    body = _norm_plain(node.get("tagged_text") or node.get("plain_text") or "")
+    if body:
+        parts.append(body)
+    cap = _norm_plain(node.get("caption_tagged") or node.get("caption_plain") or node.get("caption") or "")
+    if cap and cap != body:
+        parts.append(cap)
+    alt = _norm_plain(node.get("alt_text") or "")
+    if alt and alt not in parts:
+        parts.append(alt)
     if node.get("kind") == "table":
         parts.extend(_table_all_cell_texts(node, raw=False))
     return _WS_RE.sub(" ", " ".join(p for p in parts if p)).strip()
@@ -268,6 +273,23 @@ def _eval_assertion(assertion: dict[str, Any], spread: dict[str, Any], ctx: Book
 
     if atype == "figure_caption_contains":
         figs = _iter_doc_nodes(doc, pages=pages, kinds={"figure"})
+        region = assertion.get("bbox_region")
+        if region is not None:
+            rx0, ry0, rx1, ry1 = [float(v) for v in region]
+            in_region: list[dict[str, Any]] = []
+            centers: list[tuple[str, float, float]] = []
+            for fig in figs:
+                bb = fig.get("bbox")
+                if not isinstance(bb, list) or len(bb) != 4:
+                    continue
+                cx = (float(bb[0]) + float(bb[2])) * 0.5
+                cy = (float(bb[1]) + float(bb[3])) * 0.5
+                centers.append((str(fig.get("figure_id") or "?"), round(cx, 1), round(cy, 1)))
+                if rx0 <= cx <= rx1 and ry0 <= cy <= ry1:
+                    in_region.append(fig)
+            if not in_region:
+                return False, f"no figures with center inside bbox_region={region}; saw_centers={centers}"
+            figs = in_region
         if "figure_index" in assertion and assertion["figure_index"] is not None:
             idx = int(assertion["figure_index"])
             if idx < 0 or idx >= len(figs):
@@ -282,8 +304,11 @@ def _eval_assertion(assertion: dict[str, Any], spread: dict[str, Any], ctx: Book
         for fig in candidates:
             cap = _norm_plain(fig.get("caption_tagged") or fig.get("caption_plain") or "")
             if all(sub in cap for sub in req_all) and not any(ex in cap for ex in excl_any):
-                return True, f"matched figure caption {cap[:100]!r}"
-        caps = [_norm_plain(f.get("caption_tagged") or f.get("caption_plain") or "") for f in candidates]
+                return True, f"matched figure {fig.get('figure_id')} caption {cap[:100]!r}"
+        caps = [
+            f"{f.get('figure_id')}:{_norm_plain(f.get('caption_tagged') or f.get('caption_plain') or '')!r}"
+            for f in candidates
+        ]
         return False, f"no figure caption matched contains_all={req_all} excludes_any={excl_any}; saw={caps}"
 
     if atype == "page_figures_all_captioned":
@@ -466,10 +491,23 @@ def _eval_assertion(assertion: dict[str, Any], spread: dict[str, Any], ctx: Book
         cap_filter = assertion.get("caption_filter")
         if cap_filter:
             tables = [t for t in tables if str(cap_filter) in _norm_plain(t.get("caption_tagged") or t.get("caption"))]
+        has_positive_constraints = any(
+            assertion.get(k) is not None
+            for k in (
+                "min_body_rows",
+                "max_body_rows",
+                "min_columns",
+                "caption_contains_all",
+                "cells_contain_all",
+                "cells_exclude_any",
+            )
+        )
         if assertion.get("exact_table_count") is not None:
             exp = int(assertion["exact_table_count"])
             if len(tables) != exp:
                 return False, f"expected {exp} table(s), found {len(tables)}"
+            if exp == 0 and not has_positive_constraints:
+                return True, "0 tables as expected"
         if not tables:
             return False, f"no tables found on pages {sorted(pages or set())}"
         req_cells = [str(s) for s in (assertion.get("cells_contain_all") or [])]
@@ -540,12 +578,12 @@ def _eval_assertion(assertion: dict[str, Any], spread: dict[str, Any], ctx: Book
         sub = str(assertion["substring"])
         for sec in doc.get("sections") or []:
             content_nodes = [n for n in (sec.get("nodes") or []) if n.get("kind") != "page_anchor"]
-            if not content_nodes:
+            if len(content_nodes) <= 1:
                 continue
             last = content_nodes[-1]
             if last.get("kind") == "heading" and sub in _node_searchable_plain(last):
                 return False, f"section {sec.get('slug')!r} ends with trailing heading {_node_searchable_plain(last)!r}"
-        return True, f"no section ends with heading {sub!r}"
+        return True, f"no multi-node section ends with heading {sub!r}"
 
     return False, f"unsupported assertion type: {atype!r}"
 
@@ -598,6 +636,24 @@ def validate_assembly_key_files(key_dir: Path) -> list[str]:
             atype = str((a or {}).get("type") or "")
             if atype not in VALID_ASSERTION_TYPES:
                 errors.append(f"{sid}: assertion[{idx}] unsupported type {atype!r}")
+            region = (a or {}).get("bbox_region")
+            if region is not None:
+                if (
+                    not isinstance(region, list)
+                    or len(region) != 4
+                    or not all(isinstance(v, (int, float)) for v in region)
+                    or not (0 <= float(region[0]) < float(region[2]) <= 1000)
+                    or not (0 <= float(region[1]) < float(region[3]) <= 1000)
+                ):
+                    errors.append(f"{sid}: assertion[{idx}] invalid bbox_region {region!r}")
+        passing_idxs = sp.get("expected_baseline_passing_indices")
+        if passing_idxs is not None:
+            if not isinstance(passing_idxs, list) or not all(
+                isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(assertions) for i in passing_idxs
+            ):
+                errors.append(f"{sid}: invalid expected_baseline_passing_indices {passing_idxs!r}")
+            elif len(set(passing_idxs)) != len(passing_idxs):
+                errors.append(f"{sid}: duplicate indices in expected_baseline_passing_indices {passing_idxs!r}")
     return errors
 
 
@@ -625,9 +681,12 @@ def evaluate_spread(spread: dict[str, Any], ctx: BookAssemblyContext) -> dict[st
     all_passed = all(r["passed"] for r in assertion_results)
     polarity = str(spread.get("polarity") or "positive_fix")
     expected_baseline = str(spread.get("expected_baseline_status") or "PASS")
+    ratcheted = [int(i) for i in (spread.get("expected_baseline_passing_indices") or [])]
+    regressed_indices = [i for i in ratcheted if 0 <= i < len(assertion_results) and not assertion_results[i]["passed"]]
+    stale_expected_open = bool(all_passed and expected_baseline == "EXPECTED_OPEN")
     if all_passed:
         status = "PASS"
-    elif polarity == "leave_alone":
+    elif polarity == "leave_alone" or regressed_indices:
         status = "FAIL"
     elif expected_baseline == "EXPECTED_OPEN":
         status = "EXPECTED_OPEN"
@@ -641,6 +700,9 @@ def evaluate_spread(spread: dict[str, Any], ctx: BookAssemblyContext) -> dict[st
         "defect_class": spread["defect_class"],
         "polarity": polarity,
         "expected_baseline_status": expected_baseline,
+        "expected_baseline_passing_indices": ratcheted,
+        "regressed_baseline_indices": regressed_indices,
+        "stale_expected_open": stale_expected_open,
         "actual_pass": all_passed,
         "status": status,
         "assertions": assertion_results,
@@ -710,6 +772,7 @@ def evaluate_assembly_key(
     positive_rows = [r for r in results if r["polarity"] == "positive_fix"]
     la_failures = [r["spread_id"] for r in leave_alone_rows if r["status"] != "PASS"]
     pos_unexpected_failures = [r["spread_id"] for r in positive_rows if r["status"] == "FAIL"]
+    stale_expected_open = [r["spread_id"] for r in positive_rows if r.get("stale_expected_open")]
 
     by_class: dict[str, dict[str, int]] = defaultdict(
         lambda: {"total": 0, "passed": 0, "expected_open": 0, "failed": 0}
@@ -741,6 +804,8 @@ def evaluate_assembly_key(
             "expected_open": sum(1 for r in positive_rows if r["status"] == "EXPECTED_OPEN"),
             "failed": len(pos_unexpected_failures),
             "unexpected_failures": pos_unexpected_failures,
+            "stale_expected_open_count": len(stale_expected_open),
+            "stale_expected_open": stale_expected_open,
         },
         "by_defect_class": dict(sorted(by_class.items())),
         "spreads": results,

@@ -12,11 +12,17 @@
   "defect_class": "plate_caption_pairing",
   "polarity": "positive_fix",
   "expected_baseline_status": "EXPECTED_OPEN",
-  "scan_evidence": "Scan p. 344 (PLATE XXVII) prints Fig. 74 (Small mill for cleaning cotton at Hari-hara) and Fig. 83 (sculpted frieze). Baseline AST assigns 'Fig. 83.' onto fig 1 and leaves fig 2 captioned only 'Warner sc.'.",
+  "scan_evidence": "Scan p. 344 (PLATE XXVII) prints two engravings stacked vertically: top Fig. 74 (Small mill for cleaning cotton at Hari-hara, y≈146..496) and bottom Fig. 83 (sculpted frieze, y≈571..907). Baseline AST assigns 'Fig. 83.' onto the top figure and leaves the bottom figure captioned only 'Warner sc.'.",
   "assertions": [
     {
       "type": "figure_caption_contains",
-      "description": "Fig. 74 caption covers the Hari-hara cotton mill and excludes Fig. 83",
+      "description": "Top figure carries Fig. 74 / Hari-hara cotton mill and excludes Fig. 83",
+      "bbox_region": [
+        0,
+        0,
+        1000,
+        540
+      ],
       "contains_all": [
         "Fig. 74",
         "Hari-hara"
@@ -27,7 +33,13 @@
     },
     {
       "type": "figure_caption_contains",
-      "description": "Second figure carries Fig. 83 and excludes Fig. 74",
+      "description": "Bottom figure carries Fig. 83 and excludes Fig. 74",
+      "bbox_region": [
+        0,
+        540,
+        1000,
+        1000
+      ],
       "contains_all": [
         "Fig. 83"
       ],

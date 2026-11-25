@@ -442,8 +442,9 @@ def test_validate_assembly_key_rejects_malformed_spreads(tmp_path: Path) -> None
                 "defect_class": "demo",
                 "polarity": "leave_alone",
                 "expected_baseline_status": "EXPECTED_OPEN",
+                "expected_baseline_passing_indices": [0, 0, 5],
                 "scan_evidence": "",
-                "assertions": [{"type": "unknown_primitive"}],
+                "assertions": [{"type": "unknown_primitive", "bbox_region": [500, 0, 200, 1000]}],
             }
         ),
         encoding="utf-8",
@@ -456,6 +457,414 @@ def test_validate_assembly_key_rejects_malformed_spreads(tmp_path: Path) -> None
     assert any("expected_baseline_status='PASS'" in e for e in errs)
     assert any("missing scan_evidence" in e for e in errs)
     assert any("unsupported type" in e for e in errs)
+    assert any("invalid bbox_region" in e for e in errs)
+    assert any("invalid expected_baseline_passing_indices" in e for e in errs)
+
+
+def test_b1_b2_plate_caption_pairing_rejects_permutations_and_misspellings() -> None:
+    repo = RepoPaths.from_root()
+    key_dir = repo.root / "benchmarks" / "assembly_key" / "spreads"
+
+    # 1. palas-p0103: shifted/mispaired captions MUST fail (even with 4 distinct captions)
+    palas103_spread = json.loads((key_dir / "palas-p0103-plate-xxxi-captions.json").read_text(encoding="utf-8"))
+    mispaired_ctx = make_book_context(
+        book_id="palas-of-bengal",
+        ast_doc={
+            "sections": [
+                {
+                    "nodes": [
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-019",
+                            "page_number": 103,
+                            "bbox": [75, 263, 221, 763],
+                            "caption_tagged": "The Ramgaya image inscription of Mahendrapāla.—The year 8.",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-020",
+                            "page_number": 103,
+                            "bbox": [266, 284, 405, 713],
+                            "caption_tagged": "The Vāsudeva temple inscription.",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-021",
+                            "page_number": 103,
+                            "bbox": [439, 64, 767, 936],
+                            "caption_tagged": "The Indian Museum image inscription of Nārāyaṇapāla.—The year 9.",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-022",
+                            "page_number": 103,
+                            "bbox": [794, 126, 942, 875],
+                            "caption_tagged": "The British Museum image inscription of Mahendrapāla.—The year 9.",
+                        },
+                    ]
+                }
+            ]
+        },
+    )
+    res_bad = evaluate_spread(palas103_spread, mispaired_ctx)
+    assert res_bad["actual_pass"] is False
+    assert [a["passed"] for a in res_bad["assertions"]] == [True, False, False, False, True]
+
+    # B2: normalized 'Rām-gayā' fails; printed 'Ramgaya' with correct pairing passes
+    normalized_ctx = make_book_context(
+        book_id="palas-of-bengal",
+        ast_doc={
+            "sections": [
+                {
+                    "nodes": [
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-019",
+                            "page_number": 103,
+                            "bbox": [75, 263, 221, 763],
+                            "caption_tagged": "The Rām-gayā image inscription of Mahendrapāla.—The year 8.",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-020",
+                            "page_number": 103,
+                            "bbox": [266, 284, 405, 713],
+                            "caption_tagged": "The British Museum image inscription of Mahendrapāla.—The year 9.",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-021",
+                            "page_number": 103,
+                            "bbox": [439, 64, 767, 936],
+                            "caption_tagged": "The Vāsudeva temple inscription.",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-022",
+                            "page_number": 103,
+                            "bbox": [794, 126, 942, 875],
+                            "caption_tagged": "The Indian Museum image inscription of Nārāyaṇapāla.—The year 9.",
+                        },
+                    ]
+                }
+            ]
+        },
+    )
+    assert evaluate_spread(palas103_spread, normalized_ctx)["actual_pass"] is False
+    normalized_ctx.ast_doc["sections"][0]["nodes"][0]["caption_tagged"] = (
+        "The Ramgaya image inscription of Mahendrapāla.—The year 8."
+    )
+    assert evaluate_spread(palas103_spread, normalized_ctx)["actual_pass"] is True
+
+    # 2. madras2-p0017: top/bottom swap MUST fail
+    madras17_spread = json.loads((key_dir / "madras2-p0017-plate-xiii-captions.json").read_text(encoding="utf-8"))
+    swapped_madras = make_book_context(
+        book_id="journey-from-madras-vol-ii",
+        ast_doc={
+            "sections": [
+                {
+                    "nodes": [
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-001",
+                            "page_number": 17,
+                            "bbox": [210, 140, 824, 424],
+                            "caption_tagged": "Fig 35. MADHU-GIRI OX.",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-002",
+                            "page_number": 17,
+                            "bbox": [205, 535, 818, 901],
+                            "caption_tagged": "Fig 34. MADRAS OX.",
+                        },
+                    ]
+                }
+            ]
+        },
+    )
+    assert evaluate_spread(madras17_spread, swapped_madras)["actual_pass"] is False
+
+    # 3. mrm-p0103 leave-alone: permuted portrait captions MUST fail
+    mrm_spread = json.loads((key_dir / "mrm-p0103-leave-alone-below-captions.json").read_text(encoding="utf-8"))
+    permuted_mrm = make_book_context(
+        book_id="modern-religious-movements-india",
+        ast_doc={
+            "sections": [
+                {
+                    "nodes": [
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-005",
+                            "page_number": 103,
+                            "bbox": [93, 125, 449, 517],
+                            "caption_tagged": "Sir N. G. Chandavarkar",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-006",
+                            "page_number": 103,
+                            "bbox": [517, 127, 872, 519],
+                            "caption_tagged": "Mr. Justice Ranade",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-007",
+                            "page_number": 103,
+                            "bbox": [91, 559, 449, 882],
+                            "caption_tagged": "Sir R. G. Bhandarkar",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-008",
+                            "page_number": 103,
+                            "bbox": [517, 558, 869, 883],
+                            "caption_tagged": "Kharshedji Rustamji Cama",
+                        },
+                    ]
+                }
+            ]
+        },
+    )
+    res_mrm = evaluate_spread(mrm_spread, permuted_mrm)
+    assert res_mrm["actual_pass"] is False
+    assert res_mrm["status"] == "FAIL"
+
+    # 4. N5 palas-p0101: both 4-figure merged and 5-region 1-caption-2-strips assemblies pass
+    palas101_spread = json.loads((key_dir / "palas-p0101-plate-xxx-captions.json").read_text(encoding="utf-8"))
+    five_region_ctx = make_book_context(
+        book_id="palas-of-bengal",
+        ast_doc={
+            "sections": [
+                {
+                    "nodes": [
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-014",
+                            "page_number": 101,
+                            "bbox": [98, 49, 199, 930],
+                            "caption_tagged": "Chandimau (now Indian Museum) image inscription of the 42nd year of Rāmapāla.",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-015",
+                            "page_number": 101,
+                            "bbox": [232, 329, 335, 673],
+                            "caption_tagged": "Indian Museum image inscription of the 13th year of Vigrahapāla III.",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-016",
+                            "page_number": 101,
+                            "bbox": [387, 280, 792, 726],
+                            "caption_tagged": "The Manda Inscription of Gopāla III.",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-017",
+                            "page_number": 101,
+                            "bbox": [840, 340, 950, 908],
+                            "caption_tagged": "Bodh-Gayā image inscription of the 11th year of Mahīpāla I.",
+                        },
+                        {
+                            "kind": "figure",
+                            "figure_id": "fig-018",
+                            "page_number": 101,
+                            "bbox": [845, 120, 952, 314],
+                            "caption_tagged": None,
+                        },
+                    ]
+                }
+            ]
+        },
+    )
+    assert evaluate_spread(palas101_spread, five_region_ctx)["actual_pass"] is True
+    five_region_ctx.ast_doc["sections"][0]["nodes"].pop()  # 4-figure merged assembly
+    assert evaluate_spread(palas101_spread, five_region_ctx)["actual_pass"] is True
+
+
+def test_b3_n1_n3_n4_n7_round2_hardening(tmp_path: Path) -> None:
+    repo = RepoPaths.from_root()
+    poi_spread = json.loads(
+        (
+            repo.root / "benchmarks" / "assembly_key" / "spreads" / "poi-p0438-0439-turko-iranian-spread-table.json"
+        ).read_text(encoding="utf-8")
+    )
+
+    # B3 & N3: severed fragments fail, validly rejoined heading passes, and searchable text is not doubled
+    rejoined_ctx = make_book_context(
+        book_id="people-of-india",
+        ast_doc={
+            "sections": [
+                {
+                    "nodes": [
+                        {
+                            "kind": "heading",
+                            "page_number": 438,
+                            "tagged_text": "TURKO-IRANIAN TYPE.",
+                            "plain_text": "TURKO-IRANIAN TYPE.",
+                        },
+                        {
+                            "kind": "table",
+                            "table_id": "tbl-001",
+                            "start_page": 438,
+                            "end_page": 439,
+                            "column_count": 26,
+                            "caption_tagged": "WESTERN PUNJAB, NORTH-WESTERN FRONTIER PROVINCE AND BALUCHISTAN.",
+                            "header_rows": [],
+                            "body_rows": [{"cells": [{"plain_text": "Pathan"}]}],
+                        },
+                    ]
+                }
+            ]
+        },
+    )
+    assert evaluate_spread(poi_spread, rejoined_ctx)["actual_pass"] is True
+
+    # Anchored regex check proves _node_searchable_plain does not double text (N3)
+    anchored_spread = {
+        "spread_id": "n3-anchored",
+        "book_id": "people-of-india",
+        "pdf_pages": [438],
+        "defect_class": "unit",
+        "polarity": "positive_fix",
+        "expected_baseline_status": "PASS",
+        "assertions": [{"type": "node_absent", "page": 438, "kind": "heading", "regex": r"^TURKO-IRANIAN TYPE\.$"}],
+    }
+    assert evaluate_spread(anchored_spread, rejoined_ctx)["actual_pass"] is False
+
+    severed_ctx = make_book_context(
+        book_id="people-of-india",
+        ast_doc={
+            "sections": [
+                {
+                    "nodes": [
+                        {"kind": "heading", "page_number": 438, "tagged_text": "TURKO-IRA", "plain_text": "TURKO-IRA"},
+                        {
+                            "kind": "heading",
+                            "page_number": 439,
+                            "tagged_text": "NIAN TYPE.",
+                            "plain_text": "NIAN TYPE.",
+                        },
+                    ]
+                }
+            ]
+        },
+    )
+    res_sev = evaluate_spread(poi_spread, severed_ctx)
+    assert [a["passed"] for a in res_sev["assertions"]] == [False, False, False]
+
+    # N4: exact_table_count: 0 passes when 0 tables exist and fails when 1 table exists
+    zero_tbl_spread = {
+        "spread_id": "n4-zero-tables",
+        "book_id": "demo",
+        "pdf_pages": [1],
+        "defect_class": "unit",
+        "polarity": "positive_fix",
+        "expected_baseline_status": "PASS",
+        "assertions": [{"type": "table_check", "page": 1, "exact_table_count": 0}],
+    }
+    no_tbl_ctx = make_book_context(book_id="demo", ast_doc={"sections": [{"nodes": []}]})
+    one_tbl_ctx = make_book_context(
+        book_id="demo",
+        ast_doc={"sections": [{"nodes": [{"kind": "table", "start_page": 1, "end_page": 1, "body_rows": []}]}]},
+    )
+    assert evaluate_spread(zero_tbl_spread, no_tbl_ctx)["actual_pass"] is True
+    assert evaluate_spread(zero_tbl_spread, one_tbl_ctx)["actual_pass"] is False
+
+    # N7: standalone 1-node part-divider section passes; multi-node section ending with PART TWO fails
+    part_spread = {
+        "spread_id": "n7-part-divider",
+        "book_id": "demo",
+        "pdf_pages": [81],
+        "defect_class": "unit",
+        "polarity": "positive_fix",
+        "expected_baseline_status": "PASS",
+        "assertions": [{"type": "section_not_ending_with_heading", "substring": "PART TWO"}],
+    }
+    standalone_part_ctx = make_book_context(
+        book_id="demo",
+        ast_doc={
+            "sections": [
+                {
+                    "slug": "05-part-two",
+                    "nodes": [
+                        {"kind": "page_anchor", "page_number": 81},
+                        {"kind": "heading", "page_number": 81, "tagged_text": "PART TWO"},
+                    ],
+                }
+            ]
+        },
+    )
+    trapped_part_ctx = make_book_context(
+        book_id="demo",
+        ast_doc={
+            "sections": [
+                {
+                    "slug": "04-chapter-i",
+                    "nodes": [
+                        {"kind": "paragraph", "page_number": 80, "tagged_text": "Closing paragraph."},
+                        {"kind": "heading", "page_number": 81, "tagged_text": "PART TWO"},
+                    ],
+                }
+            ]
+        },
+    )
+    assert evaluate_spread(part_spread, standalone_part_ctx)["actual_pass"] is True
+    assert evaluate_spread(part_spread, trapped_part_ctx)["actual_pass"] is False
+
+    # N1: expected_baseline_passing_indices ratchets sub-assertions & flags stale_expected_open
+    key_dir = tmp_path / "key_n1"
+    (key_dir / "spreads").mkdir(parents=True)
+    n1_spread = {
+        "spread_id": "n1-open",
+        "status": "adjudicated",
+        "book_id": "demo",
+        "pdf_pages": [1],
+        "printed_folios": ["1"],
+        "defect_class": "demo_pos",
+        "polarity": "positive_fix",
+        "expected_baseline_status": "EXPECTED_OPEN",
+        "expected_baseline_passing_indices": [1],
+        "scan_evidence": "Sub-assertion 1 passes at baseline.",
+        "assertions": [
+            {"type": "node_present", "page": 1, "kind": "paragraph", "contains_all": ["Fixed prose"]},
+            {"type": "node_present", "page": 1, "kind": "heading", "contains_all": ["Keep heading"]},
+        ],
+    }
+    (key_dir / "spreads" / "n1-open.json").write_text(json.dumps(n1_spread), encoding="utf-8")
+    (key_dir / "manifest.json").write_text(
+        json.dumps({"version": ASSEMBLY_KEY_VERSION, "status": "adjudicated", "spreads": ["spreads/n1-open.json"]}),
+        encoding="utf-8",
+    )
+    regressed_sub_ctx = make_book_context(
+        book_id="demo",
+        ast_doc={"sections": [{"nodes": [{"kind": "heading", "page_number": 1, "tagged_text": "Lost"}]}]},
+    )
+    rep_reg = evaluate_assembly_key(
+        RepoPaths.from_root(tmp_path), key_dir=key_dir, contexts={"demo": regressed_sub_ctx}
+    )
+    assert rep_reg["ok"] is False
+    assert rep_reg["positive_fix"]["unexpected_failures"] == ["n1-open"]
+    assert rep_reg["spreads"][0]["regressed_baseline_indices"] == [1]
+
+    fixed_all_ctx = make_book_context(
+        book_id="demo",
+        ast_doc={
+            "sections": [
+                {
+                    "nodes": [
+                        {"kind": "heading", "page_number": 1, "tagged_text": "Keep heading"},
+                        {"kind": "paragraph", "page_number": 1, "tagged_text": "Fixed prose"},
+                    ]
+                }
+            ]
+        },
+    )
+    rep_stale = evaluate_assembly_key(RepoPaths.from_root(tmp_path), key_dir=key_dir, contexts={"demo": fixed_all_ctx})
+    assert rep_stale["ok"] is True
+    assert rep_stale["positive_fix"]["stale_expected_open_count"] == 1
+    assert rep_stale["positive_fix"]["stale_expected_open"] == ["n1-open"]
 
 
 def test_live_corpus_assembly_key_leave_alone_and_baseline() -> None:

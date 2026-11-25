@@ -12,11 +12,17 @@
   "defect_class": "plate_caption_pairing",
   "polarity": "positive_fix",
   "expected_baseline_status": "EXPECTED_OPEN",
-  "scan_evidence": "Scan p. 17 (PLATE XIII) prints two ox engravings: top Fig 34. MADRAS OX. and bottom Fig 35. MADHU-GIRI OX. Baseline AST assigns 'Fig 35.' to the first figure.",
+  "scan_evidence": "Scan p. 17 (PLATE XIII) prints two ox engravings stacked vertically: top Fig 34. MADRAS OX. (y≈140..424) and bottom Fig 35. MADHU-GIRI OX. (y≈535..901). Baseline AST assigns 'Fig 35.' onto the top figure.",
   "assertions": [
     {
       "type": "figure_caption_contains",
       "description": "Top figure pairs Fig 34 with MADRAS OX and excludes Fig 35",
+      "bbox_region": [
+        0,
+        0,
+        1000,
+        500
+      ],
       "contains_all": [
         "Fig 34",
         "MADRAS OX"
@@ -29,6 +35,12 @@
     {
       "type": "figure_caption_contains",
       "description": "Bottom figure pairs Fig 35 with MADHU-GIRI OX and excludes Fig 34",
+      "bbox_region": [
+        0,
+        500,
+        1000,
+        1000
+      ],
       "contains_all": [
         "Fig 35",
         "MADHU-GIRI OX"

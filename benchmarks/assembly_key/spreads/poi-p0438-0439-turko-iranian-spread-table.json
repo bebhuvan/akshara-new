@@ -19,14 +19,14 @@
     {
       "type": "node_absent",
       "kind": "heading",
-      "description": "Severed heading fragment 'TURKO-IRA' is eliminated",
-      "substring": "TURKO-IRA"
+      "description": "Severed heading fragment 'TURKO-IRA' is eliminated (while permitting rejoined 'TURKO-IRANIAN TYPE.')",
+      "regex": "TURKO-IRA(?!NIAN)"
     },
     {
       "type": "node_absent",
       "kind": "heading",
-      "description": "Severed heading fragment 'NIAN TYPE.' is eliminated",
-      "substring": "NIAN TYPE."
+      "description": "Severed heading fragment 'NIAN TYPE.' is eliminated (while permitting rejoined 'TURKO-IRANIAN TYPE.')",
+      "regex": "(?<!IRA)NIAN TYPE\\.?"
     },
     {
       "type": "table_check",

@@ -12,11 +12,17 @@
   "defect_class": "plate_caption_pairing",
   "polarity": "positive_fix",
   "expected_baseline_status": "EXPECTED_OPEN",
-  "scan_evidence": "Scan p. 101 (PLATE XXX, upside-down plate leaf) prints four separate inscription photographs with distinct captions: (1) Chandimau / Rāmapāla yr 42, (2) Indian Museum / Vigrahapāla III yr 13, (3) Manda / Gopāla III, (4) Bodh-Gayā / Mahīpāla I yr 11. Baseline AST merges captions 1+2 onto fig 1 and leaves trailing figures uncaptioned.",
+  "scan_evidence": "Scan p. 101 (PLATE XXX, sideways plate leaf) prints five image regions for four distinct inscription captions: (1) Chandimau / Rāmapāla yr 42 (fig-014, x≈98..199), (2) Indian Museum / Vigrahapāla III yr 13 (fig-015, x≈232..335), (3) Manda / Gopāla III (fig-016, x≈387..792), and (4) Bodh-Gayā / Mahīpāla I yr 11 whose rubbing is printed as two companion strips (fig-017 + fig-018, x≈840..952). Baseline AST merges captions 1+2 onto fig-014, shifts Manda onto fig-015 and Bodh-Gayā onto fig-016, and leaves both Bodh-Gayā strips uncaptioned.",
   "assertions": [
     {
       "type": "figure_caption_contains",
-      "description": "Chandimau Rāmapāla caption stays separate from Vigrahapāla III caption",
+      "description": "Chandimau Rāmapāla strip (leftmost region) carries only its own caption",
+      "bbox_region": [
+        0,
+        0,
+        220,
+        1000
+      ],
       "contains_all": [
         "Chandimau",
         "Rāmapāla"
@@ -27,35 +33,62 @@
     },
     {
       "type": "figure_caption_contains",
-      "description": "Vigrahapāla III has its own figure caption without Chandimau",
+      "description": "Vigrahapāla III strip (second region) carries its own caption without Chandimau or Manda",
+      "bbox_region": [
+        220,
+        0,
+        360,
+        1000
+      ],
       "contains_all": [
         "Vigrahapāla III"
       ],
       "excludes_any": [
-        "Chandimau"
+        "Chandimau",
+        "Manda"
       ]
     },
     {
       "type": "figure_caption_contains",
-      "description": "Gopāla III Manda inscription is captioned cleanly",
+      "description": "Manda Gopāla III block (middle region) carries its own caption without Bodh-Gayā",
+      "bbox_region": [
+        360,
+        0,
+        815,
+        1000
+      ],
       "contains_all": [
         "Manda",
         "Gopāla III"
+      ],
+      "excludes_any": [
+        "Bodh-Gayā",
+        "Mahīpāla"
       ]
     },
     {
       "type": "figure_caption_contains",
-      "description": "Mahīpāla I Bodh-Gayā inscription is captioned cleanly",
+      "description": "Bodh-Gayā Mahīpāla I rubbing region (rightmost strip or merged pair) carries the Bodh-Gayā caption",
+      "bbox_region": [
+        815,
+        0,
+        1000,
+        1000
+      ],
       "contains_all": [
         "Bodh-Gayā",
         "Mahīpāla I"
+      ],
+      "excludes_any": [
+        "Manda",
+        "Gopāla"
       ]
     },
     {
       "type": "page_figures_all_captioned",
-      "description": "No uncaptioned figures remain on PLATE XXX",
+      "description": "All four distinct inscription subjects are captioned (allowing either 4 merged figures with 0 empty or 5 regions with at most 1 uncaptioned companion Bodh-Gayā strip)",
       "min_figures": 4,
-      "max_empty_captions": 0
+      "max_empty_captions": 1
     }
   ]
 }
