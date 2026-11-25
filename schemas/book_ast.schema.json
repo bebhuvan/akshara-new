@@ -55,7 +55,25 @@
         }
       }
     },
-    "tables_index": { "type": "array" },
+    "tables_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "table_id": { "type": "string" },
+          "spread_layout": {
+            "type": "object",
+            "description": "Optional multi-panel horizontal spread table layout metadata (D2).",
+            "required": ["kind", "panel_pages", "panel_column_widths"],
+            "properties": {
+              "kind": { "type": "string", "const": "horizontal_spread" },
+              "panel_pages": { "type": "array", "items": { "type": "integer" }, "minItems": 2 },
+              "panel_column_widths": { "type": "array", "items": { "type": "integer" }, "minItems": 2 }
+            }
+          }
+        }
+      }
+    },
     "figures_index": { "type": "array" },
     "quality_summary": { "type": "object" }
   }

@@ -361,6 +361,14 @@ def _table(node: dict[str, Any], notes: _Notes, *, emitted_page_labels: set[int]
     header = _table_cells(head_rows, cols, notes, taken, 0, emitted_page_labels=None)
     body = _table_cells(raw_bodies, cols, notes, taken, len(head_rows), emitted_page_labels=emitted_page_labels)
     parts = ["table.hline(stroke: 0.6pt)"]
+    spread_layout = node.get("spread_layout") or {}
+    panel_widths = list(spread_layout.get("panel_column_widths") or [])
+    if len(panel_widths) >= 2:
+        x_pos = 0
+        for pw in panel_widths[:-1]:
+            x_pos += int(pw)
+            if 0 < x_pos < cols:
+                parts.append(f"table.vline(x: {x_pos}, stroke: 0.3pt + luma(180))")
     if header:
         parts.append(f"table.header({', '.join(header)}, table.hline(stroke: 0.4pt))")
     parts += body + ["table.hline(stroke: 0.6pt)"]

@@ -919,8 +919,14 @@ def _render_html_table(
             )
         b_rows.append(f"<tr{role_cls}>{''.join(tds)}</tr>")
 
+    spread = table_node.get("spread_layout") or {}
+    spread_attr = (
+        f' data-spread="horizontal" data-panels="{len(spread.get("panel_pages") or [])}"'
+        if spread.get("kind") == "horizontal_spread"
+        else ""
+    )
     return (
-        f'<div class="ledger-table-wrap" role="region" aria-label="Statistical table" tabindex="0">'
+        f'<div class="ledger-table-wrap"{spread_attr} role="region" aria-label="Statistical table" tabindex="0">'
         f'<table class="ledger-table" id="{html.escape(table_node["table_id"])}">'
         f"{cap}{thead_html}<tbody>{''.join(b_rows)}</tbody></table></div>"
     )

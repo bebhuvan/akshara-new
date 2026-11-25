@@ -201,8 +201,14 @@ def _table(ch: Chapter, node: dict[str, Any]) -> str:
     cap = ch.inline(str(node.get("caption_tagged") or node.get("caption") or ""))
     cols = int(node.get("column_count") or 1)
     size = "" if cols <= 5 else ' data-wide="1"' if cols <= 10 else ' data-wide="2"'
+    spread = node.get("spread_layout") or {}
+    spread_attr = (
+        f' data-spread="horizontal" data-panels="{len(spread.get("panel_pages") or [])}"'
+        if spread.get("kind") == "horizontal_spread"
+        else ""
+    )
     return (
-        f'<div class="table-wrap"{size} role="region" aria-label="Table" tabindex="0"><table>'
+        f'<div class="table-wrap"{size}{spread_attr} role="region" aria-label="Table" tabindex="0"><table>'
         + (f"<caption>{cap}</caption>" if cap else "")
         + (f"<thead>{head}</thead>" if head else "")
         + f"<tbody>{body}</tbody></table></div>"

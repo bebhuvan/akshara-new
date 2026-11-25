@@ -8,115 +8,13 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from akshara.compiler.page_furniture import CHAPTER_HEAD_RE
-from akshara.core.tags import parse_tagged_text
+from akshara.compiler.spread_tables import (
+    stitch_section_horizontal_spreads as stitch_section_horizontal_spreads,
+)
 from akshara.validation.tables import (
     align_header_cells_sequence,
-    group_table_blocks,
-    is_horizontal_spread_pair,
-    merge_horizontal_spread_groups,
     prune_redundant_rowspan_shadow_cells,
 )
-
-
-def stitch_section_horizontal_spreads(sec_blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Replace 2-page Verso–Recto horizontal spread table halves in `sec_blocks` with unified wide rows,
-    and join facing split headings immediately above the spread (`Pensions` + `in India.` -> `Pensions in India.`).
-    """
-    groups = group_table_blocks(sec_blocks)
-    if len(groups) < 2:
-        return sec_blocks
-
-    consumed_ids: set[str] = set()
-    replacements_by_first_id: dict[str, list[dict[str, Any]]] = {}
-    heading_merges: dict[str, tuple[str, str, str]] = {}
-
-    idx_by_id = {b["block_id"]: i for i, b in enumerate(sec_blocks)}
-
-    g_i = 0
-    while g_i < len(groups) - 1:
-        g_left = groups[g_i]
-        g_right = groups[g_i + 1]
-        if is_horizontal_spread_pair(g_left, g_right):
-            stitched = merge_horizontal_spread_groups(g_left, g_right)
-            if stitched is not None:
-                p_right = int(g_right[0]["page_number"])
-                stitched_marked = [{**r, "end_page": p_right} for r in stitched]
-                first_id = g_left[0]["block_id"]
-                replacements_by_first_id[first_id] = stitched_marked
-                for b in g_left[1:]:
-                    consumed_ids.add(b["block_id"])
-                for b in g_right:
-                    consumed_ids.add(b["block_id"])
-
-                # Check if the blocks immediately preceding `g_left` and `g_right` are split spread headings
-                li = idx_by_id.get(g_left[0]["block_id"], 0)
-                ri = idx_by_id.get(g_right[0]["block_id"], 0)
-                if li > 0 and ri > 0:
-                    lh = sec_blocks[li - 1]
-                    rh = sec_blocks[ri - 1]
-                    # A title split across the spread ("Pensions" | "in India."), typed as headings or table titles.
-                    if (
-                        lh.get("type") in {"heading", "table_caption"}
-                        and rh.get("type") == lh.get("type")
-                        and int(lh["page_number"]) == int(g_left[0]["page_number"])
-                        and int(rh["page_number"]) == p_right
-                        and not CHAPTER_HEAD_RE.match(lh["plain_text"])
-                    ):
-                        l_plain = lh["plain_text"].strip()
-                        r_plain = rh["plain_text"].strip()
-                        if not l_plain or not r_plain:
-                            g_i += 2
-                            continue
-                        sep = "" if l_plain.endswith(("-", "‐")) else " "
-                        # Join the tagged text: italics and <unclear> marks are part of the reading (D4).
-                        l_tagged = str(lh.get("tagged_text") or l_plain).strip()
-                        r_tagged = str(rh.get("tagged_text") or r_plain).strip()
-                        # Both pages may print the whole title (optionally with "continued"): keep it once.
-                        norm_l = (
-                            re.sub(
-                                r"\s+",
-                                " ",
-                                re.sub(r"\(\s*cont(?:inued|\.?)\s*\)|\bcont(?:inued|\.?)$", "", l_plain, flags=re.I),
-                            )
-                            .strip(" .,:;—–-")
-                            .casefold()
-                        )
-                        norm_r = (
-                            re.sub(
-                                r"\s+",
-                                " ",
-                                re.sub(r"\(\s*cont(?:inued|\.?)\s*\)|\bcont(?:inued|\.?)$", "", r_plain, flags=re.I),
-                            )
-                            .strip(" .,:;—–-")
-                            .casefold()
-                        )
-                        same = bool(norm_r) and norm_r == norm_l
-                        ct, cp, _ = parse_tagged_text(l_tagged if same else f"{l_tagged}{sep}{r_tagged}")
-                        heading_merges[lh["block_id"]] = (ct, cp, rh["block_id"])
-                        consumed_ids.add(rh["block_id"])
-
-                g_i += 2
-                continue
-        g_i += 1
-
-    if not replacements_by_first_id and not consumed_ids:
-        return sec_blocks
-
-    out: list[dict[str, Any]] = []
-    for blk in sec_blocks:
-        bid = blk["block_id"]
-        if bid in consumed_ids:
-            continue
-        if bid in heading_merges:
-            ct, cp, right_id = heading_merges[bid]
-            out.append({**blk, "tagged_text": ct, "plain_text": cp, "right_block_id": right_id})
-            continue
-        if bid in replacements_by_first_id:
-            out.extend(replacements_by_first_id[bid])
-            continue
-        out.append(blk)
-    return out
 
 
 _SPACER_DOTS_ONLY_RE = re.compile(r"^[\s.…·]*$")

@@ -565,7 +565,12 @@ def _render_tei_table(
             emitted_ref_ids=emitted_ref_ids,
         )
 
-    parts: list[str] = [f'{indent}<table xml:id="{tid}" rows="{total_rows}" cols="{cols}">']
+    spread_rend = (
+        ' rend="horizontal-spread"'
+        if (table_node.get("spread_layout") or {}).get("kind") == "horizontal_spread"
+        else ""
+    )
+    parts: list[str] = [f'{indent}<table xml:id="{tid}" rows="{total_rows}" cols="{cols}"{spread_rend}>']
     if table_node.get("caption_tagged"):
         parts.append(f"{indent}  <head>{_tin(str(table_node['caption_tagged']))}</head>")
     elif table_node.get("caption"):

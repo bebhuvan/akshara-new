@@ -323,9 +323,15 @@ def _render_hugo_section_body_html(
                     f'<span class="table-csv-links">{" · ".join(links)}</span>'
                     f"</div>"
                 )
+        spread = tbl_node.get("spread_layout") or {}
+        spread_attr = (
+            f' data-spread="horizontal" data-panels="{len(spread.get("panel_pages") or [])}"'
+            if spread.get("kind") == "horizontal_spread"
+            else ""
+        )
         return (
             f'<div class="ledger-table-block" id="{html.escape(tid)}">{csv_bar}'
-            f'<div class="ledger-table-wrap" role="region" aria-label="Statistical table" tabindex="0">'
+            f'<div class="ledger-table-wrap"{spread_attr} role="region" aria-label="Statistical table" tabindex="0">'
             f'<table class="ledger-table">{cap}{thead_html}<tbody>{"".join(b_rows)}</tbody></table></div></div>'
         )
 

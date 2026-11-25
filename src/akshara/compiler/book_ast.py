@@ -1,8 +1,4 @@
-"""Single Unified BookAST Assembler.
-
-Compiles post-correction BlockIR into the canonical `BookAST` consumed by every output format
-(Web HTML, Hugo, EPUB 3, Print PDF, Markdown, TEI P5 XML, CSV/Tidy Datasets, and Proofing UI).
-"""
+"""Single Unified BookAST Assembler: compiles post-correction BlockIR into the canonical BookAST."""
 
 from __future__ import annotations
 
@@ -20,11 +16,14 @@ from akshara.compiler.footnote_containers import (
 )
 from akshara.compiler.heading_levels import reconcile_section_heading_levels
 from akshara.compiler.margin_notes import map_margin_notes
+from akshara.compiler.spread_tables import (
+    detect_horizontal_spread_page_pairs,
+    stitch_section_horizontal_spreads,
+)
 from akshara.compiler.ast_tables import (
     apply_ast_header_colspans,
     collect_dropped_table_headers,
     normalize_ast_table_columns,
-    stitch_section_horizontal_spreads,
 )
 from akshara.compiler.page_furniture import (
     BARE_SECTION_HEAD_RE,
@@ -93,10 +92,7 @@ from akshara.validation import ReviewItem, run_all_validators
 from akshara.validation.apparatus_and_integrity import (
     evaluate_edition_readiness,
 )
-from akshara.validation.tables import (
-    detect_horizontal_spread_page_pairs,
-    parse_colonial_number,
-)
+from akshara.validation.tables import parse_colonial_number
 
 
 INLINE_CALLOUT_SUP_RE = re.compile(
@@ -291,8 +287,8 @@ def build_book_ast(
         if fn_container_plan.absorbed_block_ids:
             sec_blocks = [b for b in sec_blocks if b["block_id"] not in fn_container_plan.absorbed_block_ids]
 
-        # Stitch 2-page Verso–Recto horizontal spread tables & split spread headings within this section
-        sec_blocks = stitch_section_horizontal_spreads(sec_blocks)
+        # Stitch 2-page Verso–Recto & multi-panel horizontal spread tables and split spread headings
+        sec_blocks = stitch_section_horizontal_spreads(sec_blocks, all_corrected_blocks=corrected_blocks)
 
         # Suppress leaked top running headers & repeated shoulder section-code labels on continuation leaves
         sec_blocks = [
@@ -344,6 +340,19 @@ def build_book_ast(
                 cell_joined_counts=cell_joined_counts,
                 cell_hyphen_counts=cell_hyphen_counts,
             )
+
+        def _reconcile_hdr(hdr_blk: dict[str, Any]) -> None:
+            if open_table is not None:
+                _reconcile_dropped_repeated_table_header(
+                    hdr_blk,
+                    open_table=open_table,
+                    footnotes_list=global_footnotes,
+                    note_id_by_block_id=global_note_id_by_block_id,
+                    cont_map=cont_map,
+                    spread_pairs=spread_pairs,
+                    occ_by_nid=occ_by_temp_nid,
+                    claimed_order=section_claimed_temp_nids,
+                )
 
         def _flush_paragraph() -> None:
             nonlocal open_paragraph
@@ -445,6 +454,7 @@ def build_book_ast(
                         "row_count": len(open_table["body_rows"]),
                         "header_rows": open_table["header_rows"],
                         "body_rows": open_table["body_rows"],
+                        **({"spread_layout": open_table["spread_layout"]} if open_table.get("spread_layout") else {}),
                     }
                 )
                 open_table = None
@@ -550,18 +560,8 @@ def build_book_ast(
                     continue
                 if bid in dropped_repeated_headers:
                     if open_table is not None and blk.get("type") == "table_row":
-                        _reconcile_dropped_repeated_table_header(
-                            blk,
-                            open_table=open_table,
-                            footnotes_list=global_footnotes,
-                            note_id_by_block_id=global_note_id_by_block_id,
-                            cont_map=cont_map,
-                            spread_pairs=spread_pairs,
-                            occ_by_nid=occ_by_temp_nid,
-                            claimed_order=section_claimed_temp_nids,
-                        )
+                        _reconcile_hdr(blk)
                     if blk.get("type") in {"table_row", "table_caption"}:
-                        # The drop list comes from the page-pair model: only table furniture is excused (D55).
                         discarded.append({"block_id": bid, "reason": "repeated_table_header"})
                     continue
 
@@ -590,15 +590,15 @@ def build_book_ast(
                     if is_bare_column_head(str(blk.get("plain_text") or "")):
                         discarded.append({"block_id": bid, "reason": "column_head"})
                         continue
+                    extra_cap_ids = ([blk["right_block_id"]] if blk.get("right_block_id") else []) + list(
+                        blk.get("right_block_ids") or []
+                    )
+                    cap_plain = strip_footnote_callouts_plain(blk["tagged_text"]) or blk["plain_text"]
                     pending_titles.append(
                         {
-                            "block_ids": [bid, *([blk["right_block_id"]] if blk.get("right_block_id") else [])],
+                            "block_ids": [bid, *extra_cap_ids],
                             "page_number": pnum,
-                            "plain": re.sub(
-                                r"\s*\n+\s*",
-                                " ",
-                                strip_footnote_callouts_plain(blk["tagged_text"]) or blk["plain_text"],
-                            ).strip(),
+                            "plain": re.sub(r"\s*\n+\s*", " ", cap_plain).strip(),
                             "tagged": re.sub(r"\s*\n+\s*", " ", tagged_with_notes).strip(),
                         }
                     )
@@ -626,16 +626,7 @@ def build_book_ast(
                     )
                     if is_repeated_cont_header:
                         discarded.append({"block_id": bid, "reason": "repeated_table_header"})
-                        _reconcile_dropped_repeated_table_header(
-                            blk,
-                            open_table=open_table,
-                            footnotes_list=global_footnotes,
-                            note_id_by_block_id=global_note_id_by_block_id,
-                            cont_map=cont_map,
-                            spread_pairs=spread_pairs,
-                            occ_by_nid=occ_by_temp_nid,
-                            claimed_order=section_claimed_temp_nids,
-                        )
+                        _reconcile_hdr(blk)
                         open_table["end_page"] = max(int(open_table["end_page"]), row_end_page)
                         if attached_margins:
                             open_table.setdefault("margin_notes", []).extend(attached_margins)
@@ -652,6 +643,7 @@ def build_book_ast(
                             "header_rows": [],
                             "body_rows": [],
                             "margin_notes": list(attached_margins),
+                            **({"spread_layout": blk["spread_layout"]} if blk.get("spread_layout") else {}),
                             **({"_defer_after_paragraph": True} if defer_tbl else {}),
                         }
                         pending_titles.clear()
@@ -691,7 +683,9 @@ def build_book_ast(
 
                     row_obj = {"block_id": bid, "page_number": pnum, "role": role, "cells": row_cells}
                     if blk.get("right_block_id"):
-                        row_obj["right_block_id"] = blk["right_block_id"]  # recto half of a two-page spread row
+                        row_obj["right_block_id"] = blk["right_block_id"]
+                    if blk.get("right_block_ids"):
+                        row_obj["right_block_ids"] = list(blk["right_block_ids"])
                     if role in {"header", "subheader"} and not open_table["body_rows"] and not is_body_group_divider:
                         open_table["header_rows"].append(row_obj)
                     else:
@@ -728,16 +722,19 @@ def build_book_ast(
                     ):
                         continue
                     lvl = max(1, min(3, int(blk.get("heading_level") or 2)))
-                    nodes.append(
-                        {
-                            "kind": "heading",
-                            "block_id": bid,
-                            "page_number": pnum,
-                            "level": lvl,
-                            "tagged_text": tagged_with_notes,
-                            "plain_text": blk["plain_text"],
-                        }
-                    )
+                    h_node: dict[str, Any] = {
+                        "kind": "heading",
+                        "block_id": bid,
+                        "page_number": pnum,
+                        "level": lvl,
+                        "tagged_text": tagged_with_notes,
+                        "plain_text": blk["plain_text"],
+                    }
+                    if blk.get("right_block_id"):
+                        h_node["right_block_id"] = blk["right_block_id"]
+                    if blk.get("right_block_ids"):
+                        h_node["right_block_ids"] = list(blk["right_block_ids"])
+                    nodes.append(h_node)
                 elif btype == "caption" and b_idx + 1 < len(p_blocks) and p_blocks[b_idx + 1]["type"] == "illustration":
                     # Defer above-plate caption so the immediately following `illustration` block consumes it
                     continue

@@ -69,7 +69,9 @@ _ID_TRACKED_TYPES = frozenset(
 )
 # Fields through which a BookAST element (or a section's `discarded_blocks` list) claims a source block.
 # `linked_from_block_id` is deliberately absent: it points from a note to its callout, it does not hold text.
-_BLOCK_ID_FIELDS = frozenset({"block_id", "block_ids", "source_block_ids", "caption_block_ids", "right_block_id"})
+_BLOCK_ID_FIELDS = frozenset(
+    {"block_id", "block_ids", "source_block_ids", "caption_block_ids", "right_block_id", "right_block_ids"}
+)
 
 
 def _plain(text: Any) -> str:
