@@ -11,7 +11,7 @@
   ],
   "defect_class": "spurious_callout_linking",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 428 (folio 336) reproduces manuscript precedence numerals 2..10 above factor names (Iohn² ffowler .. Iohn¹⁰ Stoughton), explicitly explained by footnote 3 ('The figures placed above the names in the manuscript... mark the order of precedence'). Actual footnote callouts are 228 8/20¹, Stoughton², ffactors³, needfull⁴. Baseline falsely links Iohn²..Thomas⁵.",
   "assertions": [
     {

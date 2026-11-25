@@ -9,7 +9,7 @@
   "printed_folios": [],
   "defect_class": "plate_caption_pairing",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 8 is a landscape frontispiece engraving captioned 'Painted by Coke Smythe.', 'Engraved by H. Bourne.', and 'VASCO DE GAMA AND THE ZAMORIN OF CALICUT. / OPENING-UP OF DIRECT EUROPEAN TRADE WITH INDIA.'. Baseline AST captions the figure only 'Painted by Coke Smythe.' and leaks the engraver and plate title as main-text paragraphs.",
   "assertions": [
     {

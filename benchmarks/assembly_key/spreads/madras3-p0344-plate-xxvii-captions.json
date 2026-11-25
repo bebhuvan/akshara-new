@@ -11,7 +11,7 @@
   ],
   "defect_class": "plate_caption_pairing",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 344 (PLATE XXVII) prints two engravings stacked vertically: top Fig. 74 (Small mill for cleaning cotton at Hari-hara, y≈146..496) and bottom Fig. 83 (sculpted frieze, y≈571..907). Baseline AST assigns 'Fig. 83.' onto the top figure and leaves the bottom figure captioned only 'Warner sc.'.",
   "assertions": [
     {

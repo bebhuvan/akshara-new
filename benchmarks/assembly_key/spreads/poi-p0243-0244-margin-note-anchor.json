@@ -13,7 +13,7 @@
   ],
   "defect_class": "margin_note_anchoring",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 244 (folio 202) prints margin note 'Its practical working.' directly beside the paragraph opening '“Results of the Early Marriage Prevention Act.”—It is now over a year...'. Baseline AST attaches it to the preceding cross-page paragraph ('People living outside the limits').",
   "assertions": [
     {

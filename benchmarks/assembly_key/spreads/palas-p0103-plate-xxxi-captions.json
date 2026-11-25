@@ -11,7 +11,7 @@
   ],
   "defect_class": "plate_caption_pairing",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 103 (PLATE XXXI, sideways plate leaf) prints four separate inscription strips left-to-right: (1) 'The Ramgaya image inscription of Mahendrapāla.—The year 8.' (fig-019, x≈75..221; printed 'Ramgaya' without hyphen or macrons), (2) British Museum / Mahendrapāla year 9 (fig-020, x≈266..405), (3) Vāsudeva temple inscription (fig-021, x≈439..767), and (4) Indian Museum / Nārāyaṇapāla year 9 (fig-022, x≈794..942). Baseline merges captions 1+2 onto fig-019, shifts Vāsudeva onto fig-020 and Nārāyaṇapāla onto fig-021, leaves fig-022 empty, and mis-normalizes 'Ramgaya' to 'Rām-gayā'.",
   "assertions": [
     {

@@ -13,7 +13,7 @@
   ],
   "defect_class": "severed_cross_page_paragraph",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 167 (folio 133) contains an inline oval steel-punch sketch inside a paragraph ending 'and, except in the very finest works,', which continues at the top of p. 168 (folio 134) 'receives no higher polish.'. Baseline leaves the paragraph split across the page turn.",
   "assertions": [
     {

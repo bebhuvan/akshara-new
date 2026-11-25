@@ -13,7 +13,7 @@
   ],
   "defect_class": "footnote_continuation",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 76 prints a distinct footnote marked † ('From this the following unascertainable items also require to be deducted... 1st..4th') above footnote ‡. Baseline mis-stitched p. 76's † note onto p. 75's * footnote.",
   "assertions": [
     {

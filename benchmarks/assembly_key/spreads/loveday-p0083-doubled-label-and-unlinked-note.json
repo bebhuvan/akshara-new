@@ -11,7 +11,7 @@
   ],
   "defect_class": "footnote_label_and_linking",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 83 (folio 67) has body callouts (a), (b), and trailing '(c)' at the bottom line, matching footnotes (a), (b) Ibid., and (c) Report on Famine in C.P. Baseline leaves '(b)' doubled inside italic tags ('<i>(b) Ibid.</i>') and marks footnote (c) unlinked.",
   "assertions": [
     {

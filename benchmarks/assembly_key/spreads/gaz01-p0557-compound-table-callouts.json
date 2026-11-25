@@ -11,7 +11,7 @@
   ],
   "defect_class": "compound_footnote_callout",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 557 (folio 519) prints compound footnote callouts '*†' on United Provinces, Punjab, and Bombay in the Mean Death-rate table referring to '* Plague areas.' and '† Famine areas.'. Baseline links single '*' and '†' cells but leaves '<sup>*†</sup>' unlinked.",
   "assertions": [
     {

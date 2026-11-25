@@ -11,7 +11,7 @@
   ],
   "defect_class": "transposed_upright_bboxes",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 311 (folio 301) is an upright 2-column index page whose IR bboxes are page-wide transposed [y1, x1, y2, x2] (median height/width = 13.29), causing 'Chryse Island' and 'chrysolite' / 'chrysolithos' / 'chrysoprase' to fuse.",
   "assertions": [
     {

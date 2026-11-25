@@ -11,7 +11,7 @@
   ],
   "defect_class": "transposed_upright_bboxes",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 186 (folio 172) is a normal upright page (body + long footnote ending in Battersea monument verse), but IR bboxes are page-wide transposed [y1, x1, y2, x2] (median height/width = 11.02).",
   "assertions": [
     {

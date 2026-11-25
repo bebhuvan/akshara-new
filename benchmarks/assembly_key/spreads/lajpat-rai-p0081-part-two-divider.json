@@ -9,10 +9,7 @@
   "printed_folios": [],
   "defect_class": "section_boundary_part_divider",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
-  "expected_baseline_passing_indices": [
-    1
-  ],
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 81 is a standalone half-title divider page reading 'PART TWO' preceding Chapter II. Baseline traps 'PART TWO' as the final trailing heading of Chapter I (pp. 43–81).",
   "assertions": [
     {

@@ -13,7 +13,7 @@
   ],
   "defect_class": "severed_cross_page_paragraph",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 57 (folio 35) ends mid-sentence 'under which the' and p. 58 (folio 36) opens 'English were permitted to establish factories in Gujarat.'. Baseline leaves them split into two paragraphs because 'English' is capitalized.",
   "assertions": [
     {

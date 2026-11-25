@@ -13,7 +13,7 @@
   ],
   "defect_class": "footnote_continuation",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 62 (folio 38) bottom right footnote 4 breaks mid-parenthesis '(Mahāvaṁśa, ch. iv ;' and continues at the top of p. 63 (folio 39) left footnote column 'Dulva, in Rockhill, Life of the Buddha, p. 91; ...'. Baseline stitches p. 63's continuation onto p. 62 note 1.",
   "assertions": [
     {

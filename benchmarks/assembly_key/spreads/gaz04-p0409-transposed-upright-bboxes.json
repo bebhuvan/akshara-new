@@ -11,7 +11,7 @@
   ],
   "defect_class": "transposed_upright_bboxes",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 409 (folio 371, ARMY) is a normal upright portrait page, but IR bboxes are page-wide transposed [y1, x1, y2, x2] (median height/width = 2.98).",
   "assertions": [
     {

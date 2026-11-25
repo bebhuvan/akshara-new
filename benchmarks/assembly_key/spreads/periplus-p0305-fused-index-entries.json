@@ -11,7 +11,7 @@
   ],
   "defect_class": "fused_index_entries",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 305 (folio 295, INDEX) prints 'Abyssinian Church, 75' and 'acacia, 87, 113, 130, 131', 'Adulis, ...' and 'adzes, 24', 'African rift-valley, 98' and 'agate, ...', and 'Aksu, 268' / 'alabandic stone' / 'alabaster' as separate index entries. Baseline fuses each pair into one node.",
   "assertions": [
     {

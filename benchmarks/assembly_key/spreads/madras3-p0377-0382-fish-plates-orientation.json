@@ -15,7 +15,7 @@
   ],
   "defect_class": "rotated_plate_orientation",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scans pp. 377, 379, 382 (PLATES XXX–XXXII: Cyprinus curmuca, Cyprinus ariza, Cyprinus bendelisis) are printed sideways with vertical lettering along the left edge (requiring rotated_cw_90 to read horizontally). Baseline picks the top horizontal 'Vol. III. p. 344.' block as adj_cap_blk and crops all three fish upright (portrait).",
   "assertions": [
     {

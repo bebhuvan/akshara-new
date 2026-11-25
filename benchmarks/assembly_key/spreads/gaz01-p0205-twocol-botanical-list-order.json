@@ -11,7 +11,7 @@
   ],
   "defect_class": "multicolumn_list_order",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 205 (folio 167) prints the ten dominant botanical Orders in two vertical columns (left 1..5, right 6..10). Baseline reads row-by-row (1, 6, 2, 7, 3, 8, 4, 9, 5, 10).",
   "assertions": [
     {
