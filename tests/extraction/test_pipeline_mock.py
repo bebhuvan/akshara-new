@@ -215,3 +215,144 @@ def test_full_extraction_pipeline_with_mock_provider(tmp_path: Path):
     strips_report = json.loads((run_dir / "evidence" / "blind_totals_strips.json").read_text(encoding="utf-8"))
     assert len(strips_report["findings"]) == 1
     assert strips_report["findings"][0]["blind_strip_total_cells"] == ["Total", "3,38,502"]
+
+
+def test_continuation_arbiter_multishard_batch_resume_submits_missing_shards(tmp_path: Path):
+    import pytest
+    from PIL import Image
+
+    from akshara.core.cost import CostLedger
+    from akshara.extraction.pipeline import _run_selective_continuation_arbiter
+    from akshara.providers.base import ProviderSuccess
+    from akshara.providers.gemini import GeminiProvider
+
+    renders_dir = tmp_path / "renders"
+    arbiter_dir = tmp_path / "arbiter"
+    renders_dir.mkdir(parents=True)
+    arbiter_dir.mkdir(parents=True)
+
+    # 5 pages => 4 ambiguous pairs (1->2, 2->3, 3->4, 4->5), triggering batch path (>= 4 pairs).
+    blocks_by_page = {}
+    for p in range(1, 6):
+        Image.new("RGB", (60, 80), color=(255, 255, 255)).save(renders_dir / f"page_{p:04d}.png")
+        blocks_by_page[p] = [
+            {
+                "block_id": f"p{p:04d}-b0001",
+                "page_number": p,
+                "reading_order": 1,
+                "type": "body",
+                "bbox": [80, 100, 900, 300],
+                "tagged_text": f"Sentence opening on leaf {p} continuing without-",
+                "plain_text": f"Sentence opening on leaf {p} continuing without-",
+                "continues_from_prev": p > 1,
+                "continues_to_next": p < 5,
+            }
+        ]
+
+    class _ShardedArbiterGemini(GeminiProvider):
+        def __init__(self, *, fail_second_shard: bool) -> None:
+            self.name = "gemini"
+            self.model = "gemini-3.8-flash"
+            self.pricing_family = "gemini"
+            self.api_key = "dummy"
+            self.fail_second_shard = fail_second_shard
+            self.seen_existing_shards: list[object] = []
+            self.submitted_shard_indices: list[int] = []
+            self.collected_jobs: list[str] = []
+
+        def submit_batch_jobs(
+            self,
+            items,
+            jsonl_staging_path,
+            *,
+            display_name="akshara-batch",
+            max_shard_bytes=450 * 1024 * 1024,
+            existing_shards=None,
+            on_shard_submitted=None,
+        ):
+            self.seen_existing_shards.append(existing_shards)
+            prior = {int(s["shard_index"]): dict(s) for s in (existing_shards or [])}
+            shards_def = [(0, items[:2]), (1, items[2:])]
+            submitted = []
+            for idx, s_items in shards_def:
+                if idx in prior:
+                    submitted.append(prior[idx])
+                    continue
+                if idx == 1 and self.fail_second_shard:
+                    raise RuntimeError("simulated crash before shard 2")
+                self.submitted_shard_indices.append(idx)
+                entry = {
+                    "shard_index": idx,
+                    "job_name": f"batches/arb-shard-{idx}",
+                    "item_count": len(s_items),
+                    "uploaded_file_name": f"files/arb-in-{idx}",
+                }
+                submitted.append(entry)
+                if on_shard_submitted is not None:
+                    on_shard_submitted(list(submitted))
+            return submitted
+
+        def wait_and_collect_batches(self, job_names, items_by_key, **kwargs):
+            self.collected_jobs = list(job_names)
+            out = {}
+            shard_keys = {
+                "batches/arb-shard-0": ["pair_0001_0002", "pair_0002_0003"],
+                "batches/arb-shard-1": ["pair_0003_0004", "pair_0004_0005"],
+            }
+            for jn in job_names:
+                for k in shard_keys.get(jn, []):
+                    if k in items_by_key:
+                        left_p, right_p = k.removeprefix("pair_").split("_")
+                        out[k] = ProviderSuccess(
+                            data={
+                                "prose_join": {
+                                    "left_block_id": f"p{left_p}-b0001",
+                                    "right_block_id": f"p{right_p}-b0001",
+                                    "verdict": "join_with_space",
+                                    "hyphen_action": "none",
+                                    "rationale": f"vlm_from_{jn}",
+                                },
+                                "footnote_continuations": [],
+                                "table_continuation": {"continues_table": False, "drop_repeated_header_ids": []},
+                                "note_links": [],
+                                "margin_anchors": [],
+                            },
+                            raw_response={},
+                            provenance={"provider": "gemini", "model": self.model, "cost_estimate_usd": 0.0005},
+                        )
+            return out
+
+    ledger = CostLedger(tmp_path / "cost_ledger.json", ceiling_usd=1.0)
+    prov1 = _ShardedArbiterGemini(fail_second_shard=True)
+    with pytest.raises(RuntimeError, match="simulated crash before shard 2"):
+        _run_selective_continuation_arbiter(
+            provider=prov1,
+            target_pages=[1, 2, 3, 4, 5],
+            blocks_by_page=blocks_by_page,
+            renders_dir=renders_dir,
+            arbiter_dir=arbiter_dir,
+            ledger=ledger,
+            use_batch=True,
+        )
+    saved_partial = json.loads((arbiter_dir / "arbiter_batch_job.json").read_text(encoding="utf-8"))
+    assert saved_partial.get("complete") is False
+    assert [s["job_name"] for s in saved_partial["shards"]] == ["batches/arb-shard-0"]
+
+    # Resume: must pass existing_shards=[shard0], submit ONLY shard 1, and collect BOTH shards.
+    prov2 = _ShardedArbiterGemini(fail_second_shard=False)
+    decisions = _run_selective_continuation_arbiter(
+        provider=prov2,
+        target_pages=[1, 2, 3, 4, 5],
+        blocks_by_page=blocks_by_page,
+        renders_dir=renders_dir,
+        arbiter_dir=arbiter_dir,
+        ledger=ledger,
+        use_batch=True,
+    )
+    assert prov2.submitted_shard_indices == [1]
+    assert prov2.collected_jobs == ["batches/arb-shard-0", "batches/arb-shard-1"]
+    assert decisions["0003_0004"]["prose_join"]["rationale"] == "vlm_from_batches/arb-shard-1"
+    assert decisions["0004_0005"]["prose_join"]["rationale"] == "vlm_from_batches/arb-shard-1"
+    saved_complete = json.loads((arbiter_dir / "arbiter_batch_job.json").read_text(encoding="utf-8"))
+    assert saved_complete.get("complete") is True
+    assert len(saved_complete["shards"]) == 2

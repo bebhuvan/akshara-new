@@ -20,7 +20,7 @@ from akshara.compiler.book_ast import build_book_ast
 from akshara.compiler.library_staging import compile_all_formats
 from akshara.core.atomic import atomic_write_json
 from akshara.core.config import BookConfig
-from akshara.core.cost import CostCeilingExceeded, CostLedger
+from akshara.core.cost import CostCeilingExceeded, CostLedger, release_error_or_record
 from akshara.core.paths import RepoPaths
 from akshara.core.pricing import conservative_call_reservation_usd, ensure_priced_routes, estimate_cost_usd
 from akshara.core.schema import load_prompt, validate_data
@@ -37,7 +37,14 @@ from akshara.extraction.audit_pass_a import (
 )
 from akshara.proofing.corrections import apply_book_corrections, load_book_corrections, prepare_post_correction_blocks
 from akshara.proofing.ledger import load_proof_ledger, record_scan_checks
-from akshara.providers import BatchItemRequest, GeminiProvider, ProviderRequest, ProviderSuccess, build_provider
+from akshara.providers import (
+    BatchItemRequest,
+    GeminiProvider,
+    ProviderError,
+    ProviderRequest,
+    ProviderSuccess,
+    build_provider,
+)
 from akshara.rubric import score_edition_rubric
 from akshara.validation import run_all_validators
 from akshara.validation.compiled_edition import (
@@ -184,23 +191,23 @@ def _execute_provider_requests(
         results[key] = res
 
     if use_batch and hasattr(provider, "submit_batch_jobs") and hasattr(provider, "wait_and_collect_batches"):
-        est_usd = estimate_cost_usd(
-            getattr(provider, "pricing_family", "gemini"),
-            getattr(provider, "model", "gemini-4-neon"),
-            len(pending) * est_in_per_req,
-            len(pending) * est_out_per_req,
-            thoughts_tokens=len(pending) * (1100 if "pass_b" in stage else 1600),
-            is_batch=True,
-            root=pricing_root,
-        )
-        if ledger.ceiling_usd is not None and (ledger.total_spent_usd + est_usd) > ledger.ceiling_usd:
-            raise CostCeilingExceeded(f"Projected batch ${est_usd:.4f} exceeds ceiling ${ledger.ceiling_usd:.4f}")
         meta_path = audit_root / "evidence" / f"batch_job_{stage}.json"
         req_jsonl = audit_root / "evidence" / f"batch_requests_{stage}.jsonl"
         saved_meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
         if saved_meta.get("complete") and saved_meta.get("shards"):
             shards = list(saved_meta["shards"])
         else:
+            est_usd = estimate_cost_usd(
+                getattr(provider, "pricing_family", "gemini"),
+                getattr(provider, "model", "gemini-4-neon"),
+                len(pending) * est_in_per_req,
+                len(pending) * est_out_per_req,
+                thoughts_tokens=len(pending) * (1100 if "pass_b" in stage else 1600),
+                is_batch=True,
+                root=pricing_root,
+            )
+            if ledger.ceiling_usd is not None and (ledger.total_spent_usd + est_usd) > ledger.ceiling_usd:
+                raise CostCeilingExceeded(f"Projected batch ${est_usd:.4f} exceeds ceiling ${ledger.ceiling_usd:.4f}")
             shards = provider.submit_batch_jobs(
                 [BatchItemRequest(key=k, request=r) for k, r in pending],
                 req_jsonl,
@@ -224,6 +231,8 @@ def _execute_provider_requests(
             if isinstance(res, ProviderSuccess):
                 _record_success(key, res, 0.0, is_batch=True)
             else:
+                if isinstance(res, ProviderError):
+                    release_error_or_record(ledger, 0.0, f"{stage}_batch", provider, res, is_batch=True)
                 atomic_write_json(raw_dir / f"{key}.json", {"ok": False, "error": str(res)})
         ledger.flush()
         return results
@@ -238,7 +247,7 @@ def _execute_provider_requests(
             if isinstance(res, ProviderSuccess):
                 _record_success(key, res, reserved, is_batch=False)
             else:
-                ledger.release_without_spend(reserved)
+                release_error_or_record(ledger, reserved, stage, provider, res)
                 atomic_write_json(raw_dir / f"{key}.json", {"ok": False, "error": str(res)})
     ledger.flush()
     return results

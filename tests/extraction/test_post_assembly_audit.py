@@ -1457,3 +1457,112 @@ def test_gate3_bisect_rollback_proof_hash_parity_dry_run_and_cli(
     skip_out = json.loads(capsys.readouterr().out)
     assert skip_out["audited_books"] == 0
     assert skip_out["skipped_books"] == 1
+
+
+def test_audit_records_billed_failures_and_resumes_complete_batch_under_ceiling(tmp_path: Path) -> None:
+    from akshara.core.cost import CostLedger
+    from akshara.extraction.post_assembly_audit import _execute_provider_requests
+    from akshara.providers.base import ProviderError, ProviderErrorKind, ProviderSuccess
+
+    # P2c: live billed failure must be recorded via release_error_or_record (D58.3), not release_without_spend.
+    class _BilledFailureProvider:
+        name = "gemini"
+        model = "gemini-4-neon"
+        pricing_family = "gemini"
+
+        def generate(self, _req: ProviderRequest):
+            return ProviderError(
+                ProviderErrorKind.SCHEMA_INVALID,
+                "invalid json",
+                provenance={
+                    "provider": "gemini",
+                    "model": "gemini-4-neon",
+                    "input_tokens": 1200,
+                    "output_tokens": 300,
+                    "cost_estimate_usd": 0.0081,
+                },
+            )
+
+    live_ledger = CostLedger(tmp_path / "live_ledger.json", ceiling_usd=1.0, default_reservation_usd=0.01)
+    _execute_provider_requests(
+        [("k1", ProviderRequest(prompt="audit"))],
+        provider=_BilledFailureProvider(),
+        ledger=live_ledger,
+        raw_dir=tmp_path / "raw_live",
+        stage="audit_pass_a",
+        use_batch=False,
+        audit_root=tmp_path / "audit_live",
+        est_in_per_req=1000,
+        est_out_per_req=300,
+    )
+    assert live_ledger.total_spent_usd == pytest.approx(0.0081)
+    assert live_ledger.entries[0]["status"] == "schema_invalid"
+
+    # P2a + P2b: already-complete batch resumes even when ceiling_usd is below projected batch cost,
+    # and billed batch row failures are recorded in the CostLedger.
+    audit_root = tmp_path / "audit_batch"
+    meta_path = audit_root / "evidence" / "batch_job_audit_pass_a.json"
+    atomic_write_json(
+        meta_path,
+        {"shards": [{"shard_index": 0, "job_name": "batches/already-paid-1", "item_count": 2}], "complete": True},
+    )
+
+    class _BatchResumeProvider:
+        name = "gemini"
+        model = "gemini-4-neon"
+        pricing_family = "gemini"
+        submit_calls = 0
+
+        def submit_batch_jobs(self, *args: Any, **kwargs: Any):
+            self.submit_calls += 1
+            raise AssertionError("Must not re-submit an already-complete batch job")
+
+        def wait_and_collect_batches(self, job_names, req_by_key, **kwargs: Any):
+            assert job_names == ["batches/already-paid-1"]
+            return {
+                "ok_key": ProviderSuccess(
+                    data={"structural_corrections": []},
+                    raw_response={},
+                    provenance={"provider": "gemini", "model": "gemini-4-neon", "cost_estimate_usd": 0.003},
+                ),
+                "err_key": ProviderError(
+                    ProviderErrorKind.RECITATION,
+                    "RECITATION",
+                    provenance={
+                        "provider": "gemini",
+                        "model": "gemini-4-neon",
+                        "input_tokens": 900,
+                        "output_tokens": 50,
+                        "cost_estimate_usd": 0.0019,
+                    },
+                ),
+            }
+
+    batch_ledger = CostLedger(tmp_path / "batch_ledger.json", ceiling_usd=0.0001, default_reservation_usd=0.01)
+    prov = _BatchResumeProvider()
+    res = _execute_provider_requests(
+        [("ok_key", ProviderRequest(prompt="a")), ("err_key", ProviderRequest(prompt="b"))],
+        provider=prov,
+        ledger=batch_ledger,
+        raw_dir=tmp_path / "raw_batch",
+        stage="audit_pass_a",
+        use_batch=True,
+        audit_root=audit_root,
+        est_in_per_req=20000,
+        est_out_per_req=4000,
+    )
+    assert prov.submit_calls == 0
+    assert set(res.keys()) == {"ok_key"}
+    assert batch_ledger.total_spent_usd == pytest.approx(0.0049)
+    assert sorted(e["status"] for e in batch_ledger.entries) == ["ok", "recitation"]
+
+    # Guard D58.3: no module outside core/cost.py calls ledger.release_without_spend directly.
+    src_root = RepoPaths.from_root().root / "src" / "akshara"
+    direct_calls = [
+        f"{p.relative_to(src_root)}:{n}"
+        for p in sorted(src_root.rglob("*.py"))
+        if p.name != "cost.py"
+        for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
+        if ".release_without_spend(" in line
+    ]
+    assert direct_calls == []

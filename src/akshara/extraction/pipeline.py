@@ -2994,14 +2994,34 @@ def _run_selective_continuation_arbiter(
             items.append(BatchItemRequest(key=key, request=req))
             req_by_key[key] = req
 
+        pair_keys = [pair_key for _, _, pair_key, _ in vlm_pairs]
         batch_meta_path = arbiter_dir / "arbiter_batch_job.json"
+        saved_meta: dict[str, Any] = {}
         if batch_meta_path.is_file():
             saved_meta = json.loads(batch_meta_path.read_text(encoding="utf-8"))
-            if "shards" in saved_meta:
-                shards = list(saved_meta["shards"])
-            else:
-                shards = [{"job_name": str(saved_meta["job_name"])}]
+            meta_ok = (
+                (not saved_meta.get("model") or saved_meta.get("model") == provider.model)
+                and (saved_meta.get("pair_keys") is None or list(saved_meta.get("pair_keys")) == pair_keys)
+                and (saved_meta.get("pair_count") is None or int(saved_meta.get("pair_count")) == len(vlm_pairs))
+            )
+            if not meta_ok:
+                saved_meta = {}
+
+        saved_shards = list(saved_meta.get("shards") or [])
+        legacy_shards_complete = (
+            bool(saved_shards)
+            and "complete" not in saved_meta
+            and sum(int(s.get("item_count") or 0) for s in saved_shards) == len(vlm_pairs)
+        )
+        shards: list[dict[str, Any]] = []
+        if saved_meta and (
+            saved_meta.get("complete")
+            or ("job_name" in saved_meta and "shards" not in saved_meta)
+            or legacy_shards_complete
+        ):
+            shards = saved_shards or [{"job_name": str(saved_meta["job_name"])}]
         else:
+            run_submission = True
             if ledger.ceiling_usd is not None:
                 est_batch = estimate_cost_usd(
                     provider.pricing_family,
@@ -3011,21 +3031,43 @@ def _run_selective_continuation_arbiter(
                     is_batch=True,
                 )
                 if (ledger.total_spent_usd + est_batch) > ledger.ceiling_usd:
-                    for left_p, right_p, pair_key, _ in vlm_pairs:
-                        decisions[pair_key] = _deterministic_boundary_decision(
-                            blocks_by_page.get(left_p) or [],
-                            blocks_by_page.get(right_p) or [],
-                        )
-                    return decisions
-            shards = provider.submit_batch_jobs(
-                items,
-                arbiter_dir / "arbiter_batch_requests.jsonl",
-                display_name=f"akshara-arbiter-{arbiter_dir.parent.parent.name}",
-                on_shard_submitted=lambda partial: atomic_write_json(
-                    batch_meta_path, {"shards": partial, "pair_count": len(vlm_pairs)}
-                ),
-            )
-            atomic_write_json(batch_meta_path, {"shards": shards, "pair_count": len(vlm_pairs)})
+                    run_submission = False
+            if run_submission:
+                shards = provider.submit_batch_jobs(
+                    items,
+                    arbiter_dir / "arbiter_batch_requests.jsonl",
+                    display_name=f"akshara-arbiter-{arbiter_dir.parent.parent.name}",
+                    existing_shards=saved_shards or None,
+                    on_shard_submitted=lambda partial: atomic_write_json(
+                        batch_meta_path,
+                        {
+                            "shards": partial,
+                            "complete": False,
+                            "model": provider.model,
+                            "pair_keys": pair_keys,
+                            "pair_count": len(vlm_pairs),
+                        },
+                    ),
+                )
+                atomic_write_json(
+                    batch_meta_path,
+                    {
+                        "shards": shards,
+                        "complete": True,
+                        "model": provider.model,
+                        "pair_keys": pair_keys,
+                        "pair_count": len(vlm_pairs),
+                    },
+                )
+            else:
+                shards = saved_shards
+        if not shards:
+            for left_p, right_p, pair_key, _ in vlm_pairs:
+                decisions[pair_key] = _deterministic_boundary_decision(
+                    blocks_by_page.get(left_p) or [],
+                    blocks_by_page.get(right_p) or [],
+                )
+            return decisions
 
         job_names = [str(s["job_name"]) for s in shards]
         uploaded_by_job = {
