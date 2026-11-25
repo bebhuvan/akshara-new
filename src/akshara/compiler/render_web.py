@@ -41,6 +41,8 @@ _format_proofing_href = format_proofing_href
 
 NOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
 BARE_NOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
+ENDNOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]+)\]\]</sup>")
+BARE_ENDNOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]+)\]\]")
 FOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FOLIO:(\d+):(.*?)\]\]")
 FNFOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FNFOLIO:(\d+):(.*?)\]\]")
 
@@ -161,7 +163,7 @@ def _linkify_index_folios_html(
 
 def _build_book_search_records(sections: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Build compact per-node search entries so readers can search diacritics/ligatures (`Poppaea` -> `Poppæa`) across chapters."""
-    clean_re = re.compile(r"\[\[(?:NOTE|FOLIO|FNFOLIO):.*?\]\]")
+    clean_re = re.compile(r"\[\[(?:NOTE|ENDNOTE|FOLIO|FNFOLIO):.*?\]\]")
     records: list[dict[str, Any]] = []
     for sec in sections:
         slug = sec["slug"]
@@ -289,6 +291,19 @@ def _resolve_note_links_html(
 
     rendered = NOTE_PLACEHOLDER_HTML_RE.sub(_sub_note, rendered)
     rendered = BARE_NOTE_PLACEHOLDER_HTML_RE.sub(_sub_note, rendered)
+
+    def _sub_endnote(m: re.Match[str]) -> str:
+        t_slug = html.escape(html.unescape(m.group(1)))
+        eid = html.escape(html.unescape(m.group(2)))
+        occ = html.escape(m.group(3))
+        mark = html.escape(html.unescape(m.group(4)))
+        return (
+            f'<sup class="fn-ref"><a id="ref-{eid}-{occ}" href="{t_slug}.html#{eid}" '
+            f'class="endnote-ref" role="doc-noteref">{mark}</a></sup>'
+        )
+
+    rendered = ENDNOTE_PLACEHOLDER_HTML_RE.sub(_sub_endnote, rendered)
+    rendered = BARE_ENDNOTE_PLACEHOLDER_HTML_RE.sub(_sub_endnote, rendered)
 
     def _sub_folio(m: re.Match[str]) -> str:
         pnum = int(m.group(1))
@@ -559,8 +574,15 @@ def _render_section_html(
         elif kind == "heading":
             lvl = max(1, min(3, int(node.get("level") or 2)))
             tag = f"h{lvl + 1}"
+            eid = str(node.get("endnote_id") or "")
+            en_id = f' id="{html.escape(eid)}"' if eid else ""
+            en_back = (
+                f' <a class="fn-back" href="{html.escape(str(node["endnote_source_slug"]))}.html#{html.escape(str(node["endnote_backlinks"][0]))}" role="doc-backlink" aria-label="Back to text">↩</a>'
+                if eid and node.get("endnote_source_slug") and node.get("endnote_backlinks")
+                else ""
+            )
             body_parts.append(
-                f'<{tag} class="sec-h{lvl}">{_resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</{tag}>'
+                f'<{tag}{en_id} class="sec-h{lvl}">{_resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}{en_back}</{tag}>'
             )
         elif kind in {"paragraph", "blockquote", "imprint"}:
             sidenotes_html = _render_sidenote_stack_html(
@@ -577,13 +599,22 @@ def _render_section_html(
                 emitted_ref_ids=emitted_ref_ids,
                 seen_page_ids=seen_page_ids,
             )
+            eid = str(node.get("endnote_id") or "")
+            en_id = f' id="{html.escape(eid)}"' if eid else ""
+            en_back = (
+                f' <a class="fn-back" href="{html.escape(str(node["endnote_source_slug"]))}.html#{html.escape(str(node["endnote_backlinks"][0]))}" role="doc-backlink" aria-label="Back to text">↩</a>'
+                if eid and node.get("endnote_source_slug") and node.get("endnote_backlinks")
+                else ""
+            )
             if kind == "blockquote":
                 body_parts.append(
-                    f'<div class="prose-unit">{sidenotes_html}<blockquote><p>{inner}</p></blockquote></div>'
+                    f'<div class="prose-unit">{sidenotes_html}<blockquote{en_id}><p>{inner}{en_back}</p></blockquote></div>'
                 )
             else:
                 cls = "imprint-line" if kind == "imprint" else "prose-p"
-                body_parts.append(f'<div class="prose-unit">{sidenotes_html}<p class="{cls}">{inner}</p></div>')
+                body_parts.append(
+                    f'<div class="prose-unit">{sidenotes_html}<p{en_id} class="{cls}">{inner}{en_back}</p></div>'
+                )
         elif kind == "verse":
             sidenotes_html = _render_sidenote_stack_html(
                 node.get("margin_notes") or [],

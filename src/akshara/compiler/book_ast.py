@@ -10,17 +10,12 @@ from pathlib import Path
 from typing import Any
 
 from akshara.compiler.chapter_map import resolve_manual_sections
-from akshara.compiler.footnote_containers import (
-    materialize_footnote_containers,
-    partition_footnote_containers,
-)
+from akshara.compiler.endnote_links import link_book_endnotes
+from akshara.compiler.footnote_containers import materialize_footnote_containers, partition_footnote_containers
 from akshara.compiler.heading_levels import reconcile_section_heading_levels
 from akshara.compiler.index_tree import structure_section_index_tree
 from akshara.compiler.margin_notes import map_margin_notes
-from akshara.compiler.spread_tables import (
-    detect_horizontal_spread_page_pairs,
-    stitch_section_horizontal_spreads,
-)
+from akshara.compiler.spread_tables import detect_horizontal_spread_page_pairs, stitch_section_horizontal_spreads
 from akshara.compiler.ast_tables import (
     apply_ast_header_colspans,
     collect_dropped_table_headers,
@@ -1027,6 +1022,7 @@ def build_book_ast(
         f"fail_closed conservation mismatch: emitted={sorted(emitted_fail_pages)} expected={all_fail_pages}"
     )
     reconcile_section_heading_levels(assembled_sections)
+    link_book_endnotes(assembled_sections)
 
     ast_doc = {
         "version": "book-ast-v2",

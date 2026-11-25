@@ -543,7 +543,13 @@ def drop_repeated_headings(nodes: list[dict[str, Any]], title: str) -> tuple[lis
                     )
                 )
             )
-            if matched and not node.get("margin_notes") and "[[NOTE" not in raw_tagged and "[[FOLIO" not in raw_tagged:
+            if (
+                matched
+                and not node.get("margin_notes")
+                and not node.get("endnote_id")
+                and "[[NOTE" not in raw_tagged
+                and "[[FOLIO" not in raw_tagged
+            ):
                 dropped += 1
                 continue
         if kind not in ("page_anchor", "heading"):

@@ -27,8 +27,11 @@ from akshara.compiler.typst_template import (
     _plan_table_layout,
 )
 
-_TOKEN_RE = re.compile(r"(\[\[(?:NOTE|FOLIO|FNFOLIO|IDXLINK):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
+_TOKEN_RE = re.compile(
+    r"(\[\[(?:NOTE|ENDNOTE|FOLIO|FNFOLIO|IDXLINK):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)"
+)
 _NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(\d+):([^\]]*)\]\]")
+_ENDNOTE_RE = re.compile(r"\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]*)\]\]")
 _FOLIO_RE = re.compile(r"\[\[(FN)?FOLIO:(\d+):([^\]]*)\]\]")
 _IDXLINK_RE = re.compile(r"\[\[IDXLINK:(\d+):([^\]]*)\]\]")
 _TYPST_PAGE_LINK_RE = re.compile(r"#link\(<page-(\d+)>\)\[([^\]]*)\]")
@@ -175,6 +178,12 @@ def inline(
         if m:
             tok_txt = esc(html.unescape(m.group(2)))
             out.append(f"#link(<page-{int(m.group(1))}>)[{tok_txt}]")
+            continue
+        m = _ENDNOTE_RE.fullmatch(part)
+        if m:
+            eid, mark = m.group(2), esc(html.unescape(m.group(4)))
+            lnk = f"#link(<{eid}>)[{mark}]"
+            out.append(lnk if stack and stack[-1] == "sup" else f"#super[{lnk}]")
             continue
         m = _NOTE_RE.fullmatch(part)
         if m:
@@ -443,26 +452,31 @@ def _section(
             f"#side-note[{inline(str(m.get('tagged_text') or ''), notes, emitted_page_labels=emitted_page_labels)}]"
             for m in node.get("margin_notes") or []
         )
+        en_lbl = f"#en-anchor({str_lit(str(node['endnote_id']))})" if node.get("endnote_id") else ""
         if is_idx_alpha:
             index_lines.append(
                 f"{side}#index-alpha[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
             )
         elif kind == "heading":
-            out.append(f"{side}#subhead[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]")
+            out.append(
+                f"{en_lbl}{side}#subhead[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+            )
         elif kind in ("paragraph", "imprint"):
             if node.get("opening"):
                 out.append(
-                    f"{side}#opening[{marks}{inline(with_opening_small_caps(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
+                    f"{en_lbl}{side}#opening[{marks}{inline(with_opening_small_caps(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
                 )
             elif kind == "imprint":
                 out.append(
-                    f"{side}#align(center)[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+                    f"{en_lbl}{side}#align(center)[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
                 )
             else:
-                out.append(f"{side}{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n")
+                out.append(f"{en_lbl}{side}{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n")
         elif kind == "blockquote" or (kind == "epigraph" and node.get("prose")):
             joined = " ".join(ln.strip() for ln in tagged.split("\n") if ln.strip())
-            out.append(f"{side}#quote-block[{marks}{inline(joined, notes, emitted_page_labels=emitted_page_labels)}]")
+            out.append(
+                f"{en_lbl}{side}#quote-block[{marks}{inline(joined, notes, emitted_page_labels=emitted_page_labels)}]"
+            )
         elif kind in ("verse", "epigraph"):
             lines = [ln for ln in tagged.split("\n") if ln.strip()]
             if not lines:

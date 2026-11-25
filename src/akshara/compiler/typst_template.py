@@ -267,6 +267,7 @@ _TEMPLATE = r"""
 #show link: it => it
 #let unclear(body) = body
 #let pg-anchor(n) = [#metadata(none)#label("page-" + str(n))]
+#let en-anchor(id) = [#metadata(none)#label(id)]
 
 // The printed page turns here: its number in the outer margin and, mid-text, a hairline at the place.
 #let pm(n, hair: true) = box(width: 0pt, {

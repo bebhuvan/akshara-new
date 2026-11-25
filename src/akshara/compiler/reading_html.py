@@ -17,8 +17,9 @@ from akshara.compiler.index_tree import render_index_entry_html
 from akshara.compiler.reading_edition import verse_inner_html, with_opening_small_caps
 from akshara.core.tags import split_tagged_lines
 
-_TOKEN_RE = re.compile(r"(\[\[(?:NOTE|FOLIO|FNFOLIO):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
+_TOKEN_RE = re.compile(r"(\[\[(?:NOTE|ENDNOTE|FOLIO|FNFOLIO):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
 _NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(\d+):([^\]]*)\]\]")
+_ENDNOTE_RE = re.compile(r"\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]*)\]\]")
 _FOLIO_RE = re.compile(r"\[\[(FN)?FOLIO:(\d+):([^\]]*)\]\]")
 _EDITORIAL_NOTE_PREFIX_RE = re.compile(r"^\s*(?:notes?\b|n\.?\s*b\.?\b)", re.IGNORECASE)
 _RTL_RUN_RE = re.compile(
@@ -144,6 +145,20 @@ class Chapter:
                     out.append("</sup>")
                 out.append(
                     f'<a class="nref" id="{ref["ref"]}" href="#{ref["id"]}" role="doc-noteref"{epub}>{esc(ref["mark"])}</a>'
+                )
+                if stack and stack[-1] == "sup":
+                    out.append("<sup>")
+                continue
+            m = _ENDNOTE_RE.fullmatch(part)
+            if m:
+                t_slug, eid, occ, raw_mark = m.group(1), m.group(2), m.group(3), html.unescape(m.group(4))
+                ref_id = f"ref-{eid}-{occ}"
+                href = f"{t_slug}.xhtml#{eid}" if self.xhtml else f"#{eid}"
+                epub = ' epub:type="noteref"' if self.xhtml else ""
+                if stack and stack[-1] == "sup":
+                    out.append("</sup>")
+                out.append(
+                    f'<a class="nref" id="{esc(ref_id)}" href="{esc(href)}" role="doc-noteref"{epub}>{esc(raw_mark)}</a>'
                 )
                 if stack and stack[-1] == "sup":
                     out.append("<sup>")
@@ -282,21 +297,31 @@ def chapter_html(
             f'<aside class="side" role="note">{ch.inline(str(m.get("tagged_text") or ""))}</aside>'
             for m in node.get("margin_notes") or []
         )
+        eid = str(node.get("endnote_id") or "")
+        en_id_attr = f' id="{esc(eid)}"' if eid else ""
+        en_back = ""
+        if eid and node.get("endnote_backlinks"):
+            ref0 = str(node["endnote_backlinks"][0])
+            src_slug = str(node.get("endnote_source_slug") or "")
+            bhref = f"{src_slug}.xhtml#{ref0}" if (xhtml and src_slug) else f"#{ref0}"
+            en_back = f' <a class="en-back" href="{esc(bhref)}" role="doc-backlink" aria-label="Back to text">↩</a>'
         if is_idx_alpha:
             if not index_open:
                 out.append('<ul class="index">')
                 index_open = True
             out.append(f'<li class="index-alpha">{side}{marks}{ch.inline(tagged)}</li>')
         elif kind == "heading":
-            out.append(f"{side}<h3>{marks}{ch.inline(tagged)}</h3>")
+            out.append(f"{side}<h3{en_id_attr}>{marks}{ch.inline(tagged)}{en_back}</h3>")
         elif kind in ("paragraph", "imprint"):
             cls = ' class="first"' if node.get("opening") else ' class="imprint"' if kind == "imprint" else ""
             text = with_opening_small_caps(tagged) if node.get("opening") else tagged
-            out.append(f"{side}<p{cls}>{marks}{ch.inline(text)}</p>")
+            out.append(f"{side}<p{en_id_attr}{cls}>{marks}{ch.inline(text)}{en_back}</p>")
         elif kind == "blockquote" or (kind == "epigraph" and node.get("prose")):
             joined = " ".join(ln.strip() for ln in tagged.split("\n") if ln.strip())
             cls_epi = ' class="epi"' if kind == "epigraph" else ""
-            out.append(f"{side}<blockquote{cls_epi}><p>{marks}{ch.inline(joined)}</p></blockquote>")
+            out.append(
+                f"{side}<blockquote{en_id_attr}{cls_epi}><p>{marks}{ch.inline(joined)}{en_back}</p></blockquote>"
+            )
         elif kind in ("verse", "epigraph"):
             lines = [ln for ln in split_tagged_lines(tagged) if ln.strip()]
             body = verse_inner_html(

@@ -28,7 +28,7 @@
           "printed_end_folio": { "type": "string" },
           "nodes": {
             "type": "array",
-            "description": "Ordered AST content nodes. `index_entry` nodes may carry nested hierarchical `subentries` (`tagged_text`, `plain_text`, `level`, optional `block_id`/`page_number`/`printed_folio`/`subentries`) (D3)."
+            "description": "Ordered AST content nodes. `index_entry` nodes may carry nested hierarchical `subentries` (D3). Back-of-book endnote target nodes may carry `endnote_id`, `endnote_label`, `endnote_source_slug`, and `endnote_backlinks`, linked from source chapters via `[[ENDNOTE:<slug>:<id>:<occ>:<mark>]]` (D5)."
           },
           "footnotes": {
             "type": "array",

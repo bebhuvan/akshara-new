@@ -30,6 +30,8 @@ from akshara.core.tags import render_tagged_to_tei, split_tagged_lines
 
 _NOTE_PLACEHOLDER_TEI_RE = re.compile(r'<hi rend="sup">\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</hi>')
 _BARE_NOTE_PLACEHOLDER_TEI_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
+_ENDNOTE_PLACEHOLDER_TEI_RE = re.compile(r'<hi rend="sup">\[\[ENDNOTE:[^:\]]+:([^:\]]+):(\d+):([^\]]+)\]\]</hi>')
+_BARE_ENDNOTE_PLACEHOLDER_TEI_RE = re.compile(r"\[\[ENDNOTE:[^:\]]+:([^:\]]+):(\d+):([^\]]+)\]\]")
 _FOLIO_PLACEHOLDER_TEI_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
 
 
@@ -258,6 +260,14 @@ def _resolve_tei_inline(
         lambda m: _alloc_ref(m.group(1), m.group(2) or "1", m.group(3)),
         rendered,
     )
+    rendered = _ENDNOTE_PLACEHOLDER_TEI_RE.sub(
+        lambda m: _alloc_ref(m.group(1), m.group(2) or "1", m.group(3)),
+        rendered,
+    )
+    rendered = _BARE_ENDNOTE_PLACEHOLDER_TEI_RE.sub(
+        lambda m: _alloc_ref(m.group(1), m.group(2) or "1", m.group(3)),
+        rendered,
+    )
 
     def _sub_pb(m: re.Match[str]) -> str:
         pnum = int(m.group(1))
@@ -384,19 +394,21 @@ def _render_section_div(
                 out.append("  " * (len(open_subdiv_levels) + 1) + "</div>")
             sub_pad = "  " * (len(open_subdiv_levels) + 1)
             inner = _tin(str(node.get("tagged_text") or ""))
+            en_id = f' xml:id="{html.escape(str(node["endnote_id"]))}"' if node.get("endnote_id") else ""
             out.append(f'{sub_pad}<div type="subsection" n="h{lvl}">')
-            out.append(f"{sub_pad}  <head>{inner}</head>")
+            out.append(f"{sub_pad}  <head{en_id}>{inner}</head>")
             open_subdiv_levels.append(lvl)
             seen_body_in_cur_div = False
         elif kind in {"paragraph", "blockquote", "imprint"}:
             m_xml = _mnotes(node.get("margin_notes") or [])
             inner = _tin(str(node.get("tagged_text") or ""))
+            en_id = f' xml:id="{html.escape(str(node["endnote_id"]))}"' if node.get("endnote_id") else ""
             if kind == "blockquote":
-                out.append(f"{pad}<quote><p>{m_xml}{inner}</p></quote>")
+                out.append(f"{pad}<quote{en_id}><p>{m_xml}{inner}</p></quote>")
             elif kind == "imprint":
-                out.append(f'{pad}<p rend="imprint">{m_xml}{inner}</p>')
+                out.append(f'{pad}<p{en_id} rend="imprint">{m_xml}{inner}</p>')
             else:
-                out.append(f"{pad}<p>{m_xml}{inner}</p>")
+                out.append(f"{pad}<p{en_id}>{m_xml}{inner}</p>")
             seen_body_in_cur_div = True
         elif kind == "verse":
             m_xml = _mnotes(node.get("margin_notes") or [])

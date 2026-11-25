@@ -43,7 +43,7 @@ import pymupdf as fitz
 from akshara.compiler.index_tree import iter_index_node_and_subentries
 from akshara.core.paths import RepoPaths
 
-_RAW_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):")
+_RAW_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE|ENDNOTE):")
 _AST_NOTE_ID_RE = re.compile(r"\[\[NOTE:([^:\]]+):")
 _HUGO_FN_TARGET_RE = re.compile(r'data-fn-target="([^"]+)"')
 _HUGO_FRONTMATTER_RE = re.compile(r"^---\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)")

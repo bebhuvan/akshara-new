@@ -30,6 +30,8 @@ DEFAULT_PROOFING_APP_URL = "https://proof.akshara.ink"
 _SECRET_OR_LOCAL_PATH_RE = re.compile(r"(?:AIza[0-9A-Za-z\-_]{30,}|sk-[0-9A-Za-z\-_]{20,}|/home/[A-Za-z0-9._\-]+/)")
 _NOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
 _BARE_NOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
+_ENDNOTE_PLACEHOLDER_HTML_RE = re.compile(r"<sup>\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]+)\]\]</sup>")
+_BARE_ENDNOTE_PLACEHOLDER_HTML_RE = re.compile(r"\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]+)\]\]")
 _FOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FOLIO:(\d+):(.*?)\]\]")
 _FNFOLIO_PLACEHOLDER_HTML_RE = re.compile(r"\[\[FNFOLIO:(\d+):(.*?)\]\]")
 _HONORIFIC_RE = re.compile(r"^(?:sir|dr\.?|prof\.?|rev\.?)\s+", re.IGNORECASE)
@@ -79,6 +81,8 @@ def _resolve_inline_markers_html(
     archive_id: str | None,
     emitted_ref_ids: dict[str, str],
     seen_page_ids: set[int],
+    book_id: str = "",
+    slug_to_file_slug: dict[str, str] | None = None,
 ) -> str:
     rendered = render_tagged_to_html(tagged_text)
 
@@ -106,6 +110,18 @@ def _resolve_inline_markers_html(
 
     rendered = _NOTE_PLACEHOLDER_HTML_RE.sub(_sub_note, rendered)
     rendered = _BARE_NOTE_PLACEHOLDER_HTML_RE.sub(_sub_note, rendered)
+
+    def _sub_endnote(m: re.Match[str]) -> str:
+        raw_slug = html.unescape(m.group(1))
+        fslug = (slug_to_file_slug or {}).get(raw_slug, raw_slug)
+        eid = html.escape(html.unescape(m.group(2)))
+        occ = html.escape(m.group(3))
+        mark = html.escape(html.unescape(m.group(4)))
+        href = f"/books/{html.escape(book_id)}/chapters/{html.escape(fslug)}/#{eid}" if book_id else f"#{eid}"
+        return f'<sup class="fn-ref"><a id="ref-{eid}-{occ}" href="{href}" class="endnote-ref" role="doc-noteref">{mark}</a></sup>'
+
+    rendered = _ENDNOTE_PLACEHOLDER_HTML_RE.sub(_sub_endnote, rendered)
+    rendered = _BARE_ENDNOTE_PLACEHOLDER_HTML_RE.sub(_sub_endnote, rendered)
 
     def _sub_folio(m: re.Match[str]) -> str:
         pnum = int(m.group(1))
@@ -233,6 +249,7 @@ def _render_hugo_section_body_html(
     folio_targets: dict[str, tuple[str, int]],
     table_csv_map: dict[str, tuple[str, str]],
     proof_base_url: str,
+    slug_to_file_slug: dict[str, str] | None = None,
 ) -> tuple[str, int, int]:
     book_id = str(ast_doc["book_id"])
     book_volume = infer_book_volume(ast_doc)
@@ -241,6 +258,29 @@ def _render_hugo_section_body_html(
     emitted_ref_ids: dict[str, str] = {}
     seen_page_ids: set[int] = set()
     table_count = 0
+
+    def _inline(text: str) -> str:
+        return _resolve_inline_markers_html(
+            text,
+            archive_id=archive_id,
+            emitted_ref_ids=emitted_ref_ids,
+            seen_page_ids=seen_page_ids,
+            book_id=book_id,
+            slug_to_file_slug=slug_to_file_slug,
+        )
+
+    def _en_target_attrs(node: dict[str, Any]) -> tuple[str, str]:
+        eid = str(node.get("endnote_id") or "")
+        if not eid:
+            return "", ""
+        id_attr = f' id="{html.escape(eid)}"'
+        src_slug = str(node.get("endnote_source_slug") or "")
+        refs = node.get("endnote_backlinks") or []
+        if src_slug and refs:
+            src_fs = (slug_to_file_slug or {}).get(src_slug, src_slug)
+            href = f"/books/{html.escape(book_id)}/chapters/{html.escape(src_fs)}/#{html.escape(str(refs[0]))}"
+            return id_attr, f' <a class="fn-back" href="{href}" role="doc-backlink" aria-label="Back to text">↩</a>'
+        return id_attr, ""
 
     def _margins(m_notes: list[dict[str, Any]]) -> str:
         if not m_notes:
@@ -425,38 +465,26 @@ def _render_hugo_section_body_html(
             lvl = max(1, min(3, int(node.get("level") or 2)))
             tag = f"h{lvl + 1}"
             sidenotes_html = _margins(node.get("margin_notes") or [])
-            inner = _resolve_inline_markers_html(
-                str(node.get("tagged_text") or ""),
-                archive_id=archive_id,
-                emitted_ref_ids=emitted_ref_ids,
-                seen_page_ids=seen_page_ids,
-            )
-            h_el = f'<{tag} class="sec-h{lvl}">{inner}</{tag}>'
+            inner = _inline(str(node.get("tagged_text") or ""))
+            en_id, en_back = _en_target_attrs(node)
+            h_el = f'<{tag}{en_id} class="sec-h{lvl}">{inner}{en_back}</{tag}>'
             body_parts.append(f'<div class="prose-unit">{sidenotes_html}{h_el}</div>' if sidenotes_html else h_el)
         elif kind in {"paragraph", "blockquote", "imprint"}:
             sidenotes_html = _margins(node.get("margin_notes") or [])
-            inner = _resolve_inline_markers_html(
-                str(node.get("tagged_text") or ""),
-                archive_id=archive_id,
-                emitted_ref_ids=emitted_ref_ids,
-                seen_page_ids=seen_page_ids,
-            )
+            inner = _inline(str(node.get("tagged_text") or ""))
+            en_id, en_back = _en_target_attrs(node)
             if kind == "blockquote":
                 body_parts.append(
-                    f'<div class="prose-unit">{sidenotes_html}<blockquote><p>{inner}</p></blockquote></div>'
+                    f'<div class="prose-unit">{sidenotes_html}<blockquote{en_id}><p>{inner}{en_back}</p></blockquote></div>'
                 )
             else:
                 cls = "imprint-line" if kind == "imprint" else "prose-p"
-                body_parts.append(f'<div class="prose-unit">{sidenotes_html}<p class="{cls}">{inner}</p></div>')
+                body_parts.append(
+                    f'<div class="prose-unit">{sidenotes_html}<p{en_id} class="{cls}">{inner}{en_back}</p></div>'
+                )
         elif kind in {"verse", "epigraph"}:
             sidenotes_html = _margins(node.get("margin_notes") or [])
-            line_htmls = [
-                _resolve_inline_markers_html(
-                    ln, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids
-                )
-                for ln in split_tagged_lines(str(node.get("tagged_text") or ""))
-                if ln.strip()
-            ]
+            line_htmls = [_inline(ln) for ln in split_tagged_lines(str(node.get("tagged_text") or "")) if ln.strip()]
             lines_html = "<br>\n".join(line_htmls)
             if kind == "verse":
                 lines_html = verse_inner_html(line_htmls, stanza_label=node.get("stanza_label"))
@@ -644,6 +672,7 @@ def render_hugo_edition(
     sections = list(ast_doc.get("sections") or [])
     folio_targets = _collect_folio_targets(sections)
     file_slugs = [_section_file_slug(sec, idx) for idx, sec in enumerate(sections)]
+    slug_to_file_slug = {str(sec["slug"]): fs for sec, fs in zip(sections, file_slugs)}
     archive_id = str(meta.get("archive_id") or "")
     archive_url = f"https://archive.org/details/{archive_id}" if archive_id else ""
     proof_base = (proof_base_url or "").strip() or DEFAULT_PROOFING_APP_URL
@@ -659,6 +688,7 @@ def render_hugo_edition(
             folio_targets=folio_targets,
             table_csv_map=table_csv_map,
             proof_base_url=proof_base,
+            slug_to_file_slug=slug_to_file_slug,
         )
         total_footnotes += fn_cnt
         plain_words = len(re.sub(r"<[^>]+>", " ", body_html).split())

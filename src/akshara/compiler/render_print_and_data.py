@@ -19,6 +19,8 @@ from akshara.validation.tables import expand_table_grid_2d
 
 NOTE_PLACEHOLDER_MD_RE = re.compile(r"<sup>\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]</sup>")
 BARE_NOTE_PLACEHOLDER_MD_RE = re.compile(r"\[\[NOTE:([^:\]]+):(?:(\d+):)?([^\]]+)\]\]")
+ENDNOTE_PLACEHOLDER_MD_RE = re.compile(r"<sup>\[\[ENDNOTE:[^:\]]+:([^:\]]+):(\d+):([^\]]+)\]\]</sup>")
+BARE_ENDNOTE_PLACEHOLDER_MD_RE = re.compile(r"\[\[ENDNOTE:[^:\]]+:([^:\]]+):(\d+):([^\]]+)\]\]")
 FOLIO_PLACEHOLDER_MD_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
 
 
@@ -54,7 +56,8 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 lines.append(f"\n> **{node['message']}**\n")
             elif k == "heading":
                 hashes = "#" * min(6, int(node.get("level") or 2) + 2)
-                lines.append(f"\n{hashes} {_md_notes(node['tagged_text'])}\n")
+                en_a = f'<a id="{node["endnote_id"]}"></a>' if node.get("endnote_id") else ""
+                lines.append(f"\n{hashes} {en_a}{_md_notes(node['tagged_text'])}\n")
             elif k in {"paragraph", "imprint"}:
                 for m in node.get("margin_notes") or []:
                     lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
@@ -64,7 +67,8 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
                 p_md = _md_notes(node["tagged_text"])
                 if k == "paragraph":
                     p_md = _LEADING_OL_MARKER_RE.sub(r"\1\\.\2", p_md)
-                lines.append(f"{p_md}\n")
+                en_a = f'<a id="{node["endnote_id"]}"></a>' if node.get("endnote_id") else ""
+                lines.append(f"{en_a}{p_md}\n")
             elif k == "list_item":
                 for m in node.get("margin_notes") or []:
                     lbl_m = "Locus" if m.get("role") == "locus" else "Margin"
@@ -193,6 +197,8 @@ def _md_note_body(tagged: str) -> str:
 def _md_notes(tagged: str) -> str:
     cleaned = NOTE_PLACEHOLDER_MD_RE.sub(r"[^\1]", tagged)
     cleaned = BARE_NOTE_PLACEHOLDER_MD_RE.sub(r"[^\1]", cleaned)
+    cleaned = ENDNOTE_PLACEHOLDER_MD_RE.sub(r"<sup>[\3](#\1)</sup>", cleaned)
+    cleaned = BARE_ENDNOTE_PLACEHOLDER_MD_RE.sub(r"[\3](#\1)", cleaned)
     cleaned = _PURE_EMPH_FN_RE.sub(r"\2", cleaned)
     cleaned = FOLIO_PLACEHOLDER_MD_RE.sub(r"[p. \2]", cleaned)
     return render_tagged_to_markdown(cleaned)
