@@ -273,14 +273,33 @@ _TEMPLATE = r"""
 #let pm(n, hair: true) = box(width: 0pt, {
   if hair { place(dx: -0.2pt, dy: -0.72em, line(angle: 90deg, length: 0.86em, stroke: 0.35pt + luma(150))) }
   context {
-    let pos = here().position()
+    let loc = here()
+    let pos = loc.position()
+    let prev-ys = query(selector(<pm-mark>).before(loc))
+      .filter(m => m.location().page() == pos.page)
+      .map(m => m.location().position().y)
+    let placed = ()
+    for py in prev-ys {
+      let cy = py
+      for ay in placed {
+        if calc.abs(cy - ay) < 9.5pt { cy = ay + 9.5pt }
+      }
+      placed.push(cy)
+      placed = placed.sorted()
+    }
+    let cy = pos.y
+    for ay in placed {
+      if calc.abs(cy - ay) < 9.5pt { cy = ay + 9.5pt }
+    }
+    let y-adj = cy - pos.y
     let recto = calc.odd(pos.page)
     let out-m = if page.width > 6.5in { 0.6in } else { 1.02in }
     let gap = if page.width > 6.5in { 0.04in } else { 0.16in }
     let x = if recto { page.width - out-m + gap - pos.x } else { out-m - gap - 0.55in - pos.x }
-    place(dx: x, dy: -0.66em, box(width: 0.55in,
+    place(dx: x, dy: -0.66em + y-adj, box(width: 0.55in,
       align(if recto { left } else { right }, text(size: 7.2pt, fill: luma(105), number-type: "lining", n))))
   }
+  [#metadata(none) <pm-mark>]
 })
 
 #let cover-page(src) = {

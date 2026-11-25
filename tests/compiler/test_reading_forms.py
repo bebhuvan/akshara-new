@@ -1166,3 +1166,52 @@ def test_commit_2f_typst_tables_zero_overlap_and_star_bbox(tmp_path: Path) -> No
     # Unicode UAX #14 LB13 forbids line breaks before `.` even after whitespace ("Wheat ......").
     lb13_mins, _ = _measure_table_columns([], [{"cells": [{"tagged_text": "9 „ Wheat ......"}]}], 1)
     assert lb13_mins[0] > 4.2, f"LB13 unbreakable leader width under-measured: {lb13_mins}"
+
+
+def test_typst_pm_margin_folios_avoid_vertical_collision(tmp_path: Path) -> None:
+    from akshara.validation.compiled_edition import inspect_print_pdf_overlaps
+
+    master = {
+        "book_id": "pm-collision-test",
+        "edition_tier": "machine_checked",
+        "metadata": {"title": "Margin Folio Collision Test", "authors": ["Test Author"], "language": "en"},
+        "sections": [
+            {
+                "slug": "01-ch",
+                "kind": "chapter",
+                "title": "Chapter I",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 80, "printed_folio": "80"},
+                    {
+                        "kind": "paragraph",
+                        "tagged_text": (
+                            "Damaged leaf fragment [[FOLIO:80:80]] followed on the very same line by "
+                            "[[FOLIO:83:83]] another printed folio turn."
+                        ),
+                    },
+                ],
+                "footnotes": [],
+            },
+            {
+                "slug": "02-index",
+                "kind": "index",
+                "title": "INDEX",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 318, "printed_folio": "318"},
+                    *[{"kind": "index_entry", "tagged_text": f"Entry A{i:02d}, 10."} for i in range(1, 22)],
+                    {"kind": "page_anchor", "page_number": 319, "printed_folio": "319"},
+                    *[{"kind": "index_entry", "tagged_text": f"Entry B{i:02d}, 20."} for i in range(1, 46)],
+                    {"kind": "page_anchor", "page_number": 320, "printed_folio": "320"},
+                    *[{"kind": "index_entry", "tagged_text": f"Entry C{i:02d}, 30."} for i in range(1, 22)],
+                ],
+                "footnotes": [],
+            },
+        ],
+    }
+    rd = build_reading_edition(master)
+    res = render_typst_pdf(rd, tmp_path / "print")
+    pdf_path = Path(res["pdf_path"])
+    stats = inspect_print_pdf_overlaps(pdf_path)
+    assert stats["table_overlap_pages"] == 0, stats
+    assert stats["overlap_pages"] == 0, stats
+    assert stats["offpage_pages"] == 0, stats
