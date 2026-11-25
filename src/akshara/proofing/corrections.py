@@ -465,6 +465,116 @@ def repair_transposed_upright_page_bboxes(
     return repaired
 
 
+_HYPHEN_SHIELD = "\ue000"
+_HYPHEN_TOKEN_RE = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)+", re.UNICODE)
+_WORD_TOKEN_RE = re.compile(r"[^\W\d_]+", re.UNICODE)
+_INLINE_TAG_GAP = r"(?:</?(?:i|b|sc|sup|sub|unclear)>)*"
+
+
+def _shield_set_text_wrap_overrides(
+    raw_blocks: list[dict[str, Any]],
+    upgraded_blocks: list[dict[str, Any]],
+    corr_report: dict[str, Any],
+    prior_wrap_sites: list[dict[str, Any]] | None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]] | None, bool]:
+    """Protect hyphenation/join edits introduced by `set_text` corrections from being undone by
+    `resolve_book_line_wraps` (witness inline-hyphen re-gluing or `prior_wrap_sites` re-splitting),
+    while still allowing line-wrap resolution on untouched words in the same block.
+    """
+    from collections import Counter
+
+    set_text_bids = {
+        str(d["matched_block_id"])
+        for d in (corr_report.get("details") or [])
+        if d.get("op") == "set_text" and d.get("status") == "applied" and d.get("matched_block_id")
+    }
+    if not set_text_bids:
+        return upgraded_blocks, prior_wrap_sites, False
+
+    raw_plain_by_id = {
+        str(b.get("block_id") or ""): str(b.get("plain_text") or "") for b in raw_blocks if b.get("block_id")
+    }
+    added_hyps_cf_by_bid: dict[str, set[str]] = {}
+    added_words_cf_by_bid: dict[str, set[str]] = {}
+    shielded_any = False
+    out_blocks: list[dict[str, Any]] = []
+
+    for blk in upgraded_blocks:
+        bid = str(blk.get("block_id") or "")
+        if bid not in set_text_bids or bid not in raw_plain_by_id:
+            out_blocks.append(blk)
+            continue
+        raw_plain = raw_plain_by_id[bid]
+        corr_plain = str(blk.get("plain_text") or "")
+        raw_hyps = Counter(_HYPHEN_TOKEN_RE.findall(raw_plain))
+        corr_hyps = Counter(_HYPHEN_TOKEN_RE.findall(corr_plain))
+        added_hyps = [tok for tok, cnt in corr_hyps.items() if cnt > raw_hyps[tok]]
+
+        raw_words = Counter(w.casefold() for w in _WORD_TOKEN_RE.findall(raw_plain))
+        corr_words = Counter(w.casefold() for w in _WORD_TOKEN_RE.findall(corr_plain))
+        added_words_cf = {w for w, cnt in corr_words.items() if cnt > raw_words[w]}
+        if added_words_cf:
+            added_words_cf_by_bid[bid] = added_words_cf
+
+        if not added_hyps:
+            out_blocks.append(blk)
+            continue
+
+        added_hyps_cf_by_bid[bid] = {tok.casefold() for tok in added_hyps}
+        new_tagged = str(blk.get("tagged_text") or "")
+        new_plain = corr_plain
+        for tok in sorted(added_hyps, key=len, reverse=True):
+            parts = tok.split("-")
+            tagged_pat = re.compile(
+                rf"(?<![^\W\d_]){(f'{_INLINE_TAG_GAP}-{_INLINE_TAG_GAP}').join(re.escape(p) for p in parts)}(?![^\W\d_])"
+            )
+            new_tagged = tagged_pat.sub(lambda m: m.group(0).replace("-", _HYPHEN_SHIELD), new_tagged)
+            plain_pat = re.compile(rf"(?<![^\W\d_]){re.escape(tok)}(?![^\W\d_])")
+            new_plain = plain_pat.sub(tok.replace("-", _HYPHEN_SHIELD), new_plain)
+        if _HYPHEN_SHIELD in new_tagged:
+            shielded_any = True
+            copied = dict(blk)
+            copied["tagged_text"] = new_tagged
+            copied["plain_text"] = new_plain
+            out_blocks.append(copied)
+        else:
+            out_blocks.append(blk)
+
+    filtered_sites = prior_wrap_sites
+    if prior_wrap_sites and (added_hyps_cf_by_bid or added_words_cf_by_bid):
+        filtered_sites = []
+        for site in prior_wrap_sites:
+            s_bid = str(site.get("block_id") or "")
+            if s_bid in set_text_bids:
+                l_cf = str(site.get("left") or "").strip().casefold()
+                r_cf = str(site.get("right") or "").strip().casefold()
+                if f"{l_cf}-{r_cf}" in added_hyps_cf_by_bid.get(
+                    s_bid, set()
+                ) or f"{l_cf}{r_cf}" in added_words_cf_by_bid.get(s_bid, set()):
+                    continue
+            filtered_sites.append(site)
+
+    return out_blocks, filtered_sites, shielded_any
+
+
+def _unshield_set_text_wrap_overrides(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for blk in blocks:
+        tt = str(blk.get("tagged_text") or "")
+        pt = str(blk.get("plain_text") or "")
+        if _HYPHEN_SHIELD not in tt and _HYPHEN_SHIELD not in pt:
+            out.append(blk)
+            continue
+        restored_tagged = tt.replace(_HYPHEN_SHIELD, "-")
+        ct, cp, spans = parse_tagged_text(restored_tagged)
+        copied = dict(blk)
+        copied["tagged_text"] = ct
+        copied["plain_text"] = cp
+        copied["style_spans"] = [s.to_dict() for s in spans]
+        out.append(copied)
+    return out
+
+
 def prepare_post_correction_blocks(
     raw_blocks: list[dict[str, Any]],
     corrections: list[dict[str, Any]],
@@ -536,11 +646,16 @@ def prepare_post_correction_blocks(
                 except Exception:
                     eff_cont = None
 
-    resolved, _ = resolve_book_line_wraps(
-        upgraded,
-        witness_dir=witness_dir,
-        prior_wrap_sites=prior_wrap_sites,
+    shielded_upgraded, filtered_prior_sites, shielded_any = _shield_set_text_wrap_overrides(
+        eff_raw, upgraded, corr_report, prior_wrap_sites
     )
+    resolved, _ = resolve_book_line_wraps(
+        shielded_upgraded,
+        witness_dir=witness_dir,
+        prior_wrap_sites=filtered_prior_sites,
+    )
+    if shielded_any:
+        resolved = _unshield_set_text_wrap_overrides(resolved)
     if active_human:
         merged_by_p: dict[int, list[dict[str, Any]]] = {}
         for b in resolved:

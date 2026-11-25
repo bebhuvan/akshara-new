@@ -1176,3 +1176,110 @@ def test_scan_confirmed_suspected_text_omission_upgrades():
     p2_items = [it for it in res["items"] if it["page_number"] == 2 and it["category"] == "suspected_text_omission"]
     assert len(p1_items) == 1 and p1_items[0]["severity"] == "informational"
     assert len(p2_items) == 1 and p2_items[0]["severity"] == "review"
+
+
+def test_prepare_post_correction_blocks_preserves_set_text_hyphen_overrides(tmp_path: Path):
+    """M4 R1 B2: explicit `set_text` hyphen restoration/joining must survive `resolve_book_line_wraps`
+    even when `evidence/witnesses/` or `ir/line_wraps.json` recorded an opposite wrap verdict,
+    while untouched soft-wraps in other `set_text` blocks still resolve normally.
+    """
+    from akshara.proofing.corrections import prepare_post_correction_blocks
+
+    run_dir = tmp_path / "run"
+    witness_dir = run_dir / "evidence" / "witnesses"
+    ir_dir = run_dir / "ir"
+    witness_dir.mkdir(parents=True)
+    ir_dir.mkdir(parents=True)
+
+    # Witness file has physical line-end hyphens for both Can-Channa and experi-ence.
+    (witness_dir / "page_0001.txt").write_text(
+        "the Governour for Can-\nChanna and universal experi-\nence in North-\nWest.\n",
+        encoding="utf-8",
+    )
+    # Saved line_wraps.json recorded join verdicts for Can-Channa and a prior join for alpha-beta.
+    atomic_write_json(
+        ir_dir / "line_wraps.json",
+        {
+            "version": "line-wraps-v2",
+            "site_count": 2,
+            "verdicts": {"join": 2},
+            "sites": [
+                {"block_id": "p0001-b0001", "page_number": 1, "left": "Can", "right": "Channa", "verdict": "join"},
+                {"block_id": "p0001-b0003", "page_number": 1, "left": "alpha", "right": "beta", "verdict": "join"},
+            ],
+        },
+    )
+
+    # Add enough corpus joined occurrences so `_judge_pair` wants to join `Can-Channa`, `experi-ence`,
+    # and wants to keep `alpha-beta` hyphenated.
+    raw_blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "body",
+            "tagged_text": "the Governour for CanChanna waited.",
+            "plain_text": "the Governour for CanChanna waited.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0001-b0002",
+            "page_number": 1,
+            "reading_order": 2,
+            "type": "body",
+            "tagged_text": "Tirhšt and universal experi-<unclear>e</unclear>nce.",
+            "plain_text": "Tirhšt and universal experi-ence.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0001-b0003",
+            "page_number": 1,
+            "reading_order": 3,
+            "type": "body",
+            "tagged_text": "The alpha-beta constant.",
+            "plain_text": "The alpha-beta constant.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0002-b0001",
+            "page_number": 2,
+            "reading_order": 1,
+            "type": "body",
+            "tagged_text": "CanChanna CanChanna experience experience alpha-beta alpha-beta.",
+            "plain_text": "CanChanna CanChanna experience experience alpha-beta alpha-beta.",
+            "style_spans": [],
+        },
+    ]
+    corrections = [
+        {
+            "correction_id": "c-can-channa",
+            "page_number": 1,
+            "block_id_hint": "p0001-b0001",
+            "anchor_text": "the Governour for CanChanna waited.",
+            "op": "set_text",
+            "replacement_tagged_text": "the Governour for Can-Channa waited.",
+        },
+        {
+            "correction_id": "c-unrelated-diacritic",
+            "page_number": 1,
+            "block_id_hint": "p0001-b0002",
+            "anchor_text": "Tirhšt and universal experi-ence.",
+            "op": "set_text",
+            "replacement_tagged_text": "Tirhūt and universal experi-ence.",
+        },
+        {
+            "correction_id": "c-explicit-join",
+            "page_number": 1,
+            "block_id_hint": "p0001-b0003",
+            "anchor_text": "The alpha-beta constant.",
+            "op": "set_text",
+            "replacement_tagged_text": "The alphabeta constant.",
+        },
+    ]
+
+    resolved, _ = prepare_post_correction_blocks(raw_blocks, corrections, run_dir=run_dir)
+    by_id = {b["block_id"]: b["plain_text"] for b in resolved}
+    assert "Can-Channa" in by_id["p0001-b0001"]
+    assert "Tirhūt" in by_id["p0001-b0002"]
+    assert "experience" in by_id["p0001-b0002"]
+    assert "alphabeta" in by_id["p0001-b0003"]
