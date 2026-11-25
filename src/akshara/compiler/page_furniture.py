@@ -103,13 +103,25 @@ def is_bare_column_head(text: str) -> bool:
     return bool(words) and len(" ".join(words)) <= 14 and all(w in _COLUMN_HEAD_WORDS for w in words)
 
 
+_EPIGRAPH_LEAF_TYPES = frozenset({"epigraph", "blockquote", "verse"})
+
+
+def _is_standalone_part_divider_leaf(page_blocks: list[dict[str, Any]]) -> bool:
+    return (
+        1 <= len(page_blocks) <= 4
+        and all(b.get("type") == "heading" for b in page_blocks)
+        and bool(_PART_DIVIDER_HEAD_RE.match(str(page_blocks[0].get("plain_text") or "").replace("\n", " ").strip()))
+    )
+
+
 def pull_back_preceding_part_divider(
     clean_blocks: list[dict[str, Any]],
     chosen_idx: int,
     cursor_idx: int,
 ) -> int:
     """Pull a section start back to include a same-page level-1 heading or an immediately preceding
-    standalone Part/Book half-title divider leaf (up to 2 pages back across a blank verso).
+    standalone Part/Book half-title divider leaf (up to 2 pages back across a blank verso, or across
+    a standalone epigraph/quotation leaf sitting between the Part divider and the chapter opening).
     """
     if chosen_idx <= cursor_idx:
         return chosen_idx
@@ -131,12 +143,20 @@ def pull_back_preceding_part_divider(
     while first_prev > cursor_idx and int(clean_blocks[first_prev - 1]["page_number"]) == prev_p:
         first_prev -= 1
     prev_page_blocks = clean_blocks[first_prev:chosen_idx]
+    if _is_standalone_part_divider_leaf(prev_page_blocks):
+        return first_prev
     if (
         1 <= len(prev_page_blocks) <= 4
-        and all(b.get("type") == "heading" for b in prev_page_blocks)
-        and _PART_DIVIDER_HEAD_RE.match(str(prev_page_blocks[0].get("plain_text") or "").replace("\n", " ").strip())
+        and all(b.get("type") in _EPIGRAPH_LEAF_TYPES for b in prev_page_blocks)
+        and first_prev > cursor_idx
     ):
-        return first_prev
+        prev2_p = int(clean_blocks[first_prev - 1]["page_number"])
+        if prev_p - 2 <= prev2_p < prev_p:
+            first_prev2 = first_prev - 1
+            while first_prev2 > cursor_idx and int(clean_blocks[first_prev2 - 1]["page_number"]) == prev2_p:
+                first_prev2 -= 1
+            if _is_standalone_part_divider_leaf(clean_blocks[first_prev2:first_prev]):
+                return first_prev2
     return chosen_idx
 
 

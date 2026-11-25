@@ -1537,13 +1537,35 @@ def test_prose_table_deferral_part_dividers_twocol_lists_and_index_continuations
     assert is_index_entry_continuation({"plain_text": "Abyssinian Church, 75"}, "— bishop of, 76") is True
     assert is_index_entry_continuation({"plain_text": "Adulis, 22, 23,"}, "29, 52") is True
 
-    # 4. Part-divider lookback pulls across a blank verso onto `PART TWO` / `BOOK II`, never onto prose/copyright.
+    # 4. Part-divider lookback pulls across a blank verso or standalone epigraph leaf onto `PART TWO`/`PART FOUR`,
+    # never onto prose/copyright or a standalone blockquote with no preceding Part divider.
     blocks = [
         {"page_number": 80, "type": "body", "plain_text": "End of chapter I."},
         {"page_number": 81, "type": "heading", "plain_text": "PART TWO"},
         {"page_number": 83, "type": "heading", "plain_text": "CHAPTER II"},
     ]
     assert pull_back_preceding_part_divider(blocks, 2, 0) == 1
+    epigraph_divider_blocks = [
+        {"page_number": 282, "type": "body", "plain_text": "End of chapter VIII."},
+        {"page_number": 283, "type": "heading", "plain_text": "PART FOUR"},
+        {"page_number": 284, "type": "epigraph", "plain_text": "Even as we look on, India is becoming feebler."},
+        {"page_number": 285, "type": "heading", "plain_text": "CHAPTER IX"},
+    ]
+    assert pull_back_preceding_part_divider(epigraph_divider_blocks, 3, 0) == 1
+    quote_divider_blocks = [
+        {"page_number": 300, "type": "body", "plain_text": "End of chapter IX."},
+        {"page_number": 301, "type": "heading", "plain_text": "PART FIVE"},
+        {"page_number": 302, "type": "blockquote", "plain_text": "Quote one."},
+        {"page_number": 302, "type": "blockquote", "plain_text": "Quote two."},
+        {"page_number": 303, "type": "heading", "plain_text": "CHAPTER X"},
+    ]
+    assert pull_back_preceding_part_divider(quote_divider_blocks, 4, 0) == 1
+    quote_without_part = [
+        {"page_number": 100, "type": "body", "plain_text": "Normal ending."},
+        {"page_number": 101, "type": "blockquote", "plain_text": "Standalone quote."},
+        {"page_number": 102, "type": "heading", "plain_text": "CHAPTER V"},
+    ]
+    assert pull_back_preceding_part_divider(quote_without_part, 2, 0) == 2
     copyright_blocks = [
         {"page_number": 2, "type": "heading", "plain_text": "COPYRIGHT 1917"},
         {"page_number": 3, "type": "heading", "plain_text": "CHAPTER I"},
