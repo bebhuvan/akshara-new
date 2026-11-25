@@ -15,7 +15,7 @@ HOUSE_FAMILY = "EB Garamond"
 # Scripts EB Garamond lacks (Devanagari, Bengali, Perso-Arabic and the rest) fall through to Noto Serif.
 FONT_STACK = (
     '"EB Garamond", "Noto Serif", "Noto Serif Devanagari", "Noto Serif Bengali", "Noto Serif Tamil", '
-    '"Noto Serif Kannada", "Noto Serif Telugu", "Noto Serif Gujarati", "Noto Naskh Arabic", Georgia, serif'
+    '"Noto Serif Kannada", "Noto Serif Telugu", "Noto Serif Gujarati", "Noto Serif Hebrew", "Noto Naskh Arabic", Georgia, serif'
 )
 MASTER_FILES = {"normal": "EBGaramond.ttf", "italic": "EBGaramond-Italic.ttf"}
 # OpenType features the books need: kerning, ligatures, small capitals (also from capitals), old-style

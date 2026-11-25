@@ -23,6 +23,21 @@ def _structural_family(node: dict[str, Any]) -> str | None:
     return m.group(1).upper() if m else None
 
 
+def rebase_section_heading_levels(nodes: list[dict[str, Any]]) -> None:
+    """Enforce per-section outline contiguity after headings are dropped (e.g., `drop_repeated_headings`)."""
+    stack: list[tuple[int, int]] = []
+    for node in nodes:
+        if node.get("kind") != "heading":
+            continue
+        raw = _heading_level_of(node)
+        while stack and stack[-1][0] >= raw:
+            stack.pop()
+        parent_assigned = stack[-1][1] if stack else 0
+        assigned = min(raw, parent_assigned + 1)
+        node["level"] = assigned
+        stack.append((raw, assigned))
+
+
 def reconcile_section_heading_levels(sections: list[dict[str, Any]]) -> None:
     """Normalize modal structural heading families across a book and enforce per-section outline contiguity."""
     family_counts: dict[str, Counter[int]] = {}

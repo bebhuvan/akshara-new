@@ -6,6 +6,42 @@ import html
 from typing import Any
 
 from akshara.compiler.taxonomy import build_edition_taxonomy
+from akshara.core import licence
+
+
+def build_download_shelf_items(
+    book_id: str,
+    *,
+    has_pdf: bool,
+    has_datasets: bool,
+    has_epub: bool | None,
+    has_tei: bool,
+    has_ast_json: bool | None,
+) -> list[tuple[str, str, str]]:
+    """Build download shelf links for `web/index.html`, exposing One-Page HTML alongside the Print PDF."""
+    items: list[tuple[str, str, str]] = []
+    if has_epub is not False:
+        items.append((f"../epub/{book_id}.epub", "EPUB 3", "E-Readers, Apple Books & Kobo"))
+    if has_pdf:
+        items.append((f"../print/{book_id}.pdf", "Archival PDF", f"Typeset 6×9 in · {licence.NAME}"))
+    items.append(
+        (
+            f"../html/{book_id}.html",
+            "One-Page HTML" if has_pdf else "Print Edition (HTML)",
+            "Self-Contained Single File" if has_pdf else "Paged-Media Print Sheet",
+        )
+    )
+    items.append((f"../markdown/{book_id}.md", "Scholarly Markdown", "Plain Text + Footnotes + GFM Tables"))
+    if has_tei:
+        items.append((f"../tei/{book_id}.tei.xml", "TEI P5 XML", "Archival Scholarly XML · Pandoc/DOCX Ready"))
+    if has_datasets:
+        items.append(
+            ("../datasets/datapackage.json", "Economic Datasets (CSV · JSON)", "Diplomatic Matrix + Tidy Series")
+        )
+    if has_ast_json is not False:
+        items.append(("../book_ast.json", "Living-Book AST (JSON)", "Paragraph, Folio & Apparatus Graph"))
+    items.append(("../EDITORIAL_NOTE.md", "Editorial Colophon", "Provenance & Archival Witness Notes"))
+    return items
 
 
 def _tier_badge_label(tier: str) -> str:

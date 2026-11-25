@@ -784,3 +784,144 @@ def test_index_runs_stay_unbroken_across_page_anchors_and_infer_index_kind() -> 
             ET.fromstring(
                 f'<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">{h}</div>'
             )
+
+
+def test_commit_2d_bold_rtl_epub_subset_plate_cap_pm_collapse_ellipsis_web_link_and_determinism(
+    tmp_path: Path,
+) -> None:
+    import io
+
+    from fontTools.ttLib import TTFont
+    from PIL import Image
+
+    from akshara.compiler.render_web import render_web_edition
+    from akshara.validation.compiled_edition import validate_epubcheck_batch
+
+    ed = tmp_path / "ed_2d"
+    fig_dir = ed / "figures"
+    fig_dir.mkdir(parents=True)
+    Image.new("RGB", (185, 200), "tan").save(fig_dir / "dropcap.webp", format="WEBP", quality=80)
+
+    master = {
+        "book_id": "determ-2d",
+        "edition_tier": "machine_checked",
+        "metadata": {
+            "title": "Xanthic Chronicles",
+            "subtitle": "",
+            "authors": ["Test Author"],
+            "publication_year": 1901,
+            "imprint": "London",
+            "language": "en",
+            "collection_title": "General Heritage",
+        },
+        "quality_summary": {
+            "readiness": {"extracted_page_count": 2, "reread_page_count": 2, "human_verified_page_count": 0}
+        },
+        "figures_index": [
+            {
+                "figure_id": "fig-1",
+                "image_src": "figures/dropcap.webp",
+                "alt_text": "Initial",
+                "caption_plain": "Drop cap",
+            }
+        ],
+        "tables_index": [],
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "slug": "01-ch",
+                "kind": "chapter",
+                "title": "CHAPTER X. MANA",
+                "start_page": 1,
+                "end_page": 2,
+                "printed_start_folio": "173",
+                "printed_end_folio": "174",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 1, "printed_folio": "173"},
+                    {"kind": "page_anchor", "page_number": 2, "printed_folio": "174"},
+                    {
+                        "kind": "paragraph",
+                        "tagged_text": "<b>BoldWord</b> and Hebrew מָנֶה ... ... ... end<sup>[[NOTE:fn1:1:1]]</sup>.",
+                        "margin_notes": [{"tagged_text": "Sticky note"}],
+                    },
+                    {
+                        "kind": "figure",
+                        "figure_id": "fig-1",
+                        "printed_folio": "174",
+                        "image_src": "figures/dropcap.webp",
+                        "caption_tagged": "Small drop cap",
+                        "alt_text": "Initial",
+                    },
+                ],
+                "footnotes": [{"note_id": "fn1", "label": "1", "tagged_text": "See Hebrew note."}],
+            }
+        ],
+    }
+    rd = build_reading_edition(master)
+
+    # 1. Typst: real Bold (weight 700), sticky side-note, max-w plate cap, collapsed #pm, ... -> …, byte-identical PDF rebuilds
+    res1 = render_typst_pdf(rd, ed / "print1")
+    pdf1_bytes = Path(res1["pdf_path"]).read_bytes()
+    typ = Path(res1["typ_path"]).read_text(encoding="utf-8")
+    assert '#text(weight: "bold")[BoldWord]' in typ
+    assert "sticky: true" in typ.split("#let side-note")[1].split("\n")[0]
+    assert "max-w: 1.23in" in typ
+    assert '#pm("173–174", hair: false)' in typ
+    assert '#pm("173", hair: false)#pm("174"' not in typ
+    assert "… … …" in typ and "\\.\\.\\." not in typ
+
+    res2 = render_typst_pdf(rd, ed / "print2")
+    pdf2_bytes = Path(res2["pdf_path"]).read_bytes()
+    assert pdf1_bytes == pdf2_bytes, "Typst PDF rebuilds with WebP plates must be byte-identical (P9)"
+
+    with fitz.open(res1["pdf_path"]) as pdf_doc:
+        bold_fonts = [
+            sp["font"]
+            for pg in pdf_doc
+            for blk in pg.get_text("dict")["blocks"]
+            for ln in blk.get("lines", [])
+            for sp in ln.get("spans", [])
+            if "BoldWord" in sp["text"]
+        ]
+        # Typst instantiates variable EBGaramond.ttf wght=700 into a distinct upright subset font (not Italic).
+        upright_subsets = {f[3] for pg in pdf_doc for f in pg.get_fonts(full=True) if "EBGaramond-Regular" in f[3]}
+        assert bold_fonts and all("Italic" not in f for f in bold_fonts), f"BoldWord fell back to italic: {bold_fonts}"
+        assert len(upright_subsets) >= 2, (
+            f"Expected separate wght=400 and wght=700 EBGaramond subsets, got {upright_subsets}"
+        )
+
+    # 2. One-page HTML + EPUB: <b>, <bdi dir="rtl">, ↑ backlink in subset cmap, nav.xhtml glyph 'X' in subset cmap, byte-identical EPUB
+    op_p = ed / "html" / "determ-2d.html"
+    render_onepage_html(rd, op_p)
+    op_html = op_p.read_text(encoding="utf-8")
+    assert "<b>BoldWord</b>" in op_html
+    assert '<bdi dir="rtl">מָנֶה</bdi>' in op_html
+    assert ">↑</a>" in op_html and "↩" not in op_html
+
+    ep1 = ed / "epub" / "determ-2d-1.epub"
+    ep2 = ed / "epub" / "determ-2d-2.epub"
+    render_epub3(rd, ep1, figures_dir=fig_dir)
+    render_epub3(rd, ep2, figures_dir=fig_dir)
+    assert ep1.read_bytes() == ep2.read_bytes(), "EPUB rebuilds must be byte-identical (P9)"
+
+    with zipfile.ZipFile(ep1) as zf:
+        ch_x = zf.read("EPUB/text/01-ch.xhtml").decode("utf-8")
+        assert "<b>BoldWord</b>" in ch_x
+        assert '<bdi dir="rtl">מָנֶה</bdi>' in ch_x
+        assert ">↑</a>" in ch_x and "↩" not in ch_x
+        ttf = TTFont(io.BytesIO(zf.read("EPUB/fonts/garamond-normal.woff2")))
+        cmap = ttf.getBestCmap() or {}
+        assert ord("↑") in cmap, "Backlink arrow ↑ must be in embedded EPUB font subset"
+        assert ord("X") in cmap, "Nav title glyph 'X' must be in embedded EPUB font subset"
+        assert "fvar" in ttf, "Embedded WOFF2 must preserve variable wght axis for real Bold"
+
+    ep_check = validate_epubcheck_batch([ep1])
+    if ep_check["available"]:
+        assert ep_check["ok"] is True, ep_check["messages"]
+
+    # 3. Web index exposes One-Page HTML alongside Typst PDF when has_pdf=True
+    render_web_edition(rd, ed / "web", has_pdf=True, has_datasets=False, has_tei=False, render_hugo=False)
+    web_idx = (ed / "web" / "index.html").read_text(encoding="utf-8")
+    assert "../print/determ-2d.pdf" in web_idx
+    assert "../html/determ-2d.html" in web_idx
+    assert "One-Page HTML" in web_idx

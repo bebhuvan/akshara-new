@@ -31,6 +31,7 @@ from akshara.compiler.render_hugo import (
 from akshara.compiler.web_helpers import (
     _render_taxonomy_ledger_html as _render_taxonomy_ledger_html,
     _tier_badge_label as _tier_badge_label,
+    build_download_shelf_items,
 )
 from akshara.core.atomic import atomic_write_json, atomic_write_text
 from akshara.core.tags import note_breaks_html, parse_tagged_text, render_tagged_to_html, split_tagged_lines
@@ -342,23 +343,14 @@ def _render_book_landing_html(
             f'<span class="metric-lbl">Human-Verified Pages</span></div>'
         )
 
-    download_items: list[tuple[str, str, str]] = []
-    if has_epub is not False:
-        download_items.append((f"../epub/{book_id}.epub", "EPUB 3", "E-Readers, Apple Books & Kobo"))
-    pdf_href = f"../print/{book_id}.pdf" if has_pdf else f"../html/{book_id}.html"
-    pdf_label = "Archival PDF" if has_pdf else "Print Edition (HTML)"
-    pdf_meta = f"Typeset 6×9 in · {licence.NAME}" if has_pdf else "Paged-Media Print Sheet"
-    download_items.append((pdf_href, pdf_label, pdf_meta))
-    download_items.append((f"../markdown/{book_id}.md", "Scholarly Markdown", "Plain Text + Footnotes + GFM Tables"))
-    if has_tei:
-        download_items.append((f"../tei/{book_id}.tei.xml", "TEI P5 XML", "Archival Scholarly XML · Pandoc/DOCX Ready"))
-    if has_datasets:
-        download_items.append(
-            ("../datasets/datapackage.json", "Economic Datasets (CSV · JSON)", "Diplomatic Matrix + Tidy Series")
-        )
-    if has_ast_json is not False:
-        download_items.append(("../book_ast.json", "Living-Book AST (JSON)", "Paragraph, Folio & Apparatus Graph"))
-    download_items.append(("../EDITORIAL_NOTE.md", "Editorial Colophon", "Provenance & Archival Witness Notes"))
+    download_items = build_download_shelf_items(
+        book_id,
+        has_pdf=has_pdf,
+        has_datasets=has_datasets,
+        has_epub=has_epub,
+        has_tei=has_tei,
+        has_ast_json=has_ast_json,
+    )
     shelf_links_html = "".join(
         f'<a class="shelf-item" href="{href}">'
         f'<span class="shelf-format">{html.escape(fmt)}</span>'

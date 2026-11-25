@@ -283,3 +283,57 @@ def test_split_display_title_em_dash_roman_numerals_and_quotes() -> None:
     assert split_display_title("PART II. AKBAR II AND THE DECCAN") == ("PART II", "Akbar II and the Deccan")
     assert split_display_title("“LEGISLATION” IN N.-W. P.") == ("", "“Legislation” in N.-W. P.")
     assert split_display_title("BOOK VIII: REIGN OF III AND IV") == ("BOOK VIII", "Reign of III and IV")
+    assert split_display_title("APPENDIX A: LIST OF FAMINES") == ("", "Appendix A: List of Famines")
+    assert split_display_title("PART A: GENERAL RETURNS") == ("", "Part A: General Returns")
+    assert split_display_title("SECTION A. REVENUE") == ("", "Section A. Revenue")
+    assert split_display_title("A HISTORY OF A VILLAGE") == ("", "A History of a Village")
+
+
+def test_commit_2d_stanza_number_alone_on_line_heading_rebase_and_spacing_fixes() -> None:
+    # 1. Stanza number alone on its first line ("3.\n...") never fuses with previous stanza across page turn
+    stanzas = [
+        _verse("2.\nThe storm roared loud,", 75, "v2"),
+        _anchor(76, "76"),
+        _verse("3.\nAnd Indra smote the foe.", 76, "v3"),
+    ]
+    out, joins = join_split_stanzas(stanzas)
+    assert joins == 0 and len(out) == 3
+
+    # 2. Spacing closed before !! / ?-- / ?— / across [[FOLIO:...]] / inside table cells
+    assert (
+        close_printer_spacing("living men !! and why ?--Yes, or why ?—No.")[0]
+        == "living men!! and why?--Yes, or why?—No."
+    )
+    assert close_printer_spacing("exclaimed [[FOLIO:428:392]] ; “I have")[0] == "exclaimed[[FOLIO:428:392]]; “I have"
+    assert close_printer_spacing("ratio 3 [[FOLIO:5:5]] : 2")[0] == "ratio 3 [[FOLIO:5:5]] : 2"
+
+    # 3. Re-basing heading levels after drop_repeated_headings + table cell spacing inside build_reading_edition
+    master = {
+        "book_id": "rebase-and-table-space",
+        "sections": [
+            {
+                "slug": "01-the-people",
+                "kind": "chapter",
+                "title": "THE PEOPLE",
+                "nodes": [
+                    {"kind": "heading", "level": 1, "tagged_text": "THE PEOPLE.", "plain_text": "THE PEOPLE."},
+                    {"kind": "heading", "level": 3, "tagged_text": "Early Tribes", "plain_text": "Early Tribes"},
+                    {"kind": "heading", "level": 2, "tagged_text": "Later Kingdoms", "plain_text": "Later Kingdoms"},
+                    {
+                        "kind": "table",
+                        "column_count": 2,
+                        "header_rows": [{"cells": [{"tagged_text": "Event ; Place"}, {"tagged_text": "Year"}]}],
+                        "body_rows": [{"cells": [{"tagged_text": "Hydaspes ; defeat !"}, {"tagged_text": "326"}]}],
+                    },
+                ],
+                "footnotes": [],
+            }
+        ],
+    }
+    rd = build_reading_edition(master)
+    nodes = rd["sections"][0]["nodes"]
+    h_levels = [n["level"] for n in nodes if n["kind"] == "heading"]
+    assert h_levels == [1, 1]
+    tbl = next(n for n in nodes if n["kind"] == "table")
+    assert tbl["header_rows"][0]["cells"][0]["tagged_text"] == "Event; Place"
+    assert tbl["body_rows"][0]["cells"][0]["tagged_text"] == "Hydaspes; defeat!"

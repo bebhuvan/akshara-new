@@ -16,7 +16,6 @@ import re
 import uuid
 import xml.etree.ElementTree as ET
 import zipfile
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +29,15 @@ from akshara.core.paths import RepoPaths
 
 
 _STORED_EXTENSIONS = frozenset({".jpg", ".jpeg", ".png", ".webp", ".gif", ".otf", ".ttf", ".woff", ".woff2"})
+_DETERMINISTIC_EPUB_MODIFIED = "2026-01-01T00:00:00Z"
+_DETERMINISTIC_ZIP_TIME = (2026, 1, 1, 0, 0, 0)
+
+
+def _zip_write_deterministic(zf: zipfile.ZipFile, filename: str, payload: str | bytes, *, compress_type: int) -> None:
+    info = zipfile.ZipInfo(filename=filename, date_time=_DETERMINISTIC_ZIP_TIME)
+    info.compress_type = compress_type
+    info.external_attr = 0o644 << 16
+    zf.writestr(info, payload.encode("utf-8") if isinstance(payload, str) else payload, compress_type=compress_type)
 
 
 def _rasterize_cover_svg_to_png(svg_path: Path, *, target_width: int = 1000) -> bytes | None:
@@ -110,7 +118,7 @@ def render_epub3(
     front = ast_doc["front"]
     lang = str(meta.get("language") or "en")
     book_uuid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"https://akshara.ink/books/{ast_doc['book_id']}"))
-    modified_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    modified_iso = _DETERMINISTIC_EPUB_MODIFIED
 
     manifest_items: list[tuple[str, str, str, str]] = [
         ("css", "styles/epub.css", "text/css", ""),
@@ -178,13 +186,20 @@ def render_epub3(
         ):
             page_anchors_global.append((href, pid, html.unescape(folio)))
 
+    has_cover = "cover-page" in spine_ids
+    nav_xhtml = _build_nav_xhtml(meta["title"], ast_doc["sections"], page_anchors_global, lang, has_cover=has_cover)
+    ET.fromstring(nav_xhtml.encode("utf-8"))
+    xhtml_payloads["nav.xhtml"] = nav_xhtml
+
     section_chrome = "".join(
         f"{s.get('display_label') or ''}{s.get('display_title') or ''}{s.get('title') or ''}"
         for s in ast_doc.get("sections") or []
     )
+    data_n_chars = "".join(folio for _, _, folio in page_anchors_global)
     visible = (
         "".join(html.unescape(re.sub(r"<[^>]+>", "", x)) for x in xhtml_payloads.values())
         + section_chrome
+        + data_n_chars
         + str(meta.get("title") or "").upper()
         + "Contents Cover Title page About this edition BY"
     )
@@ -195,11 +210,6 @@ def render_epub3(
         manifest_items.append((f"font-{style}", name, "font/woff2", ""))
         font_urls[style] = f"../{name}"
     epub_css = font_face_css(font_urls) + "\n" + EPUB_CSS.replace("__FONT_STACK__", FONT_STACK)
-
-    has_cover = "cover-page" in spine_ids
-    nav_xhtml = _build_nav_xhtml(meta["title"], ast_doc["sections"], page_anchors_global, lang, has_cover=has_cover)
-    ET.fromstring(nav_xhtml.encode("utf-8"))
-    xhtml_payloads["nav.xhtml"] = nav_xhtml
 
     opf_xml = _build_package_opf(
         book_uuid=book_uuid,
@@ -217,16 +227,16 @@ def render_epub3(
     tmp_epub = out_epub.with_suffix(".tmp.epub")
     with zipfile.ZipFile(tmp_epub, "w") as zf:
         # EPUB OCF: `mimetype` must be the first entry, stored uncompressed.
-        zf.writestr("mimetype", "application/epub+zip", compress_type=zipfile.ZIP_STORED)
-        zf.writestr("META-INF/container.xml", CONTAINER_XML, compress_type=zipfile.ZIP_DEFLATED)
-        zf.writestr("EPUB/package.opf", opf_xml, compress_type=zipfile.ZIP_DEFLATED)
-        zf.writestr("EPUB/styles/epub.css", epub_css, compress_type=zipfile.ZIP_DEFLATED)
+        _zip_write_deterministic(zf, "mimetype", "application/epub+zip", compress_type=zipfile.ZIP_STORED)
+        _zip_write_deterministic(zf, "META-INF/container.xml", CONTAINER_XML, compress_type=zipfile.ZIP_DEFLATED)
+        _zip_write_deterministic(zf, "EPUB/package.opf", opf_xml, compress_type=zipfile.ZIP_DEFLATED)
+        _zip_write_deterministic(zf, "EPUB/styles/epub.css", epub_css, compress_type=zipfile.ZIP_DEFLATED)
         for rel_path, text_content in xhtml_payloads.items():
-            zf.writestr(f"EPUB/{rel_path}", text_content.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
+            _zip_write_deterministic(zf, f"EPUB/{rel_path}", text_content, compress_type=zipfile.ZIP_DEFLATED)
         for rel_path, raw_bytes in binary_payloads.items():
             ext = Path(rel_path).suffix.lower()
             comp = zipfile.ZIP_STORED if ext in _STORED_EXTENSIONS else zipfile.ZIP_DEFLATED
-            zf.writestr(f"EPUB/{rel_path}", raw_bytes, compress_type=comp)
+            _zip_write_deterministic(zf, f"EPUB/{rel_path}", raw_bytes, compress_type=comp)
     tmp_epub.replace(out_epub)
 
     return {
@@ -486,6 +496,7 @@ h2 { font-weight: normal; font-size: 1.6em; line-height: 1.15; text-align: cente
 hr.orn { border: 0; border-top: 1px solid currentColor; opacity: 0.4; width: 1.6em; margin: 1em auto 2em; }
 h3 { font-weight: normal; font-size: 1em; text-align: center; letter-spacing: 0.06em; margin: 2em 0 1em; }
 .sc { font-variant: small-caps; } .sca { font-variant-caps: all-small-caps; }
+b, strong { font-weight: 700; }
 blockquote { margin: 1em 0 1em 1.4em; font-size: 0.95em; } blockquote p { text-indent: 0; }
 blockquote.epi { margin: 0 0 1.6em; opacity: 0.85; }
 .stanza { margin: 1.1em 0 1.1em 1.6em; text-indent: 0; hyphens: none; -epub-hyphens: none; page-break-inside: avoid; }

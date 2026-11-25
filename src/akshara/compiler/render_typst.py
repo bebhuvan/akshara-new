@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import html
 import re
-import tempfile
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +27,7 @@ _EDITORIAL_NOTE_PREFIX_RE = re.compile(r"^\s*(?:notes?\b|n\.?\s*b\.?\b)", re.IGN
 _SPECIAL = set("\\#*_`$<>@[]~/-+='\".:(){};")
 _OPEN = {
     "i": '#text(style: "italic")[',
-    "b": '#text(style: "italic")[',
+    "b": '#text(weight: "bold")[',
     "sc": "#smallcaps[",
     "scall": "#smallcaps(all: true)[",
     "sup": "#super[",
@@ -116,7 +116,7 @@ def inline(tagged: str, notes: _Notes | None = None) -> str:
                     stack.append(tag)
                     out.append(_OPEN[tag])
                 continue
-        out.append(esc(html.unescape(part)))
+        out.append(esc(re.sub(r"\.{3}", "…", html.unescape(part))))
     out.extend("]" for _ in stack)
     return re.sub(r"#super\[\]", "", "".join(out))
 
@@ -254,14 +254,29 @@ def _table(node: dict[str, Any], notes: _Notes) -> str:
     )
 
 
-def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
+def _collapse_pending_folios(folios: list[str]) -> str:
+    """Collapse consecutive page_anchor folios into one margin `#pm` mark so marks never overprint."""
+    if not folios:
+        return ""
+    if len(folios) == 1:
+        return f"#pm({str_lit(folios[0])}, hair: false)"
+    first, last = folios[0], folios[-1]
+    span = f"{first}–{last}" if first != last and len(f"{first}–{last}") <= 9 else last
+    return f"#pm({str_lit(span)}, hair: false)"
+
+
+def _section(
+    sec: dict[str, Any],
+    plates_on_disk: set[str],
+    plate_widths: dict[str, int] | None = None,
+) -> str:
     notes = _Notes(list(sec.get("footnotes") or []))
     d_label = str(sec.get("display_label") or "")
     d_title = str(sec.get("display_title") or "")
     runhead = _short_runhead(d_title or str(sec.get("title") or ""))
     out = [f"#chapter({str_lit(d_label)}, [{esc(d_title)}], [{esc(runhead)}])"]
     indent = float(sec.get("verse_indent_ch") or 0) * 0.42
-    pending = ""
+    pending_folios: list[str] = []
     index_lines: list[str] = []
 
     def flush_index() -> None:
@@ -276,9 +291,11 @@ def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
         if kind == "page_anchor":
             notes.reset_page()
             folio = str(node.get("printed_folio") or node.get("page_number") or "")
-            pending += f"#pm({str_lit(folio)}, hair: false)"
+            if folio:
+                pending_folios.append(folio)
             continue
-        marks, pending = pending, ""
+        marks = _collapse_pending_folios(pending_folios)
+        pending_folios.clear()
         side = "".join(
             f"#side-note[{inline(str(m.get('tagged_text') or ''), notes)}]" for m in node.get("margin_notes") or []
         )
@@ -308,8 +325,10 @@ def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
             src = node.get("image_src")
             cap = inline(str(node.get("caption_tagged") or ""), notes)
             if src and str(src) in plates_on_disk:
+                px_w = (plate_widths or {}).get(str(src))
+                max_w_arg = f", max-w: {max(0.65, px_w / 150.0):.2f}in" if px_w is not None and px_w < 400 else ""
                 out.append(
-                    f"{side}{marks}#plate({str_lit('/' + str(src))}, [{cap}], {str_lit(str(node.get('alt_text') or ''))})"
+                    f"{side}{marks}#plate({str_lit('/' + str(src))}, [{cap}], {str_lit(str(node.get('alt_text') or ''))}{max_w_arg})"
                 )
             else:
                 miss = esc(str(node.get("placeholder_label") or ""))
@@ -329,8 +348,8 @@ def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
         elif tagged or side or marks:
             out.append(f"{side}{marks}{inline(tagged, notes)}\n")
     flush_index()
-    if pending:
-        out.append(pending)
+    if pending_folios:
+        out.append(_collapse_pending_folios(pending_folios))
     unused = notes.unused()
     if unused:
         end_rows: list[str] = []
@@ -490,7 +509,7 @@ _TEMPLATE = r"""
 #let subhead(body) = block(above: 1.3em, below: 0.8em, sticky: true, align(center, text(size: 10.2pt, tracking: 0.06em, body)))
 #let quote-block(body) = pad(left: 1.3em, right: 1.3em, top: 0.15em, bottom: 0.15em,
   text(size: 10.4pt, par(first-line-indent: 0pt, body)))
-#let side-note(body) = block(above: 0.5em, below: 0.3em, pad(left: 1.3em, text(size: 8.6pt, style: "italic", fill: luma(60), par(first-line-indent: 0pt, justify: false, body))))
+#let side-note(body) = block(above: 0.5em, below: 0.3em, sticky: true, pad(left: 1.3em, text(size: 8.6pt, style: "italic", fill: luma(60), par(first-line-indent: 0pt, justify: false, body))))
 #let stanza(label, lines, indent) = {
   let inner = {
     set par(justify: false, first-line-indent: 0pt, hanging-indent: 1.5em, spacing: 0.63em)
@@ -501,13 +520,14 @@ _TEMPLATE = r"""
   }
   block(above: 1.1em, below: 1.1em, breakable: lines.len() > 14, pad(left: indent * 1em, inner))
 }
-#let plate(src, cap, alt) = figure(
+#let plate(src, cap, alt, max-w: none) = figure(
   layout(avail => {
-    let nat = measure(image(src, width: avail.width))
+    let target-w = if max-w != none and max-w < avail.width { max-w } else { avail.width }
+    let nat = measure(image(src, width: target-w))
     if nat.height > 5.4in {
-      image(src, width: avail.width, height: 5.4in, fit: "contain", alt: alt)
+      image(src, width: target-w, height: 5.4in, fit: "contain", alt: alt)
     } else {
-      image(src, width: avail.width, alt: alt)
+      image(src, width: target-w, alt: alt)
     }
   }),
   caption: cap, supplement: none, numbering: none,
@@ -588,6 +608,13 @@ def render_typst_pdf(
         for n in s.get("nodes") or []
         if n.get("kind") == "figure" and n.get("image_src") and (edition_root / str(n["image_src"])).is_file()
     }
+    plate_widths: dict[str, int] = {}
+    for src in sorted(plates_on_disk):
+        try:
+            with Image.open(edition_root / src) as im:
+                plate_widths[src] = int(im.size[0])
+        except Exception:
+            pass
     cover_rel = None
     if cover_png is not None and cover_png.is_file():
         cover_rel = "/" + cover_png.resolve().relative_to(edition_root).as_posix()
@@ -598,7 +625,7 @@ def render_typst_pdf(
         .replace("__AUTHOR__", str_lit(", ".join(clean_authors)))
         .replace("__LANG__", str_lit(lang))
         + _front(front, cover_rel)
-        + "\n".join(_section(s, plates_on_disk) for s in reading_doc.get("sections") or [])
+        + "\n".join(_section(s, plates_on_disk, plate_widths) for s in reading_doc.get("sections") or [])
     )
     typ_path = out / f"{book_id}.typ"
     typ_path.write_text(source, encoding="utf-8")
@@ -606,8 +633,10 @@ def render_typst_pdf(
     webp_plates = sorted(s for s in plates_on_disk if s.lower().endswith(".webp"))
     try:
         if webp_plates:
-            with tempfile.TemporaryDirectory(prefix=".typst-plates-", dir=out) as tmp_dir:
-                tmp_path = Path(tmp_dir)
+            tmp_path = out / f".typst-plates-{book_id}"
+            shutil.rmtree(tmp_path, ignore_errors=True)
+            tmp_path.mkdir(parents=True, exist_ok=True)
+            try:
                 compile_source = source
                 for idx, src in enumerate(webp_plates):
                     jpg_path = tmp_path / f"plate_{idx:04d}.jpg"
@@ -620,11 +649,21 @@ def render_typst_pdf(
                 tmp_typ = tmp_path / f"{book_id}.typ"
                 tmp_typ.write_text(compile_source, encoding="utf-8")
                 typst.compile(
-                    str(tmp_typ), output=str(pdf_path), font_paths=[str(house_font_dir())], root=str(edition_root)
+                    str(tmp_typ),
+                    output=str(pdf_path),
+                    font_paths=[str(house_font_dir())],
+                    root=str(edition_root),
+                    timestamp=0,
                 )
+            finally:
+                shutil.rmtree(tmp_path, ignore_errors=True)
         else:
             typst.compile(
-                str(typ_path), output=str(pdf_path), font_paths=[str(house_font_dir())], root=str(edition_root)
+                str(typ_path),
+                output=str(pdf_path),
+                font_paths=[str(house_font_dir())],
+                root=str(edition_root),
+                timestamp=0,
             )
     except typst.TypstError as err:
         raise RuntimeError(f"Typst could not set {book_id}:\n{err.diagnostic}") from err

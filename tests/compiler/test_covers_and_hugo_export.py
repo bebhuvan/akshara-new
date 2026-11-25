@@ -789,7 +789,7 @@ def test_index_folio_linkifier_colons_spans_continuations_and_printed_end_folio(
     web_chap = (web_dir / "chapters" / "01-chapter-i.html").read_text(encoding="utf-8")
     web_idx = (web_dir / "chapters" / "02-index.html").read_text(encoding="utf-8")
     assert '<p class="imprint-kicker">CHAPTER · P. 12</p>' in web_chap
-    assert '<p class="imprint-kicker">BACKMATTER · PP. 20–21</p>' in web_idx
+    assert '<p class="imprint-kicker">INDEX · PP. 20–21</p>' in web_idx
     assert "FOLIOS" not in web_chap and "FOLIOS" not in web_idx
     assert (
         'Akbar, <a class="index-folio-link" href="01-chapter-i.html#page-1">12</a>; '

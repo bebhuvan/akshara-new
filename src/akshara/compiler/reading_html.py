@@ -20,9 +20,13 @@ _TOKEN_RE = re.compile(r"(\[\[(?:NOTE|FOLIO|FNFOLIO):[^\]]*\]\]|</?(?:i|b|sc|sca
 _NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(\d+):([^\]]*)\]\]")
 _FOLIO_RE = re.compile(r"\[\[(FN)?FOLIO:(\d+):([^\]]*)\]\]")
 _EDITORIAL_NOTE_PREFIX_RE = re.compile(r"^\s*(?:notes?\b|n\.?\s*b\.?\b)", re.IGNORECASE)
+_RTL_RUN_RE = re.compile(
+    r"[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFF]"
+    r"(?:[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFF\u0300-\u036F\s\-]*[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFF])?"
+)
 _TAGS = {
     "i": ("<i>", "</i>"),
-    "b": ("<i>", "</i>"),
+    "b": ("<b>", "</b>"),
     "sc": ('<span class="sc">', "</span>"),
     "scall": ('<span class="sca">', "</span>"),
     "sup": ("<sup>", "</sup>"),
@@ -33,6 +37,21 @@ _TAGS = {
 
 def esc(text: str) -> str:
     return html.escape(text, quote=True)
+
+
+def _esc_with_bidi(text: str) -> str:
+    if not _RTL_RUN_RE.search(text):
+        return esc(text)
+    out: list[str] = []
+    pos = 0
+    for m in _RTL_RUN_RE.finditer(text):
+        if m.start() > pos:
+            out.append(esc(text[pos : m.start()]))
+        out.append(f'<bdi dir="rtl">{esc(m.group(0))}</bdi>')
+        pos = m.end()
+    if pos < len(text):
+        out.append(esc(text[pos:]))
+    return "".join(out)
 
 
 class Chapter:
@@ -129,7 +148,7 @@ class Chapter:
                         stack.append(tag)
                         out.append(_TAGS[tag][0])
                     continue
-            out.append(esc(html.unescape(part)))
+            out.append(_esc_with_bidi(html.unescape(part)))
         out.extend(_TAGS[t][1] for t in reversed(stack))
         return re.sub(r"<sup></sup>", "", "".join(out))
 
@@ -287,10 +306,10 @@ def _notes_html(ch: Chapter) -> str:
         ch.sub_note_at = None
         backs = grp["backlinks"]
         if len(backs) == 1:
-            back = f'<a href="#{backs[0]}" role="doc-backlink" aria-label="Back to the text">↩</a>'
+            back = f'<a href="#{backs[0]}" role="doc-backlink" aria-label="Back to the text">↑</a>'
         else:
             back = " ".join(
-                f'<a href="#{rid}" role="doc-backlink" aria-label="Back to reference {idx}">↩{idx}</a>'
+                f'<a href="#{rid}" role="doc-backlink" aria-label="Back to reference {idx}">↑{idx}</a>'
                 for idx, rid in enumerate(backs, start=1)
             )
         if ch.xhtml:

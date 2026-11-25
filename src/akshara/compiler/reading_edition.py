@@ -21,6 +21,7 @@ import html
 import re
 from typing import Any
 
+from akshara.compiler.heading_levels import rebase_section_heading_levels
 from akshara.core import licence
 
 READING_LAYER_VERSION = "reading-layer-v1"
@@ -32,15 +33,15 @@ _STANZA_LABEL_RE = re.compile(r"^\(?(?:\d{1,3}|[IVXLC]{1,7}|[ivxlc]{1,7})[.)]?$"
 _PROTECTED_RE = re.compile(r"(\[\[[A-Z]+:[^\]]*\]\]|<[^>]+>)")
 
 # A space before ! ? ; : that ends a word or a closing mark, followed by a break, a closing
-# mark, a dash, a tag or a token. The colon between two numbers ("3 : 2") is left alone.
-_SPACE_BEFORE_PUNCT_RE = re.compile(r"(?<=[\w’”\"')\]\.])[    ]+(?=([!?;:])(?:$|[\s”’\"')\]—–<]|\[\[))")
+# mark, a dash, a repeated !/?, a tag or a token. The colon between two numbers ("3 : 2") is left alone.
+_SPACE_BEFORE_PUNCT_RE = re.compile(r"(?<=[\w’”\"')\]\.])[    ]+(?=([!?;:])(?:$|[\s”’\"')\]—–\-!?<]|\[\[))")
 _SPACE_AFTER_OPEN_QUOTE_RE = re.compile(r"(^|[\s(\[—–])([“‘])[ \u00a0\u2009\u202f]+(?=\S)")
 # A right single mark followed by a letter or digit is an elision (’tis, ’90), never a closing quote.
 _SPACE_BEFORE_CLOSE_QUOTE_RE = re.compile(r"(?<=[^\s“‘])[ \u00a0\u2009\u202f]+(”|’(?!\w))")
 
 _TERMINAL_LINE_END_RE = re.compile(r"[.!?][\s”’\"')\]]*$")
 _FOLIO_TOKEN_RE = re.compile(r"\[\[(?:FN)?FOLIO:[^\]]*\]\]")
-_INLINE_STANZA_START_RE = re.compile(r"^\s*\(?(?:\d{1,3}|[IVXLC]{1,7}|[ivxlc]{1,7})[.)]\s")
+_INLINE_STANZA_START_RE = re.compile(r"^\s*\(?(?:\d{1,3}|[IVXLC]{1,7}|[ivxlc]{1,7})[.)](?:\s|$)")
 _LAT_MIN_PRIME_RE = re.compile(r"\d°\s*\d+(?:\.\d+)?$")
 _LAT_SEC_PRIME_RE = re.compile(r"\d°\s*\d+(?:\.\d+)?['’]\s*\d+(?:\.\d+)?$")
 _CLOSING_QUOTE_AFTER = set(".,;:!?)]}—–")
@@ -179,10 +180,30 @@ def close_printer_spacing(tagged_text: str) -> tuple[str, int]:
         after_mark = idx > 0 and (parts[idx - 1].startswith("</") or parts[idx - 1].startswith("[["))
         next_open_tag = idx + 1 < len(parts) and parts[idx + 1].startswith("<") and not parts[idx + 1].startswith("</")
         nxt_vis = next((parts[k][:1] for k in range(idx + 1, len(parts)) if k % 2 == 0 and parts[k]), "")
-        work = ("x" + part) if after_mark else part
+        prev_vis = next(
+            (parts[k].rstrip()[-1:] for k in range(idx - 1, -1, -1) if k % 2 == 0 and parts[k].rstrip()), ""
+        )
+        sentinel = "9" if prev_vis.isdigit() else "x"
+        work = (sentinel + part) if after_mark else part
         new, n1 = _close_in_segment(work, next_char=nxt_vis, next_is_open_tag=next_open_tag)
         if after_mark:
             new = new[1:]
+        # Close a space sitting immediately before a [[FOLIO:...]] turn when the next text starts with ; ! ? :.
+        if (
+            idx + 2 < len(parts)
+            and _FOLIO_TOKEN_RE.fullmatch(parts[idx + 1])
+            and re.search(r"[\w’”\"')\]\.][ \u00a0\u2009\u202f]+$", new)
+            and re.match(r"^[ \u00a0\u2009\u202f]*([!?;:])(?:$|[\s”’\"')\]—–\-!?<]|\[\[)", parts[idx + 2])
+        ):
+            nxt_p = parts[idx + 2].lstrip(" \u00a0\u2009\u202f")
+            is_ratio = (
+                nxt_p.startswith(":")
+                and new.rstrip(" \u00a0\u2009\u202f")[-1:].isdigit()
+                and nxt_p[1:].lstrip()[:1].isdigit()
+            )
+            if not is_ratio:
+                new = new.rstrip(" \u00a0\u2009\u202f")
+                n1 += 1
         out.append(new)
         changes += n1
     return "".join(out), changes
@@ -349,6 +370,15 @@ def _close_node_spacing(node: dict[str, Any], quotes: list[int]) -> int:
             m["tagged_text"], n = close_printer_spacing(m["tagged_text"])
             changes += n
             quotes[0] += q
+    if node.get("kind") == "table":
+        for row in list(node.get("header_rows") or []) + list(node.get("body_rows") or []):
+            for cell in row.get("cells") or []:
+                val = cell.get("tagged_text")
+                if isinstance(val, str) and val:
+                    cell["tagged_text"], q = curl_straight_quotes(val)
+                    cell["tagged_text"], n = close_printer_spacing(cell["tagged_text"])
+                    changes += n
+                    quotes[0] += q
     return changes
 
 
@@ -366,13 +396,34 @@ _EXPLICIT_STRUCTURAL_HEADING_RE = re.compile(
 )
 
 
-def _format_title_token(tok: str, *, is_first: bool) -> str:
+_DESIGNATOR_PREFIX_WORDS = frozenset(
+    {
+        "APPENDIX",
+        "PART",
+        "SECTION",
+        "BOOK",
+        "CHAPTER",
+        "TABLE",
+        "PLATE",
+        "CLASS",
+        "GROUP",
+        "DIVISION",
+        "SCHEDULE",
+        "SERIES",
+    }
+)
+
+
+def _format_title_token(tok: str, *, is_first: bool, prev_word: str = "") -> str:
     m = re.match(r'^([“‘"\(\[]*)(.*?)([”’"\)\]\.,;:!?]*)$', tok)
     if not m:
         return tok
     lead, core, trail = m.groups()
     if not core:
         return tok
+    prev_core = re.sub(r"[^A-Za-z]", "", prev_word).upper()
+    if len(core) == 1 and core.isalpha() and prev_core in _DESIGNATOR_PREFIX_WORDS:
+        return f"{lead}{core.upper()}{trail}"
     if _ROMAN_PART_RE.fullmatch(core.upper()):
         return f"{lead}{core.upper()}{trail}"
     if trail.startswith(".") and _ABBREV_DOT_RE.fullmatch(f"{core}."):
@@ -389,7 +440,9 @@ def _title_case_capitals(text: str) -> str:
     if text.upper() != text or not any(c.isalpha() for c in text):
         return text
     words = text.split()
-    return " ".join(_format_title_token(w, is_first=(i == 0)) for i, w in enumerate(words))
+    return " ".join(
+        _format_title_token(w, is_first=(i == 0), prev_word=(words[i - 1] if i else "")) for i, w in enumerate(words)
+    )
 
 
 def _strip_title_end_punct(text: str) -> str:
@@ -533,6 +586,7 @@ def build_reading_edition(
         nodes, folded = fold_stanza_labels(list(sec.get("nodes") or []))
         nodes, joined = join_split_stanzas(nodes)
         nodes, _ = drop_repeated_headings(nodes, str(sec.get("title") or ""))
+        rebase_section_heading_levels(nodes)
         for node in nodes:
             if node.get("kind") == "epigraph":
                 node["prose"] = is_prose_epigraph(node)
