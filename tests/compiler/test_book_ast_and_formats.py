@@ -1353,3 +1353,156 @@ def test_chapter_map_anchor_on_discarded_furniture_snaps_to_nearest_kept_block()
     first, second = resolve_manual_sections(sections, clean)
     assert (first["start_block_idx"], first["end_block_idx"]) == (0, 2)
     assert (second["start_block_idx"], second["end_block_idx"]) == (2, 4)
+
+
+def test_geometric_plate_caption_pairing_imprint_credits_and_crop_orientation(tmp_path: Path) -> None:
+    from akshara.compiler.book_ast import build_book_ast
+    from akshara.compiler.plate_figures import plan_plate_leaf_captions, select_orientation_caption
+    from akshara.compiler.prose_seams import is_plate_only_leaf
+
+    # 1. Mixed above-number + below-title multi-figure plate (PLATE XIII): Fig 35 must NOT be stolen onto Fig 34.
+    plate_xiii = [
+        {"block_id": "b1", "type": "caption", "bbox": [107, 89, 177, 102], "plain_text": "Vol. II. p. 8."},
+        {"block_id": "b2", "type": "caption", "bbox": [812, 83, 910, 96], "plain_text": "PLATE XIII."},
+        {"block_id": "b3", "type": "caption", "bbox": [506, 121, 556, 138], "plain_text": "Fig 34."},
+        {"block_id": "b4", "type": "illustration", "bbox": [210, 140, 824, 424], "plain_text": "Madras Ox."},
+        {"block_id": "b5", "type": "caption", "bbox": [432, 446, 616, 464], "plain_text": "MADRAS OX."},
+        {"block_id": "b6", "type": "caption", "bbox": [447, 568, 500, 585], "plain_text": "Fig 35."},
+        {"block_id": "b7", "type": "illustration", "bbox": [205, 535, 818, 901], "plain_text": "Madhu-giri Ox."},
+        {"block_id": "b8", "type": "caption", "bbox": [390, 926, 635, 945], "plain_text": "MADHU-GIRI OX."},
+        {"block_id": "b9", "type": "imprint", "bbox": [820, 948, 876, 958], "plain_text": "Warner sc"},
+    ]
+    assert is_plate_only_leaf(plate_xiii) is True
+    paired_xiii = plan_plate_leaf_captions(plate_xiii, page_orientation="upright")
+    assert [c["plain_text"] for c in paired_xiii["b4"]] == ["Fig 34.", "MADRAS OX."]
+    assert [c["plain_text"] for c in paired_xiii["b7"]] == ["Fig 35.", "MADHU-GIRI OX."]
+
+    # 2. Unanimous below-caption plate where gap to lower image is smaller than gap to upper owner (`palas` p.111).
+    below_plate = [
+        {"block_id": "f1", "type": "illustration", "bbox": [67, 57, 893, 232], "plain_text": "Amarakoṣa"},
+        {"block_id": "c1", "type": "caption", "bbox": [128, 260, 836, 288], "plain_text": "Colophon of Amarakoṣa."},
+        {"block_id": "f2", "type": "illustration", "bbox": [28, 297, 933, 477], "plain_text": "Prajñāpāramitā"},
+        {"block_id": "c2", "type": "caption", "bbox": [78, 474, 885, 506], "plain_text": "Colophon of Prajñāpāramitā."},
+    ]
+    paired_below = plan_plate_leaf_captions(below_plate, page_orientation="upright")
+    assert [c["block_id"] for c in paired_below["f1"]] == ["c1"]
+    assert [c["block_id"] for c in paired_below["f2"]] == ["c2"]
+
+    # 3. Sideways raw-PDF overridden figures paired to horizontal rotated-frame captions (`palas` p.103).
+    sideways_strips = [
+        {"block_id": "c1", "type": "caption", "bbox": [321, 760, 679, 778], "plain_text": "Ramgaya year 8."},
+        {
+            "block_id": "f1",
+            "type": "illustration",
+            "bbox": [75, 263, 221, 763],
+            "plain_text": "Strip 1",
+            "figure_orientation": "rotated_ccw_90",
+            "figure_bbox_is_override": True,
+        },
+        {"block_id": "c2", "type": "caption", "bbox": [305, 574, 694, 592], "plain_text": "British Museum year 9."},
+        {
+            "block_id": "f2",
+            "type": "illustration",
+            "bbox": [266, 284, 405, 713],
+            "plain_text": "Strip 2",
+            "figure_orientation": "rotated_ccw_90",
+            "figure_bbox_is_override": True,
+        },
+    ]
+    paired_sw = plan_plate_leaf_captions(sideways_strips, page_orientation="upside_down")
+    assert [c["block_id"] for c in paired_sw["f1"]] == ["c1"]
+    assert [c["block_id"] for c in paired_sw["f2"]] == ["c2"]
+
+    # 4. Vertical side-caption takes priority over horizontal corner locator (`Vol. III. p. 344.`), emitting `crop_orientation`.
+    fish_fig = {"block_id": "p377-b3", "type": "illustration", "bbox": [121, 121, 855, 895], "plain_text": "Fish"}
+    fish_caps = [
+        {"block_id": "p377-b1", "type": "caption", "bbox": [58, 43, 158, 59], "plain_text": "Vol. III. p. 344."},
+        {"block_id": "p377-b2", "type": "caption", "bbox": [777, 48, 882, 60], "plain_text": "PLATE XXX."},
+        {"block_id": "p377-b4", "type": "caption", "bbox": [83, 363, 102, 619], "plain_text": "CYPRINUS CURMUCA B."},
+    ]
+    chosen_orient_cap = select_orientation_caption(fish_fig, fish_caps)
+    assert chosen_orient_cap is not None and chosen_orient_cap["block_id"] == "p377-b4"
+
+    # 5. Plate leaf with credits + imprint is plate-only, while facing prose & publisher-monogram half-titles are NOT.
+    frontispiece = [
+        {"block_id": "b1", "type": "illustration", "bbox": [121, 188, 796, 811], "plain_text": "Vasco de Gama"},
+        {"block_id": "b2", "type": "caption", "bbox": [798, 738, 811, 821], "plain_text": "Painted by Coke Smythe."},
+        {"block_id": "b3", "type": "body", "bbox": [798, 190, 811, 274], "plain_text": "Engraved by H. Bourne."},
+        {"block_id": "b4", "type": "imprint", "bbox": [923, 398, 935, 603], "plain_text": "BLACKIE & SON, LONDON."},
+    ]
+    assert is_plate_only_leaf(frontispiece) is True
+    facing_prose = [
+        {"block_id": "b1", "type": "heading", "bbox": [375, 111, 577, 128], "plain_text": "PLATE XXV."},
+        {
+            "block_id": "b2",
+            "type": "body",
+            "bbox": [194, 256, 802, 581],
+            "plain_text": "This is a fine picture of the learned Brahman.",
+        },
+    ]
+    assert is_plate_only_leaf(facing_prose) is False
+    publisher_half_title = [
+        {
+            "block_id": "b1",
+            "type": "illustration",
+            "bbox": [376, 326, 655, 375],
+            "plain_text": "Publisher's monogram device of Macmillan and Company.",
+        },
+        {"block_id": "b2", "type": "imprint", "bbox": [270, 401, 760, 554], "plain_text": "MACMILLAN AND CO., LONDON"},
+    ]
+    assert is_plate_only_leaf(publisher_half_title) is False
+
+    # 6. End-to-end BookAST emits `crop_orientation` even without a PDF path.
+    pkg_root = RepoPaths.from_root().root
+    repo_dir = tmp_path / "repo"
+    for sub in ("collections", "schemas", "config", "prompts"):
+        shutil.copytree(pkg_root / sub, repo_dir / sub)
+    repo = RepoPaths.from_root(repo_dir)
+    cfg = BookConfig(
+        book_id="plate-orient-test", title="Plate Test", authors=["Tester"], collection="indian-economic-history"
+    )
+    cfg.save(paths=repo)
+    env = {
+        "schema_version": "block-ir-v1",
+        "book_id": "plate-orient-test",
+        "run_id": "run-po",
+        "pages": [
+            {"page_number": 1, "status": "extracted", "printed_folio": "PLATE XXX.", "page_orientation": "upright"}
+        ],
+        "blocks": [
+            {
+                "block_id": "p0001-b0001",
+                "page_number": 1,
+                "reading_order": 1,
+                "type": "caption",
+                "bbox": [58, 43, 158, 59],
+                "tagged_text": "Vol. III. p. 344.",
+                "plain_text": "Vol. III. p. 344.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0002",
+                "page_number": 1,
+                "reading_order": 2,
+                "type": "illustration",
+                "bbox": [121, 121, 855, 895],
+                "tagged_text": "Engraving of Cyprinus curmuca.",
+                "plain_text": "Engraving of Cyprinus curmuca.",
+                "style_spans": [],
+            },
+            {
+                "block_id": "p0001-b0003",
+                "page_number": 1,
+                "reading_order": 3,
+                "type": "caption",
+                "bbox": [83, 363, 102, 619],
+                "tagged_text": "CYPRINUS CURMUCA B.",
+                "plain_text": "CYPRINUS CURMUCA B.",
+                "style_spans": [],
+            },
+        ],
+    }
+    ast_doc = build_book_ast(cfg, env, paths=repo)
+    assert len(ast_doc["figures_index"]) == 1
+    assert ast_doc["figures_index"][0]["crop_orientation"] == "rotated_cw_90"
+    assert ast_doc["figures_index"][0]["bbox"] == [121, 121, 855, 895]

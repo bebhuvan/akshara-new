@@ -15,7 +15,16 @@ from akshara.core.tags import parse_tagged_text
 _TRAILING_CLOSERS_RE = re.compile(r"[\)\]\"'”’\}]+$")
 _PLATE_CREDIT_OR_LOCATOR_RE = re.compile(
     r"^\s*(?:[\(\[].*[\)\]]\.?$|(?:plate|fig\.?|figure|map|plan|vol\.|p\.|page)\b)|"
-    r"\b(?:(?:sc|sculp|del|pinx|lith|imp)\.|sculp\b|engraved\b|photograph\b)",
+    r"\b(?:(?:sculp|del|pinx|lith|imp)\.?|engraved\b|photograph\b|"
+    r"(?:painted|engraved|drawn|etched|lithographed|photographed|printed|published)\s+by\b)|"
+    r"\bsc\.?\s*$",
+    re.IGNORECASE,
+)
+_ORNAMENT_ILLUS_RE = re.compile(
+    r"^\s*(?:\[\s*illustration(?:\s*:\s*)?)?"
+    r"(?:decorative\s+(?:line|rule|divider|curly\s+brace|bracket|ornament|border|flourish)|"
+    r"printer'?s?\s+ornament|"
+    r"(?:[a-z]+\s+){0,2}publisher'?s?\s+(?:monogram|logo|colophon|device|mark))\b",
     re.IGNORECASE,
 )
 
@@ -55,13 +64,21 @@ def is_plate_apparatus_block(blk: dict[str, Any]) -> bool:
     if blk.get("continues_from_prev") or blk.get("continues_to_next"):
         return False
     plain = re.sub(r"\s+", " ", str(blk.get("plain_text") or "")).strip()
+    if btype == "imprint":
+        return bool(plain and len(plain) <= 180)
     if not plain or len(plain) > 120:
         return False
     return bool(_PLATE_CREDIT_OR_LOCATOR_RE.search(plain))
 
 
 def is_plate_only_leaf(p_blocks: list[dict[str, Any]]) -> bool:
-    if not p_blocks or not any(b.get("type") == "illustration" for b in p_blocks):
+    if not p_blocks:
+        return False
+    has_real_illus = any(
+        b.get("type") == "illustration" and not _ORNAMENT_ILLUS_RE.match(str(b.get("plain_text") or ""))
+        for b in p_blocks
+    )
+    if not has_real_illus:
         return False
     return all(b.get("type") == "illustration" or is_plate_apparatus_block(b) for b in p_blocks)
 

@@ -41,6 +41,7 @@ from akshara.compiler.page_furniture import (
 from akshara.compiler.plate_figures import (
     build_figure_node,
     is_decorative_printer_ornament,
+    prepare_plate_leaf,
     select_adjacent_figure_captions,
 )
 from akshara.compiler.prose_seams import (
@@ -50,7 +51,6 @@ from akshara.compiler.prose_seams import (
     intervening_leaves_prose_free,
     is_index_entry_continuation,
     is_plate_apparatus_block,
-    is_plate_only_leaf,
     is_syntactic_prose_continuation,
 )
 from akshara.compiler.section_notes import (
@@ -474,7 +474,9 @@ def build_book_ast(
                 for b in p_blocks
                 if b["block_id"] not in consumed_caption_ids and b["block_id"] not in dropped_repeated_headers
             ]
-            is_plate_leaf = is_plate_only_leaf(active_p_blocks)
+            is_plate_leaf, plate_caption_map = prepare_plate_leaf(
+                active_p_blocks, pages_by_num=pages_by_num, pnum=pnum, page_count=page_count
+            )
             plate_only_open_leaf = False
             page_lead_id: str | None = None
             if active_p_blocks:
@@ -736,9 +738,7 @@ def build_book_ast(
                         _emit_pending_titles()
 
                 if is_plate_leaf and btype != "illustration" and is_plate_apparatus_block(blk):
-                    # Defer above-plate apparatus on a plate-only leaf so the following `illustration` consumes it
-                    if any(nb.get("type") == "illustration" for nb in p_blocks[b_idx + 1 :]):
-                        continue
+                    continue
 
                 if btype == "heading":
                     _flush_paragraph()
@@ -782,11 +782,10 @@ def build_book_ast(
                         p_blocks=p_blocks,
                         b_idx=b_idx,
                         bid=bid,
-                        is_plate_leaf=is_plate_leaf,
                         consumed_caption_ids=consumed_caption_ids,
                         dropped_repeated_headers=dropped_repeated_headers,
+                        plate_caption_map=plate_caption_map,
                     )
-
                     if is_decorative_printer_ornament(
                         blk,
                         page_number=pnum,
