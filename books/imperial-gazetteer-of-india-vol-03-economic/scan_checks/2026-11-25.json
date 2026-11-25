@@ -1,0 +1,18 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "imperial-gazetteer-of-india-vol-03-economic",
+  "check_id": "scan-check-2026-11-25",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "visual-audit",
+  "checked_at": "2026-11-25T01:15:00+00:00",
+  "method": "direct_300dpi_crop_inspection",
+  "checks": [
+    {
+      "page_number": 474,
+      "block_id": "p0474-b0019",
+      "token": "These figures include the cost of managing the Post Office savings banks",
+      "verdict": "printed_as_read",
+      "note": "Checked PDF p. 474 (printed 432) at 300 DPI: the four-line Post Office note below the 1860-1..1903-4 financial table reads word-for-word as extracted (replaces unbacked 2026-11-21 ledger reference, D75)."
+    }
+  ]
+}

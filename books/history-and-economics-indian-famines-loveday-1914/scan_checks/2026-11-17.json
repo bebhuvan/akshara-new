@@ -12,6 +12,7 @@
       "block_id": "p0092-b0004",
       "token": "rôle",
       "verdict": "printed_as_read",
+      "categories": ["rare_character", "orthographic_diacritic_drift"],
       "note": "Verified directly against rendered page PNG: printed French/German diacritics match ink."
     },
     {
@@ -19,20 +20,23 @@
       "block_id": "p0115-b0004",
       "token": "guère—sauf",
       "verdict": "printed_as_read",
-      "note": "Verified directly against rendered page PNG: printed French/German diacritics match ink."
+      "categories": ["rare_character", "orthographic_diacritic_drift"],
+      "note": "Verified directly against rendered page PNG (re-confirmed at 300 DPI, D75): printed French/German diacritics match ink; superscript 1 on 'purely local.' is a printed Appendix B endnote callout and remains open for footnote_marker_mismatch."
     },
     {
       "page_number": 148,
       "block_id": "p0148-b0005",
       "token": "d’être",
       "verdict": "printed_as_read",
-      "note": "Verified directly against rendered page PNG: printed French/German diacritics match ink."
+      "categories": ["rare_character", "orthographic_diacritic_drift"],
+      "note": "Verified directly against rendered page PNG (re-confirmed at 300 DPI, D75): printed French/German diacritics match ink; superscript 10 on 'a century earlier.' is a printed Appendix B endnote callout and remains open for footnote_marker_mismatch."
     },
     {
       "page_number": 165,
       "block_id": "p0165-b0007",
       "token": "Gräben",
       "verdict": "printed_as_read",
+      "categories": ["rare_character", "orthographic_diacritic_drift"],
       "note": "Verified directly against rendered page PNG: printed French/German diacritics match ink."
     },
     {
@@ -40,6 +44,7 @@
       "block_id": "p0165-b0007",
       "token": "erschöpfft",
       "verdict": "printed_as_read",
+      "categories": ["rare_character", "orthographic_diacritic_drift"],
       "note": "Verified directly against rendered page PNG: printed French/German diacritics match ink."
     },
     {
@@ -47,6 +52,7 @@
       "block_id": "p0165-b0007",
       "token": "ausgetrüchnet",
       "verdict": "printed_as_read",
+      "categories": ["rare_character", "orthographic_diacritic_drift"],
       "note": "Verified directly against rendered page PNG: printed French/German diacritics match ink."
     },
     {
@@ -54,6 +60,7 @@
       "block_id": "p0015-b0009",
       "token": "135",
       "verdict": "printed_as_read",
+      "category": "witness_numeric_diff",
       "note": "Verified directly on rendered PNG: printed number is 135 (witness candidates ['139'] are adjacent/noisy tokens)."
     },
     {
@@ -61,6 +68,7 @@
       "block_id": "p0041-b0004",
       "token": "1343",
       "verdict": "printed_as_read",
+      "category": "witness_numeric_diff",
       "note": "Verified directly on rendered PNG: printed number is 1343 (witness candidates ['1345'] are adjacent/noisy tokens)."
     },
     {
@@ -68,6 +76,7 @@
       "block_id": "p0138-b0006",
       "token": "245",
       "verdict": "printed_as_read",
+      "category": "witness_numeric_diff",
       "note": "Verified directly on rendered PNG: printed number is 245 (witness candidates ['243'] are adjacent/noisy tokens)."
     },
     {
@@ -75,6 +84,7 @@
       "block_id": "p0152-b0006",
       "token": "1363",
       "verdict": "printed_as_read",
+      "category": "witness_numeric_diff",
       "note": "Verified directly on rendered PNG: printed number is 1363 (witness candidates ['1343'] are adjacent/noisy tokens)."
     },
     {
@@ -82,6 +92,7 @@
       "block_id": "p0152-b0007",
       "token": "1396",
       "verdict": "printed_as_read",
+      "category": "witness_numeric_diff",
       "note": "Verified directly on rendered PNG: printed number is 1396 (witness candidates ['1296', '1306'] are adjacent/noisy tokens)."
     },
     {
@@ -89,6 +100,7 @@
       "block_id": "p0153-b0005",
       "token": "1702",
       "verdict": "printed_as_read",
+      "category": "witness_numeric_diff",
       "note": "Verified directly on rendered PNG: printed number is 1702 (witness candidates ['1709', '1782', '1802'] are adjacent/noisy tokens)."
     },
     {
@@ -96,6 +108,7 @@
       "block_id": "p0153-b0024",
       "token": "101",
       "verdict": "printed_as_read",
+      "category": "witness_numeric_diff",
       "note": "Verified directly on rendered PNG: printed number is 101 (witness candidates ['103', '105'] are adjacent/noisy tokens)."
     },
     {
@@ -103,6 +116,7 @@
       "block_id": "p0162-b0007",
       "token": "471",
       "verdict": "printed_as_read",
+      "category": "witness_numeric_diff",
       "note": "Verified directly on rendered PNG: printed number is 471 (witness candidates ['474', '479'] are adjacent/noisy tokens)."
     },
     {
@@ -110,6 +124,7 @@
       "block_id": "p0168-b0004",
       "token": "000",
       "verdict": "printed_as_read",
+      "category": "witness_numeric_diff",
       "note": "Verified directly on rendered PNG: printed number is 000 (witness candidates ['400'] are adjacent/noisy tokens)."
     },
     {
@@ -117,6 +132,7 @@
       "block_id": "p0051-b0003",
       "token": "starved.4",
       "verdict": "printed_as_read",
+      "category": "footnote_marker_mismatch",
       "note": "Verified on loveday_fn4.png: superscript 4 refers to Appendix B Notes to Chapter II; inline note (a)-(e) links bottom footnotes."
     },
     {
@@ -124,6 +140,7 @@
       "block_id": "p0052-b0003",
       "token": "war,5",
       "verdict": "printed_as_read",
+      "category": "footnote_marker_mismatch",
       "note": "Verified on loveday_fn4.png: superscript 5 refers to Appendix B Notes to Chapter II; inline (a)-(f) links bottom footnotes."
     },
     {
@@ -131,6 +148,7 @@
       "block_id": "p0054-b0003",
       "token": "lives.9",
       "verdict": "printed_as_read",
+      "category": "footnote_marker_mismatch",
       "note": "Verified on loveday_fn4.png: superscript 9 refers to Appendix B Notes to Chapter II."
     },
     {
@@ -138,6 +156,7 @@
       "block_id": "p0054-b0004",
       "token": "demand10",
       "verdict": "printed_as_read",
+      "category": "footnote_marker_mismatch",
       "note": "Verified on loveday_fn4.png: superscript 10 refers to Appendix B Notes to Chapter II (p. 142 / PDF p0158)."
     },
     {
@@ -145,6 +164,7 @@
       "block_id": "p0051-b0005-s1",
       "token": "(a) G., p. 422.",
       "verdict": "printed_as_read",
+      "category": "footnote_marker_mismatch",
       "note": "Footnote (a)-(e) confirmed vs Chapter II endnote 4."
     },
     {
@@ -152,6 +172,7 @@
       "block_id": "p0052-b0006-s1",
       "token": "(a) G., p. 422.",
       "verdict": "printed_as_read",
+      "category": "footnote_marker_mismatch",
       "note": "Footnote (a)-(f) confirmed vs Chapter II endnote 5."
     },
     {
@@ -159,6 +180,7 @@
       "block_id": "p0054-b0005-s1",
       "token": "(a) Campbell's Report",
       "verdict": "printed_as_read",
+      "category": "footnote_marker_mismatch",
       "note": "Footnote (a)-(e) confirmed vs Chapter II endnotes 9-10."
     },
     {
@@ -166,6 +188,7 @@
       "block_id": "p0158-b0003",
       "token": "10 LETTER from R. A. PETER MARTIN",
       "verdict": "printed_as_read",
+      "category": "footnote_marker_mismatch",
       "note": "Verified on loveday_fn4.png: heading begins Appendix B endnote 10; NOTES TO CHAPTER II notes 1-8 correspond to pp. 51-54."
     }
   ]

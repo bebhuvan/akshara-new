@@ -251,7 +251,15 @@ def build_catalog_status(
             watch_files = list((b_dir / "corrections").glob("*.json")) if (b_dir / "corrections").is_dir() else []
             if (b_dir / "human_pages").is_dir():
                 watch_files.extend((b_dir / "human_pages").glob("p[0-9]*.json"))
-            for extra in (b_dir / "chapter_map.json", b_dir / "proof_ledger.json"):
+            if (b_dir / "scan_checks").is_dir():
+                watch_files.extend((b_dir / "scan_checks").glob("*.json"))
+            for extra in (
+                b_dir / "book.toml",
+                b_dir / "chapter_map.json",
+                b_dir / "proof_ledger.json",
+                b_dir / "cover.png",
+                b_dir / "scan_record.json",
+            ):
                 if extra.is_file():
                     watch_files.append(extra)
             if any(wf.stat().st_mtime > ast_mtime for wf in watch_files):
@@ -735,6 +743,20 @@ def run_repo_doctor(paths: RepoPaths | None = None) -> dict[str, Any]:
                     {
                         "severity": "error",
                         "check": f"human_pages:{cfg.book_id}",
+                        "message": str(exc),
+                    }
+                )
+        ledger_path = repo.book_dir(cfg.book_id) / "proof_ledger.json"
+        if ledger_path.is_file():
+            from akshara.proofing.ledger import load_proof_ledger
+
+            try:
+                load_proof_ledger(cfg.book_id, paths=repo, verify_evidence_files=True)
+            except Exception as exc:
+                issues.append(
+                    {
+                        "severity": "error",
+                        "check": f"proof_ledger:{cfg.book_id}",
                         "message": str(exc),
                     }
                 )

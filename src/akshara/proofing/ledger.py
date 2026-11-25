@@ -105,7 +105,102 @@ def compute_page_text_sha256(page_blocks: list[dict[str, Any]]) -> str:
     return sha256_text(joined)
 
 
-def load_proof_ledger(book_id: str, *, paths: RepoPaths | None = None) -> dict[str, Any]:
+def _extract_check_categories(check: dict[str, Any]) -> list[str]:
+    """Return explicit validator categories declared on a scan_check item (empty if unscoped)."""
+    raw_list = check.get("categories")
+    if isinstance(raw_list, list):
+        return sorted({str(c).strip() for c in raw_list if str(c).strip()})
+    for key in ("category", "issue_code"):
+        val = check.get(key)
+        if isinstance(val, str) and val.strip():
+            return [val.strip()]
+    return []
+
+
+def verify_ledger_scan_check_files(
+    book_id: str,
+    ledger: dict[str, Any],
+    *,
+    paths: RepoPaths | None = None,
+) -> dict[str, list[str]]:
+    """Verify every `scan_check` evidence entry against its committed `books/<book_id>/scan_checks/*.json` file.
+
+    Checks three invariants per page/evidence record:
+    1. A matching committed scan-check JSON exists under `books/<book_id>/scan_checks/`.
+    2. Its on-disk raw-bytes SHA-256 equals `verifications_sha256`.
+    3. Every block in `reread_block_ids` / `confirmed_block_ids` is actually backed by a matching check entry
+       on that `page_number` in the cited file.
+    """
+    repo = paths or RepoPaths.from_root()
+    sc_dir = repo.book_dir(book_id) / "scan_checks"
+    by_id: dict[str, tuple[str, str, dict[str, Any]]] = {}
+    by_sha: dict[str, tuple[str, str, dict[str, Any]]] = {}
+    if sc_dir.is_dir():
+        for sf in sorted(sc_dir.glob("*.json")):
+            raw = sf.read_bytes()
+            disk_sha = hashlib.sha256(raw).hexdigest()
+            try:
+                doc = json.loads(raw.decode("utf-8"))
+            except Exception:
+                continue
+            cid = str(doc.get("check_id") or sf.stem)
+            entry = (sf.name, disk_sha, doc)
+            by_id[cid] = entry
+            by_id[sf.stem] = entry
+            by_sha[disk_sha] = entry
+
+    problems: dict[str, list[str]] = {}
+    for pn_str, rec in (ledger.get("pages") or {}).items():
+        pnum = int(rec.get("page_number") or pn_str)
+        page_probs: list[str] = []
+        evs: list[dict[str, Any]] = []
+        if isinstance(rec.get("evidence"), dict):
+            evs.append(rec["evidence"])
+        evs.extend(e for e in (rec.get("additional_evidence") or []) if isinstance(e, dict))
+        for ev in evs:
+            if ev.get("kind") != "scan_check":
+                continue
+            vid = str(ev.get("verify_id") or "")
+            rec_sha = str(ev.get("verifications_sha256") or "")
+            hit = by_id.get(vid) or by_sha.get(rec_sha)
+            if hit is None:
+                page_probs.append(
+                    f"scan_check evidence {vid!r} has no matching file under books/{book_id}/scan_checks/"
+                )
+                continue
+            fname, disk_sha, doc = hit
+            if disk_sha != rec_sha:
+                page_probs.append(
+                    f"scan_check evidence {vid!r} ({fname}) sha256 mismatch: ledger={rec_sha[:12]} != disk={disk_sha[:12]}"
+                )
+            checks_p = [c for c in (doc.get("checks") or []) if int(c.get("page_number", -1)) == pnum]
+            check_bids = {str(c.get("block_id")) for c in checks_p if c.get("block_id") is not None}
+            conf_bids = {
+                str(c.get("block_id"))
+                for c in checks_p
+                if c.get("block_id") is not None and c.get("verdict") == "printed_as_read"
+            }
+            missing_reread = sorted(set(str(b) for b in (ev.get("reread_block_ids") or [])) - check_bids)
+            missing_conf = sorted(set(str(b) for b in (ev.get("confirmed_block_ids") or [])) - conf_bids)
+            if missing_reread:
+                page_probs.append(
+                    f"scan_check evidence {vid!r} ({fname}) does not record page {pnum} reread block(s) {missing_reread}"
+                )
+            if missing_conf:
+                page_probs.append(
+                    f"scan_check evidence {vid!r} ({fname}) does not confirm page {pnum} block(s) {missing_conf}"
+                )
+        if page_probs:
+            problems[str(pn_str)] = page_probs
+    return problems
+
+
+def load_proof_ledger(
+    book_id: str,
+    *,
+    paths: RepoPaths | None = None,
+    verify_evidence_files: bool = False,
+) -> dict[str, Any]:
     repo = paths or RepoPaths.from_root()
     ledger_path = repo.book_dir(book_id) / "proof_ledger.json"
     if not ledger_path.is_file():
@@ -116,6 +211,10 @@ def load_proof_ledger(book_id: str, *, paths: RepoPaths | None = None) -> dict[s
     bad = {pn: p for pn, p in bad.items() if p}
     if bad:
         raise ValueError(f"{ledger_path}: inconsistent proof ledger records {bad}")
+    if verify_evidence_files:
+        ev_bad = verify_ledger_scan_check_files(book_id, data, paths=repo)
+        if ev_bad:
+            raise ValueError(f"{ledger_path}: scan_check evidence file mismatch {ev_bad}")
     return data
 
 
@@ -333,7 +432,21 @@ def record_scan_checks(
             continue
         if not scan_sha.get(pnum):
             raise ValueError(f"Page {pnum} of {book_id} has no source_page_sha256 in the base run")
-        evidence = {
+        confirmed_by_bid: dict[str, set[str]] = {}
+        unscoped_bids: set[str] = set()
+        for c in checks:
+            if c.get("verdict") != "printed_as_read":
+                continue
+            bid_s = str(c["block_id"])
+            cats = _extract_check_categories(c)
+            if cats:
+                confirmed_by_bid.setdefault(bid_s, set()).update(cats)
+            else:
+                unscoped_bids.add(bid_s)
+        confirmed_categories_by_block = {
+            bid_s: sorted(cats) for bid_s, cats in sorted(confirmed_by_bid.items()) if bid_s not in unscoped_bids
+        }
+        evidence: dict[str, Any] = {
             "kind": "scan_check",
             "verify_id": str(doc.get("check_id") or cpath.stem),
             "base_run_id": str(doc.get("base_run_id") or ""),
@@ -344,6 +457,8 @@ def record_scan_checks(
             ),
             "verdicts": sorted({str(c.get("verdict")) for c in checks}),
         }
+        if confirmed_categories_by_block:
+            evidence["confirmed_categories_by_block"] = confirmed_categories_by_block
         if prev.get("signoff_method") == SIGNOFF_MACHINE_REREAD:
             prev_ev = prev.get("evidence") or {}
             kept_sha = (

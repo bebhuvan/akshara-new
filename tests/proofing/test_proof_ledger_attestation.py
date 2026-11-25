@@ -232,7 +232,7 @@ def _drift_env() -> dict:
     return {"run_id": "run-1", "pages": _pages(6), "blocks": blocks}
 
 
-def _reread_ledger(confirmed: list[str]) -> dict:
+def _reread_ledger(confirmed: list[str], *, page_text_sha256: str = "") -> dict:
     return {
         "version": "proof-ledger-v3",
         "book_id": "bk",
@@ -242,7 +242,7 @@ def _reread_ledger(confirmed: list[str]) -> dict:
                 "status": "machine_reread",
                 "signoff_method": "machine_reread",
                 "source_page_sha256": f"{6:064x}",
-                "page_text_sha256": "",
+                "page_text_sha256": page_text_sha256,
                 "reviewer": "verify",
                 "verified_at": "x",
                 "evidence": {
@@ -263,18 +263,22 @@ def _cats(res: dict) -> list[str]:
 
 
 def test_machine_reread_clears_only_the_confirmed_block():
-    assert "orthographic_diacritic_drift" in _cats(run_all_validators(_drift_env()))
+    from akshara.proofing.ledger import compute_page_text_sha256
+
+    env = _drift_env()
+    p6_sha = compute_page_text_sha256([b for b in env["blocks"] if b["page_number"] == 6])
+    assert "orthographic_diacritic_drift" in _cats(run_all_validators(env))
     # A re-read that confirmed some other block leaves the flag open.
-    other = run_all_validators(_drift_env(), proof_ledger=_reread_ledger(["p0006-b0009"]))
+    other = run_all_validators(env, proof_ledger=_reread_ledger(["p0006-b0009"], page_text_sha256=p6_sha))
     assert "orthographic_diacritic_drift" in _cats(other)
     # A re-read that confirmed this exact block as printed downgrades it to a preserved variant.
-    same = run_all_validators(_drift_env(), proof_ledger=_reread_ledger(["p0006-b0001"]))
+    same = run_all_validators(env, proof_ledger=_reread_ledger(["p0006-b0001"], page_text_sha256=p6_sha))
     assert "orthographic_compositor_variant" in _cats(same)
     # An unevidenced bulk stamp clears nothing.
     stamp = _bulk_stamp(6, None)
     for rec in stamp["pages"].values():
         rec.update(status="unreviewed", signoff_method="legacy_unevidenced")
-    assert "orthographic_diacritic_drift" in _cats(run_all_validators(_drift_env(), proof_ledger=stamp))
+    assert "orthographic_diacritic_drift" in _cats(run_all_validators(env, proof_ledger=stamp))
 
 
 @pytest.mark.parametrize(
@@ -282,6 +286,8 @@ def test_machine_reread_clears_only_the_confirmed_block():
 )
 def test_committed_ledgers_are_honest(ledger_path: Path):
     """Every committed ledger loads, and every claim is backed by its own kind of evidence."""
+    from akshara.proofing.ledger import verify_ledger_scan_check_files
+
     data = json.loads(ledger_path.read_text(encoding="utf-8"))
     validate_data("correction_and_proof", data)
     proposals_dir = ledger_path.parent / "proposals"
@@ -297,6 +303,8 @@ def test_committed_ledgers_are_honest(ledger_path: Path):
             assert rec["attestation"]["proposal_sha256"] in attested_shas, f"page {pn}: no attested file on record"
         if rec["signoff_method"] == "legacy_unevidenced":
             assert rec["status"] == "unreviewed"
+    ev_problems = verify_ledger_scan_check_files(ledger_path.parent.name, data, paths=RepoPaths.from_root())
+    assert ev_problems == {}, ev_problems
 
 
 def test_describe_provenance_does_not_call_community_or_blocked_editions_machine_checked():
@@ -546,3 +554,196 @@ def test_footnote_parity_counts_epigraph_callouts() -> None:
     ]
     found = [i for i in validate_apparatus_and_integrity(pages, blocks) if i.category == "footnote_marker_mismatch"]
     assert found == []
+
+
+def test_machine_reread_empty_page_text_sha256_fails_closed() -> None:
+    env = _drift_env()
+    empty_ledger = _reread_ledger(["p0006-b0001"])  # page_text_sha256 == ""
+    res = run_all_validators(env, proof_ledger=empty_ledger)
+    # Empty page_text_sha256 must never silently pass or downgrade a review flag.
+    assert "orthographic_diacritic_drift" in _cats(res)
+    assert "orthographic_compositor_variant" not in _cats(res)
+    assert res["readiness"]["reread_page_count"] == 0
+    assert res["readiness"]["stale_proof_page_count"] == 1
+
+    # Also test evaluate_edition_readiness directly with blocks supplied and missing/whitespace hash.
+    whitespace_ledger = json.loads(json.dumps(empty_ledger))
+    whitespace_ledger["pages"]["6"]["page_text_sha256"] = "   "
+    rd = evaluate_edition_readiness(
+        env["pages"], [], blocks=env["blocks"], proof_ledger=whitespace_ledger, run_id="run-1"
+    )
+    assert rd["reread_page_count"] == 0
+    assert rd["stale_proof_page_count"] == 1
+
+
+def test_scan_confirmed_upgrades_are_scoped_by_category(tmp_path: Path) -> None:
+    from akshara.proofing.ledger import record_scan_checks
+
+    repo = _mini_repo(tmp_path)
+    # Modelled on Loveday (1914) p. 115 p0115-b0004: block carries BOTH an unlinked endnote callout
+    # (`footnote_marker_mismatch`) AND diacritic drift (`Rajput` vs book-wide `Rájput`) AND a script anomaly (`vấgân`).
+    blocks = [
+        {
+            "block_id": f"p{i:04d}-b0001",
+            "page_number": i,
+            "reading_order": 1,
+            "type": "body",
+            "bbox": [80, 100, 900, 300],
+            "tagged_text": "The Rájput chiefs of Rájputána.",
+            "plain_text": "The Rájput chiefs of Rájputána.",
+        }
+        for i in range(1, 6)
+    ] + [
+        {
+            "block_id": "p0006-b0001",
+            "page_number": 6,
+            "reading_order": 1,
+            "type": "body",
+            "bbox": [80, 100, 900, 600],
+            "tagged_text": 'As Chailley-Bert says, "guère—sauf" (<i>a</i>) Rajput local.<sup>1</sup> See vấgân.',
+            "plain_text": 'As Chailley-Bert says, "guère—sauf" (a) Rajput local.1 See vấgân.',
+        },
+        {
+            "block_id": "p0006-b0002",
+            "page_number": 6,
+            "reading_order": 2,
+            "type": "footnote",
+            "note_label": "a",
+            "bbox": [80, 820, 900, 900],
+            "tagged_text": "(<i>a</i>) Chailley-Bert, <i>L'Inde</i>, p. 7.",
+            "plain_text": "(a) Chailley-Bert, L'Inde, p. 7.",
+        },
+    ]
+    pages = _pages(6)
+    env = {"book_id": "bk", "run_id": "run-1", "pages": pages, "blocks": blocks}
+
+    sc_dir = repo.book_dir("bk") / "scan_checks"
+    sc_dir.mkdir(parents=True, exist_ok=True)
+    sc_diacritic = sc_dir / "2026-11-25-diacritic.json"
+    atomic_write_json(
+        sc_diacritic,
+        {
+            "version": "scan-check-v1",
+            "book_id": "bk",
+            "check_id": "scan-check-diacritic",
+            "base_run_id": "run-1",
+            "reviewer": "visual-audit",
+            "checked_at": "2026-11-25T00:00:00Z",
+            "checks": [
+                {
+                    "page_number": 6,
+                    "block_id": "p0006-b0001",
+                    "token": "guère—sauf / Rajput",
+                    "verdict": "printed_as_read",
+                    "categories": ["rare_character", "orthographic_diacritic_drift"],
+                    "note": "Printed diacritics confirmed at 300 DPI.",
+                }
+            ],
+        },
+    )
+    record_scan_checks("bk", sc_diacritic, pages=pages, blocks=blocks, paths=repo)
+    ledger = load_proof_ledger("bk", paths=repo)
+    assert ledger["pages"]["6"]["evidence"]["confirmed_categories_by_block"] == {
+        "p0006-b0001": ["orthographic_diacritic_drift", "rare_character"]
+    }
+
+    res1 = run_all_validators(env, declared_scripts=["Latin"], proof_ledger=ledger)
+    cats1 = {it["category"]: it["severity"] for it in res1["items"] if it["page_number"] == 6}
+    assert cats1["orthographic_compositor_variant"] == "informational"
+    # Footnote marker mismatch and script anomaly on the SAME block MUST NOT be silenced by a diacritic check!
+    assert cats1["footnote_marker_mismatch"] == "review"
+    assert cats1["script_anomaly"] == "review"
+
+    # Adding a separate scan check explicitly covering footnote_marker_mismatch upgrades ONLY that category.
+    sc_fn = sc_dir / "2026-11-25-fn.json"
+    atomic_write_json(
+        sc_fn,
+        {
+            "version": "scan-check-v1",
+            "book_id": "bk",
+            "check_id": "scan-check-fn",
+            "base_run_id": "run-1",
+            "reviewer": "visual-audit",
+            "checked_at": "2026-11-25T00:05:00Z",
+            "checks": [
+                {
+                    "page_number": 6,
+                    "block_id": "p0006-b0001",
+                    "token": "local.1",
+                    "verdict": "printed_as_read",
+                    "category": "footnote_marker_mismatch",
+                    "note": "Superscript 1 refers to Appendix B endnote.",
+                }
+            ],
+        },
+    )
+    record_scan_checks("bk", sc_fn, pages=pages, blocks=blocks, paths=repo)
+    res2 = run_all_validators(env, declared_scripts=["Latin"], proof_ledger=load_proof_ledger("bk", paths=repo))
+    cats2 = {it["category"]: it["severity"] for it in res2["items"] if it["page_number"] == 6}
+    assert cats2["footnote_compositor_variant"] == "informational"
+    assert cats2["script_anomaly"] == "review"
+
+
+def test_verify_ledger_scan_check_files_flags_missing_drifted_and_unbacked_blocks(tmp_path: Path) -> None:
+    from akshara.proofing.ledger import record_scan_checks, verify_ledger_scan_check_files
+
+    repo = _mini_repo(tmp_path)
+    pages = _pages(2)
+    blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "body",
+            "tagged_text": "Printed text.",
+            "plain_text": "Printed text.",
+        }
+    ]
+    sc_dir = repo.book_dir("bk") / "scan_checks"
+    sc_dir.mkdir(parents=True, exist_ok=True)
+    sc_path = sc_dir / "2026-11-25.json"
+    doc = {
+        "version": "scan-check-v1",
+        "book_id": "bk",
+        "check_id": "scan-check-2026-11-25",
+        "base_run_id": "run-1",
+        "reviewer": "visual-audit",
+        "checked_at": "2026-11-25T00:00:00Z",
+        "checks": [
+            {
+                "page_number": 1,
+                "block_id": "p0001-b0001",
+                "token": "Printed",
+                "verdict": "printed_as_read",
+                "note": "Matches 300-DPI crop.",
+            }
+        ],
+    }
+    atomic_write_json(sc_path, doc)
+    record_scan_checks("bk", sc_path, pages=pages, blocks=blocks, paths=repo)
+
+    # 1. Clean: matches on-disk sha256 and recorded block
+    ledger = load_proof_ledger("bk", paths=repo, verify_evidence_files=True)
+    assert verify_ledger_scan_check_files("bk", ledger, paths=repo) == {}
+
+    # 2. Drifted file (benign note edit without re-recording): sha256 mismatch flagged
+    doc["checks"][0]["note"] = "Edited note after recording."
+    atomic_write_json(sc_path, doc)
+    drift_probs = verify_ledger_scan_check_files("bk", ledger, paths=repo)
+    assert "1" in drift_probs and any("sha256 mismatch" in m for m in drift_probs["1"])
+    with pytest.raises(ValueError, match="sha256 mismatch"):
+        load_proof_ledger("bk", paths=repo, verify_evidence_files=True)
+
+    # 3. Unbacked block (file exists and even matches sha if rewritten, but omits page 1 / block p0001-b0001)
+    doc["checks"] = [
+        {"page_number": 2, "block_id": "p0002-b0001", "token": "Other", "verdict": "printed_as_read", "note": "p2"}
+    ]
+    atomic_write_json(sc_path, doc)
+    ledger["pages"]["1"]["evidence"]["verifications_sha256"] = hashlib.sha256(sc_path.read_bytes()).hexdigest()
+    block_probs = verify_ledger_scan_check_files("bk", ledger, paths=repo)
+    assert "1" in block_probs and any("p0001-b0001" in m for m in block_probs["1"])
+
+    # 4. Missing scan_checks file on disk
+    sc_path.unlink()
+    miss_probs = verify_ledger_scan_check_files("bk", ledger, paths=repo)
+    assert "1" in miss_probs and any("no matching file" in m for m in miss_probs["1"])

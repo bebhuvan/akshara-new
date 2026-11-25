@@ -469,3 +469,82 @@ def test_catalog_status_stale_edits_gc_safety_doctor_and_cli_commands(tmp_path: 
     atomic_write_text(repo.root / "SPRAWL_NOTES_TEMP.md", "# Unsanctioned doc sprawl\n")
     doc_sprawl = run_repo_doctor(paths=repo)
     assert any("Root Markdown sprawl" in issue["message"] for issue in doc_sprawl["issues"])
+
+
+def test_stale_edition_detection_tracks_book_toml_scan_checks_cover_and_scan_record(tmp_path: Path) -> None:
+    import os
+    from akshara.proofing.ledger import record_scan_checks
+
+    repo = _setup_mini_repo(tmp_path)
+    cfg = BookConfig(
+        book_id="stale-watch",
+        title="Stale Watch Test",
+        authors=["Author"],
+        publication_year=1900,
+        collection="indian-economic-history",
+        active_run_id="r1",
+    )
+    cfg.save(paths=repo)
+    b_dir = repo.book_dir("stale-watch")
+    ed = repo.edition_dir("indian-economic-history", "stale-watch")
+    ed.mkdir(parents=True, exist_ok=True)
+    ast_file = ed / "book_ast.json"
+    atomic_write_json(ast_file, {"book_id": "stale-watch", "run_id": "r1", "sections": []})
+
+    base_t = time.time() - 100.0
+    os.utime(ast_file, (base_t, base_t))
+    os.utime(b_dir / "book.toml", (base_t - 20.0, base_t - 20.0))
+
+    assert build_catalog_status(paths=repo, write_markdown=False)["books"][0]["has_uncompiled_edits"] is False
+
+    # Each of book.toml, scan_checks/*.json, cover.png, and scan_record.json must trigger stale detection.
+    (b_dir / "scan_checks").mkdir(parents=True, exist_ok=True)
+    targets = [
+        b_dir / "book.toml",
+        b_dir / "scan_checks" / "2026-11-25.json",
+        b_dir / "cover.png",
+        b_dir / "scan_record.json",
+    ]
+    for target in targets:
+        if target.name == "2026-11-25.json":
+            atomic_write_json(
+                target,
+                {
+                    "version": "scan-check-v1",
+                    "book_id": "stale-watch",
+                    "check_id": "sc-1",
+                    "base_run_id": "r1",
+                    "checks": [{"page_number": 1, "block_id": "p0001-b0001", "verdict": "printed_as_read"}],
+                },
+            )
+        elif target.name == "cover.png":
+            target.write_bytes(b"\x89PNG\r\n\x1a\n")
+        elif target.name == "scan_record.json":
+            atomic_write_json(target, {"archive_id": "test"})
+        os.utime(target, (base_t + 20.0, base_t + 20.0))
+        row = build_catalog_status(paths=repo, write_markdown=False)["books"][0]
+        assert row["has_uncompiled_edits"] is True, f"Missed stale edit on {target.name}"
+        os.utime(target, (base_t - 20.0, base_t - 20.0))
+
+    assert build_catalog_status(paths=repo, write_markdown=False)["books"][0]["has_uncompiled_edits"] is False
+
+    # Doctor must fail (severity=error) if proof_ledger.json cites a drifted scan_checks file.
+    sc_file = b_dir / "scan_checks" / "2026-11-25.json"
+    record_scan_checks(
+        "stale-watch",
+        sc_file,
+        pages=[{"page_number": 1, "source_page_sha256": "1" * 64}],
+        blocks=[{"block_id": "p0001-b0001", "page_number": 1, "type": "body", "tagged_text": "Hi"}],
+        paths=repo,
+    )
+    os.utime(b_dir / "proof_ledger.json", (base_t - 20.0, base_t - 20.0))
+    os.utime(sc_file, (base_t - 20.0, base_t - 20.0))
+    assert run_repo_doctor(paths=repo)["ok"] is True
+
+    # Mutate scan_checks file on disk without updating ledger -> doctor must report an error!
+    sc_doc = json.loads(sc_file.read_text(encoding="utf-8"))
+    sc_doc["checks"][0]["note"] = "drifted"
+    atomic_write_json(sc_file, sc_doc)
+    doc_bad = run_repo_doctor(paths=repo)
+    assert doc_bad["ok"] is False
+    assert any(i["severity"] == "error" and i["check"] == "proof_ledger:stale-watch" for i in doc_bad["issues"])

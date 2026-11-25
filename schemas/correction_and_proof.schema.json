@@ -130,6 +130,10 @@
               "verifications_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
               "reread_block_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
               "confirmed_block_ids": { "type": "array", "items": { "type": "string" } },
+              "confirmed_categories_by_block": {
+                "type": "object",
+                "additionalProperties": { "type": "array", "items": { "type": "string" } }
+              },
               "verdicts": { "type": "array", "items": { "type": "string" } }
             }
           },
@@ -146,6 +150,10 @@
                 "verifications_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
                 "reread_block_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
                 "confirmed_block_ids": { "type": "array", "items": { "type": "string" } },
+                "confirmed_categories_by_block": {
+                  "type": "object",
+                  "additionalProperties": { "type": "array", "items": { "type": "string" } }
+                },
                 "verdicts": { "type": "array", "items": { "type": "string" } }
               }
             }

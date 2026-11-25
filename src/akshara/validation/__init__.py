@@ -59,7 +59,8 @@ def run_all_validators(
     # signed off (hash-matched), or on the exact blocks a recorded machine re-read confirmed as
     # printed. Preserves authentic compositor spellings and sums under AGENTS.md §D4.
     run_id = envelope.get("run_id")
-    confirmed_blocks: set[str] = set()
+    confirmed_blocks_unscoped: set[str] = set()
+    confirmed_block_categories: dict[str, set[str]] = {}
     if proof_ledger and (proof_ledger.get("pages") or {}):
         ledger_pages = proof_ledger.get("pages") or {}
         by_p: dict[int, list[dict[str, Any]]] = {}
@@ -76,11 +77,20 @@ def run_all_validators(
             ):
                 verified_set.add(pnum)
             elif rec.get("signoff_method") == "machine_reread" and is_reread_record(rec, run_id=run_id):
-                rec_text_sha = str(rec.get("page_text_sha256") or "")
-                if rec_text_sha and rec_text_sha != compute_page_text_sha256(by_p.get(pnum, [])):
+                rec_text_sha = str(rec.get("page_text_sha256") or "").strip()
+                if not rec_text_sha or rec_text_sha != compute_page_text_sha256(by_p.get(pnum, [])):
                     continue
                 for ev in [rec.get("evidence") or {}, *(rec.get("additional_evidence") or [])]:
-                    confirmed_blocks.update(ev.get("confirmed_block_ids") or [])
+                    cat_map = ev.get("confirmed_categories_by_block")
+                    cat_map = cat_map if isinstance(cat_map, dict) else {}
+                    for bid in ev.get("confirmed_block_ids") or []:
+                        bid_s = str(bid)
+                        if bid_s in cat_map:
+                            confirmed_block_categories.setdefault(bid_s, set()).update(
+                                str(c).strip() for c in (cat_map.get(bid_s) or []) if str(c).strip()
+                            )
+                        else:
+                            confirmed_blocks_unscoped.add(bid_s)
         _SCAN_CONFIRMED_UPGRADES: dict[str, tuple[str, str]] = {
             "orthographic_diacritic_drift": (
                 "orthographic_compositor_variant",
@@ -107,7 +117,15 @@ def run_all_validators(
                 "Confirmed against scan (e.g. duplicate scan leaf or intentional boilerplate suppression).",
             ),
         }
-        if verified_set or confirmed_blocks:
+
+        def _is_block_confirmed_for_category(block_id: str | None, category: str) -> bool:
+            if block_id is None:
+                return False
+            if block_id in confirmed_blocks_unscoped:
+                return True
+            return category in confirmed_block_categories.get(block_id, set())
+
+        if verified_set or confirmed_blocks_unscoped or confirmed_block_categories:
             upgraded_verified: list[ReviewItem] = []
             for it in items:
                 if it.page_number in verified_set:
@@ -131,7 +149,7 @@ def run_all_validators(
                             block_id=it.block_id,
                         )
                     )
-                elif it.block_id is not None and it.block_id in confirmed_blocks:
+                elif _is_block_confirmed_for_category(it.block_id, it.category):
                     upgrade = _SCAN_CONFIRMED_UPGRADES.get(it.category)
                     if upgrade is not None and it.severity != "critical":
                         new_category, new_action = upgrade

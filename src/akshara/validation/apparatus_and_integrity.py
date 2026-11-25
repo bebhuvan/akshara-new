@@ -544,10 +544,12 @@ def evaluate_edition_readiness(
             blocks_by_page.setdefault(int(blk["page_number"]), []).append(blk)
 
     def _human_text_is_current(pnum: int, rec: dict[str, Any]) -> bool:
-        if blocks is None or not rec.get("page_text_sha256"):
+        if blocks is None:
             return True
+        rec_sha = str(rec.get("page_text_sha256") or "").strip()
+        if not rec_sha:
+            return False
         p_blks = blocks_by_page.get(pnum, [])
-        rec_sha = rec.get("page_text_sha256")
         if rec_sha == compute_page_text_sha256(p_blks):
             return True
         from akshara.extraction.line_wraps import resolve_book_line_wraps

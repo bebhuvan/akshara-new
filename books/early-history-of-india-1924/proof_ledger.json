@@ -428,7 +428,7 @@
           "kind": "scan_check",
           "verify_id": "scan-check-2026-11-24",
           "base_run_id": "g38-batch-v1",
-          "verifications_sha256": "880f24cdb1e686ff331a301bc29f8026eba287162650308d9aa03fdb5282750a",
+          "verifications_sha256": "ff64b2f6e289f90bb13b93e46d05ef6151d52ea133661cb1aa4dfdd33bfcbcd2",
           "reread_block_ids": [
             "p0150-b0005"
           ],

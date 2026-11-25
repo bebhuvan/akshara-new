@@ -18,6 +18,7 @@ from akshara.proofing.ledger import (
     record_machine_rereads,
     record_page_proof,
     record_scan_checks,
+    verify_ledger_scan_check_files,
 )
 from akshara.proofing.human_pages import (
     blocks_to_dp_text,
@@ -56,4 +57,5 @@ __all__ = [
     "save_book_corrections",
     "save_human_page",
     "signoff_page_local",
+    "verify_ledger_scan_check_files",
 ]
