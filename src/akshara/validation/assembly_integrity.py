@@ -273,9 +273,11 @@ def find_footnote_spills_into_body(
 def _is_transposed_footnote_page(footnotes: list[dict[str, Any]]) -> bool:
     return bool(footnotes) and all(
         int(f["bbox"][0]) > 250
-        and int(f["bbox"][1]) < 350
-        and int(f["bbox"][3]) > 500
         and (int(f["bbox"][3]) - int(f["bbox"][1])) > (int(f["bbox"][2]) - int(f["bbox"][0])) * 1.5
+        and (
+            (int(f["bbox"][1]) < 350 and int(f["bbox"][3]) > 500)
+            or ((int(f["bbox"][2]) - int(f["bbox"][0])) <= 150 and (int(f["bbox"][3]) - int(f["bbox"][1])) >= 80)
+        )
         for f in footnotes
     )
 

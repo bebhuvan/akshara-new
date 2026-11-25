@@ -724,3 +724,51 @@ def test_validate_compiled_edition_flags_escaped_html_pseudo_tags(tmp_path) -> N
     (ed_dir / "book_ast.json").write_text(json.dumps(bad_ast), encoding="utf-8")
     clean_report = validate_compiled_edition(ed_dir)
     assert not any(e["code"] == "escaped_html_pseudo_tag" for e in clean_report["errors"])
+
+
+def test_prose_below_footnotes_handles_side_by_side_sideways_footer_notes() -> None:
+    # Sideways page with two thin side-by-side footer notes along x=973..994; body prose sits above at x=926..970.
+    sideways_page = [
+        {
+            "block_id": "p0194-b0042",
+            "page_number": 194,
+            "type": "body",
+            "bbox": [926, 260, 945, 372],
+            "plain_text": "Note above footer.",
+        },
+        {
+            "block_id": "p0194-b0043",
+            "page_number": 194,
+            "type": "body",
+            "bbox": [944, 260, 970, 684],
+            "plain_text": "Second line above footer.",
+        },
+        {
+            "block_id": "p0194-b0044",
+            "page_number": 194,
+            "type": "footnote",
+            "bbox": [973, 179, 994, 606],
+            "plain_text": "1 First side-by-side footer note.",
+        },
+        {
+            "block_id": "p0194-b0045",
+            "page_number": 194,
+            "type": "footnote",
+            "bbox": [975, 768, 992, 988],
+            "plain_text": "2 Second side-by-side footer note.",
+        },
+    ]
+    assert ai.find_prose_below_footnotes(sideways_page) == []
+
+    # A prose block actually below the sideways footer (x0 > 975) is still flagged.
+    with_spill = [
+        *sideways_page,
+        {
+            "block_id": "p0194-b0046",
+            "page_number": 194,
+            "type": "body",
+            "bbox": [996, 260, 1000, 684],
+            "plain_text": "Spilled prose below sideways footer.",
+        },
+    ]
+    assert [b["block_id"] for b in ai.find_prose_below_footnotes(with_spill)] == ["p0194-b0046"]

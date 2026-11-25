@@ -18,7 +18,7 @@ from typing import Any
 from akshara.compiler.margin_notes import classify_margin_note_role
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
-from akshara.proofing.corrections import apply_book_corrections, load_book_corrections
+from akshara.proofing.corrections import load_book_corrections, prepare_post_correction_blocks
 from akshara.size_budget import measure_source
 from akshara.validation import assembly_integrity
 from akshara.validation.compiled_edition import (
@@ -299,7 +299,8 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                 counts["print_pdf_offpage_pages"] += ov["offpage_pages"]
 
         if cfg.active_run_id:
-            ir_path = repo.run_dir(cfg.book_id, cfg.active_run_id, kind="canonical") / "ir" / "blocks.json"
+            run_dir = repo.run_dir(cfg.book_id, cfg.active_run_id, kind="canonical")
+            ir_path = run_dir / "ir" / "blocks.json"
             if ir_path.is_file():
                 ir_doc = json.loads(ir_path.read_text(encoding="utf-8"))
                 pages = ir_doc.get("pages") or []
@@ -315,8 +316,13 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                 if not ir_doc.get("is_partial") and expected_pc and len(pages) != int(expected_pc):
                     counts["page_accounting_mismatches"] += 1
                 counts["raw_ir_blocks"] += len(ir_doc.get("blocks") or [])
-                corrected, _ = apply_book_corrections(
-                    ir_doc.get("blocks") or [], load_book_corrections(cfg.book_id, paths=repo)
+                corrected, _ = prepare_post_correction_blocks(
+                    ir_doc.get("blocks") or [],
+                    load_book_corrections(cfg.book_id, paths=repo),
+                    run_dir=run_dir,
+                    book_id=cfg.book_id,
+                    pages=pages,
+                    paths=repo,
                 )
                 counts["ast_content_blocks_missing"] += len(
                     assembly_integrity.find_content_blocks_missing_from_ast(ast_doc, corrected)
