@@ -265,6 +265,8 @@ _WIDE_LOWER = frozenset("mwæœ")
 _NARROW_CHARS = frozenset("iljItfr.,:;'\"!()[]|·-– ")
 _DIGIT_LIKE = frozenset("0123456789+=£₹$½¼¾⅓⅔⅛⅜⅝⅞")
 _HYPHEN_SPLIT_RE = re.compile(r"(?<=[-–—/])")
+# Unicode UAX #14 LB13 forbids line breaks before . ! ? : ; , ) ] even after whitespace (e.g. "Wheat ......").
+_BREAKABLE_WS_RE = re.compile(r"\s+(?![.!?:;,\)\]])")
 
 
 def _cell_plain(tagged: str) -> str:
@@ -326,7 +328,7 @@ def _measure_table_columns(
                     c_pref = max((_measure_em(ln, styled=styled) for ln in lines), default=0.0)
                     c_min = 0.0
                     for ln in lines:
-                        for tok in ln.split():
+                        for tok in _BREAKABLE_WS_RE.split(ln):
                             for chunk in _HYPHEN_SPLIT_RE.split(tok):
                                 if chunk:
                                     cm = _measure_em(chunk, styled=styled)

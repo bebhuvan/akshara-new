@@ -1160,3 +1160,9 @@ def test_commit_2f_typst_tables_zero_overlap_and_star_bbox(tmp_path: Path) -> No
         assert len(star_widths) >= 2 and min(star_widths) >= 2.2, (
             f"Asterisk glyph too narrow/microscopic: {star_widths}"
         )
+
+    from akshara.compiler.render_typst import _measure_table_columns
+
+    # Unicode UAX #14 LB13 forbids line breaks before `.` even after whitespace ("Wheat ......").
+    lb13_mins, _ = _measure_table_columns([], [{"cells": [{"tagged_text": "9 „ Wheat ......"}]}], 1)
+    assert lb13_mins[0] > 4.2, f"LB13 unbreakable leader width under-measured: {lb13_mins}"
