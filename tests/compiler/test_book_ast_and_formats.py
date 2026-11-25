@@ -1506,3 +1506,63 @@ def test_geometric_plate_caption_pairing_imprint_credits_and_crop_orientation(tm
     assert len(ast_doc["figures_index"]) == 1
     assert ast_doc["figures_index"][0]["crop_orientation"] == "rotated_cw_90"
     assert ast_doc["figures_index"][0]["bbox"] == [121, 121, 855, 895]
+
+
+def test_prose_table_deferral_part_dividers_twocol_lists_and_index_continuations() -> None:
+    from akshara.compiler.page_furniture import pull_back_preceding_part_divider, reorder_twocol_numbered_list_runs
+    from akshara.compiler.prose_seams import (
+        ends_mid_sentence_for_table_deferral,
+        is_index_entry_continuation,
+        is_syntactic_prose_continuation,
+    )
+
+    # 1. Mid-sentence table deferral fires on unfinished words/commas, NEVER on `.` or `:—` / `:--`.
+    assert ends_mid_sentence_for_table_deferral("trade had been affected. But im-") is True
+    assert ends_mid_sentence_for_table_deferral("of grain of about ten Candacas pays,") is True
+    assert ends_mid_sentence_for_table_deferral("The grants were these:—") is False
+    assert ends_mid_sentence_for_table_deferral("publication of that list:---") is False
+    assert ends_mid_sentence_for_table_deferral("represent all produce) :--") is False
+    assert ends_mid_sentence_for_table_deferral("Government stores and treasure.)") is False
+
+    # 2. Trailing function word + capitalized proper noun joins, while new-sentence articles do NOT.
+    assert is_syntactic_prose_continuation("agreement under which the", "English were permitted.") is True
+    assert is_syntactic_prose_continuation("end of March, and", "Kalyāni was stormed.") is True
+    assert is_syntactic_prose_continuation("engaged him to", "The Memorandum was prepared.") is False
+
+    # 3. Period-less index entries ending in a complete locator do NOT fuse with new lowercase headwords.
+    assert is_index_entry_continuation({"plain_text": "Abyssinian Church, 75"}, "acacia, 87, 113") is False
+    assert is_index_entry_continuation({"plain_text": "Chryse Island, 246, 259-61"}, "chrysolite, 167") is False
+    # Genuine continuations (prose phrase without locator comma, dash sub-entry, bare numbers) STILL join!
+    assert is_index_entry_continuation({"plain_text": "for 150"}, "years a company for trade, 6;") is True
+    assert is_index_entry_continuation({"plain_text": "Abyssinian Church, 75"}, "— bishop of, 76") is True
+    assert is_index_entry_continuation({"plain_text": "Adulis, 22, 23,"}, "29, 52") is True
+
+    # 4. Part-divider lookback pulls across a blank verso onto `PART TWO` / `BOOK II`, never onto prose/copyright.
+    blocks = [
+        {"page_number": 80, "type": "body", "plain_text": "End of chapter I."},
+        {"page_number": 81, "type": "heading", "plain_text": "PART TWO"},
+        {"page_number": 83, "type": "heading", "plain_text": "CHAPTER II"},
+    ]
+    assert pull_back_preceding_part_divider(blocks, 2, 0) == 1
+    copyright_blocks = [
+        {"page_number": 2, "type": "heading", "plain_text": "COPYRIGHT 1917"},
+        {"page_number": 3, "type": "heading", "plain_text": "CHAPTER I"},
+    ]
+    assert pull_back_preceding_part_divider(copyright_blocks, 1, 0) == 1
+
+    # 5. Two-column numbered list_items reorder column-major; single-column countdowns stay untouched.
+    twocol = [
+        {"type": "list_item", "bbox": [123, 172, 335, 190], "plain_text": "1. Orchideae."},
+        {"type": "list_item", "bbox": [457, 172, 622, 189], "plain_text": "3. Leguminosae."},
+        {"type": "list_item", "bbox": [123, 193, 338, 211], "plain_text": "2. Gramineae."},
+        {"type": "list_item", "bbox": [456, 193, 742, 212], "plain_text": "4. Compositae."},
+    ]
+    reordered = reorder_twocol_numbered_list_runs(twocol)
+    assert [b["plain_text"].split(".")[0] for b in reordered] == ["1", "2", "3", "4"]
+    countdown = [
+        {"type": "list_item", "bbox": [120, 100, 600, 120], "plain_text": "4. Quaternary."},
+        {"type": "list_item", "bbox": [120, 130, 600, 150], "plain_text": "3. Tertiary."},
+        {"type": "list_item", "bbox": [120, 160, 600, 180], "plain_text": "2. Mesozoic."},
+        {"type": "list_item", "bbox": [120, 190, 600, 210], "plain_text": "1. Palaeozoic."},
+    ]
+    assert [b["plain_text"].split(".")[0] for b in reorder_twocol_numbered_list_runs(countdown)] == ["4", "3", "2", "1"]

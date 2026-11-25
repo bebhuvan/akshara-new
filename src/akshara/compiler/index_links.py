@@ -10,13 +10,22 @@ from typing import Any
 _ANY_FOLIO_RE = re.compile(r"\[\[(?:FN)?FOLIO:(\d+):(.*?)\]\]")
 _STRIP_HTML_TAGS_RE = re.compile(r"<[^>]+>")
 _INDEX_LOCATOR_NUM_RE = re.compile(
-    r"(?:(?<=,\s)|(?<=;\s)|(?<=:\s)|(?<=\.\s)|(?<=[–—-]))(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))"
+    r"(?:(?<=,\s)|(?<=;\s)|(?<=:\s)|(?<=\.\s)|(?<=[–—-]))(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)(?!\w)|\s*$))"
     r"|(?-i:(?<![A-Za-z0-9.])([ivx]{1,5})(?=\.(?:\s+\d|\s*$)))",
     re.IGNORECASE,
 )
 _INDEX_VOL_MARKER_END_RE = re.compile(r"(?:^|[\s(,;:])([ivx]{1,5})\.$")
 _INDEX_LEADING_LOCATOR_RE = re.compile(
-    r"^(\s*)(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)|\s*$))",
+    r"^(\s*)(\d{1,4}|[ivxlcdm]{1,7})(?=(?:\s*[,;.:]|\s*[–—-]\s*(?:\d+|[ivxlcdm]+)(?!\w)|\s*$))",
+    re.IGNORECASE,
+)
+_MIDWORD_ROMAN_HYPHEN_RE = re.compile(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]-$")
+_THOUSANDS_ZERO_TAIL_RE = re.compile(r"^,\s*0\d{2}(?!\d)")
+_MULTI_GROUP_NUM_TAIL_RE = re.compile(r"^,\d{2,3},\d{3}(?!\d)")
+_CURRENCY_BEFORE_RE = re.compile(r"(?:£|Rs\.?|₹|\$|rupees?|pounds?|dollars?)\s*$", re.IGNORECASE)
+_CURRENCY_GROUP_BEFORE_RE = re.compile(r"(?:£|Rs\.?|₹|\$|rupees?|pounds?|dollars?)\s*\d[\d,]*,$", re.IGNORECASE)
+_UNIT_OR_PENCE_AFTER_RE = re.compile(
+    r"^\s*(?:[ds]\.(?!\w)|(?:st|nd|rd|th|oz\.?|lbs?\.?|cwts?\.?|ft\.?|per\s+cent|%)\b)",
     re.IGNORECASE,
 )
 _INDEX_ABBREV_DOT_END_RE = re.compile(
@@ -164,6 +173,7 @@ def linkify_index_folios_html(
     book_volume: int | None = None,
     entry_volume_state: list[int | None] | None = None,
     format_link: Callable[[str, str, int], str] | None = None,
+    next_line_plain: str = "",
 ) -> str:
     if not folio_targets or not rendered_html:
         return rendered_html
@@ -199,9 +209,24 @@ def linkify_index_folios_html(
             before_txt = prefix_plain + before_seg
             after_seg = seg[end:]
             after_txt = after_seg + suffix_plain
+            era_after = f"{after_txt} {next_line_plain}" if (next_line_plain and not after_txt.strip()) else after_txt
 
-            if _INDEX_ERA_BEFORE_RE.search(before_txt) or _INDEX_ERA_AFTER_RE.search(after_txt):
+            if _INDEX_ERA_BEFORE_RE.search(before_txt) or _INDEX_ERA_AFTER_RE.search(era_after):
                 return tok
+            if not tok.isdigit() and _MIDWORD_ROMAN_HYPHEN_RE.search(before_txt):
+                return tok
+            if tok.isdigit():
+                if (
+                    _THOUSANDS_ZERO_TAIL_RE.match(after_txt)
+                    or _MULTI_GROUP_NUM_TAIL_RE.match(after_txt)
+                    or _CURRENCY_BEFORE_RE.search(before_txt)
+                    or _UNIT_OR_PENCE_AFTER_RE.match(after_txt)
+                ):
+                    return tok
+                if re.search(r"\d,$", before_seg) and (
+                    tok.startswith("0") or _CURRENCY_GROUP_BEFORE_RE.search(before_txt)
+                ):
+                    return tok
             if re.search(r"\bvol(?:ume)?\.?\s*$", before_txt, re.I):
                 vol_n = int(tok) if tok.isdigit() else _roman_to_int(tok)
                 if vol_n is not None:
@@ -249,6 +274,8 @@ def linkify_index_folios_html(
                     if int(expanded) <= int(left_num):
                         return tok
                     lookup_tok = expanded
+                elif int(tok) <= int(left_num):
+                    return tok
 
             # A Roman numeral in capitals (regnal or table number, initial) only matches a folio printed in
             # capitals; it never falls back to the lowercase front-matter folio (D70).
@@ -299,6 +326,35 @@ def linkify_index_folios_html(
     if entry_volume_state is not None:
         entry_volume_state[0] = cur_vol[0]
     return "".join(out)
+
+
+def linkify_index_entry_lines(
+    raw_lines: list[str],
+    rendered_lines_html: list[str],
+    *,
+    folio_targets: dict[str, tuple[str, int]] | None,
+    build_href: Callable[[str, int], str],
+    book_volume: int | None = None,
+) -> list[str]:
+    """Linkify a multi-line index entry line-by-line while preserving cross-line volume and era (`B.C.`) context."""
+    plain_lines = [re.sub(r"<[^>]+>", "", ln).strip() for ln in raw_lines]
+    vol_state: list[int | None] = [None]
+    out: list[str] = []
+    for i, ln_html in enumerate(rendered_lines_html):
+        prev_plain = plain_lines[i - 1] if i > 0 else ""
+        next_plain = plain_lines[i + 1] if i + 1 < len(plain_lines) else ""
+        out.append(
+            linkify_index_folios_html(
+                ln_html,
+                folio_targets=folio_targets,
+                build_href=build_href,
+                allow_leading_locator=index_line_continues_locators(prev_plain),
+                book_volume=book_volume,
+                entry_volume_state=vol_state,
+                next_line_plain=next_plain,
+            )
+        )
+    return out
 
 
 def linkify_index_folios_tagged(

@@ -89,9 +89,99 @@ def is_repeated_section_furniture(
 
 
 _COLUMN_HEAD_WORDS = frozenset({"PAGE", "PAGES", "FOLIO", "FOLIOS", "CHAP", "CHAPTER"})
+_PART_DIVIDER_HEAD_RE = re.compile(
+    r"^\s*(?:PART|BOOK|SECTION|DIVISION|SERIES)\s+"
+    r"(?:[IVXLCDM\d]+|ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|FIRST|SECOND|THIRD|FOURTH|FIFTH)\b",
+    re.IGNORECASE,
+)
+_NUMBERED_LIST_ITEM_RE = re.compile(r"^\s*(\d{1,2})\.\s+")
 
 
 def is_bare_column_head(text: str) -> bool:
     """A digitless "PAGE" / "CHAPTER PAGE" column head over a contents or index list: furniture, not a title (D47)."""
     words = re.sub(r"<[^>]+>", "", text).replace(".", " ").upper().split()
     return bool(words) and len(" ".join(words)) <= 14 and all(w in _COLUMN_HEAD_WORDS for w in words)
+
+
+def pull_back_preceding_part_divider(
+    clean_blocks: list[dict[str, Any]],
+    chosen_idx: int,
+    cursor_idx: int,
+) -> int:
+    """Pull a section start back to include a same-page level-1 heading or an immediately preceding
+    standalone Part/Book half-title divider leaf (up to 2 pages back across a blank verso).
+    """
+    if chosen_idx <= cursor_idx:
+        return chosen_idx
+    actual_p = int(clean_blocks[chosen_idx]["page_number"])
+    above_b = clean_blocks[chosen_idx - 1]
+    if (
+        above_b.get("type") == "heading"
+        and int(above_b["page_number"]) == actual_p
+        and int(above_b.get("heading_level") or 2) == 1
+    ):
+        chosen_idx -= 1
+    if chosen_idx <= cursor_idx:
+        return chosen_idx
+    prev_blk = clean_blocks[chosen_idx - 1]
+    prev_p = int(prev_blk["page_number"])
+    if not (actual_p - 2 <= prev_p < actual_p):
+        return chosen_idx
+    first_prev = chosen_idx - 1
+    while first_prev > cursor_idx and int(clean_blocks[first_prev - 1]["page_number"]) == prev_p:
+        first_prev -= 1
+    prev_page_blocks = clean_blocks[first_prev:chosen_idx]
+    if (
+        1 <= len(prev_page_blocks) <= 4
+        and all(b.get("type") == "heading" for b in prev_page_blocks)
+        and _PART_DIVIDER_HEAD_RE.match(str(prev_page_blocks[0].get("plain_text") or "").replace("\n", " ").strip())
+    ):
+        return first_prev
+    return chosen_idx
+
+
+def reorder_twocol_numbered_list_runs(p_blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Reorder a contiguous run of numbered `list_item` blocks emitted row-by-row across two disjoint
+    columns (`1, 6, 2, 7, ..., 5, 10`) into column-major sequential order (`1..10`).
+    """
+    if len(p_blocks) < 4:
+        return p_blocks
+    out = list(p_blocks)
+    idx = 0
+    while idx < len(out):
+        if out[idx].get("type") != "list_item":
+            idx += 1
+            continue
+        end = idx + 1
+        while end < len(out) and out[end].get("type") == "list_item":
+            end += 1
+        run = out[idx:end]
+        if len(run) >= 4:
+            parsed: list[tuple[int, int, int, int, dict[str, Any]]] = []
+            ok = True
+            for b in run:
+                m = _NUMBERED_LIST_ITEM_RE.match(str(b.get("plain_text") or ""))
+                bb = b.get("bbox")
+                if not m or not (isinstance(bb, list) and len(bb) == 4) or bb == [0, 0, 1000, 1000]:
+                    ok = False
+                    break
+                parsed.append((int(m.group(1)), int(bb[0]), int(bb[1]), int(bb[2]), b))
+            if ok:
+                raw_nums = [x[0] for x in parsed]
+                expected = list(range(1, len(parsed) + 1))
+                if raw_nums != expected and sorted(raw_nums) == expected:
+                    # Find a clean horizontal column split `max(left.x1) <= min(right.x0) + 20`.
+                    xs_sorted = sorted(parsed, key=lambda x: x[1])
+                    best_split = None
+                    for cut in range(2, len(xs_sorted) - 1):
+                        left_grp = xs_sorted[:cut]
+                        right_grp = xs_sorted[cut:]
+                        if max(x[3] for x in left_grp) <= min(x[1] for x in right_grp) + 20:
+                            col_major = sorted(left_grp, key=lambda x: x[2]) + sorted(right_grp, key=lambda x: x[2])
+                            if [x[0] for x in col_major] == expected:
+                                best_split = [x[4] for x in col_major]
+                                break
+                    if best_split is not None:
+                        out[idx:end] = best_split
+        idx = end
+    return out

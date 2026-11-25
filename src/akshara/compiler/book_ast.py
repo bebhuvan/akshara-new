@@ -37,6 +37,8 @@ from akshara.compiler.page_furniture import (
     CHAPTER_HEAD_RE,
     is_bare_column_head,
     is_repeated_section_furniture,
+    pull_back_preceding_part_divider,
+    reorder_twocol_numbered_list_runs,
 )
 from akshara.compiler.plate_figures import (
     build_figure_node,
@@ -52,6 +54,8 @@ from akshara.compiler.prose_seams import (
     is_index_entry_continuation,
     is_plate_apparatus_block,
     is_syntactic_prose_continuation,
+    select_page_lead_block,
+    should_defer_mid_sentence_table,
 )
 from akshara.compiler.section_notes import (
     assemble_global_footnotes,
@@ -372,6 +376,8 @@ def build_book_ast(
         def _flush_table() -> None:
             nonlocal open_table, table_counter
             if open_table is not None:
+                defer_tbl = bool(open_table.pop("_defer_after_paragraph", False)) and open_paragraph is not None
+                target_list = pending_deferred_nodes if defer_tbl else nodes
                 normalize_ast_table_columns(open_table)
                 apply_ast_header_colspans(open_table)
                 # Guard against 0-data-row, 1-row pseudo-tables, or 1-cell index column labels (e.g. 'Page')
@@ -391,7 +397,7 @@ def build_book_ast(
                     if open_table.get("caption_tagged"):
                         orphan_parts.insert(0, str(open_table["caption_tagged"]))
                     if orphan_parts:
-                        nodes.append(
+                        target_list.append(
                             {
                                 "kind": "paragraph",
                                 "block_ids": [
@@ -428,7 +434,7 @@ def build_book_ast(
                             inferred_cap_tagged = str(nodes[-1].get("tagged_text") or cand_h).replace("\n", " ").strip()
                 if inferred_cap_tagged and not open_table.get("caption_tagged"):
                     open_table["caption_tagged"] = inferred_cap_tagged
-                nodes.append(open_table)
+                target_list.append(open_table)
                 tables_index.append(
                     {
                         "table_id": t_id,
@@ -468,7 +474,7 @@ def build_book_ast(
                 prev_sec_page = pnum
                 continue
 
-            p_blocks = blocks_by_page.get(pnum, [])
+            p_blocks = reorder_twocol_numbered_list_runs(blocks_by_page.get(pnum, []))
             active_p_blocks = [
                 b
                 for b in p_blocks
@@ -483,17 +489,7 @@ def build_book_ast(
                 open_end = int(open_paragraph["end_page"]) if open_paragraph is not None else pnum - 1
                 pair_dec = cont_map.get(f"{open_end:04d}_{pnum:04d}", {})
                 pjoin_top = pair_dec.get("prose_join") or {}
-                first_blk = active_p_blocks[0]
-                if (
-                    open_paragraph is not None
-                    and open_paragraph.get("kind") in {"paragraph", "blockquote"}
-                    and ends_incomplete_prose(open_paragraph["tagged_text"])
-                ):
-                    # The reader may list a cut and its caption before the text that finishes the sentence: judge the
-                    # join on that text; the figure is then held until the paragraph closes (D53.3).
-                    first_blk = next(
-                        (b for b in active_p_blocks if b.get("type") not in {"illustration", "caption"}), first_blk
-                    )
+                first_blk = select_page_lead_block(active_p_blocks, open_paragraph)
                 page_lead_id = first_blk["block_id"]
                 intervening_clean = open_paragraph is not None and intervening_leaves_prose_free(
                     open_end, pnum, blocks_by_page, pages_by_num
@@ -607,7 +603,8 @@ def build_book_ast(
                         )
 
                 if btype == "table_caption":
-                    _flush_paragraph()
+                    if not should_defer_mid_sentence_table(open_paragraph, p_blocks, b_idx):
+                        _flush_paragraph()
                     _flush_table()
                     if is_bare_column_head(str(blk.get("plain_text") or "")):
                         discarded.append({"block_id": bid, "reason": "column_head"})
@@ -627,7 +624,11 @@ def build_book_ast(
                     continue
 
                 if btype == "table_row":
-                    _flush_paragraph()
+                    defer_tbl = bool(open_table and open_table.get("_defer_after_paragraph")) or (
+                        open_table is None and should_defer_mid_sentence_table(open_paragraph, p_blocks, b_idx)
+                    )
+                    if not defer_tbl:
+                        _flush_paragraph()
                     row_cells = _build_ast_table_cells(
                         blk,
                         global_footnotes,
@@ -680,6 +681,7 @@ def build_book_ast(
                             "header_rows": [],
                             "body_rows": [],
                             "margin_notes": list(attached_margins),
+                            **({"_defer_after_paragraph": True} if defer_tbl else {}),
                         }
                         pending_titles.clear()
                     else:
@@ -1807,14 +1809,7 @@ def _resolve_toc_anchored_specs(
                 )
                 clean_disp = m_dup_disp.group(1).strip() if m_dup_disp else display_title
                 display_title = f"{chosen_htxt.rstrip('.')}: {clean_disp}"[:130]
-            if chosen_idx > cursor_idx:
-                above_b = clean_blocks[chosen_idx - 1]
-                if (
-                    above_b.get("type") == "heading"
-                    and int(above_b["page_number"]) == actual_p
-                    and int(above_b.get("heading_level") or 2) == 1
-                ):
-                    chosen_idx -= 1
+            chosen_idx = pull_back_preceding_part_divider(clean_blocks, chosen_idx, cursor_idx)
         if starts and actual_p == starts[-1][1] and not CHAPTER_HEAD_RE.match(display_title):
             continue
         kind = _infer_section_kind(display_title, actual_p)

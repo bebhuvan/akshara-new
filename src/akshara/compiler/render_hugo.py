@@ -18,6 +18,7 @@ from akshara.compiler.index_links import (
     collect_folio_targets,
     index_line_continues_locators as index_line_continues_locators,
     infer_book_volume,
+    linkify_index_entry_lines,
     linkify_index_folios_html as linkify_index_folios_html,
 )
 from akshara.compiler.reading_edition import verse_inner_html
@@ -375,27 +376,24 @@ def _render_hugo_section_body_html(
             )
             body_parts.append(f'<p class="printed-toc-line">{inner}</p>')
         elif kind == "index_entry":
-            idx_lines = []
-            prev_plain_line = ""
-            vol_state: list[int | None] = [None]
-            for ln in split_tagged_lines(str(node.get("tagged_text") or "")):
-                if not ln.strip():
-                    continue
-                ln_html = _resolve_inline_markers_html(
+            raw_idx_lines = [ln for ln in split_tagged_lines(str(node.get("tagged_text") or "")) if ln.strip()]
+            rendered_idx_lines = [
+                _resolve_inline_markers_html(
                     ln, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids
                 )
-                idx_lines.append(
-                    _linkify_index_folios_html(
-                        ln_html,
-                        book_id=book_id,
-                        cur_file_slug=cur_file_slug,
-                        folio_targets=folio_targets,
-                        allow_leading_locator=index_line_continues_locators(prev_plain_line),
-                        book_volume=book_volume,
-                        entry_volume_state=vol_state,
-                    )
-                )
-                prev_plain_line = re.sub(r"<[^>]+>", "", ln).strip()
+                for ln in raw_idx_lines
+            ]
+            idx_lines = linkify_index_entry_lines(
+                raw_idx_lines,
+                rendered_idx_lines,
+                folio_targets=folio_targets,
+                build_href=lambda t_slug, t_pnum: (
+                    f"#page-{t_pnum}"
+                    if t_slug == cur_file_slug
+                    else f"/books/{book_id}/chapters/{t_slug}/#page-{t_pnum}"
+                ),
+                book_volume=book_volume,
+            )
             body_parts.append(f'<p class="index-entry">{"<br>".join(idx_lines)}</p>')
         elif kind == "margin_note":
             body_parts.append(f'<div class="prose-unit">{_margins([node])}</div>')

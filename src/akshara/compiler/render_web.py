@@ -18,8 +18,8 @@ from typing import Any
 from akshara.core import licence
 from akshara.compiler.index_links import (
     collect_folio_targets,
-    index_line_continues_locators,
     infer_book_volume,
+    linkify_index_entry_lines,
     linkify_index_folios_html,
 )
 from akshara.compiler.reading_edition import verse_inner_html
@@ -609,30 +609,26 @@ def _render_section_html(
                 f'<p class="printed-toc-line">{_resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</p>'
             )
         elif kind == "index_entry":
-            idx_lines_html = []
-            prev_plain_line = ""
-            vol_state: list[int | None] = [None]
-            for ln in split_tagged_lines(str(node["tagged_text"])):
-                if not ln.strip():
-                    continue
-                ln_html = _resolve_note_links_html(
+            raw_idx_lines = [ln for ln in split_tagged_lines(str(node["tagged_text"])) if ln.strip()]
+            rendered_idx_lines = [
+                _resolve_note_links_html(
                     ln,
                     scans_rel_prefix=scans_rel_prefix,
                     archive_id=archive_id,
                     emitted_ref_ids=emitted_ref_ids,
                     seen_page_ids=seen_page_ids,
                 )
-                idx_lines_html.append(
-                    _linkify_index_folios_html(
-                        ln_html,
-                        cur_slug=cur_slug,
-                        folio_targets=folio_targets,
-                        allow_leading_locator=index_line_continues_locators(prev_plain_line),
-                        book_volume=book_volume,
-                        entry_volume_state=vol_state,
-                    )
-                )
-                prev_plain_line = re.sub(r"<[^>]+>", "", ln).strip()
+                for ln in raw_idx_lines
+            ]
+            idx_lines_html = linkify_index_entry_lines(
+                raw_idx_lines,
+                rendered_idx_lines,
+                folio_targets=folio_targets,
+                build_href=lambda t_slug, t_pnum: (
+                    f"#page-{t_pnum}" if t_slug == cur_slug else f"{t_slug}.html#page-{t_pnum}"
+                ),
+                book_volume=book_volume,
+            )
             body_parts.append(f'<p class="index-entry">{"<br>".join(idx_lines_html)}</p>')
         elif kind == "figure":
             placeholder_txt = (

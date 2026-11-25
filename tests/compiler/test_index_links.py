@@ -309,3 +309,56 @@ def test_uppercase_roman_numerals_never_link_to_lowercase_folios() -> None:
     upper_targets = {**targets, "XII": ("03-intro", 12)}
     out_upper = linkify_index_folios_html("Dedication, XII, 25.", folio_targets=upper_targets, build_href=href)
     assert '<a class="index-folio-link" href="03-intro.html#page-12">XII</a>' in out_upper
+
+
+def test_index_links_guard_midword_roman_thousands_pence_and_linewrapped_era() -> None:
+    from akshara.compiler.index_links import linkify_index_entry_lines
+
+    targets = {
+        "i": ("00-pref", 1),
+        "1": ("01-ch", 1),
+        "4": ("01-ch", 4),
+        "10": ("01-ch", 10),
+        "130": ("02-ch", 130),
+        "166": ("02-ch", 166),
+        "184": ("03-ch", 184),
+        "244": ("04-ch", 244),
+        "286": ("04-ch", 286),
+        "302": ("05-ch", 302),
+        "303": ("05-ch", 303),
+    }
+
+    def href(s: str, p: int) -> str:
+        return f"{s}.html#page-{p}"
+
+    # 1. Mid-word Persian izafat `-i-` never links (`Kuh-i-Mubārak`, `Band-i-mudat`).
+    for persian in ("Kuh-i-Mubārak, 10.", "Band-i-mudat, 10."):
+        out = linkify_index_folios_html(persian, folio_targets=targets, build_href=href)
+        assert ">i<" not in out, out
+        assert "#page-10" in out
+
+    # 2. Thousands & currency figures (`Rs. 10,000`) never link, while compact page lists (`166,244`, `302,303`) DO.
+    out_cur = linkify_index_folios_html("Salary (Rs. 5 to Rs. 10,000), 286.", folio_targets=targets, build_href=href)
+    assert "#page-10" not in out_cur, out_cur
+    assert "#page-286" in out_cur
+    out_list = linkify_index_folios_html("Trade, 166,244; silver, 302,303.", folio_targets=targets, build_href=href)
+    assert "#page-166" in out_list and "#page-302" in out_list
+
+    # 3. Shillings/pence (`1s. 4d.`, `1d.`) never link even across inline emphasis tags.
+    out_pence = linkify_index_folios_html(
+        "Exchange fell to 1s. 4<em>d.</em>, 286; duty <em>1</em>d., 10.", folio_targets=targets, build_href=href
+    )
+    assert "#page-4" not in out_pence and '#page-1"' not in out_pence, out_pence
+    assert "#page-286" in out_pence and "#page-10" in out_pence
+
+    # 4. Line-wrapped B.C. dates (`(250–130\n<sc>B. C.</sc>)` and `184\nB.C.`) never link as page numbers.
+    raw_lines = ["Graeco-Bactrian kings (250–130", "<sc>B. C.</sc>), 286; founded 184", "B. C., 10."]
+    html_lines = [
+        "Graeco-Bactrian kings (250–130",
+        '<span class="sc">B. C.</span>), 286; founded 184',
+        "B. C., 10.",
+    ]
+    linked = linkify_index_entry_lines(raw_lines, html_lines, folio_targets=targets, build_href=href)
+    joined = "<br>".join(linked)
+    assert "#page-130" not in joined and "#page-184" not in joined, joined
+    assert "#page-286" in joined and "#page-10" in joined

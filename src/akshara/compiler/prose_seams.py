@@ -13,6 +13,20 @@ from akshara.core.tags import parse_tagged_text
 
 
 _TRAILING_CLOSERS_RE = re.compile(r"[\)\]\"'”’\}]+$")
+_COLON_DASH_INTRO_RE = re.compile(r"[:;]\s*[-–—]{1,4}\s*$")
+_DANGLING_FUNCTION_WORD_RE = re.compile(
+    r"\b(?:the|a|an|of|and|or|that|which|whose|by|from|into|upon|under|with|for|in|at|on|"
+    r"between|among|against|towards?)\s*$",
+    re.IGNORECASE,
+)
+_NEW_SENTENCE_CAP_START_RE = re.compile(
+    r"^(?:The|This|These|Those|It|There|Here|However|Moreover|Furthermore|Nevertheless|"
+    r"In|On|At|For|By|CHAPTER|CHAP\.|SECTION|APPENDIX|PART|BOOK|LECTURE)\b|\s*(?:\d+\.|\(\d+\))",
+)
+_INDEX_ENDS_COMPLETE_LOCATOR_RE = re.compile(
+    r"[,;–—-]\s*\d{1,4}(?:\s*[–—-]\s*\d{1,4})?(?:\s*(?:ff?\.?|sqq?\.?|n\.?))?\s*$",
+    re.IGNORECASE,
+)
 _PLATE_CREDIT_OR_LOCATOR_RE = re.compile(
     r"^\s*(?:[\(\[].*[\)\]]\.?$|(?:plate|fig\.?|figure|map|plan|vol\.|p\.|page)\b)|"
     r"\b(?:(?:sculp|del|pinx|lith|imp)\.?|engraved\b|photograph\b|"
@@ -89,6 +103,69 @@ def ends_incomplete_prose(prev_tagged: str) -> bool:
     return bool(prev_clean) and not ends_sentence_stop(prev_clean)
 
 
+def ends_mid_sentence_for_table_deferral(prev_tagged: str) -> bool:
+    """Return True when `prev_tagged` breaks genuinely mid-sentence (not at `.!?` or `:—`/`:-` introducing a table)."""
+    _, prev_plain, _ = parse_tagged_text(re.sub(r"\[\[(?:NOTE|FOLIO|FNFOLIO):[^\]]+\]\]", "", prev_tagged or ""))
+    prev_clean = prev_plain.rstrip()
+    if not prev_clean or ends_sentence_stop(prev_clean):
+        return False
+    core = _TRAILING_CLOSERS_RE.sub("", prev_clean).rstrip()
+    if not core or core[-1] in ":;—–" or _COLON_DASH_INTRO_RE.search(core):
+        return False
+    return True
+
+
+def select_page_lead_block(
+    active_p_blocks: list[dict[str, Any]],
+    open_paragraph: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Choose the lead block for cross-page paragraph join checks, skipping leading figures (D53.3) or
+    floating box tables that interrupt an unfinished sentence (`B9`).
+    """
+    first_blk = active_p_blocks[0]
+    if open_paragraph is None or open_paragraph.get("kind") not in {"paragraph", "blockquote"}:
+        return first_blk
+    prev_tagged = str(open_paragraph.get("tagged_text") or "")
+    if not ends_incomplete_prose(prev_tagged):
+        return first_blk
+    lead = next((b for b in active_p_blocks if b.get("type") not in {"illustration", "caption"}), first_blk)
+    if lead.get("type") in {"table_caption", "table_row"} and ends_mid_sentence_for_table_deferral(prev_tagged):
+        cand = next(
+            (
+                b
+                for b in active_p_blocks
+                if b.get("type") not in {"illustration", "caption", "table_caption", "table_row"}
+            ),
+            None,
+        )
+        if cand is not None and cand.get("type") in {"body", "blockquote"}:
+            if is_syntactic_prose_continuation(prev_tagged, str(cand.get("plain_text") or "")):
+                return cand
+    return lead
+
+
+def should_defer_mid_sentence_table(
+    open_paragraph: dict[str, Any] | None,
+    p_blocks: list[dict[str, Any]],
+    b_idx: int,
+) -> bool:
+    """Return True when a floating table starting at `p_blocks[b_idx]` splits `open_paragraph` mid-sentence
+    and resuming prose follows the table on the same page (`B9`).
+    """
+    if open_paragraph is None or open_paragraph.get("kind") not in {"paragraph", "blockquote"}:
+        return False
+    prev_tagged = str(open_paragraph.get("tagged_text") or "")
+    if not ends_mid_sentence_for_table_deferral(prev_tagged):
+        return False
+    after_tbl = next(
+        (nb for nb in p_blocks[b_idx + 1 :] if nb.get("type") not in {"table_row", "table_caption"}),
+        None,
+    )
+    if after_tbl is None or after_tbl.get("type") not in {"body", "blockquote"}:
+        return False
+    return is_syntactic_prose_continuation(prev_tagged, str(after_tbl.get("plain_text") or ""))
+
+
 def intervening_leaves_prose_free(
     open_end: int,
     pnum: int,
@@ -131,6 +208,10 @@ def is_index_entry_continuation(prev_node: dict[str, Any], next_plain: str) -> b
         re.I,
     )
     if prev_ends_complete:
+        return False
+    # In period-less indexes (e.g. `Abyssinian Church, 75` followed by `acacia, 87, 113`), an entry ending in a
+    # complete comma/dash-prefixed page locator does not fuse with a new lowercase headword entry.
+    if next_s[0].islower() and _INDEX_ENDS_COMPLETE_LOCATOR_RE.search(prev_last):
         return False
     return bool(
         next_s[0].islower()
@@ -179,23 +260,26 @@ def can_join_open_paragraph(
         return False
     if explicit_join:
         return True
+    arbiter_blocked = pjoin.get("verdict") == "keep_separate" and pjoin.get("rationale") != "deterministic_syntax_check"
     if logical_adjacent and open_end != pnum - 1:
-        return bool(pjoin.get("verdict") != "keep_separate" and ends_incomplete_prose(open_paragraph["tagged_text"]))
+        return bool(not arbiter_blocked and ends_incomplete_prose(open_paragraph["tagged_text"]))
     return bool(
-        pjoin.get("verdict") != "keep_separate"
+        not arbiter_blocked
         and is_syntactic_prose_continuation(open_paragraph["tagged_text"], str(next_blk.get("plain_text") or ""))
     )
 
 
 def is_syntactic_prose_continuation(prev_tagged: str, next_plain: str) -> bool:
-    """Return True when `prev_tagged` ends mid-sentence without terminal punctuation and `next_plain` begins lowercase."""
+    """Return True when `prev_tagged` ends mid-sentence without terminal punctuation and `next_plain`
+    begins lowercase, or begins a capitalized proper noun directly after a dangling determiner/conjunction/preposition.
+    """
     _, prev_plain, _ = parse_tagged_text(re.sub(r"\[\[NOTE:[^\]]+\]\]", "", prev_tagged or ""))
     prev_clean = prev_plain.rstrip()
     next_clean = (next_plain or "").lstrip()
-    if not prev_clean or not next_clean:
+    if not prev_clean or not next_clean or ends_sentence_stop(prev_clean):
         return False
-    return (
-        not ends_sentence_stop(prev_clean)
-        and next_clean[0].islower()
-        and not re.match(r"^[a-z]\s*[=+\-×÷]", next_clean)
-    )
+    if next_clean[0].islower():
+        return not re.match(r"^[a-z]\s*[=+\-×÷]", next_clean)
+    if next_clean[0].isupper() and _DANGLING_FUNCTION_WORD_RE.search(prev_clean):
+        return not bool(_NEW_SENTENCE_CAP_START_RE.match(next_clean))
+    return False
