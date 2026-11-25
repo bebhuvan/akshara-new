@@ -157,6 +157,63 @@ def test_corpus_evidence_scorecard_and_diff_on_synthetic_repo(tmp_path: Path) ->
     assert regressed_diff["ok"] is False
     assert "hard_corruption_nodes" in regressed_diff["regressed"]
 
+    # Footnote-embedded D1 tables with a total row must be counted and accepted when arithmetic_verified=True
+    ast_payload["sections"][0]["nodes"][2]["plain_text"] = "Clean diplomatic prose."
+    ast_payload["sections"][0]["footnotes"] = [
+        {
+            "note_id": "sec-01-fn-001",
+            "label": "1",
+            "tagged_text": "Summary:",
+            "is_unlinked": False,
+            "nodes": [
+                {
+                    "kind": "table",
+                    "table_id": "tbl-fn-001",
+                    "body_rows": [
+                        {"role": "data", "cells": [{"text": "10"}]},
+                        {"role": "total", "cells": [{"text": "10"}]},
+                    ],
+                },
+                {
+                    "kind": "table",
+                    "table_id": "tbl-fn-002",
+                    "body_rows": [{"role": "data", "cells": [{"text": "5"}]}],
+                },
+            ],
+        }
+    ]
+    ast_path.write_text(json.dumps(ast_payload), encoding="utf-8")
+    tm_path.write_text(
+        json.dumps(
+            {
+                "tables": [
+                    {"table_id": "tbl-001", "arithmetic_verified": False},
+                    {"table_id": "tbl-fn-001", "arithmetic_verified": True},
+                    {"table_id": "tbl-fn-002", "arithmetic_verified": True},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    fn_tbl_report = evaluate_corpus_evidence(paths)
+    assert fn_tbl_report["metrics"]["ast_tables"] == 3
+    assert fn_tbl_report["metrics"]["ast_tables_with_total_row"] == 1
+    assert fn_tbl_report["metrics"]["unjudged_tables_marked_verified"] == 1
+    tm_path.write_text(
+        json.dumps(
+            {
+                "tables": [
+                    {"table_id": "tbl-001", "arithmetic_verified": False},
+                    {"table_id": "tbl-fn-001", "arithmetic_verified": True},
+                    {"table_id": "tbl-fn-002", "arithmetic_verified": False},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    fn_tbl_clean = evaluate_corpus_evidence(paths)
+    assert fn_tbl_clean["metrics"]["unjudged_tables_marked_verified"] == 0
+
 
 def test_clean_repository_test_and_package_topology() -> None:
     root = RepoPaths.from_root().root

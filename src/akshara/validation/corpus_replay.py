@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from typing import Any
 
+from akshara.compiler.index_tree import iter_index_node_and_subentries
 from akshara.compiler.margin_notes import classify_margin_note_role
 from akshara.core.config import BookConfig
 from akshara.core.paths import RepoPaths
@@ -198,6 +199,13 @@ def _has_multiline_open_style(tagged_text: str) -> bool:
     return False
 
 
+def _iter_section_content_nodes(sec: dict[str, Any]) -> list[dict[str, Any]]:
+    nodes = [x for n in sec.get("nodes") or [] for x in iter_index_node_and_subentries(n)]
+    for fn in sec.get("footnotes") or []:
+        nodes.extend(fn.get("nodes") or [])
+    return nodes
+
+
 def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
     counts: dict[str, int] = {
         "compiled_books": 0,
@@ -348,7 +356,7 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
 
         tables_by_id: dict[str, bool] = {}
         for sec in ast_doc.get("sections") or []:
-            for node in sec.get("nodes") or []:
+            for node in _iter_section_content_nodes(sec):
                 kind = node.get("kind")
                 if kind == "table":
                     has_total = any(row.get("role") == "total" for row in (node.get("body_rows") or []))
@@ -400,6 +408,17 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                     if _has_hard_corruption(fn_txt):
                         counts["hard_corruption_nodes"] += 1
                     counts["adjacent_uncoalesced_style_tags"] += len(_ADJ_STYLE_TAG_RE.findall(fn_txt))
+                for mn in fn.get("margin_notes") or []:
+                    if (
+                        mn.get("role") == "locus"
+                        and classify_margin_note_role(str(mn.get("plain_text") or "")) != "locus"
+                    ):
+                        counts["false_locus_margin_notes"] += 1
+                    mn_txt = str(mn.get("tagged_text") or "")
+                    if mn_txt:
+                        if _has_hard_corruption(mn_txt):
+                            counts["hard_corruption_nodes"] += 1
+                        counts["adjacent_uncoalesced_style_tags"] += len(_ADJ_STYLE_TAG_RE.findall(mn_txt))
 
         tm_path = ed_dir / "datasets" / "tables_manifest.json"
         if tm_path.is_file():
