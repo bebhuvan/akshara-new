@@ -15,6 +15,7 @@ import difflib
 import hashlib
 import json
 import re
+import statistics
 from pathlib import Path
 from typing import Any
 
@@ -390,6 +391,80 @@ def _propagate_footnote_continuations(
     return out
 
 
+_TRANSPOSED_UPRIGHT_TEXT_TYPES = frozenset(
+    {
+        "body",
+        "footnote",
+        "heading",
+        "table_row",
+        "index_entry",
+        "toc_entry",
+        "list_item",
+        "blockquote",
+        "imprint",
+        "caption",
+        "margin_note",
+    }
+)
+
+
+def repair_transposed_upright_page_bboxes(
+    blocks: list[dict[str, Any]],
+    pages: list[dict[str, Any]] | None,
+) -> list[dict[str, Any]]:
+    """Compile-time repair for upright pages whose reader emitted Gemini-native `[y0, x0, y1, x1]` bboxes (`B8`).
+
+    Never mutates canonical run files on disk, skips sideways pages (`rotated_cw_90` / `rotated_ccw_90`),
+    skips explicit `figure_bbox_is_override` boxes, and leaves already-horizontal prefix blocks intact.
+    """
+    if not pages or not blocks:
+        return blocks
+    orient_by_page = {int(p.get("page_number") or 0): str(p.get("page_orientation") or "upright") for p in pages}
+    ratios_by_page: dict[int, list[float]] = {}
+    for blk in blocks:
+        if blk.get("type") not in _TRANSPOSED_UPRIGHT_TEXT_TYPES:
+            continue
+        bb = blk.get("bbox")
+        if not isinstance(bb, list) or len(bb) != 4 or bb == [0, 0, 1000, 1000]:
+            continue
+        if len(str(blk.get("plain_text") or "")) < 8:
+            continue
+        x0, y0, x1, y1 = (float(v) for v in bb)
+        ratios_by_page.setdefault(int(blk.get("page_number") or 0), []).append((y1 - y0) / max(1e-6, x1 - x0))
+
+    transposed_pages = {
+        pnum
+        for pnum, ratios in ratios_by_page.items()
+        if orient_by_page.get(pnum) == "upright" and len(ratios) >= 4 and statistics.median(ratios) > 2.5
+    }
+    if not transposed_pages:
+        return blocks
+
+    repaired: list[dict[str, Any]] = []
+    for blk in blocks:
+        pnum = int(blk.get("page_number") or 0)
+        bb = blk.get("bbox")
+        if (
+            pnum not in transposed_pages
+            or blk.get("figure_bbox_is_override")
+            or not isinstance(bb, list)
+            or len(bb) != 4
+            or bb == [0, 0, 1000, 1000]
+        ):
+            repaired.append(blk)
+            continue
+        b0, b1, b2, b3 = (int(v) for v in bb)
+        dx, dy = abs(b2 - b0), abs(b3 - b1)
+        is_already_horiz = (blk.get("type") in {"folio", "running_header"} and dx > dy and max(b1, b3) <= 120) or (
+            dx > dy * 1.6
+        )
+        if is_already_horiz:
+            repaired.append(blk)
+            continue
+        repaired.append({**blk, "bbox": [min(b1, b3), min(b0, b2), max(b1, b3), max(b0, b2)]})
+    return repaired
+
+
 def prepare_post_correction_blocks(
     raw_blocks: list[dict[str, Any]],
     corrections: list[dict[str, Any]],
@@ -434,6 +509,7 @@ def prepare_post_correction_blocks(
             "human_pages_applied": sorted(active_human),
             "stale_human_pages": sorted(stale_human),
         }
+    corrected = repair_transposed_upright_page_bboxes(corrected, pages)
     normalized = _normalize_ir_block_orthography(corrected)
     upgraded = upgrade_colonial_table_blocks(normalized)
 

@@ -559,3 +559,132 @@ def test_bucket_a_rendered_output_counters_and_pdf_overlap_inspector(tmp_path) -
     assert ov["table_overlap_pages"] == 1
     assert ov["overlap_pages"] == 1
     assert ov["offpage_pages"] == 0
+
+
+def test_repair_transposed_upright_page_bboxes_fixes_upright_only_and_keeps_sideways_and_prefixes() -> None:
+    from akshara.proofing.corrections import prepare_post_correction_blocks, repair_transposed_upright_page_bboxes
+
+    pages = [
+        {"page_number": 484, "page_orientation": "upright"},
+        {"page_number": 134, "page_orientation": "rotated_cw_90"},
+        {"page_number": 132, "page_orientation": "upright"},
+    ]
+    blocks = [
+        # Page 484: mixed horizontal prefix + transposed body & margin_notes (early-history p. 484 pattern)
+        {"block_id": "p0484-b1", "page_number": 484, "type": "folio", "bbox": [257, 56, 307, 70], "plain_text": "436"},
+        {
+            "block_id": "p0484-b2",
+            "page_number": 484,
+            "type": "body",
+            "bbox": [88, 88, 990, 120],
+            "plain_text": "Already horizontal opening line on the page.",
+        },
+        {
+            "block_id": "p0484-b3",
+            "page_number": 484,
+            "type": "margin_note",
+            "bbox": [230, 8, 294, 219],
+            "plain_text": "The Sena royal family originally Brahman.",
+        },
+        {
+            "block_id": "p0484-b4",
+            "page_number": 484,
+            "type": "body",
+            "bbox": [226, 91, 421, 989],
+            "plain_text": "Mr. Bhandarkar is perfectly right in this view.",
+        },
+        {
+            "block_id": "p0484-b5",
+            "page_number": 484,
+            "type": "margin_note",
+            "bbox": [428, 8, 482, 217],
+            "plain_text": "Earliest seat of the Sena family.",
+        },
+        {
+            "block_id": "p0484-b6",
+            "page_number": 484,
+            "type": "body",
+            "bbox": [430, 91, 610, 989],
+            "plain_text": "Another paragraph emitted in [y0, x0, y1, x1] coordinates.",
+        },
+        # Page 134: genuine rotated_cw_90 sideways table page -> MUST remain untouched
+        {
+            "block_id": "p0134-b1",
+            "page_number": 134,
+            "type": "table_row",
+            "bbox": [100, 50, 140, 900],
+            "plain_text": "Baluchistan | 100 | 200",
+        },
+        {
+            "block_id": "p0134-b2",
+            "page_number": 134,
+            "type": "table_row",
+            "bbox": [145, 50, 185, 900],
+            "plain_text": "Madras States | 300 | 400",
+        },
+        {
+            "block_id": "p0134-b3",
+            "page_number": 134,
+            "type": "table_row",
+            "bbox": [190, 50, 230, 900],
+            "plain_text": "Total | 400 | 600",
+        },
+        {
+            "block_id": "p0134-b4",
+            "page_number": 134,
+            "type": "footnote",
+            "bbox": [240, 50, 280, 900],
+            "plain_text": "* Census figure as modified.",
+        },
+        # Page 132: normal upright page with two tall 2-column footnotes (median h/w <= 2.5) -> MUST remain untouched
+        {
+            "block_id": "p0132-b1",
+            "page_number": 132,
+            "type": "body",
+            "bbox": [218, 77, 936, 218],
+            "plain_text": "Alexander marched down the Indus valley.",
+        },
+        {
+            "block_id": "p0132-b2",
+            "page_number": 132,
+            "type": "body",
+            "bbox": [218, 222, 936, 282],
+            "plain_text": "Philippos was then appointed satrap.",
+        },
+        {
+            "block_id": "p0132-b3",
+            "page_number": 132,
+            "type": "footnote",
+            "bbox": [212, 292, 564, 862],
+            "plain_text": "1 These details are taken from Curtius ix.",
+        },
+        {
+            "block_id": "p0132-b4",
+            "page_number": 132,
+            "type": "footnote",
+            "bbox": [588, 296, 937, 864],
+            "plain_text": "were forgotten and much confusion arose.",
+        },
+    ]
+
+    repaired = repair_transposed_upright_page_bboxes(blocks, pages)
+    by_id = {b["block_id"]: b["bbox"] for b in repaired}
+    # Upright page 484: already-horizontal prefix preserved, transposed blocks swapped to [x0, y0, x1, y1]
+    assert by_id["p0484-b1"] == [257, 56, 307, 70]
+    assert by_id["p0484-b2"] == [88, 88, 990, 120]
+    assert by_id["p0484-b3"] == [8, 230, 219, 294]
+    assert by_id["p0484-b4"] == [91, 226, 989, 421]
+    assert by_id["p0484-b5"] == [8, 428, 217, 482]
+    assert by_id["p0484-b6"] == [91, 430, 989, 610]
+    # Sideways page 134 and tall-2col page 132 are completely untouched
+    assert by_id["p0134-b1"] == [100, 50, 140, 900]
+    assert by_id["p0132-b3"] == [212, 292, 564, 862]
+    assert by_id["p0132-b4"] == [588, 296, 937, 864]
+    # Detector confirms 0 remaining transposed upright pages
+    assert ai.find_transposed_upright_pages(pages, repaired) == []
+    # Original input blocks were never mutated in place (`D1`)
+    assert blocks[3]["bbox"] == [226, 91, 421, 989]
+    # Wired through `prepare_post_correction_blocks`
+    prep_input = [{**b, "tagged_text": b["plain_text"]} for b in blocks]
+    prep_blocks, _ = prepare_post_correction_blocks(prep_input, [], pages=pages)
+    assert ai.find_transposed_upright_pages(pages, prep_blocks) == []
