@@ -299,7 +299,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--write-baseline", action="store_true", help="Commit-worthy: make this scorecard the new baseline"
     )
     p_bench.add_argument("--corpus", action="store_true", help="Run $0 full-corpus archival & anti-hack scorecard")
-    p_bench.add_argument("--save-snapshot", default=None, help="Save --corpus scorecard JSON to path")
+    p_bench.add_argument(
+        "--assembly-key",
+        action="store_true",
+        help="Score the frozen scan-confirmed Assembly Answer Key offline ($0, D77)",
+    )
+    p_bench.add_argument("--save-snapshot", default=None, help="Save --corpus or --assembly-key scorecard JSON to path")
     p_bench.add_argument(
         "--diff-snapshot", default=None, help="Diff --corpus scorecard against saved JSON; exit 1 on regression"
     )

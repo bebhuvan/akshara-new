@@ -72,6 +72,7 @@ from akshara.proofing import (
 from akshara.proofing.plate_sheet import build_plate_sheet
 from akshara.rubric import profile_pdf_and_select_canary, score_edition_rubric
 from akshara.source.archive_originals import build_originals_pdf, fetch_archive_source
+from akshara.validation.assembly_key import evaluate_assembly_key
 from akshara.validation.benchmarks import diff_runs, score_table_ground_truth
 from akshara.validation.corpus_replay import diff_corpus_snapshots, evaluate_corpus_evidence
 from akshara.validation.exam_runner import import_exam_run, run_exam_command
@@ -576,6 +577,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "shelf":
         res = build_library_portals(collection_slug=args.collection, paths=repo)
         print(json.dumps(res, indent=2))
+        return 0
+
+    if args.command == "benchmark" and args.assembly_key:
+        report = evaluate_assembly_key(paths=repo)
+        if args.save_snapshot:
+            atomic_write_json(Path(args.save_snapshot), report)
+        print(json.dumps(report, indent=2))
+        if args.check:
+            return 0 if report["ok"] else 1
         return 0
 
     if args.command == "benchmark" and args.corpus:
