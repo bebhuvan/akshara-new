@@ -730,3 +730,57 @@ def test_editorial_notes_never_stamped_unlinked_or_doubled_in_typst_and_html(tmp
         assert "Unlinked note, p. 151" in h
         assert 'class="nm">Note.</span> <span class="sc">Note.' not in h
         assert '<span class="nm">Note.</span> Z. means British Museum MS.' in h
+
+
+def test_index_runs_stay_unbroken_across_page_anchors_and_infer_index_kind() -> None:
+    from akshara.compiler.book_ast import _infer_section_kind
+    from akshara.compiler.chapter_map import resolve_manual_sections
+    from akshara.compiler.render_typst import _section
+
+    assert _infer_section_kind("INDEX", 500) == "index"
+    assert _infer_section_kind("GENERAL INDEX.", 400) == "index"
+    assert _infer_section_kind("Index I.—Subjects", 300) == "index"
+    assert _infer_section_kind("INDEX TO CONTENTS.", 3) == "frontmatter"
+    assert _infer_section_kind("GLOSSARY", 300) == "backmatter"
+
+    manual = resolve_manual_sections(
+        [
+            {"kind": "backmatter", "title": "INDEX", "start_page": 10, "end_page": 12},
+            {"kind": "frontmatter", "title": "INDEX TO CONTENTS.", "start_page": 1, "end_page": 2},
+        ],
+        [{"block_id": "p0001-b0001", "page_number": 1}, {"block_id": "p0010-b0001", "page_number": 10}],
+    )
+    assert manual[0]["kind"] == "index"
+    assert manual[1]["kind"] == "frontmatter"
+
+    idx_sec = {
+        "slug": "36-index",
+        "kind": "index",
+        "display_label": "",
+        "display_title": "Index",
+        "title": "INDEX",
+        "nodes": [
+            {"kind": "page_anchor", "page_number": 550, "printed_folio": "500"},
+            {"kind": "index_entry", "tagged_text": "Akbar, 12"},
+            {"kind": "page_anchor", "page_number": 551, "printed_folio": "501"},
+            {"kind": "index_entry", "tagged_text": "Babar, 18"},
+            {"kind": "page_anchor", "page_number": 552, "printed_folio": "502"},
+            {"kind": "index_entry", "tagged_text": "Chola, 44"},
+            {"kind": "page_anchor", "page_number": 553, "printed_folio": "503"},
+        ],
+        "footnotes": [],
+    }
+    typ = _section(idx_sec, set())
+    assert typ.count("#book-index[") == 1
+    assert '#pm("501", hair: false)' in typ and '#pm("502", hair: false)' in typ
+
+    for xhtml in (False, True):
+        _, _, h = chapter_html(idx_sec, xhtml=xhtml, figure_src=lambda _: None)
+        assert h.count('<ul class="index">') == 1
+        assert h.count("</ul>") == 1
+        assert 'data-n="501"' in h and 'data-n="502"' in h
+        if xhtml:
+            assert 'epub:type="index" role="doc-index"' in h
+            ET.fromstring(
+                f'<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">{h}</div>'
+            )

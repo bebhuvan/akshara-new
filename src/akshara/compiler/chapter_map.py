@@ -49,6 +49,9 @@ def resolve_manual_sections(sections: list[dict[str, Any]], clean_blocks: list[d
     resolved: list[dict[str, Any]] = []
     for s in sections:
         spec = dict(s)
+        title_up = str(spec.get("title") or "").upper()
+        if spec.get("kind") == "backmatter" and "INDEX" in title_up and "CONTENTS" not in title_up:
+            spec["kind"] = "index"
         raw_segs = spec.get("segments") or []
         if raw_segs:
             blk_segs: list[tuple[int, int]] = []

@@ -198,7 +198,7 @@ def chapter_html(sec: dict[str, Any], *, xhtml: bool, figure_src: Callable[[str]
 
     for node in sec.get("nodes") or []:
         kind = node.get("kind")
-        if kind != "index_entry" and index_open:
+        if kind not in ("index_entry", "page_anchor") and index_open:
             out.append("</ul>")
             index_open = False
         if kind == "page_anchor":

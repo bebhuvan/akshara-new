@@ -1495,7 +1495,7 @@ def _resolve_section_specs(
                     continue
 
             kind = "backmatter" if is_plates_div else _infer_section_kind(title, pnum)
-            if kind == "backmatter" and norm_upper.startswith("INDEX"):
+            if kind in {"backmatter", "index"} and norm_upper.startswith("INDEX"):
                 seen_backmatter_index = True
             elif seen_backmatter_index and kind == "chapter":
                 kind = "backmatter"
@@ -2055,7 +2055,7 @@ def _resolve_toc_anchored_specs(
     # Scan any blocks after the final TOC section start for explicit post-TOC additions (`ADDENDUM`, `INDEX`, `ERRATA`)
     # OR explicit `CHAPTER` / `APPENDIX` headings if the physical TOC was torn/truncated early,
     # OR end-of-volume publisher advertisements bound after `INDEX` / `THE END`.
-    seen_post_index = any(s[2] == "backmatter" and "INDEX" in s[3].upper() for s in starts)
+    seen_post_index = any(s[2] in {"backmatter", "index"} and "INDEX" in s[3].upper() for s in starts)
     seen_the_end = False
     seen_pub_ads = False
     truncated_landmark_re = re.compile(
@@ -2116,7 +2116,7 @@ def _resolve_toc_anchored_specs(
                         htxt = f"{htxt.rstrip('.')}: {sub}"
                         consumed_sub = True
             p_kind = _infer_section_kind(htxt, bp)
-            if p_kind == "backmatter" and "INDEX" in norm_post:
+            if p_kind in {"backmatter", "index"} and "INDEX" in norm_post:
                 seen_post_index = True
             elif seen_post_index and p_kind == "chapter":
                 p_kind = "backmatter"
@@ -2308,27 +2308,25 @@ def _infer_section_kind(title: str, page_number: int) -> str:
         return "appendix"
     if ("BIBLIOGRAPHY" in upper or "ERRATA" in upper or "ABBREVIATION" in upper) and page_number <= 40:
         return "frontmatter"
-    if "INDEX" in upper or "GLOSSARY" in upper or "ERRATA" in upper or "BIBLIOGRAPHY" in upper:
+    if "INDEX" in upper:
+        return "index"
+    if "GLOSSARY" in upper or "ERRATA" in upper or "BIBLIOGRAPHY" in upper or POST_BOOK_ADVERTISEMENTS_RE.match(title):
         return "backmatter"
-    if POST_BOOK_ADVERTISEMENTS_RE.match(title):
-        return "backmatter"
-    if page_number <= 8 and any(
-        kw in upper
-        for kw in (
-            "TITLE",
-            "IMPRINT",
-            "NOTE",
-            "PROEM",
-            "FOREWORD",
-            "ADVERTISEMENT",
-            "LIST OF",
-            "TABLE OF",
-            "PUBLISHER",
-            "TO THE READER",
-            "BY THE SAME",
-            "OPINIONS OF",
-        )
-    ):
+    _fm_kws = (
+        "TITLE",
+        "IMPRINT",
+        "NOTE",
+        "PROEM",
+        "FOREWORD",
+        "ADVERTISEMENT",
+        "LIST OF",
+        "TABLE OF",
+        "PUBLISHER",
+        "TO THE READER",
+        "BY THE SAME",
+        "OPINIONS OF",
+    )
+    if page_number <= 8 and any(kw in upper for kw in _fm_kws):
         return "frontmatter"
     return "chapter"
 

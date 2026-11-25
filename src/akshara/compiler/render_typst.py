@@ -271,7 +271,7 @@ def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
 
     for node in sec.get("nodes") or []:
         kind = node.get("kind")
-        if kind != "index_entry":
+        if kind not in ("index_entry", "page_anchor"):
             flush_index()
         if kind == "page_anchor":
             notes.reset_page()
