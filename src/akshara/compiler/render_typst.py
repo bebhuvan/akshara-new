@@ -21,6 +21,9 @@ from akshara.compiler.index_links import collect_folio_targets, infer_book_volum
 from akshara.compiler.index_tree import render_index_entry_typst
 from akshara.compiler.reading_edition import with_opening_small_caps
 from akshara.compiler.typst_template import (
+    _FOLIO_RE,
+    _IDXLINK_RE,
+    _NOTE_RE,
     _TEMPLATE,
     _measure_table_columns as _measure_table_columns,
     _plan_fn_table_layout,
@@ -30,10 +33,7 @@ from akshara.compiler.typst_template import (
 _TOKEN_RE = re.compile(
     r"(\[\[(?:NOTE|ENDNOTE|FOLIO|FNFOLIO|IDXLINK):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)"
 )
-_NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(\d+):([^\]]*)\]\]")
 _ENDNOTE_RE = re.compile(r"\[\[ENDNOTE:([^:\]]+):([^:\]]+):(\d+):([^\]]*)\]\]")
-_FOLIO_RE = re.compile(r"\[\[(FN)?FOLIO:(\d+):([^\]]*)\]\]")
-_IDXLINK_RE = re.compile(r"\[\[IDXLINK:(\d+):([^\]]*)\]\]")
 _TYPST_PAGE_LINK_RE = re.compile(r"#link\(<page-(\d+)>\)\[([^\]]*)\]")
 _EDITORIAL_NOTE_PREFIX_RE = re.compile(r"^\s*(?:notes?\b|n\.?\s*b\.?\b)", re.IGNORECASE)
 # Brackets too: "#h(1em)(" would otherwise read as a second call.
