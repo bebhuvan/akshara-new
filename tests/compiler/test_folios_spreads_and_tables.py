@@ -32,6 +32,8 @@ def test_monotonic_folio_solver_filters_binder_signatures_and_interpolates_runs(
     assert is_binder_signature("b") is True
     assert is_binder_signature("G") is True
     assert is_binder_signature("2A") is True
+    assert is_binder_signature("2 A") is True
+    assert is_binder_signature("3 B") is True
     assert is_binder_signature("xii") is False
     assert is_binder_signature("314") is False
 
@@ -92,71 +94,76 @@ def test_heading_dehyphenation_and_inline_tag_preservation():
 
 
 def test_leader_dot_rs_as_p_upgrade_and_2d_tomographic_pinpoint():
-    # 1. Single-column leader-dot `Rs. As. P.` statement upgraded to 4 columns & reconciled with 0 false mismatches
-    raw_leader = [
+    # 1. Attested vs unattested leading-symbol callouts in table cells and colon-split folded stub guards (4f)
+    from akshara.extraction.normalize import _split_folded_stub_subheaders
+
+    attested_page = [
         {
             "block_id": "p0010-b0001",
             "page_number": 10,
             "reading_order": 0,
             "type": "table_row",
-            "table_role": "header",
-            "bbox": [100, 100, 900, 180],
-            "tagged_text": "Rs. As. P.\nValue of bullocks ............ 20 10 6",
-            "plain_text": "Rs. As. P.\nValue of bullocks ............ 20 10 6",
+            "table_role": "data",
+            "bbox": [100, 100, 900, 150],
+            "tagged_text": "District | *8,875 | †3,449",
+            "plain_text": "District | *8,875 | †3,449",
             "cells": [
-                {
-                    "text": "Rs. As. P.\nValue of bullocks ............ 20 10 6",
-                    "plain_text": "Rs. As. P.\nValue of bullocks ............ 20 10 6",
-                    "spans": [],
-                    "colspan": 1,
-                    "rowspan": 1,
-                }
+                {"text": "District", "plain_text": "District", "colspan": 1, "rowspan": 1},
+                {"text": "*8,875", "plain_text": "*8,875", "colspan": 1, "rowspan": 1},
+                {"text": "†3,449", "plain_text": "†3,449", "colspan": 1, "rowspan": 1},
             ],
         },
         {
             "block_id": "p0010-b0002",
             "page_number": 10,
             "reading_order": 1,
-            "type": "table_row",
-            "table_role": "data",
-            "bbox": [100, 190, 900, 230],
-            "tagged_text": "Seed grain .................. 5 5 6",
-            "plain_text": "Seed grain .................. 5 5 6",
-            "cells": [
-                {
-                    "text": "Seed grain .................. 5 5 6",
-                    "plain_text": "Seed grain .................. 5 5 6",
-                    "spans": [],
-                    "colspan": 1,
-                    "rowspan": 1,
-                }
-            ],
-        },
-        {
-            "block_id": "p0010-b0003",
-            "page_number": 10,
-            "reading_order": 2,
-            "type": "table_row",
-            "table_role": "total",
-            "bbox": [100, 240, 900, 280],
-            "tagged_text": "Total ....................... 26 0 0",
-            "plain_text": "Total ....................... 26 0 0",
-            "cells": [
-                {
-                    "text": "Total ....................... 26 0 0",
-                    "plain_text": "Total ....................... 26 0 0",
-                    "spans": [],
-                    "colspan": 1,
-                    "rowspan": 1,
-                }
-            ],
+            "type": "footnote",
+            "note_label": "*",
+            "bbox": [100, 800, 900, 850],
+            "tagged_text": "<sup>*</sup> Revised return.",
+            "plain_text": "* Revised return.",
         },
     ]
-    upgraded = upgrade_colonial_table_blocks(raw_leader)
-    assert len(upgraded) == 4
-    assert [c["plain_text"] for c in upgraded[0]["cells"]] == ["", "Rs.", "As.", "P."]
-    val = validate_tables(upgraded)
-    assert [f for f in val if f.category == "table_total_mismatch"] == []
+    upgraded = upgrade_colonial_table_blocks(attested_page)
+    # `*` has a matching footnote on page 10 -> promoted; `†` has NO footnote -> stays bare!
+    assert upgraded[0]["cells"][1]["text"] == "<sup>*</sup>8,875"
+    assert upgraded[0]["cells"][2]["text"] == "†3,449"
+
+    # Lowercase remainder (`gaz-03` p. 171) and braced remainder (`naoroji-1918` p. 316) must NOT split into subheaders.
+    unsplit_lower = _split_folded_stub_subheaders(
+        [
+            {
+                "block_id": "p0171-b0016",
+                "page_number": 171,
+                "type": "table_row",
+                "table_role": "data",
+                "cells": [
+                    {
+                        "text": "Building materials:\nstone, marble, cement, &c.",
+                        "plain_text": "Building materials:\nstone, marble, cement, &c.",
+                    },
+                    {"text": "148,951", "plain_text": "148,951"},
+                    {"text": "177,149", "plain_text": "177,149"},
+                ],
+            },
+            {
+                "block_id": "p0316-b0008",
+                "page_number": 316,
+                "type": "table_row",
+                "table_role": "data",
+                "cells": [
+                    {
+                        "text": "Number of Workmen in Large Works:\n{ Female...",
+                        "plain_text": "Number of Workmen in Large Works:\n{ Female...",
+                    },
+                    {"text": "10", "plain_text": "10"},
+                    {"text": "20", "plain_text": "20"},
+                ],
+            },
+        ]
+    )
+    assert len(unsplit_lower) == 2
+    assert all(b["table_role"] == "data" for b in unsplit_lower)
 
     # 2. 2D Tomographic Pinpoint: row + col residual intersection isolates exact misread digit (800 misread as 300 -> delta -500)
     grid_blocks = [

@@ -24,32 +24,14 @@ LEADING_NOTE_MARKER_RE = re.compile(
 
 _ROMAN_RE = re.compile(r"^[ivxlcdm]+$", re.IGNORECASE)
 _ROMAN_VALS = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}
-# Octavo/quarto binder gathering signatures at the foot of pages (e.g. "b", "G", "H", "2A", "B 2")
-_BINDER_SIG_RE = re.compile(r"^(?:[A-HJ-UWYZ]|[a-hj-uwyz]|\d+[A-Za-z]|[A-Za-z]\s*\d+|\*+\d*)$")
+# Octavo/quarto binder gathering signatures at the foot of pages (e.g. "b", "G", "H", "2A", "2 A", "B 2")
+_BINDER_SIG_RE = re.compile(r"^(?:[A-HJ-UWYZ]|[a-hj-uwyz]|\d+\s*[A-Za-z]|[A-Za-z]\s*\d+|\*+\d*)$")
 # Bottom-margin multi-volume direction/gathering marks (e.g. "VOL. I.", "VOL. II. 2 B")
 _BOTTOM_VOL_SIG_RE = re.compile(
     r"^\s*VOL\.?\s+[IVXLCDM\d]+\.?(?:\s+(?:\d+\s*)?[A-HJ-UWYZ*]\d*)?\s*$",
     re.IGNORECASE,
 )
 
-# Leader-dot colonial ledger patterns (e.g. "Agricultural implements . . . . . 1 7 6" or "Rs.14 0 0")
-_TRIPLET_HEADER_PREFIX_RE = re.compile(
-    r"^\s*(Rs\.?\s+A(?:s)?\.?\s+P\.?|£\s+s\.?\s+d\.?)\s*\n+([\s\S]+)$",
-    re.IGNORECASE,
-)
-_LEADER_TRIPLET_ROW_RE = re.compile(
-    r"^([\s\S]*?)(?:\s*(?:\.\s*){2,}|\s*…+\s*|\s{2,})((?:Rs\.?|£)?\s*\d[\d,]*)\s+(\d{1,2})\s+(\d{1,2})\s*$",
-    re.IGNORECASE,
-)
-_STANDALONE_TRIPLET_TOTAL_RE = re.compile(
-    r"^\s*((?:Total\s*)?(?:Rs\.?|£)\s*\d[\d,]*|\d[\d,]*)\s+(\d{1,2})\s+(\d{1,2})\s*$",
-    re.IGNORECASE,
-)
-_LEADER_PAIR_ROW_RE = re.compile(
-    r"^([\s\S]*?)(?:\s*(?:\.\s*){2,}|\s*…+\s*)((?:Rs\.?|£|\$)?\s*[-–—]?\d[\d,.½¼¾]*%?)\s*$",
-    re.IGNORECASE,
-)
-_CELL_LEADING_STAR_NUM_RE = re.compile(r"^(\s*)([*†‡§‖¶]+)(\s*\d)", re.MULTILINE)
 _FOLDED_STUB_COLON_SPLIT_RE = re.compile(r"(:\s*(?:</(?:sc|i|b)>)*)\s*\n+")
 _STUB_NUMERIC_OR_LEADER_RE = re.compile(r"(?:\d|…|\.\.\.|—|-)")
 _STUB_UNIT_MARKER_RE = re.compile(r"^(?:|R\.|Rs\.|£|s\.|d\.|a\.|p\.)$")
@@ -296,29 +278,11 @@ def solve_monotonic_folios(pages: list[dict[str, Any]]) -> dict[int, str]:
 
 
 def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Deterministically upgrade 1-column leader-dot colonial ledgers (`Rs. As. P.` / `Item ... Amount`)
-    into multi-column 2D `cells` and promote leading numeric footnote stars (`*8,875` -> `<sup>*</sup>8,875`).
+    """Expand packed multi-row pipe tables, left-pad unlabelled indented summary rows, split folded stub
+    subheaders, and wrap page-attested footnote callout symbols across table cells and prose.
     """
     expanded_blocks: list[dict[str, Any]] = []
     for b_i, blk in enumerate(blocks):
-        raw_tt = str(blk.get("tagged_text") or "")
-        if "<" in raw_tt and re.search(
-            r"<(?:one|two|three|four|five|six|seven|eight|nine|ten)[a-z-]*>", raw_tt, re.IGNORECASE
-        ):
-            ct_fix, cp_fix, sp_fix = parse_tagged_text(raw_tt)
-            upd_cells_fix = None
-            if blk.get("cells"):
-                upd_cells_fix = []
-                for c in blk["cells"]:
-                    cct, ccp, _ = parse_tagged_text(str(c.get("text") or ""))
-                    upd_cells_fix.append({**c, "text": cct, "plain_text": ccp})
-            blk = {
-                **blk,
-                "tagged_text": ct_fix,
-                "plain_text": cp_fix,
-                "style_spans": [s.to_dict() for s in sp_fix],
-                **({"cells": upd_cells_fix} if upd_cells_fix is not None else {}),
-            }
         if blk.get("type") != "table_row":
             expanded_blocks.append(blk)
             continue
@@ -360,35 +324,10 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
                             }
                         )
                     continue
-        # Split combined "Rs. As. P.\n2 Value of bullocks . . . 1 5 6" single-cell blocks
-        if len(cells) <= 1 and "|" not in tagged:
-            m_hdr = _TRIPLET_HEADER_PREFIX_RE.match(tagged)
-            if m_hdr and _LEADER_TRIPLET_ROW_RE.match(m_hdr.group(2).strip()):
-                hdr_tokens = m_hdr.group(1).split()
-                hdr_cells = [{"text": "", "plain_text": "", "colspan": 1, "rowspan": 1}] + [
-                    {"text": tok, "plain_text": tok, "colspan": 1, "rowspan": 1} for tok in hdr_tokens
-                ]
-                hdr_blk = {
-                    **blk,
-                    "block_id": f"{blk['block_id']}h",
-                    "tagged_text": " | ".join(c["text"] for c in hdr_cells),
-                    "plain_text": " | ".join(c["plain_text"] for c in hdr_cells),
-                    "table_role": "header",
-                    "cells": hdr_cells,
-                }
-                expanded_blocks.append(hdr_blk)
-                rest_tagged, rest_plain, rest_spans = parse_tagged_text(m_hdr.group(2).strip())
-                blk = {
-                    **blk,
-                    "tagged_text": rest_tagged,
-                    "plain_text": rest_plain,
-                    "style_spans": [s.to_dict() for s in rest_spans],
-                    "table_role": "data",
-                    "cells": [{"text": rest_tagged, "plain_text": rest_plain, "colspan": 1, "rowspan": 1}],
-                }
         expanded_blocks.append(blk)
 
-    # Group contiguous same-page 1-column table_row runs and check if they form a leader-dot ledger
+    # Left-pad unlabelled indented numeric summary/continuation rows (`bbox[0] - min_x0 >= 200`)
+    # when a multi-column prose-stub table omits the empty left stub cell on an indented total row.
     out = list(expanded_blocks)
     idx = 0
     while idx < len(out):
@@ -400,57 +339,6 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
         while end < len(out) and out[end].get("type") == "table_row" and out[end].get("page_number") == pnum:
             end += 1
 
-        run = out[idx:end]
-        non_hdr = [b for b in run if b.get("table_role") != "header"]
-        if non_hdr and all(len(b.get("cells") or []) <= 1 for b in non_hdr):
-            triplet_matches = [_parse_leader_triplet(b["tagged_text"]) for b in non_hdr]
-            if sum(1 for m in triplet_matches if m is not None) >= max(2, len(non_hdr) - 1):
-                for offset, b in enumerate(run):
-                    if b.get("table_role") == "header" and len(b.get("cells") or []) == 4:
-                        continue
-                    parsed = _parse_leader_triplet(b["tagged_text"])
-                    if parsed is not None:
-                        label_t, maj_t, mid_t, mnr_t, is_tot = parsed
-                        new_cells = [_mk_cell(label_t), _mk_cell(maj_t), _mk_cell(mid_t), _mk_cell(mnr_t)]
-                        role = (
-                            "total"
-                            if (is_tot or (offset == len(run) - 1 and not label_t.strip()))
-                            else (b.get("table_role") or "data")
-                        )
-                        if role == "total" and not new_cells[0]["plain_text"]:
-                            new_cells[0] = _mk_cell("Total")
-                        joined_t = " | ".join(c["text"] for c in new_cells)
-                        ct, cp, csp = parse_tagged_text(joined_t)
-                        out[idx + offset] = {
-                            **b,
-                            "tagged_text": ct,
-                            "plain_text": cp,
-                            "style_spans": [s.to_dict() for s in csp],
-                            "table_role": role,
-                            "cells": new_cells,
-                        }
-            else:
-                pair_matches = [_parse_leader_pair(b["tagged_text"]) for b in non_hdr]
-                if sum(1 for m in pair_matches if m is not None) >= max(2, int(len(non_hdr) * 0.75)):
-                    for offset, b in enumerate(run):
-                        parsed_p = _parse_leader_pair(b["tagged_text"])
-                        if parsed_p is not None:
-                            lbl_t, val_t, is_tot = parsed_p
-                            new_cells = [_mk_cell(lbl_t), _mk_cell(val_t)]
-                            role = "total" if is_tot else (b.get("table_role") or "data")
-                            joined_t = " | ".join(c["text"] for c in new_cells)
-                            ct, cp, csp = parse_tagged_text(joined_t)
-                            out[idx + offset] = {
-                                **b,
-                                "tagged_text": ct,
-                                "plain_text": cp,
-                                "style_spans": [s.to_dict() for s in csp],
-                                "table_role": role,
-                                "cells": new_cells,
-                            }
-
-        # Left-pad unlabelled indented numeric summary/continuation rows (`bbox[0] - min_x0 >= 200`)
-        # when a multi-column prose-stub table omits the empty left stub cell on an indented total row.
         run_after = out[idx:end]
         multi_widths = [
             sum(max(1, int(c.get("colspan") or 1)) for c in (b.get("cells") or []))
@@ -496,32 +384,6 @@ def upgrade_colonial_table_blocks(blocks: list[dict[str, Any]]) -> list[dict[str
                             "table_role": role_p,
                             "cells": padded_cells,
                         }
-
-        # Normalize leading footnote callout symbols on numbers inside cells (`*8,875` -> `<sup>*</sup>8,875`)
-        for pos in range(idx, end):
-            b = out[pos]
-            cells = b.get("cells") or []
-            changed = False
-            upd_cells: list[dict[str, Any]] = []
-            for c in cells:
-                ctext = str(c.get("text") or "")
-                if "<sup>" not in ctext and _CELL_LEADING_STAR_NUM_RE.search(ctext):
-                    ctext = _CELL_LEADING_STAR_NUM_RE.sub(r"\1<sup>\2</sup>\3", ctext)
-                    ct_norm, cp_norm, _ = parse_tagged_text(ctext)
-                    upd_cells.append({**c, "text": ct_norm, "plain_text": cp_norm})
-                    changed = True
-                else:
-                    upd_cells.append(c)
-            if changed:
-                joined_t = " | ".join(c["text"] for c in upd_cells)
-                ct, cp, csp = parse_tagged_text(joined_t)
-                out[pos] = {
-                    **b,
-                    "tagged_text": ct,
-                    "plain_text": cp,
-                    "style_spans": [s.to_dict() for s in csp],
-                    "cells": upd_cells,
-                }
         idx = end
 
     return _upgrade_page_footnote_apparatus(_split_folded_stub_subheaders(out))
@@ -558,12 +420,19 @@ def _split_folded_stub_subheaders(blocks: list[dict[str, Any]]) -> list[dict[str
             continue
         segs = [(parts[i] + parts[i + 1]).strip() for i in range(0, len(parts) - 1, 2)]
         rem = parts[-1].strip()
+        rem_plain = parse_tagged_text(rem)[1].lstrip()
         if (
             not rem
+            or rem_plain[:1].islower()
+            or rem_plain.startswith("{")
             or not all(any(ch.isalpha() for ch in parse_tagged_text(seg)[1]) for seg in segs)
-            or not any(ch.isalpha() for ch in parse_tagged_text(rem)[1])
+            or not any(ch.isalpha() for ch in rem_plain)
             or any(
-                seg.lstrip().startswith("[") or seg.count("[") != seg.count("]") or seg.count("(") != seg.count(")")
+                seg.lstrip().startswith("[")
+                or "{" in seg
+                or "}" in seg
+                or seg.count("[") != seg.count("]")
+                or seg.count("(") != seg.count(")")
                 for seg in segs
             )
         ):
@@ -810,7 +679,9 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
                     new_cells: list[dict[str, Any]] = []
                     for c in cells:
                         ct = str(c.get("text") or "")
-                        wrapped_ct, n_hits = _wrap_bare_symbols_in_tagged(ct, attested_symbols, max_per_symbol=4)
+                        wrapped_ct, n_hits = _wrap_bare_symbols_in_tagged(
+                            ct, attested_symbols, max_per_symbol=4, allow_leading_digit=True
+                        )
                         if attested_alpha_notes:
                             wrapped_ct, alpha_hits = _wrap_paren_alpha_notes_in_tagged(wrapped_ct, attested_alpha_notes)
                             n_hits += alpha_hits
@@ -832,7 +703,9 @@ def _upgrade_page_footnote_apparatus(blocks: list[dict[str, Any]]) -> list[dict[
                         }
                 else:
                     tagged_tr = str(blk.get("tagged_text") or "")
-                    wrapped_tr, n_hits = _wrap_bare_symbols_in_tagged(tagged_tr, attested_symbols, max_per_symbol=6)
+                    wrapped_tr, n_hits = _wrap_bare_symbols_in_tagged(
+                        tagged_tr, attested_symbols, max_per_symbol=6, allow_leading_digit=True
+                    )
                     if attested_alpha_notes:
                         wrapped_tr, alpha_hits = _wrap_paren_alpha_notes_in_tagged(wrapped_tr, attested_alpha_notes)
                         n_hits += alpha_hits
@@ -895,29 +768,36 @@ def _wrap_bare_symbols_in_prose(tagged: str, symbols: list[str]) -> tuple[str, s
     return cur, claimed
 
 
-def _wrap_bare_symbols_in_tagged(tagged: str, symbols: list[str], *, max_per_symbol: int = 1) -> tuple[str, int]:
+def _wrap_bare_symbols_in_tagged(
+    tagged: str,
+    symbols: list[str],
+    *,
+    max_per_symbol: int = 1,
+    allow_leading_digit: bool = False,
+) -> tuple[str, int]:
     total_hits = 0
     cur = tagged
     for sym in symbols:
         if sym not in cur:
             continue
         esc = re.escape(sym)
-        if sym in {"*", "**"}:
-            # Never touch spaced/repeated asterisk ellipses (`* * *` guarded per-line below)
-            pat = re.compile(
-                rf"(?:(?<=[A-Za-z0-9.,;:!?)”\"’\]>])(\s*)({esc})(?=$|[\s.,;:!?)”\"’\]—–\-<|])"
-                rf"|^(\s*)({esc})(?=\s+(?:<[ib]>\s*)?[A-Z0-9“\"'(\[]))"
-            )
-        elif sym in {"§", "¶"}:
+        lead_follow = (
+            r"(?:\s*\d|\s+(?:<[ib]>\s*)?[A-Z0-9“\"'(\[])"
+            if allow_leading_digit
+            else r"\s+(?:<[ib]>\s*)?[A-Z0-9“\"'(\[]"
+        )
+        if sym in {"§", "¶"}:
             # Never wrap section/paragraph citations (`§ 4`, `¶ 12`)
             pat = re.compile(
                 rf"(?:(?<=[A-Za-z0-9.,;:!?)”\"’\]>])(\s*)({esc})(?!(?:\s*\d))(?=$|[\s.,;:!?)”\"’\]—–\-<|])"
-                rf"|^(\s*)({esc})(?!(?:\s*\d))(?=\s+(?:<[ib]>\s*)?[A-Z0-9“\"'(\[]))"
+                rf"|^(\s*)({esc})(?!(?:\s*\d))(?=\s+(?:<[ib]>\s*)?[A-Z0-9“\"'(\[]))",
+                re.MULTILINE,
             )
         else:
             pat = re.compile(
                 rf"(?:(?<=[A-Za-z0-9.,;:!?)”\"’\]>])(\s*)({esc})(?=$|[\s.,;:!?)”\"’\]—–\-<|])"
-                rf"|^(\s*)({esc})(?=\s+(?:<[ib]>\s*)?[A-Z0-9“\"'(\[]))"
+                rf"|^(\s*)({esc})(?={lead_follow}))",
+                re.MULTILINE,
             )
 
         chunks = re.split(r"(<sup>.*?</sup>)", cur, flags=re.S)
@@ -927,18 +807,23 @@ def _wrap_bare_symbols_in_tagged(tagged: str, symbols: list[str], *, max_per_sym
             if idx_c % 2 == 1 or sym_hits >= max_per_symbol or sym not in chunk:
                 out_chunks.append(chunk)
                 continue
+            at_start = idx_c == 0
             if sym in {"*", "**"} and _ELLIPSIS_STARS_RE.search(chunk):
                 # Split by lines so an ellipsis on line 1 (`cattle * * * *`) does not block `farmer.*` on line 2
                 lines = chunk.split("\n")
                 new_lines: list[str] = []
-                for ln in lines:
+                for ln_i, ln in enumerate(lines):
                     if sym_hits < max_per_symbol and sym in ln and not _ELLIPSIS_STARS_RE.search(ln):
-                        ln, n_sub = _sub_callout_pattern(pat, ln, sym, max_per_symbol - sym_hits)
+                        ln, n_sub = _sub_callout_pattern(
+                            pat, ln, sym, max_per_symbol - sym_hits, at_line_start=(at_start or ln_i > 0)
+                        )
                         sym_hits += n_sub
                     new_lines.append(ln)
                 out_chunks.append("\n".join(new_lines))
             else:
-                new_chunk, n_sub = _sub_callout_pattern(pat, chunk, sym, max_per_symbol - sym_hits)
+                new_chunk, n_sub = _sub_callout_pattern(
+                    pat, chunk, sym, max_per_symbol - sym_hits, at_line_start=at_start
+                )
                 sym_hits += n_sub
                 out_chunks.append(new_chunk)
         cur = "".join(out_chunks)
@@ -946,12 +831,16 @@ def _wrap_bare_symbols_in_tagged(tagged: str, symbols: list[str], *, max_per_sym
     return cur, total_hits
 
 
-def _sub_callout_pattern(pat: re.Pattern[str], text: str, sym: str, limit: int) -> tuple[str, int]:
+def _sub_callout_pattern(
+    pat: re.Pattern[str], text: str, sym: str, limit: int, *, at_line_start: bool = True
+) -> tuple[str, int]:
     used = 0
 
     def _repl(m: re.Match[str]) -> str:
         nonlocal used
         if used >= limit:
+            return m.group(0)
+        if m.group(4) is not None and m.start() == 0 and not at_line_start:
             return m.group(0)
         used += 1
         if m.group(2) is not None:
@@ -965,31 +854,6 @@ def _sub_callout_pattern(pat: re.Pattern[str], text: str, sym: str, limit: int) 
 def _mk_cell(tagged_str: str) -> dict[str, Any]:
     ct, cp, _ = parse_tagged_text(tagged_str.strip())
     return {"text": ct, "plain_text": cp, "colspan": 1, "rowspan": 1}
-
-
-def _parse_leader_triplet(tagged_text: str) -> tuple[str, str, str, str, bool] | None:
-    txt = tagged_text.strip()
-    m = _LEADER_TRIPLET_ROW_RE.match(txt)
-    if m:
-        lbl = re.sub(r"[\s.…]+$", "", m.group(1)).strip()
-        is_tot = bool(re.match(r"^\s*(?:grand\s+|sub-?)?totals?\b", lbl, re.IGNORECASE))
-        return lbl, m.group(2).strip(), m.group(3).strip(), m.group(4).strip(), is_tot
-    m_tot = _STANDALONE_TRIPLET_TOTAL_RE.match(txt)
-    if m_tot:
-        maj = re.sub(r"^\s*Total\s*", "", m_tot.group(1), flags=re.IGNORECASE).strip()
-        return "Total", maj, m_tot.group(2).strip(), m_tot.group(3).strip(), True
-    return None
-
-
-def _parse_leader_pair(tagged_text: str) -> tuple[str, str, bool] | None:
-    m = _LEADER_PAIR_ROW_RE.match(tagged_text.strip())
-    if not m:
-        return None
-    lbl = re.sub(r"[\s.…]+$", "", m.group(1)).strip()
-    if not lbl:
-        return None
-    is_tot = bool(re.match(r"^\s*(?:grand\s+|sub-?)?totals?\b", lbl, re.IGNORECASE))
-    return lbl, m.group(2).strip(), is_tot
 
 
 def is_library_or_scanner_residue(text: str, page_number: int, page_count: int) -> bool:

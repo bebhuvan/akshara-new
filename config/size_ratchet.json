@@ -4,7 +4,7 @@
   "src/akshara/compiler/render_web.py": 1441,
   "src/akshara/extraction/hotspot_verifier.py": 1311,
   "src/akshara/extraction/line_wraps.py": 1273,
-  "src/akshara/extraction/normalize.py": 1305,
+  "src/akshara/extraction/normalize.py": 1169,
   "src/akshara/extraction/pipeline.py": 3208,
   "src/akshara/validation/tables.py": 1562
 }

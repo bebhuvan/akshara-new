@@ -185,14 +185,20 @@ def test_multivolume_markers_after_space_html_tags_and_breaks() -> None:
     assert ">iii<" not in out_bah
     assert '<a class="index-folio-link" href="03-ch.html#page-39">25</a>' in out_bah
 
-    # 4. Internal <br> after Roman volume marker
-    kal = "<em>Kalikantama</em>, iii.<br>342."
-    out_kal = linkify_index_folios_html(kal, folio_targets=targets, build_href=href, book_volume=3)
+    # 4. Multi-line Roman volume continuation via the live D65 two-line API (`linkify_index_entry_lines`)
+    from akshara.compiler.index_links import linkify_index_entry_lines
+
+    kal_lines = ["<em>Kalikantama</em>, iii.", "342."]
+    out_kal = "<br>".join(
+        linkify_index_entry_lines(kal_lines, kal_lines, folio_targets=targets, build_href=href, book_volume=3)
+    )
     assert "#page-5" not in out_kal and ">iii<" not in out_kal
     assert '<a class="index-folio-link" href="07-ch.html#page-368">342</a>' in out_kal
 
-    jai = "<em>Jainas</em>, i.<br>143, 240."
-    out_jai = linkify_index_folios_html(jai, folio_targets=targets, build_href=href, book_volume=3)
+    jai_lines = ["<em>Jainas</em>, i.", "143, 240."]
+    out_jai = "<br>".join(
+        linkify_index_entry_lines(jai_lines, jai_lines, folio_targets=targets, build_href=href, book_volume=3)
+    )
     assert "<a " not in out_jai
 
     # 5. Cross-line continuation + guards against false Roman volume markers ("q. v.", "Henry V.", single-vol Roman)

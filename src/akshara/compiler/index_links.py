@@ -237,7 +237,7 @@ def linkify_index_folios_html(
             if tok.lower() == "v" and _INDEX_QV_BEFORE_RE.search(before_txt):
                 return tok
 
-            # Volume markers like "i. 23, 45; ii. 10; iii. 96", "and i. 2", or "iii.<br>342" update active volume;
+            # Volume markers like "i. 23, 45; ii. 10; iii. 96" or "and i. 2" update active volume;
             # so does a mark followed directly by other marks ("iii. i. 33", D69), which is never a folio.
             if (
                 tok.islower()
@@ -292,10 +292,8 @@ def linkify_index_folios_html(
             )
 
         prev_tag = parts[idx - 1] if idx >= 1 else ""
-        can_lead = (
-            (idx == 0 and allow_leading_locator)
-            or (idx >= 2 and ("folio-turn" in prev_tag or "folio-trigger" in prev_tag))
-            or (idx >= 2 and prev_tag.lower().startswith("<br") and index_line_continues_locators(prefix_plain))
+        can_lead = (idx == 0 and allow_leading_locator) or (
+            idx >= 2 and ("folio-turn" in prev_tag or "folio-trigger" in prev_tag)
         )
         lead_done = 0
         lead_out = ""
