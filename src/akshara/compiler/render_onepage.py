@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from akshara.compiler.house_type import FONT_STACK, font_face_css, subset_woff2
+from akshara.compiler.index_links import collect_folio_targets, infer_book_volume
 from akshara.compiler.reading_html import chapter_html, esc, runs_html
 
 SITE = "https://akshara.ink"
@@ -66,6 +67,7 @@ p.li{padding-left:1.4em;text-indent:-1.4em!important;margin:.3em 0}
 p.toc{padding-left:1.5em;text-indent:-1.5em!important;font-size:.92em;margin:.15em 0}
 ul.index{list-style:none;padding:0;margin:0;font-size:.9em;columns:2 14em;column-gap:2em}
 ul.index li{padding-left:1.2em;text-indent:-1.2em;margin:0 0 .15em;break-inside:avoid}
+ul.index a.index-folio-link{text-decoration:none}ul.index a.index-folio-link:hover{text-decoration:underline}
 .missing{font-style:italic;color:var(--ink2);text-align:center;font-size:.9em;margin:1em 0}
 aside.side{font-size:.82em;font-style:italic;color:var(--ink2);margin:.6em 0 .3em 1.4em}
 figure{margin:2em 0}figure img{display:block;max-width:100%;height:auto;margin:0 auto}
@@ -108,11 +110,39 @@ def render_onepage_html(reading_doc: dict[str, Any], out_path: str | Path) -> di
     book_id = str(reading_doc["book_id"])
     lang = str((reading_doc.get("metadata") or {}).get("language") or "en")
     figure_url = f"{SITE}/figures/{book_id}"
-    chapters = [
-        chapter_html(s, xhtml=False, figure_src=lambda src: f"{figure_url}/{src.split('/')[-1]}")
-        for s in reading_doc.get("sections") or []
-    ]
-    labels = [str(s.get("display_label") or "") for s in reading_doc.get("sections") or []]
+    sections = list(reading_doc.get("sections") or [])
+    book_emitted_pages: set[int] = set()
+    chapters: list[tuple[str, str, str]] = []
+    index_chapter_snaps: list[tuple[int, dict[str, Any], set[int]]] = []
+    for idx, sec in enumerate(sections):
+        has_idx = any(n.get("kind") == "index_entry" for n in sec.get("nodes") or [])
+        before_snap = set(book_emitted_pages) if has_idx else set()
+        chapters.append(
+            chapter_html(
+                sec,
+                xhtml=False,
+                figure_src=lambda src: f"{figure_url}/{src.split('/')[-1]}",
+                emitted_page_nums=book_emitted_pages,
+            )
+        )
+        if has_idx:
+            index_chapter_snaps.append((idx, sec, before_snap))
+    if index_chapter_snaps:
+        raw_targets = collect_folio_targets(sections)
+        filtered_targets = {k: v for k, v in raw_targets.items() if v[1] in book_emitted_pages}
+        if filtered_targets:
+            book_vol = infer_book_volume(reading_doc)
+            for idx, sec, before_snap in index_chapter_snaps:
+                chapters[idx] = chapter_html(
+                    sec,
+                    xhtml=False,
+                    figure_src=lambda src: f"{figure_url}/{src.split('/')[-1]}",
+                    emitted_page_nums=set(before_snap),
+                    folio_targets=filtered_targets,
+                    book_volume=book_vol,
+                    build_index_href=lambda _slug, pnum: f"#page-{pnum}",
+                )
+    labels = [str(s.get("display_label") or "") for s in sections]
     toc = "".join(
         f'<li><span class="lb">{esc(lb)}</span><a href="#{sid}">{esc(title)}</a></li>'
         for lb, (sid, title, _) in zip(labels, chapters)

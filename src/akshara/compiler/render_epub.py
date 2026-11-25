@@ -23,6 +23,7 @@ from PIL import Image, ImageStat
 
 from akshara.core import licence
 from akshara.compiler.house_type import FONT_STACK, font_face_css, subset_woff2
+from akshara.compiler.index_links import collect_folio_targets, infer_book_volume
 from akshara.compiler.reading_html import chapter_html, runs_html
 from akshara.compiler.covers import rasterize_cover_svg_to_png
 from akshara.core.paths import RepoPaths
@@ -171,10 +172,16 @@ def render_epub3(
         spine_ids.append(item_id)
 
     page_anchors_global: list[tuple[str, str, str]] = []
+    emitted_by_slug: dict[str, set[int]] = {}
+    index_secs: list[tuple[dict[str, Any], str]] = []
     for s_idx, sec in enumerate(ast_doc["sections"], start=1):
         item_id = f"chap-{s_idx:03d}"
         href = f"text/{sec['slug']}.xhtml"
-        _, title, body = chapter_html(sec, xhtml=True, figure_src=figure_src)
+        emitted_here: set[int] = set()
+        _, title, body = chapter_html(sec, xhtml=True, figure_src=figure_src, emitted_page_nums=emitted_here)
+        emitted_by_slug[str(sec["slug"])] = emitted_here
+        if any(n.get("kind") == "index_entry" for n in sec.get("nodes") or []):
+            index_secs.append((sec, href))
         chap_xhtml = _xhtml_page(title, body, lang, None)
         # Every spine document must be well-formed XML before it is packaged.
         ET.fromstring(chap_xhtml.encode("utf-8"))
@@ -185,6 +192,28 @@ def render_epub3(
             r'<span id="([^"]+)" class="pg[^"]*" epub:type="pagebreak"[^>]*data-n="([^"]*)"', body
         ):
             page_anchors_global.append((href, pid, html.unescape(folio)))
+
+    if index_secs:
+        raw_targets = collect_folio_targets(ast_doc["sections"])
+        filtered_targets = {k: v for k, v in raw_targets.items() if v[1] in emitted_by_slug.get(v[0], set())}
+        if filtered_targets:
+            book_vol = infer_book_volume(ast_doc)
+            for sec, href in index_secs:
+                cur_slug = str(sec["slug"])
+                _, title, body = chapter_html(
+                    sec,
+                    xhtml=True,
+                    figure_src=figure_src,
+                    emitted_page_nums=set(),
+                    folio_targets=filtered_targets,
+                    book_volume=book_vol,
+                    build_index_href=lambda t_slug, pnum, cs=cur_slug: (
+                        f"#page-{pnum}" if t_slug == cs else f"{t_slug}.xhtml#page-{pnum}"
+                    ),
+                )
+                chap_xhtml = _xhtml_page(title, body, lang, None)
+                ET.fromstring(chap_xhtml.encode("utf-8"))
+                xhtml_payloads[href] = chap_xhtml
 
     has_cover = "cover-page" in spine_ids
     nav_xhtml = _build_nav_xhtml(meta["title"], ast_doc["sections"], page_anchors_global, lang, has_cover=has_cover)
@@ -507,6 +536,8 @@ p.li { padding-left: 1.4em; text-indent: -1.4em; margin: 0.3em 0; }
 p.toc { padding-left: 1.5em; text-indent: -1.5em; font-size: 0.92em; }
 ul.index { list-style: none; padding: 0; margin: 0; font-size: 0.9em; }
 ul.index li { padding-left: 1.2em; text-indent: -1.2em; margin: 0 0 0.15em; }
+ul.index a.index-folio-link { text-decoration: none; }
+.pga { display: inline; }
 .missing { font-style: italic; text-align: center; font-size: 0.9em; text-indent: 0; }
 aside.side { font-size: 0.85em; font-style: italic; margin: 0.6em 0 0.3em 1.4em; }
 figure { margin: 1.5em 0; text-align: center; page-break-inside: avoid; }

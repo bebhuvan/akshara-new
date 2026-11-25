@@ -163,6 +163,7 @@ def linkify_index_folios_html(
     allow_leading_locator: bool = False,
     book_volume: int | None = None,
     entry_volume_state: list[int | None] | None = None,
+    format_link: Callable[[str, str, int], str] | None = None,
 ) -> str:
     if not folio_targets or not rendered_html:
         return rendered_html
@@ -173,11 +174,16 @@ def linkify_index_folios_html(
     parts = re.split(
         r"(<a\b[\s\S]*?</a>|<button\b[\s\S]*?</button>"
         r"|<span\b[^>]*\bclass=[\"'][^\"']*\bfolio-(?:turn|trigger)\b[^\"']*[\"'][^>]*>[\s\S]*?</span>"
+        r"|\[\[[A-Z]+:[^\]]*\]\]"
         r"|<[^>]+>)",
         rendered_html,
     )
     plain_parts = [
-        ("\n" if p.lower().startswith("<br") else (_STRIP_HTML_TAGS_RE.sub("", p) if i % 2 == 1 else p))
+        (
+            "\n"
+            if p.lower().startswith("<br")
+            else ("" if p.startswith("[[") else (_STRIP_HTML_TAGS_RE.sub("", p) if i % 2 == 1 else p))
+        )
         for i, p in enumerate(parts)
     ]
     out: list[str] = []
@@ -252,6 +258,8 @@ def linkify_index_folios_html(
             if not hit:
                 return tok
             t_slug, t_pnum = hit
+            if format_link is not None:
+                return format_link(tok, t_slug, t_pnum)
             return (
                 f'<a class="index-folio-link" href="{html.escape(build_href(t_slug, t_pnum))}">{html.escape(tok)}</a>'
             )
@@ -291,3 +299,23 @@ def linkify_index_folios_html(
     if entry_volume_state is not None:
         entry_volume_state[0] = cur_vol[0]
     return "".join(out)
+
+
+def linkify_index_folios_tagged(
+    tagged_text: str,
+    *,
+    folio_targets: dict[str, tuple[str, int]] | None,
+    book_volume: int | None = None,
+    allow_leading_locator: bool = False,
+    entry_volume_state: list[int | None] | None = None,
+) -> str:
+    """Wrap matched index folio locators in `[[IDXLINK:page_number:token]]` for non-HTML renderers (e.g. Typst)."""
+    return linkify_index_folios_html(
+        tagged_text,
+        folio_targets=folio_targets,
+        build_href=lambda _slug, pnum: f"#page-{pnum}",
+        allow_leading_locator=allow_leading_locator,
+        book_volume=book_volume,
+        entry_volume_state=entry_volume_state,
+        format_link=lambda tok, _slug, pnum: f"[[IDXLINK:{pnum}:{tok}]]",
+    )

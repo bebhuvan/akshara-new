@@ -13,6 +13,7 @@ import re
 from collections.abc import Callable
 from typing import Any
 
+from akshara.compiler.index_links import linkify_index_folios_html
 from akshara.compiler.reading_edition import verse_inner_html, with_opening_small_caps
 from akshara.core.tags import split_tagged_lines
 
@@ -57,7 +58,16 @@ def _esc_with_bidi(text: str) -> str:
 class Chapter:
     """Per-chapter state: note references in order, page marks already given an id."""
 
-    def __init__(self, sec: dict[str, Any], *, xhtml: bool):
+    def __init__(
+        self,
+        sec: dict[str, Any],
+        *,
+        xhtml: bool,
+        emitted_page_nums: set[int] | None = None,
+        folio_targets: dict[str, tuple[str, int]] | None = None,
+        book_volume: int | None = None,
+        build_index_href: Callable[[str, int], str] | None = None,
+    ):
         self.sid = re.sub(r"[^a-z0-9-]", "", str(sec.get("slug") or "")) or "section"
         self.notes = {str(fn.get("note_id")): fn for fn in sec.get("footnotes") or []}
         self.refs: list[dict[str, Any]] = []
@@ -66,22 +76,31 @@ class Chapter:
         self.used: set[str] = set()
         self.xhtml = xhtml
         self.seen_pages: set[str] = set()
+        self.emitted_page_nums: set[int] = emitted_page_nums if emitted_page_nums is not None else set()
+        self.folio_targets = folio_targets
+        self.book_volume = book_volume
+        self.build_index_href = build_index_href
         # While a note's own text is rendered, a sub-note it cites is listed right after it (D71).
         self.sub_note_at: int | None = None
 
-    def page_mark(self, folio: str, *, between_blocks: bool) -> str:
+    def page_id_anchor(self, page_number: int | None) -> str:
+        if not page_number or page_number <= 0 or page_number in self.emitted_page_nums:
+            return ""
+        self.emitted_page_nums.add(page_number)
+        return f'<span id="page-{page_number}" class="pga"></span>'
+
+    def page_mark(self, folio: str, *, between_blocks: bool, page_number: int | None = None) -> str:
         pid = f"{self.sid}-p{re.sub(r'[^A-Za-z0-9]', '', folio)}"
         id_attr = "" if pid in self.seen_pages else f' id="{pid}"'
         self.seen_pages.add(pid)
+        anchor = self.page_id_anchor(page_number)
         cls = "pg pb" if between_blocks else "pg"
         if self.xhtml:
             return (
-                f'<span{id_attr} class="{cls}" epub:type="pagebreak" role="doc-pagebreak" '
+                f'{anchor}<span{id_attr} class="{cls}" epub:type="pagebreak" role="doc-pagebreak" '
                 f'aria-label="{esc(folio)}" data-n="{esc(folio)}"></span>'
             )
-        return (
-            f'<span{id_attr} class="{cls}" data-n="{esc(folio)}" title="Page {esc(folio)} of the printed book"></span>'
-        )
+        return f'{anchor}<span{id_attr} class="{cls}" data-n="{esc(folio)}" title="Page {esc(folio)} of the printed book"></span>'
 
     def inline(self, tagged: str) -> str:
         tagged = re.sub(
@@ -131,8 +150,13 @@ class Chapter:
                 continue
             m = _FOLIO_RE.fullmatch(part)
             if m:
+                pnum = int(m.group(2))
                 if not m.group(1):
-                    out.append(self.page_mark(m.group(3) or m.group(2), between_blocks=False))
+                    out.append(self.page_mark(m.group(3) or m.group(2), between_blocks=False, page_number=pnum))
+                else:
+                    anchor = self.page_id_anchor(pnum)
+                    if anchor:
+                        out.append(anchor)
                 continue
             if part.startswith("<") and part.endswith(">"):
                 tag = part[2:-1] if part.startswith("</") else part[1:-1]
@@ -195,12 +219,28 @@ _EPUB_TYPES = {
 }
 
 
-def chapter_html(sec: dict[str, Any], *, xhtml: bool, figure_src: Callable[[str], str | None]) -> tuple[str, str, str]:
+def chapter_html(
+    sec: dict[str, Any],
+    *,
+    xhtml: bool,
+    figure_src: Callable[[str], str | None],
+    emitted_page_nums: set[int] | None = None,
+    folio_targets: dict[str, tuple[str, int]] | None = None,
+    book_volume: int | None = None,
+    build_index_href: Callable[[str, int], str] | None = None,
+) -> tuple[str, str, str]:
     """One section as an HTML <section>. Returns (id, display title, html).
 
     `figure_src` maps a plate's `image_src` to the address this form uses for it (None: not available).
     """
-    ch = Chapter(sec, xhtml=xhtml)
+    ch = Chapter(
+        sec,
+        xhtml=xhtml,
+        emitted_page_nums=emitted_page_nums,
+        folio_targets=folio_targets,
+        book_volume=book_volume,
+        build_index_href=build_index_href,
+    )
     label = str(sec.get("display_label") or "")
     title = str(sec.get("display_title") or sec.get("title") or "")
     hr = "<hr/>" if xhtml else "<hr>"
@@ -222,7 +262,8 @@ def chapter_html(sec: dict[str, Any], *, xhtml: bool, figure_src: Callable[[str]
             index_open = False
         if kind == "page_anchor":
             folio = str(node.get("printed_folio") or node.get("page_number") or "")
-            pending += ch.page_mark(folio, between_blocks=True)
+            pnum = int(node["page_number"]) if node.get("page_number") else None
+            pending += ch.page_mark(folio, between_blocks=True, page_number=pnum)
             continue
         marks, pending = pending, ""
         side = "".join(
@@ -275,10 +316,20 @@ def chapter_html(sec: dict[str, Any], *, xhtml: bool, figure_src: Callable[[str]
             if not index_open:
                 out.append('<ul class="index">')
                 index_open = True
-            out.append(f"<li>{side}{marks}{ch.inline(_flat_lines(tagged))}</li>")
+            idx_html = ch.inline(_flat_lines(tagged))
+            if ch.folio_targets and ch.build_index_href:
+                idx_html = linkify_index_folios_html(
+                    idx_html,
+                    folio_targets=ch.folio_targets,
+                    build_href=ch.build_index_href,
+                    book_volume=ch.book_volume,
+                )
+            out.append(f"<li>{side}{marks}{idx_html}</li>")
         elif kind == "missing_page_banner":
+            pnum = int(node["page_number"]) if node.get("page_number") else None
+            pga = ch.page_id_anchor(pnum)
             out.append(
-                f'{side}<p class="missing">{marks}{esc(str(node.get("message") or "A page here could not be read."))}</p>'
+                f'{side}<p class="missing">{pga}{marks}{esc(str(node.get("message") or "A page here could not be read."))}</p>'
             )
         elif tagged or side or marks:
             out.append(f"{side}<p>{marks}{ch.inline(tagged)}</p>")
@@ -286,6 +337,10 @@ def chapter_html(sec: dict[str, Any], *, xhtml: bool, figure_src: Callable[[str]
         out.append("</ul>")
     if pending:
         out.append(pending)
+
+    sec_start = int(sec.get("start_page") or 0)
+    if sec_start > 0 and sec_start not in ch.emitted_page_nums:
+        out.insert(3, ch.page_id_anchor(sec_start))
 
     if ch.refs or len(ch.used) < len(ch.notes):
         out.append(_notes_html(ch))

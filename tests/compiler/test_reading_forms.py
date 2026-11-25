@@ -925,3 +925,87 @@ def test_commit_2d_bold_rtl_epub_subset_plate_cap_pm_collapse_ellipsis_web_link_
     assert "../print/determ-2d.pdf" in web_idx
     assert "../html/determ-2d.html" in web_idx
     assert "One-Page HTML" in web_idx
+
+
+def test_commit_2e_internal_index_hyperlinks_in_epub_onepage_and_typst(tmp_path: Path) -> None:
+    from akshara.validation.compiled_edition import validate_compiled_edition, validate_epubcheck_batch
+
+    ed = tmp_path / "ed_2e"
+    master = {
+        "book_id": "idx-links-2e",
+        "edition_tier": "machine_checked",
+        "metadata": {
+            "title": "History of Trade",
+            "subtitle": "",
+            "authors": ["Test Author"],
+            "publication_year": 1912,
+            "imprint": "Calcutta",
+            "language": "en",
+        },
+        "figures_index": [],
+        "tables_index": [],
+        "sections": [
+            {
+                "section_id": "sec-01",
+                "slug": "01-ch",
+                "kind": "chapter",
+                "title": "Chapter I",
+                "start_page": 10,
+                "end_page": 11,
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 10, "printed_folio": "10"},
+                    {"kind": "paragraph", "tagged_text": "Akbar built Agra [[FOLIO:11:11]] and Surat thrived."},
+                ],
+                "footnotes": [],
+            },
+            {
+                "section_id": "sec-02",
+                "slug": "02-index",
+                "kind": "index",
+                "title": "INDEX",
+                "start_page": 20,
+                "end_page": 20,
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 20, "printed_folio": "20"},
+                    {"kind": "index_entry", "tagged_text": "Akbar, 10; Surat, 11; Missing, 999"},
+                ],
+                "footnotes": [],
+            },
+        ],
+    }
+    rd = build_reading_edition(master)
+
+    # 1. One-page HTML: internal #page-10 and #page-11 links, all anchors valid, zero duplicate IDs
+    op_p = ed / "html" / "idx-links-2e.html"
+    render_onepage_html(rd, op_p)
+    op_html = op_p.read_text(encoding="utf-8")
+    assert 'id="page-10"' in op_html and 'id="page-11"' in op_html
+    assert '<a class="index-folio-link" href="#page-10">10</a>' in op_html
+    assert '<a class="index-folio-link" href="#page-11">11</a>' in op_html
+    assert "999</a>" not in op_html
+
+    # 2. EPUB 3: cross-chapter 01-ch.xhtml#page-10 & #page-11 links, EPUBCheck 5.1.0 + validate_compiled_edition pass
+    ep_p = ed / "epub" / "idx-links-2e.epub"
+    render_epub3(rd, ep_p)
+    with zipfile.ZipFile(ep_p) as zf:
+        idx_x = zf.read("EPUB/text/02-index.xhtml").decode("utf-8")
+        ch_x = zf.read("EPUB/text/01-ch.xhtml").decode("utf-8")
+    assert 'id="page-10"' in ch_x and 'id="page-11"' in ch_x
+    assert '<a class="index-folio-link" href="01-ch.xhtml#page-10">10</a>' in idx_x
+    assert '<a class="index-folio-link" href="01-ch.xhtml#page-11">11</a>' in idx_x
+
+    # 3. Typst Print PDF: #link(<page-10>)[10] & #link(<page-11>)[11] compile cleanly and produce clickable PDF GoTo links
+    pdf_info = render_typst_pdf(rd, ed / "print")
+    typ = Path(pdf_info["typ_path"]).read_text(encoding="utf-8")
+    assert "#pg-anchor(10)" in typ and "#pg-anchor(11)" in typ
+    assert "#link(<page-10>)[10]" in typ and "#link(<page-11>)[11]" in typ
+    with fitz.open(pdf_info["pdf_path"]) as pdf_doc:
+        idx_links = [lk for lk in pdf_doc[-1].get_links() if lk.get("kind") == fitz.LINK_GOTO]
+        assert len(idx_links) >= 2, f"Expected >=2 internal GoTo links on Typst index page, got {idx_links}"
+
+    # 4. Both validate_compiled_edition and EPUBCheck pass with 0 errors
+    val = validate_compiled_edition(ed, check_web=False, check_datasets=False)
+    assert val["ok"] is True, val["errors"]
+    ep_check = validate_epubcheck_batch([ep_p])
+    if ep_check["available"]:
+        assert ep_check["ok"] is True, ep_check["messages"]

@@ -17,11 +17,14 @@ from typing import Any
 from PIL import Image, ImageStat
 
 from akshara.compiler.house_type import house_font_dir
+from akshara.compiler.index_links import collect_folio_targets, infer_book_volume, linkify_index_folios_tagged
 from akshara.compiler.reading_edition import with_opening_small_caps
 
-_TOKEN_RE = re.compile(r"(\[\[(?:NOTE|FOLIO|FNFOLIO):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
+_TOKEN_RE = re.compile(r"(\[\[(?:NOTE|FOLIO|FNFOLIO|IDXLINK):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
 _NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(\d+):([^\]]*)\]\]")
 _FOLIO_RE = re.compile(r"\[\[(FN)?FOLIO:(\d+):([^\]]*)\]\]")
+_IDXLINK_RE = re.compile(r"\[\[IDXLINK:(\d+):([^\]]*)\]\]")
+_TYPST_PAGE_LINK_RE = re.compile(r"#link\(<page-(\d+)>\)\[([^\]]*)\]")
 _EDITORIAL_NOTE_PREFIX_RE = re.compile(r"^\s*(?:notes?\b|n\.?\s*b\.?\b)", re.IGNORECASE)
 # Brackets too: "#h(1em)(" would otherwise read as a second call.
 _SPECIAL = set("\\#*_`$<>@[]~/-+='\".:(){};")
@@ -61,8 +64,20 @@ class _Notes:
         return [fn for nid, fn in self.by_id.items() if nid not in self.used]
 
 
-def inline(tagged: str, notes: _Notes | None = None) -> str:
-    """Tagged text (the BookAST's six tags and its NOTE/FOLIO tokens) as Typst markup."""
+def _emit_pg_anchor(pnum: int | None, emitted_page_labels: set[int] | None) -> str:
+    if emitted_page_labels is None or not pnum or pnum <= 0 or pnum in emitted_page_labels:
+        return ""
+    emitted_page_labels.add(pnum)
+    return f"#pg-anchor({pnum})"
+
+
+def inline(
+    tagged: str,
+    notes: _Notes | None = None,
+    *,
+    emitted_page_labels: set[int] | None = None,
+) -> str:
+    """Tagged text (the BookAST's six tags and its NOTE/FOLIO/IDXLINK tokens) as Typst markup."""
     tagged = re.sub(
         r"<sc>([^<]*)</sc>",
         lambda m: f"<scall>{m.group(1)}</scall>" if m.group(1).upper() == m.group(1) else m.group(0),
@@ -75,6 +90,11 @@ def inline(tagged: str, notes: _Notes | None = None) -> str:
             continue
         if part == "\n":
             out.append("#linebreak()")
+            continue
+        m = _IDXLINK_RE.fullmatch(part)
+        if m:
+            tok_txt = esc(re.sub(r"\.{3}", "…", html.unescape(m.group(2))))
+            out.append(f"#link(<page-{int(m.group(1))}>)[{tok_txt}]")
             continue
         m = _NOTE_RE.fullmatch(part)
         if m:
@@ -89,8 +109,8 @@ def inline(tagged: str, notes: _Notes | None = None) -> str:
                 out.append(mark if stack and stack[-1] == "sup" else f"#super[{mark}]")
                 continue
             notes.emitted_on_page.add(nid)
-            # A note's own text may cite a sub-note (D71); Typst sets a footnote inside a footnote below it.
-            body = inline(str(fn.get("tagged_text") or ""), notes)
+            # Never emit global <page-N> labels inside a footnote body (footnotes may repeat on later pages).
+            body = inline(str(fn.get("tagged_text") or ""), notes, emitted_page_labels=None)
             # A footnote never sits inside a superscript: Typst sets its own mark.
             closing_sup = "]" if stack and stack[-1] == "sup" else ""
             reopen = "#super[" if closing_sup else ""
@@ -101,7 +121,8 @@ def inline(tagged: str, notes: _Notes | None = None) -> str:
             if not m.group(1):
                 if notes is not None:
                     notes.reset_page()
-                out.append(f"#pm({str_lit(m.group(3) or m.group(2))})")
+                pga = _emit_pg_anchor(int(m.group(2)), emitted_page_labels)
+                out.append(f"{pga}#pm({str_lit(m.group(3) or m.group(2))})")
             continue
         if part.startswith("<") and part.endswith(">"):
             tag = part[2:-1] if part.startswith("</") else part[1:-1]
@@ -134,7 +155,13 @@ def _runs(paragraph: list[tuple[str, str | None]]) -> str:
 
 
 def _table_cells(
-    rows: list[dict[str, Any]], cols: int, notes: _Notes, taken: dict[tuple[int, int], bool], row0: int
+    rows: list[dict[str, Any]],
+    cols: int,
+    notes: _Notes,
+    taken: dict[tuple[int, int], bool],
+    row0: int,
+    *,
+    emitted_page_labels: set[int] | None = None,
 ) -> list[str]:
     """Typst cells for these rows, with each span trimmed to the columns that exist.
 
@@ -158,7 +185,7 @@ def _table_cells(
             for dr in range(rowspan):
                 for dc in range(colspan):
                     taken[(r + dr, c + dc)] = True
-            body = inline(str(cell.get("tagged_text") or ""), notes)
+            body = inline(str(cell.get("tagged_text") or ""), notes, emitted_page_labels=emitted_page_labels)
             if total and body:
                 body = f'#text(style: "italic")[{body}]'
             align = {"right": "right", "center": "center"}.get(str(cell.get("align") or ""), "left")
@@ -232,7 +259,7 @@ def _flat_lines(tagged: str) -> str:
     return re.sub(r"\s*\n\s*", " ", re.sub(r"-\s*\n\s*(?=\d)", "-", tagged))
 
 
-def _table(node: dict[str, Any], notes: _Notes) -> str:
+def _table(node: dict[str, Any], notes: _Notes, *, emitted_page_labels: set[int] | None = None) -> str:
     """A table in the booktabs manner: rules above, below the header and below, no grid; wide ones turn."""
     raw_heads = list(node.get("header_rows") or [])
     raw_bodies = list(node.get("body_rows") or [])
@@ -240,13 +267,16 @@ def _table(node: dict[str, Any], notes: _Notes) -> str:
     size = 9.4 if cols <= 4 else 8.4 if cols <= 7 else 7.2 if cols <= 12 else 6.2
     taken: dict[tuple[int, int], bool] = {}
     head_rows = _align_headers_to_body(raw_heads, raw_bodies)
-    header = _table_cells(head_rows, cols, notes, taken, 0)
-    body = _table_cells(raw_bodies, cols, notes, taken, len(head_rows))
+    # Never emit <page-N> labels inside repeated table.header cells (Typst repeats headers on every page).
+    header = _table_cells(head_rows, cols, notes, taken, 0, emitted_page_labels=None)
+    body = _table_cells(raw_bodies, cols, notes, taken, len(head_rows), emitted_page_labels=emitted_page_labels)
     parts = ["table.hline(stroke: 0.6pt)"]
     if header:
         parts.append(f"table.header({', '.join(header)}, table.hline(stroke: 0.4pt))")
     parts += body + ["table.hline(stroke: 0.6pt)"]
-    caption = inline(str(node.get("caption_tagged") or node.get("caption") or ""), notes)
+    caption = inline(
+        str(node.get("caption_tagged") or node.get("caption") or ""), notes, emitted_page_labels=emitted_page_labels
+    )
     wide = str_lit("wide" if cols > 12 else "")
     return (
         f"#book-table({size}, {cols}, {wide}, [{caption}], "
@@ -269,6 +299,10 @@ def _section(
     sec: dict[str, Any],
     plates_on_disk: set[str],
     plate_widths: dict[str, int] | None = None,
+    *,
+    emitted_page_labels: set[int] | None = None,
+    folio_targets: dict[str, tuple[str, int]] | None = None,
+    book_volume: int | None = None,
 ) -> str:
     notes = _Notes(list(sec.get("footnotes") or []))
     d_label = str(sec.get("display_label") or "")
@@ -277,6 +311,7 @@ def _section(
     out = [f"#chapter({str_lit(d_label)}, [{esc(d_title)}], [{esc(runhead)}])"]
     indent = float(sec.get("verse_indent_ch") or 0) * 0.42
     pending_folios: list[str] = []
+    pending_anchors: list[str] = []
     index_lines: list[str] = []
 
     def flush_index() -> None:
@@ -293,37 +328,50 @@ def _section(
             folio = str(node.get("printed_folio") or node.get("page_number") or "")
             if folio:
                 pending_folios.append(folio)
+            pnum = int(node["page_number"]) if node.get("page_number") else None
+            pga = _emit_pg_anchor(pnum, emitted_page_labels)
+            if pga:
+                pending_anchors.append(pga)
             continue
-        marks = _collapse_pending_folios(pending_folios)
+        marks = "".join(pending_anchors) + _collapse_pending_folios(pending_folios)
         pending_folios.clear()
+        pending_anchors.clear()
         side = "".join(
-            f"#side-note[{inline(str(m.get('tagged_text') or ''), notes)}]" for m in node.get("margin_notes") or []
+            f"#side-note[{inline(str(m.get('tagged_text') or ''), notes, emitted_page_labels=emitted_page_labels)}]"
+            for m in node.get("margin_notes") or []
         )
         tagged = str(node.get("tagged_text") or "")
         if kind == "heading":
-            out.append(f"{side}#subhead[{marks}{inline(tagged, notes)}]")
+            out.append(f"{side}#subhead[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]")
         elif kind in ("paragraph", "imprint"):
             if node.get("opening"):
-                out.append(f"{side}#opening[{marks}{inline(with_opening_small_caps(tagged), notes)}]")
+                out.append(
+                    f"{side}#opening[{marks}{inline(with_opening_small_caps(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
+                )
             elif kind == "imprint":
-                out.append(f"{side}#align(center)[{marks}{inline(tagged, notes)}]")
+                out.append(
+                    f"{side}#align(center)[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+                )
             else:
-                out.append(f"{side}{marks}{inline(tagged, notes)}\n")
+                out.append(f"{side}{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n")
         elif kind == "blockquote" or (kind == "epigraph" and node.get("prose")):
             joined = " ".join(ln.strip() for ln in tagged.split("\n") if ln.strip())
-            out.append(f"{side}#quote-block[{marks}{inline(joined, notes)}]")
+            out.append(f"{side}#quote-block[{marks}{inline(joined, notes, emitted_page_labels=emitted_page_labels)}]")
         elif kind in ("verse", "epigraph"):
             lines = [ln for ln in tagged.split("\n") if ln.strip()]
             if not lines:
                 if side or marks:
                     out.append(f"{side}{marks}")
                 continue
-            body = ", ".join(f"[{(marks if i == 0 else '')}{inline(ln, notes)}]" for i, ln in enumerate(lines))
+            body = ", ".join(
+                f"[{(marks if i == 0 else '')}{inline(ln, notes, emitted_page_labels=emitted_page_labels)}]"
+                for i, ln in enumerate(lines)
+            )
             label = node.get("stanza_label")
             out.append(f"{side}#stanza({str_lit(label) if label else 'none'}, ({body},), {indent:.1f})")
         elif kind == "figure":
             src = node.get("image_src")
-            cap = inline(str(node.get("caption_tagged") or ""), notes)
+            cap = inline(str(node.get("caption_tagged") or ""), notes, emitted_page_labels=emitted_page_labels)
             if src and str(src) in plates_on_disk:
                 px_w = (plate_widths or {}).get(str(src))
                 max_w_arg = f", max-w: {max(0.65, px_w / 150.0):.2f}in" if px_w is not None and px_w < 400 else ""
@@ -334,22 +382,36 @@ def _section(
                 miss = esc(str(node.get("placeholder_label") or ""))
                 out.append(f"{side}{marks}#missing[{miss}" + (f" — {cap}]" if cap else "]"))
         elif kind == "table":
-            out.append(f"{marks}{side}{_table(node, notes)}")
+            out.append(f"{marks}{side}{_table(node, notes, emitted_page_labels=emitted_page_labels)}")
         elif kind == "list_item":
-            out.append(f"{side}#list-item[{marks}{inline(tagged, notes)}]")
+            out.append(f"{side}#list-item[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]")
         elif kind == "toc_entry":
-            out.append(f"{side}#toc-line[{marks}{inline(_flat_lines(tagged), notes)}]")
-        elif kind == "index_entry":
-            index_lines.append(f"{side}#index-line[{marks}{inline(_flat_lines(tagged), notes)}]")
-        elif kind == "missing_page_banner":
             out.append(
-                f"{side}{marks}#missing[{esc(str(node.get('message') or 'A page here could not be read; see the scan.'))}]"
+                f"{side}#toc-line[{marks}{inline(_flat_lines(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
+            )
+        elif kind == "index_entry":
+            idx_tagged = _flat_lines(tagged)
+            if folio_targets:
+                idx_tagged = linkify_index_folios_tagged(
+                    idx_tagged, folio_targets=folio_targets, book_volume=book_volume
+                )
+            index_lines.append(
+                f"{side}#index-line[{marks}{inline(idx_tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+            )
+        elif kind == "missing_page_banner":
+            pnum = int(node["page_number"]) if node.get("page_number") else None
+            pga = _emit_pg_anchor(pnum, emitted_page_labels)
+            out.append(
+                f"{side}{pga}{marks}#missing[{esc(str(node.get('message') or 'A page here could not be read; see the scan.'))}]"
             )
         elif tagged or side or marks:
-            out.append(f"{side}{marks}{inline(tagged, notes)}\n")
+            out.append(f"{side}{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}\n")
     flush_index()
-    if pending_folios:
-        out.append(_collapse_pending_folios(pending_folios))
+    if pending_anchors or pending_folios:
+        out.append("".join(pending_anchors) + _collapse_pending_folios(pending_folios))
+    sec_start = int(sec.get("start_page") or 0)
+    if sec_start > 0 and emitted_page_labels is not None and sec_start not in emitted_page_labels:
+        out.insert(1, _emit_pg_anchor(sec_start, emitted_page_labels))
     unused = notes.unused()
     if unused:
         end_rows: list[str] = []
@@ -444,6 +506,7 @@ _TEMPLATE = r"""
 #show heading: it => it.body
 #show link: it => it
 #let unclear(body) = body
+#let pg-anchor(n) = [#metadata(none)#label("page-" + str(n))]
 
 // The printed page turns here: its number in the outer margin and, mid-text, a hairline at the place.
 #let pm(n, hair: true) = box(width: 0pt, {
@@ -618,6 +681,25 @@ def render_typst_pdf(
     cover_rel = None
     if cover_png is not None and cover_png.is_file():
         cover_rel = "/" + cover_png.resolve().relative_to(edition_root).as_posix()
+    sections = list(reading_doc.get("sections") or [])
+    folio_targets = collect_folio_targets(sections)
+    book_vol = infer_book_volume(reading_doc)
+    emitted_page_labels: set[int] = set()
+    sections_typ = "\n".join(
+        _section(
+            s,
+            plates_on_disk,
+            plate_widths,
+            emitted_page_labels=emitted_page_labels,
+            folio_targets=folio_targets,
+            book_volume=book_vol,
+        )
+        for s in sections
+    )
+    sections_typ = _TYPST_PAGE_LINK_RE.sub(
+        lambda m: m.group(0) if int(m.group(1)) in emitted_page_labels else m.group(2),
+        sections_typ,
+    )
     clean_authors = [str(a).strip() for a in front["authors"] if str(a).strip()]
     source = (
         _TEMPLATE.replace("__TITLE__", str_lit(front["title"]))
@@ -625,7 +707,7 @@ def render_typst_pdf(
         .replace("__AUTHOR__", str_lit(", ".join(clean_authors)))
         .replace("__LANG__", str_lit(lang))
         + _front(front, cover_rel)
-        + "\n".join(_section(s, plates_on_disk, plate_widths) for s in reading_doc.get("sections") or [])
+        + sections_typ
     )
     typ_path = out / f"{book_id}.typ"
     typ_path.write_text(source, encoding="utf-8")
