@@ -1,8 +1,6 @@
 {
   "version": "correction-v2",
   "book_id": "economic-history-india-victorian-age-dutt",
-  "run_id": "g38-batch-v1",
-  "reviewer": "visual-audit",
   "corrections": [
     {
       "correction_id": "vic-0001",
@@ -264,6 +262,281 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Checked p. 486 on the scan: second paragraph of the same continued note ('In the hands of inductive reasoning… a common denominator.'), in note type.",
       "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "m6-e1-dutt-vic-p0579-b0004-bengal",
+      "page_number": 579,
+      "block_id_hint": "p0579-b0004",
+      "anchor_text": "Bengal . . . { | Orissa Canals .\nMidnapur Canal .\nSone Canal . | 201,498\n82,134\n557,494",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal",
+              "colspan": 1,
+              "rowspan": 3
+            },
+            {
+              "text": "Orissa Canals",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "201,498",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Midnapur Canal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "82,134",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Sone Canal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "557,494",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_dutt_vic_p0579.png): expand Bengal braced canal rows (3 rows, rowspan=3).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-dutt-vic-p0579-b0006-punjab",
+      "page_number": 579,
+      "block_id_hint": "p0579-b0006",
+      "anchor_text": "Punjab . . . { | West Jumna Canal .\nBari Doab Canal .\nSirhind British Canal .\nSirhind Native State Canal .\nChinab Canal .\nJhelum Canal .\nSohag, Para and Sidhnai",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Punjab",
+              "colspan": 1,
+              "rowspan": 7
+            },
+            {
+              "text": "West Jumna Canal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "589,955",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bari Doab Canal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "856,041",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Sirhind British Canal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "728,908",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Sirhind Native State Canal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "341,553",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Chinab Canal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,748,129",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Jhelum Canal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "65,367",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Sohag, Para and Sidhnai Canals",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "161,885",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_dutt_vic_p0579.png): expand Punjab braced canal rows (7 rows, rowspan=7).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-dutt-vic-p0579-b0008-madras",
+      "page_number": 579,
+      "block_id_hint": "p0579-b0008",
+      "anchor_text": "Madras . . . { | Kaveri, Krishna, and Godavari\nCanal systems, about . . .\nPeriyar system . . . .\nRushikulya system . . . .\nPennar and other Canals . . . | 2,500",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras",
+              "colspan": 1,
+              "rowspan": 4
+            },
+            {
+              "text": "Kaveri, Krishna, and Godavari Canal systems, about",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2,500,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Periyar system",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "154,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Rushikulya system",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "84,3000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Pennar and other Canals",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "not given",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_dutt_vic_p0579.png): expand Madras braced canal rows (4 rows, rowspan=4, preserving diplomatic '84,3000').",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
     }
   ]
 }

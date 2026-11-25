@@ -2985,6 +2985,840 @@
       "reviewer": "builder:scan-check-m4",
       "note": "300-DPI scan gaz01_p521_kashmir_nilgiris.png confirms printed 'Kashmīr' and 'Nīlgiris'.",
       "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0005",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0005",
+      "anchor_text": "TIBETO-CHINESE FAMILY (cont.).\nTIBETO-BURMAN BRANCH (cont.).\nAssam-Burmese Sub-branch (cont.). | Unclassed Languages (cont.). | Chin (unspecified). | 181,765 | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<b>TIBETO-CHINESE FAMILY</b> (<i>cont.</i>).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Unclassed Languages (cont.).</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Chin (unspecified).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "181,765",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Burma.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_gaz01_p0432.png): clean 5-col layout for Chin (unspecified) row.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0006",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0006",
+      "anchor_text": "Kachin Group. | Kachin or Singpho. | 67,340 | \",",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<b>TIBETO-BURMAN BRANCH</b> (<i>cont.</i>).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<b>Kachin Group.</b>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Kachin or Singpho.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "67,340",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",,",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan: restore 5-col alignment for Kachin Group row.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0007-expand",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0007",
+      "anchor_text": "Kachin-Burma Hybrids. | Szi Lepai.\nLashi.\nMaru.\nMaingtha. | 756\n84\n151\n465 | \",\n\",\n\",\n\",",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "<b>Assam-Burmese Sub-branch</b> (<i>cont.</i>).",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "<i>Kachin-Burma Hybrids.</i>",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Szi Lepai.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "756",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Lashi.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "84",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Maru.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "151",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Maingtha.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "465",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_gaz01_p0432.png): expand 4 collapsed Kachin-Burma Hybrids rows (Szi Lepai, Lashi, Maru, Maingtha).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0008",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0008",
+      "anchor_text": "Other Hybrids. | .   . | 56,979 | \",",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Other Hybrids.</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".   .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "56,979",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ",,",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan: restore 5-col alignment for Other Hybrids row.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0009",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0009",
+      "anchor_text": "Burma Group. | Mrū. | 23,898 | Bengal and\nBurma.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<b>Burma Group.</b>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mrū.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "23,898",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bengal and Burma.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan: restore 5-col alignment for Burma Group / Mrū row.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0010",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0010",
+      "anchor_text": "Burmese. | 7,474,896 | Burma and\nBengal.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Burmese.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7,474,896",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Burma and Bengal.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan: restore 5-col alignment for Burmese row.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0011",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0011",
+      "anchor_text": "SIAMESE-CHINESE BRANCH. | Sinitic Group. | Karen. | 887,875 | Burma.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<b>SIAMESE-CHINESE BRANCH.</b>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<b>Sinitic Group.</b>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Karen.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "887,875",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Burma.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan: preserve bold hierarchy on Siamese-Chinese Branch / Karen row.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0012-expand",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0012",
+      "anchor_text": "Tai Group. | Siamese.\nLü\nKhün.\nShan.\nKhāmtī.\nPhākial.\nNorā.\nTai-rong.\nAiton. | 19,536\n19,380\n42,160\n751,772\n1,490\n289\n2\n12\n1,569 | \",\n\",\n\",\n\",\n\",\nAssam.\n\",\n\",\n\"",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "<b>Tai Group.</b>",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Siamese.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "19,536",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Lü",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "19,380",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Khün.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "42,160",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Shan.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "751,772",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Khāmtī.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,490",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Phākial.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "289",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Assam.",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Norā.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Tai-rong.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "12",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Aiton.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,569",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": ",,",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_gaz01_p0432.png): expand 9 collapsed Tai Group rows (Siamese..Aiton).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0015-expand",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0015",
+      "anchor_text": "MALAYO-POLYNESIAN FAMILY. | Malay Group. | Selung or Selon.\nNicobarese. | 1,318\n6,513 | Burma.\nNicobars.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "<b>MALAYO-POLYNESIAN FAMILY.</b>",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "<b>Malay Group.</b>",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Selung or Selon.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,318",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Burma.",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Nicobarese.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6,513",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Nicobars.",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan: split collapsed Malayo-Polynesian rows (Selung or Selon, Nicobarese).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0018-andamanese",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0018",
+      "anchor_text": "UNCLASSIFIED LANGUAGES. | .   .   . | Andamese. | 1,882 | Andamans.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<b>UNCLASSIFIED LANGUAGES.</b>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".   .   .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Andamanese.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,882",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Andamans.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan: fix OCR typo 'Andamese.' -> 'Andamanese.'",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0019",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0019",
+      "anchor_text": "Gipsy languages. | 344,143 | Hyderābād,\nBerār,\nBombay,\nCentral\nProvinces,\nand\nMysore.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Gipsy languages.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "344,143",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Hyderābād, Berār, Bombay, Central Provinces, and Mysore.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan: restore 5-col alignment for Gipsy languages row.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz01-p0432-b0020",
+      "page_number": 432,
+      "block_id_hint": "p0432-b0020",
+      "anchor_text": "Burushaski. | .   .   . | Hunza-Nagar (no\nCensus was\ntaken of\nthis tract).",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Burushaski.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": ".   .   .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Hunza-Nagar (no Census was taken of this tract).",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan: restore 5-col alignment for Burushaski row.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
     }
   ]
 }

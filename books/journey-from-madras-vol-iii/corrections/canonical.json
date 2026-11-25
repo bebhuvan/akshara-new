@@ -247,7 +247,1284 @@
       "created_at": "2026-11-17T01:50:00+00:00"
     },
     {
-      "correction_id": "scan-audit-v1-p0121-b0016",
+      "correction_id": "scan-audit-v1-p0236-b0008",
+      "page_number": 236,
+      "block_id_hint": "p0236-b0008",
+      "anchor_text": "The Haiga Bráhmans seem to have changed countries with the Karnataca Bráhmans of Sudha, who in Haiga are in greatest estimation, while the Bráhmans of that coun",
+      "op": "set_text",
+      "replacement_tagged_text": "The <i>Haiga Bráhmans</i> seem to have changed countries with the <i>Karnataca Bráhmans</i> of <i>Sudha</i>, who in <i>Haiga</i> are in greatest estimation, while the <i>Bráhmans</i> of that country have all the valuable property in <i>Sudha</i>, and their <i>Guru</i> has taken up his abode in its capital, at <i>Honawully Matam</i>, or the golden convent. Whatever truth may be in the story of <i>Myuru Verma</i>, the <i>Haiga Bráhmans</i> were certainly the first of the <i>Panch Dravada</i> division who penetrated among the <i>Jain</i> of these parts. It seems to have been with the view of depriving them of their property, that the pretence of their having lost a part of their cast, or rank, was set up by the subsequent",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "350-DPI camera-JP2 crop confirmed faint paper speck above 'a' in 'Jain' (not a circumflex accent).",
+      "created_at": "2026-11-17T01:50:00+00:00"
+    },
+    {
+      "correction_id": "scan-audit-v1-p0375-b0004",
+      "page_number": 375,
+      "block_id_hint": "p0375-b0004",
+      "anchor_text": "which the labour must be performed. After the commencement of the rains it becomes so sticky, that cattle cannot walk on it. In many parts of the Marattah count",
+      "op": "set_text",
+      "replacement_tagged_text": "which the labour must be performed. After the commencement of the rains it becomes so sticky, that cattle cannot walk on it. In many parts of the <i>Marattah</i> country, I am told, the same mode of cultivation prevails, and that the plough is often drawn by 12 yoke of oxen, worth each from sixteen to twenty <i>Rupees</i>. With the strong team in use here, the field every third year receives two or three ploughings. In the two intermediate years it is only hoed with the <i>Cuntay</i>. It requires no manure, and is never rested, but constantly gives a crop of <i>Jola</i> (<i>Holcus sorghum</i>) or <i>Navonay</i> (<i>Panicum italicum</i>), which are sown without any attention to rotation. On the year in which the field is ploughed, rows of <i>Callay</i> (<i>Cicer arietinum</i>) accompany the <i>Jola</i>; but in the two intermediate seasons nothing is sown with this grain. The <i>Navonay</i> is always accompanied by rows of cotton, at the distance of two cubits and a half. Both seeds are sown with the drill. The crop on the second year after ploughing is reckoned the best. When the country becomes inhabited and acquires a good system of agriculture, this part of the <i>Chatrakal</i> principality, which consists of <i>Eray</i>, or black soil, seems likely to be a source of great wealth; but its present desolation must for a considerable time keep it poor, and, adding to the natural unhealthiness of the climate, will make the increase of population slow.",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "350-DPI camera-JP2 crop confirmed faint paper speck above 'u' in botanical binomial 'Holcus sorghum' (not a grave accent).",
+      "created_at": "2026-11-17T01:50:00+00:00"
+    },
+    {
+      "correction_id": "scan-audit-v1-p0454-b0005",
+      "page_number": 454,
+      "block_id_hint": "p0454-b0005",
+      "anchor_text": "The Jain of this place differ considerably from those of Tulava. They deny that the Bunts of Tulava are Sudras, and say that they are Vaisyas. They will not ind",
+      "op": "set_text",
+      "replacement_tagged_text": "The <i>Jain</i> of this place differ considerably from those of <i>Tulava</i>. They deny that the <i>Bunts</i> of <i>Tulava</i> are <i>Sudras</i>, and say that they are <i>Vaisyas</i>. They will not indeed acknowledge that any <i>Sudras</i> belong to their sect. A person of any of the three casts into which they are divided may become a <i>Sannyási</i>, or act as a <i>Pújári</i>. The office of <i>Puróhita</i> only is exclusively in possession of the <i>Bráhmans</i>. The <i>Jain</i> originally inhabited all the six <i>Khandas</i> of the world. This, in which we live, is <i>Aria</i>, or <i>Bharata-khanda</i>; and at present few <i>Jain</i> remain in it; but there are still many in two <i>Khandas</i>, named <i>Puruovideha</i>, and <i>Aprovideha</i>; which, they say, mean the east and west. They judge of these places from their books; for they have had no communication with the <i>Jain</i> there, nor can they give any geographical account of their situation. The books in highest authority among the <i>Jain</i> are called <i>Sara</i>, and they are three in number; the <i>Gomuta</i>, the <i>Triloca</i>, and the <i>Lubda Saras</i>. These they consider as holy, as the other <i>Bráhmans</i> do the <i>Vedas</i>. They were composed by <i>Ady Brahma</i>, or <i>Adyswara</i>, one of the perfect beings who has become a <i>Sidaru</i>, and who must not be confounded with the <i>Brahma</i> of the followers of <i>Vyasa</i>, who is looked upon by the <i>Jain</i> as a <i>Devata</i> only, and is the chief servant of <i>Gomuta Ráya</i>. Next in authority to the <i>Saras</i>, is a commentary on them in 24 <i>Puranas</i>, or books, composed about 1700 years ago by <i>Jenaseanu Acharieru</i>, a <i>Sannyási</i>.",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "350-DPI camera-JP2 crop confirmed tiny paper speck above 'r' in 'Jenaseanu Acharieru' (not Polish ŕ; Buchanan places acute accents only on vowels).",
+      "created_at": "2026-11-17T01:50:00+00:00"
+    },
+    {
+      "correction_id": "scan-audit-v1-p0584-b0028",
+      "page_number": 584,
+      "block_id_hint": "p0584-b0028",
+      "anchor_text": "Restuli Mahastumma, a female deity of the Hindùs, iii. 23.",
+      "op": "set_text",
+      "replacement_tagged_text": "<i>Restuli Mahastumma</i>, a female deity of the <i>Hindus</i>, iii. 23.",
+      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
+      "note": "350-DPI camera-JP2 crop confirmed faint paper speck above 'u' in General Index entry 'Hindus' (not a grave accent).",
+      "created_at": "2026-11-17T01:50:00+00:00"
+    },
+    {
+      "correction_id": "jfm3-p0351-b0003-plate",
+      "page_number": 351,
+      "block_id_hint": "p0351-b0003",
+      "anchor_text": "Engraving of two traditional South Indian agricultural implements (harrows/cultivators) with wooden beams, handles, and iron teeth, labelled with dimensions (17 inches, 6 inches, 31 inches, 3½ inches)",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        140,
+        110,
+        770,
+        910
+      ],
+      "replacement_orientation": "rotated_cw_90",
+      "reviewer": "claude-opus:plate-sweep",
+      "note": "Scan check 2026-11-24 (D68): Plate XXVIII (Figs. 75–76) is printed sideways; the reader wrote this block's box with x and y exchanged, so the published crop lost both ends of the plate. Box in raw portrait-PDF coordinates covering the whole engraving with its two figure legends, turned rotated_cw_90 to read upright.",
+      "created_at": "2026-11-24T12:00:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0379-b0003-bbox",
+      "page_number": 379,
+      "block_id_hint": "p0379-b0003",
+      "anchor_text": "Engraving of Cyprinus Ariza, showing a dorsal outline view on the left and a detailed lateral view on the right.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        150,
+        105,
+        865,
+        875
+      ],
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan madras3_p379_full.png: widen crop to include fish snout/tail cleanly while excluding 'CYPRINUS ARIZA. B.' at x=106..123.",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0382-b0003-bbox",
+      "page_number": 382,
+      "block_id_hint": "p0382-b0003",
+      "anchor_text": "Engraved dorsal outline and lateral view of the fish Cyprinus bendelisis.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        215,
+        240,
+        735,
+        765
+      ],
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan madras3_p382_full.png: widen crop to include full fish snout and tail tip while clearing 'CYPRINUS BENDELISIS.' at x=135..159.",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0003",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0003",
+      "anchor_text": "Estates. | Measurement. | Seed. | Gross Produce. | Average produce of one Acre.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Estates.",
+          "colspan": 1,
+          "rowspan": 4
+        },
+        {
+          "text": "Measurement.",
+          "colspan": 2,
+          "rowspan": 3
+        },
+        {
+          "text": "Seed.",
+          "colspan": 4,
+          "rowspan": 1
+        },
+        {
+          "text": "Gross Produce.",
+          "colspan": 10,
+          "rowspan": 1
+        },
+        {
+          "text": "Average increase of rough rice.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "Average produce of one Acre.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0004",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0004",
+      "anchor_text": "Quantity according to the report of the Cultivators. | Proportion. | Clean Rice, deducting the expense of beating and cleaning. | Value at 12½ Pagodas for 40 Mu",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Quantity according to the report of the Cultivators.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Proportion.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Of rough Rice.",
+          "colspan": 2,
+          "rowspan": 2
+        },
+        {
+          "text": "Clean Rice, deducting the expense of beating and cleaning.",
+          "colspan": 8,
+          "rowspan": 1
+        },
+        {
+          "text": "Quantity.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Value of the preceding Column.",
+          "colspan": 3,
+          "rowspan": 2
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0005",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0005",
+      "anchor_text": "Guntas. Anas | Acres dec. | Reduced to the Mudy of 40 Hanies. | Reduced to English measures. | One Mudy sows, | One Acre requires, | Quantity. | Value at 12½ Pa",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Reduced to the Mudy of 40 Hanies.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Reduced to English measures.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "One Mudy sows,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "One Acre requires,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Quantity.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Value at 12½ Pagodas for 40 Mudies.",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "Rough rice.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Clean rice, deducting expense of cleaning.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0006",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0006",
+      "anchor_text": "Guntas. Anas | Acres dec. | Mud. Han. | Bush. dec. | Guntas. Anas | Bush. dec. | Mud. Han. | Bush. dec. | Mud. Han. | Bush. dec. | Pag. Rup. Fan. | £. | s. | d.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Guntas. Anas",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Acres dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud. Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Guntas. Anas",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud. Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud. Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Pag.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rup.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Fan.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "s.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "d.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Folds.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "s.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "d.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0007",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0007",
+      "anchor_text": "Beem Pundary Landlord. | | | | | | | | | | | | | | | | | | | | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Beem Pundary Landlord.",
+          "colspan": 23,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0008",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0008",
+      "anchor_text": "1 sort Bylu land - - | 182 14 | 4,572 | 4 20 | 5,9145 | 40 0 | 1,2936 | 109 0 | 141,945 | 46 0 | 59,928 | 14 1 | 2 | 5 | 15 | 11½ | 22 5/10 | 31,06 | 13,102 | 1",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1 sort <i>Bylu</i> land - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "182 14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4,572",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,9145",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "40 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,2936",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "109 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "141,945",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "46 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "59,928",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11¾",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22 9/40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31,06",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13,102",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0009",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0009",
+      "anchor_text": "2 ditto Magelu land - - | 52 15½ | 1,324 | 2 10 | 2,95725 | 23 4 | 2,233 | 26 4 | 32,99 | 11 25½ | 15,154 | 3 2 | 2½ | 1 | 7 | 7½ | 11 3/10 | 25,665 | 11,446 | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "2 ditto <i>Magelu</i> land - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "52 15½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,324",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,95725",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "23 4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,233",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "26 4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32,99",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11 25½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15,154",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2 1/5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7¼",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11 24/40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "25,665",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,446",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0010",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0010",
+      "anchor_text": "3 ditto Bettu or Mackey land | 209 6 | 5,234 | 6 0 | 7,8134 | 37 10 | 1,4928 | 23 28 | 30,086 | 9 19 | 12,339 | 2 3 | 3½ | 1 | 3 | 10½ | 3 8/10 | 5,896 | 2,357 ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "3 ditto <i>Bettu</i> or <i>Mackey</i> land",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "209 6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,234",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7,8134",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "37 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,4928",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "23 28",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30,086",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9 19",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,339",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3 2/5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10¼",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3 33/40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,896",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,357",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0011",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0011",
+      "anchor_text": "Total - | 445 3½ | 11,130 | 12 30 | 16,68515 | 35 0 | 1,6731 | 158 32 | 206,021 | 67 4½ | 87,421 | 20 3 | 8 | 10 | 7 | 5½ | 12 18/10 | 18,51 | 7,854 | 1 | 0 | 3",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Total -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "445 3½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,130",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12 30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16,68515",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,6731",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "158 32",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "206,021",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "67 4½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "87,421",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3 3/5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5¾",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12 18/40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18,51",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7,854",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0012",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0012",
+      "anchor_text": "Ante Tolar Landlord. | | | | | | | | | | | | | | | | | | | | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Ante Tolar</i> Landlord.",
+          "colspan": 23,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0013",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0013",
+      "anchor_text": "1 sort Bylu land - - | 197 4 | 4,931 | 4 5 | 5,371625 | 47 12 | 1,089 | 264 0 | 343,785 | 108 36 | 141,813 | 34 0 | 0¼ | 13 14 | 3 | 64 | 69,713 | 22,843 | 2 | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "1 sort <i>Bylu</i> land - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "197 4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4,931",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,371625",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "47 12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,089",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "264 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "343,785",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "108 36",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "141,813",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "64",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "69,713",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22,843",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6¼",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0014",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0014",
+      "anchor_text": "2 ditto Mackey land - | 400 10 | 10,015 | 7 35 | 10,2551 | 50 12 | 1,024 | 128 32 | 167,746 | 51 21 | 67,1 | 16 0 | 1 | 6 9 | 9 | 164/5 | 16,748 | 6,699 | 0 | 1",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "2 ditto <i>Mackey</i> land - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "400 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,015",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7 35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,2551",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "50 12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,024",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "128 32½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "167,746",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "51 21",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "67,1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16 17/40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16,748",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,699",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0015",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0015",
+      "anchor_text": "Total - | 597 14 | 14,946 | 12 0 | 15,626725 | 49 12 | 1,0465 | 392 32¼ | 511,531 | 160 17 | 208,913 | 50 0 | 2 | 20 4 | 0 | 32 29/40 | 34,225 | 13,89 | 1 | 14 ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Total -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "597 14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14,946",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15,626725",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "49 12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,0465",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "392 32½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "511,531",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "160 17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "208,913",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "50",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32 29½/40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34,225",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13,89",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0016",
       "page_number": 121,
       "block_id_hint": "p0121-b0016",
       "anchor_text": "General Total | 1043 1½ | 26,076 | 24 30 | 32,311875 | 42 0 | 1,24 | 551 24½ | 717,552 | 227 21½ | 296,334 | 71 0 | 1¾ | 30 11 | 5½ | 22 8/40 | 27,5 | 11,36 | 1",
@@ -314,7 +1591,12 @@
           "rowspan": 1
         },
         {
-          "text": "0 1⅗",
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1 3/5",
           "colspan": 1,
           "rowspan": 1
         },
@@ -364,12 +1646,3812 @@
           "rowspan": 1
         }
       ],
-      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
-      "note": "600-DPI camera-JP2 crop & Stage 3 450-DPI Hydrogen strip confirmed gemini-3.6-flash fallback misread fractions '71 | 0 1⅗ | 30 | 11 | 5¼ | 22 ½/40' as '71 0 | 1¾ | 30 11 | 5½ | 22 8/40'.",
-      "created_at": "2026-11-17T01:50:00+00:00"
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 600-DPI crop (e1_madras3_p0121_t1_frac600.png): restore 23-col alignment (Pag/Rup/Fan, £/s/d) and verified fractions over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
     },
     {
-      "correction_id": "scan-audit-v1-p0121-b0048",
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0018",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0018",
+      "anchor_text": "Villages. | Landlords. | Measurement. | Seed rough rice. | Produce in Rice, deducting the expense of beating.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Villages.",
+          "colspan": 1,
+          "rowspan": 5
+        },
+        {
+          "text": "Landlords.",
+          "colspan": 1,
+          "rowspan": 5
+        },
+        {
+          "text": "Measurement.",
+          "colspan": 2,
+          "rowspan": 4
+        },
+        {
+          "text": "Seed rough rice.",
+          "colspan": 4,
+          "rowspan": 1
+        },
+        {
+          "text": "Produce in Rice, deducting the expense of beating.",
+          "colspan": 9,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 Table 2 H0 exact 17-col 2D occupancy (e1_madras3_p0121_t2.png).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0019",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0019",
+      "anchor_text": "Total. | For One Acre. | Gross. | Average. | Of One Mudy sown. | Of One Acre.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Total.",
+          "colspan": 3,
+          "rowspan": 3
+        },
+        {
+          "text": "For One Acre.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "Gross.",
+          "colspan": 3,
+          "rowspan": 3
+        },
+        {
+          "text": "Average.",
+          "colspan": 6,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 Table 2 H1 exact 17-col 2D occupancy (e1_madras3_p0121_t2.png).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-b0020-h2h3",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0020",
+      "anchor_text": "Quantity. | Value.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "header",
+          "cells": [
+            {
+              "text": "Of One Mudy sown.",
+              "colspan": 2,
+              "rowspan": 2
+            },
+            {
+              "text": "Of One Acre.",
+              "colspan": 4,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "header",
+          "cells": [
+            {
+              "text": "Quantity.",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Value.",
+              "colspan": 3,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 Table 2 H2+H3 exact 17-col 2D occupancy (e1_madras3_p0121_t2.png).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0021",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0021",
+      "anchor_text": "Guntas. Anas | Acres. dec. | Mud. Han. | Bush. dec. | Bush. dec. | Mud. Han. | Bush. dec. | Mud. Han. | Bush. dec. | £. | s. | d.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Guntas. Anas",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Acres. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Han",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Han",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "s.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "d.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 Table 2 H4 leaf unit headers (15 cols + 2 rowspan=5 stubs = 17 cols).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0022",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0022",
+      "anchor_text": "Heggualu - | Muddoo Row - | 5242 12 | 131,0727 | 136 27½ | 178, | 1,3580 | 967 20 | 1259,911 | 7 5 | 9,612 | 0 | 18 | 7",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Heggualu</i> -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Muddoo Row</i> -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5242 12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "131,0727",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "136",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "27½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "178,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,3580",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "967",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1259,911",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,612",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crop (e1_madras3_p0121_t2.png): restore 17-col Mud./Han. split & verified fractions.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0023",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0023",
+      "anchor_text": "Ooloor - - | Sankara Narayana | 19928 10 | 498,2333 | 357 22½ | 465,63 | 0,9345 | 3830 20 | 4988,125 | 10 30 | 10,011 | 0 | 19 | 4 1/3",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Ooloor - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Sankara Narayana</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19928 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "498,2333",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "357",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "465,63",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,9345",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3830",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4988,125",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,011",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crop (e1_madras3_p0121_t2.png): restore 17-col Mud./Han. split & verified fractions.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0024",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0024",
+      "anchor_text": "Huticky - - | Munjee Shitty - | 1062 4 | 26,5564 | 26 17½ | 34,4276 | 1,2964 | 199 30 | 260,123 | 7 22 | 9,795 | 0 | 18 | 11 1/3",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Huticky</i> -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Munjee Shitty</i> -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1062 4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "26,5564",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "26",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34,4276",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,2964",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "199",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "260,123",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,795",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11¼",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crop (e1_madras3_p0121_t2.png): restore 17-col Mud./Han. split & verified fractions.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0025",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0025",
+      "anchor_text": "Hemmunu - | Pooteyar - - | 1507 14 | 37,6727 | 33 15 | 43,462 | 1,153 | 289 — | 376,35 | 9 — | 9,983 | 0 | 19 | 4",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Hemmunu</i> -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Pooteyar</i> - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1507 14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "37,6727",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "33",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "43,462",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,153",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "289",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "376,35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,983",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crop (e1_madras3_p0121_t2.png): restore 17-col Mud./Han. split & verified fractions.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0026",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0026",
+      "anchor_text": "Retardy - | Aniss Shitty - | 2440 14 | 61,0243 | 62 17½ | 81,308 | 1,332 | 456 30 | 591,8 | 7 5 | 9,747 | 0 | 18 | 10",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Retardy</i> -",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "<i>Aniss Shitty</i> -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2440 14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "61,0243",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "62",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "81,308",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,332",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "456",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "591,8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,747",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crop (e1_madras3_p0121_t2.png): restore 17-col Mud./Han. split & verified fractions.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0027",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0027",
+      "anchor_text": " | Shambercy - | 479 13 | 11,9955 | 18 22½ | 24,1728 | 2,015 | 109 — | 141,945 | 5 35 | 11,833 | 1 | 2 | 10⅗",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Shambercy</i> -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "479 13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,9955",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "22½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24,1728",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,015",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "109",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "141,945",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,833",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crop (e1_madras3_p0121_t2.png): restore 17-col Mud./Han. split & verified fractions.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0028",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0028",
+      "anchor_text": " | Timmy Hebba - | 272 13 | 6,8204 | 5 32½ | 7,5691 | 1,11 | 56 20 | 73,576 | 9 29 | 10,787 | 1 | 0 | 10⅗",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Timmy Hebba</i> -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "272 13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,8204",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7,5691",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "56",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "73,576",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "29",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,787",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10¼",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crop (e1_madras3_p0121_t2.png): restore 17-col Mud./Han. split & verified fractions.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0029",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0029",
+      "anchor_text": "Total - | 30932 — | 773,4 | 640 25 | 834,4 | 1,078 | 5909 — | 7694,838 | 9 8 | 9,955 | 0 | 19 | 2",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Total -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30932 —",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "773,4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "640",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "25",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "834,4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,078",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5909",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "—",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7694,838",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,955",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crop (e1_madras3_p0121_t2.png): restore 17-col Mud./Han. split & verified fractions.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0031",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0031",
+      "anchor_text": "Bylu lands. | Majelu lands. | Bettu, Vara-Bettu, and Mackey lands. | Total of Rice lands.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Bylu</i> lands.",
+          "colspan": 9,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Majelu</i> lands.",
+          "colspan": 9,
+          "rowspan": 1
+        },
+        {
+          "text": "<i>Betta</i>, <i>Vara-Betta</i>, and <i>Mackey</i> lands.",
+          "colspan": 9,
+          "rowspan": 1
+        },
+        {
+          "text": "Total of Rice lands.",
+          "colspan": 9,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 Table 3 H0 exact 38-col 2D occupancy (e1_madras3_p0121_t3_left/right.png).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0032",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0032",
+      "anchor_text": "Situation. | Measurement. | Seed rough rice. | Produce in clean Rice after deducting the expense of cleaning. | Measurement. | Seed rough rice. | Produce in cle",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Situation.",
+          "colspan": 2,
+          "rowspan": 2
+        },
+        {
+          "text": "Measurement.",
+          "colspan": 2,
+          "rowspan": 3
+        },
+        {
+          "text": "Seed rough rice.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Produce in clean Rice after deducting the expense of cleaning.",
+          "colspan": 5,
+          "rowspan": 1
+        },
+        {
+          "text": "Measurement.",
+          "colspan": 2,
+          "rowspan": 3
+        },
+        {
+          "text": "Seed rough rice.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Produce in clean Rice after deducting the expense of cleaning.",
+          "colspan": 5,
+          "rowspan": 1
+        },
+        {
+          "text": "Measurement.",
+          "colspan": 2,
+          "rowspan": 3
+        },
+        {
+          "text": "Seed rough rice.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Produce in clean Rice after deducting the expense of cleaning.",
+          "colspan": 5,
+          "rowspan": 1
+        },
+        {
+          "text": "Measurement.",
+          "colspan": 2,
+          "rowspan": 3
+        },
+        {
+          "text": "Seed rough rice.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "Produce in clean Rice after deducting the expense of cleaning.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 Table 3 H1 exact 38-col 2D occupancy.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0033",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0033",
+      "anchor_text": "Gross. | Per Acre. | Per Acre. | Gross. | Per Acre. | Per Acre. | Gross. | Per Acre. | Per Acre. | Gross. | Per Acre. | Per Acre.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Gross.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Per Acre.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Gross.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Per Acre.",
+          "colspan": 4,
+          "rowspan": 1
+        },
+        {
+          "text": "Gross.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Per Acre.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Gross.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Per Acre.",
+          "colspan": 4,
+          "rowspan": 1
+        },
+        {
+          "text": "Gross.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Per Acre.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Gross.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Per Acre.",
+          "colspan": 4,
+          "rowspan": 1
+        },
+        {
+          "text": "Gross.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Per Acre.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Gross.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Per Acre.",
+          "colspan": 4,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 Table 3 H2 exact 38-col 2D occupancy.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0034",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0034",
+      "anchor_text": "Village. | Landlord. | Quantity. | Value. | Quantity. | Value. | Quantity. | Value. | Quantity. | Value.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Village.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Landlord.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Quantity.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Value.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Quantity.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Value.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Quantity.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Value.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Quantity.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Value.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 Table 3 H3 exact 38-col 2D occupancy.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0035",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0035",
+      "anchor_text": "Guntas. Anas | Acres. dec. | Mud. Han. | Bush. dec. | Gross. | £. | s. | d. | Guntas. Anas | Acres. dec. | Mud. Han. | Bush. dec. | £. | s. | d. | Guntas. Anas ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Guntas. Anas",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Acres. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud. Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud. Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "s.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "d.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Guntas. Anas",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Acres. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud. Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud. Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "s.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "d.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Guntas. Anas",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Acres. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud. Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud. Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "s.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "d.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Guntas. Anas",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Acres. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud. Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Mud. Han.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Bush. dec.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "s.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "d.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 Table 3 H4 exact 38-col leaf unit headers.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0036",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0036",
+      "anchor_text": "Coligay - | Ram Chandra Nayaka | 513 13 | 12,846 | 7 0 | 0,70963 | 126 20 | 12,825 | 1 | 4 | 9½ | 411 2 | 10,27 | 4 5 | 0,526 | 69 20 | 8,805 | 0 | 17 | 0½ | 22",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Coligay</i> -",
+          "colspan": 1,
+          "rowspan": 6
+        },
+        {
+          "text": "<i>Ram Chandra Nayaka</i>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "513 13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,846",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,70963",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "126 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,825",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9¼",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "411 2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10,27",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,526",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "69 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,805",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "228 12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,71",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 17½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,01",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,472",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1153 11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "28,78",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15 22½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,704",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "211 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,557",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0037",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0037",
+      "anchor_text": " | Linga Baylala - | 668 11 | 16,679 | 8 0 | 0,625 | 120 20 | 12,687 | 1 | 4 | 6½ | 587 9 | 9,68 | 8 20 | 1,142 | 67 0 | 9,004 | 0 | 17 | 5 | 250 1 | 6,40 | 3 1",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Linga Baylala</i> - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "668 11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16,679",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,625",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "126 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,687",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "587 9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,68",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,142",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "67 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,004",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "256 1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,40",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,832",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,765",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3¼",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1312 5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32,739",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19 13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,762",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "248 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,866",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0038",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0038",
+      "anchor_text": " | Siteram Uluru - | 338 15 | 8,474 | 4 23 | 0,701 | 76 20 | 11,709 | 0 | 18 | 1½ | 232 2 | 5,80 | 2 10 | 0,505 | 41 0 | 9,158 | 0 | 17 | 8¼ | 124 4 | 3,1 | 1 3",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Siteram Uluru</i> - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "338 15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,474",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 25",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,701",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "76 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,709",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1¾",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "232 2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5,80",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,505",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "41 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,158",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "124 4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1 30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,733",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,539",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "695 5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17,383",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8 25",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,646",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "125 30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,42",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0039",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0039",
+      "anchor_text": " | Umpei Chitty - | 773 15 | 19,349 | 11 5 | 0,749 | 186 20 | 12,552 | 1 | 4 | 3¾ | 244 6 | 6,09 | 3 5 | 0,839 | 44 10 | 9,427 | 0 | 18 | 2¾ | 338 0 | 8,45 | 4 ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Umpei Chitty</i> - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "773 15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19,349",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11 5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,749",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "186 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,552",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3¾",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "244 6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6,09",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3 5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,839",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "44 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,427",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2¾",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "338 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,45",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,635",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "24 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,737",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2¾",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1356 7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "33,912",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18 15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,706",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "255 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,792",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11¾",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0040",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0040",
+      "anchor_text": " | Krishna Ediala - | 86 1 | 2,151 | 1 20 | 0,929 | 21 20 | 13,012 | 1 | 5 | 2 | 34 6 | 0,85 | 0 20 | 0,757 | 6 0 | 9,092 | 0 | 17 | 7 | 62 9 | 1,56 | 1 0 | 0,8",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Krishna Ediala</i> - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "86 1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,151",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,929",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "21 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13,012",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "34 6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,85",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,757",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,092",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "62 9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,56",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,832",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4,162",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "183 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4,575",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,854",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,25",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0041",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0041",
+      "anchor_text": " | Dugupa Bagawata - | 15 12 | 0,393 | 0 10 | 0,827 | 4 0 | 13,229 | 1 | 5 | 7 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 15 12 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Dugupa Bagawata</i> -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15 12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,393",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,827",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13,229",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15 12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,393",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,826",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13,229",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0042",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0042",
+      "anchor_text": "Total - | 2397 3 | 59,93 | 32 20 | 0,811 | 577 20 | 12,548 | 1 | 4 | 3 | 1509 9 | 37,66 | 18 20 | 0,657 | 227 30 | 9,086 | 0 | 17 | 6¾ | 1009 10 | 25,2 | 14 22½",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Total -",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "2397 3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "59,98",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,811",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "577 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,548",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3¾",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1309 9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32,66",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,657",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "227 30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,086",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6¼",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1009 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "25,2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14 22½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,753",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "71 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,684",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4716 8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "117,91",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "65 22½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,724",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "876 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,68",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "18",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0043",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0043",
+      "anchor_text": "Himana - | Rangaia - - | 1027 7 | 25,687 | 21 10 | 1,077 | 256 0 | 12,979 | 1 | 5 | 1¾ | 342 5 | 8,56 | 7 0 | 1,065 | 58 0 | 8,825 | 0 | 17 | 0½ | 643 14 | 16,1",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Himana</i> -",
+          "colspan": 1,
+          "rowspan": 4
+        },
+        {
+          "text": "<i>Rangaia</i> - - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1027 7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "25,687",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "21 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,077",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "256 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,979",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1¼",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "342 5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,56",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,065",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "58 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,825",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "643 14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16,1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10 30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,809",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "44 30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,62",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2013 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "50,342",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "39 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,007",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "358 30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,28",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11¼",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0044",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0044",
+      "anchor_text": " | Rama Sastri - | - - | - | - - | - | - - | - | - | - | - | - - | - | - - | - | - - | - | - | - | - | 384 4 | 9,599 | 5 0 | 0,677 | 28 0 | 3,795 | 0 | 7 | 4 | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Rama Sastri</i> - - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "384 4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,599",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,677",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "28 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,795",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "384 4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9,599",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,677",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "28 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,795",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0045",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0045",
+      "anchor_text": " | Ariaudopa - | 123 1 | 3,077 | 2 20 | 1,058 | 30 20 | 12,802 | 1 | 4 | 9 | - - | - | - - | - | - - | - | - | - | - | 8 13 | 0,22 | 0 15 | 2,214 | 0 20 | 3,955",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Ariaudopa</i> - - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "123 1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,077",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,058",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,802",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8 13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,22",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0 15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2,214",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,955",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "131 14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,289",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2 35",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,138",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,272",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0046",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0046",
+      "anchor_text": " | Madua Row - | 121 5 | 3,022 | 2 5 | 0,912 | 30 0 | 12,881 | 1 | 4 | 11 | - - | - | - - | - | - - | - | - | - | - | 21 13 | 0,55 | 0 15 | 0,895 | 2 0 | 4,776 ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<i>Madua Row</i> - - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "121 5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,022",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2 5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,912",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,881",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "21 13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,55",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0 15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,895",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4,776",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2¼",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "143 2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,578",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,910",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "32 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11,647",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6¼",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0047",
+      "page_number": 121,
+      "block_id_hint": "p0121-b0047",
+      "anchor_text": "Total - | 1271 13 | 31,79 | 25 95 | 1,06 | 316 20 | 12,962 | 1 | 5 | 0½ | 342 5 | 8,56 | 7 0 | 1,065 | 58 0 | 8,825 | 0 | 17 | 0½ | 1058 12 | 26,47 | 16 20 | 0,",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Total -",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "1271 13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31,79",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "25 95",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,06",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "316 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,962",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0¼",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "342 5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,56",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1,065",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "58 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,825",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1058 12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "26,47",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16 20",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,811",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "75 10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,689",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2672 14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "66,82",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "49 15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0,962",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "449 30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,766",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11½",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-madras3-p0121-p0121-b0048",
       "page_number": 121,
       "block_id_hint": "p0121-b0048",
       "anchor_text": "General total | 3669 - | 91,728 | 58 15 | 0,829 | 894 0 | 12,692 | 1 | 4 | 6¼ | 1651 14 | 41,22 | 25 20 | 0,804 | 285 30 | 9,009 | 0 | 17 | 5 | 2068 6 | 51,7 | ",
@@ -377,11 +5459,11 @@
       "replacement_cells": [
         {
           "text": "General total",
-          "colspan": 1,
+          "colspan": 2,
           "rowspan": 1
         },
         {
-          "text": "3669 -",
+          "text": "3669 —",
           "colspan": 1,
           "rowspan": 1
         },
@@ -561,105 +5643,9 @@
           "rowspan": 1
         }
       ],
-      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
-      "note": "450-DPI Stage 3 Hydrogen strip confirmed gemini-3.6-flash fallback misread three '½' vulgar fractions as '¼'/'¾'/'¼' ('6½', '1½', '114 37½').",
-      "created_at": "2026-11-17T01:50:00+00:00"
-    },
-    {
-      "correction_id": "scan-audit-v1-p0236-b0008",
-      "page_number": 236,
-      "block_id_hint": "p0236-b0008",
-      "anchor_text": "The Haiga Bráhmans seem to have changed countries with the Karnataca Bráhmans of Sudha, who in Haiga are in greatest estimation, while the Bráhmans of that coun",
-      "op": "set_text",
-      "replacement_tagged_text": "The <i>Haiga Bráhmans</i> seem to have changed countries with the <i>Karnataca Bráhmans</i> of <i>Sudha</i>, who in <i>Haiga</i> are in greatest estimation, while the <i>Bráhmans</i> of that country have all the valuable property in <i>Sudha</i>, and their <i>Guru</i> has taken up his abode in its capital, at <i>Honawully Matam</i>, or the golden convent. Whatever truth may be in the story of <i>Myuru Verma</i>, the <i>Haiga Bráhmans</i> were certainly the first of the <i>Panch Dravada</i> division who penetrated among the <i>Jain</i> of these parts. It seems to have been with the view of depriving them of their property, that the pretence of their having lost a part of their cast, or rank, was set up by the subsequent",
-      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
-      "note": "350-DPI camera-JP2 crop confirmed faint paper speck above 'a' in 'Jain' (not a circumflex accent).",
-      "created_at": "2026-11-17T01:50:00+00:00"
-    },
-    {
-      "correction_id": "scan-audit-v1-p0375-b0004",
-      "page_number": 375,
-      "block_id_hint": "p0375-b0004",
-      "anchor_text": "which the labour must be performed. After the commencement of the rains it becomes so sticky, that cattle cannot walk on it. In many parts of the Marattah count",
-      "op": "set_text",
-      "replacement_tagged_text": "which the labour must be performed. After the commencement of the rains it becomes so sticky, that cattle cannot walk on it. In many parts of the <i>Marattah</i> country, I am told, the same mode of cultivation prevails, and that the plough is often drawn by 12 yoke of oxen, worth each from sixteen to twenty <i>Rupees</i>. With the strong team in use here, the field every third year receives two or three ploughings. In the two intermediate years it is only hoed with the <i>Cuntay</i>. It requires no manure, and is never rested, but constantly gives a crop of <i>Jola</i> (<i>Holcus sorghum</i>) or <i>Navonay</i> (<i>Panicum italicum</i>), which are sown without any attention to rotation. On the year in which the field is ploughed, rows of <i>Callay</i> (<i>Cicer arietinum</i>) accompany the <i>Jola</i>; but in the two intermediate seasons nothing is sown with this grain. The <i>Navonay</i> is always accompanied by rows of cotton, at the distance of two cubits and a half. Both seeds are sown with the drill. The crop on the second year after ploughing is reckoned the best. When the country becomes inhabited and acquires a good system of agriculture, this part of the <i>Chatrakal</i> principality, which consists of <i>Eray</i>, or black soil, seems likely to be a source of great wealth; but its present desolation must for a considerable time keep it poor, and, adding to the natural unhealthiness of the climate, will make the increase of population slow.",
-      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
-      "note": "350-DPI camera-JP2 crop confirmed faint paper speck above 'u' in botanical binomial 'Holcus sorghum' (not a grave accent).",
-      "created_at": "2026-11-17T01:50:00+00:00"
-    },
-    {
-      "correction_id": "scan-audit-v1-p0454-b0005",
-      "page_number": 454,
-      "block_id_hint": "p0454-b0005",
-      "anchor_text": "The Jain of this place differ considerably from those of Tulava. They deny that the Bunts of Tulava are Sudras, and say that they are Vaisyas. They will not ind",
-      "op": "set_text",
-      "replacement_tagged_text": "The <i>Jain</i> of this place differ considerably from those of <i>Tulava</i>. They deny that the <i>Bunts</i> of <i>Tulava</i> are <i>Sudras</i>, and say that they are <i>Vaisyas</i>. They will not indeed acknowledge that any <i>Sudras</i> belong to their sect. A person of any of the three casts into which they are divided may become a <i>Sannyási</i>, or act as a <i>Pújári</i>. The office of <i>Puróhita</i> only is exclusively in possession of the <i>Bráhmans</i>. The <i>Jain</i> originally inhabited all the six <i>Khandas</i> of the world. This, in which we live, is <i>Aria</i>, or <i>Bharata-khanda</i>; and at present few <i>Jain</i> remain in it; but there are still many in two <i>Khandas</i>, named <i>Puruovideha</i>, and <i>Aprovideha</i>; which, they say, mean the east and west. They judge of these places from their books; for they have had no communication with the <i>Jain</i> there, nor can they give any geographical account of their situation. The books in highest authority among the <i>Jain</i> are called <i>Sara</i>, and they are three in number; the <i>Gomuta</i>, the <i>Triloca</i>, and the <i>Lubda Saras</i>. These they consider as holy, as the other <i>Bráhmans</i> do the <i>Vedas</i>. They were composed by <i>Ady Brahma</i>, or <i>Adyswara</i>, one of the perfect beings who has become a <i>Sidaru</i>, and who must not be confounded with the <i>Brahma</i> of the followers of <i>Vyasa</i>, who is looked upon by the <i>Jain</i> as a <i>Devata</i> only, and is the chief servant of <i>Gomuta Ráya</i>. Next in authority to the <i>Saras</i>, is a commentary on them in 24 <i>Puranas</i>, or books, composed about 1700 years ago by <i>Jenaseanu Acharieru</i>, a <i>Sannyási</i>.",
-      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
-      "note": "350-DPI camera-JP2 crop confirmed tiny paper speck above 'r' in 'Jenaseanu Acharieru' (not Polish ŕ; Buchanan places acute accents only on vowels).",
-      "created_at": "2026-11-17T01:50:00+00:00"
-    },
-    {
-      "correction_id": "scan-audit-v1-p0584-b0028",
-      "page_number": 584,
-      "block_id_hint": "p0584-b0028",
-      "anchor_text": "Restuli Mahastumma, a female deity of the Hindùs, iii. 23.",
-      "op": "set_text",
-      "replacement_tagged_text": "<i>Restuli Mahastumma</i>, a female deity of the <i>Hindus</i>, iii. 23.",
-      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
-      "note": "350-DPI camera-JP2 crop confirmed faint paper speck above 'u' in General Index entry 'Hindus' (not a grave accent).",
-      "created_at": "2026-11-17T01:50:00+00:00"
-    },
-    {
-      "correction_id": "jfm3-p0351-b0003-plate",
-      "page_number": 351,
-      "block_id_hint": "p0351-b0003",
-      "anchor_text": "Engraving of two traditional South Indian agricultural implements (harrows/cultivators) with wooden beams, handles, and iron teeth, labelled with dimensions (17 inches, 6 inches, 31 inches, 3½ inches)",
-      "op": "set_type",
-      "replacement_type": "illustration",
-      "replacement_bbox": [
-        140,
-        110,
-        770,
-        910
-      ],
-      "replacement_orientation": "rotated_cw_90",
-      "reviewer": "claude-opus:plate-sweep",
-      "note": "Scan check 2026-11-24 (D68): Plate XXVIII (Figs. 75–76) is printed sideways; the reader wrote this block's box with x and y exchanged, so the published crop lost both ends of the plate. Box in raw portrait-PDF coordinates covering the whole engraving with its two figure legends, turned rotated_cw_90 to read upright.",
-      "created_at": "2026-11-24T12:00:00+00:00"
-    },
-    {
-      "correction_id": "m4-p0379-b0003-bbox",
-      "page_number": 379,
-      "block_id_hint": "p0379-b0003",
-      "anchor_text": "Engraving of Cyprinus Ariza, showing a dorsal outline view on the left and a detailed lateral view on the right.",
-      "op": "set_type",
-      "replacement_type": "illustration",
-      "replacement_bbox": [
-        150,
-        105,
-        865,
-        875
-      ],
-      "reviewer": "builder:scan-check-m4",
-      "note": "300-DPI scan madras3_p379_full.png: widen crop to include fish snout/tail cleanly while excluding 'CYPRINUS ARIZA. B.' at x=106..123.",
-      "created_at": "2026-11-25T08:05:00+00:00"
-    },
-    {
-      "correction_id": "m4-p0382-b0003-bbox",
-      "page_number": 382,
-      "block_id_hint": "p0382-b0003",
-      "anchor_text": "Engraved dorsal outline and lateral view of the fish Cyprinus bendelisis.",
-      "op": "set_type",
-      "replacement_type": "illustration",
-      "replacement_bbox": [
-        215,
-        240,
-        735,
-        765
-      ],
-      "reviewer": "builder:scan-check-m4",
-      "note": "300-DPI scan madras3_p382_full.png: widen crop to include full fish snout and tail tip while clearing 'CYPRINUS BENDELISIS.' at x=135..159.",
-      "created_at": "2026-11-25T08:05:00+00:00"
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
     }
   ]
 }

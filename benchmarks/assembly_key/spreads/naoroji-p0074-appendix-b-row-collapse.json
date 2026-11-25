@@ -11,7 +11,7 @@
   ],
   "defect_class": "table_row_collapse",
   "polarity": "positive_fix",
-  "expected_baseline_status": "EXPECTED_OPEN",
+  "expected_baseline_status": "PASS",
   "scan_evidence": "Scan p. 74 (folio 47, APPENDIX B) prints 42 individual annual rows (1787-88 through 1828-29, diplomatically printing '1805 6' and '19,404.000') plus Total and 5 summary rows (48 body rows). Baseline collapses all 42 years into a single body row (7 total body rows).",
   "assertions": [
     {

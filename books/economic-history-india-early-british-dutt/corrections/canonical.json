@@ -1,8 +1,6 @@
 {
   "version": "correction-v2",
   "book_id": "economic-history-india-early-british-dutt",
-  "run_id": "g38-batch-v1",
-  "reviewer": "visual-audit",
   "corrections": [
     {
       "correction_id": "eb-p0026-b0004-bbox",
@@ -805,6 +803,726 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Checked p. 278 on the scan: the block below the main text is in the smaller note type and completes note 1 of p. 277 ('… is quite as' / 'good as, and in some respects the superior of, the average British farmer'). Was typed as blockquote.",
       "created_at": "2026-11-23T09:00:00+00:00"
+    },
+    {
+      "correction_id": "m6-e1-dutt-early-p0430-p0430-b0006",
+      "page_number": 430,
+      "block_id_hint": "p0430-b0006",
+      "anchor_text": "Bengal . . . . | 3,295,382 | 10,682,249 | 7,241,839\nMadras . . . . | 1,071,666 | 5,238,576 | 5,110,977\nBombay . . . . | 437,108 | 758,372 | 1,557,165",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3,295,382",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10,682,249",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7,241,839",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,071,666",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,238,576",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,110,977",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "437,108",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "758,372",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,557,165",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_dutt_early_p0430.png): expand year group 1/8 into 3 presidency rows (Bengal/Madras/Bombay), preserving diplomatic '7 370,741' in 1814-15.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-dutt-early-p0430-p0430-b0009",
+      "page_number": 430,
+      "block_id_hint": "p0430-b0009",
+      "anchor_text": "Bengal . . . . | 3,296,905 | 10,706,172 | 7,058,871\nMadras . . . . | 1,048,844 | 5,156,717 | 4,619,610\nBombay . . . . | 433,785 | 742,726 | 1,542,485",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3,296,905",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10,706,172",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7,058,871",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,048,844",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,156,717",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "4,619,610",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "433,785",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "742,726",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,542,485",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_dutt_early_p0430.png): expand year group 2/8 into 3 presidency rows (Bengal/Madras/Bombay), preserving diplomatic '7 370,741' in 1814-15.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-dutt-early-p0430-p0430-b0012",
+      "page_number": 430,
+      "block_id_hint": "p0430-b0012",
+      "anchor_text": "Bengal . . . . | 3,310,874 | 10,390,257 | 7,222,936\nMadras . . . . | 1,159,778 | 5,258,244 | 4,799,630\nBombay . . . . | 420,323 | 687,789 | 1,493,262",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3,310,874",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10,390,257",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7,222,936",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,159,778",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,258,244",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "4,799,630",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "420,323",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "687,789",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,493,262",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_dutt_early_p0430.png): expand year group 3/8 into 3 presidency rows (Bengal/Madras/Bombay), preserving diplomatic '7 370,741' in 1814-15.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-dutt-early-p0430-p0430-b0015",
+      "page_number": 430,
+      "block_id_hint": "p0430-b0015",
+      "anchor_text": "Bengal . . . . | 3,310,617 | 11,172,471 | 7,135,172\nMadras . . . . | 892,793 | 5,297,088 | 4,893,224\nBombay . . . . | 400,802 | 759,152 | 1,589,329",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3,310,617",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "11,172,471",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7,135,172",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "892,793",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,297,088",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "4,893,224",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "400,802",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "759,152",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,589,329",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_dutt_early_p0430.png): expand year group 4/8 into 3 presidency rows (Bengal/Madras/Bombay), preserving diplomatic '7 370,741' in 1814-15.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-dutt-early-p0430-p0430-b0018",
+      "page_number": 430,
+      "block_id_hint": "p0430-b0018",
+      "anchor_text": "Bengal . . . . | 7 370,741 | 11,155,912 | 9,145,560\nMadras . . . . | 3,889,555 | 5,322,164 | 5,134,246\nBombay . . . . | 488,998 | 819,204 | 1,675,200",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7 370,741",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "11,155,912",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9,145,560",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3,889,555",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,322,164",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,134,246",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "488,998",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "819,204",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,675,200",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_dutt_early_p0430.png): expand year group 5/8 into 3 presidency rows (Bengal/Madras/Bombay), preserving diplomatic '7 370,741' in 1814-15.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-dutt-early-p0430-p0430-b0021",
+      "page_number": 430,
+      "block_id_hint": "p0430-b0021",
+      "anchor_text": "Bengal . . . . | 7,566,439 | 11,312,896 | 9,833,062\nMadras . . . . | 3,609,668 | 5,106,107 | 5,289,476\nBombay . . . . | 467,777 | 818,816 | 1,937,430",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7,566,439",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "11,312,896",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9,833,062",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3,609,668",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,106,107",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,289,476",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "467,777",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "818,816",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,937,430",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_dutt_early_p0430.png): expand year group 6/8 into 3 presidency rows (Bengal/Madras/Bombay), preserving diplomatic '7 370,741' in 1814-15.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-dutt-early-p0430-p0430-b0024",
+      "page_number": 430,
+      "block_id_hint": "p0430-b0024",
+      "anchor_text": "Bengal . . . . | 7,875,647 | 11,856,953 | 10,200,303\nMadras . . . . | 3,826,107 | 5,360,220 | 5,201,399\nBombay . . . . | 498,102 | 860,405 | 1,902,460",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7,875,647",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "11,856,953",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10,200,303",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3,826,107",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,360,220",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,201,399",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "498,102",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "860,405",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,902,460",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_dutt_early_p0430.png): expand year group 7/8 into 3 presidency rows (Bengal/Madras/Bombay), preserving diplomatic '7 370,741' in 1814-15.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-dutt-early-p0430-p0430-b0027",
+      "page_number": 430,
+      "block_id_hint": "p0430-b0027",
+      "anchor_text": "Bengal . . . . | 7,639,154 | 11,692,068 | 10,685,154\nMadras . . . . | 3,856,433 | 5,381,307 | 5,475,254\nBombay . . . . | 868,047 | 1,302,445 | 1,885,786",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bengal",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7,639,154",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "11,692,068",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10,685,154",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Madras",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "3,856,433",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,381,307",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,475,254",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "Bombay",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "868,047",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,302,445",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "1,885,786",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan (e1_dutt_early_p0430.png): expand year group 8/8 into 3 presidency rows (Bengal/Madras/Bombay), preserving diplomatic '7 370,741' in 1814-15.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
     }
   ]
 }

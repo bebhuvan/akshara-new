@@ -1,0 +1,27 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "essays-speeches-addresses-writings-naoroji-1887",
+  "check_id": "scan-check-2026-11-25-m6",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:builder-m6 (AI)",
+  "checked_at": "2026-11-25T18:35:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 74,
+      "block_id": "p0074-b0005",
+      "category": "table_total_mismatch",
+      "token": "£596,528,000",
+      "verdict": "printed_as_read",
+      "note": "Checked PDF p. 74 (folio 47, Appendix B) at 300/450 dpi (e1_naoroji_p0074.png, e1_naoroji_p0074_years_crop450.png): printed Total reads '£596,528,000' verbatim alongside diplomatic annual figures '1805 6', '15,000.000', '19,404.000', '23.932,000'. Refreshed after E1 42-row expansion."
+    },
+    {
+      "page_number": 74,
+      "block_id": "p0074-b0010",
+      "category": "table_total_mismatch",
+      "token": "1647,983,000",
+      "verdict": "printed_as_read",
+      "note": "Checked PDF p. 74 at 300 dpi (e1_naoroji_p0074.png): bottom total literally prints '1647,983,000' without comma (original author arithmetic). Refreshed after E1 42-row expansion."
+    }
+  ]
+}

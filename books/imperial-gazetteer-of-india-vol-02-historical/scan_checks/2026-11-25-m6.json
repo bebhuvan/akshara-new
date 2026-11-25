@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "imperial-gazetteer-of-india-vol-02-historical",
+  "check_id": "scan-check-2026-11-25-m6",
+  "base_run_id": "g4-hydrogen-batch-v1",
+  "reviewer": "scan-check:builder-m6 (AI)",
+  "checked_at": "2026-11-25T18:35:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 599,
+      "block_id": "p0599-b0004-s2",
+      "category": "orthographic_diacritic_drift",
+      "token": "Durrani",
+      "verdict": "printed_as_read",
+      "note": "Checked PDF p. 599 (folio 557, Index) at 300 dpi (e1_gaz02_p0599.png): 1908 print sets 'Ahmad Shāh Durrani' with bare 'Durrani' literally as transcribed. Refreshed after E1 index column expansion."
+    }
+  ]
+}

@@ -23,6 +23,218 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Verified on item-0110.webp: 1908 print has macron 'Wandiwāsh'.",
       "created_at": "2026-11-21T17:30:00+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz02-p0577-col1",
+      "page_number": 577,
+      "block_id_hint": "p0577-b0003",
+      "anchor_text": "his descendants in Bengal, 371, 372;\nhis coinage, 144.\nBankim Chandra (1838-94), a Bengali\nnovelist and magazine editor, 433.\nBantam, in Java, factory (1601) of",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "index_entry",
+          "tagged_text": "his descendants in Bengal, 371, 372;\nhis coinage, 144."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bankim Chandra (1838–94), a Bengali\nnovelist and magazine editor, 433."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bantam, in Java, factory (1601) of East\nIndia Company at, 455; its early importance, political and commercial,\n455, 458; made (1630) subordinate to\nSurat, 457; its fall (1682) and withdrawal of British from Java, 457."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Barābar caves, 111, 161, 162."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Barīd Shāhīs of Bīdar, Muhammadan\ndynasty of (1492–1609), 391; founded\nby a revolter from the Bahmanīs, 391;\na table of the dynasty, 391."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Barlow, Sir George, Governor-General\n(1805), abandoned the Rājputs to Holkar and Sindhia, 492."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Baroda, Marāthā Gaikwār of, ever the\nfriend of the British, 443, 444, 495;\nchief deposed (1875) and replaced by\nanother member of his family, 517."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bassein, Treaty of, concluded (1802) between the Peshwā and Wellesley, 443,\n491; its surrender of Marāthā independence resented by the chiefs, 491."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bengal, under Samudragupta (A. D. 350),\n291; under Harsha (606), 299, 300; its\nfour mediaeval kingdoms, 316, 317;\nHinduized by the Sen dynasty, 317;\nunder Muhammadan rule, 188, 355, 359;\nunder independent Muhammadan kings\n(1202–1576), 371–373; under the Mughal and Sur dynasties, 395–398; its\nnative rulers or Nawābs (1707–56),\n474; the removal of its capital from\nDacca to Murshidābād, 474; Sirāj-ud-daula, Nawāb (1756–7), 474–476;\ncapture of Calcutta, the Black Hole\n(1756), and battle of Plassey, 474–476;\nMīr Jafar (1757–60, 1763–5), 476–9;\nClive’s first Governorship of Bengal\n(1758–60), 478; his second (1765–7),\n479, 480; grant of the Dīwānī (1765),\n480; Warren Hastings, Governor\n(1772–4), first Governor-General (1774–\n85), 481–484; the architecture of its\nancient capitals Gaur (Lakhnautī) and\nPandua, 188–193. <i>See also</i> British Rule\nin India <i>and</i> East India Company."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bengal, early English settlements in, 458;\nwar with the Mughal empire (1686–\n90), 460; Calcutta founded (1690),\n460; its early relations with the Nawābs, 462; later relations, 474; battle\nof Plassey, 476; Permanent Settlement\nof, 486, 487; the relations of the Bengal\nPresidency to the other Presidencies, 458,\n514; Bengal Tenancy Bill of Lord\nRipon, 521; the abolition of its separate\narmy, 525; partition of (1905), 529."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bengali literature, the creation of its prose\nunder English influence, 415, 433; its"
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 selective re-read (m6-e1-neon-v1) + 300-DPI scan (e1_gaz02_p0577.png): uncollapse column 1 into 11 individual index_entry blocks (fixing legacy 3.6-flash RECITATION fallback).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz02-p0577-col2",
+      "page_number": 577,
+      "block_id_hint": "p0577-b0004",
+      "anchor_text": "authors and their attacks on abuses,\n433; its fiction, 433; its poetry, 433;\nits drama, 433, 434.\nBentinck, Lord William, Governor-General (1828-35), 497-499; t",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "index_entry",
+          "tagged_text": "authors and their attacks on abuses,\n433; its fiction, 433; its poetry, 433;\nits drama, 433, 434."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bentinck, Lord William, Governor-General (1828–35), 497–499; the inscription on his statue at Calcutta,\n497; his financial and social reforms,\n497, 498; prohibition of <i>satī</i>, 498;\nsuppression of <i>thagī</i>, 498; Mysore protected (1830), 498, Coorg (1834) annexed, at ‘the unanimous wish of the\npeople,’ 498, 499."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Berār, perpetual lease of, to British by\nNizām (1902), 529."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Beschi (d. 1742), Italian Jesuit and Tamil\nauthor, 436."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Best, Thomas, his several defeats (1612)\nof the Portuguese off Swally, 455; their\nprestige utilized by Aldworthe for the\nestablishment of a permanent factory\nat Surat, 457."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "<i>Bhagavadgītā</i>, a famous philosophical\nepisode of the Mahābhārata, its eclecticism, 258."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "<i>Bhāgavata Purāṇa</i>, the, to the glory of\nVishnu, 237; its doctrine of <i>bhakti</i>, 414."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bhājā caves, 112, 162, 164."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "<i>Bhakti</i> (Faith), the Hindu doctrine of,\n414, 416; expressed in terms of Latin\nChristianity, 414; the inspirer of its\nvernacular literature, 414, 416, 425, 426;\nas a means of salvation opposed to\nknowledge, 254."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bhandarkar, Dr., quoted, 336 <i>et passim</i>."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bharatas, one of the Vedic tribes in the\nRigveda, 222; its association with the\nMahābhārata, 223."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bharat Chandra Rāi, the Bengali author\nof <i>Bidyā Sundar</i>, a love-poem in\nhonour of Durgā, 427."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bharatpur, repulse (1805) of Lake at\nsiege of, 492; stormed (1826) by Combermere, 497."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bharhut, the <i>stūpa</i> at, its sculptures and\nreliefs described, 106–108, 160."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bhartṛihari, a gifted Sanskrit writer of\naphoristic stanzas, 252; his grammar-epic, the <i>Bhaṭṭikāvya</i>, 240; his lyrics,\n242, 243; his life divided between the\nworld and a monastery, 243."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bhavabhūti, Brāhman dramatist of the\neighth century, 249."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bhoja I (840–85), great king of Kanauj,\n310."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bhoja (c. A. D. 1010–50), famous Ponwār\nking of Mālwā, warrior, author, and\npatron of letters, 249, 311."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Bhonsla, Marāthā chief of Nāgpur, 491;\nrejected the supremacy of the Peshwā,\n443; defeated in the third Marāthā\nWar and ceded territory, 443, 491;\nprovoked the last Marāthā War, was\ndefeated, and ceded some territory,"
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 selective re-read (m6-e1-neon-v1) + 300-DPI scan (e1_gaz02_p0577.png): uncollapse column 2 into 19 individual index_entry blocks (fixing legacy 3.6-flash RECITATION fallback).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz02-p0599-col1",
+      "page_number": 599,
+      "block_id_hint": "p0599-b0003",
+      "anchor_text": "his Hindu general and minister, Hīmū,\n396, 397.\nMuhammad Shāh, Mughal emperor\n(1719-48), set up by the Saiyids, 407;\ntheir unpopularity and overthrow, 407;\nthe ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "index_entry",
+          "tagged_text": "his Hindu general and minister, Hīmū,\n396, 397."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Muhammad Shāh, Mughal emperor\n(1719-48), set up by the Saiyids, 407;\ntheir unpopularity and overthrow, 407;\nthe rise of independent states, and the\nencroachments of the Marāthās, 407,\n408, 409; the invasion of Nādir Shāh,\nand his victory (1739) at Pānīpat, 408;\nthe meeting of the two kings in Delhi,\n408; the awful massacre (provoked) of\nthe inhabitants of Delhi, 409; large\nconcessions of treasure and territory to\nNādir Shāh, 409."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Muhammad Tughlak (1325-51) of Delhi,\nan excellent (but ? a parricide, 145)\nand accomplished man, a foolish and\nunjust ruler, 145, 363; bought off a\nMongol invasion, 364; various and\nbeautiful coins of this ‘prince of\nmoneyers,’ 145; his attempt to pass\na brass coinage for silver, 145."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Muhammadan art, early, indebted to\nHindu art, 125, 126, 182-188; its\nforeign modes of inlay and other decoration, 126, 128; its later disregard\nof the prohibition of images, 129, 131,\n132, 144, 146, 147."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Muhammadan coinage, 143-148."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Muhammadan or Pathān architecture, its\ngeneral principles and style, 181-184;\nits special characteristics in several\ncentres, 181-198."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Muhammadan India (<sc>A. D.</sc> 637-1803),\n350-413; the results of Muhammadan\ninvasions deeper and more lasting than\nthose of previous, 350; (<i>a</i>) incursions\nand first conquest (<sc>A. D.</sc> 637-1206),\n350-355; early Arab conquests of\nMultān and Sind, 351; the predatory\nincursions of Mahmūd of Ghaznī (999-\n1027), 352, 353; Muhammad Ghorī\n(1176-86), his permanent conquest\nof Northern India (1191-1206), 353-\n355; his murder and the practical independence of his governors as kings, 355;\n(<i>b</i>) the Muhammadan kingdoms (1206-\n1526) and political divisions, a continuation of Hindu kingdoms, 355-\n393; of Northern India, 355-381; the\nkings of Delhi, 357-368; tables of,\n368, 369; the Muhammadan system of\nadministration and revenue, 365, 366;\nminor dynasties, of Sind and Multān,\n370, 371, of Bengal and Bihār, 371-373,\nof Kashmīr, 373, 374, of Jaunpur with\na table, 374, 375, of Gujarāt with a\ntable, 376-378, of Mālwa with a table,\n379-381; of Southern India, 381-393;\nits conquest (1294-1305) by Alā-ud-dīn and his general, Malik Kāfūr, 381,\n382; its revolt from Delhi and the\nestablishment of independent kingdoms"
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 selective re-read (m6-e1-neon-v1) + 300-DPI scan (e1_gaz02_p0599.png): uncollapse column 1 into 7 individual index_entry blocks (fixing legacy 3.6-flash RECITATION fallback).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-gaz02-p0599-col2",
+      "page_number": 599,
+      "block_id_hint": "p0599-b0004",
+      "anchor_text": "and dynasties, of Bahmanīs of Gulbarga\n(1347-1526) with a table, 344-346,\n383-385, of Ādil Shāhīs of Bījāpur\nwith a table, 346, 348, 385-387, of\nNizām Shāhīs of",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "index_entry",
+          "tagged_text": "and dynasties, of Bahmanīs of Gulbarga\n(1347-1526) with a table, 344-346,\n383-385, of Ādil Shāhīs of Bījāpur\nwith a table, 346, 348, 385-387, of\nNizām Shāhīs of Ahmadnagar (1490-\n1637) with a table, 388, 389, of Qutb\nShāhīs of Golconda (1512-1687) with\na table, 346, 348, 390, of Imād Shāhīs\nof Ellichpur in Berār (1484-1575)\nwith a table, 391, of Barīd Shāhīs of\nBīdar (1492-1609) with a table, 391, of\nFārūqīs of Khāndesh (Burhānpur)\n(1388-1599) with a table, 392, 393; the\ncheck offered to the Muhammadan power\nin the South (1336-1565) by the Vijayanagar empire, 343-347; (<i>c</i>) the Mughal\nempire (1526-1803), 393-412; the exceptional qualities and good fortune of\nthe Mughals for two centuries, 393,\n394; its rise to universal empire in\nIndia (1707), 394; its rapid decay due\nto over-centralization and a succession\nof weak rulers, 394; Bābar (1526-30),\n394, 395; Humāyūn (1530-1556), his\nreign interrupted by the dominion of\nthe Afghān Sūr dynasty (1540-55),\n395-397; Akbar (1556-1605), 397-\n399; Jahāngīr (1605-27), 399, 400;\nShāhjahān (1627-58), 400, 401; Aurangzeb (1658-1707), 401-404; Bahādur Shāh (1707-12), 404; his descendants and successors (1712-1862), 405-\n412; the intrusion and supremacy of\nthe Marāthās, 410-412, their defeat by\nthe British (1803) and the end of the\nMughal empire, 412; tables of the Sūr\nand Mughal emperors, 413."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Muhammadanism, its deep and more\nlasting influence on India, 350; its\ngradual and natural infiltration into\nthe lower Hindu population, 355; the\nobduracy of the higher classes, 356;\nits spread and influence measured by\nthe existing distribution of the two\nraces and faiths, 356; the toleration or\nindifference of the early conquerors,\n355; its disinclination to hereditary\nsuccession in office, 365, and disputed\nsuccessions, <i>passim</i>; the eclecticism of\nAkbar, 398; the bigotry of Aurangzeb,\n403; the bond of alliance between the\nnobles of Delhi and Ahmad Shāh\nDurrani in their great defeat (1761) of\nthe Marāthās at Pānīpat, 411; its persecutions of the Sikhs, 502; its prohibition of images in decoration disregarded\nby the early Mughal emperors, 129,\n131, 132, and in coinage, 144, 146, 147."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Mukunda Rām (seventeenth century), ‘the\nJewel of Bards,’ ‘the Crabbe among\nIndian poets,’ 426; his two poems in\nhonour of the goddess Kālī, 426."
+        },
+        {
+          "type": "index_entry",
+          "tagged_text": "Multān, enamelled tiles on tombs at, 128;"
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 selective re-read (m6-e1-neon-v1) + 300-DPI scan (e1_gaz02_p0599.png): uncollapse column 2 into 4 individual index_entry blocks (fixing legacy 3.6-flash RECITATION fallback).",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
     }
   ]
 }

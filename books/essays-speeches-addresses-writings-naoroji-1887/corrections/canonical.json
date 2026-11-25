@@ -3606,6 +3606,876 @@
       "reviewer": "builder:scan-check-m4",
       "note": "600-DPI scan naoroji87_p254_zoom2.png confirms '14 5/16 | 17 7/8 | 17 7/8' for Peshawur.",
       "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m6-e1-naoroji-p0074-b0003-headers",
+      "page_number": 74,
+      "block_id_hint": "p0074-b0003",
+      "anchor_text": "Years. | Charges of\nIndia.* | ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "header",
+          "cells": [
+            {
+              "text": "Years.",
+              "colspan": 1,
+              "rowspan": 2
+            },
+            {
+              "text": "Charges of India.<sup>*</sup>",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 2
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "header",
+          "cells": [
+            {
+              "text": "£",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300/450-DPI scan (e1_naoroji_p0074.png): split two-tier header with £ unit row and proper superscript callout.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-naoroji-p0074-b0004-expand-42rows",
+      "page_number": 74,
+      "block_id_hint": "p0074-b0004",
+      "anchor_text": "1787-88\n1788-89\n1789-90\n1790-91\n1791-92\n1792-93\n1793-94\n1794-95\n1795-96\n1796-97\n1797-98\n1798-99\n1799-1800\n1800-1\n1801-2\n1802-3\n1803-4\n1804-5\n1805 6\n1806-7\n1807-",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1787-88",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,275,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "This Table, as well as those in Appendix A, includes interest on public debt. Should it be considered that such interest must be treated as for money actually paid by English capitalists, an allowance made from the total result of this Table to the extent of £200,000,000 will be more than sufficient. Taking the booty and various other unascertainable sources, the total result may fully amount to above £1,500,000,000. Appendix C confirms this result from commercial returns.",
+              "colspan": 1,
+              "rowspan": 13
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1788-89",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,599,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1789-90",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,898,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1790-91",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,678,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1791-92",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "5,845,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1792-93",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6,317,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1793-94",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6,639,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1794-95",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "6,503,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1795-96",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7,012,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1796-97",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "7,641,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1797-98",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "8,254,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1798-99",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "9,786,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1799-1800",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "10,111,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1800-1",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "11,653,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1801-2",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "12,547,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1802-3",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "12,594,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1803-4",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,052,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1804-5",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,000,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "Nearly.",
+              "colspan": 1,
+              "rowspan": 8
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1805 6",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,000,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1806-7",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,000,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1807-8",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,000.000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1808-9",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,000,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1809-10",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,000,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1810-11",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,000,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1811-12",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,000,000",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1812-13",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,333,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1813-14",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,340,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1814-15",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "15,887,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1815-16",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "16,858,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1816-17",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "17,025,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1817-18",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "17,763,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1818-19",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "19,404.000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1819-20",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "19,183,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1820-21",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "19,590,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1821-22",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "19,648,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1822-23",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "20,055,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1823-24",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "21,046,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1824-25",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "22,086,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1825-26",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "24,057,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1826-27",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "23,323,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1827-28",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "23.932,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        },
+        {
+          "type": "table_row",
+          "table_role": "data",
+          "cells": [
+            {
+              "text": "1828-29",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "21,594,000",
+              "colspan": 1,
+              "rowspan": 1
+            },
+            {
+              "text": "",
+              "colspan": 1,
+              "rowspan": 1
+            }
+          ]
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 450-DPI scan crop (e1_naoroji_p0074_years_crop450.png): expand 42 collapsed annual rows (1787-88..1828-29) preserving diplomatic '1805 6', '15,000.000', '19,404.000', '23.932,000'.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6-e1-naoroji-p0074-b0006-callout",
+      "page_number": 74,
+      "block_id_hint": "p0074-b0006",
+      "anchor_text": " | 59,652,000 | One-tenth, for purposes mentioned at *\nin Appendix A.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "59,652,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "One-tenth, for purposes mentioned at <sup>*</sup> in Appendix A.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
+      "note": "E1 gemini-4-neon + 300-DPI scan: normalize clean line wrap and superscript * in remark cell.",
+      "created_at": "2026-11-25T18:34:57.510317+00:00"
     }
   ]
 }
