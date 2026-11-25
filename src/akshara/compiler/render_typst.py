@@ -9,6 +9,7 @@ anyone can see how a page was made. Rules: `design_directions/.../MANUAL.md`.
 from __future__ import annotations
 
 import html
+import math
 import re
 import shutil
 from pathlib import Path
@@ -259,14 +260,191 @@ def _flat_lines(tagged: str) -> str:
     return re.sub(r"\s*\n\s*", " ", re.sub(r"-\s*\n\s*(?=\d)", "-", tagged))
 
 
+_WIDE_CHARS = frozenset("MW—…ÆŒ%&@")
+_WIDE_LOWER = frozenset("mwæœ")
+_NARROW_CHARS = frozenset("iljItfr.,:;'\"!()[]|·-– ")
+_DIGIT_LIKE = frozenset("0123456789+=£₹$½¼¾⅓⅔⅛⅜⅝⅞")
+_HYPHEN_SPLIT_RE = re.compile(r"(?<=[-–—/])")
+
+
+def _cell_plain(tagged: str) -> str:
+    s = _FOLIO_RE.sub("", tagged)
+    s = _NOTE_RE.sub(lambda m: m.group(3) or "", s)
+    s = _IDXLINK_RE.sub(lambda m: m.group(2), s)
+    s = re.sub(r"<[^>]+>", "", s)
+    return re.sub(r"\.{3}", "…", html.unescape(s))
+
+
+def _measure_em(text: str, *, styled: bool = False) -> float:
+    w = 0.0
+    for ch in text:
+        if ch in _WIDE_CHARS:
+            w += 0.95
+        elif ch.isupper():
+            w += 0.74
+        elif ch in _DIGIT_LIKE:
+            w += 0.58
+        elif ch in _WIDE_LOWER:
+            w += 0.78
+        elif ch in _NARROW_CHARS:
+            w += 0.34
+        else:
+            w += 0.54
+    return w * 1.07 if styled else w
+
+
+def _measure_table_columns(
+    head_rows: list[dict[str, Any]], body_rows: list[dict[str, Any]], cols: int
+) -> tuple[list[float], list[float]]:
+    """Estimate per-column unbreakable floor (`min_em`) and preferred width (`pref_em`) in em units."""
+    min_em = [1.2] * cols
+    col_prefs: list[list[float]] = [[] for _ in range(cols)]
+    spanned: list[tuple[int, int, float, float]] = []
+    for band in (head_rows, body_rows):
+        taken: dict[tuple[int, int], bool] = {}
+        for r_off, row in enumerate(band):
+            c = 0
+            row_styled = str(row.get("role") or "") in ("total", "subtotal")
+            for cell in row.get("cells") or []:
+                while c < cols and taken.get((r_off, c)):
+                    c += 1
+                if c >= cols:
+                    break
+                free = 0
+                while c + free < cols and not taken.get((r_off, c + free)):
+                    free += 1
+                colspan = max(1, min(int(cell.get("colspan") or 1), free))
+                rowspan = max(1, min(int(cell.get("rowspan") or 1), len(band) - r_off))
+                for dr in range(rowspan):
+                    for dc in range(colspan):
+                        taken[(r_off + dr, c + dc)] = True
+                raw = str(cell.get("tagged_text") or "")
+                styled = row_styled or any(tag in raw for tag in ("<i>", "<b>", "<sc>"))
+                plain = _cell_plain(raw).strip()
+                if plain:
+                    lines = [ln.strip() for ln in plain.split("\n") if ln.strip()]
+                    c_pref = max((_measure_em(ln, styled=styled) for ln in lines), default=0.0)
+                    c_min = 0.0
+                    for ln in lines:
+                        for tok in ln.split():
+                            for chunk in _HYPHEN_SPLIT_RE.split(tok):
+                                if chunk:
+                                    cm = _measure_em(chunk, styled=styled)
+                                    # Only cap freakish non-numeric run-togethers; never cap numeric figures.
+                                    if not any(ch.isdigit() for ch in chunk):
+                                        cm = min(cm, 18.0)
+                                    c_min = max(c_min, cm)
+                    if colspan == 1:
+                        min_em[c] = max(min_em[c], c_min)
+                        col_prefs[c].append(c_pref)
+                    else:
+                        spanned.append((colspan, c, c_min, c_pref))
+                c += colspan
+
+    pref_em: list[float] = []
+    for c in range(cols):
+        vals = sorted(col_prefs[c])
+        if vals:
+            p90 = vals[min(len(vals) - 1, int(len(vals) * 0.9))]
+            pref_em.append(max(min_em[c], min(p90, 26.0)))
+        else:
+            pref_em.append(min_em[c])
+
+    for colspan, c, s_min, s_pref in sorted(spanned):
+        end = min(cols, c + colspan)
+        k = end - c
+        if k <= 0:
+            continue
+        # Account for internal gutters reclaimed inside a spanned cell (~0.44em per merged boundary).
+        reclaimed = 0.44 * (k - 1)
+        cur_min = sum(min_em[c:end]) + reclaimed
+        if s_min > cur_min:
+            add = (s_min - cur_min) / k
+            for j in range(c, end):
+                min_em[j] += add
+                pref_em[j] = max(pref_em[j], min_em[j])
+        cur_pref = sum(pref_em[c:end]) + reclaimed
+        target_pref = min(s_pref, 16.0 * k)
+        if target_pref > cur_pref:
+            add_p = (target_pref - cur_pref) / k
+            for j in range(c, end):
+                pref_em[j] += add_p
+    return min_em, pref_em
+
+
+def _plan_table_layout(
+    head_rows: list[dict[str, Any]], body_rows: list[dict[str, Any]], cols: int
+) -> tuple[float, float, str, float | None, str]:
+    """Choose font size, horizontal inset, page geometry, and column track specification for zero-overlap layout."""
+    min_em, pref_em = _measure_table_columns(head_rows, body_rows, cols)
+
+    def _req(sz: float, ix: float) -> tuple[list[float], list[float]]:
+        cmin = [(m + 2.0 * ix) * sz + 1.8 for m in min_em]
+        cpref = [max(cm, (p + 2.0 * ix) * sz + 1.8) for cm, p in zip(cmin, pref_em)]
+        return cmin, cpref
+
+    def _col_spec(cmin: list[float], cpref: list[float], avail_pt: float) -> str:
+        t_min = sum(cmin)
+        t_pref = sum(cpref)
+        if t_pref <= avail_pt * 0.95 and (cols < 6 or t_min <= avail_pt * 0.75):
+            return str(cols)
+        slack = max(0.0, avail_pt - t_min)
+        wants = [max(0.0, p - m) for m, p in zip(cmin, cpref)]
+        t_want = sum(wants)
+        if t_want > 0:
+            alloc = [m + slack * (w / t_want) for m, w in zip(cmin, wants)]
+        else:
+            alloc = [m + slack / cols for m in cmin]
+        return "(" + ", ".join(f"{w:.2f}fr" for w in alloc) + ")"
+
+    # 1. Portrait (6in x 9in; 4.20in = 302.4pt text block)
+    if cols <= 12:
+        if cols <= 4:
+            p_cands = [(9.4, 0.28), (8.6, 0.26), (8.0, 0.24)]
+        elif cols <= 7:
+            p_cands = [(8.4, 0.28), (7.8, 0.24), (7.2, 0.22)]
+        else:
+            p_cands = [(7.4, 0.24), (7.0, 0.22)]
+        for sz, ix in p_cands:
+            cmin, cpref = _req(sz, ix)
+            if sum(cmin) <= 296.0 and (cols <= 7 or sum(cpref) <= 380.0):
+                return sz, ix, "", None, _col_spec(cmin, cpref, 302.4)
+
+    # 2. Standard landscape (9in x 6in, 0.6in margins -> 7.80in = 561.6pt)
+    l_cands: list[tuple[float, float]] = []
+    if cols <= 8:
+        l_cands.append((8.2, 0.26))
+    if cols <= 11:
+        l_cands.append((7.6, 0.26))
+    if cols <= 15:
+        l_cands.append((7.0, 0.24))
+    l_cands.extend([(6.4, 0.22), (6.0, 0.20)])
+    for sz, ix in l_cands:
+        cmin, cpref = _req(sz, ix)
+        if sum(cmin) <= 554.0:
+            return sz, ix, "wide", None, _col_spec(cmin, cpref, 561.6)
+
+    # 3. Archival fold-out broadside landscape (readable 6.2pt on wider sheet)
+    sz, ix = 6.2, 0.22
+    cmin, cpref = _req(sz, ix)
+    t_min, t_pref = sum(cmin), sum(cpref)
+    target_pt = max(t_min * 1.06, min(t_pref, t_min * 1.25))
+    page_w_in = max(10.0, min(24.0, math.ceil(((target_pt / 72.0) + 1.20) * 2.0) / 2.0))
+    avail_pt = (page_w_in - 1.20) * 72.0
+    if t_min > avail_pt:
+        sz = max(5.0, round(sz * (avail_pt / t_min) * 0.96, 2))
+        cmin, cpref = _req(sz, ix)
+    return sz, ix, "wide", page_w_in, _col_spec(cmin, cpref, avail_pt)
+
+
 def _table(node: dict[str, Any], notes: _Notes, *, emitted_page_labels: set[int] | None = None) -> str:
     """A table in the booktabs manner: rules above, below the header and below, no grid; wide ones turn."""
     raw_heads = list(node.get("header_rows") or [])
     raw_bodies = list(node.get("body_rows") or [])
     cols = _effective_table_cols(int(node.get("column_count") or 1), raw_heads, raw_bodies)
-    size = 9.4 if cols <= 4 else 8.4 if cols <= 7 else 7.2 if cols <= 12 else 6.2
     taken: dict[tuple[int, int], bool] = {}
     head_rows = _align_headers_to_body(raw_heads, raw_bodies)
+    size, inset_x, wide_flag, page_w_in, col_spec = _plan_table_layout(head_rows, raw_bodies, cols)
     # Never emit <page-N> labels inside repeated table.header cells (Typst repeats headers on every page).
     header = _table_cells(head_rows, cols, notes, taken, 0, emitted_page_labels=None)
     body = _table_cells(raw_bodies, cols, notes, taken, len(head_rows), emitted_page_labels=emitted_page_labels)
@@ -277,10 +455,11 @@ def _table(node: dict[str, Any], notes: _Notes, *, emitted_page_labels: set[int]
     caption = inline(
         str(node.get("caption_tagged") or node.get("caption") or ""), notes, emitted_page_labels=emitted_page_labels
     )
-    wide = str_lit("wide" if cols > 12 else "")
+    wide = str_lit(wide_flag)
+    page_w_arg = f", page-w: {page_w_in:.1f}in" if page_w_in is not None else ""
     return (
         f"#book-table({size}, {cols}, {wide}, [{caption}], "
-        f"table(columns: {cols}, stroke: none, inset: (x: 0.28em, y: 0.22em), {', '.join(parts)}))"
+        f"table(columns: {col_spec}, stroke: none, inset: (x: {inset_x}em, y: 0.22em), {', '.join(parts)}){page_w_arg})"
     )
 
 
@@ -499,8 +678,12 @@ _TEMPLATE = r"""
 #show footnote.entry: set text(size: 8.6pt)
 #show footnote.entry: set par(leading: 0.5em, first-line-indent: 0pt, hanging-indent: 0.9em)
 #show super: it => {
-  show "*": set text(size: 1.5em, baseline: 0.22em, features: ("sups": 0))
-  it
+  if it.typographic {
+    show "*": _ => super(typographic: false, size: 0.92em, baseline: -0.06em, "*")
+    it
+  } else {
+    it
+  }
 }
 #show heading: set text(weight: 400)
 #show heading: it => it.body
@@ -514,7 +697,9 @@ _TEMPLATE = r"""
   context {
     let pos = here().position()
     let recto = calc.odd(pos.page)
-    let x = if recto { page.width - 1.02in + 0.16in - pos.x } else { 1.02in - 0.16in - 0.55in - pos.x }
+    let out-m = if page.width > 6.5in { 0.6in } else { 1.02in }
+    let gap = if page.width > 6.5in { 0.04in } else { 0.16in }
+    let x = if recto { page.width - out-m + gap - pos.x } else { out-m - gap - 0.55in - pos.x }
     place(dx: x, dy: -0.66em, box(width: 0.55in,
       align(if recto { left } else { right }, text(size: 7.2pt, fill: luma(105), number-type: "lining", n))))
   }
@@ -596,15 +781,17 @@ _TEMPLATE = r"""
   caption: cap, supplement: none, numbering: none,
 )
 #show figure.caption: set text(size: 8.8pt)
-#let book-table(size, cols, wide, cap, body) = {
+#let book-table(size, cols, wide, cap, body, page-w: none, page-h: 8.5in) = {
   let t = {
-    set text(size: size * 1pt, number-type: "lining", number-width: "tabular", hyphenate: false)
+    set text(size: size * 1pt, number-type: "lining", number-width: "tabular", hyphenate: true)
     set par(justify: false, first-line-indent: 0pt, leading: 0.4em)
     if cap != [] { block(below: 0.5em, sticky: true, align(center, text(size: (size + 0.8) * 1pt, cap))) }
     align(center, body)
   }
-  if wide == "wide" {
-    page(width: 9in, height: 6in, margin: (inside: 0.78in, outside: 1.02in, top: 0.72in, bottom: 0.72in), header: none, t)
+  if page-w != none {
+    page(width: page-w, height: page-h, margin: (x: 0.6in, top: 0.6in, bottom: 0.65in), header: none, t)
+  } else if wide == "wide" {
+    page(width: 9in, height: 6in, margin: (x: 0.6in, top: 0.6in, bottom: 0.65in), header: none, t)
   } else {
     block(above: 1.2em, below: 1.2em, width: 100%, t)
   }

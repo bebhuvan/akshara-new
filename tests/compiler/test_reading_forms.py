@@ -1009,3 +1009,144 @@ def test_commit_2e_internal_index_hyperlinks_in_epub_onepage_and_typst(tmp_path:
     ep_check = validate_epubcheck_batch([ep_p])
     if ep_check["available"]:
         assert ep_check["ok"] is True, ep_check["messages"]
+
+
+def test_commit_2f_typst_tables_zero_overlap_and_star_bbox(tmp_path: Path) -> None:
+    from akshara.validation.compiled_edition import inspect_print_pdf_overlaps
+
+    # 1. Compact 3-col portrait table (stays 6x9in), 2. Dense 9-col Indian-rupee table (turns 9x6in landscape),
+    # 3. 37-col archival fold-out customs table (broadside > 9in), 4. Multi-line star + dagger footnotes.
+    dense_9_headers = [
+        {"tagged_text": "Country"},
+        {"tagged_text": "Imports. Rs."},
+        {"tagged_text": "Exports. Rs."},
+        {"tagged_text": "TOTAL. Rs."},
+        {"tagged_text": "Percentage of Value"},
+        {"tagged_text": "Imports. Rs."},
+        {"tagged_text": "Exports. Rs."},
+        {"tagged_text": "TOTAL. Rs."},
+        {"tagged_text": "Percentage of Value"},
+    ]
+    dense_9_row = [
+        {"tagged_text": "United Kingdom"},
+        {"tagged_text": "48,75,31,911", "align": "right"},
+        {"tagged_text": "31,71,38,416", "align": "right"},
+        {"tagged_text": "80,46,70,327", "align": "right"},
+        {"tagged_text": "44·78", "align": "right"},
+        {"tagged_text": "63,05,92,188", "align": "right"},
+        {"tagged_text": "43,11,67,001", "align": "right"},
+        {"tagged_text": "1,06,17,59,189", "align": "right"},
+        {"tagged_text": "41·77", "align": "right"},
+    ]
+    foldout_37_headers = [{"tagged_text": "No."}, {"tagged_text": "ARTICLES."}] + [
+        {"tagged_text": lbl}
+        for lbl in (
+            "Candies.",
+            "Maunds.",
+            "Seers.",
+            "Corges.",
+            "Morays.",
+            "Hanies.",
+            "Pagodas.",
+            "Fanams.",
+            "Anas.",
+            "Customs.",
+            "Total.",
+        )
+        * 3
+    ][:35]
+    foldout_37_row = [{"tagged_text": "1", "align": "right"}, {"tagged_text": "<i>Chawl</i>, or Rice"}] + [
+        {"tagged_text": "56677" if i % 7 == 0 else "12", "align": "right"} for i in range(35)
+    ]
+
+    master = {
+        "book_id": "tables-2f",
+        "edition_tier": "machine_checked",
+        "metadata": {"title": "Tables & Stars Test", "authors": ["Test Author"], "language": "en"},
+        "sections": [
+            {
+                "slug": "01-tables",
+                "kind": "chapter",
+                "title": "Chapter I",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 1, "printed_folio": "1"},
+                    {
+                        "kind": "paragraph",
+                        "tagged_text": "Opening prose with star[[NOTE:fn1:1:*]] and dagger[[NOTE:fn2:1:†]].",
+                    },
+                    {
+                        "kind": "table",
+                        "column_count": 3,
+                        "caption_tagged": "Narrow Portrait Table",
+                        "header_rows": [
+                            {"cells": [{"tagged_text": "Year"}, {"tagged_text": "Place"}, {"tagged_text": "Rs."}]}
+                        ],
+                        "body_rows": [
+                            {
+                                "cells": [
+                                    {"tagged_text": "1899"},
+                                    {"tagged_text": "Bombay"},
+                                    {"tagged_text": "120", "align": "right"},
+                                ]
+                            }
+                        ],
+                    },
+                    {
+                        "kind": "table",
+                        "column_count": 9,
+                        "caption_tagged": "Dense 9-Column Trade Table",
+                        "header_rows": [{"cells": dense_9_headers}],
+                        "body_rows": [{"cells": dense_9_row}],
+                    },
+                    {
+                        "kind": "table",
+                        "column_count": 37,
+                        "caption_tagged": "37-Column Sea Customs Fold-Out",
+                        "header_rows": [{"cells": foldout_37_headers}],
+                        "body_rows": [{"cells": foldout_37_row}],
+                    },
+                ],
+                "footnotes": [
+                    {
+                        "note_id": "fn1",
+                        "label": "*",
+                        "page_number": 1,
+                        "printed_folio": "1",
+                        "tagged_text": "First footnote spanning two full lines underneath the asterisk mark so vertical bounding-box overlap would fire if oversized.",
+                    },
+                    {
+                        "note_id": "fn2",
+                        "label": "†",
+                        "page_number": 1,
+                        "printed_folio": "1",
+                        "tagged_text": "Second footnote immediately below the asterisk footnote.",
+                    },
+                ],
+            }
+        ],
+    }
+    rd = build_reading_edition(master)
+    res = render_typst_pdf(rd, tmp_path / "print")
+    pdf_path = Path(res["pdf_path"])
+
+    stats = inspect_print_pdf_overlaps(pdf_path)
+    assert stats["table_overlap_pages"] == 0, stats
+    assert stats["overlap_pages"] == 0, stats
+    assert stats["offpage_pages"] == 0, stats
+
+    with fitz.open(pdf_path) as doc:
+        widths = [round(pg.rect.width) for pg in doc]
+        assert 432 in widths, f"Portrait 6in page missing: {widths}"
+        assert 648 in widths, f"Landscape 9in page missing for 9-col trade table: {widths}"
+        assert any(w > 700 for w in widths), f"Fold-out broadside page (>9in) missing for 37-col table: {widths}"
+        star_widths = [
+            sp["bbox"][2] - sp["bbox"][0]
+            for pg in doc
+            for blk in pg.get_text("dict").get("blocks", [])
+            for ln in blk.get("lines", [])
+            for sp in ln.get("spans", [])
+            if sp.get("text", "").strip() == "*"
+        ]
+        assert len(star_widths) >= 2 and min(star_widths) >= 2.2, (
+            f"Asterisk glyph too narrow/microscopic: {star_widths}"
+        )
