@@ -84,6 +84,16 @@ sequences. Every changed passage is then known by book and page before any outpu
 - **A finding can hide another.** Fixing one defect (an escape, a mistyped block) can expose a second one
   that was masked; fix that on the scan too rather than suppressing the new warning.
 
+## 5c. Second-reader review (`AGENTS.md` §B8)
+
+For any change to `src/akshara/` logic, `prompts/`, `schemas/`, `config/`, or a multi-page/multi-book
+correction batch, get an independent review (different model preferred, fresh context minimum) before
+calling the change done. Hand the reviewer only the `git diff`, the whole-shelf before/after `BookAST`
+passage diff, command outputs, and scan/rendered PNGs — omit persuasive author prose. Require it to
+separate shelf-proven defects and broken always-true invariants from synthetic-only edge cases; cap
+review-fix loops at two rounds before escalating to the owner. Pure doc edits, single-block
+scan-checked corrections, and pure refactors with an empty 66-book `BookAST` diff skip this gate.
+
 ## 6. Record and report
 
 - `DECISIONS.md`: a new numbered entry for any rule, heuristic or behaviour change (what, why, what

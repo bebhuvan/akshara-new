@@ -12,8 +12,11 @@ does not restate project facts: read them from the repo each time, because they 
 
 Read `AGENTS.md`, the newest brief in `reviews/` and the newest entries in `docs/LAB_NOTEBOOK.md`,
 plus `docs/HARD_WON_LESSONS.md` §4 (footnotes and page boundaries). Skim `DECISIONS.md` headings so
-you do not re-propose something already rejected. If the audit scope is one book, read its
-`books/<book_id>/dossier.md`, `book.toml` and `corrections/`.
+you do not re-propose something already rejected. Check up front whether `library/` matches current
+inputs and code: `uv run akshara doctor` warns when `books/<id>/` files are newer than
+`book_ast.json`, while `src/akshara/` edits newer than compiled editions must be checked via `git log`
+vs. edition timestamps. If the audit scope is one book, read its `books/<book_id>/dossier.md`,
+`book.toml`, `corrections/`, `scan_checks/`, and `proof_ledger.json`.
 
 ## 1. Decide the scope and what "correct" means
 
@@ -31,16 +34,21 @@ body"). If you cannot state that, you cannot check it.
   `[[FOLIO:<pdf page>:<printed folio>]]` a page turn; a bare `<sup>3</sup>` in body text is an unlinked callout.
 - `ir/blocks.json` block `type` vocabulary: `schemas/page_extract_wire.schema.json` (`running_header`,
   `folio`, `noise`, `scanner_residue` are furniture and should never reach the text).
+- Reading-only presentation fixes live in `compiler/reading_edition.py`; sideways-plate crop sheets
+  can be rendered with `uv run akshara review-plates`.
 - Python with the project's packages (PyMuPDF etc.) is `uv run python` or `.venv/bin/python`, not the
   system Python. Render a page: `uv run python .claude/skills/akshara-audit/render_page.py <book_id> <pdf page>
-  [out.png] [--top|--bottom]`, then open the PNG.
+  [out.png] [--top|--bottom|--crop x0,y0,x1,y1] [--dpi N]` (omitting `[out.png]` writes safely to
+  `/tmp`; use `--crop` / `300 DPI` for 6pt footnotes, diacritics, and table digits), then open the PNG.
 
 ## 2. Look at the output, not the code
 
-Work from `library/<collection>/<book_id>/book_ast.json` and the rendered formats. Use the run's
-`workspace/runs/<book_id>/<active_run_id>/ir/blocks.json` to see what was extracted and where on the
-page (`bbox`). Write small throwaway scripts in the scratchpad, never in the repo. For each class,
-sweep **all** compiled books, not a sample, unless the owner limits the scope.
+Work from `library/<collection>/<book_id>/book_ast.json` and the rendered formats (including visual
+inspection: render Typst print PDF pages to PNG with PyMuPDF and open them, and check Web HTML,
+EPUB 3, One-Page HTML, and `akshara review-plates` crops). Read `run_id` from `book_ast.json` to
+find the active run's `workspace/runs/<book_id>/<run_id>/ir/blocks.json` (never assume the newest
+directory is the compiled run). Write small throwaway scripts in the scratchpad, never in the repo.
+For each class, sweep **all** compiled books, not a sample, unless the owner limits the scope.
 
 Design every detector to answer two questions: what did it flag, and what would it miss? A check
 that trusts block `type` cannot find text with the wrong type. A check that matches whole blocks
@@ -87,8 +95,9 @@ where the fix belongs, using `AGENTS.md` §B2. Do not write fixes in an audit; h
 
 If you were asked for a read-only audit, return the report in your final message instead of writing a
 file. Otherwise one brief in `reviews/` (archive a finished one if five are active). Note whether the
-published `library/` you audited was built from the current code (`akshara doctor` warns when a book's
-inputs are newer than its edition). Sections: in plain words;
+published `library/` you audited was built from the current inputs and code (`akshara doctor` warns
+when `books/<id>/` inputs are newer than `book_ast.json`; check `git log` vs. edition timestamps if
+`src/akshara/` changed since compile). Sections: in plain words;
 confirmed findings table (class, scale, example, does the score or `audit-book` see it); false alarms
 worth remembering; what was not checked; what earlier reviewers got right and wrong; recommended
 order of work. Every number must come from a command you ran in this session.

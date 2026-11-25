@@ -62,6 +62,15 @@ procedure, not new rules; if a skill and this file disagree, this file wins and 
 7. **Record it.** Decisions go in `DECISIONS.md` (numbered, append-only, with what was rejected);
    cross-book lessons in `docs/HARD_WON_LESSONS.md`; book quirks in `books/<book_id>/dossier.md`.
    Then tell the owner in plain words what changed, what was checked and what was not.
+8. **Second-reader review (D74).** Any change to `src/akshara/` logic, `prompts/`, `schemas/`,
+   `config/`, or a multi-page/multi-book correction batch requires an independent review (different
+   model preferred, fresh context minimum) before it is called done. Give the reviewer only the
+   diff, whole-shelf passage diffs, command outputs and scan/render images — never a persuasive
+   rationale. Reviewers must separate shelf-proven defects and broken always-true invariants from
+   synthetic-only edge cases (record synthetic cases rather than adding speculative code). Cap
+   review-fix loops at two rounds before escalating to the owner. Pure doc edits, single-block
+   scan-checked corrections, and pure refactors with a provably empty 66-book `BookAST` diff need
+   only standard verification, not a full adversarial pass.
 
 ## C. Honesty and evidence (avoiding confident mistakes)
 
