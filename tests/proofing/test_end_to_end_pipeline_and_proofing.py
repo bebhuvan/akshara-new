@@ -1283,3 +1283,121 @@ def test_prepare_post_correction_blocks_preserves_set_text_hyphen_overrides(tmp_
     assert "Tirhūt" in by_id["p0001-b0002"]
     assert "experience" in by_id["p0001-b0002"]
     assert "alphabeta" in by_id["p0001-b0003"]
+
+
+def test_line_wrap_witness_never_leaks_across_blocks_or_reevals_set_text(tmp_path: Path):
+    """M4 R2-B1: a line-end wrap owned by one block (e.g. margin note `Chandra-gupta` or
+    `Brahma-kshatra`) must never leak into another block on the same page to strip a printed
+    mid-line hyphen, and `prior_reeval` must never re-hyphenate a `set_text`-corrected block
+    (e.g. EHI `p0338-b0005` `Chandra-gupta` and `p0483-b0007` `Brahma-kshatra` / `Ballālacharita`).
+    """
+    from akshara.proofing.corrections import prepare_post_correction_blocks
+
+    run_dir = tmp_path / "run"
+    witness_dir = run_dir / "evidence" / "witnesses"
+    ir_dir = run_dir / "ir"
+    witness_dir.mkdir(parents=True)
+    ir_dir.mkdir(parents=True)
+
+    (witness_dir / "page_0338.txt").write_text("Chandra-\ngupta I. acc.\n", encoding="utf-8")
+    (witness_dir / "page_0483.txt").write_text("term Brahma-\nkshatra.\nBallāla-\ncharita\n", encoding="utf-8")
+    atomic_write_json(
+        ir_dir / "line_wraps.json",
+        {
+            "version": "line-wraps-v2",
+            "site_count": 3,
+            "verdicts": {"join": 3},
+            "sites": [
+                {"block_id": "p0338-b0004", "page_number": 338, "left": "Chandra", "right": "gupta", "verdict": "join"},
+                {
+                    "block_id": "p0483-b0006",
+                    "page_number": 483,
+                    "left": "Brahma",
+                    "right": "kshatra",
+                    "verdict": "join",
+                },
+                {
+                    "block_id": "p0483-b0007",
+                    "page_number": 483,
+                    "left": "Ballāla",
+                    "right": "charita",
+                    "verdict": "join",
+                },
+            ],
+        },
+    )
+
+    raw_blocks = [
+        {
+            "block_id": "p0338-b0004",
+            "page_number": 338,
+            "reading_order": 1,
+            "type": "margin_note",
+            "tagged_text": "Chandragupta I. acc.",
+            "plain_text": "Chandragupta I. acc.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0338-b0005",
+            "page_number": 338,
+            "reading_order": 2,
+            "type": "body",
+            "tagged_text": "Certain it is that Chandra-gupta was raised by Tirhšt.",
+            "plain_text": "Certain it is that Chandra-gupta was raised by Tirhšt.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0483-b0006",
+            "page_number": 483,
+            "reading_order": 1,
+            "type": "margin_note",
+            "tagged_text": "Meaning of the term <i>Brahmakshatra.</i>",
+            "plain_text": "Meaning of the term Brahmakshatra.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0483-b0007",
+            "page_number": 483,
+            "reading_order": 2,
+            "type": "blockquote",
+            "tagged_text": "shown by the term <i>Brahma-kshatra</i> in the <i>Ballālacharita</i> of kshatriyāṇāḿ.",
+            "plain_text": "shown by the term Brahma-kshatra in the Ballālacharita of kshatriyāṇāḿ.",
+            "style_spans": [],
+        },
+        # Corpus majority for Chandragupta / Brahmakshatra so a leaking witness WOULD join them.
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "body",
+            "tagged_text": "Chandragupta Chandragupta Chandragupta Brahmakshatra Brahmakshatra Brahmakshatra.",
+            "plain_text": "Chandragupta Chandragupta Chandragupta Brahmakshatra Brahmakshatra Brahmakshatra.",
+            "style_spans": [],
+        },
+    ]
+    corrections = [
+        {
+            "correction_id": "c-p0338-b0005",
+            "page_number": 338,
+            "block_id_hint": "p0338-b0005",
+            "anchor_text": "Certain it is that Chandra-gupta was raised by Tirhšt.",
+            "op": "set_text",
+            "replacement_tagged_text": "Certain it is that Chandra-gupta was raised by Tirhūt.",
+        },
+        {
+            "correction_id": "c-p0483-b0007",
+            "page_number": 483,
+            "block_id_hint": "p0483-b0007",
+            "anchor_text": "shown by the term Brahma-kshatra in the Ballālacharita of kshatriyāṇāḿ.",
+            "op": "set_text",
+            "replacement_tagged_text": "shown by the term <i>Brahma-kshatra</i> in the <i>Ballālacharita</i> of kshatriyānāṁ.",
+        },
+    ]
+
+    resolved, _ = prepare_post_correction_blocks(raw_blocks, corrections, run_dir=run_dir)
+    by_id = {b["block_id"]: b["plain_text"] for b in resolved}
+    assert "Chandra-gupta" in by_id["p0338-b0005"]
+    assert "Tirhūt" in by_id["p0338-b0005"]
+    assert "Brahma-kshatra" in by_id["p0483-b0007"]
+    assert "Ballālacharita" in by_id["p0483-b0007"]
+    assert "Ballāla-charita" not in by_id["p0483-b0007"]

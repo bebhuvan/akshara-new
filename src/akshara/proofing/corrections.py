@@ -649,10 +649,16 @@ def prepare_post_correction_blocks(
     shielded_upgraded, filtered_prior_sites, shielded_any = _shield_set_text_wrap_overrides(
         eff_raw, upgraded, corr_report, prior_wrap_sites
     )
+    set_text_bids = {
+        str(d["matched_block_id"])
+        for d in (corr_report.get("details") or [])
+        if d.get("op") == "set_text" and d.get("status") == "applied" and d.get("matched_block_id")
+    }
     resolved, _ = resolve_book_line_wraps(
         shielded_upgraded,
         witness_dir=witness_dir,
         prior_wrap_sites=filtered_prior_sites,
+        locked_text_block_ids=set_text_bids or None,
     )
     if shielded_any:
         resolved = _unshield_set_text_wrap_overrides(resolved)

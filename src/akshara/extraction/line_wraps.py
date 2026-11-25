@@ -122,11 +122,17 @@ def resolve_book_line_wraps(
     *,
     witness_dir: str | Path | None = None,
     prior_wrap_sites: list[dict[str, Any]] | None = None,
+    locked_text_block_ids: set[str] | frozenset[str] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Resolve line-end hyphens across `blocks` using intra-book corpus usage and OCR/IR wrap witnesses."""
-    witness_counts = _load_witness_counts(Path(witness_dir)) if witness_dir else {}
+    ocr_witness_counts = _load_witness_counts(Path(witness_dir)) if witness_dir else {}
+    witness_counts: dict[int, Counter[tuple[str, str]]] = {p: Counter(c) for p, c in ocr_witness_counts.items()}
     prior_sites_by_block: dict[tuple[int, str], list[dict[str, Any]]] = {}
     prior_joined_suppress: dict[tuple[int, str], Counter[str]] = {}
+    block_inline_by_key: dict[tuple[int, str], Counter[tuple[str, str]]] = {}
+    consumed_prior_by_page: dict[int, Counter[tuple[str, str]]] = {}
+    unowned_prior_by_page: dict[int, Counter[tuple[str, str]]] = {}
+    locked_bids = frozenset(locked_text_block_ids or ())
     if prior_wrap_sites:
         prior_by_page: dict[int, Counter[tuple[str, str]]] = {}
         for site in prior_wrap_sites:
@@ -137,8 +143,15 @@ def resolve_book_line_wraps(
             s_left = s_left_raw.casefold()
             s_right = s_right_raw.casefold()
             if p_num > 0 and s_left and s_right:
-                prior_by_page.setdefault(p_num, Counter())[(s_left, s_right)] += 1
+                pair_k = (s_left, s_right)
+                prior_by_page.setdefault(p_num, Counter())[pair_k] += 1
                 prior_sites_by_block.setdefault((p_num, b_id), []).append(site)
+                if b_id:
+                    consumed_prior_by_page.setdefault(p_num, Counter())[pair_k] += 1
+                    if site.get("verdict") != "join":
+                        block_inline_by_key.setdefault((p_num, b_id), Counter())[pair_k] += 1
+                else:
+                    unowned_prior_by_page.setdefault(p_num, Counter())[pair_k] += 1
                 if site.get("verdict") == "join":
                     prior_joined_suppress.setdefault((p_num, b_id), Counter())[f"{s_left}{s_right}"] += 1
         for p_num, p_cnt in prior_by_page.items():
@@ -167,13 +180,20 @@ def resolve_book_line_wraps(
             explicit_wraps_by_page.setdefault(p_num, Counter())[(m_w.group(1).casefold(), m_w.group(5).casefold())] += 1
 
     remaining_inline_by_page: dict[int, Counter[tuple[str, str]]] = {}
-    for p_num, w_cnt in witness_counts.items():
+    for p_num in set(ocr_witness_counts) | set(unowned_prior_by_page):
+        ocr_cnt = ocr_witness_counts.get(p_num, Counter())
+        unowned_cnt = unowned_prior_by_page.get(p_num, Counter())
         exp_cnt = explicit_wraps_by_page.get(p_num, Counter())
-        rem = Counter()
-        for pair_k, cnt_v in w_cnt.items():
-            diff = cnt_v - exp_cnt[pair_k]
-            if diff > 0:
-                rem[pair_k] = diff
+        prior_owned_cnt = consumed_prior_by_page.get(p_num, Counter())
+        rem: Counter[tuple[str, str]] = Counter()
+        for pair_k in set(ocr_cnt) | set(unowned_cnt):
+            # Subtract both explicit `-\n` wraps and block-owned prior wrap sites so a line-end
+            # wrap owned by one block (e.g. a margin note) never leaks onto another block on the
+            # same page and strips a printed mid-line hyphen.
+            avail_ocr = max(0, ocr_cnt[pair_k] - prior_owned_cnt[pair_k])
+            budget = max(avail_ocr, unowned_cnt[pair_k]) - exp_cnt[pair_k]
+            if budget > 0:
+                rem[pair_k] = budget
         if rem:
             remaining_inline_by_page[p_num] = rem
 
@@ -187,6 +207,8 @@ def resolve_book_line_wraps(
             continue
 
         page_num = int(block.get("page_number") or 0)
+        blk_id_str = str(block.get("block_id") or "")
+        blk_inline_budget = block_inline_by_key.get((page_num, blk_id_str))
         page_inline_budget = remaining_inline_by_page.get(page_num)
         tagged = _hyphen_outside_close_tag(str(block.get("tagged_text") or ""))
 
@@ -224,7 +246,7 @@ def resolve_book_line_wraps(
 
         # Check inline hyphens attested at physical line ends, strongly attested heading splits,
         # OR overwhelming bound-suffix splits in legacy-imported runs lacking witness files
-        if page_inline_budget or btype in HEADING_TYPES or not has_global_witness_context:
+        if blk_inline_budget or page_inline_budget or btype in HEADING_TYPES or not has_global_witness_context:
 
             def _replace_witnessed_inline(match: re.Match[str]) -> str:
                 left, close_t, _hyp, open_t, right = (
@@ -236,7 +258,11 @@ def resolve_book_line_wraps(
                 )
                 l_cf = left.casefold()
                 r_cf = right.casefold()
-                in_witness = bool(page_inline_budget and page_inline_budget[(l_cf, r_cf)] > 0)
+                in_blk_witness = bool(blk_inline_budget and blk_inline_budget[(l_cf, r_cf)] > 0)
+                in_page_witness = not in_blk_witness and bool(
+                    page_inline_budget and page_inline_budget[(l_cf, r_cf)] > 0
+                )
+                in_witness = in_blk_witness or in_page_witness
                 joined_key = f"{l_cf}{r_cf}"
                 hyphen_key = f"{l_cf}-{r_cf}"
                 strong_heading_repair = btype in HEADING_TYPES and joined_counts[joined_key] >= max(
@@ -256,7 +282,9 @@ def resolve_book_line_wraps(
                 )
                 if not in_witness and not strong_heading_repair and not legacy_bound_repair:
                     return match.group(0)
-                if in_witness and page_inline_budget is not None:
+                if in_blk_witness and blk_inline_budget is not None:
+                    blk_inline_budget[(l_cf, r_cf)] -= 1
+                elif in_page_witness and page_inline_budget is not None:
                     page_inline_budget[(l_cf, r_cf)] -= 1
                 if _has_adjacent_compound_hyphen(new_tagged, match.start(), match.end()):
                     verdict, basis = "keep", "multi_hyphen_compound_retain"
@@ -342,8 +370,7 @@ def resolve_book_line_wraps(
 
             new_tagged = _SPACED_HYPHEN_WRAP_RE.sub(_replace_spaced_hyphen_wrap, new_tagged)
 
-        if prior_sites_by_block:
-            blk_id_str = str(block.get("block_id") or "")
+        if prior_sites_by_block and blk_id_str not in locked_bids:
             blk_prior = [
                 *prior_sites_by_block.get((page_num, blk_id_str), []),
                 *(prior_sites_by_block.get((page_num, ""), []) if blk_id_str else []),
