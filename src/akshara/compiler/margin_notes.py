@@ -54,10 +54,13 @@ def map_margin_notes(
 ) -> dict[str, list[dict[str, Any]]]:
     """Attach each margin note to the body block it belongs to; `unrendered_ids` (e.g. repeated table headers the
     compiler drops) can never carry one, or the note would vanish with them."""
-    explicit_target: dict[str, str] = {}
+    explicit_targets: dict[str, list[str]] = {}
     for pdata in cont_map.values():
         for ma in pdata.get("margin_anchors") or []:
-            explicit_target[ma["margin_block_id"]] = ma["target_block_id"]
+            mid_k = ma.get("margin_block_id")
+            tid_k = ma.get("target_block_id")
+            if mid_k and tid_k and tid_k not in explicit_targets.get(mid_k, []):
+                explicit_targets.setdefault(mid_k, []).append(tid_k)
 
     carrier_types = {"body", "blockquote", "verse", "epigraph", "list_item", "table_row"}
     by_page_body: dict[int, list[dict[str, Any]]] = {}
@@ -75,19 +78,43 @@ def map_margin_notes(
             continue
         mid = mblk["block_id"]
         m_bbox = mblk.get("bbox") or [0, 0, 1000, 1000]
-        target_id = explicit_target.get(mid)
+        m_y0 = int(m_bbox[1])
+        candidates = by_page_body.get(int(mblk["page_number"]), [])
+        best_geom = (
+            min(
+                candidates,
+                key=lambda cb: margin_vertical_distance(m_bbox, cb.get("bbox") or [0, 0, 1000, 1000]),
+            )
+            if candidates
+            else None
+        )
         # The page-pair model's anchor is a suggestion: a note attached to a footnote, a table caption or a block
-        # in another section is never rendered, so it would vanish. Only a carrier in this section may take it.
-        if target_id and (by_id.get(target_id) or {}).get("type") not in carrier_types:
-            target_id = None
-        if not target_id:
-            candidates = by_page_body.get(int(mblk["page_number"]), [])
-            if candidates:
-                best = min(
-                    candidates,
-                    key=lambda cb: margin_vertical_distance(m_bbox, cb.get("bbox") or [0, 0, 1000, 1000]),
-                )
-                target_id = best["block_id"]
+        # in another section is never rendered, so it would vanish. When two adjacent page pairs disagree on the
+        # same margin block, pick the geometrically closer valid carrier; if the suggested carrier sits far away
+        # vertically (`>= 40` and does not contain `m_y0`) while another carrier strictly contains it, prefer geometry.
+        valid_explicit = [
+            tid for tid in explicit_targets.get(mid, []) if (by_id.get(tid) or {}).get("type") in carrier_types
+        ]
+        target_id: str | None = None
+        if valid_explicit:
+            target_id = min(
+                valid_explicit,
+                key=lambda tid: margin_vertical_distance(
+                    m_bbox, (by_id[tid].get("bbox") if tid in by_id else None) or [0, 0, 1000, 1000]
+                ),
+            )
+            t_cand = by_id.get(target_id)
+            if t_cand is not None and best_geom is not None and best_geom["block_id"] != target_id:
+                t_bb = t_cand.get("bbox") or [0, 0, 1000, 1000]
+                b_bb = best_geom.get("bbox") or [0, 0, 1000, 1000]
+                d_exp = margin_vertical_distance(m_bbox, t_bb)
+                d_best = margin_vertical_distance(m_bbox, b_bb)
+                exp_has_top = (int(t_bb[1]) - 12) <= m_y0 <= (int(t_bb[3]) + 12)
+                best_has_top = (int(b_bb[1]) - 12) <= m_y0 <= (int(b_bb[3]) + 12)
+                if d_exp[0] >= 40.0 and not exp_has_top and d_best[0] == 0.0 and best_has_top:
+                    target_id = best_geom["block_id"]
+        if not target_id and best_geom is not None:
+            target_id = best_geom["block_id"]
         if target_id:
             t_blk = by_id.get(target_id)
             t_bbox = (t_blk.get("bbox") if t_blk else None) or [0, 0, 1000, 1000]

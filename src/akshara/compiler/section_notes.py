@@ -183,7 +183,25 @@ def assemble_global_footnotes(
             pass
         elif bid in explicit_parent_by_cont and blk.get("note_label") is None:
             p_bid, hyphen_act = explicit_parent_by_cont[bid]
-            parent_entry = note_by_block_id.get(p_bid)
+            cand_parent = note_by_block_id.get(p_bid)
+            if cand_parent is not None and int(cand_parent["page_number"]) < pnum:
+                # Guard against impossible cross-page LLM links:
+                # 1. Once page `pnum` already opened its own new note, a later unlabelled block continues that note.
+                # 2. A completed non-final note on `parent.end_page` cannot jump past an open trailing note on that page.
+                same_p_existing = last_fn_on_page.get(pnum)
+                if same_p_existing is not None and int(same_p_existing["page_number"]) == pnum:
+                    cand_parent = same_p_existing
+                    same_page_para_join = True
+                elif int(cand_parent["end_page"]) < pnum:
+                    prev_last = last_fn_on_page.get(int(cand_parent["end_page"]))
+                    if prev_last is not None and prev_last is not cand_parent:
+                        cand_tail = re.sub(r"</(?:i|b|sc|sup|sub|unclear)>", "", cand_parent["tagged_text"]).rstrip()
+                        last_tail = re.sub(r"</(?:i|b|sc|sup|sub|unclear)>", "", prev_last["tagged_text"]).rstrip()
+                        if re.search(r"[.?!][\"'”’)\]]*$", cand_tail) and not re.search(
+                            r"[.?!][\"'”’)\]]*$", last_tail
+                        ):
+                            cand_parent = prev_last
+            parent_entry = cand_parent
         elif pnum in spread_right_to_left and eff_label == "*" and plain.startswith("*;"):
             # Gutter-split continuation of verso `Note.—` across a 2-page horizontal spread (`310+311`)
             verso_p = spread_right_to_left[pnum]

@@ -87,12 +87,42 @@ def _fn_ranks_monotonic(fns: list[dict[str, Any]]) -> bool:
 def order_two_column_page_footnotes(page_blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Reorder footnote blocks on a page from horizontal Y-zigzag into column-major `(Left, Right)` order
     when all footnotes partition cleanly across a physical vertical gutter (`>= 16` norm units) and
-    column-major ordering preserves monotonic footnote numbering (never scrambling horizontal short-note grids).
+    column-major ordering preserves monotonic footnote numbering; also restore ascending printed numerical
+    order for row-major multi-column numbered footnote grids (e.g. `1|2, 3|4, 5|6` emitted column-major).
     """
     fn_indices = [idx for idx, b in enumerate(page_blocks) if b.get("type") == "footnote"]
     if len(fn_indices) < 2:
         return page_blocks
     fns = [page_blocks[idx] for idx in fn_indices]
+
+    # Row-major numbered footnote grids (2-col / 3-col) occasionally get emitted column-major (`1,3,5,2,4,6`).
+    # When all non-continuation footnotes on the page form a contiguous unique integer range `k..k+n-1`
+    # (no unlabelled same-page continuations interleaved), restore ascending printed numerical order.
+    lead_cont_n = 0
+    while (
+        lead_cont_n < len(fns)
+        and fns[lead_cont_n].get("note_label") is None
+        and (lead_cont_n == 0 or fns[lead_cont_n].get("continues_from_prev"))
+    ):
+        lead_cont_n += 1
+    numbered_tail = fns[lead_cont_n:]
+    tail_lbls = [str(f.get("note_label") or "").strip().strip("()[]").rstrip(".") for f in numbered_tail]
+    if len(tail_lbls) >= 4 and all(lbl.isdigit() for lbl in tail_lbls):
+        tail_nums = [int(lbl) for lbl in tail_lbls]
+        expected_seq = list(range(min(tail_nums), min(tail_nums) + len(tail_nums)))
+        if sorted(tail_nums) == expected_seq and tail_nums != expected_seq:
+            reordered = fns[:lead_cont_n] + [
+                f
+                for _, f in sorted(
+                    zip(tail_nums, numbered_tail, strict=True),
+                    key=lambda pair: pair[0],
+                )
+            ]
+            out = list(page_blocks)
+            for slot_idx, fn_blk in zip(fn_indices, reordered):
+                out[slot_idx] = fn_blk
+            return out
+
     if any(not isinstance(f.get("bbox"), list) or len(f["bbox"]) != 4 or f["bbox"] == [0, 0, 1000, 1000] for f in fns):
         return page_blocks
 

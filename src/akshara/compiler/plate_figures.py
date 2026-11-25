@@ -80,7 +80,7 @@ def is_decorative_printer_ornament(
     bh = abs(int(bbox[3]) - int(bbox[1]))
     area = bw * bh
     if not has_adjacent_caption and area < 9000 and (bh <= 55 or bw <= 55):
-        if not re.search(r"\b(?:plate|map|fig\.?|figure|plan|seal|coin|inscription|portrait)\b", cleaned, re.I):
+        if not re.search(r"\b(?:plate|map|fig\.?|figure|diagram|plan|seal|coin|inscription|portrait)\b", cleaned, re.I):
             return True
     return False
 

@@ -273,3 +273,151 @@ def test_strip_leading_note_marker_handles_wrapped_labels_and_spares_mismatches(
     assert split_compound_callout_marker("1, 2") == (["1", "2"], "<sup>, </sup>")
     assert split_compound_callout_marker("**") == (["**"], "")
     assert split_compound_callout_marker("12") == (["12"], "")
+
+
+def test_row_major_note_grids_crosspage_parent_guards_margin_geometry_and_inline_diagrams() -> None:
+    from akshara.compiler.margin_notes import map_margin_notes
+    from akshara.compiler.plate_figures import is_decorative_printer_ornament
+    from akshara.compiler.section_notes import assemble_global_footnotes
+    from akshara.validation.apparatus_and_integrity import order_two_column_page_footnotes
+
+    # 1. Row-major 2-col/3-col numbered footnote grids emitted column-major restore printed 1..6 order;
+    #    true two-column pages with unlabelled continuations stay untouched.
+    grid_page = [
+        {"block_id": f"f{lbl}", "page_number": 38, "type": "footnote", "note_label": str(lbl), "bbox": bb}
+        for lbl, bb in [
+            (1, [194, 882, 439, 902]),
+            (3, [194, 898, 365, 917]),
+            (5, [194, 913, 613, 933]),
+            (2, [616, 883, 898, 904]),
+            (4, [617, 899, 737, 918]),
+            (6, [757, 914, 889, 934]),
+        ]
+    ]
+    assert [b["note_label"] for b in order_two_column_page_footnotes(grid_page)] == ["1", "2", "3", "4", "5", "6"]
+
+    # Negative: page with unlabelled continuation after note 1 stays column-major (not sorted by label).
+    twocol_cont = [
+        {"block_id": "b1", "page_number": 132, "type": "footnote", "note_label": "1", "bbox": [212, 292, 564, 862]},
+        {"block_id": "b2", "page_number": 132, "type": "footnote", "note_label": None, "bbox": [588, 296, 937, 864]},
+    ]
+    assert [b["block_id"] for b in order_two_column_page_footnotes(twocol_cont)] == ["b1", "b2"]
+
+    # 2. Cross-page LLM continuation cannot attach to completed note 1 past open note 4, nor jump over p. 63 note 1.
+    blocks = [
+        {
+            "block_id": "p0062-b0008",
+            "page_number": 62,
+            "reading_order": 8,
+            "type": "footnote",
+            "note_label": "1",
+            "continues_from_prev": False,
+            "tagged_text": "<sup>1</sup> Kusumapura and Pushpapura are synonymous.",
+            "plain_text": "1 Kusumapura and Pushpapura are synonymous.",
+        },
+        {
+            "block_id": "p0062-b0012",
+            "page_number": 62,
+            "reading_order": 12,
+            "type": "footnote",
+            "note_label": "4",
+            "continues_from_prev": False,
+            "tagged_text": "<sup>4</sup> The name Udaya (<i>Mahāvaṁśa</i>, ch. iv ;",
+            "plain_text": "4 The name Udaya (Mahāvaṁśa, ch. iv ;",
+        },
+        {
+            "block_id": "p0063-b0010",
+            "page_number": 63,
+            "reading_order": 10,
+            "type": "footnote",
+            "note_label": None,
+            "continues_from_prev": True,
+            "tagged_text": "<i>Dulva</i>, in Rockhill, p. 91).",
+            "plain_text": "Dulva, in Rockhill, p. 91).",
+        },
+        {
+            "block_id": "p0063-b0011",
+            "page_number": 63,
+            "reading_order": 11,
+            "type": "footnote",
+            "note_label": "1",
+            "continues_from_prev": False,
+            "tagged_text": "<sup>1</sup> The daughter of Mahāsena goes to support the Purāṇic",
+            "plain_text": "1 The daughter of Mahāsena goes to support the Purāṇic",
+        },
+        {
+            "block_id": "p0063-b0012",
+            "page_number": 63,
+            "reading_order": 12,
+            "type": "footnote",
+            "note_label": None,
+            "continues_from_prev": False,
+            "tagged_text": "lists as against the muddled account.",
+            "plain_text": "lists as against the muddled account.",
+        },
+    ]
+    bad_cont_map = {
+        "0062_0063": {
+            "footnote_continuations": [
+                {
+                    "parent_footnote_id": "p0062-b0008",
+                    "continuation_footnote_id": "p0063-b0010",
+                    "hyphen_action": "none",
+                },
+                {
+                    "parent_footnote_id": "p0062-b0012",
+                    "continuation_footnote_id": "p0063-b0012",
+                    "hyphen_action": "none",
+                },
+            ]
+        }
+    }
+    notes, _ = assemble_global_footnotes(blocks, bad_cont_map, {62: "38", 63: "39"}, set())
+    by_lp = {(n["page_number"], n["label"]): n["tagged_text"] for n in notes}
+    assert "Dulva" not in by_lp[(62, "1")]
+    assert "Dulva" in by_lp[(62, "4")]
+    assert "lists as against" not in by_lp[(62, "4")]
+    assert "lists as against" in by_lp[(63, "1")]
+
+    # 3. Conflicting/distant margin_anchors defer to strict vertical containment while sparing top-aligned side notes.
+    sec_blocks = [
+        {
+            "block_id": "p244-b3",
+            "page_number": 244,
+            "type": "body",
+            "bbox": [111, 98, 895, 134],
+            "tagged_text": "Bill.",
+            "plain_text": "Bill.",
+        },
+        {
+            "block_id": "p244-b4",
+            "page_number": 244,
+            "type": "margin_note",
+            "bbox": [152, 245, 281, 273],
+            "tagged_text": "Its practical working.",
+            "plain_text": "Its practical working.",
+        },
+        {
+            "block_id": "p244-b5",
+            "page_number": 244,
+            "type": "body",
+            "bbox": [111, 137, 895, 574],
+            "tagged_text": "Results.",
+            "plain_text": "Results.",
+        },
+    ]
+    bad_margin_cont = {
+        "0243_0244": {"margin_anchors": [{"margin_block_id": "p244-b4", "target_block_id": "p244-b5"}]},
+        "0244_0245": {"margin_anchors": [{"margin_block_id": "p244-b4", "target_block_id": "p244-b3"}]},
+    }
+    mapped = map_margin_notes(sec_blocks, bad_margin_cont)
+    assert "p244-b5" in mapped and "p244-b3" not in mapped
+    # Even a lone wrong anchor far away (>=40, top not contained) falls back to the strictly containing body block.
+    mapped_lone = map_margin_notes(sec_blocks, {"0244_0245": bad_margin_cont["0244_0245"]})
+    assert "p244-b5" in mapped_lone
+
+    # 4. Small inline technical diagram is preserved (never dropped as a decorative printer's ornament).
+    punch = {"bbox": [718, 703, 738, 738], "plain_text": "Small elongated oval diagram of a steel punch"}
+    assert is_decorative_printer_ornament(punch, page_number=167, page_count=400, has_adjacent_caption=False) is False
+    flourish = {"bbox": [420, 480, 580, 505], "plain_text": "Decorative floral tailpiece"}
+    assert is_decorative_printer_ornament(flourish, page_number=167, page_count=400, has_adjacent_caption=False) is True
