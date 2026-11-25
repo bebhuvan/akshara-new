@@ -647,6 +647,15 @@ def test_typst_deduplicates_same_page_footnotes_keeps_cross_page_and_scales_star
                     },
                     {"kind": "page_anchor", "page_number": 565, "printed_folio": "565"},
                     {"kind": "paragraph", "tagged_text": "Next page cites Poona<sup>[[NOTE:fn1:4:*]]</sup> again."},
+                    {
+                        "kind": "table",
+                        "column_count": 2,
+                        "caption_tagged": "Table repeating same-page note<sup>[[NOTE:fn1:5:*]]</sup>",
+                        "header_rows": [{"cells": [{"tagged_text": "City"}, {"tagged_text": "Val"}]}],
+                        "body_rows": [
+                            {"cells": [{"tagged_text": "[[FOLIO:566:566]]Madras"}, {"tagged_text": "509,346"}]}
+                        ],
+                    },
                 ],
                 "footnotes": [
                     {
@@ -664,10 +673,10 @@ def test_typst_deduplicates_same_page_footnotes_keeps_cross_page_and_scales_star
     rd = build_reading_edition(master)
     res = render_typst_pdf(rd, tmp_path / "print")
     typ = Path(res["typ_path"]).read_text(encoding="utf-8")
-    # 1 footnote on p. 564 (2 repeats become #super[\*]) + 1 footnote on p. 565 = 2 #footnote calls total, 0 same-page dups.
+    # 1 footnote on p. 564 (2 repeats become #super[\*]) + 1 footnote on p. 565 (caption repeat stays #super[\*] despite mid-table FOLIO:566) = 2 #footnote calls total, 0 same-page dups.
     assert typ.count("#footnote(numbering:") == 2
     assert count_typst_same_page_duplicate_footnotes(typ) == 0
-    assert typ.count("#super[\\*]") == 2
+    assert typ.count("#super[\\*]") == 3
     with fitz.open(res["pdf_path"]) as pdf:
         star_sizes = [
             sp["size"]

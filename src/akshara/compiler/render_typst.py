@@ -445,6 +445,10 @@ def _table(node: dict[str, Any], notes: _Notes, *, emitted_page_labels: set[int]
     taken: dict[tuple[int, int], bool] = {}
     head_rows = _align_headers_to_body(raw_heads, raw_bodies)
     size, inset_x, wide_flag, page_w_in, col_spec = _plan_table_layout(head_rows, raw_bodies, cols)
+    # Render caption BEFORE body so mid-table [[FOLIO:]] page turns never reset emitted_on_page before caption callouts.
+    caption = inline(
+        str(node.get("caption_tagged") or node.get("caption") or ""), notes, emitted_page_labels=emitted_page_labels
+    )
     # Never emit <page-N> labels inside repeated table.header cells (Typst repeats headers on every page).
     header = _table_cells(head_rows, cols, notes, taken, 0, emitted_page_labels=None)
     body = _table_cells(raw_bodies, cols, notes, taken, len(head_rows), emitted_page_labels=emitted_page_labels)
@@ -452,9 +456,6 @@ def _table(node: dict[str, Any], notes: _Notes, *, emitted_page_labels: set[int]
     if header:
         parts.append(f"table.header({', '.join(header)}, table.hline(stroke: 0.4pt))")
     parts += body + ["table.hline(stroke: 0.6pt)"]
-    caption = inline(
-        str(node.get("caption_tagged") or node.get("caption") or ""), notes, emitted_page_labels=emitted_page_labels
-    )
     wide = str_lit(wide_flag)
     page_w_arg = f", page-w: {page_w_in:.1f}in" if page_w_in is not None else ""
     return (
