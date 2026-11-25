@@ -1649,11 +1649,10 @@ def _run_gemini_batch_primary(
         for s in shards_meta
         if s.get("job_name") and s.get("uploaded_file_name")
     }
-    batch_results = primary_provider.wait_and_collect_batches(
-        job_names,
-        req_by_key,
-        uploaded_files_by_job=uploaded_files_by_job or None,
-    )
+    collect_kw: dict[str, Any] = {"uploaded_files_by_job": uploaded_files_by_job or None}
+    if type(primary_provider).wait_and_collect_batches is GeminiProvider.wait_and_collect_batches:
+        collect_kw["raw_output_dir"] = run_root / "evidence" / "batch_outputs"
+    batch_results = primary_provider.wait_and_collect_batches(job_names, req_by_key, **collect_kw)
     for pnum in candidates:
         key = f"page_{pnum:04d}"
         res = batch_results.get(key)
@@ -2773,11 +2772,10 @@ def _run_blind_totals_strip_checks(
             uploaded_by_job = {
                 str(s["job_name"]): str(s["uploaded_file_name"]) for s in shards if s.get("uploaded_file_name")
             }
-            batch_results = provider.wait_and_collect_batches(
-                job_names,
-                req_by_key,
-                uploaded_files_by_job=uploaded_by_job or None,
-            )
+            strip_collect_kw: dict[str, Any] = {"uploaded_files_by_job": uploaded_by_job or None}
+            if type(provider).wait_and_collect_batches is GeminiProvider.wait_and_collect_batches:
+                strip_collect_kw["raw_output_dir"] = totals_strip_dir / "batch_outputs"
+            batch_results = provider.wait_and_collect_batches(job_names, req_by_key, **strip_collect_kw)
             for key, pnum, _, saved, _ in pending_strips:
                 res = batch_results.get(key)
                 if isinstance(res, ProviderSuccess):
@@ -3033,11 +3031,10 @@ def _run_selective_continuation_arbiter(
         uploaded_by_job = {
             str(s["job_name"]): str(s["uploaded_file_name"]) for s in shards if s.get("uploaded_file_name")
         }
-        batch_results = provider.wait_and_collect_batches(
-            job_names,
-            req_by_key,
-            uploaded_files_by_job=uploaded_by_job,
-        )
+        arb_collect_kw: dict[str, Any] = {"uploaded_files_by_job": uploaded_by_job}
+        if type(provider).wait_and_collect_batches is GeminiProvider.wait_and_collect_batches:
+            arb_collect_kw["raw_output_dir"] = arbiter_dir / "batch_outputs"
+        batch_results = provider.wait_and_collect_batches(job_names, req_by_key, **arb_collect_kw)
         for left_p, right_p, pair_key, cached_file in vlm_pairs:
             res = batch_results.get(f"pair_{pair_key}")
             if isinstance(res, ProviderSuccess):

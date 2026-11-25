@@ -330,3 +330,193 @@ def test_no_call_site_reserves_budget_outside_a_slot():
         if ".acquire_slot(" in line
     ]
     assert bare == []
+
+
+def _make_fake_batch_client(
+    *,
+    download_fn,
+    deleted: list[str],
+    output_file: str | None = "files/batch-out-1",
+    input_file: str = "files/batch-in-1",
+):
+    from types import SimpleNamespace
+
+    calls = {"get": 0, "download": 0}
+
+    def _get_batch(name: str):
+        calls["get"] += 1
+        return SimpleNamespace(
+            name=name,
+            state=SimpleNamespace(name="JOB_STATE_SUCCEEDED"),
+            dest=SimpleNamespace(file_name=output_file),
+            src=input_file,
+        )
+
+    def _download(file: str):
+        calls["download"] += 1
+        return download_fn(file)
+
+    def _delete(name: str):
+        deleted.append(name)
+
+    client = SimpleNamespace(
+        batches=SimpleNamespace(get=_get_batch),
+        files=SimpleNamespace(download=_download, delete=_delete),
+    )
+    return client, calls
+
+
+def test_wait_and_collect_batch_preserves_remote_files_on_download_failure(tmp_path: Path):
+    deleted: list[str] = []
+
+    def _fail_download(file: str) -> bytes:
+        raise ConnectionError(f"transient network drop reading {file}")
+
+    client, calls = _make_fake_batch_client(download_fn=_fail_download, deleted=deleted)
+    prov = GeminiProvider(model="gemini-3.8-flash", api_key="dummy", base_backoff_s=0.0)
+    prov._get_client = lambda _genai: client  # type: ignore[method-assign]
+    req = ProviderRequest(prompt="extract")
+
+    with pytest.raises(ConnectionError, match="transient network drop"):
+        prov.wait_and_collect_batch(
+            "batches/job-dl-fail",
+            {"page_0001": req},
+            poll_interval_s=0.0,
+            raw_output_dir=tmp_path / "batch_outputs",
+        )
+
+    assert calls["download"] == 4
+    assert deleted == []
+    assert list((tmp_path / "batch_outputs").glob("*")) == [] if (tmp_path / "batch_outputs").exists() else True
+
+
+def test_wait_and_collect_batch_preserves_remote_files_on_parse_failure(tmp_path: Path):
+    deleted: list[str] = []
+    client, _ = _make_fake_batch_client(
+        download_fn=lambda _f: b'{"key": "page_0001", "response": {}}\n{truncated-json\n',
+        deleted=deleted,
+    )
+    prov = GeminiProvider(model="gemini-3.8-flash", api_key="dummy", base_backoff_s=0.0)
+    prov._get_client = lambda _genai: client  # type: ignore[method-assign]
+    req = ProviderRequest(prompt="extract")
+
+    with pytest.raises(ValueError):
+        prov.wait_and_collect_batch(
+            "batches/job-parse-fail",
+            {"page_0001": req},
+            poll_interval_s=0.0,
+            raw_output_dir=tmp_path / "batch_outputs",
+        )
+
+    assert deleted == []
+
+
+def test_wait_and_collect_batch_persists_before_cleanup_and_replays_from_disk(tmp_path: Path):
+    import json
+
+    out_dir = tmp_path / "batch_outputs"
+    deleted: list[str] = []
+    persisted_before_delete: list[bool] = []
+    payload = (
+        json.dumps(
+            {
+                "key": "page_0001",
+                "response": {
+                    "candidates": [
+                        {
+                            "content": {"parts": [{"text": '{"printed_folio": "1", "blocks": []}'}]},
+                            "finishReason": "STOP",
+                        }
+                    ],
+                    "usageMetadata": {"promptTokenCount": 100, "candidatesTokenCount": 20},
+                },
+            }
+        )
+        + "\n"
+    ).encode("utf-8")
+
+    client, calls = _make_fake_batch_client(download_fn=lambda _f: payload, deleted=deleted)
+    orig_delete = client.files.delete
+
+    def _checking_delete(name: str) -> None:
+        persisted_before_delete.append(any(out_dir.glob("*.response.jsonl")))
+        orig_delete(name)
+
+    client.files.delete = _checking_delete
+
+    prov = GeminiProvider(model="gemini-3.8-flash", api_key="dummy", base_backoff_s=0.0)
+    prov._get_client = lambda _genai: client  # type: ignore[method-assign]
+    req = ProviderRequest(prompt="extract")
+
+    res = prov.wait_and_collect_batch(
+        "batches/job-ok-1",
+        {"page_0001": req},
+        poll_interval_s=0.0,
+        raw_output_dir=out_dir,
+    )
+    assert "page_0001" in res
+    assert res["page_0001"].data["printed_folio"] == "1"
+    assert deleted == ["files/batch-out-1", "files/batch-in-1"]
+    assert persisted_before_delete == [True, True]
+
+    # Resume replays the persisted response file without polling or re-downloading deleted remote files.
+    replayed = prov.wait_and_collect_batch(
+        "batches/job-ok-1",
+        {"page_0001": req},
+        poll_interval_s=0.0,
+        raw_output_dir=out_dir,
+    )
+    assert replayed["page_0001"].data["printed_folio"] == "1"
+    assert calls["get"] == 1
+    assert calls["download"] == 1
+
+
+def test_wait_and_collect_batch_preserves_remote_files_when_persist_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    import json
+
+    deleted: list[str] = []
+    payload = (
+        json.dumps(
+            {
+                "key": "page_0001",
+                "response": {
+                    "candidates": [
+                        {
+                            "content": {"parts": [{"text": '{"printed_folio": "1", "blocks": []}'}]},
+                            "finishReason": "STOP",
+                        }
+                    ],
+                },
+            }
+        )
+        + "\n"
+    ).encode("utf-8")
+    client, _ = _make_fake_batch_client(download_fn=lambda _f: payload, deleted=deleted)
+    prov = GeminiProvider(model="gemini-3.8-flash", api_key="dummy", base_backoff_s=0.0)
+    prov._get_client = lambda _genai: client  # type: ignore[method-assign]
+    req = ProviderRequest(prompt="extract")
+
+    def _boom(*_args, **_kwargs):
+        raise OSError("disk full")
+
+    monkeypatch.setattr("akshara.providers.gemini.atomic_write_text", _boom)
+    with pytest.raises(OSError, match="disk full"):
+        prov.wait_and_collect_batch(
+            "batches/job-disk-fail",
+            {"page_0001": req},
+            poll_interval_s=0.0,
+            raw_output_dir=tmp_path / "batch_outputs",
+        )
+    assert deleted == []
+
+    # Even without raw_output_dir, download failure still preserves remote input/output files.
+    client_dl, _ = _make_fake_batch_client(
+        download_fn=lambda _f: (_ for _ in ()).throw(ConnectionError("drop")),
+        deleted=deleted,
+    )
+    prov._get_client = lambda _genai: client_dl  # type: ignore[method-assign]
+    with pytest.raises(ConnectionError, match="drop"):
+        prov.wait_and_collect_batch("batches/job-no-dir-fail", {"page_0001": req}, poll_interval_s=0.0)
+    assert deleted == []

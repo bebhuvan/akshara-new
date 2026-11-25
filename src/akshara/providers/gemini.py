@@ -12,6 +12,7 @@ import json
 import mimetypes
 import os
 import random
+import re
 import threading
 import time
 import warnings
@@ -19,6 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from akshara.core.atomic import atomic_write_text
 from akshara.core.env import load_env
 from akshara.core.hashes import sha256_json
 from akshara.core.pricing import estimate_cost_usd
@@ -512,6 +514,7 @@ class GeminiProvider:
         poll_interval_s: float = 10.0,
         timeout_s: float = 86400.0,
         uploaded_files_by_job: dict[str, str] | None = None,
+        raw_output_dir: str | Path | None = None,
     ) -> dict[str, ProviderResult]:
         """Poll one or more Gemini Batch shard jobs concurrently and merge keyed responses."""
         custom_wait_override = type(self).wait_and_collect_batch is not GeminiProvider.wait_and_collect_batch
@@ -525,6 +528,7 @@ class GeminiProvider:
                 poll_interval_s=poll_interval_s,
                 timeout_s=timeout_s,
                 uploaded_file_name=up_map.get(job_names[0]),
+                raw_output_dir=raw_output_dir,
             )
         merged: dict[str, ProviderResult] = {}
         with ThreadPoolExecutor(max_workers=min(8, max(1, len(job_names)))) as pool:
@@ -538,6 +542,7 @@ class GeminiProvider:
                     poll_interval_s=poll_interval_s,
                     timeout_s=timeout_s,
                     uploaded_file_name=up_map.get(jname),
+                    raw_output_dir=raw_output_dir,
                 )
                 for jname in job_names
             ]
@@ -557,12 +562,38 @@ class GeminiProvider:
         poll_interval_s: float = 10.0,
         timeout_s: float = 86400.0,
         uploaded_file_name: str | None = None,
+        raw_output_dir: str | Path | None = None,
     ) -> dict[str, ProviderResult]:
         """Poll a Gemini Batch job with transient network/5xx backoff and clean up remote Files API quota."""
+        started = time.time()
+
+        def _parse_jsonl(lines_text: str) -> dict[str, ProviderResult]:
+            parsed: dict[str, ProviderResult] = {}
+            for line in lines_text.splitlines():
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                key = str(row.get("key") or "")
+                req = items_by_key.get(key)
+                if req is None:
+                    continue
+                if "error" in row and row["error"]:
+                    parsed[key] = ProviderError(ProviderErrorKind.UNKNOWN, json.dumps(row["error"]))
+                else:
+                    raw_resp = row.get("response") or {}
+                    parsed[key] = self._parse_raw_dict_response(req, raw_resp, started, is_batch=True)
+            return parsed
+
+        cache_path: Path | None = None
+        if raw_output_dir is not None:
+            safe_job = re.sub(r"[^A-Za-z0-9_.-]+", "_", job_name)
+            cache_path = Path(raw_output_dir) / f"{safe_job}.response.jsonl"
+            if cache_path.is_file():
+                return _parse_jsonl(cache_path.read_text(encoding="utf-8"))
+
         from google import genai
 
         client = self._get_client(genai)
-        started = time.time()
 
         def _cleanup_remote_files(*names: str | None) -> None:
             for nm in names:
@@ -620,32 +651,20 @@ class GeminiProvider:
         file_name = getattr(dest, "file_name", None)
         src_ref = getattr(job, "src", None)
         src_file = src_ref if isinstance(src_ref, str) and src_ref.startswith("files/") else uploaded_file_name
-        try:
-            if file_name:
-                raw_bytes = None
-                for dl_try in range(4):
-                    try:
-                        raw_bytes = client.files.download(file=file_name)
-                        break
-                    except Exception:
-                        if dl_try == 3:
-                            raise
-                        time.sleep(self.base_backoff_s * (2**dl_try))
-                lines_text = raw_bytes.decode("utf-8") if isinstance(raw_bytes, bytes) else str(raw_bytes)
-                for line in lines_text.splitlines():
-                    if not line.strip():
-                        continue
-                    row = json.loads(line)
-                    key = str(row.get("key") or "")
-                    req = items_by_key.get(key)
-                    if req is None:
-                        continue
-                    if "error" in row and row["error"]:
-                        results[key] = ProviderError(ProviderErrorKind.UNKNOWN, json.dumps(row["error"]))
-                    else:
-                        raw_resp = row.get("response") or {}
-                        results[key] = self._parse_raw_dict_response(req, raw_resp, started, is_batch=True)
-        finally:
+        if file_name:
+            raw_bytes = None
+            for dl_try in range(4):
+                try:
+                    raw_bytes = client.files.download(file=file_name)
+                    break
+                except Exception:
+                    if dl_try == 3:
+                        raise
+                    time.sleep(self.base_backoff_s * (2**dl_try))
+            lines_text = raw_bytes.decode("utf-8") if isinstance(raw_bytes, bytes) else str(raw_bytes)
+            results = _parse_jsonl(lines_text)
+            if cache_path is not None:
+                atomic_write_text(cache_path, lines_text)
             _cleanup_remote_files(file_name, src_file)
         return results
 

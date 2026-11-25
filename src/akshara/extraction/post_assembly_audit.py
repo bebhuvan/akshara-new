@@ -37,7 +37,7 @@ from akshara.extraction.audit_pass_a import (
 )
 from akshara.proofing.corrections import apply_book_corrections, load_book_corrections, prepare_post_correction_blocks
 from akshara.proofing.ledger import load_proof_ledger, record_scan_checks
-from akshara.providers import BatchItemRequest, ProviderRequest, ProviderSuccess, build_provider
+from akshara.providers import BatchItemRequest, GeminiProvider, ProviderRequest, ProviderSuccess, build_provider
 from akshara.rubric import score_edition_rubric
 from akshara.validation import run_all_validators
 from akshara.validation.compiled_edition import (
@@ -209,13 +209,16 @@ def _execute_provider_requests(
                 on_shard_submitted=lambda s: atomic_write_json(meta_path, {"shards": s, "complete": False}),
             )
             atomic_write_json(meta_path, {"shards": shards, "complete": True})
-        collected = provider.wait_and_collect_batches(
-            [str(s["job_name"]) for s in shards],
-            dict(pending),
-            uploaded_files_by_job={
+        collect_kw: dict[str, Any] = {
+            "uploaded_files_by_job": {
                 str(s["job_name"]): str(s["uploaded_file_name"]) for s in shards if s.get("uploaded_file_name")
-            },
-        )
+            }
+        }
+        if isinstance(provider, GeminiProvider) and (
+            type(provider).wait_and_collect_batches is GeminiProvider.wait_and_collect_batches
+        ):
+            collect_kw["raw_output_dir"] = audit_root / "evidence" / "batch_outputs"
+        collected = provider.wait_and_collect_batches([str(s["job_name"]) for s in shards], dict(pending), **collect_kw)
         for key, _ in pending:
             res = collected.get(key)
             if isinstance(res, ProviderSuccess):
