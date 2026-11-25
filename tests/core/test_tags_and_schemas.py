@@ -192,3 +192,28 @@ def test_escaped_newlines_from_model_json_become_real_line_breaks() -> None:
     assert nfc_text(r"paid $5 and\nthen $10") == "paid $5 and\nthen $10"
     # English words that happen to follow the escape are prose, not commands.
     assert nfc_text(r"it\nexists at the\nmid-day and runs\nparallel") == "it\nexists at the\nmid-day and runs\nparallel"
+
+
+def test_mixed_fraction_spacing_guards_dual_dated_years_but_keeps_real_fractions() -> None:
+    # Dual-dated historical years stay unsplit (no space inserted before superscript).
+    for dual in (
+        "16<sup>89</sup>/<sub>90</sub>",
+        "15<sup>19</sup>\u2044<sub>20</sub>",
+        "16<sup>99</sup>/<sub>00</sub>",
+        "135<sup>0</sup>\u2044<sub>1</sub>",
+        "140<sup>7</sup>\u2044<sub>8</sub>",
+        "dated Feb. 170<sup>3</sup>/<sub>4</sub>",
+    ):
+        canon, _, _ = parse_tagged_text(dual)
+        assert canon == dual
+
+    # Genuine mixed fractions still gain a separating space between integer and fraction.
+    for raw, expected in (
+        ("72<sup>1</sup>/<sub>2</sub>", "72 <sup>1</sup>/<sub>2</sub>"),
+        ("172<sup>1</sup>/<sub>2</sub> miles", "172 <sup>1</sup>/<sub>2</sub> miles"),
+        ("159<sup>3</sup>/<sub>4</sub> cubical inches", "159 <sup>3</sup>/<sub>4</sub> cubical inches"),
+        ("10<sup>10</sup>/<sub>11</sub>", "10 <sup>10</sup>/<sub>11</sub>"),
+        ("148<sup>1</sup>/<sub>2</sub>", "148 <sup>1</sup>/<sub>2</sub>"),
+    ):
+        canon, _, _ = parse_tagged_text(raw)
+        assert canon == expected

@@ -7,6 +7,12 @@ import re
 _EMPTY_CELL_RE = re.compile(r"^[\s.–—\-…*†‡§‖¶]*$")
 _STRIP_DECOR_RE = re.compile(r"[\s,£$₹\u09f2\u09f3*†‡§‖¶]|(?:^|\s)(?:Rs|rs|Re|xs|Zer|Pag)\.?")
 _SEPARATE_NUMBERS_RE = re.compile(r"\d\s+\d")
+_COMMA_SPACE_NUM_RE = re.compile(r"\d,\s+\d")
+_COMMA_SPACE_EDGE_DECOR_RE = re.compile(
+    r"^(?:[\s£$₹\u09f2\u09f3*†‡§‖¶+]|(?:Rs|rs|Re|xs|Zer|Pag)\.?)+|"
+    r"(?:[\s£$₹\u09f2\u09f3*†‡§‖¶.])+$"
+)
+_INDIAN_GROUPED_NUM_RE = re.compile(r"^-?\d{1,2}(?:,\s*\d{2})+,\s*\d{3}(?:\.\d+)?$")
 _NUMBER_RE = re.compile(r"^-?\d+(?:\.\d+)?$")
 # Single-cell compound currency e.g. "Rs. 12-8-6", "12/8/6", or "£ 4 12 6" (matching separator style)
 _COMPOUND_TRIPLET_RE = re.compile(
@@ -78,6 +84,25 @@ def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | No
     if m_frac:
         whole_s, num_s, den_s = m_frac.groups()
         num_i, den_i = int(num_s), int(den_s)
+        if whole_s and whole_s.isdigit():
+            # Reject dual-dated historical years (`15 19/20`, `16 89/90`, `140 7/8`, `135 0/1`)
+            if (
+                len(whole_s) == 2
+                and 14 <= int(whole_s) <= 19
+                and len(num_s) == 2
+                and len(den_s) == 2
+                and (den_i == num_i + 1 or (num_s == "99" and den_s == "00"))
+            ):
+                return None
+            if (
+                len(whole_s) == 3
+                and whole_s[0] == "1"
+                and len(num_s) == 1
+                and len(den_s) == 1
+                and (den_i == num_i + 1 or (num_s == "9" and den_s == "0"))
+                and (num_i, den_i) not in {(1, 2), (2, 3), (3, 4)}
+            ):
+                return None
         if 0 < num_i < den_i <= 1000:
             whole_v = float(whole_s.replace(",", "")) if whole_s else 0.0
             f_val = num_i / float(den_i)
@@ -116,8 +141,13 @@ def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | No
         text = re.sub(r"/[-=]*$", "", text)
 
     # Never concatenate whitespace-separated distinct numbers (e.g. "1,234 5,678" or "1895 96")
+    # or comma-space lists ("85, 152", "151, 160, 199"); keep only valid spaced Indian lakh/crore grouping.
     if _SEPARATE_NUMBERS_RE.search(text):
         return None
+    if _COMMA_SPACE_NUM_RE.search(text):
+        edge_clean = _COMMA_SPACE_EDGE_DECOR_RE.sub("", text).strip()
+        if not _INDIAN_GROUPED_NUM_RE.match(edge_clean):
+            return None
 
     cleaned = _STRIP_DECOR_RE.sub("", text).strip().rstrip(".")
     if not cleaned:

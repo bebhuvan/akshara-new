@@ -98,7 +98,20 @@ _STACKED_SUP_SUB_FRAC_RE = re.compile(
     re.IGNORECASE,
 )
 _MIXED_FRAC_TIGHT_RE = re.compile(
-    r"(\d)<sup\b[^>]*>\s*(\d+)\s*</sup\s*>(?=\s*[/\u2044\u2215]\s*(?:<sub\b|[₀-₉0-9]))",
+    r"(\d+)<sup\b[^>]*>\s*(\d+)\s*</sup\s*>(?=\s*[/\u2044\u2215]\s*(?:<sub\b[^>]*>\s*)?(\d+))",
+    re.IGNORECASE,
+)
+_DUAL_YEAR_DATE_CUE_RE = re.compile(
+    r"(?:\b(?:a\.?\s*d\.?|b\.?\s*c\.?|s\.?\s*a\.?|sal\.?|christ|years?|dated?|in|from|to|until|till|"
+    r"jan\.?|january|feb\.?|february|mar\.?|march|apr\.?|april|may|june|july|aug\.?|sept\.?|oct\.?|nov\.?|dec\.?)"
+    r"\.?\s*$)",
+    re.IGNORECASE,
+)
+_MEASUREMENT_UNIT_AFTER_RE = re.compile(
+    r"^\s*[/\u2044\u2215]\s*(?:<sub\b[^>]*>\s*\d+\s*</sub\s*>|\d+)"
+    r"\s*(?:%|per\s*cent|miles?|yards?|feet|foot|ft\.?|inches?|in\.?|cubical|sq\.?|square|acres?|bighas?|"
+    r"lbs?\.?|oz\.?|tons?|cwts?\.?|maunds?|mds?\.?|seers?|tolas?|grains?|gallons?|bushels?|fanams?|rupees?|rs\.?|"
+    r"annas?|pies?|shillings?|pence|pagodas?|candies?|cawnies?|gunthas?|hours?|days?|months?|years?)\b",
     re.IGNORECASE,
 )
 _FUSED_ABBREV_CALLOUT_SUP_RE = re.compile(
@@ -207,6 +220,48 @@ def _sub_adj_tfrac_pair(match: re.Match[str]) -> str:
     return f"<sup>{num_s}</sup>\u2044<sub>{den_s}</sub>"
 
 
+def _separate_mixed_fractions_tight(text: str) -> str:
+    """Insert a space between an integer and a tight fraction (`72<sup>1</sup>/<sub>2</sub>` -> `72 <sup>1</sup>/<sub>2</sub>`),
+    but leave historical dual-dated years (`16<sup>89</sup>/<sub>90</sub>`, `135<sup>0</sup>/<sub>1</sub>`,
+    `Feb. 170<sup>3</sup>/<sub>4</sub>`) unsplit.
+    """
+
+    def _repl(m: re.Match[str]) -> str:
+        whole_s, num_s, den_s = m.group(1), m.group(2), m.group(3)
+        before = text[max(0, m.start() - 32) : m.start()]
+        after = text[m.end() : m.end() + 48]
+        if not _MEASUREMENT_UNIT_AFTER_RE.match(after):
+            num_i, den_i = int(num_s), int(den_s)
+            if (
+                len(whole_s) == 2
+                and 14 <= int(whole_s) <= 19
+                and len(num_s) == 2
+                and len(den_s) == 2
+                and (den_i == num_i + 1 or (num_s == "99" and den_s == "00"))
+            ):
+                return m.group(0)
+            if (
+                len(whole_s) == 3
+                and whole_s[0] == "1"
+                and len(num_s) == 1
+                and len(den_s) == 1
+                and (den_i == num_i + 1 or (num_s == "9" and den_s == "0"))
+            ):
+                if (num_s, den_s) in {("0", "1"), ("9", "0")} or (num_i, den_i) in {
+                    (4, 5),
+                    (5, 6),
+                    (6, 7),
+                    (7, 8),
+                    (8, 9),
+                }:
+                    return m.group(0)
+                if (num_i, den_i) in {(1, 2), (2, 3), (3, 4)} and _DUAL_YEAR_DATE_CUE_RE.search(before):
+                    return m.group(0)
+        return f"{whole_s} <sup>{num_s}</sup>"
+
+    return _MIXED_FRAC_TIGHT_RE.sub(_repl, text)
+
+
 def _sanitize_attributed_sup_sub(text: str) -> str:
     """Keep `<sup ...>` / `<sub ...>` only when closed nearby; drop unclosed CSS-attributed tags so they never run to block end."""
 
@@ -254,7 +309,7 @@ def parse_tagged_text(raw_text: str) -> tuple[str, str, list[StyleSpan]]:
         source = _sanitize_attributed_sup_sub(source)
         source = _TAG_WITH_ATTRS_RE.sub(r"<\1\2>", source)
         source = _STACKED_SUP_SUB_FRAC_RE.sub("<sup>\\1</sup>\u2044<sub>\\2</sub>", source)
-        source = _MIXED_FRAC_TIGHT_RE.sub(r"\1 <sup>\2</sup>", source)
+        source = _separate_mixed_fractions_tight(source)
         source = _FUSED_ABBREV_CALLOUT_SUP_RE.sub(r"<sup>\1</sup><sup>\2</sup>", source)
     plain_parts: list[str] = []
     open_stack: list[tuple[str, int]] = []

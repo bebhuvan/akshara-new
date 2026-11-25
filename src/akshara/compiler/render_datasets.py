@@ -41,6 +41,14 @@ _DATE_OR_LABEL_HDR_RE = re.compile(
     r"\b(?:years?|dates?|periods?|ages?|months?|seasons?|provinces?|districts?|presidencies|countries|ports?|items?|names?|ranks?|classes?)\b",
     re.IGNORECASE,
 )
+_YEAR_HEADER_RE = re.compile(r"\b(?:years?|dates?|periods?)\b", re.IGNORECASE)
+_MEASUREMENT_OR_CURRENCY_HDR_RE = re.compile(
+    r"\b(?:rs\.?|rupees?|£|pounds?|chests?|acres?|bighas?|lbs?\.?|tons?|cwts?\.?|maunds?|mds?\.?|seers?|"
+    r"tolas?|grains?|gallons?|bushels?|fanams?|pagodas?|candies?|per\s+cent|%|no\.?|number|amount|value|"
+    r"rate|price|quantity|population)\b",
+    re.IGNORECASE,
+)
+_FRACTION_SLASH_RE = re.compile(r"[/\u2044\u2215]")
 _CARRY_ROW_RE = re.compile(r"^\s*(?:carried\s+(?:over|forward)|brought\s+forward)\b", re.IGNORECASE)
 _SUMMARY_ROW_RE = re.compile(r"^\s*(?:annual\s+)?(?:average|mean)\b", re.IGNORECASE)
 _SUBTOTAL_ROW_RE = re.compile(r"^\s*sub-?totals?\b", re.IGNORECASE)
@@ -280,7 +288,23 @@ def _is_two_up_repeated_headers(composite_headers: list[str]) -> bool:
         return False
     half = width // 2
     norm = [re.sub(r"[^a-z0-9£%]+", "", h.split("::")[-1].lower()) for h in composite_headers]
-    return bool(norm[0] and norm[:half] == norm[half:] and len(set(norm[:half])) >= 2)
+    if norm[0] and norm[:half] == norm[half:] and len(set(norm[:half])) >= 2:
+        return True
+    # Blank left/right stub columns get synthesized as `"Item"` (col 0) and `"Column <half+1>"` (col half).
+    return bool(
+        composite_headers[0] == "Item"
+        and composite_headers[half] == f"Column {half + 1}"
+        and norm[1:half] == norm[half + 1 :]
+        and any(norm[1:half])
+    )
+
+
+def _is_pure_date_column(col_header: str, unit: str) -> bool:
+    if unit:
+        return False
+    low = col_header.lower()
+    leaf_low = low.split("::")[-1].strip()
+    return bool(_YEAR_HEADER_RE.search(leaf_low) and not _MEASUREMENT_OR_CURRENCY_HDR_RE.search(low))
 
 
 def _classify_row_role(raw_role: str, row_lbl: str) -> str:
@@ -364,6 +388,7 @@ def _unpivot_panel(
         return []
 
     observations: list[dict[str, Any]] = []
+    date_cols = [_is_pure_date_column(h, u) for h, u in zip(panel_headers, panel_units)]
     current_group = ""
     last_row_label = ""
     last_unit_by_col: dict[int, str] = {}
@@ -430,7 +455,7 @@ def _unpivot_panel(
                 parsed = 0.0
             elif is_standalone_ditto and c_idx in last_numeric_by_col:
                 parsed = last_numeric_by_col[c_idx]
-            elif not is_leader:
+            elif not is_leader and not (date_cols[c_idx] and _FRACTION_SLASH_RE.search(raw_val)):
                 parsed = parse_colonial_number(raw_val, currency_hint=currency_hint)
                 if parsed is None and any(ch.isdigit() for ch in raw_val):
                     cleaned_num = _STRIP_TIDY_TAIL_RE.sub("", raw_val).strip()

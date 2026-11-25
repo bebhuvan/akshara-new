@@ -628,3 +628,29 @@ def test_a_raised_mark_inside_a_note_with_no_matching_sub_note_is_not_a_callout(
         _fn_block("p0352-b0004", "*", "<sup>*</sup> Malacca was captured on Jan. <sup>4</sup>", 2, pnum=352),
     ]
     assert validate_apparatus_and_integrity(pages, blocks) == []
+
+
+def test_parse_colonial_number_rejects_dual_years_and_comma_space_lists_while_keeping_indian_lakhs():
+    from akshara.validation.tables import parse_colonial_number
+
+    # B3: dual-dated historical years are not mixed fractions
+    assert parse_colonial_number("15 19\u204420") is None
+    assert parse_colonial_number("16 89/90") is None
+    assert parse_colonial_number("135 0/1") is None
+    assert parse_colonial_number("140 7\u20448") is None
+    # Negative controls: genuine mixed fractions stay numeric
+    assert abs((parse_colonial_number("10 10/11") or 0.0) - (10 + 10 / 11)) < 1e-6
+    assert parse_colonial_number("196 1/2") == 196.5
+    assert parse_colonial_number("72 1/2") == 72.5
+
+    # B4: comma-space reference/page lists must NOT concatenate into integers
+    for bad_list in ("85, 152", "102, 105", "151, 160, 199", "689, 691, 692, 694", "1002, 1008", "55, 63·8, 57, 37"):
+        assert parse_colonial_number(bad_list) is None
+
+    # Negative controls: valid spaced Indian lakh/crore grouping & tight numbers still parse
+    assert parse_colonial_number("79, 74, 891") == 7974891.0
+    assert parse_colonial_number("Rs. 1, 85, 40, 026") == 18540026.0
+    assert parse_colonial_number("13, 03, 78, 935*") == 130378935.0
+    assert parse_colonial_number("1,88,175") == 188175.0
+    assert parse_colonial_number("1,234") == 1234.0
+    assert parse_colonial_number(",, 150") == 150.0

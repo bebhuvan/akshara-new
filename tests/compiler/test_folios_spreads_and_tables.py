@@ -726,3 +726,76 @@ def test_gemini4_argon_carbon_pricing_and_scanline_anti_recitation():
     assert "[L0" not in resolved[0]["plain_text"]
     assert "[L0" not in resolved[1]["plain_text"]
     assert "calculations are made by Settlement officers" in resolved[0]["plain_text"]
+
+
+def test_tidy_datasets_split_blank_stub_two_up_tables_and_guard_date_column_fractions(tmp_path: Path):
+    import csv
+
+    from akshara.compiler.render_datasets import export_table_datasets
+
+    def _row(role: str, cells: list[str], pnum: int = 10) -> dict:
+        return {
+            "role": role,
+            "page_number": pnum,
+            "cells": [{"text": c, "plain_text": c, "colspan": 1, "rowspan": 1} for c in cells],
+        }
+
+    ast_doc = {
+        "book_id": "test-datasets",
+        "collection": "economic-history",
+        "metadata": {"title": "Test", "publication_year": 1807, "authors": [], "regions": []},
+        "quality_summary": {"review_items": []},
+        "tables_index": [
+            {
+                "table_id": "tbl-001",
+                "caption": "Two-up blank stub table",
+                "section_id": "sec-01",
+                "start_page": 10,
+                "end_page": 10,
+                "printed_folio": "10",
+                "column_count": 6,
+                "header_rows": [_row("header", ["", "Value.", "Duty.", "", "Value.", "Duty."])],
+                "body_rows": [
+                    _row("data", ["1851", "100", "5", "1852", "200", "10"]),
+                    _row("data", ["1853", "150", "7", "1854", "250", "12"]),
+                ],
+            },
+            {
+                "table_id": "tbl-002",
+                "caption": "Chronological dates and grain prices",
+                "section_id": "sec-01",
+                "start_page": 11,
+                "end_page": 11,
+                "printed_folio": "11",
+                "column_count": 3,
+                "header_rows": [
+                    _row("header", ["King", "Until the year of Christ.", "Gram. Seers per Rupee. :: Sumvut year 1860"])
+                ],
+                "body_rows": [
+                    _row("data", ["A", "137 2\u20443", "19 1/2"], pnum=11),
+                    _row("data", ["B", "140 3\u20444", "13 3/4"], pnum=11),
+                    _row("data", ["C", "1450", "16 1/2"], pnum=11),
+                ],
+            },
+        ],
+    }
+
+    export_table_datasets(ast_doc, tmp_path)
+
+    with (tmp_path / "tidy" / "tbl-001_p0010.tidy.csv").open(encoding="utf-8") as fh:
+        two_up_rows = list(csv.DictReader(fh))
+    # Two-up split produces 4 row labels (1851..1854) x 2 data columns = 8 tidy observations, never "Column 4"!
+    assert {r["row_label"] for r in two_up_rows} == {"1851", "1852", "1853", "1854"}
+    assert {r["column_header"] for r in two_up_rows} == {"Value.", "Duty."}
+    assert len(two_up_rows) == 8
+
+    with (tmp_path / "tidy" / "tbl-002_p0011.tidy.csv").open(encoding="utf-8") as fh:
+        date_rows = list(csv.DictReader(fh))
+    by_pair = {(r["row_label"], r["column_header"]): r["value_numeric"] for r in date_rows}
+    # Pure year column skips fractional dual-years while keeping plain integer years numeric
+    assert by_pair[("A", "Until the year of Christ.")] == ""
+    assert by_pair[("B", "Until the year of Christ.")] == ""
+    assert by_pair[("C", "Until the year of Christ.")] == "1450.0"
+    # Measurement column mentioning a year still parses fractions cleanly!
+    assert by_pair[("A", "Gram. Seers per Rupee. :: Sumvut year 1860")] == "19.5"
+    assert by_pair[("B", "Gram. Seers per Rupee. :: Sumvut year 1860")] == "13.75"
