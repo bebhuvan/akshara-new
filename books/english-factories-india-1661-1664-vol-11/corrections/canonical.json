@@ -1368,6 +1368,17 @@
       "note": "Checked PDF p. 186 on the scan: Battersea monument verse ending the note carried over from p. 185. Was typed verse and published as main text; its printed lines are kept (D73).",
       "created_at": "2026-11-24T12:00:00+00:00",
       "replacement_keeps_lines": true
+    },
+    {
+      "correction_id": "m4-p0084-b0008-mir-sandwip",
+      "page_number": 84,
+      "block_id_hint": "p0084-b0008",
+      "anchor_text": "3 Probably for ‘Hajo’, i. e. Cooch Behār. Mġr Jumla started at the beginning of November, 1661, and reached the capital on 19 December. For ",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>3</sup> Probably for ‘Hajo’, i. e. Cooch Behār. Mīr Jumla started at the beginning of November, 1661, and reached the capital on 19 December. For an account of the campaign see an article by H. Blochmann in the <i>Journal of the Asiatic Society of Bengal</i>, vol. xli. part i (p. 64). In the naval flotilla accompanying the Nawāb were several Portuguese, English (probably including Durson and his companions), and Dutch sailors. Among the last-named were some survivors from the <i>Ter Schelling</i>, which had been wrecked just before on the coast near Sandwīp. The narrative of one of these was published in Dutch in 1675, and in French six years later, as a supplement to the travels of Jan Struys. It describes briefly the operations in Cooch Behār and at more length the subsequent invasion of Assam.",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan efi11_p084_mir_sandwip.png confirms printed 'Mīr Jumla' and 'Sandwīp.' (fixes CSX mojibake).",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

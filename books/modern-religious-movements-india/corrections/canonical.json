@@ -1,8 +1,6 @@
 {
   "version": "correction-v2",
   "book_id": "modern-religious-movements-india",
-  "run_id": "g4-hydrogen-batch-v1",
-  "reviewer": "fidelity-lead",
   "corrections": [
     {
       "correction_id": "canon-p0275-b0005-orient",
@@ -26,6 +24,18 @@
       "note": "Resolve ink-skip <unclear>sear</unclear> to 'Research' ('Psychical Research ... Research Society', verified on item-0017).",
       "created_at": "2026-11-22T18:40:00+00:00",
       "replacement_tagged_text": "<i>c.</i> We now turn to Europe for a moment. The Theosophical Society had by this time attained so much notoriety that the London Society for Psychical Research appointed, in May, 1884,<sup>3</sup> a Committee for the taking of such evidence as to the alleged phenomena as might be offered by members of that body at the time in England, or as could be collected elsewhere. The journey of the founders to Europe thus came at a very fortunate time, and the Research Society took full advantage of it.<sup>4</sup>"
+    },
+    {
+      "correction_id": "m4-p0152-b0011-fn5",
+      "page_number": 152,
+      "block_id_hint": "p0152-b0011",
+      "anchor_text": "P. 137, below.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": "[5]",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan mrm_p152_fn.png confirms compositor omitted slug '5' before 'P. 137, below.' answering 'Aḥmadīyas,⁵'.",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

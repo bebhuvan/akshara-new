@@ -262,6 +262,17 @@
       "reviewer": "fidelity-lead:plate-audit",
       "note": "Visual scan & WebP inspection confirmed plate p.171 top points left in PDF; rotated_ccw_90 renders upright (D63).",
       "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0161-b0004-can-channa",
+      "page_number": 161,
+      "block_id_hint": "p0161-b0004",
+      "anchor_text": "The twentieth of June came newes of the arrivall of five shippes at Goa, and of the Vice-Royes death ; 1 whereupon Andrew Hurtado was chosen",
+      "op": "set_text",
+      "replacement_tagged_text": "The twentieth of June came newes of the arrivall of five shippes at Goa, and of the Vice-Royes death ; <sup>1</sup> whereupon Andrew Hurtado was chosen Vice-Roy, being the only stay left of all those parts, and reported a brave souldier. He presently gave order for shipping to be built, intending after the breaking up of winter to make a bolt or shaft with the Hollanders, which were now reported to lye before Malacca with eighteene ships. The Portugall ships in the way had met with one of this towne and, finding her without cartas, brought her with them as prize for Goa, where on the barre shee was cast away ; whereupon the Governour for Can-Channa, and the Customer for Mo. Bowcan, seised on Tappidas the owner, a Banian, for money owing to them ; whereby also we lost his debt to us, for which we may thanke the Portugall.",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan travels_p161_canchanna.png confirms printed 'Can-Channa' wrapped at line end.",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

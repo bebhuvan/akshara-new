@@ -1,8 +1,6 @@
 {
   "version": "correction-v2",
   "book_id": "history-and-economics-indian-famines-loveday-1914",
-  "run_id": "g38-batch-v1",
-  "reviewer": "visual-audit",
   "corrections": [
     {
       "correction_id": "lov-p0027-b0004-rajatarangini",
@@ -499,6 +497,17 @@
       "reviewer": "visual-audit",
       "note": "Verified in Appendix B: numbered chapter endnote / continuation / table source line is main body text, not a bottom-of-page footnote.",
       "created_at": "2026-11-18T01:25:00Z"
+    },
+    {
+      "correction_id": "m4-p0083-b0003-italic-c",
+      "page_number": 83,
+      "block_id_hint": "p0083-b0003",
+      "anchor_text": "Central Provinces, where the failure was greatest, no change was at first made in the rate of wages, the public works subsequently undertake",
+      "op": "set_text",
+      "replacement_tagged_text": "Central Provinces, where the failure was greatest, no change was at first made in the rate of wages, the public works subsequently undertaken were of small value, and in Saugor, where the death-rate was nearly doubled, it was not deemed necessary in the first months of the famine to establish any form of poorhouse for the relief of those unable to work. <i>(a)</i> A comparison of the measures adopted in this district and in the United Provinces will help to illustrate the character of the relief system of the present day. In the United Provinces the principle was generally accepted that centralisation of employment in the public works department should vary with the intensity of the famine. But in addition to this, and to the extent and freedom of gratuitous relief, a system of smaller works paid by contract with natives on the basis of the actual work performed was initiated. <i>(b)</i> Such a plan was only rendered possible by the fact that relief in the first place was offered before debilitation from starvation set in. In the Central Provinces, though indeed peculiar difficulties existed owing to the excessive wet of preceding years and the high percentage of aboriginal tribesmen, the primary cause of failure lay just in that fact that the relief in the early months was not adequate. The wage on the relief works was not sufficient to attract labour; the nature of the work was such that “ the mere prospect of escape from starvation was an insufficient attraction to the labouring classes,” <i>(c)</i>",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan loveday_p083_c.png confirms italic '(c)' callout matching italic '(a)' and '(b)' on the same page.",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

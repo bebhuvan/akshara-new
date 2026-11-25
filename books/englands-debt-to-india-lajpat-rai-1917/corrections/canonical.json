@@ -1,8 +1,6 @@
 {
   "version": "correction-v2",
   "book_id": "englands-debt-to-india-lajpat-rai-1917",
-  "run_id": "g38-batch-v1",
-  "reviewer": "visual-audit",
   "corrections": [
     {
       "correction_id": "ld-p0007-b0004-tear",
@@ -380,6 +378,17 @@
       "reviewer": "visual-audit",
       "note": "Drop extra empty spacer cell so width matches 3 columns.",
       "created_at": "2026-11-17T10:15:00Z"
+    },
+    {
+      "correction_id": "m4-p0334-b0004-north-west",
+      "page_number": 334,
+      "block_id_hint": "p0334-b0004",
+      "anchor_text": "“But you forget, replies the opponent of these heretical views, that in time of famine the railway brings food to starving districts. What w",
+      "op": "set_text",
+      "replacement_tagged_text": "“But you forget, replies the opponent of these heretical views, that in time of famine the railway brings food to starving districts. What would have become of the people of Madras, Bombay, and the North-West Province during the last famine if it had not been for the railways? My reply is: What did become of them? It is true, the railways brought grain; yet they had previously taken it away, and they brought it back at a quadrupled price, and the Government had to spend millions of pounds to enable the peasants to buy it, and even then could not prevent frightful mortality. What has been the native's custom from time immemorial of providing against bad years? Why, the simple method of Joseph in Egypt—that of storing",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan lajpat_p334_full.png confirms printed 'North-West Province' wrapped at line end.",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

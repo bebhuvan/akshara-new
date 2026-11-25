@@ -626,6 +626,40 @@
       "reviewer": "claude-opus:plate-sweep",
       "note": "Scan check 2026-11-24 (D68): Plate XXVIII (Figs. 75–76) is printed sideways; the reader wrote this block's box with x and y exchanged, so the published crop lost both ends of the plate. Box in raw portrait-PDF coordinates covering the whole engraving with its two figure legends, turned rotated_cw_90 to read upright.",
       "created_at": "2026-11-24T12:00:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0379-b0003-bbox",
+      "page_number": 379,
+      "block_id_hint": "p0379-b0003",
+      "anchor_text": "Engraving of Cyprinus Ariza, showing a dorsal outline view on the left and a detailed lateral view on the right.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        150,
+        105,
+        865,
+        875
+      ],
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan madras3_p379_full.png: widen crop to include fish snout/tail cleanly while excluding 'CYPRINUS ARIZA. B.' at x=106..123.",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0382-b0003-bbox",
+      "page_number": 382,
+      "block_id_hint": "p0382-b0003",
+      "anchor_text": "Engraved dorsal outline and lateral view of the fish Cyprinus bendelisis.",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_bbox": [
+        215,
+        240,
+        735,
+        765
+      ],
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan madras3_p382_full.png: widen crop to include full fish snout and tail tip while clearing 'CYPRINUS BENDELISIS.' at x=135..159.",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

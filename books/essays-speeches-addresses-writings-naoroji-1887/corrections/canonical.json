@@ -3486,6 +3486,126 @@
       "reviewer": "scan-check:claude-opus (AI)",
       "note": "Checked PDF p. 161 on the scan: \"May I appeal…\": the last paragraph of note *. Was typed body and published as main text (D73).",
       "created_at": "2026-11-24T12:00:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0017-b0003-slipped-slugs",
+      "page_number": 17,
+      "block_id_hint": "p0017-b0003",
+      "anchor_text": "Mr. Naoroji is another native of India whose presence in the House of Common would be of great advantage both to Englishmen and to our India",
+      "op": "set_text",
+      "replacement_tagged_text": "Mr. Naoroji is another native of India whose presence in the House of Common would be of great advantage both to Englishmen and to our Indian fellow subjects. During forty years he has been to the front in every good movement in Bombay, where he is regarded by the natives with something like the same enthusiasm which Mr. Gladstone's name inspires here. But more than half that time he has passed in England, moving to and fro, so that he is as familiar as any Englishman can be with our home politics, and in all respects he possesses rare intelligence and remarkable capacity for independent judgment and honest action. The Holborn Liberals will do as much honour to themselves as to Mr. Naoroji by doing their utmost to secure his election.—<i>Weekly Dispatch, 20th June</i>, 1886.",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan naoroji87_p017_mojibake.png confirms right-margin slipped lead slugs for 'fellow', 'movement', 'same', 'that' (removes U+25CF mojibake).",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0076-b0037-dagger-fn",
+      "page_number": 76,
+      "block_id_hint": "p0076-b0037",
+      "anchor_text": "+ From this the following unascertainable items also require to be deducted to ascertain the exact commercial exports as between two indepen",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>†</sup> From this the following unascertainable items also require to be deducted to ascertain the exact commercial exports as between two independent countries :—",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan naoroji87_p076_dagger.png confirms distinct dagger footnote † on p. 76 (separate from p. 75 * footnote).",
+      "created_at": "2026-11-25T08:05:00+00:00",
+      "replacement_note_label": "†",
+      "replacement_continues_from_prev": false
+    },
+    {
+      "correction_id": "m4-p0076-b0024-dagger-callout",
+      "page_number": 76,
+      "block_id_hint": "p0076-b0024",
+      "anchor_text": " |  | 454,723,234 |  | + Balance of commercial exports.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "454,723,234",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "<sup>†</sup> Balance of commercial exports.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan naoroji87_p076_dagger.png confirms dagger callout † before 'Balance of commercial exports.'",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0254-b0007-peshawur-frac",
+      "page_number": 254,
+      "block_id_hint": "p0254-b0007",
+      "anchor_text": "Peshawur | 147/8 ”",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Peshawur",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14 <sup>5</sup>/<sub>16</sub> ”",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "builder:scan-check-m4",
+      "note": "600-DPI scan naoroji87_p254_zoom1.png confirms '14 5/16' seers per rupee (16 chittaks/seer), not '147/8'.",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0254-b0026-peshawur-frac",
+      "page_number": 254,
+      "block_id_hint": "p0254-b0026",
+      "anchor_text": "Peshawur | 20½ | 147/8 | 17⅔ | 17⅚",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Peshawur",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "20½",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14 <sup>5</sup>/<sub>16</sub>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17 <sup>7</sup>/<sub>8</sub>",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17 <sup>7</sup>/<sub>8</sub>",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "builder:scan-check-m4",
+      "note": "600-DPI scan naoroji87_p254_zoom2.png confirms '14 5/16 | 17 7/8 | 17 7/8' for Peshawur.",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

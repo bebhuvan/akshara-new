@@ -156,6 +156,17 @@
       "reviewer": "scan-check:claude-opus (AI)",
       "note": "p.456 ends 'Colonel Wedg-', p.457 begins 'wood': Colonel Wedgwood, a soft wrap (scan-checked).",
       "created_at": "2026-11-24T12:00:00+05:30"
+    },
+    {
+      "correction_id": "m4-p0450-b0004-dr-francois",
+      "page_number": 450,
+      "block_id_hint": "p0450-b0004",
+      "anchor_text": "D<small>R.</small> Francois, Mrs. Gilbert, my European friends, my countrymen,—I am so deeply moved to-night by your kindness and by the man",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>DR.</sc> Francois, Mrs. Gilbert, my European friends, my countrymen,—I am so deeply moved to-night by your kindness and by the manifestations of your kindness in the shape of such beautiful flowers and presents that I am hardly able to find words to express my gratitude or to express my deep appreciation of your cordial welcome to me to-night. More than once lately I have been thinking about what to me is a very trying, but to others I believe, apparently a triumphant tour through Africa. I have been thinking of all the valuable and beautiful things that have been showered upon me, the gold and the silver, the ivory, the feathers and the skins of monkeys, blue, white and brown, and many things of other kinds representing birds, beasts and fishes—everything has come to me, and I feel like Alexander Selkirk who said, ‘I am monarch of all I survey.’ I might almost be deluded in this beautiful sub-continent of South Africa into believing that I am really that monarch and that I am monarch of all I survey, and of the hearts of the women and men of South Africa as well. I said ‘women’ first. (Laughter.) And if to-night I were to make that the standard whereby to judge the response made to my appeal, the answer made to my query, I should say I have succeeded in my mission, but",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan naidu_p450_small.png confirms drop-cap D + small-cap R. followed by roman 'Francois' (removes leaked &lt;small>).",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

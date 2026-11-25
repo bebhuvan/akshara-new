@@ -1688,6 +1688,17 @@
       "reviewer": "scan-check:visual-audit",
       "note": "Verified on page_0419.png: tier-2 subheaders have rowspan=1.",
       "created_at": "2026-11-21T22:08:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0562-b0004-their-credit",
+      "page_number": 562,
+      "block_id_hint": "p0562-b0004",
+      "anchor_text": "Another class of institutions for the encouragement of thrift are the Post Office savings-banks. These banks were not started specially for ",
+      "op": "set_text",
+      "replacement_tagged_text": "Another class of institutions for the encouragement of thrift are the Post Office savings-banks. These banks were not started specially for the benefit of agriculturists, and are more extensively patronized by other classes of the community, such as Government clerks and other persons with fixed incomes. Until 1882-3 the savings-bank business was carried on in the three cities of Calcutta, Madras, and Bombay by the Presidency banks, and elsewhere at the Government treasuries. As long as this system was maintained the business grew but slowly. The establishment of savings-banks in the post offices was followed by a rapid change, and the number of depositors and the total of the deposits have largely increased, although the facilities afforded have as yet attracted only an inappreciable proportion of the population—1 in 286 as compared with 1 in 4½ in the United Kingdom. The number of depositors on March 31, 1904, was about 987,600 and the balance at their credit on that date nearly 12⅓ crores.",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan gaz04_p562_full.png confirms 'balance at their credit' (stray margin hyphen caused line-wrap glue).",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

@@ -725,6 +725,17 @@
       "reviewer": "claude-opus:index-audit",
       "note": "D70: block of the 'References to Documents Quoted' list (archive series letter + page, e.g. 'F, 373'), not the index; as an index_entry the index linker sent its archive page numbers to this book's own pages. Retyped list_item, as the rest of the list (and vol. 12's) is. Overrides any auto_qa retype to index_entry.",
       "created_at": "2026-11-24T15:00:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0307-b0003-neverthelesse",
+      "page_number": 307,
+      "block_id_hint": "p0307-b0003",
+      "anchor_text": "his life; nay, they could not have a letter passe but under my covert. I am the first Englishman that ever conveyed Chandera-Cona [see p. 19",
+      "op": "set_text",
+      "replacement_tagged_text": "his life; nay, they could not have a letter passe but under my covert. I am the first Englishman that ever conveyed Chandera-Cona [see p. 193] commodities by water; besides the discoverie of the trade of Oudagunjay<sup>1</sup> and places adjacent, abounding in sugers, silk, and other commodities proper both for Persia and Guinne, as cherconnas, checolas, rommalls, cattaries [?], all varietie of silken, cotten, and herba [grass-cloth] clouts; beside the convenience of lying neere the sea and upon a branch of the Ganges. The Governour of Heugley had a strict order from Merjumbelo the last yeare to hinder the shipping off of our goods and s[t]opp our trade; neverthelesse, I sent downe the sloope to Ballasore to fetch up Agent Trevisa (for there was noe possibilitie of coming by land) to treate with Merjumbelo, and afterwards shipped off and conveyed all the goods safly to Ballasore. A good part of this time I had noe Englishman to assist me; Mr. Thomas Davies, my consort, being deseased.<sup>2</sup>",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan efi10_p307_filter.png confirms printed 'our trade ; neverthelesse, I sent downe' (removes hallucinated 'Filter' and restores diplomatic 'neverthelesse').",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

@@ -1,0 +1,92 @@
+{
+  "book_id": "eic-first-letter-book-1600-1619",
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 12,
+      "start_block_id": "p0001-b0001",
+      "end_block_id": "p0012-b0001"
+    },
+    {
+      "kind": "introduction",
+      "title": "Introduction",
+      "start_page": 13,
+      "end_page": 78,
+      "start_block_id": "p0013-b0001",
+      "end_block_id": "p0078-b0007"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 79,
+      "end_page": 90,
+      "start_block_id": "p0079-b0001",
+      "end_block_id": "p0090-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Register of Letters, 1600–1606 (First & Second Voyages)",
+      "start_page": 91,
+      "end_page": 182,
+      "start_block_id": "p0091-b0001",
+      "end_block_id": "p0182-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Register of Letters, 1605–1607 (Bantam & Third Voyage)",
+      "start_page": 183,
+      "end_page": 255,
+      "start_block_id": "p0183-b0001",
+      "end_block_id": "p0255-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Charter of Queen Elizabeth & Petitions, 1600–1608",
+      "start_page": 255,
+      "end_page": 322,
+      "start_block_id": "p0255-b0010",
+      "end_block_id": "p0322-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Fourth & Fifth Voyages, 1607–1610",
+      "start_page": 323,
+      "end_page": 410,
+      "start_block_id": "p0323-b0001",
+      "end_block_id": "p0410-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Sixth, Seventh & Eighth Voyages, 1609–1611",
+      "start_page": 411,
+      "end_page": 512,
+      "start_block_id": "p0411-b0001",
+      "end_block_id": "p0512-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Seventh, Tenth & Twelfth Voyages, 1611–1612",
+      "start_page": 513,
+      "end_page": 537,
+      "start_block_id": "p0513-b0001",
+      "end_block_id": "p0537-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "Sir Thomas Roe, First Joint Stock & Later Documents, 1613–1619",
+      "start_page": 538,
+      "end_page": 596,
+      "start_block_id": "p0538-b0001",
+      "end_block_id": "p0596-b0007"
+    },
+    {
+      "kind": "index",
+      "title": "Index",
+      "start_page": 597,
+      "end_page": 626,
+      "start_block_id": "p0597-b0001"
+    }
+  ]
+}

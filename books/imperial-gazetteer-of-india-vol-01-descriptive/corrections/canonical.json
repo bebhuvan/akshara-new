@@ -2952,6 +2952,39 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Scan shows: the course and ‘anicuts’ or dams of the Godāvari. Model output had 'anShield' there.",
       "created_at": "2026-11-23T17:42:54+05:30"
+    },
+    {
+      "correction_id": "m4-p0053-b0005-kashmir",
+      "page_number": 53,
+      "block_id_hint": "p0053-b0005",
+      "anchor_text": "The Native State of Kashmħr includes about 200 miles of the most elevated crests of that magnificent mountain system, the Muztāgh. Dominatin",
+      "op": "set_text",
+      "replacement_tagged_text": "The Native State of Kashmīr includes about 200 miles of the most elevated crests of that magnificent mountain system, the Muztāgh. Dominating these crests are such gigantic peaks as Godwin Austen (28,300 feet), Gasherbrum (28,100), and the wonderful white pinnacle of Rakaposhi, north of Gilgit, which with the comparatively modest altitude of 25,561 feet combines the grace of the Matterhorn with the majesty of Mont Blanc. To the south of the Indus we have the initial peaks of the great Himālayan ranges (notably of the Zāskār), which stretch their length through nearly 1,000 miles from the <i>massif</i> of Nanga Parbat (26,182 feet) to Kinchinjunga (28,000) and Everest (29,000), crowned with a glittering array of magnificent snowy peaks, and unbroken save by the deepcleft passages of the upper courses of the Sutlej and Gogra, which form the mighty northern barrier between India and Tibet.",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan gaz01_p053_kashmir.png confirms printed 'Kashmīr' (fixes CSX mojibake ħ -> ī).",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0361-b0006-bhil",
+      "page_number": 361,
+      "block_id_hint": "p0361-b0006",
+      "anchor_text": "In a country where the accident of birth determines irrevocably the whole course of a man's social and domestic relations, and he must throu",
+      "op": "set_text",
+      "replacement_tagged_text": "In a country where the accident of birth determines irrevocably the whole course of a man's social and domestic relations, and he must throughout life eat, drink, dress, marry, and give in marriage in accordance with the usages of the community into which he was born, one is tempted at first sight to assume that the one thing that he may be expected to know with certainty, and to disclose without much reluctance, is the name of the caste, tribe, or nationality to which he belongs. As a matter of fact, no column in the Census schedule displays a more bewildering variety of entries, or gives so much trouble to the enumerating and testing staff and to the central offices which compile the results. If the person enumerated gives the name of a well-known tribe, such as Bhīl or Santāl, or of a standard caste like Brāhman or Kāyasth, all is well. But he may belong to an obscure caste from the other end of India; he may give the name of a sect, of a sub-caste, of an exogamous sept or section, of a hypergamous group; he may mention some titular designation which sounds finer than the name of his caste; he may describe himself by his occupation, or by the Province or tract of country from which he comes. These various alternatives, which are far from exhausting the possibilities of the situation, undergo a series of transformations at the hands of the more or less illiterate enumerator who writes them down in his own vernacular, and the abstractor in the central office who transliterates them into English. Then begins a laborious and most difficult process of sorting, referencing, cross-referencing, and corresponding with local authorities, which ultimately results in the compilation of the Census Table XIII, showing the distribution of the inhabitants",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan gaz01_p361_bhil.png confirms printed 'Bhīl' (fixes CSX mojibake ġ -> ī).",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0521-b0006-kashmir-nilgiris",
+      "page_number": 521,
+      "block_id_hint": "p0521-b0006",
+      "anchor_text": "There are two recognized types of polyandry—the matriarchal, where a woman forms simultaneous alliances with two or more men who are not nec",
+      "op": "set_text",
+      "replacement_tagged_text": "There are two recognized types of polyandry—the matriarchal, where a woman forms simultaneous alliances with two or more men who are not necessarily related to each other, and succession is therefore traced through the female; and the fraternal, where she becomes the wife of several brothers. The former practice was once prevalent among the Nāyar and other castes on the Malabar coast, but it has now fallen into desuetude, though the women enjoy full liberty (which, however, is seldom exercised) to change their husbands, and succession is still traced through the female, i. e. a Nāyar's next heirs are not his own sons, who belong to their mother's family, but his sister's. The latter form of polyandry is still more or less common along the whole of the Himālayan area from Kashmīr to Assam, and likewise among the Todas of the Nīlgiris. It exists as a recognized institution chiefly among people of Tibetan affinities, but it occurs also, though more or less concealed, among various communities in the plains, such as the Jāts of the Punjab and the Santāls of Bengal. The census returns, however, throw no light on this subject.",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan gaz01_p521_kashmir_nilgiris.png confirms printed 'Kashmīr' and 'Nīlgiris'.",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

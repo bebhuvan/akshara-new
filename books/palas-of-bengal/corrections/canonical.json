@@ -425,6 +425,17 @@
       "reviewer": "scan-check:claude-opus-5.5 (AI)",
       "note": "Checked page 65: this is note 5 (label misread as 6), cited after '15th year of Nayapaladeva' in item (1).",
       "created_at": "2026-11-23T09:48:35.909259+00:00"
+    },
+    {
+      "correction_id": "m4-p0103-b0003-ramgaya",
+      "page_number": 103,
+      "block_id_hint": "p0103-b0003",
+      "anchor_text": "The Rām-gayā image inscription of Mahendrapāla.—The year 8.",
+      "op": "set_text",
+      "replacement_tagged_text": "The Ramgaya image inscription of Mahendrapāla.—The year 8.",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan palas_p103_ramgaya.png confirms printed 'The Ramgaya image inscription of Mahendrapāla.—The year 8.'",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

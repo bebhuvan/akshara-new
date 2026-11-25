@@ -1,0 +1,244 @@
+{
+  "book_id": "essays-speeches-addresses-writings-naoroji-1887",
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 13,
+      "start_block_id": "p0001-b0001",
+      "end_block_id": "p0013-b0015"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Preface",
+      "start_page": 14,
+      "end_page": 14,
+      "start_block_id": "p0014-b0001",
+      "end_block_id": "p0014-b0004"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 15,
+      "end_page": 16,
+      "start_block_id": "p0015-b0001",
+      "end_block_id": "p0016-b0017"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Press Notices (1886)",
+      "start_page": 17,
+      "end_page": 19,
+      "start_block_id": "p0017-b0001",
+      "end_block_id": "p0019-b0009"
+    },
+    {
+      "kind": "introduction",
+      "title": "Biographical Sketch",
+      "start_page": 20,
+      "end_page": 27,
+      "start_block_id": "p0020-b0001",
+      "end_block_id": "p0027-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter I: I.—The European and Asiatic Races",
+      "start_page": 28,
+      "end_page": 52,
+      "start_block_id": "p0028-b0001",
+      "end_block_id": "p0052-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.—England's Duties to India",
+      "start_page": 53,
+      "end_page": 77,
+      "start_block_id": "p0053-b0001",
+      "end_block_id": "p0077-b0017"
+    },
+    {
+      "kind": "chapter",
+      "title": "III.—Expenses of the Abyssinian War",
+      "start_page": 78,
+      "end_page": 84,
+      "start_block_id": "p0078-b0001",
+      "end_block_id": "p0084-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "IV.—Mysore",
+      "start_page": 85,
+      "end_page": 99,
+      "start_block_id": "p0085-b0001",
+      "end_block_id": "p0099-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter II: V.—Admission of Educated Natives into the Indian Civil Service",
+      "start_page": 100,
+      "end_page": 121,
+      "start_block_id": "p0100-b0001",
+      "end_block_id": "p0121-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI.—The Wants and Means of India",
+      "start_page": 122,
+      "end_page": 136,
+      "start_block_id": "p0122-b0001",
+      "end_block_id": "p0136-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "VII.—On the Commerce of India",
+      "start_page": 137,
+      "end_page": 159,
+      "start_block_id": "p0137-b0001",
+      "end_block_id": "p0159-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "VIII.—Financial Administration of India",
+      "start_page": 160,
+      "end_page": 180,
+      "start_block_id": "p0160-b0001",
+      "end_block_id": "p0180-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter III: IX.—Poverty of India, Part I",
+      "start_page": 181,
+      "end_page": 234,
+      "start_block_id": "p0181-b0001",
+      "end_block_id": "p0234-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "Poverty of India, Part II",
+      "start_page": 235,
+      "end_page": 293,
+      "start_block_id": "p0235-b0001",
+      "end_block_id": "p0293-b0006"
+    },
+    {
+      "kind": "chapter",
+      "title": "Reply to Criticisms",
+      "start_page": 293,
+      "end_page": 308,
+      "start_block_id": "p0293-b0007",
+      "end_block_id": "p0308-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter IV: I.—India's Interest in the General Election (1886)",
+      "start_page": 309,
+      "end_page": 319,
+      "start_block_id": "p0309-b0001",
+      "end_block_id": "p0319-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.—The Election Speeches in England",
+      "start_page": 319,
+      "end_page": 335,
+      "start_block_id": "p0319-b0003",
+      "end_block_id": "p0335-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "III.—The National Congresses (1885–1886)",
+      "start_page": 335,
+      "end_page": 364,
+      "start_block_id": "p0335-b0004",
+      "end_block_id": "p0364-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "IV.—Miscellaneous Speeches and Addresses",
+      "start_page": 364,
+      "end_page": 400,
+      "start_block_id": "p0364-b0004",
+      "end_block_id": "p0400-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter V: I.—The Baroda Administration in 1874",
+      "start_page": 401,
+      "end_page": 432,
+      "start_block_id": "p0401-b0003",
+      "end_block_id": "p0432-b0011"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.—Condition of India (Correspondence with the Secretary of State, 1880)",
+      "start_page": 433,
+      "end_page": 509,
+      "start_block_id": "p0433-b0002",
+      "end_block_id": "p0509-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VI: III.—Admission of Educated Natives into the Indian Civil Service (1868)",
+      "start_page": 509,
+      "end_page": 519,
+      "start_block_id": "p0509-b0006",
+      "end_block_id": "p0519-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "IV.—The Indian Civil Service (1884)",
+      "start_page": 519,
+      "end_page": 524,
+      "start_block_id": "p0519-b0004",
+      "end_block_id": "p0524-b0004"
+    },
+    {
+      "kind": "chapter",
+      "title": "V.—Indian Exchanges",
+      "start_page": 524,
+      "end_page": 536,
+      "start_block_id": "p0524-b0006",
+      "end_block_id": "p0536-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI.—Bimetallism",
+      "start_page": 536,
+      "end_page": 540,
+      "start_block_id": "p0536-b0007",
+      "end_block_id": "p0540-b0007"
+    },
+    {
+      "kind": "chapter",
+      "title": "VII.—The Indian Services",
+      "start_page": 540,
+      "end_page": 552,
+      "start_block_id": "p0540-b0009",
+      "end_block_id": "p0552-b0009"
+    },
+    {
+      "kind": "chapter",
+      "title": "VIII.—Replies to Questions put by the Public Service Commission",
+      "start_page": 553,
+      "end_page": 566,
+      "start_block_id": "p0553-b0002",
+      "end_block_id": "p0566-b0008"
+    },
+    {
+      "kind": "chapter",
+      "title": "Chapter VII: IX.—Sir M. E. Grant Duff's Views about India",
+      "start_page": 567,
+      "end_page": 603,
+      "start_block_id": "p0567-b0001",
+      "end_block_id": "p0603-b0008"
+    },
+    {
+      "kind": "index",
+      "title": "Index",
+      "start_page": 604,
+      "end_page": 615,
+      "start_block_id": "p0604-b0001"
+    }
+  ]
+}

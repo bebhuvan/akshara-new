@@ -2393,6 +2393,50 @@
       "note": "Checked PDF p. 436 on the scan: Hamlet lines quoted in note 2. Was typed verse and published as main text; its printed lines are kept (D73).",
       "created_at": "2026-11-24T12:00:00+00:00",
       "replacement_keeps_lines": true
+    },
+    {
+      "correction_id": "m4-p0094-b0003-record-type-lords",
+      "page_number": 94,
+      "block_id_hint": "p0094-b0003",
+      "anchor_text": "how greatelie it doth importe ye honor of the realme and thestate of the present affaires thereof that the said voyadge should not be hindre",
+      "op": "set_text",
+      "replacement_tagged_text": "how greatelie it doth importe y<sup>e</sup> hono<sup>r</sup> of the realme and thestate of the present affaires thereof that the said voyadge should not be hindred or ou<sup>r</sup>throwne by any such default and indirect meanes, and Considering alsoe how weake allegãcõns of excuse haue been made by the p̄sons refusers it hath been therefore this day ordered by their Lo<sup>ps</sup> that notw<sup>th</sup>- standinge the p<sup>r</sup>tences of the foresaid p̄sons they shall w<sup>th</sup>out further delaie and namelie by Saterday next furnish their pm̃ysed Contribucõns or otherwyse that order shalbe taken by the łłe w<sup>th</sup> such as shall refuse the same to Committ them t[o] prison vntill they Conforme themselues & make satisfaccõn accordinge to their subscripcõns. the xj<sup>th</sup> of Ianuarie 1600.",
+      "reviewer": "builder:scan-check-m4",
+      "note": "600-DPI scan eic_p094_zoom.png confirms Record Type 'łłe' (matching p. 93 'the łłe'), fixing Maltese mojibake 'ħte'.",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0428-b0003-precedence-numerals",
+      "page_number": 428,
+      "block_id_hint": "p0428-b0003",
+      "anchor_text": "thought needfull for that purpose the rest to be sould for or Companies benefitt Alsoe we haue sent (as you knowe[]) in the same Shipp 228<s",
+      "op": "set_text",
+      "replacement_tagged_text": "thought needfull for that purpose the rest to be sould for o<sup>r</sup> Companies benefitt Alsoe we haue sent (as yo<sup>u</sup> knowe[]) in the same Shipp 228 <sup>8</sup>/<sub>20</sub><sup>1</sup> ounces of guilte plate out of w<sup>ch</sup> yf yo<sup>u</sup> thinke requisite some alsoe may be geven for presente accordinge to aduise of m<sup>r</sup> Hawkins & the rest, yf any thinge be presented to the kinge, Prince or greate Potentate, yt is to be done (as yo<sup>u</sup> knowe) w<sup>th</sup> state and Comlines, for presente for meaner psonns we wish yo<sup>u</sup> to chuse out amonge o<sup>r</sup> Clothes such Cullers as may be acceptable vnto them for veste for better pformeinge of this busines & accompanyinge o<sup>r</sup> cheefe Agent, we haue appointed Iohn ² ffowler Hughe ³ ffraine Beniaymyn ⁴ Greene Thomas ⁵ Glenham Rowland ⁶ Webb Roƀt ⁷ Larkyn Iohn ⁸ Williams ffrancis ⁹ Slany & Iohn ¹⁰ Stoughton<sup>2</sup> to remaine there as ffactors<sup>3</sup> yf yt shall be thought fitt to leaue there soe many as the occasions in yo<sup>r</sup> discrec̃ons may be serued and W<sup>m</sup> Powlter & W<sup>m</sup> Reynolde for his attendaunte.",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan eic_p428_precedence.png confirms manuscript order-of-precedence numerals 2..10 above factor names (not footnote callouts) and clean 228 8/20¹.",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0184-b0009-split-fn4",
+      "page_number": 184,
+      "block_id_hint": "p0184-b0009",
+      "anchor_text": "3 John Saires, Sayers or Saris, here mentioned as being left as a factor at Bantam by Sir Henry Middleton, wrote an account of events there ",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "3",
+          "tagged_text": "<sup>3</sup> John Saires, Sayers or Saris, here mentioned as being left as a factor at Bantam by Sir Henry Middleton, wrote an account of events there from October, 1605, to October, 1609, which is printed in <i>Purchas</i>. The next heard of him is in 1611, when he took command of the ships of the <i>Eighth Voyage</i> (1611-14) in the course of which he opened up trade with Japan, establishing a factory at Firando in 1613. In June, 1616, a factor at that place writing to another at Miako mentions that Capt. Saris \"hath married Mr. Mexses daughter in Whitechapel; it is thought he shall come out \"commander this year of the best fleet that ever came to the East Indies\" (O. C. 371); but, as a matter of fact, he was not again employed by the Company."
+        },
+        {
+          "type": "footnote",
+          "note_label": "4",
+          "tagged_text": "<sup>4</sup> A slip for “then.”"
+        }
+      ],
+      "reviewer": "builder:scan-check-m4",
+      "note": "600-DPI scan eic_p184_zoom.png confirms folded corner over footnote 4 'A slip for \"then.\"' (separate from footnote 3 ending 'employed by the Company.').",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

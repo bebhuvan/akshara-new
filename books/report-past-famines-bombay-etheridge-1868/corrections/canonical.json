@@ -1,8 +1,6 @@
 {
   "version": "correction-v2",
   "book_id": "report-past-famines-bombay-etheridge-1868",
-  "run_id": "g38-batch-v1",
-  "reviewer": "visual-audit",
   "corrections": [
     {
       "correction_id": "eth-p0034-b0008-001",
@@ -2613,6 +2611,42 @@
       "reviewer": "fidelity-lead:scan-audit",
       "note": "Populate spanning subheader cell for p0201-b0006 (D63).",
       "created_at": "2026-11-23T23:25:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0032-b0006-star-note",
+      "page_number": 32,
+      "block_id_hint": "p0032-b0006",
+      "anchor_text": "* A Pattee is equal to 66 Tolas. A Koree is equal to 4 Annas and 2 Pies.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": "*",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan etheridge_p032_margin.png confirms cut-in '*' note answering body '*' callout.",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0032-b0008-star-note",
+      "page_number": 32,
+      "block_id_hint": "p0032-b0008",
+      "anchor_text": "* A place where grain is sold.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": "*",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan etheridge_p032_margin.png confirms cut-in '*' note answering body '*' callout.",
+      "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0111-b0007-star-note",
+      "page_number": 111,
+      "block_id_hint": "p0111-b0007",
+      "anchor_text": "* Of Punderpoor and Sangola.",
+      "op": "set_type",
+      "replacement_type": "footnote",
+      "replacement_note_label": "*",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan etheridge_p111_margin.png confirms cut-in '*' note answering body '*' callout.",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }

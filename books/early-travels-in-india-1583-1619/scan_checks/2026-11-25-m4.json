@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "early-travels-in-india-1583-1619",
+  "check_id": "scan-check-2026-11-25-m4",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:builder-m4 (AI)",
+  "checked_at": "2026-11-25T08:25:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 161,
+      "block_id": "p0161-b0008",
+      "category": "footnote_marker_mismatch",
+      "token": "2 See Finch's letter...",
+      "verdict": "printed_as_read",
+      "note": "Checked PDF p. 161 at 300 dpi (travels_p161_fn.png): 1921 OUP printer printed footnote 2 ('See Finch's letter to Hawkins mentioned on p. 123.') at foot of page while omitting inline callout 2 from body text (body jumps from death ;¹ directly to Manisengo,³). Refreshed page_text_sha256 after fixing CanChanna -> Can-Channa on p0161-b0004."
+    }
+  ]
+}

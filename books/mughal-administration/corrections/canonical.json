@@ -1,8 +1,6 @@
 {
   "version": "correction-v2",
   "book_id": "mughal-administration",
-  "run_id": "g4-hydrogen-batch-v1",
-  "reviewer": "ai-fidelity-lead:claude-opus-4-6",
   "corrections": [
     {
       "correction_id": "mughal-p0040-b0003-arzi",
@@ -25,6 +23,17 @@
       "reviewer": "scan-check:visual-audit",
       "note": "350-DPI scan crop confirmed italic 'karkhanahs' with slightly worn left bowl on first 'a'.",
       "created_at": "2026-11-18T11:30:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0050-b0006-village-life",
+      "page_number": 50,
+      "block_id_hint": "p0050-b0006",
+      "anchor_text": "The administration was concentrated in the provincial capital. It was city-government, not in the Greek sense of the term, but rather as a g",
+      "op": "set_text",
+      "replacement_tagged_text": "The administration was concentrated in the provincial capital. It was city-government, not in the Greek sense of the term, but rather as a government living and working in cities and mainly concerning itself with the inhabitants of the cities and their immediate neighbourhood. The Mughals— after due allowance has been made for their love of hunting and laying out pleasure gardens and their frequent marches,— were essentially an urban people in India, and so were their courtiers, officials, and generally speaking the upper and middle classes of the Muhammadan population here. The villages were neglected and despised, and village-life was dreaded by them as a punishment. No doubt, the villages were the places from which their food and income came ; but that was their only connection with them. Life in a village was as intolerable to them as residence on ‘ the Getic and Sarmatian shores ’ away from ‘ the seat of empire and of the gods ’ was to a cultured poet of imperial Rome. This feeling comes out very clearly in a Persian couplet :",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan mughal_p050_villagelife.png confirms printed 'village-life' wrapped at line end.",
+      "created_at": "2026-11-25T08:05:00+00:00"
     }
   ]
 }
