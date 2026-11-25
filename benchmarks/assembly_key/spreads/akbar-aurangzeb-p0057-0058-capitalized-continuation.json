@@ -1,0 +1,28 @@
+{
+  "spread_id": "akbar-aurangzeb-p0057-0058-capitalized-continuation",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "from-akbar-to-aurangzeb",
+  "pdf_pages": [
+    57,
+    58
+  ],
+  "printed_folios": [
+    "35",
+    "36"
+  ],
+  "defect_class": "severed_cross_page_paragraph",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 57 (folio 35) ends mid-sentence 'under which the' and p. 58 (folio 36) opens 'English were permitted to establish factories in Gujarat.'. Baseline leaves them split into two paragraphs because 'English' is capitalized.",
+  "assertions": [
+    {
+      "type": "node_present",
+      "kind": "paragraph",
+      "description": "Cross-page sentence 'under which the English were permitted' joins into one paragraph",
+      "contains_all": [
+        "under which the English were permitted to establish factories in Gujarat"
+      ]
+    }
+  ]
+}

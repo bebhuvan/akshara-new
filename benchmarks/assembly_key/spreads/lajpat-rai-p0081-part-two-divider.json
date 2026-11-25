@@ -1,0 +1,30 @@
+{
+  "spread_id": "lajpat-rai-p0081-part-two-divider",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "englands-debt-to-india-lajpat-rai-1917",
+  "pdf_pages": [
+    81
+  ],
+  "printed_folios": [],
+  "defect_class": "section_boundary_part_divider",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 81 is a standalone half-title divider page reading 'PART TWO' preceding Chapter II. Baseline traps 'PART TWO' as the final trailing heading of Chapter I (pp. 43–81).",
+  "assertions": [
+    {
+      "type": "section_not_ending_with_heading",
+      "description": "Chapter I does not end with trailing divider heading 'PART TWO'",
+      "substring": "PART TWO"
+    },
+    {
+      "type": "node_present",
+      "page": 81,
+      "kind": "heading",
+      "description": "'PART TWO' heading is preserved on p. 81 in its own or opening section",
+      "contains_all": [
+        "PART TWO"
+      ]
+    }
+  ]
+}

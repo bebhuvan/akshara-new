@@ -1,0 +1,52 @@
+{
+  "spread_id": "eic-p0194-leave-alone-sideways-victualling",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "eic-first-letter-book-1600-1619",
+  "pdf_pages": [
+    194
+  ],
+  "printed_folios": [
+    "102"
+  ],
+  "defect_class": "leave_alone_sideways_page",
+  "polarity": "leave_alone",
+  "expected_baseline_status": "PASS",
+  "scan_evidence": "Scan p. 194 (folio 102) is a genuine sideways rotated_cw_90 landscape victualling table ('A GENERALL¹ pportion of victuallinge...') with linked footnotes 1 and 2. Must NOT be flagged as transposed upright.",
+  "assertions": [
+    {
+      "type": "page_geometry_check",
+      "page": 194,
+      "description": "Genuine rotated_cw_90 page keeps its orientation and is not flagged as transposed upright",
+      "expect_not_transposed_upright": true,
+      "expect_page_orientation": "rotated_cw_90"
+    },
+    {
+      "type": "table_check",
+      "page": 194,
+      "description": "Victualling table remains intact with >= 30 rows",
+      "exact_table_count": 1,
+      "min_body_rows": 30
+    },
+    {
+      "type": "footnote_check",
+      "page": 194,
+      "label": "1",
+      "description": "Footnote 1 remains linked",
+      "contains_all": [
+        "Court Minutes"
+      ],
+      "is_unlinked": false
+    },
+    {
+      "type": "footnote_check",
+      "page": 194,
+      "label": "2",
+      "description": "Footnote 2 remains linked",
+      "contains_all": [
+        "one pound and a half"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

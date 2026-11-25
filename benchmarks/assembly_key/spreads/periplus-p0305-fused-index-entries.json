@@ -1,0 +1,50 @@
+{
+  "spread_id": "periplus-p0305-fused-index-entries",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "periplus-erythraean-sea",
+  "pdf_pages": [
+    305
+  ],
+  "printed_folios": [
+    "295"
+  ],
+  "defect_class": "fused_index_entries",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 305 (folio 295, INDEX) prints 'Abyssinian Church, 75' and 'acacia, 87, 113, 130, 131', 'Adulis, ...' and 'adzes, 24', 'African rift-valley, 98' and 'agate, ...', and 'Aksu, 268' / 'alabandic stone' / 'alabaster' as separate index entries. Baseline fuses each pair into one node.",
+  "assertions": [
+    {
+      "type": "nodes_distinct",
+      "page": 305,
+      "kind": "index_entry",
+      "description": "'Abyssinian Church' and 'acacia' are separate index_entry nodes",
+      "first_contains": "Abyssinian Church",
+      "second_contains": "acacia"
+    },
+    {
+      "type": "nodes_distinct",
+      "page": 305,
+      "kind": "index_entry",
+      "description": "'Adulis' and 'adzes' are separate index_entry nodes",
+      "first_contains": "Adulis",
+      "second_contains": "adzes"
+    },
+    {
+      "type": "nodes_distinct",
+      "page": 305,
+      "kind": "index_entry",
+      "description": "'African rift-valley' and 'agate' are separate index_entry nodes",
+      "first_contains": "African rift-valley",
+      "second_contains": "agate"
+    },
+    {
+      "type": "nodes_distinct",
+      "page": 305,
+      "kind": "index_entry",
+      "description": "'Aksu' and 'alabandic stone' are separate index_entry nodes",
+      "first_contains": "Aksu",
+      "second_contains": "alabandic stone"
+    }
+  ]
+}

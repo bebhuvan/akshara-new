@@ -1,0 +1,35 @@
+{
+  "spread_id": "ehi-p0483-sena-genealogy-in-footnote",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "early-history-of-india-1924",
+  "pdf_pages": [
+    483
+  ],
+  "printed_folios": [
+    "435"
+  ],
+  "defect_class": "footnote_embedded_content",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 483 (folio 435) prints R. D. Banerji's Sena genealogical tree (Vīra -> Sāmanta -> ... -> Lakshmaṇa) inside footnote 1 below the main text. Baseline emits it as a main-body figure.",
+  "assertions": [
+    {
+      "type": "node_absent",
+      "page": 483,
+      "kind": "figure",
+      "description": "Sena genealogy tree does not leak as a main-body figure on p. 483"
+    },
+    {
+      "type": "footnote_check",
+      "page": 483,
+      "label": "1",
+      "description": "Footnote 1 retains Banerji's genealogy citation and diagram content",
+      "contains_all": [
+        "R. D. Banerji",
+        "1914, p. 98"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

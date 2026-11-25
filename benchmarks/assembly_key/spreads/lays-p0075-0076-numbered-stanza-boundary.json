@@ -1,0 +1,28 @@
+{
+  "spread_id": "lays-p0075-0076-numbered-stanza-boundary",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "lays-of-ancient-india",
+  "pdf_pages": [
+    75,
+    76
+  ],
+  "printed_folios": [
+    "37",
+    "38"
+  ],
+  "defect_class": "verse_stanza_boundary",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "PASS",
+  "scan_evidence": "Scans pp. 75–76 (folios 37–38, A Battle Hymn) end stanza 2 on p. 75 and open numbered stanza '3.' ('When to the bewildered eye') on p. 76. Already fixed in Milestone 2 (D76) so reading-edition assembly keeps stanza 2 and stanza 3 distinct.",
+  "assertions": [
+    {
+      "type": "nodes_distinct",
+      "surface": "reading",
+      "kind": "verse",
+      "description": "Stanza 2 and stanza 3 remain distinct verse blocks in reading edition",
+      "first_contains": "When mustered nations lift on high",
+      "second_contains": "When to the bewildered eye"
+    }
+  ]
+}

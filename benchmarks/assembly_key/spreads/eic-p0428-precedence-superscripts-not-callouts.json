@@ -1,0 +1,37 @@
+{
+  "spread_id": "eic-p0428-precedence-superscripts-not-callouts",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "eic-first-letter-book-1600-1619",
+  "pdf_pages": [
+    428
+  ],
+  "printed_folios": [
+    "336"
+  ],
+  "defect_class": "spurious_callout_linking",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 428 (folio 336) reproduces manuscript precedence numerals 2..10 above factor names (Iohn² ffowler .. Iohn¹⁰ Stoughton), explicitly explained by footnote 3 ('The figures placed above the names in the manuscript... mark the order of precedence'). Actual footnote callouts are 228 8/20¹, Stoughton², ffactors³, needfull⁴. Baseline falsely links Iohn²..Thomas⁵.",
+  "assertions": [
+    {
+      "type": "callout_linking",
+      "page": 428,
+      "kinds": [
+        "paragraph"
+      ],
+      "description": "Precedence numerals after Iohn/Hughe/Beniaymyn/Thomas are NOT linked as footnotes; real callouts ARE linked",
+      "must_be_linked_patterns": [
+        "Stoughton\\s*<sup>\\[\\[NOTE:[^\\]]+:2\\]\\]</sup>",
+        "ffactors\\s*<sup>\\[\\[NOTE:[^\\]]+:3\\]\\]</sup>",
+        "needfull\\s*<sup>\\[\\[NOTE:[^\\]]+:4\\]\\]</sup>"
+      ],
+      "must_not_be_linked_patterns": [
+        "Iohn\\s*<sup>\\[\\[NOTE:",
+        "Hughe\\s*<sup>\\[\\[NOTE:",
+        "Beniaymyn\\s*<sup>\\[\\[NOTE:",
+        "Thomas\\s*<sup>\\[\\[NOTE:"
+      ]
+    }
+  ]
+}

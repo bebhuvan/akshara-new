@@ -1,0 +1,41 @@
+{
+  "spread_id": "gaz04-p0134-leave-alone-sideways-tables",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "imperial-gazetteer-of-india-vol-04-administrative",
+  "pdf_pages": [
+    134
+  ],
+  "printed_folios": [
+    "96"
+  ],
+  "defect_class": "leave_alone_sideways_page",
+  "polarity": "leave_alone",
+  "expected_baseline_status": "PASS",
+  "scan_evidence": "Scan p. 134 (folio 96) is a genuine sideways rotated_cw_90 page with two tables (Baluchistān Agency & Madras States) and a legitimate '*' footnote printed between them. Must NOT be flagged as transposed upright or altered.",
+  "assertions": [
+    {
+      "type": "page_geometry_check",
+      "page": 134,
+      "description": "Genuine rotated_cw_90 page keeps its orientation and is not flagged as transposed upright",
+      "expect_not_transposed_upright": true,
+      "expect_page_orientation": "rotated_cw_90"
+    },
+    {
+      "type": "table_check",
+      "page": 134,
+      "description": "Both sideways tables remain intact",
+      "exact_table_count": 2
+    },
+    {
+      "type": "footnote_check",
+      "page": 134,
+      "label": "*",
+      "description": "Footnote between Table IV and Table V stays linked",
+      "contains_all": [
+        "census figure as modified"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

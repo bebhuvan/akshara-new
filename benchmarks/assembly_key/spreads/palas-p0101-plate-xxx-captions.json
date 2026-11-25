@@ -1,0 +1,61 @@
+{
+  "spread_id": "palas-p0101-plate-xxx-captions",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "palas-of-bengal",
+  "pdf_pages": [
+    101
+  ],
+  "printed_folios": [
+    "PLATE XXX."
+  ],
+  "defect_class": "plate_caption_pairing",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 101 (PLATE XXX, upside-down plate leaf) prints four separate inscription photographs with distinct captions: (1) Chandimau / Rāmapāla yr 42, (2) Indian Museum / Vigrahapāla III yr 13, (3) Manda / Gopāla III, (4) Bodh-Gayā / Mahīpāla I yr 11. Baseline AST merges captions 1+2 onto fig 1 and leaves trailing figures uncaptioned.",
+  "assertions": [
+    {
+      "type": "figure_caption_contains",
+      "description": "Chandimau Rāmapāla caption stays separate from Vigrahapāla III caption",
+      "contains_all": [
+        "Chandimau",
+        "Rāmapāla"
+      ],
+      "excludes_any": [
+        "Vigrahapāla III"
+      ]
+    },
+    {
+      "type": "figure_caption_contains",
+      "description": "Vigrahapāla III has its own figure caption without Chandimau",
+      "contains_all": [
+        "Vigrahapāla III"
+      ],
+      "excludes_any": [
+        "Chandimau"
+      ]
+    },
+    {
+      "type": "figure_caption_contains",
+      "description": "Gopāla III Manda inscription is captioned cleanly",
+      "contains_all": [
+        "Manda",
+        "Gopāla III"
+      ]
+    },
+    {
+      "type": "figure_caption_contains",
+      "description": "Mahīpāla I Bodh-Gayā inscription is captioned cleanly",
+      "contains_all": [
+        "Bodh-Gayā",
+        "Mahīpāla I"
+      ]
+    },
+    {
+      "type": "page_figures_all_captioned",
+      "description": "No uncaptioned figures remain on PLATE XXX",
+      "min_figures": 4,
+      "max_empty_captions": 0
+    }
+  ]
+}

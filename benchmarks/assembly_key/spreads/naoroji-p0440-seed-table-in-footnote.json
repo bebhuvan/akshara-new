@@ -1,0 +1,47 @@
+{
+  "spread_id": "naoroji-p0440-seed-table-in-footnote",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "essays-speeches-addresses-writings-naoroji-1887",
+  "pdf_pages": [
+    440
+  ],
+  "printed_folios": [
+    "421"
+  ],
+  "defect_class": "footnote_embedded_content",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 440 (folio 421) prints the 'Seed required per acre.' table (Joár .. Arhar, total 6,534,963) braced to the calculation inside footnote † below the main Inferior Grains table. Baseline leaks the heading and seed rows into main-body nodes.",
+  "assertions": [
+    {
+      "type": "node_absent",
+      "page": 440,
+      "kinds": [
+        "heading",
+        "paragraph"
+      ],
+      "description": "'Seed required per acre' does not leak into main body",
+      "substring": "Seed required per acre"
+    },
+    {
+      "type": "node_absent",
+      "page": 440,
+      "kind": "paragraph",
+      "description": "'Joár per acre' rows do not leak into main body",
+      "substring": "Joár per acre"
+    },
+    {
+      "type": "footnote_check",
+      "page": 440,
+      "label": "†",
+      "description": "Footnote † owns both the seed table rows and the total calculation",
+      "contains_all": [
+        "Joár",
+        "6,534,963",
+        "168,694,604"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

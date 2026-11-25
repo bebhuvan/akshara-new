@@ -1,0 +1,34 @@
+{
+  "spread_id": "gaz01-p0557-compound-table-callouts",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "imperial-gazetteer-of-india-vol-01-descriptive",
+  "pdf_pages": [
+    557
+  ],
+  "printed_folios": [
+    "519"
+  ],
+  "defect_class": "compound_footnote_callout",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 557 (folio 519) prints compound footnote callouts '*†' on United Provinces, Punjab, and Bombay in the Mean Death-rate table referring to '* Plague areas.' and '† Famine areas.'. Baseline links single '*' and '†' cells but leaves '<sup>*†</sup>' unlinked.",
+  "assertions": [
+    {
+      "type": "callout_linking",
+      "page": 557,
+      "kinds": [
+        "table"
+      ],
+      "description": "Compound *† callouts on United Provinces, Punjab, and Bombay link both notes",
+      "must_be_linked_patterns": [
+        "United Provinces.*\\[\\[NOTE:[^\\]]+:\\*\\]\\].*\\[\\[NOTE:[^\\]]+:†\\]\\]",
+        "Punjab.*\\[\\[NOTE:[^\\]]+:\\*\\]\\].*\\[\\[NOTE:[^\\]]+:†\\]\\]",
+        "Bombay.*\\[\\[NOTE:[^\\]]+:\\*\\]\\].*\\[\\[NOTE:[^\\]]+:†\\]\\]"
+      ],
+      "must_not_be_linked_patterns": [
+        "<sup>\\*†</sup>"
+      ]
+    }
+  ]
+}

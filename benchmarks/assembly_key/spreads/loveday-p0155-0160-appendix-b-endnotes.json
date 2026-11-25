@@ -1,0 +1,80 @@
+{
+  "spread_id": "loveday-p0155-0160-appendix-b-endnotes",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "history-and-economics-indian-famines-loveday-1914",
+  "pdf_pages": [
+    26,
+    47,
+    61,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160
+  ],
+  "printed_folios": [
+    "10",
+    "31",
+    "45",
+    "139",
+    "140",
+    "141",
+    "142",
+    "143",
+    "144"
+  ],
+  "defect_class": "appendix_endnote_linking",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scans pp. 155–160 (folios 139–144) print APPENDIX B 'NOTES TO CHAPTER I', 'NOTES TO CHAPTER II', and 'NOTES TO CHAPTER III' numbered with superscripts 1..10, 1..15, 1..8+ answering the bare numeric superscripts in Chapters I (p. 26 '1770.¹'), II (p. 47 'scourges.\"¹'), and III (p. 61 '1837.¹'). Baseline leaves all chapter endnote callouts bare unlinked <sup>N</sup>.",
+  "assertions": [
+    {
+      "type": "node_present",
+      "pages": [
+        155,
+        158,
+        160
+      ],
+      "kind": "heading",
+      "description": "Appendix B preserves Notes to Chapter I heading",
+      "contains_all": [
+        "Notes to Chapter I"
+      ]
+    },
+    {
+      "type": "callout_linking",
+      "page": 26,
+      "kinds": [
+        "paragraph"
+      ],
+      "description": "Chapter I endnote callout 1 links to Appendix B",
+      "must_be_linked_patterns": [
+        "1770\\.\\s*<sup>\\[\\[(?:NOTE|ENDNOTE|REF):"
+      ]
+    },
+    {
+      "type": "callout_linking",
+      "page": 47,
+      "kinds": [
+        "paragraph"
+      ],
+      "description": "Chapter II endnote callout 1 links to Appendix B",
+      "must_be_linked_patterns": [
+        "scourges\\.\"\\s*<sup>\\[\\[(?:NOTE|ENDNOTE|REF):"
+      ]
+    },
+    {
+      "type": "callout_linking",
+      "page": 61,
+      "kinds": [
+        "paragraph"
+      ],
+      "description": "Chapter III endnote callout 1 links to Appendix B",
+      "must_be_linked_patterns": [
+        "1837\\.\\s*<sup>\\[\\[(?:NOTE|ENDNOTE|REF):"
+      ]
+    }
+  ]
+}

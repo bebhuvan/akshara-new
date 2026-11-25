@@ -1,0 +1,42 @@
+{
+  "spread_id": "poi-p0438-0439-turko-iranian-spread-table",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "people-of-india",
+  "pdf_pages": [
+    438,
+    439
+  ],
+  "printed_folios": [
+    "394",
+    "395"
+  ],
+  "defect_class": "horizontal_spread_table",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scans pp. 438–439 form a single horizontal two-page spread table titled 'SUMMARY OF MEASUREMENTS. / TURKO-IRANIAN TYPE. / WESTERN PUNJAB, NORTH-WESTERN FRONTIER PROVINCE AND BALUCHISTAN.'. Baseline splits it into two tables and emits severed headings 'APPE', 'TURKO-IRA', 'NIAN TYPE.'.",
+  "assertions": [
+    {
+      "type": "node_absent",
+      "kind": "heading",
+      "description": "Severed heading fragment 'TURKO-IRA' is eliminated",
+      "substring": "TURKO-IRA"
+    },
+    {
+      "type": "node_absent",
+      "kind": "heading",
+      "description": "Severed heading fragment 'NIAN TYPE.' is eliminated",
+      "substring": "NIAN TYPE."
+    },
+    {
+      "type": "table_check",
+      "description": "Facing spread table unifies into one wide table with rejoined caption",
+      "exact_table_count": 1,
+      "min_columns": 20,
+      "caption_contains_all": [
+        "WESTERN PUNJAB",
+        "BALUCHISTAN"
+      ]
+    }
+  ]
+}

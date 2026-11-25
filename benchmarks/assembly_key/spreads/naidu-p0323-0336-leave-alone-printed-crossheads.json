@@ -1,0 +1,51 @@
+{
+  "spread_id": "naidu-p0323-0336-leave-alone-printed-crossheads",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "speeches-writings-sarojini-naidu",
+  "pdf_pages": [
+    323,
+    324,
+    335,
+    336
+  ],
+  "printed_folios": [
+    "285",
+    "286",
+    "297",
+    "298"
+  ],
+  "defect_class": "leave_alone_printed_crossheads",
+  "polarity": "leave_alone",
+  "expected_baseline_status": "PASS",
+  "scan_evidence": "Scans pp. 323–324 and 335–336 (folios 285–286, 297–298) genuinely print centered small-caps mid-sentence newspaper cross-heads ('STIRRINGS OF A NEW LIFE', 'INSOLENCE OF THAT CHALLENGE.', 'COMRADESHIP OF VISION AND COURAGE,'). Paragraph-joining fixes must preserve these headings.",
+  "assertions": [
+    {
+      "type": "node_present",
+      "page": 323,
+      "kind": "heading",
+      "description": "Printed cross-head 'STIRRINGS OF A NEW LIFE' preserved as heading",
+      "contains_all": [
+        "STIRRINGS OF A NEW LIFE"
+      ]
+    },
+    {
+      "type": "node_present",
+      "page": 324,
+      "kind": "heading",
+      "description": "Printed cross-head 'INSOLENCE OF THAT CHALLENGE.' preserved as heading",
+      "contains_all": [
+        "INSOLENCE OF THAT CHALLENGE."
+      ]
+    },
+    {
+      "type": "node_present",
+      "page": 336,
+      "kind": "heading",
+      "description": "Printed cross-head 'COMRADESHIP OF VISION AND COURAGE,' preserved as heading",
+      "contains_all": [
+        "COMRADESHIP OF VISION AND COURAGE,"
+      ]
+    }
+  ]
+}

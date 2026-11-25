@@ -1,0 +1,30 @@
+{
+  "spread_id": "ehi-p0132-leave-alone-twocol-single-note",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "early-history-of-india-1924",
+  "pdf_pages": [
+    132
+  ],
+  "printed_folios": [
+    "102"
+  ],
+  "defect_class": "leave_alone_twocol_footnote",
+  "polarity": "leave_alone",
+  "expected_baseline_status": "PASS",
+  "scan_evidence": "Scan p. 132 (folio 102) prints a single long footnote 1 flowing across both footnote columns ('These details are taken from Curtius...' -> 'were forgotten and much confusion...'). Already cleanly joined into one linked footnote 1; must stay intact.",
+  "assertions": [
+    {
+      "type": "footnote_check",
+      "page": 132,
+      "label": "1",
+      "description": "Two-column single footnote 1 remains cleanly joined and linked",
+      "expect_count": 1,
+      "contains_all": [
+        "These details are taken from Curtius",
+        "were forgotten and much confusion"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

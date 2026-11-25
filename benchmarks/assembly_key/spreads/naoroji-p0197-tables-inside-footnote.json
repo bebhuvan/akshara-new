@@ -1,0 +1,44 @@
+{
+  "spread_id": "naoroji-p0197-tables-inside-footnote",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "essays-speeches-addresses-writings-naoroji-1887",
+  "pdf_pages": [
+    197
+  ],
+  "printed_folios": [
+    "178"
+  ],
+  "defect_class": "footnote_embedded_content",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 197 (folio 178) prints the 'Rice—' and 'Jowari and Bajri—' mini-tables and the following paragraph ('Now, the year 1869-70 is reported...') in small footnote type inside footnote * below the horizontal rule. Baseline emits them as main-body headings, tables, and prose.",
+  "assertions": [
+    {
+      "type": "node_absent",
+      "page": 197,
+      "kind": "table",
+      "description": "No main-body tables leak from footnote * on p. 197"
+    },
+    {
+      "type": "node_absent",
+      "page": 197,
+      "kind": "paragraph",
+      "description": "Footnote continuation paragraph does not leak into main text",
+      "substring": "Now, the year 1869-70 is reported"
+    },
+    {
+      "type": "footnote_check",
+      "page": 197,
+      "label": "*",
+      "description": "Footnote * retains both mini-tables and its concluding paragraph",
+      "contains_all": [
+        "Indian Economist",
+        "Rice",
+        "Jowari and Bajri",
+        "Now, the year 1869-70 is reported"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

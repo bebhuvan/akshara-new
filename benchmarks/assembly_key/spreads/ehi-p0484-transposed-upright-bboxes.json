@@ -1,0 +1,25 @@
+{
+  "spread_id": "ehi-p0484-transposed-upright-bboxes",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "early-history-of-india-1924",
+  "pdf_pages": [
+    484
+  ],
+  "printed_folios": [
+    "436"
+  ],
+  "defect_class": "transposed_upright_bboxes",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 484 (folio 436) is a normal upright prose page, but IR bboxes are page-wide transposed [y1, x1, y2, x2] (median height/width = 4.92).",
+  "assertions": [
+    {
+      "type": "page_geometry_check",
+      "page": 484,
+      "description": "Upright page p. 484 no longer has transposed IR bboxes",
+      "expect_not_transposed_upright": true,
+      "expect_page_orientation": "upright"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "spread_id": "gaz01-p0205-twocol-botanical-list-order",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "imperial-gazetteer-of-india-vol-01-descriptive",
+  "pdf_pages": [
+    205
+  ],
+  "printed_folios": [
+    "167"
+  ],
+  "defect_class": "multicolumn_list_order",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 205 (folio 167) prints the ten dominant botanical Orders in two vertical columns (left 1..5, right 6..10). Baseline reads row-by-row (1, 6, 2, 7, 3, 8, 4, 9, 5, 10).",
+  "assertions": [
+    {
+      "type": "list_items_order",
+      "page": 205,
+      "description": "Botanical Orders list follows column-major order 1..10",
+      "expected_prefixes": [
+        "1.",
+        "2.",
+        "3.",
+        "4.",
+        "5.",
+        "6.",
+        "7.",
+        "8.",
+        "9.",
+        "10."
+      ]
+    }
+  ]
+}

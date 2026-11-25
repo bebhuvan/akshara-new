@@ -1,0 +1,40 @@
+{
+  "spread_id": "gaz04-p0344-leave-alone-note-between-tables",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "imperial-gazetteer-of-india-vol-04-administrative",
+  "pdf_pages": [
+    344
+  ],
+  "printed_folios": [
+    "306"
+  ],
+  "defect_class": "leave_alone_note_near_table",
+  "polarity": "leave_alone",
+  "expected_baseline_status": "PASS",
+  "scan_evidence": "Scan p. 344 (folio 306) prints TABLE I (District Municipalities*) with its '*' note ('Excluding Upper Burma, Baluchistān, and Ajmer.') between TABLE I and TABLE II (Local Boards*), followed by TABLE II's '*' note ('Ajmer and Berār are excluded...'). Both tables and both notes must stay intact and linked.",
+  "assertions": [
+    {
+      "type": "table_check",
+      "page": 344,
+      "description": "Both TABLE I and TABLE II remain main-body tables on p. 344",
+      "exact_table_count": 2
+    },
+    {
+      "type": "footnote_check",
+      "page": 344,
+      "label": "*",
+      "match_contains": "Excluding Upper Burma",
+      "description": "Table I '*' footnote stays linked",
+      "is_unlinked": false
+    },
+    {
+      "type": "footnote_check",
+      "page": 344,
+      "label": "*",
+      "match_contains": "Ajmer and Berār",
+      "description": "Table II '*' footnote stays linked",
+      "is_unlinked": false
+    }
+  ]
+}

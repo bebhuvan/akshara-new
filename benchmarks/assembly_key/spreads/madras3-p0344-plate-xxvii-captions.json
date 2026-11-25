@@ -1,0 +1,40 @@
+{
+  "spread_id": "madras3-p0344-plate-xxvii-captions",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "journey-from-madras-vol-iii",
+  "pdf_pages": [
+    344
+  ],
+  "printed_folios": [
+    "PLATE XXVII."
+  ],
+  "defect_class": "plate_caption_pairing",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 344 (PLATE XXVII) prints Fig. 74 (Small mill for cleaning cotton at Hari-hara) and Fig. 83 (sculpted frieze). Baseline AST assigns 'Fig. 83.' onto fig 1 and leaves fig 2 captioned only 'Warner sc.'.",
+  "assertions": [
+    {
+      "type": "figure_caption_contains",
+      "description": "Fig. 74 caption covers the Hari-hara cotton mill and excludes Fig. 83",
+      "contains_all": [
+        "Fig. 74",
+        "Hari-hara"
+      ],
+      "excludes_any": [
+        "Fig. 83"
+      ]
+    },
+    {
+      "type": "figure_caption_contains",
+      "description": "Second figure carries Fig. 83 and excludes Fig. 74",
+      "contains_all": [
+        "Fig. 83"
+      ],
+      "excludes_any": [
+        "Fig. 74",
+        "Hari-hara"
+      ]
+    }
+  ]
+}

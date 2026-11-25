@@ -1,0 +1,29 @@
+{
+  "spread_id": "madras1-p0167-0168-paragraph-split-by-inline-figure",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "journey-from-madras-vol-i",
+  "pdf_pages": [
+    167,
+    168
+  ],
+  "printed_folios": [
+    "133",
+    "134"
+  ],
+  "defect_class": "severed_cross_page_paragraph",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 167 (folio 133) contains an inline oval steel-punch sketch inside a paragraph ending 'and, except in the very finest works,', which continues at the top of p. 168 (folio 134) 'receives no higher polish.'. Baseline leaves the paragraph split across the page turn.",
+  "assertions": [
+    {
+      "type": "node_present",
+      "kind": "paragraph",
+      "description": "Paragraph joins 'except in the very finest works,' with 'receives no higher polish.'",
+      "contains_all": [
+        "except in the very finest works,",
+        "receives no higher polish."
+      ]
+    }
+  ]
+}

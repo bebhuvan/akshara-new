@@ -1,0 +1,77 @@
+{
+  "spread_id": "mrm-p0103-leave-alone-below-captions",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "modern-religious-movements-india",
+  "pdf_pages": [
+    103
+  ],
+  "printed_folios": [
+    "PLATE IV"
+  ],
+  "defect_class": "leave_alone_below_captions",
+  "polarity": "leave_alone",
+  "expected_baseline_status": "PASS",
+  "scan_evidence": "Scan p. 103 (PLATE IV) prints a 2x2 portrait grid with below-captions (Mr. Justice Ranade, Sir N. G. Chandavarkar, Sir R. G. Bhandarkar, Kharshedji Rustamji Cama). Already cleanly paired 1-to-1; plate-caption fixes must not regress this layout.",
+  "assertions": [
+    {
+      "type": "page_figures_all_captioned",
+      "page": 103,
+      "description": "All 4 portrait figures on PLATE IV remain captioned",
+      "min_figures": 4,
+      "max_empty_captions": 0
+    },
+    {
+      "type": "figure_caption_contains",
+      "page": 103,
+      "description": "Ranade portrait keeps its own below-caption",
+      "contains_all": [
+        "Ranade"
+      ],
+      "excludes_any": [
+        "Chandavarkar",
+        "Bhandarkar",
+        "Cama"
+      ]
+    },
+    {
+      "type": "figure_caption_contains",
+      "page": 103,
+      "description": "Chandavarkar portrait keeps its own below-caption",
+      "contains_all": [
+        "Chandavarkar"
+      ],
+      "excludes_any": [
+        "Ranade",
+        "Bhandarkar",
+        "Cama"
+      ]
+    },
+    {
+      "type": "figure_caption_contains",
+      "page": 103,
+      "description": "Bhandarkar portrait keeps its own below-caption",
+      "contains_all": [
+        "Bhandarkar"
+      ],
+      "excludes_any": [
+        "Ranade",
+        "Chandavarkar",
+        "Cama"
+      ]
+    },
+    {
+      "type": "figure_caption_contains",
+      "page": 103,
+      "description": "Cama portrait keeps its own below-caption",
+      "contains_all": [
+        "Cama"
+      ],
+      "excludes_any": [
+        "Ranade",
+        "Chandavarkar",
+        "Bhandarkar"
+      ]
+    }
+  ]
+}

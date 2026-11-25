@@ -1,0 +1,37 @@
+{
+  "spread_id": "chi1-p0008-frontispiece-caption-leak",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "comprehensive-history-india-v1",
+  "pdf_pages": [
+    8
+  ],
+  "printed_folios": [],
+  "defect_class": "plate_caption_pairing",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 8 is a landscape frontispiece engraving captioned 'Painted by Coke Smythe.', 'Engraved by H. Bourne.', and 'VASCO DE GAMA AND THE ZAMORIN OF CALICUT. / OPENING-UP OF DIRECT EUROPEAN TRADE WITH INDIA.'. Baseline AST captions the figure only 'Painted by Coke Smythe.' and leaks the engraver and plate title as main-text paragraphs.",
+  "assertions": [
+    {
+      "type": "figure_caption_contains",
+      "description": "Frontispiece figure caption includes the main plate title and credits",
+      "contains_all": [
+        "VASCO DE GAMA",
+        "ZAMORIN OF CALICUT",
+        "Painted by Coke Smythe"
+      ]
+    },
+    {
+      "type": "node_absent",
+      "kind": "paragraph",
+      "description": "Plate title does not leak as a standalone paragraph",
+      "substring": "VASCO DE GAMA"
+    },
+    {
+      "type": "node_absent",
+      "kind": "paragraph",
+      "description": "Engraver credit does not leak as a standalone paragraph",
+      "substring": "Engraved by H. Bourne."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "spread_id": "musalmans-p0147-working-days-table-in-footnote",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "musalmans-and-money-lenders",
+  "pdf_pages": [
+    147
+  ],
+  "printed_folios": [
+    "135"
+  ],
+  "defect_class": "footnote_embedded_content",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 147 (folio 135) prints footnote * ('The deductions are usually—'), its 6-row working-days table (52 Sundays .. 128), and its concluding equation ('Thus, ... working days in the month.') below the rule. Baseline leaks the table into main body.",
+  "assertions": [
+    {
+      "type": "node_absent",
+      "page": 147,
+      "kind": "table",
+      "description": "Working-days table does not leak as a main-body table on p. 147"
+    },
+    {
+      "type": "footnote_check",
+      "page": 147,
+      "label": "*",
+      "description": "Footnote * retains the deductions table and concluding equation",
+      "contains_all": [
+        "deductions are usually",
+        "Sundays",
+        "128",
+        "working days in the month"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

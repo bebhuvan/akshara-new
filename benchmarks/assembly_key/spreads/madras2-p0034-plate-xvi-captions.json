@@ -1,0 +1,48 @@
+{
+  "spread_id": "madras2-p0034-plate-xvi-captions",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "journey-from-madras-vol-ii",
+  "pdf_pages": [
+    34
+  ],
+  "printed_folios": [
+    "PLATE XVI."
+  ],
+  "defect_class": "plate_caption_pairing",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 34 (PLATE XVI) prints two steel-furnace diagrams: Fig 40 (direction of the Ash-pit) and Fig 41 (right angles to the Ash-pit). Baseline AST steals both captions onto fig 1 and leaves fig 2 empty.",
+  "assertions": [
+    {
+      "type": "figure_caption_contains",
+      "description": "Fig 40 has only the direction-of-Ash-pit caption",
+      "contains_all": [
+        "Fig 40",
+        "direction of the Ash-pit"
+      ],
+      "excludes_any": [
+        "Fig 41",
+        "right angles"
+      ]
+    },
+    {
+      "type": "figure_caption_contains",
+      "description": "Fig 41 has only the right-angles-to-Ash-pit caption",
+      "contains_all": [
+        "Fig 41",
+        "right angles to the Ash-pit"
+      ],
+      "excludes_any": [
+        "Fig 40",
+        "direction of the Ash-pit"
+      ]
+    },
+    {
+      "type": "page_figures_all_captioned",
+      "description": "Both furnace diagrams on PLATE XVI are captioned",
+      "min_figures": 2,
+      "max_empty_captions": 0
+    }
+  ]
+}

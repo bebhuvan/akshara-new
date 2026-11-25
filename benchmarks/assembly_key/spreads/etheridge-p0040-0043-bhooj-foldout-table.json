@@ -1,0 +1,58 @@
+{
+  "spread_id": "etheridge-p0040-0043-bhooj-foldout-table",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "report-past-famines-bombay-etheridge-1868",
+  "pdf_pages": [
+    40,
+    41,
+    42,
+    43
+  ],
+  "printed_folios": [
+    "30",
+    null,
+    null,
+    "31"
+  ],
+  "defect_class": "horizontal_spread_table",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scans pp. 40–43 form a 4-panel horizontal fold-out statement of Bhooj grain prices (16 articles across Sumvut 1802–1924 / A.D. 1745–1867; † on column 1924 on p. 43 links to footnote † on p. 40). Baseline vertically stacks pp. 40–42 into 52 rows, leaks p. 43's caption fragment '-years from Sumvut 1802...' as a paragraph, and leaves footnote † unlinked.",
+  "assertions": [
+    {
+      "type": "node_absent",
+      "page": 43,
+      "kind": "paragraph",
+      "description": "Right-half caption fragment '-years from Sumvut 1802' does not leak as prose",
+      "substring": "-years from"
+    },
+    {
+      "type": "table_check",
+      "pages": [
+        40,
+        41,
+        42,
+        43
+      ],
+      "description": "4-panel Bhooj statement unifies horizontally into 1 wide table (<=20 rows, >=25 cols)",
+      "exact_table_count": 1,
+      "max_body_rows": 20,
+      "min_columns": 25,
+      "caption_contains_all": [
+        "Bhooj",
+        "1802"
+      ]
+    },
+    {
+      "type": "footnote_check",
+      "page": 40,
+      "label": "†",
+      "description": "Footnote † on p. 40 links to its column 1924 callout",
+      "contains_all": [
+        "wholesale purchases"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

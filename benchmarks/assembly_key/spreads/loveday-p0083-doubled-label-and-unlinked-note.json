@@ -1,0 +1,40 @@
+{
+  "spread_id": "loveday-p0083-doubled-label-and-unlinked-note",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "history-and-economics-indian-famines-loveday-1914",
+  "pdf_pages": [
+    83
+  ],
+  "printed_folios": [
+    "67"
+  ],
+  "defect_class": "footnote_label_and_linking",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 83 (folio 67) has body callouts (a), (b), and trailing '(c)' at the bottom line, matching footnotes (a), (b) Ibid., and (c) Report on Famine in C.P. Baseline leaves '(b)' doubled inside italic tags ('<i>(b) Ibid.</i>') and marks footnote (c) unlinked.",
+  "assertions": [
+    {
+      "type": "footnote_check",
+      "page": 83,
+      "label": "(b)",
+      "description": "Footnote (b) does not repeat its own '(b)' label in text",
+      "contains_all": [
+        "Ibid.",
+        "54 seq."
+      ],
+      "no_doubled_label": true,
+      "is_unlinked": false
+    },
+    {
+      "type": "footnote_check",
+      "page": 83,
+      "label": "(c)",
+      "description": "Footnote (c) is linked to its body callout",
+      "contains_all": [
+        "Report on Famine in C.P."
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

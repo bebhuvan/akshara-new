@@ -1,0 +1,32 @@
+{
+  "spread_id": "naoroji-p0074-appendix-b-row-collapse",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "essays-speeches-addresses-writings-naoroji-1887",
+  "pdf_pages": [
+    74
+  ],
+  "printed_folios": [
+    "47"
+  ],
+  "defect_class": "table_row_collapse",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 74 (folio 47, APPENDIX B) prints 42 individual annual rows (1787-88 through 1828-29, diplomatically printing '1805 6' and '19,404.000') plus Total and 5 summary rows (48 body rows). Baseline collapses all 42 years into a single body row (7 total body rows).",
+  "assertions": [
+    {
+      "type": "table_check",
+      "page": 74,
+      "description": "APPENDIX B table expands to at least 47 body rows while preserving diplomatic print figures",
+      "exact_table_count": 1,
+      "min_body_rows": 47,
+      "cells_contain_all": [
+        "1787-88",
+        "1805 6",
+        "19,404.000",
+        "1828-29",
+        "£596,528,000"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "spread_id": "dutt-victorian-p0284-grants-table-in-footnote",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "economic-history-india-victorian-age-dutt",
+  "pdf_pages": [
+    284
+  ],
+  "printed_folios": [
+    "256"
+  ],
+  "defect_class": "footnote_embedded_content",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 284 (folio 256) prints the 8-Province grants table (Bengal 1,168,592 .. Total £4,688,711) and concluding sentence ('But in a few years it was found necessary to modify this scheme...') inside footnote 1 below the rule. Baseline leaks both into main-body nodes.",
+  "assertions": [
+    {
+      "type": "node_absent",
+      "page": 284,
+      "kind": "table",
+      "description": "No main-body table leaks from footnote 1 on p. 284"
+    },
+    {
+      "type": "node_absent",
+      "page": 284,
+      "kind": "paragraph",
+      "description": "Footnote concluding sentence does not leak into main body",
+      "substring": "But in a few years it was found necessary to modify this scheme"
+    },
+    {
+      "type": "footnote_check",
+      "page": 284,
+      "label": "1",
+      "description": "Footnote 1 retains the grants table and concluding sentence",
+      "contains_all": [
+        "Bengal",
+        "4,688,711",
+        "But in a few years it was found necessary to modify this scheme"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

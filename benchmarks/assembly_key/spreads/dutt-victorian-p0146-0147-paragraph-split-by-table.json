@@ -1,0 +1,38 @@
+{
+  "spread_id": "dutt-victorian-p0146-0147-paragraph-split-by-table",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "economic-history-india-victorian-age-dutt",
+  "pdf_pages": [
+    146,
+    147
+  ],
+  "printed_folios": [
+    "118",
+    "119"
+  ],
+  "defect_class": "paragraph_split_by_table",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 146 (folio 118) ends mid-word 'But im-' and p. 147 (folio 119) opens with a floating box table ('Exported from the United Kingdom to France.') before continuing 'mediately the prohibition was taken off'. Baseline leaves 'But im-' and 'mediately' split.",
+  "assertions": [
+    {
+      "type": "node_present",
+      "kind": "paragraph",
+      "description": "Mid-word 'But im-' + 'mediately' rejoins into one continuous paragraph",
+      "contains_all": [
+        "When British goods first went to France",
+        "immediately the prohibition was taken off"
+      ]
+    },
+    {
+      "type": "table_check",
+      "page": 147,
+      "description": "Floating table 'Exported from the United Kingdom to France.' is preserved intact",
+      "exact_table_count": 1,
+      "caption_contains_all": [
+        "Exported from the United Kingdom to France"
+      ]
+    }
+  ]
+}

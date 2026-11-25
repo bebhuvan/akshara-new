@@ -1,0 +1,36 @@
+{
+  "spread_id": "musalmans-p0088-litigation-table-in-footnote",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "musalmans-and-money-lenders",
+  "pdf_pages": [
+    88
+  ],
+  "printed_folios": [
+    "76"
+  ],
+  "defect_class": "footnote_embedded_content",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 88 (folio 76) prints a horizontal rule followed by footnote * ('The following statement exhibits the increase in civil litigation since 1886 :—') and its 19-row 1866–1884 table below the rule. Baseline emits the table as a main-body node.",
+  "assertions": [
+    {
+      "type": "node_absent",
+      "page": 88,
+      "kind": "table",
+      "description": "Civil litigation statement does not leak as a main-body table on p. 88"
+    },
+    {
+      "type": "footnote_check",
+      "page": 88,
+      "label": "*",
+      "description": "Footnote * retains the civil litigation table figures",
+      "contains_all": [
+        "civil litigation",
+        "1,66,558",
+        "2,71,375"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

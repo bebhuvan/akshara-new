@@ -1,0 +1,31 @@
+{
+  "spread_id": "khan-p0038-row-major-twocol-footnotes",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "east-india-trade-17th-century-khan",
+  "pdf_pages": [
+    38
+  ],
+  "printed_folios": [
+    "26"
+  ],
+  "defect_class": "footnote_reading_order",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 38 (folio 26) prints a 2-column footnote grid ordered row-major (1|2, 3|4, 5|6). Baseline emits them column-major (1, 3, 5, 2, 4, 6), placing 'Ib.' (notes 3, 4) before their antecedent citation (note 2).",
+  "assertions": [
+    {
+      "type": "footnote_order_on_page",
+      "page": 38,
+      "description": "Footnotes on p. 38 follow printed numerical order 1..6",
+      "expected_labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    }
+  ]
+}

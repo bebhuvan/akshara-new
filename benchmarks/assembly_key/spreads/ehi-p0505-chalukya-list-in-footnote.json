@@ -1,0 +1,45 @@
+{
+  "spread_id": "ehi-p0505-chalukya-list-in-footnote",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "early-history-of-india-1924",
+  "pdf_pages": [
+    505
+  ],
+  "printed_folios": [
+    "455"
+  ],
+  "defect_class": "footnote_embedded_content",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 505 (folio 455) prints an 11-row main table (I Taila II .. XI Someśvara IV) above footnote 1, which contains Venkatasubbiah's separate 13-row numbered dynastic list (1. Taila II .. 13. Someśvara IV). Baseline appends those 13 footnote rows onto the main table.",
+  "assertions": [
+    {
+      "type": "table_check",
+      "page": 505,
+      "description": "Main Chalukya table has only its 11 printed rows (I..XI), excluding Venkatasubbiah's footnote list",
+      "exact_table_count": 1,
+      "max_body_rows": 11,
+      "cells_contain_all": [
+        "Taila II",
+        "Someśvara IV"
+      ],
+      "cells_exclude_any": [
+        "1. Taila II",
+        "13. Someśvara IV"
+      ]
+    },
+    {
+      "type": "footnote_check",
+      "page": 505,
+      "label": "1",
+      "description": "Footnote 1 owns Venkatasubbiah's 1..13 dynastic list",
+      "contains_all": [
+        "Venkatasubbiah",
+        "1. Taila II",
+        "13. Someśvara IV"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

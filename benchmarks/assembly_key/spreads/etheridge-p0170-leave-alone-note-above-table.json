@@ -1,0 +1,37 @@
+{
+  "spread_id": "etheridge-p0170-leave-alone-note-above-table",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "report-past-famines-bombay-etheridge-1868",
+  "pdf_pages": [
+    170
+  ],
+  "printed_folios": [
+    "ii"
+  ],
+  "defect_class": "leave_alone_note_near_table",
+  "polarity": "leave_alone",
+  "expected_baseline_status": "PASS",
+  "scan_evidence": "Scan p. 170 (folio ii, APPENDIX) prints an editorial 'Note.—There is no information respecting' directly above the Peishwa grain/revenue table. Already preserved as an editorial linked note with the table intact; must NOT be misclassified as a footnote-embedded table.",
+  "assertions": [
+    {
+      "type": "table_check",
+      "page": 170,
+      "description": "Appendix revenue table remains a main-body table on p. 170",
+      "min_body_rows": 15,
+      "caption_contains_all": [
+        "PRICES OF GRAIN"
+      ]
+    },
+    {
+      "type": "footnote_check",
+      "page": 170,
+      "label": "Note",
+      "description": "Editorial 'Note.—' stays intact and is not marked unlinked",
+      "contains_all": [
+        "There is no information respecting"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

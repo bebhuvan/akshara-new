@@ -1,0 +1,47 @@
+{
+  "spread_id": "ehi-p0304-leave-alone-twocol-cont-plus-new-note",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "early-history-of-india-1924",
+  "pdf_pages": [
+    303,
+    304
+  ],
+  "printed_folios": [
+    "265",
+    "266"
+  ],
+  "defect_class": "leave_alone_twocol_footnote",
+  "polarity": "leave_alone",
+  "expected_baseline_status": "PASS",
+  "scan_evidence": "Scan p. 304 (folio 266) prints a 2-column continuation of p. 303 footnote 1 ('tion of translation...' -> 'A. von Staël Holstein...') followed by new footnote 1 ('The Chinese texts, as Sylvain Lévi...'). Already cleanly assembled; must not break.",
+  "assertions": [
+    {
+      "type": "footnote_check",
+      "page": 303,
+      "label": "1",
+      "description": "p. 303 footnote 1 cleanly retains both p. 304 continuation columns",
+      "contains_all": [
+        "unification of the Kushān monarchy",
+        "A. von Staël Holstein"
+      ],
+      "excludes_any": [
+        "Sylvain Lévi"
+      ],
+      "is_unlinked": false
+    },
+    {
+      "type": "footnote_check",
+      "page": 304,
+      "label": "1",
+      "description": "p. 304 footnote 1 stays distinct and linked",
+      "contains_all": [
+        "The Chinese texts, as Sylvain Lévi"
+      ],
+      "excludes_any": [
+        "A. von Staël Holstein"
+      ],
+      "is_unlinked": false
+    }
+  ]
+}

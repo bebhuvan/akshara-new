@@ -1,0 +1,40 @@
+{
+  "spread_id": "naoroji-p0587-leave-alone-inline-legend-marks",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "essays-speeches-addresses-writings-naoroji-1887",
+  "pdf_pages": [
+    587
+  ],
+  "printed_folios": [
+    "568"
+  ],
+  "defect_class": "leave_alone_inline_legend_marks",
+  "polarity": "leave_alone",
+  "expected_baseline_status": "PASS",
+  "scan_evidence": "Scan p. 587 (folio 568) explains inline table marks in the body prose ('These countries I mark with an asterisk; those marked † include bullion.') and prints no page footnotes. Must NOT fabricate footnotes or break the two comparison tables.",
+  "assertions": [
+    {
+      "type": "table_check",
+      "page": 587,
+      "description": "Both trade-export comparison tables stay intact",
+      "exact_table_count": 2
+    },
+    {
+      "type": "footnote_check",
+      "page": 587,
+      "description": "No phantom footnotes created for prose-explained * / † legend marks",
+      "expect_count": 0
+    },
+    {
+      "type": "node_present",
+      "page": 587,
+      "kind": "paragraph",
+      "description": "Inline prose legend explanation stays intact",
+      "contains_all": [
+        "mark with an asterisk",
+        "include bullion"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "spread_id": "naoroji-p0075-0076-footnote-dagger-stitch",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "essays-speeches-addresses-writings-naoroji-1887",
+  "pdf_pages": [
+    75,
+    76
+  ],
+  "printed_folios": [
+    "48",
+    "49"
+  ],
+  "defect_class": "footnote_continuation",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 76 prints a distinct footnote marked † ('From this the following unascertainable items also require to be deducted... 1st..4th') above footnote ‡. Baseline mis-stitched p. 76's † note onto p. 75's * footnote.",
+  "assertions": [
+    {
+      "type": "footnote_check",
+      "page": 75,
+      "label": "*",
+      "description": "p. 75 footnote * stays scoped to 'declared values' / 'official values'",
+      "contains_all": [
+        "declared values",
+        "official values"
+      ],
+      "excludes_any": [
+        "unascertainable items"
+      ]
+    },
+    {
+      "type": "footnote_check",
+      "page": 76,
+      "match_contains": "unascertainable items",
+      "description": "p. 76 preserves its own separate footnote for the unascertainable items",
+      "contains_all": [
+        "unascertainable items",
+        "Railway stores"
+      ]
+    }
+  ]
+}

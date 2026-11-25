@@ -1,0 +1,46 @@
+{
+  "spread_id": "ehi-p0451-footnote-genealogy-leak",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "early-history-of-india-1924",
+  "pdf_pages": [
+    450,
+    451
+  ],
+  "printed_folios": [
+    "402",
+    "403"
+  ],
+  "defect_class": "footnote_embedded_content",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 451 (folio 403) prints the continuation of p. 450 note 2 below the footnote rule ('supported by the inscriptions... Arṇorāja genealogy tree... Chand's statement...'). Baseline leaks the note paragraphs and genealogical tree figure into main-body nodes.",
+  "assertions": [
+    {
+      "type": "node_absent",
+      "page": 451,
+      "kind": "paragraph",
+      "description": "Footnote continuation prose does not leak into main body on p. 451",
+      "substring": "supported by the inscriptions"
+    },
+    {
+      "type": "node_absent",
+      "page": 451,
+      "kind": "figure",
+      "description": "Footnote genealogy diagram does not leak as a main-body figure on p. 451"
+    },
+    {
+      "type": "footnote_check",
+      "pages": [
+        450,
+        451
+      ],
+      "match_contains": "Chand-Rāisā",
+      "description": "Footnote 2 from p. 450 retains its p. 451 continuation text",
+      "contains_all": [
+        "supported by the inscriptions",
+        "Chand's statement"
+      ]
+    }
+  ]
+}

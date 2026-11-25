@@ -1,0 +1,41 @@
+{
+  "spread_id": "poi-p0634-leave-alone-facing-plate-description",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "people-of-india",
+  "pdf_pages": [
+    634
+  ],
+  "printed_folios": [],
+  "defect_class": "leave_alone_facing_plate_prose",
+  "polarity": "leave_alone",
+  "expected_baseline_status": "PASS",
+  "scan_evidence": "Scan p. 634 is a genuine text-only facing plate-description page ('PLATE XXV. / Photograph by Pandit Giraj Kishor Dutt... / PANDIT DULI CHAND... / This is a fine picture...'). Must remain prose headings and paragraph, never swallowed as an orphan figure caption.",
+  "assertions": [
+    {
+      "type": "node_present",
+      "page": 634,
+      "kind": "heading",
+      "description": "PLATE XXV heading preserved on p. 634",
+      "contains_all": [
+        "PLATE XXV."
+      ]
+    },
+    {
+      "type": "node_present",
+      "page": 634,
+      "kind": "paragraph",
+      "description": "Facing prose description paragraph preserved intact",
+      "contains_all": [
+        "This is a fine picture of the old-fashioned, learned Brāhman",
+        "Vidyāpati"
+      ]
+    },
+    {
+      "type": "node_absent",
+      "page": 634,
+      "kind": "figure",
+      "description": "No phantom figure synthesized on text-only facing description page"
+    }
+  ]
+}

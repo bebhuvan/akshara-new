@@ -1,0 +1,25 @@
+{
+  "spread_id": "efi11-p0186-transposed-upright-bboxes",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "english-factories-india-1661-1664-vol-11",
+  "pdf_pages": [
+    186
+  ],
+  "printed_folios": [
+    "172"
+  ],
+  "defect_class": "transposed_upright_bboxes",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 186 (folio 172) is a normal upright page (body + long footnote ending in Battersea monument verse), but IR bboxes are page-wide transposed [y1, x1, y2, x2] (median height/width = 11.02).",
+  "assertions": [
+    {
+      "type": "page_geometry_check",
+      "page": 186,
+      "description": "Upright page p. 186 no longer has transposed IR bboxes",
+      "expect_not_transposed_upright": true,
+      "expect_page_orientation": "upright"
+    }
+  ]
+}

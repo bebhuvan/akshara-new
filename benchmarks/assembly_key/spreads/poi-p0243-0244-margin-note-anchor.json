@@ -1,0 +1,27 @@
+{
+  "spread_id": "poi-p0243-0244-margin-note-anchor",
+  "status": "adjudicated",
+  "adjudicated_date": "2026-11-25",
+  "book_id": "people-of-india",
+  "pdf_pages": [
+    243,
+    244
+  ],
+  "printed_folios": [
+    "201",
+    "202"
+  ],
+  "defect_class": "margin_note_anchoring",
+  "polarity": "positive_fix",
+  "expected_baseline_status": "EXPECTED_OPEN",
+  "scan_evidence": "Scan p. 244 (folio 202) prints margin note 'Its practical working.' directly beside the paragraph opening '“Results of the Early Marriage Prevention Act.”—It is now over a year...'. Baseline AST attaches it to the preceding cross-page paragraph ('People living outside the limits').",
+  "assertions": [
+    {
+      "type": "margin_note_anchored",
+      "description": "'Its practical working.' anchors to the 'Results of the Early Marriage Prevention Act' paragraph",
+      "margin_text": "Its practical working.",
+      "target_contains": "Results of the Early Marriage Prevention Act",
+      "not_target_contains": "People living outside the limits"
+    }
+  ]
+}
