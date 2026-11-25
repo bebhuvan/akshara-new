@@ -19,6 +19,7 @@ from akshara.core.tags import split_tagged_lines
 _TOKEN_RE = re.compile(r"(\[\[(?:NOTE|FOLIO|FNFOLIO):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
 _NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(\d+):([^\]]*)\]\]")
 _FOLIO_RE = re.compile(r"\[\[(FN)?FOLIO:(\d+):([^\]]*)\]\]")
+_EDITORIAL_NOTE_PREFIX_RE = re.compile(r"^\s*(?:notes?\b|n\.?\s*b\.?\b)", re.IGNORECASE)
 _TAGS = {
     "i": ("<i>", "</i>"),
     "b": ("<i>", "</i>"),
@@ -300,15 +301,26 @@ def _notes_html(ch: Chapter) -> str:
         else:
             items.append(f'<li id="{grp["id"]}"><span class="nm">{esc(grp["mark"])}</span> {body} {back}</li>')
     for fn in [fn for nid, fn in ch.notes.items() if nid not in ch.used]:
-        body = ch.inline(str(fn.get("tagged_text") or ""))
-        # Said in the same words as the web reader and the Markdown, so a reader knows no mark points here.
-        fol = esc(str(fn.get("printed_folio") or fn.get("page_number") or ""))
-        mark = esc(str(fn.get("label") or "")) + (f" [Unlinked note, p. {fol}]" if fol else " [Unlinked note]")
+        raw_lbl = str(fn.get("label") or "").strip()
+        raw_body = str(fn.get("tagged_text") or "")
+        plain_body = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", raw_body).lstrip()
+        body = ch.inline(raw_body)
+        if fn.get("is_unlinked"):
+            # Said in the same words as the web reader and the Markdown, so a reader knows no mark points here.
+            fol = esc(str(fn.get("printed_folio") or fn.get("page_number") or ""))
+            lbl_prefix = f"{esc(raw_lbl)} " if raw_lbl and raw_lbl not in {"Unmarked", "Note"} else ""
+            mark = f"{lbl_prefix}[Unlinked note, p. {fol}]" if fol else f"{lbl_prefix}[Unlinked note]"
+            prefix_html = f'<span class="nm">{mark}</span> '
+        elif raw_lbl.lower() == "note" and _EDITORIAL_NOTE_PREFIX_RE.match(plain_body):
+            prefix_html = ""
+        else:
+            lbl_disp = esc(raw_lbl) if raw_lbl.startswith("[") else f"{esc(raw_lbl or 'Note')}."
+            prefix_html = f'<span class="nm">{lbl_disp}</span> '
         items.append(
             # No mark in the text points here, so it stays in the reading order (a pop-up type would hide it).
-            f'<aside class="loose" role="doc-footnote"><p><span class="nm">{mark}</span> {body}</p></aside>'
+            f'<aside class="loose" role="doc-footnote"><p>{prefix_html}{body}</p></aside>'
             if ch.xhtml
-            else f'<li><span class="nm">{mark}</span> {body}</li>'
+            else f"<li>{prefix_html}{body}</li>"
         )
     if ch.xhtml:
         return '<section class="notes" role="doc-endnotes" aria-label="Notes">' + "".join(items) + "</section>"

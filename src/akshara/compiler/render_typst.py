@@ -22,6 +22,7 @@ from akshara.compiler.reading_edition import with_opening_small_caps
 _TOKEN_RE = re.compile(r"(\[\[(?:NOTE|FOLIO|FNFOLIO):[^\]]*\]\]|</?(?:i|b|sc|scall|sup|sub|unclear)>|\n)")
 _NOTE_RE = re.compile(r"\[\[NOTE:([^:\]]+):(\d+):([^\]]*)\]\]")
 _FOLIO_RE = re.compile(r"\[\[(FN)?FOLIO:(\d+):([^\]]*)\]\]")
+_EDITORIAL_NOTE_PREFIX_RE = re.compile(r"^\s*(?:notes?\b|n\.?\s*b\.?\b)", re.IGNORECASE)
 # Brackets too: "#h(1em)(" would otherwise read as a second call.
 _SPECIAL = set("\\#*_`$<>@[]~/-+='\".:(){};")
 _OPEN = {
@@ -51,6 +52,10 @@ class _Notes:
     def __init__(self, footnotes: list[dict[str, Any]]):
         self.by_id = {str(fn.get("note_id")): fn for fn in footnotes}
         self.used: set[str] = set()
+        self.emitted_on_page: set[str] = set()
+
+    def reset_page(self) -> None:
+        self.emitted_on_page.clear()
 
     def unused(self) -> list[dict[str, Any]]:
         return [fn for nid, fn in self.by_id.items() if nid not in self.used]
@@ -73,11 +78,17 @@ def inline(tagged: str, notes: _Notes | None = None) -> str:
             continue
         m = _NOTE_RE.fullmatch(part)
         if m:
-            fn = notes.by_id.get(m.group(1)) if notes else None
+            nid = m.group(1)
+            fn = notes.by_id.get(nid) if notes else None
             if fn is None:
                 continue
-            notes.used.add(m.group(1))
+            notes.used.add(nid)
             mark = esc(html.unescape(m.group(3) or str(fn.get("label") or "")))
+            if nid in notes.emitted_on_page:
+                # Same note cited again on the same printed page: keep the callout mark without duplicating the entry.
+                out.append(mark if stack and stack[-1] == "sup" else f"#super[{mark}]")
+                continue
+            notes.emitted_on_page.add(nid)
             # A note's own text may cite a sub-note (D71); Typst sets a footnote inside a footnote below it.
             body = inline(str(fn.get("tagged_text") or ""), notes)
             # A footnote never sits inside a superscript: Typst sets its own mark.
@@ -88,6 +99,8 @@ def inline(tagged: str, notes: _Notes | None = None) -> str:
         m = _FOLIO_RE.fullmatch(part)
         if m:
             if not m.group(1):
+                if notes is not None:
+                    notes.reset_page()
                 out.append(f"#pm({str_lit(m.group(3) or m.group(2))})")
             continue
         if part.startswith("<") and part.endswith(">"):
@@ -261,6 +274,7 @@ def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
         if kind != "index_entry":
             flush_index()
         if kind == "page_anchor":
+            notes.reset_page()
             folio = str(node.get("printed_folio") or node.get("page_number") or "")
             pending += f"#pm({str_lit(folio)}, hair: false)"
             continue
@@ -319,13 +333,24 @@ def _section(sec: dict[str, Any], plates_on_disk: set[str]) -> str:
         out.append(pending)
     unused = notes.unused()
     if unused:
-        rows = "\n\n".join(
-            f"#strong[{esc(str(fn.get('label') or ''))}] "
-            f"{esc('[Unlinked note, p. ' + str(fn.get('printed_folio') or fn.get('page_number') or '') + ']')} "
-            f"{inline(str(fn.get('tagged_text') or ''), notes)}"
-            for fn in unused
-        )
-        out.append(f"#end-notes[{rows}]")
+        end_rows: list[str] = []
+        for fn in unused:
+            raw_lbl = str(fn.get("label") or "").strip()
+            raw_body = str(fn.get("tagged_text") or "")
+            plain_body = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", raw_body).lstrip()
+            body = inline(raw_body, notes)
+            if fn.get("is_unlinked"):
+                fol = str(fn.get("printed_folio") or fn.get("page_number") or "")
+                lbl_prefix = f"#strong[{esc(raw_lbl)}] " if raw_lbl and raw_lbl not in {"Unmarked", "Note"} else ""
+                stamp = esc(f"[Unlinked note, p. {fol}]" if fol else "[Unlinked note]")
+                end_rows.append(f"{lbl_prefix}{stamp} {body}")
+            elif raw_lbl.lower() == "note" and _EDITORIAL_NOTE_PREFIX_RE.match(plain_body):
+                end_rows.append(body)
+            else:
+                lbl_text = raw_lbl or "Note"
+                lbl_disp = esc(lbl_text) if lbl_text.startswith("[") else f"{esc(lbl_text)}\\."
+                end_rows.append(f"#strong[{lbl_disp}] {body}")
+        out.append(f"#end-notes[{'\n\n'.join(end_rows)}]")
     return "\n\n".join(out) + "\n"
 
 
@@ -392,6 +417,10 @@ _TEMPLATE = r"""
 #set footnote.entry(separator: line(length: 22%, stroke: 0.35pt + luma(120)), gap: 0.45em, clearance: 1.1em, indent: 0pt)
 #show footnote.entry: set text(size: 8.6pt)
 #show footnote.entry: set par(leading: 0.5em, first-line-indent: 0pt, hanging-indent: 0.9em)
+#show super: it => {
+  show "*": set text(size: 1.5em, baseline: 0.22em, features: ("sups": 0))
+  it
+}
 #show heading: set text(weight: 400)
 #show heading: it => it.body
 #show link: it => it

@@ -609,3 +609,124 @@ def test_reading_html_lists_a_sub_note_right_after_the_note_that_cites_it() -> N
     sec["footnotes"].append({"note_id": "fn3", "label": "2", "tagged_text": "The second main-text note."})
     _, _, body = chapter_html(sec, xhtml=True, figure_src=lambda _: None)
     assert body.index("Kirâtas") < body.index("Lassen, i. p. 1029.") < body.index("The second main-text note.")
+
+
+def test_typst_deduplicates_same_page_footnotes_keeps_cross_page_and_scales_star(tmp_path: Path) -> None:
+    from akshara.validation.compiled_edition import count_typst_same_page_duplicate_footnotes
+
+    master = {
+        "book_id": "fn-dedup-test",
+        "edition_tier": "machine_checked",
+        "metadata": {"title": "Gazetteer Table Notes", "authors": ["W. Hunter"], "language": "en"},
+        "sections": [
+            {
+                "slug": "01-towns",
+                "kind": "chapter",
+                "title": "Towns",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 564, "printed_folio": "564"},
+                    {
+                        "kind": "table",
+                        "column_count": 2,
+                        "header_rows": [{"cells": [{"tagged_text": "Town"}, {"tagged_text": "Pop."}]}],
+                        "body_rows": [
+                            {
+                                "cells": [
+                                    {"tagged_text": "Delhi<sup>[[NOTE:fn1:1:*]]</sup>"},
+                                    {"tagged_text": "208,575"},
+                                ]
+                            },
+                            {
+                                "cells": [
+                                    {"tagged_text": "Lahore<sup>[[NOTE:fn1:2:*]]</sup>"},
+                                    {"tagged_text": "202,964"},
+                                ]
+                            },
+                            {"cells": [{"tagged_text": "Agra<sup>[[NOTE:fn1:3:*]]</sup>"}, {"tagged_text": "188,022"}]},
+                        ],
+                    },
+                    {"kind": "page_anchor", "page_number": 565, "printed_folio": "565"},
+                    {"kind": "paragraph", "tagged_text": "Next page cites Poona<sup>[[NOTE:fn1:4:*]]</sup> again."},
+                ],
+                "footnotes": [
+                    {
+                        "note_id": "fn1",
+                        "label": "*",
+                        "page_number": 564,
+                        "printed_folio": "564",
+                        "is_unlinked": False,
+                        "tagged_text": "Includes cantonment population.",
+                    }
+                ],
+            }
+        ],
+    }
+    rd = build_reading_edition(master)
+    res = render_typst_pdf(rd, tmp_path / "print")
+    typ = Path(res["typ_path"]).read_text(encoding="utf-8")
+    # 1 footnote on p. 564 (2 repeats become #super[\*]) + 1 footnote on p. 565 = 2 #footnote calls total, 0 same-page dups.
+    assert typ.count("#footnote(numbering:") == 2
+    assert count_typst_same_page_duplicate_footnotes(typ) == 0
+    assert typ.count("#super[\\*]") == 2
+    with fitz.open(res["pdf_path"]) as pdf:
+        star_sizes = [
+            sp["size"]
+            for pg in pdf
+            for blk in pg.get_text("dict")["blocks"]
+            for ln in blk.get("lines", [])
+            for sp in ln.get("spans", [])
+            if sp["text"].strip() == "*"
+        ]
+    assert star_sizes and min(star_sizes) >= 6.0, f"Asterisk rendered too small: {star_sizes}"
+
+
+def test_editorial_notes_never_stamped_unlinked_or_doubled_in_typst_and_html(tmp_path: Path) -> None:
+    from akshara.compiler.render_typst import _section
+
+    sec = {
+        "slug": "01-faridpur",
+        "kind": "chapter",
+        "title": "Faridpur",
+        "nodes": [
+            {"kind": "page_anchor", "page_number": 150, "printed_folio": "150"},
+            {"kind": "paragraph", "tagged_text": "Body text with no callout."},
+        ],
+        "footnotes": [
+            {
+                "note_id": "fn-ed-1",
+                "label": "Note",
+                "page_number": 150,
+                "printed_folio": "150",
+                "is_unlinked": False,
+                "tagged_text": "<sc>Note.</sc>—Some commentary on these figures.",
+            },
+            {
+                "note_id": "fn-ed-2",
+                "label": "Note",
+                "page_number": 150,
+                "printed_folio": "150",
+                "is_unlinked": False,
+                "tagged_text": "Z. means British Museum MS.",
+            },
+            {
+                "note_id": "fn-unlinked",
+                "label": "§",
+                "page_number": 151,
+                "printed_folio": "151",
+                "is_unlinked": True,
+                "tagged_text": "Orphaned margin comment.",
+            },
+        ],
+    }
+    typ = _section(sec, set())
+    assert typ.count("[Unlinked note") == 1
+    assert "Unlinked note, p\\. 151" in typ
+    assert "Note\\. #smallcaps[Note" not in typ and "#strong[Note] #smallcaps[Note" not in typ
+    assert "#strong[Note\\.] Z\\. means British Museum MS\\." in typ
+
+    for xhtml in (False, True):
+        _, _, h = chapter_html(sec, xhtml=xhtml, figure_src=lambda _: None)
+        assert h.count("[Unlinked note") == 1
+        assert "Unlinked note, p. 151" in h
+        assert 'class="nm">Note.</span> <span class="sc">Note.' not in h
+        assert '<span class="nm">Note.</span> Z. means British Museum MS.' in h
