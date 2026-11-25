@@ -65,17 +65,6 @@
       "created_at": "2026-11-23T17:42:54+05:30"
     },
     {
-      "correction_id": "m4-p0214-b0006-callout-2",
-      "page_number": 214,
-      "block_id_hint": "p0214-b0006",
-      "anchor_text": "Thomas Morris's reasons for remaining neutral in the dispute concerning the Agency, September 3, 1639 (O.C. 1690).2",
-      "op": "set_text",
-      "replacement_tagged_text": "<sc>Thomas Morris's reasons for remaining neutral in the dispute concerning the Agency, September</sc> 3, 1639 (<i>O.C.</i> 1690).<sup>2</sup><sup>2</sup>",
-      "reviewer": "builder:scan-check-m4",
-      "note": "300-DPI scan efi06_p214_fn.png confirms printed superscript '2' on heading '(O.C. 1690).²'.",
-      "created_at": "2026-11-25T08:05:00+00:00"
-    },
-    {
       "correction_id": "m4-p0214-b0009-fn2",
       "page_number": 214,
       "block_id_hint": "p0214-b0009",
