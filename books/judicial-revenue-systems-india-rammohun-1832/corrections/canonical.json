@@ -3,17 +3,6 @@
   "book_id": "judicial-revenue-systems-india-rammohun-1832",
   "corrections": [
     {
-      "correction_id": "scan-check-2026-11-17-p0139-b0005",
-      "page_number": 139,
-      "block_id_hint": "p0139-b0005",
-      "anchor_text": "By a comparative view of the Revenues of Bengal, Behar and Orissa, from the period of the Perpetual Settlement, it appears that, in the thirty-five years, from ",
-      "op": "set_text",
-      "replacement_tagged_text": "By a comparative view of the Revenues of Bengal, Behar and Orissa, from the period of the Perpetual Settlement, it appears that, in the thirty-five years, from 1792-3 to 1827-8, there was a total increase on the whole amount of the Revenue of above 100 per cent. (101·71), and that this increase has been steady and progressive up to the present time; in the first seventeen years (from 1792-3 to 1809-10), it was about 42½ per cent.; in the next eighteen years (from 1809-10 to 1827-8) 43 8/10 per cent., and in the last ten years of that period (from 1817-18 to 1827-8) it was nearly 30 per cent.",
-      "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
-      "note": "Checked page_0139.png (p.115): fixed VLM date typo '1839-10' -> '1809-10' and replaced unclosed fraction HTML 43<sub...>10<sup>8</sup> (false callout '8') with '43 8/10'.",
-      "created_at": "2026-11-17T06:50:59.770749+00:00"
-    },
-    {
       "correction_id": "scan-check-2026-11-17-p0149-b0004",
       "page_number": 149,
       "block_id_hint": "p0149-b0004",

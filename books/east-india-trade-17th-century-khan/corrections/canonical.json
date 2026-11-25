@@ -303,6 +303,17 @@
       "reviewer": "builder:scan-check-m4",
       "note": "300-DPI scan khan_p267_17034.png (printed p. 255) confirms Old-Style dual year '13th January 1703/4' (printed 170 with stacked 3/4, mistakenly emitted as MathML fraction by VLM); normalized to corpus dual-date form '1703/4' (M4 R1 B3).",
       "created_at": "2026-11-25T10:00:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0288-b0008-dual-year-1703-4",
+      "page_number": 288,
+      "block_id_hint": "p0288-b0008",
+      "anchor_text": "Accounts Laid before House of Commons on Thursday, 13th Jan. 170 3/4.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>3</sup> <i>Accounts Laid before House of Commons on Thursday</i>, 13th Jan. 1703/4. Bodleian Library, Fol. θ. 658, no. 3.",
+      "reviewer": "builder:scan-check-m4",
+      "note": "300-DPI scan khan_p288_fn3.png (printed p. 276 fn 3) confirms Old-Style dual year '13th Jan. 1703/4' (printed 170 with stacked 3/4, previously split as '170 3/4'); normalized consistently with p. 267 (M4 R2 non-blocking 1).",
+      "created_at": "2026-11-25T12:05:00+00:00"
     }
   ]
 }

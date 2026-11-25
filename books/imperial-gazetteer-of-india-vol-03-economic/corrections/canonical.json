@@ -1784,6 +1784,17 @@
       "reviewer": "builder:scan-check-m4",
       "note": "300-DPI scan gaz03_p171_building.png confirms full stub label 'Building materials: stone, marble, cement, &c.' on single data row.",
       "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m4-p0090-b0005-harvesting",
+      "page_number": 90,
+      "block_id_hint": "p0090-b0005",
+      "anchor_text": "Harvest-ing.",
+      "op": "set_text",
+      "replacement_tagged_text": "Harvesting.",
+      "reviewer": "builder:scan-check-m4",
+      "note": "Scan gaz03_p090_harvesting.png (printed p. 48) confirms left margin note wraps 'Harvest- / ing.' at line end.",
+      "created_at": "2026-11-25T12:05:00+00:00"
     }
   ]
 }
