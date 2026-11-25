@@ -520,3 +520,57 @@ def test_wait_and_collect_batch_preserves_remote_files_when_persist_fails(
     with pytest.raises(ConnectionError, match="drop"):
         prov.wait_and_collect_batch("batches/job-no-dir-fail", {"page_0001": req}, poll_interval_s=0.0)
     assert deleted == []
+
+
+def test_cost_ledger_exact_arithmetic_no_float_hang_or_false_ceiling(tmp_path: Path):
+    # Reproducer 1 (P7 hang): 0.008 + 0.0047 + 0.031 released in binary float leaves 3.47e-18 residue,
+    # causing acquire_slot(0.008) after 0.042 spent under 0.05 ceiling to wait forever.
+    ledger1 = CostLedger(tmp_path / "exact1.json", ceiling_usd=0.05)
+    s1 = ledger1.slot(0.008)
+    s2 = ledger1.slot(0.0047)
+    s3 = ledger1.slot(0.031)
+    with s1, s2, s3:
+        pass
+    assert ledger1._reserved_usd == 0.0
+    with ledger1.slot(0.042) as spent_slot:
+        ledger1.release_and_record(spent_slot, stage="s", provider="p", model="m", cost_usd=0.042)
+
+    outcome1: list[str] = []
+
+    def _exact_tail_worker() -> None:
+        with ledger1.slot(0.008) as tail_slot:
+            ledger1.release_and_record(tail_slot, stage="s", provider="p", model="m", cost_usd=0.008)
+        outcome1.append("acquired")
+
+    t1 = threading.Thread(target=_exact_tail_worker, daemon=True)
+    t1.start()
+    t1.join(timeout=2.0)
+    assert not t1.is_alive(), "CostLedger hung on exact-ceiling slot after float residue!"
+    assert outcome1 == ["acquired"]
+    assert ledger1.total_spent_usd == 0.05
+
+    # Reproducer 2 (P7 false overshoot): 0.1 + 0.2 == 0.30000000000000004 > 0.3 in binary float.
+    ledger2 = CostLedger(tmp_path / "exact2.json", ceiling_usd=0.3)
+    in_flight = ledger2.slot(0.15)
+    started = threading.Event()
+    outcome2: list[str] = []
+
+    def _waiter() -> None:
+        started.set()
+        try:
+            with ledger2.slot(0.2) as wslot:
+                ledger2.release_and_record(wslot, stage="s", provider="p", model="m", cost_usd=0.2)
+            outcome2.append("ok")
+        except CostCeilingExceeded as exc:
+            outcome2.append(f"ceiling:{exc}")
+
+    t2 = threading.Thread(target=_waiter, daemon=True)
+    t2.start()
+    started.wait(timeout=2.0)
+    # Yield briefly so _waiter enters _cond.wait() while `in_flight` (0.15) holds the budget.
+    threading.Event().wait(0.05)
+    ledger2.release_and_record(in_flight, stage="s", provider="p", model="m", cost_usd=0.1)
+    t2.join(timeout=2.0)
+    assert not t2.is_alive()
+    assert outcome2 == ["ok"]
+    assert ledger2.total_spent_usd == 0.3

@@ -356,3 +356,97 @@ def test_continuation_arbiter_multishard_batch_resume_submits_missing_shards(tmp
     saved_complete = json.loads((arbiter_dir / "arbiter_batch_job.json").read_text(encoding="utf-8"))
     assert saved_complete.get("complete") is True
     assert len(saved_complete["shards"]) == 2
+
+
+def test_run_lock_preserves_inode_and_prevents_dual_holders(tmp_path: Path):
+    import fcntl
+    import threading
+    import pytest
+
+    src_root = RepoPaths.from_root().root
+    for sub in ("collections", "schemas", "config", "prompts"):
+        shutil.copytree(src_root / sub, tmp_path / sub)
+    repo = RepoPaths.from_root(tmp_path)
+
+    pdf_path = tmp_path / "one_page.pdf"
+    doc = fitz.open()
+    pg = doc.new_page(width=595, height=842)
+    pg.insert_text((72, 120), "Lock stability test leaf")
+    doc.save(pdf_path)
+    doc.close()
+
+    cfg = BookConfig(
+        book_id="lock-test",
+        title="Lock Test",
+        authors=["Test"],
+        publication_year=1900,
+        collection="general-heritage",
+        source_pdf=str(pdf_path),
+    )
+    cfg.save(paths=repo)
+    run_dir = repo.run_dir("lock-test", "r1", kind="experiment")
+
+    entered = threading.Event()
+    release_a = threading.Event()
+
+    def _pausing_responder(_req: ProviderRequest):
+        entered.set()
+        release_a.wait(timeout=5.0)
+        return {
+            "printed_folio": "1",
+            "page_orientation": "upright",
+            "warning_codes": [],
+            "blocks": [{"type": "body", "bbox": [80, 100, 900, 300], "text": "Lock stability test leaf"}],
+        }
+
+    errors_a: list[BaseException] = []
+
+    def _run_a() -> None:
+        try:
+            run_extraction_pipeline(
+                cfg,
+                pdf_path,
+                run_dir,
+                max_workers=1,
+                primary_provider_override=MockProvider(responder=_pausing_responder),
+                paths=repo,
+            )
+        except BaseException as exc:
+            errors_a.append(exc)
+
+    thread_a = threading.Thread(target=_run_a, daemon=True)
+    thread_a.start()
+    assert entered.wait(timeout=5.0)
+
+    # Process B opens run.lock while Process A still holds it (sharing A's inode).
+    lock_path = run_dir / "run.lock"
+    assert lock_path.is_file()
+    ino_a = lock_path.stat().st_ino
+    fh_b = lock_path.open("a+", encoding="utf-8")
+    try:
+        release_a.set()
+        thread_a.join(timeout=5.0)
+        assert not thread_a.is_alive()
+        assert errors_a == []
+
+        # Lockfile must NOT have been unlinked, so B locks the live path's exact inode.
+        assert lock_path.is_file()
+        assert lock_path.stat().st_ino == ino_a
+        fcntl.flock(fh_b.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+        # While B holds the lock on that inode, Process C MUST be rejected (no dual holders).
+        with pytest.raises(RuntimeError, match="holds active lock"):
+            run_extraction_pipeline(
+                cfg,
+                pdf_path,
+                run_dir,
+                max_workers=1,
+                primary_provider_override=MockProvider(),
+                paths=repo,
+            )
+    finally:
+        try:
+            fcntl.flock(fh_b.fileno(), fcntl.LOCK_UN)
+        except OSError:
+            pass
+        fh_b.close()

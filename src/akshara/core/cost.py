@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from decimal import Decimal, ROUND_HALF_EVEN
 import json
 import threading
 from datetime import datetime, timezone
@@ -9,6 +10,18 @@ from pathlib import Path
 from typing import Any
 
 from akshara.core.atomic import atomic_write_json
+
+# Fixed-point scale (1e-8 USD = 10-nanodollar units) matching 8-decimal JSON serialization
+# so reservation/spend arithmetic is exact integer math with zero IEEE-754 float drift.
+_USD_SCALE = 100_000_000
+
+
+def _usd_to_units(amount_usd: float) -> int:
+    return int((Decimal(str(float(amount_usd))) * _USD_SCALE).to_integral_value(rounding=ROUND_HALF_EVEN))
+
+
+def _units_to_usd(units: int) -> float:
+    return round(units / _USD_SCALE, 8)
 
 
 class CostCeilingExceeded(RuntimeError):
@@ -28,22 +41,28 @@ class CostSlot:
     def __init__(self, ledger: CostLedger, estimated_usd: float | None) -> None:
         self._ledger = ledger
         self._estimated_usd = estimated_usd
-        self.reserved_usd = ledger.acquire_slot(estimated_usd)
+        self._reserved_units = ledger._acquire_slot_units(estimated_usd)
+        self.reserved_usd = _units_to_usd(self._reserved_units)
         self.settled = False
 
     def renew(self) -> None:
         """Reserve again after settling, for a retry inside the same block (an expired cache, a larger output)."""
         if not self.settled:
             raise RuntimeError("renew() on a slot that still holds its reservation")
-        self.reserved_usd = self._ledger.acquire_slot(self._estimated_usd)
+        self._reserved_units = self._ledger._acquire_slot_units(self._estimated_usd)
+        self.reserved_usd = _units_to_usd(self._reserved_units)
         self.settled = False
+
+    def take_units(self) -> int:
+        """Settle the slot and return the reserved integer units to release (0 if already settled)."""
+        if self.settled:
+            return 0
+        self.settled = True
+        return self._reserved_units
 
     def take(self) -> float:
         """Settle the slot and return the amount to release (0.0 if it was already settled)."""
-        if self.settled:
-            return 0.0
-        self.settled = True
-        return self.reserved_usd
+        return _units_to_usd(self.take_units())
 
     def __enter__(self) -> CostSlot:
         return self
@@ -53,8 +72,8 @@ class CostSlot:
             self._ledger.release_without_spend(self)
 
 
-def _reserved_amount(reserved: float | CostSlot) -> float:
-    return reserved.take() if isinstance(reserved, CostSlot) else float(reserved)
+def _reserved_units_of(reserved: float | CostSlot) -> int:
+    return reserved.take_units() if isinstance(reserved, CostSlot) else max(0, _usd_to_units(reserved))
 
 
 class CostLedger:
@@ -81,8 +100,8 @@ class CostLedger:
         self._lock = threading.Lock()
         self._cond = threading.Condition(self._lock)
         self.cancelled_event = threading.Event()
-        self._reserved_usd = 0.0
-        self._spent_usd = 0.0
+        self._reserved_units = 0
+        self._spent_units = 0
         self._entries: list[dict[str, Any]] = []
         if self.ledger_path.is_file():
             existing = json.loads(self.ledger_path.read_text(encoding="utf-8"))
@@ -98,12 +117,24 @@ class CostLedger:
                         continue
             if len(jsonl_entries) > len(self._entries):
                 self._entries = jsonl_entries
-        self._spent_usd = round(sum(float(item.get("cost_usd") or 0.0) for item in self._entries), 8)
+        self._spent_units = sum(_usd_to_units(float(item.get("cost_usd") or 0.0)) for item in self._entries)
+
+    @property
+    def _ceiling_units(self) -> int | None:
+        return _usd_to_units(self.ceiling_usd) if self.ceiling_usd is not None else None
+
+    @property
+    def _reserved_usd(self) -> float:
+        return _units_to_usd(self._reserved_units)
+
+    @property
+    def _spent_usd(self) -> float:
+        return _units_to_usd(self._spent_units)
 
     @property
     def total_spent_usd(self) -> float:
         with self._lock:
-            return round(self._spent_usd, 8)
+            return _units_to_usd(self._spent_units)
 
     @property
     def entries(self) -> list[dict[str, Any]]:
@@ -114,33 +145,39 @@ class CostLedger:
         """Reserve budget for one API call; use as `with ledger.slot() as reserved:` so it is always released."""
         return CostSlot(self, estimated_usd)
 
-    def acquire_slot(self, estimated_usd: float | None = None) -> float:
-        """Atomically reserve budget before an API call; raise CostCeilingExceeded if over ceiling."""
-        reserve = self.default_reservation_usd if estimated_usd is None else max(0.0, float(estimated_usd))
+    def _acquire_slot_units(self, estimated_usd: float | None = None) -> int:
+        reserve_units = max(
+            0, _usd_to_units(self.default_reservation_usd if estimated_usd is None else float(estimated_usd))
+        )
         with self._cond:
             while True:
+                ceiling_units = self._ceiling_units
                 if self.cancelled_event.is_set():
                     raise CostCeilingExceeded(f"Cost ceiling (${self.ceiling_usd:.4f}) already reached.")
-                if self.ceiling_usd is None:
-                    self._reserved_usd += reserve
-                    return reserve
-                if (self._spent_usd + self._reserved_usd + reserve) <= self.ceiling_usd:
-                    self._reserved_usd += reserve
-                    return reserve
+                if ceiling_units is None:
+                    self._reserved_units += reserve_units
+                    return reserve_units
+                if (self._spent_units + self._reserved_units + reserve_units) <= ceiling_units:
+                    self._reserved_units += reserve_units
+                    return reserve_units
                 # Allow a single call through only if nothing is spent/reserved yet and reserve <= ceiling
-                if (self._spent_usd + self._reserved_usd) == 0 and reserve <= self.ceiling_usd:
-                    self._reserved_usd += reserve
-                    return reserve
-                # Wait when only transient in-flight reservations block this call (`_spent_usd + reserve <= ceiling_usd`)
-                if self._reserved_usd > 0 and (self._spent_usd + reserve) <= self.ceiling_usd:
+                if (self._spent_units + self._reserved_units) == 0 and reserve_units <= ceiling_units:
+                    self._reserved_units += reserve_units
+                    return reserve_units
+                # Wait when only transient in-flight reservations block this call (`_spent_units + reserve <= ceiling`)
+                if self._reserved_units > 0 and (self._spent_units + reserve_units) <= ceiling_units:
                     self._cond.wait()
                     continue
                 self.cancelled_event.set()
                 self._cond.notify_all()
+                projected = _units_to_usd(self._spent_units + self._reserved_units + reserve_units)
                 raise CostCeilingExceeded(
-                    f"Projected spend ${self._spent_usd + self._reserved_usd + reserve:.4f} "
-                    f"would exceed ceiling ${self.ceiling_usd:.4f}"
+                    f"Projected spend ${projected:.4f} would exceed ceiling ${self.ceiling_usd:.4f}"
                 )
+
+    def acquire_slot(self, estimated_usd: float | None = None) -> float:
+        """Atomically reserve budget before an API call; raise CostCeilingExceeded if over ceiling."""
+        return _units_to_usd(self._acquire_slot_units(estimated_usd))
 
     def release_and_record(
         self,
@@ -158,6 +195,7 @@ class CostLedger:
         is_batch: bool = False,
         status: str = "ok",
     ) -> dict[str, Any]:
+        cost_units = _usd_to_units(cost_usd)
         entry = {
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "stage": stage,
@@ -170,14 +208,15 @@ class CostLedger:
             "cached_input_tokens": int(cached_input_tokens),
             "output_tokens": int(output_tokens),
             "thoughts_tokens": int(thoughts_tokens),
-            "cost_usd": round(float(cost_usd), 8),
+            "cost_usd": _units_to_usd(cost_units),
         }
-        release_usd = _reserved_amount(reserved_usd)
+        release_units = _reserved_units_of(reserved_usd)
         with self._cond:
-            self._reserved_usd = max(0.0, self._reserved_usd - release_usd)
-            self._spent_usd = round(self._spent_usd + float(cost_usd), 8)
+            self._reserved_units = max(0, self._reserved_units - release_units)
+            self._spent_units += cost_units
             self._entries.append(entry)
-            if self.ceiling_usd is not None and self._spent_usd >= self.ceiling_usd:
+            ceiling_units = self._ceiling_units
+            if ceiling_units is not None and self._spent_units >= ceiling_units:
                 self.cancelled_event.set()
             self.jsonl_path.parent.mkdir(parents=True, exist_ok=True)
             with self.jsonl_path.open("a", encoding="utf-8") as jh:
@@ -204,9 +243,9 @@ class CostLedger:
         atomic_write_json(self.ledger_path, snapshot)
 
     def release_without_spend(self, reserved_usd: float | CostSlot) -> None:
-        release_usd = _reserved_amount(reserved_usd)
+        release_units = _reserved_units_of(reserved_usd)
         with self._cond:
-            self._reserved_usd = max(0.0, self._reserved_usd - release_usd)
+            self._reserved_units = max(0, self._reserved_units - release_units)
             self._cond.notify_all()
 
 

@@ -170,10 +170,8 @@ def run_extraction_pipeline(
                 ledger_holder[0].flush()
             except Exception:
                 pass
-        try:
-            lock_path.unlink(missing_ok=True)
-        except OSError:
-            pass
+        # Never unlink `run.lock`: keeping one permanent inode prevents a 3-process flock race
+        # where one waiter locks the unlinked inode while a third process creates and locks a new inode.
         try:
             fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
         except OSError:
