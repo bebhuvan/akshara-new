@@ -17,7 +17,8 @@ from typing import Any
 from PIL import Image, ImageStat
 
 from akshara.compiler.house_type import house_font_dir
-from akshara.compiler.index_links import collect_folio_targets, infer_book_volume, linkify_index_folios_tagged
+from akshara.compiler.index_links import collect_folio_targets, infer_book_volume
+from akshara.compiler.index_tree import render_index_entry_typst
 from akshara.compiler.reading_edition import with_opening_small_caps
 from akshara.compiler.typst_template import (
     _TEMPLATE,
@@ -417,7 +418,13 @@ def _section(
 
     for node in sec.get("nodes") or []:
         kind = node.get("kind")
-        if kind not in ("index_entry", "page_anchor"):
+        tagged = str(node.get("tagged_text") or "")
+        is_idx_alpha = (
+            kind == "heading"
+            and sec.get("kind") == "index"
+            and len(re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", tagged).strip(" .—–-")) <= 4
+        )
+        if kind not in ("index_entry", "page_anchor") and not is_idx_alpha:
             flush_index()
         if kind == "page_anchor":
             notes.reset_page()
@@ -436,8 +443,11 @@ def _section(
             f"#side-note[{inline(str(m.get('tagged_text') or ''), notes, emitted_page_labels=emitted_page_labels)}]"
             for m in node.get("margin_notes") or []
         )
-        tagged = str(node.get("tagged_text") or "")
-        if kind == "heading":
+        if is_idx_alpha:
+            index_lines.append(
+                f"{side}#index-alpha[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]"
+            )
+        elif kind == "heading":
             out.append(f"{side}#subhead[{marks}{inline(tagged, notes, emitted_page_labels=emitted_page_labels)}]")
         elif kind in ("paragraph", "imprint"):
             if node.get("opening"):
@@ -486,13 +496,15 @@ def _section(
                 f"{side}#toc-line[{marks}{inline(_flat_lines(tagged), notes, emitted_page_labels=emitted_page_labels)}]"
             )
         elif kind == "index_entry":
-            idx_tagged = _flat_lines(tagged)
-            if folio_targets:
-                idx_tagged = linkify_index_folios_tagged(
-                    idx_tagged, folio_targets=folio_targets, book_volume=book_volume
+            index_lines.extend(
+                render_index_entry_typst(
+                    node,
+                    inline_fn=lambda s: inline(s, notes, emitted_page_labels=emitted_page_labels),
+                    folio_targets=folio_targets,
+                    book_volume=book_volume,
+                    side=side,
+                    marks=marks,
                 )
-            index_lines.append(
-                f"{side}#index-line[{marks}{inline(idx_tagged, notes, emitted_page_labels=emitted_page_labels)}]"
             )
         elif kind == "missing_page_banner":
             pnum = int(node["page_number"]) if node.get("page_number") else None

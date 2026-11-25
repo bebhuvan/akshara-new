@@ -546,6 +546,8 @@ def rewrite_section_note_ids(
                 for c in r.get("cells") or []:
                     if "tagged_text" in c:
                         c["tagged_text"] = _sub(c["tagged_text"])
+        for sub in node.get("subentries") or []:
+            _rewrite_node(sub)
 
     for node in nodes:
         _rewrite_node(node)

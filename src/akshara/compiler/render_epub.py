@@ -536,6 +536,9 @@ p.li { padding-left: 1.4em; text-indent: -1.4em; margin: 0.3em 0; }
 p.toc { padding-left: 1.5em; text-indent: -1.5em; font-size: 0.92em; }
 ul.index { list-style: none; padding: 0; margin: 0; font-size: 0.9em; }
 ul.index li { padding-left: 1.2em; text-indent: -1.2em; margin: 0 0 0.15em; }
+ul.index-sub { list-style: none; padding: 0 0 0 1.1em; margin: 0.08em 0 0.12em; text-indent: 0; }
+ul.index-sub li { padding-left: 1em; text-indent: -1em; margin: 0 0 0.1em; }
+ul.index li.index-alpha { text-align: center; text-indent: 0; padding-left: 0; margin: 0.9em 0 0.3em; letter-spacing: 0.1em; page-break-after: avoid; }
 ul.index a.index-folio-link { text-decoration: none; }
 .pga { display: inline; }
 .missing { font-style: italic; text-align: center; font-size: 0.9em; text-indent: 0; }

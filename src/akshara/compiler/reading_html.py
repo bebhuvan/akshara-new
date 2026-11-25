@@ -13,7 +13,7 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from akshara.compiler.index_links import linkify_index_folios_html
+from akshara.compiler.index_tree import render_index_entry_html
 from akshara.compiler.reading_edition import verse_inner_html, with_opening_small_caps
 from akshara.core.tags import split_tagged_lines
 
@@ -263,7 +263,13 @@ def chapter_html(
 
     for node in sec.get("nodes") or []:
         kind = node.get("kind")
-        if kind not in ("index_entry", "page_anchor") and index_open:
+        tagged = str(node.get("tagged_text") or "")
+        is_idx_alpha = (
+            kind == "heading"
+            and sec.get("kind") == "index"
+            and len(re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", tagged).strip(" .—–-")) <= 4
+        )
+        if kind not in ("index_entry", "page_anchor") and not is_idx_alpha and index_open:
             out.append("</ul>")
             index_open = False
         if kind == "page_anchor":
@@ -276,8 +282,12 @@ def chapter_html(
             f'<aside class="side" role="note">{ch.inline(str(m.get("tagged_text") or ""))}</aside>'
             for m in node.get("margin_notes") or []
         )
-        tagged = str(node.get("tagged_text") or "")
-        if kind == "heading":
+        if is_idx_alpha:
+            if not index_open:
+                out.append('<ul class="index">')
+                index_open = True
+            out.append(f'<li class="index-alpha">{side}{marks}{ch.inline(tagged)}</li>')
+        elif kind == "heading":
             out.append(f"{side}<h3>{marks}{ch.inline(tagged)}</h3>")
         elif kind in ("paragraph", "imprint"):
             cls = ' class="first"' if node.get("opening") else ' class="imprint"' if kind == "imprint" else ""
@@ -322,15 +332,17 @@ def chapter_html(
             if not index_open:
                 out.append('<ul class="index">')
                 index_open = True
-            idx_html = ch.inline(_flat_lines(tagged))
-            if ch.folio_targets and ch.build_index_href:
-                idx_html = linkify_index_folios_html(
-                    idx_html,
+            out.append(
+                render_index_entry_html(
+                    node,
+                    inline_fn=ch.inline,
                     folio_targets=ch.folio_targets,
                     build_href=ch.build_index_href,
                     book_volume=ch.book_volume,
+                    web_block=False,
+                    prefix_html=f"{side}{marks}",
                 )
-            out.append(f"<li>{side}{marks}{idx_html}</li>")
+            )
         elif kind == "missing_page_banner":
             pnum = int(node["page_number"]) if node.get("page_number") else None
             pga = ch.page_id_anchor(pnum)

@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from akshara.compiler.index_tree import render_index_entry_markdown
 from akshara.compiler.render_datasets import (
     _resolve_composite_headers as _resolve_composite_headers,
 )
@@ -98,9 +99,7 @@ def render_scholarly_markdown(ast_doc: dict[str, Any], out_md_path: str | Path) 
             elif k == "toc_entry":
                 lines.append(f"- {_md_notes(node['tagged_text'])}")
             elif k == "index_entry":
-                for iln in split_tagged_lines(str(node["tagged_text"])):
-                    if iln.strip():
-                        lines.append(f"- {_md_notes(iln)}")
+                lines.extend(render_index_entry_markdown(node, md_fn=_md_notes))
             elif k == "figure":
                 cap = node.get("caption_plain") or node["alt_text"]
                 raw_fig_cap = str(node.get("caption_tagged") or "")

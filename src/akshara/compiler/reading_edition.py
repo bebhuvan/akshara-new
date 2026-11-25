@@ -392,9 +392,9 @@ def join_split_stanzas(nodes: list[dict[str, Any]]) -> tuple[list[dict[str, Any]
 _TEXT_FIELDS = ("tagged_text", "caption_tagged")
 
 
-def _close_node_spacing(node: dict[str, Any], quotes: list[int]) -> int:
+def _close_node_spacing(node: dict[str, Any], quotes: list[int], *, parent_kind: str = "") -> int:
     changes = 0
-    kind = str(node.get("kind") or "")
+    kind = str(node.get("kind") or parent_kind)
     for field in _TEXT_FIELDS:
         val = node.get(field)
         if isinstance(val, str) and val:
@@ -419,9 +419,9 @@ def _close_node_spacing(node: dict[str, Any], quotes: list[int]) -> int:
                 if isinstance(val, str) and val:
                     cell["tagged_text"], n = close_printer_spacing(val, table_cell=True)
                     changes += n
-    for child in node.get("nodes") or []:
+    for child in list(node.get("nodes") or []) + list(node.get("subentries") or []):
         if isinstance(child, dict):
-            changes += _close_node_spacing(child, quotes)
+            changes += _close_node_spacing(child, quotes, parent_kind=kind)
     return changes
 
 

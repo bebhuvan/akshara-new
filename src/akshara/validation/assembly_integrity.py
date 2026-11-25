@@ -86,6 +86,8 @@ def _text_fields(ast_doc: dict[str, Any]) -> list[str]:
         out.extend(str(m.get("tagged_text") or "") for m in node.get("margin_notes") or [])
         for row in (node.get("header_rows") or []) + (node.get("body_rows") or []):
             out.extend(str(c.get("tagged_text") or c.get("text") or "") for c in row.get("cells") or [])
+        for sub in node.get("subentries") or []:
+            _collect_node(sub)
 
     for sec in ast_doc.get("sections") or []:
         for node in sec.get("nodes") or []:

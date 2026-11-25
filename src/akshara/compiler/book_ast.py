@@ -15,6 +15,7 @@ from akshara.compiler.footnote_containers import (
     partition_footnote_containers,
 )
 from akshara.compiler.heading_levels import reconcile_section_heading_levels
+from akshara.compiler.index_tree import structure_section_index_tree
 from akshara.compiler.margin_notes import map_margin_notes
 from akshara.compiler.spread_tables import (
     detect_horizontal_spread_page_pairs,
@@ -1000,6 +1001,7 @@ def build_book_ast(
             table_counter=table_counter,
             figure_counter=figure_counter,
         )
+        nodes = structure_section_index_tree(nodes)
         if id_remap:
             rewrite_section_note_ids(nodes, sec_footnotes, id_remap)
 

@@ -19,9 +19,9 @@ from akshara.core import licence
 from akshara.compiler.index_links import (
     collect_folio_targets,
     infer_book_volume,
-    linkify_index_entry_lines,
     linkify_index_folios_html,
 )
+from akshara.compiler.index_tree import index_entry_plain_text, render_index_entry_html
 from akshara.compiler.reading_edition import verse_inner_html
 from akshara.compiler.render_hugo import (
     DEFAULT_PROOFING_APP_URL,
@@ -178,7 +178,9 @@ def _build_book_search_records(sections: list[dict[str, Any]]) -> list[dict[str,
             fol = str(node.get("printed_folio") or cur_folio)
             anchor = f"page-{pnum}"
             txt = ""
-            if k in {
+            if k == "index_entry":
+                txt = index_entry_plain_text(node)
+            elif k in {
                 "heading",
                 "paragraph",
                 "blockquote",
@@ -187,7 +189,6 @@ def _build_book_search_records(sections: list[dict[str, Any]]) -> list[dict[str,
                 "epigraph",
                 "list_item",
                 "toc_entry",
-                "index_entry",
             }:
                 _, txt, _ = parse_tagged_text(clean_re.sub(" ", str(node.get("tagged_text") or "")))
             elif k == "figure":
@@ -635,27 +636,24 @@ def _render_section_html(
                 f'<p class="printed-toc-line">{_resolve_note_links_html(node["tagged_text"], scans_rel_prefix=scans_rel_prefix, archive_id=archive_id, emitted_ref_ids=emitted_ref_ids, seen_page_ids=seen_page_ids)}</p>'
             )
         elif kind == "index_entry":
-            raw_idx_lines = [ln for ln in split_tagged_lines(str(node["tagged_text"])) if ln.strip()]
-            rendered_idx_lines = [
-                _resolve_note_links_html(
-                    ln,
-                    scans_rel_prefix=scans_rel_prefix,
-                    archive_id=archive_id,
-                    emitted_ref_ids=emitted_ref_ids,
-                    seen_page_ids=seen_page_ids,
+            body_parts.append(
+                render_index_entry_html(
+                    node,
+                    inline_fn=lambda ln: _resolve_note_links_html(
+                        ln,
+                        scans_rel_prefix=scans_rel_prefix,
+                        archive_id=archive_id,
+                        emitted_ref_ids=emitted_ref_ids,
+                        seen_page_ids=seen_page_ids,
+                    ),
+                    folio_targets=folio_targets,
+                    build_href=lambda t_slug, t_pnum: (
+                        f"#page-{t_pnum}" if t_slug == cur_slug else f"{t_slug}.html#page-{t_pnum}"
+                    ),
+                    book_volume=book_volume,
+                    web_block=True,
                 )
-                for ln in raw_idx_lines
-            ]
-            idx_lines_html = linkify_index_entry_lines(
-                raw_idx_lines,
-                rendered_idx_lines,
-                folio_targets=folio_targets,
-                build_href=lambda t_slug, t_pnum: (
-                    f"#page-{t_pnum}" if t_slug == cur_slug else f"{t_slug}.html#page-{t_pnum}"
-                ),
-                book_volume=book_volume,
             )
-            body_parts.append(f'<p class="index-entry">{"<br>".join(idx_lines_html)}</p>')
         elif kind == "figure":
             placeholder_txt = (
                 node.get("placeholder_label") or f"[Plate on p. {node['printed_folio']}: {node['alt_text']}]"

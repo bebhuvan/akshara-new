@@ -1,0 +1,201 @@
+"""Unit and 8-format render-parity tests for hierarchical index trees (D3)."""
+
+from __future__ import annotations
+
+import json
+import zipfile
+from pathlib import Path
+from typing import Any
+
+from akshara.compiler.book_ast import build_book_ast
+from akshara.compiler.reading_edition import build_reading_edition
+from akshara.compiler.render_epub import render_epub3
+from akshara.compiler.render_onepage import render_onepage_html
+from akshara.compiler.render_print_and_data import render_scholarly_markdown
+from akshara.compiler.render_tei import render_tei_xml
+from akshara.compiler.render_typst import render_typst_pdf
+from akshara.compiler.render_web import render_web_edition
+from akshara.core.config import BookConfig
+from akshara.core.paths import RepoPaths
+from akshara.validation.assembly_integrity import (
+    find_blocks_published_twice,
+    find_content_blocks_missing_from_ast,
+)
+from akshara.validation.compiled_edition import (
+    count_fragmented_index_blocks,
+    validate_compiled_edition,
+    validate_tei_relaxng,
+)
+
+
+def _blk(
+    bid: str,
+    btype: str,
+    text: str,
+    *,
+    page: int,
+    bbox: list[int] | None = None,
+    heading_level: int | None = None,
+) -> dict[str, Any]:
+    d: dict[str, Any] = {
+        "block_id": bid,
+        "page_number": page,
+        "type": btype,
+        "bbox": bbox or [60, 120, 480, 180],
+        "tagged_text": text,
+        "plain_text": text.replace("<i>", "").replace("</i>", "").replace("<b>", "").replace("</b>", ""),
+    }
+    if heading_level is not None:
+        d["heading_level"] = heading_level
+    return d
+
+
+def test_hierarchical_index_tree_dash_ditto_and_all_renderers(tmp_path: Path) -> None:
+    blocks = [
+        _blk("p0001-b0001", "heading", "CHAPTER I. INDIA", page=1, heading_level=1),
+        _blk("p0001-b0002", "body", "Alexander reached the Vipâs and studied Vedic religion.", page=1),
+        _blk("p0002-b0001", "body", "Sanchi reliefs and shipping evidences are ancient.", page=2),
+        # Index spanning pages 3 and 4
+        _blk("p0003-b0001", "heading", "INDEX", page=3, heading_level=1),
+        _blk(
+            "p0003-b0002",
+            "index_entry",
+            "Alexander, 10.\n— Indian river names, at the time\nof, 11.\n— army of, turned back on the\nVipâs, 10.",
+            page=3,
+        ),
+        _blk(
+            "p0003-b0003",
+            "index_entry",
+            "Sanskrit, 10.\n— grammar, importance of, 10.\n— — rules of euphony, 11.",
+            page=3,
+        ),
+        _blk(
+            "p0003-b0004",
+            "index_entry",
+            "Agriculture, state of at\n<i>Angada-puram</i>, 10.\n<i>Animalaya</i>, 11.",
+            page=3,
+        ),
+        _blk("p0003-b0005", "index_entry", "Shipping, Indian, 10.", page=3),
+        _blk("p0003-b0006", "index_entry", "„ foreign evidences of, 11.", page=3),
+        # Page turn inside ditto run: #page-4 must stay preserved!
+        _blk("p0004-b0001", "index_entry", "„ „ early proofs, 11.", page=4),
+        # Flat wrapped entry remains untouched without subentries
+        _blk("p0004-b0002", "index_entry", "Vipâs river, 10,\n11.", page=4),
+    ]
+    pages = [
+        {"page_number": 1, "status": "ok", "printed_folio": "10"},
+        {"page_number": 2, "status": "ok", "printed_folio": "11"},
+        {"page_number": 3, "status": "ok", "printed_folio": "12"},
+        {"page_number": 4, "status": "ok", "printed_folio": "13"},
+    ]
+    repo = RepoPaths.from_root()
+    book = BookConfig(
+        book_id="synthetic-d3-index",
+        collection="indian-economic-history",
+        title="Synthetic Hierarchical Index",
+        subtitle="",
+        authors=["Test Author"],
+        publication_year=1883,
+        imprint="London, 1883",
+        language="en",
+        declared_scripts=["Latin"],
+        archive_id="",
+    )
+    ast_doc = build_book_ast(
+        book,
+        {"book_id": book.book_id, "run_id": "test-run", "page_count": 4, "pages": pages, "blocks": blocks},
+        paths=repo,
+    )
+    assert find_blocks_published_twice(ast_doc) == []
+    assert find_content_blocks_missing_from_ast(ast_doc, blocks) == []
+
+    idx_sec = ast_doc["sections"][-1]
+    assert idx_sec["kind"] == "index"
+    entries = [n for n in idx_sec["nodes"] if n["kind"] == "index_entry"]
+    assert len(entries) == 5  # Alexander, Sanskrit, Agriculture, Shipping (with 2 dittos), Vipâs
+
+    # 1. Alexander: 1-level dash subentries with wrapped continuation lines rejoined
+    alex = entries[0]
+    assert alex["plain_text"] == "Alexander, 10."
+    assert len(alex["subentries"]) == 2
+    assert alex["subentries"][0]["level"] == 1
+    assert alex["subentries"][0]["plain_text"] == "— Indian river names, at the time of, 11."
+    assert alex["subentries"][1]["plain_text"] == "— army of, turned back on the Vipâs, 10."
+
+    # 2. Sanskrit: 2-level nested dash tree (level 1 -> level 2)
+    sansk = entries[1]
+    assert len(sansk["subentries"]) == 1
+    assert sansk["subentries"][0]["level"] == 1
+    assert sansk["subentries"][0]["subentries"][0]["level"] == 2
+    assert "rules of euphony" in sansk["subentries"][0]["subentries"][0]["plain_text"]
+
+    # 3. Agriculture: headword-only list
+    agri = entries[2]
+    assert agri["plain_text"] == "Agriculture, state of at"
+    assert len(agri["subentries"]) == 2
+
+    # 4. Shipping: cross-page ditto marks nested at level 1 -> level 2 with inline FOLIO preserved
+    ship = entries[3]
+    assert len(ship["subentries"]) == 1
+    assert ship["subentries"][0]["block_id"] == "p0003-b0006"
+    assert ship["subentries"][0]["subentries"][0]["block_id"] == "p0004-b0001"
+    assert "[[FOLIO:4:13]]" in ship["subentries"][0]["subentries"][0]["tagged_text"]
+
+    # 5. Flat entry untouched
+    vipas = entries[4]
+    assert "subentries" not in vipas
+    assert "\n" in vipas["tagged_text"]
+
+    # Render ALL formats and validate parity, links, fragmentation, TEI RelaxNG, EPUB, Typst!
+    ed_root = tmp_path / "edition"
+    ed_root.mkdir(parents=True, exist_ok=True)
+    (ed_root / "book_ast.json").write_text(json.dumps(ast_doc), encoding="utf-8")
+    (ed_root / "EDITORIAL_NOTE.md").write_text("# Note\n", encoding="utf-8")
+    reading_doc = build_reading_edition(ast_doc)
+    render_web_edition(ast_doc, ed_root / "web", render_hugo=True, has_pdf=True, has_epub=True, has_tei=True)
+    op_p = ed_root / "html" / "synthetic-d3-index.html"
+    render_onepage_html(reading_doc, op_p)
+    ep_p = ed_root / "epub" / "synthetic-d3-index.epub"
+    render_epub3(reading_doc, ep_p)
+    typ = render_typst_pdf(reading_doc, ed_root / "print")
+    tei_p = ed_root / "tei" / "synthetic-d3-index.tei.xml"
+    render_tei_xml(ast_doc, tei_p)
+    md_p = ed_root / "markdown" / "synthetic-d3-index.md"
+    render_scholarly_markdown(ast_doc, md_p)
+
+    # TEI RelaxNG + compiled edition validator + 0 fragmented index blocks
+    assert validate_tei_relaxng([tei_p])["ok"]
+    val = validate_compiled_edition(ed_root)
+    assert val["ok"], val["errors"]
+    assert count_fragmented_index_blocks(ed_root) == 0
+
+    # Web + Hugo nested lists + preserved #page-N links
+    web_idx = (ed_root / "web" / "chapters" / f"{idx_sec['slug']}.html").read_text(encoding="utf-8")
+    assert '<ul class="index-sub">' in web_idx
+    assert '#page-1">10</a>' in web_idx and '#page-2">11</a>' in web_idx
+    assert 'id="page-4"' in web_idx
+    hugo_idx = (ed_root / "web" / "hugo" / "chapters" / f"{idx_sec['slug']}.md").read_text(encoding="utf-8")
+    assert '<ul class="index-sub">' in hugo_idx
+
+    # One-Page + EPUB nested sub-lists + preserved #page-N links
+    op_txt = op_p.read_text(encoding="utf-8")
+    assert '<ul class="index-sub">' in op_txt
+    assert 'href="#page-1">10</a>' in op_txt and 'href="#page-2">11</a>' in op_txt
+    with zipfile.ZipFile(ep_p, "r") as zf:
+        ep_idx = zf.read(f"EPUB/text/{idx_sec['slug']}.xhtml").decode("utf-8")
+    assert '<ul class="index-sub">' in ep_idx
+    assert '#page-1">10</a>' in ep_idx and '#page-2">11</a>' in ep_idx
+
+    # Typst nested #index-sub + unbroken #book-index + #link(<page-N>)
+    typ_src = Path(typ["typ_path"]).read_text(encoding="utf-8")
+    assert "#index-sub(1)[" in typ_src and "#index-sub(2)[" in typ_src
+    assert "#link(<page-1>)[10]" in typ_src and "#link(<page-2>)[11]" in typ_src
+
+    # TEI nested <list type="index">
+    tei_txt = tei_p.read_text(encoding="utf-8")
+    assert tei_txt.count('<list type="index">') >= 5
+
+    # Markdown nested indentation
+    md_txt = md_p.read_text(encoding="utf-8")
+    assert "\n  - — Indian river names, at the time of, 11." in md_txt
+    assert "\n    - — — rules of euphony, 11." in md_txt

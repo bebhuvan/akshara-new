@@ -23,6 +23,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
+from akshara.compiler.index_tree import render_index_entry_tei
 from akshara.core import licence
 from akshara.core.atomic import atomic_write_text
 from akshara.core.tags import render_tagged_to_tei, split_tagged_lines
@@ -353,9 +354,7 @@ def _render_section_div(
         if kind == "index_entry":
             idx_items_xml: list[str] = []
             while idx < len(nodes) and nodes[idx].get("kind") == "index_entry":
-                inode = nodes[idx]
-                lines_tei = [_tin(ln) for ln in split_tagged_lines(str(inode.get("tagged_text") or "")) if ln.strip()]
-                idx_items_xml.append(f"{pad}  <item>{'<lb/>'.join(lines_tei)}</item>")
+                idx_items_xml.append(render_index_entry_tei(nodes[idx], inline_fn=_tin, pad=f"{pad}  "))
                 idx += 1
             out.append(f'{pad}<list type="index">\n' + "\n".join(idx_items_xml) + f"\n{pad}</list>")
             seen_body_in_cur_div = True

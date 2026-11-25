@@ -268,6 +268,9 @@ body.editorial-shell {
 .editorial-list { margin: 0 0 1.15rem 1.4rem; padding: 0; grid-column: 1; }
 .editorial-list li { margin-bottom: 0.45rem; text-align: justify; }
 .index-entry { max-width: 65ch; margin: 0 0 0.3rem; padding-left: 1.5rem; text-indent: -1.5rem; font-size: 1.02rem; line-height: 1.5; }
+.index-head { margin: 0; }
+.index-sub { list-style: none; margin: 0.15rem 0 0.2rem; padding: 0 0 0 1.25rem; text-indent: 0; }
+.index-sub li { padding-left: 1.1rem; text-indent: -1.1rem; margin: 0.08rem 0; }
 .index-folio-link { color: var(--accent-burgundy); text-decoration: none; font-variant-numeric: tabular-nums; }
 .index-folio-link:hover { text-decoration: underline; }
 .sidenote-stack { grid-column: 2; display: flex; flex-direction: column; gap: 0.65rem; }

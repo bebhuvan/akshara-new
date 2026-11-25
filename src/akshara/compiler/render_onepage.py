@@ -67,6 +67,9 @@ p.li{padding-left:1.4em;text-indent:-1.4em!important;margin:.3em 0}
 p.toc{padding-left:1.5em;text-indent:-1.5em!important;font-size:.92em;margin:.15em 0}
 ul.index{list-style:none;padding:0;margin:0;font-size:.9em;columns:2 14em;column-gap:2em}
 ul.index li{padding-left:1.2em;text-indent:-1.2em;margin:0 0 .15em;break-inside:avoid}
+ul.index-sub{list-style:none;padding:0 0 0 1.1em;margin:.08em 0 .12em;text-indent:0}
+ul.index-sub li{padding-left:1em;text-indent:-1em;margin:0 0 .1em;break-inside:avoid}
+ul.index li.index-alpha{text-align:center;text-indent:0;padding-left:0;margin:.9em 0 .3em;letter-spacing:.1em;break-after:avoid}
 ul.index a.index-folio-link{text-decoration:none}ul.index a.index-folio-link:hover{text-decoration:underline}
 .missing{font-style:italic;color:var(--ink2);text-align:center;font-size:.9em;margin:1em 0}
 aside.side{font-size:.82em;font-style:italic;color:var(--ink2);margin:.6em 0 .3em 1.4em}

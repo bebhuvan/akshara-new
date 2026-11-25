@@ -40,6 +40,7 @@ from urllib.parse import unquote
 
 import pymupdf as fitz
 
+from akshara.compiler.index_tree import iter_index_node_and_subentries
 from akshara.core.paths import RepoPaths
 
 _RAW_PLACEHOLDER_RE = re.compile(r"\[\[(?:FOLIO|FNFOLIO|NOTE):")
@@ -62,7 +63,7 @@ _XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 
 
 def _iter_section_content_nodes(sec: dict[str, Any]) -> list[dict[str, Any]]:
-    nodes = list(sec.get("nodes") or [])
+    nodes = [x for n in sec.get("nodes") or [] for x in iter_index_node_and_subentries(n)]
     for fn in sec.get("footnotes") or []:
         nodes.extend(fn.get("nodes") or [])
     return nodes
