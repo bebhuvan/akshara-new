@@ -344,3 +344,40 @@ def test_leave_alone_editorial_headnote_and_midpage_table_footnote() -> None:
     ]
     plan = partition_footnote_containers(blocks)
     assert plan.absorbed_block_ids == set()
+
+
+def test_numeric_column_total_not_fused_with_adjacent_footnote_prose(tmp_path: Path) -> None:
+    """NB1 regression: orphan numeric total under a footnote table stays distinct from adjacent footnote prose."""
+    blocks = [
+        _blk("p0001-b0001", "heading", "CHAPTER I. Produce", page=1, bbox=[100, 80, 900, 110], heading_level=1),
+        _blk("p0001-b0002", "body", "See estimate<sup>*</sup> below.", page=1, bbox=[100, 120, 900, 400]),
+        _blk(
+            "p0001-b0003",
+            "footnote",
+            "<sup>*</sup> Acreage return:",
+            page=1,
+            bbox=[100, 500, 900, 525],
+            note_label="*",
+        ),
+        _row("p0001-b0004", 1, 540, "header", ["District", "Acres"]),
+        _row("p0001-b0005", 1, 560, "data", ["Poona", "3,000,000"]),
+        _row("p0001-b0006", 1, 580, "data", ["Satara", "3,534,963"]),
+        _blk("p0001-b0007", "body", "6,534,963", page=1, bbox=[400, 920, 489, 936]),
+        _blk(
+            "p0001-b0008",
+            "footnote",
+            "The total of the products is £14,000,000.",
+            page=1,
+            bbox=[504, 772, 895, 897],
+        ),
+    ]
+    pages = [{"page_number": 1, "status": "ok", "printed_folio": "440"}]
+    ast_doc = _make_book(tmp_path, blocks, pages)
+    fn = ast_doc["sections"][0]["footnotes"][0]
+    para_nodes = [n for n in (fn.get("nodes") or []) if n["kind"] == "paragraph"]
+    assert [p["tagged_text"] for p in para_nodes] == [
+        "6,534,963",
+        "The total of the products is £14,000,000.",
+    ]
+    assert para_nodes[0]["block_ids"] == ["p0001-b0007"]
+    assert para_nodes[1]["block_ids"] == ["p0001-b0008"]

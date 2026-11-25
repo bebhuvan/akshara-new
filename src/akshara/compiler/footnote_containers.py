@@ -421,14 +421,16 @@ def materialize_footnote_containers(
         pending_table_caps: list[dict[str, Any]] = []
         open_para: dict[str, Any] | None = None
         last_para_bbox: Any = None
+        last_para_is_fn: bool = False
 
         def _flush_para() -> None:
-            nonlocal open_para, last_para_bbox
+            nonlocal open_para, last_para_bbox, last_para_is_fn
             if open_para is not None:
                 open_para["tagged_text"], _, _ = parse_tagged_text(open_para["tagged_text"])
                 child_nodes.append(open_para)
                 open_para = None
                 last_para_bbox = None
+                last_para_is_fn = False
 
         def _flush_table() -> None:
             nonlocal open_table, table_counter
@@ -659,15 +661,21 @@ def materialize_footnote_containers(
                 continue
 
             # `body`, `footnote` continuation (`_as_fn_para`), or fallback `caption` -> paragraph child
-            tt_p = attach_note_refs_fn(blk) if not blk.get("_as_fn_para") else str(blk.get("tagged_text") or "")
+            cur_is_fn = bool(blk.get("_as_fn_para"))
+            tt_p = attach_note_refs_fn(blk) if not cur_is_fn else str(blk.get("tagged_text") or "")
             plain_p = str(blk.get("plain_text") or "").lstrip()
             cur_bb = blk.get("bbox")
             if open_para is not None:
                 same_p = pnum == int(open_para["end_page"])
-                should_split = same_p and starts_note_paragraph(
-                    last_para_bbox, cur_bb, open_para["tagged_text"], plain_p
-                )
                 prev_tail = re.sub(r"<[^>]+>|\[\[[^\]]*\]\]", "", open_para["tagged_text"]).rstrip()
+                # Never fuse a standalone numeric total (e.g. "6,534,963") or a body-typed block into a separate footnote prose column
+                is_numeric_only_prev = bool(prev_tail) and not any(ch.isalpha() for ch in prev_tail)
+                role_boundary = same_p and cur_is_fn and not last_para_is_fn
+                should_split = same_p and (
+                    role_boundary
+                    or is_numeric_only_prev
+                    or starts_note_paragraph(last_para_bbox, cur_bb, open_para["tagged_text"], plain_p)
+                )
                 cross_page_new_para = (
                     not same_p
                     and not blk.get("continues_from_prev")
@@ -688,6 +696,7 @@ def materialize_footnote_containers(
                     open_para["end_page"] = max(int(open_para["end_page"]), pnum)
                     open_para["block_ids"].append(bid)
                     last_para_bbox = cur_bb
+                    last_para_is_fn = last_para_is_fn or cur_is_fn
                     continue
                 _flush_para()
 
@@ -701,6 +710,7 @@ def materialize_footnote_containers(
                 "margin_notes": [],
             }
             last_para_bbox = cur_bb
+            last_para_is_fn = cur_is_fn
 
         _flush_para()
         _flush_table()
