@@ -79,7 +79,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "f3ee1d305ae627e72c1df02c09fc7a58ddb04bf124c66c7c4c0f9b08a86d9703",
-      "page_text_sha256": "55433b6c236b0526ff9687fb530485840865e930a2ea44fc3a0edf2ca59d52cd",
+      "page_text_sha256": "12f4fb8047967b128fe34ba3522359912b6d44ef74be92d16a6e5299ef5e5c0a",
       "reviewer": "visual-audit",
       "verified_at": "2026-11-18T15:45:00+00:00",
       "evidence": {
@@ -96,7 +96,29 @@
         "verdicts": [
           "printed_as_read"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-26-m6b",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "5ddd0534871322ca4ff57dc1f900f125b6747c25bd8c717ff508b1454e78cb01",
+          "reread_block_ids": [
+            "p0210-b0005"
+          ],
+          "confirmed_block_ids": [
+            "p0210-b0005"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ],
+          "confirmed_categories_by_block": {
+            "p0210-b0005": [
+              "footnote_marker_mismatch"
+            ]
+          }
+        }
+      ]
     },
     "230": {
       "page_number": 230,

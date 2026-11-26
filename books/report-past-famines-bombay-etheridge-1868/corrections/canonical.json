@@ -2647,6 +2647,38 @@
       "reviewer": "builder:scan-check-m4",
       "note": "300-DPI scan etheridge_p111_margin.png confirms cut-in '*' note answering body '*' callout.",
       "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m6b-e3a-etheridge-p0182-b0003-ghee",
+      "page_number": 182,
+      "block_id_hint": "p0182-b0003",
+      "anchor_text": "Rice.... 5 Seers.\nWheat.. 5 „\nToor.... 9½ „\nGram .. 8 „\nJowaree. 7¼ „\nBajree.. 12½ „\nOodeed.. 12 „\nGhee .. 1½ „\nOil .... 3½ „\nGool .. 4 „ | Rice.... 7 Seers.\nWheat .. 14¾ „\nToor .. 14½ „\nGram .. 12 „\nJowaree. 26¼ „\nBajree .. 21½ „\nMoog .. 12 „\nGhee .. 2¼ „\nOil .... 4½ „\nGool.... 4¾ „ | Rice .... 8 Seers.\nWheat .. 16½ „\nToor .... 13½ „\nGram .. 16 „\nJowaree.. 24 „\nBajree .. 18½ „\nOodeed. . 12 „\nMoog .. 14½ „\nGhee .. 2¼ „\nOil .... 4¾ „\nGool.... 4½ „ | Rice .... 2¼ Seers.\nWheat .. 3¼ „\nToor .... 3¼ „\nGram .... 30 „\nBajree .. 2¼ „\nMoog .. 2¼ „\nGhee .... „\nOil...... 1¼ „\nGool .... 1¾ „",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Rice.... 5 Seers.\nWheat.. 5 „\nToor.... 9½ „\nGram .. 8 „\nJowaree. 7¼ „\nBajree.. 12½ „\nOodeed.. 12 „\nGhee .. 1½ „\nOil .... 3½ „\nGool .. 4 „",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice.... 7 Seers.\nWheat .. 14¾ „\nToor .. 14½ „\nGram .. 12 „\nJowaree. 26¼ „\nBajree .. 21½ „\nMoog .. 12 „\nGhee .. 2¼ „\nOil .... 4½ „\nGool.... 4¾ „",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice .... 8 Seers.\nWheat .. 16½ „\nToor .... 13½ „\nGram .. 16 „\nJowaree.. 24 „\nBajree .. 18½ „\nOodeed. . 12 „\nMoog .. 14½ „\nGhee .. 2¼ „\nOil .... 4¾ „\nGool.... 4½ „",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Rice .... 2¼ Seers.\nWheat .. 3¼ „\nToor .... 3¼ „\nGram .... 30 „\nBajree .. 2¼ „\nMoog .. 2¼ „\nGhee .... ¾ „\nOil...... 1¼ „\nGool .... 1¾ „",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 600-DPI scan (20_etheridge_p0182_ghee_600dpi.png): restore omitted ¾ fraction in A. D. 1804 Ghee price.",
+      "created_at": "2026-11-26T06:55:00+00:00"
     }
   ]
 }

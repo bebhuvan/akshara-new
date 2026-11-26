@@ -14,6 +14,17 @@
       "reviewer": "scan-check:fidelity-lead (Antigravity, AI)",
       "note": "Checked high-res crop of page_0063.png: tiny square ink speck after 'purposes,' is paper/ink fleck, not a superscript footnote asterisk (no footnote exists on p.63 or p.64).",
       "created_at": "2026-11-17T06:36:41.993086+00:00"
+    },
+    {
+      "correction_id": "m6b-e3a-records-p0120-b0014-moncoes",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0014",
+      "anchor_text": "BOOKS OF THE MONSOONS (LIVROS DAS MONÇOES).",
+      "op": "set_text",
+      "replacement_tagged_text": "BOOKS OF THE MONSOONS (LIVROS DAS MONÇÕES).",
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 300-DPI scan: prints Portuguese tilde MONÇÕES.",
+      "created_at": "2026-11-26T06:55:00+00:00"
     }
   ]
 }

@@ -12,6 +12,39 @@
       "reviewer": "fidelity-lead:scan-crop-review",
       "note": "Scan render malabar_p147.png verified printed 'look like thorough rogues' (small ink speck after 'look', no question mark).",
       "created_at": "2026-11-23T03:20:00+00:00"
+    },
+    {
+      "correction_id": "m6b-e3a-malabar-p0049-b0004-chetwa",
+      "page_number": 49,
+      "block_id_hint": "p0049-b0004",
+      "anchor_text": "V. He must undertake no wars without great deliberation, and with a good prospect of success, as the Company might otherwise be placed in great danger; the character of the natives disposing them to grow insolent and daring at the slightest misfortune that happens to us, and in such cases their numbers swell like a snowball. An instance of this occurred in 1715-16, when we lost the fort of Chetwo, on which occasion the natives broke out into all manner of extravagance, using most insolent language; their spirit was quelled, however, in the following year by our arms.",
+      "op": "set_text",
+      "replacement_tagged_text": "V. He must undertake no wars without great deliberation, and with a good prospect of success, as the Company might otherwise be placed in great danger; the character of the natives disposing them to grow insolent and daring at the slightest misfortune that happens to us, and in such cases their numbers swell like a snowball. An instance of this occurred in 1715-16, when we lost the fort of Chetwa, on which occasion the natives broke out into all manner of extravagance, using most insolent language; their spirit was quelled, however, in the following year by our arms.",
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 300-DPI scan: place name prints Chetwa.",
+      "created_at": "2026-11-26T06:55:00+00:00"
+    },
+    {
+      "correction_id": "m6b-e3a-malabar-p0051-b0014-mondanbelli",
+      "page_number": 51,
+      "block_id_hint": "p0051-b0014",
+      "anchor_text": "———— at Mondambelli | 1681",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "———— at Mondanbelli",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1681",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 300-DPI scan: prints Mondanbelli (with n).",
+      "created_at": "2026-11-26T06:55:00+00:00"
     }
   ]
 }

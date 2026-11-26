@@ -850,6 +850,39 @@
       "reviewer": "scan-check:builder-m6b (AI)",
       "note": "Checked 450-DPI p. 536 scan: margin note prints Gaṅgai-/konda with dot over n and no underdots on nd; removed model-added underdots per AGENTS.md §D4.",
       "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-e3a-ehi-p0054-b0003-malwa",
+      "page_number": 54,
+      "block_id_hint": "p0054-b0003",
+      "anchor_text": "time, enumerate sixteen of such states or powers, extending from Gandhāra, on the extreme north-west of the Panjāb, comprising the modern districts of Peshāwar and Rāwalpindi, to Avanti or Mālwa, with its capital Ujjain, which still retains its ancient name unchanged.1",
+      "op": "set_text",
+      "replacement_tagged_text": "time, enumerate sixteen of such states or powers, extending from Gandhāra, on the extreme north-west of the Panjāb, comprising the modern districts of Peshāwar and Rāwalpindi, to Avanti or Mālwā, with its capital Ujjain, which still retains its ancient name unchanged.<sup>1</sup>",
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 300-DPI scan: printed Mālwā carries macron on final ā.",
+      "created_at": "2026-11-26T06:55:00+00:00"
+    },
+    {
+      "correction_id": "m6b-e3a-ehi-p0054-b0010-sakya",
+      "page_number": 54,
+      "block_id_hint": "p0054-b0010",
+      "anchor_text": "2 The Sākya territory, to the north of the modern Bastī and Gorakhpur Districts, was a dependency of Kosala. ‘The Blessed One also is of Kosala’ (Rockhill, Life of the Buddha, p. 114). See also Jātaka No. 465 (Cambridge transl., iv, 92).",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>2</sup> The Śākya territory, to the north of the modern Bastī and Gorakhpur Districts, was a dependency of Kosala. ‘The Blessed One also is of <i>Kosala</i>’ (Rockhill, <i>Life of the Buddha</i>, p. 114). See also <i>Jātaka</i> No. 465 (Cambridge transl., iv, 92).",
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 300-DPI scan: footnote 2 prints Śākya with acute accent on Ś.",
+      "created_at": "2026-11-26T06:55:00+00:00"
+    },
+    {
+      "correction_id": "m6b-e3a-ehi-p0455-b0010-afghanistan",
+      "page_number": 455,
+      "block_id_hint": "p0455-b0010",
+      "anchor_text": "1 Raverty, Notes on Afghānistan, p. 320.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>1</sup> Raverty, <i>Notes on Afghanistan</i>, p. 320.",
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 300-DPI scan: footnote 1 prints Afghanistan without macron.",
+      "created_at": "2026-11-26T06:55:00+00:00"
     }
   ]
 }

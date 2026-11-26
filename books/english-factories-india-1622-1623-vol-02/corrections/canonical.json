@@ -245,6 +245,28 @@
       "reviewer": "scan-check:claude-sonnet (AI)",
       "note": "Scan shows: came before with the jewels, which. Model output had 'jeweIs' there.",
       "created_at": "2026-11-23T17:42:54+05:30"
+    },
+    {
+      "correction_id": "m6b-e3a-efi02-p0272-b0006-seeminge",
+      "page_number": 272,
+      "block_id_hint": "p0272-b0006",
+      "anchor_text": "Since his last letter, ‘Seffeecaun hath impresned all the Princes servants, espetially Mohamot Tuckee, and robbed his house of all that was in it, the indico of the Princes sould by armefulls, and happie hee that could carrey away most; Cambaia, Pettelan [Patan?], Doulke, and all such places beinge also searched [seized?] on for the Kinge; and when all at litle more quiett here, Surratt and Barroch wilbe next; all men here planning well content that the Kinge is ther kinge; the Raja fl[y]inge and leaveth his goods behinde him; the cajana [see p. 181] beinge sente for backe.’ Advises having drawn bills on Surat. Hopes soon to receive a remittance from them. P.S.—Trusts that their caravan is near Broach by this time, having left ‘Battaway’ [see p. 10] on the 16th. Mr. Leachland will deliver the invoice. (Copy. ¾ p. Received May 27.)",
+      "op": "set_text",
+      "replacement_tagged_text": "Since his last letter, ‘Seffeecaun hath impresned all the Princes servants, espetially Mohamot Tuckee, and robbed his house of all that was in it, the indico of the Princes sould by armefulls, and happie hee that could carrey away most; Cambaia, Pettelan [Patan?], Doulke, and all such places beinge also searched [seized?] on for the Kinge; and when all at litle more quiett here, Surratt and Barroch wilbe next; all men here seeminge well content that the Kinge is ther kinge; the Raja fl[y]inge and leaveth his goods behinde him; the cajana [<i>see</i> p. 181] beinge sente for backe.’ Advises having drawn bills on Surat. Hopes soon to receive a remittance from them. <i>P.S.</i>—Trusts that their caravan is near Broach by this time, having left ‘Battaway’ [<i>see</i> p. 10] on the 16th. Mr. Leachland will deliver the invoice. (<i>Copy. ¾ p. Received May 27.</i>)",
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 300-DPI scan: prints seeminge well content (Flash substituted planning).",
+      "created_at": "2026-11-26T06:55:00+00:00"
+    },
+    {
+      "correction_id": "m6b-e3a-efi02-p0376-b0004-begunn-a",
+      "page_number": 376,
+      "block_id_hint": "p0376-b0004",
+      "anchor_text": "‘The Danes have laden this yeere at the Coast about 400 tonnes of pepper, which with some callicos make upp the cargazon of one of their shippes for Denmark. The prince of Tajour [Tanjūr] or Naick of those parts hath often invited us to live in his countrie, promising us great priviledges and favours; and now by the Ruby1 there is come an Englishman, named Johnson, who came out master of one of the first Danish shippes, who hath lien about 18 months at the Naicks court as a pawne for the pepper first sent home by the Danes; who reports the Naick, having heard the English to be a peaceable nation that seek not to incroach on other mens territories, was earnest with him to moove unto us the favourable opinion hee had of our nation and great desire that wee should trade in his dominions; wherefore, understanding that better cloth of all sorts is made there then at Pallicatt or Musulpatam, and pepper likewise to be gotten in reasonable quantities, wee have resolved to send a shipp thither within these three months to make triall what good maie be done in those parts. The Portugalls have lived long in his countrie, but without fortification, hee taking their protection uppon him, and offers the like to us or to fortifie as the Danes have done. The Dutch have been earnest suitors to the Naick to fortifie in his countrie, and had begunna fort at Tinegapatan [Tegnepatam]; but the Naick refuseth to have them live in",
+      "op": "set_text",
+      "replacement_tagged_text": "‘The Danes have laden this yeere at the Coast about 400 tonnes of pepper, which with some callicos make upp the cargazon of one of their shippes for Denmark. The prince of Tajour [Tanjūr] or Naick of those parts hath often invited us to live in his countrie, promising us great priviledges and favours; and now by the <i>Ruby</i><sup>1</sup> there is come an Englishman, named Johnson, who came out master of one of the first Danish shippes, who hath lien about 18 months at the Naicks court as a pawne for the pepper first sent home by the Danes; who reports the Naick, having heard the English to be a peaceable nation that seek not to incroach on other mens territories, was earnest with him to moove unto us the favourable opinion hee had of our nation and great desire that wee should trade in his dominions; wherefore, understanding that better cloth of all sorts is made there then at Pallicatt or Musulpatam, and pepper likewise to be gotten in reasonable quantities, wee have resolved to send a shipp thither within these three months to make triall what good maie be done in those parts. The Portugalls have lived long in his countrie, but without fortification, hee taking their protection uppon him, and offers the like to us or to fortifie as the Danes have done. The Dutch have been earnest suitors to the Naick to fortifie in his countrie, and had begunn a fort at Tinegapatan [Tegnepatam]; but the Naick refuseth to have them live in",
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 300-DPI scan: prints had begunn a fort with space.",
+      "created_at": "2026-11-26T06:55:00+00:00"
     }
   ]
 }

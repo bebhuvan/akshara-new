@@ -938,6 +938,28 @@
       "reviewer": "codex-audit",
       "note": "Drop engraver imprint `Oxford.` mis-tagged as caption for p. 29 plate.",
       "created_at": "2026-11-18T05:45:00Z"
+    },
+    {
+      "correction_id": "m6b-e3a-faridpur-p0131-b0003-plain",
+      "page_number": 131,
+      "block_id_hint": "p0131-b0003",
+      "anchor_text": "for Bengal. Trunk roads are few and bad, there are no village roads of any sort although they are urgently wanted; doctors are fewer and less well qualified than in neighbouring districts, although fever and other diseases have taken such a heavy toll in some parts of the district as to reduce the population materially; finally, in the matter of education and its extension into the villages and amongst the cultivators, Farīdpur appears to be the most backward district in Eastern Bengal. It is only necessary, however, to compare the conveniences supplied to every agricultural village in Italy with the conveniences supplied to even the best-managed villages in Farīdpur to see that in the matter of local administration there is much room for improvement; in truth, in local administration every village in Italy is better managed than even the head-quarters town in Farīdpur. The Italian village has good roads and good lighting, good water and efficient sanitation. All children, both boys and girls, receive elementary education. A doctor and a midwife are provided free for the benefit of the villagers.",
+      "op": "set_text",
+      "replacement_tagged_text": "for Bengal. Trunk roads are few and bad, there are no village roads of any sort although they are urgently wanted; doctors are fewer and less well qualified than in neighbouring districts, although fever and other diseases have taken such a heavy toll in some parts of the district as to reduce the population materially; finally, in the matter of education and its extension into the villages and amongst the cultivators, Faridpur appears to be the most backward district in Eastern Bengal. It is only necessary, however, to compare the conveniences supplied to every agricultural village in Italy with the conveniences supplied to even the best-managed villages in Faridpur to see that in the matter of local administration there is much room for improvement; in truth, in local administration every village in Italy is better managed than even the head-quarters town in Faridpur. The Italian village has good roads and good lighting, good water and efficient sanitation. All children, both boys and girls, receive elementary education. A doctor and a midwife are provided free for the benefit of the villagers.",
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 300-DPI scan: all occurrences print plain Faridpur without macron.",
+      "created_at": "2026-11-26T06:55:00+00:00"
+    },
+    {
+      "correction_id": "m6b-e3a-faridpur-p0131-b0004-plain",
+      "page_number": 131,
+      "block_id_hint": "p0131-b0004",
+      "anchor_text": "There is an opinion, which is generally held in England and by the educated class in India and has been emphasized in some recent books on India by people insufficiently informed of the facts, that India as a whole and in every part is overtaxed. This view will not bear a minute's scrutiny in Farīdpur in the light of the information which has been so laboriously gathered. The truth is that Bengal at least is more lightly taxed than any other civilized country in the world; and not only more lightly taxed, but far more lightly taxed. This comparison with one of the civilized countries in Europe serves to bring out the conditions",
+      "op": "set_text",
+      "replacement_tagged_text": "There is an opinion, which is generally held in England and by the educated class in India and has been emphasized in some recent books on India by people insufficiently informed of the facts, that India as a whole and in every part is overtaxed. This view will not bear a minute's scrutiny in Faridpur in the light of the information which has been so laboriously gathered. The truth is that Bengal at least is more lightly taxed than any other civilized country in the world; and not only more lightly taxed, but far more lightly taxed. This comparison with one of the civilized countries in Europe serves to bring out the conditions",
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 300-DPI scan: prints plain Faridpur without macron.",
+      "created_at": "2026-11-26T06:55:00+00:00"
     }
   ]
 }

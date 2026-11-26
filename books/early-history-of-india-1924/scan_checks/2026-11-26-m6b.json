@@ -1,0 +1,27 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "early-history-of-india-1924",
+  "check_id": "scan-check-2026-11-26-m6b",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:builder-m6b-e3a (AI)",
+  "checked_at": "2026-11-26T06:56:00+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 455,
+      "block_id": "p0455-b0005",
+      "category": "orthographic_diacritic_drift",
+      "token": "Mahmud",
+      "verdict": "printed_as_read",
+      "note": "Re-verified on 300-DPI p. 455 scan after E3a fixed footnote 1 Afghānistan -> Afghanistan: body line 1 literally prints plain Mahmud."
+    },
+    {
+      "page_number": 455,
+      "block_id": "p0455-b0013",
+      "category": "orthographic_diacritic_drift",
+      "token": "Palas",
+      "verdict": "printed_as_read",
+      "note": "Re-verified on 300-DPI p. 455 scan after E3a fixed footnote 1 Afghānistan -> Afghanistan: footnote 3 literally prints 'The Palas of Bengal' without macron."
+    }
+  ]
+}

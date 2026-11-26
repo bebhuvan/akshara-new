@@ -2437,6 +2437,17 @@
       "reviewer": "builder:scan-check-m4",
       "note": "600-DPI scan eic_p184_zoom.png confirms folded corner over footnote 4 'A slip for \"then.\"' (separate from footnote 3 ending 'employed by the Company.').",
       "created_at": "2026-11-25T08:05:00+00:00"
+    },
+    {
+      "correction_id": "m6b-e3a-eic-p0594-b0019-comittees",
+      "page_number": 594,
+      "block_id_hint": "p0594-b0019",
+      "anchor_text": "The4 order of Accompte to be kept by Richard Mountney Husband for the Companie of Mrchante of London trading to theast Indies, together wth Certayne other diligences to be obserued by the said Husband for the ffaithfull and plaine effecting of those Affayres wch haue byn and hereafter shalbe Comitted to his Charge by the Gouernor Deputye and Comittees for the said Companie concerning the second Ioynt Stock.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>The</sc><sup>4</sup> order of Accompte to be kept by Richard Mountney Husband for the Companie of M<sup>r</sup>chante of London trading to theast Indies, together w<sup>th</sup> Certayne other diligences to be obserued by the said Husband for the ffaithfull and plaine effecting of those Affayres w<sup>ch</sup> haue byn and hereafter shalbe Comitted to his Charge by the Gouernor Deputye and Com̄ittees for the said Companie concerning the second Ioynt Stock.",
+      "reviewer": "scan-check:builder-m6b-e3a (AI)",
+      "note": "E3a 300-DPI scan: prints 17th-c. Record Type macron Com̄ittees.",
+      "created_at": "2026-11-26T06:55:00+00:00"
     }
   ]
 }
