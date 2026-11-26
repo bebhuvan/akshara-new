@@ -460,14 +460,7 @@ def validate_compiled_edition(
     errors: list[dict[str, Any]] = []
 
     def _err(surface: str, code: str, message: str, *, file: str | None = None) -> None:
-        errors.append(
-            {
-                "surface": surface,
-                "code": code,
-                "file": file,
-                "message": message,
-            }
-        )
+        errors.append({"surface": surface, "code": code, "file": file, "message": message})
 
     # 1. Web Reader checks
     if check_web:
@@ -714,7 +707,13 @@ def validate_compiled_edition(
                     file=rel_op,
                 )
 
-    # The print edition must carry the house face: a substituted font is the fault D61 fixed.
+    # The print edition must carry the house face (D61) and keep #footnote out of repeated table headers (B5/C2).
+    from akshara.validation.assembly_integrity import count_typst_header_footnotes
+
+    for typ_p in sorted((root / "print").glob("*.typ")) if (root / "print").is_dir() else []:
+        rel_t = str(typ_p.relative_to(root))
+        if count_typst_header_footnotes(typ_p.read_text(encoding="utf-8")) > 0:
+            _err("print", "typst_header_footnote", f"Typst table.header contains #footnote ({rel_t})", file=rel_t)
     for pdf_path in sorted((root / "print").glob("*.pdf")) if (root / "print").is_dir() else []:
         rel_pdf = str(pdf_path.relative_to(root))
         with fitz.open(pdf_path) as pdf_doc:

@@ -97,6 +97,13 @@ def apply_book_corrections(
             target["style_spans"] = [s.to_dict() for s in new_spans]
             if corr.get("replacement_type"):
                 target["type"] = str(corr["replacement_type"])
+            if target.get("cells"):
+                if target.get("type") == "table_row":
+                    raise ValueError(
+                        f"Correction {corr['correction_id']} uses op='set_text' on cells[]-bearing "
+                        f"table_row {target['block_id']}; use op='set_cells' so published cells stay in sync."
+                    )
+                target.pop("cells", None)
             if "replacement_note_label" in corr:
                 target["note_label"] = corr["replacement_note_label"]
             if corr.get("replacement_bbox"):
@@ -676,9 +683,8 @@ def prepare_post_correction_blocks(
 def _destructive_anchor_covers_block(anchor: str, blk_plain: str) -> bool:
     """Enforce AGENTS.md §B5: destructive ops may only remove text their anchor quotes.
 
-    Permits minor whitespace or re-extraction punctuation drift (at most 20 extra characters
-    and SequenceMatcher ratio >= 0.85, or full containment of the block inside the anchor),
-    while preventing a partial or fuzzy anchor from swallowing a larger merged block.
+    Requires whitespace-normalized containment of the entire block inside `anchor_text`
+    (allowing an empty anchor only when the block contains zero word characters).
     """
     anc_norm = " ".join(anchor.split())
     blk_norm = " ".join(blk_plain.split())
@@ -686,11 +692,7 @@ def _destructive_anchor_covers_block(anchor: str, blk_plain: str) -> bool:
         return True
     if not anc_norm:
         return not bool(re.search(r"\w", blk_norm))
-    if blk_norm in anc_norm:
-        return True
-    if len(blk_norm) > len(anc_norm) + 20:
-        return False
-    return difflib.SequenceMatcher(None, anc_norm, blk_norm).ratio() >= 0.85
+    return blk_norm in anc_norm
 
 
 def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str, Any]) -> int | None:

@@ -1407,6 +1407,7 @@ def test_destructive_corrections_refuse_partial_or_fuzzy_larger_block_match() ->
     """AGENTS.md §B5: drop_residue and residue set_type may only remove text their anchor quotes."""
     from akshara.proofing.corrections import apply_book_corrections
 
+    base_sentence = "Repeated running header fragment followed by a long body paragraph that must never be deleted."
     blocks = [
         {
             "block_id": "p0010-b0001",
@@ -1439,6 +1440,16 @@ def test_destructive_corrections_refuse_partial_or_fuzzy_larger_block_match() ->
             "type": "table_row",
             "tagged_text": "| | | |",
             "plain_text": "| | | |",
+            "style_spans": [],
+        },
+        # Short unquoted trailing clause (+18 chars, SequenceMatcher ratio > 0.91) -> MUST still be refused (N1)
+        {
+            "block_id": "p0010-b0004",
+            "page_number": 10,
+            "reading_order": 4,
+            "type": "body",
+            "tagged_text": f"{base_sentence} The Raja then sent.",
+            "plain_text": f"{base_sentence} The Raja then sent.",
             "style_spans": [],
         },
     ]
@@ -1475,11 +1486,138 @@ def test_destructive_corrections_refuse_partial_or_fuzzy_larger_block_match() ->
             "anchor_text": "",
             "op": "drop_residue",
         },
+        # High-similarity (>0.90) anchor missing a short trailing clause -> MUST NOT match (strict containment)
+        {
+            "correction_id": "c-drop-short-tail-unquoted",
+            "page_number": 10,
+            "block_id_hint": "p0010-b0004",
+            "anchor_text": base_sentence,
+            "op": "drop_residue",
+        },
     ]
     out, report = apply_book_corrections(blocks, corrs)
     by_id = {b["block_id"]: b for b in out}
     assert by_id["p0010-b0001"]["type"] == "body"
     assert by_id["p0010-b0002"]["type"] == "scanner_residue"
     assert by_id["p0010-b0003"]["type"] == "scanner_residue"
+    assert by_id["p0010-b0004"]["type"] == "body"
     assert report["applied"] == 2
-    assert report["unmatched"] == 2
+    assert report["unmatched"] == 3
+
+
+def test_set_text_on_table_row_with_cells_fails_loudly_and_validation_catches_silent_noop() -> None:
+    """B4: set_text cannot silently leave cells[] untouched on a table_row; retyping clears cells; validator catches loss."""
+    import pytest
+
+    from akshara.proofing.corrections import apply_book_corrections
+    from akshara.validation.assembly_integrity import find_ineffective_applied_corrections
+
+    row_block = {
+        "block_id": "p0158-b0012",
+        "page_number": 158,
+        "reading_order": 1,
+        "type": "table_row",
+        "table_role": "data",
+        "tagged_text": "Magaram | Caretadagam",
+        "plain_text": "Magaram | Caretadagam",
+        "cells": [
+            {"text": "Magaram", "plain_text": "Magaram", "colspan": 1, "rowspan": 1},
+            {"text": "Caretadagam", "plain_text": "Caretadagam", "colspan": 1, "rowspan": 1},
+        ],
+        "style_spans": [],
+    }
+    bad_set_text = [
+        {
+            "correction_id": "c-bad-set-text-on-cells",
+            "page_number": 158,
+            "block_id_hint": "p0158-b0012",
+            "anchor_text": "Magaram | Caretadagam",
+            "op": "set_text",
+            "replacement_tagged_text": "Magaram | Carctadagam",
+        }
+    ]
+    with pytest.raises(ValueError, match="set_cells"):
+        apply_book_corrections([row_block], bad_set_text)
+
+    # Retyping a misclassified table_row into an illustration via set_text is allowed and must clear stale cells[].
+    retype_op = [
+        {
+            "correction_id": "c-retype-table-to-illus",
+            "page_number": 158,
+            "block_id_hint": "p0158-b0012",
+            "anchor_text": "Magaram | Caretadagam",
+            "op": "set_text",
+            "replacement_type": "illustration",
+            "replacement_tagged_text": "Map of Malabar.",
+        }
+    ]
+    retyped, rep_retype = apply_book_corrections([row_block], retype_op)
+    assert rep_retype["applied"] == 1
+    assert retyped[0]["type"] == "illustration"
+    assert "cells" not in retyped[0]
+
+    # Proper set_cells updates cells[] and tagged_text/plain_text together; validator catches stale published AST.
+    good_set_cells = [
+        {
+            "correction_id": "c-good-set-cells",
+            "page_number": 158,
+            "block_id_hint": "p0158-b0012",
+            "anchor_text": "Magaram | Caretadagam",
+            "op": "set_cells",
+            "replacement_cells": [
+                {"text": "Magaram", "colspan": 1, "rowspan": 1},
+                {"text": "Carctadagam", "colspan": 1, "rowspan": 1},
+            ],
+        }
+    ]
+    fixed, rep_fixed = apply_book_corrections([row_block], good_set_cells)
+    assert rep_fixed["applied"] == 1
+    assert fixed[0]["cells"][1]["plain_text"] == "Carctadagam"
+    assert fixed[0]["plain_text"] == "Magaram | Carctadagam"
+
+    stale_ast = {
+        "sections": [
+            {
+                "nodes": [
+                    {
+                        "kind": "table",
+                        "header_rows": [],
+                        "body_rows": [
+                            {
+                                "block_id": "p0158-b0012",
+                                "cells": [
+                                    {"plain_text": "Magaram", "tagged_text": "Magaram"},
+                                    {"plain_text": "Caretadagam", "tagged_text": "Caretadagam"},
+                                ],
+                            }
+                        ],
+                    }
+                ],
+                "footnotes": [],
+            }
+        ]
+    }
+    fresh_ast = {
+        "sections": [
+            {
+                "nodes": [
+                    {
+                        "kind": "table",
+                        "header_rows": [],
+                        "body_rows": [
+                            {
+                                "block_id": "p0158-b0012",
+                                "cells": [
+                                    {"plain_text": "Magaram", "tagged_text": "Magaram"},
+                                    {"plain_text": "Carctadagam", "tagged_text": "Carctadagam"},
+                                ],
+                            }
+                        ],
+                    }
+                ],
+                "footnotes": [],
+            }
+        ]
+    }
+    assert len(find_ineffective_applied_corrections(stale_ast, [row_block], fixed, good_set_cells)) == 1
+    assert find_ineffective_applied_corrections(fresh_ast, [row_block], fixed, good_set_cells) == []

@@ -86,6 +86,8 @@ _LOWER_IS_BETTER_METRICS: tuple[str, ...] = (
     "ast_escaped_pseudo_tags",
     "ast_duplicate_adjacent_callouts",
     "typst_duplicate_same_page_footnotes",
+    "typst_header_footnotes",
+    "ineffective_applied_corrections",
     "false_unlinked_note_stamps",
     "ast_notes_starting_with_own_label",
     "fragmented_index_blocks",
@@ -254,6 +256,8 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         "ast_escaped_pseudo_tags": 0,
         "ast_duplicate_adjacent_callouts": 0,
         "typst_duplicate_same_page_footnotes": 0,
+        "typst_header_footnotes": 0,
+        "ineffective_applied_corrections": 0,
         "false_unlinked_note_stamps": 0,
         "ast_notes_starting_with_own_label": 0,
         "fragmented_index_blocks": 0,
@@ -305,9 +309,9 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
         print_dir = ed_dir / "print"
         if print_dir.is_dir():
             for typ_f in sorted(print_dir.glob("*.typ")):
-                counts["typst_duplicate_same_page_footnotes"] += count_typst_same_page_duplicate_footnotes(
-                    typ_f.read_text(encoding="utf-8")
-                )
+                typ_txt = typ_f.read_text(encoding="utf-8")
+                counts["typst_duplicate_same_page_footnotes"] += count_typst_same_page_duplicate_footnotes(typ_txt)
+                counts["typst_header_footnotes"] += assembly_integrity.count_typst_header_footnotes(typ_txt)
             for pdf_f in sorted(print_dir.glob("*.pdf")):
                 ov = inspect_print_pdf_overlaps(pdf_f)
                 counts["print_pdf_table_overlap_pages"] += ov["table_overlap_pages"]
@@ -332,13 +336,19 @@ def _replay_compiled_corpus(repo: RepoPaths) -> dict[str, int]:
                 if not ir_doc.get("is_partial") and expected_pc and len(pages) != int(expected_pc):
                     counts["page_accounting_mismatches"] += 1
                 counts["raw_ir_blocks"] += len(ir_doc.get("blocks") or [])
+                book_corrs = load_book_corrections(cfg.book_id, paths=repo)
                 corrected, _ = prepare_post_correction_blocks(
                     ir_doc.get("blocks") or [],
-                    load_book_corrections(cfg.book_id, paths=repo),
+                    book_corrs,
                     run_dir=run_dir,
                     book_id=cfg.book_id,
                     pages=pages,
                     paths=repo,
+                )
+                counts["ineffective_applied_corrections"] += len(
+                    assembly_integrity.find_ineffective_applied_corrections(
+                        ast_doc, ir_doc.get("blocks") or [], corrected, book_corrs
+                    )
                 )
                 counts["ast_content_blocks_missing"] += len(
                     assembly_integrity.find_content_blocks_missing_from_ast(ast_doc, corrected)

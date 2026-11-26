@@ -686,3 +686,110 @@ def find_table_header_grid_overflows(ast_doc: dict[str, Any], *, spread_only: bo
                     }
                 )
     return hits
+
+
+def count_typst_header_footnotes(typ_text: str) -> int:
+    """Count `#footnote(` calls emitted inside repeated Typst `table.header(...)` blocks (B5/C2)."""
+    total = 0
+    idx = 0
+    while True:
+        pos = typ_text.find("table.header(", idx)
+        if pos == -1:
+            break
+        i = pos + len("table.header(")
+        depth = 1
+        while i < len(typ_text) and depth > 0:
+            if typ_text[i] == "\\" and i + 1 < len(typ_text):
+                i += 2
+                continue
+            if typ_text[i] == "(":
+                depth += 1
+            elif typ_text[i] == ")":
+                depth -= 1
+            i += 1
+        total += typ_text[pos:i].count("#footnote(")
+        idx = i
+    return total
+
+
+def find_ineffective_applied_corrections(
+    ast_doc: dict[str, Any],
+    raw_blocks: list[dict[str, Any]],
+    corrected_blocks: list[dict[str, Any]],
+    corrections: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Flag applied text/cell corrections whose post-correction table cells or text failed to reach `book_ast.json` (B4)."""
+    if not corrections:
+        return []
+    raw_by_id = {str(b.get("block_id") or ""): b for b in raw_blocks}
+    post_by_id = {str(b.get("block_id") or ""): b for b in corrected_blocks}
+
+    # Index published table rows by block_id (both main-body tables and footnote-embedded tables).
+    ast_row_cells: dict[str, list[str]] = {}
+    for sec in ast_doc.get("sections") or []:
+        all_nodes = list(sec.get("nodes") or [])
+        for fn in sec.get("footnotes") or []:
+            all_nodes.extend(fn.get("nodes") or [])
+        for node in all_nodes:
+            if node.get("kind") != "table":
+                continue
+            for row in list(node.get("header_rows") or []) + list(node.get("body_rows") or []):
+                rbid = str(row.get("block_id") or "")
+                if not rbid:
+                    continue
+                ast_row_cells[rbid] = [
+                    " ".join(str(c.get("plain_text") or "").split()) for c in (row.get("cells") or [])
+                ]
+
+    touched_table_ids: set[str] = set()
+    for corr in corrections:
+        if corr.get("op") in {"set_text", "set_cells"}:
+            hint = str(corr.get("block_id_hint") or "")
+            if hint and hint in post_by_id:
+                touched_table_ids.add(hint)
+
+    def _norm(s: str) -> str:
+        cleaned = re.sub(r"\[\[(?:NOTE|FOLIO|FNFOLIO|ENDNOTE):[^\]]+\]\]", "", s)
+        return " ".join(cleaned.split())
+
+    hits: list[dict[str, Any]] = []
+    for bid in sorted(touched_table_ids):
+        post = post_by_id.get(bid)
+        if not post or post.get("type") != "table_row" or not post.get("cells"):
+            continue
+        post_cells = [_norm(str(c.get("plain_text") or c.get("text") or "")) for c in post["cells"]]
+        post_nonempty = [x for x in post_cells if x]
+        plain_parts = [_norm(p) for p in str(post.get("plain_text") or "").split("|")]
+        plain_nonempty = [x for x in plain_parts if x]
+        if post_nonempty != plain_nonempty:
+            hits.append(
+                {
+                    "block_id": bid,
+                    "page_number": int(post.get("page_number") or 0),
+                    "reason": "table_row_cells_text_desync",
+                    "cells_preview": " | ".join(post_nonempty)[:120],
+                    "plain_preview": " | ".join(plain_nonempty)[:120],
+                }
+            )
+            continue
+        if bid in ast_row_cells:
+            raw = raw_by_id.get(bid)
+            raw_cells = (
+                [_norm(str(c.get("plain_text") or c.get("text") or "")) for c in (raw.get("cells") or [])]
+                if raw and raw.get("cells")
+                else []
+            )
+            ast_nonempty = [x for x in ast_row_cells[bid] if x]
+            # Verify every newly changed non-empty cell value actually appears in the published AST row.
+            changed_vals = [v for v in post_nonempty if v not in raw_cells]
+            missing_vals = [v for v in changed_vals if not any(v in av or av in v for av in ast_nonempty)]
+            if missing_vals:
+                hits.append(
+                    {
+                        "block_id": bid,
+                        "page_number": int(post.get("page_number") or 0),
+                        "reason": "corrected_table_cell_missing_in_ast",
+                        "missing_cells": missing_vals[:5],
+                    }
+                )
+    return hits

@@ -381,3 +381,52 @@ def test_numeric_column_total_not_fused_with_adjacent_footnote_prose(tmp_path: P
     ]
     assert para_nodes[0]["block_ids"] == ["p0001-b0007"]
     assert para_nodes[1]["block_ids"] == ["p0001-b0008"]
+
+
+def test_typst_table_header_footnote_emits_once_across_multipage_table(tmp_path: Path) -> None:
+    """B5: A footnote cited in a repeated Typst table.header must print exactly once, not on every continuation page."""
+    import pymupdf as fitz
+
+    from akshara.validation.assembly_integrity import count_typst_header_footnotes
+    from akshara.validation.compiled_edition import inspect_print_pdf_overlaps
+
+    blocks = [
+        _blk(
+            "p0001-b0001",
+            "heading",
+            "CHAPTER I. Parliamentary Returns",
+            page=1,
+            bbox=[100, 80, 900, 110],
+            heading_level=1,
+        ),
+        _row("p0001-b0002", 1, 130, "header", ["Year", "Revenue<sup>*</sup>"]),
+        *[
+            _row(f"p0001-b{idx:04d}", 1, 150 + (idx - 3) * 12, "data", [str(1820 + idx), f"£{100000 + idx * 100:,}"])
+            for idx in range(3, 68)
+        ],
+        _blk(
+            "p0001-b0099",
+            "footnote",
+            "<sup>*</sup> From Parliamentary returns of Indian accounts.",
+            page=1,
+            bbox=[100, 930, 900, 960],
+            note_label="*",
+        ),
+    ]
+    pages = [{"page_number": 1, "status": "ok", "printed_folio": "82"}]
+    ast_doc = _make_book(tmp_path, blocks, pages)
+    reading_doc = build_reading_edition(ast_doc)
+    print_dir = tmp_path / "print"
+    render_typst_pdf(reading_doc, print_dir)
+
+    typ_txt = (print_dir / "synthetic-d1-test.typ").read_text(encoding="utf-8")
+    pdf_path = print_dir / "synthetic-d1-test.pdf"
+    assert count_typst_header_footnotes(typ_txt) == 0
+    assert "#hdr-fn(" in typ_txt
+
+    with fitz.open(pdf_path) as doc:
+        page_texts = [pg.get_text("text") for pg in doc]
+    table_pages = [pt for pt in page_texts if "Revenue" in pt and "Year" in pt]
+    assert len(table_pages) >= 2, "Expected multi-page table with repeated header"
+    assert sum(pt.count("From Parliamentary returns of Indian accounts.") for pt in page_texts) == 1
+    assert inspect_print_pdf_overlaps(pdf_path)["total_overlaps"] == 0

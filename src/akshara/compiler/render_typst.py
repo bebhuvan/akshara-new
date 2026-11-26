@@ -159,6 +159,7 @@ def inline(
     notes: _Notes | None = None,
     *,
     emitted_page_labels: set[int] | None = None,
+    deferred_notes: list[tuple[str, str]] | None = None,
 ) -> str:
     """Tagged text (the BookAST's six tags and its NOTE/FOLIO/IDXLINK tokens) as Typst markup."""
     tagged = re.sub(
@@ -200,9 +201,6 @@ def inline(
             notes.emitted_on_page.add(nid)
             # Never emit global <page-N> labels inside a footnote body (footnotes may repeat on later pages).
             body = _render_fn_content(fn, notes)
-            # A footnote never sits inside a superscript: Typst sets its own mark.
-            closing_sup = "]" if stack and stack[-1] == "sup" else ""
-            reopen = "#super[" if closing_sup else ""
             first_child_kind = (fn.get("nodes") or [{}])[0].get("kind") if fn.get("nodes") else None
             has_inline_start = bool(
                 str(fn.get("tagged_text") or "").strip()
@@ -210,6 +208,14 @@ def inline(
                 or first_child_kind in {"heading", "paragraph", "blockquote", "list_item", "imprint"}
             )
             lead_gap = "#h(0.3em)" if has_inline_start else ""
+            if deferred_notes is not None:
+                # Inside repeated table.header(): keep only the superscript mark; emit the footnote once outside the header.
+                deferred_notes.append((mark, f"{lead_gap}{body}"))
+                out.append(mark if stack and stack[-1] == "sup" else f"#super[{mark}]")
+                continue
+            # A footnote never sits inside a superscript: Typst sets its own mark.
+            closing_sup = "]" if stack and stack[-1] == "sup" else ""
+            reopen = "#super[" if closing_sup else ""
             out.append(f"{closing_sup}#footnote(numbering: _ => [{mark}])[{lead_gap}{body}]{reopen}")
             continue
         m = _FOLIO_RE.fullmatch(part)
@@ -258,6 +264,7 @@ def _table_cells(
     row0: int,
     *,
     emitted_page_labels: set[int] | None = None,
+    deferred_notes: list[tuple[str, str]] | None = None,
 ) -> list[str]:
     """Typst cells for these rows, with each span trimmed to the columns that exist.
 
@@ -281,7 +288,12 @@ def _table_cells(
             for dr in range(rowspan):
                 for dc in range(colspan):
                     taken[(r + dr, c + dc)] = True
-            body = inline(str(cell.get("tagged_text") or ""), notes, emitted_page_labels=emitted_page_labels)
+            body = inline(
+                str(cell.get("tagged_text") or ""),
+                notes,
+                emitted_page_labels=emitted_page_labels,
+                deferred_notes=deferred_notes,
+            )
             if total and body:
                 body = f'#text(style: "italic")[{body}]'
             align = {"right": "right", "center": "center"}.get(str(cell.get("align") or ""), "left")
@@ -367,9 +379,16 @@ def _table(node: dict[str, Any], notes: _Notes, *, emitted_page_labels: set[int]
     caption = inline(
         str(node.get("caption_tagged") or node.get("caption") or ""), notes, emitted_page_labels=emitted_page_labels
     )
-    # Never emit <page-N> labels inside repeated table.header cells (Typst repeats headers on every page).
-    header = _table_cells(head_rows, cols, notes, taken, 0, emitted_page_labels=None)
+    # Never emit <page-N> labels or #footnote calls inside repeated table.header cells (Typst repeats headers on every page).
+    hdr_deferred: list[tuple[str, str]] = []
+    header = _table_cells(head_rows, cols, notes, taken, 0, emitted_page_labels=None, deferred_notes=hdr_deferred)
     body = _table_cells(raw_bodies, cols, notes, taken, len(head_rows), emitted_page_labels=emitted_page_labels)
+    if hdr_deferred:
+        hdr_calls = "".join(f"#hdr-fn([{m}], [{b}])" for m, b in hdr_deferred)
+        if body:
+            body[0] = f"{body[0][:-1]}{hdr_calls}]"
+        else:
+            caption = f"{caption}{hdr_calls}"
     parts = ["table.hline(stroke: 0.6pt)"]
     spread_layout = node.get("spread_layout") or {}
     panel_widths = list(spread_layout.get("panel_column_widths") or [])

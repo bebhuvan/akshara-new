@@ -266,6 +266,7 @@ _TEMPLATE = r"""
 #show heading: it => it.body
 #show link: it => it
 #let unclear(body) = body
+#let hdr-fn(mark, body) = box(width: 0pt, height: 0pt, hide(footnote(numbering: _ => mark)[#body]))
 #let pg-anchor(n) = [#metadata(none)#label("page-" + str(n))]
 #let en-anchor(id) = [#metadata(none)#label(id)]
 
