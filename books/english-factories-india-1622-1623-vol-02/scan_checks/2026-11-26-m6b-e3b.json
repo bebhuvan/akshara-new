@@ -1,0 +1,19 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "english-factories-india-1622-1623-vol-02",
+  "check_id": "scan-check-2026-11-26-m6b-e3b",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:builder-m6b-e3b (AI)",
+  "checked_at": "2026-11-26T02:09:17.193700+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 112,
+      "block_id": "p0112-b0003",
+      "category": "orthography_audit",
+      "token": "Governour",
+      "verdict": "corrected_and_verified",
+      "note": "E3b-P1 350-DPI scan verified 'Governour' (4x) on p. 112."
+    }
+  ]
+}

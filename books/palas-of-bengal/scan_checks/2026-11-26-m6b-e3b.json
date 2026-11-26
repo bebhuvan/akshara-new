@@ -1,0 +1,43 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "palas-of-bengal",
+  "check_id": "scan-check-2026-11-26-m6b-e3b",
+  "base_run_id": "g38-canonical-v1",
+  "reviewer": "scan-check:builder-m6b-e3b (AI)",
+  "checked_at": "2026-11-26T02:09:17.193700+00:00",
+  "method": "direct_png_inspection",
+  "checks": [
+    {
+      "page_number": 28,
+      "block_id": "p0028-b0003",
+      "category": "diacritic_audit",
+      "token": "Nāṣiri",
+      "verdict": "corrected_and_verified",
+      "note": "E3b-P1 350-DPI scan verified plain final 'i' in 'Ṭabaqāt-i-Nāṣiri'."
+    },
+    {
+      "page_number": 34,
+      "block_id": "p0034-b0005",
+      "category": "orthography_audit",
+      "token": "exhibition",
+      "verdict": "corrected_and_verified",
+      "note": "E3b-P1 350-DPI scan verified 'exhibition' and 'śudī'."
+    },
+    {
+      "page_number": 41,
+      "block_id": "p0041-b0008",
+      "category": "diacritic_audit",
+      "token": "Gaṅgegoṇḍā",
+      "verdict": "corrected_and_verified",
+      "note": "E3b-P1 350-DPI scan verified 'Daṇḍabukti' (margin), 'Gaṅgegoṇḍā', and 'Gaṅgā-vijayī'."
+    },
+    {
+      "page_number": 122,
+      "block_id": "p0122-b0009",
+      "category": "diacritic_audit",
+      "token": "Nuṣratjangi",
+      "verdict": "corrected_and_verified",
+      "note": "E3b-P1 350-DPI scan verified 'Tarīkh-i-Nuṣratjangi', 'SARAŚWATI', and 'Catuḥśatikā'."
+    }
+  ]
+}
