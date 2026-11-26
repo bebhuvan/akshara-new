@@ -9,7 +9,7 @@ Operating rules live in `AGENTS.md` §§B–E and `DECISIONS.md` (`D28`–`D30`,
 
 ## Strict Loop 1 firewall (`AGENTS.md` §D5, `D83`)
 
-Only `books/<book_id>/` (`book.toml`, `corrections/`, `scan_checks/`, `chapter_map.json`, `dossier.md`, `proof_ledger.json`) and `docs/LAB_NOTEBOOK.md` change during Loop 1 — never `src/akshara/`, `prompts/`, or `schemas/`. If a systemic compiler, validator, or prompt defect blocks a book, verdict it `QUARANTINE_FOR_LOOP_2` and hand the evidence to `akshara-change` separately.
+Only `books/<book_id>/` (`book.toml`, `scan_record.json`, `corrections/`, `human_pages/`, `scan_checks/`, `chapter_map.json`, `dossier.md`, `proof_ledger.json`) and `docs/LAB_NOTEBOOK.md` change during Loop 1 — never `src/akshara/`, `prompts/`, or `schemas/`. If a systemic compiler, validator, or prompt defect blocks a book, verdict it `QUARANTINE_FOR_LOOP_2` and hand the evidence to `akshara-change` separately.
 
 ## 1. Rights & source check ($0.00)
 
@@ -60,7 +60,7 @@ uv run akshara passport <book_id>
 uv run akshara review-sheets <book_id>
 ```
 
-Run `uv run akshara review-plates <book_id>` if the book has rotated plates. With explicit owner cost approval for hotspot re-reads:
+Run `uv run akshara review-plates --book <book_id>` if the book has rotated plates. With explicit owner cost approval for hotspot re-reads:
 
 ```bash
 uv run akshara verify-hotspots <book_id> --verify-id <verify_id> --cost-ceiling-usd <cap>
