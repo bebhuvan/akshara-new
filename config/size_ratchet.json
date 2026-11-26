@@ -3,6 +3,6 @@
   "src/akshara/compiler/collection_portal.py": 1667,
   "src/akshara/extraction/hotspot_verifier.py": 1311,
   "src/akshara/extraction/normalize.py": 1169,
-  "src/akshara/extraction/pipeline.py": 3208,
+  "src/akshara/extraction/pipeline.py": 3010,
   "src/akshara/validation/tables.py": 1562
 }
