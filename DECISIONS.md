@@ -1705,3 +1705,53 @@ README is written by the site's sync script) still say CC0 and must be changed w
 - **`N5` & `N8`:** Fixed `naoroji-1887` p. 478 `331,015.480 -> 331,015,480` via `set_cells` + `scan_checks/2026-11-26-m6b.json`; corrected `D81` P2 count (`49` pp., model `illegible` verdict) and E3a lower-bound qualification; and resolved all `N8` scan-verified leftovers on M6b-touched blocks (`ehi` pp. 54 `Kosala`/`Jātaka` roman, 251 plain `n` in `Kānvas`/`Kānvāyanas`/`Purānas`/`Bāna`/`Kānva`, 536 `Kadāram`; `efi-03` p. 124 `[Rāmjī]`; `palas` pp. 31 `yathāyaṁ`, 41 `Gangā-vijayī`/`Śastrī`, 48 `p0048-b0004` 10 scan-verified items, 60 `Ḍekkarīya`, 122 `Jimutavāhana`/roman `or`; `etheridge` p. 263 bogus tear margin note `p0263-b0004` dropped + honest diplomatic `[…]` lacunae on `p0263-b0006`) with refreshed `proof_ledger.json` records across all `19` recompiled books (`0` stale pages).
 
 **Rejected:** Blindly applying model audit findings without 350/600-DPI scan verification (visual review caught and rejected `21` false alarms across E3a + E3b-P1); guessing gutter-clipped letters on physically damaged `<unclear>` blocks; spending budget re-reading `journey-from-madras-vol-iii` p. 11 at `150 ppi`; expanding `spread_gutter.py` before 2+ additional independent books attest it; or mutating canonical `workspace/runs/`.
+
+---
+
+## D82 — Correction Miner Audit (`$0.00` Offline): `0 new heuristics needed` Across 2,046 Ops / 62 Books (2026-11-26)
+
+**Context:** Phase 1 of the `$0.00` Factory Workshop Tune-Up audited all `2,046` anchored correction ops (`761` `set_cells`, `707` `set_text`, `395` `set_type`, `115` `drop_residue`, `66` `split_block`, `2` `merge_with_next`) across all `62` `books/*/corrections/canonical.json` files (`100.0%` matched against active `workspace/runs/*/ir/blocks.json`), separating classes already caught by validators/normalizer/compiler/`D81` rules from any unguarded classes attested across `>= 3` independent books (`D38`).
+
+**Decided:** **`0 new heuristics needed`** (`0` new code rules added). Of the `2,046` ops: `655` (`32.0%`) are caught directly at block level by `run_all_validators`, `426` (`20.8%`) are guarded at page/AST/schema level (`table_column_alignment_span`, `table_total_mismatch`, `find_glued_words`, `footnote_marker_mismatch`), `328` (`16.0%`) are already handled by existing normalizer/compiler/`D81` rules (`D73`, `D66`–`D67`, `D78`, `E1`/`E2`/`E3b-P3` paid re-reads), `225` (`11.0%`) are pure optical VLM glyph/word/diacritic fixes requiring scan images, `312` (`15.2%`) appear in `< 3` independent books (below `D38`), and none of the `100` (`4.9%`) borderline `>= 3`-book clusters survived 66-book sweeps and 300-DPI scan crop inspection without violating `D38`'s generalization/safety bar (e.g., single-caption `[y0, x0, y1, x1]` yields `5` false positives vs `1` remaining true positive shelf-wide; unflagged comma-labelled split footnotes occur in `2` books; `110` legitimate map titles/scales sit inside illustration bboxes; lowercase fused tokens total `4` across 231k+ blocks).
+
+**Why:** Under `D38` and `AGENTS.md` §B2, a compiler/normalizer heuristic only enters code when `>= 3` independent books attest the same unguarded defect class and before/after corpus sweeps prove it fixes those cases without damaging others.
+
+**Rejected:** Inventing speculative compiler or normalizer heuristics from borderline clusters that fail `D38`'s 3-book generality and precision bar.
+
+---
+
+## D83 — `akshara passport`: `$0.00` 1-Page Visual Book Passport HTML Generator (`src/akshara/proofing/passport.py`) (2026-11-26)
+
+**Decided:** Added `uv run akshara passport <book_id> [--run-id ID] [--out PATH]` (`f6a0cb8`; `src/akshara/proofing/passport.py` at `248` lines `<= 250`-line target, modeled on `proofing/plate_sheet.py`; wired in `proofing/__init__.py`, `core/cli_parser.py`, `cli.py`, `README.md`, with offline tests in `tests/proofing/test_passport.py`). It renders a single self-contained HTML pre-publish sign-off sheet (default `workspace/builds/passports/<book_id>.html`, refusing any path inside `library/` with `ValueError`) containing:
+- **Verdict badge (`compute_passport_verdict`):** `QUARANTINE_FOR_LOOP_2` (`fail_closed > 0`, `critical > 0`, `recommended_gate == "blocked_draft"`, `edition_tier == "blocked"`, or `rubric < 70`), `HOLD` (`review > 0`, `flagged_for_review > 0` tables, or `rubric < 90.0`), or `SHIP` (`0` review/critical, `0` flagged tables, `rubric >= 90.0`).
+- **Telemetry & parity bands:** Run ID, models, spend and cache hit percentage, proofing counts, rubric score/pillars, table arithmetic parity, footnote split/unmatched/zigzag counts, TOC/`chapter_map` parity, and Top-5 ranked hotspots (`rank_passport_hotspots`) paired with embedded JPEG `data:` URI source-scan crops (`_crop_hotspot` respecting `resolve_page_prerotation`, with graceful fallback when the source PDF is absent).
+- **Strict no-script CSP:** `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">`.
+
+**Why:** Gives the owner a portable, `$0.00` single-page visual sign-off dashboard pairing rubric/parity metrics with real scan crops of the highest-priority hotspots without adding files to published editions.
+
+**Rejected:** Adding Passport generation to `compile_all_formats()` (would slow 66-book compiles/tests and place review aids inside published `library/` edition directories, contrary to `D67`).
+
+---
+
+## D84 — Raise Gemini `max_output_tokens` Defaults (`32768 -> 65536`), Fix Step A1b Guard & Enforce `4,096`-Token Static-Prefix Cache Floor Offline (2026-11-26)
+
+**Decided (`b62a066`):**
+1. **Raise Gemini `max_output_tokens` defaults `32768 -> 65536`:** Updated live primary (`_build_page_request`, `_run_concurrent_live_primary`), batch primary (`_run_gemini_batch_primary`), table adjudicator (`_run_pro_table_adjudicator`), and `_rescue_failed_page` (`primary_max_output_tokens` default, `recitation_retry`, and secondary fallback default branch) in `src/akshara/extraction/pipeline.py`, plus `post_assembly_structural_audit` (`s_settings["max_output_tokens"]`) in `src/akshara/extraction/post_assembly_audit.py`; synced `AGENTS.md`, `docs/DIGITIZATION_RUBRIC.md`, and `docs/BUILD_PLAN.md`; kept `src/akshara/extraction/audit_crops.py` (Pass B column/table crops) and 2-band half-page splits (`pipeline.py`) at `32768`.
+2. **Step A1b `primary_max_output_tokens < 65536` guard (`pipeline.py`):** Changed `should_try_64k = skip_32k` to `should_try_64k = skip_32k and primary_max_output_tokens < 65536` in `_rescue_failed_page` so a `MAX_TOKENS` failure on a `65536` primary run skips a redundant second full-page `65536` retry and escalates directly to Step A2 (2-band half-page split), covered by updated tests in `tests/extraction/test_spend_free_and_retry_isolation.py`, `tests/extraction/test_post_assembly_audit.py`, and `tests/source/test_jbig2_rotation_and_extraction_guards.py`.
+3. **`4,096`-token static-prefix cache floor (`providers/gemini.py` & `tests/extraction/test_cost_and_gemini_provider.py`):** Updated the stale `(1,024-token minimum on Flash)` comment in `build_ordered_parts_spec` to `(4,096-token floor on Gemini 4)` and added `test_gemini_static_prefix_clears_4096_token_cache_floor` verifying offline that `prompts/page_extract.md` (`19,957` chars, `4,989` `chars // 4` tokens) and `page_extract_system.md` + `page_extract.md` (`26,224` chars, `6,556` `chars // 4` tokens) exceed `4,096` estimated tokens in `parts[0]` while keeping `dynamic_suffix` outside `parts[0]`.
+
+**Why:** Dense tables, indices, and structural audits no longer truncate prematurely at `32,768` output tokens; without the `< 65536` guard in Step A1b, a `65536` primary `MAX_TOKENS` failure would pay for an identical `65536` retry before splitting into bands; and Gemini 4's implicit prefix cache requires a `>= 4,096`-token static prefix at `parts[0]`.
+
+**Rejected:** Raising `audit_crops.py` or half-page 2-band splits from `32768` to `65536` (single strips and half-page bands fit within `32768`); enforcing a runtime `< 4,096`-token rejection inside `gemini.py` / `build_ordered_parts_spec` (would break legitimate short-prompt stages such as narrow crop helpers and small adjudication calls).
+
+---
+
+## D85 — Extract `extraction/live_runner.py` Under `D52` and Add 1-Page Implicit-Cache Warmup Pacing for Non-Batch Gemini 4 Runs (2026-11-26)
+
+**Decided:**
+1. **Pure refactor (`c152b74`):** Extracted `run_concurrent_live_primary` (`_run_concurrent_live_primary`) from `src/akshara/extraction/pipeline.py` into `src/akshara/extraction/live_runner.py` (`221` lines initially; `0` behavior or 66-book `BookAST` changes), shrinking `pipeline.py` from `3,208` lines (`+0` headroom) to `3,010` lines and tightening `config/size_ratchet.json` via `uv run akshara size-budget --tighten`.
+2. **1-page implicit-cache warmup pacing (`f6202b5`, `src/akshara/extraction/live_runner.py` & `tests/extraction/test_pipeline_mock.py`):** Added `_needs_implicit_cache_warmup(...)` and a shared `_record_page_result(...)` helper so multi-page, multi-worker non-batch Gemini 4 runs (`cache_name is None`, `len(candidates) >= 2`, `workers > 1`, `isinstance(provider, GeminiProvider)`, `bool(model)`, `not gemini_supports_explicit_cache(model)`, `provider.name != "mock"`) run `candidates[0]` to completion before launching the `ThreadPoolExecutor` pool over `candidates[1:]`, preserving identical `CostCeilingExceeded` fail-closed handling and progress logging across warmup and pool execution.
+
+**Why:** `pipeline.py` sat at its exact `3,208`-line `D52` ceiling (`+0` headroom), so `akshara-change` §5b required extracting a cohesive module first; and because Gemini 4 lacks Explicit Context Caching (`gemini_supports_explicit_cache("gemini-4-*") == False`), fanning out `workers` (`6–8`) concurrent cold requests before page 1 completes wastes cold input tokens before the implicit prefix cache warms.
+
+**Rejected:** Bloating `pipeline.py` past its `3,208`-line ratchet (`D52`); warming runs that already use explicit caches (`gemini-3.8*` or `cache_name is not None`), `MockProvider`, single-worker (`workers <= 1`), or single-page (`len(candidates) < 2`) runs; or duplicating result/cost-ceiling bookkeeping between warmup and worker pool loops.
