@@ -7,15 +7,14 @@ description: Run Loop 1 book digitization from discovery and source ingest throu
 
 Operating rules live in `AGENTS.md` §§B–E and `DECISIONS.md` (`D28`–`D30`, `D46`, `D61`, `D83`). This skill is the Loop 1 procedure only; read project facts from `CATALOG_STATUS.md`, `../akshara_radar/CATALOG_MASTER.md`, and `books/<book_id>/book.toml`.
 
-## Strict Loop 1 firewall
+## Strict Loop 1 firewall (`AGENTS.md` §D5, `D83`)
 
-**NEVER edit `src/akshara/`, `prompts/`, or `schemas/` during a book run.** Only `books/<book_id>/` (`book.toml`, `corrections/`, `scan_checks/`, `chapter_map.json`, `dossier.md`, `proof_ledger.json`) and `docs/LAB_NOTEBOOK.md` change during Loop 1. If a systemic compiler, validator, or prompt defect blocks a book, verdict it `QUARANTINE_FOR_LOOP_2` and hand the evidence to `akshara-change` separately.
+Only `books/<book_id>/` (`book.toml`, `corrections/`, `scan_checks/`, `chapter_map.json`, `dossier.md`, `proof_ledger.json`) and `docs/LAB_NOTEBOOK.md` change during Loop 1 — never `src/akshara/`, `prompts/`, or `schemas/`. If a systemic compiler, validator, or prompt defect blocks a book, verdict it `QUARANTINE_FOR_LOOP_2` and hand the evidence to `akshara-change` separately.
 
 ## 1. Rights & source check ($0.00)
 
 1. Check `../akshara_radar/CATALOG_MASTER.md` or `../akshara_radar/data/akshara_catalog.json` for public-domain status, `_jp2.zip` + `_scandata.xml` availability, PPI, and leaf count.
-2. Run `uv run akshara books <query>` to confirm the title is not already registered in `books/`.
-3. Pick `reader_profile` per `AGENTS.md` §D7 (`book.toml` requires a one-line rationale).
+2. Run `uv run akshara books <query> --all` to confirm the title is not already registered in `books/` (including uncompiled queued titles).
 
 ## 2. Register & fetch ($0.00)
 
@@ -24,7 +23,7 @@ uv run akshara init-book <book_id> --title "<title>" --author "<author>" --year 
   --collection <collection> --archive-id <ia_id>
 ```
 
-After owner confirmation for network download:
+Set `reader_profile` and a one-line rationale in the created `books/<book_id>/book.toml` per `AGENTS.md` §D7. After owner confirmation for network download:
 
 ```bash
 uv run akshara fetch-archive <book_id>

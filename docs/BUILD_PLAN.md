@@ -2,7 +2,7 @@
 
 ## 1. Focused Module Map (`src/akshara/`)
 
-Instead of 246 scattered modules and 127 standalone scripts, `akshara_new` organizes the entire compiler into **7 cohesive subpackages + top-level CLI, rubric, size budget & maintenance ** behind one unified CLI (`akshara`), mirrored 1-for-1 by **`tests/{core,source,extraction,validation,compiler,proofing,governance}/`** (`25` subsystem test modules + `tests/conftest.py`) while keeping active `reviews/*.md <= 5` (completed briefs archived in `reviews/archive/`):
+Instead of 246 scattered modules and 127 standalone scripts, `akshara_new` organizes the entire compiler into **7 cohesive subpackages + top-level CLI, rubric, size budget & maintenance** behind one unified CLI (`akshara`), mirrored by **`tests/{core,source,extraction,validation,compiler,proofing,governance}/`** (`44` subsystem test modules + `tests/conftest.py`) while keeping active `reviews/*.md <= 5` (completed briefs archived in `reviews/archive/`):
 
 | Subpackage | Modules | Responsibility |
 | :--- | :--- | :--- |

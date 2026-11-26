@@ -105,11 +105,13 @@ procedure, not new rules; if a skill and this file disagree, this file wins and 
 5. **Two zones (D38).** Zone A — `sources/`, `books/`, `compiler/`, `validation/`, renderers — is the
    permanent archive and never imports `akshara.providers` or names a `book_id`. Zone B — `providers/`,
    `extraction/`, prompts, `audit-book` — is model scaffolding, each workaround with a sunset condition.
+   Loop 1 book runs (`akshara-book`) touch only `books/<book_id>/` and `docs/LAB_NOTEBOOK.md`, never
+   `src/akshara/`, `prompts/`, or `schemas/` (`D83`).
 6. **Spend safety and Gemini settings.** Every model route is priced in `config/pricing.json` (fail
    closed). `CostLedger` stays thread-safe and active under concurrency. Lock `GeminiProvider` onto
    **`generateContent`** (never migrate to Interactions API until 50%-off Batch + Explicit Context
    Caching are supported there). Never pass `temperature=0.0` to Gemini 3.x/4.x; respect
-   `_THINKING_LEVEL_FLOORS` (`low` on `gemini-3.7*`/`gemini-3.8*`, `minimal` allowed on
+   `_THINKING_LEVEL_FLOORS` (`low` on `gemini-3.7*`/`gemini-3.8*`/`gemini-4*`, `minimal` allowed on
    `gemini-3.6-flash`/`gemini-3.5-flash-lite`); archival `BLOCK_NONE` safety settings and the same
    `_veto_corrupted_wire_page` vetoes on Live, Batch and Rescue; Gemini 4 table adjudication uses
    `thinking_level="low"` + `max_output_tokens=65536` (`D84`); keep a **`>= 4,096`-token** static
