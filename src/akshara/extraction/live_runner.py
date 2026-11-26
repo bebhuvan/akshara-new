@@ -16,7 +16,28 @@ from akshara.core.cost import CostCeilingExceeded, CostLedger, release_error_or_
 from akshara.core.run_log import RunLogger
 from akshara.extraction.normalize import make_fail_closed_page_record, normalize_wire_page
 from akshara.extraction.wire_vetoes import _strip_csx_mojibake, _veto_corrupted_wire_page
-from akshara.providers import ProviderError, ProviderErrorKind, ProviderSuccess
+from akshara.providers import GeminiProvider, ProviderError, ProviderErrorKind, ProviderSuccess
+from akshara.providers.gemini import gemini_supports_explicit_cache
+
+
+def _needs_implicit_cache_warmup(
+    *,
+    provider: Any,
+    cache_name: str | None,
+    candidates: list[int],
+    workers: int,
+) -> bool:
+    """Gemini 4 lacks explicit caching; warm the shared prompt prefix on 1 page before fanning out."""
+    model = getattr(provider, "model", None)
+    return (
+        cache_name is None
+        and len(candidates) >= 2
+        and workers > 1
+        and isinstance(provider, GeminiProvider)
+        and bool(model)
+        and not gemini_supports_explicit_cache(model)
+        and getattr(provider, "name", "") != "mock"
+    )
 
 
 def run_concurrent_live_primary(
@@ -183,39 +204,64 @@ def run_concurrent_live_primary(
 
     done_count = 0
     total_cands = len(candidates)
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        future_map = {pool.submit(_extract_one, pnum): pnum for pnum in candidates}
-        for fut in as_completed(future_map):
-            pnum = future_map[fut]
-            done_count += 1
-            try:
-                _, p_rec, p_blocks, dur_s = fut.result()
-                page_records[pnum] = p_rec
-                blocks_by_page[pnum] = p_blocks
-                if logger is not None:
-                    prov = p_rec.get("provenance") or {}
-                    in_tok = int(prov.get("input_tokens") or 0)
-                    c_tok = int(prov.get("cached_input_tokens") or 0)
-                    c_ratio = (c_tok / in_tok) if in_tok > 0 else None
-                    logger.page_progress(
-                        done_count,
-                        total_cands,
-                        page_number=pnum,
-                        model=str(prov.get("model") or primary_provider.model),
-                        status=str(p_rec.get("status") or "ok"),
-                        cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
-                        total_spent_usd=ledger.total_spent_usd,
-                        ceiling_usd=ledger.ceiling_usd,
-                        cached_ratio=c_ratio,
-                        duration_s=dur_s,
-                    )
-            except CostCeilingExceeded as exc:
-                page_records[pnum] = make_fail_closed_page_record(
-                    pnum, preflights[pnum].source_page_sha256, f"halted_by_cost_ceiling: {exc}"
+
+    def _record_page_result(
+        pnum: int,
+        fetch_result: Callable[[], tuple[int, dict[str, Any], list[dict[str, Any]], float]],
+    ) -> None:
+        nonlocal done_count
+        done_count += 1
+        try:
+            _, p_rec, p_blocks, dur_s = fetch_result()
+            page_records[pnum] = p_rec
+            blocks_by_page[pnum] = p_blocks
+            if logger is not None:
+                prov = p_rec.get("provenance") or {}
+                in_tok = int(prov.get("input_tokens") or 0)
+                c_tok = int(prov.get("cached_input_tokens") or 0)
+                c_ratio = (c_tok / in_tok) if in_tok > 0 else None
+                logger.page_progress(
+                    done_count,
+                    total_cands,
+                    page_number=pnum,
+                    model=str(prov.get("model") or primary_provider.model),
+                    status=str(p_rec.get("status") or "ok"),
+                    cost_usd=float(prov.get("cost_estimate_usd") or 0.0),
+                    total_spent_usd=ledger.total_spent_usd,
+                    ceiling_usd=ledger.ceiling_usd,
+                    cached_ratio=c_ratio,
+                    duration_s=dur_s,
                 )
-                blocks_by_page[pnum] = []
-                if logger is not None:
-                    logger.warn("Cost Ceiling", f"p.{pnum:04d} halted -> {exc}", page_number=pnum)
+        except CostCeilingExceeded as exc:
+            page_records[pnum] = make_fail_closed_page_record(
+                pnum, preflights[pnum].source_page_sha256, f"halted_by_cost_ceiling: {exc}"
+            )
+            blocks_by_page[pnum] = []
+            if logger is not None:
+                logger.warn("Cost Ceiling", f"p.{pnum:04d} halted -> {exc}", page_number=pnum)
+
+    pool_candidates = candidates
+    if _needs_implicit_cache_warmup(
+        provider=primary_provider,
+        cache_name=cache_name,
+        candidates=candidates,
+        workers=workers,
+    ):
+        if logger is not None:
+            logger.info(
+                "Implicit Cache",
+                f"warming prefix on p.{candidates[0]:04d} before {workers}-worker pool ({primary_provider.model})",
+                page_number=candidates[0],
+                workers=workers,
+            )
+        _record_page_result(candidates[0], lambda: _extract_one(candidates[0]))
+        pool_candidates = candidates[1:]
+
+    if pool_candidates:
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+            future_map = {pool.submit(_extract_one, pnum): pnum for pnum in pool_candidates}
+            for fut in as_completed(future_map):
+                _record_page_result(future_map[fut], fut.result)
 
 
 _run_concurrent_live_primary = run_concurrent_live_primary

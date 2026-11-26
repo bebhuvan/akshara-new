@@ -450,3 +450,335 @@ def test_run_lock_preserves_inode_and_prevents_dual_holders(tmp_path: Path):
         except OSError:
             pass
         fh_b.close()
+
+
+def _setup_multipage_mock_repo(
+    tmp_path: Path,
+    *,
+    page_count: int,
+    extraction_overrides: dict[str, object] | None = None,
+) -> tuple[RepoPaths, BookConfig, Path]:
+    src_root = RepoPaths.from_root().root
+    for sub in ("collections", "schemas", "config", "prompts"):
+        shutil.copytree(src_root / sub, tmp_path / sub)
+    repo = RepoPaths.from_root(tmp_path)
+
+    pdf_path = tmp_path / "synthetic_book.pdf"
+    doc = fitz.open()
+    for p in range(1, page_count + 1):
+        pg = doc.new_page(width=595, height=842)
+        pg.insert_text((72, 120), f"Leaf {p} plain prose sentence without trailing hyphen.")
+    doc.save(pdf_path)
+    doc.close()
+
+    overrides: dict[str, object] = {
+        "allow_fallback_models": False,
+        "enable_continuation_arbiter": False,
+    }
+    if extraction_overrides:
+        overrides.update(extraction_overrides)
+
+    cfg = BookConfig(
+        book_id="mock-warmup",
+        title="Mock Warmup Book",
+        authors=["Test Author"],
+        publication_year=1900,
+        collection="general-heritage",
+        source_pdf=str(pdf_path),
+        extraction_overrides=overrides,
+    )
+    cfg.save(paths=repo)
+    return repo, cfg, pdf_path
+
+
+def _make_ok_wire(pnum: int) -> dict[str, object]:
+    return {
+        "printed_folio": str(pnum),
+        "page_orientation": "upright",
+        "warning_codes": [],
+        "blocks": [
+            {
+                "type": "body",
+                "bbox": [80, 100, 900, 300],
+                "text": f"Leaf {pnum} plain prose sentence without trailing hyphen.",
+            }
+        ],
+    }
+
+
+def _make_fake_gemini_class():
+    import re
+    import threading
+
+    from akshara.providers.base import ProviderSuccess
+    from akshara.providers.gemini import GeminiProvider
+
+    class _FakeGemini(GeminiProvider):
+        def __init__(self, *, model: str, on_generate=None, cache_name_to_return: str | None = None) -> None:
+            self.name = "gemini"
+            self.model = model
+            self.pricing_family = "gemini"
+            self.api_key = "dummy"
+            self.last_cache_error = None
+            self._thread_clients = threading.local()
+            self._on_generate = on_generate
+            self._cache_name_to_return = cache_name_to_return
+            self.created_caches = 0
+            self.deleted_caches: list[str] = []
+
+        def create_context_cache(self, **kwargs):
+            self.created_caches += 1
+            return self._cache_name_to_return
+
+        def delete_context_cache(self, cache_name: str) -> None:
+            self.deleted_caches.append(cache_name)
+
+        def generate(self, request: ProviderRequest):
+            m = re.search(r"leaf (\d+) of", request.dynamic_suffix or "")
+            assert m is not None, f"Unexpected dynamic_suffix: {request.dynamic_suffix!r}"
+            pnum = int(m.group(1))
+            if self._on_generate is not None:
+                self._on_generate(pnum, request)
+            return ProviderSuccess(
+                data=_make_ok_wire(pnum),
+                raw_response={},
+                provenance={
+                    "provider": "gemini",
+                    "model": self.model,
+                    "input_tokens": 5000,
+                    "cached_input_tokens": 0 if pnum == 1 else 4200,
+                    "output_tokens": 80,
+                    "thoughts_tokens": 0,
+                    "cost_estimate_usd": 0.001,
+                },
+            )
+
+    return _FakeGemini
+
+
+def test_gemini_4_live_run_warms_single_page_before_concurrent_pool(tmp_path: Path):
+    import threading
+    import time
+
+    repo, cfg, pdf_path = _setup_multipage_mock_repo(
+        tmp_path,
+        page_count=4,
+        extraction_overrides={"continuation_arbiter_model": "gemini-4-hydrogen"},
+    )
+    _FakeGemini = _make_fake_gemini_class()
+
+    lock = threading.Lock()
+    started_order: list[int] = []
+    saw_concurrent_with_p1: list[int] = []
+    p1_done = threading.Event()
+    pool_barrier = threading.Barrier(3, timeout=3.0)
+
+    def _on_gen(pnum: int, _req: ProviderRequest) -> None:
+        with lock:
+            started_order.append(pnum)
+        if pnum == 1:
+            time.sleep(0.05)
+            p1_done.set()
+        else:
+            if not p1_done.is_set():
+                with lock:
+                    saw_concurrent_with_p1.append(pnum)
+            pool_barrier.wait()
+
+    prov = _FakeGemini(model="gemini-4-hydrogen", on_generate=_on_gen)
+    run_dir = repo.run_dir("mock-warmup", "g4-warm-1", kind="experiment")
+    envelope = run_extraction_pipeline(
+        cfg,
+        pdf_path,
+        run_dir,
+        use_batch=False,
+        max_workers=4,
+        cost_ceiling_usd=1.00,
+        primary_provider_override=prov,
+        rescue_provider_override=MockProvider(),
+        paths=repo,
+    )
+
+    assert prov.created_caches == 0
+    assert saw_concurrent_with_p1 == []
+    assert started_order[0] == 1
+    assert set(started_order[1:]) == {2, 3, 4}
+    assert envelope["page_count"] == 4
+    assert all(p["status"] == "extracted" for p in envelope["pages"])
+
+
+def test_gemini_38_flash_does_not_serialize_page_1(tmp_path: Path):
+    import threading
+
+    _FakeGemini = _make_fake_gemini_class()
+    for idx, (enable_cache, cache_ret) in enumerate(((True, "cachedContents/fake-1"), (False, None))):
+        sub = tmp_path / f"case_{idx}"
+        sub.mkdir()
+        repo, cfg, pdf_path = _setup_multipage_mock_repo(
+            sub,
+            page_count=4,
+            extraction_overrides={
+                "enable_context_cache": enable_cache,
+                "continuation_arbiter_model": "gemini-3.8-flash",
+            },
+        )
+        barrier = threading.Barrier(4, timeout=3.0)
+        prov = _FakeGemini(
+            model="gemini-3.8-flash",
+            on_generate=lambda _pnum, _req, b=barrier: b.wait(),
+            cache_name_to_return=cache_ret,
+        )
+        run_dir = repo.run_dir("mock-warmup", f"g38-{idx}", kind="experiment")
+        envelope = run_extraction_pipeline(
+            cfg,
+            pdf_path,
+            run_dir,
+            use_batch=False,
+            max_workers=4,
+            cost_ceiling_usd=1.00,
+            primary_provider_override=prov,
+            rescue_provider_override=MockProvider(),
+            paths=repo,
+        )
+        assert envelope["page_count"] == 4
+        assert all(p["status"] == "extracted" for p in envelope["pages"])
+
+
+def test_mock_provider_with_gemini_4_model_name_does_not_serialize_page_1(tmp_path: Path):
+    import re
+    import threading
+
+    repo, cfg, pdf_path = _setup_multipage_mock_repo(tmp_path, page_count=4)
+    barrier = threading.Barrier(4, timeout=3.0)
+
+    def _responder(req: ProviderRequest):
+        m = re.search(r"leaf (\d+) of", req.dynamic_suffix or "")
+        assert m is not None
+        barrier.wait()
+        return _make_ok_wire(int(m.group(1)))
+
+    run_dir = repo.run_dir("mock-warmup", "mock-g4", kind="experiment")
+    envelope = run_extraction_pipeline(
+        cfg,
+        pdf_path,
+        run_dir,
+        use_batch=False,
+        max_workers=4,
+        cost_ceiling_usd=1.00,
+        primary_provider_override=MockProvider(model="gemini-4-hydrogen", responder=_responder),
+        rescue_provider_override=MockProvider(),
+        paths=repo,
+    )
+    assert envelope["page_count"] == 4
+    assert all(p["status"] == "extracted" for p in envelope["pages"])
+
+
+def test_gemini_4_single_page_and_single_worker_and_warmup_ceiling_edge_cases(tmp_path: Path):
+    from PIL import Image
+
+    from akshara.core.cost import CostLedger
+    from akshara.core.run_log import RunLogger
+    from akshara.extraction.live_runner import _needs_implicit_cache_warmup, run_concurrent_live_primary
+    from akshara.source.pdf_ingest import PagePreflight
+
+    _FakeGemini = _make_fake_gemini_class()
+
+    # 1) Single-page run: warmup predicate False, page 1 extracted cleanly
+    sub1 = tmp_path / "single_page"
+    sub1.mkdir()
+    repo1, cfg1, pdf1 = _setup_multipage_mock_repo(
+        sub1,
+        page_count=1,
+        extraction_overrides={"continuation_arbiter_model": "gemini-4-hydrogen"},
+    )
+    prov1 = _FakeGemini(model="gemini-4-hydrogen")
+    assert not _needs_implicit_cache_warmup(provider=prov1, cache_name=None, candidates=[1], workers=4)
+    env1 = run_extraction_pipeline(
+        cfg1,
+        pdf1,
+        repo1.run_dir("mock-warmup", "p1", kind="experiment"),
+        use_batch=False,
+        max_workers=4,
+        cost_ceiling_usd=1.00,
+        primary_provider_override=prov1,
+        rescue_provider_override=MockProvider(),
+        paths=repo1,
+    )
+    assert env1["page_count"] == 1
+    assert env1["pages"][0]["status"] == "extracted"
+
+    # 2) Single-worker run: warmup predicate False, all 3 pages extracted cleanly
+    sub2 = tmp_path / "single_worker"
+    sub2.mkdir()
+    repo2, cfg2, pdf2 = _setup_multipage_mock_repo(
+        sub2,
+        page_count=3,
+        extraction_overrides={"continuation_arbiter_model": "gemini-4-hydrogen"},
+    )
+    prov2 = _FakeGemini(model="gemini-4-hydrogen")
+    assert not _needs_implicit_cache_warmup(provider=prov2, cache_name=None, candidates=[1, 2, 3], workers=1)
+    env2 = run_extraction_pipeline(
+        cfg2,
+        pdf2,
+        repo2.run_dir("mock-warmup", "w1", kind="experiment"),
+        use_batch=False,
+        max_workers=1,
+        cost_ceiling_usd=1.00,
+        primary_provider_override=prov2,
+        rescue_provider_override=MockProvider(),
+        paths=repo2,
+    )
+    assert env2["page_count"] == 3
+    assert all(p["status"] == "extracted" for p in env2["pages"])
+
+    # 3) Warmup candidates[0] hitting CostCeilingExceeded handled cleanly via _record_page_result
+    sub3 = tmp_path / "ceiling"
+    sub3.mkdir()
+    renders_dir = sub3 / "renders"
+    raw_dir = sub3 / "raw"
+    renders_dir.mkdir()
+    raw_dir.mkdir()
+    preflights = {}
+    for p in (1, 2, 3):
+        Image.new("RGB", (60, 80), color=(255, 255, 255)).save(renders_dir / f"page_{p:04d}.png")
+        preflights[p] = PagePreflight(
+            page_number=p,
+            width_pt=595.0,
+            height_pt=842.0,
+            witness_text="text",
+            witness_char_count=4,
+            global_ink_ratio=0.05,
+            max_tile_ink_ratio=0.1,
+            is_blank_or_tissue=False,
+            likely_sideways=False,
+            source_page_sha256=f"sha-{p}",
+        )
+    prov3 = _FakeGemini(model="gemini-4-hydrogen")
+    assert _needs_implicit_cache_warmup(provider=prov3, cache_name=None, candidates=[1, 2, 3], workers=4)
+    ledger = CostLedger(sub3 / "cost_ledger.json", ceiling_usd=0.001, default_reservation_usd=0.005)
+    page_records: dict[int, dict] = {}
+    blocks_by_page: dict[int, list] = {}
+    run_concurrent_live_primary(
+        primary_provider=prov3,
+        secondary_fallback=None,
+        candidates=[1, 2, 3],
+        renders_dir=renders_dir,
+        raw_dir=raw_dir,
+        preflights=preflights,
+        total_pdf_pages=3,
+        settings={"max_output_tokens": 65536},
+        system_prompt="sys",
+        extract_prompt="ext",
+        cache_name=None,
+        book_glossary_hint="",
+        workers=4,
+        ledger=ledger,
+        page_records=page_records,
+        blocks_by_page=blocks_by_page,
+        logger=RunLogger(sub3),
+    )
+    assert set(page_records) == {1, 2, 3}
+    for p in (1, 2, 3):
+        assert page_records[p]["status"] == "fail_closed"
+        assert "halted_by_cost_ceiling" in page_records[p]["provenance"]["reason"]
+        assert blocks_by_page[p] == []
