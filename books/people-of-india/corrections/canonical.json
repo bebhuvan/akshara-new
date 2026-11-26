@@ -5491,6 +5491,514 @@
       "reviewer": "fidelity-lead",
       "note": "Resolve verified gutter <unclear> span(s) in p0465-b0041 against 400-DPI crop / 3x PDF gutter strip.",
       "created_at": "2026-11-22T19:20:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0465-b0005-tbl044-spans",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0005",
+      "anchor_text": "PROPOR- TIONS OF HEAD. | DIMENSIONS OF NOSE. | PROPOR- TIONS OF NOSE. | STATURE. | RELATIVE PROMINENCE OF ROOT OF NOSE.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PROPOR- TIONS OF HEAD.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "DIMENSIONS OF NOSE.",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPOR- TIONS OF NOSE.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.",
+          "colspan": 3,
+          "rowspan": 2
+        },
+        {
+          "text": "RELATIVE PROMINENCE OF ROOT OF NOSE.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 464-465 scans (tbl-044): restore exact printed colspans/rowspans (2+6+3+3+5 = 19 recto cols, STATURE rowspan=2) so all 30 columns align with their data.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0465-b0006-tbl044-spans",
+      "page_number": 465,
+      "block_id_hint": "p0465-b0006",
+      "anchor_text": "CEPHALIC INDEX. | HEIGHT. | BREADTH. | NASAL INDEX. | External orbital breadth (average). | Bi-orbital nasal arc (average). | ORBITO-NASAL INDEX.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "CEPHALIC INDEX.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "HEIGHT.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "BREADTH.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "NASAL INDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "External orbital breadth (average).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Bi-orbital nasal arc (average).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "ORBITO-NASAL INDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 464-465 scans (tbl-044): restore exact printed colspans/rowspans (CEPHALIC INDEX colspan=2, External orbital/Bi-orbital colspan=1 rowspan=2, ORBITO-NASAL INDEX colspan=3).",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0439-b0016-gutter-baluchistan",
+      "page_number": 439,
+      "block_id_hint": "p0439-b0016",
+      "anchor_text": "ALUCHISTAN.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[…]ALUCHISTAN.",
+          "colspan": 19,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI p. 439 scan: initial letter is clipped in the binding gutter leaving ALUCHISTAN.; marked diplomatically as […]ALUCHISTAN. per AGENTS.md §D4.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0439-b0007-gutter",
+      "page_number": 439,
+      "block_id_hint": "p0439-b0007",
+      "anchor_text": "PHALIC\nIDEX. | HEIGHT. | BREADTH. | NASAL INDEX. | AVERAGE\nDIMENSIONS. | ORBITO-NASAL\nINDEX.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "PHALIC\n[…]DEX.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "HEIGHT.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "BREADTH.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "NASAL INDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "AVERAGE\nDIMENSIONS.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "ORBITO-NASAL\nINDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 438-439 scans (tbl-037): N is clipped in the gutter leaving PHALIC / […]DEX. (joining verso C / I cleanly as C[…]PHALIC I[…]DEX.).",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0442-b0007-caps",
+      "page_number": 442,
+      "block_id_hint": "p0442-b0007",
+      "anchor_text": "Length (Glabel-lo-occipital). | Breadth (Extreme). | Cep In",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>Length (Glabel-lo-occipital).</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Breadth (Extreme).</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "CEP\nIN",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 442-443 scans (tbl-038): printed small-caps CEP / IN matches recto PHALIC / DEX., fixing mixed-case CepHALIC InDEX.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0447-b0006-gutter",
+      "page_number": 447,
+      "block_id_hint": "p0447-b0006",
+      "anchor_text": "ROPOR-\nONS OF\nHEAD. | DIMENSIONS OF NOSE. | PROPOR-\nTIONS OF\nNOSE. | STATURE. | RELATIVE PROMINENCE\nOF ROOT OF NOSE.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[…]ROPOR-\n[…]ONS OF\nHEAD.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "DIMENSIONS OF NOSE.",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPOR-\nTIONS OF\nNOSE.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.",
+          "colspan": 3,
+          "rowspan": 2
+        },
+        {
+          "text": "RELATIVE PROMINENCE\nOF ROOT OF NOSE.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 446-447 scans (tbl-039): left gutter clips P and TI on p. 447; marked diplomatically with […] per AGENTS.md §D4.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0447-b0007-gutter",
+      "page_number": 447,
+      "block_id_hint": "p0447-b0007",
+      "anchor_text": "EPHALIC\nINDEX. | HEIGHT. | BREADTH. | NASAL INDEX. | External bi-orbital\nBreadth (average). | Bi-orbito nasal arc\n(average). | ORBITO-NASAL\nINDEX.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[…]EPHALIC\nINDEX.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "HEIGHT.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "BREADTH.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "NASAL INDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "External bi-orbital\nBreadth (average).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Bi-orbito nasal arc\n(average).",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "ORBITO-NASAL\nINDEX.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 446-447 scans (tbl-039): left gutter clips C on p. 447; marked diplomatically as […]EPHALIC INDEX. per AGENTS.md §D4.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0451-b0006-gutter",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0006",
+      "anchor_text": "AD. | PROPORTIONS OF\nHEAD. | DIMENSIONS OF NOSE. | PROPORTIONS OF\nNOSE. | STATURE.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "[…]AD.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF\nHEAD.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "DIMENSIONS OF NOSE.",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPORTIONS OF\nNOSE.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 450-451 scans (tbl-040): left gutter clips HE before AD.; marked diplomatically as […]AD. per AGENTS.md §D4.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0451-b0007-gutter",
+      "page_number": 451,
+      "block_id_hint": "p0451-b0007",
+      "anchor_text": "EADTH\nREME). | Cephalic Index. | Height. | Breadth. | Nasal Index. | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "<sc>[…]EADTH\n[…]REME).</sc>",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Cephalic Index.</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Height.</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Breadth.</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "<sc>Nasal Index.</sc>",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 450-451 scans (tbl-040): left gutter clips BR and (EXT before EADTH / REME).; marked diplomatically with […] per AGENTS.md §D4.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0456-b0006-gutter",
+      "page_number": 456,
+      "block_id_hint": "p0456-b0006",
+      "anchor_text": "Number of subjects. | Name of Tribe or Caste. | Language or Dialect. | Locality. | DIMENSIONS OF HEAD. | PROPO TIONS HEA",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Number of subjects.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "<sc>Name of Tribe or Caste.</sc>",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "Language or Dialect.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "Locality.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "DIMENSIONS OF HEAD.",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPO[…]\nTIONS[…]\nHEA[…]",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 456-457 scans (tbl-042): right gutter clips R-, OF, D. on p. 456; marked diplomatically with […] per AGENTS.md §D4.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0456-b0007-gutter",
+      "page_number": 456,
+      "block_id_hint": "p0456-b0007",
+      "anchor_text": "LENGTH (GLABELLO-OCCIPITAL). | BREADTH (EXTREME). | CEPHA INDE",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "LENGTH (GLABELLO-OCCIPITAL).",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "BREADTH (EXTREME).",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "CEPHA[…]\nINDE[…]",
+          "colspan": 2,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 456-457 scans (tbl-042): right gutter clips LIC and X. on p. 456; marked diplomatically with […] per AGENTS.md §D4.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0460-b0005-gutter",
+      "page_number": 460,
+      "block_id_hint": "p0460-b0005",
+      "anchor_text": "Number of subjects. | NAME OF TRIBE OR CASTE. | Language or Dialect. | Locality. | DIMENSIONS OF HEAD. | PR",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Number of subjects.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "NAME OF TRIBE OR CASTE.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Language or Dialect.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Locality.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "DIMENSIONS OF HEAD.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "PR\nTIO\nH",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 460-461 scans (tbl-043): verso prints 3 lines PR / TIO / H, enabling clean line-by-line gutter join with recto.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0460-b0006-gutter",
+      "page_number": 460,
+      "block_id_hint": "p0460-b0006",
+      "anchor_text": "LENGTH (GLABELLO-OCCIPITAL). | BREADTH (EXTREME). | CE",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "LENGTH (GLABELLO-OCCIPITAL).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "BREADTH (EXTREME).",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "CE\nI",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 460-461 scans (tbl-043): verso prints 2 lines CE / I, enabling clean line-by-line gutter join with recto ALIC / EX.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-poi-p0461-b0006-gutter",
+      "page_number": 461,
+      "block_id_hint": "p0461-b0006",
+      "anchor_text": "OR-\nOF\nD. | DIMENSIONS OF NOSE. | PROPOR-\nTIONS OF\nNOSE. | STATURE. | RELATIVE PROMINENCE OF\nROOT OF NOSE.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "OR-\nS OF\n[…]D.",
+          "colspan": 2,
+          "rowspan": 1
+        },
+        {
+          "text": "DIMENSIONS OF NOSE.",
+          "colspan": 6,
+          "rowspan": 1
+        },
+        {
+          "text": "PROPOR-\nTIONS OF\nNOSE.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "STATURE.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "RELATIVE PROMINENCE OF\nROOT OF NOSE.",
+          "colspan": 5,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI pp. 460-461 scans (tbl-043): recto prints OR- / S OF / […]D. (matching verso PR / TIO / H -> PR[…]OR- TIO[…]S OF H[…]D.).",
+      "created_at": "2026-11-26T06:28:00+00:00"
     }
   ]
 }

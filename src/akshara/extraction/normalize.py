@@ -838,9 +838,9 @@ def _sub_callout_pattern(
 
     def _repl(m: re.Match[str]) -> str:
         nonlocal used
-        if used >= limit:
+        if used >= limit or (m.group(4) is not None and m.start() == 0 and not at_line_start):
             return m.group(0)
-        if m.group(4) is not None and m.start() == 0 and not at_line_start:
+        if m.group(1) and m.start() > 0 and text[m.start() - 1].isalpha() and re.match(r"\s+[a-z]", text[m.end() :]):
             return m.group(0)
         used += 1
         if m.group(2) is not None:

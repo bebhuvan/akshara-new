@@ -828,6 +828,28 @@
       "note": "Checked PDF p. 150 on the scan: Matthew Arnold verse quoted inside note 1. Was typed verse and published as main text; its printed lines are kept (D73).",
       "created_at": "2026-11-24T12:00:00+00:00",
       "replacement_keeps_lines": true
+    },
+    {
+      "correction_id": "m6b-ehi-p0536-b0011-gangai-konda",
+      "page_number": 536,
+      "block_id_hint": "p0536-b0011",
+      "anchor_text": "Rājendra-Choladeva I, surnamed Gaṅgai-koṇḍa, son and successor of Rājarāja, continued his father's ambitious career, with added vigour and even more conspicuous success. His fleet, crossing the Bay of Bengal, attacked and captured Kaḍāram (Kidāram), the ancient capital of the kingdom of Prome or Pegu, and also the seaports of Takkolam and Matama, or Martaban, on the same coast. The fall of these towns involved the temporary annexation of the whole kingdom of Pegu to the Chola empire.4 Two granite pillars still",
+      "op": "set_text",
+      "replacement_tagged_text": "Rājendra-Choladeva I, surnamed Gangai-konda, son and successor of Rājarāja, continued his father's ambitious career, with added vigour and even more conspicuous success. His fleet, crossing the Bay of Bengal, attacked and captured Kaḍāram (Kidāram), the ancient capital of the kingdom of Prome or Pegu, and also the seaports of Takkolam and Matama, or Martaban, on the same coast. The fall of these towns involved the temporary annexation of the whole kingdom of Pegu to the Chola empire.<sup>4</sup> Two granite pillars still",
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 450-DPI p. 536 scan: body prints plain Gangai-konda (no dot over n, no underdots on nd); removed model-added diacritics per AGENTS.md §D4.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-ehi-p0536-b0010-margin-konda",
+      "page_number": 536,
+      "block_id_hint": "p0536-b0010",
+      "anchor_text": "Rājendra I, Gaṅgaikoṇḍa, acc. A. D. 1018.3",
+      "op": "set_text",
+      "replacement_tagged_text": "Rājendra I, Gaṅgai-konda, <i>acc.</i> A. D. 1018.<sup>3</sup>",
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 450-DPI p. 536 scan: margin note prints Gaṅgai-/konda with dot over n and no underdots on nd; removed model-added underdots per AGENTS.md §D4.",
+      "created_at": "2026-11-26T06:28:00+00:00"
     }
   ]
 }

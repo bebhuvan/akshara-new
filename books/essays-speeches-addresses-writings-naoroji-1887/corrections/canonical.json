@@ -4476,6 +4476,33 @@
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E1 gemini-4-neon + 300-DPI scan: normalize clean line wrap and superscript * in remark cell.",
       "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6b-naoroji-p0074-b0006-plain-asterisk",
+      "page_number": 74,
+      "block_id_hint": "p0074-b0006",
+      "anchor_text": " | 59,652,000 | One-tenth, for purposes mentioned at * in Appendix A.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "59,652,000",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "One-tenth, for purposes mentioned at * in Appendix A.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 300-DPI p. 74 scan: asterisk refers to Appendix A (not page footnote sec-07-fn-020); keeping plain * unlinks the false callout so CSV keeps * and fn-020 stops printing twice.",
+      "created_at": "2026-11-26T06:28:00+00:00"
     }
   ]
 }

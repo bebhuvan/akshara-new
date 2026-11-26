@@ -5646,6 +5646,135 @@
       "reviewer": "scan-check:m6-e1-e2 (Antigravity, AI)",
       "note": "E1 gemini-4-hydrogen + 360-DPI crops (e1_madras3_p0121_t3_left/right.png): restore exact 38-col Table 3 figures over legacy 3.6-flash fallback.",
       "created_at": "2026-11-25T18:34:57.510317+00:00"
+    },
+    {
+      "correction_id": "m6b-madras3-p0013-b0003-spans",
+      "page_number": 13,
+      "block_id_hint": "p0013-b0003",
+      "anchor_text": "No. | ARTICLES. | IMPORTED. | EXPORTED. | Total Customs.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "No.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "ARTICLES.",
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "text": "IMPORTED.",
+          "colspan": 16,
+          "rowspan": 1
+        },
+        {
+          "text": "EXPORTED.",
+          "colspan": 16,
+          "rowspan": 1
+        },
+        {
+          "text": "Total Customs.",
+          "colspan": 3,
+          "rowspan": 2
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 234-ppi p. 13 scan: IMPORTED and EXPORTED each span 16 columns (3+3+1+1+1+1+3+3), aligning all 3 header rows to 37 columns with 0 header grid overflows.",
+      "created_at": "2026-11-26T06:28:00+00:00"
+    },
+    {
+      "correction_id": "m6b-madras3-p0013-b0004-spans",
+      "page_number": 13,
+      "block_id_hint": "p0013-b0004",
+      "anchor_text": "Weighing Articles. | Measuring Articles. | Extra Articles. | Pieces. | Parcels. | Corge, or Score by Number. | Price. | Customs. | Weighing Articles. | Measuring Articles. | Extra Articles. | Score. | Pieces. | Parcels. | Price. | Customs.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Weighing Articles.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Measuring Articles.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Extra Articles.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Pieces.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Parcels.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Corge, or Score by Number.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Price.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Customs.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Weighing Articles.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Measuring Articles.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Extra Articles.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Score.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Pieces.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Parcels.",
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "text": "Price.",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "Customs.",
+          "colspan": 3,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "scan-check:builder-m6b (AI)",
+      "note": "Checked 234-ppi p. 13 scan: IMPORTED Price spans 3 columns (Pagodas, Fanams, Anas), matching EXPORTED Price and row 2 leaf units.",
+      "created_at": "2026-11-26T06:28:00+00:00"
     }
   ]
 }
