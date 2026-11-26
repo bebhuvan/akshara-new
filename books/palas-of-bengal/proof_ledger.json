@@ -30,7 +30,7 @@
           "kind": "scan_check",
           "verify_id": "scan-check-2026-11-26-m6b-e3b",
           "base_run_id": "g38-canonical-v1",
-          "verifications_sha256": "35858ad66c65bcc832366823d587f9e9aa29cbb2c1fd0648d332834927901d51",
+          "verifications_sha256": "7d464c67212411b9ceef25018b4333681c8008224aa24e8efa1c1b26dd34ba3f",
           "reread_block_ids": [
             "p0028-b0003"
           ],
@@ -69,7 +69,7 @@
           "kind": "scan_check",
           "verify_id": "scan-check-2026-11-26-m6b-e3b",
           "base_run_id": "g38-canonical-v1",
-          "verifications_sha256": "35858ad66c65bcc832366823d587f9e9aa29cbb2c1fd0648d332834927901d51",
+          "verifications_sha256": "7d464c67212411b9ceef25018b4333681c8008224aa24e8efa1c1b26dd34ba3f",
           "reread_block_ids": [
             "p0034-b0005"
           ],
@@ -85,7 +85,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "633bcaccca99d3b36c7ade27463e0e794f377d41860fe49690489809aa067d50",
-      "page_text_sha256": "76d7e015d24e805385e1c5728f8fb3b2be831b43ff93999f84170d10f6cc1e1e",
+      "page_text_sha256": "66f3c5edac62f68361cd8e445876ead7c04f2edd19ef86223cba07415ad68635",
       "reviewer": "audit-book:gemini-4-neon",
       "verified_at": "2026-11-22T09:44:28.147169+00:00",
       "evidence": {
@@ -108,7 +108,7 @@
           "kind": "scan_check",
           "verify_id": "scan-check-2026-11-26-m6b-e3b",
           "base_run_id": "g38-canonical-v1",
-          "verifications_sha256": "35858ad66c65bcc832366823d587f9e9aa29cbb2c1fd0648d332834927901d51",
+          "verifications_sha256": "7d464c67212411b9ceef25018b4333681c8008224aa24e8efa1c1b26dd34ba3f",
           "reread_block_ids": [
             "p0041-b0008"
           ],
@@ -148,7 +148,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "27675aafcad66ed07fb1249c80f51727975e2bfc7a5bb71ce18f23f1731c0264",
-      "page_text_sha256": "e38e1e6221c8224b7c04b5957a3465807cd60c5873e7568e5770af6704cc1fc0",
+      "page_text_sha256": "643444b98df9f700b9b5e2bc73675513e9b3c3a4f1226cb09e5c935dc6fddb36",
       "reviewer": "audit-book:gemini-4-neon",
       "verified_at": "2026-11-22T09:44:28.147169+00:00",
       "evidence": {
@@ -171,7 +171,7 @@
           "kind": "scan_check",
           "verify_id": "scan-check-2026-11-26-m6b-e3b",
           "base_run_id": "g38-canonical-v1",
-          "verifications_sha256": "35858ad66c65bcc832366823d587f9e9aa29cbb2c1fd0648d332834927901d51",
+          "verifications_sha256": "7d464c67212411b9ceef25018b4333681c8008224aa24e8efa1c1b26dd34ba3f",
           "reread_block_ids": [
             "p0122-b0009"
           ],

@@ -13,7 +13,7 @@
       "category": "footnote_marker_mismatch",
       "token": "1 'Observe that 32 valls is a tola'",
       "verdict": "printed_as_read",
-      "note": "Re-verified on 300-DPI p. 210 scan after E3a fixed line 11 m[ahmūdīs] -> m[ahmūdis]: 1909 Clarendon Press compositor omitted inline callout 1 in body for footnote 1."
+      "note": "Re-verified on 600-DPI p. 210 scan (Round 2 B2): line 11 prints m[ahmūdīs] with macron on ī (E3a false alarm reverted); 1909 Clarendon Press compositor omitted inline callout 1 in body for footnote 1."
     }
   ]
 }

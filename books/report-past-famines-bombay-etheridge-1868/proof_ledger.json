@@ -827,7 +827,7 @@
       "status": "machine_reread",
       "signoff_method": "machine_reread",
       "source_page_sha256": "2b3b66bb186120c315afedc7c3b37e57a6ece38c0ee02d91284671b388002694",
-      "page_text_sha256": "3cbbf063ca0782eff98b4f014539e93716558fd29919aba8510f63679fd95534",
+      "page_text_sha256": "795934c2ed6e400bc490ea6fe1744775f3682106d22bfc07c6d4fa832e0b04c4",
       "reviewer": "visual-audit",
       "verified_at": "2026-11-17T22:00:00Z",
       "evidence": {
@@ -850,7 +850,7 @@
           "kind": "scan_check",
           "verify_id": "scan-check-2026-11-26-m6b-e3b",
           "base_run_id": "g38-batch-v1",
-          "verifications_sha256": "708ef5db6f63734206c6b77f4820aa634f34b69d0a6b33634f3ab7c8ca1b3d25",
+          "verifications_sha256": "8829d30506d8e2b86ef35841f056d7a6dfd00c6e154cf813fbca80cd4c527ab5",
           "reread_block_ids": [
             "p0263-b0006"
           ],

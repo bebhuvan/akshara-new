@@ -106,11 +106,52 @@
       "page_number": 158,
       "block_id_hint": "p0158-b0012",
       "anchor_text": "Magaram | or | Jany. | has 30 days. | Caretadagam | or | July | has 31 days.",
-      "op": "set_text",
-      "replacement_tagged_text": "Magaram | or | Jany. | has 30 days. | Carctadagam | or | July | has 31 days.",
+      "op": "set_cells",
       "reviewer": "builder",
       "created_at": "2026-11-26T02:09:10.001739+00:00",
-      "note": "E3b-P1 (m6b-e3b-hot-books-v1) 350/600-DPI scan verified: scan prints 'Carctadagam'"
+      "note": "E3b-P1 + R2 B4 450-DPI scan verified (set_cells): scan prints 'Carctadagam' in cell 4.",
+      "replacement_cells": [
+        {
+          "text": "Magaram",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "or",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Jany.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "has 30 days.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Carctadagam",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "or",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "July",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "has 31 days.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
     },
     {
       "correction_id": "m6b-e3b-p1-letters-p0162-b0005",

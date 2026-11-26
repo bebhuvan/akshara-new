@@ -29,7 +29,7 @@
       "category": "diacritic_audit",
       "token": "Gaṅgegoṇḍā",
       "verdict": "corrected_and_verified",
-      "note": "E3b-P1 350-DPI scan verified 'Daṇḍabukti' (margin), 'Gaṅgegoṇḍā', and 'Gaṅgā-vijayī'."
+      "note": "E3b-P1 + R2 450-DPI scan verified 'Daṇḍabukti' (margin), 'Gaṅgegoṇḍā', 'Gangā-vijayī' (plain n), and 'Śastrī' (short a)."
     },
     {
       "page_number": 122,
@@ -37,7 +37,7 @@
       "category": "diacritic_audit",
       "token": "Nuṣratjangi",
       "verdict": "corrected_and_verified",
-      "note": "E3b-P1 350-DPI scan verified 'Tarīkh-i-Nuṣratjangi', 'SARAŚWATI', and 'Catuḥśatikā'."
+      "note": "E3b-P1 + R2 450-DPI scan verified 'Tarīkh-i-Nuṣratjangi', 'Jimutavāhana', 'SARAŚWATI', roman 'or', and 'Catuḥśatikā'."
     }
   ]
 }

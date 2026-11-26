@@ -447,11 +447,37 @@
       "page_number": 20,
       "block_id_hint": "p0020-b0007",
       "anchor_text": "5 | Kadphises I. | ΧΟΡΑΝCY ΖΑΟΟΥ\nΚΟΖΟΛΑ\nΚΑΔΑΦΕϹ.\nHead of the king r., diademed, and closely resembling that of Augustus. | Not figured. | ibid., Pl. XXV, 5.",
-      "op": "set_text",
-      "replacement_tagged_text": "5 | Kadphises I. | ΧΟΡΑΝϹΥ ΖΑΟΟΥ\nΚΟΖΟΛΑ\nΚΑΔΑΦΕϹ.\nHead of the king r., diademed, and closely resembling that of Augustus. | Not figured. | ibid., Pl. XXV, 5.",
+      "op": "set_cells",
       "reviewer": "scan-check:fidelity-lead",
-      "note": "Checked on the scan by the fidelity lead, 2026-11-15: Greek coin legend: lunate sigma and upsilon, as elsewhere in the legend",
-      "created_at": "2026-11-15T02:58:26.305070+00:00"
+      "note": "Checked on the scan by the fidelity lead, 2026-11-15 (converted to set_cells in M6b R2 B4): Greek coin legend prints lunate sigma (Ϲ) and upsilon (Υ): ΧΟΡΑΝϹΥ.",
+      "created_at": "2026-11-15T02:58:26.305070+00:00",
+      "replacement_cells": [
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Kadphises I.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ΧΟΡΑΝϹΥ ΖΑΟΟΥ\nΚΟΖΟΛΑ\nΚΑΔΑΦΕϹ.\nHead of the king r., diademed, and closely resembling that of Augustus.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Not figured.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "ibid., Pl. XXV, 5.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ]
     },
     {
       "correction_id": "scan-check-2026-11-15-p0284-b0010",
@@ -835,9 +861,9 @@
       "block_id_hint": "p0536-b0011",
       "anchor_text": "Rājendra-Choladeva I, surnamed Gaṅgai-koṇḍa, son and successor of Rājarāja, continued his father's ambitious career, with added vigour and even more conspicuous success. His fleet, crossing the Bay of Bengal, attacked and captured Kaḍāram (Kidāram), the ancient capital of the kingdom of Prome or Pegu, and also the seaports of Takkolam and Matama, or Martaban, on the same coast. The fall of these towns involved the temporary annexation of the whole kingdom of Pegu to the Chola empire.4 Two granite pillars still",
       "op": "set_text",
-      "replacement_tagged_text": "Rājendra-Choladeva I, surnamed Gangai-konda, son and successor of Rājarāja, continued his father's ambitious career, with added vigour and even more conspicuous success. His fleet, crossing the Bay of Bengal, attacked and captured Kaḍāram (Kidāram), the ancient capital of the kingdom of Prome or Pegu, and also the seaports of Takkolam and Matama, or Martaban, on the same coast. The fall of these towns involved the temporary annexation of the whole kingdom of Pegu to the Chola empire.<sup>4</sup> Two granite pillars still",
+      "replacement_tagged_text": "Rājendra-Choladeva I, surnamed Gangai-konda, son and successor of Rājarāja, continued his father's ambitious career, with added vigour and even more conspicuous success. His fleet, crossing the Bay of Bengal, attacked and captured Kadāram (Kidāram), the ancient capital of the kingdom of Prome or Pegu, and also the seaports of Takkolam and Matama, or Martaban, on the same coast. The fall of these towns involved the temporary annexation of the whole kingdom of Pegu to the Chola empire.<sup>4</sup> Two granite pillars still",
       "reviewer": "scan-check:builder-m6b (AI)",
-      "note": "Checked 450-DPI p. 536 scan: body prints plain Gangai-konda (no dot over n, no underdots on nd); removed model-added diacritics per AGENTS.md §D4.",
+      "note": "Checked 450-DPI p. 536 scan (M6b + R2 N8): body prints plain Gangai-konda and plain Kadāram (no underdot on d) per AGENTS.md §D4.",
       "created_at": "2026-11-26T06:28:00+00:00"
     },
     {
@@ -868,9 +894,9 @@
       "block_id_hint": "p0054-b0010",
       "anchor_text": "2 The Sākya territory, to the north of the modern Bastī and Gorakhpur Districts, was a dependency of Kosala. ‘The Blessed One also is of Kosala’ (Rockhill, Life of the Buddha, p. 114). See also Jātaka No. 465 (Cambridge transl., iv, 92).",
       "op": "set_text",
-      "replacement_tagged_text": "<sup>2</sup> The Śākya territory, to the north of the modern Bastī and Gorakhpur Districts, was a dependency of Kosala. ‘The Blessed One also is of <i>Kosala</i>’ (Rockhill, <i>Life of the Buddha</i>, p. 114). See also <i>Jātaka</i> No. 465 (Cambridge transl., iv, 92).",
+      "replacement_tagged_text": "<sup>2</sup> The Śākya territory, to the north of the modern Bastī and Gorakhpur Districts, was a dependency of Kosala. ‘The Blessed One also is of Kosala’ (Rockhill, <i>Life of the Buddha</i>, p. 114). See also Jātaka No. 465 (Cambridge transl., iv, 92).",
       "reviewer": "scan-check:builder-m6b-e3a (AI)",
-      "note": "E3a 300-DPI scan: footnote 2 prints Śākya with acute accent on Ś.",
+      "note": "E3a 300-DPI + R2 450-DPI scan verified: footnote 2 prints Śākya with acute Ś, and roman Kosala and Jātaka.",
       "created_at": "2026-11-26T06:55:00+00:00"
     },
     {
@@ -945,10 +971,10 @@
       "block_id_hint": "p0251-b0006",
       "anchor_text": "The plot which cost the royal debauchee, Devabhūti, his throne and life was contrived by his Brahman minister Vasudeva, who seems to have controlled the state even during the lifetime of his nominal master.2 Mitradeva, the slayer of Prince Sumitra, probably belonged to the same powerful family, which is known to history as that of the Kāṇvas, or Kāṇvāyanas. The distinct testimony of both the Purāṇas and Bāṇa that Devabhūti, the tenth and last Śuṅga, was the person slain by Vasudeva, the first Kāṇva, forbids the acceptance of Professor Bhandarkar's theory that the Kāṇva dynasty should be regarded as contemporary with the Śuṅga.3",
       "op": "set_text",
-      "replacement_tagged_text": "The plot which cost the royal debauchee, Devabhūti, his throne and life was contrived by his Brahman minister Vasudeva, who seems to have controlled the state even during the lifetime of his nominal master.<sup>2</sup> Mitradeva, the slayer of Prince Sumitra, probably belonged to the same powerful family, which is known to history as that of the Kāṇvas, or Kāṇvāyanas. The distinct testimony of both the Purāṇas and Bāṇa that Devabhūti, the tenth and last Sunga, was the person slain by Vasudeva, the first Kāṇva, forbids the acceptance of Professor Bhandarkar's theory that the Kāṇva dynasty should be regarded as contemporary with the Sunga.<sup>3</sup>",
+      "replacement_tagged_text": "The plot which cost the royal debauchee, Devabhūti, his throne and life was contrived by his Brahman minister Vasudeva, who seems to have controlled the state even during the lifetime of his nominal master.<sup>2</sup> Mitradeva, the slayer of Prince Sumitra, probably belonged to the same powerful family, which is known to history as that of the Kānvas, or Kānvāyanas. The distinct testimony of both the Purānas and Bāna that Devabhūti, the tenth and last Sunga, was the person slain by Vasudeva, the first Kānva, forbids the acceptance of Professor Bhandarkar's theory that the Kānva dynasty should be regarded as contemporary with the Sunga.<sup>3</sup>",
       "reviewer": "builder",
       "created_at": "2026-11-26T02:09:10.001739+00:00",
-      "note": "E3b-P1 (m6b-e3b-hot-books-v1) 350/600-DPI scan verified: scan prints plain 'Sunga' (2x)"
+      "note": "E3b-P1 + R2 450-DPI scan verified: body prints plain 'Sunga' (2x) and plain 'n' (no underdot) in Kānvas, Kānvāyanas, Purānas, Bāna, Kānva (2x)."
     },
     {
       "correction_id": "m6b-e3b-p1-early-p0258-b0007",
@@ -1279,6 +1305,17 @@
       "reviewer": "builder",
       "created_at": "2026-11-26T02:09:10.001739+00:00",
       "note": "E3b-P1 (m6b-e3b-hot-books-v1) 350/600-DPI scan verified: scan prints 'Śīlāditya'"
+    },
+    {
+      "correction_id": "m6b-ehi-p0536-b0016-kadaram",
+      "page_number": 536,
+      "block_id_hint": "p0536-b0016",
+      "anchor_text": "4 V. Kanakasabhai, ‘The Conquest of Bengal and Burma by the Tamils’ (Madras Review, 1902, p. 251). Kidāram or Kaḍāram is supposed to be Tharekhettra, 8 miles west of Prome (Ind. Ant.,",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>4</sup> V. Kanakasabhai, ‘The Conquest of Bengal and Burma by the Tamils’ (<i>Madras Review</i>, 1902, p. 251). Kidāram or Kadāram is supposed to be Tharekhettra, 8 miles west of Prome (<i>Ind. Ant.</i>,",
+      "reviewer": "scan-check:builder-m6b-r2 (AI)",
+      "note": "Checked 450-DPI p. 536 scan (R2 N8): footnote 4 prints plain Kadāram (no underdot on d).",
+      "created_at": "2026-11-26T09:00:00+00:00"
     }
   ]
 }

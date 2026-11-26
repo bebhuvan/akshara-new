@@ -22,6 +22,14 @@
       "token": "1647,983,000",
       "verdict": "printed_as_read",
       "note": "Checked PDF p. 74 at 300 dpi: bottom total literally prints '1647,983,000' without comma. Refreshed after M6b Part A unlinked spurious 'mentioned at * in Appendix A' callout on p0074-b0006."
+    },
+    {
+      "page_number": 478,
+      "block_id": "p0478-b0006",
+      "category": "colonial_number_audit",
+      "token": "331,015,480",
+      "verdict": "corrected_and_verified",
+      "note": "Checked 450-DPI p. 478 scan (R2 N5): 1871 Imports Merchandise prints '331,015,480' (comma, not '.480'); corrected via set_cells."
     }
   ]
 }
