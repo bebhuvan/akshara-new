@@ -752,6 +752,37 @@ def find_ineffective_applied_corrections(
         cleaned = re.sub(r"\[\[(?:NOTE|FOLIO|FNFOLIO|ENDNOTE):[^\]]+\]\]", "", s)
         return " ".join(cleaned.split())
 
+    def _ast_cmp(s: str) -> str:
+        # Keep fraction numerators before `⁄`, strip inline callout superscripts/tags, and join soft line-wrap hyphens.
+        cleaned = re.sub(r"<sup>([^<]*)</sup>(?=\u2044)", r"\1", s)
+        cleaned = re.sub(r"<sup>[^<]*</sup>", "", cleaned)
+        cleaned = re.sub(r"</?(?:i|b|sc|sub|unclear)>", "", cleaned)
+        cleaned = re.sub(r"\[\[(?:NOTE|FOLIO|FNFOLIO|ENDNOTE):[^\]]+\]\]", "", cleaned)
+        cleaned = re.sub(r"([A-Za-z])-\s+([A-Za-z])", r"\1\2", cleaned)
+        cleaned = re.sub(r"[*†‡§‖¶]", "", cleaned)
+        return " ".join(cleaned.split())
+
+    def _cell_present(val: str, ast_norms: list[str]) -> bool:
+        if not val:
+            return True
+        if any(val in av or (len(av) >= 3 and av in val) for av in ast_norms):
+            return True
+        # Handle spread-gutter header merges (e.g. `CE I` merged into `CEPHALIC INDEX.`).
+        parts = [p for p in val.split() if p]
+        if len(parts) >= 2:
+            for av in ast_norms:
+                pos = 0
+                matched_all = True
+                for tok in parts:
+                    found = av.find(tok, pos)
+                    if found == -1:
+                        matched_all = False
+                        break
+                    pos = found + len(tok)
+                if matched_all:
+                    return True
+        return False
+
     hits: list[dict[str, Any]] = []
     for bid in sorted(touched_table_ids):
         post = post_by_id.get(bid)
@@ -774,15 +805,16 @@ def find_ineffective_applied_corrections(
             continue
         if bid in ast_row_cells:
             raw = raw_by_id.get(bid)
-            raw_cells = (
-                [_norm(str(c.get("plain_text") or c.get("text") or "")) for c in (raw.get("cells") or [])]
+            raw_cmp = (
+                [_ast_cmp(str(c.get("text") or c.get("plain_text") or "")) for c in (raw.get("cells") or [])]
                 if raw and raw.get("cells")
                 else []
             )
-            ast_nonempty = [x for x in ast_row_cells[bid] if x]
+            post_cmp = [_ast_cmp(str(c.get("text") or c.get("plain_text") or "")) for c in post["cells"]]
+            ast_cmp = [_ast_cmp(x) for x in ast_row_cells[bid] if x]
             # Verify every newly changed non-empty cell value actually appears in the published AST row.
-            changed_vals = [v for v in post_nonempty if v not in raw_cells]
-            missing_vals = [v for v in changed_vals if not any(v in av or av in v for av in ast_nonempty)]
+            changed_vals = [v for v in post_cmp if v and v not in raw_cmp]
+            missing_vals = [v for v in changed_vals if not _cell_present(v, ast_cmp)]
             if missing_vals:
                 hits.append(
                     {
