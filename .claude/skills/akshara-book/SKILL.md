@@ -67,7 +67,7 @@ uv run akshara verify-hotspots <book_id> --verify-id <verify_id> --cost-ceiling-
 uv run akshara record-rereads <book_id> --verify-id <verify_id>
 ```
 
-Inspect flagged items on scan crops: place verified reading slips in `books/<book_id>/corrections/canonical.json` (or `uv run akshara intake` / `signoff-page`), and record printer-faithful spellings in `books/<book_id>/scan_checks/<date>.json` + `uv run akshara record-scan-checks <book_id> --file <path>`. Recompile and verify:
+Inspect flagged items on scan crops: place verified reading slips in `books/<book_id>/corrections/canonical.json` (or `uv run akshara intake <book_id> --proposal <path>` / `uv run akshara signoff-page <book_id> --pages <spec> --reviewer <name>`), and record printer-faithful spellings in `books/<book_id>/scan_checks/<date>.json` + `uv run akshara record-scan-checks <book_id> --file <path>`. Recompile and verify:
 
 ```bash
 uv run akshara compile <book_id>
