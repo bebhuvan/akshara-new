@@ -1401,3 +1401,85 @@ def test_line_wrap_witness_never_leaks_across_blocks_or_reevals_set_text(tmp_pat
     assert "Brahma-kshatra" in by_id["p0483-b0007"]
     assert "Ballālacharita" in by_id["p0483-b0007"]
     assert "Ballāla-charita" not in by_id["p0483-b0007"]
+
+
+def test_destructive_corrections_refuse_partial_or_fuzzy_larger_block_match() -> None:
+    """AGENTS.md §B5: drop_residue and residue set_type may only remove text their anchor quotes."""
+    from akshara.proofing.corrections import apply_book_corrections
+
+    blocks = [
+        {
+            "block_id": "p0010-b0001",
+            "page_number": 10,
+            "reading_order": 1,
+            "type": "body",
+            "tagged_text": (
+                "Repeated running header fragment followed by a long body paragraph that must "
+                "never be deleted when a re-extraction merges the two blocks together."
+            ),
+            "plain_text": (
+                "Repeated running header fragment followed by a long body paragraph that must "
+                "never be deleted when a re-extraction merges the two blocks together."
+            ),
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0010-b0002",
+            "page_number": 10,
+            "reading_order": 2,
+            "type": "body",
+            "tagged_text": "Exact residue line to drop.",
+            "plain_text": "Exact residue line to drop.",
+            "style_spans": [],
+        },
+        {
+            "block_id": "p0010-b0003",
+            "page_number": 10,
+            "reading_order": 3,
+            "type": "table_row",
+            "tagged_text": "| | | |",
+            "plain_text": "| | | |",
+            "style_spans": [],
+        },
+    ]
+    corrs = [
+        # Partial anchor on hinted merged block -> MUST NOT match (drop_residue)
+        {
+            "correction_id": "c-drop-partial-hint",
+            "page_number": 10,
+            "block_id_hint": "p0010-b0001",
+            "anchor_text": "Repeated running header fragment followed by a long body paragraph",
+            "op": "drop_residue",
+        },
+        # Partial anchor on fallback (no hint) -> MUST NOT match (set_type -> running_header)
+        {
+            "correction_id": "c-settype-partial-fallback",
+            "page_number": 10,
+            "anchor_text": "Repeated running header fragment followed by a long body paragraph",
+            "op": "set_type",
+            "replacement_type": "running_header",
+        },
+        # Full-block anchor -> MUST match cleanly
+        {
+            "correction_id": "c-drop-full",
+            "page_number": 10,
+            "block_id_hint": "p0010-b0002",
+            "anchor_text": "Exact residue line to drop.",
+            "op": "drop_residue",
+        },
+        # Empty anchor on punctuation-only block -> allowed (zero word chars)
+        {
+            "correction_id": "c-drop-punct-only",
+            "page_number": 10,
+            "block_id_hint": "p0010-b0003",
+            "anchor_text": "",
+            "op": "drop_residue",
+        },
+    ]
+    out, report = apply_book_corrections(blocks, corrs)
+    by_id = {b["block_id"]: b for b in out}
+    assert by_id["p0010-b0001"]["type"] == "body"
+    assert by_id["p0010-b0002"]["type"] == "scanner_residue"
+    assert by_id["p0010-b0003"]["type"] == "scanner_residue"
+    assert report["applied"] == 2
+    assert report["unmatched"] == 2

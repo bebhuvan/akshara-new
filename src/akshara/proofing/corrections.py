@@ -673,6 +673,26 @@ def prepare_post_correction_blocks(
     return resolved, corr_report
 
 
+def _destructive_anchor_covers_block(anchor: str, blk_plain: str) -> bool:
+    """Enforce AGENTS.md §B5: destructive ops may only remove text their anchor quotes.
+
+    Permits minor whitespace or re-extraction punctuation drift (at most 20 extra characters
+    and SequenceMatcher ratio >= 0.85, or full containment of the block inside the anchor),
+    while preventing a partial or fuzzy anchor from swallowing a larger merged block.
+    """
+    anc_norm = " ".join(anchor.split())
+    blk_norm = " ".join(blk_plain.split())
+    if not blk_norm:
+        return True
+    if not anc_norm:
+        return not bool(re.search(r"\w", blk_norm))
+    if blk_norm in anc_norm:
+        return True
+    if len(blk_norm) > len(anc_norm) + 20:
+        return False
+    return difflib.SequenceMatcher(None, anc_norm, blk_norm).ratio() >= 0.85
+
+
 def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str, Any]) -> int | None:
     from akshara.core.hashes import nfc_text
 
@@ -681,8 +701,8 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
 
     # 1. If block_id_hint matches AND anchor_text is either absent or reasonably similar, use exact block_id.
     # Block ids are positional, so after re-extraction the same id can name a different block. A short anchor
-    # must therefore be the block's opening words, and a short anchor that removes text must match the block
-    # as a whole (religion-of-the-veda `canon-p0017-b0007-drop`: anchor "v").
+    # must therefore be the block's opening words, and any destructive op (`drop_residue` or retyping to page
+    # furniture) must quote the block's full text (`AGENTS.md` §B5) rather than matching a larger block.
     destructive = corr.get("op") == "drop_residue" or (
         corr.get("op") == "set_type" and corr.get("replacement_type") in _PAGE_FURNITURE_TYPES
     )
@@ -690,14 +710,17 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
         for idx, blk in enumerate(page_blocks):
             if blk["block_id"] == hint_id:
                 blk_plain = nfc_text(str(blk.get("plain_text") or ""))
+                if destructive:
+                    if _destructive_anchor_covers_block(anchor, blk_plain):
+                        return idx
+                    continue
                 if not anchor:
-                    # With nothing quoted, only a block with no words or figures may be removed.
-                    return idx if not (destructive and re.search(r"\w", blk_plain)) else None
+                    return idx
                 sim = difflib.SequenceMatcher(None, anchor, blk_plain).ratio()
                 if len(anchor) >= 12:
                     matches = anchor in blk_plain or sim >= 0.55
                 else:
-                    matches = sim >= 0.55 or (not destructive and blk_plain.lstrip().startswith(anchor))
+                    matches = sim >= 0.55 or blk_plain.lstrip().startswith(anchor)
                 if matches:
                     return idx
 
@@ -706,7 +729,12 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
     # a paragraph containing "130" and deleted it (famines-and-land-assessments p. 25).
     if len(anchor) >= 12:
         substr_hits = [
-            idx for idx, blk in enumerate(page_blocks) if anchor in nfc_text(str(blk.get("plain_text") or ""))
+            idx
+            for idx, blk in enumerate(page_blocks)
+            if anchor in nfc_text(str(blk.get("plain_text") or ""))
+            and (
+                not destructive or _destructive_anchor_covers_block(anchor, nfc_text(str(blk.get("plain_text") or "")))
+            )
         ]
         if len(substr_hits) == 1:
             return substr_hits[0]
@@ -716,6 +744,8 @@ def _locate_target_block_index(page_blocks: list[dict[str, Any]], corr: dict[str
             (
                 (difflib.SequenceMatcher(None, anchor, nfc_text(str(blk.get("plain_text") or ""))).ratio(), idx)
                 for idx, blk in enumerate(page_blocks)
+                if not destructive
+                or _destructive_anchor_covers_block(anchor, nfc_text(str(blk.get("plain_text") or "")))
             ),
             reverse=True,
         )
