@@ -377,6 +377,28 @@ def test_parse_colonial_number_raised_decimals_and_high_denom_fractions() -> Non
     assert parse_colonial_number("+ 57.9") == pytest.approx(57.9)
     assert parse_colonial_number("18 14/77") == pytest.approx(18 + 14 / 77)
     assert parse_colonial_number("1,234 5,678") is None
+    # Mixed grouping separators (period substituted for thousands comma) must return None, not wrong floats
+    for bad in ("23.932,000", "15,000.000", "19,404.000", "27,346.128", "3,46.697", "331,015.480"):
+        assert parse_colonial_number(bad) is None, bad
+    # Valid Western and Indian grouped decimals stay parsed cleanly
+    assert parse_colonial_number("1,234.56") == pytest.approx(1234.56)
+    assert parse_colonial_number("45,98,117") == pytest.approx(4598117.0)
+    assert parse_colonial_number("1,23,456.5") == pytest.approx(123456.5)
+
+
+def test_space_surrounded_metalinguistic_asterisk_not_wrapped_as_callout() -> None:
+    from akshara.extraction.normalize import _wrap_bare_symbols_in_tagged
+
+    # Metalinguistic prose reference ("at * in Appendix A") must stay bare, not become <sup>*</sup>
+    out_meta, hits_meta = _wrap_bare_symbols_in_tagged(
+        "One-tenth, for purposes mentioned at * in Appendix A.", ["*"], max_per_symbol=4, allow_leading_digit=True
+    )
+    assert hits_meta == 0
+    assert out_meta == "One-tenth, for purposes mentioned at * in Appendix A."
+    # Attached callouts ("districts,*", "18,770,551*", "tervals, †") still wrap normally
+    out_att, hits_att = _wrap_bare_symbols_in_tagged("18,770,551* and tervals, †", ["*", "†"], max_per_symbol=4)
+    assert hits_att == 2
+    assert "18,770,551<sup>*</sup>" in out_att and "tervals, <sup>†</sup>" in out_att
 
 
 def test_normalize_table_header_colspans_implicit_stubs_uniform_and_guards() -> None:

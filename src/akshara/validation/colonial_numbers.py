@@ -13,6 +13,9 @@ _COMMA_SPACE_EDGE_DECOR_RE = re.compile(
     r"(?:[\s£$₹\u09f2\u09f3*†‡§‖¶.])+$"
 )
 _INDIAN_GROUPED_NUM_RE = re.compile(r"^-?\d{1,2}(?:,\s*\d{2})+,\s*\d{3}(?:\.\d+)?$")
+# Reject inconsistent mixed grouping separators where a period substitutes for a thousands comma
+# (e.g. "23.932,000" -> never 23.932; "15,000.000" / "27,346.128" / "3,46.697" -> never 15000.0 / 27346.128).
+_MIXED_GROUPING_SEP_RE = re.compile(r"\d\.\d+,|,\d{2,3}\.\d{3}(?!\d)")
 _NUMBER_RE = re.compile(r"^-?\d+(?:\.\d+)?$")
 # Single-cell compound currency e.g. "Rs. 12-8-6", "12/8/6", or "£ 4 12 6" (matching separator style)
 _COMPOUND_TRIPLET_RE = re.compile(
@@ -148,6 +151,8 @@ def parse_colonial_number(cell: str, *, currency_hint: str = "Rs") -> float | No
         edge_clean = _COMMA_SPACE_EDGE_DECOR_RE.sub("", text).strip()
         if not _INDIAN_GROUPED_NUM_RE.match(edge_clean):
             return None
+    if _MIXED_GROUPING_SEP_RE.search(text):
+        return None
 
     cleaned = _STRIP_DECOR_RE.sub("", text).strip().rstrip(".")
     if not cleaned:
