@@ -122,6 +122,6 @@ uv run akshara gc          # dry-run preview; pass --apply to delete regenerable
 
 **Code size.** Files already over 1,000 lines may shrink but never grow (`config/size_ratchet.json`, enforced by `./verify`; D52). Split them when a change touches them, as done for `compiler/margin_notes.py` and `proofing/ledger.py`.
 
-**Candidate status for the Indian economic history collection** (`reviews/2026-11-18-master-canon-110-books-economic-and-general-heritage.md`, checked 2026-11-19).
+**Candidate status for the Indian economic history collection** (`reviews/archive/2026-11-18-master-canon-110-books-economic-and-general-heritage.md`, checked 2026-11-19).
 1. Already compiled in `akshara_new`: all 12 volumes of *The English Factories in India* (`vol-01..vol-12`), Shafaat Ahmad Khan (*The East India Trade in the 17th Century*, 100.0), Dutt's *Early British Rule* (100.0) & *Victorian Age* (95.5), Lajpat Rai's *England's Debt to India* (99.0), and Moreland's *India at the Death of Akbar* (100.0).
 2. Registered and awaiting next wave (`--kind experiment` canary -> `--kind canonical --batch`): `land-systems-british-india-vol-1` (Baden-Powell 1892), `early-revenue-history-bengal-fifth-report` (F. D. Ascoli 1917 — check Ascoli's death year before treating as PD in India), and 30 additional registered volumes (`CATALOG_STATUS.md`).
