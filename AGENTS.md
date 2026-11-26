@@ -110,7 +110,7 @@ procedure, not new rules; if a skill and this file disagree, this file wins and 
    to Gemini 3.x/4.x; respect `_THINKING_LEVEL_FLOORS` (`low` on `gemini-3.7*`/`gemini-3.8*`, `minimal`
    allowed on `gemini-3.6-flash`/`gemini-3.5-flash-lite`); archival `BLOCK_NONE` safety settings and the
    same `_veto_corrupted_wire_page` vetoes on Live, Batch and Rescue; Gemini 4 table adjudication uses
-   `thinking_level="low"` + `max_output_tokens=32768`; static prompt text before image bytes; prefer
+   `thinking_level="low"` + `max_output_tokens=65536`; static prompt text before image bytes; prefer
    explicit context caching (48h for Batch) + Batch API for full books.
 7. **Readers per book type (D15, D28).** Each book declares `reader_profile`: Hydrogen for accent-heavy,
    non-Latin and table-heavy books; Flash with the spelling note for plain English prose. Change readers

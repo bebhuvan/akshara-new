@@ -127,8 +127,8 @@ def build_http_options(api_version: str, timeout_ms: int | None = None) -> dict[
 def build_ordered_parts_spec(request: ProviderRequest) -> list[dict[str, Any]]:
     """Construct cache-friendly part specs: static prompt text FIRST, then variable images, then dynamic suffix.
 
-    Putting static prompt text at index 0 allows Gemini's implicit prefix cache (1,024-token
-    minimum on Flash) to hit across pages even when Explicit Context Caching is not active.
+    Putting static prompt text at index 0 allows Gemini's implicit prefix cache (4,096-token
+    floor on Gemini 4) to hit across pages even when Explicit Context Caching is not active.
     """
     specs: list[dict[str, Any]] = []
     if request.prompt:

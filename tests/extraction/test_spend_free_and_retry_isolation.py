@@ -152,14 +152,43 @@ def test_max_tokens_page_is_reread_by_the_same_reader_before_any_fallback(tmp_pa
     assert rescued == []
     assert envelope["pages"][0]["status"] == "extracted"
 
-    # Default (32,768 primary cap) must skip a redundant 32k retry and jump straight to 65,536
-    repo2, cfg2, pdf2 = _repo_with_text_page(tmp_path / "default32k", {})
+    # Explicit 32,768 primary cap must skip a redundant 32k retry and jump straight to 65,536
+    repo_32k, cfg_32k, pdf_32k = _repo_with_text_page(tmp_path / "explicit32k", {"max_output_tokens": 32768})
+    caps_32k: list[int] = []
+
+    def primary_32k(req):
+        caps_32k.append(int(req.settings.get("max_output_tokens") or 0))
+        if caps_32k[-1] <= 32768:
+            return ProviderError(ProviderErrorKind.MAX_TOKENS, "output cut at 32k cap")
+        return page
+
+    rescued_32k: list[str] = []
+    reader_32k = MockProvider(model="gemini-3.8-flash", responder=primary_32k)
+    reader_32k.name = "fake-gemini"
+    fallback_32k = MockProvider(model="gemini-4-neon", responder=lambda req: rescued_32k.append("used") or page)
+    run_dir_32k = repo_32k.run_dir("spend", "maxtokens32k64k", kind="experiment")
+    envelope_32k = pipeline.run_extraction_pipeline(
+        cfg_32k,
+        pdf_32k,
+        run_dir_32k,
+        max_workers=1,
+        cost_ceiling_usd=1.0,
+        paths=repo_32k,
+        primary_provider_override=reader_32k,
+        rescue_provider_override=fallback_32k,
+    )
+    assert caps_32k == [32768, 65536]
+    assert rescued_32k == []
+    assert envelope_32k["pages"][0]["status"] == "extracted"
+
+    # Default (65,536 primary cap) must skip a redundant full-page 64k retry and escalate to Step A2 2-band split
+    repo2, cfg2, pdf2 = _repo_with_text_page(tmp_path / "default64k", {})
     caps_default: list[int] = []
 
     def primary_default(req):
         caps_default.append(int(req.settings.get("max_output_tokens") or 0))
-        if caps_default[-1] <= 32768:
-            return ProviderError(ProviderErrorKind.MAX_TOKENS, "output cut at 32k cap")
+        if caps_default[-1] >= 65536:
+            return ProviderError(ProviderErrorKind.MAX_TOKENS, "output cut at 64k cap")
         return page
 
     rescued_default: list[str] = []
@@ -177,7 +206,7 @@ def test_max_tokens_page_is_reread_by_the_same_reader_before_any_fallback(tmp_pa
         primary_provider_override=reader2,
         rescue_provider_override=fallback2,
     )
-    assert caps_default == [32768, 65536]
+    assert caps_default == [65536, 32768, 32768]
     assert rescued_default == []
     assert envelope2["pages"][0]["status"] == "extracted"
 

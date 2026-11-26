@@ -207,8 +207,11 @@ def test_4_layer_precedence_human_and_canonical_locks(tmp_path: Path) -> None:
     assert locks["human_locked_pages"] == {1, 2}
     assert "p0003-b0001" in locks["canonical_locked_blocks"]
 
+    pass_a_settings: list[dict[str, Any]] = []
+
     def _responder(req: ProviderRequest) -> dict[str, Any]:
         if req.schema_name == "post_assembly_structural_audit":
+            pass_a_settings.append(dict(req.settings))
             return {
                 "structural_corrections": [
                     {
@@ -251,6 +254,8 @@ def test_4_layer_precedence_human_and_canonical_locks(tmp_path: Path) -> None:
         paths=repo,
     )
     assert report["kept_corrections_count"] == 1
+    assert len(pass_a_settings) == 1
+    assert pass_a_settings[0].get("max_output_tokens") == 65536
     auto_qa = json.loads((repo.book_dir("demo-audit-vol") / "corrections" / "auto_qa.json").read_text(encoding="utf-8"))
     assert auto_qa["generated_by"].startswith("audit-book:")
     assert "page_signoffs" not in auto_qa
@@ -494,8 +499,11 @@ def test_pass_a_hard_gate1_char_conservation_and_escalation(tmp_path: Path) -> N
     repo, _, _ = _setup_demo_repo(tmp_path, blocks=blocks)
     seen_pass_b: list[str] = []
 
+    pass_a_settings: list[dict[str, Any]] = []
+
     def _responder(req: ProviderRequest) -> dict[str, Any]:
         if req.schema_name == "post_assembly_structural_audit":
+            pass_a_settings.append(dict(req.settings))
             return {
                 "structural_corrections": [
                     {

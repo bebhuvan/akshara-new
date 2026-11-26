@@ -35,7 +35,7 @@ Instead of 246 scattered modules and 127 standalone scripts, `akshara_new` organ
 2. `page_extract.md` — Primary observation handbook (2D tables, apparatus, `[L01]` scanline anti-recitation prefixing, marginalia filtering).
 3. `recitation_retry.md` — Line-indexed documentary inventory retry prompt for verbatim public-domain passages.
 4. `crop_recheck.md` — 450-DPI Blind Totals Strip & isolated cell verification prompt.
-5. `table_adjudicate.md` — Closed-loop surgical table re-inspection prompt (`gemini-4-argon`, `thinking_level=low`, `32k` max tokens).
+5. `table_adjudicate.md` — Closed-loop surgical table re-inspection prompt (`gemini-4-argon`, `thinking_level=low`, `65536` max tokens).
 6. `continuation_and_apparatus.md` — Selective 2-page split-footnote, multi-page table, and sidenote linker prompt.
 7. `book_map.md` — Whole-PDF structural & orthographic survey prompt (`client.files.upload`).
 8. `post_assembly_structural_audit.md` — `audit-book` Pass A: whole-book structure check from a digest of flagged spots (D49).

@@ -13,6 +13,7 @@ from akshara.cli import build_parser
 from akshara.core.cost import CostCeilingExceeded, CostLedger
 from akshara.core.paths import RepoPaths
 from akshara.core.pricing import ensure_priced_routes, estimate_cost_usd
+from akshara.core.schema import load_prompt
 from akshara.providers.base import ProviderRequest
 from akshara.providers.gemini import (
     GeminiProvider,
@@ -152,6 +153,33 @@ def test_gemini_http_options_thinking_floors_and_prefix_cache_ordering(tmp_path:
     assert [p["kind"] for p in parts] == ["text", "image", "text"]
     assert parts[0]["text"] == "STATIC EXTRACTION INSTRUCTIONS"
     assert parts[1]["media_resolution"] == "ultra_high"
+
+
+def test_gemini_static_prefix_clears_4096_token_cache_floor(tmp_path: Path):
+    system_prompt = load_prompt("page_extract_system")
+    extract_prompt = load_prompt("page_extract")
+    dummy_img = tmp_path / "page_0001.png"
+    dummy_img.write_bytes(b"\x89PNG\r\n\x1a\n")
+    req = ProviderRequest(
+        prompt=extract_prompt,
+        schema_name="page_extract_wire",
+        image_paths=[str(dummy_img)],
+        dynamic_suffix="Physical PDF leaf 1 of 10.",
+        settings={
+            "system_instruction": system_prompt,
+            "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
+        },
+    )
+    parts = build_ordered_parts_spec(req)
+    assert [p["kind"] for p in parts] == ["text", "image", "text"]
+    assert parts[0]["text"] == extract_prompt
+    assert len(extract_prompt) // 4 >= 4096
+    assert len(f"{system_prompt}\n{extract_prompt}") // 4 >= 4096
+    assert len(extract_prompt.split()) >= 2700
+    assert len(f"{system_prompt} {extract_prompt}".split()) >= 3600
+    assert "Physical PDF leaf" not in parts[0]["text"]
+    assert parts[-1] == {"kind": "text", "text": "Physical PDF leaf 1 of 10."}
+    assert gemini_supports_explicit_cache("gemini-4-hydrogen") is False
 
 
 def test_gemini_4_hydrogen_pricing_caching_thinking_and_cli_flags():

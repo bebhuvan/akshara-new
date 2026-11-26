@@ -1134,7 +1134,7 @@ def _build_page_request(
     req_settings: dict[str, Any] = {
         "media_resolution": settings.get("media_resolution", "MEDIA_RESOLUTION_ULTRA_HIGH"),
         "thinking_level": settings.get("thinking_level", "low"),
-        "max_output_tokens": int(settings.get("max_output_tokens") or 32768),
+        "max_output_tokens": int(settings.get("max_output_tokens") or 65536),
     }
     if settings.get("service_tier"):
         req_settings["service_tier"] = settings["service_tier"]
@@ -1333,7 +1333,7 @@ def _run_concurrent_live_primary(
     logger: RunLogger | None = None,
 ) -> None:
     service_tier = settings.get("service_tier")
-    primary_max_tokens = int(settings.get("max_output_tokens") or 32768)
+    primary_max_tokens = int(settings.get("max_output_tokens") or 65536)
 
     def _extract_one(pnum: int) -> tuple[int, dict[str, Any], list[dict[str, Any]], float]:
         t0 = time.monotonic()
@@ -1531,7 +1531,7 @@ def _run_gemini_batch_primary(
     logger: RunLogger | None = None,
 ) -> None:
     service_tier = settings.get("service_tier")
-    primary_max_tokens = int(settings.get("max_output_tokens") or 32768)
+    primary_max_tokens = int(settings.get("max_output_tokens") or 65536)
     items: list[BatchItemRequest] = []
     req_by_key: dict[str, ProviderRequest] = {}
     for pnum in candidates:
@@ -1823,7 +1823,7 @@ def _run_pro_table_adjudicator(
                     "system_instruction": system_prompt,
                     "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
                     "thinking_level": "low",
-                    "max_output_tokens": 32768,
+                    "max_output_tokens": 65536,
                 },
             )
             res = complex_provider.generate(req)
@@ -1956,7 +1956,7 @@ def _rescue_failed_page(
     cache_name: str | None = None,
     service_tier: str | None = None,
     extract_prompt: str = "",
-    primary_max_output_tokens: int = 32768,
+    primary_max_output_tokens: int = 65536,
     declared_scripts: frozenset[str] = frozenset(),
 ) -> tuple[int, dict[str, Any], list[dict[str, Any]]]:
     baseline_text = primary_baseline_text or pf.witness_text
@@ -1968,7 +1968,7 @@ def _rescue_failed_page(
                 "system_instruction": system_prompt,
                 "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
                 "thinking_level": "low",
-                "max_output_tokens": 32768,
+                "max_output_tokens": 65536,
             }
             if service_tier:
                 rec_settings["service_tier"] = service_tier
@@ -2012,8 +2012,8 @@ def _rescue_failed_page(
                 if retry_res.kind == ProviderErrorKind.MAX_TOKENS:
                     err = retry_res
 
-    # Step A1b: A page that ran out of output tokens is re-read by the same reader at 32k -> 65k
-    # before any lower model sees it; jump straight to 65k if primary already ran >= 32k or used >= 30k tokens.
+    # Step A1b: A page that ran out of output tokens is re-read by the same reader up to 65k
+    # before any lower model sees it; primary >= 65k skips redundant 64k retries and splits into bands.
     if err.kind == ProviderErrorKind.MAX_TOKENS:
         did_64k_primary_retry = False
         already_failed_32k = any(
@@ -2023,7 +2023,7 @@ def _rescue_failed_page(
         err_prov = getattr(err, "provenance", None) or {}
         used_toks = int(err_prov.get("output_tokens") or 0) + int(err_prov.get("thoughts_tokens") or 0)
         skip_32k = already_failed_32k or primary_max_output_tokens >= 32768 or used_toks >= 30000
-        should_try_64k = skip_32k
+        should_try_64k = skip_32k and primary_max_output_tokens < 65536
         if not skip_32k:
             with ledger.slot() as reserved:
                 long_res, active_cache = _generate_page_extract_with_cache(
@@ -2235,7 +2235,7 @@ def _rescue_failed_page(
                 "system_instruction": system_prompt,
                 "media_resolution": "MEDIA_RESOLUTION_ULTRA_HIGH",
                 "thinking_level": "low",
-                "max_output_tokens": 65536 if err.kind == ProviderErrorKind.MAX_TOKENS else 32768,
+                "max_output_tokens": 65536,
             }
             if service_tier:
                 sec_settings["service_tier"] = service_tier

@@ -647,7 +647,7 @@ def run_post_assembly_audit(
 
     if audit_pass in {"all", "structural"}:
         struct_prompt = load_prompt("post_assembly_structural_audit")
-        s_settings: dict[str, Any] = {"thinking_level": thinking_level or "low", "max_output_tokens": 32768}
+        s_settings: dict[str, Any] = {"thinking_level": thinking_level or "low", "max_output_tokens": 65536}
         if service_tier:
             s_settings["service_tier"] = service_tier
         cached_pa = [(p.stem, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(raw_dir.glob("pass_a_*.json"))]

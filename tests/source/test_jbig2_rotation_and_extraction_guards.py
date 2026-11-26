@@ -645,9 +645,11 @@ def test_veto_broader_corruption_guards_and_d34_allowlist(tmp_path: Path):
         },
     ]
     blocks_by_page = {1: list(orig_blocks)}
-    corrupt_adj = MockProvider(
-        model="gemini-4-neon",
-        responder=lambda _: {
+    adj_reqs: list[Any] = []
+
+    def _corrupt_adj_responder(req: Any) -> dict[str, Any]:
+        adj_reqs.append(req)
+        return {
             "printed_folio": "1",
             "warning_codes": [],
             "blocks": [
@@ -659,7 +661,11 @@ def test_veto_broader_corruption_guards_and_d34_allowlist(tmp_path: Path):
                     "cells": [{"text": "негоes"}, {"text": "20"}],
                 }
             ],
-        },
+        }
+
+    corrupt_adj = MockProvider(
+        model="gemini-4-neon",
+        responder=_corrupt_adj_responder,
     )
     records = pipeline._run_pro_table_adjudicator(
         complex_provider=corrupt_adj,
@@ -674,6 +680,8 @@ def test_veto_broader_corruption_guards_and_d34_allowlist(tmp_path: Path):
         blocks_by_page=blocks_by_page,
         declared_scripts=frozenset(),
     )
+    assert len(adj_reqs) == 1
+    assert adj_reqs[0].settings.get("max_output_tokens") == 65536
     assert records == [{"page_number": 1, "accepted": False, "reason": "cyrillic_slip_veto"}]
     assert blocks_by_page[1] == orig_blocks
 
