@@ -159,6 +159,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_rp.add_argument("--book", action="append", default=None, help="Limit to this book_id (repeatable)")
     p_rp.add_argument("--out", default=None, help="Output HTML path (default workspace/builds/plates/plate_sheet.html)")
 
+    # passport
+    p_pass = sub.add_parser("passport", help="Build a $0 1-page visual Book Passport HTML sheet")
+    p_pass.add_argument("book_id")
+    p_pass.add_argument("--run-id", default=None, help="Run ID (defaults to active_run_id in book.toml)")
+    p_pass.add_argument(
+        "--out", default=None, help="Output HTML path (default workspace/builds/passports/<book_id>.html)"
+    )
+
     # intake
     p_int = sub.add_parser("intake", help="Ingest a community proofreading proposal JSON")
     p_int.add_argument("book_id")

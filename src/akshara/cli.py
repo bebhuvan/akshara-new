@@ -59,6 +59,7 @@ from akshara.size_budget import (
     tightened_ratchet,
 )
 from akshara.proofing import (
+    build_book_passport,
     build_review_sheets,
     export_proofing_shards,
     intake_community_proposal,
@@ -296,6 +297,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "review-plates":
         info = build_plate_sheet(paths=repo, out_path=Path(args.out) if args.out else None, book_ids=args.book)
+        print(json.dumps(info, indent=2))
+        return 0
+
+    if args.command == "passport":
+        info = build_book_passport(args.book_id, args.run_id, out_path=args.out, paths=repo)
         print(json.dumps(info, indent=2))
         return 0
 

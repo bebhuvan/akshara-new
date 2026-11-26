@@ -105,6 +105,7 @@ uv run akshara extract $BOOK \
 uv run akshara compile $BOOK --run-id g38-batch-v1 --set-active
 uv run akshara review-sheets $BOOK
 uv run akshara review-plates --book $BOOK   # crop-beside-scan sheet of plates from sideways pages (omit --book for the shelf)
+uv run akshara passport $BOOK                # 1-page visual Book Passport HTML (verdict, telemetry, table/footnote/TOC parity, top-5 hotspots)
 uv run akshara publish $BOOK --staging-dir workspace/builds/public_stage
 
 # 8. Refresh portfolio ledger (`CATALOG_STATUS.md`), run repo health checks, & reclaim transient PNG cache

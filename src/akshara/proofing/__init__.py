@@ -32,11 +32,13 @@ from akshara.proofing.proofing_shards import (
     intake_proofing_export,
     signoff_page_local,
 )
+from akshara.proofing.passport import build_book_passport
 from akshara.proofing.review_sheets import build_review_sheets
 
 __all__ = [
     "apply_book_corrections",
     "blocks_to_dp_text",
+    "build_book_passport",
     "build_review_sheets",
     "compute_reextraction_diffs_against_human_pages",
     "dp_text_to_blocks",
