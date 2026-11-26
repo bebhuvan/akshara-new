@@ -55,6 +55,7 @@ for the cases it must leave alone too.
 ./verify
 uv run akshara compile <book_id>          # each affected book
 uv run akshara benchmark --corpus --diff-snapshot <scratchpad>/corpus_before.json
+uv run akshara benchmark --assembly-key --check
 uv run akshara validate-edition --all --strict-shelf
 uv run akshara doctor
 ```

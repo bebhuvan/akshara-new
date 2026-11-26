@@ -10,7 +10,7 @@ book is measured in minutes. Strangers will read, cite and maintain these editio
 wrong answer is worse than an honest "not checked".
 
 Skills in `.claude/skills/` (also linked for Gemini; how to write them: section F) turn sections A–C into step-by-step
-procedures: `akshara-audit`, `akshara-change`, and the global `verify-before-claiming`. They add
+procedures: `akshara-book` (Loop 1 book conveyor), `akshara-audit`, `akshara-change`, and the global `verify-before-claiming`. They add
 procedure, not new rules; if a skill and this file disagree, this file wins and the skill is a bug.
 
 ## A. How to audit (finding problems)
@@ -106,12 +106,15 @@ procedure, not new rules; if a skill and this file disagree, this file wins and 
    permanent archive and never imports `akshara.providers` or names a `book_id`. Zone B — `providers/`,
    `extraction/`, prompts, `audit-book` — is model scaffolding, each workaround with a sunset condition.
 6. **Spend safety and Gemini settings.** Every model route is priced in `config/pricing.json` (fail
-   closed). `CostLedger` stays thread-safe and active under concurrency. Never pass `temperature=0.0`
-   to Gemini 3.x/4.x; respect `_THINKING_LEVEL_FLOORS` (`low` on `gemini-3.7*`/`gemini-3.8*`, `minimal`
-   allowed on `gemini-3.6-flash`/`gemini-3.5-flash-lite`); archival `BLOCK_NONE` safety settings and the
-   same `_veto_corrupted_wire_page` vetoes on Live, Batch and Rescue; Gemini 4 table adjudication uses
-   `thinking_level="low"` + `max_output_tokens=65536`; static prompt text before image bytes; prefer
-   explicit context caching (48h for Batch) + Batch API for full books.
+   closed). `CostLedger` stays thread-safe and active under concurrency. Lock `GeminiProvider` onto
+   **`generateContent`** (never migrate to Interactions API until 50%-off Batch + Explicit Context
+   Caching are supported there). Never pass `temperature=0.0` to Gemini 3.x/4.x; respect
+   `_THINKING_LEVEL_FLOORS` (`low` on `gemini-3.7*`/`gemini-3.8*`, `minimal` allowed on
+   `gemini-3.6-flash`/`gemini-3.5-flash-lite`); archival `BLOCK_NONE` safety settings and the same
+   `_veto_corrupted_wire_page` vetoes on Live, Batch and Rescue; Gemini 4 table adjudication uses
+   `thinking_level="low"` + `max_output_tokens=65536` (`D84`); keep a **`>= 4,096`-token** static
+   prompt prefix before image bytes (`D84`), 1-page live warmup pacing for multi-worker non-batch
+   Gemini 4 runs (`D85`), and explicit context caching (`48h` for Batch) + Batch API for full books.
 7. **Readers per book type (D15, D28).** Each book declares `reader_profile`: Hydrogen for accent-heavy,
    non-Latin and table-heavy books; Flash with the spelling note for plain English prose. Change readers
    by editing the profile, never by hidden heuristics. Neon is the surgical adjudicator (D36); targeted

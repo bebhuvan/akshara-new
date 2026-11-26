@@ -11,8 +11,9 @@ does not restate project facts: read them from the repo each time, because they 
 ## 0. Load context (every time)
 
 Read `AGENTS.md`, the newest brief in `reviews/` and the newest entries in `docs/LAB_NOTEBOOK.md`,
-plus `docs/HARD_WON_LESSONS.md` §4 (footnotes and page boundaries). Skim `DECISIONS.md` headings so
-you do not re-propose something already rejected. Check up front whether `library/` matches current
+plus `docs/HARD_WON_LESSONS.md` §4 (footnotes and page boundaries). Run `grep '^## D' DECISIONS.md`
+for decision headings instead of reading the whole file so you do not re-propose something already
+rejected. Check up front whether `library/` matches current
 inputs and code: `uv run akshara doctor` warns when `books/<id>/` files are newer than
 `book_ast.json`, while `src/akshara/` edits newer than compiled editions must be checked via `git log`
 vs. edition timestamps. If the audit scope is one book, read its `books/<book_id>/dossier.md`,
@@ -43,9 +44,10 @@ body"). If you cannot state that, you cannot check it.
 
 ## 2. Look at the output, not the code
 
-Work from `library/<collection>/<book_id>/book_ast.json` and the rendered formats (including visual
-inspection: render Typst print PDF pages to PNG with PyMuPDF and open them, and check Web HTML,
-EPUB 3, One-Page HTML, and `akshara review-plates` crops). Read `run_id` from `book_ast.json` to
+Work from `library/<collection>/<book_id>/book_ast.json` and the rendered formats (start a
+single-book visual triage with `uv run akshara passport <book_id>`, then inspect rendered Typst
+print PDF pages as PNG via PyMuPDF, plus Web HTML, EPUB 3, One-Page HTML, and
+`akshara review-plates` crops). Read `run_id` from `book_ast.json` to
 find the active run's `workspace/runs/<book_id>/<run_id>/ir/blocks.json` (never assume the newest
 directory is the compiled run). Write small throwaway scripts in the scratchpad, never in the repo.
 For each class, sweep **all** compiled books, not a sample, unless the owner limits the scope.
