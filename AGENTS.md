@@ -10,7 +10,7 @@ book is measured in minutes. Strangers will read, cite and maintain these editio
 wrong answer is worse than an honest "not checked".
 
 Skills in `.claude/skills/` (also linked for Gemini; how to write them: section F) turn sections A–C into step-by-step
-procedures: `akshara-book` (Loop 1 book conveyor), `akshara-audit`, `akshara-change`, and the global `verify-before-claiming`. They add
+procedures: `akshara-book` (Loop 1 book conveyor), `akshara-audit`, `akshara-change`, `akshara-wave-swarm` (multi-book wave swarm orchestration), and the global `verify-before-claiming`. They add
 procedure, not new rules; if a skill and this file disagree, this file wins and the skill is a bug.
 
 ## A. How to audit (finding problems)
