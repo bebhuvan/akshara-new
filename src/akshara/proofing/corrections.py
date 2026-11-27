@@ -114,6 +114,8 @@ def apply_book_corrections(
                 target["figure_orientation_is_override"] = True
             if "replacement_continues_from_prev" in corr:
                 target["continues_from_prev"] = bool(corr["replacement_continues_from_prev"])
+            if corr.get("replacement_keeps_lines"):
+                target["keeps_lines"] = True
             page_blocks[idx] = target
         elif op == "set_type":
             target["type"] = str(corr.get("replacement_type") or target["type"])

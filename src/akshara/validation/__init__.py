@@ -108,6 +108,10 @@ def run_all_validators(
                 "footnote_compositor_variant",
                 "Confirmed against scan as original compositor apparatus discrepancy (preserved per AGENTS.md §D4).",
             ),
+            "unlabelled_footnote": (
+                "footnote_compositor_variant",
+                "Confirmed against scan as an unlabelled printed footnote (preserved per AGENTS.md §D4).",
+            ),
             "script_anomaly": (
                 "script_character_confirmed",
                 "Confirmed against scan as authentic printed glyph (preserved per AGENTS.md §D4).",

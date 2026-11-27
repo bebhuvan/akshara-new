@@ -15,6 +15,7 @@ from akshara.compiler.page_furniture import (
     pull_back_preceding_part_divider,
 )
 from akshara.compiler.prose_seams import is_syntactic_prose_continuation
+from akshara.extraction.normalize import roman_to_int
 
 POST_TOC_LANDMARK_RE = re.compile(
     r"^\s*(?:ADDENDUM\b|POSTSCRIPT\b|(?:GENERAL\s+)?INDEX\b|GLOSSARY\b|ERRATA\b)",
@@ -145,7 +146,7 @@ def _resolve_toc_anchored_specs(
             left, right = raw.rsplit("|", 1)
         else:
             m_tail = re.match(
-                r"^(.+?)\s+([ivxlcdm]+|\d+(?:\s*(?:—|–|--|-)\s*\d+)?)\.?\s*$",
+                r"^(.+?)\s+([ivxlcdm]+(?:\s*\.?\s*(?:—|–|--|-)\s*[ivxlcdm]+)?|\d+(?:\s*(?:—|–|--|-)\s*\d+)?)\.?\s*$",
                 raw,
                 re.IGNORECASE,
             )
@@ -201,11 +202,19 @@ def _resolve_toc_anchored_specs(
         if "," in f_key:
             continue
         m_span = re.match(r"^(\d+)\s*(?:—|–|--|-)\s*(\d+)$", f_key)
+        m_rspan = (
+            None if m_span else re.match(r"^([ivxlcdm]+)\s*\.?\s*(?:—|–|--|-)\s*([ivxlcdm]+)$", f_key, re.IGNORECASE)
+        )
         if m_span:
             s_num, e_num = int(m_span.group(1)), int(m_span.group(2))
             if e_num < s_num:
                 continue
             f_key = str(s_num)
+        elif m_rspan:
+            s_rom, e_rom = roman_to_int(m_rspan.group(1)), roman_to_int(m_rspan.group(2))
+            if s_rom is None or e_rom is None or e_rom < s_rom:
+                continue
+            f_key = m_rspan.group(1).lower()
         elif "-" in f_key or "–" in f_key or "—" in f_key:
             continue
         if f_key.isdigit():
@@ -368,7 +377,7 @@ def _resolve_toc_anchored_specs(
         if pre_blk.get("type") == "heading":
             pre_txt = pre_blk["plain_text"].replace("\n", " ").strip()
             m_pre = re.match(
-                r"^\s*(PREFACE|INTRODUCTION|PRELIMINARY\s+REMARKS|MEMOIR|BIOGRAPHICAL\s+SKETCH)\b",
+                r"^\s*(PREFACE|FOREWORD|INTRODUCTION|PRELIMINARY\s+REMARKS|MEMOIR|BIOGRAPHICAL\s+SKETCH)\b",
                 pre_txt,
                 re.IGNORECASE,
             )
@@ -393,7 +402,7 @@ def _resolve_toc_anchored_specs(
         if fm_blk.get("type") == "heading":
             fm_txt = fm_blk["plain_text"].replace("\n", " ").strip()
             if re.match(
-                r"^\s*(?:PREFACE|INTRODUCTION|PRELIMINARY\s+REMARKS|MEMOIR|BIOGRAPHICAL\s+SKETCH)\b",
+                r"^\s*(?:PREFACE|FOREWORD|INTRODUCTION|PRELIMINARY\s+REMARKS|MEMOIR|BIOGRAPHICAL\s+SKETCH)\b",
                 fm_txt,
                 re.IGNORECASE,
             ):
@@ -621,7 +630,7 @@ def _resolve_toc_anchored_specs(
             continue
         is_post_landmark = bool(POST_TOC_LANDMARK_RE.match(htxt))
         is_truncated_sec = bool(
-            not seen_post_index and starts and bp >= starts[-1][1] + 2 and truncated_landmark_re.match(htxt)
+            not seen_post_index and starts and bp >= starts[-1][1] + 1 and truncated_landmark_re.match(htxt)
         )
         if is_post_landmark or is_truncated_sec:
             norm_post = htxt.rstrip(".").strip().upper()
@@ -826,7 +835,7 @@ def _build_block_sliced_specs(
 
 def _infer_section_kind(title: str, page_number: int) -> str:
     upper = title.upper()
-    if "PREFACE" in upper or "CONTENTS" in upper or "DEDICATION" in upper:
+    if "PREFACE" in upper or "FOREWORD" in upper or "CONTENTS" in upper or "DEDICATION" in upper:
         return "frontmatter"
     if "INTRODUCTION" in upper:
         return "introduction"

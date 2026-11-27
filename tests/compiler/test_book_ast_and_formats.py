@@ -1682,3 +1682,120 @@ def test_compound_star_dagger_table_callout_links_both_footnotes_while_double_st
     assert cells[0]["tagged_text"].count("[[NOTE:") == 1
     assert cells[1]["tagged_text"].count("[[NOTE:") == 2
     assert all(not fn.get("is_unlinked") for fn in sec["footnotes"])
+
+
+def test_toc_roman_range_foreword_and_one_page_appendix_slicing() -> None:
+    from akshara.compiler.section_slicing import _resolve_toc_anchored_specs
+
+    blocks = [
+        {
+            "block_id": "p0007-b0001",
+            "page_number": 7,
+            "type": "heading",
+            "plain_text": "THE INDIAN CRAFTSMAN",
+            "bbox": [100, 100, 800, 180],
+        },
+        {
+            "block_id": "p0009-b0001",
+            "page_number": 9,
+            "type": "heading",
+            "plain_text": "CONTENTS.",
+            "bbox": [300, 40, 620, 70],
+        },
+        {"block_id": "p0009-b0002", "page_number": 9, "type": "toc_entry", "plain_text": "FOREWORD .. .. .. v.—xv."},
+        {
+            "block_id": "p0009-b0003",
+            "page_number": 9,
+            "type": "toc_entry",
+            "plain_text": "I.—The Village Craftsman .. 1",
+        },
+        {
+            "block_id": "p0010-b0001",
+            "page_number": 10,
+            "type": "heading",
+            "plain_text": "APPENDICES.",
+            "bbox": [340, 150, 700, 185],
+        },
+        {
+            "block_id": "p0010-b0002",
+            "page_number": 10,
+            "type": "toc_entry",
+            "plain_text": "IV.—E. B. Havell on Craftsmanship and Culture.",
+        },
+        {
+            "block_id": "p0010-b0003",
+            "page_number": 10,
+            "type": "toc_entry",
+            "plain_text": "V.—E. B. Havell on Official Suppression.",
+        },
+        {
+            "block_id": "p0011-b0001",
+            "page_number": 11,
+            "type": "heading",
+            "plain_text": "FOREWORD.",
+            "bbox": [270, 170, 650, 200],
+        },
+        {"block_id": "p0011-b0002", "page_number": 11, "type": "body", "plain_text": "Foreword prose."},
+        {
+            "block_id": "p0023-b0001",
+            "page_number": 23,
+            "type": "heading",
+            "plain_text": "CHAPTER I.",
+            "bbox": [328, 175, 548, 200],
+        },
+        {
+            "block_id": "p0023-b0002",
+            "page_number": 23,
+            "type": "heading",
+            "plain_text": "The Village Craftsman.",
+            "bbox": [238, 224, 639, 242],
+        },
+        {"block_id": "p0023-b0003", "page_number": 23, "type": "body", "plain_text": "Chapter I prose."},
+        {
+            "block_id": "p0130-b0001",
+            "page_number": 130,
+            "type": "heading",
+            "plain_text": "APPENDIX IV.",
+            "bbox": [350, 120, 650, 150],
+        },
+        {
+            "block_id": "p0130-b0002",
+            "page_number": 130,
+            "type": "heading",
+            "plain_text": "E. B. HAVELL ON CRAFTSMANSHIP AND CULTURE.",
+            "bbox": [180, 160, 820, 190],
+        },
+        {"block_id": "p0130-b0003", "page_number": 130, "type": "body", "plain_text": "Appendix IV prose."},
+        # Repeated same-code header on next page must NOT split:
+        {
+            "block_id": "p0131-b0000",
+            "page_number": 131,
+            "type": "heading",
+            "plain_text": "APPENDIX IV.",
+            "bbox": [400, 45, 600, 65],
+        },
+        # Consecutive 1-page appendix immediately after p. 130 MUST split:
+        {
+            "block_id": "p0131-b0001",
+            "page_number": 131,
+            "type": "heading",
+            "plain_text": "APPENDIX V.",
+            "bbox": [350, 120, 650, 150],
+        },
+        {
+            "block_id": "p0131-b0002",
+            "page_number": 131,
+            "type": "heading",
+            "plain_text": "E. B. HAVELL ON OFFICIAL SUPPRESSION.",
+            "bbox": [180, 160, 820, 190],
+        },
+        {"block_id": "p0131-b0003", "page_number": 131, "type": "body", "plain_text": "Appendix V prose."},
+    ]
+    folios = {11: "v", 23: "1", 130: "108", 131: "109"}
+    specs = _resolve_toc_anchored_specs(blocks, folios, page_count=131)
+    assert specs is not None
+    titles = [s["title"] for s in specs]
+    assert any("FOREWORD" in t.upper() for t in titles), titles
+    assert any("APPENDIX IV" in t.upper() for t in titles), titles
+    assert any("APPENDIX V" in t.upper() for t in titles), titles
+    assert sum(1 for t in titles if "APPENDIX IV" in t.upper()) == 1, titles

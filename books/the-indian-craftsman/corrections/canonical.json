@@ -1,0 +1,296 @@
+{
+  "version": "correction-v2",
+  "book_id": "the-indian-craftsman",
+  "run_id": "g38-batch-v1",
+  "corrections": [
+    {
+      "correction_id": "craftsman-p0013-b0002-skiil",
+      "page_number": 13,
+      "block_id_hint": "p0013-b0002",
+      "anchor_text": "to paralyze invention and skill and individuality by unregulated machine development",
+      "op": "set_text",
+      "replacement_tagged_text": "to us from those things, and from rapid movement, and from our power of destruction, but we may pay even too high a price for the boon of progress. It behoves us to ask, at least, what the price is, and if it be a fair one. Perchance, in our thoughtlessness we have, like the boy in the fairy tale, bartered away the cow for a handful of beans; well, there may be much virtue in the beans, but was not the cow good too? A more reasonable view of life and the progress of Western civilization is making us see that the pitiful slums of our great cities are not a necessary corollary to the great ships; that a nicer, saner regulation of industry will mean that the rapid displacement of human labour, and the misery it brings, may be graduated and softened; that it is not necessary for 30 per cent. of the population to die in pauperism, as is the case in England at present; that it is shortsighted and unwise to paralyze invention and skiil and individuality by unregulated machine development, and that our present gauge of the excellence in all these things—their saleability—cannot possibly continue to be a permanent gauge.",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Diplomatic fidelity (AGENTS.md §D4): 1909 print reads 'skiil' (verified against page scan p. 13).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0020-b0003-green-sickness",
+      "page_number": 20,
+      "block_id_hint": "p0020-b0003",
+      "anchor_text": "touched by the greensickness of industrial machinery.",
+      "op": "set_text",
+      "replacement_tagged_text": "Here once more we are learning from the East. The English craftsman and the English village are passing, or have passed away ; and it is only in quite recent times that we have discovered that they, too, are the counterpart one of the other. Industrial machinery, blindly misdirected, has destroyed them both, and recent English land legislation has been trying, with allotment and small-holdings acts, to re-establish the broken village life. Those of us, however, that have studied the Arts and Crafts in their town and country conditions, are convinced that the Small Holding Problem is possible of solution only by some system of co-operation, and if some forms of craftsmanship are simultaneously revived and added to it. “ Speak to the earth and it shall teach thee ” ; that is an old lesson, and it is true not only of England, but of all Western countries that have been touched by the green-sickness of industrial machinery. With us in the",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Scan-verified compound hyphen at line wrap: 'green-sickness' (p. 20).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0034-b0003-imperial-gazetteer",
+      "page_number": 34,
+      "block_id_hint": "p0034-b0003",
+      "anchor_text": "taken from the Imperial Hub-Gazetteer of India, Vol. V., p. 101:",
+      "op": "set_text",
+      "replacement_tagged_text": "The following abbreviated details of the organisation of the Guilds in Ahmadābād are taken from the <i>Imperial Gazetteer of India, Vol. V., p. 101:</i>",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Remove spurious VLM hallucination 'Hub-' (scan prints 'Imperial Gazetteer', p. 34).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0036-b0002-gem-cutters",
+      "page_number": 36,
+      "block_id_hint": "p0036-b0002",
+      "anchor_text": "The gemcutters, potters, weavers, armourers",
+      "op": "set_text",
+      "replacement_tagged_text": "forest with Bharata in search of Rāma. The gem-cutters, potters, weavers, armourers, ivory-workers, “well-known goldsmiths,” together with many others, the foremost merchants as well as the citizens of all classes went out to search for Rāma ; such a procession as even in the nineteenth century, perhaps even to-day, might be drawn together in one of the great merchant cities of Western India.",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Scan-verified compound hyphen at line wrap: 'gem-cutters' (p. 36).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0039-b0002-she-buffaloes",
+      "page_number": 39,
+      "block_id_hint": "p0039-b0002",
+      "anchor_text": "or 48 cows, or 16 shebuffaloes.",
+      "op": "set_text",
+      "replacement_tagged_text": "was generally arranged by the payment of a sum of money, or more often by the gift of a certain number of sheep or cattle to the guild of shepherds, who undertook to provide the necessary oil <i>in perpetuo</i>. The payment for thus maintaining one sacred lamp was 96 ewes, or 48 cows, or 16 she-buffaloes. \"The shepherds who received the cattle, themselves and their people, viz., their relations, and the relations of the latter, had to supply <i>ghi</i> to the treasury of the Lord, as long as the sun and moon endure, at the daily rate of one <i>urakku</i> of <i>ghi</i> . . for each sacred lamp.\"<sup>*</sup>",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Scan-verified compound hyphen at line wrap: 'she-buffaloes' (p. 39).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0066-b0004-date-range",
+      "page_number": 66,
+      "block_id_hint": "p0066-b0004",
+      "anchor_text": "Sena I., 1389– 1409 A.D.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>*</sup> <i>Mahavamsa</i>, Ch. L. : “<i>And he</i> [<i>Sena I., 1389–1409 A.D.</i>] <i>built, as it were by a miracle, a great vihara at Arittha-pabbala, and endowed it with great possessions, and dedicated it to the Pansakulika brethren. And he gave to it also royal privileges and honours, and a great number of keepers for the garden, and servants and artificers.</i>”",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Remove stray space after en-dash in '1389–1409' (p. 66 fn).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0067-b0002-lime-burners",
+      "page_number": 67,
+      "block_id_hint": "p0067-b0002",
+      "anchor_text": "to the limeburners, the village Sunubol-devagama",
+      "op": "set_text",
+      "replacement_tagged_text": "goldsmiths ?], three <i>kiriya</i> (of land) ; to each of the two blacksmiths, one <i>kiriya</i> (of land) ; to the lime-burners, the village Sunubol-devagama ; to the six cartmen, the village Dunumugama.\" Also, \" to a painter, two <i>kiriya</i> (of land) \" ; \" to each of the five potters who supply daily five earthen pots, one <i>kiriya</i> (of land).\"<sup>*</sup>",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Scan-verified compound hyphen at line wrap: 'lime-burners' (p. 67).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0073-b0003-extra-urban-hinajati",
+      "page_number": 73,
+      "block_id_hint": "p0073-b0003",
+      "anchor_text": "organised in extraurban communities of their own",
+      "op": "set_text",
+      "replacement_tagged_text": "Besides the craftsmen thus organised in extra-urban communities of their own, we have, on the one hand, craftsmen and merchants (principally the latter) living in the city, in their own streets and quarters; and, on the other, craftsmen of no particular caste, or considered as belonging to despised castes. Thus, wheelwrights and carriage builders belonged to the inferior or lesser castes with which they are classified in the Suttavibhanga, together with the Candala, Nesada, and Pukkusa <i>castes</i> (lesser castes, <i>hinajati</i>), while the basket makers, potters, weavers, leather-workers and barbers are said to be of the lesser <i>trades</i> (<i>hina sippa</i>). The distinction in thought between caste and trade became much less clear in later times; in early Buddhist times caste was less defined and crystalised than it afterwards became, and there was no division of Sūdras so-called.",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Scan-verified line-wrap hyphen 'extra-urban' and unspaced printed compound 'hinajati' (p. 73).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0080-b0002-spurious-quote",
+      "page_number": 80,
+      "block_id_hint": "p0080-b0002",
+      "anchor_text": "work for any in another Smith’s jurisdiction.’",
+      "op": "set_text",
+      "replacement_tagged_text": "when they shall come to have their work done. Which when he hath appointed them, they come at the set time and bring both Coals and Irons with them. The Smith sits very gravely upon his stool, his Anvil before him, with his left hand towards the forge, and a little Hammer in his Right. They themselves who come with their work must blow the Bellows, and when the Iron is to be beaten with the great Maul, he holds it, still sitting upon his Stool, and they must hammer it themselves, he only with his little Hammer knocking it sometimes into fashion. And if it be anything to be filed, he makes them go themselves and grind it upon a Stone, that his labour of filing may be the less ; and when they have done it as well as they can, he goes over it again with his file and finisheth it. That which makes these Smiths thus stately is because the Towns People are compelled to go to their own Smith, and none else. And if they should, that Smith is liable to pay Damages that should work for any in another Smith’s jurisdiction.”<sup>*</sup>",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Remove spurious inner apostrophe after 'jurisdiction.' (scan prints 'jurisdiction.”', p. 80).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0084-b0003-dup-is",
+      "page_number": 84,
+      "block_id_hint": "p0084-b0003",
+      "anchor_text": "when the trade was not free, as it is now is.",
+      "op": "set_text",
+      "replacement_tagged_text": "To this day the citizens of Srinagar lament the prosperous days of old, when the trade was not free, as it is now.",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Remove duplicated word 'is' from 'as it is now.' (verified against p. 84 scan).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0086-b0005-italic-span",
+      "page_number": 86,
+      "block_id_hint": "p0086-b0005",
+      "anchor_text": "\"Industrial Arts of India,\" II., p. 64.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>†</sup> \"<i>Industrial Arts of India</i>,\" <i>II., p.</i> 64.",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Match scan italic extent: '<i>II., p.</i> 64.' (p. 86 fn).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0095-b0003-split-cont",
+      "page_number": 95,
+      "block_id_hint": "p0095-b0003",
+      "anchor_text": "The subject, however, belongs rather to the domains of art-philosophy and mysticism than to that of the craftsman, socially considered. † Cf., Appendix VI.",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "tagged_text": "<i>The subject, however, belongs rather to the domains of art-philosophy and mysticism than to that of the craftsman, socially considered.</i>",
+          "note_label": null
+        },
+        {
+          "type": "footnote",
+          "tagged_text": "<sup>†</sup> <i>Cf., Appendix VI.</i>",
+          "note_label": "†"
+        }
+      ],
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Split fused footnote block on p. 95: part 1 continues p. 94 footnote †; part 2 is p. 95's own footnote † (Cf., Appendix VI.).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0097-b0002-old-fashioned",
+      "page_number": 97,
+      "block_id_hint": "p0097-b0002",
+      "anchor_text": "The oldfashioned Eastern craftsman",
+      "op": "set_text",
+      "replacement_tagged_text": "Can we wonder that a beautiful and dignified architecture is wrought in such a wise, and can such conceptions fail to produce serenity and dignity in life itself? Under such conditions, the craftsman is not an individual expressing individual whims, but a part of the universe, giving expression to ideals of eternal beauty and unchanging laws, even as do the trees and flowers whose natural and less ordered beauty is no less God-given. The old-fashioned Eastern craftsman speaks with more than a touch of scorn of those who \"draw after their own vain imagining,\" and there is much to justify his view.",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Scan-verified compound hyphen at line wrap: 'old-fashioned' (p. 97).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0107-b0003-fn-paragraph",
+      "page_number": 107,
+      "block_id_hint": "p0107-b0003",
+      "anchor_text": "run a university as you would a saw-mill!” Address by Prof. F. L. Nicholls",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>*</sup> <i>In this exaltation of administrative ability over creative gifts, which are much rarer and more precious, our institutions share the weakness which pervades our industrial establishments, where the manager or superintendent usually gets larger pay and is regarded as more important than the most expert craftsman. In both we see the same striving for a certain sort of efficiency and economy of operation, and for the attainment of a completely standarised product. This tends in both cases to the elimination of individuality and to sterility. . . . I would that there might be displayed in the administrative offices of every institution of higher education this testy remark, once made by an eminent scholar: “You cannot run a university as you would a saw-mill!”</i>\n\n<i>Address by Prof. F. L. Nicholls to the American Association for the Advancement of Science, 1908. Nature, January 14th, 1909.</i>",
+      "replacement_note_label": "*",
+      "replacement_keeps_lines": true,
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Restore printed paragraph break inside footnote * before attribution 'Address by Prof. F. L. Nicholls...' (p. 107 scan).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0124-b0004-lotus-covered",
+      "page_number": 124,
+      "block_id_hint": "p0124-b0004",
+      "anchor_text": "above the lotuscovered village tank.",
+      "op": "set_text",
+      "replacement_tagged_text": "“ In the street, the brass and coppersmiths are hammering away at their pots and pans, and further down, in the verandah of the rich man’s house, is the jeweller working rupees and gold mohrs into fair jewellery, gold and silver ear-rings, and round tires like the moon, bracelets, and tablets, and nose-rings, and tinkling ornaments for the feet, taking his designs from the fruit and flowers around him, or from the traditional form represented in the paintings and carvings of the great temple, which rises over the grove of mangoes and palms at the end of the street above the lotus-covered village tank.",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Scan-verified compound hyphen at line wrap: 'lotus-covered' (p. 124).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0133-b0002-fellow-artists",
+      "page_number": 133,
+      "block_id_hint": "p0133-b0002",
+      "anchor_text": "They and their fellowartists all over India",
+      "op": "set_text",
+      "replacement_tagged_text": "terns prepared for them. These men were paid two rupees a day each. Now there are at the present time in the Orissa district, not far from Calcutta, and famous for its splendid native architecture, a considerable number of masons and builders who, within the last twenty years, have designed and carried out architectural decoration comparable with that of our finest mediæval building in Europe, and infinitely more beautiful than the imitation Renaissance ornament of the building I have referred to. The average earning of these men is four annas a day, or one-eighth of the wages paid for executing the departmental decoration. They and their fellow-artists all over India are constantly in want of work, for departmentalism has no need of their services. Indian art cries out for bread; we give it museums, exhibitions, and archæology.\"<sup>*</sup>",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Scan-verified compound hyphen at line wrap: 'fellow-artists' (p. 133).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0134-b0003-boat-builders",
+      "page_number": 134,
+      "block_id_hint": "p0134-b0003",
+      "anchor_text": "smiths, boatbuilders and other tradesmen",
+      "op": "set_text",
+      "replacement_tagged_text": "\"<b>A</b><sc>nother</sc> development of ancestor worship —the cult of gods presiding over crafts and callings—deserves special study. Unfortunately, we are as yet little informed upon the subject. Anciently this worship must have been more definitely ordered and maintained than it is now. Occupations were hereditary; artizans were grouped into guilds— perhaps one might even say castes—and each guild or caste then probably had its patron deity. In some cases the craft-gods may have been ancestors of Japanese craftsmen; in other cases they were perhaps of Korean or Chinese origin, ancestral gods of immigrant artizans, who brought their cults with them to Japan. Not much is known about them. But it is tolerably safe to assume that most, if not all of the guilds, were at one time religiously organised, and that apprentices were adopted not only in a craft, but into a cult. There were corporations of weavers, potters, carpenters, arrow-makers, bow-makers, smiths, boat-builders and other tradesmen; and the past",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Scan-verified compound hyphen at line wrap: 'boat-builders' (p. 134).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0135-b0004-endash",
+      "page_number": 135,
+      "block_id_hint": "p0135-b0004",
+      "anchor_text": "Lafcadio Hearn, \"Japan,\" 1905, pp. 138-139.",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>*</sup> <sc>Lafcadio Hearn</sc>, \"<i>Japan</i>,\" 1905, <i>pp.</i> 138–139. <i>See also, for religious ceremonies performed by craftsmen, \"Mediæval Sinhalese Art.\"</i>",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Match en-dash in page range '138–139' matching book style (p. 135 fn).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0136-b0003-house-carpenter",
+      "page_number": 136,
+      "block_id_hint": "p0136-b0003",
+      "anchor_text": "for the Japanese housecarpenter may be ranked",
+      "op": "set_text",
+      "replacement_tagged_text": "“<sc>In</sc> feudal times . . . all craftsmen and all labourers formed guilds and companies; and the discipline maintained by those guilds or companies prohibited competition as undertaken for purely personal advantage. Similar, or nearly similar forms of organization are maintained by artizans and labourers to-day; and the relation of any outside employer to skilled labour is regulated by the guild or company in the old communistic manner. Let us suppose, for instance, that you wish to have a good house built. For that undertaking, you will have to deal with a very intelligent class of skilled labour, for the Japanese house-carpenter may be ranked with the artist almost as much as with the artizan. You may apply to a building company, but, as a general rule, you will do better by applying to a master-carpenter, who combines in himself the functions of architect, contractor, and builder. In any event, you cannot select and hire workmen; guild regulations forbid.",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Scan-verified compound hyphen at line wrap: 'house-carpenter' (p. 136).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0148-b0004-italic-comma",
+      "page_number": 148,
+      "block_id_hint": "p0148-b0004",
+      "anchor_text": "are called ta jang, i.e., eye of an expert.",
+      "op": "set_text",
+      "replacement_tagged_text": "“ In their artistic taste the Siamese seem to be guided by an instinctive appreciation of beauty, rather than a self-conscious striving after it. They understand form, and especially curves and their combinations, very well, and use them to advantage. They understand well the filling of space with appropriate ornament, so that odd or awkward spaces become restful and even, or form a contrast to the more ornamental part of the work, making it stand out clearly, fulfilling the function of light and shade in modern work. Composition, or the proper disposition of spaces is carefully studied— if the criticism one constantly hears passed upon this or the other work may be called study. The Siamese artists show accurate judgment of size and distance, light and level; men with such accurate judgment are called <i>ta jang, i.e.,</i> eye of an expert.",
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Include trailing comma inside italics '<i>ta jang, i.e.,</i>' matching scan typography (p. 148).",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    },
+    {
+      "correction_id": "craftsman-p0152-b0003-biblio-list",
+      "page_number": 152,
+      "block_id_hint": "p0152-b0003",
+      "anchor_text": "The following books and articles are here mentioned, and specially recommended to the reader",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "body",
+          "tagged_text": "The following books and articles are here mentioned, and specially recommended to the reader, as bearing, whether directly or indirectly, upon the subject of “The Indian Craftsman”:"
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "John Ruskin: “Unto This Last.”"
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "“The Nature of Gothic.”"
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "William Morris: “Architecture, Industry and Wealth.”"
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "A. J. Penty: “The Restoration of the Guild System.”"
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "C. R. Ashbee: “Craftsmanship in Competitive Industry,” 1908."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "A. K. Coomaraswamy: “Mediæval Sinhalese Art,” 1908."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "Sir George Birdwood: “Industrial Arts of India.”"
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "E. B. Havell: “Indian Administration and ‘Swadeshi,’” <i>Nineteenth Century</i>, July, 1907."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "“Art, Ethics, and Economics in Hand-loom Weaving,” <i>East and West</i>, August, 1907."
+        },
+        {
+          "type": "list_item",
+          "tagged_text": "“Indian Sculpture and Painting,” 1908."
+        }
+      ],
+      "reviewer": "scan-check:audit-2026-11-27",
+      "note": "Split flattened Appendix XI bibliography into intro paragraph plus separate list_item entries per 300-DPI scan p. 152.",
+      "created_at": "2026-11-27T07:12:00+00:00"
+    }
+  ]
+}

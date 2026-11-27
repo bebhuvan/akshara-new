@@ -19,6 +19,8 @@ from akshara.extraction.wire_vetoes import _strip_csx_mojibake, _veto_corrupted_
 from akshara.providers import GeminiProvider, ProviderError, ProviderErrorKind, ProviderSuccess
 from akshara.providers.gemini import gemini_supports_explicit_cache
 
+DEFAULT_LIVE_TIMEOUT_MS = 180_000
+
 
 def _needs_implicit_cache_warmup(
     *,
@@ -69,6 +71,9 @@ def run_concurrent_live_primary(
 
     service_tier = settings.get("service_tier")
     primary_max_tokens = int(settings.get("max_output_tokens") or 65536)
+    eff_settings = dict(settings)
+    if eff_settings.get("timeout_ms") is None and getattr(primary_provider, "name", "") != "mock":
+        eff_settings["timeout_ms"] = DEFAULT_LIVE_TIMEOUT_MS
 
     def _extract_one(pnum: int) -> tuple[int, dict[str, Any], list[dict[str, Any]], float]:
         t0 = time.monotonic()
@@ -80,12 +85,14 @@ def run_concurrent_live_primary(
             png_path=png_path,
             page_number=pnum,
             total_pages=total_pdf_pages,
-            settings=settings,
+            settings=eff_settings,
             system_prompt=system_prompt,
             extract_prompt=extract_prompt,
             cache_name=eff_cache,
             book_glossary_hint=hint_text,
         )
+        if eff_settings.get("timeout_ms") is not None:
+            req.settings["timeout_ms"] = int(eff_settings["timeout_ms"])
         with ledger.slot() as reserved:
             result = primary_provider.generate(req)
             if eff_cache and _pipeline._is_expired_or_invalid_cache_error(result):
@@ -98,12 +105,14 @@ def run_concurrent_live_primary(
                     png_path=png_path,
                     page_number=pnum,
                     total_pages=total_pdf_pages,
-                    settings=settings,
+                    settings=eff_settings,
                     system_prompt=system_prompt,
                     extract_prompt=extract_prompt,
                     cache_name=None,
                     book_glossary_hint=hint_text,
                 )
+                if eff_settings.get("timeout_ms") is not None:
+                    req_uncached.settings["timeout_ms"] = int(eff_settings["timeout_ms"])
                 result = primary_provider.generate(req_uncached)
             veto_reason = (
                 _veto_corrupted_wire_page(result.data, pf, declared_scripts=declared_scripts)

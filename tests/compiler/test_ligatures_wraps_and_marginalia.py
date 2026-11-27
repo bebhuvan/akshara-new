@@ -1372,3 +1372,140 @@ def test_a_verse_retyped_into_a_note_keeps_its_lines() -> None:
         resolved[1]["tagged_text"]
         == "My colleague, Professor Gildersleeve, proposes the following English transfusion :"
     )
+
+
+def test_leaked_allcaps_running_header_suppressed_only_with_book_evidence() -> None:
+    from akshara.compiler.page_furniture import is_repeated_section_furniture
+
+    rh_set = {"guilds in ahmadabad", "post scriptum", "the indian national congress"}
+    pages_with_rh = {33, 35}
+
+    # Positive: top-of-page ALL-CAPS heading matching another page's running_header on a page without running_header
+    ahm = {
+        "page_number": 34,
+        "type": "heading",
+        "bbox": [308, 45, 792, 70],
+        "plain_text": "GUILDS IN AHMADABAD.",
+    }
+    assert is_repeated_section_furniture(
+        ahm,
+        sec_title="II.—The Craft Guilds of the Great Cities",
+        start_p=29,
+        sec_kind="chapter",
+        book_running_headers=rh_set,
+        pages_with_running_header=pages_with_rh,
+    )
+    post = {
+        "page_number": 24,
+        "type": "heading",
+        "bbox": [399, 48, 690, 64],
+        "plain_text": "POST-SCRIPTUM",
+    }
+    assert is_repeated_section_furniture(
+        post,
+        sec_title="PREFACE",
+        start_p=23,
+        sec_kind="frontmatter",
+        book_running_headers=rh_set,
+        pages_with_running_header=pages_with_rh,
+    )
+
+    # Negative 1: mixed-case publisher ad heading with y1 > 105 must be left alone
+    ad_head = {
+        "page_number": 905,
+        "type": "heading",
+        "bbox": [128, 87, 814, 131],
+        "plain_text": "The Indian National Congress",
+    }
+    assert not is_repeated_section_furniture(
+        ad_head,
+        sec_title="Publisher's Advertisements",
+        start_p=900,
+        sec_kind="backmatter",
+        book_running_headers=rh_set,
+        pages_with_running_header=pages_with_rh,
+    )
+    # Negative 2: frontmatter title page <= 12 must be left alone
+    fm_title = {
+        "page_number": 9,
+        "type": "heading",
+        "bbox": [200, 60, 800, 95],
+        "plain_text": "POST-SCRIPTUM",
+    }
+    assert not is_repeated_section_furniture(
+        fm_title,
+        sec_title="Frontmatter",
+        start_p=1,
+        sec_kind="frontmatter",
+        book_running_headers=rh_set,
+        pages_with_running_header=pages_with_rh,
+    )
+    # Negative 3: page already has its own running_header -> do not drop a real top heading
+    assert not is_repeated_section_furniture(
+        {**ahm, "page_number": 33},
+        sec_title="II.—The Craft Guilds of the Great Cities",
+        start_p=29,
+        sec_kind="chapter",
+        book_running_headers=rh_set,
+        pages_with_running_header=pages_with_rh,
+    )
+
+
+def test_decorative_printer_ornament_filters_cover_emblem_and_seal() -> None:
+    from akshara.compiler.plate_figures import is_decorative_printer_ornament
+
+    emblem = {
+        "block_id": "p0001-b0002",
+        "bbox": [355, 388, 639, 577],
+        "plain_text": "Gilt-embossed publisher emblem featuring a rising sun with rays and the curved text 'PROBSTHAIN'S ORIENTAL SERIES'.",
+    }
+    seal = {
+        "block_id": "p0001-b0001",
+        "bbox": [275, 329, 718, 623],
+        "plain_text": "Circular gold-embossed publisher's seal on cloth cover reading 'TRÜBNER'S * ORIENTAL * SERIES'.",
+    }
+    eic_arms = {
+        "block_id": "p0001-b0002",
+        "bbox": [300, 300, 700, 650],
+        "plain_text": "Gilt-embossed coat of arms of the East India Company featuring two sea-lion supporters.",
+    }
+    portrait = {
+        "block_id": "p0004-b0001",
+        "bbox": [150, 150, 850, 850],
+        "plain_text": "Frontispiece portrait of the author.",
+    }
+    assert is_decorative_printer_ornament(emblem, page_number=1, page_count=160, has_adjacent_caption=False)
+    assert is_decorative_printer_ornament(seal, page_number=1, page_count=266, has_adjacent_caption=False)
+    assert not is_decorative_printer_ornament(eic_arms, page_number=1, page_count=400, has_adjacent_caption=False)
+    assert not is_decorative_printer_ornament(portrait, page_number=4, page_count=200, has_adjacent_caption=False)
+
+
+def test_set_text_replacement_keeps_lines_preserves_footnote_paragraph_break() -> None:
+    from akshara.extraction.line_wraps import resolve_book_line_wraps
+    from akshara.proofing.corrections import apply_book_corrections
+    from akshara.core.schema import validate_data
+
+    fn = {
+        "block_id": "p0107-b0003",
+        "page_number": 107,
+        "reading_order": 3,
+        "type": "footnote",
+        "note_label": "*",
+        "bbox": [90, 740, 880, 910],
+        "tagged_text": "<sup>*</sup> <i>Saw-mill! Address by Prof. F. L. Nicholls.</i>",
+        "plain_text": "* Saw-mill! Address by Prof. F. L. Nicholls.",
+    }
+    corr = {
+        "correction_id": "t-fn-para",
+        "page_number": 107,
+        "block_id_hint": "p0107-b0003",
+        "anchor_text": "Saw-mill! Address",
+        "op": "set_text",
+        "replacement_tagged_text": "<sup>*</sup> <i>Saw-mill!</i>\n\n<i>Address by Prof. F. L. Nicholls.</i>",
+        "replacement_keeps_lines": True,
+    }
+    validate_data("correction_and_proof", {"version": "correction-v2", "book_id": "x", "corrections": [corr]})
+    blocks, report = apply_book_corrections([fn], [corr])
+    assert report["applied"] == 1
+    resolved, _ = resolve_book_line_wraps(blocks)
+    assert "\n\n" in resolved[0]["tagged_text"]

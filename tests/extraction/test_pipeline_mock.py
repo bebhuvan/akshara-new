@@ -782,3 +782,58 @@ def test_gemini_4_single_page_and_single_worker_and_warmup_ceiling_edge_cases(tm
         assert page_records[p]["status"] == "fail_closed"
         assert "halted_by_cost_ceiling" in page_records[p]["provenance"]["reason"]
         assert blocks_by_page[p] == []
+
+
+def test_live_runner_injects_default_timeout_ms_for_non_mock_gemini(tmp_path: Path) -> None:
+    from PIL import Image
+    from akshara.core.cost import CostLedger
+    from akshara.core.run_log import RunLogger
+    from akshara.extraction.live_runner import DEFAULT_LIVE_TIMEOUT_MS, run_concurrent_live_primary
+    from akshara.source.pdf_ingest import PagePreflight
+
+    _FakeGemini = _make_fake_gemini_class()
+    seen_timeouts: list[int | None] = []
+
+    def _capture(_pnum: int, req: ProviderRequest) -> None:
+        seen_timeouts.append(req.settings.get("timeout_ms"))
+
+    for idx, extra_settings in enumerate(({}, {"timeout_ms": 45_000})):
+        sub = tmp_path / f"to_{idx}"
+        (sub / "renders").mkdir(parents=True)
+        (sub / "raw").mkdir(parents=True)
+        Image.new("RGB", (60, 80), color=(255, 255, 255)).save(sub / "renders" / "page_0001.png")
+        preflights = {
+            1: PagePreflight(
+                page_number=1,
+                width_pt=595.0,
+                height_pt=842.0,
+                witness_text="text",
+                witness_char_count=4,
+                global_ink_ratio=0.05,
+                max_tile_ink_ratio=0.1,
+                is_blank_or_tissue=False,
+                likely_sideways=False,
+                source_page_sha256="sha-1",
+            )
+        }
+        prov = _FakeGemini(model="gemini-3.8-flash", on_generate=_capture)
+        run_concurrent_live_primary(
+            primary_provider=prov,
+            secondary_fallback=None,
+            candidates=[1],
+            renders_dir=sub / "renders",
+            raw_dir=sub / "raw",
+            preflights=preflights,
+            total_pdf_pages=1,
+            settings={"max_output_tokens": 65536, **extra_settings},
+            system_prompt="sys",
+            extract_prompt="ext",
+            cache_name="cachedContents/fake",
+            book_glossary_hint="",
+            workers=1,
+            ledger=CostLedger(sub / "cost_ledger.json", ceiling_usd=1.0),
+            page_records={},
+            blocks_by_page={},
+            logger=RunLogger(sub),
+        )
+    assert seen_timeouts == [DEFAULT_LIVE_TIMEOUT_MS, 45_000]

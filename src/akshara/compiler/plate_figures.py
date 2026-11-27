@@ -18,7 +18,7 @@ _ILLUS_WRAPPER_RE = re.compile(r"^\s*\[\s*illustration(?:\s*:\s*([^\]]*))?\s*\]\
 _DECORATIVE_ORNAMENT_RE = re.compile(
     r"^\s*(?:decorative\s+(?:line|rule|divider|curly\s+brace|bracket|ornament|border|flourish)|"
     r"printer'?s?\s+ornament|"
-    r"(?:[a-z]+\s+){0,2}publisher'?s?\s+(?:monogram|logo|colophon|device|mark))\b",
+    r"(?:[a-z-]+\s+){0,2}publisher'?s?\s+(?:monogram|logo|colophon|device|mark|emblem|seal))\b",
     re.IGNORECASE,
 )
 _PLATE_WIDE_CHROME_RE = re.compile(

@@ -1755,3 +1755,35 @@ README is written by the site's sync script) still say CC0 and must be changed w
 **Why:** `pipeline.py` sat at its exact `3,208`-line `D52` ceiling (`+0` headroom), so `akshara-change` §5b required extracting a cohesive module first; and because Gemini 4 lacks Explicit Context Caching (`gemini_supports_explicit_cache("gemini-4-*") == False`), fanning out `workers` (`6–8`) concurrent cold requests before page 1 completes wastes cold input tokens before the implicit prefix cache warms.
 
 **Rejected:** Bloating `pipeline.py` past its `3,208`-line ratchet (`D52`); warming runs that already use explicit caches (`gemini-3.8*` or `cache_name is not None`), `MockProvider`, single-worker (`workers <= 1`), or single-page (`len(candidates) < 2`) runs; or duplicating result/cost-ceiling bookkeeping between warmup and worker pool loops.
+
+---
+
+## D86 — Loop 2 General Pipeline Fixes & Loop 1 Scan-Verified Release of `the-indian-craftsman` (2026-11-27)
+
+**Decided:**
+1. **Loop 2 compiler, extraction, proofing, and validation improvements (67-book evidence-gated, 0 book-specific hacks):**
+   - **TOC Roman numeral ranges, `FOREWORD` slicing, and 1-page consecutive sections (`src/akshara/compiler/section_slicing.py`):** Extended `m_tail` / `m_rspan` page-span parsing to accept trailing Roman-numeral page ranges (`v.—xv.`), added `FOREWORD` to `CHAPTER_HEAD_RE` / `BARE_SECTION_HEAD_RE` (`page_furniture.py`), pre-TOC / post-TOC frontmatter rescue, and `_infer_section_kind`, and changed `bp >= starts[-1][1] + 2` -> `+ 1` for consecutive 1-page post-TOC sections (while keeping same-prefix dedup).
+   - **Book-evidenced leaked running-header suppression & section start preservation (`src/akshara/compiler/page_furniture.py`, `src/akshara/compiler/book_ast.py`):** Added `collect_running_header_context` and `filter_section_furniture` (keeping `book_ast.py` at its exact `1,528`-line `D52` ratchet ceiling). Top-of-page ALL-CAPS `heading` blocks (`bbox[1] <= 95`, `bbox[3] <= 105`, `len <= 70`) on `page_number > start_p` (from `spec["start_page"]`) on pages lacking a `running_header` (excluding `frontmatter` leaves `<= 12`) are suppressed when normalized text matches an actual `running_header` elsewhere in the book.
+   - **Cover/cloth publisher seal & emblem filtering (`src/akshara/compiler/plate_figures.py`):** Generalized `_DECORATIVE_ORNAMENT_RE` to match `(?:[a-z-]+\s+){0,2}publisher'?s?\s+(?:monogram|logo|colophon|device|mark|emblem|seal)\b`.
+   - **Visible unreferenced notes & sub-note callout preservation in Markdown (`src/akshara/compiler/render_print_and_data.py`):** Notes unreferenced in both `sec_body` and rendered footnote texts render as visible bullet items (`- **[Unlinked note, p. ...]**` / `- **(Note)**`) instead of silent orphan `[^id]:` definitions; sub-notes cited by parent footnotes remain `[^id]:` definitions so zero dangling callouts exist across all 67 books.
+   - **Scan-confirmed `unlabelled_footnote` ledger upgrade (`src/akshara/validation/__init__.py`):** Added `"unlabelled_footnote": ("footnote_compositor_variant", ...)` to `_SCAN_CONFIRMED_UPGRADES` so scan-verified unlabelled bottom citations upgrade to `informational` only when explicitly confirmed in committed `scan_checks/*.json`.
+   - **`replacement_keeps_lines` on `op="set_text"` (`src/akshara/proofing/corrections.py`):** Propagated `replacement_keeps_lines` onto `target["keeps_lines"] = True` for `set_text` corrections (matching `set_type`), preserving multi-paragraph (`\n\n`) breaks inside footnotes across `resolve_book_line_wraps`.
+   - **Non-mock live Gemini timeout floor (`src/akshara/extraction/live_runner.py`):** Injected `DEFAULT_LIVE_TIMEOUT_MS = 180_000` into non-mock `GeminiProvider` live primary runs when `timeout_ms` is unset.
+
+2. **Cross-book evidence & zero-regression verification:**
+   - **67-book worktree `BookAST` & Markdown diff:** `BookAST` changed in `6/67` books — restoring `3` accidentally dropped centered `CHAPTER I` headings in `economic-history-india-victorian-age-dutt` (pp. 31, 267, 447), cleanly slicing `FOREWORD` in `economic-life-bengal-district-faridpur-1916` (p. 9) and `periplus-erythraean-sea` (p. 11), suppressing `3` leaked `POST-SCRIPTUM` headers in `englands-debt-to-india-lajpat-rai-1917` (pp. 24, 31, 34), filtering the cloth-cover seal in `lays-of-ancient-india` (p. 1), and fixing structure/furniture in `the-indian-craftsman`; Markdown changed in `33/67` books strictly to surface unreferenced notes (`0` dangling `[^note_id]` across all `67` files after sub-note reference fix).
+   - **Gates:** `./verify` (`636 passed`, ruff clean, exam guard clean, uv audit 0 vulns), `size-budget` (`50,938` lines across `109` Python files, `book_ast.py` = `1,528`), `benchmark --corpus --diff-snapshot` (`ok: true`, `changed: {}`, `0` hardcoded book IDs / Zone-A imports / book-specific literals), `benchmark --assembly-key --check` (`47/47` spreads across `23` books), `validate-edition --all --strict-shelf` (`67/67` valid, TEI RelaxNG + EPUBCheck clean), and `doctor` (`ok: true`, `67` compiled editions, `0` blocked).
+
+3. **Loop 1 scan-verified release of `the-indian-craftsman` (`g38-batch-v1`):**
+   - Added `books/the-indian-craftsman/chapter_map.json` (`23` sections), `corrections/canonical.json` (`21` scan-verified corrections, `0` unmatched / `0` ineffective, restoring 10 line-wrap compound hyphens, fixing VLM errors, splitting p. 94→95 footnote `†`, preserving `\n\n` in p. 107 `*` footnote, and structuring Appendix XI bibliography), `scan_checks/2026-11-27.json` (`11` scan checks covering pp. 16, 21, 69, 76, 78, 85, 93, 94, 99, 101, 122), and updated `dossier.md`.
+   - Compiled to **`100.0 / 100`** (`machine_checked`, verdict `SHIP`, `0` critical blockers, `0` open hotspots, `0` stale proof pages).
+
+**Why:** Audit of `the-indian-craftsman` against 300/600-DPI source scans surfaced both corpus-wide structural/apparatus defects and book-local transcription errors; only cross-book-verified, zero-regression rules entered `src/akshara/`, while book-local fixes stayed scoped to `books/the-indian-craftsman/`.
+
+**Rejected:**
+- Generic standalone-word `line_wraps.py` dehyphenation (triggered `537` sites across `57` books including single-word wraps such as `man-date`, `out-rage`, `bar-gained`, `pro-claimed`).
+- `is_prose_epigraph` attribution stripping (changed only `1` book across `67`).
+- `library_staging.py` fallback from `books/<id>/cover.png` to `cover.webp` (`66/67` books already carry `cover.png`).
+- Changing `rubric.py` `TABLE_CUE_RE` without full-corpus PDF ground-truth benchmarking.
+
+**Second-reader review:** Independent read-only review (`a8870346-459e-4ff1-af8c-4799f7947bc9`, 2 rounds) caught two Round 1 blockers — dangling Markdown sub-note references in `india-what-can-it-teach-us` (`render_print_and_data.py`) and `\n\n` newline collapse on `set_text` corrections (`corrections.py`) — both fixed test-first, recompiled, and **APPROVED** in Round 2.

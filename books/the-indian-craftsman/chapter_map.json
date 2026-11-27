@@ -1,0 +1,188 @@
+{
+  "sections": [
+    {
+      "kind": "frontmatter",
+      "title": "Frontmatter",
+      "start_page": 1,
+      "end_page": 7,
+      "start_block_id": "p0001-b0002",
+      "end_block_id": "p0007-b0003"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Contents",
+      "start_page": 9,
+      "end_page": 10,
+      "start_block_id": "p0009-b0001",
+      "end_block_id": "p0010-b0013"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Foreword",
+      "start_page": 11,
+      "end_page": 21,
+      "start_block_id": "p0011-b0001",
+      "end_block_id": "p0021-b0004"
+    },
+    {
+      "kind": "frontmatter",
+      "title": "Epigraphs",
+      "start_page": 22,
+      "end_page": 22,
+      "start_block_id": "p0022-b0001",
+      "end_block_id": "p0022-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "I.—The Village Craftsman",
+      "start_page": 23,
+      "end_page": 28,
+      "start_block_id": "p0023-b0001",
+      "end_block_id": "p0028-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "II.—The Craft Guilds of the Great Cities",
+      "start_page": 29,
+      "end_page": 41,
+      "start_block_id": "p0029-b0001",
+      "end_block_id": "p0041-b0005"
+    },
+    {
+      "kind": "chapter",
+      "title": "III.—The Feudal Craftsman in India and Ceylon",
+      "start_page": 42,
+      "end_page": 78,
+      "start_block_id": "p0042-b0001",
+      "end_block_id": "p0078-b0003"
+    },
+    {
+      "kind": "chapter",
+      "title": "IV.—Standard and Regulation",
+      "start_page": 79,
+      "end_page": 87,
+      "start_block_id": "p0079-b0001",
+      "end_block_id": "p0087-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "V.—Religious Ideas in Craftsmanship",
+      "start_page": 88,
+      "end_page": 104,
+      "start_block_id": "p0088-b0001",
+      "end_block_id": "p0104-b0002"
+    },
+    {
+      "kind": "chapter",
+      "title": "VI.—Education",
+      "start_page": 105,
+      "end_page": 116,
+      "start_block_id": "p0105-b0001",
+      "end_block_id": "p0116-b0002"
+    },
+    {
+      "kind": "appendix",
+      "title": "List of Appendices",
+      "start_page": 117,
+      "end_page": 117,
+      "start_block_id": "p0117-b0001",
+      "end_block_id": "p0117-b0013"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix I: Sir George Birdwood on The Indian Village Potter.",
+      "start_page": 119,
+      "end_page": 122,
+      "start_block_id": "p0119-b0001",
+      "end_block_id": "p0122-b0003"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix II: Sir George Birdwood on Machinery and Handicraft in India.",
+      "start_page": 123,
+      "end_page": 127,
+      "start_block_id": "p0123-b0001",
+      "end_block_id": "p0127-b0004"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix III: William Morris on Commercial War.",
+      "start_page": 128,
+      "end_page": 129,
+      "start_block_id": "p0128-b0001",
+      "end_block_id": "p0129-b0004"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix IV: E. B. Havell on Craftsmanship and Culture.",
+      "start_page": 130,
+      "end_page": 130,
+      "start_block_id": "p0130-b0001",
+      "end_block_id": "p0130-b0004"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix V: E. B. Havell on the Official Suppression of Indian Craftsmanship at the Present Day.",
+      "start_page": 131,
+      "end_page": 133,
+      "start_block_id": "p0131-b0001",
+      "end_block_id": "p0133-b0003"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix VI: Lafcadio Hearn on Craft Gods in Ceylon.",
+      "start_page": 134,
+      "end_page": 135,
+      "start_block_id": "p0134-b0001",
+      "end_block_id": "p0135-b0004"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix VII: Lafcadio Hearn on Craft Guilds in Japan.",
+      "start_page": 136,
+      "end_page": 138,
+      "start_block_id": "p0136-b0001",
+      "end_block_id": "p0138-b0004"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix VIII: Ser Marco Polo on Craft Guilds in China.",
+      "start_page": 139,
+      "end_page": 140,
+      "start_block_id": "p0139-b0001",
+      "end_block_id": "p0140-b0006"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix IX: Bhikku P. C. Jinavaravamsa on Craftsmen of Siam.",
+      "start_page": 141,
+      "end_page": 149,
+      "start_block_id": "p0141-b0001",
+      "end_block_id": "p0149-b0003"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix X: Municipal Institutions in Ancient India.",
+      "start_page": 150,
+      "end_page": 151,
+      "start_block_id": "p0150-b0001",
+      "end_block_id": "p0151-b0007"
+    },
+    {
+      "kind": "appendix",
+      "title": "Appendix XI: Books Recommended to the Reader.",
+      "start_page": 152,
+      "end_page": 152,
+      "start_block_id": "p0152-b0001",
+      "end_block_id": "p0152-b0004"
+    },
+    {
+      "kind": "backmatter",
+      "title": "Publisher’s Advertisements & Colophon",
+      "start_page": 153,
+      "end_page": 156,
+      "start_block_id": "p0153-b0001",
+      "end_block_id": "p0156-b0001"
+    }
+  ]
+}

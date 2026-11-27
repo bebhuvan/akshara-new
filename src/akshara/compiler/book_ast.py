@@ -24,8 +24,9 @@ from akshara.compiler.ast_tables import (
 from akshara.compiler.page_furniture import (
     BARE_SECTION_HEAD_RE,
     CHAPTER_HEAD_RE,
+    collect_running_header_context,
+    filter_section_furniture,
     is_bare_column_head,
-    is_repeated_section_furniture,
     reorder_twocol_numbered_list_runs,
 )
 from akshara.compiler.plate_figures import (
@@ -156,6 +157,7 @@ def build_book_ast(
     pages_by_num = {int(p["page_number"]): p for p in pages_list}
     folio_by_page = solve_monotonic_folios(pages_list)
 
+    rh_context = collect_running_header_context(corrected_blocks)
     clean_blocks: list[dict[str, Any]] = []
     for b in corrected_blocks:
         if b.get("type") in {"running_header", "folio", "scanner_residue", "noise"}:
@@ -287,9 +289,7 @@ def build_book_ast(
         sec_blocks = stitch_section_horizontal_spreads(sec_blocks, all_corrected_blocks=corrected_blocks)
 
         # Suppress leaked top running headers & repeated shoulder section-code labels on continuation leaves
-        sec_blocks = [
-            b for b in sec_blocks if not is_repeated_section_furniture(b, sec_title=str(spec["title"]), start_p=start_p)
-        ]
+        sec_blocks = filter_section_furniture(sec_blocks, spec=spec, rh_context=rh_context)
 
         # Map margin/shoulder notes to target body block IDs
         dropped_repeated_headers = collect_dropped_table_headers(cont_map)

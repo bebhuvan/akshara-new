@@ -747,3 +747,68 @@ def test_verify_ledger_scan_check_files_flags_missing_drifted_and_unbacked_block
     sc_path.unlink()
     miss_probs = verify_ledger_scan_check_files("bk", ledger, paths=repo)
     assert "1" in miss_probs and any("no matching file" in m for m in miss_probs["1"])
+
+
+def test_unlabelled_footnote_upgraded_only_by_matching_scan_check(tmp_path: Path) -> None:
+    """Confirmed `unlabelled_footnote` in committed scan_checks upgrades to informational `footnote_compositor_variant`."""
+    from akshara.proofing.ledger import load_proof_ledger, record_scan_checks
+    from akshara.validation import run_all_validators
+
+    repo = _mini_repo(tmp_path)
+    blocks = [
+        {
+            "block_id": "p0001-b0001",
+            "page_number": 1,
+            "reading_order": 1,
+            "type": "body",
+            "bbox": [80, 100, 900, 500],
+            "tagged_text": "Hereditary craftsmen worked steadily.",
+            "plain_text": "Hereditary craftsmen worked steadily.",
+        },
+        {
+            "block_id": "p0001-b0002",
+            "page_number": 1,
+            "reading_order": 2,
+            "type": "footnote",
+            "note_label": None,
+            "bbox": [80, 820, 900, 900],
+            "tagged_text": "‘<i>Industrial Arts of India</i>,’ 1880.",
+            "plain_text": "‘Industrial Arts of India,’ 1880.",
+        },
+    ]
+    pages = _pages(1)
+    env = {"book_id": "bk", "run_id": "run-1", "pages": pages, "blocks": blocks}
+
+    res_before = run_all_validators(env, declared_scripts=["Latin"])
+    cats_before = {it["category"]: it["severity"] for it in res_before["items"] if it["page_number"] == 1}
+    assert cats_before["unlabelled_footnote"] == "review"
+
+    sc_dir = repo.book_dir("bk") / "scan_checks"
+    sc_dir.mkdir(parents=True, exist_ok=True)
+    sc_path = sc_dir / "2026-11-27.json"
+    atomic_write_json(
+        sc_path,
+        {
+            "version": "scan-check-v1",
+            "book_id": "bk",
+            "check_id": "scan-check-unlabelled",
+            "base_run_id": "run-1",
+            "reviewer": "visual-audit",
+            "checked_at": "2026-11-27T00:00:00Z",
+            "checks": [
+                {
+                    "page_number": 1,
+                    "block_id": "p0001-b0002",
+                    "token": "Industrial Arts of India, 1880.",
+                    "verdict": "printed_as_read",
+                    "category": "unlabelled_footnote",
+                    "note": "Scan prints bottom citation with no footnote symbol or body callout.",
+                }
+            ],
+        },
+    )
+    record_scan_checks("bk", sc_path, pages=pages, blocks=blocks, paths=repo)
+    res_after = run_all_validators(env, declared_scripts=["Latin"], proof_ledger=load_proof_ledger("bk", paths=repo))
+    cats_after = {it["category"]: it["severity"] for it in res_after["items"] if it["page_number"] == 1}
+    assert cats_after["footnote_compositor_variant"] == "informational"
+    assert "unlabelled_footnote" not in cats_after

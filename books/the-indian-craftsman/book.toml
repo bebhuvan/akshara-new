@@ -1,0 +1,24 @@
+[book]
+book_id = "the-indian-craftsman"
+title = "The Indian Craftsman"
+subtitle = "With a Foreword by C. R. Ashbee, M.A."
+authors = ["Ananda K. Coomaraswamy"]
+publication_year = 1909
+imprint = "London: Probsthain & Co."
+collection = "general-heritage"
+language = "en"
+declared_scripts = ["Latin"]
+active_run_id = "g38-batch-v1"
+
+[source]
+archive_id = "indiancraftsman00coomuoft"
+source_pdf = "sources/the-indian-craftsman.originals.pdf"
+source_pdf_sha256 = "9a886e1157552d0328c96d21d69d9fff7311473162121d9b6582278c1bc702ac"
+
+[taxonomy]
+period_covered = "Ancient to Early 20th Century"
+regions = ["India", "Ceylon", "South Asia"]
+subjects = ["craft_guilds", "artisans", "indian_art", "village_economy", "economic_history"]
+
+[extraction]
+reader_profile = "english_prose"

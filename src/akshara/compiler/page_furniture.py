@@ -13,14 +13,55 @@ from akshara.extraction.normalize import roman_to_int
 CHAPTER_HEAD_RE = re.compile(
     r"^\s*(?:(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH)\s+)?"
     r"(?:CHAPTER|CHAP\.?|BOOK|PART|LETTERS?|APPENDIX|LECTURE|ESSAY|SECTION)\b|"
-    r"^\s*(?:PREFACE|INTRODUCTION|CONTENTS|DEDICATION|INDEX|GLOSSARY|ADDENDUM)\b",
+    r"^\s*(?:PREFACE|FOREWORD|INTRODUCTION|CONTENTS|DEDICATION|INDEX|GLOSSARY|ADDENDUM)\b",
     re.IGNORECASE,
 )
 
 BARE_SECTION_HEAD_RE = re.compile(
-    r"^\s*(?:(?:APPENDIX|CHAPTER|PART|BOOK|LECTURE)\s+[A-Z0-9IVXLCDM]+|INTRODUCTION|PREFACE|INDEX|GLOSSARY)\.?$",
+    r"^\s*(?:(?:APPENDIX|CHAPTER|PART|BOOK|LECTURE)\s+[A-Z0-9IVXLCDM]+|INTRODUCTION|PREFACE|FOREWORD|INDEX|GLOSSARY)\.?$",
     re.IGNORECASE,
 )
+
+
+def collect_running_header_context(blocks: list[dict[str, Any]]) -> tuple[frozenset[str], frozenset[int]]:
+    """Collect normalized `running_header` texts and page numbers that already carry a `running_header`."""
+    rh_texts: set[str] = set()
+    rh_pages: set[int] = set()
+    for blk in blocks:
+        if blk.get("type") == "running_header":
+            rh_pages.add(int(blk["page_number"]))
+            norm = re.sub(r"[^a-z0-9]+", " ", str(blk.get("plain_text") or "").lower()).strip()
+            if len(norm) >= 4:
+                rh_texts.add(norm)
+    return frozenset(rh_texts), frozenset(rh_pages)
+
+
+def filter_section_furniture(
+    sec_blocks: list[dict[str, Any]],
+    *,
+    sec_title: str = "",
+    start_p: int = 1,
+    sec_kind: str = "",
+    spec: dict[str, Any] | None = None,
+    rh_context: tuple[frozenset[str], frozenset[int]] | None = None,
+) -> list[dict[str, Any]]:
+    if spec is not None:
+        sec_title = str(spec["title"])
+        start_p = int(spec["start_page"])
+        sec_kind = str(spec["kind"])
+    rh_texts, rh_pages = rh_context if rh_context is not None else (None, None)
+    return [
+        b
+        for b in sec_blocks
+        if not is_repeated_section_furniture(
+            b,
+            sec_title=sec_title,
+            start_p=start_p,
+            sec_kind=sec_kind,
+            book_running_headers=rh_texts,
+            pages_with_running_header=rh_pages,
+        )
+    ]
 
 
 def is_repeated_section_furniture(
@@ -28,6 +69,9 @@ def is_repeated_section_furniture(
     *,
     sec_title: str,
     start_p: int,
+    sec_kind: str = "",
+    book_running_headers: set[str] | frozenset[str] | None = None,
+    pages_with_running_header: set[int] | frozenset[int] | None = None,
 ) -> bool:
     """Suppress repeated outer-margin shoulder section codes (e.g. `CHAPTER I.` or `CHAPTER I. ~~~` on quarto leaves)
     and leaked top-of-page running headers (`bbox[1] <= 95`) on continuation leaves (`page_number > start_p`).
@@ -85,6 +129,17 @@ def is_repeated_section_furniture(
             norm_sec = re.sub(r"[^A-Z0-9]+", " ", sec_title.upper()).strip()
             if len(norm_blk) >= 5 and norm_blk in norm_sec:
                 return True
+            if (
+                btype == "heading"
+                and int(bbox[3]) <= 105
+                and book_running_headers
+                and pages_with_running_header is not None
+                and pnum not in pages_with_running_header
+                and not (sec_kind == "frontmatter" and pnum <= 12)
+            ):
+                norm_rh = re.sub(r"[^a-z0-9]+", " ", raw_txt.lower()).strip()
+                if len(norm_rh) >= 4 and norm_rh in book_running_headers:
+                    return True
     return False
 
 

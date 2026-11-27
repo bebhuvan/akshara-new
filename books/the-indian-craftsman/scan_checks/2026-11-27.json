@@ -1,0 +1,95 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "the-indian-craftsman",
+  "check_id": "scan-check-2026-11-27",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "scan-check:audit-2026-11-27",
+  "checked_at": "2026-11-27T07:15:00+00:00",
+  "method": "Direct 300/600-DPI scan render inspection against indiancraftsman00coomuoft source PDF.",
+  "checks": [
+    {
+      "page_number": 16,
+      "block_id": "p0016-b0001",
+      "token": "FOREWOOD.",
+      "verdict": "printed_as_read",
+      "note": "Authentic 1909 printer typo 'FOREWOOD.' confirmed in running header on p. x."
+    },
+    {
+      "page_number": 21,
+      "block_id": "p0021-b0003",
+      "token": "Viśvakarma",
+      "verdict": "printed_as_read",
+      "category": "rare_character",
+      "note": "Scan confirms printed 'Viśvakarma' (U+015B) on p. xv."
+    },
+    {
+      "page_number": 69,
+      "block_id": "p0069-b0002",
+      "token": "(Tañjavūr)",
+      "verdict": "printed_as_read",
+      "category": "rare_character",
+      "note": "Scan confirms printed '(Tañjavūr)' (U+00F1) on p. 47."
+    },
+    {
+      "page_number": 76,
+      "block_id": "p0076-b0002",
+      "token": "Ratnamarijarī",
+      "verdict": "printed_as_read",
+      "note": "Authentic 1909 compositor spelling 'Ratnamarijarī' confirmed on p. 54 scan."
+    },
+    {
+      "page_number": 78,
+      "block_id": "p0078-b0002",
+      "token": "Panchvala",
+      "verdict": "printed_as_read",
+      "note": "Authentic 1909 compositor spelling 'Panchvala' confirmed on p. 56 scan."
+    },
+    {
+      "page_number": 85,
+      "block_id": "p0085-b0002",
+      "token": "papier-maché",
+      "verdict": "printed_as_read",
+      "category": "rare_character",
+      "note": "Scan confirms printed 'papier-maché' (U+00E9) on p. 63."
+    },
+    {
+      "page_number": 93,
+      "block_id": "p0093-b0002",
+      "token": "Id al-gitr",
+      "verdict": "printed_as_read",
+      "note": "Authentic 1909 compositor spelling 'Id al-gitr' confirmed on p. 71 scan."
+    },
+    {
+      "page_number": 94,
+      "block_id": "p0094-b0003",
+      "token": "Grünwedel",
+      "verdict": "printed_as_read",
+      "category": "rare_character",
+      "note": "Scan confirms printed 'Grünwedel' (U+00FC) on p. 72."
+    },
+    {
+      "page_number": 99,
+      "block_id": "p0099-b0002",
+      "token": "Brahmans",
+      "verdict": "printed_as_read",
+      "category": "orthographic_diacritic_drift",
+      "note": "Scan confirms unaccented 'Brahmans' on p. 77."
+    },
+    {
+      "page_number": 101,
+      "block_id": "p0101-b0003",
+      "token": "Brahmans",
+      "verdict": "printed_as_read",
+      "category": "orthographic_diacritic_drift",
+      "note": "Scan confirms unaccented 'Brahmans' (alongside 'Brāhman' earlier on the same page) on p. 79."
+    },
+    {
+      "page_number": 122,
+      "block_id": "p0122-b0003",
+      "token": "‘Industrial Arts of India,’ 1880.",
+      "verdict": "printed_as_read",
+      "category": "unlabelled_footnote",
+      "note": "300-DPI scan (p. 100) confirms unlabelled bottom citation below horizontal rule with no footnote marker or body callout."
+    }
+  ]
+}

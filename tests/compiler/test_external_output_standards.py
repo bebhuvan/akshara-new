@@ -542,3 +542,81 @@ def test_a_numbered_paragraph_inside_a_note_is_not_turned_into_a_markdown_list(t
     web_root = tmp_path / "web"
     render_web_edition(ast_doc, web_root, has_pdf=False, has_datasets=False, has_tei=True)
     assert "br.fn-para" in (web_root / "editorial.css").read_text(encoding="utf-8")
+
+
+def test_markdown_renders_unreferenced_notes_as_visible_items(tmp_path: Path) -> None:
+    ast_doc = _build_standards_fixture_ast()
+    ast_doc["sections"][1]["footnotes"] = [
+        {
+            "note_id": "sec-02-fn-001",
+            "label": "*",
+            "page_number": 3,
+            "printed_folio": "3",
+            "tagged_text": "Referenced note body.",
+            "is_unlinked": False,
+            "linked_from_block_id": "p0003-b0001",
+        },
+        {
+            "note_id": "sec-02-fn-010",
+            "label": "Unmarked",
+            "page_number": 3,
+            "printed_folio": "3",
+            "tagged_text": "<i>Industrial Arts of India,</i> 1880.",
+            "is_unlinked": True,
+            "linked_from_block_id": None,
+        },
+        {
+            "note_id": "sec-02-fn-011",
+            "label": "Note",
+            "page_number": 4,
+            "printed_folio": "4",
+            "tagged_text": "First note paragraph.\n\nSecond note paragraph.",
+            "is_unlinked": False,
+            "linked_from_block_id": None,
+        },
+    ]
+    md = render_scholarly_markdown(ast_doc, tmp_path / "md" / "f.md").read_text(encoding="utf-8")
+    notes = md.split("### Notes")[1]
+    assert "[^sec-02-fn-001]: (*) Referenced note body." in notes
+    assert "[^sec-02-fn-010]:" not in notes
+    assert "[^sec-02-fn-011]:" not in notes
+    assert "- **[Unlinked note, p. 3]** *Industrial Arts of India,* 1880." in notes
+    assert "- **(Note)** First note paragraph.\n\n    Second note paragraph." in notes
+
+
+def test_markdown_keeps_subnote_referenced_by_parent_footnote_as_definition(tmp_path: Path) -> None:
+    ast_doc = _build_standards_fixture_ast()
+    ast_doc["sections"][1]["footnotes"] = [
+        {
+            "note_id": "sec-02-fn-001",
+            "label": "1",
+            "page_number": 3,
+            "printed_folio": "3",
+            "tagged_text": "Parent note citing Jolly[[NOTE:sec-02-fn-010:*]] and Nārada.",
+            "is_unlinked": False,
+            "linked_from_block_id": "p0003-b0001",
+        },
+        {
+            "note_id": "sec-02-fn-010",
+            "label": "*",
+            "page_number": 3,
+            "printed_folio": "3",
+            "tagged_text": "Über das Indische Schuldrecht, p. 291.",
+            "is_unlinked": False,
+            "linked_from_block_id": "sec-02-fn-001",
+        },
+        {
+            "note_id": "sec-02-fn-011",
+            "label": "†",
+            "page_number": 3,
+            "printed_folio": "3",
+            "tagged_text": "Unreferenced marginal note.",
+            "is_unlinked": False,
+            "linked_from_block_id": None,
+        },
+    ]
+    md = render_scholarly_markdown(ast_doc, tmp_path / "md" / "f.md").read_text(encoding="utf-8")
+    notes = md.split("### Notes")[1]
+    assert "[^sec-02-fn-001]: (1) Parent note citing Jolly[^sec-02-fn-010] and Nārada." in notes
+    assert "[^sec-02-fn-010]: (*) Über das Indische Schuldrecht, p. 291." in notes
+    assert "- **(†)** Unreferenced marginal note." in notes
