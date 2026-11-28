@@ -253,6 +253,28 @@
       "op": "set_type",
       "replacement_type": "running_header",
       "note": "Corner chapter locator 'XLIX.]' is running header furniture"
+    },
+    {
+      "correction_id": "hotspots-gov-p0119-b0001-hdr",
+      "page_number": 119,
+      "block_id_hint": "p0119-b0001",
+      "anchor_text": "xvi.]",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>xvi.</sc>]",
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "400-DPI scan confirms crisp, legible running-header numeral 'XVI.]' (only off-page '[CHAP. ' is cropped).",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hotspots-gov-p0131-b0001-hdr",
+      "page_number": 131,
+      "block_id_hint": "p0131-b0001",
+      "anchor_text": "XVIII.]",
+      "op": "set_text",
+      "replacement_tagged_text": "<sc>xviii.</sc>]",
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "400-DPI scan confirms crisp, completely unclipped running-header numeral 'XVIII.]'.",
+      "created_at": "2026-11-28T04:25:00+00:00"
     }
   ]
 }

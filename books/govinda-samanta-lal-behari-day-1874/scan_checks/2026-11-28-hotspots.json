@@ -1,0 +1,131 @@
+{
+  "version": "scan-check-v1",
+  "book_id": "govinda-samanta-lal-behari-day-1874",
+  "check_id": "scan-check-2026-11-28-hotspots",
+  "base_run_id": "g38-batch-v1",
+  "reviewer": "swarm-hotspots:gemini-4-neon",
+  "checked_at": "2026-11-28T04:25:00+00:00",
+  "method": "400-DPI camera-scan crops verified visually via read_file against printed ink.",
+  "checks": [
+    {
+      "page_number": 8,
+      "block_id": "p0008-b0021",
+      "category": "orthographic_diacritic_drift",
+      "token": "Navanna",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 TOC prints bare small-caps 'XXX.—THE NAVANNA' without acute."
+    },
+    {
+      "page_number": 21,
+      "block_id": "p0021-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Aguris",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 prints bare italic 'Aguris' without acute (adjacent 'káyasthas', 'bágdis', 'hádis' carry crisp acutes)."
+    },
+    {
+      "page_number": 69,
+      "block_id": "p0069-b0007",
+      "category": "orthographic_diacritic_drift",
+      "token": "Aguris",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 prints bare roman 'some Aguris' without acute."
+    },
+    {
+      "page_number": 74,
+      "block_id": "p0074-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Thakur",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 prints bare 'O Thakur! (god)' directly between accented 'O Thákur!' occurrences."
+    },
+    {
+      "page_number": 92,
+      "block_id": "p0092-b0004",
+      "category": "orthographic_diacritic_drift",
+      "token": "Aguri",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 prints bare 'Aguri caste' without acute."
+    },
+    {
+      "page_number": 95,
+      "block_id": "p0095-b0002",
+      "category": "orthographic_diacritic_drift",
+      "token": "MALATI",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 chapter subtitle prints bare all-caps 'MALATI’S MARRIAGE.' without acute."
+    },
+    {
+      "page_number": 237,
+      "block_id": "p0237-b0005",
+      "category": "orthographic_diacritic_drift",
+      "token": "Brahmans",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 prints bare 'Brahmans' in both occurrences in this paragraph without acute."
+    },
+    {
+      "page_number": 241,
+      "block_id": "p0241-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Ambika",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 prints bare 'From Ambika to Durganaga' four lines after accented 'Ambiká'."
+    },
+    {
+      "page_number": 249,
+      "block_id": "p0249-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Brahmani",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 prints bare river name 'the Brahmani' without acute."
+    },
+    {
+      "page_number": 297,
+      "block_id": "p0297-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Daroga",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 prints bare 'Daroga of Mantresvar' without acutes."
+    },
+    {
+      "page_number": 300,
+      "block_id": "p0300-b0004",
+      "category": "orthographic_diacritic_drift",
+      "token": "Brahmanas",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 prints bare 'Brah- / manas' without acute."
+    },
+    {
+      "page_number": 354,
+      "block_id": "p0354-b0005",
+      "category": "orthographic_diacritic_drift",
+      "token": "Madhava",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 prints bare 'excepting Madhava' between accented 'Mádhava' occurrences."
+    },
+    {
+      "page_number": 388,
+      "block_id": "p0388-b0019",
+      "category": "orthographic_diacritic_drift",
+      "token": "Durga",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 Glossary prints bare 'Chandi or Durga' without acute."
+    },
+    {
+      "page_number": 389,
+      "block_id": "p0389-b0011",
+      "category": "orthographic_diacritic_drift",
+      "token": "Ghatak",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms 'Ghat' is physically clipped off the left margin of p. 389 (only 'ak.—A professional match-maker.' visible); underdot cannot be added without fabricating clipped ink (<unclear>Ghata</unclear>k. preserved untouched)."
+    },
+    {
+      "page_number": 392,
+      "block_id": "p0392-b0014",
+      "category": "orthographic_diacritic_drift",
+      "token": "Bhagirathi",
+      "verdict": "printed_as_read",
+      "note": "400-DPI scan confirms Macmillan 1874 Glossary prints bare 'Bhagi- / rathi.' without acute (headword 'Rárhi.' above carries crisp acute)."
+    }
+  ]
+}

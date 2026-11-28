@@ -46,7 +46,29 @@
         "verdicts": [
           "propose_split_block"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-28-hotspots",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "71249595efb9cd3bde4593c2d9f5ca2aa111c3b7d6ef90d175c245588d619057",
+          "reread_block_ids": [
+            "p0105-b0003"
+          ],
+          "confirmed_block_ids": [
+            "p0105-b0003"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ],
+          "confirmed_categories_by_block": {
+            "p0105-b0003": [
+              "footnote_marker_mismatch"
+            ]
+          }
+        }
+      ]
     },
     "116": {
       "page_number": 116,
@@ -298,7 +320,29 @@
         "verdicts": [
           "propose_split_block"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-28-hotspots",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "71249595efb9cd3bde4593c2d9f5ca2aa111c3b7d6ef90d175c245588d619057",
+          "reread_block_ids": [
+            "p0197-b0006"
+          ],
+          "confirmed_block_ids": [
+            "p0197-b0006"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ],
+          "confirmed_categories_by_block": {
+            "p0197-b0006": [
+              "footnote_marker_mismatch"
+            ]
+          }
+        }
+      ]
     },
     "199": {
       "page_number": 199,
@@ -506,7 +550,29 @@
         "verdicts": [
           "propose_split_block"
         ]
-      }
+      },
+      "additional_evidence": [
+        {
+          "kind": "scan_check",
+          "verify_id": "scan-check-2026-11-28-hotspots",
+          "base_run_id": "g38-batch-v1",
+          "verifications_sha256": "71249595efb9cd3bde4593c2d9f5ca2aa111c3b7d6ef90d175c245588d619057",
+          "reread_block_ids": [
+            "p0278-b0006"
+          ],
+          "confirmed_block_ids": [
+            "p0278-b0006"
+          ],
+          "verdicts": [
+            "printed_as_read"
+          ],
+          "confirmed_categories_by_block": {
+            "p0278-b0006": [
+              "footnote_marker_mismatch"
+            ]
+          }
+        }
+      ]
     },
     "290": {
       "page_number": 290,
@@ -574,6 +640,64 @@
         "verdicts": [
           "propose_correction"
         ]
+      }
+    },
+    "106": {
+      "page_number": 106,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "8d3cac9a8a9460abc46988f085ac0625e1e002337ce6e8229822f7c8bbae8856",
+      "page_text_sha256": "c7dc6328f81f5bd88b66245abd7fe55fedf0cd44ff0fa1eaa7662ae476ea6e6b",
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "verified_at": "2026-11-28T04:25:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-hotspots",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "71249595efb9cd3bde4593c2d9f5ca2aa111c3b7d6ef90d175c245588d619057",
+        "reread_block_ids": [
+          "p0106-b0006"
+        ],
+        "confirmed_block_ids": [
+          "p0106-b0006"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0106-b0006": [
+            "footnote_marker_mismatch"
+          ]
+        }
+      }
+    },
+    "198": {
+      "page_number": 198,
+      "status": "machine_reread",
+      "signoff_method": "machine_reread",
+      "source_page_sha256": "1475c4deaa4e2c32966eef7116c46c2e2b742959ceb12432999b850ec081620d",
+      "page_text_sha256": "40700c7fcc2cf8a2b59a86f7bcb44a6e98e433c8bfb321c003d15f7cc63a2993",
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "verified_at": "2026-11-28T04:25:00+00:00",
+      "evidence": {
+        "kind": "scan_check",
+        "verify_id": "scan-check-2026-11-28-hotspots",
+        "base_run_id": "g38-batch-v1",
+        "verifications_sha256": "71249595efb9cd3bde4593c2d9f5ca2aa111c3b7d6ef90d175c245588d619057",
+        "reread_block_ids": [
+          "p0198-b0005"
+        ],
+        "confirmed_block_ids": [
+          "p0198-b0005"
+        ],
+        "verdicts": [
+          "printed_as_read"
+        ],
+        "confirmed_categories_by_block": {
+          "p0198-b0005": [
+            "footnote_marker_mismatch"
+          ]
+        }
       }
     }
   }

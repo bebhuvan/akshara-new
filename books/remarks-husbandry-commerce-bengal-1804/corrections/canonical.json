@@ -1203,6 +1203,1032 @@
       "op": "set_type",
       "replacement_type": "noise",
       "note": "1804 page-turn catchword 'of' is page furniture"
+    },
+    {
+      "correction_id": "hot-cole-p0113-b0011-tbl",
+      "page_number": 113,
+      "block_id_hint": "p0113-b0011",
+      "anchor_text": " | Produce of a big-\nha of 3600 Ila-\nhi Guz, in mans\nand sers of 30\ndams. | The same produce\nreduced to the\nbigha of 1600\nsquare yards in\nmans of 80 Sa.\nWt. to the ser.",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Produce of a big-\nha of 3600 Ila-\nhi Guz, in mans\nand ſers of 30\ndams.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "The ſame produce\nreduced to the\nbigha of 1600\nſquare yards in\nmans of 80 Sa.\nWt. to the ſer.",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 3-column footnote table (2 headed data columns separated by vertical rule; dashes are leader dots) and restores printed long-ſ",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0113-b0012-tbl",
+      "page_number": 113,
+      "block_id_hint": "p0113-b0012",
+      "anchor_text": "Clean rice, average of three sorts, - | 16 | 33 | 0 | - | 4 | 35",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Clean rice, average of three ſorts, -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16 33 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "4 35",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 3-col footnote table row and printed long-ſ (ſorts)",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0113-b0013-tbl",
+      "page_number": 113,
+      "block_id_hint": "p0113-b0013",
+      "anchor_text": "Wheat and barley, - - - | 12 | 38 | 8 | - | 3 | 30",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Wheat and barley, - - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12 38 8",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3 30",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 3-col footnote table row",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0113-b0014-tbl",
+      "page_number": 113,
+      "block_id_hint": "p0113-b0014",
+      "anchor_text": "Pease, chiches, vetches, and other pulse, average of eight kinds, - - - | 7 | 8 | 0 | - | 2 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Peaſe, chiches, vetches, and other pulſe,\naverage of eight kinds, - - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7 8 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2 0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 3-col footnote table row and printed long-ſ (Peaſe, pulſe)",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0113-b0015-tbl",
+      "page_number": 113,
+      "block_id_hint": "p0113-b0015",
+      "anchor_text": "Millet, average of two kinds, - - | 9 | 27 | 0 | - | 2 | 35",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Millet, average of two kinds, - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9 27 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "2 35",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 3-col footnote table row",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0113-b0016-tbl",
+      "page_number": 113,
+      "block_id_hint": "p0113-b0016",
+      "anchor_text": "Seeds yielding oil, average of three kinds, - - - - - - | 6 | 16 | 0 | - | 1 | 35",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Seeds yielding oil, average of three\nkinds, - - - - - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6 16 0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1 35",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 3-col footnote table row",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0141-b0002-s1-tbl",
+      "page_number": 141,
+      "block_id_hint": "p0141-b0002-s1",
+      "anchor_text": "Deduct from the quantity originally ſhipped 5 per centum for waſtage and uncovered riſks, the remaining 475 tons will produce, at 70 ſhillings the cwt. | 33,250 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Deduct from the quantity originally ſhipped 5 per centum for waſtage and uncovered riſks, the remaining 475 tons will produce, at 70 ſhillings the cwt.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "33,250",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "300-DPI scan confirms p.141 top row continues p.140 5-column sugar table with 33,250 | 0 in outer £ s. columns",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0141-b0002-s2-tbl",
+      "page_number": 141,
+      "block_id_hint": "p0141-b0002-s2",
+      "anchor_text": "Profit, | 8,423 | 19",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Profit,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "8,423",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "19",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "300-DPI scan confirms p.141 Profit row aligns 8,423 | 19 in outer £ s. columns of 5-column sugar table",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0141-b0009-tbl",
+      "page_number": 141,
+      "block_id_hint": "p0141-b0009",
+      "anchor_text": "Duty on 475 ton of ſugar, at 37 16 3 per centum ad valorem, as is now paid on Eaſt Indian ſugar, | - | - | 12,572 | 13 |",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Duty on 475 ton of ſugar, at 37 16 3 per centum ad valorem, as is now paid on Eaſt Indian ſugar,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "— —",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12,572",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "300-DPI scan confirms 12,572 | 13 sits in inner £ s. columns directly above 997 | 10 (not shifted into outer column)",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0003-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0003",
+      "anchor_text": "Price of one ton, - - 31 | 0 | 30 | 14 | 6",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Price of one ton, - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "30",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout separating inner 31 | 0 from outer 30 | 14 | 6",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0004-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0004",
+      "anchor_text": "Deduct waſtage at five per centum. - 1 | 11 | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Deduct waſtage at five per centum. -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout separating inner 1 | 11",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0005-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0005",
+      "anchor_text": " | 29 | 9 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "29",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout with 29 | 9 | 0 in outer £ s. d. columns",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0006-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0006",
+      "anchor_text": "Loſs | 1 | 5 | 6",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Loſs",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout with Loſs (long-ſ) and 1 | 5 | 6 in outer £ s. d. columns",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0007-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0007",
+      "anchor_text": "Prime coſt of a ton of ſaltpetre, to a\nfree trader at an advanced price,\nſhipped for eight rupiyas the bag, Rs. 107 | £. | 10 | 14 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Prime coſt of a ton of ſaltpetre, to a\nfree trader at an advanced price,\nſhipped for eight rupiyas the bag, Rs. 107",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "£.",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "14",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout with £. prefix and 10 | 14 | 0 in outer £ s. d. columns",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0008-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0008",
+      "anchor_text": "Freight, ſix pounds the ton, - - | 6 | 0 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Freight, ſix pounds the ton, - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout with 6 | 0 | 0 in outer £ s. d. columns",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0009-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0009",
+      "anchor_text": "Intereſt, five per centum on 16 14 - - | 0 | 16 | 9",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Intereſt, five per centum on 16 14 - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout with 0 | 16 | 9 in outer £ s. d. columns",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0010-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0010",
+      "anchor_text": "Inſurance, ſix per centum on 21 10 - - | 1 | 5 | 9",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Inſurance, ſix per centum on 21 10 - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout with 1 | 5 | 9 in outer £ s. d. columns",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0011-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0011",
+      "anchor_text": "Charges of merchandiſe, at ten per\ncentum on the prime coſt, - - - | 1 | 1 | 6",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Charges of merchandiſe, at ten per\ncentum on the prime coſt, - - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout with 1 | 1 | 6 in outer £ s. d. columns",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0012-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0012",
+      "anchor_text": "Cuſtoms, - - - - | 7 | 15 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Cuſtoms, - - - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout with 7 | 15 | 0 in outer £ s. d. columns",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0013-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0013",
+      "anchor_text": "Price per ton, - - 31 | 0 | 27 | 13 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Price per ton, - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "31",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "27",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "13",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout separating inner 31 | 0 from outer 27 | 13 | 0",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0014-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0014",
+      "anchor_text": "Deduct waſtage, five per centum, 1 | 11 | ",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Deduct waſtage, five per centum,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "11",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout separating inner 1 | 11",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0015-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0015",
+      "anchor_text": " | 29 | 9 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "29",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "9",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout with 29 | 9 | 0 in outer £ s. d. columns",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0191-b0016-tbl",
+      "page_number": 191,
+      "block_id_hint": "p0191-b0016",
+      "anchor_text": "Profit | 1 | 16 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Profit",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "16",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms 6-column layout with Profit and 1 | 16 | 0 in outer £ s. d. columns",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0194-b0008-tbl",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0008",
+      "anchor_text": "Freight, at 6 £. for a ton, - | - | 12",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Freight, at 6 £. for a ton, - -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "12",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "300-DPI scan confirms Freight 12 aligns in £ column under 58 and above 70 (58 15 + 12 = 70 15), not pence column",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0194-b0010-glyph",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0010",
+      "anchor_text": "Insurance, and uncovered risk, at 10 per centum, | 7 | 1 | 6",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Inſurance, and uncovered riſk, at 10 per centum,",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "7",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "1",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "600-DPI scan confirms printed long-ſ in both Inſurance and riſk (resolving orthographic_diacritic_drift)",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0194-b0016-tbl",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0016",
+      "anchor_text": " | 106 | 5",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "106",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "5",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "300-DPI scan confirms 4-column grid matching b0014-b0015 [Description, £., £, s.]",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0194-b0017-tbl",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0017",
+      "anchor_text": "Costs and charges as before, - | 88 | 10",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Coſts and charges as before, -",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "88",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "10",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "300-DPI scan confirms 4-column grid matching b0014-b0015 and printed long-ſ in Coſts",
+      "created_at": "2026-11-28T04:25:00+00:00"
+    },
+    {
+      "correction_id": "hot-cole-p0194-b0018-tbl",
+      "page_number": 194,
+      "block_id_hint": "p0194-b0018",
+      "anchor_text": "Profit | 17 | 15",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Profit",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "17",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "15",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "300-DPI scan confirms 4-column grid matching b0014-b0015 [Description, £., £, s.]",
+      "created_at": "2026-11-28T04:25:00+00:00"
     }
   ]
 }

@@ -1709,6 +1709,48 @@
         }
       ],
       "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
+    },
+    {
+      "correction_id": "hotspots-cunn-p0441-b0024-dagger",
+      "page_number": 441,
+      "block_id_hint": "p0441-b0024",
+      "anchor_text": "Missa Lal Singh † . | Different Companies | 303 | 3,477 | 6 | 0",
+      "op": "set_cells",
+      "replacement_cells": [
+        {
+          "text": "Missa Lal Singh <sup>†</sup> .",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "Different Companies",
+          "colspan": 3,
+          "rowspan": 1
+        },
+        {
+          "text": "303",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "3,477",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "6",
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "text": "0",
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "reviewer": "swarm-hotspots:gemini-4-neon",
+      "note": "300-DPI scan confirms dagger callout after 'Missa Lal Singh' pairing with footnote † (p0441-b0028); rebuilds table_row tagged_text with <sup>†</sup> matching cells[0].",
+      "created_at": "2026-11-28T04:25:00+00:00"
     }
   ]
 }
