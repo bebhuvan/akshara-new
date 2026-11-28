@@ -525,6 +525,7 @@ h2 { font-weight: normal; font-size: 1.6em; line-height: 1.15; text-align: cente
 hr.orn { border: 0; border-top: 1px solid currentColor; opacity: 0.4; width: 1.6em; margin: 1em auto 2em; }
 h3 { font-weight: normal; font-size: 1em; text-align: center; letter-spacing: 0.06em; margin: 2em 0 1em; }
 .sc { font-variant: small-caps; } .sca { font-variant-caps: all-small-caps; }
+.unclear { border-bottom: 1px dashed rgba(110, 36, 43, 0.75); background: rgba(110, 36, 43, 0.06); }
 b, strong { font-weight: 700; }
 blockquote { margin: 1em 0 1em 1.4em; font-size: 0.95em; } blockquote p { text-indent: 0; }
 blockquote.epi { margin: 0 0 1.6em; opacity: 0.85; }

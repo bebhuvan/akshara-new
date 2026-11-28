@@ -265,7 +265,7 @@ _TEMPLATE = r"""
 #show heading: set text(weight: 400)
 #show heading: it => it.body
 #show link: it => it
-#let unclear(body) = body
+#let unclear(body) = highlight(fill: rgb("#6e242b").transparentize(91%), extent: 0.4pt, top-edge: "ascender", bottom-edge: "descender", underline(stroke: (paint: rgb("#6e242b"), thickness: 0.55pt, dash: "dashed"), offset: 1.8pt, evade: false, body))
 #let hdr-fn(mark, body) = box(width: 0pt, height: 0pt, hide(footnote(numbering: _ => mark)[#body]))
 #let pg-anchor(n) = [#metadata(none)#label("page-" + str(n))]
 #let en-anchor(id) = [#metadata(none)#label(id)]

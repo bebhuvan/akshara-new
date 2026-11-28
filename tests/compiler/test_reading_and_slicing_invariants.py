@@ -4,10 +4,18 @@ Typst `<unclear>` editorial rendering, and word-boundary section-title clipping.
 
 from __future__ import annotations
 
+import zipfile
+from pathlib import Path
+
+import pymupdf as fitz
 import pytest
 
 from akshara.compiler.index_links import linkify_index_folios_html, linkify_index_folios_tagged
-from akshara.compiler.reading_edition import split_display_title
+from akshara.compiler.reading_edition import build_reading_edition, split_display_title
+from akshara.compiler.render_epub import render_epub3
+from akshara.compiler.render_onepage import render_onepage_html
+from akshara.compiler.render_typst import render_typst_pdf
+from akshara.validation.compiled_edition import inspect_print_pdf_overlaps
 
 
 def test_unicode_midword_roman_never_links_while_legitimate_locators_link() -> None:
@@ -102,3 +110,89 @@ def test_split_display_title_never_bisects_numerals_and_preserves_full_roman_ran
     raw_title: str, expected_label: str, expected_display: str
 ) -> None:
     assert split_display_title(raw_title) == (expected_label, expected_display)
+
+
+def test_typst_unclear_spans_render_visible_editorial_styling_without_overflow(tmp_path: Path) -> None:
+    lacuna = "<unclear>" + " ..." * 42 + "</unclear> had gone about their project two daies sooner."
+    master = {
+        "book_id": "unclear-typst-parity",
+        "edition_tier": "community",
+        "metadata": {"title": "Unclear Styling Test", "authors": ["Test Author"], "language": "en"},
+        "sections": [
+            {
+                "slug": "01-plain",
+                "kind": "chapter",
+                "title": "Chapter I: Normal Prose",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 1, "printed_folio": "1"},
+                    {"kind": "paragraph", "tagged_text": "Clean diplomatic prose with zero damaged ink spans."},
+                ],
+                "footnotes": [],
+            },
+            {
+                "slug": "02-glossary",
+                "kind": "backmatter",
+                "title": "Glossary of Indian Terms",
+                "nodes": [
+                    {"kind": "page_anchor", "page_number": 389, "printed_folio": "379"},
+                    {
+                        "kind": "paragraph",
+                        "tagged_text": (
+                            "<i>Chaturdola.</i>—A litter used <unclear>for</unclear> carrying a bridegroom or "
+                            "brid<unclear>e.</unclear> <i>Chichinga.</i>—Snake gourd (Tric<unclear>ho</unclear>santhes "
+                            "anguina). <b>Bold <unclear>faded</unclear> ink</b> and <unclear>ámdo</unclear>.—A ghost."
+                        ),
+                    },
+                    {"kind": "paragraph", "tagged_text": lacuna},
+                    {
+                        "kind": "table",
+                        "column_count": 2,
+                        "header_rows": [{"cells": [{"tagged_text": "District"}, {"tagged_text": "Share"}]}],
+                        "body_rows": [
+                            {
+                                "cells": [
+                                    {"tagged_text": "<i>Porays</i>"},
+                                    {
+                                        "tagged_text": "15 <sup><unclear>1</unclear></sup>⁄<sub>10</sub>",
+                                        "align": "right",
+                                    },
+                                ]
+                            }
+                        ],
+                    },
+                ],
+                "footnotes": [],
+            },
+        ],
+    }
+    rd = build_reading_edition(master)
+    res = render_typst_pdf(rd, tmp_path / "print")
+    typ_src = Path(res["typ_path"]).read_text(encoding="utf-8")
+    assert "#let unclear(body) = body" not in typ_src
+
+    pdf_path = Path(res["pdf_path"])
+    with fitz.open(pdf_path) as doc:
+        plain_page = next(pg for pg in doc if "Clean diplomatic prose" in pg.get_text())
+        unclear_page = next(pg for pg in doc if "Chaturdola" in pg.get_text())
+        # Plain prose page has only the short chapter-ornament rule (1 drawing); unclear page has highlight/dashed strokes:
+        assert len(unclear_page.get_drawings()) > len(plain_page.get_drawings()) + 3
+        extracted = unclear_page.get_text()
+        assert "Trichosanthes" in extracted and "ámdo.—A ghost." in extracted
+
+    ov = inspect_print_pdf_overlaps(pdf_path)
+    assert ov["overlap_pages"] == 0, ov
+    assert ov["table_overlap_pages"] == 0, ov
+    assert ov["offpage_pages"] == 0, ov
+
+    # Parity check on One-Page HTML and EPUB stylesheets for `.unclear`:
+    op_path = tmp_path / "html" / "unclear.html"
+    render_onepage_html(rd, op_path)
+    op_html = op_path.read_text(encoding="utf-8")
+    assert ".unclear" in op_html and '<span class="unclear"' in op_html
+
+    ep_path = tmp_path / "epub" / "unclear.epub"
+    render_epub3(rd, ep_path)
+    with zipfile.ZipFile(ep_path) as zf:
+        ep_css = zf.read("EPUB/styles/epub.css").decode("utf-8")
+        ep_ch = zf.read("EPUB/text/02-glossary.xhtml").decode("utf-8")
+    assert ".unclear" in ep_css and '<span class="unclear"' in ep_ch
