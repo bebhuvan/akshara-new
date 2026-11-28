@@ -1,35 +1,30 @@
 # A History of the Sikhs, from the Origin of the Nation to the Battles of the Sutlej
 
-- **Authors**: Joseph Davey Cunningham (edited by H. L. O. Garrett, M.A., I.E.S.)
-- **Publication Year**: 1853 (2nd ed., seen & corrected by author before his death in Feb 1851; *Advertisement to the Second Edition, 1853* by Peter Cunningham; this Internet Archive scan `cunninghamshisto00cunnuoft` is H. L. O. Garrett's revised edition, *Editor's Note* dated Lahore, November 1915)
+- **Author**: Joseph Davey Cunningham (late Captain of Engineers in the Indian Army)
+- **Edition**: Second Edition, with the Author's Last Corrections and Additions (`London: John Murray, Albemarle Street`, 1853)
 - **Collection**: `general-heritage`
 
 ## Rights & Source Provenance
 
-- **Internet Archive ID**: `cunninghamshisto00cunnuoft` (University of Toronto Library copy, gift of Willard G. Oxtoby; digitized by Internet Archive in 2008 with Microsoft funding).
-- **Source PDF**: `sources/history-of-the-sikhs-cunningham-1853.originals.pdf` — 458 leaves rebuilt from `cunninghamshisto00cunnuoft_jp2.zip` (`400.1` median optical DPI, `min_match = 0.9246`, 0 rotated pages in metadata).
-- **Title leaf**: Missing from this scan (PDF p. 3 is the Internet Archive notice, PDF p. 4 is blank, PDF p. 5 begins `AN APPRECIATION`).
+- **Internet Archive ID**: `historyofsikhsfr00cunn_1` (Library of Congress copy, call number `DS485.P3 C9 1853`, digitized 2019 at 300 PPI).
+- **Source PDF**: `sources/history-of-the-sikhs-cunningham-1853.originals.pdf` — `536` pages rebuilt from `historyofsikhsfr00cunn_1_jp2.zip` (`538` leaves in `_scandata.xml`; leaves 1 & 538 Color Cards excluded from access formats; `300.1` median optical DPI, `min_match = 0.9587`, `0` pre-rotated metadata pages).
+- **Completeness**: All `536` leaves are physically intact (`0` missing leaves). PDF p. 9 is the authentic 1853 John Murray title page; PDF pp. 11–12 carry Peter Cunningham's *Advertisement to the Present Edition*; PDF pp. 13–20 carry the Author's *Preface* (2nd & 1st editions); PDF pp. 21–22 carry Cunningham's phonetic orthography *Note*; PDF pp. 23–49 carry *Contents*; PDF pp. 373–376 carry authentic 1853 starred cancel leaves (`317*`–`320*`).
 
 ## Visual & Structural Observations
 
-- **Transliteration / Orthography**: Garrett's *Editor's Note* (PDF p. 7) states that Cunningham's original spelling of Indian names was replaced with "the modern accepted spelling" (simplified/unaccented English orthography, e.g. `Ramanand`, `Pirthi Raj`, `Rajput`, `Chamkaur`, `Muktsar`, `Granth`, `Vichitr Natak`), with bracketed `[...]` editorial notes added by Garrett.
-- **Layout**: Body prose carries outer-margin chronological/topical shoulder notes (e.g., PDF p. 82 / printed p. 30; PDF p. 123 / printed p. 71) and numbered footnotes at the bottom of the page.
-- **Appendices & Tables**: Appendix XXXVIII–XXXIX (PDF pp. 439–442 / printed pp. 387–390) contain financial/military tables with rotated vertical column headers and brace groupings.
-- **Genealogical Charts / Plates**: Appendix XL and Appendix XLI (*The Jammu Family*, PDF pp. 443–444) are rotated 90° counterclockwise genealogical trees. PDF pp. 399–400 sit between printed pp. 348–349 (p. 400 is blank verso with faint chart bleed-through).
+- **Transliteration / Orthography**: Cunningham's 1853 phonetic system (*Note*, PDF pp. 21–22) preserves broad English vowels with selective circumflex/macron/breve markers (`Ludâkh`, `Mooltân`, `Dōgras`, `Kunêts`, `Puthâns`, `Urōras`, `Seevă`, `Avāhtĕr`, `Awtârh`, `Nânuk`, `Dabistân`, `Ramghōls`, `DUSWẼN`). Extracted with `reader_profile = "english_prose"` (`gemini-3.8-flash`), which passed the 10-page canary (`canary-loc1853-g38-v1`) with `0` dropped/invented diacritics and `0` missed table rows.
+- **Layout & Apparatus**: Body prose carries outer-margin chronological/topical shoulder notes (many with downward date braces normalized to `︸`) and numbered/symbolic footnotes (`*`, `†`, `‡`, `§`) at page bottoms.
+- **Appendices & Tables (`11` tables)**: Includes *Recapitulation* Land Revenue (`p. 446` / PDF p. 504) and *The Army of Lahore, as Recorded in 1844* (`pp. 446–447` / PDF pp. 504–505) with rotated vertical column headers and brace groups.
 
-## Physical Witness Gaps & Blind-First Scan Verification (2026-11-28)
+## Foldouts, Plates & Blind-First Scan Verification (2026-11-28)
 
-- **Edition & Impression Identification**: Although the title leaf is physically absent from `cunninghamshisto00cunnuoft` (PDF p. 1 is the red library buckram cover with Toronto barcode `3 1761 05059068 6`, retyped to `scanner_residue`), `EDITOR'S NOTE` (PDF p. 7) is signed `H. L. O. GARRETT., LAHORE, November 1915`, matching Garrett's 1918 Oxford University Press revised edition of Cunningham's 1853 2nd edition; furthermore, the Bibliography on PDF p. 19 cites Sita Ram Kohli's 1928 edition of Diwan Amar Nath's *Zafar Nama-i-Ranjit Singh*, proving this copy is a post-1928 OUP impression/reprint.
-- **Physical Missing Leaves / Foldouts in Source Witness**:
-  - **Title leaf**: Absent before `AN APPRECIATION` (PDF p. 5).
-  - **TOC `pp. XLII–XLIII`** (between PDF pp. 45–46): Physically absent from the scanned copy (`XLIV` follows `XLI` directly).
-  - **Appendix XIX `pp. 334–335`** (between PDF pp. 385–386): Physically absent from the scanned copy (`p. 336` follows `p. 333`).
-  - **Appendix XXII foldout** (*Genealogical Table of the Sikh Gurus*, facing p. 348, PDF pp. 399–400): Folded shut / blank leaf during scanning; cannot be transcribed from this witness.
-- **Confirmed Authentic Compositor Ink (Preserved Diplomatically)**:
-  - PDF p. 96 (`p0096-b0002`): Chapter III heading prints `THE MOIDIFICATION OF SIKHISM UNDER GOBIND`.
-  - PDF p. 247 (`p0247-b0010`): Uninked lead type gap `ever pron     suspicion,` (preserved as `pron<unclear>e to</unclear>`).
-  - PDF p. 438 (`p0438-b0035`): Printed totals `95,25,000` and `3,24,75,000` preserved verbatim per D22.
-  - PDF p. 442 (`p0442-b0030`): 600-DPI scan confirms foul-case baseline period in `15.22,627` (preserved verbatim).
-  - PDF p. 446 (`p0446-b0089`): 300-DPI blind verification confirmed `"Bhopal, 16 n., 41 n."` is literally printed in black ink in the right-hand Index column between `Customs duties` and `Dal` (authentic 1918 compositor duplication — preserved).
-  - PDF pp. 173 & 245 (`p0173-b0012..b0013`, `p0245-b0013`): Confirmed via pp. 174 & 246 scans to be 8pt multi-paragraph footnotes (body prose continues directly onto pp. 174 & 246).
-- **Plate Fixes**: Appendix XL (`p0443-b0003`, `[55, 65, 945, 955]`) and Appendix XLI (`p0444-b0003`, `[45, 45, 955, 980]`) uprighted via `replacement_orientation = "rotated_ccw_90"` and expanded crops.
+- **All 5 Plates / Foldouts Verified Upright & Unclipped** (Web WebPs & Typst Print PDF):
+  1. **`fig-001` (`p0006-b0003`, PDF p. 6)**: Frontispiece Map (*Punjab &c., 1764–1803*). Corrected `rotated_cw_90 -> rotated_ccw_90` and bbox `[36, 94, 962, 896]`, isolated in `frontmatter`.
+  2. **`fig-002` (`p0052-b0001`, PDF p. 52, fol. xlvi)**: Foldout Map (*Political Divisions of the Punjab &c., after the Treaties of 1846*). Upright (`upside_down`), bbox expanded to `[14, 15, 962, 950]` to preserve Murray/Walker imprints and borders, isolated in its own section.
+  3. **`fig-003` (`p0459-b0005`, PDF p. 459, fol. 403)**: Foldout *Appendix XXII: Genealogical Table of the Gooroos* (present and legible in `historyofsikhsfr00cunn_1`). Upright (`0°`), unclipped, with diplomatic 1853 spellings restored in `alt_text`.
+  4. **`fig-004` (`p0506-b0003`, PDF p. 506, fol. 448)**: *Appendix XL: The Lahore Family*. Corrected `rotated_cw_90 -> rotated_ccw_90` and expanded bbox `[185, 12, 992, 985]` to restore the upper half of the tree (`Nodha.`, `Chunda Singh.`, `Ameer Singh.`).
+  5. **`fig-005` (`p0507-b0001`, PDF p. 507, fol. 449)**: *Appendix XLI: The Jummoo Family*. Corrected `rotated_cw_90 -> rotated_ccw_90`, expanded bbox `[142, 12, 960, 990]` to retain `(THE OLD BRANCH.)` and `(THE NEW BRANCH.)`, and split into its own `Appendix XLI` section.
+- **Plane-2 Remediation & Diplomatic Ink Preserved**:
+  - `chapter_map.json` (`60` clean sections), `corrections/canonical.json` (`41` anchored ops), `scan_checks/2026-11-28.json` (`59` scan-confirmed compositor checks across `48` pages), and `proof_ledger.json` (`73` pages: `35` `verify_hotspots` + `48` `scan_check`).
+  - Confirmed 1853 compositor ink preserved verbatim (D22 / `AGENTS.md` §D4): TOC `'446'` (`p0049-b0010`), `'Macyregor's'` (`p0376-b0007`), `'Raja Golab Sing'` (`p0501-b0017`), `3,24,75,000` Recapitulation total (`p0503-b0037`), `'Heerat'` (`p0247-b0004`), `DUSWẼN` (`p0431-b0001`), Erratum slip (`p0532-b0002`), and LoC Bookkeeper target plate (`p0534-b0001`).
+- **Remaining Open Items**: `0` critical and `0` review items (`70` informational scan-confirmed compositor/rare-glyph items remain in `quality_summary.review_items`); Rubric `100.0` (`machine_checked`, Book Passport verdict `SHIP`), `0.0%` human-signed pages.

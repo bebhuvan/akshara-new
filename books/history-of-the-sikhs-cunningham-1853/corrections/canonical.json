@@ -1,1756 +1,501 @@
 {
   "version": "correction-v2",
   "book_id": "history-of-the-sikhs-cunningham-1853",
+  "run_id": "g38-loc1853-batch-v1",
+  "reviewer": "swarm-verifier:gemini-4-hydrogen",
+  "generated_by": "swarm-verifier",
   "corrections": [
     {
-      "correction_id": "ver-cunn-p0001-b0002-cover",
-      "page_number": 1,
-      "block_id_hint": "p0001-b0002",
-      "anchor_text": "CUNNINGHAM'S HISTORY OF THE SIKHS",
-      "op": "set_type",
-      "replacement_type": "scanner_residue",
-      "note": "Library buckram binding cover on pdf 1 is scanner residue"
-    },
-    {
-      "correction_id": "ver-cunn-p0320-b0012-bleed",
-      "page_number": 320,
-      "block_id_hint": "p0320-b0012",
-      "anchor_text": "CHAP. the S leisu cena with artil thei hig and des res the pu he sit pe m er v N v g c",
-      "op": "set_type",
-      "replacement_type": "scanner_residue",
-      "note": "Right-margin facing-page bleed-through strip"
-    },
-    {
-      "correction_id": "ver-cunn-p0443-b0003-plate",
-      "page_number": 443,
-      "block_id_hint": "p0443-b0003",
-      "anchor_text": "Genealogical tree diagram of The Lahore Family descending from Nodha, showing branches through Budha Singh and Chanda Singh down to Ranjit Singh, Kharak Singh, Sher Singh, Dalip Singh, and related lines.",
+      "correction_id": "fig-001-orient-bbox",
+      "page_number": 6,
+      "block_id_hint": "p0006-b0003",
+      "anchor_text": "Historical map showing approximately the political divisions of the Punjab and surrounding territories from 1764 to 1803, with coloured bord",
       "op": "set_type",
       "replacement_type": "illustration",
-      "note": "Upright Appendix XL Lahore Family genealogical tree (rotated_ccw_90) and expand crop",
       "replacement_orientation": "rotated_ccw_90",
       "replacement_bbox": [
-        55,
-        65,
-        945,
-        955
-      ]
+        36,
+        94,
+        962,
+        896
+      ],
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Raw PDF leaf 6 is rotated 90 deg CCW (text reads bottom-to-top); fix mis-detected rotated_cw_90 and expand bbox to enclose full engraved double-rule border.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
     },
     {
-      "correction_id": "ver-cunn-p0444-b0003-plate",
-      "page_number": 444,
-      "block_id_hint": "p0444-b0003",
-      "anchor_text": "Genealogical tree diagram showing 'THE JAMMU FAMILY' split into '(THE OLD BRANCH)' and '(THE NEW BRANCH)', tracing descendants from T'hrov Dev down to Partab Singh (the reigning Maharaja).",
+      "correction_id": "fig-002-bbox",
+      "page_number": 52,
+      "block_id_hint": "p0052-b0001",
+      "anchor_text": "Map showing approximately the political divisions of the Punjab, &c., after the treaties of 1846, with British Dominions, Lahore and Jummoo,",
       "op": "set_type",
       "replacement_type": "illustration",
-      "note": "Upright Appendix XLI Jammu Family genealogical tree (rotated_ccw_90) and expand crop",
-      "replacement_orientation": "rotated_ccw_90",
+      "replacement_orientation": "upside_down",
       "replacement_bbox": [
-        45,
-        45,
-        955,
-        980
-      ]
+        14,
+        15,
+        962,
+        950
+      ],
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Raw PDF leaf 52 is 180 deg upside down; expand bbox from [20,38,943,962] to include full engraved double border and bottom imprints cleanly.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
     },
     {
-      "correction_id": "ver-cunn-p0377-b0017-body",
-      "page_number": 377,
-      "block_id_hint": "p0377-b0017",
-      "anchor_text": "Note.—Like the Adi Granth, the book of Gobind is metrical throughout, but the versification frequently varies.",
+      "correction_id": "fig-003-alt-diplomatic",
+      "page_number": 459,
+      "block_id_hint": "p0459-b0005",
+      "anchor_text": "Genealogical tree of the Sikh Gurus, starting from Nanuk (1), showing descent lines through Angad (2), Amar Das (3), Ram Das (4), Arjan (5),",
+      "op": "set_text",
+      "replacement_type": "illustration",
+      "replacement_tagged_text": "Genealogical table of the Sikh Gooroos, starting from Nanuk (1), showing descent lines through Unggud (2), Ummer Das (3), Ram Das (4), Arjoon (5), Hur Govind (6), Hur Raee (7), Hurkishen (8), Tegh Buhadur (9), and Govind Singh (10), alongside collaterals including Pirthee Chund's line and later pretenders.",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Preserve Cunningham's 1853 foldout spellings in alt_text instead of modernized VLM spellings (300-DPI scan verified).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "fig-004-orient-bbox",
+      "page_number": 506,
+      "block_id_hint": "p0506-b0003",
+      "anchor_text": "Genealogical tree diagram of The Lahore Family, descending from Nodha through Boodha Singh and Chunda Singh down to Dhuleep Singh, Pertab Si",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "replacement_bbox": [
+        185,
+        12,
+        992,
+        985
+      ],
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Raw PDF leaf 506 is rotated 90 deg CCW; fix rotated_cw_90 inversion and expand bbox to capture upper half of Lahore Family tree (Chunda Singh, Ameer Singh, Dhuleep Singh) while excluding text headings.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "fig-005-orient-bbox",
+      "page_number": 507,
+      "block_id_hint": "p0507-b0001",
+      "anchor_text": "Genealogical tree of The Jummoo Family, showing branches descended from T'hrov Dev: The Old Branch (descendants of Runjeet Dev, Bulwunt Sing",
+      "op": "set_type",
+      "replacement_type": "illustration",
+      "replacement_orientation": "rotated_ccw_90",
+      "replacement_bbox": [
+        142,
+        12,
+        960,
+        990
+      ],
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Raw PDF leaf 507 is rotated 90 deg CCW; fix rotated_cw_90 inversion and expand bbox to capture full Old/New Branch headers and bottom boxes while excluding Appendix XLI headings.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "txt-p0019-pheerooshuhur",
+      "page_number": 19,
+      "block_id_hint": "p0019-b0003",
+      "anchor_text": "employed in the Buhawulpoor territory in connection with refugee Sindhians, and with boundary disputes between the Daoodpotras and the Rajpo",
+      "op": "set_text",
+      "replacement_tagged_text": "employed in the Buhawulpoor territory in connection with refugee Sindhians, and with boundary disputes between the Daoodpotras and the Rajpoots of Beekameer and Jeyselmeer. When war with the Sikhs broke out, the Author was required by Sir Charles Napier to join his army of co-operation; but after the battle of Pheerooshuhur, he was summoned to Lord Gough's Head Quarters. He was subsequently directed to accompany Sir Harry Smith, when a diversion was made towards Loodiana, and he was thus present at the skirmish of Buddowal and at the battle of Aleewal. He had likewise the fortune to be a participator in the victory of Subraon, and the further advantage of acting on that important day as an aide-de-camp to the Governor-General. He was then attached to the head quarters of the Commander-in-Chief, until the army broke up at Lahore, when he accompanied Lord Hardinge's camp to the Simlah Hills, preparatory to setting out for Bhopâl, the political agency in which state and its surrounding districts, his lordship had unexpectedly been pleased to bestow upon him.",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms double-ee in 'Pheerooshuhur' (Buddowal, Aleewal, Subraon remain bare as printed).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "txt-p0079-tymoor",
+      "page_number": 79,
+      "block_id_hint": "p0079-b0011",
+      "anchor_text": "of the passion and death of Christ, he became a convert to the faith of his wife, and a disciple of the ancient pastor of Rheims: “Had I bee",
+      "op": "set_text",
+      "replacement_tagged_text": "of the passion and death of Christ, he became a convert to the faith of his wife, and a disciple of the ancient pastor of Rheims: “Had I been present at the head of my valiant Franks, I would have revenged his injuries.” (Gibbon, <i>Decline and Fall of the Roman Empire</i>, vi. 302.) The Mahometans tell precisely the same story of Tymoor and Hosein the son of Alee: “I would have hurried,” said the conquering Tartar, “from remotest India, to have prevented or avenged the death of the martyred Imâm.”",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms 'Tymoor' rather than VLM 'Tymoon'.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "txt-p0086-koopel",
+      "page_number": 86,
+      "block_id_hint": "p0086-b0007",
+      "anchor_text": "capable, in his present imperfect condition, of attaining to such a degree of “ union with God,” or “ knowledge of the true.” (Compare Ritte",
+      "op": "set_text",
+      "replacement_tagged_text": "capable, in his present imperfect condition, of attaining to such a degree of “ union with God,” or “ knowledge of the true.” (Compare Ritter, <i>Ancient Philosophy</i>, Morrison’s <i>Translation</i>, ii. 207. 334—336., and Wilson, <i>As. Res.</i>, xvii. 185.) Were it necessary to pursue the correspondence further, it would be found that Plato’s whole system is almost identical, in its rudimental characteristics, with the schemes of Koopêl and Puttunjul jointly : thus, God and matter are in both eternal; Muhut, or intelligence, or the informing spirit of the world, is the same with <i>nous</i> or <i>logos</i>, and so on. [With both God, that is “ Poorsh” in the one and the Supreme God in the other, would seem to be separate from the world as appreciable by man. It may further",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms circumflex 'Koopêl' (e-circumflex), resolving spurious diaeresis rare_character.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "txt-p0340-kotkupoora",
+      "page_number": 340,
+      "block_id_hint": "p0340-b0004",
+      "anchor_text": "formally announced to the Sikh government, but it was notorious, and Major Broadfoot acted on it when he proceeded to interfere authoritativ",
+      "op": "set_text",
+      "replacement_tagged_text": "formally announced to the Sikh government, but it was notorious, and Major Broadfoot acted on it when he proceeded to interfere authoritatively, and by a display of force, in the affairs of the priest-like Sodhees of Anundpoor Makhowâl, a fief to which some years before it had been declared to be expedient to waive all claim, especially as Runjeet Singh could best deal with the privileged proprietors.<sup>*</sup> Again, a troop of horse had crossed the Sutlej near Feerozpoor, to proceed to Kotkupoora, a Lahore town, to relieve or strengthen the mounted police ordinarily stationed there; but the party had crossed without the previous sanction of the British agent having been obtained, agreeably to an understanding between the two governments, based on an article of the treaty of 1809, but which modified arrangement was scarcely applicable to so small a body of men proceeding for such a purpose. Major Broadfoot nevertheless required the horsemen to recross; and as he considered them dilatory in their obedience, he followed them with his escort, and overtook them as they were about to ford the river. A shot was fired by the English party, and the extreme desire of the Sikh commandant to avoid doing any thing which might be held to compromise his government, alone prevented a collision.<sup>†</sup> Further, the bridge-boats which had been prepared at Bombay were despatched towards Feeroz-",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms 'Kotkupoora' (also matched hotspot-loc1853-v1 proposal).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "txt-p0342-underbrace",
+      "page_number": 342,
+      "block_id_hint": "p0342-b0004",
+      "anchor_text": "1845, 1846. {underbrace}",
+      "op": "set_text",
+      "replacement_tagged_text": "1845, 1846. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop shows engraved downward curly brace; replace literal VLM '{underbrace}' placeholder.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "txt-p0351-understood",
+      "page_number": 351,
+      "block_id_hint": "p0351-b0007",
+      "anchor_text": "tain Nicolson, as stated, but that on the 7th February, 1846, he was understocd to have sent a plan of the Sikh position at Subraon to Colon",
+      "op": "set_text",
+      "replacement_tagged_text": "tain Nicolson, as stated, but that on the 7th February, 1846, he was understood to have sent a plan of the Sikh position at Subraon to Colonel Lawrence, and that on the 19th December, 1845, the day after the battle of Moodkee, Lal Singh's agent came to Major Broadfoot, and was dismissed with a rebuke.]",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "600-DPI crop shows broken right contour on lead-type 'o' in 'understood' (lacks Scotch Roman 'c' ball terminal).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "txt-p0521-mozuffer",
+      "page_number": 521,
+      "block_id_hint": "p0521-b0016",
+      "anchor_text": "Mo حالت zuffer Khan, governor of Mool-tan, corresponds with the British, 151. Is slain with his sons, 159. and note.",
+      "op": "set_text",
+      "replacement_tagged_text": "Mozuffer Khan, governor of Mool-tan, corresponds with the British, 151. Is slain with his sons, 159. <i>and note</i>.",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp Latin 'Mozuffer Khan' with no Arabic characters.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0120-greek",
+      "page_number": 120,
+      "block_id_hint": "p0120-b0013",
+      "anchor_text": "§ Pāhul (pronounced nearly as Powl), means literally a gate, a door, and thence initiation. The word may have the same origin as the Greek π",
+      "op": "set_text",
+      "replacement_tagged_text": "<sup>§</sup> Pāhul (pronounced nearly as <i>Powl</i>), means literally a gate, a door, and thence initiation. The word may have the same origin as the Greek πύλη.",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp Greek 'πύλη'.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0430-churitr",
+      "page_number": 430,
+      "block_id_hint": "p0430-b0004",
+      "anchor_text": "5th. “Chundee Churitr” the lesser. The same legends as the greater Chundee, narrated in a different metre. It occupies about 14 pages.",
+      "op": "set_text",
+      "replacement_tagged_text": "5th. “<i>Chundee Churitr</i>” the lesser. The same legends as the greater Chundee, narrated in a different metre. It occupies about 14 pages.",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp italic 'r' in 'Chundee Churitr'.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0089-b0003",
+      "page_number": 89,
+      "block_id_hint": "p0089-b0003",
+      "anchor_text": "1469— 1529. }",
+      "op": "set_text",
+      "replacement_tagged_text": "1469— 1529. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0095-b0003",
+      "page_number": 95,
+      "block_id_hint": "p0095-b0003",
+      "anchor_text": "1469— 1529. ︸",
+      "op": "set_text",
+      "replacement_tagged_text": "1469— 1529. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0100-b0003",
+      "page_number": 100,
+      "block_id_hint": "p0100-b0003",
+      "anchor_text": "1574– 1581. ︷ blishes himself at Amritsir.",
+      "op": "set_text",
+      "replacement_tagged_text": "1574– 1581. ︸ blishes himself at Amritsir.",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0143-b0004",
+      "page_number": 143,
+      "block_id_hint": "p0143-b0004",
+      "anchor_text": "1738– 1746. }",
+      "op": "set_text",
+      "replacement_tagged_text": "1738– 1746. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0197-b0004",
+      "page_number": 197,
+      "block_id_hint": "p0197-b0004",
+      "anchor_text": "1809— 1818. }",
+      "op": "set_text",
+      "replacement_tagged_text": "1809— 1818. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0249-b0003",
+      "page_number": 249,
+      "block_id_hint": "p0249-b0003",
+      "anchor_text": "1831. ︷",
+      "op": "set_text",
+      "replacement_tagged_text": "1831. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0261-b0003",
+      "page_number": 261,
+      "block_id_hint": "p0261-b0003",
+      "anchor_text": "1836. ︷",
+      "op": "set_text",
+      "replacement_tagged_text": "1836. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0306-b0003",
+      "page_number": 306,
+      "block_id_hint": "p0306-b0003",
+      "anchor_text": "1841. ︸",
+      "op": "set_text",
+      "replacement_tagged_text": "1841. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0316-b0003",
+      "page_number": 316,
+      "block_id_hint": "p0316-b0003",
+      "anchor_text": "1843. ︸",
+      "op": "set_text",
+      "replacement_tagged_text": "1843. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0336-b0003",
+      "page_number": 336,
+      "block_id_hint": "p0336-b0003",
+      "anchor_text": "1845, 1846. ︷",
+      "op": "set_text",
+      "replacement_tagged_text": "1845, 1846. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0352-b0004",
+      "page_number": 352,
+      "block_id_hint": "p0352-b0004",
+      "anchor_text": "1845, 1846. ︷",
+      "op": "set_text",
+      "replacement_tagged_text": "1845, 1846. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "unclear-p0383-b0004",
+      "page_number": 383,
+      "block_id_hint": "p0383-b0004",
+      "anchor_text": "1845, 1846. ︸",
+      "op": "set_text",
+      "replacement_tagged_text": "1845, 1846. ︸",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms crisp printed downward horizontal curly brace under margin date.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "fn-p0127-merge-col2",
+      "page_number": 127,
+      "block_id_hint": "p0127-b0008",
+      "anchor_text": "* Namely, in the Vichitr Natuk, already quoted as a portion of the Second Grunt'h. The “Gooroo Bilas,” by Sookha Singh, corroborates Govind'",
+      "op": "merge_with_next",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Merge col-1 footnote * ('Malcolm (Sketch, p.') with col-2 continuation mis-labelled '58' ('58. &c.), may be referred...').",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "fn-p0169-merge-col2",
+      "page_number": 169,
+      "block_id_hint": "p0169-b0011",
+      "anchor_text": "* Compare Forster, Travels, i. 325.; Browne, India Tracts, ii. 29.; and Francklin's Shah Alum, p. 72.",
+      "op": "merge_with_next",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Merge col-1 footnote * ('...Shah Alum, p. 72.') with col-2 continuation mis-labelled '262' ('262. 326. and note...').",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "fn-p0249-merge-col2",
+      "page_number": 249,
+      "block_id_hint": "p0249-b0008",
+      "anchor_text": "† Murray’s Runjeet Singh, p. 167,",
+      "op": "merge_with_next",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Merge col-1 footnote † ('...p. 167,') with col-2 continuation mis-labelled '168' ('168. The whole of the tenth chapter...').",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "fn-p0275-merge-col2",
+      "page_number": 275,
+      "block_id_hint": "p0275-b0008",
+      "anchor_text": "† These predilections of Sir Alex. Burnes, and the hopes founded on them by Dost Mahomed, were sufficiently notorious to those in personal c",
+      "op": "merge_with_next",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Merge col-1 footnote † ('...iii.') with col-2 continuation mis-labelled '423' ('423. 448.). Mr. Masson himself...').",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "fn-p0247-heerat-dagger",
+      "page_number": 247,
+      "block_id_hint": "p0247-b0004",
+      "anchor_text": "The fame of Runjeet Singh was now at its height, and his friendship was sought by distant sovereigns. In 1829, agents from Belotchistan brou",
+      "op": "set_text",
+      "replacement_tagged_text": "The fame of Runjeet Singh was now at its height, and his friendship was sought by distant sovereigns. In 1829, agents from Belotchistan brought horses to the Sikh ruler, and hoped that the frontier posts of Hurrund and Dajel, westward of the Indus, which his feudatory of Buhawulpoor had usurped, would be restored to the Khan.<sup>*</sup> The Muharaja was likewise in communication with Shah Mehmood of Heerat<sup>†</sup>, and in 1830 he was invited, by the Baeeza Baee of Gwalior, to honor the nuptials of the young Sindhia with his presence.<sup>‡</sup> The English were at the same time not without a suspicion that he had opened a correspondence with Russia <sup>§</sup>, and they were themselves about to flatter him as one necessary to the fulfilment of their expanding views of just influence and profitable commerce.",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms superscript dagger '†' after 'Heerat', misread by VLM as trailing 't'.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "fn-p0308-lawrence-dagger",
+      "page_number": 308,
+      "block_id_hint": "p0308-b0006",
+      "anchor_text": "vengeance of foreigners. It was designed by General Pollock to leave the whole of the Sikh division at Jellalabad, to assist in holding that",
+      "op": "set_text",
+      "replacement_tagged_text": "vengeance of foreigners. It was designed by General Pollock to leave the whole of the Sikh division at Jellalabad, to assist in holding that district, while the main English army went to Caubul ; but the proper interposition of Colonel Lawrence <sup>†</sup> enabled a portion of the Lahore troops to share in that retributive march, as they had before shared in the first invasion, and fully shown their fitness for meeting difficulties when left to do so in their own way.",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI crop confirms superscript dagger '†' after 'Lawrence'; add missing <sup> tag so apparatus_parity links footnote †.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "fn-p0303-split-three",
+      "page_number": 303,
+      "block_id_hint": "p0303-b0008",
+      "anchor_text": "* At Amritsir in March, 1846, when Golab Singh was formally inaugurated as Muharaja of Jummoo, he exhibited the engagements with the Lama of",
+      "op": "split_block",
+      "split_blocks": [
+        {
+          "type": "footnote",
+          "note_label": "*",
+          "tagged_text": "<sup>*</sup> At Amritsir in March, 1846, when Golab Singh was formally inaugurated as Muharaja of Jummoo, he exhibited the engagements with the Lama of Lassa, drawn out on his part in yellow, and on the part of the Chinese in red ink, and each impressed with the open hand of the negotiators dipped in either color instead of a regular seal or written signature. The “Punja,” <i>or hand</i>, seems in general use in Asia as typical of a covenant, and it is moreover a common emblem on the standards of the eastern Afghans."
+        },
+        {
+          "type": "footnote",
+          "note_label": "†",
+          "tagged_text": "<sup>†</sup> Compare Mr. Clerk to Government, 13th May, 9th July, and 3d Sept. 1840."
+        },
+        {
+          "type": "footnote",
+          "note_label": "‡",
+          "tagged_text": "<sup>‡</sup> For this presumed understanding between the Jummoo Rajas and the Barukzaees of Peshawur, Mr. Clerk's letter of the 8th Oct. 1840, may be referred to among others."
+        }
+      ],
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "300-DPI scan confirms three separate printed footnotes (*, †, ‡) at foot of p. 303/fol. 251 fused into p0303-b0008.",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
+    },
+    {
+      "correction_id": "type-p0053-b0008-body",
+      "page_number": 53,
+      "block_id_hint": "p0053-b0008",
+      "anchor_text": "Geographical Limits of Sikh Occupation or Influence.— Climate, Productions, &c. of the Sikh Dominions.— Inhabitants, Races, Tribes.—Religion",
       "op": "set_type",
       "replacement_type": "body",
-      "note": "Introductory 'Note.—' below Appendix XVIII heading is body text, not bottom footnote"
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Demote italic synopsis / note-addition instruction line from heading to body (matching parallel pages).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
     },
     {
-      "correction_id": "ver-cunn-p0090-b0014-fn",
-      "page_number": 90,
-      "block_id_hint": "p0090-b0014",
-      "anchor_text": "Three of the modern philosophizing schools of India, viz. a division of the Sankhyas, the Puraniks, and the Saivas, make Kal, or time, one of the twenty-seven, or thirty, or thirty-six component essences or phenomena of the universe of matter and mind, and thus give it distinct functions, or a separate existence.",
+      "correction_id": "type-p0098-b0006-body",
+      "page_number": 98,
+      "block_id_hint": "p0098-b0006",
+      "anchor_text": "Gooroo Unggud. — Gooroo Ummer Das and the Oodassee Sect. — Gooroo Ram Das. — Gooroo Arjoon. — The First Grunt'h and Civil Organization of th",
       "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Multi-paragraph continuation of Footnote 1 on p. 90",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
+      "replacement_type": "body",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Demote italic synopsis / note-addition instruction line from heading to body (matching parallel pages).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
     },
     {
-      "correction_id": "ver-cunn-p0113-b0008-fn",
-      "page_number": 113,
-      "block_id_hint": "p0113-b0008",
-      "anchor_text": "Dante, Hell, xxix. Cary’s translation.",
+      "correction_id": "type-p0391-b0004-body",
+      "page_number": 391,
+      "block_id_hint": "p0391-b0004",
+      "anchor_text": "P. 24., at the end of note ‡, add :—",
       "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Continuation of footnote citation on p. 113",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
+      "replacement_type": "body",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Demote italic synopsis / note-addition instruction line from heading to body (matching parallel pages).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
     },
     {
-      "correction_id": "ver-cunn-p0113-b0013-fn",
-      "page_number": 113,
-      "block_id_hint": "p0113-b0013",
-      "anchor_text": "He will also call to mind the sentiment of Milton, which the more ardent Gobind has greatly heightened.",
+      "correction_id": "type-p0391-b0006-body",
+      "page_number": 391,
+      "block_id_hint": "p0391-b0006",
+      "anchor_text": "P. 25., to note †, add, in continuation :—",
       "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Second paragraph of Footnote 3 on p. 113",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
+      "replacement_type": "body",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Demote italic synopsis / note-addition instruction line from heading to body (matching parallel pages).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
     },
     {
-      "correction_id": "ver-cunn-p0292-b0010-fn",
-      "page_number": 292,
-      "block_id_hint": "p0292-b0010",
-      "anchor_text": "1844. Major Broadfoot, who succeeded Lieut.-Col. Richmond as agent on the frontier on the 1st Nov. 1844, received Peshawara Singh with civilities unusual under the circumstances, and proposed to assign him an allowance of a thousand rupees a month.",
+      "correction_id": "type-p0391-b0008-body",
+      "page_number": 391,
+      "block_id_hint": "p0391-b0008",
+      "anchor_text": "P. 25., to note ‡, add, in continuation :—",
       "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Year '1844.' continues footnote from p. 291; clear bogus note_label '1844'",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
+      "replacement_type": "body",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Demote italic synopsis / note-addition instruction line from heading to body (matching parallel pages).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
     },
     {
-      "correction_id": "ver-cunn-p0019-b0008-glyph",
-      "page_number": 19,
-      "block_id_hint": "p0019-b0008",
-      "anchor_text": "Amar Nath, Diwan. Zafar Nama-i-Ranjit Singh. A very important source of information concerning the reign of Ranjit Siṇgh. The author was for some time a paymaster of the Irregular Cavalry forces of the Lahore Darbar. The book was edited with notes and introduction by Sita Ram Kohli in 1928.",
-      "op": "set_text",
-      "replacement_tagged_text": "Amar Nath, Diwan. <i>Zafar Nama-i-Ranjit Singh</i>. A very important source of information concerning the reign of Ranjit Singh. The author was for some time a paymaster of the Irregular Cavalry forces of the Lahore Darbar. The book was edited with notes and introduction by Sita Ram Kohli in 1928.",
-      "note": "Stray speck under i in Ranjit Singh."
-    },
-    {
-      "correction_id": "ver-cunn-p0062-b0008-glyph",
-      "page_number": 62,
-      "block_id_hint": "p0062-b0008",
-      "anchor_text": "faith of the people is no longer a living principle, but a social custom,—a rooted, an almost instinctive deference to what has been the practice of centuries. The Tibetan, who unhesitatingly believes the Deity to dwell incarnate in the world, and who grossly thinks he perpetuates a prayer by the motion of a wheel, and the Hindu, who piously considers his partial gods to delight in forms of stone or clay, would indeed still resist the uncongenial innovations of strangers; but the spirit which erected temples to Sakya the Seer from the torrid to the frigid zone, or which raised the Brahmans high above all other Indian races, and which led them to triumph in poetry and philosophy, is no longer to be found in its ancient simplicity and vigour. The Buddhist and the reverer of the Vedas, is indeed each satisfied with his own chance of a happy immortality, but he is indifferent about the general reception of truth, and, while he will not himself be despotically interfered with, he cares not what may be the fate of others, or what becomes of those who differ from him. Even the Muhammadan, whose imagination must not be assisted by any visible similitude, is prone to invest the dead with the powers of intercessors, and to make pilgrimages to the graves of departed mortals;1 and we should now look in vain for any general expression of that feeling which animated the simple Arabian disciple, or the hardy Turkoman convert, to plant thrones across the fairest portion of the ancient hemisphere. It is true that, in the Muhámmadan world, there are still many zealous individuals, and many mountain and pastoral tribes, who will take up arms, as well as become passive martyrs, for their faith, and few will deny that Turk, and Persian, and Pathan would more readily unite for conscience's sake under the banner of Muhammad, than Russian, and Swede, and Spaniard are ever likely to march under one common 'Labarum'. The Musalman feels proudly secure of his path to salvation; he will resent the exhortations of those whom he pities or con-",
-      "op": "set_text",
-      "replacement_tagged_text": "faith of the people is no longer a living principle, but a social custom,—a rooted, an almost instinctive deference to what has been the practice of centuries. The Tibetan, who unhesitatingly believes the Deity to dwell incarnate in the world, and who grossly thinks he perpetuates a prayer by the motion of a wheel, and the Hindu, who piously considers his partial gods to delight in forms of stone or clay, would indeed still resist the uncongenial innovations of strangers; but the spirit which erected temples to Sakya the Seer from the torrid to the frigid zone, or which raised the Brahmans high above all other Indian races, and which led them to triumph in poetry and philosophy, is no longer to be found in its ancient simplicity and vigour. The Buddhist and the reverer of the Vedas, is indeed each satisfied with his own chance of a happy immortality, but he is indifferent about the general reception of truth, and, while he will not himself be despotically interfered with, he cares not what may be the fate of others, or what becomes of those who differ from him. Even the Muhammadan, whose imagination must not be assisted by any visible similitude, is prone to invest the dead with the powers of intercessors, and to make pilgrimages to the graves of departed mortals;<sup>1</sup> and we should now look in vain for any general expression of that feeling which animated the simple Arabian disciple, or the hardy Turkoman convert, to plant thrones across the fairest portion of the ancient hemisphere. It is true that, in the Muhammadan world, there are still many zealous individuals, and many mountain and pastoral tribes, who will take up arms, as well as become passive martyrs, for their faith, and few will deny that Turk, and Persian, and Pathan would more readily unite for conscience's sake under the banner of Muhammad, than Russian, and Swede, and Spaniard are ever likely to march under one common 'Labarum'. The Musalman feels proudly secure of his path to salvation; he will resent the exhortations of those whom he pities or con-",
-      "note": "Stray speck over a in Muhammadan"
-    },
-    {
-      "correction_id": "ver-cunn-p0112-b0005-glyph",
-      "page_number": 112,
-      "block_id_hint": "p0112-b0005",
-      "anchor_text": "But lives in retirement for several years.",
-      "op": "set_text",
-      "replacement_tagged_text": "But lives in retirement for several years.",
-      "note": "Blind scan confirms 'retirement'"
-    },
-    {
-      "correction_id": "ver-cunn-p0191-b0005-glyph",
-      "page_number": 191,
-      "block_id_hint": "p0191-b0005",
-      "anchor_text": "Aprıl, 1815; and his own escape to Kishtwar.",
-      "op": "set_text",
-      "replacement_tagged_text": "April, 1815; and his own escape to Kishtwar.",
-      "note": "Repair dotless i U+0131 -> i in April"
-    },
-    {
-      "correction_id": "ver-cunn-p0191-b0006-glyph",
-      "page_number": 191,
-      "block_id_hint": "p0191-b0006",
-      "anchor_text": "Faıls against Kashmir, and retires to Ludhiana, 1816.",
-      "op": "set_text",
-      "replacement_tagged_text": "Fails against Kashmir, and retires to Ludhiana, 1816.",
-      "note": "Repair dotless i U+0131 -> i in Fails"
-    },
-    {
-      "correction_id": "ver-cunn-p0194-b0010-glyph",
-      "page_number": 194,
-      "block_id_hint": "p0194-b0010",
-      "anchor_text": "Jabbar Khan, another of the many brothers. He at first thought of reinstating Shah Shuja, but he at last proclaimed Shah Ayub as king, and in a few months he was master of Peshawar and Ghazni, of Kabul and Kandahar. This change of rulers favoured, if it did not justify, the views of Ranjit Singh, and towards the end of 1818 he crossed the Indus and entered Péshawar, which was evacuated on his approach. But it did not suit his purposes, at the time, to endeavour to retain the district; he garrisoned Khairabad, which lies on the right bank of the river, so as to command the passage for the future, and then retired, placing Jahan Dad Khan, his old ally of Attock, in possession of Peshawar itself, to hold it as he could by his own means. The Barakzai governor, Yar Muhammad Khan, returned as soon as Ranjit Singh had gone, and the powerless Jahan Dad made no attempt to defend his gift.1",
-      "op": "set_text",
-      "replacement_tagged_text": "Jabbar Khan, another of the many brothers. He at first thought of reinstating Shah Shuja, but he at last proclaimed Shah Ayub as king, and in a few months he was master of Peshawar and Ghazni, of Kabul and Kandahar. This change of rulers favoured, if it did not justify, the views of Ranjit Singh, and towards the end of 1818 he crossed the Indus and entered Peshawar, which was evacuated on his approach. But it did not suit his purposes, at the time, to endeavour to retain the district; he garrisoned Khairabad, which lies on the right bank of the river, so as to command the passage for the future, and then retired, placing Jahan Dad Khan, his old ally of Attock, in possession of Peshawar itself, to hold it as he could by his own means. The Barakzai governor, Yar Muhammad Khan, returned as soon as Ranjit Singh had gone, and the powerless Jahan Dad made no attempt to defend his gift.<sup>1</sup>",
-      "note": "Stray speck over e in Peshawar"
-    },
-    {
-      "correction_id": "ver-cunn-p0219-b0010-glyph",
-      "page_number": 219,
-      "block_id_hint": "p0219-b0010",
-      "anchor_text": "3 In 1823 Capt. Murray talked of the 'strong and important fortress' of Ferozepore having been recovered by Ranjit Singh, for the widow proprietress from whom it had been seized by a claimant (Capt. Murray to the Agent at Delhi, 20th July 1823), and the supreme authorities similarly talked (Government to Agent at Delhi, 30th Jan. 1824) of the political and military advantages of Ferozepore over Ludhianà.",
-      "op": "set_text",
-      "replacement_tagged_text": "<sup>3</sup> In 1823 Capt. Murray talked of the 'strong and important fortress' of Ferozepore having been recovered by Ranjit Singh, for the widow proprietress from whom it had been seized by a claimant (Capt. Murray to the Agent at Delhi, 20th July 1823), and the supreme authorities similarly talked (Government to Agent at Delhi, 30th Jan. 1824) of the political and military advantages of Ferozepore over Ludhiana.",
-      "note": "Stray speck over a in Ludhiana"
-    },
-    {
-      "correction_id": "ver-cunn-p0351-b0005-glyph",
-      "page_number": 351,
-      "block_id_hint": "p0351-b0005",
-      "anchor_text": "The Jats merge on one side into the Rajpuṭs, and on the other into the Afghans, the names of the Jat subdivisions being the same with those of Rajputs in the east, and again with those of Afghans, and even Baluchis, in the west, and many obscure tribes being able to show plausibly that at least they are as likely to be Rajputs or Afghans as to be Jats. The Jats are indeed enumerated among the arbitrary or conventional thirty-six royal races of the local bards of Rajputana (Tod's Rajasthan, i. 106), and they themselves claim affinity with the Bhotias, and aspire to a lunar origin, as is done by the Raja of Patiala. As instances of the narrow and confused state of our knowledge regarding the people of India, it may be mentioned that the Birks (or Virks), one of the most distinguished tribes of Jats, is admitted among the Chaluk Rajputs by Tod (i. 100), and that there are Kukker and Kakar Jats, Kukker Kokur, and Kakar Afghans, besides Gakhars, not included in any of the three races. Further, the family of Umarkot in Sind is stated by Tod (Rajasthan, i. 92, 93) to be Pramar (or Powar), while the",
-      "op": "set_text",
-      "replacement_tagged_text": "The Jats merge on one side into the Rajputs, and on the other into the Afghans, the names of the Jat subdivisions being the same with those of Rajputs in the east, and again with those of Afghans, and even Baluchis, in the west, and many obscure tribes being able to show plausibly that at least they are as likely to be Rajputs or Afghans as to be Jats. The Jats are indeed enumerated among the arbitrary or conventional thirty-six royal races of the local bards of Rajputana (Tod's <i>Rajasthan</i>, i. 106), and they themselves claim affinity with the Bhotias, and aspire to a lunar origin, as is done by the Raja of Patiala. As instances of the narrow and confused state of our knowledge regarding the people of India, it may be mentioned that the Birks (or Virks), one of the most distinguished tribes of Jats, is admitted among the Chaluk Rajputs by Tod (i. 100), and that there are <i>Kukker</i> and <i>Kakar</i> Jats, <i>Kukker Kokur</i>, and <i>Kakar</i> Afghans, besides Gakhars, not included in any of the three races. Further, the family of Umarkot in Sind is stated by Tod (<i>Rajasthan</i>, i. 92, 93) to be Pramar (or Powar), while the",
-      "note": "Stray speck under t/s in Rajputs"
-    },
-    {
-      "correction_id": "ver-cunn-p0410-b0005-glyph",
-      "page_number": 410,
-      "block_id_hint": "p0410-b0005",
-      "anchor_text": "Article 7.—The officers who are to be entrusted with the collection of the duties and examination of the goods on the right bank of the river shall be stationed at Mithankot and Harike; at no other places but these two shall boats in transit on the river be liable to examination or stoppage. When the persons in charge of boats stop of their own accord to take in or give out cargo, the goods will be liable to the local transit duty of the Maharaja's government, previously to their being landed, as provided in Article 2. The superintendent stationed at Mithankot, having examined the cargo, will levy the established duty, and grant a passport, with a written account of the cargo and freight. On the arrival of the boat at Harike, the superintendent of that station will compare the passport with the cargo; and whatever goods are found in excess will be liable to the payment of the established duty, while the rest, having already paid duty at Mithankot, will pass on free. The same rule shall be observed in respect to merchandise conveyed from Harike by the way of the rivers towards Sind, that whatever may be fixed as the share of duties on the right bank of the river Sutlej, in right of the Maharaja's own dominions and of those in allegiance to him, the Mahạraja's officers will collect it at the places appointed. With regard to the security and safety of merchants who may adopt this route, the Maharaja's officers shall afford them every protection in their power; and merchants, on halting for the night on either bank of the Sutlej, are required, with reference to the treaty of friendship which exists between the two States, to give notice, and to show their passport to the Thanedar, or officers in authority at the place, and request protection for themselves : if, notwithstanding this precaution, loss should at any time occur, a strict inquiry will be made, and reclamation sought from those who are blameable. The articles of the present treaty for opening the navigation of the rivers above mentioned, having, agreeably to subsisting relations, been approved by the Right",
-      "op": "set_text",
-      "replacement_tagged_text": "Article 7.—The officers who are to be entrusted with the collection of the duties and examination of the goods on the right bank of the river shall be stationed at Mithankot and Harike; at no other places but these two shall boats in transit on the river be liable to examination or stoppage. When the persons in charge of boats stop of their own accord to take in or give out cargo, the goods will be liable to the local transit duty of the Maharaja's government, previously to their being landed, as provided in Article 2. The superintendent stationed at Mithankot, having examined the cargo, will levy the established duty, and grant a passport, with a written account of the cargo and freight. On the arrival of the boat at Harike, the superintendent of that station will compare the passport with the cargo; and whatever goods are found in excess will be liable to the payment of the established duty, while the rest, having already paid duty at Mithankot, will pass on free. The same rule shall be observed in respect to merchandise conveyed from Harike by the way of the rivers towards Sind, that whatever may be fixed as the share of duties on the right bank of the river Sutlej, in right of the Maharaja's own dominions and of those in allegiance to him, the Maharaja's officers will collect it at the places appointed. With regard to the security and safety of merchants who may adopt this route, the Maharaja's officers shall afford them every protection in their power; and merchants, on halting for the night on either bank of the Sutlej, are required, with reference to the treaty of friendship which exists between the two States, to give notice, and to show their passport to the Thanedar, or officers in authority at the place, and request protection for themselves : if, notwithstanding this precaution, loss should at any time occur, a strict inquiry will be made, and reclamation sought from those who are blameable. The articles of the present treaty for opening the navigation of the rivers above mentioned, having, agreeably to subsisting relations, been approved by the Right",
-      "note": "Repair stray underdot a U+1EA1 -> a in Maharaja's"
-    },
-    {
-      "correction_id": "ver-cunn-p0416-b0005-glyph",
-      "page_number": 416,
-      "block_id_hint": "p0416-b0005",
-      "anchor_text": "Article 15.—Shah Shuja-ul-Mulk engages, after the attainment of his object, to pay without fail to the Maharaja the sum of two lacs of rupees, of the Nanakshahi or Kaldar currency, calc lating from the date on which the Sikh troops may be dispatched for the purpose of reinstating his Majesty in Kabul, in consideration of the Maharaja stationing a force of not less than 5,000 men, cavalry and infantry, of the Muhammadan persuasion, within the limits of the Peshawār territory, for the support of the Shah, and to be sent to the aid of his Majesty, whenever the British Government, in concert and counsel with the Maharaja, shall deem their aid necessary; and when any matter of great importance may arise to the westward, such measures will be adopted with regard to it as may seem expedient and proper at the time to the British and Sikh Governments. In the event of the Maharaja's requiring the aid of any of the Shah's troops, a deduction shall be made from the subsidy proportioned to the period for which such aid may be afforded, and the British Government holds itself responsible for the punctual payment of the above sum annually to the Maharaja, so long as the provisions of this treaty are duly observed.",
-      "op": "set_text",
-      "replacement_tagged_text": "Article 15.—Shah Shuja-ul-Mulk engages, after the attainment of his object, to pay without fail to the Maharaja the sum of two lacs of rupees, of the Nanakshahi or Kaldar currency, calc lating from the date on which the Sikh troops may be dispatched for the purpose of reinstating his Majesty in Kabul, in consideration of the Maharaja stationing a force of not less than 5,000 men, cavalry and infantry, of the Muhammadan persuasion, within the limits of the Peshawar territory, for the support of the Shah, and to be sent to the aid of his Majesty, whenever the British Government, in concert and counsel with the Maharaja, shall deem their aid necessary; and when any matter of great importance may arise to the westward, such measures will be adopted with regard to it as may seem expedient and proper at the time to the British and Sikh Governments. In the event of the Maharaja's requiring the aid of any of the Shah's troops, a deduction shall be made from the subsidy proportioned to the period for which such aid may be afforded, and the British Government holds itself responsible for the punctual payment of the above sum annually to the Maharaja, so long as the provisions of this treaty are duly observed.",
-      "note": "Stray speck over a in Peshawar"
-    },
-    {
-      "correction_id": "ver-cunn-p0454-b0025-glyph",
-      "page_number": 454,
-      "block_id_hint": "p0454-b0025",
-      "anchor_text": "Udasis, 37 n., 43, 43 n., 56 n.,\ndivided from Sikhs, 44.",
-      "op": "set_text",
-      "replacement_tagged_text": "Udasis, 37 <i>n.</i>, 43, 43 <i>n.</i>, 56 <i>n.</i>,\ndivided from Sikhs, 44.",
-      "note": "Blind scan confirms crisp 'Udasis,'"
-    },
-    {
-      "correction_id": "ver-cunn-p0352-b0009-tbl",
-      "page_number": 352,
-      "block_id_hint": "p0352-b0009",
-      "anchor_text": "Villages",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "<i>Villages</i>",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Align 'Villages' header over numeric column"
-    },
-    {
-      "correction_id": "ver-cunn-p0420-b0005-tbl",
-      "page_number": 420,
-      "block_id_hint": "p0420-b0005",
-      "anchor_text": "From the foot of the Hills to Ferozepore or back | 40 rupees.",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "From the foot of the Hills to Ferozepore or back",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "40",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "rupees.",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Normalize 3-column toll table grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0420-b0010-tbl",
-      "page_number": 420,
-      "block_id_hint": "p0420-b0010",
-      "anchor_text": "From the foot of the Hills to Ferozepore, or back | 60 rupees.",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "From the foot of the Hills to Ferozepore, or back",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "60",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "rupees.",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Normalize 3-column toll table grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0420-b0013-tbl",
-      "page_number": 420,
-      "block_id_hint": "p0420-b0013",
-      "anchor_text": "The whole trip, up or down | 150 rupees.",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "The whole trip, up or down",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "150",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "rupees.",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Normalize 3-column toll table grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0435-b0024-tbl",
-      "page_number": 435,
-      "block_id_hint": "p0435-b0024",
-      "anchor_text": "Kotlah. The family had a Jagir . | 20,000 | ",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Katlah. The family had a Jagir .",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "20,000",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Scan confirms printed 'Katlah.'"
-    },
-    {
-      "correction_id": "ver-cunn-p0437-b0016-tbl",
-      "page_number": 437,
-      "block_id_hint": "p0437-b0016",
-      "anchor_text": "Chanini (Ram- } Gulab Singh. Family\nnagar).       } a Jagir . . . | 30,000 | ",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Chanini (Ramnagar). — Gulab Singh. Family a Jagir",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "30,000",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "De-interleave brace-grouped left/right clauses cleanly"
-    },
-    {
-      "correction_id": "ver-cunn-p0439-b0014-tbl",
-      "page_number": 439,
-      "block_id_hint": "p0439-b0014",
-      "anchor_text": "The Regular Army. | Infantry\nRegiments. | Cavalry\nRegiments. | Light\nArtillery. | Heavy\nGuns.",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "The Regular Army.",
-          "colspan": 2,
-          "rowspan": 1
-        },
-        {
-          "text": "Infantry\nRegiments.",
-          "colspan": 1,
-          "rowspan": 2
-        },
-        {
-          "text": "Cavalry\nRegiments.",
-          "colspan": 1,
-          "rowspan": 2
-        },
-        {
-          "text": "Light\nArtillery.",
-          "colspan": 1,
-          "rowspan": 2
-        },
-        {
-          "text": "Heavy\nGuns.",
-          "colspan": 2,
-          "rowspan": 1
-        }
-      ],
-      "note": "Set 7-column header spans for Regular Army table"
-    },
-    {
-      "correction_id": "ver-cunn-p0439-b0015-tbl",
-      "page_number": 439,
-      "block_id_hint": "p0439-b0015",
-      "anchor_text": "Commandants of Corps. | Description or Race of\nMen. | Infantry\nRegiments. | Cavalry\nRegiments. | Light\nArtillery. | Field. | Garrison.",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Commandants of Corps.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Description or Race of\nMen.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Field.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Garrison.",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Match subheader cells beneath rowspan=2 headers"
-    },
-    {
-      "correction_id": "ver-cunn-p0439-b0029-tbl",
-      "page_number": 439,
-      "block_id_hint": "p0439-b0029",
-      "anchor_text": "Carried forward | 32 | 2 | 83 | 11 | 2",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Carried forward",
-          "colspan": 2,
-          "rowspan": 1
-        },
-        {
-          "text": "32",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "2",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "83",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "11",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "2",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Align Carried forward row to 7 columns"
-    },
-    {
-      "correction_id": "ver-cunn-p0440-b0004-tbl",
-      "page_number": 440,
-      "block_id_hint": "p0440-b0004",
-      "anchor_text": "| | Infantry Regiments. | Cavalry Regiments. | Light Artillery. | Heavy Guns.",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "The Regular Army.",
-          "colspan": 2,
-          "rowspan": 1
-        },
-        {
-          "text": "Infantry Regiments.",
-          "colspan": 1,
-          "rowspan": 2
-        },
-        {
-          "text": "Cavalry Regiments.",
-          "colspan": 1,
-          "rowspan": 2
-        },
-        {
-          "text": "Light Artillery.",
-          "colspan": 1,
-          "rowspan": 2
-        },
-        {
-          "text": "Heavy Guns.",
-          "colspan": 2,
-          "rowspan": 1
-        }
-      ],
-      "note": "Set 7-column continuation header spans on p. 440"
-    },
-    {
-      "correction_id": "ver-cunn-p0440-b0005-tbl",
-      "page_number": 440,
-      "block_id_hint": "p0440-b0005",
-      "anchor_text": "Commandants of Corps. | Description or Race of Men. | Field. | Garrison.",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Commandants of Corps.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Description or Race of Men.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Field.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Garrison.",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Align 4 subheader cells under rowspan=2 headers"
-    },
-    {
-      "correction_id": "ver-cunn-p0440-b0018-tbl",
-      "page_number": 440,
-      "block_id_hint": "p0440-b0018",
-      "anchor_text": "Commandant Sheo Parshad | „ „ „ | 0 | 0 | 8 | 0 | 0",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Commandant Shev Parshad",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "„ „ „",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "8",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Scan confirms 'Shev Parshad'"
-    },
-    {
-      "correction_id": "ver-cunn-p0440-b0020-tbl",
-      "page_number": 440,
-      "block_id_hint": "p0440-b0020",
-      "anchor_text": "Sardar Kishan Singh | Muham. and Hindustanis | 0 | 0 | 0 | 0 | 0",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Sardar Kishan Singh",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Muham. and Hindustanis",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "2",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "400-DPI scan confirms Garrison Guns = 2 (balances col total 171)"
-    },
-    {
-      "correction_id": "ver-cunn-p0440-b0021-tbl",
-      "page_number": 440,
-      "block_id_hint": "p0440-b0021",
-      "anchor_text": "Gen. Kishan Singh | Sikhs and Muhammadans | 0 | 0 | 22 | 0 | 20",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Gen. Kishan Singh",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Sikhs and Muhammadans",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "22",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "400-DPI scan confirms Garrison Guns = 0 (balances col total 171)"
-    },
-    {
-      "correction_id": "ver-cunn-p0440-b0030-tbl",
-      "page_number": 440,
-      "block_id_hint": "p0440-b0030",
-      "anchor_text": "Total | 60 | 8 | 228 | 156 | 171",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Total",
-          "colspan": 2,
-          "rowspan": 1
-        },
-        {
-          "text": "60",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "8",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "228",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "156",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "171",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Total label across cols 1-2 for 7-col grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0440-b0032-tbl",
-      "page_number": 440,
-      "block_id_hint": "p0440-b0032",
-      "anchor_text": "Sixty Regiments Infantry, at 700 | 42,000",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Sixty Regiments Infantry, at 700",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "42,000",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Pad to uniform 3-column grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0440-b0033-tbl",
-      "page_number": 440,
-      "block_id_hint": "p0440-b0033",
-      "anchor_text": "Ramghols, Akalis | 5,000",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Ramghols, Akalis",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "5,000",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Pad to uniform 3-column grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0440-b0035-tbl",
-      "page_number": 440,
-      "block_id_hint": "p0440-b0035",
-      "anchor_text": "Eight Regiments Cavalry, at 600 | 4,800",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Eight Regiments Cavalry, at 600",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "4,800",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Pad to uniform 3-column grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0440-b0036-tbl",
-      "page_number": 440,
-      "block_id_hint": "p0440-b0036",
-      "anchor_text": "Ghurcharhas' (Horse) | 12,000",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Ghurcharhas' (Horse)",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "12,000",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Pad to uniform 3-column grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0440-b0038-tbl",
-      "page_number": 440,
-      "block_id_hint": "p0440-b0038",
-      "anchor_text": "Field Artillery | 384 Guns.",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Field Artillery",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "384 Guns.",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Align summary total to col 3 in 3-column grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0006-tbl",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0006",
-      "anchor_text": "Commandant. |  | Guns. | Strength. | Expenditure. | Jagir\nassignments.",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Commandant.",
-          "colspan": 1,
-          "rowspan": 2
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Guns.",
-          "colspan": 1,
-          "rowspan": 2
-        },
-        {
-          "text": "Strength.",
-          "colspan": 1,
-          "rowspan": 2
-        },
-        {
-          "text": "Expenditure.",
-          "colspan": 2,
-          "rowspan": 1
-        },
-        {
-          "text": "Jagir\nassignments.",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Set 7-column Artillery Corps header spans"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0007-tbl",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0007",
-      "anchor_text": " | Rs. |  |  | Rs. | A. | Rs.\nPer Year.",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Rs.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Rs.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "A.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Rs.\nPer Year.",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Align 4 subheader cells under rowspan=2 headers"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0009-tbl",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0009",
-      "anchor_text": "1. M. Muzıhr Ali Beg. | 390 | 13 |  |  |  | ",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "1. M. Muz<unclear>a</unclear>hr Ali Beg.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "390",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "13",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "600-DPI scan shows broken-type 'a' (not Turkish dotless ı)"
-    },
-    {
-      "correction_id": "ver-cunn-p0054-b0003-hdr",
-      "page_number": 54,
-      "block_id_hint": "p0054-b0003",
-      "anchor_text": "chap. i",
+      "correction_id": "type-p0391-b0010-body",
+      "page_number": 391,
+      "block_id_hint": "p0391-b0010",
+      "anchor_text": "P. 32., to note *, add :—",
       "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'chap. i'"
+      "replacement_type": "body",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Demote italic synopsis / note-addition instruction line from heading to body (matching parallel pages).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
     },
     {
-      "correction_id": "ver-cunn-p0065-b0001-hdr",
-      "page_number": 65,
-      "block_id_hint": "p0065-b0001",
-      "anchor_text": "Chap. I",
+      "correction_id": "type-p0391-b0012-body",
+      "page_number": 391,
+      "block_id_hint": "p0391-b0012",
+      "anchor_text": "P. 32., to note †, add :—",
       "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'Chap. I'"
+      "replacement_type": "body",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Demote italic synopsis / note-addition instruction line from heading to body (matching parallel pages).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
     },
     {
-      "correction_id": "ver-cunn-p0066-b0003-hdr",
-      "page_number": 66,
-      "block_id_hint": "p0066-b0003",
-      "anchor_text": "chap. i",
+      "correction_id": "type-p0391-b0014-body",
+      "page_number": 391,
+      "block_id_hint": "p0391-b0014",
+      "anchor_text": "P. 43., to note †, add :—",
       "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'chap. i'"
-    },
-    {
-      "correction_id": "ver-cunn-p0084-b0003-hdr",
-      "page_number": 84,
-      "block_id_hint": "p0084-b0003",
-      "anchor_text": "CHAP. II",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'CHAP. II'"
-    },
-    {
-      "correction_id": "ver-cunn-p0117-b0001-hdr",
-      "page_number": 117,
-      "block_id_hint": "p0117-b0001",
-      "anchor_text": "CHAP. III",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'CHAP. III'"
-    },
-    {
-      "correction_id": "ver-cunn-p0168-b0003-hdr",
-      "page_number": 168,
-      "block_id_hint": "p0168-b0003",
-      "anchor_text": "CHAP. V",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'CHAP. V'"
-    },
-    {
-      "correction_id": "ver-cunn-p0174-b0003-hdr",
-      "page_number": 174,
-      "block_id_hint": "p0174-b0003",
-      "anchor_text": "chap. v",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'chap. v'"
-    },
-    {
-      "correction_id": "ver-cunn-p0195-b0001-hdr",
-      "page_number": 195,
-      "block_id_hint": "p0195-b0001",
-      "anchor_text": "chap. vi",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'chap. vi'"
-    },
-    {
-      "correction_id": "ver-cunn-p0210-b0003-hdr",
-      "page_number": 210,
-      "block_id_hint": "p0210-b0003",
-      "anchor_text": "chap. vi",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'chap. vi'"
-    },
-    {
-      "correction_id": "ver-cunn-p0225-b0003-hdr",
-      "page_number": 225,
-      "block_id_hint": "p0225-b0003",
-      "anchor_text": "CHAP. VII",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'CHAP. VII'"
-    },
-    {
-      "correction_id": "ver-cunn-p0240-b0003-hdr",
-      "page_number": 240,
-      "block_id_hint": "p0240-b0003",
-      "anchor_text": "CHAP. VII",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'CHAP. VII'"
-    },
-    {
-      "correction_id": "ver-cunn-p0245-b0001-hdr",
-      "page_number": 245,
-      "block_id_hint": "p0245-b0001",
-      "anchor_text": "CHAP. VII",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'CHAP. VII'"
-    },
-    {
-      "correction_id": "ver-cunn-p0274-b0003-hdr",
-      "page_number": 274,
-      "block_id_hint": "p0274-b0003",
-      "anchor_text": "chap. viii",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'chap. viii'"
-    },
-    {
-      "correction_id": "ver-cunn-p0344-b0003-hdr",
-      "page_number": 344,
-      "block_id_hint": "p0344-b0003",
-      "anchor_text": "CHAP. IX",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'CHAP. IX'"
-    },
-    {
-      "correction_id": "ver-cunn-p0375-b0001-hdr",
-      "page_number": 375,
-      "block_id_hint": "p0375-b0001",
-      "anchor_text": "APP. XVII",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'APP. XVII'"
-    },
-    {
-      "correction_id": "ver-cunn-p0415-b0001-hdr",
-      "page_number": 415,
-      "block_id_hint": "p0415-b0001",
-      "anchor_text": "app. xxx",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'app. xxx'"
-    },
-    {
-      "correction_id": "ver-cunn-p0421-b0001-hdr",
-      "page_number": 421,
-      "block_id_hint": "p0421-b0001",
-      "anchor_text": "app. xxxiii",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'app. xxxiii'"
-    },
-    {
-      "correction_id": "ver-cunn-p0425-b0001-hdr",
-      "page_number": 425,
-      "block_id_hint": "p0425-b0001",
-      "anchor_text": "app. xxxiv",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'app. xxxiv'"
-    },
-    {
-      "correction_id": "ver-cunn-p0437-b0001-hdr",
-      "page_number": 437,
-      "block_id_hint": "p0437-b0001",
-      "anchor_text": "App. xxxviii",
-      "op": "set_type",
-      "replacement_type": "running_header",
-      "note": "Leaked corner shoulder header 'App. xxxviii'"
-    },
-    {
-      "correction_id": "ver-cunn-p0054-b0006-fn",
-      "page_number": 54,
-      "block_id_hint": "p0054-b0006",
-      "anchor_text": "finest quality, in the steppes between the Shayuk and the main branch of the Indus. About 100,000 rupees, or £10,000 worth may be carried down the valley of the Sutlej to Ludhiana and Delhi. (Journal Asiatic Society of Bengal, 1844, p. 210.) The importation into Kashmir alone is estimated by Moorcroft (Travels, ii. 165) at about £75,000, and thus the Sutlej trade may represent less than a tenth of the whole.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0054-b0007-fn",
-      "page_number": 54,
-      "block_id_hint": "p0054-b0007",
-      "anchor_text": "Moorcroft speaks highly of the cultivation of wheat and barley in Tibet, and he once saw a field of the latter grain in that country such as he had never before beheld, and which, he says, an English farmer would have ridden many miles to have looked at. (Travels, i. 269, 280.)",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0054-b0008-fn",
-      "page_number": 54,
-      "block_id_hint": "p0054-b0008",
-      "anchor_text": "The gravel of the northern steppes of Tibet yields gold in grains, but the value of the crude borax of the lakes surpasses, as an article of trade, that of the precious metal.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0054-b0009-fn",
-      "page_number": 54,
-      "block_id_hint": "p0054-b0009",
-      "anchor_text": "In Yarkand an intoxicating drug named churrus, much used in India, is grown of a superior quality, and while opium could be taken across the Himalayas, the Hindus and Chinese carried on a brisk traffic of exchange in the two deleterious commodities.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0054-b0010-fn",
-      "page_number": 54,
-      "block_id_hint": "p0054-b0010",
-      "anchor_text": "The trade in tea through Tibet to Kashmir and Kabul is of local importance. The blocks weigh about eight pounds, and sell for 12s. and 16s. up to 36s. and 48s. each, according to the quality. (Cf. Moorcroft, Travels, i. 350, 351.)",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0071-b0006-fn",
-      "page_number": 71,
-      "block_id_hint": "p0071-b0006",
-      "anchor_text": "throughout the land; but their superior learning became of help to their antagonists, and Gautama, himself a Brahman or a Kshattriya, would appear to have taken advantage of the knowledge of the hierarchy to give a purer and more scientific form to Buddhism, and thus to become its great apostle in succeeding times. [The whole subject, however, is complicated in the extreme; and it is rendered the more so by the probability that the same Gautama is the author of the popular ‘Nyaya’ system of Philosophy, and that Buddha himself is one form of the favourite divinity Vishnu; although the orthodox explain that circumstance by saying the Preserving Power assumed an heretical character to delude Deodas, king of Benares, who by his virtues and authority endangered the supremacy of the Gods. (Cf. Kennedy, Res. Hind. Mythol., p. 248, &c.)—J.D.C.] Of the modern faiths, Saivism perhaps most correctly represents the original Vedic worship. (Cf. Wilson, As. Res., xvii. 171, &c., and Vishnu Puran, preface, lxiv.) Jainism and Vaishnavism are the resultants of the two beliefs in a Buddhist and Brahmanical dress respectively, while Saktism still vividly illustrates the old superstition of the masses of the people, whose ignorant minds quailed before the dread goddess of famine, pestilence, and death. The most important monument of Buddhism now remaining is perhaps the ‘tope’ or hemisphere, near Bhilsa in Central India, which it is a disgrace to the English that they partially destroyed a generation ago in search of imaginary chambers or vessels containing relics, and are only now about to have delineated, and so made available to the learned. The numerous basreliefs of its singular stone enclosure still vividly represent the manners as well as the belief of the India of Asoka, and show that the Tree, the Sun, and the Stupa (or ‘tope’) itself —apparently the type of Meru or the Central Mount of the World—were, along with the impersonated Buddha, the principal objects of adoration at that period, and that the country was then partly peopled by a race of men wearing high caps and short tunics, so different from the ordinary dress of Hindus. [It is now usually accepted that by about 600 b.c. Brahmanism was generally the chief religion of India, and the probable date of the birth of Gautama (567 b.c.) makes Buddhism the younger of the two religions. It seems hardly necessary to add that, since the author wrote the above note, our knowledge of Buddhism in India has been enormously increased by the careful researches of the Archaeological Department. These have resulted in the discovery of a very large number of Buddhist remains which—in great contrast to the iconoclastic vandalism mentioned by the author—have been carefully preserved. Collections of such remains may be seen in many museums in India—there is one typical collection in the Central Museum in Lahore—and to such collections and the various descriptive works on the subject the reader is referred.—Ed.]",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0082-b0005-fn",
-      "page_number": 82,
-      "block_id_hint": "p0082-b0005",
-      "anchor_text": "to the mixture of the Eastern and Western superstitions, which took place after the conquests of Alexander, and during the supremacy of Rome.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0082-b0006-fn",
-      "page_number": 82,
-      "block_id_hint": "p0082-b0006",
-      "anchor_text": "Similarly, the influence of Muhammadan learning and civilization in moulding the European mind seems to be underrated in the present day, although Hallam (Literature of Europe, i. 90, 91, 149, 150, 157, 158, 189, 190) admits our obligations in physical and even in mental science; and a representative of Oxford, the critical yet fanciful William Gray (Sketch of English Prose Literature, pp. 22, 37), not only admires the fictions of the East, but confesses their beneficial effect on the Gothic genius. The Arabs, indeed, were the preservers and diffusers of that science or knowledge which was brought forth in Egypt or India, which was reduced to order in Greece and Rome, and which has been so greatly extended in particular directions by the moderns of the West. The pre-eminence of the Muhammadan over the Christian mind was long conspicuous in the metaphysics of the schoolmen, and it is still apparent in the administrative system of Spain, in the common terms of astronomical and medicinal science, and in the popular songs of feudal Europe, which ever refer to the Arabian prophet and to Turks and Saracens, or expatiate on the actions of the Cid, a Christian hero with a Musalman title.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0082-b0007-fn",
-      "page_number": 82,
-      "block_id_hint": "p0082-b0007",
-      "anchor_text": "Whewell (History of Inductive Science, i. 22, 276), in demonstrating that the Arabs did very little, if aught, to advance exact science, physical or metaphysical, and in likening them to the servant who had the talent but put it not to use, might yet have excused them on the plea that the genius of the people was directed to the propagation of religious truth—to subjecting the Evil Principle to the Good in Persia, to restoring Monotheism in India, and to the subversion of gross idolatry in regions of Africa still untrodden by Europeans. With this view of the English Professor may be contrasted the opinion of Humboldt, who emphatically says that the Arabs are to be regarded as the proper founders of the physical sciences, in the sense which we are now accustomed to attach to the term. (Kosmos, Sabine’s trans., ii. 212.)",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0182-b0005-fn",
-      "page_number": 182,
-      "block_id_hint": "p0182-b0005",
-      "anchor_text": "mists, and which can judge of measures with reference both to the universal principles of justice and statesmanship, and to their particular bearing on the English supremacy in India, which should be characterized by certainty and consistency of operation, and tempered by a spirit of forbearance and adaptation.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0204-b0007-fn",
-      "page_number": 204,
-      "block_id_hint": "p0204-b0007",
-      "anchor_text": "With respect to the abstract excellence or moderation, or the practical efficiency or suitableness of the Sikh government, opinions will always differ, as they will about all other governments. It is not simply an unmeaning truism to say that the Sikh government suited the Sikhs well, for such a degree of fitness is one of the ends of all governments of ruling classes, and the adaptation has thus a degree of positive merit. In judging of individuals, moreover, the extent and the peculiarities of the civilization of their times should be remembered, and the present condition of the Punjab shows a combination of the characteristics of rising mediaeval Europe and of the decaying Byzantine empire—semi-barbarous in either light, but possessed at once of a native youthful vigour, and of an extraneous knowledge of many of the arts which adorn life in the most advanced stages of society.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0204-b0008-fn",
-      "page_number": 204,
-      "block_id_hint": "p0204-b0008",
-      "anchor_text": "The fact, again, that a city like Amritsar is the creation of the Sikhs at once refutes many charges of oppression or misgovernment, and Col. Francklin only repeats the general opinion of the time when he says (Life of Shah Alam, p. 77) that the lands under Sikh rule were cultivated with great assiduity. Mr. Masson could hear of no complaints in Multan (Journeys, i. 30, 398), and although Moorcroft notices the depressed condition of the Kashmiris (Travels, i. 123) he does",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0245-b0009-fn",
-      "page_number": 245,
-      "block_id_hint": "p0245-b0009",
-      "anchor_text": "taken by the British ambassador in Paris, as well as by the authorities in Calcutta, with whom General Allard was in personal communication. (Government to Capt. Wade, 16th Jan. and 3rd April 1837.)",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0245-b0010-fn",
-      "page_number": 245,
-      "block_id_hint": "p0245-b0010",
-      "anchor_text": "Of the two views, that of the English is the less honourable, with reference to their duty towards Ranjit Singh, who might have justly resented any attempt on the part of a servant to put himself beyond the power of his master, and any interference in that servant’s behalf on the part of the British Government.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0245-b0011-fn",
-      "page_number": 245,
-      "block_id_hint": "p0245-b0011",
-      "anchor_text": "In the letter to Ranjit Singh, Louis Philippe is styled, in French, ‘Empereur’ (Capt. Wade to Government, 15th Sept. 1837); a title which, at the time, may have pleased the vanity of the French, although it could not have informed the understandings of the Sikhs, as, agreeably to Persian and Indian practice, king or queen is always translated ‘Padshah’ equally with emperor. Sir Claude Wade seems to think that the real design of the French was to open a regular intercourse with Ranjit Singh, and to obtain a political influence in the Punjab. The Maharaja, however, after consulting the British Agent, decided on not taking any notice of the overtures. (Sir Claude Wade, Narrative, p. 38, note.) [A piece of diplomacy on the part of the French Government, typical of the chicanery of Louis Philippe and his advisers. The monarch who could perpetrate the sordid scandal of the Spanish marriage was equally capable of an underhand intrigue with Ranjit Singh. —Ed.]",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0253-b0006-fn",
-      "page_number": 253,
-      "block_id_hint": "p0253-b0006",
-      "anchor_text": "infantry. Mr. Masson (Journeys, i. 430) gives the same revenue; but fixes the army at 70,000 men, of whom 20,000 were disciplined. This may be assumed as an estimate of 1838, when Mr. Masson returned from Kabul. In 1845, Lieut.-Col. Steinbach (Punjab, p. 58) states the army to have amounted to 110,000 men, of whom 70,000 were regulars. The returns procured for Government in 1844, and which cannot be far wrong, show that there were upwards of 40,000 regularly drilled infantry, and a force of about 125,000 men in all, maintained with about 375 guns or field carriages. Cf. the Calcutta Review, iii. 176; Dr. Macgregor, Sikhs, ii. 86, and Major Smith, Reigning Family of Lahore, appendices, p. xxxvii, for estimates, correct in some particulars, and moderate in others.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0253-b0007-fn",
-      "page_number": 253,
-      "block_id_hint": "p0253-b0007",
-      "anchor_text": "For a statement of the Lahore revenues, see Appendix XXXVIII; and for a list of the Lahore army, see Appendix XXXIX.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0253-b0008-fn",
-      "page_number": 253,
-      "block_id_hint": "p0253-b0008",
-      "anchor_text": "Many descriptions of Ranjit Singh's person and manners have been written, of which the fullest is perhaps that in Prinsep's edition of Murray, Life, p. 187, &c.; while Capt. Osborne's Court and Camp, and Col. Lawrence's Adventurer in the Punjab, contain many illustrative touches and anecdotes. The only good likeness of the Maharaja which has been published is that taken by the Hon. Miss Eden; and it, especially in the original drawing, is true and expressive. Ranjit Singh was of small stature. When young he was dexterous in all manly exercises, but in his old age he became weak and inclined to corpulency. He lost an eye when a child by the small-pox, and the most marked characteristic of his mental powers was a broad and massive forehead, which the ordinary portraits do not show.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0281-b0006-fn",
-      "page_number": 281,
-      "block_id_hint": "p0281-b0006",
-      "anchor_text": "a party was simply as follows: The Sardar had been sent to wait upon the Governor-General on his arrival on the frontier, according to ordinary ceremonial. It was arranged that the Sardar should be received by his lordship at Ludhiana, and the day and hour were fixed, and preparations duly made. Mr. Clerk went in person to meet the chief, and conduct him to the Governor-General's presence, his understanding being that he was to go half the distance or so towards the Sikh encampment. The Sardar understood or held that Mr. Clerk should or would come to his tent, and thus he sat still while Mr. Clerk rested half-way for two hours or more. Lord Ellenborough thought the excuse of the Sardar frivolous, and that offence was wantonly given, and he accordingly required an explanation to be afforded. (Government to Mr. Clerk, 15th Dec. 1842.) There is some reason to believe that the Lahore Vakil, who was in the interest of Raja Dhian Singh, misled the obnoxious Lahna Singh about the arrangements for conducting him to the Governor-General's tents, with the view of discrediting him both with his own master and with the English.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0313-b0006-fn",
-      "page_number": 313,
-      "block_id_hint": "p0313-b0006",
-      "anchor_text": "vaded within a definite period; whereas, with regard to what the Sikh army might eventually do, Capt. Nicolson was as uncertain as others, up to within a week or so of the passage of the Sutlej in December 1845. The truth seems to be, that Major Broadfoot affected to disbelieve Capt. Nicolson's report of the actual march and near approach of the Lahore army, of its encampment on the Sutlej, and of its evident resolution to cross the river, giving the preference to intelligence of a contrary nature received direct from the Sikh capital, and which tallied with his own views of what the Sikhs would finally do. That such was the case, may indeed be gathered from the Governor-General's dispatch to the Secret Committee of the 31st Dec. 1845. (Parliamentary Papers, 1846, pp. 26, 27.)",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0313-b0007-fn",
-      "page_number": 313,
-      "block_id_hint": "p0313-b0007",
-      "anchor_text": "The writer of the article in the Calcutta Review, No. XVI, endeavours to justify Major Broadfoot's views by showing that all the officers on the frontier held similar opinions. The point really at issue, however, is not whether, generally speaking, invasion were probable, but whether in the beginning of December 1845 Major Broadfoot should not have held that the Sutlej would be crossed. The Reviewer forgets to add that of the local officers Major Broadfoot alone knew at the time the extent of provocation which the Sikhs had received; and that the officers wrote with no later news before them than that of the 17th of November. Hence all, save Major Broadfoot himself had very imperfect means of forming a judgement of what was likely to take place. With regard to what the English should have been prepared against, Lieut.-Col. Richmond's letter of the 3rd April 1844, to the address of the Commander-in-Chief, may be referred to as in favour of having stations strong if they were to be kept up at all.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0345-b0009-fn",
-      "page_number": 345,
-      "block_id_hint": "p0345-b0009",
-      "anchor_text": "In considering the position of the English, or of any ruling power, in Inida, it should always be borne in mind that no bodies of peasantry, excepting perhaps the Sikhs and, in a lesser degree, the Rajputs of the west, and no classes of men, excepting perhaps the Muhammadans and, in a lesser degree, the Brahmans, take any interest in the government of their country, or have collectively any wish to be dominant. The",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0365-b0009-fn",
-      "page_number": 365,
-      "block_id_hint": "p0365-b0009",
-      "anchor_text": "Adi Granth, in the ‘Sawayas’, by certain Bhats. Thus one Bika says, Ram Das (the fourth Guru) got the ‘Takht’, or throne, of ‘Raj’ and ‘Jog’, from Amar Das. ‘Deg’, as above stated, means simply a vessel for food, and thence, metaphorically, abundance on earth, and grace on the part of God. The two terms are clearly synonymous, and thus Thomson writes of the sun as the",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0365-b0010-fn",
-      "page_number": 365,
-      "block_id_hint": "p0365-b0010",
-      "anchor_text": ". . . ‘great delegated source\nOf light, and life, and grace, and joy below.’",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0365-b0011-fn",
-      "page_number": 365,
-      "block_id_hint": "p0365-b0011",
-      "anchor_text": "the seasons—Summer.",
-      "op": "set_type",
-      "replacement_type": "footnote",
-      "note": "Blind-verified 8pt footnote continuation",
-      "replacement_continues_from_prev": true,
-      "replacement_note_label": null
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0022-align",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0022",
-      "anchor_text": " | Rs. | A. | P.",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "",
-          "colspan": 4,
-          "rowspan": 1
-        },
-        {
-          "text": "Rs.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "A.",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "P.",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0023-align",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0023",
-      "anchor_text": "Infantry. Monthly expenditure | 4,43,892 | 14 | 6",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Infantry. Monthly expenditure",
-          "colspan": 4,
-          "rowspan": 1
-        },
-        {
-          "text": "4,43,892",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "14",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "6",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0024-align",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0024",
-      "anchor_text": "Cavalry. \" \" | 1,62,811 | 5 | 0",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Cavalry. \" \"",
-          "colspan": 4,
-          "rowspan": 1
-        },
-        {
-          "text": "1,62,811",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "5",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0025-align",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0025",
-      "anchor_text": "Artillery. \" \" | 67,030 | 10 | 0",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Artillery. \" \"",
-          "colspan": 4,
-          "rowspan": 1
-        },
-        {
-          "text": "67,030",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "10",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0026-align",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0026",
-      "anchor_text": "Grand Total : |  |  | ",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Grand Total :",
-          "colspan": 4,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0027-align",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0027",
-      "anchor_text": "(a) Annual land assignment to the military\nofficers | 2,02,439 | 4 | 0",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "(a) Annual land assignment to the military\nofficers",
-          "colspan": 4,
-          "rowspan": 1
-        },
-        {
-          "text": "2,02,439",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "4",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0028-align",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0028",
-      "anchor_text": "(b) Cash disbursement | 83,69,109 | 10 | 0",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "(b) Cash disbursement",
-          "colspan": 4,
-          "rowspan": 1
-        },
-        {
-          "text": "83,69,109",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "10",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0029-align",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0029",
-      "anchor_text": " | 85,71,448 | 14 | 0",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "",
-          "colspan": 4,
-          "rowspan": 1
-        },
-        {
-          "text": "85,71,448",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "14",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0030-align",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0030",
-      "anchor_text": "Total number of men, 51,050 | 15.22,627 | 9 | 9",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Total number of men, 51,050",
-          "colspan": 4,
-          "rowspan": 1
-        },
-        {
-          "text": "15.22,627",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "9",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "9",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0031-align",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0031",
-      "anchor_text": "Total number of guns, 230, not including mor-\ntars and swivels. |  |  | ",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Total number of guns, 230, not including mor-\ntars and swivels.",
-          "colspan": 4,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
-    },
-    {
-      "correction_id": "ver-cunn-p0442-b0032-align",
-      "page_number": 442,
-      "block_id_hint": "p0442-b0032",
-      "anchor_text": "Total for the Year | 1,00,94,076 | 7 | 9",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Total for the Year",
-          "colspan": 4,
-          "rowspan": 1
-        },
-        {
-          "text": "1,00,94,076",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "7",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "9",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "note": "Span Expenditure summary stub across cols 1-4 to align cleanly with 7-col Artillery Corps grid"
-    },
-    {
-      "correction_id": "hotspots-cunn-p0441-b0024-dagger",
-      "page_number": 441,
-      "block_id_hint": "p0441-b0024",
-      "anchor_text": "Missa Lal Singh † . | Different Companies | 303 | 3,477 | 6 | 0",
-      "op": "set_cells",
-      "replacement_cells": [
-        {
-          "text": "Missa Lal Singh <sup>†</sup> .",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "Different Companies",
-          "colspan": 3,
-          "rowspan": 1
-        },
-        {
-          "text": "303",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "3,477",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "6",
-          "colspan": 1,
-          "rowspan": 1
-        },
-        {
-          "text": "0",
-          "colspan": 1,
-          "rowspan": 1
-        }
-      ],
-      "reviewer": "swarm-hotspots:gemini-4-neon",
-      "note": "300-DPI scan confirms dagger callout after 'Missa Lal Singh' pairing with footnote † (p0441-b0028); rebuilds table_row tagged_text with <sup>†</sup> matching cells[0].",
-      "created_at": "2026-11-28T04:25:00+00:00"
+      "replacement_type": "body",
+      "reviewer": "swarm-verifier:gemini-4-hydrogen",
+      "note": "Demote italic synopsis / note-addition instruction line from heading to body (matching parallel pages).",
+      "created_at": "2026-11-28T08:03:40.819621+00:00"
     }
   ]
 }

@@ -8,6 +8,18 @@
 
 ---
 
+## 2026-11-28 — Re-Ingest & Loop 1 Digitization of LoC 1853 *History of the Sikhs* (`historyofsikhsfr00cunn_1`, `$3.2718` Total)
+- **Question**: Does replacing the incomplete 1918 Garrett witness (`cunninghamshisto00cunnuoft`) with the complete 536-leaf LoC 1853 2nd ed. (`historyofsikhsfr00cunn_1`) recover the missing Title, Appendix XXII foldout, and 1853 orthography on `gemini-3.8-flash`?
+- **Setup & Run IDs**: `canary-loc1853-g38-v1` (10 stratified pp., cap `$0.25`), `g38-loc1853-batch-v1` (`536` pp. Gemini Batch, cap `$2.75`), `hotspot-loc1853-v1` (`verify-hotspots`, cap `$0.45`), followed by 300-DPI foldout audit and blind-first Plane-2 remediation (`41` corrections, `59` scan checks, `60`-section `chapter_map.json`).
+- **Quantitative Result & Spend** (`cost_ledger.jsonl` sum = `$3.271758`):
+  - `canary-loc1853-g38-v1`: `10/10` extracted, `$0.199805` (`0` dropped/invented diacritics, `0` missed table rows).
+  - `g38-loc1853-batch-v1`: `525` extracted, `11` blank preflight, `0` failed (`6,592` blocks), `$2.628166`.
+  - `hotspot-loc1853-v1`: `114` calls across `90` pp. (`35` reread pp., `2` proposals), `$0.443787`.
+  - Compiled `Rubric 57.2 (community) -> 100.0 (machine_checked, SHIP)`; all `5` plates/foldouts (including 1846 map + Appendix XXII) verified upright & unclipped; `0` critical/`0` review items (`70` informational).
+- **Decision**: Shipped LoC 1853 2nd ed. witness (`historyofsikhsfr00cunn_1`) at `machine_checked`; `english_prose` (`gemini-3.8-flash`) confirmed sufficient for Cunningham's 1853 phonetic orthography.
+
+---
+
 ## 2026-11-28 — 5-Book Archival Wave Pack (`g38-batch-v1` + `hotspot-v1`, `$10.7524` Total Spend), Blind-First 300-DPI Verification & `D87` Loop 2 (`$0.00`)
 - **Question**: How do 5 diverse 1804–1922 archival volumes perform through Loop 1 Batch + hotspot verification, 5-vector cross-family audit, blind 300-DPI scan adjudication, and strictly gated Loop 2 compiler hardening?
 - **Wave Pack (`1,972` leaves / `1,937` extracted, `35` blank preflight; `$10.7524` verified from `cost_ledger.jsonl`)**:

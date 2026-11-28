@@ -2,42 +2,482 @@
   "version": "scan-check-v1",
   "book_id": "history-of-the-sikhs-cunningham-1853",
   "check_id": "scan-check-2026-11-28",
-  "base_run_id": "g38-batch-v1",
-  "reviewer": "swarm-verifier:gemini-4-neon",
-  "checked_at": "2026-11-28T01:55:00+00:00",
-  "method": "Blind-first 300/600-DPI camera-scan crops verified against printed ink.",
+  "base_run_id": "g38-loc1853-batch-v1",
+  "reviewer": "swarm-verifier:gemini-4-hydrogen",
+  "checked_at": "2026-11-28T08:04:09.347687+00:00",
+  "method": "Blind-first 300/600-DPI scan crops verified against 1853 LoC ink.",
   "checks": [
     {
-      "page_number": 130,
-      "block_id": "p0130-b0010",
-      "category": "footnote_marker_mismatch",
-      "token": "1",
+      "page_number": 19,
+      "block_id": "p0019-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Aleewal",
       "verdict": "printed_as_read",
-      "note": "Blind 300-DPI scan confirms unlinked footnote '1' in 1918 OUP print."
+      "note": "Blind 300-DPI scan crop confirms bare 'Aleewal' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
     },
     {
-      "page_number": 173,
-      "block_id": "p0173-b0011",
-      "category": "footnote_marker_mismatch",
-      "token": "2",
+      "page_number": 19,
+      "block_id": "p0019-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Buddowal",
       "verdict": "printed_as_read",
-      "note": "Blind 300-DPI scan confirms printed body callout '1' paired with printed footnote '2'."
+      "note": "Blind 300-DPI scan crop confirms bare 'Buddowal' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
     },
     {
-      "page_number": 438,
-      "block_id": "p0438-b0035",
+      "page_number": 19,
+      "block_id": "p0019-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Subraon",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Subraon' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 44,
+      "block_id": "p0044-b0006",
+      "category": "footnote_marker_mismatch",
+      "token": "320*",
+      "verdict": "printed_as_read",
+      "note": "TOC reference to starred cancel leaf '320*', not a body footnote callout."
+    },
+    {
+      "page_number": 46,
+      "block_id": "p0046-b0029",
+      "category": "orthographic_diacritic_drift",
+      "token": "Huzareh",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Huzareh' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 49,
+      "block_id": "p0049-b0010",
+      "category": "authentic_compositor_ink",
+      "token": "446",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms TOC folio '446' for Appendix XXXIX (hotspot-loc1853-v1 proposal '416' rejected; matches printed folio 446 on PDF p.504)."
+    },
+    {
+      "page_number": 66,
+      "block_id": "p0066-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Khalsa",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Khalsa' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 82,
+      "block_id": "p0082-b0008",
+      "category": "orthographic_diacritic_drift",
+      "token": "Jehan",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Jehan' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 86,
+      "block_id": "p0086-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Koran",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Koran' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 90,
+      "block_id": "p0090-b0009",
+      "category": "orthographic_diacritic_drift",
+      "token": "Fanee",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Fanee' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 93,
+      "block_id": "p0093-b0008",
+      "category": "orthographic_diacritic_drift",
+      "token": "Karon",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Karon' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 93,
+      "block_id": "p0093-b0012",
+      "category": "footnote_marker_mismatch",
+      "token": "*/¶",
+      "verdict": "printed_as_read",
+      "note": "1853 compositor discrepancy confirmed on 300-DPI scan: body prints '*' twice while bottom note prints '¶'."
+    },
+    {
+      "page_number": 109,
+      "block_id": "p0109-b0011",
+      "category": "footnote_marker_mismatch",
+      "token": "†/‡",
+      "verdict": "printed_as_read",
+      "note": "1853 compositor discrepancy confirmed on 300-DPI scan: body prints '‡' twice while bottom notes print '†' and '‡'."
+    },
+    {
+      "page_number": 124,
+      "block_id": "p0124-b0007",
+      "category": "orthographic_diacritic_drift",
+      "token": "Jehan",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Jehan' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 133,
+      "block_id": "p0133-b0005",
+      "category": "orthographic_diacritic_drift",
+      "token": "Godavery",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Godavery' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 141,
+      "block_id": "p0141-b0006",
+      "category": "orthographic_diacritic_drift",
+      "token": "Akalees",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Akalees' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 145,
+      "block_id": "p0145-b0010",
+      "category": "orthographic_diacritic_drift",
+      "token": "Khalsa",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Khalsa' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 163,
+      "block_id": "p0163-b0006",
+      "category": "orthographic_diacritic_drift",
+      "token": "Zabita",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Zabita' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 166,
+      "block_id": "p0166-b0007",
+      "category": "orthographic_diacritic_drift",
+      "token": "Kullal",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Kullal' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 207,
+      "block_id": "p0207-b0010",
+      "category": "footnote_marker_mismatch",
+      "token": "*",
+      "verdict": "printed_as_read",
+      "note": "1853 compositor omitted inline '*' callout in p.207/fol.155 body prose; bottom note '*' is printed as read."
+    },
+    {
+      "page_number": 247,
+      "block_id": "p0247-b0004",
+      "category": "orthographic_diacritic_drift",
+      "token": "Heerat",
+      "verdict": "printed_as_read",
+      "note": "Blind 400-DPI scan crop confirms bare 'Heerat†' printed without circumflex in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 256,
+      "block_id": "p0256-b0005",
+      "category": "orthographic_diacritic_drift",
+      "token": "Kamran",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Kamran' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 343,
+      "block_id": "p0343-b0008",
+      "category": "orthographic_diacritic_drift",
+      "token": "Sindhanwalas",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Sindhanwalas' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 345,
+      "block_id": "p0345-b0004",
+      "category": "orthographic_diacritic_drift",
+      "token": "Khalsa",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Khalsa' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 347,
+      "block_id": "p0347-b0005",
+      "category": "orthographic_diacritic_drift",
+      "token": "Puthans",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Puthans' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 348,
+      "block_id": "p0348-b0011",
+      "category": "footnote_marker_mismatch",
+      "token": "§",
+      "verdict": "printed_as_read",
+      "note": "1853 compositor omitted inline '§' callout in p.348/p.349 body prose; bottom note '§' is printed as read."
+    },
+    {
+      "page_number": 351,
+      "block_id": "p0351-b0007",
+      "category": "orthographic_diacritic_drift",
+      "token": "Subraon",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Subraon' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 376,
+      "block_id": "p0376-b0007",
+      "category": "authentic_compositor_ink",
+      "token": "Macyregor's",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan confirms foul-case 'y' literally printed in 'Macyregor's' in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 389,
+      "block_id": "p0389-b0006",
+      "category": "footnote_marker_mismatch",
+      "token": "*",
+      "verdict": "printed_as_read",
+      "note": "Additional Notes reference citing 'P. 13., to note *', not a missing page-389 footnote."
+    },
+    {
+      "page_number": 390,
+      "block_id": "p0390-b0004",
+      "category": "footnote_marker_mismatch",
+      "token": "‡",
+      "verdict": "printed_as_read",
+      "note": "Additional Notes reference citing 'P. 22., to note ‡', not a missing page-390 footnote."
+    },
+    {
+      "page_number": 391,
+      "block_id": "p0391-b0004",
+      "category": "footnote_marker_mismatch",
+      "token": "‡",
+      "verdict": "printed_as_read",
+      "note": "Additional Notes reference citing 'P. 24., at the end of note ‡', not a missing page-391 footnote."
+    },
+    {
+      "page_number": 392,
+      "block_id": "p0392-b0004",
+      "category": "footnote_marker_mismatch",
+      "token": "*",
+      "verdict": "printed_as_read",
+      "note": "Additional Notes reference citing 'P. 45., to note *', not a missing page-392 footnote."
+    },
+    {
+      "page_number": 412,
+      "block_id": "p0412-b0006",
+      "category": "orthographic_diacritic_drift",
+      "token": "Bhats",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Bhats' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 414,
+      "block_id": "p0414-b0006",
+      "category": "orthographic_diacritic_drift",
+      "token": "Purbhatee",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Purbhatee' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 414,
+      "block_id": "p0414-b0008",
+      "category": "orthographic_diacritic_drift",
+      "token": "Mulhar",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Mulhar' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 425,
+      "block_id": "p0425-b0020",
+      "category": "orthographic_diacritic_drift",
+      "token": "Sodhee",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Sodhee' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 431,
+      "block_id": "p0431-b0001",
+      "category": "script_anomaly",
+      "token": "DUSWẼN",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan crop confirms authentic 1853 tilde over 'E' in small-caps running header 'DUSWẼN'."
+    },
+    {
+      "page_number": 431,
+      "block_id": "p0431-b0007",
+      "category": "orthographic_diacritic_drift",
+      "token": "Vyasa",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Vyasa' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 437,
+      "block_id": "p0437-b0010",
+      "category": "orthographic_diacritic_drift",
+      "token": "Sohila",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Sohila' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 437,
+      "block_id": "p0437-b0015",
+      "category": "orthographic_diacritic_drift",
+      "token": "Bilawul",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Bilawul' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 457,
+      "block_id": "p0457-b0005",
+      "category": "footnote_marker_mismatch",
+      "token": "†/§",
+      "verdict": "printed_as_read",
+      "note": "Cross-reference '(See Note †, p. 69. antè.)' and '(See antè, Note §, p. 59.)', not page-457 footnotes."
+    },
+    {
+      "page_number": 501,
+      "block_id": "p0501-b0017",
+      "category": "authentic_compositor_ink",
+      "token": "Raja Golab Sing",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms 'Sing' without final 'h' printed in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 501,
+      "block_id": "p0501-b0023",
+      "category": "orthographic_diacritic_drift",
+      "token": "Towana",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Towana' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 502,
+      "block_id": "p0502-b0012",
+      "category": "orthographic_diacritic_drift",
+      "token": "Akalees",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Akalees' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 502,
+      "block_id": "p0502-b0023",
+      "category": "orthographic_diacritic_drift",
+      "token": "Kishtwar",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Kishtwar' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 503,
+      "block_id": "p0503-b0037",
+      "category": "table_blind_total_disagreement",
+      "token": "3,24,75,000",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms full printed cell '3,24,75,000' matches Appendix XXXVIII Recapitulation on p.504."
+    },
+    {
+      "page_number": 503,
+      "block_id": "p0503-b0037",
       "category": "table_total_mismatch",
       "token": "3,24,75,000",
       "verdict": "printed_as_read",
-      "note": "Blind 300-DPI scan confirms authentic 1853/1918 printed grand total '3,24,75,000' (per D22)."
+      "note": "300-DPI scan confirms printed Grand Total 3,24,75,000 (2,05,50,000 brought forward + 95,25,000 Jagheers + 24,00,000 Customs); 5,30,25,000 was double-counting Brought forward."
     },
     {
-      "page_number": 442,
-      "block_id": "p0442-b0032",
-      "category": "table_total_mismatch",
-      "token": "1,00,94,076 7 9",
+      "page_number": 505,
+      "block_id": "p0505-b0033",
+      "category": "orthographic_diacritic_drift",
+      "token": "Akalees",
       "verdict": "printed_as_read",
-      "note": "600-DPI scan confirms printed '15.22,627 9 9' and '1,00,94,076 7 9' (authentic compositor arithmetic/sub-table layout)."
+      "note": "Blind 300-DPI scan crop confirms bare 'Akalees' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 508,
+      "block_id": "p0508-b0018",
+      "category": "orthographic_diacritic_drift",
+      "token": "Aleewal",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Aleewal' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 509,
+      "block_id": "p0509-b0028",
+      "category": "orthographic_diacritic_drift",
+      "token": "Bhopal",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Bhopal' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 512,
+      "block_id": "p0512-b0018",
+      "category": "orthographic_diacritic_drift",
+      "token": "Doghers",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Doghers' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 512,
+      "block_id": "p0512-b0019",
+      "category": "orthographic_diacritic_drift",
+      "token": "Dogras",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Dogras' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 514,
+      "block_id": "p0514-b0019",
+      "category": "orthographic_diacritic_drift",
+      "token": "Towana",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Towana' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 522,
+      "block_id": "p0522-b0007",
+      "category": "orthographic_diacritic_drift",
+      "token": "Nishaneeas",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Nishaneeas' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 522,
+      "block_id": "p0522-b0019",
+      "category": "orthographic_diacritic_drift",
+      "token": "Pahul",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Pahul' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 523,
+      "block_id": "p0523-b0019",
+      "category": "orthographic_diacritic_drift",
+      "token": "Puthans",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Puthans' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 527,
+      "block_id": "p0527-b0003",
+      "category": "orthographic_diacritic_drift",
+      "token": "Zabita",
+      "verdict": "printed_as_read",
+      "note": "Blind 300-DPI scan crop confirms bare 'Zabita' printed without diacritics in 1853 ink (preserved per AGENTS.md §D4)."
+    },
+    {
+      "page_number": 532,
+      "block_id": "p0532-b0002",
+      "category": "authentic_compositor_ink",
+      "token": "Last line of page 82., for “is” read “are.”",
+      "verdict": "printed_as_read",
+      "note": "300-DPI scan confirms printed Erratum; corresponding p.82 (PDF p.134) 'is' preserved as authentic 1853 print."
+    },
+    {
+      "page_number": 534,
+      "block_id": "p0534-b0001",
+      "category": "suspected_text_omission",
+      "token": "Bookkeeper deacidification sticker",
+      "verdict": "printed_as_read",
+      "note": "Full-page scan confirms LoC Bookkeeper deacidification sticker on marbled endpaper; scanner_residue classification is exact with 0 omitted authorial text."
     }
   ]
 }

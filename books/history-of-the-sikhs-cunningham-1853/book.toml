@@ -1,19 +1,19 @@
 [book]
 book_id = "history-of-the-sikhs-cunningham-1853"
 title = "A History of the Sikhs, from the Origin of the Nation to the Battles of the Sutlej"
-subtitle = "New and Revised Edition, edited by H. L. O. Garrett"
-authors = ["Joseph Davey Cunningham", "H. L. O. Garrett"]
+subtitle = "Second Edition. With the Author's Last Corrections and Additions."
+authors = ["Joseph Davey Cunningham"]
 publication_year = 1853
-imprint = "London: Oxford University Press (H. L. O. Garrett rev. ed., 1918, of 2nd ed. 1853; post-1928 impression)"
+imprint = "London: John Murray, Albemarle Street"
 collection = "general-heritage"
 language = "en"
 declared_scripts = ["Latin"]
-active_run_id = "g38-batch-v1"
+active_run_id = "g38-loc1853-batch-v1"
 
 [source]
-archive_id = "cunninghamshisto00cunnuoft"
+archive_id = "historyofsikhsfr00cunn_1"
 source_pdf = "sources/history-of-the-sikhs-cunningham-1853.originals.pdf"
-source_pdf_sha256 = "928462d0ea69e79bb7873d25bf8634d3dc1ba74582de74f3f1226ae837f187c1"
+source_pdf_sha256 = "1cd4142754d2b898f144306518fe620419a699ae411b4362afc264b3d66bf768"
 
 [taxonomy]
 period_covered = "1469-1846"
