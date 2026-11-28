@@ -8,6 +8,19 @@
 
 ---
 
+## 2026-11-28 — 5-Book Archival Wave Pack (`g38-batch-v1` + `hotspot-v1`, `$10.7524` Total Spend), Blind-First 300-DPI Verification & `D87` Loop 2 (`$0.00`)
+- **Question**: How do 5 diverse 1804–1922 archival volumes perform through Loop 1 Batch + hotspot verification, 5-vector cross-family audit, blind 300-DPI scan adjudication, and strictly gated Loop 2 compiler hardening?
+- **Wave Pack (`1,972` leaves / `1,937` extracted, `35` blank preflight; `$10.7524` verified from `cost_ledger.jsonl`)**:
+  - `commentary-of-father-monserrate-1922` (`308` pp., `296` extracted): `canary-g38-v1` `$0.0656`, `canary-g4h-v1` `$0.1228`, `g38-batch-v1` `$1.1246`, `hotspot-v1` `$0.2919` (`$1.6049`; Rubric `79.0 -> 85.0`, `SHIP`).
+  - `govinda-samanta-lal-behari-day-1874` (`398` pp., `396` extracted): `canary-g38-v1` `$0.0627`, `canary-g4h-v1` `$0.1429`, `g38-batch-v1` `$1.2983`, `hotspot-v1` `$0.1526` (`$1.6565`; Rubric `75.0 -> 85.0`, `SHIP`).
+  - `history-of-british-india-mill-vol-1` (`592` pp., `587` extracted): `canary-g38-v1` `$0.0737`, `canary-g4h-v1` `$0.2743`, `g38-batch-v1` `$2.3638`, `hotspot-v1` `$0.5389` (`$3.2507`; Rubric `73.8 -> 100.0` `machine_checked`, `SHIP`).
+  - `history-of-the-sikhs-cunningham-1853` (`458` pp., `450` extracted): `canary-g38-v1` `$0.0804`, `canary-g4h-v1` `$0.1447`, `g38-batch-v1` `$2.1170`, `hotspot-v1` `$0.4439` (`$2.7860`; Rubric `57.4 -> 95.6`, `SHIP`).
+  - `remarks-husbandry-commerce-bengal-1804` (`216` pp., `208` extracted): `canary-g38-v1` `$0.0564`, `canary-g4h-v1` `$0.1344`, `g38-batch-v1` `$0.9187`, `hotspot-v1` `$0.3449` (`$1.4543`; Rubric `48.0 -> 58.0`, `QUARANTINE_FOR_LOOP_2`).
+- **Blind-First 300/600-DPI Verification (`$0.00` spend)**: Adjudicated all `225` cross-vector findings (`183` confirmed defects [`146` Plane-2, `37` Loop-2], `38` authentic compositor ink, `4` false alarms = `1.78%`), rejecting harmful `hotspot-v1` column-strip/modernization edits and preserving scan-verified compositor ink (`Bhopal` duplicate, `24,000,000`, `12129`, `15.22,627`, `Víjagaṉita`/`háṉḍi`, `aud`).
+- **Plane-2 & `D87` Loop-2 Outcome (`$0.00` Loop-2 spend)**: Installed verified `chapter_map.json`, `corrections/canonical.json` (upright Cunningham genealogical trees & expanded Arrowsmith map), and `scan_checks/2026-11-28.json` (`40af458`); landed 4 blind-adversary-approved (`#51` `4/4 PASS`) compiler invariants (`8dc1363` Unicode mid-word Roman link guard, `05950ed` display-title delimiter + `1..3999` Roman range, `077d00a` `<unclear>` styling parity across `648` spans / `20` books, `3b5ab58` `clip_section_title` word-boundary clipping + `book_ast.py` ratchet `1,528 -> 1,523`); rejected `L2-06` (`'1 Kings'` corruption) & `L2-03` (`<sc>A.D.</sc>` regression).
+
+---
+
 ## 2026-11-26 — Loop 1 Pipeline E2E Check: *The Indian Craftsman* (`the-indian-craftsman`, `$0.5058` total)
 - **Question**: How do the post-`D81`–`D85` Loop 1 pipeline, Batch + Explicit Cache, Book Passport, and compiled formats hold up end-to-end on a fresh `D1` catalog book (`ia_toronto:indiancraftsman00coomuoft`, 160 leaves, 500 PPI JP2, `english_prose`), audited manually against scans by 4 read-only subagents?
 - **Canary (`canary-g38-v1`, `$0.0537` <= `$0.25` cap)**: `10/10` stratified leaves extracted on `gemini-3.8-flash` (`0` failed, `78%–81%` cache hit, `0` mojibake); `p. 83` stalled >6m36s on live attempt 1 (no `timeout_ms` in `_build_page_request`), resumed in `12.6s` (leaving orphan cache `deleted=false`).
@@ -442,13 +455,3 @@
   - `validate_scripts_and_orthography` + `resolve_book_line_wraps`: `52/52` true `ġ`/`Ġ`/`ħ`/`Ő` slips (`0` false positives), `137` attested `word- fragment` joins + `2` compound closes (`0` false positives, `0` stale human pages).
   - Full `./verify`, `akshara validate-edition --all --strict-shelf` (`51/51` RelaxNG + EPUBCheck), `akshara doctor` (`ok=true`), & visual PDF checks (`madras3`, `faridpur`, `etheridge`, `smith`, `efi1`, `palas`) all passed.
 - **Decision**: Recorded architectural decisions and remediation invariants in `DECISIONS.md` (`D47`); committed offline improvements cleanly on `main`.
-
-## 2026-11-28 — 5-Book Archival Wave Pack (`g38-batch-v1` + `hotspot-v1`, `$10.7524` Total Spend) & Blind-First 300-DPI Verification
-- **Wave Pack (`1,972` leaves / `1,937` extracted, `35` blank preflight; `$10.7524` verified from `cost_ledger.jsonl`)**:
-  - `commentary-of-father-monserrate-1922` (`308` pp., `296` extracted): `canary-g38-v1` `$0.0656`, `canary-g4h-v1` `$0.1228`, `g38-batch-v1` `$1.1246`, `hotspot-v1` `$0.2919` (`$1.6049`).
-  - `govinda-samanta-lal-behari-day-1874` (`398` pp., `396` extracted): `canary-g38-v1` `$0.0627`, `canary-g4h-v1` `$0.1429`, `g38-batch-v1` `$1.2983`, `hotspot-v1` `$0.1526` (`$1.6565`).
-  - `history-of-british-india-mill-vol-1` (`592` pp., `587` extracted): `canary-g38-v1` `$0.0737`, `canary-g4h-v1` `$0.2743`, `g38-batch-v1` `$2.3638`, `hotspot-v1` `$0.5389` (`$3.2507`).
-  - `history-of-the-sikhs-cunningham-1853` (`458` pp., `450` extracted): `canary-g38-v1` `$0.0804`, `canary-g4h-v1` `$0.1447`, `g38-batch-v1` `$2.1170`, `hotspot-v1` `$0.4439` (`$2.7860`).
-  - `remarks-husbandry-commerce-bengal-1804` (`216` pp., `208` extracted): `canary-g38-v1` `$0.0564`, `canary-g4h-v1` `$0.1344`, `g38-batch-v1` `$0.9187`, `hotspot-v1` `$0.3449` (`$1.4543`).
-- **Blind-First 300/600-DPI Verification (`$0.00` spend)**: Adjudicated all `225` cross-vector findings (`183` confirmed defects [`146` Plane-2, `37` Loop-2], `38` authentic compositor ink, `4` false alarms), rejecting harmful `hotspot-v1` column-strip/modernization edits and preserving scan-verified compositor ink (`Bhopal` duplicate, `24,000,000`, `12129`, `15.22,627`, `Víjagaṉita`/`háṉḍi`, `aud`).
-- **Plane-2 Remediation**: Installed verified `chapter_map.json`, `corrections/canonical.json` (including upright Cunningham genealogical trees & expanded Arrowsmith map), `scan_checks/2026-11-28.json`, and updated `book.toml`/`dossier.md` across all 5 volumes; Loop-2 pipeline candidates queued for strictly gated `>=3`-book evaluation.
